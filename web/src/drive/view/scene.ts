@@ -32,6 +32,7 @@ import { Controls, type Press } from './controls';
 import { picture } from './shapes';
 import { HAZE, Sky, Snowfall } from './sky';
 import { Sound } from './sound';
+import { SpeedScreen } from './speed';
 import { forget, glow, pool, shade, Things } from './things';
 import { World } from './world';
 
@@ -115,6 +116,7 @@ export class DriveScene {
 	readonly #root = new Group();
 	#car?: Car;
 	#sound?: Sound;
+	#speed?: SpeedScreen;
 	#game!: Game;
 	#world?: World;
 	#things!: Things;
@@ -228,6 +230,9 @@ export class DriveScene {
 		this.#root.add(car.group);
 		this.#car = car;
 		this.#lights(car);
+		const screen = car.labelOf('screen-speed');
+		// Without it, the car just has no speed on its dashboard.
+		if (screen?.map) this.#speed = new SpeedScreen(screen);
 		// One of each thing goes to the graphics chip now, and not in the middle of a bend.
 		const warm = this.#things.warm();
 		this.#scene.add(warm);
@@ -323,6 +328,7 @@ export class DriveScene {
 		const { mode, engine, battery } = car.hybrid.flow;
 		this.#phase = phase;
 		this.#toldAt = this.#time;
+		this.#speed?.show(car.kmh, car.backward);
 		this.#told.onstate({
 			phase,
 			kmh: car.kmh,
@@ -637,6 +643,7 @@ export class DriveScene {
 		this.#controls.dispose();
 		this.#sound?.dispose();
 		this.#world?.dispose();
+		this.#speed?.dispose();
 		this.#car?.dispose();
 		this.#sky.dispose();
 		this.#snow.dispose();

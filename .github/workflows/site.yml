@@ -20,7 +20,9 @@ on:
       - 'blender/motions.mjs'
       - 'blender/right.mjs'
       - 'blender/weights.json'
-      # The lab runs the project's rain and leak tests.
+      # What the lab's recorded tests depend on. A change here makes the site say that they're older. The build runs none of them.
+      - 'assemblies/*/ways.json'
+      - 'assemblies/spark-plug-area/layout.json'
       - 'blender/cross.mjs'
       - 'blender/flow.mjs'
       - 'blender/gltf.mjs'
@@ -43,15 +45,16 @@ on:
 permissions:
   contents: read
 
-# One at a time, and never stopped in the middle. Of those that wait, GitHub keeps only the newest.
+# A newer push stops the run before it, so that only the newest one costs minutes. That can't leave half a deploy: `wrangler deploy` uploads
+# the new files next to the live ones, and one last request switches the site over to all of them. The next run starts once this one is gone.
 concurrency:
   group: site
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
       - name: Get the files that the site needs
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -77,15 +80,13 @@ jobs:
 
       - name: Install packages
         working-directory: web
-        run: pnpm install --frozen-lockfile && pnpm --dir ../blender install --frozen-lockfile
+        run: pnpm install --frozen-lockfile
 
-      # Shapes and tests that didn't change are taken from the last run. Without it, the lab's tests take some minutes.
+      # Shapes that didn't change are taken from the last run.
       - name: Get what the last build made
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: |
-            web/.cache
-            web/.cache-lab
+          path: web/.cache
           key: site-${{ github.run_id }}
           restore-keys: site-
 

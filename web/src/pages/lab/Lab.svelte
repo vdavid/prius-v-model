@@ -1,4 +1,10 @@
 <script lang="ts">
+	import { lab } from '../../lab/data';
+
+	/** The day of the oldest result that no longer fits the model. */
+	const older = Object.values(lab.packs)
+		.flatMap(({ old, day }) => (old ? [day] : []))
+		.sort()[0];
 	const VIEWS = [
 		{
 			path: '/lab/rain',
@@ -45,6 +51,12 @@
 		Tests of the 3D model to play with. They look for faults in it, so what you see is our model’s
 		doing: where it leaks, the real car likely doesn’t.
 	</p>
+	{#if older}
+		<p class="older" data-older>
+			Some results are from an older version of the model, the oldest from {older}. Rain and Fluids
+			say which.
+		</p>
+	{/if}
 	<ul class="views">
 		{#each VIEWS as { path, name, kind, text } (path)}
 			<li>
@@ -65,6 +77,10 @@
 </main>
 
 <style>
+	.older {
+		margin-top: 18px;
+		color: var(--fuel);
+	}
 	.views {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));

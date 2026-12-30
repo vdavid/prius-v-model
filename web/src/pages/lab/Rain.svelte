@@ -265,6 +265,7 @@
 	kind="Live, simplified"
 	without="Computed in your browser, by the rules of our own rain test. It leaves out wind on water that has landed, water that clings to an overhang, and gaps finer than a cube."
 	look={scene.look}
+	result={lab.packs[`rain-${scene.id}`]}
 	busy={missing || ready ? undefined : 'Finding the ways that water takes'}
 	onstage={begin}
 	onpick={pick}
@@ -286,7 +287,7 @@
 	</div>
 	<p class="quiet say">{scene.say}</p>
 	{#if missing}
-		<p class="warn">This test doesn’t run on today’s model, so there’s no water here for now.</p>
+		<p class="warn">This test has no result yet, so there’s no water here for now.</p>
 	{/if}
 
 	<Switch on={raining} onchange={(on) => (raining = on)}>

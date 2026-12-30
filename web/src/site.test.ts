@@ -1,9 +1,10 @@
 /** What `prepare/` made of the repo, and that the site can use it. Needs `pnpm prepare-data` first, as `pnpm build` does. */
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { expect, test } from 'vitest';
 import { course as readCourse } from '../prepare/facts.ts';
+import { folder, MOST } from '../prepare/lab-tests.ts';
 import { assemblies, root } from '../prepare/repo.ts';
 import { LAYERS, ORDER } from './car/layers';
 import { Motion, type Joint } from './car/motion';
@@ -25,6 +26,10 @@ test('every assembly is there, and small enough for Cloudflare', () => {
 	expect(manifest.files.map(({ name }) => name)).toEqual(assemblies().map(([name]) => name));
 	for (const { name, bytes } of manifest.files) expect(bytes, name).toBeLessThan(25 * 1024 * 1024);
 	for (const name of ORDER.flat()) expect(manifest.files.map((one) => one.name)).toContain(name);
+});
+test('the lab’s results stay small, since git keeps every version of them', () => {
+	const sizes = readdirSync(folder).map((name) => statSync(join(folder, name)).size);
+	expect(sizes.reduce((sum, one) => sum + one, 0)).toBeLessThan(MOST);
 });
 test('every layer has parts and files', () => {
 	for (const { id } of LAYERS) {

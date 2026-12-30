@@ -156,6 +156,7 @@
 	kind="Live, simplified"
 	without="Computed in your browser, in the rooms that our own leak test found in the model. It leaves out the pump’s pressure, how narrow the ways are, and closed caps that hold fluid back."
 	look={BAY}
+	result={lab.packs[`fluid-${loop.id}`]}
 	busy={view || failed ? undefined : 'Filling its rooms with cubes'}
 	onstage={begin}
 	onpick={pick}
@@ -169,9 +170,7 @@
 	</div>
 	<p class="quiet say">{about.say}</p>
 	{#if failed}
-		<p class="warn">
-			This test doesn’t run on today’s model, so there’s nothing to fill here for now.
-		</p>
+		<p class="warn">This test has no result yet, so there’s nothing to fill here for now.</p>
 	{/if}
 	{#if view}
 		{#if off === undefined}

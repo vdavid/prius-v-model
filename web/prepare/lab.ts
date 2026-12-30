@@ -1,21 +1,9 @@
 /**
- * The lab's data. The grids come out of the project's own tests in blender/, run here in processes of their own, and stay in `.cache-lab/` until a
- * model or a test changes. What those tests found comes from docs/, where they write it. A view whose test fails is left out with a warning, so
- * that a model in the middle of a change never stops the site.
+ * The lab's data. The grids are results of the project's own tests in blender/, recorded in `recorded/` by `pnpm lab`, so the build runs no test.
+ * It only says which ones ran on an older version of the model. What the full tests found comes from docs/, where they write it.
  */
-import { spawn } from 'node:child_process';
-import {
-	existsSync,
-	mkdirSync,
-	mkdtempSync,
-	readFileSync,
-	readdirSync,
-	renameSync,
-	rmSync
-} from 'node:fs';
-import { availableParallelism, totalmem } from 'node:os';
-import { join } from 'node:path';
-import { LOOPS } from '../src/lab/loops.ts';
+import { existsSync, readFileSync } from 'node:fs';
+import { brotliDecompressSync, gzipSync } from 'node:zlib';
 import type {
 	BalanceFound,
 	Lab,
@@ -24,109 +12,32 @@ import type {
 	Spot,
 	SpringFound
 } from '../src/lab/types.ts';
-import { hash } from './lab/pack.mjs';
-import { assemblies, json, read, root, web, type RawPart } from './repo.ts';
+import { fileOf, recorded, tests } from './lab-tests.ts';
+import { json, read, type RawPart } from './repo.ts';
 
-const cache = join(web, '.cache-lab');
-const SCRIPTS = [
-	'cross',
-	'couplings',
-	'flow',
-	'gltf',
-	'leak-systems',
-	'leaks',
-	'matrix',
-	'motions',
-	'rain',
-	'rain-systems',
-	'scene',
-	'voxels'
-];
-
-/** Runs what's missing, and gives each pack's file. */
-async function packs(): Promise<Map<string, string>> {
-	const files = new Map(assemblies());
-	const recipe = [
-		...SCRIPTS.map((name) => read(`blender/${name}.mjs`)),
-		...['pack', 'rain', 'fluids'].map((name) => read(`web/prepare/lab/${name}.mjs`)),
-		read('frame/points.json'),
-		...[...files].map(([name]) => {
-			const path = `assemblies/${name}/joins.json`;
-			return existsSync(join(root, path)) ? read(path) : '';
-		})
-	];
-	const of = (names: Iterable<string>) =>
-		[...names].sort().map((name) => readFileSync(files.get(name)!));
-	const moves = json<unknown>('parts/couplings.json');
-	const { SYSTEMS } = await import('../../blender/leak-systems.mjs');
-	const jobs = [
-		{
-			script: 'rain',
-			args: [] as string[],
-			makes: ['rain-front-door-slot', 'rain-cowl', 'rain-tailgate', 'rain-car'],
-			key: hash(...recipe, JSON.stringify(moves), ...of(files.keys()))
-		},
-		...LOOPS.map(({ id }) => ({
-			script: 'fluids',
-			args: [id],
-			makes: [`fluid-${id}`],
-			key: hash(...recipe, ...of(SYSTEMS[id].assemblies.filter((name) => files.has(name))))
-		}))
-	];
-	mkdirSync(cache, { recursive: true });
-	const path = (name: string, key: string) => join(cache, `${name}-${key}.pack`);
-	const queue = jobs.filter(
-		({ makes, key }) => !makes.every((name) => existsSync(path(name, key)))
-	);
-	if (queue.length && !existsSync(join(root, 'blender/node_modules'))) {
-		console.warn(
-			'Careful: the lab needs `pnpm install` in blender/, so its new grids are left out'
-		);
-		queue.length = 0;
-	}
-	const start = performance.now();
-	const work = async () => {
-		for (let job = queue.shift(); job; job = queue.shift()) {
-			const { script, args, makes, key } = job;
-			const folder = mkdtempSync(join(cache, 'new-'));
-			const child = spawn(
-				process.execPath,
-				[
-					'--max-old-space-size=6000',
-					join(import.meta.dirname, `lab/${script}.mjs`),
-					folder,
-					...args
-				],
-				{ stdio: ['ignore', 'ignore', 'pipe'] }
-			);
-			let said = '';
-			child.stderr.on('data', (data) => (said += data));
-			const code = await new Promise((done) => child.on('close', done));
-			if (code)
-				console.warn(
-					`Careful: the lab goes without ${makes.join(', ')}: ${said.match(/^\w*Error: .+/m)?.[0] ?? said.slice(0, 300)}`
-				);
-			else for (const name of makes) renameSync(join(folder, `${name}.pack`), path(name, key));
-			rmSync(folder, { recursive: true, force: true });
+/** Each result, as browsers can unpack it. */
+async function packs(put: (name: string, data: Buffer) => string): Promise<Lab['packs']> {
+	const out: Lab['packs'] = {};
+	const known = recorded();
+	const older: string[] = [];
+	for (const { id, inputs, makes } of await tests()) {
+		const run = known[id];
+		if (!run || !makes.every((name) => existsSync(fileOf(name)))) {
+			console.warn(`Careful: the lab goes without ${id}, which has no result yet: \`pnpm lab\``);
+			continue;
 		}
-	};
-	const many = queue.length;
-	// Each may take 2 GB.
-	const lanes = Math.max(1, Math.min(4, availableParallelism(), Math.floor(totalmem() / 4e9)));
-	await Promise.all(Array.from({ length: lanes }, work));
-	if (many)
-		console.log(
-			`${many} of the lab's tests run, ${((performance.now() - start) / 1000).toFixed(0)} s`
+		const old = run.inputs !== inputs;
+		if (old) older.push(id);
+		for (const name of makes) {
+			const data = gzipSync(brotliDecompressSync(readFileSync(fileOf(name))), { level: 9 });
+			out[name] = { url: put(`lab-${name}`, data), bytes: data.length, day: run.day, old };
+		}
+	}
+	if (older.length)
+		console.warn(
+			`Careful: the model changed since these lab tests ran, and the site says so: ${older.join(', ')}. \`pnpm lab\` runs them`
 		);
-	const made = new Map(
-		jobs.flatMap(({ makes, key }) =>
-			makes.map((name) => [name, path(name, key)] as const).filter(([, file]) => existsSync(file))
-		)
-	);
-	const wanted = new Set(made.values());
-	for (const file of readdirSync(cache))
-		if (!wanted.has(join(cache, file))) rmSync(join(cache, file), { recursive: true });
-	return made;
+	return out;
 }
 
 const spot = (text: string, by = 1) => text.split(',').map((one) => Math.round(+one * by)) as Spot;
@@ -240,14 +151,8 @@ export async function lab(
 	put: (name: string, data: Buffer) => string,
 	list: RawPart[]
 ): Promise<Lab> {
-	const made = await packs();
 	return {
-		packs: Object.fromEntries(
-			[...made].map(([name, file]) => {
-				const data = readFileSync(file);
-				return [name, { url: put(`lab-${name}`, data), bytes: data.length }];
-			})
-		),
+		packs: await packs(put),
 		rain: rainFound(),
 		loops: loopsFound(),
 		balance: balanceFound(),

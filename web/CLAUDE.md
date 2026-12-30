@@ -10,6 +10,7 @@ pnpm check && pnpm test     # types, and the data that the build made
 pnpm progress               # counts against the private catalog, into progress.json. After `parts status` changed
 pnpm gallery                # fills the private gallery. After pictures were made: docs/workflow.md
 pnpm films [id]             # web copies of private/videos/. Git keeps each version, so not for every small change
+pnpm lab                    # runs the lab's rain and leak tests here, into recorded/. After models changed: about a minute, or a second if none did
 pnpm contacts [joint]       # the lab's contacts, a few minutes each, with Blender. After doors, seats, or suspension changed
 pnpm icons                  # after adding a name in scripts/icons.mjs
 ```
@@ -25,7 +26,7 @@ pnpm icons                  # after adding a name in scripts/icons.mjs
 
 ## Deploys
 
-`.github/workflows/site.yml` runs on each push to main that changes what the site shows. One run at a time, and of those waiting only the newest. Its `paths` have to name all that `prepare/` reads. By hand: `pnpm build && CLOUDFLARE_API_TOKEN=$(secret CLOUDFLARE_API_TOKEN) pnpm run deploy`.
+`.github/workflows/site.yml` runs on each push to main that changes what the site shows. About 1.5 minutes. A newer push stops the run before it, which can't leave half a deploy, since `wrangler deploy` switches over with one last request. **Nothing slow belongs in the build**: the repo is private, so its minutes count, and models change many times a day. Its `paths` have to name all that `prepare/` reads. By hand: `pnpm build && CLOUDFLARE_API_TOKEN=$(secret CLOUDFLARE_API_TOKEN) pnpm run deploy`.
 
 ## The data: `prepare/`
 
@@ -54,6 +55,7 @@ How it hangs together, as in `blender/seen.mjs`: joins.json, then `right.mjs` fo
 
 - **`tune.ts` has the numbers for how it feels**: grip, steering, camera, lean, light, and how hard it gets. Start there with any remark of David's. `real.ts` has the car's own numbers, with sources, and says which are guesses.
 - **The game knows nothing of the picture**: `game.ts` (`step(dt, input)`), `road.ts`, `land.ts`, `driving.ts`, `power.ts`, and `hits.ts`. A place on the road is `s`, meters along it, and `d`, meters to the left of its middle. The same seed gives the same road.
+- **The dashboard shows the real speed, READY, and D or R**: `view/speed.ts` paints them over the picture of the label `screen-speed`. When that label gets another drawing, its places there have to follow.
 - `view/` draws it: `scene.ts`, `world.ts` (made ahead of the car, dropped behind it), `things.ts` (others and signs), `sky.ts`, `controls.ts`, and `sound.ts`.
 - **Every way through has to stay fair**: `pilot.ts` drives by itself, and the tests fail when it hits something. In the console, `drive.auto(true)` lets it drive, `drive.run(60)` skips a minute, and `drive.again(5)` starts road number 5.
 - The wheels stay on the road while the body leans, by the suspension's own joints. `pnpm smoke` checks their height.
@@ -63,7 +65,10 @@ How it hangs together, as in `blender/seen.mjs`: joins.json, then `right.mjs` fo
 
 The project's own tests to play with. Each view says what it is (`View.svelte`): **live, simplified** is computed in the browser, **recorded** is a test's result played back, with one line on what it leaves out. Never let a live view claim to be a result.
 
-- **`prepare/lab.ts`** runs `blender/rain.mjs` and `blender/leaks.mjs` at build time and packs their cubes, about 2 MB. They stay in `.cache-lab/` until a model or a test changes. A test that fails leaves its view without water, with a warning in the build, and never stops it. It needs `pnpm install` in `blender/` once. It also reads what the tests found from `docs/{rain,leaks,balance}.md`: **another sentence there needs another pattern here**. Until then the view goes without, and the build warns.
+- **`pnpm lab`** (`prepare/record.ts`) runs `blender/rain.mjs` and `blender/leaks.mjs` on the laptop, and only those whose inputs changed. Their cubes go to `recorded/`, which is in git, with a day and a hash of the inputs per test in `lab.json`. It needs `pnpm install` in `blender/` once. A test that fails keeps its last result.
+- **The build never runs a test** (`prepare/lab.ts`). It compares the hashes, and when one doesn't fit, it deploys anyway, and the lab says that this result is from an older version of the model, with its day. What a test depends on is in `prepare/lab-tests.ts`: **a test that reads another file needs it there, and in the workflow's `paths`**.
+- **`recorded/` stays small**, about 1.1 MB, since git keeps each version. `pnpm lab` and `pnpm test` fail above 2 MB.
+- `prepare/lab.ts` also reads what the tests found from `docs/{rain,leaks,balance}.md`: **another sentence there needs another pattern here**. Until then the view goes without, and the build warns.
 - **`water.ts`** (in `rain.worker.ts`): drops of a fixed size that fall, run to the nearest edge, fill hollows, and spill, by the rules of `blender/flow.mjs`. Doors and lids are walls of their own in the whole car's pack, once shut and once open.
 - **`loop.ts`**: a loop's rooms cube by cube: filling from the pump, and what a missing hose lets out, by heights alone. `loops.ts` lists them. Add one there, and its look and words in `Fluids.svelte`.
 - **`contacts.json`** is recorded with Blender, which CI doesn't have, so it's in git with its day.

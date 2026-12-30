@@ -58,9 +58,16 @@ export interface ContactRun {
 	rest: number;
 	found: Contact[];
 }
+export interface Pack {
+	url: string;
+	bytes: number;
+	/** When its test ran, and whether the model or the test changed since. */
+	day: string;
+	old: boolean;
+}
 export interface Lab {
-	/** Packs by view, such as `rain-car`. One that couldn't be made today is missing. */
-	packs: Record<string, { url: string; bytes: number }>;
+	/** Results by view, such as `rain-car`. One without any result is missing. */
+	packs: Record<string, Pack>;
 	rain: Record<string, RainFound>;
 	loops: Record<string, LoopFound>;
 	balance?: BalanceFound;

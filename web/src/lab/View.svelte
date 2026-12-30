@@ -2,6 +2,7 @@
 	/** The frame of every lab view: the car on the left, the controls on the right, and what the view is worth. */
 	import type { Snippet } from 'svelte';
 	import type { Stage, Look, Told } from './stage';
+	import type { Pack } from './types';
 
 	interface Props {
 		title: string;
@@ -10,13 +11,16 @@
 		/** One sentence on what it leaves out. */
 		without: string;
 		look: Look;
+		/** The test's result that this view plays with. It says so when that's older than the model. */
+		result?: Pack;
 		busy?: string;
 		onstage: (stage: Stage) => (() => void) | void;
 		onpick?: Told['onpick'];
 		children: Snippet;
 		over?: Snippet;
 	}
-	let { title, kind, without, look, busy, onstage, onpick, children, over }: Props = $props();
+	let { title, kind, without, look, result, busy, onstage, onpick, children, over }: Props =
+		$props();
 	let share = $state(0);
 	let failed = $state(false);
 	let wide = $state(0);
@@ -71,6 +75,12 @@
 		<p class="back"><a href="/lab">Lab</a></p>
 		<h1>{title}</h1>
 		<p class="worth"><b class={{ live: kind !== 'Recorded' }}>{kind}</b> {without}</p>
+		{#if result?.old}
+			<p class="warn older" data-older>
+				Its walls come from a test on {result.day}, of an older version of our model. The model has
+				changed since.
+			</p>
+		{/if}
 		{@render children()}
 	</aside>
 </main>
@@ -128,6 +138,10 @@
 	}
 	.worth b.live {
 		color: var(--charge);
+	}
+	.older {
+		margin: -8px 0 18px;
+		font-size: 14.5px;
 	}
 	aside :global {
 		h2 {

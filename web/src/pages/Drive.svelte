@@ -126,7 +126,7 @@
 	onvisibilitychange={() => document.hidden && phase === 'driving' && (paused = true)}
 />
 
-<main bind:clientWidth={box.width} bind:clientHeight={box.height}>
+<main class={{ inside }} bind:clientWidth={box.width} bind:clientHeight={box.height}>
 	<h1 class="unseen">Drive</h1>
 	<canvas {@attach stage} aria-label="The car on a winding road at dusk"></canvas>
 
@@ -455,6 +455,47 @@
 		}
 		.speed {
 			font-size: 38px;
+		}
+	}
+	/* From the driver's seat, the bar is up at the sun visor, off the wheel and the road. */
+	.inside .dash {
+		top: calc(var(--head) + 8px);
+		bottom: auto;
+	}
+	.inside .pedals {
+		bottom: 24px;
+	}
+	/* Below the distance and the buttons, where there's no room between them. */
+	@media (max-width: 1340px) {
+		.inside .dash {
+			top: calc(var(--head) + 52px);
+		}
+		.inside .card {
+			top: max(24%, calc(var(--head) + 168px));
+		}
+	}
+	@media (max-height: 520px) and (min-width: 641px) {
+		.inside .dash {
+			top: calc(var(--head) + 4px);
+			grid-template-columns: auto minmax(0, 1fr) auto;
+			right: 164px;
+			left: auto;
+			gap: 14px;
+			width: min(440px, calc(100% - 412px));
+			padding: 5px 16px;
+			transform: none;
+		}
+		.inside .top span + span {
+			display: none;
+		}
+		.inside .speed {
+			font-size: 28px;
+		}
+		.inside .flow p {
+			display: none;
+		}
+		.inside .card {
+			top: calc(var(--head) + 56px);
 		}
 	}
 </style>

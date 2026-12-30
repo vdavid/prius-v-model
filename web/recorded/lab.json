@@ -1,0 +1,38 @@
+{
+	"rain": {
+		"day": "2026-12-30",
+		"inputs": "9dda0c5d5ca4"
+	},
+	"fluid-engine-coolant": {
+		"day": "2026-12-30",
+		"inputs": "133547ac20a5"
+	},
+	"fluid-hybrid-coolant": {
+		"day": "2026-12-30",
+		"inputs": "f3915b18c71b"
+	},
+	"fluid-engine-oil": {
+		"day": "2026-12-30",
+		"inputs": "03c57ffbe3f8"
+	},
+	"fluid-brake-lines": {
+		"day": "2026-12-30",
+		"inputs": "d7554c8bd353"
+	},
+	"fluid-washer-fluid": {
+		"day": "2026-12-30",
+		"inputs": "d2575b75322d"
+	},
+	"fluid-intake-air": {
+		"day": "2026-12-30",
+		"inputs": "c54b629ed035"
+	},
+	"fluid-exhaust": {
+		"day": "2026-12-30",
+		"inputs": "59c8ced87657"
+	},
+	"fluid-battery-air": {
+		"day": "2026-12-30",
+		"inputs": "516a3ab52384"
+	}
+}

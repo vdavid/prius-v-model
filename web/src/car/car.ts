@@ -12,6 +12,7 @@ import {
 	Matrix4,
 	Mesh,
 	MeshBasicMaterial,
+	type MeshStandardMaterial,
 	Object3D,
 	Quaternion,
 	SkinnedMesh,
@@ -449,6 +450,13 @@ export class Car {
 				if (nth !== undefined) this.#batches.color(nth, color);
 			}
 		}
+	}
+	/** The material of a label, by its name in labels/, for one that changes, such as a screen. */
+	labelOf(name: string): MeshStandardMaterial | undefined {
+		for (const { mesh } of this.#hung)
+			if (mesh && (mesh.material as Material).name === `label:${name}`)
+				return mesh.material as MeshStandardMaterial;
+		return undefined;
 	}
 	/** Where a node's own middle is now, in the car. */
 	placeOf(name: string): Vector3 | undefined {
