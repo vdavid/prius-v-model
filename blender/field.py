@@ -210,6 +210,26 @@ def plate(geo, mat, outline, height, thick, holes=(), step=9.0, rim=(2.0,)):
     return geo
 
 
+def rounding(distance, r):
+    """How far a rounded edge has come up from its foot: 0 at the outline, `r` once `distance` is `r`, a quarter circle between."""
+    t = np.clip(1 - distance / r, 0, 1)
+    return r * np.sqrt(np.maximum(0, 1 - t * t))
+
+
+def shell(geo, mat, outline, low, high, holes=(), step=9.0, rim=(1.5, 4.0, 8.0)):
+    """A closed box of two pressed halves, or any body that's a floor and a roof over one outline: `low` and `high` are its two heights. Holes go through."""
+    lines = [one for h in (low, high) if isinstance(h, Relief) for one in h.lines()]
+    points, faces = mesh(outline, holes, step, rim, lines)
+    lay(geo, mat, points, faces, low, False)
+    lay(geo, mat, points, faces, high, True)
+    for loop, inner in [(np.asarray(outline, float), False), *((np.asarray(h, float), True) for h in holes)]:
+        n = len(loop)
+        foot, top = [Vector((p[0], h, p[1])) for p, h in zip(loop, low(loop))], [Vector((p[0], h, p[1])) for p, h in zip(loop, high(loop))]
+        turn = sum(loop[i - 1][0] * loop[i][1] - loop[i][0] * loop[i - 1][1] for i in range(n)) > 0
+        geo.add(foot + top, [(i, (i + 1) % n, n + (i + 1) % n, n + i)[:: 1 if turn == inner else -1] for i in range(n)], mat)
+    return geo
+
+
 def disc(x, z, r, n=20):
     return np.array([[x + r * math.cos(2 * math.pi * k / n), z + r * math.sin(2 * math.pi * k / n)] for k in range(n)])
 

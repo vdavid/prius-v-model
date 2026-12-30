@@ -105,7 +105,7 @@ def engine_cover():
     h.field(p((780, 482), (1012, 482), (1000, 540), (960, 570), (780, 570)), -5, 6)
     h.field(p((490, 236), (584, 236), (618, 334), (606, 350), (454, 350), (468, 300)), 2, 5)
     # Beads, which stand up on the other side.
-    for line, half in (([(507, 440), (507, 626)], 9), ([(570, 440), (570, 642)], 9), ([(318, 478), (498, 478)], 8), ([(582, 466), (1022, 466)], 8), ([(305, 440), (305, 520), (296, 548), (300, 624)], 9), ([(675, 290), (675, 456)], 7),
+    for line, half in (([(507, 440), (507, 626)], 9), ([(570, 440), (570, 642)], 9), ([(318, 478), (498, 478)], 8), ([(582, 466), (1022, 466)], 8), ([(305, 440), (305, 520), (296, 548), (296, 596)], 9), ([(675, 290), (675, 456)], 7),
                        ([(762, 476), (762, 626)], 8), ([(772, 584), (960, 578)], 6), ([(241, 240), (228, 368)], 8), ([(410, 238), (404, 332)], 8), ([(178, 388), (536, 388)], 4), ([(800, 262), (948, 262)], 3), ([(705, 296), (742, 284)], 9)):
         h.band(p(*line), half, 7, 6)
     x, z = p.one(670, 206)
@@ -115,7 +115,7 @@ def engine_cover():
         h.field(p((u0, v0), (u1, v0), (u1, v1), (u0, v1)), 15, 6, 6)
     for u, v in ((190, 428), (507, 467), (570, 467), (290, 547), (402, 662), (505, 615), (617, 627), (850, 367), (987, 365), (972, 518), (760, 605), (228, 368), (242, 241), (410, 240), (543, 222), (746, 285)):
         x, z = p.one(u, v)
-        h.cup(x, z, 14, 4, 5).cup(x, z, 7, 13, 4)
+        h.cup(x, z, 14, 4, 5).cup(x, z, 7, 9, 4)
     # The vent's bay, and the tab that joins the two sides of the slit.
     h.field(p((772, 176), (930, 176), (1000, 246), (992, 272), (940, 346), (772, 356), (762, 330), (782, 256)), 5, 5)
     h.field(p((508, 642), (570, 642), (570, 672), (508, 672)), 8, 4, 3)
@@ -341,8 +341,8 @@ def build():
             part('floor-cover-nut', on, p, revolve(Geo(), 'steel-zinc-plated', [(3, 0), (10, 0), (10, 1.6), (5.8, 1.8), (5.8, 7), (3, 7)], toward(p, DOWN), 24), moves=True, out=bay.turned_out(on, [0, -0.24, 0]))
 
 
-# Clips sit in their holes.
-MEANT = [('engine-under-cover', 'engine-under-cover'), ('engine-side-cover', 'engine-side-cover'), ('floor-cover', 'floor-cover')]
+# Clips sit in their holes, also in those of the subframe.
+MEANT = [('front-subframe', 'engine-under-cover-clip'), ('front-subframe', 'subframe-under-cover-clip'), ('engine-under-cover', 'engine-under-cover'), ('engine-side-cover', 'engine-side-cover'), ('floor-cover', 'floor-cover')]
 
 
 if __name__ == '__main__':

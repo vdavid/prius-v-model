@@ -1,6 +1,6 @@
 # Steering and suspension
 
-Everything between the body and the wheels: subframe, arms, struts, bar, rack, column, drive shafts, and the rear beam with its springs and dampers. `blender/make.sh steering-and-suspension` builds `steering-and-suspension.glb` (1.4 MB, 250,000 triangles) from `build.py`.
+Everything between the body and the wheels: subframe, arms, struts, bar, rack, column, drive shafts, and the rear beam with its springs and dampers. `blender/make.sh steering-and-suspension` builds `steering-and-suspension.glb` (2.1 MB, 350,000 triangles) from `build.py`.
 
 - **Its frame** is the car's: meters, y up, front `+z`, left `+x`, and 0 is on the ground between the axles. The car stands on its wheels, with the brakes' unloaded tires.
 - **`points.json` has all pivots, `linkage.mjs` solves how they move.** Changed a pivot? Run `linkage.mjs` (it shows caster, wheel angles, and bump steer beside what's published), then `linkage.mjs --write`, which puts the solved tables into `parts/couplings.json`. The test holds file, list, and pivots to each other.
@@ -21,12 +21,13 @@ Everything between the body and the wheels: subframe, arms, struts, bar, rack, c
 - **Published**: springs, bushings, boots, bearing, link, bar's thickness, ball joint's cone, joints of the drive shafts.
 - **Fitted** to eight photos of knuckles, eleven of other parts, and the crash lab's two from below: the holes and pivots of knuckle, arm, subframe, and beam. 10 to 20 mm in the car, 2 to 7 within a part. The crash lab's car is the American one: these parts are the same.
 - **Measured beside a ruler**: the strut's tube and lengths, the left drive shaft.
-- **By eye**: all sheets between the holes, the bar's bends, the rear damper.
+- **Read off straightened photos** (`frame/straight.mjs`, ± 8 mm): both sheets of the subframe, the spring's pan and the arm of the rear beam. Each sheet is a `field.Relief`: outline, fields, beads, and holes in the car's millimeters, so a correction is one number.
+- **By eye**: how deep those sheets are pressed, the knuckle between its holes, the bar's bends, the rear damper.
 - **Guessed**: the column's slant (21 degrees) and joints, the pinion's place, how long the bolts are, the size of the steering wheel, the rack's housing (no photo of one), and the clamp over the bar's bushing.
 - **Left out**: that universal joints turn unevenly, that rubber gives way, toe and camber at rest (both 0), and the front member with its rails.
 
 ## Checked for collisions
 
-Lock to lock at three heights, and both axles over their whole way (`CYCLES` in `build.py`, `make.sh steering-and-suspension --cycles 1`). No wheel touches anything. What's left: 5 mm between the bar and the subframe at full bump with full lock, and 1 to 2 mm at the ball joint and the rack's boot.
+Lock to lock at three heights, and both axles over their whole way (`CYCLES` in `build.py`, `make.sh steering-and-suspension --cycles 1`). No wheel touches anything. What's left: 1 to 2 mm at the ball joint and the rack's boot. The bar clears the subframe because its channel is open below and the post's arm rises over it.
 
 **Against the transaxle**: put `"transaxle": {}` into `joins.json` for a run of `--clash`. The left inner joint is 5 mm in the case's boss, and one case bolt 3 mm in the subframe, both less than their places are sure. The right drive shaft shows up too, only because it's drawn on the left.

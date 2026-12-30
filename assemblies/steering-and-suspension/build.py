@@ -12,11 +12,15 @@ import math
 import os
 import sys
 
+import numpy as np
 from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
-from kit import Geo, begin, box, cast, circle, fastener, fillet, finish, flex, frame, lathe, node, revolve, size, slab, tube
+import field
+from bay import CAR
+from details import has, plug, raised, seam_line, spot_welds, sticker, weld, wires
+from kit import Geo, begin, box, cast, circle, fastener, fillet, finish, flex, frame, lathe, loft, node, rect, revolve, size, slab, spline, tube
 
 with open(os.path.join(HERE, 'points.json'), encoding='utf8') as file:
     P = json.load(file)
@@ -82,6 +86,10 @@ def polar(r, degrees):
     return V(r * math.cos(math.radians(degrees)), r * math.sin(math.radians(degrees)))
 
 
+def polar3(r, degrees, z):
+    return polar(r, degrees).to_3d() + V(0, 0, z)
+
+
 def rod(a, b, r0, r1=None, n=20, mat=IRON):
     """A closed cylinder or cone between two places."""
     a, b = Vector(a), Vector(b)
@@ -112,7 +120,7 @@ def plate(outline, y0, y1, mat=BLACK, holes=(), bevel=1.5):
     return slab(Geo(), mat, [V(*p) for p in outline], y1 - y0, flat, [[V(*p) for p in hole] for hole in holes], bevel)
 
 
-def coil(wire, turns, z0, z1, radius, place, flat=0.75, step=20, start=0.0, n=10):
+def coil(wire, turns, z0, z1, radius, place, flat=0.75, step=20, start=0.0, n=14, marks=()):
     """A spring around z, from z0 to z1 (its outsides). `radius(t)` is that of the wire's middle, t from 0 to 1. Its end turns lie close."""
     low, high = z0 + wire / 2, z1 - wire / 2
     count = int(turns * 360 / step)
@@ -140,7 +148,13 @@ def coil(wire, turns, z0, z1, radius, place, flat=0.75, step=20, start=0.0, n=10
     for i in range(count):
         faces += [(i * n + k, i * n + (k + 1) % n, (i + 1) * n + (k + 1) % n, (i + 1) * n + k) for k in range(n)]
     faces += [tuple(range(n))[::-1], tuple(range(len(verts) - n, len(verts)))]
-    return Geo().add(verts, faces, BLACK, sharp=85)
+    geo = Geo().add(verts, faces, BLACK, sharp=85)
+    for t0, t1, mat in marks:
+        # Paint that says which spring it is, once around the wire.
+        a, b = int(count * t0), int(count * t1)
+        some = [line[i] + (verts[i * n + k] - line[i]) * 1.025 for i in range(a, b + 1) for k in range(n)]
+        geo.add(some, [(i * n + k, i * n + (k + 1) % n, (i + 1) * n + (k + 1) % n, (i + 1) * n + k) for i in range(b - a) for k in range(n)], mat, sharp=85)
+    return geo
 
 
 def bellows(z0, z1, r0, r1, folds, deep, place, thick=1.6, neck=8, end=None):
@@ -158,7 +172,10 @@ def bellows(z0, z1, r0, r1, folds, deep, place, thick=1.6, neck=8, end=None):
 def band(r, wide, place, z=0.0):
     """A clamp around a boot, with its ear."""
     geo = revolve(Geo(), ZINC, [(r, z), (r + 0.9, z), (r + 0.9, z + wide), (r, z + wide)], place, 28)
-    return geo.put(box(Geo(), ZINC, r - 0.5, r + 5, -5, 5, z + 0.5, z + wide - 0.5, 1.2), place)
+    # The pinched ear, the bent end of the band, and its hook.
+    geo.put(box(Geo(), ZINC, r - 0.5, r + 5, -5, 5, z + 0.5, z + wide - 0.5, 1.2), place)
+    geo.put(revolve(Geo(), ZINC, [(r + 0.8, z + 0.4), (r + 1.6, z + 0.4), (r + 1.6, z + wide - 0.4), (r + 0.8, z + wide - 0.4)], I, 24, 12, 75), place)
+    return has(geo.put(box(Geo(), ZINC, r + 1.4, r + 2.6, -1.5, 1.5, z + wide * 0.3, z + wide * 0.7, 0.3), place @ spin(62)), 'clamp')
 
 
 def screw(name, parent, seat, way, d, wrench, length, **extras):
@@ -184,6 +201,23 @@ def nut(name, parent, seat, way, d, wrench, high, flange=None, crown=0, stud=0, 
     node(f'look-{name}', name, seat, geo)
 
 
+def splines(geo, place, r, z0, z1, count, deep=1.0, mat='iron-machined'):
+    """Teeth along a shaft that's `r` at their tips, from z0 to z1."""
+    ring = []
+    for k in range(count * 4):
+        a = 2 * math.pi * k / (count * 4)
+        far = r if k % 4 in (0, 1) else r - deep
+        ring.append(V(far * math.cos(a), far * math.sin(a), 0))
+    loft(geo, mat, [[place @ V(p.x * f, p.y * f, z) for p in ring] for z, f in ((z0, 0.94), (z0 + 1.2, 1), (z1 - 1.2, 1), (z1, 0.94))])
+    return has(geo, 'teeth', 'machined')
+
+
+def ground(geo, place, r, z0, z1, mat='iron-machined'):
+    """A surface that a lathe left bright, just over the raw one."""
+    revolve(geo, mat, [(r - 0.6, z0), (r + 0.15, z0 + 0.4), (r + 0.15, z1 - 0.4), (r - 0.6, z1)], place, 40)
+    return has(geo, 'machined')
+
+
 # ---------------------------------------------------------------- Frames of the slanted things
 
 FOOT = sum((C(*p) for p in P['strutBolts']), V(0, 0, 0)) / 2 + V(0, P['strutInward'], 0)
@@ -203,49 +237,132 @@ def on_knuckle(x, y, z):
 # ---------------------------------------------------------------- Front subframe
 
 
+# Both sheets of the subframe on the car's left, as (left, front): off NHTSA's photo from below and two photos of used ones from above, straightened
+# by their fitted cameras (frame/straight.mjs): +- 8 mm. The front edge starts in the middle, and the rear one ends there.
+SUB_FRONT = [(0, 1350), (225, 1350), (256, 1361), (274, 1386), (282, 1412), (318, 1420), (346, 1434), (362, 1466), (430, 1468), (440, 1424), (436, 1400), (424, 1386)]
+SUB_SIDE = [(352, 1352), (300, 1340), (299, 1300), (296, 1250), (300, 1190), (318, 1163), (372, 1136), (404, 1114), (414, 1080), (412, 1010), (398, 985), (366, 975), (356, 948), (331, 938), (304, 950), (292, 930), (286, 904), (262, 893), (240, 904), (235, 934)]
+SUB_REAR = [(222, 962), (200, 993), (150, 1027), (92, 1046), (0, 1056)]
+
+
+def both(points):
+    """An outline that starts and ends in the middle, with its other side."""
+    return [*points, *((-x, z) for x, z in reversed(points) if x)]
+
+
+def edged(points, r=10, step=7):
+    return field.even(np.array([[p.x, p.y] for p in fillet([V(*p) for p in points], r, 5)]), step)
+
+
+def pressed_sheet(outline, relief, thick, holes=(), step=9):
+    """One sheet of steel, painted: `relief` gives its lower side over the car's x and z."""
+    return Geo().put(field.plate(Geo(), BLACK, outline, relief, thick, holes, step, (2.0, 5.0)), CAR)
+
+
 def subframe():
-    """Two pressed halves welded into a box, as four shops' photos and NHTSA's from below show it. Its holes are fitted, its beads are by eye."""
+    """Two pressed sheets, welded together around their edge, with a post on a swept arm at each front corner."""
     x, z = P['armRear'][0], P['armRear'][2]
-    half = [(0, z + 196), (118, z + 202), (205, z + 178), (258, z + 128), (268, z + 45), (300, z - 60), (292, z - 118), (240, z - 95), (150, z - 45), (0, z - 18)]
-    shapes = [plate(half + [(-a, b) for a, b in reversed(half) if a], 174, 232)]
     px, _, pz = P['armFront']
-    cuts = [rod(C(a, 120, z + b), C(a, 320, z + b), r) for a, b, r in ((42, 184, 13), (117, 184, 13), (42, 55, 14), (137, 50, 14))]
+    fx, fy, fz = P_FRONT
+    sides = (1, -1)
+    m = lambda s, points: [(s * a, b) for a, b in points]
+    # The lower sheet. Its flange is at 190; the front box hangs a little below, and the lobes hold the arms' rear bushings.
+    low = field.Relief(lambda q: 190 + 0 * q[:, 0])
+    low.field(both([(0, 1334), (212, 1334), (246, 1346), (260, 1372), (272, 1400), (320, 1408), (356, 1424), (500, 1400), (500, 1340), (344, 1336), (336, 1296), (0, 1296)]), -9, 7, 10)
+    low.field([(-500, 1286), (500, 1286), (500, 1290), (-500, 1290)], -9, 4, 0)
+    low.field(both([(0, 1150), (168, 1150), (300, 1160), (330, 1146), (500, 1146), (500, 960), (340, 992), (310, 1000), (276, 985), (252, 1000), (206, 1036), (150, 1056), (96, 1070), (0, 1080)]), -22, 14, 14)
+    for s in sides:
+        low.field(m(s, [(296, 1138), (330, 1150), (374, 1124), (500, 1120), (500, 985), (372, 996), (330, 1020), (300, 1060)]), -29, 8, 12)
+        low.cup(s * x, z, 27, -26, 4)
+        low.field(m(s, [(300, 1372), (500, 1372), (500, 1500), (355, 1500), (340, 1428), (300, 1414)]), -10, 6, 6)
+        low.field(m(s, [(296, 1352), (500, 1352), (500, 1374), (296, 1374)]), -20, 4, 0)
+        low.band(m(s, [(270, 1080), (238, 1010)]), 9, -15, 6)
+        low.band(m(s, [(205, 1090), (222, 1118)]), 5, -14, 5)
+        low.cup(s * P_REAR[0], P_REAR[2], 23, -26, 6)
+        low.cup(s * 262, 918, 18, -8, 4)
+        low.field(m(s, [(312, 1322), (352, 1322), (352, 1312), (312, 1312)]), -2, 3, 2)
     # The stabilizer bar runs through it, in a channel that is open below.
-    cuts.append(bar(C(-500, 168, B[2]), C(500, 168, B[2]), 104, 76, mat=BLACK))
-    for s in (1, -1):
+    low.field([(-500, 1164), (500, 1164), (500, 1284), (-500, 1284)], 34, 15, 0)
+    low.field([(-14, 1340), (-46, 1340), (-46, 1294), (-14, 1294)], -5, 4, 3)
+    ways = [circle(40, 1130, 18.5, 24), circle(137, 1120, 18.5, 24), circle(-175, 1097, 5, 12), *(circle(a, 1310, 6, 16) for a in (-198, -12, 197))]
+    holes = [np.array([[p.x, p.y] for p in one]) for one in ways]
+    for s in sides:
+        holes += [field.disc(s * a, b, r, 18) for a, b, r in ((x, z, 8.6), (P_RAIL[0] + 17, P_RAIL[2], 6.6), (P_RAIL[0] - 17, P_RAIL[2] + 2, 6.6), (P_RACK[0], P_RACK[2], 10), (262, 918, 12), (91, 1062, 4.5), (245, 955, 4.5), (P_REAR[0], P_REAR[2], 8.2))]
+        holes.append(edged(m(s, [(340, 1322), (312, 1319), (312, 1314), (340, 1315)]), 2, 4))
+    edge = edged(both(SUB_FRONT + SUB_SIDE + SUB_REAR))
+    geo = pressed_sheet(edge, low, 2.8, holes, 9)
+
+    # The upper one: a deck with beads across, a wall down to the flange in front and behind, and open where the arms go in.
+    high = field.Relief(lambda q: 193.2 + 0 * q[:, 0])
+    deck = [(0, 1296), (120, 1294), (186, 1296), (212, 1300), (276, 1318), (300, 1392), (500, 1420), (500, 1000), (380, 1012), (340, 1034), (290, 1046), (232, 1052), (176, 1076), (110, 1094), (0, 1100)]
+    high.field(both(deck), 37, 26, 16)
+    for s in sides:
+        high.field(m(s, [(322, 1156), (374, 1130), (500, 1130), (500, 1024), (372, 1026), (338, 1048), (300, 1088), (300, 1132)]), 43, 7, 14)
+        high.band(m(s, [(300, 1118), (262, 1100), (214, 1112), (178, 1128)]), 2, 42, 9)
+        high.cup(s * P_RACK[0], P_RACK[2], 20, 40, 5)
+        high.field(m(s, [(300, 1420), (300, 1376), (500, 1380), (500, 1424)]), 41, 6, 6)
+        high.band(m(s, [(294, 1288), (322, 1260)]), 12, 38, 12)
+    high.field([(-134, 1282), (152, 1282), (152, 1142), (-134, 1142)], 40, 5, 9)
+    for b in (1228, 1200, 1172):
+        high.band([(-96, b), (120, b)], 3, 43.5, 6)
+    high.cup(80, z + 184, 12, 34, 6)
+    top = [field.disc(a, z + b, r, 20) for a, b, r in ((42, 184, 13), (117, 184, 13), (42, 55, 14), (137, 50, 14), (214, 24, 8), (236, 12, 4))]
+    for s in sides:
+        top += [field.disc(s * a, b, r, 18) for a, b, r in ((x, z, 8.6), (P_RACK[0], P_RACK[2], 7.6), (160, z + 140, 6), (212, z + 134, 5), (200, z + 78, 6))]
+    # Without the shelf for the side rail, and shorter behind: the tube of the rear bolt and the ear belong to the lower sheet.
+    upper = [*SUB_FRONT[:5], (318, 1416), (424, 1412), (424, 1386), *SUB_SIDE[:9], (404, 1050), (392, 1016), (350, 1000), (300, 1000), (268, 985), (238, 985), (215, 1000), (165, 1032), (95, 1052), (0, 1062)]
+    geo.put(pressed_sheet(edged(both(upper)), high, 2.8, top, 9), I)
+
+    for s in sides:
         c = lambda a, y, b: C(s * a, y, b)
-        # The post at the front mount, on a swept arm.
-        fx, fy, fz = P_FRONT
-        shapes += chain([(c(262, 206, z + 170), 48, 46), (c(296, 250, z + 206), 46, 56), (c(385, 310, z + 210), 48, 52), (c(fx - 8, 336, fz), 48, 44)], BLACK)
-        shapes.append(rod(c(fx, 300, fz), c(fx, fy, fz), 21, mat=BLACK))
-        # The rear lobe: two plates that hold the arm's rear bushing between them, joined behind and inward.
-        lobe = [(255, z + 92), (330, z + 78), (x + 38, z + 40), (x + 46, z - 5), (x + 34, z - 60), (P_REAR[0] + 40, z - 128), (P_REAR[0] - 20, z - 132), (268, z - 100)]
-        lobe = [(s * a, b) for a, b in lobe]
-        shapes += [plate(lobe, 234, 243), plate(lobe, 161, 170), bar(c(300, 202, z - 74), c(x + 20, 202, z - 80), 74, 24, mat=BLACK), bar(c(272, 202, z + 80), c(278, 202, z - 90), 74, 30, mat=BLACK)]
-        shapes.append(rod(c(P_REAR[0], 165, P_REAR[2]), c(P_REAR[0], P_REAR[1] + 32, P_REAR[2]), 19, mat=BLACK))
-        # The front corner: a box around the arm's front bushing, open to the wheel, and the shelf for the side rail's bolts.
-        shapes += [bar(c(268, 203, z + 120), c(296, 205, pz + 40), 68, 60, 80, 24, mat=BLACK)]
-        shapes += [bar(c(286, 205, pz + 45), c(px + 40, 205, pz + 45), 80, 12, mat=BLACK), bar(c(286, 205, pz - 45), c(px + 26, 205, pz - 45), 80, 12, mat=BLACK), bar(c(290, 205, pz + 50), c(288, 205, pz - 50), 80, 12, mat=BLACK)]
-        rx, rz = P_RAIL[0], P_RAIL[2]
-        shapes.append(plate([(s * a, b) for a, b in ((285, pz + 42), (px + 42, pz + 42), (rx + 40, rz - 6), (rx + 38, rz + 22), (rx - 42, rz + 24), (300, pz + 66))], 165, 176))
-        cuts += [rod(c(fx, 280, fz), c(fx, 420, fz), 8.5), rod(c(P_REAR[0], 120, P_REAR[2]), c(P_REAR[0], 300, P_REAR[2]), 8), rod(c(x, 120, z), c(x, 300, z), 8.6)]
-        cuts += [rod(c(px, 202, pz - 90), c(px, 202, pz + 90), 8.6), rod(c(P_RACK[0], 120, P_RACK[2]), c(P_RACK[0], 300, P_RACK[2]), 7.6), rod(c(160, 100, z + 140), c(160, 300, z + 140), 9)]
-        cuts += [rod(c(rx + a, 120, rz + b), c(rx + a, 220, rz + b), 6.6) for a, b in ((17, 0), (-17, 2))]
+        # Walls that carry the arm's front bushing between them, and the wall behind the bushing.
+        for b, a0, a1, y0, y1 in ((pz + 45, 290, px + 40, 178, 236), (pz - 45, 296, px + 26, 178, 232)):
+            slab(geo, BLACK, fillet([(a0, y0), (a1, y0), (a1, y1 - 14), (a1 - 16, y1), (a0, y1)], 6, 3), 5, frame(c(0, 0, b + 2.5), V(0, -s, 0), V(0, 0, 1)) if s > 0 else frame(c(0, 0, b - 2.5), V(0, 1, 0), V(0, 0, 1)), [circle(px, 202, 8.6, 18)], 0.6)
+        geo.put(bar(c(292, 208, pz + 48), c(292, 208, pz - 48), 56, 3, mat=BLACK), I)
+        # The post at the front mount: a swept arm of two shells with a seam between them, and a tube that flares at its top.
+        path = [(250, 233, 1238, 62, 14), (292, 254, 1250, 56, 26), (336, 288, 1277, 70, 34), (384, 315, 1281, 62, 40), (424, 326, 1281, 54, 50), (446, 334, 1279, 44, 46)]
+        line = [c(*row[:3]) for row in path]
+        rings, seam = [], [[], []]
+        for k, (at, row) in enumerate(zip(line, path)):
+            way = (line[min(k + 1, 5)] - line[max(k - 1, 0)]).normalized()
+            side = way.cross(UP).normalized()
+            up = side.cross(way)
+            wide, tall = row[3] / 2, row[4] / 2
+            rings.append([at + side * p.x + up * p.y for p in rect(-wide, wide, -tall, tall, 13, 4)])
+            for list_, e in zip(seam, (1, -1)):
+                list_.append((at + side * e * (wide - 1) - up * tall * 0.35, side * e, up))
+        loft(geo, BLACK, rings)
+        for rows in seam:
+            loft(geo, BLACK, [[p - u * 2.6, p + o * 9 - u * 2.6, p + o * 9 + u * 2.6, p + u * 2.6] for p, o, u in rows])
+        revolve(geo, BLACK, [(8.5, 0), (20, 0), (20, fy - 308), (22, fy - 303), (26, fy - 300), (26, fy - 298), (18, fy - 298), (8.5, fy - 304)], upright(c(fx, 298, fz), UP), 32)
+        revolve(geo, BLACK, [(8.2, 0), (18, 0), (18, P_REAR[1] + 32 - 165), (8.2, P_REAR[1] + 32 - 165)], upright(c(P_REAR[0], 165, P_REAR[2]), UP), 28)
+        revolve(geo, BLACK, [(8.6, -2), (17, -2), (17, 59.4), (8.6, 59.4)], upright(c(P_RACK[0], 170.5, P_RACK[2]), UP), 24)
+        weld(geo, spline([c(284, 236, 1212), c(258, 234, 1203), c(228, 233, 1211), c(217, 233, 1240), c(226, 233, 1266), c(254, 234, 1275)], 6), UP, 6, BLACK)
+        ring = [upright(c(P_REAR[0], 0, P_REAR[2]), UP) @ V(p.x, p.y, 169) for p in circle(0, 0, 19, 26)]
+        weld(geo, ring + ring[:1], UP, 5, BLACK)
+        # Spots every 40 mm along the flange.
+        spot_welds(geo, [c(a, 196.1, 1343) for a in range(20, 220, 40)] + [c(a, 196.1, b) for a, b in ((60, 1062), (112, 1053), (152, 1040), (188, 1016), (218, 984))], UP, 2.8, BLACK)
     # The tab for the front mount's rod.
-    shapes.append(plate([(80, z + 190), (132, z + 190), (126, z + 312), (86, z + 312)], 172, 180))
-    return cast(Geo(), BLACK, shapes, 42000, cuts, voxel=2.4, soften=3)
+    tab = field.Relief(lambda q: 174 + 0 * q[:, 0]).field([(60, 1350), (160, 1350), (160, 1300), (60, 1300)], 18, 14, 4)
+    geo.put(pressed_sheet(edged([(74, 1318), (140, 1318), (134, 1350), (128, 1382), (88, 1382), (82, 1350)], 6, 6), tab, 5, [field.disc(100, 1366, 7.5, 18), field.disc(72 + 50, 1366, 3.5, 12)], 7), I)
+    return has(geo, 'pressing', 'holes', 'beads', 'flange', 'spot-welds', 'weld')
 
 
 BRACE = [(290, 1268), (238, 1268), (225, 1128)]
 
 
 def brace():
-    """The plate below that carries the stabilizer bar's bushing: 52255 and 52256."""
-    outline = [(333, 1286), (296, 1126), (268, 1106), (226, 1112), (176, 1146), (214, 1282)]
-    geo = plate(outline, 154, 158, BLACK, [*(circle(*p, 6.8, 14) for p in BRACE), circle(P_RACK[0], P_RACK[2], 15, 18)], 0.8)
-    for (a, b), (c, d) in (((331, 1284), (295, 1128)), ((216, 1280), (178, 1146))):
-        geo.put(bar(C(a, 150, b), C(c, 150, d), 14, 4, mat=BLACK), I)
-    return geo
+    """The plate below that carries the stabilizer bar's bushing: 52255 and 52256. Its long edges are bent up."""
+    outline = [(340, 1290), (346, 1278), (302, 1120), (290, 1110), (222, 1110), (178, 1146), (214, 1290)]
+    relief = field.Relief(lambda q: 154 + 0 * q[:, 0])
+    edges = ([(341, 1300), (314, 1185)], [(216, 1300), (190, 1195)])
+    low = relief.base
+    relief.base = lambda q: low(q) + sum(9 * (1 - field.ramp(field.off(q, np.array(line, float), False), 3, 9)) for line in edges)
+    relief.field([(306, 1250), (232, 1250), (214, 1180), (286, 1180)], 3.4, 7, 8)
+    for a, b in BRACE:
+        relief.cup(a, b, 14, 0, 5)
+    relief.cup(P_RACK[0], P_RACK[2], 17, 0, 4)
+    holes = [*(field.disc(a, b, 6.8, 16) for a, b in BRACE), field.disc(P_RACK[0], P_RACK[2], 15, 20), field.disc(262, 1216, 5, 14)]
+    return has(pressed_sheet(edged(outline, 8, 6), relief, 4, holes, 7), 'pressing', 'holes', 'beads', 'flange', 'spot-welds')
 
 
 # ---------------------------------------------------------------- Lower arm
@@ -265,16 +382,47 @@ LUGS = [(-62, 334), (6, 336), (-28, 296)]  # the ball joint's nuts in front and 
 
 
 def lower_arm():
-    """A box of two pressed sheets, 30 mm high, with a collar in its oval hole."""
-    outline = fillet([(A[0] + out, A[2] - rear) for rear, out in ARM_EDGE], 7, 3)
-    oval = [(A[0] + 131 + 25 * math.cos(math.radians(d)), A[2] - 50 + 31 * math.sin(math.radians(d))) for d in range(0, 360, 15)]
-    holes = [circle(P['armRear'][0], P['armRear'][2], 39.5, 36), oval, *(circle(A[0] + out, A[2] - rear, r, 16) for rear, out, r in ARM_HOLES)]
+    """A box of two pressed sheets with round shoulders and a seam between them. It's arched between ball joint and bushings, and has a collar in its oval hole."""
+    line = edged([(A[0] + out, A[2] - rear) for rear, out in ARM_EDGE], 7, 5)
+    oval = np.array([(A[0] + 131 + 25 * math.cos(math.radians(d)), A[2] - 50 + 31 * math.sin(math.radians(d))) for d in range(0, 360, 12)])
+    bush = field.disc(P['armRear'][0], P['armRear'][2], 39.5, 44)
+    holes = [bush, oval, *(field.disc(A[0] + out, A[2] - rear, r, 18) for rear, out, r in ARM_HOLES)]
     y = A[1]
-    geo = plate(outline, y - 17, y + 13, BLACK, holes, 3)
+
+    def arch(q):
+        """Highest around the oval hole, by two photos from the side: 9 mm."""
+        far = np.hypot((q[:, 0] - A[0] - 165) / 120, (q[:, 1] - A[2] + 60) / 130)
+        return 9 * (1 - field.ramp(far, 0.25, 1))
+
+    edge = lambda q: field.off(q, line)
+    high = field.Relief(lambda q: y + 1 + arch(q) + field.rounding(edge(q), 12))
+    low = field.Relief(lambda q: y - 5 + 0.5 * arch(q) - field.rounding(edge(q), 12))
+    # A lip around the oval hole, a groove along the arm to the rear, and a flat step where the ball joint's plate lies.
+    x, z = A[0] + 131, A[2] - 50
+    ring = [(x + 34 * math.cos(math.radians(d)), z + 40 * math.sin(math.radians(d))) for d in range(0, 361, 15)]
+    high.band(ring, 2, 2.5, 5)
+    low.band(ring, 2, -2.5, 5)
+    along = [(A[0] + out, A[2] - rear) for rear, out in ((60, 125), (120, 92), (190, 58))]
+    low.band(along, 5, 5, 9)
+    for rear, out, r in ARM_HOLES:
+        low.cup(A[0] + out, A[2] - rear, r + 3, 2, 4)
+        high.cup(A[0] + out, A[2] - rear, r + 3, -2, 4)
+    geo = Geo().put(field.shell(Geo(), BLACK, line, low, high, holes, 8), CAR)
+    # The seam: the upper sheet's edge lies over the lower one's.
+    n = len(line)
+    way = np.roll(line, -1, 0) - np.roll(line, 1, 0)
+    side = np.stack([way[:, 1], -way[:, 0]], 1) / np.linalg.norm(way, axis=1)[:, None]
+    side = side if not field.within(line[:1] + side[:1], line)[0] else -side
+    lift = arch(line) * 0.75
+    rings = [[C(p[0] + d * o[0], y - 2 + u + h, p[1] + d * o[1]) for p, o, h in zip(line, side, lift)] for d, u in ((-0.6, -2.6), (1.4, -2.2), (1.8, 0.2), (1.2, 1.8), (-0.6, 2.2))]
+    geo.add([p for one in rings for p in one], [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i)[::-1] for k in range(4) for i in range(n)], BLACK, sharp=50)
     long, r = F_BUSH[0] - 8, F_BUSH[1] / 2
     revolve(geo, BLACK, [(r, -long / 2), (r + 4, -long / 2), (r + 4, long / 2), (r, long / 2)], upright(pt('armFront'), FRONT), 32)
+    for s in (1, -1):
+        weld(geo, [pt('armFront') + V(s * 21, *polar(r + 3.5, a)) for a in range(130, 231, 10)], OUT, 5, BLACK)
     r = R_BUSH[1] / 2
-    return revolve(geo, BLACK, [(r, -24), (r + 4, -24), (r + 4, 22), (r, 22)], Matrix.Translation(pt('armRear')), 40)
+    revolve(geo, BLACK, [(r, -25), (r + 4, -25), (r + 4, 23), (r, 23)], Matrix.Translation(pt('armRear')), 40)
+    return has(geo, 'pressing', 'weld', 'holes', 'casting', 'machined')
 
 
 def arm_bushings():
@@ -285,7 +433,11 @@ def arm_bushings():
     revolve(one, STEEL, [(8.15, -long), (12.5, -long), (12.5, long), (8.15, long)], place, 24)
     high, r = R_BUSH[0] / 2, R_BUSH[1] / 2
     place = Matrix.Translation(pt('armRear'))
-    two = revolve(Geo(), RUBBER, [(13, -25), (22, -21), (r - 2, -16), (r - 2, 16), (22, 20), (13, 25)], place, 36)
+    # Two crescents are open between its core and its shell, so it's soft along the car and stiff across.
+    two = revolve(Geo(), RUBBER, [(13, -25), (20, -22), (23, -16), (23, 15), (20, 21), (13, 25)], place, 36)
+    revolve(two, RUBBER, [(r - 9, -15), (r - 2, -17), (r - 2, 17), (r - 9, 15)], place, 40)
+    for a in (55, 235):
+        revolve(two, RUBBER, [(22, -14), (r - 8, -14), (r - 8, 14), (22, 14)], place, 14, a, a + 70)
     revolve(two, STEEL, [(8.15, -high), (13, -high), (13, high), (8.15, high)], place, 24)
     revolve(two, BLACK, [(r - 2, -22), (r, -22), (r, 22), (r - 2, 22)], place, 40)
     return one, two
@@ -300,6 +452,11 @@ def ball_joint():
         p.z = y
         shapes += [rod(p, p + V(0, 0, 10), 15), bar(p + V(0, 0, 5), V(b.x, b.y + 22, y + 2), 10, 24, 8, 34)]
     geo = cast(Geo(), IRON, shapes, 5000, [rod(arm_at(r, o, -40), arm_at(r, o, 60), 6.05) for r, o in LUGS], voxel=1.1, soften=4)
+    for r, o in LUGS:
+        p = arm_at(r, o)
+        revolve(geo, 'iron-machined', [(6.2, y + 9.4 - p.z), (12, y + 9.4 - p.z), (12, y + 10.3 - p.z), (6.2, y + 10.3 - p.z)], Matrix.Translation(p), 24)
+    revolve(geo, 'iron-machined', [(12, 14.4), (23, 14.4), (23, 15.4), (12, 15.4)], Matrix.Translation(b), 28)
+    has(geo, 'machined')
     return revolve(geo, ZINC, [(0, -23), (17, -23), (19, -20.5), (0, -20.5)], Matrix.Translation(b), 28)
 
 
@@ -363,13 +520,25 @@ def strut_tube():
     bolts = [S.inverted() @ C(*p) for p in P['strutBolts']]
     top, low = sorted(bolts, key=lambda p: -p.z)
     geo = revolve(Geo(), BLACK, [(12, -204), (r - 1, -204), (r, -206), (r, low.z - 38), (0, low.z - 38), (0, low.z - 34), (12, low.z - 34)], S, 40)
-    seat = [(r, SEAT - 40), (r + 8, SEAT - 26), (40, SEAT - 16), (56, SEAT - 11), (88, SEAT - 9), (95, SEAT - 3), (96, SEAT + 6), (93.5, SEAT + 6), (92.5, SEAT - 1), (86, SEAT - 6), (56, SEAT - 8), (42, SEAT - 13), (r + 11, SEAT - 22), (r + 2.4, SEAT - 40)]
-    revolve(geo, BLACK, seat, S, 56)
+    # The seat: a cone welded to the tube, and a wavy pan on it with a rolled rim, water holes, and the step where the spring's end stops.
+    cone = [(r, SEAT - 40), (r + 8, SEAT - 26), (40, SEAT - 16), (57, SEAT - 11.5), (57, SEAT - 8.8), (42, SEAT - 13), (r + 11, SEAT - 22), (r + 2.4, SEAT - 40)]
+    revolve(geo, BLACK, cone, S, 56)
+    pan = field.Relief(lambda q: SEAT - 11.3 + 0 * q[:, 0] + 15 * field.ramp(np.hypot(q[:, 0] - 3, q[:, 1]), 89.5, 95.5))
+    ring = lambda far, a0, a1: [(far * math.cos(math.radians(a)), far * math.sin(math.radians(a))) for a in range(a0, a1 + 1, 12)]
+    pan.band(ring(74, 20, 332), 7, 2.4, 5)
+    pan.band([(52 * math.cos(math.radians(a)) + 3, 52 * math.sin(math.radians(a))) for a in range(150, 211, 12)], 3, -3, 4)
+    edge = np.array([(3 + (98 + 5 * max(0, math.cos(a)) ** 4) * math.cos(a), 98 * math.sin(a)) for a in (2 * math.pi * k / 84 for k in range(84))])
+    slots = [field.disc(66 * math.cos(a), 66 * math.sin(a), 5.5, 16) for a in (0.5, 2.3, 4.2, 5.6)]
+    geo.put(field.plate(Geo(), BLACK, edge, pan, 2.6, [field.disc(0, 0, 50, 48), *slots], 7, (2.5, 5.0, 7.5, 10.0, 12.5)), S @ Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1))))
+    weld(geo, [S @ polar3(r + 2, a, SEAT - 40) for a in range(0, 361, 12)], -STRUT, 5, BLACK)
     outline = [(-8, top.z + 34), (18, top.z + 32), (top.x - 6, top.z + 21), (top.x + 12, top.z + 20), (top.x + 21, top.z + 6), (top.x + 20, top.z - 12), (top.x + 9, (top.z + low.z) / 2), (low.x + 20, low.z + 12), (low.x + 21, low.z - 6), (low.x + 10, low.z - 20), (18, low.z - 30), (-8, low.z - 30)]
     holes = [circle(p.x, p.z, 8.6, 20) for p in (top, low)] + [circle(top.x - 24, (top.z + low.z) / 2, 5, 12)]
     for y in (CHEEK - KN['eye'] / 2 - 5.6, CHEEK + KN['eye'] / 2 + 0.6):
         # Its outline lies in the strut's x and z, and it's 5 mm thick along y.
         slab(geo, BLACK, [V(a, b) for a, b in outline], 5, S @ Matrix(((1, 0, 0, 0), (0, 0, -1, y + 5), (0, 1, 0, 0), (0, 0, 0, 1))), holes, 0.8)
+    for a0, a1 in ((60, 84), (276, 300)):
+        weld(geo, [S @ polar3(r, a, top.z + 34) for a in range(a0 - 60, a1 + 60, 10)], STRUT, 5, BLACK)
+    has(geo, 'pressing', 'holes', 'weld', 'flange')
     # The sheet that wraps the tube and joins both cheeks behind it.
     return revolve(geo, BLACK, [(r + 0.4, low.z - 30), (r + 5, low.z - 30), (r + 5, top.z + 33), (r + 0.4, top.z + 33)], S, 24, 84, 276)
 
@@ -388,7 +557,8 @@ def link_ear():
 def strut_mount():
     """The rubber mount below the body, with its three studs, and the bearing that lets the strut turn."""
     outline = [polar(r, a + d) for a in (90, 210, 330) for r, d in ((78, -14), (78, 14), (56, 42), (56, 78))]
-    geo = slab(Geo(), BLACK, outline, 3.5, S @ T(0, 0, 8), [circle(0, 0, 30, 36)], 0.6)
+    geo = slab(Geo(), BLACK, outline, 3.5, S @ T(0, 0, 8), [circle(0, 0, 30, 36), *(circle(polar(66, a).x, polar(66, a).y, 4, 12) for a in (150, 270))], 0.6)
+    has(geo, 'pressing', 'holes', 'flange')
     revolve(geo, BLACK, [(30, 5), (49, 5), (45, -7), (48, -7), (52, 4), (52, 10), (41, 11), (41, 13), (32, 16), (30, 16)], S, 48)
     revolve(geo, RUBBER, [(11, -6), (29, -5), (30, 5), (30, 14), (11, 16)], S, 40)
     revolve(geo, STEEL, [(7.2, -8), (11, -8), (11, 17), (7.2, 17)], S, 24)
@@ -397,12 +567,20 @@ def strut_mount():
         lathe(geo, ZINC, [(8, 5), (8, 8.2), (5, 8.2), (5, 25), (4, 26.5)], S @ T(p.x, p.y, 0), 14)
     b = BEARING
     bearing = revolve(Geo(), 'plastic-black', [(b['inner'] / 2 + 2, -7.4), (50, -7.4), (b['outer'] / 2, -10), (b['outer'] / 2, -17), (46, -7.4 - b['high']), (b['inner'] / 2 + 2, -7.4 - b['high'])], S, 48)
-    return geo, bearing
+    seam_line(bearing, 'plastic-black', S, circle(0, 0, b['outer'] / 2 - 0.2, 48), -13.5)
+    for a in range(0, 360, 60):
+        p = polar(b['outer'] / 2 - 1.5, a)
+        bearing.put(box(Geo(), 'plastic-black', -4, 4, -2.2, 2.2, -17, -12, 0.6), S @ T(p.x, p.y, 0) @ spin(a + 90))
+    return geo, has(bearing, 'molding', 'shape')
 
 
 def spring_seat():
     """The upper seat, which holds the dust boot: it turns with the spring."""
     geo = revolve(Geo(), BLACK, [(14, -21.6), (46, -21.6), (62, -23), (66, -26), (66, -29), (63, -27), (46, -24.5), (36, -24.5), (36, -36), (33.6, -36), (33.6, -24), (14, -24)], S, 48)
+    for a in range(0, 360, 60):
+        p = polar(54, a)
+        geo.put(revolve(Geo(), BLACK, [(0, -21), (5, -21.2), (7, -22.6), (7, -24), (0, -24)], S @ T(p.x, p.y, 0), 14), I)
+    has(geo, 'pressing', 'beads', 'flange', 'shape')
     return revolve(geo, RUBBER, [(40, -24.8), (62, -27.4), (66, -29.4), (64, -30), (42, -27)], S, 48)
 
 
@@ -412,14 +590,14 @@ def bump_stop():
     for k in range(4):
         z = -28 - k * high / 4.4
         rings += [(r - k * 2.5, z), (r - k * 2.5, z - 12), (r - 5 - k * 2.5, z - 15.5)]
-    return revolve(Geo(), 'foam', [*rings, (r - 13, -25 - high), (11.8, -25 - high), (11.8, -25)], S, 32)
+    return has(revolve(Geo(), 'foam', [*rings, (r - 13, -25 - high), (11.8, -25 - high), (11.8, -25)], S, 32), 'molding', 'ribs', 'shape')
 
 
 def front_spring():
     """How many turns, and how its ends narrow, is from three photos."""
     r = (F_SPRING['outer'] - F_SPRING['wire']) / 2
     radius = lambda t: r - 24 * max(0, (t - 0.78) / 0.22) ** 1.5 - 10 * max(0, (0.12 - t) / 0.12) ** 1.5
-    return coil(F_SPRING['wire'], 4.4, SEAT, SEAT + FRONT_LONG - 3.5, radius, S, start=200)
+    return coil(F_SPRING['wire'], 4.4, SEAT, SEAT + FRONT_LONG - 3.5, radius, S, start=200, step=12, marks=((0.46, 0.475, 'label-blue'), (0.66, 0.675, 'label-red')))
 
 
 # ---------------------------------------------------------------- Stabilizer bar and link
@@ -435,7 +613,9 @@ def stabilizer_half():
     geo = tube(Geo(), BLACK, line, BAR / 2, 14, 20)
     # Its end is pressed flat, with a hole for the link's pin.
     slab(geo, BLACK, fillet([(-30, -11), (8, -15), (17, -8), (17, 8), (8, 15), (-30, 11)], 5, 4), 9, frame(C(547.5, e[1], e[2]), FRONT, -UP), [circle(0, 0, 6.2, 16)], 1.5)
-    # The stop beside the bushing.
+    # Two dots of paint, as on a used one, and the stop beside the bushing.
+    ground(geo, upright(C(8, B[1], B[2]), OUT), BAR / 2 + 0.1, 0, 14, 'label-red')
+    has(geo, 'casting', 'shape', 'holes')
     return revolve(geo, ALU, [(BAR / 2, 0), (BAR / 2 + 4.5, 0), (BAR / 2 + 4.5, 9), (BAR / 2, 9)], upright(C(B[0] + 32, B[1], B[2]), OUT), 24)
 
 
@@ -446,7 +626,7 @@ def stabilizer_bush():
     outline = [V(-30, -24), V(30, -24), V(30, -14), *bow(21, range(-10, 191, 20)), V(-30, -14)]
     geo = slab(Geo(), RUBBER, outline, 52, frame(b + V(0, 26, 0), -FRONT, UP) @ T(0, 0, 0), [circle(0, 0, BAR / 2, 24)], 1)
     clip = [V(-46, -26), V(-46, -23), V(-24, -23), *bow(24, range(190, -11, -20)), V(24, -23), V(46, -23), V(46, -26), V(21.6, -26), *bow(21.4, range(-10, 191, 20)), V(-21.6, -26)]
-    return geo, slab(Geo(), BLACK, clip, 34, frame(b + V(0, 17, 0), -FRONT, UP), (), 0.3)
+    return geo, has(slab(Geo(), BLACK, clip, 34, frame(b + V(0, 17, 0), -FRONT, UP), (), 0.3), 'clamp', 'pressing')
 
 
 def link():
@@ -457,7 +637,7 @@ def link():
         revolve(geo, ALU, [(0, -11), (13, -11), (15, -8), (15, 7), (0, 7)], upright(p, OUT), 24)
         lathe(pins, ZINC, [(6, 5), (6, 17), (11, 17), (11, 20), (6, 20), (6, 47), (5, 48)], upright(p, OUT), 16)
         pins.put(small_boot(p, OUT, 14, 7, 6, 17), I)
-    return geo, pins
+    return has(geo, 'casting', 'machined', 'shape'), has(pins, 'machined', 'shape')
 
 
 # ---------------------------------------------------------------- Steering rack
@@ -491,7 +671,17 @@ def rack_housing():
     guide = PIN_UP.cross(OUT).normalized()
     guide = guide if guide.x > 0 else -guide
     shapes += [rod(PINION - PIN_UP * 34, PINION + PIN_UP * 46, 25, mat=ALU), rod(PINION + PIN_UP * 40, PINION + PIN_UP * 66, 23, 21, mat=ALU), rod(PINION, PINION + guide * 44, 21, mat=ALU)]
-    return cast(Geo(), ALU, shapes, 24000, cuts, voxel=1.5, soften=4)
+    geo = cast(Geo(), ALU, shapes, 26000, cuts, voxel=1.5, soften=4)
+    # Faces and screws that a machine made: at the feet, around the pinion, and the cap over the spring that presses the rack to it.
+    for s in (1, -1):
+        for y in (RACK_Y + 24, RACK_Y - 31):
+            revolve(geo, 'aluminum-machined', [(7.5, -0.6), (16, -0.6), (16, 0.35), (7.5, 0.35)], upright(C(s * P_RACK[0], y, P_RACK[2]), UP if y > RACK_Y else -UP), 32)
+    cap = upright(PINION + guide * 44, guide)
+    lathe(geo, 'aluminum-machined', [(19, -1), (19, 3), (18, 4)], cap, 24)
+    lathe(geo, ZINC, [(12, 3), (12, 7), (11, 8)], cap, 6)
+    revolve(geo, 'rubber', [(10.4, 65), (21, 65), (21, 67), (15, 69), (10.4, 69)], upright(PINION, PIN_UP), 28)
+    sticker(geo, upright(C(40, RACK_Y + 0.4, RACK_Z), FRONT, OUT) @ T(0, 0, 23.2), 34, 14, 'code')
+    return has(geo, 'casting', 'machined', 'bosses')
 
 
 def rack():
@@ -500,19 +690,29 @@ def rack():
     geo = lathe(Geo(), STEEL, [(13, -half), (14, -half + 1), (14, half - 1), (13, half)], across(0), 28)
     for k in range(-14, 15):
         geo.put(box(Geo(), STEEL, -1.7, 1.7, -8, 8, 9, 13.9, 0.4), frame(C(P['pinion'][0] + 7 * k, RACK_Y, RACK_Z), OUT, UP))
-    return geo
+    ground(geo, across(0), 13.95, -half + 40, half - 40)
+    return has(geo, 'teeth', 'machined')
 
 
 def pinion():
     place = upright(PINION, PIN_UP)
     geo = lathe(Geo(), STEEL, [(7, -27), (8, -26), (8, -18), (8, 24), (10, 26), (10, 70), (8.5, 71), (8.5, 96), (7.5, 98)], place, 24)
+    # Eight teeth that run around it slowly, a ball bearing's seat, and splines for the shaft above.
     for k in range(8):
-        geo.put(box(Geo(), STEEL, 7, 10.4, -1.6, 1.6, -16, 16, 0.6), place @ spin(45 * k))
-    return geo
+        for t in range(8):
+            geo.put(box(Geo(), STEEL, 7, 10.4, -1.6, 1.6, -16 + 4 * t, -11.8 + 4 * t, 0.5), place @ spin(45 * k + 3.4 * t))
+    ground(geo, place, 10, 30, 62)
+    return splines(geo, place, 8.6, 74, 95, 30, 0.7)
 
 
 def tie_rod():
-    return lathe(Geo(), STEEL, [(7, -17), (14, -14), (17.5, -6), (17.5, 4), (13, 13), (8, 17), (7.5, 24), (7.5, ROD_OUT - 60), (9.5, ROD_OUT - 56), (9.5, ROD_OUT - 26), (7.5, ROD_OUT - 24), (7.5, ROD_OUT + 32), (6.5, ROD_OUT + 33)], upright(ROD_AT, ROD_WAY), 24)
+    geo = lathe(Geo(), STEEL, [(7, -17), (14, -14), (17.5, -6), (17.5, 4), (13, 13), (8, 17), (7.5, 24), (7.5, ROD_OUT - 60), (9.5, ROD_OUT - 56), (9.5, ROD_OUT - 26), (7.5, ROD_OUT - 24), (7.5, ROD_OUT + 32), (6.5, ROD_OUT + 33)], upright(ROD_AT, ROD_WAY), 24)
+    # Its thread, and two flats for a wrench.
+    for k in range(18):
+        z = ROD_OUT - 20 + 1.5 * k
+        revolve(geo, STEEL, [(6.6, z - 0.7), (7.6, z), (6.6, z + 0.7)], upright(ROD_AT, ROD_WAY), 20)
+    lathe(geo, STEEL, [(10.4, ROD_OUT - 50), (11, ROD_OUT - 49), (11, ROD_OUT - 34), (10.4, ROD_OUT - 33)], upright(ROD_AT, ROD_WAY), 6)
+    return has(geo, 'machined', 'casting')
 
 
 def rack_end():
@@ -526,7 +726,11 @@ def rod_end():
     start, bend = ROD_AT + ROD_WAY * ROD_OUT, V(14, 0, -4)
     line = [start, start + ROD_WAY * 44, ROD_AT + ROD_WAY * (long - 90) + bend, ROD_AT + ROD_WAY * (long - 45) + bend * 0.7, ROD_END + V(0, 6, -3)]
     shapes = [tube(Geo(), BLACK, line, 11.5, 8, 14), rod(ROD_END + V(0, 0, -17), ROD_END + V(0, 0, 11), 17, 18)]
-    return cast(Geo(), BLACK, shapes, 5000, [rod(start - ROD_WAY * 5, start + ROD_WAY * 38, 7.6)], voxel=1.1, soften=3)
+    geo = cast(Geo(), BLACK, shapes, 6000, [rod(start - ROD_WAY * 5, start + ROD_WAY * 38, 7.6)], voxel=1.1, soften=3)
+    # The lid that's pressed in below the ball, and the ground end around the thread.
+    revolve(geo, ZINC, [(0, -18.6), (10, -18.6), (12, -17.4), (14, -17.4), (14, -16), (0, -16)], Matrix.Translation(ROD_END), 24)
+    revolve(geo, 'iron-machined', [(7.6, -0.4), (11, -0.4), (11.4, 0.4), (7.6, 0.4)], upright(start, ROD_WAY), 24)
+    return has(geo, 'machined')
 
 
 # ---------------------------------------------------------------- Column
@@ -556,7 +760,11 @@ def lower_shaft():
     """45221: a sleeve on the pinion's splines, and a spline of its own in the joint above."""
     place, top = upright(PINION, PIN_UP), (LOW - PINION).length
     geo = revolve(Geo(), STEEL, [(8.6, 70), (15, 70), (15, 112), (11, 118), (11, top - 48), (8.8, top - 46), (8.8, top - 20), (0, top - 20), (0, 100), (8.6, 100)], place, 24)
-    return geo.put(box(Geo(), STEEL, 6, 24, -9, 9, 78, 98, 3), place)
+    for x in (-11.5, 11.5):
+        geo.put(box(Geo(), STEEL, 6, 24, x - 2.5, x + 2.5, 78, 98, 1), place)
+    geo.put(rod(place @ V(17, -15, 88), place @ V(17, 15, 88), 4, mat=ZINC), I)
+    lathe(geo, ZINC, [(6.6, 0), (6.6, 6), (6, 6.6)], upright(place @ V(17, -14, 88), place.to_3x3() @ V(0, -1, 0)), 6)
+    return splines(geo, place, 9.6, top - 46, top - 22, 28, 0.7)
 
 
 def intermediate_shaft():
@@ -568,13 +776,15 @@ def intermediate_shaft():
         geo.put(yoke(at, away, ways[1]), I)
         for way in ways:
             geo.put(rod(at - way * 20.5, at + way * 20.5, 5.4, n=14, mat=STEEL), I)
-    return geo
+            for e in (-1, 1):
+                revolve(geo, 'iron-machined', [(0, 0), (4.6, 0), (4.6, 0.5), (0, 0.5)], upright(at + way * 20.4 * e, way * e), 18)
+    return splines(geo, upright(LOW, MIDDLE), 12.2, long * 0.635, long - 44, 32, 0.8)
 
 
 def column_shaft():
     """What turns with the wheel: the upper joint's yoke, and the shaft with its splines."""
     geo = yoke(HIGH, COL, pin_ways(COL, MIDDLE)[0])
-    return lathe(geo, STEEL, [(9, 44), (11, 45), (11, COL_LONG - 62), (9, COL_LONG - 58), (8.5, COL_LONG - 26), (6, COL_LONG - 24), (6, COL_LONG - 4), (5, COL_LONG - 3)], upright(HIGH, COL), 24)
+    return lathe(geo, STEEL, [(9, 44), (11, 45), (11, COL_LONG - 62), (9, COL_LONG - 58), (8.5, COL_LONG - 26), (6, COL_LONG - 24), (6, COL_LONG - 4), (5, COL_LONG - 3)], upright(HIGH, COL), 24) and splines(geo, upright(HIGH, COL), 9.1, COL_LONG - 56, COL_LONG - 28, 36, 0.6)
 
 
 CP = upright(HIGH, COL, -OUT)  # x to the car's right, y up from the column, z to the driver
@@ -597,8 +807,14 @@ def column_housing():
     axes = CP.to_3x3()
     slab(geo, 'steel-galvanized', fillet([(-76, -34), (76, -34), (76, 34), (-76, 34)], 8, 4), 3, frame(at(0, 48, z), axes @ V(1, 0, 0), axes @ V(0, 0, 1)), [circle(s * 60, 0, 6, 14) for s in (1, -1)], 0.5)
     for s in (1, -1):
+        lathe(geo, ZINC, [(7, 0), (7, 3), (6.2, 3.6)], upright(at(s * 60, 49.5, z), axes @ V(0, 1, 0)), 6)
         slab(geo, 'steel-galvanized', fillet([(-30, -30), (30, -30), (34, 46), (-34, 46)], 6, 3), 3, frame(at(s * 34 + 1.5, 0, z), axes @ V(0, 0, 1), axes @ V(0, 1, 0)), [circle(0, 0, 5.2, 12)], 0.5)
-    return geo
+    revolve(geo, 'aluminum-machined', [(38, 45.4), (45, 45.4), (45, 47.8), (38, 47.8)], CP, 48)
+    for a in (30, 150, 270):
+        p = polar(41, a)
+        lathe(geo, ZINC, [(5.8, 45.6), (5.8, 41), (5, 40.4)], CP @ T(p.x, p.y, 0), 6)
+    sticker(geo, frame(at(0, 22.4, COL_LONG - 160), axes @ V(0, 0, 1), axes @ V(-1, 0, 0)) , 46, 18, 'code', seed=4)
+    return has(geo, 'machined', 'bosses')
 
 
 def column_motor():
@@ -609,14 +825,22 @@ def column_motor():
     for a in (40, 220):
         p = polar(48, a)
         geo.put(rod(place @ V(p.x, p.y, 0), place @ V(p.x, p.y, 14), 9, mat=ALU), I)
-    return geo.put(box(Geo(), 'plastic-black', 36, 62, -17, 17, 20, 48, 3), place)
+    geo.put(box(Geo(), 'plastic-black', 36, 56, -17, 17, 20, 48, 3), place)
+    plug(geo, place @ V(57, 0, 34), place.to_3x3() @ V(1, 0, 0), place.to_3x3() @ V(0, 0, 1), 26, 16, 20, 'plastic-gray', 2, 3, 24)
+    for a in (40, 220):
+        p = polar(48, a)
+        lathe(geo, ZINC, [(5.8, 14), (5.8, 19), (5, 19.6)], place @ T(p.x, p.y, 0), 6)
+    sticker(geo, frame(place @ V(0, -42.3, 46), place.to_3x3() @ V(1, 0, 0), place.to_3x3() @ V(0, 0, 1)), 30, 22, 'code', seed=5)
+    return has(geo, 'casting', 'bosses')
 
 
 def column_lever():
     z, at = COL_LONG - 230, in_column
     geo = tube(Geo(), BLACK, [at(-42, 0, z), at(-56, -8, z + 8), at(-60, -40, z + 40), at(-58, -64, z + 74)], 5, 8, 8)
     geo.put(rod(at(-46, 0, z), at(46, 0, z), 5, mat=ZINC), I)
-    return geo.put(box(Geo(), 'plastic-black', -16, 16, -6, 6, -14, 14, 4), CP @ T(-58, -70, z + 82))
+    for s, e in ((-1, -46), (1, 46)):
+        lathe(geo, ZINC, [(7, 0), (7, 5), (6.2, 6)], upright(at(e, 0, z), CP.to_3x3() @ V(s, 0, 0)), 6)
+    return has(geo.put(box(Geo(), 'plastic-black', -16, 16, -6, 6, -14, 14, 4), CP @ T(-58, -70, z + 82)), 'molding', 'bolt')
 
 
 def steering_wheel():
@@ -663,10 +887,18 @@ def shaft_parts(side):
     outline = [polar(can if abs(d) < 34 else can - 5.5, 120 * k + d) for k in range(3) for d in (-60, -40, -30, -15, 0, 15, 30, 40)]
     geo = slab(Geo(), STEEL, outline, 70, inner @ T(0, 0, -36), [[p * 0.88 for p in outline]], 1)
     revolve(geo, STEEL, [(0, -32), (can - 6, -32), (can - 6, -40), (34, -40), (28, -44), (seal, -48), (seal, neck), (17.6, neck - 2), (17.6, -84), (13.6, -86), (13.6, 2 - end), (12, -end), (0, -end)], inner, 40)
+    ground(geo, inner, seal, -61, -49)
+    splines(geo, inner, 13.7, 4 - end, -87, 26, 0.8)
+    has(geo, 'casting')
     ring = revolve(Geo(), BLACK, [(can - 8, -41.6), (can - 1, -41.6), (can + 1, -39.6), (can + 1, -36.4), (can + 0.2, -36.4), (can - 1, -40), (can - 8, -40)], inner, 40)
+    has(ring, 'pressing', 'machined', 'casting')
     start, end = 118 if side == 'left' else 130, whole - 116
     body = [(12.5, start), (13, start + 6), (12, end - 60), (12.5, end)] if side == 'left' else [(12.5, start), (21, start + 20), (21, end - 24), (12.5, end)]
     shaft = lathe(Geo(), BLACK, [(11, -14), (12, -12), (12, start - 6), *body, (12.5, whole - 14), (11, whole - 12)], line, 28)
+    for z in (start - 4, end + 4):
+        revolve(shaft, BLACK, [(12, z - 3), (13.6, z - 2), (13.6, z + 2), (12, z + 3)], line, 28)
+    ground(shaft, line, 12.1, -12, 8)
+    has(shaft, 'casting')
     spider = revolve(Geo(), STEEL, [(12, -14), (17, -14), (17, 14), (12, 14)], line, 24)
     for k in range(3):
         spider.put(revolve(Geo(), STEEL, [(0, 14), (8, 14), (8, 20), (16, 20), (16, 32), (13, 35), (0, 35)], line @ spin(120 * k) @ frame((0, 0, 0), (0, 1, 0), (0, 0, 1)), 20), I)
@@ -675,6 +907,7 @@ def shaft_parts(side):
     weight = revolve(Geo(), RUBBER, [(r, -36), (r + 4, -36), (r + 4, -26), (max(25, r + 6), -24), (max(27, r + 9), -20), (max(27, r + 9), 20), (max(25, r + 6), 24), (r + 4, 26), (r + 4, 36), (r, 36)], at, 32)
     for z in (-34, 28):
         weight.put(band(r + 4, 6, at, z), I)
+    has(weight, 'molding', 'shape')
     boots = bellows(24, 24 + BOOT_IN[2], can + 0.6, BOOT_IN[0] / 2, 6, 6, line, neck=9), bellows(whole - 14 - BOOT_OUT[2], whole - 14, BOOT_OUT[0] / 2, BELL / 2 + 0.6, 6, 6, line, neck=9)
     clamps = band(can + 2.3, 7, line, 25), band(BOOT_IN[0] / 2 + 1.7, 7, line, 16 + BOOT_IN[2]), band(BOOT_OUT[0] / 2 + 1.7, 7, line, whole - 13 - BOOT_OUT[2]), band(BELL / 2 + 2.3, 7, line, whole - 22)
     return a, b, way, whole, geo, ring, shaft, spider, weight, boots, clamps
@@ -685,6 +918,9 @@ def outer_bell(b):
     place, r = upright(b, OUT), BELL / 2
     geo = revolve(Geo(), STEEL, [(r - 6, -24), (r, -24), (r, 22), (r - 4, 28), (32, 34), (32, 46), (13.9, 48.6), (13.9, 74), (0, 74), (0, 30), (24, 26), (r - 6, 12)], place, 48)
     revolve(geo, BLACK, [(32, 36), (44, 36), (44.4, 42), (42, 42), (42, 38.5), (32, 38.5)], place, 40)
+    splines(geo, place, 14.2, 49, 73, 26, 1.0)
+    ground(geo, place, 32, 37, 45)
+    has(geo, 'casting')
     # The ball cage, as far as one sees it past the bar.
     return revolve(geo, STEEL, [(15, -13), (28, -13), (32, 0), (28, 13), (15, 13)], place, 32)
 
@@ -702,7 +938,9 @@ def rear_arm():
     _, hy, hz = P['hubRear']
     beside = lambda x, back, up: c(x, hy + up, hz - back)  # beside the hub's axis: `back` to the rear
     shapes = [rod(eye - EYE * 33, eye + EYE * 33, 43.5, n=36, mat=BLACK)]
-    shapes += chain([(c(574, 306, -1022), 60, 58), (c(556, 285, -1090), 74, 66), (c(556, 280, -1180), 88, 84), (c(590, 292, -1245), 84, 80), (c(662, 316, -1325), 84, 72), (c(708, 326, -1390), 96, 60)], BLACK)
+    seam = []
+    # The arm itself: one swept hollow of two pressed halves, narrow behind the bushing and widest where the beam goes in.
+    shapes.append(swept([(575, 309, -1004, 56, 52), (570, 303, -1045, 60, 56), (558, 291, -1105, 72, 64), (554, 283, -1165, 88, 78), (570, 285, -1222, 90, 80), (610, 298, -1282, 80, 74), (660, 314, -1336, 72, 70), (704, 325, -1392, 66, 70)], seam))
     shapes += [rod(beside(690, 0, 0), beside(HUB_REAR, 0, 0), 52, n=36, mat=BLACK), bar(c(556, 278, -1180), c(470, 277, -1180), 74, 92, mat=BLACK)]
     shapes.append(slab(Geo(), BLACK, fillet([(-62, -60), (62, -60), (64, 62), (-60, 64)], 18, 4), 9, frame(beside(HUB_REAR - 9, 0, 0), V(1, 0, 0), UP) @ Matrix.Rotation(0, 4, 'Z'), (), 1))
     ears = [polar(84, 25) + V(-t * math.sin(math.radians(25)), t * math.cos(math.radians(25))) for t in (56, -56)]
@@ -711,8 +949,7 @@ def rear_arm():
         shapes += [rod(beside(714.6, *p), beside(727, *p), 15, mat=BLACK), bar(beside(720.5, *p), beside(712, *(p * 0.55)), 32, 11, 60, 24, side, BLACK)]
     # The spring's pan, and the webs that carry it.
     sx, sy, sz = P['springLow']
-    pan = [(26, -9), (66, -9), (74, -4), (75, 30), (70, 30), (69, -2), (64, -4), (26, -4)]
-    shapes += [revolve(Geo(), BLACK, pan, Matrix.Translation(c(sx, sy, sz)), 48), bar(c(sx + 62, sy + 12, sz + 4), c(690, 292, -1378), 100, 26, 80, 50, (1, 0, 0), BLACK), bar(c(sx + 20, sy + 12, sz + 66), c(560, 262, -1200), 70, 20, 60, 40, (0, 1, 0), BLACK)]
+    shapes += [bar(c(618, 258, -1330), c(690, 292, -1378), 74, 40, 80, 50, (1, 0, 0), BLACK), bar(c(540, 250, -1262), c(560, 262, -1200), 70, 24, 60, 40, (0, 1, 0), BLACK)]
     # The damper's fork.
     dx, dy, dz = P['damperLow']
     shapes += [bar(c(dx + s * 25, dy - 14, dz - 6), c(dx + s * 28, dy + 58, dz + 62), 40, 6, 74, 6, (1, 0, 0), BLACK) for s in (1, -1)]
@@ -720,19 +957,61 @@ def rear_arm():
     cuts = [rod(eye - EYE * 60, eye + EYE * 60, 39.6, n=36), rod(beside(680, 0, 0), beside(800, 0, 0), 38.5, n=36), rod(c(sx, sy - 30, sz), c(sx, sy + 30, sz), 25.5, n=28)]
     cuts += [rod(beside(700, *p), beside(760, *p), 5.7) for p in ears] + [rod(beside(HUB_REAR - 20, *polar(54, 45 + 90 * k)), beside(HUB_REAR + 10, *polar(54, 45 + 90 * k)), 6.4) for k in range(4)]
     cuts += [rod(c(dx - 60, dy, dz), c(dx + 60, dy, dz), 6.4), *(rod(D_LOW, D_LOW + Matrix.Rotation(math.radians(a), 3, 'Y') @ DAMP * 170, 30) for a in (-9, 0, 9)), bar(c(dx - 21.6, dy, dz), c(dx + 21.6, dy, dz), 74, 74, mat=BLACK), rod(c(sx, sy + 3, sz), c(sx, sy + 260, sz + 6), 68, n=36)]
-    return cast(Geo(), BLACK, shapes, 34000, cuts, voxel=2, soften=3)
+    geo = cast(Geo(), BLACK, shapes, 36000, cuts, voxel=2, soften=4)
+    geo.put(spring_pan(), I)
+    # Seams: along the arm's lower side, around the bushing, and where the beam goes in.
+    weld(geo, seam[2:-5], OUT, 5, BLACK)
+    for s in (-24, 24):
+        ring = [eye + EYE * s + V(-math.cos(math.radians(a)), 0, math.sin(math.radians(a))) * 44 for a in range(130, 231, 9)]
+        weld(geo, ring, EYE * (1 if s > 0 else -1), 5, BLACK)
+    weld(geo, [c(472, 312 + up, -1180 - back) for back, up in ((-47, -34), (-48, -8), (-41, 9), (-24, 15), (0, 15), (24, 15), (41, 9), (48, -8), (47, -34))], -OUT, 5, BLACK)
+    return has(geo, 'pressing', 'flange', 'holes', 'weld')
+
+
+def swept(rows, seam=None, corner=0.42, mat=BLACK):
+    """A closed body along a curve: (x, y, z of the car, width, height) of each round-cornered section, smooth between them."""
+    line = spline([C(*row[:3]) for row in rows], 14)
+    along_ = np.concatenate([[0], np.cumsum([(b - a).length for a, b in zip(line, line[1:])])])
+    near = [min(range(len(line)), key=lambda k: (line[k] - C(*row[:3])).length) for row in rows]
+    at_ = [along_[k] for k in near]
+    wide, tall = (np.interp(along_, at_, [row[k] for row in rows]) for k in (3, 4))
+    rings = []
+    for k, p in enumerate(line):
+        way = (line[min(k + 1, len(line) - 1)] - line[max(k - 1, 0)]).normalized()
+        side = way.cross(UP).normalized()
+        up = side.cross(way)
+        if seam is not None:
+            seam.append(p + side * (wide[k] / 2 - 0.5) - up * tall[k] * 0.05)
+        rings.append([p + side * q.x + up * q.y for q in rect(-wide[k] / 2, wide[k] / 2, -tall[k] / 2, tall[k] / 2, min(wide[k], tall[k]) * corner, 5)])
+    return loft(Geo(), mat, rings)
+
+
+def spring_pan():
+    """The bowl below the spring, one sheet with the gusset that carries it: its outline and holes are off photos from both sides."""
+    sx, sy, sz = P['springLow']
+    around = [(sx + 86 * math.cos(math.radians(a)), sz + 86 * math.sin(math.radians(a))) for a in range(150, 301, 15)]
+    edge = [(600, -1250), (548, -1200), (478, -1206), (446, -1236), (432, -1290), *around, (592, -1418), (640, -1402), (700, -1420), (716, -1396), (662, -1326)]
+    h = field.Relief(lambda q: 241 + 0 * q[:, 0])
+    h.cup(sx, sz, 67, -41, 11).cup(sx, sz, 31, -34, 6)
+    h.band([(478, -1238), (548, -1232)], 5, -6, 7).band([(630, -1330), (672, -1376)], 8, -6, 7)
+    holes = [field.disc(sx, sz, 25.5, 32)] + [field.disc(sx + 49 * math.cos(math.radians(a)), sz + 49 * math.sin(math.radians(a)), 7, 16) for a in range(20, 380, 60)] + [field.disc(500, -1228, 6, 14)]
+    geo = pressed_sheet(edged(edge, 14, 6), h, 3.5, holes, 8)
+    return geo
 
 
 def cross_beam():
     """The half of the beam between the arms: an upside-down U, 82 mm wide as seen from below, that twists."""
-    out = [(-41, -70), (-41, -8), (-34, 6), (-20, 12), (20, 12), (34, 6), (41, -8), (41, -70)]
-    inner = [(37, -70), (37, -9), (31, 2), (19, 8), (-19, 8), (-31, 2), (-37, -9), (-37, -70)]
-    # It flares into the arm.
-    rows = [[C(x, 312 + b, -1180 - a * (1 + 0.12 * max(0, (x - 380) / 110))) for a, b in out + inner] for x in (0, *range(20, 500, 24))]
-    n, m = 16, len(rows)
+    half = [(47.5, -70), (43, -64), (41, -52), (40.5, -10), (38, 0), (32, 7), (22, 11), (10, 12)]
+    under = [(6, 8), (20, 7), (29.5, 3), (34, -3), (36.5, -12), (37, -52), (39, -62), (44, -68)]
+    out = [(-a, b) for a, b in half] + half[::-1]
+    inner = under[::-1] + [(-a, b) for a, b in under]
+    # It flares into the arm, and its legs get shorter there. The lips below are rolled outward.
+    flare = lambda x: field.ramp(np.array(x, float), 340, 480)
+    rows = [[C(x, 312 + b * (1 - 0.3 * flare(x) * (b < -20)), -1180 - a * (1 + 0.16 * flare(x))) for a, b in out + inner] for x in (0, *range(20, 500, 24))]
+    n, m = 32, len(rows)
     faces = [(i * n + k, (i + 1) * n + k, (i + 1) * n + (k + 1) % n, i * n + (k + 1) % n) for i in range(m - 1) for k in range(n)]
-    faces += [(i * n + k, i * n + k + 1, i * n + n - 2 - k, i * n + n - 1 - k)[::1 if i else -1] for i in (0, m - 1) for k in range(7)]
-    return Geo().add([p for row in rows for p in row], faces, BLACK, sharp=30)
+    faces += [(i * n + k, i * n + k + 1, i * n + n - 2 - k, i * n + n - 1 - k)[::1 if i else -1] for i in (0, m - 1) for k in range(15)]
+    return has(Geo().add([p for row in rows for p in row], faces, BLACK, sharp=30), 'pressing', 'flange', 'shape')
 
 
 def beam_bush():
@@ -749,7 +1028,7 @@ SPRING_LONG = (pt('springHigh') - pt('springLow')).length
 def rear_spring():
     mid, end = (R_SPRING['outer'] - R_SPRING['wire']) / 2, (R_SPRING['end'] + R_SPRING['wire']) / 2
     radius = lambda t: mid - (mid - end) * max(0, 1 - min(t, 1 - t) / 0.17) ** 1.4
-    return coil(R_SPRING['wire'], R_SPRING['turns'], 8, SPRING_LONG - 12, radius, SP, start=30)
+    return coil(R_SPRING['wire'], R_SPRING['turns'], 8, SPRING_LONG - 12, radius, SP, start=30, step=12, marks=((0.5, 0.51, 'label-yellow'),))
 
 
 def spring_pads():
@@ -769,14 +1048,21 @@ def damper_tube():
     eye = upright(D_LOW, OUT)
     revolve(geo, BLACK, [(15, -20), (20, -20), (20, 20), (15, 20)], eye, 32)
     revolve(geo, RUBBER, [(9, -19), (15, -19), (15, 19), (9, 19)], eye, 28)
+    weld(geo, [D @ polar3(17, a, low + 1) for a in range(0, 361, 20)], -DAMP, 5, BLACK)
+    # The maker's label around the tube, as on all five photos: blue, white, and a red edge.
+    for z0, z1, mat in ((low + 60, low + 74, 'label-blue'), (low + 74, low + 92, 'label-white'), (low + 92, low + 95, 'label-red')):
+        revolve(geo, mat, [(r - 0.5, z0), (r + 0.18, z0), (r + 0.18, z1), (r - 0.5, z1)], D, 20, 20, 150)
+    has(geo, 'sticker', 'weld', 'shape', 'pressing', 'machined')
     return revolve(geo, STEEL, [(6.2, -21.4), (9, -21.4), (9, 21.4), (6.2, 21.4)], eye, 24)
 
 
 def damper_top():
     """Its rod, the long cover with the bump stop in it, and the rubber mount below the body."""
     shaft = lathe(Geo(), 'chrome', [(5.5, -300), (6.25, -299), (6.25, -14), (5, -13), (5, 32), (4, 33)], D, 18)
-    cover = revolve(Geo(), RUBBER, [(8, -8), (24, -8), (27, -12), (27, -18), (23, -22), (27, -26), (27, -34), (25, -38), (29, -42), (29, -238), (26.5, -238), (26.5, -46), (22, -40), (8, -36)], D, 36)
+    cover = revolve(Geo(), RUBBER, [(8, -8), (24, -8), (27, -12), (27, -18), (23, -22), (27, -26), (27, -34), (25, -38), (29, -42), (29, -60), (30, -62), (30, -66), (29, -68), (29, -206), *((29 + 1.1 * (k % 2), -206 - 3.2 * k) for k in range(1, 9)), (29, -238), (26.5, -238), (26.5, -46), (22, -40), (8, -36)], D, 36)
     mount = revolve(Geo(), RUBBER, [(6.4, -7), (26, -7), (28, -3), (28, 3), (17, 6), (14, 14), (6.4, 14)], D, 32)
+    has(cover, 'molding', 'ribs', 'shape')
+    has(mount, 'molding', 'shape')
     return shaft, cover, revolve(mount, ZINC, [(6.4, 14), (19, 14), (19, 17), (6.4, 17)], D, 28)
 
 
@@ -850,7 +1136,7 @@ def strut_side(s):
     node('front-strut-rake', s, top)
     node('front-strut-lean', 'front-strut-rake', top)
     nut('front-strut-rod-nut', 'front-strut-lean', at(0, 0, 17.2), STRUT, 14, 19, 11, out=[0.44, 0, 0])
-    node('front-strut-rod', 'front-strut-lean', top, lathe(Geo(), 'chrome', [(10, -330), (11, -328), (11, -9), (7, -8.4), (7, 29), (6, 30.5)], S, 24))
+    node('front-strut-rod', 'front-strut-lean', top, has(lathe(Geo(), 'chrome', [(10, -330), (11, -328), (11, -9), (7, -8.4), (7, 29), (6, 30.5)], S, 24), 'machined'))
     node('mount-front-strut', 'front-strut-lean', top, aim=STRUT)
     node('front-strut-turn', 'mount-front-strut', top)
     node('front-spring-seat', 'front-strut-turn', top, spring_seat(), out=[0.2, 0, 0])

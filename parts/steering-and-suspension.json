@@ -442,6 +442,7 @@
           },
           "nodes": ["front-lower-arm", "look-front-lower-arm"],
           "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "by-number/48069-12300/c-1.jpg", "view": [150, 45, 0], "triangles": 10474, "why": "Outline, holes, collar, seam, and arch agree; the real one's shoulders are rounder and its front stub is boxier"},
           "missing": ["Its depth and beads"],
           "motion": [
             {
@@ -700,6 +701,7 @@
           },
           "nodes": ["front-knuckle", "look-front-knuckle"],
           "accuracy": "shaped",
+          "look": {"grade": "plain", "by": "builder", "photo": "steering-and-suspension/knuckle-l5.jpg", "view": [90, 5, 0], "triangles": 27536, "why": "Holes are fitted, but the real one is a plate with webs between them, and ours is made of bars"},
           "missing": ["Its places along the axle, which are only good to 7 mm", "Ribs and the speed sensor’s hole"],
           "removal": {"after": ["front-hub"], "undo": ["front-knuckle-bolt", "front-ball-joint-castle-nut", "front-tie-rod-castle-nut"], "out": [0.2, 0, 0], "source": "reasoning"},
           "catalog_groups": ["43211", "43212"]
@@ -772,6 +774,7 @@
           },
           "nodes": ["front-strut-rake", "front-strut-lean", "front-strut-turn", "front-strut", "look-front-strut"],
           "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "steering-and-suspension/strut-l-1.jpg", "view": [180, 5, 90], "triangles": 9416, "why": "Seat, cheeks, ear, and spring with its paint are there; the real seat has a bigger bulge on one side"},
           "missing": ["Its travel. A used one’s length and its spring give about 60 mm down from where the car stands"],
           "motion": [
             {
@@ -912,7 +915,7 @@
         {
           "id": "front-spring-seat",
           "name": "Upper spring seat with the dust boot",
-          "kind": "soft-trim",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "front-suspension",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -996,7 +999,7 @@
         {
           "id": "front-stabilizer-bar",
           "name": "Front stabilizer bar",
-          "kind": "brackets-and-pressed-sheets",
+          "kind": "springs",
           "parent": "front-suspension",
           "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1120,6 +1123,7 @@
           },
           "nodes": ["rear-axle-arm", "look-rear-axle-arm", "rear-axle-middle", "rear-axle-beam"],
           "accuracy": "shaped",
+          "look": {"grade": "plain", "by": "builder", "photo": "by-number/42101-64010/a-1.jpg", "view": [20, 55, 0], "triangles": 48802, "why": "Arm, pan, and beam are right in shape; brackets for hoses and cables, and the gusset's folds, are missing"},
           "missing": ["Its sheets: only holes and seats are fitted. How high its front end sits"],
           "motion": [
             {
@@ -1285,6 +1289,7 @@
           "part_number": {"value": "48530-80746", "source": "catalog"},
           "nodes": ["rear-damper-swing", "rear-damper-lean", "rear-damper", "look-rear-damper", "rear-damper-rod"],
           "accuracy": "rough",
+          "look": {"grade": "good", "by": "builder", "photo": "steering-and-suspension/damper-3.jpg", "view": [0, 5, -90], "triangles": 2778, "why": "Length, cover, label, and eye agree; the rubber mount is simpler"},
           "missing": ["Its length and diameter: a photo without a ruler"],
           "motion": [
             {
@@ -1444,6 +1449,7 @@
           },
           "nodes": ["front-subframe"],
           "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "frame/subframe-1.jpg", "view": [0, 57, 0], "triangles": 67188, "why": "Both sheets, posts, holes, and beads are there; the real walls are softer, and its front corners have more folds"},
           "missing": ["Its beads and wall edges"]
         },
         {
