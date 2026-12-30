@@ -260,7 +260,8 @@ def nose(ring):
     line = {}
     for name in NOSE_LINES:
         line[name] = u, v, h = onto(LINES[name])
-        skin.add(u, v, h, np.clip(depth_error(name) * 0.5, 2.0, 9.0))
+        # How far out the wheel's edge is comes from the photo from straight ahead (`sure` in curves.json), so it's no guess.
+        skin.add(u, v, h, 2.5 if name == 'arch-front-a' else np.clip(depth_error(name) * 0.5, 2.0, 9.0))
     # Behind the wheel's edge and above the lamps the big skin rules.
     us, vs = (a.ravel() for a in np.meshgrid(np.arange(20, 1320, 24.0), np.arange(160, 1100, 24.0), indexing='ij'))
     back = us > np.interp(vs, [220, 370, 652, 736, 1100], [1100, 1100, 1225, 1020, 1210])
@@ -291,7 +292,7 @@ def nose(ring):
 
 
 TAIL = (4150, ALONG[-1]), (150, 1000)
-TAIL_LINES = {'arch-rear-a': 1.5, 'valance': 3, 'ledge': 3, 'strip-low': 14, 'bumper-corner': 2}
+TAIL_LINES = {'arch-rear-a': 1.2, 'valance': 2, 'ledge': 3, 'strip-low': 14, 'bumper-corner': 2}
 
 
 def tail_top(u):

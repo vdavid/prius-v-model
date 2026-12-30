@@ -61,7 +61,7 @@ No panel is drawn by eye. Run these after changing what they read, in this order
 
 ## How sure it is
 
-- **The rear bumper**: its edges lie 2 to 5 mm from what this car's photo from the left shows, 6 to 18 from the one from the right, whose camera is less sure. The black strip's lower edge is ± 15 mm in depth.
+- **The rear bumper**: its edges lie 2 to 5 mm from what this car's photo from the left shows, 4 to 9 from the one from the right, whose camera is less sure. The black strip's lower edge is ± 15 mm in depth.
 - **Edges against all photos: 3.1 mm off in half of 1,100 places, under 11 in nine of ten.** The crash lab's side photo, of a car from before the facelift: 6.5 and 22.
 - **Against two photos of David's own car that the fit never saw: 3 to 11 mm for doors, gaps, and lamps**, up to 24 at the windows' upper edge.
 - **The doors' gaps are right.** They lie on the gaps in the crash lab's photo of the very car it measured. Its numbers (`frame/sources.json`, nhtsa-8106) are taken at the belt and at the lower corner, and agree within 9 mm at the belt and 25 below. The source of our surface has 36 mm less, because its wheels stand 8 cm too far apart and we squeeze that.
