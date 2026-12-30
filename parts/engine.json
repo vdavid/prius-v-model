@@ -3792,6 +3792,7 @@
           "nodes": ["head-cover"],
           "place": {"basis": "photo", "why": "assemblies/spark-plug-area/CLAUDE.md"},
           "accuracy": "shaped",
+          "look": {"grade": "plain", "by": "builder", "photo": "spark-plug-area/vcover-a-1.jpg", "view": [0, 76, 0], "triangles": 9066, "why": "Outline, wells, bolts, and rib grid are there. The oil valve's connector, hose clips, and bosses are simpler"},
           "missing": ["Brackets for the wires, and ribs"]
         },
         {

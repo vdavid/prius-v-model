@@ -94,7 +94,7 @@ export const PHOTOS = {
 		points: tray({ h7: [228, 457], h5: [888, 550], h4: [1105, 546], h2: [1590, 457], h1: [1742, 408], plate: [638, 350], rearL: [175, 115], rearR: [1785, 82], inL: [680, 112], inR: [1100, 103], frontL: [147, 440], frontR: [1825, 398], sideL: [115, 375], sideR: [1868, 306] }, 0.96, 0, 384)
 	},
 	'vcover-a-1.jpg': {
-		shot: only(COWL, LINK, TRAY, 'engine-cover', 'cylinder-head', TOP), size: [800, 600], eye: eng(130, 900, 20), at: eng(130, 0, 20), roll: 90,
+		shot: only(COWL, LINK, TRAY, 'engine-cover', TOP), size: [800, 600], eye: eng(130, 900, 20), at: eng(130, 0, 20), roll: 90,
 		points: { ...wells({ 1: [219, 250], 2: [346, 250], 3: [474, 254], 4: [597, 258] }), ...pts({ cap: [224, 353], sealbolt: [284, 248], T1: [97, 80], T2: [217, 97], T3: [316, 106], T4: [493, 112], T5: [689, 119], L: [38, 250], B1: [57, 443], B2: [168, 466], B3: [305, 444], B4: [502, 450], B5: [667, 452], R3: [702, 434], R2: [708, 343], pin: [555, 280] }, E) }
 	},
 	'head-a-1.jpg': {

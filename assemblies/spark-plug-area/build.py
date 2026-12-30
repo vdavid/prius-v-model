@@ -733,6 +733,12 @@ def head_cover():
     shapes += [moved(solid(mat, [(WELL['outer'] + 3, 0), (WELL['outer'], 27)], 24), well(k)) for k in range(4)]
     shapes += [moved(solid(mat, [(8, 0), (7, 30.2)], 12), well(k) @ at(a, -b, 0)) for k, (a, b) in enumerate(COIL_BOLT)]
     shapes += [moved(solid(mat, [(8, 0), (7, y - 6)], 12), up(x, 0, z)) for x, z, y in STUDS]
+    # A grid of ribs keeps the flat field behind the plugs from ringing: three along, and one every 30 mm across. The filler stands in a square seat, and a
+    # rib runs from there to the front, as in seven photos of a used one.
+    shapes += [plate(flat([(16, z - 1.8), (264, z - 1.8), (264, z + 1.8), (16, z + 1.8)]), 20, 31.2, 0.8) for z in (-82, -64, -46)]
+    shapes += [plate(flat([(x - 1.8, -88), (x + 1.8, -88), (x + 1.8, -40), (x - 1.8, -40)]), 20, 30.4, 0.8) for x in range(18, 265, 35)]
+    shapes += [dome(CAP[0] - 41, CAP[0] + 41, 34, 122, 25.4, 9, 3), plate(flat([(66, 24), (70, 24), (70, 126), (66, 126)]), 10, 26.5, 0.8)]
+    shapes += [moved(solid(mat, [(6.5, 10), (5.5, y)], 12), up(x, 0, z)) for x, z, y in ((250, 112, 31), (176, 116, 28), (300, 40, 30))]
     # The housing of the valve timing's oil valve, at the chain end.
     shapes.append(moved(solid(mat, [(17, -40), (17, 44)], 16), up(-66, 26, 68) @ turn(90, 'X')))
     shapes.append(moved(solid(mat, [(11, 0), (10.5, 18)], 14), up(236, 44, 84) @ turn(90, 'X')))
