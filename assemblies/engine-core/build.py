@@ -259,7 +259,7 @@ GALLERY = (-320, -102)
 RISE = [(-33, -320, -102), (-33, -278, -62), (-33, -262, -43), (-33, DECK + 4, -43)]
 # The water's way from the pump in front of the cover into the block.
 INLET_AT = (-225, 106)
-WATER_UP = size([(x, BORES + s * 26) for x in MAINS for s in (1, -1)], 'guessed', 'holes in the gasket, between the cylinders')
+WATER_UP = size([(x, BORES + s * 28) for x in MAINS for s in (1, -1)], 'guessed', 'holes in the gasket, between the cylinders')
 RETURNS = [(x, -52) for x in MAINS[1:4]]  # where oil falls from the head back into the pan
 
 
@@ -462,7 +462,7 @@ def port(name, x, more=0.0):
     out = []
     s = train.SIDES[name]
     end = Vector((x, -116, 116)) if name == 'intake' else Vector((x, -138, -84))
-    way = Vector((0, 0.55, s)) if name == 'intake' else Vector((0, 0.12, s))
+    way = Vector((0, 0.2, s)) if name == 'intake' else Vector((0, 0.12, s))
     r, m0 = L[name]['head'] / 2 - 2.4 + more, more
     for q in (-1, 1):
         m = leaning(name, x + q * L['valveApart'])
@@ -470,7 +470,7 @@ def port(name, x, more=0.0):
         a, b = m @ Vector((0, 0, 3)), m @ Vector((0, 0, 13))
         mid = b.lerp(end, 0.4) + Vector((0, 7, 0))
         near = b.lerp(end, 0.72) + Vector((-q * 5, 3, 0))
-        out.append(tunnel([(a, r, r, up_), (b, r * 0.92, r * 0.92, up_), (mid, 12.5 + m0, 11 + m0, up_ * 0.35 + way.normalized()), (near, 14 + m0, 11 + m0, way), (end + Vector((q * 8, 0, 0)), 15 + m0, 12 + m0, way), (end + Vector((q * 8, 0, 0)) + way.normalized() * 25, 15 + m0, 12 + m0, way)]))
+        out.append(tunnel([(a, r, r, up_), (b, r * 0.92, r * 0.92, up_), (mid, 12.5 + m0, 11 + m0, up_ * 0.35 + way.normalized()), (near, 14 + m0, 11 + m0, way), (end + Vector((q * 8, 0, 0)), 15 + m0, 12 + m0, way), (end + Vector((q * 8, 0, 0)) + way.normalized() * 40, 15 + m0, 12 + m0, way)]))
     return out
 
 
@@ -494,7 +494,7 @@ def head_water():
         keep += [solid(24, -122, 5, up(x, 0, 0) @ turn(-WELLS, 'X')), solid(14.5, -170, -110, up(x, 0, 0) @ turn(-WELLS, 'X'))]
     y, z = OUTLET
     # Up from the moat, and out at the transaxle's end: behind the last bolts, up to the outlet, and to the heater's pipe.
-    out = [carve(Geo(), AL, [room], keep)] + [solid(4.5, -170, -141, up(x, 0, z_), None, 16) for x, z_ in WATER_UP]
+    out = [carve(Geo(), AL, [room], keep)] + [solid(4.2, -170, -141, up(x, 0, z_), None, 16) for x, z_ in WATER_UP]
     pocket = carve(Geo(), AL, [block_of(309, 320, -137, -113, -60, 90, 0)], [solid(11, -170, -60, up(x, 0, z_)) for x, z_ in HEAD_BOLTS])
     return out + [pocket, *drill([(318, -126, z + 8.4), (318, y, z + 8.4)], 6, 2), solid(13, 317.5, 345, S(y, z)), *drill([(318, -124, -52), (318, -91.6, -61.6)], 4.5, 1), solid(7.4, 315, 330, S(-91.6, -61.6))]
 
@@ -505,6 +505,8 @@ def cylinder_head():
     body = [block_of(FRONT + 0.3, 318, y0, y0 + 14, -76, 110, 1.5), plate([(-72, y0 + 8), (-72, -108), (-69, -100), (-82, -70), (-84, y1), (112, y1), (112, -80), (108, y0 + 8)], FRONT + 0.3, 318, 2)]
     body += [plate([(-60, -152), (-82, -152), (-82, -122), (-60, -122)], x - 36, x + 36, 2) for x in CYL]
     body += [plate([(100, -134), (122, -126), (110, -96), (96, -96)], x - 38, x + 38, 2) for x in CYL]
+    # The intake's flange reaches as far out as the manifold's fit on used heads says.
+    body.append(plate([(100, -138), (139.2, -133), (139.2, -86), (122, -84), (100, -90)], -58, 320, 1.5))
     body.append(plate([(-78, y0), (-90, -120), (-84, y1), (112, y1), (118, -120), (112, y0)], 316, REAR - 2, 1.5))
     # It closes the chest behind the timing cover's wide upper end.
     body += [plate([(96, y0 + 0.2), (108, y0 + 0.2), (122, -122), (133, -96), (146, y1), (96, y1)], FRONT + 0.3, FRONT + 10, 0.5), plate([(-60, y0 + 0.2), (-92, y0 + 0.2), (-94, -62), (-97, y1), (-60, y1)], FRONT + 0.3, FRONT + 10, 0.5)]
@@ -520,7 +522,7 @@ def cylinder_head():
         cuts.append(solid(9.2, -126, -110, well))
         cuts.append(solid(5.4, -160, -120, well))
     # The room above: open, with a floor that rises between the guides.
-    cuts.append(plate([(-74, y1 + 4), (-72, -78), (-56, -100), (-24, -104), (54, -104), (88, -100), (102, -82), (102, y1 + 4)], FRONT + 14, 306, 2))
+    cuts.append(plate([(-74, y1 + 4), (-72, -78), (-56, -100), (-24, -104), (46, -104), (62, -97), (88, -94), (102, -82), (102, y1 + 4)], FRONT + 14, 306, 2))
     cuts.append(plate([(-74, y1 + 4), (-68, -96), (-50, -112), (-62, y0 - 4), (96, y0 - 4), (92, -112), (104, -92), (104, y1 + 4)], FRONT - 4, FRONT + 11, 0.5))
     for x in CYL:
         body.append(solid(20.5, -130, y1 + 2, up(x, 0, 0) @ turn(-WELLS, 'X')))
@@ -532,12 +534,15 @@ def cylinder_head():
     posts = Geo()
     # Its milled face, with the same holes as the gasket.
     slab(posts, 'aluminum-machined', [Vector((x, -z)) for x, z in GASKET], 3, up(0, y0 - 0.05, 0), gasket_holes(0.3), 0.05)
+    # Liquid gasket beside the head gasket, where the timing cover meets both.
+    for z0, z1 in ((-91, -55), (81, 107)):
+        box(posts, 'rubber', FRONT + 0.6, FRONT + 8, DECK - 2.2, y0 + 2.2, z0, z1, 0)
     for name in train.SIDES:
         for x in VALVE_X:
             m = leaning(name, x)
             # Seat, guide, and what the spring stands on.
             r = L[name]['head'] / 2
-            revolve(posts, ST, [(r + 0.12, -0.5), (r + 1.6, -0.5), (r + 1.6, 7), (r - 2.3, 7), (r - 2.3, 3.42), (r + 0.12, 1.0)], m, 48)
+            revolve(posts, ST, [(r - 0.02, -0.5), (r + 1.6, -0.5), (r + 1.6, 7), (r - 2.45, 7), (r - 2.45, 3.42), (r - 0.02, 1.0)], m, 48)
             revolve(posts, 'aluminum-machined', [(L['stem'] / 2 + 0.02, 34), (5, 34), (5, 60), (13.5, 60), (13.5, 62.6), (5.2, 62.6), (5.2, 74), (L['stem'] / 2 + 0.02, 74)], m, 32)
             revolve(posts, 'rubber', [(L['stem'] / 2 + 0.03, 74.1), (5.9, 72), (6.4, 72), (6.4, 78), (4, 81), (L['stem'] / 2 + 0.03, 81)], m, 24)
             p = lash(name, x)

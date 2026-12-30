@@ -234,7 +234,7 @@ export const SYSTEMS = {
 		voxel: 2.5,
 		open: 45,
 		pour: 'mouth of the inlet',
-		ends: [{ name: 'the inlet\'s mouth', at: bay(-562, 686, 414), r: 41 }],
+		ends: [{ name: 'the inlet\'s mouth', at: bay(-562, 686, 414), r: 41 }, { name: 'the hose to the crankcase', at: bay(-182, 813, 226), r: 12 }],
 		places: {
 			'mouth of the inlet': { at: bay(-490, 685.5, 442), in: 'air-inlet' },
 			'inlet pipe': { at: bay(-270, 691, 511), in: 'air-inlet' },

@@ -45,6 +45,9 @@ def sheared(low, high, y0, y1):
 # ---------------------------------------------------------------- The air box
 
 
+SENSOR = AIR @ toward((-97, DUCT['y'] + DUCT['r'] + 3, DUCT['z']), (0, 1, 0), (1, 0, 0))
+
+
 def lid():
     g = Geo()
     fx, fy = FLANGE['x'], FLANGE['y']
@@ -52,16 +55,17 @@ def lid():
     x0, x1 = LID['x']
     outline = fillet([(x0, LID['front']), (x1, LID['front']), (x1, LID['rear']), (x0, LID['rear'])], 13, 5)
     low = [AIR @ Vector((p.x * 1.02, p.y * 1.02, 8)) for p in outline]
-    rows = [low] + [[top @ Vector((p.x, p.y, z)) for p in (shrink(outline, by) if by else outline)] for by, z in ((0, -9), (1, -5), (3.5, -2), (8, 0))]
-    loft(g, GRAIN, rows, (False, True))
-    g.put(inside_out(loft(Geo(), BLACK, [[AIR @ Vector((p.x, p.y, 3)) for p in shrink(outline, 2.5)]] + [[top @ Vector((p.x, p.y, z - 2.5)) for p in shrink(outline, by + 2.5)] for by, z in ((0, -9), (8, 0))], (False, True))), I())
+    foot = [AIR @ Vector((p.x * 1.02, p.y * 1.02, 2)) for p in outline]
+    rows = [foot, low] + [[top @ Vector((p.x, p.y, z)) for p in (shrink(outline, by) if by else outline)] for by, z in ((0, -9), (1, -5), (3.5, -2), (8, 0))]
+    room = [[AIR @ Vector((p.x, p.y, 0)) for p in shrink(outline, 2.6)]] + [[top @ Vector((p.x, p.y, z - 2.6)) for p in shrink(outline, by + 2.6)] for by, z in ((0, -9), (8, 0))]
     # The tube that runs along its rear and out to the right.
     y, z, r = DUCT['y'], DUCT['z'], DUCT['r']
-    way = toward((62, 0, 0), (-1, 0, 0), (0, 1, 0))
     line = lambda x, by, sink=0: [AIR @ Vector((x, y + (r - by) * math.cos(t), z - sink + (r - by) * math.sin(t))) for t in (2 * math.pi * k / 28 for k in range(28))]
-    loft(g, GRAIN, [line(66, 14), line(60, 4), line(52, 0), line(-104, 0)], (True, False))
-    loft(g, BLACK, [line(-104, 0), line(-106, 1), line(-137, 1), line(-138, 2), line(-138, 3.5), line(-100, 3.5), line(-60, 4)], (False, True))
-    loft(g, BLACK, [line(-124, 1), line(-125, -1.2), line(-128, -1.2), line(-129, 1)], (False, False))
+    tube_ = loft(Geo(), GRAIN, [line(66, 14), line(60, 4), line(52, 0), line(-104, 0), line(-106, 1), line(-137, 1), line(-138, 2)])
+    probe = revolve(Geo(), GRAIN, [(0, -12), (10.9, -12), (10.9, 14), (0, 14)], SENSOR, 24)
+    seat = slab(Geo(), BLACK, fillet([(-118, -16), (-76, -16), (-76, 16), (-118, 16)], 5), 8, AIR @ toward((0, y + r - 5, z), (0, 1, 0), (1, 0, 0)), bevel=0.8)
+    vessel(g, GRAIN, [loft(Geo(), GRAIN, rows), tube_, seat], [loft(Geo(), GRAIN, room), loft(Geo(), GRAIN, [line(56, 17), line(50, 4), line(-140, 3.5)]), probe])
+    loft(g, BLACK, [line(-124, 1), line(-125, -1.2), line(-128, -1.2), line(-129, 1), line(-124, 1)], (False, False))
     # The rim, with stiffening webs all around it.
     slab(g, BLACK, rect(-fx, fx, -fy, fy, 7), 6, AIR @ I(0, 0, 1.5), [rect(x0 + 3, x1 - 3, LID['front'] + 3, LID['rear'] - 3, 10)], bevel=0.8)
     loft(g, BLACK, [[AIR @ Vector((p.x, p.y, h)) for p in rect(-fx + by, fx - by, -fy + by, fy - by, 7)] for by, h in ((0, 7), (0, 15), (2.4, 15), (2.4, 7.5))], (False, False))
@@ -78,7 +82,6 @@ def lid():
         box(hook := Geo(), BLACK, x - 9, x + 9, fy - 3, fy + 9, 2, 9, 1)
         box(hook, BLACK, x - 7, x + 7, fy + 5, fy + 9, -9, 4, 1)
         g.put(hook, AIR)
-    slab(g, BLACK, fillet([(-118, -16), (-76, -16), (-76, 16), (-118, 16)], 5), 8, AIR @ toward((0, y + r - 5, z), (0, 1, 0), (1, 0, 0)), [circle(-97, 0, 11, 20)], bevel=0.8)
     return g
 
 
@@ -86,24 +89,22 @@ def case():
     """The lower half: shallow at the rear, and a deep funnel in front, with the inlet's spigot on its right."""
     g = Geo()
     fx, fy = FLANGE['x'], FLANGE['y']
-    slab(g, BLACK, rect(-fx, fx, -fy, fy, 7), 6, AIR @ I(0, 0, -7), [rect(-fx + 9, fx - 9, -fy + 9, fy - 9, 6)], bevel=0.8)
-    # A shallow tray, and a deep funnel below its front half. Each has an inner wall too, since one looks into it with the filter out.
+    rim = slab(Geo(), BLACK, rect(-fx, fx, -fy, fy, 7), 6, AIR @ I(0, 0, -7), bevel=0.8)
+    # A shallow tray, and a deep funnel below its front half.
     tray, funnel = rect(-fx + 6, fx - 6, -fy + 6, fy - 6, 9, 4), rect(-fx + 6, fx - 10, -fy + 6, -12, 12, 5)
     ring = lambda line, by, z, lean=0: [AIR @ Vector((p.x + lean, p.y, z)) for p in (shrink(line, by) if by else line)]
-    loft(g, BLACK, [ring(tray, 0, -7), ring(tray, 1, -28), ring(tray, 4, -33), ring(tray, 9, -35)], (False, True))
     down = ((0.5, -20, 0), (4, -70, 0), (14, -120, -5), (20, -150, -8), (24, -160, -9), (31, -164, -9))
-    loft(g, BLACK, [ring(funnel, by, z, lean) for by, z, lean in down], (False, True))
-    thick = 2.6
-    floor = [p for p in shrink(tray, thick + 1)]
-    g.put(inside_out(loft(Geo(), BLACK, [ring(tray, thick, -1), ring(tray, thick + 1, -30)], (False, False))), I())
-    slab(g, BLACK, floor, 1.2, AIR @ I(0, 0, -31.5), [shrink(funnel, thick + 3)], bevel=0.3)
-    g.put(inside_out(loft(Geo(), BLACK, [ring(funnel, thick + 3, -30.5), *[ring(funnel, by + thick, z + thick, lean) for by, z, lean in down[1:]]], (False, True))), I())
+    corner = lambda by, rows, line, wide: [[AIR @ Vector((p.x + lean, p.y, z)) for p in rect(line[0] + s + by, line[1] - s - by, line[2] + s + by, line[3] - s - by, max(1, wide - s - by), 5)] for s, z, lean in rows]
+    fun, thick = (-fx + 6, fx - 10, -fy + 6, -12), 2.6
+    inner = [(s, z + (thick if k == 5 else 0), lean) for k, (s, z, lean) in enumerate(down) if k != 4]
+    way, start = INLET[-1] - INLET[-2], Vector(INLET[-1])
+    spigot = lambda r, a, b: revolve(Geo(), BLACK, [(0, a), (r, a), (r, b), (0, b)], toward(start, way), 36)
+    solids = [rim, loft(Geo(), BLACK, [ring(tray, 0, -6), ring(tray, 1, -28), ring(tray, 4, -33), ring(tray, 8, -35)]), loft(Geo(), BLACK, corner(0, down, fun, 12)), spigot(41, -13, 60)]
+    top_ = loft(Geo(), BLACK, [[AIR @ Vector((p.x, p.y, z)) for p in rect(-fx + 9 + by, fx - 9 - by, -fy + 9 + by, fy - 9 - by, 6 - by, 4)] for z, by in ((1, 0), (-26, 0.4), (-32.2, 5))])
+    vessel(g, BLACK, solids, [top_, loft(Geo(), BLACK, corner(thick, [(0.5, -30, 0), *inner[1:]], fun, 12)), spigot(38.5, -14, 40)])
     for k in range(7):
         x = -84 + 28 * k
         slab(g, BLACK, [(0, 0), (11, 0), (0, -22)], 1.8, AIR @ frame((x, -fy + 6, -7), (0, -1, 0), (0, 0, 1)), bevel=0.2)
-    way = INLET[-1] - INLET[-2]
-    start = Vector(INLET[-1])
-    revolve(g, BLACK, [(38.5, -13), (41, -13), (41, 60), (38.5, 60)], toward(start, way), 36)
     # Catches for the two clips, the rear hooks, three ears, and the long arm to the rear left.
     for side in (1, -1):
         box(catch := Geo(), BLACK, *sorted((side * fx, side * (fx + 6))), CLIP_Y - 11, CLIP_Y + 11, -14, -5, 1)
@@ -157,7 +158,8 @@ def sensor():
     g = Geo()
     place = AIR @ toward((-97, DUCT['y'] + DUCT['r'] + 3, DUCT['z']), (0, 1, 0), (1, 0, 0))
     slab(g, BLACK, fillet([(-15, -17), (15, -17), (15, 19), (-15, 19)], 4), 14, place, bevel=1.2)
-    lathe(g, BLACK, [(10.8, -12), (10.8, 0)], place, 24)
+    lathe(g, BLACK, [(10.6, -12), (10.6, 0)], place, 24)
+    revolve(g, 'rubber', [(10.2, -8), (11.3, -8), (11.3, -5), (10.2, -5)], place, 24)
     box(probe := Geo(), BLACK, -7, 7, -6, 6, -38, -10, 1)
     box(probe, 'steel-bare', -2, 2, -1, 1, -46, -37, 0.4)
     box(probe, BLACK, -7, -4, -6, 6, -56, -37, 0.6)
@@ -168,12 +170,22 @@ def sensor():
     return g
 
 
-SENSOR = AIR @ toward((-97, DUCT['y'] + DUCT['r'] + 3, DUCT['z']), (0, 1, 0), (1, 0, 0))
-
-
 # ---------------------------------------------------------------- From the air box to the throttle
 
 THROTTLE = size((-163, 576, 434), 'guessed', 'below the small silencer, where the manifold\'s arm ends: no photo shows it in place')
+
+
+def core(points, radii, by, n=28, over=2.0):
+    """The room in a `duct` as a closed shape, or its outside with `by` 0: for `carve`."""
+    g = duct(points, radii, BLACK, 1, n)
+    half = len(g.verts) // n // 2
+    rows = [g.verts[(half + k) * n:(half + k + 1) * n] for k in range(half)]
+    middles = [sum(row, Vector()) / n for row in rows]
+    rows = [[c + (p - c) * (1 - by / (p - c).length) for p in row] for c, row in zip(middles, rows)]
+    if over:
+        a, b = (middles[0] - middles[1]).normalized() * over, (middles[-1] - middles[-2]).normalized() * over
+        rows = [[p + a for p in rows[0]], *rows, [p + b for p in rows[-1]]]
+    return loft(Geo(), BLACK, rows)
 
 
 def duct(points, radii, mat, wall=3.5, n=28, extra=0):
@@ -198,30 +210,33 @@ def duct(points, radii, mat, wall=3.5, n=28, extra=0):
 
 _exit = AIR @ Vector((-112, DUCT['y'], DUCT['z']))
 _way = (AIR.to_3x3() @ Vector((-1, 0, 0))).normalized()
-ELBOW = [_exit, _exit + _way * 24, Vector((-150, 822, 374)), Vector((-165, 804, 386)), Vector((-166, 782, 404)), Vector((-164, 764, 416))]
+ELBOW = [_exit, _exit + _way * 24, Vector((-150, 822, 374)), Vector((-165, 804, 386)), Vector((-166, 782, 404)), Vector((-164, 750, 421.5))]
 
 
 def elbow():
     """The rubber elbow (17881), with two rings for its clamps and the stub for the crankcase's hose."""
-    g = duct(ELBOW, [37.5, 37, 37.5, 37.5, 37, 36.5], 'rubber')
+    radii = [35.2, 35.6, 37.5, 37.5, 37, 36.5]
+    stub, bore = neck((-176, 818, 366), (-0.05, 0.5, -0.9), 27, 16.4, 36, 0.5, inward=6, deep=16)
+    g = carve(Geo(), 'rubber', [core(ELBOW, radii, 0, over=0), stub], [core(ELBOW, radii, 3.5), bore], 50)
     for at, way in ((ELBOW[1] - _way * 2, _way), (ELBOW[-1], ELBOW[-2] - ELBOW[-1])):
         revolve(g, 'rubber', [(36.5, -1), (40, 0), (40, 3), (36.5, 4)], toward(at, way), 36)
-    spout(g, 'rubber', (-176, 818, 366), (-0.05, 0.5, -0.9), 27, 19, 36, 0.5)
-    spout(g, BLACK, (-178, 832, 336), (-0.05, 0.4, -0.95), 18, 13, 34)
+    spout(g, BLACK, Vector((-176, 818, 366)) + Vector((-0.05, 0.5, -0.9)).normalized() * 24, (-0.05, 0.5, -0.9), 17, 13, 40)
     return g
 
 
 def silencer():
     """The small black box in the way down (17894)."""
-    g = duct([(-164, 768, 415), (-164, 744, 424), (-163, 720, 430), (-163, 700, 434)], [33, 34, 34, 33], BLACK, 3)
-    pillow(g, GRAIN, toward((0, 0, 0), (0, 1, 0), (1, 0, 0)), fillet([(-150, -486), (-92, -486), (-92, -432), (-150, -432)], 10), 734, 814, edge=8, foot=6)
+    g, way, radii = Geo(), [(-164, 768, 415), (-164, 744, 424), (-163, 720, 430), (-163, 700, 434)], [33.6, 34, 34, 33.4]
+    up, side = toward((0, 0, 0), (0, 1, 0), (1, 0, 0)), lambda by: fillet([(-150 + by, -486 + by), (-92 - by, -486 + by), (-92 - by, -432 - by), (-150 + by, -432 - by)], 10 - by)
+    # The box beside the way is empty, and open to it.
+    vessel(g, GRAIN, [core(way, radii, 0, over=0), pillow(Geo(), GRAIN, up, side(0), 734, 814, edge=8, foot=6)], [core(way, radii, 3), pillow(Geo(), GRAIN, up, side(3), 737, 811, edge=6, foot=4)])
     box(g, BLACK, -152, -120, 726, 772, 424, 462, 3, 2)
     return g
 
 
 def lower_hose():
     """The rubber hose down to the throttle (17882), with one fold so that engine and air box can move."""
-    g = duct([(-163, 706, 433), (-163, 690, 434), (-163, 678, 434), (-163, 660, 434), (-163, 626, 434)], [36, 36, 36, 36, 36], 'rubber')
+    g = duct([(-163, 706, 433), (-163, 690, 434), (-163, 678, 434), (-163, 660, 434), (-163, 626, 434)], [36, 36, 36, 36, 35], 'rubber')
     for y, r in ((664, 40.5), (655, 40.5)):
         revolve(g, 'rubber', [(35, -5), (r - 1, -3), (r, 0), (r - 1, 3), (35, 5)], toward((-163, y, 434), (0, 1, 0)), 36)
     return g
@@ -288,12 +303,16 @@ def butterfly():
 # ---------------------------------------------------------------- The inlet
 
 INLET = [Vector(p) for p in ((-556, 686, 418), (-506, 685, 436), (-434, 686, 464), (-350, 688, 496), (-270, 691, 511), (-200, 694, 513), (-150, 692, 505), (-118, 690, 494), (-96, 688, 484))]
-CAVE = size([(-493, 364), (-462, 408), (-315, 474), (-205, 474), (-191, 464), (-228, 362), (-250, 350), (-440, 350)], 'measured', 'the big silencer from above: the scan and one photo')
+CAVE = size([(-493, 364), (-462, 408), (-306, 471), (-205, 472), (-192, 463), (-228, 362), (-250, 350), (-440, 350)], 'measured', 'the big silencer from above: the scan and one photo')
+
+
+RADII = [22, 30, 30, 16, 14, 20, 16, 20][::-1]
+DEEP = [(-493, 364), (-462, 408), (-400, 437), (-400, 350), (-440, 350)]
 
 
 def inlet():
     """The smooth inlet of cars from 2013 on, with the big black silencer box that hides the manifold."""
-    g = duct(INLET, [40, 35, 34, 34, 34, 34, 35, 36, 36], BLACK, 2.5, 32)
+    g = Geo()
     for k, i in enumerate((8, 24, 40, 56)):
         line = spline(INLET, 6)
         revolve(g, BLACK, [(33, -1.5), (36.5, -1.5), (36.5, 1.5), (33, 1.5)], toward(line[i], line[i + 1] - line[i]), 32)
@@ -307,21 +326,16 @@ def inlet():
     # The seal at the air box.
     revolve(g, 'foam', [(36, -20), (38.4, -20), (38.4, -8), (36, -8)], toward(INLET[-1], INLET[-2] - INLET[-1]) @ I(0, 0, 14), 32)
     up = toward((0, 0, 0), (0, 1, 0), (1, 0, 0))
-    outline = fillet([(x, -z) for x, z in CAVE], [22, 30, 30, 16, 14, 20, 16, 20], 5)
-    if sum(outline[i - 1].x * outline[i].y - outline[i].x * outline[i - 1].y for i in range(len(outline))) < 0:
-        outline.reverse()
     slope = lambda p: 822 + (-p.y - 375) * -0.4 if -p.y > 350 else 832
-    rows = [[Vector((p.x, 757, -p.y)) for p in outline], [Vector((p.x, 760, -p.y)) for p in outline]]
-    for by, d in ((2, -9), (4, -4), (8, -1), (14, 0)):
-        rows.append([Vector((p.x, slope(p) + d, -p.y)) for p in shrink(outline, by)])
-    loft(g, GRAIN, rows, (False, True))
-    loft(g, BLACK, [[Vector((p.x, y, -p.y)) for p in shrink(outline, by)] for by, y in ((-5, 752), (-5, 758), (0.5, 758.5))], (False, False))
-    # Below: shallow, with a deep corner on the car's right.
-    foot = lambda p: 742 - 96 / (1 + math.exp((p.x + 400) / 9))
-    rows = []
-    for by, share in ((-1, 0), (1, 0.1), (4, 0.6), (9, 0.95), (15, 1)):
-        rows.append([Vector((p.x, 753 + (foot(p) - 753) * share, -p.y)) for p in shrink(outline, by)])
-    loft(g, BLACK, rows, (False, True))
+    around_ = lambda points, by: fillet(shrink([Vector((x, -z)) for x, z in points][::-1], by) if by else [(x, -z) for x, z in points][::-1], [max(1, r - by) for r in RADII[:len(points)]], 5)
+    level = lambda points, rows: loft(Geo(), GRAIN, [[Vector((p.x, y(p) if callable(y) else y, -p.y)) for p in around_(points, by)] for by, y in rows])
+    high = lambda d: lambda p: slope(p) + d
+    # Its room is one with the inlet, through a short neck: how it's joined shows in no photo. It has a deep corner on the car's right.
+    solids = [level(CAVE, [(0, 750), (0, 760), (2, high(-9)), (4, high(-4)), (8, high(-1)), (12, high(0))]), level(CAVE, [(12, 742), (9, 742.6), (4, 746.4), (1, 751.9), (-1, 752.4), (-1, 758), (0.5, 758.5)]), level(DEEP, [(12, 646), (4, 650), (1, 660), (0, 756)])]
+    rooms = [level(CAVE, [(3, 756), (5, high(-12)), (11, high(-4))]), level(CAVE, [(13, 745), (7, 748.4), (4, 754), (3, 757)]), level(DEEP, [(12, 649.5), (4, 654), (3.5, 757)])]
+    radii = [40, 35, 34, 34, 34, 34, 35, 36, 36]
+    up = lambda r, a, b: revolve(Geo(), BLACK, [(0, a), (r, a), (r, b), (0, b)], toward((-404, 687, 477), (0, 62, -58)), 24)
+    vessel(g, BLACK, [core(INLET, radii, 0, 32, 0), up(15, 26, 86), *solids], [core(INLET, radii, 2.5, 32), up(12, 0, 95), *rooms], sharp=35)
     for at in CAVE_FEET:
         tab(g, BLACK, at, (0, 1, 0), (0, 0, 1), 32, 26, 7, 7, 15)
     # What the coolant hoses' clip is bolted to, behind the clip.
@@ -341,57 +355,72 @@ FACE = ENGINE @ toward((0, PORT['y'], PORT['z']), (0, 0, 1), (1, 0, 0))
 MOUNTS = [(-46, 28), (43.75, -30), (131.25, 30), (218.75, -30), (308, 28)]
 
 
+WALL = size(3.2, 'guessed', 'how thick the manifold is')
+GAS = (706, 306)  # up and to the front: where the exhaust gas comes in, and runs along all four pipes
+
+
 def manifold():
+    """One hollow piece: the big room, four pipes over the top of it, and the arm to the throttle. Its inside follows the outside, which photos show."""
     g = Geo()
     m = BLACK
-    slab(g, m, fillet([(-60, -26), (-40, -42), (300, -42), (322, -20), (322, 40), (-60, 40)], 10), 12, FACE, [rect(x - PORT['wide'] / 2 + 3, x + PORT['wide'] / 2 - 3, -PORT['high'] / 2 + 3, PORT['high'] / 2 - 3, 11) for x in CYL] + [circle(x, y, 4.4, 14) for x, y in MOUNTS], bevel=1)
+    r_ = lambda x, by: rect(x - PORT['wide'] / 2 + by, x + PORT['wide'] / 2 - by, -PORT['high'] / 2 + by, PORT['high'] / 2 - by, 11)
+    solids, rooms = [slab(Geo(), m, fillet([(-60, -26), (-40, -42), (300, -42), (322, -20), (322, 40), (-60, 40)], 10), 12, FACE, [circle(x, y, 4.4, 14) for x, y in MOUNTS], bevel=1)], []
     n = 24
     for x in CYL:
         start = FACE @ Vector((x, 0, 10))
         car = start.x
         line = spline([start, FACE @ Vector((x, 4, 36)), (car, 712, 312), (car, 698, 342), (car, 668, 364), (car, 636, 366), (car, 614, 352)], 7)
-        rows = []
+        both = ([], [])
         for i, p in enumerate(line):
             way = (line[min(i + 1, len(line) - 1)] - line[max(0, i - 1)]).normalized()
             side = Vector((1, 0, 0))
             up = way.cross(side).normalized()
             t = min(1, i / 6)
             w, h = 28 + 5 * t, 17 + 5 * t
-            rows.append([p + side * w * math.copysign(abs(math.cos(a)) ** 0.7, math.cos(a)) + up * h * math.copysign(abs(math.sin(a)) ** 0.7, math.sin(a)) for a in (2 * math.pi * k / n for k in range(n))])
-        loft(g, m, rows, (False, True))
+            for rows, by in zip(both, (0, WALL)):
+                rows.append([p + side * (w - by) * math.copysign(abs(math.cos(a)) ** 0.7, math.cos(a)) + up * (h - by) * math.copysign(abs(math.sin(a)) ** 0.7, math.sin(a)) for a in (2 * math.pi * k / n for k in range(n))])
+        rows, inner = both
+        solids.append(loft(Geo(), m, rows))
+        rooms += [loft(Geo(), m, inner[1:]), loft(Geo(), m, [[FACE @ Vector((p.x, p.y, z)) for p in r_(x, 3)] for z in (-1, 13)]), loft(Geo(), m, inner[:4])]
         # Ribs over the hump.
         for i in range(3, len(rows) - 3, 2):
             c = sum(rows[i], Vector()) / n
             way = (line[i + 1] - line[i - 1]).normalized()
-            loft(g, m, [[c + (p - c) * k + way * d for p in rows[i]] for k, d in ((0.99, -0.8), (1.11, -0.7), (1.11, 0.7), (0.99, 0.8))], (False, False))
+            solids.append(loft(Geo(), m, [[c + (p - c) * 1.11 + way * d for p in rows[i]] for d in (-0.8, 0.8)]))
     x0, x1 = PLENUM['x']
     body = toward((x0, PLENUM['y'], PLENUM['z']), (1, 0, 0), (0, 0, 1))
     r = PLENUM['r']
-    lathe(g, m, [(0.01, 0), (r - 12, 0), (r - 3, 5), (r, 14), (r, x1 - x0 - 14), (r - 3, x1 - x0 - 5), (r - 12, x1 - x0), (0.01, x1 - x0)], body, 36)
-    for k in range(15):
-        revolve(g, m, [(r - 1, 0), (r + 3.5, 0.4), (r + 3.5, 1.6), (r - 1, 2)], body @ I(0, 0, 20 + k * 21.5), 36)
+    drum_ = lambda by: [(0, by), (r - 12, by), (r - 3 - by, 5 + by), (r - by, 14 + by / 2), (r - by, x1 - x0 - 14 - by / 2), (r - 3 - by, x1 - x0 - 5 - by), (r - 12, x1 - x0 - by), (0, x1 - x0 - by)]
+    solids.append(revolve(Geo(), m, drum_(0), body, 36))
+    rooms.append(revolve(Geo(), m, drum_(WALL), body, 36))
+    solids += [revolve(Geo(), m, [(0, z), (r + 3.5, z + 0.4), (r + 3.5, z + 1.6), (0, z + 2)], body, 36) for z in (20 + k * 21.5 for k in range(15))]
     for k in range(9):
         t = math.radians(-60 + 22 * k)
-        box(rib := Geo(), m, r - 1, r + 3.5, -0.9, 0.9, 14, x1 - x0 - 14, 0.3)
-        g.put(rib, body @ Matrix.Rotation(t, 4, 'Z'))
+        solids.append(Geo().put(box(Geo(), m, r - 1, r + 3.5, -0.9, 0.9, 14, x1 - x0 - 14, 0.3), body @ Matrix.Rotation(t, 4, 'Z')))
     # The arm to the throttle: a wide neck that ends in a square flange.
     tx, ty, tz = THROTTLE
     line = spline([(tx, 588, 350), (tx, 564, 380), (tx, 546, 412), (tx, 540, 440)], 6)
-    rows = []
+    both = ([], [])
     for i, p in enumerate(line):
         t = i / (len(line) - 1)
-        a, b = 52 - 14 * t, 32
         way = Vector((0, -0.5 + 0.2 * t, 1)).normalized()
         up = way.cross(Vector((1, 0, 0))).normalized()
-        rows.append([p + Vector((1, 0, 0)) * a * math.cos(q) + up * b * math.sin(q) * 0.72 for q in (2 * math.pi * k / 28 for k in range(28))])
-    loft(g, m, rows)
+        for rows, by in zip(both, (0, WALL)):
+            rows.append([p + Vector((1, 0, 0)) * (52 - 14 * t - by) * math.cos(q) + up * (32 * 0.72 - by) * math.sin(q) for q in (2 * math.pi * k / 28 for k in range(28))])
+    solids.append(loft(Geo(), m, both[0]))
+    rooms.append(loft(Geo(), m, both[1][2:-2]))
     up = toward((tx, ty, tz), (0, 1, 0), (1, 0, 0))
-    lathe(g, m, [(0.01, -44), (24, -44), (36, -36), (40, -20), (38, -11)], up, 32)
-    slab(g, m, fillet([(-43, -41), (43, -41), (43, 41), (-43, 41)], 12), 11, up @ I(0, 0, -11.5), [circle(0, 0, 28.5, 32), *[circle(a, b, 3.6, 12) for a in (-34, 34) for b in (-32, 32)]], bevel=1)
-    # The flange for the exhaust gas on its left end, a nozzle on top for the brakes that this car leaves closed, and one for the crankcase.
-    slab(g, m, fillet([(-24, -14), (24, -14), (24, 14), (-24, 14)], 9), 12, toward(EGR[0] - Vector((12, 0, 0)), (1, 0, 0), (0, 0, 1)), [circle(0, 0, 10, 20)], bevel=0.8)
-    box(g, m, EGR[0].x - 46, EGR[0].x - 11, EGR[0].y - 13, EGR[0].y + 13, EGR[0].z - 14, EGR[0].z + 14, 4, 2)
-    spout(g, m, (-235, 640, 380), (0, 0.6, 0.8), 14, 10, 30)
+    solids += [revolve(Geo(), m, [(0, -44), (24, -44), (36, -36), (40, -20), (38, -5), (0, -5)], up, 32), slab(Geo(), m, fillet([(-43, -41), (43, -41), (43, 41), (-43, 41)], 12), 11, up @ I(0, 0, -11.5), [circle(a, b, 3.6, 12) for a in (-34, 34) for b in (-32, 32)], bevel=1)]
+    rooms.append(revolve(Geo(), m, [(0, -40.5), (22, -40.5), (33, -34), (36.5, -20), (28.5, -12), (28.5, 1), (0, 1)], up, 32))
+    # The flange for the exhaust gas on its left end, and the way that spreads it over all four pipes. That way is plausible, and shows in no photo.
+    y, z = GAS
+    bar = lambda x, r, long: revolve(Geo(), m, [(0, 0), (r, 0), (r, long), (0, long)], toward((x, y, z), (1, 0, 0)), 20)
+    solids += [slab(Geo(), m, fillet([(-24, -14), (24, -14), (24, 14), (-24, 14)], 9), 12, toward(EGR[0] - Vector((12, 0, 0)), (1, 0, 0), (0, 0, 1)), bevel=0.8), box(Geo(), m, EGR[0].x - 46, EGR[0].x - 11, y - 13, y + 13, z - 14, z + 14, 4, 2), bar(-272, 9.5, 300)]
+    rooms += [bar(-262, 6.4, 300), revolve(Geo(), m, [(0, -8), (8, -8), (8, 1), (0, 1)], toward(EGR[0], (1, 0, 0)), 20)]
+    # A nozzle on top for the brakes, which this car leaves closed.
+    blind, _ = neck((-235, 640, 380), (0, 0.6, 0.8), 14, 10, 30, inward=4)
+    vessel(g, m, [*solids, blind], rooms, sharp=35)
+    revolve(g, 'rubber', [(29, -2), (32, -2), (32, 1.5), (29, 1.5)], up, 40)
     return g
 
 
@@ -481,7 +510,7 @@ def egr_cooler():
     return g
 
 
-VENT = [Vector(p) for p in ((-180, 846, 306), (-180, 847, 292), (-180, 836, 274), (-181, 822, 256), (-182, 815, 231))]
+VENT = [Vector(p) for p in ((-178.1, 839, 328), (-179, 847.5, 313), (-180, 851, 296), (-180, 836, 274), (-181, 822, 256), (-182, 815, 231))]
 
 # ---------------------------------------------------------------- Together
 
@@ -509,13 +538,13 @@ def build():
 
     part('air-hose-elbow', root, ELBOW[2], elbow(), out=[-0.05, 0.3, 0])
     part('air-hose-clamp-lid', root, ELBOW[1], band(ELBOW[1] - _way * 11, _way, 37.6, (0, 0.2, 1)), out=[0.02, 0.36, 0])
-    part('air-hose-clamp-elbow', root, ELBOW[-1], band(ELBOW[-1] + Vector((0, 11, -7)), ELBOW[-2] - ELBOW[-1], 37.4, (0.6, 0.2, 0.8)), out=[-0.05, 0.23, 0.03])
+    part('air-hose-clamp-elbow', root, ELBOW[-1], band(ELBOW[-1] + Vector((0, 9, -4)), ELBOW[-2] - ELBOW[-1], 37.4, (0.6, 0.2, 0.8)), out=[-0.05, 0.23, 0.03])
     part('air-silencer-small', root, (-163, 740, 434), silencer(), out=[-0.05, 0.17, 0.05])
     part('air-hose-lower', root, (-163, 680, 434), lower_hose(), out=[-0.05, 0.1, 0.05])
     part('air-hose-clamp-upper', root, (-163, 698, 434), band((-163, 701, 432.5), (0, 1, 0), 36, (0.3, 0, 1)), out=[-0.05, 0.13, 0.07])
     part('air-hose-clamp-throttle', root, (-163, 640, 434), band((-163, 639, 434), (0, 1, 0), 36.4, (0.3, 0, 1)), out=[-0.05, 0.07, 0.07])
     part('air-inlet', root, (-300, 740, 460), inlet(), out=[-0.14, 0.14, 0.1])
-    part('crankcase-hose', root, VENT[2], hose(Geo(), VENT, 24, 3.5), out=[-0.05, 0.36, -0.08])
+    part('crankcase-hose', root, VENT[2], hose(Geo(), VENT, 24, 3.9), out=[-0.05, 0.36, -0.08])
     clamps('crankcase-hose-clamp', root, VENT, 'spring-clamp-9613641901', 8)
 
     part('throttle-body', root, THROTTLE, throttle(), out=[-0.02, 0.03, 0.06])

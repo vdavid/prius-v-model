@@ -278,5 +278,21 @@
 		],
 		"most": 5.2,
 		"why": "The rubber sits in the wall's opening, with its groove around the edge"
+	},
+	{
+		"pair": [
+			"intake-manifold-bolt-",
+			"cylinder-head$"
+		],
+		"most": 4,
+		"why": "Bolts in their threads: the holes in the head aren't drawn"
+	},
+	{
+		"pair": [
+			"cylinder-block$",
+			"cylinder-head$"
+		],
+		"most": 3,
+		"why": "The liquid gasket between them, drawn as a part of one, goes some mm into the other: rough castings don't meet as flat as real ones"
 	}
 ]

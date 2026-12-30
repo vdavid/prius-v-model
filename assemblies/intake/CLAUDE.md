@@ -15,3 +15,4 @@ The way of the air: inlet with its big silencer, air box with filter and air flo
 - **Throttle and manifold are `rough` in place**, ± 30: nothing shows them in the car. The ports' places are fitted ([spark-plug-area](../spark-plug-area/CLAUDE.md)).
 - **Left out**: fuel rail, injectors, the vapor valve on the manifold, and the two coolant hoses that warm the throttle.
 - **The exhaust gas cooler has ten tubes for the gas and water around them**, as such coolers are built. No photo shows it open.
+- **Air runs from the inlet's mouth to the valves** (`--leaks`). The manifold is one hollow piece on the head's flange. Outsides are by photos and the scan. Plausible only: wall thicknesses, the neck between inlet and silencer box, the box beside the small silencer, and the way that spreads exhaust gas over the four pipes (`GAS`).
