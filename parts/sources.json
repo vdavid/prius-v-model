@@ -302,5 +302,10 @@
     "title": "Photos of the cabin: Toyota UK's pictures of the 2015 Prius+, and used parts at autoparts-24.com by Toyota number",
     "url": "https://media.toyota.co.uk/images/prius-interior-2015-current/",
     "note": "Photos stay in private/photos/cabin. Three have fitted cameras: assemblies/dashboard/fit. That car is right-hand drive, so they are mirrored"
+  },
+  "under-cover-photos": {
+    "title": "Photos of loose covers from under the car: a new 51410-12105 on eBay, a used 58166-47020 at toyotapartsdeal.com, and used 51442-12270, 51443-12080, and 51444-12050 at autoparts-24.com",
+    "url": "https://www.ebay.com/itm/323926795480",
+    "note": "Shops give 51410-12105 as the same as this car’s 51410-47040. eccoparts.eu has used ones of a Prius Plus, but its robots.txt refuses us."
   }
 }

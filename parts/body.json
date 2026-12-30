@@ -612,6 +612,454 @@
           "missing": ["Its shape between its edges is by eye"]
         }
       ]
+    },
+    {
+      "id": "under-covers",
+      "name": "Covers under the car",
+      "catalog_sections": ["5102"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "engine-under-cover",
+          "name": "Cover under the engine",
+          "kind": "covers-and-trims",
+          "parent": "under-covers",
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "51410-47040", "source": "catalog"},
+          "catalog_groups": ["51441"],
+          "removal": {
+            "undo": ["engine-under-cover-clip", "engine-under-cover-bolt"],
+            "out": [0, -0.2, 0],
+            "how": "Turn or pull the clips’ middle first. For the oil change, its right rear part folds down along the slit, once the clips around it are out.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["engine-under-cover"],
+          "accuracy": "rough",
+          "look": {"grade": "good", "by": "builder", "photo": "under-covers/engine-12105.jpg", "view": [180, -89, 180], "triangles": 69054, "why": "Fields, beads, seats, and openings are where the photo has them; walls are straighter and corners sharper than the real, softer ones"},
+          "missing": ["How deep its fields are: photos from below don’t say"]
+        },
+        {
+          "id": "engine-under-cover-clip",
+          "name": "Clip of the engine’s cover",
+          "kind": "clips-and-clamps",
+          "parent": "under-covers",
+          "quantity": {"value": 11, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "90467-07220", "source": "catalog-drawings"},
+          "motion": [
+            {
+              "id": "engine-under-cover-clip-slide",
+              "joint": "slide",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its hole"},
+              "limits": {"min": 0, "max": 40, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "By eye, until its stem is out"},
+              "nodes": [
+                "engine-under-cover-clip-1",
+                "engine-under-cover-clip-2",
+                "engine-under-cover-clip-3",
+                "engine-under-cover-clip-4",
+                "engine-under-cover-clip-5",
+                "engine-under-cover-clip-6",
+                "engine-under-cover-clip-7",
+                "engine-under-cover-clip-8",
+                "engine-under-cover-clip-9",
+                "engine-under-cover-clip-10",
+                "engine-under-cover-clip-11"
+              ]
+            }
+          ],
+          "nodes": [
+            "engine-under-cover-clip-1",
+            "engine-under-cover-clip-2",
+            "engine-under-cover-clip-3",
+            "engine-under-cover-clip-4",
+            "engine-under-cover-clip-5",
+            "engine-under-cover-clip-6",
+            "engine-under-cover-clip-7",
+            "engine-under-cover-clip-8",
+            "engine-under-cover-clip-9",
+            "engine-under-cover-clip-10",
+            "engine-under-cover-clip-11"
+          ],
+          "accuracy": "sized"
+        },
+        {
+          "id": "engine-under-cover-bolt",
+          "name": "Bolt of the engine’s cover",
+          "kind": "fasteners",
+          "parent": "under-covers",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "90119-06767", "source": "catalog-drawings"},
+          "fastener": {"thread": "M6x1.0", "length_mm": 16, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings", "why": "M6 from the number. Its length is a guess"},
+          "motion": [
+            {
+              "id": "engine-under-cover-bolt-screw",
+              "nodes": ["engine-under-cover-bolt-1", "engine-under-cover-bolt-2"],
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 5040, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 14 turns"}
+            }
+          ],
+          "nodes": ["engine-under-cover-bolt-1", "engine-under-cover-bolt-2"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "engine-under-cover-flap",
+          "name": "Louvered panel in the cover under the engine",
+          "kind": "covers-and-trims",
+          "parent": "under-covers",
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "51447-47020", "source": "catalog"},
+          "catalog_groups": ["51447D"],
+          "removal": {"undo": ["engine-under-cover-flap-clip"], "out": [0, -0.12, 0], "how": "Three clips, then unhook it.", "source": "reasoning catalog-drawings"},
+          "nodes": ["engine-under-cover-flap"],
+          "accuracy": "rough",
+          "look": {"grade": "plain", "by": "builder", "photo": "under-covers/engine-12105.jpg", "view": [180, -89, 180], "crop": [760, 160, 260, 210], "triangles": 6252, "why": "No photo of the loose panel, so its louvers are drawn after Toyota's drawing"},
+          "missing": ["Its louvers: only Toyota’s drawing shows them. Its outline and place follow from the holes and slots in the engine cover"]
+        },
+        {
+          "id": "engine-under-cover-flap-clip",
+          "name": "Clip of the flap",
+          "kind": "clips-and-clamps",
+          "parent": "under-covers",
+          "quantity": {"value": 3, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "90467-07220", "source": "catalog-drawings"},
+          "motion": [
+            {
+              "id": "engine-under-cover-flap-clip-slide",
+              "joint": "slide",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its hole"},
+              "limits": {"min": 0, "max": 40, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "By eye, until its stem is out"},
+              "nodes": ["engine-under-cover-flap-clip-1", "engine-under-cover-flap-clip-2", "engine-under-cover-flap-clip-3"]
+            }
+          ],
+          "nodes": ["engine-under-cover-flap-clip-1", "engine-under-cover-flap-clip-2", "engine-under-cover-flap-clip-3"],
+          "accuracy": "sized"
+        },
+        {
+          "id": "subframe-under-cover",
+          "name": "Cover under the front subframe",
+          "kind": "covers-and-trims",
+          "parent": "under-covers",
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "51442-12270", "source": "catalog"},
+          "catalog_groups": ["51442E"],
+          "removal": {"undo": ["subframe-under-cover-clip"], "out": [0, -0.12, 0], "source": "reasoning catalog-drawings"},
+          "sizes": {
+            "width": {"value": 416, "unit": "mm", "source": "nhtsa-underbody", "basis": "fitted", "why": "Its front edge. ± 15"},
+            "length": {"value": 122, "unit": "mm", "source": "nhtsa-underbody", "basis": "fitted", "why": "± 12"}
+          },
+          "nodes": ["subframe-under-cover"],
+          "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "by-number/51442-12270/a-1.jpg", "view": [180, -89, 180], "triangles": 10394, "why": "Outline, steps, and holes agree; the raised strip in its middle is flatter"},
+          "missing": ["How many of its other clips (90467-09227): the drawing says X"]
+        },
+        {
+          "id": "subframe-under-cover-clip",
+          "name": "Clip of the subframe’s cover",
+          "kind": "clips-and-clamps",
+          "parent": "under-covers",
+          "quantity": {"value": 3, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "90467-07220", "source": "catalog-drawings"},
+          "motion": [
+            {
+              "id": "subframe-under-cover-clip-slide",
+              "joint": "slide",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its hole"},
+              "limits": {"min": 0, "max": 40, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "By eye, until its stem is out"},
+              "nodes": ["subframe-under-cover-clip-1", "subframe-under-cover-clip-2", "subframe-under-cover-clip-3"]
+            }
+          ],
+          "nodes": ["subframe-under-cover-clip-1", "subframe-under-cover-clip-2", "subframe-under-cover-clip-3"],
+          "accuracy": "sized"
+        },
+        {
+          "id": "engine-front-cover-side",
+          "name": "Small cover with an arch, near the engine",
+          "kind": "covers-and-trims",
+          "parent": "under-covers",
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "51442-12210", "source": "catalog"},
+          "catalog_groups": ["51442A"],
+          "accuracy": "none",
+          "missing": ["Which side it’s on. The drawing shows it loose, and no photo has it"]
+        },
+        {
+          "id": "engine-side-cover-left",
+          "name": "Cover between engine and left front wheel",
+          "kind": "covers-and-trims",
+          "parent": "under-covers",
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "51444-12050", "source": "catalog"},
+          "catalog_groups": ["51444A"],
+          "removal": { "undo": ["engine-side-cover-left-clip"], "out": [0.15, 0, 0], "source": "reasoning catalog-drawings"},
+          "nodes": ["engine-side-cover-left"],
+          "accuracy": "rough",
+          "look": {"grade": "plain", "by": "builder", "photo": "by-number/51444-12050/b-2.jpg", "view": [90, 35, 0], "triangles": 11314, "why": "The bulge for the wheel is smoother than the real one, with its slanted dents"},
+          "missing": ["Its size: photos of used ones give the shape, and the drawing roughly how long it is"]
+        },
+        {
+          "id": "engine-side-cover-left-clip",
+          "name": "Clip of the left side cover",
+          "kind": "clips-and-clamps",
+          "parent": "under-covers",
+          "quantity": {"value": 5, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "90467-07220", "source": "catalog-drawings"},
+          "motion": [
+            {
+              "id": "engine-side-cover-left-clip-slide",
+              "joint": "slide",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its hole"},
+              "limits": {"min": 0, "max": 40, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "By eye, until its stem is out"},
+              "nodes": [
+                "engine-side-cover-left-clip-1",
+                "engine-side-cover-left-clip-2",
+                "engine-side-cover-left-clip-3",
+                "engine-side-cover-left-clip-4",
+                "engine-side-cover-left-clip-5"
+              ]
+            }
+          ],
+          "nodes": [
+            "engine-side-cover-left-clip-1",
+            "engine-side-cover-left-clip-2",
+            "engine-side-cover-left-clip-3",
+            "engine-side-cover-left-clip-4",
+            "engine-side-cover-left-clip-5"
+          ],
+          "accuracy": "sized"
+        },
+        {
+          "id": "engine-side-cover-right",
+          "name": "Cover between engine and right front wheel",
+          "kind": "covers-and-trims",
+          "parent": "under-covers",
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "51443-12080", "source": "catalog"},
+          "catalog_groups": ["51443C"],
+          "removal": { "undo": ["engine-side-cover-right-clip"], "out": [-0.15, 0, 0], "source": "reasoning catalog-drawings"},
+          "nodes": ["engine-side-cover-right"],
+          "accuracy": "rough",
+          "look": {"grade": "plain", "by": "builder", "photo": "by-number/51443-12080/c-1.jpg", "view": [270, 35, 0], "triangles": 11358, "why": "Mirrored from the left one: the real one's rear edge is rounder, without the notch"},
+          "missing": ["Its size: photos of used ones give the shape, and the drawing roughly how long it is"]
+        },
+        {
+          "id": "engine-side-cover-right-clip",
+          "name": "Clip of the right side cover",
+          "kind": "clips-and-clamps",
+          "parent": "under-covers",
+          "quantity": {"value": 5, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "90467-07220", "source": "catalog-drawings"},
+          "motion": [
+            {
+              "id": "engine-side-cover-right-clip-slide",
+              "joint": "slide",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its hole"},
+              "limits": {"min": 0, "max": 40, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "By eye, until its stem is out"},
+              "nodes": [
+                "engine-side-cover-right-clip-1",
+                "engine-side-cover-right-clip-2",
+                "engine-side-cover-right-clip-3",
+                "engine-side-cover-right-clip-4",
+                "engine-side-cover-right-clip-5"
+              ]
+            }
+          ],
+          "nodes": [
+            "engine-side-cover-right-clip-1",
+            "engine-side-cover-right-clip-2",
+            "engine-side-cover-right-clip-3",
+            "engine-side-cover-right-clip-4",
+            "engine-side-cover-right-clip-5"
+          ],
+          "accuracy": "sized"
+        },
+        {
+          "id": "floor-cover-front-left",
+          "name": "Left front floor cover",
+          "kind": "covers-and-trims",
+          "parent": "under-covers",
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "58166-47020", "source": "catalog"},
+          "catalog_groups": ["58166A"],
+          "removal": {"undo": ["floor-cover-pin", "floor-cover-long-clip", "floor-cover-bolt", "floor-cover-clip"], "out": [0, -0.15, 0], "source": "reasoning catalog-drawings"},
+          "nodes": ["floor-cover-front-left"],
+          "accuracy": "rough",
+          "look": {"grade": "good", "by": "builder", "photo": "under-covers/floor-fl-2.jpg", "view": [180, -89, 180], "triangles": 30300, "why": "Outline and beads agree with a small photo; the text and the finest ribs differ"},
+          "missing": ["Its place: ± 30 mm, by the rails and the sill. American cars don’t have it"]
+        },
+        {
+          "id": "floor-cover-front-right",
+          "name": "Right front floor cover",
+          "kind": "covers-and-trims",
+          "parent": "under-covers",
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "58165-47020", "source": "catalog"},
+          "catalog_groups": ["58165C"],
+          "removal": {"undo": ["floor-cover-pin", "floor-cover-long-clip", "floor-cover-bolt", "floor-cover-clip"], "out": [0, -0.15, 0], "source": "reasoning catalog-drawings"},
+          "nodes": ["floor-cover-front-right"],
+          "accuracy": "rough",
+          "missing": ["Its place: ± 30 mm, by the rails and the sill. American cars don’t have it"]
+        },
+        {
+          "id": "floor-cover-rear-left",
+          "name": "Left rear floor cover",
+          "kind": "covers-and-trims",
+          "parent": "under-covers",
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "58168-47030", "source": "catalog"},
+          "catalog_groups": ["58168D"],
+          "removal": {"undo": ["floor-cover-pin", "floor-cover-nut"], "out": [0, -0.15, 0], "source": "reasoning catalog-drawings"},
+          "nodes": ["floor-cover-rear-left"],
+          "accuracy": "rough",
+          "missing": ["Its outline: no photo of a loose one found, so it follows Toyota’s drawing by eye", "Its place: ± 60 mm. American cars don’t have it"]
+        },
+        {
+          "id": "floor-cover-rear-right",
+          "name": "Right rear floor cover",
+          "kind": "covers-and-trims",
+          "parent": "under-covers",
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "58167-47050", "source": "catalog"},
+          "catalog_groups": ["58167D"],
+          "removal": {"undo": ["floor-cover-pin"], "out": [0, -0.15, 0], "source": "reasoning catalog-drawings"},
+          "nodes": ["floor-cover-rear-right"],
+          "accuracy": "rough",
+          "missing": ["Its outline: no photo of a loose one found, so it follows Toyota’s drawing by eye", "Its place: ± 60 mm. American cars don’t have it"]
+        },
+        {
+          "id": "floor-cover-grommet",
+          "name": "White half of the floor covers’ clips",
+          "kind": "clips-and-clamps",
+          "parent": "under-covers",
+          "quantity": {"value": 5, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "90467-17026-A0", "source": "catalog"},
+          "catalog_groups": ["58165D"],
+          "nodes": ["floor-cover-grommet-1", "floor-cover-grommet-2", "floor-cover-grommet-3", "floor-cover-grommet-4", "floor-cover-grommet-5"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "floor-cover-pin",
+          "name": "Black half of the floor covers’ clips",
+          "kind": "clips-and-clamps",
+          "parent": "under-covers",
+          "quantity": {"value": 5, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "90467-17027-C0", "source": "catalog"},
+          "catalog_groups": ["58165E"],
+          "motion": [
+            {
+              "id": "floor-cover-pin-slide",
+              "joint": "slide",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its hole"},
+              "limits": {"min": 0, "max": 40, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "By eye, until its stem is out"},
+              "nodes": ["floor-cover-pin-1", "floor-cover-pin-2", "floor-cover-pin-3", "floor-cover-pin-4", "floor-cover-pin-5"]
+            }
+          ],
+          "nodes": ["floor-cover-pin-1", "floor-cover-pin-2", "floor-cover-pin-3", "floor-cover-pin-4", "floor-cover-pin-5"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "floor-cover-long-clip",
+          "name": "Long clip of the front floor covers",
+          "kind": "clips-and-clamps",
+          "parent": "under-covers",
+          "quantity": {"value": 4, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "58297-47010", "source": "catalog-drawings"},
+          "motion": [
+            {
+              "id": "floor-cover-long-clip-slide",
+              "joint": "slide",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its hole"},
+              "limits": {"min": 0, "max": 40, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "By eye, until its stem is out"},
+              "nodes": ["floor-cover-long-clip-1", "floor-cover-long-clip-2", "floor-cover-long-clip-3", "floor-cover-long-clip-4"]
+            }
+          ],
+          "nodes": ["floor-cover-long-clip-1", "floor-cover-long-clip-2", "floor-cover-long-clip-3", "floor-cover-long-clip-4"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "floor-cover-clip",
+          "name": "Small clip of the front floor covers",
+          "kind": "clips-and-clamps",
+          "parent": "under-covers",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "90467-07214", "source": "catalog-drawings"},
+          "motion": [
+            {
+              "id": "floor-cover-clip-slide",
+              "joint": "slide",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its hole"},
+              "limits": {"min": 0, "max": 40, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "By eye, until its stem is out"},
+              "nodes": ["floor-cover-clip-1", "floor-cover-clip-2"]
+            }
+          ],
+          "nodes": ["floor-cover-clip-1", "floor-cover-clip-2"],
+          "accuracy": "sized"
+        },
+        {
+          "id": "floor-cover-bolt",
+          "name": "Bolt of the front floor covers",
+          "kind": "fasteners",
+          "parent": "under-covers",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "90109-08252", "source": "catalog-drawings"},
+          "fastener": {"thread": "M8x1.25", "length_mm": 20, "wrench_mm": 12, "source": "toyota-bolt-numbers catalog-drawings", "why": "M8 from the number. Its length is a guess"},
+          "motion": [
+            {
+              "id": "floor-cover-bolt-screw",
+              "nodes": ["floor-cover-bolt-1", "floor-cover-bolt-2"],
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.25, "source": "toyota-bolt-numbers", "basis": "estimated", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 5040, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 14 turns"}
+            }
+          ],
+          "nodes": ["floor-cover-bolt-1", "floor-cover-bolt-2"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "floor-cover-nut",
+          "name": "Nut of the left rear floor cover",
+          "kind": "fasteners",
+          "parent": "under-covers",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "90179-06314", "source": "catalog-drawings"},
+          "fastener": {"thread": "M6x1.0", "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings", "why": "M6 is likely, from the number"},
+          "motion": [
+            {
+              "id": "floor-cover-nut-screw",
+              "node": "floor-cover-nut",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 2880, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 8 turns"}
+            }
+          ],
+          "nodes": ["floor-cover-nut"],
+          "accuracy": "rough"
+        }
+      ]
     }
   ]
 }

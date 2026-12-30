@@ -22,9 +22,20 @@ test('no cover hangs below the published ground clearance, and all are under the
 	assert.ok(bounds('engine-under-cover').max[1] < 0.224);
 });
 
-test('drain plug and filter are above the flap', async () => {
+test('drain plug and filter are above the part of the engine cover that folds down', async () => {
 	const oil = await open(join(here, '../oil/oil.glb'));
-	const flap = bounds('engine-under-cover-flap');
-	const [x, , z] = oil.nodes.get('oil-drain-plug').getWorldTranslation();
-	assert.ok(x > flap.min[0] && x < flap.max[0] && z > flap.min[2] && z < flap.max[2]);
+	// The slit around it, as in the photo of the loose cover: build.py, `slit`.
+	const door = { min: [-0.43, 1.31], max: [-0.045, 1.645] };
+	for (const name of ['oil-drain-plug', 'oil-filter']) {
+		const node = oil.nodes.get(name);
+		if (!node) continue;
+		const [x, , z] = node.getWorldTranslation();
+		assert.ok(x > door.min[0] && x < door.max[0] && z > door.min[1] && z < door.max[1], `${name} ${x} ${z}`);
+	}
+});
+
+test("the engine cover's vent hides its two openings, and the plate's front clips are in the subframe's holes", () => {
+	const vent = bounds('engine-under-cover-flap');
+	assert.ok(vent.min[0] < 0.2 && vent.max[0] > 0.395 && vent.min[2] < 1.7 && vent.max[2] > 1.85);
+	for (const [k, x] of [[1, -0.198], [2, -0.009], [3, 0.197]]) assert.ok(Math.abs(nodes.get(`subframe-under-cover-clip-${k}`).getWorldTranslation()[0] - x) < 0.01, `clip ${k}`);
 });

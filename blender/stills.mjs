@@ -130,7 +130,10 @@ window.shoot = async ({ name, from, at = [0, 0, 0], roll = 0, fov = 26, hide = [
 		Object.assign(node, { castShadow: !see, receiveShadow: !see });
 	});
 	sun.target.position.copy(center);
-	sun.position.copy(places[place].way).multiplyScalar(radius * 3).add(center);
+	// Someone who looks at the car from below has their lamps down there too: turn the light over, or all that faces the ground is black.
+	const below = place === 'studio' && from[1] < at[1] && at[1] - from[1] > 0.35 * Math.hypot(...from.map((one, k) => one - at[k]));
+	if (below) scene.environmentRotation.set(0, 0, Math.PI);
+	sun.position.copy(places[place].way).multiply(below ? new T.Vector3(-1, -1, 1) : new T.Vector3(1, 1, 1)).multiplyScalar(radius * 3).add(center);
 	sun.castShadow = true;
 	Object.assign(sun.shadow.camera, { left: -radius, right: radius, top: radius, bottom: -radius, near: radius, far: radius * 6 });
 	sun.shadow.camera.updateProjectionMatrix();

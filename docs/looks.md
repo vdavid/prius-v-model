@@ -19,6 +19,8 @@ A part can have the right size and still look like a toy: a cable without ribs, 
 
 **Geometry where it shows in the outline, a texture where it doesn't.** Ribs of a sleeve near the eye are geometry, tape is a texture, and so are the ribs of a sleeve in the far corner. Equal pieces share one mesh (`mesh_of`), and all parts share one copy of each texture.
 
+**A sheet, cover, or stamped plate: read it off a photo in the photo's own pixels.** `blender/grid.sh` shows them, `field.Relief` (`blender/field.py`) stacks fields, beads, and round seats on the sheet, and one function turns pixels into millimeters: by two known holes, or by a fit when the camera stood at an angle. `assemblies/under-covers/build.py` does it for eight covers. **Anything under the car**: `node frame/straight.mjs 24 200 -600,600 900,2100 out.png` turns NHTSA's photo from below into a plan with the car's millimeters on it.
+
 **Sizes of details** are on top of `details.py`: from standards and makers where there are any, or counted in photos.
 
 ## Photos
