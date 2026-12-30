@@ -1,6 +1,7 @@
 /** What else is on the road: others' cars, a parked truck, roadworks, elk, and Swedish signs. */
 import {
 	AdditiveBlending,
+	BoxGeometry,
 	Color,
 	CylinderGeometry,
 	DoubleSide,
@@ -11,6 +12,8 @@ import {
 	MeshLambertMaterial,
 	MeshStandardMaterial,
 	PlaneGeometry,
+	PointLight,
+	SphereGeometry,
 	Sprite,
 	SpriteMaterial,
 	type Object3D,
@@ -19,21 +22,13 @@ import {
 import type { ElkForm, Game, Sign, SignKind, Thing } from '../game';
 import { height } from '../land';
 import { Elk, elkShape, fur, shines } from './elk';
+import { AXLES, estatePicture, estateShape, WHEEL } from './estate';
 import { box, faces, merge, paint, picture, spot } from './shapes';
 
 // ---------------------------------------------------------------- Cars
 
 /** A slice across a car: how far ahead, its lower edge, where the windows begin, the top, half its width, and half the roof's. */
 type Slice = [z: number, low: number, belt: number, top: number, wide: number, roof: number];
-const ESTATE: Slice[] = [
-	[2.32, 0.36, 0.6, 0.6, 0.74, 0.7],
-	[2.18, 0.22, 0.8, 0.8, 0.87, 0.78],
-	[1.05, 0.2, 0.98, 0.98, 0.9, 0.76],
-	[0.25, 0.2, 0.99, 1.44, 0.9, 0.61],
-	[-1.55, 0.2, 1.01, 1.47, 0.9, 0.61],
-	[-2.2, 0.22, 1.02, 1.08, 0.88, 0.74],
-	[-2.32, 0.36, 0.98, 0.98, 0.8, 0.7]
-];
 /** An old one with a bed, as teenagers drive them. */
 const PICKUP: Slice[] = [
 	[2.3, 0.38, 0.72, 0.72, 0.8, 0.76],
@@ -261,13 +256,118 @@ function car(slices: Slice[], name: string, look: number) {
 	);
 	return root;
 }
-function oncoming(root: Group, nose: number, high: number, wide: number) {
-	root.add(...lamps(nose, high, wide, [0.34, 0.13, 0.08], LAMP.white));
+const HUES = ['#6d757d', '#20262e', '#a4abb1', '#5a1c1c', '#25405f', '#8d8a80', '#d3d8dc'];
+/** The estate, in a color of its own or as the police have it. */
+function estate(police: boolean, look: number) {
+	const root = new Group();
+	const color = police ? '#ffffff' : HUES[Math.floor(look * HUES.length)];
+	const map = once(`estate-map-${police}`, () => estatePicture(police));
+	const body = new Mesh(
+		once('estate', estateShape),
+		once(
+			`estate-${police}-${color}`,
+			() =>
+				new MeshStandardMaterial({
+					map,
+					color,
+					roughness: 0.26,
+					metalness: police ? 0.05 : 0.3,
+					// Their foil throws light back.
+					...(police && { emissiveMap: map, emissive: '#ffffff', emissiveIntensity: 0.07 })
+				})
+		)
+	);
+	const rest = once(`estate-rest-${police}`, () => {
+		const wheel = (x: number, z: number) => {
+			const side = Math.sign(x);
+			const parts = [
+				paint(
+					new CylinderGeometry(WHEEL, WHEEL, 0.23, 26).rotateZ(Math.PI / 2).translate(x, WHEEL, z),
+					'#0b0c0e'
+				),
+				paint(
+					new CylinderGeometry(0.235, 0.235, 0.02, 20)
+						.rotateZ(Math.PI / 2)
+						.translate(x + side * 0.112, WHEEL, z),
+					'#15181b'
+				)
+			];
+			for (let k = 0; k < 5; k++)
+				parts.push(
+					paint(
+						new BoxGeometry(0.03, 0.225, 0.062)
+							.translate(0, 0.118, 0)
+							.rotateX((k / 5) * Math.PI * 2 + z)
+							.translate(x + side * 0.118, WHEEL, z),
+						'#8b949c'
+					)
+				);
+			return parts;
+		};
+		return merge([
+			...[-0.8, 0.8].flatMap((x) => AXLES.flatMap((z) => wheel(x, z))),
+			// Mirrors and rails.
+			...[-1, 1].flatMap((side) => [
+				paint(
+					new SphereGeometry(1, 10, 8).scale(0.1, 0.075, 0.06).translate(side * 1.0, 1.02, 0.72),
+					police ? '#c3d912' : '#1b1f24'
+				),
+				box([0.03, 0.035, 1.9], [side * 0.55, 1.475, -0.95], '#20252a')
+			])
+		]);
+	});
+	root.add(body, new Mesh(rest, solid), shade(2.7, 5.9));
+	return root;
+}
+/** How bright each half of the blue lights is: softly in turn, about twice a second together, or steady for those who want no motion. */
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pulses = (time: number) =>
+	[0, 0.5].map((off) =>
+		still ? 0.6 : Math.max(0, Math.sin((time * 1.1 + off) * Math.PI * 2)) ** 1.5
+	);
+function police(waits: boolean): Shown {
+	const root = estate(true, 0);
+	if (!waits) oncoming(root, 2.41, 0.7, 0.64, true);
+	const stops = rear(root, 2.41, 0.92, 0.75, true);
+	const bulbs = [-1, 1].map((side) => {
+		const material = new MeshBasicMaterial({ color: '#0a1a4a' });
+		const mesh = new Mesh(
+			once('blue-light', () => new BoxGeometry(0.56, 0.085, 0.27)),
+			material
+		);
+		mesh.position.set(side * 0.31, 1.56, -0.12);
+		const halo = glow('#2f62ff', 1, [side * 0.34, 1.6, -0.1], 1.5);
+		root.add(mesh, halo);
+		return { material, halo };
+	});
+	root.add(
+		new Mesh(
+			once('light-bar', () => box([1.26, 0.03, 0.3], [0, 1.505, -0.12], '#14171b')),
+			solid
+		)
+	);
+	return {
+		root,
+		step(one, time) {
+			stops(one.brakes);
+			const each = one.blue ? pulses(time) : [0, 0];
+			bulbs.forEach(({ material, halo }, k) => {
+				material.color.setRGB(0.012 + 0.5 * each[k], 0.03 + 1.1 * each[k], 0.13 + 4 * each[k]);
+				halo.visible = each[k] > 0.02;
+				halo.scale.setScalar(0.6 + 3 * each[k]);
+			});
+		},
+		dispose: () => bulbs.forEach(({ material }) => material.dispose())
+	};
+}
+function oncoming(root: Group, nose: number, high: number, wide: number, slim = false) {
+	const size: [number, number, number] = slim ? [0.36, 0.055, 0.05] : [0.34, 0.13, 0.08];
+	root.add(...lamps(nose, high, wide, size, LAMP.white));
 	for (const side of [-1, 1]) root.add(glow('#eaf2ff', 2.6, [side * wide, high, nose + 0.12], 0.9));
 	root.add(pool('#b8c8dc', 7, 26, nose + 12, 0.2));
 }
-function rear(root: Group, tail: number, high: number, wide: number) {
-	root.add(...lamps(-tail, high, wide, [0.2, 0.3, 0.06], LAMP.red));
+function rear(root: Group, tail: number, high: number, wide: number, slim = false) {
+	root.add(...lamps(-tail, high, wide, slim ? [0.13, 0.24, 0.03] : [0.2, 0.3, 0.06], LAMP.red));
 	const stops = [-1, 1].map((side) => glow('#ff2a1c', 1.3, [side * wide, high, -tail - 0.1], 0.9));
 	for (const one of stops) root.add(one);
 	return (brakes: boolean) => stops.forEach((one) => one.scale.setScalar(brakes ? 2 : 0.8));
@@ -627,6 +727,18 @@ const PLATES: Record<SignKind, () => Texture> = {
 	'limit-80': limit('80'),
 	'arrow-left': arrow(-1),
 	'arrow-right': arrow(1),
+	parking: () =>
+		picture(256, 256, (context) => {
+			context.fillStyle = '#eef2f5';
+			context.fillRect(0, 0, 256, 256);
+			context.fillStyle = '#12457f';
+			context.fillRect(10, 10, 236, 236);
+			context.fillStyle = '#eef2f5';
+			context.font = '700 200px "Hanken Grotesk", sans-serif';
+			context.textAlign = 'center';
+			context.textBaseline = 'middle';
+			context.fillText('P', 132, 140);
+		}),
 	triangle: () =>
 		picture(256, 256, (context) => {
 			threeSided(context, 112, '#e02418');
@@ -707,17 +819,22 @@ export class Things {
 	readonly group = new Group();
 	readonly #game: Game;
 	readonly #shown = new Map<number, Shown>();
+	/** Blue light on snow, road, and trees. It's always there, since a light that comes and goes makes all paints anew. */
+	readonly #blue = new PointLight('#2456ff', 0, 70, 1.25);
 	#version = -1;
 
 	constructor(game: Game) {
 		this.#game = game;
+		this.group.add(this.#blue);
 	}
 	#make(thing: Thing): Shown {
 		switch (thing.kind) {
 			case 'car': {
-				const root = car(ESTATE, 'estate', thing.look);
-				oncoming(root, 2.27, 0.68, 0.64);
-				const brakes = rear(root, 2.32, 0.88, 0.7);
+				const root = estate(false, thing.look);
+				// One in a lay-by has its lamps off.
+				if (!thing.wish) return { root };
+				oncoming(root, 2.41, 0.7, 0.64, true);
+				const brakes = rear(root, 2.41, 0.92, 0.75, true);
 				return { root, step: (one) => brakes(one.brakes) };
 			}
 			case 'lorry':
@@ -732,6 +849,8 @@ export class Things {
 				return digger();
 			case 'elk':
 				return elk(thing.form ?? 'cow', thing.look);
+			case 'police':
+				return police(!thing.wish);
 		}
 	}
 	/** `lit`: the headlights are on. */
@@ -754,6 +873,20 @@ export class Things {
 					this.group.add(made.root);
 				}
 		}
+		const { x: here, z: there } = this.#game.car;
+		const near = things
+			.filter(({ blue }) => blue)
+			.sort(
+				(a, b) =>
+					Math.hypot(a.box.x - here, a.box.z - there) - Math.hypot(b.box.x - here, b.box.z - there)
+			)[0];
+		this.#blue.intensity = 0;
+		if (near) {
+			const [left, right] = pulses(time);
+			const { x, z } = near.box;
+			this.#blue.position.set(x, height(road, x, z, near) + 2.1, z);
+			this.#blue.intensity = 55 * Math.max(left, right);
+		}
 		for (const one of things) {
 			const { root, step } = this.#shown.get(one.id)!;
 			const { x, z, heading } = one.box;
@@ -774,7 +907,15 @@ export class Things {
 	/** Makes one of each, so that none has to be made while driving. */
 	warm(): Object3D {
 		const all = new Group();
-		const kinds: Thing['kind'][] = ['car', 'lorry', 'truck', 'tractor', 'board', 'digger'];
+		const kinds: Thing['kind'][] = [
+			'police',
+			'car',
+			'lorry',
+			'truck',
+			'tractor',
+			'board',
+			'digger'
+		];
 		for (const kind of kinds)
 			for (const look of [0, 0.2, 0.4, 0.6, 0.8, 0.99])
 				all.add(this.#make({ kind, look, s: 0 } as Thing).root);

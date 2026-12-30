@@ -3,6 +3,7 @@
 	import type { DriveScene, State } from '../drive/view/scene';
 	import type { Manifest } from '../facts';
 	import Icon from '../ui/Icon.svelte';
+	import Police from '../drive/Police.svelte';
 
 	const BEST = 'drive-best';
 	/** Browsers may forbid keeping things, and then there's no best run. */
@@ -46,6 +47,7 @@
 		board: 'That was the roadworks',
 		digger: 'That was a digger',
 		elk: 'That was an elk',
+		police: 'That was the police, of all cars',
 		tree: 'That was a tree',
 		house: 'That was somebody’s house',
 		bales: 'That was hay, so at least it was soft'
@@ -188,6 +190,7 @@
 			</p>
 		</section>
 
+		{#if phase === 'driving' && !paused && now?.police}<Police word={now.police} />{/if}
 		{#if phase === 'ready'}
 			<div class="card">
 				<h2>Out into the evening</h2>

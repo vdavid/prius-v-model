@@ -7,7 +7,8 @@ export class Sound {
 	readonly #engine = this.#context.createOscillator();
 	readonly #low = this.#context.createOscillator();
 	readonly #motor = this.#context.createOscillator();
-	readonly #levels: Record<'engine' | 'motor' | 'air' | 'snow' | 'skid', GainNode>;
+	readonly #levels: Record<'engine' | 'motor' | 'air' | 'snow' | 'skid' | 'siren', GainNode>;
+	readonly #siren = this.#context.createOscillator();
 	readonly #tone = this.#context.createBiquadFilter();
 	readonly #air = this.#context.createBiquadFilter();
 
@@ -19,7 +20,20 @@ export class Sound {
 			gain.connect(this.#all);
 			return gain;
 		};
-		this.#levels = { engine: level(), motor: level(), air: level(), snow: level(), skid: level() };
+		this.#levels = {
+			engine: level(),
+			motor: level(),
+			air: level(),
+			snow: level(),
+			skid: level(),
+			siren: level()
+		};
+		// Far off and through glass, a siren has only its low part left.
+		const muffled = context.createBiquadFilter();
+		muffled.type = 'lowpass';
+		muffled.frequency.value = 900;
+		this.#siren.type = 'triangle';
+		this.#siren.connect(muffled).connect(this.#levels.siren);
 		this.#all.gain.value = 0;
 		this.#all.connect(context.destination);
 		this.#engine.type = 'sawtooth';
@@ -49,7 +63,7 @@ export class Sound {
 		this.#air.connect(this.#levels.air);
 		band('lowpass', 210, 0.8).connect(this.#levels.snow);
 		band('bandpass', 1250, 5).connect(this.#levels.skid);
-		for (const one of [this.#engine, this.#low, this.#motor, source]) one.start();
+		for (const one of [this.#engine, this.#low, this.#motor, this.#siren, source]) one.start();
 	}
 	step(car: Driving, on: boolean) {
 		const { currentTime } = this.#context;
@@ -77,6 +91,13 @@ export class Sound {
 	/** How much the wheels plow. */
 	plow(much: number) {
 		this.#levels.snow.gain.setTargetAtTime(0.8 * much, this.#context.currentTime, 0.06);
+	}
+	/** A siren that far away, going up and down every four seconds. `Infinity`: none. */
+	siren(far: number, time: number) {
+		const { currentTime } = this.#context;
+		const height = 0.5 - 0.5 * Math.cos((time * Math.PI * 2) / 4);
+		this.#siren.frequency.setTargetAtTime(520 + 620 * height, currentTime, 0.05);
+		this.#levels.siren.gain.setTargetAtTime(0.05 / (1 + (far / 28) ** 2), currentTime, 0.1);
 	}
 	/** The relay of the turn signals. */
 	tick(high: boolean) {

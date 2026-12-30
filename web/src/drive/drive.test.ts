@@ -4,6 +4,7 @@ import { Driving, FLAT } from './driving';
 import { Game } from './game';
 import { touch, type Box } from './hits';
 import { forest, plot } from './land';
+import type { Word } from './patrol';
 import { Pilot } from './pilot';
 import { Hybrid } from './power';
 import { REAL } from './real';
@@ -226,7 +227,7 @@ describe('the game', () => {
 		expect(game.distance).toBe(0);
 	});
 	test('a careful driver gets far, so every way through is fair', () => {
-		const ends = [1, 2, 3, 4, 5, 6].map((seed) => {
+		const ends = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((seed) => {
 			const game = play(seed, 420);
 			return {
 				seed,
@@ -237,6 +238,44 @@ describe('the game', () => {
 		});
 		expect(ends.filter(({ end }) => end)).toEqual([]);
 		for (const { km } of ends) expect(km).toBeGreaterThan(5);
+	});
+	/** Drives until the police say that, and gives the game. */
+	const until = (what: Word['what'], pilot: (game: Game) => Pilot, seeds = 12) => {
+		for (let seed = 1; seed <= seeds; seed++) {
+			const game = new Game(seed);
+			for (let t = 0; t < 300 && !game.end; t += STEP) {
+				game.step(STEP, pilot(game).drive(game));
+				if (game.patrol.word?.what === what) return game;
+			}
+		}
+		throw new Error(`The police never said ${what}`);
+	};
+	test('the police stop who drives much too fast, have a word, and let go', () => {
+		const [calm, fast] = [new Pilot(), new Pilot(112)];
+		const game = until('stop', ({ things, s }) =>
+			things.some((one) => one.kind === 'police' && !one.wish && one.s > s - 5 && one.s < s + 130)
+				? fast
+				: calm
+		);
+		const { kmh, limit } = game.patrol.word!;
+		expect(kmh).toBeGreaterThan(limit + 14);
+		for (let t = 0; t < 40 && game.patrol.word?.what !== 'talk'; t += STEP)
+			game.step(STEP, { gas: 0, brake: game.car.speed > 0.05 ? 0.5 : 0, steer: 0 });
+		expect(game.patrol.word?.what).toBe('talk');
+		expect(game.end).toBeUndefined();
+		for (let t = 0; t < 40; t += STEP) game.step(STEP, calm.drive(game));
+		expect(game.patrol.word).toBeUndefined();
+		expect(game.end).toBeUndefined();
+		expect(game.distance).toBeGreaterThan(0);
+	});
+	test('those in a hurry pass who keeps right, without touching anybody', () => {
+		const pilot = new Pilot();
+		const game = until('pass', () => pilot);
+		const one = game.things.find(({ blue }) => blue)!;
+		expect(one.s).toBeLessThan(game.s);
+		for (let t = 0; t < 120 && one.s < game.s + 40; t += STEP) game.step(STEP, pilot.drive(game));
+		expect(one.s).toBeGreaterThan(game.s + 39);
+		expect(game.end).toBeUndefined();
 	});
 	test('driving straight on ends in the woods, with a soft stop', () => {
 		const game = new Game(2);

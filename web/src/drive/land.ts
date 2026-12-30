@@ -38,7 +38,45 @@ function verge(d: number) {
 	const ditch = -0.45 * smooth(0.9, 2.8, out) * (1 - smooth(4.4, EDGE - HALF, out));
 	return bank + ditch;
 }
+/** Each stretch of that length may have one lay-by. */
+export const POCKETS = 1500;
+export interface Pocket {
+	s: number;
+	side: 1 | -1;
+	holds: 'police' | 'car' | 'nothing';
+}
+/** Where one can stop beside the road: a plowed strip, on straight parts only. */
+export function pocketAt(road: Road, k: number): Pocket | undefined {
+	if (k < 0) return;
+	const known = road.pockets.get(k);
+	if (known !== undefined) return known ?? undefined;
+	const of = (n: number) => hash(k, road.seed, n);
+	const s = (k + 0.35 + 0.5 * of(70)) * POCKETS;
+	let straight = true;
+	for (let on = -60; on <= 60; on += 10)
+		if (Math.abs(road.at(s + on).curve) > 1 / 500) straight = false;
+	const what = of(71);
+	const holds = what < 0.5 ? 'police' : what < 0.75 ? 'car' : 'nothing';
+	const made: Pocket | undefined = straight
+		? { s, side: of(72) < 0.72 ? -1 : 1, holds }
+		: undefined;
+	road.pockets.set(k, made ?? null);
+	return made;
+}
+/** 1 in a lay-by, 0 outside of it. */
+export function pocket(road: Road, s: number, d: number) {
+	if (Math.abs(d) > HALF + 5.5 || s < 0) return 0;
+	const one = pocketAt(road, Math.floor(s / POCKETS));
+	if (!one || d * one.side < 0) return 0;
+	const long = smooth(26, 14, Math.abs(s - one.s));
+	return long * smooth(HALF + 5.2, HALF + 3.6, Math.abs(d));
+}
 export function height(road: Road, x: number, z: number, at = road.find(x, z)) {
+	const flat = pocket(road, at.s, at.d);
+	if (flat) return mix(land(road, x, z, at), road.at(at.s).y - 0.01, flat);
+	return land(road, x, z, at);
+}
+function land(road: Road, x: number, z: number, at: { s: number; d: number }) {
 	const free = smooth(HALF, EDGE, Math.abs(at.d));
 	if (free === 1) return hills(x, z);
 	return mix(road.at(at.s).y, hills(x, z), free) + verge(at.d);

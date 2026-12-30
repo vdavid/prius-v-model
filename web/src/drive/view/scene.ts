@@ -23,6 +23,7 @@ import { loadJson, loadPack } from '../../car/pack';
 import type { Manifest, PartFacts } from '../../facts';
 import { Game, type End, type Phase } from '../game';
 import { height } from '../land';
+import type { Word } from '../patrol';
 import { Pilot } from '../pilot';
 import type { Mode } from '../power';
 import { clamp, mix } from '../random';
@@ -59,6 +60,7 @@ export interface State {
 	uses?: number;
 	end?: End;
 	signal: 'left' | 'right' | undefined;
+	police?: Word;
 }
 export interface Told {
 	onload(loaded: number, all: number): void;
@@ -340,7 +342,8 @@ export class DriveScene {
 			distance,
 			uses,
 			end,
-			signal: this.#signal?.side
+			signal: this.#signal?.side,
+			police: this.#game.patrol.word
 		});
 	}
 
@@ -536,6 +539,7 @@ export class DriveScene {
 		if (this.#sound && !this.#paused) {
 			this.#sound.step(car, this.#loud);
 			this.#sound.plow(ground.snow * Math.min(car.kmh / 40, 1));
+			this.#sound.siren(this.#game.patrol.siren, this.#time);
 		}
 		this.#renderer.render(this.#scene, camera);
 	}
@@ -596,6 +600,7 @@ export class DriveScene {
 			dip: car.dip,
 			hubs,
 			snow: this.#game.snowing,
+			police: this.#game.patrol.word,
 			things: things.map(({ kind, s: at }) => [kind, Math.round(at - s)])
 		};
 	}

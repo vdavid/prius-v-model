@@ -22,7 +22,13 @@ export class Pilot {
 			(goal = Math.min(goal, Math.max(speed, 0) + Math.sqrt(2 * 3 * Math.max(gap - near, 0))));
 		// What stands or crawls in the right lane.
 		const slow = things.filter(
-			(one) => one.kind !== 'elk' && one.wish >= 0 && one.d < 0.5 && one.s > s - 10
+			(one) =>
+				one.kind !== 'elk' &&
+				!one.blue &&
+				one.wish >= 0 &&
+				one.d < 0.5 &&
+				one.d > -HALF - 1 &&
+				one.s > s - 10
 		);
 		const next = slow.filter((one) => one.s - front < 40 + car.speed);
 		if (next.length) {
@@ -57,7 +63,7 @@ export class Pilot {
 		const more = goal - car.speed;
 		return {
 			gas: more > 0 ? clamp(more * 0.6, 0.06, 0.8) : 0,
-			brake: more < -0.4 && car.speed > 0.1 ? clamp(-more * 0.35, 0, 1) : 0,
+			brake: (more < -0.4 || goal < 0.1) && car.speed > 0.1 ? clamp(-more * 0.35, 0, 1) : 0,
 			steer
 		};
 	}
