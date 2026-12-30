@@ -190,7 +190,7 @@ def meter():
     for x, z in ((-120, 1075), (120, 1075)):
         more.boss(geo, BLACK, more.facing(C(x, 1046, 1040), C(0, -1, 0)), 0, 0, 12)
     more.plug(geo, C(40, 1085, 1055), C(0, 0, 1), C(0, 1, 0), 38, 14, 24, 'plastic-white', 20)
-    more.sticker(geo, more.facing(C(-90, 1080, 1056.4), C(0, 0, 1)), 60, 22, 'code')
+    more.label(geo, more.facing(C(-90, 1080, 1056.4), C(0, 0, 1)), 'unread-code')
     node('dash-meter', ROOT, C(0, 1082, 1004), geo, out=[0, 0.2, -0.24])
     # What holds the hood's front, below the pad.
     geo = Geo()
@@ -358,7 +358,7 @@ def shifter():
     # The unit behind the panel: a molded box on three feet, with its computer's plug.
     more.housing(geo, home @ Matrix.Translation((0, 0, -20)) @ Matrix.Rotation(math.pi, 4, 'Y'), fillet([(-38, -34), (38, -34), (38, 34), (-38, 34)], 8), 0, 84, BLACK, 4, 8, 4, [(-34, -39), (34, -39), (0, 39)], 6, (3, 2), 3, '>PA66-GF30<', BLACK)
     more.plug(geo, home @ Vector((20, 36, -80)), home.to_3x3() @ Vector((0, 1, 0)), home.to_3x3() @ Vector((0, 0, -1)), 26, 12, 22, 'plastic-white', 8)
-    more.sticker(geo, home @ Matrix.Translation((-39, 0, -62)) @ Matrix.Rotation(-math.pi / 2, 4, 'Y'), 30, 20, 'code')
+    more.label(geo, home @ Matrix.Translation((-39, 0, -62)) @ Matrix.Rotation(-math.pi / 2, 4, 'Y'), 'unread-code', 32)
     # Its plate with the slot that shows in the gate.
     slab(geo, GLOSS, fillet([(-33, 25), (13, 24), (30, -22), (24, -30), (-20, -29), (-26, -20)], 5), 2, home @ Matrix.Translation((0, 0, -14)), [fillet([(-24, 8), (-8, 8), (-8, 20), (2, 20), (2, -24), (-8, -24), (-8, -6), (-24, -6)], 2)])
     node('shift-unit', ROOT, pivot, more.has(geo, 'molding'), out=[0.05, -0.02, -0.16])
@@ -402,7 +402,7 @@ def radio():
         prism(geo, 'aluminum-machined', ST.on(x, 999.5, 0), -5, 5, -1, 1, -0.5, 0.8, 0.3)
     prism(geo, BLACK, ST.on(-37, 960, -8), -92, 92, -48, 48, -150, -4, 3)
     more.plug(geo, ST.on(-10, 960, -150) @ Vector((0, 0, -8)), ST.on(-37, 960).to_3x3() @ Vector((0, 0, -1)), Vector((0, 0, 1)), 46, 20, 22, 'plastic-gray', 20)
-    more.sticker(geo, ST.on(-70, 975, -158.2) @ Matrix.Rotation(math.pi, 4, 'Y'), 60, 30, 'code')
+    more.label(geo, ST.on(-70, 975, -158.2) @ Matrix.Rotation(math.pi, 4, 'Y'), 'unread-code')
     more.fins(geo, BLACK, ST.on(-90, 960, -158) @ Matrix.Rotation(math.pi, 4, 'Y'), -28, 28, -30, 0, 10)
     for side, words, x0, x1 in (('l', ('MEDIA', 'SETUP', 'CAR', 'PHONE'), 78, 45), ('r', ('EJECT', 'RADIO', '>', '<'), -120, -151)):
         for k, word in enumerate(words):
@@ -446,7 +446,7 @@ def climate_panel():
         prism(geo, 'label-yellow' if word == 'A/C' else INK, a, -3, 3, 5.2, 6.2, 1.3, 1.6, 0.05)
     prism(geo, BLACK, ST.on(-37, 868, -6), -88, 88, -36, 36, -34, 0, 2)
     more.plug(geo, ST.on(20, 868, -40).translation, ST.on(20, 868).to_3x3() @ Vector((0, 0, -1)), Vector((0, 0, 1)), 40, 12, 20, 'plastic-white', 16)
-    more.sticker(geo, ST.on(-60, 868, -40.3) @ Matrix.Rotation(math.pi, 4, 'Y'), 50, 24, 'code')
+    more.label(geo, ST.on(-60, 868, -40.3) @ Matrix.Rotation(math.pi, 4, 'Y'), 'climate-panel')
     text(geo, ST.on(-112, 881, 0.1), 'AIR BAG', 3.4, 'label-yellow')
     node('dash-climate-panel', ROOT, C(-37, 865, 540), more.has(geo, 'molding'), out=[0, 0, -0.32])
     at = ST.on(-36, 855, 0)
@@ -627,7 +627,7 @@ def driver_side():
     here = more.facing(C(296, 752, 734), C(0, 0.1, 1), C(1, 0, 0))
     more.housing(geo, here, fillet([(-120, -40), (120, -40), (120, 40), (-120, 40)], 6), -14, 16, STEEL, 5, 10, 2, [(-126, 0), (126, 0)], 6, (0, 0), 3, '', STEEL)
     more.plug(geo, here @ Vector((90, 0, 16)), here.to_3x3() @ Vector((0, 0, 1)), here.to_3x3() @ Vector((0, 1, 0)), 20, 12, 18, 'plastic-yellow', 2)
-    more.sticker(geo, here @ Matrix.Translation((-40, 0, 16.2)), 60, 30, 'warning')
+    more.label(geo, here @ Matrix.Translation((-40, 0, 16.2)), 'unread-warning')
     node('knee-airbag', ROOT, C(306, 766, 710), more.has(geo), out=[0, -0.05, -0.26])
     # What closes the driver's end strip below the vent, where cars with a head-up display have its switches.
     face = [(617, 923), (704, 923), (709, 897), (621, 893)]
@@ -728,7 +728,7 @@ def passenger_airbag():
     lathe(geo, 'aluminum-machined', [(40, 42), (40, 52), (36, 58), (12, 60), (0.1, 60)], here, 40)
     more.plug(geo, here @ Vector((0, 0, 60)), here.to_3x3() @ Vector((0, 0, 1)), here.to_3x3() @ Vector((0, 1, 0)), 20, 14, 16, 'plastic-yellow', 2)
     more.body(geo, 'plastic-white', here @ Matrix.Rotation(math.pi, 4, 'Y'), rect(-130, 130, -52, 52, 14), 26, 46, 8)
-    more.sticker(geo, here @ Matrix.Translation((90, 0, 44.2)), 66, 40, 'warning')
+    more.label(geo, here @ Matrix.Translation((90, 0, 44.2)), 'unread-warning', 66)
     node('passenger-airbag', ROOT, C(-400, 1000, 905), more.has(geo), out=[-0.05, 0.2, 0.1])
 
 

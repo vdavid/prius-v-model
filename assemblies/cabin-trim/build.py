@@ -172,6 +172,13 @@ def visor(s, side):
     here = more.facing(up, n, p2 - p1)
     slab(geo, GRAY, rect(-88, 88, -44, 44, 9), 3, here @ Matrix.Translation((0, 0, 0)), [rect(-66, 66, -34, 34, 5)])
     prism(geo, 'chrome', here, -66, 66, -34, 34, -1, 1.2, 0.3)
+    if s < 0:
+        # The passenger's has the airbag's warning on both sides, by the manual: in the middle of the plain side, and small beside the mirror.
+        q1, q2, q3 = (C(*(face_down(mid[0] + dx, mid[1] + dz) + [0, -11.2, 0])) for dx, dz in ((-60, -27), (60, -27), (0, 27)))
+        n_ = (q2 - q1).cross(q3 - q1).normalized()
+        n_ = n_ if n_.z < 0 else -n_
+        more.label(geo, more.facing((q1 + q2) / 4 + q3 / 2, n_, p2 - p1), 'visor-airbag')
+        more.label(geo, here @ Matrix.Translation((122, 0, 0)), 'visor-airbag', 62)
     node(f'look-visor-{side}', f'visor-{side}', corner, more.has(geo, 'stitches', 'molding', 'weave'))
     lid = slab(Geo(), GRAY, rect(-67, 67, -35, 35, 4), 1.6, here @ Matrix.Translation((0, 0, 1.6)))
     prism(lid, GRAY, here, 52, 60, -14, 14, 3, 4.6, 0.8)
@@ -435,7 +442,7 @@ def curtain_airbags():
         a, b = C(s * (lining_edge(-1230)[0] + 6), lining_edge(-1230)[1] + 32, -1230), C(s * (lining_edge(-1480)[0] + 6), lining_edge(-1480)[1] + 34, -1480)
         lathe(geo, 'steel-galvanized', [(6, -30), (10, -10), (15, 0), (15, (b - a).length - 8), (12, (b - a).length), (0.1, (b - a).length)], more.facing(a, b - a), 24)
         more.plug(geo, b, (b - a).normalized(), C(0, 1, 0), 14, 10, 14, 'plastic-yellow', 2)
-        more.sticker(geo, more.facing(a.lerp(b, 0.5) + C(-s * 15.2, 0, 0), C(-s, 0, 0)), 60, 14, 'warning')
+        more.label(geo, more.facing(a.lerp(b, 0.5) + C(-s * 15.2, 0, 0), C(-s, 0, 0)), 'unread-tag', 36)
         node(f'curtain-airbag-{side}', ROOT, C(s * 540, 1470, -300), more.has(geo, 'molding', 'pressing'), out=[-s * 0.1, -0.2, 0])
 
 

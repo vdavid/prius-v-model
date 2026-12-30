@@ -193,7 +193,7 @@ def compressor():
     for k in range(6):
         box(g, ALU, x0 + 74 - 8 + 3.2 * k - 0.5, x0 + 74 - 8 + 3.2 * k + 0.5, top, top + 12, z - 14.6, z - 13.6, 0.1)
     # Label and drain screw on the round end.
-    D.sticker(g, toward((x0 - 0.2, y + 6, z), (-1, 0, 0), (0, 0, 1)), 44, 24, 'text', seed=4)
+    D.label(g, toward((x0 - 0.2, y + 6, z), (-1, 0, 0), (0, 0, 1)), 'compressor-type')
     lathe(g, 'steel-zinc-plated', [(8, 0), (8, 1.4), (6.5, 2)], toward((x0 + 1, y - 26, z + 10), (-1, 0, 0)), 24)
     return D.has(g, 'casting', 'machined', 'sticker', 'bolt', 'plug')
 
@@ -220,7 +220,7 @@ def cable():
     D.loom(g, points, 15.8)
     for at, way in ((points[3], (1, 0.05, 0)), (points[7], (0.1, 1, 0.05))):
         D.tie(g, at, way, 16)
-    D.sticker(g, toward(points[5] + V((0, 0, 8.2)), (0, 0, 1), (0.9, 0.4, 0)), 22, 9, 'number')
+    D.label(g, toward(points[5] + V((0, 0, 8.2)), (0, 0, 1), (0.9, 0.4, 0)), 'unread-tag', 22)
     return D.has(g, 'loom', 'plug')
 
 
@@ -282,7 +282,7 @@ def condenser():
     # The receiver's strap, and its label.
     revolve(g, ALU, [(RECEIVER['r'] - 0.3, -9), (RECEIVER['r'] + 1.6, -9), (RECEIVER['r'] + 1.6, 9), (RECEIVER['r'] - 0.3, 9)], toward((RECEIVER['x'], y + h + 12, z + 4), (0, 1, 0)), 32)
     box(g, STEEL, w + 6, RECEIVER['x'] - RECEIVER['r'] + 1, y + h + 4, y + h + 20, z - 10, z - 7.5, 0.4)
-    D.sticker(g, toward((RECEIVER['x'], 480, z + 4 + RECEIVER['r'] + 0.15), (0, 0, 1), (0, 1, 0)), 50, 11, 'code')
+    D.label(g, toward((RECEIVER['x'], 480, z + 4 + RECEIVER['r'] + 0.15), (0, 0, 1), (0, 1, 0)), 'unread-tag', 28)
     return D.has(g, 'casting', 'machined', 'bolt', 'pressing', 'pipe', 'holes', 'beads')
 
 

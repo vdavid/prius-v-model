@@ -132,7 +132,7 @@ def heater_case():
         for s in (-9, 9):
             box(g, CASE, x + s - 1, x + s + 1, y - 14, y + 8, 866, 871.5, 0.4)
     D.raised(g, CASE, toward((-105, 675, 864.5), (0, 0, -1), (-1, 0, 0)), '>PP-T20<', 7)
-    D.sticker(g, toward((108, 660, 864.6), (0, 0, -1), (-1, 0, 0)), 34, 22, 'code')
+    D.label(g, toward((108, 660, 864.6), (0, 0, -1), (-1, 0, 0)), 'unread-code', 36)
     for y in (560, 610, 660, 710, 850):
         for x in (X + T, -X - T):
             way = 1 if x > 0 else -1
@@ -212,7 +212,7 @@ def expansion_valve():
     lathe(g, 'steel-bare', [(8, 0), (8, 3), (14, 6), (15, 8), (15, 11), (8, 14), (3, 14.5)], toward((x, y + 26.5, z), (0, 1, 0)), 28)
     lathe(g, 'copper', [(1.6, 14), (1.6, 18), (1, 20)], toward((x, y + 26.5, z), (0, 1, 0)), 12)
     D.bolt(g, (x + 9, y, z - 8.5), (0, 0, -1), 5)
-    D.sticker(g, toward((x + 14.2, y - 8, z), (1, 0, 0), (0, 0, -1)), 12, 9, 'number')
+    D.label(g, toward((x + 14.2, y - 8, z), (1, 0, 0), (0, 0, -1)), 'unread-tag', 13)
     return D.has(g, 'machined', 'casting', 'sticker', 'plug', 'bolt', 'holes')
 
 
@@ -283,7 +283,7 @@ def warmer():
     box(head := Geo(), CASE, -13, 13, X - 1, X + 16, -7, 7, 1.5)
     box(head, BLACK, -20, 20, X + 3, X + 6, -12, 12, 1)
     g.put(head, place)
-    D.sticker(g, place @ toward((0, X + 16.2, 0), (0, 1, 0), (1, 0, 0)), 22, 9, 'text')
+    D.label(g, place @ toward((0, X + 16.2, 0), (0, 1, 0), (1, 0, 0)), 'unread-tag', 22)
     start = place @ V((0, X + 12, 6))
     D.taped(g, P(start, start + V((-4, -8, 0)), (-164, 720, 890), (-162, 660, 886), (-162, 612, 882)), 7, 'tape-cloth')
     D.wires(g, P((-162, 616, 882), (-163, 600, 882), (-164, 584, 882)), 6, 2)
@@ -632,7 +632,7 @@ def computer():
     slab(g, BLACK, fillet([(6, 50), (30, 50), (28, 76), (8, 76)], 5), 5, place, [circle(18, 68, 3.4, 14)], 0.6)
     D.ribs(g, BLACK, place, 8, 28, 52, 62, 9, 3, 0, 4)
     D.bolt(g, place @ V((18, 68, 5)), (1, 0, 0), 5)
-    D.sticker(g, place @ Matrix.Translation((18, -14, 26.1)) @ Matrix.Rotation(math.pi / 2, 4, 'Z'), 44, 24, 'code')
+    D.label(g, place @ Matrix.Translation((18, -14, 26.1)) @ Matrix.Rotation(math.pi / 2, 4, 'Z'), 'computer-climate')
     return D.has(g, 'molding', 'plug', 'sticker', 'bolt')
 
 

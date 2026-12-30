@@ -114,7 +114,7 @@ def airbag():
     here = flat(14) @ Matrix.Rotation(math.pi, 4, 'Y')
     more.housing(geo, here, fillet([(-48, -48), (48, -48), (52, 40), (-52, 40)], 10), 0, 15, 'steel-galvanized', 4, 6, 2, [(-52, 0), (52, 0)], 6, (0, 0), 3, '', 'steel-galvanized')
     more.plug(geo, here @ Vector((30, 20, 15)), here.to_3x3() @ Vector((0, 0, 1)), here.to_3x3() @ Vector((0, 1, 0)), 16, 10, 9, 'plastic-yellow', 2, tail=8)
-    more.sticker(geo, here @ Matrix.Translation((-22, 10, 15.2)), 36, 20, 'warning')
+    more.label(geo, here @ Matrix.Translation((-22, 10, 15.2)), 'unread-warning', 38)
     node('wheel-airbag', ROOT, flat(20).translation, more.has(geo, 'molding'), out=[0, 0.1, -0.3])
 
 
@@ -172,7 +172,7 @@ def column():
     geo = Geo()
     slab(geo, BLACK, rect(-47, 47, -42, 38, 14), 40, at(118, 0, 0), [circle(0, 0, 33, 32)], bevel=2)
     more.plug(geo, at(116, 0, 36).translation, at(0).to_3x3() @ Vector((0, 0, -1)), at(0).to_3x3() @ Vector((0, 1, 0)), 28, 8, 14, 'plastic-white', 12)
-    more.sticker(geo, at(92, 0, 38.2) @ Matrix.Rotation(-math.pi / 2, 4, 'X'), 40, 16, 'code')
+    more.label(geo, at(92, 0, 38.2) @ Matrix.Rotation(-math.pi / 2, 4, 'X'), 'unread-code', 38)
     node('column-switches', root, at(92).translation, more.has(geo, 'molding'), out=[0, 0.02, -0.16])
     # Lights on the left, wipers on the right, and the short one for the cruise control below that.
     for name, s, y, long, words in (('lights', -1, 16, 128, 'AUTO'), ('wipers', 1, 16, 128, 'AUTO'), ('cruise', 1, -44, 92, 'RES')):
