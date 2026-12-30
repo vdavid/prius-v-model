@@ -22,6 +22,7 @@ A cast or molded part whose free surface comes from a photo, by an image-to-3D m
     - `stiff`: how hard it resists being stretched to the landmarks. Its depth is a guess of the model, so 0.002 is fine with landmarks at two depths.
     - `solid_behind: true`: what the camera saw is a skin, and all behind it, within `only`, is solid. For covers, which the model leaves open at the back.
 - `ours`: how much ours counts everywhere, 0.03 when left out. Near 0 when ours is only rough. `ours_in`: zones that are ours alone.
+- `room`: neighbors in the same model, by node, and how many mm stay free around each. `hybrid/clash.py <part>` says which ones it runs into.
 - `flat`: faces to make flat: `at`, `way`, `radius`. `then`: exact solids to `add` and `cut`, in order: `[[from], [to], radius]` is a rod, with a second radius a ring, and `[[low], [high]]` a box.
 - `paint`: where another material starts. `voxel`, `triangles`, `seam` (mm over which zones blend), `look` (photos and their `view`, for the comparison).
 

@@ -11,6 +11,7 @@ Where they meet, they blend. Then flat faces get flat, exact holes get cut, and 
 """
 import json
 import os
+import subprocess
 import sys
 
 import fast_simplification
@@ -170,6 +171,14 @@ for zone in recipe.get('ours_in', []):
     from_photos *= 1 - k
 near = np.abs(mixed) < h
 print(f'{100 * from_photos[near].mean():.0f}% of the surface comes from the photos')
+if recipe.get('room'):
+    # Neighbors get their room: how many mm stay free around each.
+    text = subprocess.run(['node', os.path.join(shapes.here, 'ours.mjs'), os.path.join(shapes.root, recipe['model']), json.dumps({'nodes': recipe['nodes'], 'about': recipe.get('about') or recipe['nodes'][0], 'others': True})], capture_output=True, text=True, check=True).stdout
+    for other, free in recipe['room'].items():
+        pieces_of = [trimesh.Trimesh(np.array(one['points']).reshape(-1, 3), np.array(one['faces']).reshape(-1, 3)) for one in json.loads(text) if one['name'] == other]
+        if not pieces_of:
+            raise SystemExit(f'room: no node {other}')
+        mixed = np.maximum(mixed, free - field(trimesh.util.concatenate(pieces_of))[0])
 mixed = gaussian_filter(mixed.reshape(size), recipe.get('soften', 0.5))
 v, f, _, _ = marching_cubes(np.pad(mixed, 1, constant_values=far), 0)
 mesh = trimesh.Trimesh((v - 1) * h + lo, f[:, ::-1])

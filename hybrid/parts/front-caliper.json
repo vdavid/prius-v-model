@@ -1,0 +1,218 @@
+{
+ "model": "assemblies/brakes-and-wheels/brakes-and-wheels.glb",
+ "nodes": [
+  "front-caliper"
+ ],
+ "exact": [
+  "iron-machined",
+  "rubber"
+ ],
+ "triangles": 36000,
+ "look": [
+  {
+   "photo": "private/photos/by-number/47750-42091/a-1.jpg",
+   "view": [
+    0,
+    10,
+    90
+   ]
+  },
+  {
+   "photo": "private/photos/by-number/47750-42091/c-1.jpg",
+   "view": [
+    20,
+    25,
+    55
+   ]
+  },
+  {
+   "photo": "private/photos/by-number/47750-42091/b-3.jpg",
+   "view": [
+    258,
+    8,
+    85
+   ]
+  }
+ ],
+ "views": [
+  {
+   "shape": "front-caliper.47750-42091-a-1",
+   "seen": [
+    0,
+    0,
+    1
+   ],
+   "stiff": 0.03,
+   "everywhere": 1,
+   "fit": {
+    "lower eye": [
+     [
+      0.195,
+      0.45,
+      0.01
+     ],
+     [
+      -81,
+      -80,
+      36
+     ]
+    ],
+    "upper eye": [
+     [
+      0.215,
+      -0.44,
+      0.01
+     ],
+     [
+      -81,
+      87,
+      3
+     ]
+    ],
+    "outer edge, low": [
+     [
+      "+z",
+      -0.37,
+      0.28
+     ],
+     [
+      "+z",
+      40,
+      -48
+     ]
+    ],
+    "outer edge, high": [
+     [
+      "+z",
+      -0.37,
+      -0.3
+     ],
+     [
+      "+z",
+      40,
+      52
+     ]
+    ],
+    "outer edge, middle": [
+     [
+      "+z",
+      -0.37,
+      -0.02
+     ],
+     [
+      "+z",
+      40,
+      2
+     ]
+    ],
+    "ridge, low": [
+     [
+      "+z",
+      -0.02,
+      0.17
+     ],
+     [
+      "+z",
+      -36,
+      -22
+     ]
+    ],
+    "ridge, high": [
+     [
+      "+z",
+      -0.02,
+      -0.22
+     ],
+     [
+      "+z",
+      -36,
+      38
+     ]
+    ]
+   },
+   "not": [
+    {
+     "rod": [
+      [
+       -125,
+       0,
+       0
+      ],
+      [
+       -36,
+       0,
+       0
+      ],
+      41
+     ]
+    },
+    {
+     "box": [
+      [
+       33,
+       18,
+       -40
+      ],
+      [
+       60,
+       80,
+       12
+      ]
+     ]
+    },
+    {
+     "box": [
+      [
+       33,
+       -80,
+       -40
+      ],
+      [
+       60,
+       18,
+       24
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "ours_in": [
+  {
+   "rod": [
+    [
+     -96,
+     87,
+     3
+    ],
+    [
+     -68,
+     87,
+     3
+    ],
+    13
+   ]
+  },
+  {
+   "rod": [
+    [
+     -96,
+     -80,
+     36
+    ],
+    [
+     -68,
+     -80,
+     36
+    ],
+    13
+   ]
+  }
+ ],
+ "smooth": 14,
+ "room": {
+  "front-brake-disc": 2.5,
+  "front-brake-pad-inner": 0.8,
+  "front-brake-pad-outer": 0.8
+ }
+}
