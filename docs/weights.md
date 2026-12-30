@@ -4,14 +4,14 @@ Made by `node blender/weigh.mjs`, never by hand. Volume times density for what i
 
 ## The car
 
-- As drawn: **1618 kg**. The real one: 1,495 to 1,565 kg.
-- Best guess of what's modeled: **1189 kg, 78% of the car**. For that, parts have their published weight if there is one, what's drawn solid gets the usual wall of its material, and fluids are in. The rest isn't modeled, or its walls are thicker in the real car.
-- 316 kg of what's drawn are open sheets, whose wall we chose: ± 30%.
+- As drawn: **1607 kg**. The real one: 1,495 to 1,565 kg.
+- Best guess of what's modeled: **1187 kg, 78% of the car**. For that, parts have their published weight if there is one, what's drawn solid gets the usual wall of its material, and fluids are in. The rest isn't modeled, or its walls are thicker in the real car.
+- 317 kg of what's drawn are open sheets, whose wall we chose: ± 30%.
 - **Most of what's missing is the body's frame**: ours is a simplified one of a few bars. The bare body of a Toyota Venza, which is 200 kg heavier than this car, weighs 386 kg (EPA's study by FEV, P100EW1M).
 
 By assembly, as drawn and as our best guess, in kg:
 
-- `body-shell`: 405, 112
+- `body-shell`: 394, 109
 - `fluids`: 0.00, 50
 - `steering-and-suspension`: 179, 133
 - `dashboard`: 45, 22
@@ -43,7 +43,7 @@ By assembly, as drawn and as our best guess, in kg:
 - `console`: 4.5, 4.2
 - `intake`: 7.2, 7.0
 - `tailgate`: 17, 17
-- `floor-cable`: 3.6, 3.5
+- `floor-cable`: 3.5, 3.4
 - `lamps`: 4.6, 4.5
 - `oil`: 1.4, 1.4
 - `glass`: 66, 66
@@ -117,7 +117,7 @@ By how much of the car it is. Shops may weigh the box too.
 
 Closed bodies with a wall that nobody makes of that material. In brackets: what it would weigh with the usual wall. Some are blocks on purpose, since nobody opens them (motors, computers). Those need a comment and no change.
 
-- `body-shell` (body-shell): 405 kg (112), 8 mm thick on average, paint-car
+- `body-shell` (body-shell): 394 kg (109), 7 mm thick on average, paint-car
 - `rear-axle-arm` (steering-and-suspension): 25 kg (4.9), 17 mm thick on average, paint-black
 - `rear-axle-arm@right` (steering-and-suspension): 25 kg (4.9), 17 mm thick on average, paint-black
 - `passenger-airbag` (dashboard): 20 kg (1.9), 21 mm thick on average, steel-galvanized. Also above

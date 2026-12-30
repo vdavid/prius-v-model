@@ -36,12 +36,28 @@ export function lid({ hinge, middle, kg, on, body, struts = 2, force = 555, long
 
 const mm = (v) => Math.round(v), kilo = (v) => (v >= 10 ? v.toFixed(0) : v.toFixed(1));
 
+/** The parts below these nodes: what goes along when they move. `[[assembly, node]]`. */
+async function below(list) {
+	const out = new Set();
+	for (const [assembly, top] of list) (await open(join(root, 'assemblies', assembly, `${assembly}.glb`))).nodes.get(top).traverse((one) => one.getName() && out.add(one.getName().replace(/^look-/, '')));
+	return out;
+}
+const node = async (assembly, name) => (await open(join(root, 'assemblies', assembly, `${assembly}.glb`))).nodes.get(name).getWorldTranslation().map((v) => v * 1000);
+
+/** The tailgate as `lid` wants it: its weight with all that hangs on it, its hinge, and both ends of a strut. */
+export async function tailgate(all) {
+	const up = await below([['body', 'tailgate'], ['tailgate', 'tailgate-insides'], ['glass', 'glass-on-tailgate'], ['lamps', 'lamps-on-tailgate']]);
+	const gate = balance(believed(all ?? (await car())).filter(({ name }) => up.has(name) && !/^tailgate-strut-(left|right|rod)/.test(name)));
+	const hinge = await node('body', 'tailgate'), on = await node('tailgate', 'tailgate-strut-left'), body = await node('tailgate', 'tailgate-strut-rod-left');
+	const { sizes: { length, stroke } } = parts().get('tailgate-strut');
+	return { hinge: hinge.slice(1), middle: gate.at.slice(1), kg: gate.kg, on: on.slice(1), body: body.slice(1), long: length.value, stroke: stroke.value, gate, closed: Math.hypot(on[1] - body[1], on[2] - body[2]), wide: parts().get('tailgate-panel').motion[0].limits.max };
+}
+
 async function main() {
 	const all = await car(), real = believed(all), say = [];
 	const byName = (test) => real.filter(({ name }) => test(name));
 	const middle = (test) => balance(byName(test));
 	const list = parts(), size = (id, key) => list.get(id).sizes[key].value;
-	const node = async (assembly, name) => (await open(join(root, 'assemblies', assembly, `${assembly}.glb`))).nodes.get(name).getWorldTranslation().map((v) => v * 1000);
 	say.push('# Does it balance?', '', 'Made by `node blender/balance.mjs`, never by hand. How sure it is: [modeling.md](modeling.md), "Does it balance?". Weights are the best guess of [weights.md](weights.md).', '');
 
 	// ---- The car on its wheels.
@@ -73,24 +89,14 @@ async function main() {
 	say.push('');
 
 	// ---- The tailgate.
-	/** The parts below these nodes: what goes along when they move. */
-	const below = async (list) => {
-		const out = new Set();
-		for (const [assembly, top] of list) (await open(join(root, 'assemblies', assembly, `${assembly}.glb`))).nodes.get(top).traverse((one) => one.getName() && out.add(one.getName().replace(/^look-/, '')));
-		return out;
-	};
-	const up = await below([['body', 'tailgate'], ['tailgate', 'tailgate-insides'], ['glass', 'glass-on-tailgate'], ['lamps', 'lamps-on-tailgate']]), gate = middle((name) => up.has(name) && !name.startsWith('tailgate-strut-left') && !name.startsWith('tailgate-strut-right') && !name.startsWith('tailgate-strut-rod'));
-	const hinge = await node('body', 'tailgate'), on = await node('tailgate', 'tailgate-strut-left'), body = await node('tailgate', 'tailgate-strut-rod-left');
-	const long = size('tailgate-strut', 'length'), stroke = size('tailgate-strut', 'stroke'), closed = Math.hypot(on[1] - body[1], on[2] - body[2]);
-	const given = { hinge: hinge.slice(1), middle: gate.at.slice(1), kg: gate.kg, on: on.slice(1), body: body.slice(1), long, stroke };
-	const wide = list.get('tailgate-panel').motion[0].limits.max;
+	const given = await tailgate(all), { gate, closed, long, stroke, wide } = given;
 	say.push('## The tailgate', '', `It weighs ${kilo(gate.kg)} kg here with glass, lining, lock, and spoiler (± 25%, since most of it are open sheets), with its middle at (${gate.at.map(mm).join(', ')}). Two struts of 555 N each, published. They push up to 30% harder when closed, as such struts do. A strut is ${mm(closed)} mm long when closed, and ${mm(long - stroke)} by its makers.`, '', 'Opened by, needs, struts give, holds up to:', '');
 	const steps = [];
 	for (let angle = 0; angle < wide + 5; angle += 10) { const a = Math.min(angle, wide), one = lid(given, a); steps.push({ a, ...one }); }
 	const line = (one) => `- ${mm(one.a)}°: ${mm(one.needs)} Nm, ${mm(one.gives)} Nm, ${mm((gate.kg * one.gives) / one.needs)} kg${one.gives < one.needs ? '. **It falls**' : '. It rises'}`;
 	say.push(...steps.map(line), '');
 	const lift = steps.find((one) => one.gives >= one.needs), top = steps.at(-1), cold = (263 / 293) * top.gives;
-	say.push(`- ${!lift ? '**It never holds itself up**' : lift.a ? `It lifts itself from about ${mm(lift.a)}° on. Below that one has to lift it, and it falls shut` : 'It lifts itself from the start, as soon as the lock lets go'}. The real one stays up by itself, too.`, `- Wide open it could weigh ${mm((gate.kg * top.gives) / top.needs)} kg, and at −10 °C ${mm((gate.kg * cold) / top.needs)} kg, since cold gas pushes less.`, `- At its lower edge, closed, ${steps[0].needs > steps[0].gives ? `a hand has to lift with ${mm(((steps[0].needs - steps[0].gives) * 1000) / (hinge[1] - 700))} N` : `the struts push it open with ${mm(((steps[0].gives - steps[0].needs) * 1000) / (hinge[1] - 700))} N, which the lock holds`}.`, '');
+	say.push(`- ${!lift ? '**It never holds itself up**' : lift.a ? `It lifts itself from about ${mm(lift.a)}° on. Below that one has to lift it, and it falls shut` : 'It lifts itself from the start, as soon as the lock lets go'}. The real one stays up by itself, too.`, `- Wide open it could weigh ${mm((gate.kg * top.gives) / top.needs)} kg, and at −10 °C ${mm((gate.kg * cold) / top.needs)} kg, since cold gas pushes less.`, `- At its lower edge, closed, ${steps[0].needs > steps[0].gives ? `a hand has to lift with ${mm(((steps[0].needs - steps[0].gives) * 1000) / (given.hinge[0] - 700))} N` : `the struts push it open with ${mm(((steps[0].gives - steps[0].needs) * 1000) / (given.hinge[0] - 700))} N, which the lock holds`}.`, '');
 
 	// ---- The hood.
 	const flap = await below([['body', 'hood']]), hood = middle((name) => flap.has(name)), axis = await node('body', 'hood');

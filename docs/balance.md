@@ -4,9 +4,9 @@ Made by `node blender/balance.mjs`, never by hand. How sure it is: [modeling.md]
 
 ## The car on its wheels
 
-- What's modeled, 1189 kg of about 1,530, puts **60%** on the front wheels. The real car: 59 to 60% (Curb weight: toyota-uk-prius-plus-2013. Share on the front wheels: edmunds.com measured 59.1% at 1,529 kg, Transport Canada 59% at 1,505 kg (whichtrim.com passes it on), and an owner's scale 59% (priuschat.com, thread 127385: 950 and 660 kg with a driver). All American five-seaters with the battery behind the rear seat. Ours has it between the front seats, so expect a bit more in front)
-- So the missing 341 kg would have their middle at z = 186 mm, 158 cm in front of the rear wheels. The bare body's middle should be there, near the middle between the wheels (z = 0). **That fits.**
-- Middle of the weight: 577 mm above the ground, and 6 mm to the left of the car's middle.
+- What's modeled, 1187 kg of about 1,530, puts **60%** on the front wheels. The real car: 59 to 60% (Curb weight: toyota-uk-prius-plus-2013. Share on the front wheels: edmunds.com measured 59.1% at 1,529 kg, Transport Canada 59% at 1,505 kg (whichtrim.com passes it on), and an owner's scale 59% (priuschat.com, thread 127385: 950 and 660 kg with a driver). All American five-seaters with the battery behind the rear seat. Ours has it between the front seats, so expect a bit more in front)
+- So the missing 343 kg would have their middle at z = 182 mm, 157 cm in front of the rear wheels. The bare body's middle should be there, near the middle between the wheels (z = 0). **That fits.**
+- Middle of the weight: 576 mm above the ground, and 6 mm to the left of the car's middle.
 
 ## Springs at rest
 
@@ -15,24 +15,25 @@ Made by `node blender/balance.mjs`, never by hand. How sure it is: [modeling.md]
 
 ## The tailgate
 
-It weighs 31 kg here with glass, lining, lock, and spoiler (± 25%, since most of it are open sheets), with its middle at (4, 1126, -2099). Two struts of 555 N each, published. They push up to 30% harder when closed, as such struts do. A strut is 450 mm long when closed, and 450 by its makers.
+It weighs 31 kg here with glass, lining, lock, and spoiler (± 25%, since most of it are open sheets), with its middle at (4, 1125, -2099). Two struts of 555 N each, published. They push up to 30% harder when closed, as such struts do. A strut is 450 mm long when closed, and 450 by its makers.
 
 Opened by, needs, struts give, holds up to:
 
-- 0°: 94 Nm, 72 Nm, 23 kg. **It falls**
-- 10°: 111 Nm, 102 Nm, 28 kg. **It falls**
-- 20°: 125 Nm, 125 Nm, 31 kg. It rises
-- 30°: 135 Nm, 141 Nm, 32 kg. It rises
-- 40°: 141 Nm, 149 Nm, 32 kg. It rises
-- 50°: 142 Nm, 151 Nm, 33 kg. It rises
-- 60°: 139 Nm, 147 Nm, 32 kg. It rises
-- 70°: 132 Nm, 140 Nm, 32 kg. It rises
-- 80°: 121 Nm, 129 Nm, 32 kg. It rises
-- 90°: 106 Nm, 115 Nm, 33 kg. It rises
+- 0°: 95 Nm, 69 Nm, 22 kg. **It falls**
+- 10°: 112 Nm, 98 Nm, 27 kg. **It falls**
+- 20°: 126 Nm, 120 Nm, 30 kg. **It falls**
+- 30°: 135 Nm, 136 Nm, 31 kg. It rises
+- 40°: 141 Nm, 145 Nm, 32 kg. It rises
+- 50°: 142 Nm, 147 Nm, 32 kg. It rises
+- 60°: 140 Nm, 144 Nm, 32 kg. It rises
+- 70°: 132 Nm, 137 Nm, 32 kg. It rises
+- 80°: 121 Nm, 126 Nm, 32 kg. It rises
+- 90°: 106 Nm, 113 Nm, 33 kg. It rises
+- 96°: 96 Nm, 105 Nm, 34 kg. It rises
 
-- It lifts itself from about 20° on. Below that one has to lift it, and it falls shut. The real one stays up by itself, too.
-- Wide open it could weigh 33 kg, and at −10 °C 30 kg, since cold gas pushes less.
-- At its lower edge, closed, a hand has to lift with 28 N.
+- It lifts itself from about 30° on. Below that one has to lift it, and it falls shut. The real one stays up by itself, too.
+- Wide open it could weigh 34 kg, and at −10 °C 30 kg, since cold gas pushes less.
+- At its lower edge, closed, a hand has to lift with 34 N.
 
 ## The hood
 

@@ -216,6 +216,8 @@ This should end up as a working car. So:
 
 `node blender/small-tests.mjs` (5 seconds) writes [small-tests.md](small-tests.md): what stands in front of the radiators, and chains against their links.
 
+`node blender/physics-films.mjs door-rain tailgate` films two of these tests for people, in English and Hungarian, into `private/videos/`, half a minute each. When a builder fixes the door's drains, that film says that its story is over.
+
 **More tests worth having**, by what they'd find for the work:
 
 1. Way of each seat belt, from its reel over the guide to the buckle, against a usual length of 3 to 3.5 m: a morning. Finds guides and reels in the wrong place.
