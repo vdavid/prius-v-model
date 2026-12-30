@@ -199,6 +199,10 @@ if recipe.get('tidy'):
     r = recipe['tidy']
     core = distance_transform_edt(mixed.reshape(size) < 0) * h > r
     mixed = np.maximum(mixed, (distance_transform_edt(~core) * h - r - h).ravel())
+for low, high in recipe.get('gone', []):
+    # Boxes that end what's there, before it gets hollow: an arm cut off in `then` would leave a hole.
+    low, high = np.array(low, float), np.array(high, float)
+    mixed = np.maximum(mixed, np.minimum(np.minimum(grid - low, high - grid).min(1), far))
 if recipe.get('inset'):
     # What fills a tank: the same shape, this many mm further in.
     mixed = recipe['inset'] + 0.5 * h - distance_transform_edt(mixed.reshape(size) < 0).ravel() * h
@@ -247,7 +251,9 @@ for step in recipe.get('then', []):
     if 'cut' in step:
         mesh = trimesh.boolean.difference([mesh, *(solid(*one) for one in step['cut'])], engine='manifold')
 pieces_before = mesh.split(only_watertight=False)
-mesh = max(pieces_before, key=lambda one: abs(one.volume)) if not (recipe.get('loose') or rooms) else mesh
+if not recipe.get('loose'):
+    # The part itself, and rooms in it that nothing opened. Crumbs go, such as what stood in a hollow neighbor.
+    mesh = trimesh.util.concatenate([max(pieces_before, key=lambda one: one.volume), *(one for one in pieces_before if rooms and one.volume < -1000)])
 mesh.merge_vertices()
 
 

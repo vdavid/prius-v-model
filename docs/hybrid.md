@@ -40,6 +40,7 @@ A cast or molded part whose free surface comes from a photo, by an image-to-3D m
 - `room`: neighbors, and how many mm stay free around each: `node` in the same model, `assembly:node` in another. A neighbor's own hybrid counts, where it has one. `near`: neighbors in other models that `hybrid/clash.py <part>` looks at too, for a quick look while you work.
 - `tidy`: what's thinner than twice this many mm goes, such as pad clips and whiskers.
 - `close`: pits and cracks narrower than twice this many mm get filled. For the holes that thin covers come with.
+- `gone`: boxes `[[low], [high]]` without anything in them, such as arms of the photo's part that ours has elsewhere. Unlike a cut in `then`, it leaves a hollow part closed.
 - `hollow`: a wall this many mm thick, and room behind it, for tanks. Bore the pipes in `then`.
 - `inset`: the shape this many mm further in: for the fluid in a tank, with the tank's views and a wall's thickness more than `hollow`. Cut it off at its level in `then`.
 - `flat`: faces to make flat: `at`, `way`, `radius`. `then`: exact solids to `add` and `cut`, in order: `[[from], [to], radius]` is a rod, with a second radius a ring, and `[[low], [high]]` a box.
@@ -47,11 +48,24 @@ A cast or molded part whose free surface comes from a photo, by an image-to-3D m
 
 ## What there is
 
-- **Done**: `front-caliper`, `front-caliper-bracket`, `front-knuckle`, `throttle-body` (TripoSG), `rear-caliper`, `rear-caliper-bracket` (Pixal3D, the bracket's flange only). They clear their neighbors at rest and at full steering lock with the wheel all the way up and down, and the brakes' fluid finds no leak.
-- **Stays ours**: the inverter (4.7 mm from the scan, and sharper) and the engine cover (its ribs are counted, and a made shape softens them).
-- **Next**: shapes of the air box lid, inverter coolant tank, and both pumps wait on the M1. Then coolant tank, EGR valve and cooler, washer tank, engine mounts, and transaxle case, which has no photos yet. `private/photos/engine-bay/this-car-engine-bay-from-above-2026-12-30.jpg` is this very car, straight from above: outline parts in it by hand with `poly:`.
+- **In the models**: `front-caliper`, `front-caliper-bracket`, `front-knuckle`, `throttle-body`, `water-pump`, `engine-mount-front`, `washer-tank` with its `washer-fluid` (TripoSG), `rear-caliper`, `rear-caliper-bracket` (Pixal3D, the bracket's flange only). They clear their neighbors at rest, and those at the front wheels also at full steering lock with the wheel all the way up and down. The fluids that run through them find no leak.
+- **Stays ours, and why**:
+    - Inverter: 4.7 mm from the scan, and sharper. Engine cover: its ribs are counted, and a made shape softens them.
+    - Air box lid: from straight above it comes out as a flat plate. Inverter pump: turned and regular, and the made one has melted pipes.
+    - Front lower arm: the made one lost its holes and its pressed depth. Ours was graded good.
+    - Engine coolant tank: its side photo is slanted, so the shape came out sheared, and the one from above has no depth. It showed the arch below, which is in our drawing now. Inverter coolant tank: a fine shape, but ours has wrong proportions, so the drawing comes first.
+    - EGR valve and cooler: photos show the valve's motor opposite the cooler's flange, and ours has it at a right angle. The places come first.
+    - Left engine mount: thin sheets came out molten. Right one: the photos are of the 2010 Prius' mount, with other legs. Rear one: no photo by our number, only of 12371-37200.
+    - Transaxle case: 36 photos in `private/photos/by-number/30900-47060`, `-47073`, and `-47084`, but its cables hide parts of it in most, and it's hollow with a lot inside.
+- **Next**: EGR valve (`egr-valve.intake-egrvalve-a-2` is made, and rich in detail) and inverter coolant tank, once their drawings are right. `private/photos/engine-bay/this-car-engine-bay-from-above-2026-12-30.jpg` is this very car, straight from above.
 
 ## What we learned
+
+- **What gains most**: a cast or pressed part with one straight photo, whose drawing is blocky. The water pump took 20 minutes, and one sees it at once. Thin sheets, covers from above, and turned parts gain nothing.
+- **Look at our own proportions first.** A made shape has the photo's proportions, so a known size on it says whether ours is right. The front mount was a third too small, by the two holes that makers publish.
+- **A part with bolts**: take the photo's shape, cut its ears off, and join ours at the bolts' places. When the photo shows the holes elsewhere, the bolts are wrong, and that's worth fixing first.
+- **What's drawn in a tank has to follow**: give its fluid a recipe with `inset`.
+- **After each fuse: `cross.mjs`, then `leaks.mjs` for the fluids inside.** A bore that ends a bit too far out opened the washer tank beside its pump.
 
 - **Which model**: TripoSG for a part with one straight, sharp photo of its main side: crisper. Pixal3D when it takes several sides, and the cameras are within about 10 of 640 pixels. The front caliper's were off by up to 30, and its window and ridges came out wrong. The rear one's were off by up to 20, and it still beat ours.
 
