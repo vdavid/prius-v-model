@@ -235,7 +235,7 @@ def louver():
     def keep(i, j):
         x = (LOUVER_XS[i] + LOUVER_XS[i + 1]) / 2
         middle = [sum(p[k] for p in (louver_rows(LOUVER_XS[a])[b] for a in (i, i + 1) for b in (j, j + 1))) / 4 for k in range(3)]
-        if j < first - 1 and any((Vector(middle) - spot).length < 24 for _, spot in holes):
+        if j < first - 1 and any((Vector(middle) - spot).length < 24 or (LINK.inverted() @ Vector(middle) - LINK.inverted() @ spot).to_2d().length < 27 for _, spot in holes):  # round about each spindle's axis, however high the plastic is there
             return False
         if LOUVER_XS[i + 1] - LOUVER_XS[i] != 13:
             return True
