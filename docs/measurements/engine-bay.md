@@ -79,7 +79,17 @@ Millimeters in our axes: **x to the car's left from its middle, y up from the gr
 
 ## Cowl and wipers: no
 
-Right-hand drive turns it around, and the windshield is another one. For scale only, at the car's middle: upper edge y 1,003 from z 0 to 35, front face down to y 945 at z 58. Hood seal at y 975, z 118. Right wiper's spindle x −176, y 1,003, z 0.
+Right-hand drive turns it around, and the windshield is another one. Ours is below. For scale only, at the car's middle: upper edge y 1,003 from z 0 to 35, front face down to y 945 at z 58. Hood seal at y 975, z 118. Right wiper's spindle x −176, y 1,003, z 0.
+
+## Cowl, wipers, and engine top of our body: yes
+
+Source: `spark-area-photos`, a fit of 12 photos in `assemblies/spark-plug-area/photos.mjs`, this car's own among them. In the same coordinates, `fitted`.
+
+- **Wiper spindles, where they pass the cowl**: right one (206, 970, -36), left one (600, 977, -84), ± 9. They're 397 apart, and lean 27.5 ± 3 degrees to the front.
+- **Lower edge of the windshield**: (0, 988, -80), and (±600, 1,014, -161), ± 10
+- **Hood seal, its top**: (0, 972, 111), and (±600, 965, 0). Plastic cowl's front edge: (0, 925, 142), (±560, 897, 43)
+- **Metal tray's bolts**: rear (±601, 891, -206), (222, 859, -195), and (-83, 854, -194), front ends (±623, 897, 32), sides (642, 886, -16) and (-659, 897, -36). Heights ± 15 in front, ± 36 at the rear.
+- **Spark plugs**: cylinder 1 at x -268, then every 87.5 to the left. Middle of the well at the head cover's rim: y 774, z 92. **The engine leans to the rear by 8 ± 4 degrees**, by the slope of the oil cap in the scan. In a Corolla it's 13.7 (`corolla-engine-cad`).
 
 ## Body: no, except as a hint
 
@@ -96,7 +106,7 @@ Right-hand drive turns it around, and the windshield is another one. For scale o
 
 - **Strut towers**: both are under the cowl. Only sheet metal in front of the left one shows, about x 490 to 590, y 830 to 860, z −40 to 70.
 - Everything below about y 720: transaxle, radiator, mounts, the inverter's height and lower brackets
-- Coils, spark plugs, and the way the engine leans
-- Our brake fluid tank, cowl, and wipers
+- Our brake fluid tank
+- A better number for the engine's lean
 - Whether our engine sits at the same distance from the front axle as this one. Same transaxle family, so likely, and not tested.
 - One photo of our own car's bay with the [marker sheet](../photo-list.md) (number 9 on that list) would test all of this on the right car.

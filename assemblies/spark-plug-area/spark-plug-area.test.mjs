@@ -1,0 +1,72 @@
+import assert from 'node:assert/strict';
+import { readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { test } from 'node:test';
+import { badJoints, open } from '../../blender/gltf.mjs';
+import { nodesOf, parts, takenOff } from '../../blender/motions.mjs';
+import LAYOUT from './layout.json' with { type: 'json' };
+import { angles, pins, span, STEPS } from './linkage.mjs';
+
+const file = join(import.meta.dirname, 'spark-plug-area.glb');
+const { nodes, bounds, size, cost } = await open(file);
+const read = (name) => JSON.parse(readFileSync(join(import.meta.dirname, '../../parts', name), 'utf8'));
+const near = (value, wanted, off) => assert.ok(Math.abs(value - wanted) <= off, `${value} is not ${wanted} +- ${off}`);
+const place = (name) => nodes.get(name).getWorldTranslation().map((value) => value * 1000);
+const gap = (p, q) => Math.hypot(...p.map((value, k) => value - q[k]));
+const LISTS = { 'engine.json': ['spark-plug-area', 'cylinder-head'], 'body.json': ['cowl'], 'wipers-and-washers.json': ['front-wipers'] };
+const ours = Object.entries(LISTS).flatMap(([name, ids]) => read(name).assemblies.filter(({ id }) => ids.includes(id)).flatMap((one) => one.parts));
+
+test('the cylinders are 87.5 mm apart, and lean to the rear at the top', () => {
+	for (const k of [1, 2, 3]) near(gap(place(`cylinder-${k}`), place(`cylinder-${k + 1}`)), 87.5, 0.05);
+	const [low, high] = [place('spark-plug-1'), place('ignition-coil-1')];
+	near((Math.atan2(low[2] - high[2], high[1] - low[1]) * 180) / Math.PI, LAYOUT.engine.lean, 0.05);
+	near(low[0], high[0], 0.05);
+});
+
+test('what moves has its origin on its axis, and none is slanted within its mount', () => {
+	assert.deepEqual(badJoints(nodes), []);
+	near(gap(place('wiper-spindle-left'), place('wiper-spindle-right')), span, 0.05);
+});
+
+test('every node in the parts list is in the file, and every joint has a node', () => {
+	assert.deepEqual(ours.flatMap((part) => part.nodes).filter((name) => !nodes.has(name)), []);
+	for (const part of ours) for (const motion of part.motion ?? []) assert.ok(nodesOf(motion).every((name) => nodes.has(name)), motion.id);
+});
+
+test('the wipers\' bars keep their lengths all the way around, and the list has the same angles', () => {
+	const { rest } = pins(0);
+	for (let by = 0; by <= 360; by += 7) {
+		const { left, crank, rodPin, tieLeft, tieRight } = pins(by);
+		near(gap(crank, rodPin), gap(rest.crank, rest.rodPin), 1e-6);
+		near(gap(tieLeft, tieRight), gap(rest.tieLeft, rest.tieRight), 1e-6);
+		near(gap(left, tieLeft), gap(left, rest.tieLeft), 1e-6);
+	}
+	const tables = read('couplings.json').filter(({ input, type }) => input === 'wiper-crank-turn' && type === 'table');
+	assert.equal(tables.length, 4);
+	for (const { output, points } of tables) {
+		assert.deepEqual(points.value.map(([by]) => by), STEPS);
+		for (const [by, angle] of points.value) near(angle, angles(by)[output], 0.006);
+	}
+});
+
+test('coils and plugs come out after everything above them, in the order of the job', () => {
+	const { gone } = takenOff(['spark-plug']);
+	for (const id of ['wiper-arm-left', 'cowl-louver', 'wiper-link', 'cowl-reinforcement', 'cowl-tray', 'cowl-tray-bolt', 'engine-cover', 'ignition-coil', 'ignition-coil-bolt']) for (const node of parts().get(id).nodes) assert.ok(gone.includes(node), node);
+	assert.ok(!gone.includes('head-cover'));
+});
+
+test('the metal tray hangs over the coils, so it has to go', () => {
+	const [tray, coil] = [bounds('cowl-tray'), bounds('ignition-coil-2')];
+	assert.ok(tray.min[1] > coil.max[1] && tray.max[2] > coil.min[2] && tray.min[2] < coil.max[2]);
+});
+
+test('sizes that someone published are kept', () => {
+	near(size('wiper-blade-left')[0], 700, 15);
+	near(size('engine-cover')[0], 566, 2);
+	const plug = bounds('spark-plug-1');
+	assert.ok(plug.max[1] - plug.min[1] > 0.075);
+});
+
+test('it stays light enough for a phone', () => {
+	assert.ok(statSync(file).size < 400 * 1024 && cost.triangles < 60_000 && cost.draws < 150, `${statSync(file).size} bytes, ${cost.triangles} triangles, ${cost.draws} draws`);
+});

@@ -171,8 +171,7 @@ window.ready = true;
 
 if (import.meta.filename === process.argv[1]) {
 	const [name, draw] = process.argv.slice(2);
-	const { folder, file } = assembly(name);
-	const told = await import(join(folder, 'photos.mjs'));
+	const told = await import(join(root, 'assemblies', name, 'photos.mjs'));
 	const { sizes, points, cameras } = fit(told);
 	for (const { name: size, guess, value, error } of sizes) console.log(`${size.padEnd(14)} ${guess} -> ${value.toFixed(0)} +- ${Math.max(1, error).toFixed(0)}`);
 	const mean = Math.sqrt(points.reduce((sum, { miss }) => sum + miss * miss, 0) / points.length);
@@ -188,7 +187,7 @@ if (import.meta.filename === process.argv[1]) {
 			if (!existsSync(files[`/photo-${k}`])) throw new Error(`Missing ${files[`/photo-${k}`]}`);
 			return { name: `model-${k}`, ...shotOf(camera, told.PHOTOS[photo], told.ORIGIN) };
 		});
-		await stills(file, shots, out);
+		await stills(assembly(name).file, shots, out);
 		await withPage(overlay, files, async (tab) => {
 			for (const [k, { photo }] of cameras.entries()) {
 				const path = join(out, photo.replace(/\.\w+$/, '.webp'));

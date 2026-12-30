@@ -38,9 +38,9 @@ Read online, with nothing kept:
 
 ## Photos of parts
 
-`go run ./cmd/source images <page>` lists a page's pictures, and `photo <assembly> <name> <picture> [page]` fetches one, if robots.txt allows it.
+`go run ./cmd/source images <page>` lists a page's pictures, `photo <assembly> <name> <picture> [page]` fetches one, and `photos <assembly> <name> <page> <part of the address>` all big ones of one thing for sale. All of them only if robots.txt allows it.
 
-- **`autoparts-24.com`**: used parts of European cars, by Toyota number (`/oem/47730-42091/`), often with four sides. The best for castings.
+- **`autoparts-24.com`**: used parts of European cars, by Toyota number (`/oem/47730-42091/`), often with four sides. The best for castings, and for covers, trays, and linkages too. An item's pictures all have its number in their address: `photos spark-plug-area motor-a https://www.autoparts-24.com/item/D_0122_3013090/ D/0122/3013090/`.
 - **`ws-autoteile.com`**: makers' photos. `parts sizes` has already read the pages, so search `private/sizes/pages/` for `/img/`.
 - **`priuschat.com`**: owners' repairs, American cars.
 - **Refuse us, so leave them**: pictures of Toyota dealers on `s3.amazonaws.com`, `customwheeloffset.com`. `factorywheelreplacement.com` allows it, and answers 429 after two.

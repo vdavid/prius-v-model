@@ -14,3 +14,10 @@ func TestPicturesOfAPage(t *testing.T) {
 		t.Errorf("got %v, want %v", got, want)
 	}
 }
+
+func TestOnlyTheBigPicturesOfOneThing(t *testing.T) {
+	got := wanted([]string{"https://cdn.example/D/7/1.jpg", "https://cdn.example/D/7/1/preview.jpg", "https://cdn.example/D/8/1.jpg"}, "D/7/")
+	if !slices.Equal(got, []string{"https://cdn.example/D/7/1.jpg"}) {
+		t.Errorf("got %v", got)
+	}
+}

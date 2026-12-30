@@ -6,7 +6,7 @@
       "id": "spark-plug-area",
       "name": "Spark plugs and coils",
       "catalog_sections": ["1901"],
-      "status": "listed",
+      "status": "modeled",
       "parts": [
         {
           "id": "spark-plug",
@@ -21,15 +21,24 @@
             "hex": {"value": 14, "unit": "mm", "source": "denso-plug", "basis": "published"}
           },
           "facts": {"gap": {"value": 1.1, "unit": "mm", "source": "denso-plug rm-spark-plugs", "basis": "published"}},
-          "accuracy": "none",
-          "missing": ["Overall length and the insulator’s diameter: Denso’s drawing"],
+          "accuracy": "sized",
+          "missing": [
+            "Overall length and the insulator’s diameter: measured off a picture of the NGK plug with the same thread",
+            "How deep it sits: worked out from the coil, ± 8 mm"
+          ],
           "motion": [
             {
               "id": "spark-plug-screw",
               "joint": "screw",
-              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Cylinders stand about upright; how far the engine leans isn’t known"},
+              "axis": {
+                "value": [0, 1, 0],
+                "source": "spark-area-photos",
+                "basis": "fitted",
+                "why": "Along the cylinder. The mount above it holds the engine’s lean: 8 ± 4 degrees to the rear at the top, by the oil cap in the scan. 13.7 in a Corolla (corolla-engine-cad)"
+              },
               "pitch_mm": {"value": 1.25, "source": "denso-plug", "basis": "published", "why": "Right-hand thread. Up is out"},
-              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+              "limits": {"min": 0, "max": 7560, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. 21 turns, by its 26.5 mm of thread"},
+              "nodes": ["spark-plug-1", "spark-plug-2", "spark-plug-3", "spark-plug-4"]
             }
           ],
           "removal": {
@@ -37,7 +46,8 @@
             "out": [0, 0.2, 0],
             "how": "By hand with a long 14 mm socket, on a cold engine. If it binds, turn it back in a bit and out again.",
             "source": "rm-spark-plugs"
-          }
+          },
+          "nodes": ["spark-plug-1", "spark-plug-2", "spark-plug-3", "spark-plug-4"]
         },
         {
           "id": "ignition-coil",
@@ -46,13 +56,19 @@
           "quantity": {"value": 4, "source": "toyota-uk-2020 reasoning", "why": "One per cylinder"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90919-02258", "source": "catalog"},
-          "accuracy": "none",
+          "accuracy": "shaped",
           "motion": [
             {
               "id": "ignition-coil-slide",
               "joint": "slide",
-              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Cylinders stand about upright; how far the engine leans isn’t known"},
-              "limits": {"min": 0, "max": null, "unit": "mm", "source": "reasoning", "basis": "standard", "why": "It pulls out, off the plug"}
+              "axis": {
+                "value": [0, 1, 0],
+                "source": "spark-area-photos",
+                "basis": "fitted",
+                "why": "Along the cylinder. The mount above it holds the engine’s lean: 8 ± 4 degrees to the rear at the top, by the oil cap in the scan. 13.7 in a Corolla (corolla-engine-cad)"
+              },
+              "limits": {"min": 0, "max": 185, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "It pulls off the plug. Clear of its well after about 155 mm"},
+              "nodes": ["ignition-coil-1", "ignition-coil-2", "ignition-coil-3", "ignition-coil-4"]
             }
           ],
           "removal": {
@@ -61,6 +77,18 @@
             "out": [0, 0.2, 0],
             "how": "Unplug it by pressing its tab, then pull it straight up. Keep each on its own cylinder.",
             "source": "rm-spark-plugs"
+          },
+          "nodes": ["ignition-coil-1", "ignition-coil-2", "ignition-coil-3", "ignition-coil-4"],
+          "missing": ["The turned places of its body: ± 2 mm"],
+          "sizes": {
+            "length": {"value": 176, "unit": "mm", "source": "ws-autoteile", "basis": "published", "why": "By febi"},
+            "eye_to_middle": {"value": 33.7, "unit": "mm", "source": "spark-area-photos", "basis": "fitted", "why": "± 2, between the well and its bolt"}
+          },
+          "facts": {
+            "cylinder_4": {
+              "value": "It is turned: its bolt is behind the well, and its plug points to the front left. On the others the bolt is in front.",
+              "source": "catalog-drawings spark-area-photos"
+            }
           }
         },
         {
@@ -79,7 +107,24 @@
             "torque_source": "rm-spark-plugs",
             "why": "Read from the number, which the drawing shows. The pitch is Toyota’s only one for M6"
           },
-          "accuracy": "none"
+          "accuracy": "sized",
+          "nodes": ["ignition-coil-bolt-1", "ignition-coil-bolt-2", "ignition-coil-bolt-3", "ignition-coil-bolt-4"],
+          "motion": [
+            {
+              "id": "ignition-coil-bolt-screw",
+              "nodes": ["ignition-coil-bolt-1", "ignition-coil-bolt-2", "ignition-coil-bolt-3", "ignition-coil-bolt-4"],
+              "joint": "screw",
+              "to": "head-cover",
+              "axis": {
+                "value": [0, 1, 0],
+                "source": "spark-area-photos",
+                "basis": "fitted",
+                "why": "Along the cylinder. The mount above it holds the engine’s lean: 8 ± 4 degrees to the rear at the top, by the oil cap in the scan. 13.7 in a Corolla (corolla-engine-cad)"
+              },
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 7920, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. About 22 turns, by its length"}
+            }
+          ]
         },
         {
           "id": "engine-cover",
@@ -87,9 +132,48 @@
           "parent": "spark-plug-area",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "this-car", "why": "Seen on the car"},
-          "accuracy": "none",
-          "missing": ["Its part number"],
-          "removal": {"out": [0, 0.3, 0], "how": "Pull it straight up.", "source": "rm-spark-plugs"}
+          "accuracy": "shaped",
+          "missing": ["Its underside, and the three rubber cushions"],
+          "removal": {
+            "out": [0, 0.3, 0],
+            "how": "Pull it straight up, off three ball studs. Its rear edge is under the metal tray.",
+            "source": "rm-spark-plugs",
+            "after": ["cowl-tray"]
+          },
+          "nodes": ["engine-cover", "engine-cover-badge"],
+          "part_number": {"value": "11212-37090", "source": "toyotaepc catalog"},
+          "catalog_groups": ["11212"],
+          "sizes": {
+            "width": {"value": 566, "unit": "mm", "source": "scan-prius-under-bonnet", "basis": "measured", "why": "± 7, on a Prius of 2009 to 2011 with the same part"},
+            "depth": {"value": 194, "unit": "mm", "source": "scan-prius-under-bonnet", "basis": "measured", "why": "± 5"}
+          }
+        },
+        {
+          "id": "engine-cover-stud",
+          "name": "Ball stud that the engine cover snaps onto",
+          "parent": "spark-plug-area",
+          "quantity": {"value": 3, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "90109-06385", "source": "catalog-drawings"},
+          "motion": [
+            {
+              "id": "engine-cover-stud-screw",
+              "nodes": ["engine-cover-stud-1", "engine-cover-stud-2", "engine-cover-stud-3"],
+              "joint": "screw",
+              "to": "head-cover",
+              "axis": {
+                "value": [0, 1, 0],
+                "source": "spark-area-photos",
+                "basis": "fitted",
+                "why": "Along the cylinder. The mount above it holds the engine’s lean: 8 ± 4 degrees to the rear at the top, by the oil cap in the scan. 13.7 in a Corolla (corolla-engine-cad)"
+              },
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 3600, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. About 10 turns, by its length"}
+            }
+          ],
+          "nodes": ["engine-cover-stud-1", "engine-cover-stud-2", "engine-cover-stud-3"],
+          "accuracy": "rough",
+          "missing": ["Its sizes"]
         }
       ]
     },
@@ -610,7 +694,163 @@
         }
       ]
     },
-    {"id": "cylinder-head", "name": "Cylinder head", "catalog_sections": ["1104"], "status": "skeleton"},
+    {
+      "id": "cylinder-head",
+      "name": "Cylinder head",
+      "catalog_sections": ["1104"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "cylinder-head-casting",
+          "name": "Cylinder head with the camshaft housing",
+          "parent": "cylinder-head",
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
+          "part_number": {"value": "11101-39725", "source": "catalog"},
+          "catalog_groups": ["11101", "11103"],
+          "nodes": ["cylinder-head"],
+          "accuracy": "rough",
+          "missing": ["Everything but the ports’ and wells’ places: it’s a block that holds what comes off", "Its height"]
+        },
+        {
+          "id": "head-cover",
+          "name": "Head cover, with the plug wells",
+          "parent": "cylinder-head",
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
+          "part_number": {"value": "11201-37040", "source": "catalog"},
+          "sizes": {
+            "well_spacing": {
+              "value": 87.5,
+              "unit": "mm",
+              "source": "reasoning",
+              "basis": "estimated",
+              "why": "Bore 80.5 plus a wall of 7. It sets the scale of the fit",
+              "also": [{"value": 87.3, "unit": "mm", "source": "corolla-engine-cad", "basis": "measured"}]
+            },
+            "well_diameter": {
+              "value": 43,
+              "unit": "mm",
+              "source": "spark-area-photos",
+              "basis": "fitted",
+              "why": "± 3, outside",
+              "also": [{"value": 42.2, "unit": "mm", "source": "corolla-engine-cad", "basis": "measured"}]
+            }
+          },
+          "nodes": ["head-cover"],
+          "accuracy": "shaped",
+          "missing": ["Brackets for the wires, and ribs"]
+        },
+        {
+          "id": "head-cover-bolt",
+          "name": "Bolt of the head cover",
+          "parent": "cylinder-head",
+          "quantity": {"value": 12, "source": "catalog-drawings"},
+          "applies": {"value": "unknown", "why": "This one when the engine was made with Japanese parts. With local ones it has 90105-W0033, of the same size"},
+          "part_number": {"value": "91551-80625", "source": "catalog"},
+          "fastener": {"thread": "M6x1.0", "length_mm": 25, "wrench_mm": 10, "source": "toyota-bolt-numbers", "why": "Read from the number"},
+          "motion": [
+            {
+              "id": "head-cover-bolt-screw",
+              "nodes": [
+                "head-cover-bolt-1",
+                "head-cover-bolt-2",
+                "head-cover-bolt-3",
+                "head-cover-bolt-4",
+                "head-cover-bolt-5",
+                "head-cover-bolt-6",
+                "head-cover-bolt-7",
+                "head-cover-bolt-8",
+                "head-cover-bolt-9",
+                "head-cover-bolt-10",
+                "head-cover-bolt-11",
+                "head-cover-bolt-12"
+              ],
+              "joint": "screw",
+              "to": "head-cover",
+              "axis": {
+                "value": [0, 1, 0],
+                "source": "spark-area-photos",
+                "basis": "fitted",
+                "why": "Along the cylinder. The mount above it holds the engine’s lean: 8 ± 4 degrees to the rear at the top, by the oil cap in the scan. 13.7 in a Corolla (corolla-engine-cad)"
+              },
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 7920, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. About 22 turns, by its length"}
+            }
+          ],
+          "nodes": [
+            "head-cover-bolt-1",
+            "head-cover-bolt-2",
+            "head-cover-bolt-3",
+            "head-cover-bolt-4",
+            "head-cover-bolt-5",
+            "head-cover-bolt-6",
+            "head-cover-bolt-7",
+            "head-cover-bolt-8",
+            "head-cover-bolt-9",
+            "head-cover-bolt-10",
+            "head-cover-bolt-11",
+            "head-cover-bolt-12"
+          ],
+          "accuracy": "sized"
+        },
+        {
+          "id": "head-cover-long-bolt",
+          "name": "Long bolt in the middle of the head cover",
+          "parent": "cylinder-head",
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
+          "part_number": {"value": "91551-80670", "source": "catalog"},
+          "fastener": {"thread": "M6x1.0", "length_mm": 70, "wrench_mm": 10, "source": "toyota-bolt-numbers", "why": "Read from the number"},
+          "motion": [
+            {
+              "id": "head-cover-long-bolt-screw",
+              "node": "head-cover-long-bolt",
+              "joint": "screw",
+              "to": "head-cover",
+              "axis": {
+                "value": [0, 1, 0],
+                "source": "spark-area-photos",
+                "basis": "fitted",
+                "why": "Along the cylinder. The mount above it holds the engine’s lean: 8 ± 4 degrees to the rear at the top, by the oil cap in the scan. 13.7 in a Corolla (corolla-engine-cad)"
+              },
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 7920, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. About 22 turns, by its length"}
+            }
+          ],
+          "nodes": ["head-cover-long-bolt"],
+          "accuracy": "sized",
+          "missing": ["Its seal washer"]
+        },
+        {
+          "id": "oil-filler-cap",
+          "name": "Oil filler cap",
+          "parent": "cylinder-head",
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
+          "part_number": {"value": "12180-38010", "source": "catalog"},
+          "sizes": {"diameter": {"value": 65, "unit": "mm", "source": "scan-prius-under-bonnet", "basis": "measured", "why": "± 5"}},
+          "motion": [
+            {
+              "id": "oil-filler-cap-turn",
+              "node": "oil-filler-cap",
+              "joint": "turn",
+              "to": "head-cover",
+              "axis": {
+                "value": [0, 1, 0],
+                "source": "spark-area-photos",
+                "basis": "fitted",
+                "why": "Along the cylinder. The mount above it holds the engine’s lean: 8 ± 4 degrees to the rear at the top, by the oil cap in the scan. 13.7 in a Corolla (corolla-engine-cad)"
+              },
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "How far it turns until it lifts out isn’t known"}
+            }
+          ],
+          "nodes": ["oil-filler-cap"],
+          "accuracy": "shaped",
+          "missing": ["Its thread or catch"]
+        }
+      ]
+    },
     {"id": "cylinder-block", "name": "Cylinder block and oil pan", "catalog_sections": ["1101", "1102", "1103", "1105", "1106"], "status": "skeleton"},
     {"id": "oil-pump", "name": "Oil pump", "catalog_sections": ["1501"], "status": "skeleton"},
     {"id": "engine-mounts", "name": "Engine mounts", "catalog_sections": ["1107"], "status": "skeleton"},

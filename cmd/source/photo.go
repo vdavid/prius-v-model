@@ -84,3 +84,40 @@ func pictures(html string, page *url.URL) []string {
 	}
 	return out
 }
+
+// photos fetches all the pictures of one thing for sale, as <name>-1, <name>-2, and so on. `only` is what their addresses
+// have in common, since a shop's page also shows other things. Small copies ("preview", "thumb") are left out.
+func photos(assembly, name, page, only string) error {
+	u, err := url.Parse(page)
+	if err != nil {
+		return err
+	}
+	if here, _ := filepath.Glob(filepath.Join("private/photos", assembly, name+"-1.*")); len(here) > 0 {
+		fmt.Println(here[0], "is here already")
+		return nil
+	}
+	data, err := permitted(u)
+	if err != nil {
+		return err
+	}
+	links := wanted(pictures(string(data), u), only)
+	if len(links) == 0 {
+		return fmt.Errorf("no picture with %q in its address on %s", only, page)
+	}
+	for i, link := range links {
+		if err := photo(assembly, fmt.Sprintf("%s-%d", name, i+1), link, page); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func wanted(links []string, only string) []string {
+	var out []string
+	for _, link := range links {
+		if strings.Contains(link, only) && !strings.Contains(link, "preview") && !strings.Contains(link, "thumb") {
+			out = append(out, link)
+		}
+	}
+	return out
+}

@@ -112,5 +112,15 @@
     "title": "Turanza T005 205/60R16 92H: Bridgestone’s own page, and the same sizes in mm by Tire Reviews",
     "url": "https://tires.bridgestone.com/en-us/tires/automotive/turanza/t005",
     "note": "Read through a search excerpt. The width is for a 6-inch rim."
-  }
+  },
+  "spark-area-photos": {
+    "title": "Photos of this car, of a US Prius v, and of used parts sold by this car’s part numbers, fitted together",
+    "url": "https://www.autoparts-24.com/oem/85110-47220/",
+    "note": "12 photos and 182 points, by blender/photos.mjs in assemblies/spark-plug-area. Good to 3 mm on the engine and 5 to 10 at the cowl. Each photo’s page is in private/photos/spark-plug-area/sources.txt."
+  },
+  "corolla-engine-cad": {
+    "title": "GrabCAD user TOYAR’s teardown model of a 2009 to 2013 Corolla’s engine and transmission",
+    "note": "The sibling ZR engine in another car. Plain numbers only, never its shapes."
+  },
+  "skruvat-blades": {"title": "Skruvat 1731189 and 1035781, the wiper blades on this car", "note": "Their lengths, from the order."}
 }

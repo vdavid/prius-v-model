@@ -23,6 +23,8 @@ const usage = `Usage, from the repo's root:
   go run ./cmd/source look <id> <page>       draws one page, for tables and figures that the text garbles
   go run ./cmd/source photo <assembly> <name> <image-url> [page-url]
                                              fetches a photo once into private/photos/<assembly>/, and notes where it's from
+  go run ./cmd/source photos <assembly> <name> <page-url> <part of the pictures' addresses>
+                                             fetches all big pictures of one thing for sale, as <name>-1, <name>-2, …
   go run ./cmd/source images <page-url>      lists a page's pictures, for photo
 Needs pdftotext and pdftoppm (Homebrew's poppler).
 `
@@ -47,6 +49,8 @@ func run(args []string) error {
 		return fetch(args[1], args[2])
 	case args[0] == "photo" && (len(args) == 4 || len(args) == 5):
 		return photo(args[1], args[2], args[3], strings.Join(args[4:], ""))
+	case args[0] == "photos" && len(args) == 5:
+		return photos(args[1], args[2], args[3], args[4])
 	case args[0] == "images" && len(args) == 2:
 		return images(args[1])
 	case args[0] == "find":

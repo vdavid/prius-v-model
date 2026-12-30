@@ -2,7 +2,345 @@
   "id": "wipers-and-washers",
   "name": "Wipers and washers",
   "assemblies": [
-    {"id": "front-wipers", "name": "Front wipers", "catalog_sections": ["8501"], "status": "skeleton"},
+    {
+      "id": "front-wipers",
+      "name": "Front wipers",
+      "catalog_sections": ["8501"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "wiper-link",
+          "name": "Wiper linkage: tube, spindles, and rods, with the motor on it",
+          "parent": "front-wipers",
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
+          "part_number": {"value": "85150-47170", "source": "catalog"},
+          "catalog_groups": ["85160"],
+          "sizes": {
+            "spindle_spacing": {"value": 397, "unit": "mm", "source": "spark-area-photos", "basis": "fitted", "why": "± 6"},
+            "crank_radius": {
+              "value": 48.3,
+              "unit": "mm",
+              "source": "spark-area-photos",
+              "basis": "fitted",
+              "why": "± 4. Crank and rod come out exactly in line when parked, as they should, though nothing in the fit asks for it"
+            },
+            "crank_rod": {"value": 211.7, "unit": "mm", "source": "spark-area-photos", "basis": "fitted", "why": "± 6"},
+            "tie_rod": {"value": 386.4, "unit": "mm", "source": "spark-area-photos", "basis": "fitted", "why": "± 6"},
+            "lever_left": {"value": 66.8, "unit": "mm", "source": "spark-area-photos", "basis": "fitted", "why": "± 4, to the tie rod. 74.6 to the crank’s rod"},
+            "lever_right": {"value": 71.9, "unit": "mm", "source": "spark-area-photos", "basis": "fitted", "why": "± 4"}
+          },
+          "removal": {
+            "after": ["cowl-louver"],
+            "undo": ["wiper-link-bolt"],
+            "out": [0.05, 0.22, 0.1],
+            "how": "Unplug the motor. Undo the two bolts, slide the whole linkage sideways so that the motor’s rubber pin leaves its rear mount, and lift it out with the motor. When it goes back, make sure that the pin sits in the mount.",
+            "source": "rm-spark-plugs"
+          },
+          "nodes": ["wiper-link", "wiper-link-frame"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "wiper-motor",
+          "name": "Wiper motor",
+          "parent": "wiper-link",
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
+          "part_number": {"value": "85110-47220", "source": "catalog"},
+          "sizes": {"length": {"value": 178, "unit": "mm", "source": "spark-area-photos", "basis": "estimated", "why": "From the plug to the end of the can, beside a ruler"}},
+          "nodes": ["wiper-motor"],
+          "accuracy": "rough",
+          "missing": ["Its outline was read off one photo with a ruler: about 5 mm"]
+        },
+        {
+          "id": "wiper-crank",
+          "name": "Crank on the wiper motor",
+          "parent": "wiper-link",
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
+          "part_number": {"value": "85012-47041", "source": "catalog"},
+          "motion": [
+            {
+              "id": "wiper-crank-turn",
+              "node": "wiper-crank",
+              "joint": "turn",
+              "to": "wiper-motor",
+              "axis": {"value": [0, 1, 0], "source": "spark-area-photos", "basis": "fitted", "why": "Along the spindles, out of the car. Counterclockwise is positive"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The motor drives it. Drawn to go around in one direction; which one isn’t known"}
+            }
+          ],
+          "nodes": ["wiper-crank"],
+          "accuracy": "shaped",
+          "missing": ["Its spring, which seems to change its length when the motor turns back, to park the wipers lower. Not drawn"]
+        },
+        {
+          "id": "wiper-crank-rod",
+          "name": "Rod from the crank to the driver’s wiper",
+          "parent": "wiper-link",
+          "quantity": {"value": 1, "source": "photos"},
+          "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
+          "motion": [
+            {
+              "id": "wiper-crank-rod-turn",
+              "node": "wiper-crank-rod",
+              "joint": "turn",
+              "to": "wiper-crank",
+              "axis": {"value": [0, 1, 0], "source": "spark-area-photos", "basis": "fitted", "why": "Along the spindles, out of the car. Counterclockwise is positive"},
+              "limits": {"unit": "deg", "source": "spark-area-photos", "basis": "fitted", "why": "It swings around the crank’s pin, once back per turn of the crank"}
+            }
+          ],
+          "nodes": ["wiper-crank-rod"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "wiper-spindle-left",
+          "name": "Spindle of the driver’s wiper, with its lever",
+          "parent": "wiper-link",
+          "quantity": {"value": 1, "source": "photos"},
+          "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
+          "motion": [
+            {
+              "id": "wiper-spindle-left-turn",
+              "node": "wiper-spindle-left",
+              "joint": "turn",
+              "to": "wiper-link",
+              "axis": {"value": [0, 1, 0], "source": "spark-area-photos", "basis": "fitted", "why": "Along the spindles, out of the car. Counterclockwise is positive"},
+              "limits": {
+                "min": -82,
+                "max": 0.2,
+                "unit": "deg",
+                "source": "spark-area-photos",
+                "basis": "fitted",
+                "why": "The driver’s wiper: 82 degrees, from the bars’ lengths. 0 is parked"
+              }
+            }
+          ],
+          "nodes": ["wiper-spindle-left"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "wiper-tie-rod",
+          "name": "Rod between the two wipers",
+          "parent": "wiper-link",
+          "quantity": {"value": 1, "source": "photos"},
+          "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
+          "motion": [
+            {
+              "id": "wiper-tie-rod-turn",
+              "node": "wiper-tie-rod",
+              "joint": "turn",
+              "to": "wiper-spindle-left",
+              "axis": {"value": [0, 1, 0], "source": "spark-area-photos", "basis": "fitted", "why": "Along the spindles, out of the car. Counterclockwise is positive"},
+              "limits": {"min": -0.2, "max": 84.4, "unit": "deg", "source": "spark-area-photos", "basis": "fitted", "why": "Around its ball on the left lever"}
+            }
+          ],
+          "nodes": ["wiper-tie-rod"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "wiper-spindle-right",
+          "name": "Spindle of the passenger’s wiper, with its lever",
+          "parent": "wiper-link",
+          "quantity": {"value": 1, "source": "photos"},
+          "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
+          "motion": [
+            {
+              "id": "wiper-spindle-right-turn",
+              "node": "wiper-spindle-right",
+              "joint": "turn",
+              "to": "wiper-link",
+              "axis": {"value": [0, 1, 0], "source": "spark-area-photos", "basis": "fitted", "why": "Along the spindles, out of the car. Counterclockwise is positive"},
+              "limits": {
+                "min": -76.3,
+                "max": 0.2,
+                "unit": "deg",
+                "source": "spark-area-photos",
+                "basis": "fitted",
+                "why": "The passenger’s wiper: 76 degrees, from the bars’ lengths. 0 is parked"
+              }
+            }
+          ],
+          "nodes": ["wiper-spindle-right"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "wiper-link-bolt",
+          "name": "Bolt of the wiper linkage",
+          "parent": "front-wipers",
+          "quantity": {
+            "value": 2,
+            "source": "catalog-drawings",
+            "why": "The drawing says (2), and the linkage in the photos has two mounts. The American manual counts four, for the American linkage"
+          },
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "90119-06864", "source": "catalog-drawings"},
+          "fastener": {
+            "thread": "M6x1.0",
+            "wrench_mm": 10,
+            "torque_nm": 5.5,
+            "source": "toyota-bolt-numbers rm-spark-plugs",
+            "torque_source": "rm-spark-plugs",
+            "why": "The number gives only the diameter. The torque is for the American car’s wiper motor"
+          },
+          "motion": [
+            {
+              "id": "wiper-link-bolt-screw",
+              "nodes": ["wiper-link-bolt-1", "wiper-link-bolt-2"],
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "standard", "why": "Out of its hole. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 5760, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. About 16 turns, by its length"}
+            }
+          ],
+          "nodes": ["wiper-link-bolt-1", "wiper-link-bolt-2"],
+          "accuracy": "rough",
+          "missing": ["Its length"]
+        },
+        {
+          "id": "wiper-arm-cap",
+          "name": "Cap over a wiper arm’s nut",
+          "parent": "front-wipers",
+          "quantity": {"value": 2, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
+          "part_number": {"value": "85292-13010", "source": "catalog"},
+          "removal": {"out": [0, 0.05, 0.02], "how": "Pry it off with a small flat screwdriver.", "source": "rm-spark-plugs"},
+          "nodes": ["wiper-arm-cap-left", "wiper-arm-cap-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "wiper-arm-nut",
+          "name": "Nut of a wiper arm",
+          "parent": "front-wipers",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One per arm. The American Prius v has another passenger wiper, on two spindles, with two nuts"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "90182-10006", "source": "catalog-drawings"},
+          "fastener": {
+            "thread": "M10x1.25",
+            "wrench_mm": 14,
+            "torque_nm": 23,
+            "source": "toyota-bolt-numbers rm-spark-plugs",
+            "torque_source": "rm-spark-plugs",
+            "why": "The diameter is from the number, and the pitch is the usual one for M10"
+          },
+          "motion": [
+            {
+              "id": "wiper-arm-nut-screw",
+              "nodes": ["wiper-arm-nut-left", "wiper-arm-nut-right"],
+              "joint": "screw",
+              "to": "wiper-link",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "standard", "why": "Out of its hole. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.25, "source": "toyota-bolt-numbers", "basis": "estimated", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 2880, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. About 8 turns, by its length"}
+            }
+          ],
+          "nodes": ["wiper-arm-nut-left", "wiper-arm-nut-right"],
+          "accuracy": "rough",
+          "missing": ["Its height and pitch"]
+        },
+        {
+          "id": "wiper-arm-left",
+          "name": "Wiper arm, driver’s side",
+          "parent": "front-wipers",
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
+          "part_number": {"value": "85221-47131", "source": "catalog"},
+          "sizes": {"spindle_to_hook": {"value": 572, "unit": "mm", "source": "spark-area-photos", "basis": "fitted", "why": "± 10, in two photos that agree within 4"}},
+          "motion": [
+            {
+              "id": "wiper-arm-left-lift",
+              "node": "wiper-arm-left-outer",
+              "joint": "turn",
+              "to": "wiper-spindle-left",
+              "axis": {"value": [1, 0, 0], "source": "photos", "basis": "estimated", "why": "Its hinge pin. The mount above it holds the slant"},
+              "limits": {
+                "min": 0,
+                "max": 65,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "Up from the glass until it stands by itself, as for changing a blade"
+              }
+            }
+          ],
+          "removal": {
+            "after": ["wiper-arm-cap"],
+            "undo": ["wiper-arm-nut"],
+            "out": [0, 0.12, 0.05],
+            "how": "Mark the blade’s place on the glass with tape. Wiggle the arm off its spindle.",
+            "source": "rm-spark-plugs"
+          },
+          "nodes": ["wiper-arm-left", "wiper-arm-left-outer"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "wiper-blade-left",
+          "name": "Wiper blade, driver’s side",
+          "parent": "wiper-arm-left",
+          "quantity": {"value": 1, "source": "this-car"},
+          "applies": {"value": "yes", "source": "this-car", "why": "Not Toyota’s: see docs/this-car.md"},
+          "sizes": {"length": {"value": 700, "unit": "mm", "source": "skruvat-blades", "basis": "published"}},
+          "catalog_groups": ["85222A"],
+          "nodes": ["wiper-blade-left"],
+          "accuracy": "rough",
+          "missing": ["Its shape: drawn as a plain one with a spoiler"]
+        },
+        {
+          "id": "wiper-arm-right",
+          "name": "Wiper arm, passenger’s side",
+          "parent": "front-wipers",
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
+          "part_number": {"value": "85211-47151", "source": "catalog"},
+          "sizes": {
+            "spindle_to_hook": {
+              "value": 528,
+              "unit": "mm",
+              "source": "spark-area-photos",
+              "basis": "estimated",
+              "why": "It leaves the photo of this car, so this rests on the length beside the other arm in the shop’s photos"
+            }
+          },
+          "motion": [
+            {
+              "id": "wiper-arm-right-lift",
+              "node": "wiper-arm-right-outer",
+              "joint": "turn",
+              "to": "wiper-spindle-right",
+              "axis": {"value": [1, 0, 0], "source": "photos", "basis": "estimated", "why": "Its hinge pin. The mount above it holds the slant"},
+              "limits": {
+                "min": 0,
+                "max": 65,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "Up from the glass until it stands by itself, as for changing a blade"
+              }
+            }
+          ],
+          "removal": {
+            "after": ["wiper-arm-cap"],
+            "undo": ["wiper-arm-nut"],
+            "out": [0, 0.12, 0.05],
+            "how": "Mark the blade’s place on the glass with tape. Wiggle the arm off its spindle.",
+            "source": "rm-spark-plugs"
+          },
+          "nodes": ["wiper-arm-right", "wiper-arm-right-outer"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "wiper-blade-right",
+          "name": "Wiper blade, passenger’s side",
+          "parent": "wiper-arm-right",
+          "quantity": {"value": 1, "source": "this-car"},
+          "applies": {"value": "yes", "source": "this-car", "why": "Not Toyota’s: see docs/this-car.md"},
+          "sizes": {"length": {"value": 400, "unit": "mm", "source": "skruvat-blades", "basis": "published"}},
+          "catalog_groups": ["85212A"],
+          "nodes": ["wiper-blade-right"],
+          "accuracy": "rough",
+          "missing": ["Its shape: drawn as a plain one with a spoiler"]
+        }
+      ]
+    },
     {"id": "rear-wiper", "name": "Rear wiper", "catalog_sections": ["8502"], "status": "skeleton"},
     {"id": "washers", "name": "Washers", "catalog_sections": ["8503", "8504", "8505"], "status": "skeleton"}
   ]

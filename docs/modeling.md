@@ -27,6 +27,7 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 - **Looking at pictures one by one.** Use the contact sheet, then `stills.mjs <assembly> <shot>` for the one that needs a closer look.
 
 - **Castings from boxes and cylinders** look like boxes and cylinders. `kit.cast` melts overlapping rough shapes into one skin with soft corners. A caliper takes 20 lines, and 4,000 triangles.
+- **`lathe` is open at the bottom, so `cast` can't cut with it.** Holes just don't appear. Use a closed `revolve`.
 - **Guessing why `slab` fails.** It now says where a hole crosses the outline: usually the bevel made both grow into each other.
 
 ## Photos
@@ -36,6 +37,10 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 - **One phone, one `lens`**: give it to all its photos. Without that, distances along the view were off by 30 to 60 mm in the calipers, with a fine-looking miss of 7 px.
 - **Tell it what neighbors allow**: `[guess, within]` in `SIZES`. A disc's thickness and two pads say where a caliper's plates can be, to 5 mm.
 - **A part that slides may sit elsewhere in each photo.** Fit it, then move it to where its neighbors hold it, and say so.
+- **Put photos of the car and photos of its loose parts into one fit.** Each has its own camera, and all share the car's coordinates. What's a few mm sure on the loose part then holds the few points that show in the car. For the wipers it took the error along the car from 40 mm to 9.
+- **Look for something to check that you didn't tell it**: left and right ends that should mirror, or a linkage that should be straight when parked. Say it in the assembly's `CLAUDE.md`.
+- **Swedish shops lay a ruler marked CABAS beside the part**: its pattern repeats every 100 mm.
+- **A thing lying upside down needs its own thinking**: which way does the camera look, and is left still left? The wiper linkage first came out with its motor on the wrong side.
 - **Use at least three**: one from each side, and one from a corner above. The corner one gives the width and the height. How sure the battery's sizes got, in mm: one side photo: height ±15, width ±9. Two opposite sides: ±11 and ±7. All three: ±10 and ±5. (A corner photo alone: height ±37.)
 - Then add ones for looks: open, from the rear, a detail. They need no points.
 - **8 to 11 points per photo**, spread out, and on **different planes**: flange holes beside the wall, both edges of the lid. Hole centers and sharp corners are good; the edge of a bend is good to 10 mm at best.
@@ -76,6 +81,8 @@ This should end up as a working car. So:
 - **`extras.out` is no motion.** It's the way a part goes in an exploded view, where all come apart at once. How one really comes off for maintenance is `removal` in the parts list.
 - **Askew axes**: `node('mount-x', …, aim=direction)` turns a parent so that its +x is the axis. Below it, places are still given in the assembly's frame.
 - **What comes off when**: `takeOff: ['front-caliper']` in a shot reads `removal` in the parts list, so the pictures test that too.
+- **Several bars that move together**: compute them from their lengths, write the angles as `table` couplings by script, and let the test hold both to each other. `assemblies/spark-plug-area/linkage.mjs` does it for four bars and a crank.
+- **A whole slanted unit**: turn one `mount-` node so that its y is the way out, as `mount()` in `assemblies/spark-plug-area/build.py` does. Below it all bolts, coils, and shafts have the axis `[0, 1, 0]`, and library shapes stand right.
 - **Test each one**: `badJoints(nodes)` from `gltf.mjs` finds a mesh, a rotation, or a slanted axis; check the origin on its pin and the parent yourself (see the battery's test). **Draw each at both ends of its travel**, with `joints: { '<joint id>': 95 }` in `shots.mjs`, which takes the axis from the parts list, and look for parts that cut through each other.
 
 ## Left and right

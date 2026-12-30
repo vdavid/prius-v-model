@@ -28,6 +28,7 @@ Bolts, nuts, clips, and seals may already have a shape: `go run ./cmd/factory sh
 ## What to watch for
 
 - **Which side of the axle, which way up?** The bleeder of a brake caliper is always on top, and a drawing's other parts tell its direction. The list had both calipers on the wrong side of their axle.
+- **Repair guides count the American car's bolts.** Around the wipers, three counts differ. The drawing for this car wins.
 - **Counts**: the catalog's pages have none, but a lookup by chassis number does (`cmd/epc`, [catalog-db.md](catalog-db.md)). One question for ten parts settles them in half a minute.
 - **A number from memory is wrong.** `check` compares part numbers with the catalog, and caught one that looked right on the first day.
 - **Guides on the web are about the American car or an older one.** The catalog's months and drawings, and Toyota UK's sheet of 2020, settle it. See [findings.md](findings.md), "About this car".

@@ -9,21 +9,191 @@
       "id": "cowl",
       "name": "Cowl and windshield",
       "catalog_sections": ["5503"],
-      "status": "listed",
+      "status": "modeled",
       "parts": [
+        {
+          "id": "cowl-louver",
+          "name": "Black plastic cowl below the windshield",
+          "parent": "cowl",
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
+          "part_number": {"value": "55708-47200", "source": "catalog"},
+          "sizes": {"width": {"value": 1290, "unit": "mm", "source": "spark-area-photos", "basis": "fitted", "why": "± 12, over its ears"}},
+          "removal": {
+            "after": ["wiper-arm-left", "wiper-arm-right", "cowl-side-cover"],
+            "undo": ["cowl-clip"],
+            "out": [0, 0.16, 0.22],
+            "how": "Release the claws along its front edge. Slide it down, away from the glass, before lifting it: its clips hold the windshield’s lower edge, and pulling up can crack the glass.",
+            "source": "rm-spark-plugs"
+          },
+          "nodes": ["cowl-louver"],
+          "accuracy": "shaped",
+          "missing": ["Its slots are 10 mm apart, and drawn every 24", "Ribs, hooks, and the drain on its underside"]
+        },
+        {
+          "id": "hood-seal",
+          "name": "Rubber seal between hood and cowl",
+          "parent": "cowl-louver",
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
+          "part_number": {"value": "53383-47140", "source": "catalog"},
+          "removal": {"out": [0, 0.05, 0.06], "how": "It stays on the plastic cowl.", "source": "photos"},
+          "nodes": ["hood-seal"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "cowl-side-cover",
+          "name": "Small cover at each end of the plastic cowl",
+          "parent": "cowl",
+          "quantity": {"value": 2, "source": "toyotaepc", "why": "Right and left. The left one is 55820-47010"},
+          "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
+          "part_number": {"value": "55810-47010", "source": "catalog"},
+          "catalog_groups": ["55810F"],
+          "removal": {"out": [0, 0.1, 0.05], "how": "Pull it off its claws.", "source": "rm-spark-plugs"},
+          "nodes": ["cowl-side-cover-right", "cowl-side-cover-left"],
+          "accuracy": "rough",
+          "missing": ["Its real shape: only its corner shows in the photo"]
+        },
+        {
+          "id": "cowl-clip",
+          "name": "Push clip of the plastic cowl",
+          "parent": "cowl",
+          "quantity": {"value": 2, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
+          "part_number": {"value": "90467-07076-C7", "source": "catalog"},
+          "motion": [
+            {
+              "id": "cowl-clip-slide",
+              "nodes": ["cowl-clip-right", "cowl-clip-left"],
+              "joint": "slide",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "standard", "why": "Out of its hole. The mount above it holds the slant"},
+              "limits": {"min": 0, "max": 20, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "Press its middle in, then it pulls out"}
+            }
+          ],
+          "nodes": ["cowl-clip-right", "cowl-clip-left"],
+          "accuracy": "rough",
+          "missing": ["Its sizes"]
+        },
+        {
+          "id": "cowl-reinforcement",
+          "name": "Brace over the metal tray",
+          "parent": "cowl",
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
+          "part_number": {"value": "55736-47020", "source": "catalog"},
+          "removal": {"after": ["wiper-link"], "undo": ["cowl-reinforcement-bolt"], "out": [0, 0.12, 0.05], "how": "Three bolts, and it lifts out.", "source": "rm-spark-plugs"},
+          "nodes": ["cowl-reinforcement"],
+          "accuracy": "rough",
+          "missing": ["Its place. The drawing shows one bolt into the tray and two into the body behind it. We put it at the tray’s only free nut"]
+        },
+        {
+          "id": "cowl-reinforcement-bolt",
+          "name": "Bolt of the brace",
+          "parent": "cowl",
+          "quantity": {"value": 3, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "90119-06786", "source": "catalog-drawings"},
+          "fastener": {
+            "thread": "M6x1.0",
+            "wrench_mm": 10,
+            "torque_nm": 12,
+            "source": "toyota-bolt-numbers rm-spark-plugs",
+            "torque_source": "rm-spark-plugs",
+            "why": "The number gives only the diameter"
+          },
+          "motion": [
+            {
+              "id": "cowl-reinforcement-bolt-up-screw",
+              "node": "cowl-reinforcement-bolt-1",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "standard", "why": "Out of its hole. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 5760, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. About 16 turns, by its length"}
+            },
+            {
+              "id": "cowl-reinforcement-bolt-front-screw",
+              "nodes": ["cowl-reinforcement-bolt-2", "cowl-reinforcement-bolt-3"],
+              "joint": "screw",
+              "axis": {"value": [0, 0, 1], "source": "catalog-drawings", "basis": "estimated", "why": "They go in from the front"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 5760, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. About 16 turns, by its length"}
+            }
+          ],
+          "nodes": ["cowl-reinforcement-bolt-1", "cowl-reinforcement-bolt-2", "cowl-reinforcement-bolt-3"],
+          "accuracy": "rough",
+          "missing": ["Its length"]
+        },
         {
           "id": "cowl-tray",
           "name": "Metal tray under the wipers, above the engine’s back",
           "parent": "cowl",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
-          "applies": {"value": "yes", "source": "this-car", "why": "Seen on the car"},
-          "accuracy": "none",
-          "missing": ["Its part number"],
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
+          "part_number": {"value": "55701-47011", "source": "catalog"},
+          "sizes": {"width": {"value": 1300, "unit": "mm", "source": "spark-area-photos", "basis": "fitted", "why": "± 15"}},
           "removal": {
+            "after": ["cowl-reinforcement"],
+            "undo": ["cowl-tray-bolt"],
             "out": [0, 0.15, 0.1],
-            "how": "Off come the wiper arms, the plastic cowl, the wiper motor, and the brace before it. Slide the plastic cowl down, away from the glass, before lifting it, or the windshield can crack.",
+            "how": "Eight bolts, and two clamps of a cable. Vacuum out leaves and grit before anything is open below it.",
             "source": "rm-spark-plugs"
-          }
+          },
+          "nodes": ["cowl-tray"],
+          "accuracy": "rough",
+          "missing": ["Its pressed ribs, and the depth of its floor: seen only in photos from above and below, so ± 25 mm"]
+        },
+        {
+          "id": "cowl-tray-bolt",
+          "name": "Bolt of the metal tray",
+          "parent": "cowl",
+          "quantity": {
+            "value": 8,
+            "source": "catalog-drawings",
+            "why": "2 + 4 + 1 + 1 on the drawing, and the tray in the photos has holes for eight. The American manual counts nine"
+          },
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "90119-06786", "source": "catalog-drawings"},
+          "fastener": {
+            "thread": "M6x1.0",
+            "wrench_mm": 10,
+            "torque_nm": 12,
+            "source": "toyota-bolt-numbers rm-spark-plugs",
+            "torque_source": "rm-spark-plugs",
+            "why": "The number gives only the diameter"
+          },
+          "motion": [
+            {
+              "id": "cowl-tray-bolt-screw",
+              "nodes": [
+                "cowl-tray-bolt-1",
+                "cowl-tray-bolt-2",
+                "cowl-tray-bolt-3",
+                "cowl-tray-bolt-4",
+                "cowl-tray-bolt-5",
+                "cowl-tray-bolt-6",
+                "cowl-tray-bolt-7",
+                "cowl-tray-bolt-8"
+              ],
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "standard", "why": "Out of its hole. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 5760, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. About 16 turns, by its length"}
+            }
+          ],
+          "nodes": ["cowl-tray-bolt-1", "cowl-tray-bolt-2", "cowl-tray-bolt-3", "cowl-tray-bolt-4", "cowl-tray-bolt-5", "cowl-tray-bolt-6", "cowl-tray-bolt-7", "cowl-tray-bolt-8"],
+          "accuracy": "rough",
+          "missing": ["Its length"]
+        },
+        {
+          "id": "cowl-tray-insulator",
+          "name": "Felt mat under the metal tray",
+          "parent": "cowl-tray",
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
+          "part_number": {"value": "55224-47011", "source": "catalog"},
+          "removal": {"out": [0, -0.05, 0], "how": "It stays on the tray, held by four plastic clips.", "source": "photos"},
+          "nodes": ["cowl-tray-insulator"],
+          "accuracy": "rough"
         }
       ]
     },
