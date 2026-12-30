@@ -67,7 +67,7 @@ HINGE_Y = {'front': size((790, 440), 'guessed', 'front hinges: by the drawing, �
 CHECK_Y = size({'front': 670, 'rear': 680}, 'guessed', 'check straps, by the drawing, ± 40')
 SPEAKER = {'front': size((735, 520, 88, 112), 'guessed', 'front speaker: an oval, by the drawing and the lining’s grille'), 'rear': size((-288, 531, 76, 76), 'measured', 'rear speaker: its hole')}
 OPEN = {'front': 58, 'rear': 68}
-BEAM = size({'front': ((840, 560), (-62, 468)), 'rear': ((-190, 560), (-985, 500))}, 'guessed', 'impact beams: from below the upper hinge to the lock’s side. Toyota only says that they are there, and of hot-pressed steel in front')
+BEAM = size({'front': ((840, 560), (-62, 468)), 'rear': ((-222, 560), (-985, 500))}, 'guessed', 'impact beams: from below the upper hinge to the lock’s side. Toyota only says that they are there, and of hot-pressed steel in front')
 # Around the lifter's motor, whose room is pressed out toward the cabin.
 MOTOR = {'rear': [(-446, 540), (-446, 752), (-272, 752), (-280, 650), (-340, 616), (-362, 546)], 'front': [(538, 520), (538, 726), (640, 742), (716, 716), (730, 640), (668, 622), (624, 520)]}
 MOTOR_ROOM = {'front': 27, 'rear': 38}
@@ -562,13 +562,13 @@ def hinges(d):
                 pair(f'{d.name}-hinge-{kind}-bolt', at_, geo, on_, look=True, tail=f'-{name}-{k}')
 
 
-STRAP = size({'body': (-36, 8), 'box': (-14, -42), 'long': 86}, 'guessed', 'check strap: its pivot on the body and its box in the door, from the hinge, as (left, front), and its length')
+STRAP = size({'body': (-36, 8), 'box': {'front': (-14, -42), 'rear': (-10, -42)}, 'long': 86}, 'guessed', 'check strap: its pivot on the body and its box in the door, from the hinge, as (left, front), and its length')
 
 
 def strap(d):
     y = CHECK_Y[d.which]
     x, _, z = d.hinge
-    b, box_ = np.array(STRAP['body'], float), np.array(STRAP['box'], float)
+    b, box_ = np.array(STRAP['body'], float), np.array(STRAP['box'][d.which], float)
 
     def way(deg):
         c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))

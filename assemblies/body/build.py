@@ -40,7 +40,7 @@ MEANT = [('look-front-door', 'look-front-door-handle'), ('look-rear-door', 'look
 
 HINGE = {
     'front-door': size([832, 640, 893], 'guessed', 'front door hinges: behind the shut line, so that its edge clears the fender'),
-    'rear-door': size([836, 640, -178], 'guessed', 'rear door hinges'),
+    'rear-door': size([819, 640, -178], 'guessed', 'rear door hinges: 22 mm inside the skin, so that their plates stay behind it'),
     'hood': size([0, 1008, 1276], 'guessed', 'hood hinges'),
     'tailgate': size([0, 1481, -1826], 'measured', 'tailgate hinges: just under the spoiler, 40 mm behind its front edge. Further in front, that edge would run into the roof when the tailgate opens; and here the struts fit at their published lengths'),
     'fuel-lid': size([831, 881, -1541], 'measured', 'fuel lid: its front edge'),

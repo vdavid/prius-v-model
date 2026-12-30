@@ -1509,7 +1509,7 @@
               "joint": "turn",
               "to": "rear-doors",
               "axis": {"value": [0, -1, 0], "source": "reasoning", "basis": "estimated", "why": "Worked out from its pivot and its box, which are guesses"},
-              "limits": {"min": 0, "max": 38.472, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Worked out from its pivot and its box, which are guesses"}
+              "limits": {"min": 0, "max": 37.654, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Worked out from its pivot and its box, which are guesses"}
             }
           ],
           "nodes": ["rear-door-check-strap-left", "rear-door-check-strap-right"],

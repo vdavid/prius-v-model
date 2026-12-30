@@ -282,8 +282,8 @@ def build():
         twice('headlamp-level-seal', root, (623, 700, 1789), ring_seal(), out=[0, 0, -0.05])
         twice('headlamp-foot', root, (476, 646, 2034), lamp_foot(), out=[0, -0.06, 0])
         twice('headlamp-foot-screw', root, (476, 667, 2034), foot_screw(), out=[0, 0.05, 0])
-        for name, at, face, turn in (('inner', (521, 894, 2001), 'up', 0), ('upper', (641, 910, 1809), 'up', 90), ('rear', (713, 894, 1647), 'up', 90), ('lower', (563, 660, 1983), 'up', 0), ('outer', (701, 684, 1696), 'up', 90)):
-            twice(f'headlamp-mount-{name}', root, at, mount(at, face, turn, 1), out=[0, 0.05 if at[1] > 800 else -0.05, 0])
+        for name, at, face, turn in (('inner', (598, 800, 1900), 'up', 90), ('upper', (641, 847, 1809), 'up', 90), ('rear', (713, 873, 1647), 'up', 90), ('lower', (563, 752, 1983), 'down', 0), ('outer', (701, 832, 1696), 'down', 90)):
+            twice(f'headlamp-mount-{name}', root, at, mount(at, face, turn, 1), out=[0, 0.05 if face == 'up' else -0.05, 0])
         twice('front-fog-lamp-bulb', root, (527, 361, 2157), fog_bulb(), out=[0, 0, -0.08])
         twice('tail-bulb-board', root, (BOARD_X, 936, -2004), bulb_board(), out=[-0.1, 0, 0])
         twice('tail-bulb-seal', root, (BOARD_X + 7, 936, -2004), board_seal(), out=[-0.05, 0, 0])
