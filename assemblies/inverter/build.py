@@ -277,7 +277,9 @@ def rings(line, half, n=24):
     return out
 
 
-DC = [(245, 781, 317), (249, 794, 285), (250, 806, 250), (253, 812, 226), (262, 822, 195), (270, 829, 165), (276, 828, 130), (276, 822, 105), (268, 806, 78), (262, 770, 58), (262, 720, 50)]
+# Its middle, off two photos of this car with known cameras (blender/our-bay.mjs), ± 6, up to where it turns to the car's right behind the wrap. From
+# there on it's hidden: the real one runs on behind the engine, and ours turns down early, beside the EGR cooler, to where floor-cable begins.
+DC = [(245, 781, 317), (241, 793, 290), (237, 804, 266), (239, 815, 244), (249, 820, 222), (260, 818, 194), (268, 813, 166), (275, 809, 126), (277, 811, 100), (271, 818, 82), (260, 824, 76), (234, 825, 74), (214, 818, 66), (208, 798, 50), (222, 764, 44), (262, 720, 50)]
 GEN = [(332, 788, 288), (326, 779, 268), (310, 766, 254), (285, 758, 240), (255, 750, 218), (233, 746, 196), (216, 731, 170), (210, 712, 142), (210, 688, 128), (216, 655, 136), (224, 625, 142)]
 with open(os.path.join(HERE, '../transaxle/layout.json'), encoding='utf8') as _file:
     _case = json.load(_file)['motorCable']
@@ -296,13 +298,22 @@ def high_voltage():
         box(tooth := Geo(), 'plastic-black', 32, 38, -7, 7, 4, 17, 1.2)
         g.put(tooth, place @ Matrix.Rotation(math.radians(60 * k + 15), 4, 'Z'))
     line = spline([place @ Vector((0, 0, 12)), *DC[1:]], 3)
-    whole = rings(line, lambda d: (max(12.5, 27 - max(0, d - 30) * 0.42),) * 2)
-    cut = next(k for k, (d, _) in enumerate(whole) if d > 66)
-    loft(g, 'plastic-orange', [ring for _, ring in whole[:cut]])
-    lathe(g, 'plastic-black', [(12.5, -7), (17, -6), (17, 6), (12.5, 7)], toward(line[cut], line[cut + 1] - line[cut]), 24)
-    hose(g, line[cut:], 23, 3, 'cable-orange', ridge=1.1, pitch=6)
-    flat = [k for k, (d, _) in enumerate(whole) if 92 < d < 140]
-    loft(g, 'foam', [ring for _, ring in rings(line[flat[0]:flat[-1]], lambda d: (15.5, 13.5))])
+    # The boot is as wide as its plug up to a black cuff, and goes into it with a round shoulder.
+    wide = lambda d: 27.5 if d < 40 else 27.5 - 13 * (1 - math.sqrt(max(0, 1 - ((d - 40) / 20) ** 2))) if d < 60 else 13.0
+    whole = rings(line, lambda d: (wide(d),) * 2)
+    at = lambda far: next(k for k, (d, _) in enumerate(whole) if d >= far)
+    loft(g, 'cable-orange', [ring for _, ring in whole[:at(60) + 1]])
+    loft(g, 'cable-orange', [ring for _, ring in whole[at(60):]])
+    along = lambda k: toward(line[k], line[k + 1] - line[k], (1, 0, 0))
+    # The holder: two half rings with ribs around them, joined by snap hooks, with the generator's cable in its other half.
+    cuff = along(at(66))
+    lathe(g, 'plastic-black', [(13, -11), (24, -11), (25.5, -10), (25.5, -7), (22.5, -6.5), (22.5, 6.5), (25.5, 7), (25.5, 10), (24, 11), (13, 11)], cuff, 36)
+    for turn in (20, 110, 200, 290):
+        D.clip(g, 'plastic-black', cuff @ Matrix.Rotation(math.radians(turn), 4, 'Z') @ I(0, 22.5, 0) @ Matrix.Rotation(math.radians(-90), 4, 'X'), 0, 0, 10, 13)
+    # Tape between the holder and the open orange, then the soft wrap that keeps it from rattling.
+    loft(g, 'tape-black', [ring for _, ring in rings(line[at(77):at(98)], lambda d: (14.2, 14.2))])
+    first, last = at(140), at(226)
+    loft(g, 'foam', [ring for _, ring in rings(line[first:last], lambda d: (17, 16))])
     return g
 
 
@@ -358,7 +369,7 @@ def motor_cable(points, socket):
 def harness():
     """The black bundle of control wires along the inverter's rear edge, from the fuse box to the control plug, with its clips."""
     g = Geo()
-    hose(g, [(135, 742, 438), (132, 760, 400), (138, 785, 355), (150, 806, 322), (175, 819, 311), (215, 825, 309), (300, 828, 311), (400, 828, 313), (480, 825, 312), (508, 814, 304), (528, 794, 286), (538, 784, 262), (556, 782, 240)], 24, 4, step=8)
+    hose(g, [(135, 742, 438), (132, 760, 400), (138, 785, 355), (150, 806, 322), (175, 822, 311), (215, 831, 308), (250, 833, 308), (300, 831, 310), (400, 829, 313), (480, 825, 312), (508, 814, 304), (528, 794, 286), (538, 784, 262), (556, 782, 240)], 24, 4, step=8)
     for at, way in (((188, 821.5, 310), (1, 0.12, 0)), ((492, 824.7, 311), (1, 0, 0))):
         lathe(g, 'plastic-black', [(12.2, -6), (13.6, -5), (13.6, 5), (12.2, 6)], toward(at, way), 20)
         box(g, 'plastic-black', at[0] - 8, at[0] + 8, at[1] - 22, at[1] - 11, at[2] + 4, at[2] + 18, 1.5)

@@ -329,9 +329,10 @@ def tank_bracket():
     """The sheet that carries the brake fluid tank."""
     g = Geo()
     m = 'steel-galvanized'
-    slab(g, m, fillet([(278, -106), (306, -106), (330, -60), (452, -50), (486, -54), (486, -26), (440, -20), (320, -24), (278, -70)], 8), 2.2, UP @ I(0, 0, 800), [circle(292, -92, 4, 12), circle(474, -40, 4, 12)], bevel=0.4)
+    slab(g, m, fillet([(297, -106), (311, -106), (330, -60), (452, -50), (486, -54), (486, -26), (440, -20), (326, -24), (297, -70)], 5), 2.2, UP @ I(0, 0, 800), [circle(292, -92, 4, 12), circle(474, -40, 4, 12)], bevel=0.4)
     for x, z in ((292, 92), (474, 40)):
-        slab(g, m, rect(-10, 10, 0, 48 if x < 400 else 56, 2), 2.2, toward((x, 801, z - 12), (0, 0, 1), (1, 0, 0)), bevel=0.4)
+        # The left post stands beside the orange cable's wrap.
+        slab(g, m, rect(-5 if x < 400 else -10, 7 if x < 400 else 10, 0, 48 if x < 400 else 56, 2), 2.2, toward((x + (11 if x < 400 else 0), 801, z - 12), (0, 0, 1), (1, 0, 0)), bevel=0.4)
         slab(g, m, rect(x - 12, x + 12, -z - 13, -z + 14, 3), 2.2, UP @ I(0, 0, 847.6 if x < 400 else 855.6), [circle(x, -z, 3.6, 12)], bevel=0.4)
     return g
 
