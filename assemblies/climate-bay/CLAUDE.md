@@ -17,3 +17,4 @@ Electric compressor with its orange cable, condenser with receiver, refrigerant 
 - **Seen in a photo of a Prius v's bay** (± 30): both service ports, the sensor, the joint of the cold line, and the lines beside the coolant tank. The rest of each line's way is the shortest that clears its neighbors, and `cross.mjs` finds nothing in it.
 - **Guesses**: the compressor's height, the condenser's place along the car, the orange cable's end, and all that's only in the drawing (steel pipes, joint, clips).
 - **Open for the engine**: the head has no port for `heater-hose-in` yet. It ends at (62, 690, 1430), pointing to the car's left.
+- **Leak test**: `node blender/leaks.mjs heater-coolant` and `refrigerant`. The evaporator's and heater core's tubes are 1 mm wide inside, so they have their own finer look (`narrow` in `leak-systems.mjs`).

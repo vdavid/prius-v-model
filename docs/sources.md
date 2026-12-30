@@ -58,6 +58,8 @@ Read online, with nothing kept:
 - **Answered 403 on 2026-12-30, so leave them**: `rrr.lt` (Ovoko), `ebay.co.uk`, `b-parts.com`, `amayama.com`. **`bildelsbasen.se`** has parts by number too, but its robots.txt only welcomes agents who help someone buy, with five numbers an hour. Not for collecting photos.
 - **`ws-autoteile.com`**: makers' photos. `parts sizes` has already read the pages, so search `private/sizes/pages/` for `/img/`.
 - **What parts lie on sets the scale**: a EUR pallet is 1,200 x 800 mm, with boards 145 and 100 wide.
+- **eBay answers 403**: leave its listings and pictures alone, also through other tools.
+- **A Prius without its dashboard** (`private/photos/climate/evap-*.jpg`): <https://priuschat.com/threads/replaced-the-ac-evaporator-this-weekend-about-at-expected.234706>. Heater box, beam, wires, and tunnel from two sides.
 - **`priuschat.com`**: owners' repairs, American cars. **Threads 179092 (page 18), 195023, and 221919 have the 2ZR-FXE taken apart**: chains, deck, crank from below, open head, and camshafts.
 - **Refuse us, so leave them**: pictures of Toyota dealers on `s3.amazonaws.com`, `customwheeloffset.com`. `factorywheelreplacement.com` allows it, and answers 429 after two.
 

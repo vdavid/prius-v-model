@@ -2082,5 +2082,91 @@
       "basis": "estimated",
       "why": "A floating caliper: what pushes one pad pulls the other. The springy clips share the gap out evenly"
     }
+  },
+  {
+    "id": "temperature-servo-to-flap",
+    "type": "linear",
+    "why": "The servo motor's sector turns the small gear on the flap's shaft",
+    "input": "temperature-servo-gear-turn",
+    "output": "temperature-flap-turn",
+    "ratio": {"value": 4, "source": "reasoning", "basis": "estimated", "why": "60 teeth on 15, as drawn. The sector's size is by photos, the small gear is a guess"}
+  },
+  {
+    "id": "mode-servo-to-cam",
+    "type": "linear",
+    "why": "The servo motor's gear turns the grooved wheel",
+    "input": "mode-servo-gear-turn",
+    "output": "mode-cam-turn",
+    "ratio": {"value": 0.769231, "source": "reasoning", "basis": "estimated", "why": "20 teeth on 26, as drawn"}
+  },
+  {
+    "id": "mode-cam-to-face-flap",
+    "type": "table",
+    "why": "The wheel's groove closes the vents on the way to the feet",
+    "input": "mode-cam-turn",
+    "output": "face-flap-turn",
+    "points": {
+      "value": [[0, 0], [30, 45], [60, 90], [120, 90]],
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "The order of the climate panel's settings. The angles are by eye"
+    }
+  },
+  {
+    "id": "mode-cam-to-foot-flap",
+    "type": "table",
+    "why": "Open to the feet in the three middle settings",
+    "input": "mode-cam-turn",
+    "output": "foot-flap-turn",
+    "points": {
+      "value": [[0, 0], [30, 40], [60, 80], [90, 60], [120, 0]],
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "The order of the climate panel's settings. The angles are by eye"
+    }
+  },
+  {
+    "id": "mode-cam-to-windshield-flap",
+    "type": "table",
+    "why": "A bit of air goes to the windshield whenever it goes to the feet",
+    "input": "mode-cam-turn",
+    "output": "windshield-flap-turn",
+    "points": {
+      "value": [[0, 0], [30, 0], [60, 12], [90, 45], [120, 80]],
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "The order of the climate panel's settings. The angles are by eye"
+    }
+  },
+  {
+    "id": "intake-servo-to-flap",
+    "type": "table",
+    "why": "The lever's pin runs in the slot of the flap's arm",
+    "input": "intake-servo-lever-turn",
+    "output": "intake-flap-turn",
+    "points": {
+      "value": [
+        [0, 0],
+        [7.92, -2.54],
+        [15.85, -4.67],
+        [23.77, -6.16],
+        [31.7, -6.57],
+        [39.62, -4.98],
+        [47.55, 0.79],
+        [55.48, 16.35],
+        [63.4, 50.02],
+        [71.33, 83.69],
+        [79.25, 99.26],
+        [87.17, 105.02],
+        [95.1, 106.61],
+        [103.02, 106.21],
+        [110.95, 104.72],
+        [118.88, 102.59],
+        [126.8, 100.05]
+      ],
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "Worked out from the lengths we drew: intake_arm in assemblies/climate-cabin/build.py"
+    }
   }
 ]

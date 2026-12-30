@@ -2,7 +2,913 @@
   "id": "climate",
   "name": "Climate",
   "assemblies": [
-    {"id": "cabin-air", "name": "Cabin air: fan, heater, ducts, and controls", "catalog_sections": ["8714", "8715"], "status": "skeleton"},
+    {
+      "id": "cabin-air",
+      "name": "Cabin air: fan, heater, ducts, and controls",
+      "catalog_sections": ["8714", "8715"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "heater-box",
+          "name": "Case of the heater and air conditioning",
+          "kind": "covers-and-trims",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "87050-47200", "source": "catalog"},
+          "catalog_groups": ["87050"],
+          "material": {"value": "White polypropylene, see-through", "source": "priuschat-dash-out"},
+          "sizes": {
+            "width": {
+              "value": 309,
+              "unit": "mm",
+              "source": "priuschat-dash-out",
+              "basis": "estimated",
+              "why": "By the photo's ratio of width to height, 0.9, and the room below the dashboard's beam"
+            }
+          },
+          "facts": {
+            "way_of_air": {
+              "value": "Fan, evaporator, then past the heater core or through it and the electric heater, then to the windshield, the face, or the feet",
+              "source": "reasoning catalog-drawings"
+            }
+          },
+          "removal": {
+            "after": ["electric-heater"],
+            "out": [0, 0.05, -0.3],
+            "how": "The dashboard and its steel beam have to come out first. Drain coolant and refrigerant before that.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["heater-box"],
+          "accuracy": "rough",
+          "missing": [
+            "Its size, ± 30 mm: no shop gives any",
+            "What it looks like inside: the drawing shows only which parts are in it, so its walls and the way of the air are how such boxes work"
+          ]
+        },
+        {
+          "id": "evaporator",
+          "name": "Evaporator",
+          "kind": "castings-and-machined",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "88501-47060", "source": "catalog"},
+          "catalog_groups": ["88501"],
+          "sizes": {
+            "height": {
+              "value": 245,
+              "unit": "mm",
+              "source": "priuschat-dash-out",
+              "basis": "estimated",
+              "why": "By the pitch of its fins in a photo of the regular Prius' one, ± 20"
+            },
+            "width": {"value": 250, "unit": "mm", "source": "priuschat-dash-out", "basis": "estimated", "why": "The same, ± 20"},
+            "depth": {"value": 38, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The usual one of this maker"}
+          },
+          "removal": {
+            "after": ["expansion-valve"],
+            "out": [0, -0.35, 0],
+            "how": "In two owners' reports it comes out below, without draining the coolant: the dashboard out, the box moved back, and its lower tray unscrewed. The refrigerant has to be drained by a workshop.",
+            "source": "priuschat-dash-out"
+          },
+          "nodes": ["evaporator"],
+          "accuracy": "rough",
+          "missing": ["Any published size"]
+        },
+        {
+          "id": "evaporator-sensor",
+          "name": "Temperature sensor in the evaporator's fins",
+          "kind": "wires-and-connectors",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "88625-26090", "source": "catalog"},
+          "catalog_groups": ["88625"],
+          "removal": {"after": ["evaporator"], "out": [0, -0.3, -0.1], "how": "It's clipped into the fins.", "source": "reasoning catalog-drawings"},
+          "nodes": ["evaporator-sensor"],
+          "accuracy": "rough",
+          "missing": ["Its shape: only the drawing shows it"]
+        },
+        {
+          "id": "expansion-valve",
+          "name": "Expansion valve",
+          "kind": "castings-and-machined",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "88515-47050", "source": "catalog"},
+          "catalog_groups": ["88515"],
+          "removal": {"after": ["suction-pipe"], "out": [0, 0, 0.1], "how": "Under the hood. Only with the refrigerant drained.", "source": "reasoning catalog-drawings"},
+          "nodes": ["expansion-valve"],
+          "accuracy": "rough",
+          "missing": ["Its size", "Whether it sits in front of the firewall, as here, or behind it"]
+        },
+        {
+          "id": "heater-core",
+          "name": "Heater core",
+          "kind": "castings-and-machined",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "87107-42170", "source": "catalog"},
+          "catalog_groups": ["87107A"],
+          "sizes": {
+            "core_height": {
+              "value": 154,
+              "unit": "mm",
+              "source": "climate-makers",
+              "basis": "published",
+              "also": [{"value": 189, "unit": "mm", "source": "climate-makers", "basis": "published"}],
+              "why": "Abakus, NRF, and Thermotec"
+            },
+            "core_width": {
+              "value": 197,
+              "unit": "mm",
+              "source": "climate-makers",
+              "basis": "published",
+              "also": [
+                {"value": 210, "unit": "mm", "source": "climate-makers", "basis": "published"},
+                {"value": 154, "unit": "mm", "source": "climate-makers", "basis": "published"}
+              ],
+              "why": "Abakus and Thermotec"
+            },
+            "core_depth": {
+              "value": 26,
+              "unit": "mm",
+              "source": "climate-makers",
+              "basis": "published",
+              "also": [{"value": 32, "unit": "mm", "source": "climate-makers", "basis": "published"}, {"value": 22, "unit": "mm", "source": "climate-makers", "basis": "published"}],
+              "why": "Abakus and Thermotec"
+            },
+            "pipe": {"value": 17, "unit": "mm", "source": "climate-makers", "basis": "published", "why": "Valeo"}
+          },
+          "removal": {
+            "after": ["heater-hose-in", "heater-hose-out"],
+            "out": [0.35, 0, 0],
+            "how": "Its pipes first come out of the hoses under the hood. The dashboard and its steel beam have to come out first.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["heater-core"],
+          "accuracy": "shaped",
+          "missing": ["The bends of its two pipes: photos show them, and here they're drawn to reach the firewall"]
+        },
+        {
+          "id": "heater-core-grommet",
+          "name": "Rubber plate around the heater's pipes in the firewall",
+          "kind": "seals-and-gaskets",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "87128-42010", "source": "catalog"},
+          "catalog_groups": ["88897M"],
+          "nodes": ["heater-core-grommet"],
+          "accuracy": "rough",
+          "missing": ["Its size, and its place on the firewall: ± 50 mm"]
+        },
+        {
+          "id": "electric-heater",
+          "name": "Electric heater for the cabin's air",
+          "kind": "sealed-units",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "87710-12020", "source": "catalog"},
+          "catalog_groups": ["87710G"],
+          "sizes": {
+            "length": {"value": 200, "unit": "mm", "source": "climate-photos", "basis": "estimated", "why": "By the heater core's width, ± 10"},
+            "width": {"value": 60, "unit": "mm", "source": "climate-photos", "basis": "estimated", "why": "The same, ± 6"}
+          },
+          "facts": {
+            "power": {"value": 495, "unit": "W", "source": "climate-photos", "why": "Printed on its label: 12 V, 495 W"},
+            "only_with": {"value": "Cold area equipment, which this car has", "source": "toyotaepc"}
+          },
+          "removal": {
+            "out": [-0.25, 0, -0.05],
+            "how": "Pull its two plugs and slide it out to the right. Whether that works with the dashboard in is unknown.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["electric-heater"],
+          "accuracy": "rough",
+          "missing": ["Where exactly it sits: behind the heater core, by the drawing"]
+        },
+        {
+          "id": "temperature-flap",
+          "name": "Flap for warm or cold air",
+          "kind": "covers-and-trims",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "reasoning"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["87050"],
+          "motion": [
+            {
+              "id": "temperature-flap-turn",
+              "node": "temperature-flap",
+              "joint": "turn",
+              "to": "heater-box",
+              "axis": {"value": [-1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Its shaft lies across the car, as the servo motors on the box's side need"},
+              "limits": {"unit": "deg", "min": 0, "max": 90, "source": "reasoning", "basis": "estimated", "why": "Down: all air passes the heater core. Up: all goes through it"}
+            }
+          ],
+          "nodes": ["temperature-flap"],
+          "accuracy": "show",
+          "missing": ["Nobody shows the flaps of this box. Their job is known from the climate panel, and their shape and number are how such boxes work"]
+        },
+        {
+          "id": "face-flap",
+          "name": "Flap to the vents in the dashboard",
+          "kind": "covers-and-trims",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "reasoning"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["87050"],
+          "motion": [
+            {
+              "id": "face-flap-turn",
+              "node": "face-flap",
+              "joint": "turn",
+              "to": "heater-box",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Its shaft lies across the car, as the servo motors on the box's side need"},
+              "limits": {"unit": "deg", "min": 0, "max": 90, "source": "reasoning", "basis": "estimated", "why": "Open at rest"}
+            }
+          ],
+          "nodes": ["face-flap"],
+          "accuracy": "show",
+          "missing": ["Nobody shows the flaps of this box. Their job is known from the climate panel, and their shape and number are how such boxes work"]
+        },
+        {
+          "id": "foot-flap",
+          "name": "Flap to the feet",
+          "kind": "covers-and-trims",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "reasoning"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["87050"],
+          "motion": [
+            {
+              "id": "foot-flap-turn",
+              "node": "foot-flap",
+              "joint": "turn",
+              "to": "heater-box",
+              "axis": {"value": [-1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Its shaft lies across the car, as the servo motors on the box's side need"},
+              "limits": {"unit": "deg", "min": 0, "max": 80, "source": "reasoning", "basis": "estimated", "why": "Closed at rest"}
+            }
+          ],
+          "nodes": ["foot-flap"],
+          "accuracy": "show",
+          "missing": ["Nobody shows the flaps of this box. Their job is known from the climate panel, and their shape and number are how such boxes work"]
+        },
+        {
+          "id": "windshield-flap",
+          "name": "Flap to the windshield",
+          "kind": "covers-and-trims",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "reasoning"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["87050"],
+          "motion": [
+            {
+              "id": "windshield-flap-turn",
+              "node": "windshield-flap",
+              "joint": "turn",
+              "to": "heater-box",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Its shaft lies across the car, as the servo motors on the box's side need"},
+              "limits": {"unit": "deg", "min": 0, "max": 80, "source": "reasoning", "basis": "estimated", "why": "Closed at rest"}
+            }
+          ],
+          "nodes": ["windshield-flap"],
+          "accuracy": "show",
+          "missing": ["Nobody shows the flaps of this box. Their job is known from the climate panel, and their shape and number are how such boxes work"]
+        },
+        {
+          "id": "temperature-servo",
+          "name": "Servo motor of the flap for warm or cold",
+          "kind": "sealed-units",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "87106-42190", "source": "catalog"},
+          "catalog_groups": ["87050D"],
+          "removal": {"out": [0.12, 0, 0], "how": "On the driver's side of the box, behind the dashboard: three screws and a plug.", "source": "reasoning priuschat-dash-out"},
+          "nodes": ["temperature-servo"],
+          "accuracy": "rough",
+          "missing": ["Which of the two servo motors on this side turns which flap: by their gears, a guess"]
+        },
+        {
+          "id": "temperature-servo-gear",
+          "name": "Toothed sector on the servo motor for warm or cold",
+          "kind": "castings-and-machined",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "climate-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["87050D"],
+          "motion": [
+            {
+              "id": "temperature-servo-gear-turn",
+              "node": "temperature-servo-gear",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "It sits on the servo's shaft"},
+              "limits": {"unit": "deg", "min": 0, "max": 22.5, "source": "reasoning", "basis": "estimated", "why": "A quarter turn of the flap, through 60 and 15 teeth"}
+            }
+          ],
+          "nodes": ["temperature-servo-gear"],
+          "accuracy": "rough",
+          "missing": ["Its count of teeth and its size: photos show its shape"]
+        },
+        {
+          "id": "mode-servo",
+          "name": "Servo motor of the flaps for face, feet, and windshield",
+          "kind": "sealed-units",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "87106-47170", "source": "catalog"},
+          "catalog_groups": ["87050C"],
+          "removal": {"out": [0.12, 0, 0], "how": "On the driver's side of the box, behind the dashboard: three screws and a plug.", "source": "reasoning priuschat-dash-out"},
+          "nodes": ["mode-servo"],
+          "accuracy": "rough",
+          "missing": ["Which of the two servo motors on this side turns which flap: by their gears, a guess"]
+        },
+        {
+          "id": "mode-servo-gear",
+          "name": "Gear on the servo motor for face, feet, and windshield",
+          "kind": "castings-and-machined",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "climate-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["87050C"],
+          "motion": [
+            {
+              "id": "mode-servo-gear-turn",
+              "node": "mode-servo-gear",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "It sits on the servo's shaft"},
+              "limits": {"unit": "deg", "min": 0, "max": 156, "source": "reasoning", "basis": "estimated", "why": "The wheel that it turns has to go 120 degrees"}
+            }
+          ],
+          "nodes": ["mode-servo-gear"],
+          "accuracy": "rough",
+          "missing": ["Its count of teeth"]
+        },
+        {
+          "id": "mode-cam",
+          "name": "Grooved wheel that moves the three flaps' arms",
+          "kind": "castings-and-machined",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "reasoning"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["87050"],
+          "motion": [
+            {
+              "id": "mode-cam-turn",
+              "node": "mode-cam",
+              "joint": "turn",
+              "axis": {"value": [-1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Along the servo's shaft"},
+              "limits": {
+                "unit": "deg",
+                "min": 0,
+                "max": 120,
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "0 is face, 30 face and feet, 60 feet, 90 feet and windshield, 120 windshield: the order of the climate panel's button"
+              }
+            }
+          ],
+          "nodes": ["mode-cam"],
+          "accuracy": "show",
+          "missing": ["How the arms reach its grooves isn't drawn: no source shows it"]
+        },
+        {
+          "id": "blower-case",
+          "name": "Case of the fan, with the cabin filter's frame and the air intake",
+          "kind": "covers-and-trims",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "87130-47280", "source": "catalog"},
+          "catalog_groups": ["87130D"],
+          "material": {"value": "White polypropylene, see-through", "source": "priuschat-dash-out"},
+          "removal": {
+            "after": ["cabin-filter", "blower-motor"],
+            "out": [-0.25, 0, -0.1],
+            "how": "The dashboard and its steel beam have to come out first.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["blower-case"],
+          "accuracy": "rough",
+          "missing": ["Its size: it follows from the published filter and the measured fan, and the rest is by the drawing"]
+        },
+        {
+          "id": "intake-flap",
+          "name": "Round flap for fresh or recirculated air",
+          "kind": "covers-and-trims",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["87130D"],
+          "motion": [
+            {
+              "id": "intake-flap-turn",
+              "node": "intake-flap",
+              "joint": "turn",
+              "to": "blower-case",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "The drawing shows a half-round intake that lies across the car"},
+              "limits": {
+                "unit": "deg",
+                "min": 0,
+                "max": 100,
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "At rest it closes the cabin's opening, so fresh air comes in. At the other end the cabin's air goes round"
+              }
+            }
+          ],
+          "nodes": ["intake-flap"],
+          "accuracy": "rough",
+          "missing": ["Its angle: the drawing shows only the case around it"]
+        },
+        {
+          "id": "intake-servo",
+          "name": "Servo motor of the flap for fresh or recirculated air",
+          "kind": "sealed-units",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "87106-47160", "source": "catalog"},
+          "catalog_groups": ["87130K"],
+          "removal": {"out": [-0.1, 0, 0], "how": "Screws and a plug, on the blower case's outer side.", "source": "reasoning catalog-drawings"},
+          "nodes": ["intake-servo"],
+          "accuracy": "rough",
+          "missing": ["On which side of the case it sits: the drawing shows it beside it"]
+        },
+        {
+          "id": "intake-servo-lever",
+          "name": "Lever on the servo motor for fresh or recirculated air",
+          "kind": "mechanisms",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "climate-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["87130K"],
+          "motion": [
+            {
+              "id": "intake-servo-lever-turn",
+              "node": "intake-servo-lever",
+              "joint": "turn",
+              "axis": {"value": [-1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "It sits on the servo's shaft"},
+              "limits": {"unit": "deg", "min": 0, "max": 126.8, "source": "reasoning", "basis": "estimated", "why": "So far that its pin takes the flap over by 100 degrees"}
+            }
+          ],
+          "nodes": ["intake-servo-lever"],
+          "accuracy": "rough",
+          "missing": ["Its length: photos show its shape"]
+        },
+        {
+          "id": "blower-motor",
+          "name": "Fan motor with its plate and controller",
+          "kind": "sealed-units",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "87103-12080", "source": "catalog"},
+          "catalog_groups": ["87103B"],
+          "sizes": {"plate": {"value": 182, "unit": "mm", "source": "climate-photos", "basis": "measured", "why": "One photo beside a ruler, ± 6"}},
+          "facts": {
+            "power": {"value": 204, "unit": "W", "source": "climate-makers"},
+            "voltage": {"value": 12, "unit": "V", "source": "climate-makers"},
+            "weight": {"value": 1.4, "unit": "kg", "source": "climate-makers"},
+            "pins": {"value": 3, "source": "climate-makers"}
+          },
+          "removal": {
+            "after": ["dash-under-cover-passenger"],
+            "undo": ["blower-motor-screw"],
+            "out": [0, -0.25, 0],
+            "how": "From below the glove box: pull the plug, undo three screws, and lower it with its wheel.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["blower-motor"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "blower-motor-screw",
+          "name": "Screw of the fan motor",
+          "kind": "fasteners",
+          "parent": "cabin-air",
+          "quantity": {"value": 3, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["87130D"],
+          "motion": [
+            {
+              "id": "blower-motor-screw-turn",
+              "joint": "screw",
+              "to": "blower-motor",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "It points down, out of its hole"},
+              "pitch_mm": {"value": 2.12, "source": "reasoning", "basis": "estimated", "why": "The usual one for a 5 to 6 mm screw in plastic"},
+              "limits": {"unit": "deg", "min": 0, "max": 2520, "source": "reasoning", "basis": "estimated", "why": "Seven turns"},
+              "nodes": ["blower-motor-screw-1", "blower-motor-screw-2", "blower-motor-screw-3"]
+            }
+          ],
+          "nodes": ["blower-motor-screw-1", "blower-motor-screw-2", "blower-motor-screw-3"],
+          "accuracy": "rough",
+          "missing": ["Its size: the drawing has its number, 90099-00318, and nobody gives more"]
+        },
+        {
+          "id": "blower-wheel",
+          "name": "Fan wheel",
+          "kind": "mechanisms",
+          "parent": "blower-motor",
+          "quantity": {"value": 1, "source": "climate-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["87103B"],
+          "sizes": {
+            "diameter": {"value": 152, "unit": "mm", "source": "climate-photos", "basis": "measured", "why": "One photo beside a ruler, ± 6"},
+            "height": {"value": 78, "unit": "mm", "source": "climate-photos", "basis": "measured", "why": "The same, ± 5"}
+          },
+          "facts": {"blades": {"value": 43, "source": "climate-photos", "basis": "estimated", "why": "Counted in one photo, ± 1"}},
+          "motion": [
+            {
+              "id": "blower-wheel-turn",
+              "node": "blower-wheel",
+              "joint": "turn",
+              "to": "blower-motor",
+              "axis": {
+                "value": [0, 1, 0],
+                "source": "climate-photos",
+                "basis": "estimated",
+                "why": "It sits on the motor's shaft, which stands upright in the drawing. The arrow on the motor's cap gives the way"
+              },
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "estimated", "why": "No limit"}
+            }
+          ],
+          "nodes": ["blower-wheel"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "cabin-filter",
+          "name": "Cabin filter",
+          "kind": "soft-trim",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {
+            "value": "yes",
+            "source": "this-car catalog",
+            "why": "The car has one. Which of Toyota's two numbers it came with is open, and both have the same size. Today it's a Mann FP 1919"
+          },
+          "part_number": {"value": "87139-52040", "source": "catalog"},
+          "catalog_groups": ["87139D"],
+          "sizes": {
+            "width": {
+              "value": 215,
+              "unit": "mm",
+              "source": "climate-makers",
+              "basis": "published",
+              "also": [
+                {"value": 214, "unit": "mm", "source": "climate-makers", "basis": "published"},
+                {"value": 216, "unit": "mm", "source": "climate-makers", "basis": "published"},
+                {"value": 213, "unit": "mm", "source": "climate-makers", "basis": "published"}
+              ],
+              "why": "Herth+Buss and Febi"
+            },
+            "length": {
+              "value": 194,
+              "unit": "mm",
+              "source": "climate-makers",
+              "basis": "published",
+              "also": [
+                {"value": 192, "unit": "mm", "source": "climate-makers", "basis": "published"},
+                {"value": 193, "unit": "mm", "source": "climate-makers", "basis": "published"},
+                {"value": 196, "unit": "mm", "source": "climate-makers", "basis": "published"}
+              ],
+              "why": "Febi"
+            },
+            "height": {
+              "value": 29,
+              "unit": "mm",
+              "source": "climate-makers",
+              "basis": "published",
+              "also": [
+                {"value": 27, "unit": "mm", "source": "climate-makers", "basis": "published"},
+                {"value": 30, "unit": "mm", "source": "climate-makers", "basis": "published"},
+                {"value": 31, "unit": "mm", "source": "climate-makers", "basis": "published"}
+              ],
+              "why": "Herth+Buss and Febi"
+            }
+          },
+          "removal": {
+            "after": ["cabin-filter-lid"],
+            "out": [0, 0, -0.3],
+            "how": "Pull it straight out to the rear. The new one goes in with its arrow pointing down.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["cabin-filter"],
+          "accuracy": "sized",
+          "missing": ["Which way its folds run"]
+        },
+        {
+          "id": "cabin-filter-lid",
+          "name": "Lid of the cabin filter",
+          "kind": "covers-and-trims",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "88548-42020", "source": "catalog"},
+          "catalog_groups": ["88548B"],
+          "removal": {
+            "after": ["glove-door-lower", "glove-filter-lid"],
+            "out": [0, 0, -0.12],
+            "how": "Press the hook on its right, and swing it out to the left.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["cabin-filter-lid"],
+          "accuracy": "rough",
+          "missing": ["Its size: it follows from the filter's"]
+        },
+        {
+          "id": "climate-computer",
+          "name": "Climate computer",
+          "kind": "sealed-units",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "88650-47423", "source": "catalog"},
+          "catalog_groups": ["88650N"],
+          "sizes": {
+            "length": {"value": 100, "unit": "mm", "source": "climate-photos", "basis": "estimated", "why": "Four photos, without a scale. By its plug's 2.2 mm pins, ± 10"}
+          },
+          "removal": {"out": [0.1, 0, 0], "how": "One screw, on the lower left of the box.", "source": "reasoning catalog-drawings"},
+          "nodes": ["climate-computer"],
+          "accuracy": "shaped",
+          "missing": ["One published size"]
+        },
+        {
+          "id": "climate-harness",
+          "name": "Wires on the heater box",
+          "kind": "wires-and-connectors",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "82212-12010", "source": "catalog"},
+          "catalog_groups": ["82210K"],
+          "nodes": ["climate-harness"],
+          "accuracy": "rough",
+          "missing": ["Its way: the drawing shows its branches and plugs, not where they lie"]
+        },
+        {
+          "id": "heater-box-drain-hose",
+          "name": "Hose that drains the evaporator's water",
+          "kind": "hoses-and-pipes",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "88539-12230", "source": "catalog"},
+          "catalog_groups": ["88539"],
+          "removal": {"out": [0, -0.05, -0.05], "how": "It pulls off the box's nipple.", "source": "reasoning catalog-drawings"},
+          "nodes": ["heater-box-drain-hose"],
+          "accuracy": "rough",
+          "missing": ["Its way through the firewall"]
+        },
+        {
+          "id": "heater-box-drain-grommet",
+          "name": "Rubber ring around the drain hose",
+          "kind": "seals-and-gaskets",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["heater-box-drain-grommet"],
+          "accuracy": "rough",
+          "missing": ["Its size: the drawing has its number, 90480-26030, which says 26 mm"]
+        },
+        {
+          "id": "air-duct-center",
+          "name": "Air duct from the heater box to the center vents",
+          "kind": "covers-and-trims",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "87220-47020", "source": "catalog"},
+          "catalog_groups": ["87201F"],
+          "removal": {
+            "after": ["air-duct-center-vents"],
+            "out": [0, 0.1, -0.05],
+            "how": "The dashboard's upper part has to come off first. Two nuts hold it.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["air-duct-center"],
+          "accuracy": "rough",
+          "missing": ["Its shape between its two ends: only the drawing shows it, and here it takes the room that beam, meter, and airbag leave"]
+        },
+        {
+          "id": "air-duct-center-vents",
+          "name": "Air duct behind the center vents",
+          "kind": "covers-and-trims",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55085-47050", "source": "catalog"},
+          "catalog_groups": ["55085"],
+          "removal": {"out": [0, 0.1, -0.05], "how": "The dashboard's upper part has to come off first.", "source": "reasoning catalog-drawings"},
+          "nodes": ["air-duct-center-vents"],
+          "accuracy": "rough",
+          "missing": ["Its shape between its two ends: only the drawing shows it, and here it takes the room that beam, meter, and airbag leave"]
+        },
+        {
+          "id": "air-duct-lower-nozzle",
+          "name": "Air duct to the windshield and to both side vents",
+          "kind": "covers-and-trims",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55990-47080", "source": "catalog"},
+          "catalog_groups": ["55990B"],
+          "removal": {
+            "after": ["air-duct-windshield", "air-duct-side"],
+            "out": [0, 0.15, 0],
+            "how": "The dashboard's upper part has to come off first.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["air-duct-lower-nozzle"],
+          "accuracy": "rough",
+          "missing": ["Its shape between its two ends: only the drawing shows it, and here it takes the room that beam, meter, and airbag leave"]
+        },
+        {
+          "id": "air-duct-windshield",
+          "name": "Slot that blows air at the windshield",
+          "kind": "covers-and-trims",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55950-47050", "source": "catalog"},
+          "catalog_groups": ["55950G"],
+          "removal": {"out": [0, 0.15, 0], "how": "The dashboard's upper part has to come off first.", "source": "reasoning catalog-drawings"},
+          "nodes": ["air-duct-windshield"],
+          "accuracy": "rough",
+          "missing": ["Its shape between its two ends: only the drawing shows it, and here it takes the room that beam, meter, and airbag leave", "How wide it blows"]
+        },
+        {
+          "id": "air-duct-side",
+          "name": "Air duct to a side vent and a side window",
+          "kind": "covers-and-trims",
+          "parent": "cabin-air",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["55084E", "55086"],
+          "facts": {"numbers": {"value": "Left 55084-47090, right 55086-47020", "source": "catalog"}},
+          "removal": {"out": [0.05, 0.1, 0], "how": "The dashboard's upper part has to come off first. Three screws hold each.", "source": "reasoning catalog-drawings"},
+          "nodes": ["air-duct-side-left", "air-duct-side-right"],
+          "accuracy": "rough",
+          "missing": [
+            "Its shape between its two ends: only the drawing shows it, and here it takes the room that beam, meter, and airbag leave",
+            "Left and right differ in the drawing, and are mirrored here"
+          ]
+        },
+        {
+          "id": "air-duct-foot",
+          "name": "Air duct to the feet in front",
+          "kind": "covers-and-trims",
+          "parent": "cabin-air",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["87201", "87201B"],
+          "facts": {"numbers": {"value": "Left 87211-12340, right 87211-12350", "source": "catalog"}},
+          "nodes": ["air-duct-foot-left", "air-duct-foot-right"],
+          "accuracy": "rough",
+          "missing": ["Its shape between its two ends: only the drawing shows it, and here it takes the room that beam, meter, and airbag leave"]
+        },
+        {
+          "id": "air-duct-rear-fork",
+          "name": "Air duct below the heater box, to both sides for the rear passengers",
+          "kind": "covers-and-trims",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "87212-47030", "source": "catalog"},
+          "catalog_groups": ["87212"],
+          "nodes": ["air-duct-rear-fork"],
+          "accuracy": "rough",
+          "missing": ["Its shape between its two ends: only the drawing shows it, and here it takes the room that beam, meter, and airbag leave"]
+        },
+        {
+          "id": "air-duct-floor",
+          "name": "Air duct under the carpet for the rear passengers",
+          "kind": "covers-and-trims",
+          "parent": "cabin-air",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["87212F", "87212H"],
+          "facts": {"numbers": {"value": "Left 87213-47040, right 87213-47030, by their places on the drawing", "source": "catalog"}},
+          "removal": {"after": ["cabin-carpet"], "out": [0, 0.1, 0], "how": "Front seats, console, and carpet have to come out first.", "source": "reasoning catalog-drawings"},
+          "nodes": ["air-duct-floor-left", "air-duct-floor-right"],
+          "accuracy": "rough",
+          "missing": [
+            "Its shape between its two ends: only the drawing shows it, and here it takes the room that beam, meter, and airbag leave",
+            "Its length: where the register is under the seat is a guess, ± 150 mm"
+          ]
+        },
+        {
+          "id": "air-duct-end",
+          "name": "Last piece of the rear passengers' air duct, under a front seat",
+          "kind": "covers-and-trims",
+          "parent": "cabin-air",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["87212G", "87212J"],
+          "facts": {"numbers": {"value": "Left 87276-47020, right 87275-47020, by their places on the drawing", "source": "catalog"}},
+          "nodes": ["air-duct-end-left", "air-duct-end-right"],
+          "accuracy": "rough",
+          "missing": ["Its shape between its two ends: only the drawing shows it, and here it takes the room that beam, meter, and airbag leave"]
+        },
+        {
+          "id": "rear-register",
+          "name": "Rear passengers' air register under a front seat",
+          "kind": "covers-and-trims",
+          "parent": "cabin-air",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "87289-47010", "source": "catalog"},
+          "catalog_groups": ["87289A"],
+          "removal": {"after": ["rear-register-knob"], "out": [0, 0.06, 0], "how": "Turn both knobs, and lift it out.", "source": "reasoning catalog-drawings"},
+          "nodes": ["rear-register-left", "rear-register-right"],
+          "accuracy": "rough",
+          "missing": ["Its size, and where under the seat it is"]
+        },
+        {
+          "id": "rear-register-knob",
+          "name": "Knob that holds the rear register",
+          "kind": "clips-and-clamps",
+          "parent": "cabin-air",
+          "quantity": {"value": 4, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["87224", "87225"],
+          "motion": [
+            {
+              "id": "rear-register-knob-turn",
+              "joint": "turn",
+              "to": "rear-register",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "It stands upright in the register"},
+              "limits": {"unit": "deg", "min": 0, "max": 90, "source": "reasoning", "basis": "estimated", "why": "A quarter turn, by its winged head in the drawing"},
+              "nodes": ["rear-register-knob-left-a", "rear-register-knob-left-b", "rear-register-knob-right-a", "rear-register-knob-right-b"]
+            }
+          ],
+          "removal": {"out": [0, 0.05, 0], "how": "Turn it by a quarter, and pull it up.", "source": "reasoning catalog-drawings"},
+          "nodes": ["rear-register-knob-left-a", "rear-register-knob-left-b", "rear-register-knob-right-a", "rear-register-knob-right-b"],
+          "accuracy": "rough",
+          "missing": ["Its size. Left and right knobs have different numbers, 87225-47010 and 87224-47010, and one shape here"]
+        },
+        {
+          "id": "rear-register-socket",
+          "name": "Socket for the register's knob",
+          "kind": "clips-and-clamps",
+          "parent": "cabin-air",
+          "quantity": {"value": 4, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "87226-47010", "source": "catalog"},
+          "catalog_groups": ["87226"],
+          "nodes": ["rear-register-socket-left-a", "rear-register-socket-left-b", "rear-register-socket-right-a", "rear-register-socket-right-b"],
+          "accuracy": "rough",
+          "missing": ["Its size"]
+        },
+        {
+          "id": "room-temperature-sensor",
+          "name": "Temperature sensor of the cabin",
+          "kind": "covers-and-trims",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "88625-47021", "source": "catalog"},
+          "catalog_groups": ["88625Q"],
+          "removal": {"out": [0, 0, 0.06], "how": "It clips into the trim beside the steering wheel, from behind.", "source": "reasoning catalog-drawings"},
+          "nodes": ["room-temperature-sensor"],
+          "accuracy": "rough",
+          "missing": ["Its size, and its place to better than 60 mm"]
+        },
+        {
+          "id": "room-temperature-hose",
+          "name": "Hose that pulls the cabin's air past its sensor",
+          "kind": "hoses-and-pipes",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "88505-47050", "source": "catalog"},
+          "catalog_groups": ["88897P"],
+          "nodes": ["room-temperature-hose"],
+          "accuracy": "rough",
+          "missing": ["Where on the box its funnel sits"]
+        },
+        {
+          "id": "outside-temperature-sensor",
+          "name": "Outside temperature sensor",
+          "kind": "covers-and-trims",
+          "parent": "cabin-air",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "88790-28100", "source": "catalog"},
+          "catalog_groups": ["88790B"],
+          "removal": {"out": [0, 0, 0.06], "how": "Behind the lower grille: press its clip, and pull it out.", "source": "reasoning catalog-drawings"},
+          "nodes": ["outside-temperature-sensor"],
+          "accuracy": "rough",
+          "missing": ["Its place: behind the lower grille by the drawing, ± 150 mm across"]
+        }
+      ]
+    },
     {
       "id": "climate-lines",
       "name": "Compressor, pipes, and hoses",

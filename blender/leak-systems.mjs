@@ -262,9 +262,10 @@ export const SYSTEMS = {
 		parts: ['heater-hose-*', 'heater-pipes', 'heater-joint', 'heater-joint-sensor', 'heater-core'],
 		published: null,
 		voxel: 1.25,
+		narrow: Array.from({ length: 24 }, (_, k) => ({ name: 'The core\'s tubes', in: 'heater-core', voxel: 0.4, r: 14, line: [[-98.5 + (197 / 24) * (k + 0.5), 592, 908], [-98.5 + (197 / 24) * (k + 0.5), 726, 908]] })),
 		pour: 'hose from the engine',
 		ends: [
-			{ name: 'the head\'s port', at: [64, 690, 1430], r: 13 }, { name: 'the exhaust gas cooler\'s rear pipe', at: [126, 762, 1294], r: 13 }, { name: 'the exhaust gas cooler\'s front pipe', at: [131, 794, 1403], r: 13 },
+			{ name: 'the head\'s port', at: [64, 690, 1430], r: 13 }, { name: 'the exhaust gas cooler\'s rear pipe', at: [126.7, 763, 1288], r: 13 }, { name: 'the exhaust gas cooler\'s front pipe', at: [131.5, 795, 1393], r: 13 },
 			{ name: 'the heat recovery\'s inlet', at: [90, 262, 830], r: 13 }, { name: 'the heat recovery\'s outlet', at: [75, 324, 848], r: 13 }
 		],
 		places: {
@@ -280,7 +281,7 @@ export const SYSTEMS = {
 			'steel pipe up': { at: [44, 660, 1158], in: 'heater-pipes' },
 			'hose to the joint': { at: [48, 804, 1214], in: 'heater-hose-joint' },
 			joint: { at: [81, 820, 1294], in: 'heater-joint' },
-			'hose from the joint': { at: [122, 828, 1360], in: 'heater-hose-egr-front' }
+			'hose from the joint': { at: [122, 828, 1352], in: 'heater-hose-egr-front' }
 		},
 		links: [
 			['hose from the engine', 'heater core, lower tank'], ['heater core, lower tank', 'heater core\'s tubes'], ['heater core\'s tubes', 'heater core, upper tank'], ['heater core, upper tank', 'hose to the steel pipes'],
@@ -296,7 +297,11 @@ export const SYSTEMS = {
 		assemblies: ['climate-bay', 'climate-cabin'],
 		parts: ['compressor', 'discharge-hose', 'condenser', 'condenser-dryer', 'liquid-pipe', 'pressure-sensor', 'service-cap-*', 'expansion-valve', 'evaporator', 'suction-pipe', 'suction-hose'],
 		published: null,
-		voxel: 1.25,
+		voxel: 1.6,
+		narrow: [
+			...Array.from({ length: 30 }, (_, k) => ({ name: 'The evaporator\'s tubes', in: 'evaporator', voxel: 0.4, r: 19, line: [[-125 + (250 / 30) * (k + 0.5), 526, 1034], [-125 + (250 / 30) * (k + 0.5), 743, 1034]] })),
+			...Array.from({ length: 36 }, (_, k) => ({ name: 'The condenser\'s tubes', in: 'condenser', voxel: 0.4, r: 9.5, line: [[-344, 240 + (292 / 36) * (k + 0.5), 2056], [344, 240 + (292 / 36) * (k + 0.5), 2056]] }))
+		],
 		pour: 'compressor',
 		places: {
 			compressor: { at: [-261, 316, 1782], in: 'compressor' },
@@ -327,14 +332,19 @@ export const SYSTEMS = {
 		color: '#9ad0f5',
 		gas: true,
 		assemblies: ['climate-cabin', 'climate-ducts'],
-		parts: ['heater-box', 'blower-case', 'blower-motor', 'blower-wheel', 'cabin-filter', 'cabin-filter-lid', 'intake-flap', 'temperature-flap', 'face-flap', 'foot-flap', 'windshield-flap', 'evaporator', 'heater-core', 'electric-heater', 'air-duct-*'],
+		parts: ['heater-box', 'blower-case', 'blower-motor', 'cabin-filter', 'cabin-filter-lid', 'intake-flap', 'temperature-flap', 'face-flap', 'foot-flap', 'windshield-flap', 'heater-core', 'electric-heater', 'heater-box-drain-hose', 'air-duct-*'],
+		// The evaporator's fins and the fan's blades let the air through, and are finer than the cubes, so both are left out.
 		joints: { 'temperature-servo-gear-turn': 11, 'mode-servo-gear-turn': 78 },
 		ignore: ['paper-filter', 'steel-galvanized'],
 		published: null,
 		voxel: 2.5,
 		open: 60,
 		pour: 'intake',
-		ends: [{ name: 'the fresh air\'s opening', at: [-329, 852, 1130], r: 46 }],
+		ends: [
+			...[-85, -28, 28, 85].map((x) => ({ name: 'the fresh air\'s opening', at: [-329 + x, 852, 1140], r: 60 })), { name: 'the drain', at: [-245, 268, 1003], r: 12 },
+			...[1, -1].flatMap((s) => [{ name: 'at the feet', at: [184 * s, 654, 854], r: 24 }, ...[-28, 0, 28].map((x) => ({ name: 'a register under a front seat', at: [262 * s + x, 350, -30], r: 40 }))]),
+			...Array.from({ length: 19 }, (_, k) => ({ name: 'the slot below the windshield', at: [-468 + 52 * k, 1070, 1174], r: 30 }))
+		],
 		places: {
 			intake: { at: [-329, 850, 1085], in: 'blower-case' },
 			'above the filter': { at: [-329, 800, 975], in: 'blower-case' },
@@ -370,4 +380,4 @@ export const CYLINDERS = {
 };
 
 /** What needs a part list instead of a test: rooms that lead out of the engine. */
-export const LATER = ['Exhaust, from the valves to the tailpipe: being built now. Then it gets a system of its own here', 'Transaxle fluid (3.4 l), fuel (45 l), and the air conditioning: no system here yet'];
+export const LATER = ['Exhaust, from the valves to the tailpipe: being built now. Then it gets a system of its own here', 'Transaxle fluid (3.4 l) and fuel (45 l): no system here yet'];
