@@ -292,7 +292,159 @@
         }
       ]
     },
-    {"id": "wiring", "name": "Wiring", "catalog_sections": ["8202"], "status": "skeleton"},
+    {
+      "id": "wiring",
+      "name": "Wiring",
+      "catalog_sections": ["8202"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "high-voltage-cable-floor",
+          "name": "Orange cable from behind the engine to the hybrid battery",
+          "kind": "wires-and-connectors",
+          "parent": "wiring",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "82164-47161", "source": "catalog"},
+          "catalog_groups": ["82164"],
+          "accuracy": "rough",
+          "nodes": ["high-voltage-cable-floor"],
+          "sizes": {
+            "sleeve": {"value": 23, "unit": "mm", "source": "electrics-photos", "basis": "estimated", "why": "By its length in a photo. The upper end on the inverter has the same"}
+          },
+          "removal": {"how": "No work for an owner: 201.6 V from the battery, and up to 650 V after the inverter.", "source": "reasoning toyota-de-prius-plus-rescue"},
+          "missing": [
+            "Its way is the drawing’s (827441C) through a camera fitted to the car, ± 50 mm. Between the axles a photo of the sister car from below shows the same line",
+            "How high it runs behind the engine"
+          ]
+        },
+        {
+          "id": "high-voltage-cable-tray",
+          "name": "Channel of the orange cable on the wall behind the engine",
+          "kind": "covers-and-trims",
+          "parent": "wiring",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "rough",
+          "nodes": ["high-voltage-cable-tray"],
+          "missing": ["Part of 82164-47161. Its length, 35 cm, follows from the drawing, and its ribs from three photos"]
+        },
+        {
+          "id": "high-voltage-cable-tray-lid",
+          "name": "Lid of the orange cable’s channel",
+          "kind": "covers-and-trims",
+          "parent": "wiring",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "rough",
+          "nodes": ["high-voltage-cable-tray-lid"]
+        },
+        {
+          "id": "high-voltage-cable-plate",
+          "name": "Rubber plate where the orange cable comes through the tunnel’s roof",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "wiring",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "rough",
+          "nodes": ["high-voltage-cable-plate"],
+          "missing": ["Its place: the drawing, ± 50 mm, on the roof of the tunnel. The hole in the floor isn’t drawn", "Its size: by eye beside the cable"]
+        },
+        {
+          "id": "high-voltage-cable-plate-nut",
+          "name": "Nut of the orange cable’s plate",
+          "kind": "fasteners",
+          "parent": "wiring",
+          "quantity": {"value": 3, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "90179-06178", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": ["high-voltage-cable-plate-nut-1", "high-voltage-cable-plate-nut-2", "high-voltage-cable-plate-nut-3"]
+        },
+        {
+          "id": "high-voltage-cable-end",
+          "name": "Orange cable’s end in the hybrid battery, with two lugs",
+          "kind": "wires-and-connectors",
+          "parent": "wiring",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "rough",
+          "nodes": ["high-voltage-cable-end"],
+          "missing": ["Its size: by eye from a photo, beside the cable’s sleeve"]
+        },
+        {
+          "id": "low-voltage-cable",
+          "name": "Black cable to the 12 V battery, under the floor and behind the right wheel",
+          "kind": "wires-and-connectors",
+          "parent": "wiring",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "82164-47161", "source": "catalog"},
+          "catalog_groups": ["82164"],
+          "accuracy": "rough",
+          "nodes": ["low-voltage-cable"],
+          "missing": [
+            "Its way is the drawing’s (827441C) through a camera fitted to the car, ± 50 mm. Between the axles a photo of the sister car from below shows the same line",
+            "Where it comes into the cabin: the drawing puts a rubber ring under the right middle seat",
+            "Whether it lies under the carpet, as drawn here"
+          ]
+        },
+        {
+          "id": "low-voltage-cable-branch",
+          "name": "Branch of that cable to the jump terminal",
+          "kind": "wires-and-connectors",
+          "parent": "wiring",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "rough",
+          "nodes": ["low-voltage-cable-branch"],
+          "missing": ["Its way around the brake booster is the shortest free one, and a guess"]
+        },
+        {
+          "id": "low-voltage-cable-strap",
+          "name": "Strap that holds the black cable under the floor",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "wiring",
+          "quantity": {"value": 3, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "rough",
+          "nodes": ["low-voltage-cable-strap-1", "low-voltage-cable-strap-2", "low-voltage-cable-strap-3"],
+          "missing": ["Two of the places are the sister car’s, seen from below"]
+        },
+        {
+          "id": "low-voltage-cable-tray",
+          "name": "Channel of the black cable in front of the fuel tank",
+          "kind": "covers-and-trims",
+          "parent": "wiring",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "rough",
+          "nodes": ["low-voltage-cable-tray"]
+        },
+        {
+          "id": "low-voltage-cable-grommet",
+          "name": "Rubber ring where the black cable comes through the floor",
+          "kind": "seals-and-gaskets",
+          "parent": "wiring",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "rough",
+          "nodes": ["low-voltage-cable-grommet"]
+        },
+        {
+          "id": "low-voltage-cable-shield",
+          "name": "Horseshoe guard around that hole",
+          "kind": "covers-and-trims",
+          "parent": "wiring",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "82817-47K10", "source": "catalog"},
+          "catalog_groups": ["82818B"],
+          "accuracy": "rough",
+          "nodes": ["low-voltage-cable-shield"]
+        }
+      ]
+    },
     {
       "id": "switches-and-computers",
       "name": "Switches, relays, and computers",

@@ -307,5 +307,10 @@
     "title": "Photos of loose covers from under the car: a new 51410-12105 on eBay, a used 58166-47020 at toyotapartsdeal.com, and used 51442-12270, 51443-12080, and 51444-12050 at autoparts-24.com",
     "url": "https://www.ebay.com/itm/323926795480",
     "note": "Shops give 51410-12105 as the same as this car’s 51410-47040. eccoparts.eu has used ones of a Prius Plus, but its robots.txt refuses us."
+  },
+  "electrics-photos": {
+    "title": "Photos of used computers, sensors, switches, and cables of this car, by Toyota number",
+    "url": "https://www.autoparts-24.com/oem/82164-47161/",
+    "note": "Kept in private/photos/by-number, each number with its pages in sources.txt. Shapes and details follow them. Sizes only where a plug or a known part sets the scale."
   }
 }

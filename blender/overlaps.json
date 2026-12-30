@@ -294,5 +294,69 @@
 		],
 		"most": 3,
 		"why": "The liquid gasket between them, drawn as a part of one, goes some mm into the other: rough castings don't meet as flat as real ones"
+	},
+	{
+		"pair": [
+			"low-voltage-cable-grommet$",
+			"body-shell$"
+		],
+		"most": 14,
+		"why": "The rubber sits in a hole of the floor that isn't drawn"
+	},
+	{
+		"pair": [
+			"high-voltage-cable-plate$",
+			"body-shell$"
+		],
+		"most": 4,
+		"why": "It closes a hole in the tunnel's roof that isn't drawn"
+	},
+	{
+		"pair": [
+			"low-voltage-cable-grommet$",
+			"cabin-carpet$"
+		],
+		"most": 12,
+		"why": "The carpet lies over it. Its bulge isn't drawn"
+	},
+	{
+		"pair": [
+			"low-voltage-cable-shield$",
+			"cabin-carpet$"
+		],
+		"most": 3,
+		"why": "The carpet lies over it. Its bulge isn't drawn"
+	},
+	{
+		"pair": [
+			"high-voltage-cable-end$",
+			"cabin-carpet$"
+		],
+		"most": 7,
+		"why": "The carpet lies over it. Its bulge isn't drawn"
+	},
+	{
+		"pair": [
+			"high-voltage-cable-floor$",
+			"cabin-carpet$"
+		],
+		"most": 6,
+		"why": "The carpet lies over it. Its bulge isn't drawn"
+	},
+	{
+		"pair": [
+			"high-voltage-cable-plate$",
+			"cabin-carpet$"
+		],
+		"most": 4,
+		"why": "The carpet lies over it. Its bulge isn't drawn"
+	},
+	{
+		"pair": [
+			"high-voltage-cable$",
+			"high-voltage-cable-floor$"
+		],
+		"most": 4,
+		"why": "One cable in two files: the upper end belongs to the inverter"
 	}
 ]
