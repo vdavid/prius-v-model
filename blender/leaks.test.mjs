@@ -1,7 +1,7 @@
 /** The leak test, tried on shapes whose answers are known. */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Grid, skin } from './voxels.mjs';
+import { Grid, side, skin } from './voxels.mjs';
 
 /** A box's skin, seen from outside, or from within. `without`: leaves out the side at the high x. */
 function box([x0, y0, z0], [x1, y1, z1], { inward = false, without = false } = {}) {
@@ -111,3 +111,11 @@ test('a level stands where it should, tilted too, and a bowl keeps what cannot r
 function mirrored({ points, index }, x) {
 	return { points: points.map((v, k) => (k % 3 ? v : x - v)), index: index.flatMap((_, k) => (k % 3 ? [] : [index[k], index[k + 2], index[k + 1]])) };
 }
+
+test('a place right on an edge is never outside of both triangles there', () => {
+	for (let k = 1; k < 20000; k++) {
+		const [au, av, bu, bv, t] = [1, 2, 3, 4, 5].map((n) => (Math.sin(k * n * 12.9898) * 43758.5453) % 100);
+		const [p, q] = [au + (bu - au) * (t / 100), av + (bv - av) * (t / 100)];
+		assert.ok(side(au, av, bu, bv, p, q) === -side(bu, bv, au, av, p, q));
+	}
+});

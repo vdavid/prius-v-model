@@ -13,7 +13,7 @@ from contextlib import contextmanager
 from mathutils import Matrix, Vector
 
 import kit
-from kit import Geo, area, box, carve, circle, fillet, frame, lathe, loft, node, rect, revolve, shrink, slab, spline
+from kit import Geo, area, box, carve, circle, fillet, folds, frame, lathe, loft, node, rect, revolve, shrink, slab, spline
 
 with open(os.path.join(kit.HERE, '../assemblies/spark-plug-area/layout.json'), encoding='utf8') as _file:
     LAYOUT = json.load(_file)
@@ -220,6 +220,7 @@ def hose(geo, points, outer, wall=3.5, mat='rubber', step=6, n=16, ridge=0, pitc
     """A hose along a curve, hollow all the way, with a real wall. With a `ridge` it's a corrugated one."""
     geo.details.update(['hose'])
     line = spline(points, pitch / 4 if ridge else step)
+    folds(line, outer / 2)
     side = None
     loops = []
     for i, p in enumerate(line):

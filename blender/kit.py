@@ -650,6 +650,22 @@ def bolt(geo, at, way, stud=0):
         lathe(geo, 'steel-zinc-plated', [(3, 7), (3, stud - 1), (2.3, stud)], place, 8)
 
 
+def folds(line, r):
+    """
+    Says where a tube of radius `r` along finished places turns tighter than itself: its rings cross there, its wall folds, and the leak test finds
+    slits that come and go with every small change. Give the line more room, or points at even distances.
+    """
+    ways = [(b - a) for a, b in zip(line, line[1:])]
+    worst, at = 1, None
+    for a, b, p in zip(ways, ways[1:], line[1:]):
+        if min(a.length, b.length) > 1e-6:
+            bent = r * a.angle(b) / ((a.length + b.length) / 2)
+            if bent > worst:
+                worst, at = bent, p
+    if at:
+        print(f'! A tube of {2 * r:.1f} mm folds at ({", ".join(f"{v:.0f}" for v in at)}): it turns with a radius of {r / worst:.1f} mm')
+
+
 def spline(points, step):
     """Even steps along a smooth curve through the points."""
     pts = [Vector(p) for p in points]

@@ -42,9 +42,12 @@ HEATER = size(19, 'guessed', 'pipes for a clamp of 25 mm: 17 inside, by Valeo')
 IN, OUT = V((-354, 295, COND[2])), V((-354, 247, COND[2]))
 LOW = V((-352, 344, 1826))  # discharge, on the end with the label
 HIGH = V((-168, 346, 1826))  # suction, on the end with the high voltage plug
-JOINT = V((-506, 800, 1553))
+# Where both lines pass beside the coolant tank: ten places that two photos of this car share, 5 to 9 mm apart (blender/our-bay.mjs).
+JOINT = V((-493, 820, 1613))
 VALVE = V((-126, 792, 1138))  # the expansion valve's face, at the firewall
-BLOCK = V((-508, 806, 1452))
+BLOCK = V((-488, 811, 1478))
+AHEAD = V((-0.5, 0, 0.866))  # the block lies askew: its port is farther to the right than its sensor
+SENSOR, PORT = BLOCK - AHEAD * 17, BLOCK + AHEAD * 20
 GROMMET = V((150, 743, 1112))
 _up = V((0, 0.957, -0.287))
 # The tops of the exhaust gas cooler's two pipes, front and rear: assemblies/intake.
@@ -57,18 +60,18 @@ ROUTES = {
     'heater-hose-in': (P(HEAD, HEAD + V((18, 0, 0)), (120, 672, 1428), (170, 650, 1408), (182, 646, 1345), (166, 652, 1272), (161, 664, 1206), (156, 692, 1162), (152, 716, 1144), (150, 720, 1130)), 25, 3.4, 'spring-clamp-9613842501', 'ends'),
     'heater-hose-out': (P((150, 766, 1132), (149, 768, 1150), (142, 784, 1166), (118, 796, 1170), (94, 790, 1168), (82, 772, 1166), (80, 754, 1166)), 25, 3.4, 'spring-clamp-9613842501', 'ends'),
     'heater-hose-egr-rear': (P((96, 735, 1185.5), (103, 743.4, 1195.5), (115, 766, 1214), (124, 792, 1238), (127, 803, 1260), EGR[1] + _up * 14, EGR[1] - _up * 14), 25, 3.4, 'spring-clamp-9613842501', 'ends'),
-    'heater-hose-egr-front': (P(EGR[0] - _up * 14, EGR[0] + _up * 4, (131, 825, 1371), (122, 828, 1352), (107, 828, 1336), (94, 826, 1322)), 24, 3, 'spring-clamp-9613842501', 'ends'),
+    'heater-hose-egr-front': (P(EGR[0] - _up * 14, EGR[0] + _up * 4, (130.5, 820.5, 1371), (121, 823, 1352), (107, 828, 1336), (94, 826, 1322)), 24, 3, 'spring-clamp-9613842501', 'ends'),
     'heater-hose-joint': (P((66, 816, 1268), (58, 810, 1250), (48, 804, 1214), (44, 782, 1178), (44, 754, 1166)), 25, 3.4, 'spring-clamp-9613842501', 'ends'),
-    'heater-hose-warmer-in': (P((84, 518, 1150), (86, 500, 1146), (112, 456, 1110), (164, 398, 1040), (182, 330, 960), (160, 282, 902), (110, 266, 872), (92, 262, 852), (90, 262, 828)), 23, 3.5, 'spring-clamp-9613842501', 'ends'),
+    'heater-hose-warmer-in': (P((84, 518, 1150), (86, 500, 1146), (112, 456, 1110), (164, 398, 1040), (182, 330, 960), (160, 282, 902), (112, 265, 876), (93, 262.8, 858), (90.2, 262, 842), (90, 261.2, 828)), 23, 3.5, 'spring-clamp-9613842501', 'ends'),
     'heater-hose-warmer-out': (P((44, 518, 1150), (46, 500, 1146), (72, 464, 1112), (110, 404, 1040), (112, 356, 950), (88, 330, 896), (77, 326, 874), (75, 324, 846)), 24, 2.9, 'spring-clamp-9613842501', 'ends'),
 }
 DISCHARGE = P(LOW + V((0, 0.4, 8)), LOW + V((0, 1, 20)), (-354, 349, 1852), (-366, 354, 1862), (-394, 354, 1866), (-416, 351, 1870), (-424, 348, 1880), (-426, 346, 1890))
 DISCHARGE_HOSE = P((-436, 336, 1942), (-448, 326, 1968), (-458, 306, 1998), (-460, 292, 2036), (-446, 290, 2078), (-404, 294, 2102))
-SUCTION_HOSE = P((-198, 258, 1866), (-240, 240, 1862), (-310, 238, 1850), (-390, 252, 1842), (-446, 302, 1842), (-470, 390, 1840), (-476, 480, 1818), (-472, 566, 1770), (-474, 630, 1700))
-SUCTION_PIPE = P(JOINT + V((0, 0, -0.8)), JOINT + V((0, 0, -12)), (-498, 805, 1524), (-478, 808, 1490), (-456, 802, 1430), (-428, 796, 1370), (-404, 792, 1300), (-388, 792, 1236), (-350, 794, 1186), (-280, 798, 1166), (-190, 802, 1164), (-140, 804, 1162), (-126, 804, 1150), VALVE + V((0, 12, -4)))
-LIQUID_LOW = P(OUT + V((0, 0, 18)), OUT + V((0, 0, 32)), (-360, 247, 2097), (-376, 247, 2096), (-398, 247, 2086), (-440, 249, 2070), (-478, 262, 2010), (-487, 330, 1936), (-485, 430, 1880), (-485, 486, 1852), (-503, 540, 1820), (-503, 632, 1730), (-506, 716, 1650), (-526, 772, 1590), (-528, 800, 1540), (-514, 806, 1494), BLOCK + V((0, 0, 32)), BLOCK + V((0, 0, 18)))
-LIQUID_HIGH = P(BLOCK + V((0, 0, -14)), BLOCK + V((0, 0, -28)), (-498, 802, 1412), (-468, 790, 1396), (-440, 776, 1360), (-420, 770, 1300), (-398, 768, 1230), (-350, 768, 1168), (-280, 772, 1144), (-190, 776, 1140), (-146, 779, 1156), (-126, 780, 1150), VALVE + V((0, -12, -4)))
-CABLE = P((-150, 386, 1772), (-128, 386, 1772), (-104, 376, 1768), (-60, 352, 1766), (0, 344, 1774), (56, 366, 1800), (86, 424, 1826), (92, 500, 1834), (118, 530, 1834), (150, 562, 1808), (157, 600, 1792), (152, 640, 1778), (138, 660, 1774), (160, 662, 1772))
+SUCTION_HOSE = P((-198, 258, 1866), (-240, 240, 1862), (-310, 238, 1850), (-390, 252, 1842), (-446, 302, 1842), (-470, 390, 1840), (-476, 480, 1818), (-478, 566, 1770), (-486, 640, 1722))
+SUCTION_PIPE = P(JOINT + V((0, 0, -0.8)), JOINT + V((0, 0, -14)), (-488, 819, 1580), (-470, 813, 1542), (-454, 808, 1519), (-449, 782, 1506), (-446, 740, 1493), (-434, 706, 1452), (-408, 706, 1380), (-398, 740, 1300), (-384, 776, 1232), (-350, 792, 1186), (-280, 798, 1166), (-190, 803, 1163), (-162, 804, 1162.4), (-142, 804, 1162), (-130.7, 804, 1157.3), (-126, 804, 1146), VALVE + V((0, 12, -4)))
+LIQUID_LOW = P(OUT + V((0, 0, 18)), OUT + V((0, 0, 32)), (-360, 247, 2097), (-376, 247, 2096), (-398, 247, 2086), (-440, 249, 2070), (-478, 262, 2010), (-487, 330, 1936), (-485, 430, 1880), (-485, 486, 1852), (-503, 540, 1820), (-508, 632, 1730), (-521, 700, 1702), (-520, 780, 1666), (-518, 814, 1634), (-518, 824, 1598), (-517, 822, 1566), (-511, 814, 1528), BLOCK + AHEAD * 36, BLOCK + AHEAD * 22)
+LIQUID_HIGH = P(BLOCK - AHEAD * 24, BLOCK - AHEAD * 40, (-456, 802, 1424), (-446, 790, 1396), (-434, 776, 1360), (-420, 770, 1300), (-398, 768, 1230), (-350, 768, 1168), (-280, 772, 1144), (-190, 776, 1140), (-146, 779, 1156), (-126, 780, 1150), VALVE + V((0, -12, -4)))
+CABLE = P((-150, 386, 1772), (-128, 386, 1772), (-104, 376, 1768), (-60, 352, 1766), (0, 344, 1774), (56, 366, 1796), (86, 424, 1825), (92, 500, 1834), (118, 530, 1834), (150, 562, 1808), (157, 600, 1792), (152, 640, 1778), (138, 660, 1774), (160, 662, 1772))
 
 
 # ---------------------------------------------------------------- Shapes
@@ -97,7 +100,7 @@ def flange(geo, at, way, side, bore, long=25, wide=13, thick=12, collar=5):
     outline += [(long * 0.62, wide * 0.8), (long + 5, 8.5), (long + 8.5, 5), (long + 8.5, -5), (long + 5, -8.5), (long * 0.62, -wide * 0.8)]
     slab(geo, ALU, outline, thick, place, [circle(0, 0, bore / 2, 20), circle(long, 0, 3.4, 12)], 1.0)
     revolve(geo, ALU, [(bore / 2, thick - 0.5), (bore / 2 + 3.5, thick - 0.5), (bore / 2 + 2.6, thick + collar), (bore / 2, thick + collar)], place, 20)
-    revolve(geo, ALU, [(bore / 2 - 1.3, -6), (bore / 2 - 0.1, -6), (bore / 2 - 0.1, 0.5), (bore / 2 - 1.3, 0.5)], place, 20)
+    revolve(geo, ALU, [(bore / 2 - 1.3, -6), (bore / 2 - 0.1, -6), (bore / 2 - 0.1, 0.4), (bore / 2 + 0.4, 0.8), (bore / 2 + 0.4, thick - 2), (bore / 2 - 1.3, thick - 2)], place, 20)
     ring(geo, at - V(way).normalized() * 3, way, bore - 0.6, bore + 3)
     D.bolt(geo, place @ V((long, 0, thick)), way, 6)
     return D.has(geo, 'bolt')
@@ -316,7 +319,8 @@ def discharge():
     crimp(g, line[0] - way * 6, way, 19)
     last = (line[-2] - line[-1]).normalized()
     crimp(g, line[-1] - last * 6, last, 19)
-    tail = P(line[-1] - last * 4, (-376, 295, 2102), (-358, 295, 2097), IN + V((0, 0, 28)), IN + V((0, 0, 20)))
+    # Straight for as long as it's in the hose, and only then around the corner: a kink there opens its wall.
+    tail = P(line[-1] + last * 6, line[-1] - last * 4, line[-1] - last * 13, (-379, 295, 2110), (-365, 295, 2106), (-356, 295, 2096), IN + V((0, 0, 28)), IN + V((0, 0, 19)))
     D.pipe(g, tail, 13, beads=(False, False))
     flange(g, IN + V((0, 0, 16.5)), (0, 0, 1), (-1, 0, 0), 13, 22)
     # A strip of green tape marks it as the hose for HFC-134a.
@@ -339,7 +343,7 @@ def suction_hose():
     crimp(g, line[-1] - b * 6, b, 23)
     D.pipe(g, P(HIGH + V((0, 0.4, 8)), HIGH + V((0, 1, 22)), (-168, 336, 1864), (-172, 292, 1872), (-184, 266, 1870), line[0] - a * 4), SUCTION, beads=(False, False))
     flange(g, HIGH, (0, 0.05, 1), (0, 1, 0), SUCTION, 21)
-    up = P(line[-1] - b * 4, (-478, 672, 1658), (-494, 724, 1622), (-506, 766, 1594), (-507, 792, 1584), JOINT + V((0, 0, 21)), JOINT + V((0, 0, 7)))
+    up = P(line[-1] - b * 4, (-491, 690, 1710), (-496, 740, 1700), (-498, 780, 1684), (-496, 806, 1664), JOINT + V((-1, -2, 32)), JOINT + V((0, 0, 20)), JOINT + V((0, 0, 7)))
     D.pipe(g, up, SUCTION, beads=(False, False))
     sleeve(g, up[1:4], 25, 4.4)
     flange(g, JOINT, (0, 0, 1), (0, 1, 0), SUCTION, 21, thick=11)
@@ -352,10 +356,10 @@ def suction_pipe():
     g = Geo()
     line = SUCTION_PIPE
     D.pipe(g, line, SUCTION, beads=(False, False))
-    slab(g, ALU, [(-13, -13), (13, -13), (13, 13), (9, 30), (-9, 30), (-13, 13)], 9, toward(JOINT - V((0, 0, 0.6)), (0, 0, -1), (1, 0, 0)), [circle(0, 0, SUCTION / 2, 20), circle(0, 21, 2.6, 12)], 1)
-    sleeve(g, line[4:7])
-    sleeve(g, line[7:12])
-    service_port(g, line[2] + V((4, 8, -4)), (0, 1, 0), 18, 6)
+    slab(g, ALU, [(-13, -13), (13, -13), (13, 13), (9, 30), (-9, 30), (-13, 13)], 9, toward(JOINT, (0, 0, -1), (1, 0, 0)), [circle(0, 0, SUCTION / 2, 20), circle(0, 21, 2.6, 12)], 1)
+    sleeve(g, line[4:9])
+    sleeve(g, line[9:14])
+    service_port(g, line[3] + V((0, 8, 0)), (0, 1, 0), 18, 6)
     # The plate at the firewall that presses both pipes into the valve.
     slab(g, ALU, fillet([(-15, -26), (15, -26), (15, 28), (-15, 28)], 6), 8, toward(VALVE + V((0, 0, 1)), (0, 0, 1), (1, 0, 0)), [circle(0, 12, SUCTION / 2, 20), circle(0, -12, LIQUID / 2, 16)], 1)
     D.bolt(g, VALVE + V((9, 0, 9)), (0, 0, 1), 6)
@@ -368,14 +372,13 @@ def liquid():
     for line in (LIQUID_LOW, LIQUID_HIGH):
         D.pipe(g, line, LIQUID, beads=(False, False), n=12, wall=1.2)
     flange(g, OUT + V((0, 0, 16.5)), (0, 0, 1), (-1, 0, 0), LIQUID, 22, 10, 9)
-    x, y, z = BLOCK
-    seat = toward((x, y + 9, z - 9), (0, 1, 0))
-    port = toward((x, y + 9, z + 14), (0, 1, 0))
-    vessel(g, ALU, [box(Geo(), ALU, x - 11, x + 11, y - 9, y + 9, z - 20, z + 24, 1.5), revolve(Geo(), ALU, [(0, -2), (8.5, -2), (8.5, 10), (0, 10)], seat, 24), revolve(Geo(), ALU, [(0, -2), (7.4, -2), (7.4, 24), (0, 24)], port, 24)],
-           [rod(P((x, y, z - 24), (x, y, z), (x, y, z + 28)), 6, n=16), revolve(Geo(), ALU, [(0, -10), (3, -10), (3, 12), (0, 12)], seat, 16), revolve(Geo(), ALU, [(0, -10), (2.4, -10), (2.4, 26), (0, 26)], port, 16)])
-    drum(g, 'copper', V((x, y + 14, z + 14)), (0, 1, 0), 2.5, 14, 0.4, 14)
+    lie = toward(BLOCK, AHEAD, (0, 1, 0))
+    seat, port = toward(SENSOR + V((0, 9, 0)), (0, 1, 0)), toward(PORT + V((0, 9, 0)), (0, 1, 0))
+    vessel(g, ALU, [slab(Geo(), ALU, rect(-9, 9, -11, 11, 1.5), 60, lie @ Matrix.Translation((0, 0, -31)), (), 1), revolve(Geo(), ALU, [(0, -2), (8.5, -2), (8.5, 10), (0, 10)], seat, 24), revolve(Geo(), ALU, [(0, -2), (7.4, -2), (7.4, 24), (0, 24)], port, 24)],
+           [rod(P(BLOCK - AHEAD * 36, BLOCK, BLOCK + AHEAD * 34), 6, n=16), revolve(Geo(), ALU, [(0, -10), (3, -10), (3, 12), (0, 12)], seat, 16), revolve(Geo(), ALU, [(0, -10), (2.4, -10), (2.4, 26), (0, 26)], port, 16)])
+    drum(g, 'copper', PORT + V((0, 14, 0)), (0, 1, 0), 2.5, 14, 0.4, 14)
     # Where it's clipped to the suction pipe and to the body.
-    for at, way in ((LIQUID_HIGH[8], (1, 0, 0)), (LIQUID_LOW[10], (0, 0.88, -0.48))):
+    for at, way in ((LIQUID_HIGH[8], (1, 0, 0)), (LIQUID_LOW[10], (0, 0.72, -0.69))):
         revolve(g, BLACK, [(LIQUID / 2 - 0.1, -8), (LIQUID / 2 + 3, -8), (LIQUID / 2 + 3, 8), (LIQUID / 2 - 0.1, 8)], toward(at, way), 20)
     return D.has(g, 'pipe', 'clips')
 
@@ -383,7 +386,7 @@ def liquid():
 def sensor():
     """The pressure sensor on the high side: M11, a 22 mm hexagon, three pins."""
     g = Geo()
-    place = toward((BLOCK[0], BLOCK[1] + 19.5, BLOCK[2] - 9), (0, 1, 0))
+    place = toward(SENSOR + V((0, 19.5, 0)), (0, 1, 0))
     D.hexhead(g, place, 22, 9, mat=ALU)
     revolve(g, ALU, [(2, -8), (5.2, -8), (5.2, 0), (2, 0)], place, 20)
     drum(g, ALU, place @ V((0, 0, -7)), (0, 1, 0), 2.4, 6, 0.2, 14)
@@ -393,7 +396,7 @@ def sensor():
 
 def sensor_plug():
     g = Geo()
-    place = V((BLOCK[0], BLOCK[1] + 70, BLOCK[2] - 9))
+    place = SENSOR + V((0, 70, 0))
     D.plug(g, place - V((0, 22, 0)), (0, 1, 0), (0, 0, 1), 20, 20, 26, BLACK, 3, 1.8, 24)
     return g
 
@@ -413,8 +416,8 @@ def hose_clip():
 def pipe_clip():
     """The bracket that carries the suction pipe behind the coolant tank: a steel foot, and a snap ring of plastic."""
     g = Geo()
-    at = SUCTION_PIPE[4]
-    way = (SUCTION_PIPE[5] - SUCTION_PIPE[3]).normalized()
+    at = SUCTION_PIPE[9]
+    way = (SUCTION_PIPE[10] - SUCTION_PIPE[8]).normalized()
     revolve(g, BLACK, [(13.6, -8), (17, -8), (17, 8), (13.6, 8)], toward(at, way), 28)
     D.pressed(g, STEEL, fillet([(-9, -10), (9, -10), (9, 44), (-9, 44)], 4), on(toward(at + V((0, -17.2, 0)), (-0.1, -1, 0), way)), holes=[circle(0, 36, 3.4, 12)], thick=2)
     return D.has(g, 'pressing', 'holes', 'clips', 'flange')
@@ -496,14 +499,14 @@ def build():
     part('suction-hose', root, SUCTION_HOSE[4], suction_hose(), out=[-0.2, 0, 0.02])
     part('suction-pipe', root, SUCTION_PIPE[5], suction_pipe(), out=[-0.1, 0.12, 0])
     part('liquid-pipe', root, LIQUID_LOW[10], liquid(), out=[-0.28, 0, 0.04])
-    part('pressure-sensor', 'liquid-pipe', V(BLOCK) + V((0, 20, -9)), sensor(), out=[0, 0.05, 0])
-    part('pressure-sensor-plug', 'liquid-pipe', V(BLOCK) + V((0, 48, -9)), sensor_plug(), out=[0, 0.09, 0])
-    caps = {'service-cap-low': ('suction-pipe', SUCTION_PIPE[2] + V((4, 16, -4)), 8, 18), 'service-cap-high': ('liquid-pipe', V(BLOCK) + V((0, 18, 14)), 9.6, 24)}
+    part('pressure-sensor', 'liquid-pipe', SENSOR + V((0, 20, 0)), sensor(), out=[0, 0.05, 0])
+    part('pressure-sensor-plug', 'liquid-pipe', SENSOR + V((0, 48, 0)), sensor_plug(), out=[0, 0.09, 0])
+    caps = {'service-cap-low': ('suction-pipe', SUCTION_PIPE[3] + V((0, 16, 0)), 8, 18), 'service-cap-high': ('liquid-pipe', PORT + V((0, 18, 0)), 9.6, 24)}
     for name, (on, at, r, tall) in caps.items():
-        geo = Geo().put(cap('plastic-gray', r, tall), Matrix.Translation(at))
+        geo = Geo().put(cap('plastic-black', r, tall), Matrix.Translation(at))
         part(name, on, at, geo, moves=True, out=[0, 0.06, 0])
     part('refrigerant-hose-clip', root, SUCTION_HOSE[-2], hose_clip(), out=[-0.26, 0.02, 0])
-    part('refrigerant-pipe-clip', root, SUCTION_PIPE[4], pipe_clip(), out=[-0.1, 0.02, 0])
+    part('refrigerant-pipe-clip', root, SUCTION_PIPE[9], pipe_clip(), out=[-0.1, 0.02, 0])
     part('heater-pipes', root, (62, 640, 1155), water_pipes(), out=[0, 0.02, 0.05])
     part('heater-joint', root, (81, 830, 1294), joint()[0], out=[0, 0.14, 0])
     part('heater-joint-sensor', 'heater-joint', joint()[1] + joint()[2] * 26, joint_sensor(), out=[0, 0.06, 0])

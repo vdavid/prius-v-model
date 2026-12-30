@@ -15,7 +15,7 @@ import re
 import bpy
 from mathutils import Matrix, Vector
 
-from kit import Geo, Press, area, box, circle, fillet, frame, lathe, loft, rect, revolve, sheet, shrink, slab, spline
+from kit import Geo, Press, area, box, circle, fillet, folds, frame, lathe, loft, rect, revolve, sheet, shrink, slab, spline
 
 # ---------------------------------------------------------------- Sizes: what's published, and what we read off photos
 
@@ -279,6 +279,7 @@ CLAMPS = {'spring': spring_clamp, 'worm': worm_clamp, 'ear': ear_clamp}
 
 def hollow(geo, mat, line, radius, bore, n=16, sharp=50):
     """A pipe's or hose's whole wall along `along`'s places: its outside, its bore of radius `bore`, and the ring at each end. Fluids can run through it."""
+    folds([place[0] for place in line], radius(line[len(line) // 2][4], 0))
     skin(geo, mat, line, radius, n, caps=False, sharp=sharp)
     ring = lambda place, r: [place[0] + (place[1] * math.cos(t) + place[2] * math.sin(t)) * r for t in (2 * math.pi * k / n for k in range(n))]
     rings = [ring(line[0], radius(line[0][4], 0)), *[ring(place, bore) for place in line], ring(line[-1], radius(line[-1][4], 0))]

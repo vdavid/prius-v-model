@@ -244,6 +244,9 @@ def heater_core():
         box(g, FOAM, *sorted((s * (w + 9), s * (X - 0.5))), y0, y1, z - 5, z + 5, 1)
         for e in (-1, 1) if s > 0 else ():
             box(g, FOAM, w + 0.5, w + 9, low, high, *sorted((z + e * 9.8, z + e * (d + 1))), 0.6)
+    # And a collar of it on each pipe, in the case's holes.
+    for y in (low + 8.5, high - 8.5):
+        revolve(g, FOAM, [(r / 2 - 0.4, -2.4), (r / 2 + 1.6, -2.4), (r / 2 + 1.6, 3.6), (r / 2 - 0.4, 3.6)], toward((X, y, z), (1, 0, 0)), 24)
     box(g, FOAM, -X + 1, X - 1, high - 1, 747, z + d - 6, z + d + 2.5, 0.6)
     box(g, FOAM, -X + 1, X - 1, 572, low + 1, z - 8, z + 8, 0.6)
     return D.has(g, 'casting', 'machined', 'pipe')
@@ -306,6 +309,9 @@ def flap(shaft, tips, name, lever=None):
         way = V((tz - z, ty - y)).normalized()
         a, b = V((tz, ty)) - way * 7, V((tz, ty))
         slab(g, FOAM, strip([(a.x, a.y), (b.x, b.y)], 5), 2 * X - 1, side(X - 0.5), bevel=0.6)
+        # The lip runs along both sides too, up to the case.
+        for x in (X - 0.1, -X + 1.7):
+            slab(g, FOAM, strip([(z + way.x * 2, y + way.y * 2), (b.x, b.y)], 4), 1.6, side(x), bevel=0.2)
         for x in (-100, -50, 0, 50, 100):
             slab(g, BLACK, strip([(z + way.x * 3, y + way.y * 3), (tz - way.x * 9, ty - way.y * 9)], 5.4), 1.6, side(x + 0.8), bevel=0.3)
     if lever:
@@ -670,7 +676,7 @@ def cold_sensor():
 def drain_hose():
     """The evaporator's water runs over the tunnel to the passenger's side, and out through the floor."""
     g = Geo()
-    points = P((-70, 500, 1012), (-71, 493, 1011), (-80, 490.5, 1008), (-150, 490, 1004), (-216, 488, 1003), (-240, 468, 1003), (-245, 410, 1003), (-245, 340, 1003), (-245, 268, 1003))
+    points = P((-70, 500, 1012), (-72, 488, 1011), (-79, 479, 1010), (-92, 476, 1008), (-150, 480, 1004), (-216, 488, 1003), (-240, 468, 1003), (-245, 410, 1003), (-245, 340, 1003), (-245, 268, 1003))
     return D.hose(g, points, 17, 1.4, clamps=None, sides=(True, False))
 
 
@@ -707,7 +713,7 @@ def build():
     part('heater-core-grommet', root, (150, 743, 1118), grommet(), out=[0, 0, 0.1])
     part('electric-heater', root, (0, 762, 898), warmer(), out=[-0.02, 0, -0.26])
     way = [0.12, 0.2, -0.04]
-    flaps = {'temperature-flap': ('temperature', [(945, 697)], None), 'face-flap': ('face', [(936, 826)], (10, -16)), 'foot-flap': ('foot', [(872.5, 779)], (-12, 14)), 'windshield-flap': ('defrost', [(1080, 888.6)], (5, -9))}
+    flaps = {'temperature-flap': ('temperature', [(945, 697)], None), 'face-flap': ('face', [(936, 823.2)], (10, -16)), 'foot-flap': ('foot', [(872.5, 779)], (-12, 14)), 'windshield-flap': ('defrost', [(1080, 888.6)], (5, -9))}
     for name, (shaft, tips, lever) in flaps.items():
         z, y = SHAFTS[shaft]
         geo = flap(shaft, tips, shaft, lever)

@@ -217,6 +217,8 @@ def foot_duct(flip):
     rows = DUCTS['foot'] if flip > 0 else mirrored(DUCTS['foot'])
     duct(g, rows)
     rim(g, BLACK, rows[0], toward((flip * 154.8, 0, 0), (flip, 0, 0), (0, 0, 1)), [(z, y * -flip) for z, y in ((836, 764), (867.5, 764), (867.5, 823), (836, 823))])
+    # Foam between the rim and the open ends of the box's walls, or the air leaves all around: such ducts have a strip of it there.
+    rim(g, FOAM, rows[0], toward((flip * 151.9, 0, 0), (flip, 0, 0), (0, 0, 1)), [(z, y * -flip) for z, y in ((836, 764), (864.9, 764), (864.9, 823), (836, 823))], thick=3)
     D.clip(g, BLACK, toward((flip * 166, 794, 840.6), (0, 0, -1), (1, 0, 0)), wide=8, long=12)
     c = V(rows[-1][0])
     for k in (-1, 0, 1):

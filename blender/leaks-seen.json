@@ -1,0 +1,133 @@
+{
+	"engine-coolant": {
+		"settings": "2ee7d589abc65e32",
+		"models": {
+			"assemblies/climate-bay/climate-bay.glb": "07512a7efd91ea93",
+			"assemblies/climate-cabin/climate-cabin.glb": "9bff9edf1e166454",
+			"assemblies/cooling/cooling.glb": "d8817f506ef816bc",
+			"assemblies/engine-core/engine-core.glb": "2b2d704c490fd64f",
+			"assemblies/engine-outside/engine-outside.glb": "bde4018aeb6df4a7",
+			"assemblies/exhaust/exhaust.glb": "91e1957332d79097",
+			"assemblies/intake/intake.glb": "4321e9d02c2c28d8"
+		},
+		"wrong": []
+	},
+	"hybrid-coolant": {
+		"settings": "d8446e367ff2e0be",
+		"models": {
+			"assemblies/cooling/cooling.glb": "d8817f506ef816bc",
+			"assemblies/inverter/inverter.glb": "ca894dbe45aa7107",
+			"assemblies/transaxle/transaxle.glb": "cc134e1767aafba2"
+		},
+		"wrong": []
+	},
+	"engine-oil": {
+		"settings": "7d3fcc8e895f4270",
+		"models": {
+			"assemblies/cooling/cooling.glb": "d8817f506ef816bc",
+			"assemblies/engine-core/engine-core.glb": "2b2d704c490fd64f",
+			"assemblies/oil/oil.glb": "c5c239ef9101d94f",
+			"assemblies/spark-plug-area/spark-plug-area.glb": "727048a591042c2f"
+		},
+		"wrong": []
+	},
+	"transaxle-fluid": {
+		"settings": "f0cd122b2cb3e7be",
+		"models": {
+			"assemblies/inverter/inverter.glb": "ca894dbe45aa7107",
+			"assemblies/transaxle/transaxle.glb": "cc134e1767aafba2"
+		},
+		"wrong": []
+	},
+	"fuel": {
+		"settings": "af967b2aacc6a329",
+		"models": {
+			"assemblies/engine-outside/engine-outside.glb": "bde4018aeb6df4a7",
+			"assemblies/fuel/fuel.glb": "6fe84cabf1d883d5"
+		},
+		"wrong": []
+	},
+	"fuel-vapor": {
+		"settings": "88f2e0b44fb9d514",
+		"models": {
+			"assemblies/engine-outside/engine-outside.glb": "bde4018aeb6df4a7",
+			"assemblies/fuel/fuel.glb": "6fe84cabf1d883d5"
+		},
+		"wrong": []
+	},
+	"brake-fluid": {
+		"settings": "0a13a6faf2611e1b",
+		"models": {
+			"assemblies/bay-electrics-and-fluids/bay-electrics-and-fluids.glb": "81dbb5ae1846a46a",
+			"assemblies/brake-lines/brake-lines.glb": "c4f1d88eb0aef092"
+		},
+		"wrong": []
+	},
+	"brake-lines": {
+		"settings": "00fe33c649471183",
+		"models": {
+			"assemblies/bay-electrics-and-fluids/bay-electrics-and-fluids.glb": "81dbb5ae1846a46a",
+			"assemblies/brake-lines/brake-lines.glb": "c4f1d88eb0aef092",
+			"assemblies/brakes-and-wheels/brakes-and-wheels.glb": "28430f09c7b4472b"
+		},
+		"wrong": []
+	},
+	"washer-fluid": {
+		"settings": "d4c68781339d241f",
+		"models": {
+			"assemblies/bay-electrics-and-fluids/bay-electrics-and-fluids.glb": "81dbb5ae1846a46a"
+		},
+		"wrong": []
+	},
+	"intake-air": {
+		"settings": "fd4964033ca3a61b",
+		"models": {
+			"assemblies/engine-core/engine-core.glb": "2b2d704c490fd64f",
+			"assemblies/engine-outside/engine-outside.glb": "bde4018aeb6df4a7",
+			"assemblies/intake/intake.glb": "4321e9d02c2c28d8",
+			"assemblies/spark-plug-area/spark-plug-area.glb": "727048a591042c2f"
+		},
+		"wrong": []
+	},
+	"exhaust": {
+		"settings": "57db5bf928e3f197",
+		"models": {
+			"assemblies/engine-core/engine-core.glb": "2b2d704c490fd64f",
+			"assemblies/exhaust/exhaust.glb": "91e1957332d79097",
+			"assemblies/intake/intake.glb": "4321e9d02c2c28d8"
+		},
+		"wrong": []
+	},
+	"refrigerant": {
+		"settings": "a8847ec50050bb78",
+		"models": {
+			"assemblies/climate-bay/climate-bay.glb": "07512a7efd91ea93",
+			"assemblies/climate-cabin/climate-cabin.glb": "9bff9edf1e166454"
+		},
+		"wrong": []
+	},
+	"battery-air": {
+		"settings": "f4d024ccef6f7e66",
+		"models": {
+			"assemblies/battery-cooling/battery-cooling.glb": "146803d8fce9185b",
+			"assemblies/hybrid-battery/battery.glb": "81497a451c88beb0"
+		},
+		"wrong": []
+	},
+	"cabin-air": {
+		"settings": "d27d06e4a5165203",
+		"models": {
+			"assemblies/climate-cabin/climate-cabin.glb": "9bff9edf1e166454",
+			"assemblies/climate-ducts/climate-ducts.glb": "de9c149f87d62f31"
+		},
+		"wrong": []
+	},
+	"cylinders": {
+		"settings": "44acfa0ca018ef1b",
+		"models": {
+			"assemblies/engine-core/engine-core.glb": "2b2d704c490fd64f",
+			"assemblies/spark-plug-area/spark-plug-area.glb": "727048a591042c2f"
+		},
+		"wrong": []
+	}
+}

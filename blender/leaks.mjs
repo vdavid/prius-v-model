@@ -6,6 +6,7 @@
  *   node blender/leaks.mjs intake-air --pictures    # also draws them: renders/leaks.webp, and single ones in .out/leaks/
  *   node blender/leaks.mjs engine-oil --fill 0.3 --tilt 10,0    # how high it stands when 30% full, nose up by 10 degrees and leaning left by 0
  *   node blender/leaks.mjs --with cooling         # every system that runs through this assembly
+ *   node blender/leaks.mjs --changed              # before each push: only what changed since its last test, and ends with 1 when anything leaks
  *   node blender/leaks.mjs engine-coolant cylinders --video     # films them into private/videos/, about a minute each
  *   node blender/leaks.mjs engine-coolant --video --public      # the same with captions in Hungarian, for posts, into private/videos/hu/. `--again`: from the last test, without running it
  *   node blender/leaks.mjs --voxel 2                # smaller cubes than each system's own
@@ -13,7 +14,8 @@
  * How it works, and what it can't see: docs/modeling.md, "Does it hold water?".
  */
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { CYLINDERS, LATER, SYSTEMS } from './leak-systems.mjs';
@@ -123,13 +125,15 @@ function inMetal(things, boxes, at) {
 /** A finer grid around one place, with skins only: a solid's inside takes more than what's nearby. */
 function zoom(things, boxes, at, half, h) {
 	const small = new Grid(at.map((v) => v - half), at.map((v) => v + half), h);
+	// The grid's last cubes reach over the edge. Without the triangles there, the fluid gets out along that edge, and any thin pipe "leaks" 15 mm from where one looked.
+	const reach = half + 2 * h;
 	for (const { name, points, index } of things) {
 		const [lo, hi] = boxes.get(name);
-		if (at.some((v, k) => v + half < lo[k] || v - half > hi[k])) continue;
+		if (at.some((v, k) => v + reach < lo[k] || v - reach > hi[k])) continue;
 		const near = [];
 		for (let t = 0; t < index.length; t += 3) {
 			let ok = true;
-			for (let k = 0; k < 3 && ok; k++) { const a = points[index[t] * 3 + k], b = points[index[t + 1] * 3 + k], c = points[index[t + 2] * 3 + k]; ok = Math.min(a, b, c) <= at[k] + half && Math.max(a, b, c) >= at[k] - half; }
+			for (let k = 0; k < 3 && ok; k++) { const a = points[index[t] * 3 + k], b = points[index[t + 1] * 3 + k], c = points[index[t + 2] * 3 + k]; ok = Math.min(a, b, c) <= at[k] + reach && Math.max(a, b, c) >= at[k] - reach; }
 			if (ok) near.push(index[t], index[t + 1], index[t + 2]);
 		}
 		small.add(name, points, near, { skin: true });
@@ -242,7 +246,7 @@ function narrow(grid, things, boxes, { in: part, line, voxel, r = 8, inRoom = 0,
 		const small = zoom(wanted, boxes, at, long / 2 + r, voxel);
 		const [from, to] = [small.free(a, r / 2), small.free(b, r / 2)];
 		if (from < 0 || to < 0) return { stuck: from < 0 ? a : b, what: small.around(from < 0 ? a : b, 3)[0] };
-		const off = (i) => { const d = small.middle(i).map((v, j) => v - at[j]), t = d.reduce((sum, v, j) => sum + v * way[j], 0); return [t, Math.hypot(...d.map((v, j) => v - way[j] * t))]; };
+		const off = (i) => { const [x, y, z] = small.middle(i), a = x - at[0], b = y - at[1], c = z - at[2], t = a * way[0] + b * way[1] + c * way[2]; return [t, Math.hypot(a - way[0] * t, b - way[1] * t, c - way[2] * t)]; };
 		const marks = new Uint8Array(small.size), wet = small.flood([from], marks, 1, (i) => !small.kind[i] && Math.abs(off(i)[0]) < long / 2 + voxel * 2);
 		if (!marks[to]) return { stuck: at, what: small.around(at, r / 2)[0] };
 		// Both ends open into rooms, so only in between has it to stay close to its line.
@@ -322,7 +326,7 @@ export async function run(id, { voxel, fill, tilt, mesh = true, cells = false } 
 		lists.set(next, cubes);
 		next++;
 	}
-	grid.flood([0], rooms, 1);
+	grid.outside(rooms, 1);
 	const links = system.links.map(([a, b]) => {
 		const [p, q] = [places[a], places[b]];
 		if (p.state === 'missing' || q.state === 'missing') return { from: a, to: b, state: 'missing', by: [], what: (p.state === 'missing' ? p : q).what };
@@ -507,17 +511,43 @@ function book(reports, rows) {
 }
 const runs = (turns) => { const gap = CYLINDERS.every; const out = []; for (const t of turns) (out.at(-1)?.[1] === t - gap ? (out.at(-1)[1] = t) : out.push([t, t])); return out.map(([a, b]) => `${a} to ${b}`).join(' and '); };
 
+/**
+ * What each system's last test ran on, and what it found wrong: in git, so that `go run ./cmd/parts check` can tell without running anything
+ * that a model changed since then, also when it's a neighbor of the one that somebody worked on.
+ */
+const seenFile = join(import.meta.dirname, 'leaks-seen.json');
+const digest = (data) => createHash('sha256').update(data).digest('hex').slice(0, 16);
+const plain = (system) => JSON.stringify(system, (_, value) => (typeof value === 'function' || value instanceof RegExp ? String(value) : value));
+const TEST = ['leaks', 'voxels', 'scene'].map((name) => readFileSync(join(import.meta.dirname, `${name}.mjs`), 'utf8')).join('');
+const inputs = (name) => {
+	const system = SYSTEMS[name] ?? CYLINDERS;
+	return { settings: digest(plain(system) + TEST), models: Object.fromEntries(system.assemblies.toSorted().flatMap((one) => readdirSync(join(root, 'assemblies', one)).filter((file) => file.endsWith('.glb')).map((file) => [`assemblies/${one}/${file}`, digest(readFileSync(join(root, 'assemblies', one, file)))]))) };
+};
+const readSeen = () => (existsSync(seenFile) ? JSON.parse(readFileSync(seenFile, 'utf8')) : {});
+
+/** All that a report says is wrong, a line each. */
+function wrongs({ links, leaks, narrow = [], places, flow }) {
+	const dry = flow ? Object.entries(places).filter(([name, { state }]) => state === 'room' && name !== 'filler' && !flow.drains?.includes(name) && !flow.reached.some((place) => place.name === name)) : [];
+	return [
+		...links.filter(({ state }) => state !== 'fine').map(({ from, to, by, what }) => `${from} > ${to}: ${what ?? `blocked by ${by.map(({ part }) => part).join(', ')}`}`),
+		...leaks.map(({ wide, between, at }) => `leaks at ${spot(at)}, ${wide} mm wide: ${between.join(' and ')}`),
+		...narrow.filter(({ open }) => !open).map(({ name, stuck, leak }) => `${name}: ${leak ? 'leaks' : 'is blocked'} at ${spot(stuck ?? leak)}`),
+		...dry.map(([name]) => `the pump never reaches ${name}`)
+	];
+}
+
 const child = (args) => new Promise((done, fail) => {
 	const one = spawn(process.execPath, ['--max-old-space-size=8000', import.meta.filename, ...args], { stdio: ['ignore', 'inherit', 'inherit'] });
 	one.on('exit', (code) => (code ? fail(new Error(`${args[0]} failed`)) : done()));
 });
 
 async function main() {
-	const { values, positionals } = parseArgs({ allowPositionals: true, options: { child: { type: 'boolean' }, pictures: { type: 'boolean' }, video: { type: 'boolean' }, public: { type: 'boolean' }, again: { type: 'boolean' }, with: { type: 'string' }, voxel: { type: 'string' }, fill: { type: 'string' }, tilt: { type: 'string' } } });
+	const { values, positionals } = parseArgs({ allowPositionals: true, options: { child: { type: 'boolean' }, pictures: { type: 'boolean' }, video: { type: 'boolean' }, public: { type: 'boolean' }, again: { type: 'boolean' }, changed: { type: 'boolean' }, with: { type: 'string' }, voxel: { type: 'string' }, fill: { type: 'string' }, tilt: { type: 'string' } } });
 	const all = [...Object.keys(SYSTEMS), 'cylinders'];
 	const through = values.with && all.filter((name) => (SYSTEMS[name] ?? CYLINDERS).assemblies.includes(values.with));
 	if (through && !through.length) return console.log(`No fluid that leaks.mjs knows runs through ${values.with}`);
-	const names = through ?? (positionals.length ? positionals : all);
+	const seen = readSeen();
+	const names = through ?? (values.changed ? all.filter((name) => { const { settings, models } = inputs(name); return seen[name]?.settings !== settings || plain(seen[name].models) !== plain(models); }) : positionals.length ? positionals : all);
 	const unknown = names.filter((name) => !all.includes(name) && !/^cylinders-\d$/.test(name));
 	if (unknown.length) throw new Error(`No system ${unknown}: there's ${all.join(', ')}`);
 	const options = { voxel: values.voxel && +values.voxel, fill: values.fill && +values.fill, tilt: values.tilt?.split(',').map(Number) };
@@ -535,15 +565,27 @@ async function main() {
 		}
 	} else {
 		const began = performance.now();
+		// Taken before: a model that somebody builds while its test runs counts as changed again.
+		const ran = Object.fromEntries(names.map((name) => [name, inputs(name)]));
 		// The big ones first, and never more than four at once: others work here too.
 		const jobs = names.flatMap((name) => (name === 'cylinders' ? [1, 2, 3, 4].map((k) => `cylinders-${k}`) : [name]));
 		const given = ['voxel', 'fill', 'tilt'].flatMap((key) => (values[key] ? [`--${key}=${values[key]}`] : []));
 		await Promise.all([0, 1, 2, 3].map(async () => { while (jobs.length) await child([jobs.shift(), '--child', ...given]); }));
 		const read = (name) => { const file = join(out, `${name}.json`); return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null; };
 		const reports = Object.keys(SYSTEMS).map(read), rows = [1, 2, 3, 4].map((k) => read(`cylinders-${k}`));
-		for (const name of names) console.log(name === 'cylinders' ? book([], rows.flat()) : words(read(name)).join('\n'));
+		if (!values.changed) for (const name of names) console.log(name === 'cylinders' ? book([], rows.flat()) : words(read(name)).join('\n'));
 		// The list has everything at its own settings, or it isn't written.
 		if (!given.length && [...reports, ...rows].every(Boolean)) writeFileSync(join(root, 'docs/leaks.md'), book(reports, rows.flat()));
+		if (!given.length) {
+			const now = readSeen();
+			for (const name of names) now[name] = { ...ran[name], wrong: name === 'cylinders' ? judged(rows.flat()).map(({ cylinder, turn, side, why }) => `cylinder ${cylinder} at ${turn} degrees, ${side}: ${why}`) : wrongs(read(name)) };
+			writeFileSync(seenFile, `${JSON.stringify(Object.fromEntries(all.filter((name) => now[name]).map((name) => [name, now[name]])), null, '\t')}\n`);
+			if (values.changed) {
+				const bad = all.flatMap((name) => (now[name]?.wrong ?? []).map((one) => `${name}: ${one}`));
+				console.log(`Tested: ${names.join(', ') || 'nothing, since nothing changed'}. ${bad.length ? `Wrong now:\n${bad.map((one) => `  ${one}`).join('\n')}` : 'All loops are open and tight.'}`);
+				if (bad.length) process.exitCode = 1;
+			}
+		}
 		console.log(`${mm((performance.now() - began) / 1000)} seconds${given.length ? '. docs/leaks.md is left alone, since these aren\'t the usual settings' : ''}`);
 		if (values.pictures) { const { pictures } = await import('./leak-pictures.mjs'); await pictures(names); }
 	}

@@ -29,7 +29,8 @@ export class Grid {
 	has(c) { return c.every((v, k) => v >= 0 && v < this.n[k]); }
 	middle(i) {
 		const [nx, ny] = this.n;
-		return [i % nx, Math.floor(i / nx) % ny, Math.floor(i / (nx * ny))].map((v, k) => this.low[k] + (v + 0.5) * this.h);
+		const { low, h } = this;
+		return [low[0] + ((i % nx) + 0.5) * h, low[1] + ((Math.floor(i / nx) % ny) + 0.5) * h, low[2] + (Math.floor(i / (nx * ny)) + 0.5) * h];
 	}
 	name(name) {
 		const at = this.names.indexOf(name);
@@ -104,7 +105,8 @@ export class Grid {
 		const [a, b] = [this.cell(p.map((v) => v - r)), this.cell(p.map((v) => v + r))];
 		for (let z = Math.max(0, a[2]); z <= Math.min(this.n[2] - 1, b[2]); z++) for (let y = Math.max(0, a[1]); y <= Math.min(this.n[1] - 1, b[1]); y++) for (let x = Math.max(0, a[0]); x <= Math.min(this.n[0] - 1, b[0]); x++) {
 			const i = this.index(x, y, z);
-			if (Math.hypot(...this.middle(i).map((v, k) => v - p[k])) <= r) out.push(i);
+			const dx = this.low[0] + (x + 0.5) * this.h - p[0], dy = this.low[1] + (y + 0.5) * this.h - p[1], dz = this.low[2] + (z + 0.5) * this.h - p[2];
+			if (dx * dx + dy * dy + dz * dz <= r * r) out.push(i);
 		}
 		return out;
 	}
@@ -118,8 +120,8 @@ export class Grid {
 		let best = -1, far = Infinity;
 		for (const i of this.ball(p, r)) {
 			if (this.kind[i]) continue;
-			const d = Math.hypot(...this.middle(i).map((v, k) => v - p[k]));
-			if (d < far) [best, far] = [i, d];
+			const [x, y, z] = this.middle(i), d = Math.hypot(x - p[0], y - p[1], z - p[2]);
+			if (d < far) (best = i), (far = d);
 		}
 		return best;
 	}
@@ -139,27 +141,62 @@ export class Grid {
 	}
 
 	/** Fills from `seeds` through free cubes, and writes `id` into `rooms`. The cubes, in the order they were reached. */
-	flood(seeds, rooms, id, enter = (i) => !this.kind[i]) {
+	flood(seeds, rooms, id, enter) {
+		// Air, and cubes of one value, are most of the work: a look into an array is five times as fast as asking a function.
+		return enter ? this.#spread(seeds, rooms, id, null, 0, enter) : this.#spread(seeds, rooms, id, this.kind, 0);
+	}
+
+	/**
+	 * The same for the outside, which is most of the grid: marks all from cube 0 on, without a list. It goes over the rows forward and backward
+	 * until nothing new comes. A list would jump around in memory, and took ten times as long.
+	 */
+	outside(rooms, id, data = this.kind, value = 0) {
+		const { n: [nx, ny, nz], step: [, sy, sz], size } = this;
+		if (data[0] !== value) return rooms;
+		rooms[0] = id;
+		for (let more = true; more; ) {
+			more = false;
+			for (let z = 0, i = 0; z < nz; z++) for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++, i++) if (data[i] === value && rooms[i] !== id && ((x && rooms[i - 1] === id) || (y && rooms[i - sy] === id) || (z && rooms[i - sz] === id))) (rooms[i] = id), (more = true);
+			if (!more) break;
+			more = false;
+			for (let z = nz - 1, i = size - 1; z >= 0; z--) for (let y = ny - 1; y >= 0; y--) for (let x = nx - 1; x >= 0; x--, i--) if (data[i] === value && rooms[i] !== id && ((x < nx - 1 && rooms[i + 1] === id) || (y < ny - 1 && rooms[i + sy] === id) || (z < nz - 1 && rooms[i + sz] === id))) (rooms[i] = id), (more = true);
+		}
+		return rooms;
+	}
+
+	#spread(seeds, rooms, id, data, value, enter) {
 		const { n: [nx, ny, nz], step: [, sy, sz] } = this;
 		let list = new Int32Array(1 << 16), count = 0;
 		const put = (i) => {
-			if (rooms[i] === id || !enter(i)) return;
+			if (rooms[i] === id || !(data ? data[i] === value : enter(i))) return;
 			rooms[i] = id;
 			if (count === list.length) { const more = new Int32Array(count * 2); more.set(list); list = more; }
 			list[count++] = i;
 		};
 		for (const i of seeds) put(i);
 		for (let k = 0; k < count; k++) {
-			const i = list[k], x = i % nx, y = ((i / nx) | 0) % ny, z = (i / sz) | 0;
+			const i = list[k], z = (i / sz) | 0, row = ((i - z * sz) / nx) | 0, x = i - z * sz - row * nx;
+			if (data) {
+				if (count + 6 > list.length) { const more = new Int32Array(list.length * 2); more.set(list); list = more; }
+				let j;
+				if (x && rooms[(j = i - 1)] !== id && data[j] === value) (rooms[j] = id), (list[count++] = j);
+				if (x < nx - 1 && rooms[(j = i + 1)] !== id && data[j] === value) (rooms[j] = id), (list[count++] = j);
+				if (row && rooms[(j = i - sy)] !== id && data[j] === value) (rooms[j] = id), (list[count++] = j);
+				if (row < ny - 1 && rooms[(j = i + sy)] !== id && data[j] === value) (rooms[j] = id), (list[count++] = j);
+				if (z && rooms[(j = i - sz)] !== id && data[j] === value) (rooms[j] = id), (list[count++] = j);
+				if (z < nz - 1 && rooms[(j = i + sz)] !== id && data[j] === value) (rooms[j] = id), (list[count++] = j);
+				continue;
+			}
 			if (x) put(i - 1);
 			if (x < nx - 1) put(i + 1);
-			if (y) put(i - sy);
-			if (y < ny - 1) put(i + sy);
+			if (row) put(i - sy);
+			if (row < ny - 1) put(i + sy);
 			if (z) put(i - sz);
 			if (z < nz - 1) put(i + sz);
 		}
 		return list.subarray(0, count);
 	}
+
 
 	/** How far each cube is from the next wall, in thirds of a cube, up to `most` cubes. */
 	clearance(most) {
@@ -197,9 +234,7 @@ export class Grid {
 	/** The open air: what a ball of `far`'s biggest size reaches from the grid's corner. */
 	air(far) {
 		const top = far[0];
-		const open = new Uint8Array(this.size);
-		this.flood([0], open, 1, (i) => far[i] === top);
-		return open;
+		return this.outside(new Uint8Array(this.size), 1, far, top);
 	}
 
 	/**
@@ -320,7 +355,11 @@ export class Grid {
 	}
 }
 
-const side = (au, av, bu, bv, p, q) => (bu - au) * (q - av) - (bv - av) * (p - au);
+/**
+ * On which side of the line from a to b a place is. Both triangles at an edge ask this, one of them from b to a, and rounding must give both the same
+ * answer: when each finds the place just outside of itself, there's a crack in a closed skin, and a pipe "leaks" somewhere along its way.
+ */
+export const side = (au, av, bu, bv, p, q) => (au < bu || (au === bu && av < bv) ? (bu - au) * (q - av) - (bv - av) * (p - au) : -((au - bu) * (q - bv) - (av - bv) * (p - bu)));
 
 /** The skin of a set of cubes as a smooth mesh, in mm: one point per cube corner that has both sides around it, moved to the middle of its cut edges. `owner`: the cube that each point belongs to. */
 export function skin(grid, cubes, rounds = 3) {

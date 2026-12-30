@@ -184,7 +184,7 @@ This should end up as a working car. So:
 
 ## Does it hold water?
 
-`blender/make.sh <assembly> --leaks` fills the rooms that a fluid runs through with small cubes, and sees where they get. **Run it whenever you change something that holds a fluid or air**, and look for your parts in [leaks.md](leaks.md), which it writes: what's blocked, in order of use, what leaks, and how much fits in beside what Toyota says. All systems together take 35 seconds.
+`blender/make.sh <assembly> --leaks` fills the rooms that a fluid runs through with small cubes, and sees where they get. **Run it whenever you change something that holds a fluid or air**, and look for your parts in [leaks.md](leaks.md), which it writes: what's blocked, in order of use, what leaks, and how much fits in beside what Toyota says. All systems together take 40 seconds. `--changed` tests only what changed since its last run, and `parts check` asks for that.
 
 - **Built a new room or port?** Add its place to `blender/leak-systems.mjs`, and a link from the place before it. Moved a part? The test says when a place isn't in its part any more.
 - **A room needs an inner wall.** A closed skin counts as solid metal, except for see-through tanks (`plastic-tank`) and what `skins` names.
@@ -202,6 +202,8 @@ This should end up as a working car. So:
 - **What the files have on the left only**: name it in `mirrored`, and the test and its films get the right one too.
 - **It finds casting faults that no picture shows.** `cast` loses thin walls without a word, and the fluid comes out there.
 - **It lists what's drawn inside out.** `loft` picks its direction by the first ring, so a hose that starts at the inside of its end looks inward all over, and apps show its far side.
+- **`! A tube of 24 mm folds at …` in a build's log** means that a hose turns tighter than its own radius: its wall crosses itself there, and such places leak or not by chance. Give the bend more room. That one line finds most hose leaks before the test runs.
+- **Two flanges face to face need their seal drawn**: foam between an air duct's rim and the box, a stub that reaches into both ends of a pipe union.
 - **What it can't see**: a gap narrower than one of its cubes (1.25 to 2.5 mm by system). At joints of two parts it looks again with cubes a fifth as big, but only at up to 40 spots per room, so a slit under 0.5 mm stays hidden. A fluid counts as able to pass anything wider, though a real one would be held back by a seal that isn't drawn.
 - **A hole's width** is good to half a cube. The place is where the way out is narrowest, so for a crack between two rooms it's in the wall, and not where one would see it drip.
 - **It fills, and doesn't flow**: no pressure, no speed, no air bubbles that move. With `--fill 0.3 --tilt 10,0` it shows where the surface stands when the car's nose is up by 10 degrees. `--video` films it for people, into `private/videos/`, about ten seconds of work each, and `--public` does it with captions in Hungarian, for posts. The films of a system with a `flow` follow the fluid from its pump on.

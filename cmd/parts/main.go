@@ -222,8 +222,16 @@ func runCheck(args []string) error {
 		return err
 	}
 	problems = append(problems, lacking...)
+	leaks, err := partslist.ReadLeaks(filepath.Join(*importsDir, ".."))
+	if err != nil {
+		return err
+	}
+	problems = append(problems, leaks.Problems()...)
 	for _, p := range problems {
 		fmt.Fprintln(os.Stderr, p)
+	}
+	if notice := leaks.Notice(); notice != "" {
+		fmt.Println(notice)
 	}
 	masses, err := partslist.ReadMasses(filepath.Join(*dir, "generated/masses.json"))
 	if err != nil {
