@@ -74,14 +74,40 @@ def openings(geo):
 
 
 def floor(geo):
+    """The pans, bent around what hangs below them: a tunnel over the exhaust, a high part over the tank and the rear axle, and a tray behind it. Heights are guesses."""
+    def at_(x0, x1, y0, y1, z0, z1, mat=PAINT):
+        box(geo, mat, -z1, -z0, -x1, -x0, y0, y1, 3)
+
+    def pan(rows, thick=6):
+        """Cross sections from the front to the rear, each from the right to the left."""
+        loft(geo, PAINT, [[car([x, y, z]) for z, line in [row] for x, y in line] + [car([x, y + thick, row[0]]) for x, y in reversed(row[1])] for row in rows])
+
+    def section(half, top, low, out=705):
+        side = [(half + 22, low), (half + 8, low + 14), (half, top - 22), (half - 22, top)]
+        return [(-out, low), *[(-x, y) for x, y in side], *reversed(side), (out, low)]
+
+    pan([(1112, section(222, 505, 335, 640)), (1000, section(222, 470, 290)), (900, section(222, 415, 250)), (560, section(222, 405, 250)), (470, section(222, 400, 250)), (440, section(196, 338, 250)), (-366, section(186, 338, 250))])
     for flip in (1, -1):
-        at_ = lambda x0, x1, y0, y1, z0, z1, mat=PAINT: box(geo, mat, -z1, -z0, *sorted((-flip * x0, -flip * x1)), y0, y1, 4)
-        at_(0, 705, 205, 212, -930, 1010)
-        at_(700, 790, 215, 335, -960, 985)
-        at_(0, 560, 372, 380, -2120, -925)
-        at_(0, 560, 205, 380, -932, -924)
-        # The wall behind the engine.
-        at_(0, 640, 300, 880, 1108, 1116)
+        at_(*sorted((flip * 700, flip * 790)), 215, 335, -960, 985)
+        # The wall behind the engine, and the step in front of the tank.
+        at_(*sorted((flip * 216, flip * 640)), 330, 880, 1108, 1116)
+        at_(*sorted((flip * 188, flip * 700)), 250, 447, -372, -364)
+        at_(*sorted((flip * 285, flip * 560)), 440, 447, -1500, -1290)
+    at_(-222, 222, 500, 880, 1108, 1116)
+    at_(-190, 190, 338, 447, -372, -364)
+    at_(-700, 700, 440, 447, -1010, -364)
+    at_(-560, 560, 440, 447, -1300, -1010)
+    at_(-560, -285, 440, 447, -2140, -1490)
+    # On the left the filler comes up behind the axle.
+    at_(285, 322, 440, 447, -2140, -1490)
+    # Under the third row, then lower for the tray below the load floor (assemblies/load-floor).
+    at_(-290, 290, 372, 380, -1766, -1290)
+    at_(-290, 290, 340, 380, -1772, -1764)
+    at_(-290, 290, 340, 348, -2140, -1766)
+    for x in (-290, 283):
+        at_(x, x + 7, 372, 447, -1766, -1290)
+        at_(x, x + 7, 340, 447, -2140, -1766)
+    at_(-290, 290, 366, 447, -1297, -1290)
 
 
 def wheel_houses(geo):
