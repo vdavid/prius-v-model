@@ -128,7 +128,139 @@
       ]
     },
     {"id": "wiring", "name": "Wiring", "catalog_sections": ["8202"], "status": "skeleton"},
-    {"id": "switches-and-computers", "name": "Switches, relays, and computers", "catalog_sections": ["8401", "8408", "8418"], "status": "skeleton"},
+    {
+      "id": "switches-and-computers",
+      "name": "Switches, relays, and computers",
+      "catalog_sections": ["8401", "8408", "8418"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "fuse-box",
+          "name": "Fuse box in the engine bay",
+          "parent": "switches-and-computers",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "82741-47020", "source": "catalog"},
+          "catalog_groups": ["82741", "82663"],
+          "accuracy": "shaped",
+          "nodes": ["fuse-box"],
+          "sizes": {
+            "width": {"value": 148, "unit": "mm", "source": "engine-bay-photos", "basis": "fitted", "why": "Across the car, with the bulge on the inverter’s side. ± 8"},
+            "length": {"value": 230, "unit": "mm", "source": "engine-bay-photos", "basis": "fitted", "why": "± 8"}
+          },
+          "missing": ["Its lower half, 82663-75010, is drawn as one with it, and by eye", "Where its three bolts are"]
+        },
+        {
+          "id": "fuse-box-lid",
+          "name": "Lid of the fuse box",
+          "parent": "switches-and-computers",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "82662-47210", "source": "catalog"},
+          "catalog_groups": ["82662A"],
+          "accuracy": "shaped",
+          "nodes": ["fuse-box-lid"],
+          "sizes": {"length": {"value": 230, "unit": "mm", "source": "engine-bay-photos", "basis": "fitted", "why": "± 8"}},
+          "removal": {"out": [0, 0.12, 0.02], "how": "Press the catches in front and at the rear, and lift it off.", "source": "engine-bay-photos"}
+        },
+        {
+          "id": "fuse-box-relay",
+          "name": "Relays in the fuse box",
+          "parent": "switches-and-computers",
+          "quantity": {"value": 1, "source": "engine-bay-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["82641", "82641C", "85924", "85926", "85927", "85927A", "85927B"],
+          "accuracy": "rough",
+          "nodes": ["fuse-box-relays"],
+          "missing": ["All are one node. Which is which, and their numbers: 90987-02025, -02027, -04004, and 82641-47160"]
+        },
+        {
+          "id": "fuse-box-fuse",
+          "name": "Fuses in the fuse box",
+          "parent": "switches-and-computers",
+          "quantity": {"value": 1, "source": "engine-bay-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["82600E", "82210P"],
+          "accuracy": "rough",
+          "nodes": ["fuse-box-fuses"],
+          "missing": ["All are one node. Their order and colors are only typical ones: read the lid of the real one"]
+        },
+        {
+          "id": "jump-terminal",
+          "name": "Jump start terminal in the fuse box",
+          "parent": "switches-and-computers",
+          "quantity": {"value": 1, "source": "engine-bay-photos"},
+          "applies": {"value": "yes", "source": "engine-bay-photos", "why": "A video on a Prius v shows it in the same fuse box"},
+          "accuracy": "rough",
+          "nodes": ["jump-terminal"],
+          "facts": {"use": {"value": "Plus of a charger or of another car’s 12 V battery", "source": "reasoning"}},
+          "missing": ["Its place in the box: ± 10 mm"]
+        },
+        {
+          "id": "jump-terminal-flap",
+          "name": "Red flap over the jump start terminal",
+          "parent": "switches-and-computers",
+          "quantity": {"value": 1, "source": "engine-bay-photos"},
+          "applies": {"value": "yes", "source": "engine-bay-photos", "why": "In photos of two Prius v"},
+          "accuracy": "rough",
+          "nodes": ["jump-terminal-flap"],
+          "motion": [
+            {
+              "id": "jump-terminal-flap-turn",
+              "node": "jump-terminal-flap",
+              "joint": "turn",
+              "to": "fuse-box",
+              "axis": {
+                "value": [1, 0, 0],
+                "source": "engine-bay-photos",
+                "basis": "estimated",
+                "why": "Along its rear edge, so its front lifts. The box leans, and this edge doesn’t"
+              },
+              "limits": {"min": -110, "max": 0, "unit": "deg", "source": "engine-bay-photos", "basis": "estimated", "why": "Negative opens it. By eye"}
+            }
+          ]
+        },
+        {
+          "id": "fuse-box-bolt",
+          "name": "Bolt of the fuse box",
+          "parent": "switches-and-computers",
+          "quantity": {"value": 3, "source": "engine-bay-photos"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "91551-80616", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": ["fuse-box-bolt-1", "fuse-box-bolt-2", "fuse-box-bolt-3"],
+          "fastener": {"thread": "M6x1.0", "length_mm": 16, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "fuse-box-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 5184, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 14.4 turns"},
+              "nodes": ["fuse-box-bolt-1", "fuse-box-bolt-2", "fuse-box-bolt-3"]
+            }
+          ],
+          "missing": ["Its part number, and how many there are"]
+        },
+        {
+          "id": "engine-computer",
+          "name": "Engine computer",
+          "parent": "switches-and-computers",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "89660-47730", "source": "toyotaepc"},
+          "catalog_groups": ["89661"],
+          "accuracy": "shaped",
+          "nodes": ["engine-computer"],
+          "sizes": {
+            "length": {"value": 194, "unit": "mm", "source": "engine-bay-photos", "basis": "fitted", "why": "± 12"},
+            "height": {"value": 133, "unit": "mm", "source": "engine-bay-photos", "basis": "estimated", "why": "Only its top shows"}
+          },
+          "removal": {"out": [0, 0.2, 0], "how": "With the 12 V battery’s minus off. Unplug both connectors.", "source": "reasoning catalog-drawings"},
+          "missing": ["Its lower half"]
+        }
+      ]
+    },
     {"id": "meters", "name": "Meters and display", "catalog_sections": ["8301", "8603"], "status": "skeleton"},
     {"id": "airbags", "name": "Airbags", "catalog_sections": ["8421"], "status": "skeleton"},
     {"id": "locks-and-alarm", "name": "Wireless locks and alarm", "catalog_sections": ["8420", "8424"], "status": "skeleton"},
@@ -153,6 +285,61 @@
         }
       ]
     },
-    {"id": "horn", "name": "Horn", "catalog_sections": ["8611"], "status": "skeleton"}
+    {
+      "id": "horn",
+      "name": "Horn",
+      "catalog_sections": ["8611"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "horn-high",
+          "name": "Horn, high tone",
+          "parent": "horn",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "86510-48070", "source": "catalog"},
+          "catalog_groups": ["86510"],
+          "accuracy": "shaped",
+          "nodes": ["horn-high"],
+          "removal": {"undo": ["horn-bolt"], "out": [0, 0, 0.08], "how": "Behind the front bumper. One bolt and a plug.", "source": "reasoning catalog-drawings"},
+          "missing": ["Its place: from the drawing, ± 60 mm", "Its size, 91 mm across: by eye against its plug"]
+        },
+        {
+          "id": "horn-low",
+          "name": "Horn, low tone",
+          "parent": "horn",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "86520-47010", "source": "catalog"},
+          "catalog_groups": ["86520"],
+          "accuracy": "shaped",
+          "nodes": ["horn-low"],
+          "removal": {"undo": ["horn-bolt"], "out": [0, 0, 0.08], "how": "Behind the front bumper. One bolt and a plug.", "source": "reasoning catalog-drawings"},
+          "missing": ["Its place: from the drawing, ± 60 mm", "Its size, 91 mm across: by eye against its plug"]
+        },
+        {
+          "id": "horn-bolt",
+          "name": "Bolt of a horn",
+          "parent": "horn",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "91671-A0816", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": ["horn-bolt-1", "horn-bolt-2"],
+          "fastener": {"thread": "M8x1.25", "length_mm": 16, "wrench_mm": 12, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "horn-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.25, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 4147, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 11.5 turns"},
+              "nodes": ["horn-bolt-1", "horn-bolt-2"]
+            }
+          ],
+          "missing": ["The drawing gives 90119-08C83. This M8 stands in"]
+        }
+      ]
+    }
   ]
 }

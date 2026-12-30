@@ -1,0 +1,469 @@
+"""
+The rest that one opens, tops up, or hears from the engine bay of a Prius Plus (ZVW40, left-hand drive): fuse box with the jump terminal, engine
+computer, brake fluid tank with the brake booster unit, washer tank with both pumps, and both horns.
+
+    blender/make.sh bay-electrics-and-fluids
+
+In the bay's millimeters (blender/bay.py). `FUSE` is the fuse box's own frame: x to the car's left, y to the rear, z up out of its lid.
+"""
+import math
+import os
+import sys
+
+from mathutils import Matrix, Vector
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '../../blender'))
+from bay import bolts, clamps, drum, hose, inside_out, knurled, part, pillow, plug, spout, stack, tab, toward
+from kit import Geo, begin, box, cast, circle, fillet, finish, frame, lathe, loft, node, rect, revolve, shrink, size, slab, spline, tube
+
+BLACK, GRAIN, ALU = 'plastic-black', 'plastic-black-grained', 'aluminum-cast'
+UP = toward((0, 0, 0), (0, 1, 0), (1, 0, 0))
+
+
+def I(x=0, y=0, z=0):
+    return Matrix.Translation((x, y, z))
+
+
+# ---------------------------------------------------------------- The fuse box
+
+FUSE_AT = size((618, 812, 210), 'measured', 'the lid\'s four corners in two photos, and the scan: ± 8')
+LEAN = size(11, 'measured', 'the lid is 44 mm lower in front than at the rear')
+FUSE = toward(FUSE_AT, (0, math.cos(math.radians(LEAN)), math.sin(math.radians(LEAN))), (1, 0, 0))
+LID = size([(-66, 108), (62, 108), (68, 84), (68, -112), (54, -122), (-54, -122), (-66, -108), (-66, -6), (-80, 12), (-80, 84)], 'measured', 'its outline from above')
+
+
+def around(by=0):
+    """The box's outline, `by` inside the lid's. Shrunk before its corners get round, so that they stay whole."""
+    corners = [Vector(p) for p in LID]
+    return fillet(shrink(corners, by) if by else corners, max(3, 10 - by * 0.5), 4)
+
+
+def fuse_lid():
+    g = Geo()
+    outline = around()
+    pillow(g, GRAIN, FUSE, outline, 0, 42, edge=10, draft=2.5, caps=(False, True))
+    g.put(inside_out(pillow(Geo(), BLACK, FUSE, around(2.5), 1, 39.5, edge=9, draft=2.5, caps=(False, True))), I())
+    loft(g, BLACK, [[FUSE @ Vector((p.x, p.y, z)) for p in around(by)] for by, z in ((0.2, 5), (-3.5, 4), (-3.5, 0), (2.6, 0))], (False, False))
+    pillow(g, GRAIN, FUSE, fillet([(-46, 66), (46, 66), (46, -84), (-46, -84)], 9), 41, 43.2, edge=1.6)
+    for x, y, way in ((-6, -125.5, (0, -1, 0)), (20, 111.5, (0, 1, 0))):
+        box(catch := Geo(), BLACK, x - 13, x + 13, *sorted((y, y + way[1] * 5)), -12, 8, 1)
+        g.put(catch, FUSE)
+    return g
+
+
+def fuse_case():
+    """The box: outer walls, a deck with walls between its fields, and the lower half that hangs below."""
+    g = Geo()
+    pillow(g, BLACK, FUSE, around(1), -58, 0, edge=0, foot=5, caps=(True, False))
+    g.put(inside_out(pillow(Geo(), BLACK, FUSE, around(3.4), -26, 0, edge=0, caps=(True, False))), I())
+    pillow(g, BLACK, FUSE, around(10), -108, -55, edge=0, foot=8, caps=(True, False))
+    for y0, y1, x in ((-116, 104, 30), (-116, 104, -36)):
+        slab(g, BLACK, rect(x - 1, x + 1, y0, y1), 20, FUSE @ I(0, 0, -26), bevel=0.3, both=False)
+    for x0, x1, y in ((-36, 64, 62), (-64, 64, -44), (-36, 30, 20)):
+        slab(g, BLACK, rect(x0, x1, y - 1, y + 1), 20, FUSE @ I(0, 0, -26), bevel=0.3, both=False)
+    for x, y, way in ((-70, 40, (-1, 0, 0)), (66, -20, (1, 0, 0)), (0, -121, (0, -1, 0))):
+        tab(g, BLACK, FUSE @ Vector((x + way[0] * 16, y + way[1] * 16, -44)), FUSE.to_3x3() @ Vector((0, 0, 1)), FUSE.to_3x3() @ -Vector(way), 20, 22, 6, 7, 14)
+    return g
+
+
+RELAYS = [(48, 92, 'label-blue'), (48, 70, 'label-blue'), (26, 92, 'label-blue'), (26, 70, 'label-blue'), (-68, 66, 'label-blue')]
+BIG = [(40, -66, 30, 26, 'plastic-gray'), (40, -96, 30, 26, 'plastic-gray'), (8, -98, 24, 22, 'label-red')]
+
+
+def relays():
+    g = Geo()
+    for x, y, m in RELAYS:
+        box(one := Geo(), m, x - 9.5, x + 9.5, y - 9, y + 9, -24, 4, 1.2, 2)
+        g.put(one, FUSE)
+    for x, y, w, h, m in BIG:
+        box(one := Geo(), m, x - w / 2, x + w / 2, y - h / 2, y + h / 2, -24, 8, 1.6, 2)
+        g.put(one, FUSE)
+    box(one := Geo(), 'plastic-white', -31, -10, -40, 58, -22, 14, 1.5, 2)
+    g.put(one, FUSE)
+    slab(g, 'label-white', rect(-27, -14, -28, 10), 0.3, FUSE @ I(0, 0, 14), bevel=0.05)
+    return g
+
+
+def fuse(g, x, y, m):
+    """A small blade fuse: a colored grip with its two blades below."""
+    box(one := Geo(), m, x - 5.4, x + 5.4, y - 1.8, y + 1.8, -14, -6, 0.5)
+    box(one, m, x - 3.4, x + 3.4, y - 1.4, y + 1.4, -20, -13, 0.4)
+    for s in (-3.8, 3.8):
+        box(one, 'steel-bare', x + s - 1.3, x + s + 1.3, y - 0.4, y + 0.4, -26, -14, 0)
+    g.put(one, FUSE)
+
+
+def fuses():
+    """Rows of small fuses, and the bigger links in their see-through housings. Which is which is on the lid of the real one."""
+    g = Geo()
+    colors = ['label-red', 'wire-brown', 'label-red', 'label-blue', 'label-red', 'label-yellow', 'wire-brown', 'label-red', 'label-white', 'wire-brown']
+    k = 0
+    for x in (50, 36, 18, 3):
+        for i in range(8):
+            if (x, i) in ((36, 6), (36, 7), (3, 2)):
+                continue
+            fuse(g, x, 12 - 7 * i if x > 30 else 54 - 7 * i, colors[k % len(colors)])
+            k += 1
+    for x, y, w, h, m in ((46, 48, 24, 22, 'label-yellow'), (46, 26, 24, 20, 'label-yellow'), (12, -28, 28, 24, 'lamp-red'), (12, 4, 24, 14, 'lamp-red')):
+        box(one := Geo(), m, x - w / 2, x + w / 2, y - h / 2, y + h / 2, -24, 0, 1.2, 2)
+        g.put(one, FUSE)
+    return g
+
+
+JUMP = size((-20, 84), 'measured', 'the red flap at the rear, on the side of the inverter: a photo of a Prius v, ± 10')
+
+
+def jump_terminal():
+    """The metal tongue for the red clamp of a jump cable, in its red socket."""
+    g = Geo()
+    x, y = JUMP
+    box(one := Geo(), 'label-red', x - 12, x + 12, y - 17, y + 17, -26, -2, 1.5)
+    box(one, 'copper', x - 7, x + 7, y - 2, y + 12, -4, 14, 1)
+    g.put(one, FUSE)
+    lathe(g, 'steel-zinc-plated', [(5, -2), (5, 3), (3.5, 4)], FUSE @ I(x, y - 9, 0), 6)
+    return g
+
+
+def jump_flap():
+    g = Geo()
+    x, y = JUMP
+    pillow(g, 'label-red', FUSE, rect(x - 13, x + 13, y - 18, y + 18, 3), -4, 21, edge=3, caps=(False, True))
+    g.put(inside_out(pillow(Geo(), 'label-red', FUSE, rect(x - 11.4, x + 11.4, y - 16.4, y + 16.4, 2), -4, 19, edge=2, caps=(False, True))), I())
+    lathe(g, 'label-red', [(0.01, -13), (2.6, -13), (2.6, 13), (0.01, 13)], FUSE @ toward((x, y + 18, -3), (1, 0, 0)), 12)
+    return g
+
+
+# ---------------------------------------------------------------- The engine's computer
+
+COMPUTER = size({'x': (478, 503), 'y': (735, 868), 'z': (92, 286)}, 'measured', 'its rear top corner and front foot in two photos: ± 12')
+
+
+def computer():
+    """An aluminum box that stands upright between the coolant tank and the fuse box, with both plugs on the fuse box's side."""
+    g = Geo()
+    x0, x1 = COMPUTER['x']
+    y0, y1 = COMPUTER['y']
+    z0, z1 = COMPUTER['z']
+    side = toward((x0, (y0 + y1) / 2, (z0 + z1) / 2), (-1, 0, 0), (0, 0, 1))
+    w, h = (z1 - z0) / 2, (y1 - y0) / 2
+    pillow(g, ALU, side, rect(-w, w, -h, h, 7), -14, 2, edge=3)
+    for k in range(9):
+        a = -w + 14 + k * (2 * w - 28) / 8
+        slab(g, ALU, rect(a - 1, a + 1, -h + 8, h - 8), 2.4, side @ I(0, 0, 2), bevel=0.4, both=False)
+    for k in range(5):
+        b = -h + 16 + k * (2 * h - 32) / 4
+        slab(g, ALU, rect(-w + 8, w - 8, b - 1, b + 1), 2.4, side @ I(0, 0, 2), bevel=0.4, both=False)
+    box(g, 'steel-galvanized', x0 + 13, x1 - 4, y0 + 2, y1 - 2, z0 + 2, z1 - 2, 2)
+    for a, b in ((w - 5, h - 5), (-w + 5, h - 5), (w - 5, -h + 5), (-w + 5, -h + 5)):
+        lathe(g, 'steel-zinc-plated', [(4, 2), (4, 4), (3, 5)], side @ I(a, b, 0), 8)
+    slab(g, 'label-white', rect(-w + 12, -w + 28, -h + 12, -h + 30), 0.4, side @ I(0, 0, 4.4), bevel=0.05)
+    for z, long in ((140, 78), (236, 74)):
+        box(g, 'plastic-gray', x1 - 6, x1 + 14, y0 + 40, y1 - 6, z - long / 2, z + long / 2, 3, 2)
+        for k in range(8):
+            box(g, 'plastic-gray', x1 + 12, x1 + 16, y0 + 44, y1 - 10, z - long / 2 + 5 + k * (long - 10) / 7 - 1, z - long / 2 + 5 + k * (long - 10) / 7 + 1, 0.4)
+    # The black hood over the rear plug, and the wires that leave it.
+    pillow(g, BLACK, toward((x1 + 13, 822, 140), (1, 0, 0), (0, 0, 1)), rect(-36, 36, -34, 34, 10), 0, 15, edge=8)
+    hose(g, [(x1 + 20, 846, 150), (x1 + 19, 872, 130), (x1 + 13, 890, 104), (x1 + 6, 890, 78), (x1 + 2, 876, 58)], 27, 3, 'rubber', ridge=1, pitch=6)
+    return g
+
+
+# ---------------------------------------------------------------- Brakes
+
+NECK = size((384, 905, 70), 'measured', 'two photos: ± 6')
+FLUID = size({'low': (318, 452, 4, 112), 'high': (346, 452, 20, 110), 'y': (806, 850, 903)}, 'measured', 'front corners from two photos, the depth by used ones')
+
+
+def brake_rows(inset, top=None):
+    a0, a1, b0, b1 = FLUID['low']
+    c0, c1, d0, d1 = FLUID['high']
+    y0, y1, y2 = FLUID['y']
+    rows = [(y0, a0 + 24, a1 - 14, b0 + 20, b1 - 12, 10), (y0 + 14, a0 + 6, a1 - 4, b0 + 6, b1 - 3, 11), (y0 + 22, a0, a1, b0, b1, 11), (y1 - 6, a0, a1, b0, b1, 11), (y1 + 1, a0 + 7, a1 - 1, b0 + 7, b1 - 1, 11), (y1 + 4, c0, c1 - 2, d0, d1 - 2, 11), (y2 - 9, c0 + 2, c1 - 3, d0 + 2, d1 - 3, 11), (y2 - 2, c0 + 6, c1 - 7, d0 + 6, d1 - 7, 9), (y2, c0 + 12, c1 - 13, d0 + 12, d1 - 13, 6)]
+    out = []
+    for y, x0, x1, z0, z1, r in rows:
+        if top and y > top:
+            out.append((top, *out[-1][1:]))
+            break
+        out.append((y + (inset if not out else 0), x0 + inset, x1 - inset, -(z1 - inset), -(z0 + inset), max(2, r - inset)))
+    return out
+
+
+def brake_tank():
+    g = Geo()
+    m = 'plastic-tank'
+    stack(g, m, UP, brake_rows(0), 4)
+    a0, a1, b0, b1 = FLUID['low']
+    y1 = FLUID['y'][0] + 30
+    ring = lambda by, y: [Vector((p.x, y, -p.y)) for p in rect(a0 - by, a1 + by, -(b1 + by), -(b0 - by), 11 + by, 4)]
+    loft(g, m, [ring(-0.5, y1 - 2.4), ring(4, y1 - 2), ring(4, y1 + 2), ring(-0.5, y1 + 2.4)], (False, False))
+    x, y, z = NECK
+    revolve(g, m, [(22, -6), (25, -6), (25, 14), (22, 14)], UP @ I(x, -z, y), 32)
+    tab(g, m, (292, 850, 92), (0, 1, 0), (1, -0.1, 0), 40, 24, 5, 7, 14)
+    tab(g, m, (474, 858, 40), (0, 1, 0), (-1, 0, 0), 32, 24, 5, 7, 14)
+    for at, way in (((330, 822, 20), (-0.6, -0.1, -0.8)), ((388, 816, 8), (0, -0.3, -1)), ((430, 818, 8), (0.2, -0.2, -1))):
+        spout(g, m, at, way, 13, 9, 34, 0.8)
+    pillow(g, 'label-yellow', toward((402, 864, 109.3), (0, 0, 1), (1, 0, 0)), rect(-25, 25, -11, 11, 1), 0, 0.5, edge=0)
+    for h in (889, 868):
+        box(g, m, 434, 447, h - 0.7, h + 0.7, 106, 109, 0.3)
+    # The wire of its level switch.
+    tube(g, 'rubber', [(452, 836, 60), (464, 842, 62), (482, 862, 50), (504, 868, 30), (512, 860, 12)], 2.6, 5, 8)
+    plug(g, (512, 860, 12), (0.2, -0.6, -0.8), (0, 1, 0), 14, 10, 26, 0, 'plastic-gray')
+    return g
+
+
+def brake_cap():
+    """The cap: a wide black disc with a dome of rubber in it. This car's was new in 2023."""
+    g = Geo()
+    x, y, z = NECK
+    place = UP @ I(x, -z, y)
+    knurled(g, BLACK, place, 28, 1, 13, 40, 0.9)
+    lathe(g, BLACK, [(24, 13), (23, 15.5), (13.5, 16), (13, 24), (11, 27), (5, 28), (0.01, 28)], place, 32)
+    slab(g, 'label-yellow', [(18.5 + 5 * math.cos(t), 5 * math.sin(t)) for t in (math.pi / 4 * k + math.pi / 8 for k in range(8))], 0.4, place @ I(0, 0, 15.4), bevel=0.08)
+    return g
+
+
+BOOSTER = size((356, 742, -165), 'guessed', 'on the firewall in front of the brake pedal: no photo shows it in place, ± 50')
+B = toward(BOOSTER, (0, 0, 1), (1, 0, 0))  # x to the left, y up, z to the front
+
+
+def booster():
+    """The brake booster with its valves and computer: a block of aluminum, 47050-47781, with a pressure chamber on top."""
+    s = 1 if (B.to_3x3() @ Vector((0, 1, 0))).y > 0 else -1
+    q = lambda x, y, z: B @ Vector((x, s * y, z))
+    shapes = [box(Geo(), ALU, *sorted((q(-46, 0, 0).x, q(42, 0, 0).x)), BOOSTER[1] - 48, BOOSTER[1] + 26, BOOSTER[2] + 26, BOOSTER[2] + 178, 0),
+              drum(Geo(), ALU, q(0, 0, 4), (0, 0, 1), 34, 40, 2), drum(Geo(), ALU, q(-8, -8, 150), (0, 0, 1), 27, 92, 3),
+              box(Geo(), ALU, BOOSTER[0] - 34, BOOSTER[0] + 30, BOOSTER[1] - 30, BOOSTER[1] + 34, BOOSTER[2] + 170, BOOSTER[2] + 226, 0)]
+    # The chamber lies across, on top, with a round lid on its right end.
+    shapes += [drum(Geo(), ALU, q(-62, 66, 58), (1, 0, 0), 31, 118, 4), drum(Geo(), ALU, q(50, 74, 58), (1, 0.1, 0), 20, 46, 4), box(Geo(), ALU, BOOSTER[0] - 24, BOOSTER[0] + 24, BOOSTER[1] + 10, BOOSTER[1] + 60, BOOSTER[2] + 34, BOOSTER[2] + 82, 0)]
+    for k in range(4):
+        shapes.append(drum(Geo(), ALU, q(-32 + 22 * k, 20, 112 + 18 * (k % 2)), (0, 1, 0), 9, 16, 1))
+    g = cast(Geo(), ALU, shapes, 15000, [], voxel=1.7, soften=3)
+    drum(g, 'aluminum-machined', q(-66, 66, 58), (1, 0, 0), 24, 6, 1.5, 32)
+    slab(g, 'paint-black', fillet([(-50, -50), (50, -50), (50, 50), (-50, 50)], 12), 5, B, [circle(0, 0, 27, 32), *[circle(a, b, 4.4, 12) for a in (-38, 38) for b in (-38, 38)]], bevel=0.8)
+    for a in (-38, 38):
+        for b in (-38, 38):
+            lathe(g, 'steel-zinc-plated', [(4, -30), (4, 4)], B @ I(a, b, 0), 12)
+    # Its computer hangs below, with ribs and the wide plug on the car's left.
+    box(g, 'aluminum-machined', BOOSTER[0] - 48, BOOSTER[0] + 40, BOOSTER[1] - 62, BOOSTER[1] - 47, BOOSTER[2] + 40, BOOSTER[2] + 156, 1)
+    box(g, ALU, BOOSTER[0] - 50, BOOSTER[0] + 42, BOOSTER[1] - 92, BOOSTER[1] - 61, BOOSTER[2] + 34, BOOSTER[2] + 160, 4, 2)
+    for k in range(14):
+        z = BOOSTER[2] + 44 + 8 * k
+        box(g, ALU, BOOSTER[0] - 44, BOOSTER[0] + 36, BOOSTER[1] - 98, BOOSTER[1] - 90, z - 1.2, z + 1.2, 0.5)
+    box(g, BLACK, BOOSTER[0] + 40, BOOSTER[0] + 66, BOOSTER[1] - 88, BOOSTER[1] - 54, BOOSTER[2] + 48, BOOSTER[2] + 136, 4, 2)
+    for k, m in ((0, 8), (1, 30), (2, -18), (3, -40)):
+        lathe(g, 'steel-zinc-plated', [(6, 0), (6, 5), (4.6, 6)], toward(q(m, 27, 108 + 14 * (k % 2)), (0, 1, 0)), 6)
+    for line in ([q(-36, 92, 74), q(-40, 112, 96), q(-30, 100, 130), q(-20, 60, 150), q(-16, 32, 156)], [q(10, 92, 74), q(12, 108, 98), q(14, 80, 128), q(16, 34, 136)]):
+        tube(g, 'steel-galvanized' if line[0].x < BOOSTER[0] - 20 else 'paint-black', line, 3, 5, 10)
+    # The two nozzles for the tank's hoses.
+    for x, z in ((22, 122), (28, 160)):
+        spout(g, 'plastic-white', q(x, 24, z), (0.5, 0.8, 0.1), 13, 9, 30, 0.8)
+    return g
+
+
+def booster_rod():
+    """The boot and the fork that the pedal pushes. The rod slides."""
+    g = Geo()
+    back = toward(BOOSTER, (0, 0, -1), (1, 0, 0))
+    lathe(g, 'steel-zinc-plated', [(0.01, -10), (6, -10), (6, 66), (0.01, 66)], back, 14)
+    lathe(g, 'steel-zinc-plated', [(9, 50), (9, 58), (8, 59)], back, 6)
+    for x in (-10, 7.6):
+        slab(g, 'steel-galvanized', fillet([(62, -9), (98, -9), (98, 9), (62, 9)], [2, 8, 8, 2]), 2.4, back @ frame((x, 0, 0), (0, 0, 1), (0, 1, 0)), [circle(88, 0, 4.2, 12)], bevel=0.4)
+    slab(g, 'steel-galvanized', rect(-10, 10, -9, 9, 2), 2.6, back @ I(0, 0, 62), bevel=0.4)
+    return g
+
+
+def booster_boot():
+    g = Geo()
+    back = toward(BOOSTER, (0, 0, -1), (1, 0, 0))
+    rows = [(27, 0)]
+    for k in range(6):
+        rows += [(26 - k * 1.8, 5 + 8 * k), (19 - k * 1.8, 9 + 8 * k)]
+    lathe(g, 'rubber', [*rows, (7, 56)], back, 28)
+    return g
+
+
+_spouts = [((388, 816, 8), (0, -0.3, -1)), ((430, 818, 8), (0.2, -0.2, -1))]
+_ways = [Vector(w).normalized() for _, w in _spouts]
+_nozzles = [Vector((BOOSTER[0] + x, BOOSTER[1] + 24, BOOSTER[2] + z)) for x, z in ((22, 122), (28, 160))]
+_up = Vector((0.5, 0.8, 0.1)).normalized()
+BRAKE_HOSES = [[Vector(_spouts[0][0]) + _ways[0] * 10, Vector(_spouts[0][0]) + _ways[0] * 34, Vector((396, 800, -44)), _nozzles[0] + _up * 26, _nozzles[0] + _up * 8],
+               [Vector(_spouts[1][0]) + _ways[1] * 10, Vector(_spouts[1][0]) + _ways[1] * 32, Vector((432, 802, -20)), Vector((420, 796, -10)), _nozzles[1] + _up * 26, _nozzles[1] + _up * 8]]
+
+
+def tank_bracket():
+    """The sheet that carries the brake fluid tank."""
+    g = Geo()
+    m = 'steel-galvanized'
+    slab(g, m, fillet([(278, -106), (306, -106), (330, -60), (452, -50), (486, -54), (486, -26), (440, -20), (320, -24), (278, -70)], 8), 2.2, UP @ I(0, 0, 800), [circle(292, -92, 4, 12), circle(474, -40, 4, 12)], bevel=0.4)
+    for x, z in ((292, 92), (474, 40)):
+        slab(g, m, rect(-10, 10, 0, 48 if x < 400 else 56, 2), 2.2, toward((x, 801, z - 12), (0, 0, 1), (1, 0, 0)), bevel=0.4)
+        slab(g, m, rect(x - 12, x + 12, -z - 13, -z + 14, 3), 2.2, UP @ I(0, 0, 847.6 if x < 400 else 855.6), [circle(x, -z, 3.6, 12)], bevel=0.4)
+    return g
+
+
+# ---------------------------------------------------------------- Washers
+
+WASHER_CAP = size((-456, 783, 514), 'measured', 'the scan, and the photo of a Prius v: ± 6')
+WASHER = size((-616, 330, 560), 'guessed', 'in front of the right front wheel, behind the bumper: no photo shows it in place, ± 50')
+
+
+def washer_shape(inset=0, top=None):
+    """The tank from below up: a narrow foot for the pumps, and a wide body. Its outline has five corners."""
+    x, y, z = WASHER
+    body = [(-78, -74), (30, -96), (92, -40), (84, 62), (-62, 84)]
+    rows = []
+    for h, k, move in ((0, 0.4, (-10, -14)), (6, 0.5, (-10, -14)), (52, 0.56, (-8, -12)), (92, 0.93, (0, 0)), (98, 0.98, (0, 0)), (104, 1, (0, 0)), (210, 0.96, (0, 2)), (222, 0.92, (0, 2)), (227, 0.8, (0, 2))):
+        if top and h > top:
+            rows.append([Vector((p.x, y + top, p.z)) for p in rows[-1]])
+            break
+        ring = fillet([(a * k + move[0], b * k + move[1]) for a, b in body], 20 * k + 3, 5)
+        ring = shrink(ring, inset) if inset else ring
+        rows.append([Vector((x + p.x, y + h + (inset if not rows else 0), z - p.y)) for p in ring])
+    return rows
+
+
+PUMPS = size([(-596, 366, 520), (-640, 360, 524)], 'guessed', 'side by side at the foot of the tank, one for each window, as on used ones')
+PUMP_WAY = Vector((0.25, 0, -1)).normalized()
+
+
+def washer_tank():
+    g = Geo()
+    m = 'plastic-tank'
+    loft(g, m, washer_shape())
+    x, y, z = WASHER
+    seam = lambda by, h: [Vector((x + p.x, y + h, z - p.y)) for p in fillet([(-78 - by, -74 - by), (30 + by * 0.4, -96 - by), (92 + by, -40), (84 + by, 62 + by * 0.6), (-62 - by, 84 + by)], 23, 5)]
+    loft(g, m, [seam(-0.5, 101), seam(4, 101.5), seam(4, 105.5), seam(-0.5, 106)], (False, False))
+    revolve(g, 'rubber', [(19.6, 0), (26, 0), (26, 4), (23, 5), (23, 9), (19.6, 9)], toward((x + 40, y + 223, z + 26), (0, 1, 0)), 32)
+    for at, along, long in (((x + 128, y + 250, z - 60), (-0.75, -0.5, 0.2), 74), ((x - 98, y + 140, z + 30), (1, 0, -0.2), 34), ((x + 84, y + 30, z + 24), (-1, 0.2, 0), 40)):
+        tab(g, m, at, (0, 0.1, 1), along, long, 26, 6, 7.5, 15)
+    for at in PUMPS:
+        revolve(g, 'rubber', [(14, -3), (20, -3), (20, 5), (14, 5)], toward(Vector(at) + PUMP_WAY * -1, PUMP_WAY), 24)
+        pillow(g, m, toward(Vector(at) - PUMP_WAY * 30, PUMP_WAY), circle(0, 0, 21, 24), 0, 28, edge=2)
+    return g
+
+
+def washer_filler():
+    """The neck from the cap down to the tank, in three pieces that slide into each other."""
+    x, y, z = WASHER
+    a, b = Vector(WASHER_CAP), Vector((x + 40, y + 222, z + 26))
+    line = [a + Vector((0, -6, 0)), a + Vector((0, -40, 2)), a + Vector((-16, -88, 12)), a + Vector((-70, -150, 40)), b + Vector((0, 40, 0)), b + Vector((0, -14, 0))]
+    g = Geo()
+    m = 'plastic-white'
+    hose(g, line, 38, 2.4, m, 6, 24)
+    revolve(g, m, [(26, -34), (30, -30), (33, -6), (33, 0), (30.5, 0), (30.5, -6), (27.5, -29), (23, -32)], toward(a, (0, 1, 0)), 40)
+    revolve(g, m, [(19, 0), (23, 0), (23, 26), (19, 26)], toward(a + Vector((0, -50, 3)), (-0.1, -1, 0.1)), 28)
+    tab(g, m, a + Vector((-56, -16, -8)), (0, 1, 0), (1, 0, 0), 28, 20, 4, 7)
+    # The stick that shows the level.
+    tube(g, 'plastic-white', [a + Vector((10, -2, 6)), a + Vector((8, -60, 6)), a + Vector((-14, -100, 14)), a + Vector((-62, -152, 38))], 2, 8, 8)
+    return g
+
+
+def washer_cap():
+    """The lid: a flap of black plastic with a tongue to lift it, on a strap."""
+    g = Geo()
+    place = UP @ I(WASHER_CAP[0], -WASHER_CAP[2], WASHER_CAP[1])
+    lathe(g, BLACK, [(33.4, -5), (34.5, -4), (34.5, 2.5), (33, 4), (28, 4), (27, 3), (0.01, 3)], place, 44)
+    revolve(g, BLACK, [(27, -14), (29.4, -14), (30, -4), (27, -4)], place, 36)
+    slab(g, BLACK, fillet([(-9, 30), (9, 30), (9, 44), (-9, 44)], 5), 3, place, bevel=0.6)
+    # A sign: a windshield as an arc, with drops.
+    arc = [(22 * math.sin(t), -2 + 14 * math.cos(t)) for t in (math.radians(-50 + 10 * k) for k in range(11))]
+    tube(g, 'plastic-gray', [place @ Vector((a, b, 3.2)) for a, b in arc], 0.9, 3, 5)
+    tube(g, 'plastic-gray', [place @ Vector((a * 0.62, b * 0.5 - 8, 3.2)) for a, b in arc], 0.9, 3, 5)
+    for k in range(5):
+        lathe(g, 'plastic-gray', [(1.1, 3), (0.7, 3.8)], place @ I(-12 + 6 * k, 17 - abs(k - 2) * 1.6, 0), 8)
+    return g
+
+
+def washer_pump(at, m='rubber'):
+    """A pump the size of a thumb: a white sieve, a rubber seal, the motor, its nozzle, and its plug."""
+    g = Geo()
+    place = toward(Vector(at), PUMP_WAY, (1, 0, 0))
+    lathe(g, 'plastic-white', [(0.01, -26), (11, -26), (12, -25), (12, -21)], place, 24)
+    lathe(g, BLACK, [(12.4, -22), (12.4, 2), (18, 3), (18, 7), (15.5, 9), (15.5, 30), (13, 33), (0.01, 33)], place, 28)
+    for z in (-14, -8):
+        revolve(g, 'rubber', [(12.4, z - 1.4), (14.3, z), (12.4, z + 1.4)], place, 24)
+    s = 1 if (place.to_3x3() @ Vector((0, 1, 0))).y > 0 else -1
+    spout(g, BLACK, place @ Vector((0, -s * 12, 14)), (0.2, -1, -0.1), 6.6, 3.8, 24, 0.5, 14)
+    plug(g, place @ Vector((0, s * 10, 22)), place.to_3x3() @ Vector((0, s * 1, 0.2)), PUMP_WAY, 18, 13, 26, 2, 'plastic-gray')
+    return g
+
+
+# ---------------------------------------------------------------- Horns
+
+HORNS = size([(28, 560, 712), (290, 520, 716)], 'guessed', 'behind the grille, high tone in the middle and low tone on the car\'s left, as the drawing has them: ± 60')
+
+
+def horn(at, bracket, deep):
+    """A flat horn: a black disc with a chrome rim, a pin in its middle, and a steel strap."""
+    g = Geo()
+    place = toward(at, (0, 0, 1), (1, 0, 0))
+    lathe(g, 'paint-black', [(0.01, -22 - deep), (17, -22 - deep), (19, -20 - deep), (20, -14), (38, -9), (43, -4), (44, -1)], place, 44)
+    revolve(g, 'steel-bare', [(43, -2.4), (45.6, -2.4), (45.6, 2.4), (43, 2.4)], place, 48)
+    lathe(g, 'paint-black', [(44, 1), (43, 5), (36, 8), (26, 8.4), (20, 3), (9, 2.4), (8, 7), (0.01, 7)], place, 44)
+    lathe(g, 'steel-zinc-plated', [(4, 6), (4, 9.4), (3, 10)], place, 6)
+    back = toward(Vector(at) + Vector((0, 0, -23 - deep)), (0, 0, -1), (1, 0, 0))
+    lathe(g, 'steel-zinc-plated', [(8, 2.6), (8, 8), (6.4, 9.4)], back, 6)
+    way = Vector((bracket[0], bracket[1], 0)).normalized()
+    strap = toward(back.translation, (0, 0, -1), way)
+    slab(g, 'paint-black', fillet([(-13, -13), (84, -13), (92, -5), (92, 5), (84, 13), (-13, 13)], 3), 2.6, strap, [circle(80, 0, 5, 16)], bevel=0.4)
+    plug(g, Vector(at) + Vector((-36, -28, -16)), (-0.6, -0.5, -0.4), (0, 0, 1), 18, 12, 24, 2)
+    return g
+
+
+def horn_bolt(at, bracket, deep):
+    return Vector(at) + Vector((bracket[0], bracket[1], 0)).normalized() * 80 + Vector((0, 0, -25.8 - deep))
+
+
+STRAPS = [((0, 1), 0), ((0.3, 1), 3)]
+
+# ---------------------------------------------------------------- Together
+
+# Meant: caps on necks, plugs in their sockets, hoses over nozzles, fluids in tanks, and fuses in their deck.
+MEANT = [*((name, '') for name in ('fuse-box-relays', 'fuse-box-fuses', 'jump-terminal', 'look-jump-terminal', 'look-brake-fluid-cap', 'look-washer', 'brake-fluid-hose', 'brake-booster-boot', 'look-brake-booster-rod', 'brake-fluid', 'washer-fluid', 'horn-', 'washer-tank-bolt', 'washer-filler', 'washer-pump', 'brake-tank-bolt', 'fuse-box-bolt', 'brake-booster-nut')), ('fuse-box-lid', 'fuse-box')]
+
+
+def build():
+    begin((0, 0, 0))
+    root = 'bay-electrics-and-fluids'
+    node(root)
+    part('fuse-box', root, FUSE_AT, fuse_case(), out=[0.12, 0, 0])
+    part('fuse-box-lid', root, FUSE_AT, fuse_lid(), out=[0.12, 0.22, 0.03])
+    part('fuse-box-relays', 'fuse-box', FUSE_AT, relays(), out=[0, 0.08, 0.01])
+    part('fuse-box-fuses', 'fuse-box', FUSE_AT, fuses(), out=[0, 0.05, 0.01])
+    part('jump-terminal', 'fuse-box', FUSE @ Vector((*JUMP, 0)), jump_terminal())
+    part('jump-terminal-flap', 'fuse-box', FUSE @ Vector((JUMP[0], JUMP[1] + 18, -3)), jump_flap(), moves=True)
+    up = FUSE.to_3x3() @ Vector((0, 0, 1))
+    bolts('fuse-box-bolt', root, [FUSE @ Vector((x, y, -37.6)) for x, y in ((-86, 40), (82, -20), (0, -137))], up, 'bolt-9155180616', way=[0.12, 0.08, 0])
+    part('engine-computer', root, (490, 800, 190), computer(), out=[0.03, 0.16, 0])
+
+    part('brake-fluid-tank', root, (386, 850, 60), brake_tank(), out=[0, 0.12, 0])
+    part('brake-fluid', 'brake-fluid-tank', (386, 810, 60), stack(Geo(), 'fluid-brake', UP, brake_rows(2, 885), 4))
+    part('brake-fluid-cap', 'brake-fluid-tank', NECK, brake_cap(), moves=True, out=[0, 0.08, 0])
+    part('brake-tank-bracket', root, (386, 810, 50), tank_bracket(), out=[0, 0.04, 0.02])
+    bolts('brake-tank-bolt', root, [(292, 855.4, 92), (474, 863.4, 40)], (0, 1, 0), 'bolt-91631g0612', way=[0, 0.2, 0])
+    part('brake-booster', root, BOOSTER, booster(), out=[0, -0.06, 0])
+    part('brake-booster-boot', 'brake-booster', BOOSTER, booster_boot())
+    part('brake-booster-rod', 'brake-booster', BOOSTER, booster_rod(), moves=True)
+    bolts('brake-booster-nut', root, [B @ Vector((a, b, -12)) for a in (-38, 38) for b in (-38, 38)], (0, 0, -1), 'nut-9415180800', way=[0, -0.06, -0.12])
+    for k, line in enumerate(BRAKE_HOSES, 1):
+        part(f'brake-fluid-hose-{k}', root, line[2], hose(Geo(), line, 18, 2.6), out=[0.06, 0.04, 0])
+        clamps(f'brake-fluid-hose-{k}-clamp', root, line, 'spring-clamp-9613741501', 6)
+
+    part('washer-tank', root, WASHER, washer_tank(), out=[-0.1, -0.05, 0])
+    part('washer-fluid', 'washer-tank', WASHER, loft(Geo(), 'label-blue', washer_shape(4, 165)))
+    part('washer-filler', root, Vector(WASHER_CAP) + Vector((0, -60, 0)), washer_filler(), out=[-0.02, 0.06, 0])
+    hinge = Vector(WASHER_CAP) + Vector((0, 0, 34))
+    part('washer-cap', root, Vector((WASHER_CAP[0], WASHER_CAP[1], WASHER_CAP[2] - 34)), washer_cap(), moves=True, out=[-0.02, 0.14, 0])
+    for name, at in zip(('front', 'rear'), PUMPS):
+        part(f'washer-pump-{name}', root, at, washer_pump(at), out=[-0.08, -0.05, -0.08])
+    x, y, z = WASHER
+    bolts('washer-tank-bolt', root, [(x + 128, y + 250.6, z - 53.9), (x - 98, y + 140.6, z + 36.1), (x + 84, y + 30.6, z + 30.1)], (0, 0.1, 1), 'bolt-9155180616', way=[-0.1, -0.05, 0.08])
+
+    for name, at, (bracket, deep) in zip(('high', 'low'), HORNS, STRAPS):
+        part(f'horn-{name}', root, at, horn(at, bracket, deep), out=[0, 0, 0.08])
+    bolts('horn-bolt', root, [horn_bolt(at, bracket, deep) + Vector((0, 0, 2.8)) for at, (bracket, deep) in zip(HORNS, STRAPS)], (0, 0, 1), 'bolt-91671a0816', way=[0, 0, 0.13])
+
+
+if __name__ == '__main__':
+    build()
+    finish(os.path.join(HERE, 'bay-electrics-and-fluids.glb'))

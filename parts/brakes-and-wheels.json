@@ -1651,7 +1651,200 @@
         }
       ]
     },
-    {"id": "brake-hydraulics", "name": "Brake pedal, booster, and lines", "catalog_sections": ["4701", "4702", "4708"], "status": "skeleton"},
+    {
+      "id": "brake-hydraulics",
+      "name": "Brake pedal, booster, and lines",
+      "catalog_sections": ["4701", "4702", "4708"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "brake-fluid-tank",
+          "name": "Brake fluid tank",
+          "parent": "brake-hydraulics",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "47220-47080", "source": "catalog"},
+          "catalog_groups": ["47220D"],
+          "accuracy": "shaped",
+          "nodes": ["brake-fluid-tank", "brake-fluid"],
+          "sizes": {
+            "width": {"value": 134, "unit": "mm", "source": "engine-bay-photos", "basis": "fitted", "why": "± 6"},
+            "neck_to_car_middle": {"value": 384, "unit": "mm", "source": "engine-bay-photos", "basis": "fitted", "why": "± 6"}
+          },
+          "removal": {
+            "undo": ["brake-tank-bolt"],
+            "out": [0, 0.2, 0],
+            "how": "Brake fluid eats paint. The system has to be bled after this, with a tester: work for a workshop.",
+            "source": "reasoning catalog-drawings"
+          },
+          "missing": ["Its rear half: from used ones, ± 15 mm", "The marks for the level: by eye"]
+        },
+        {
+          "id": "brake-fluid-cap",
+          "name": "Cap of the brake fluid tank",
+          "parent": "brake-hydraulics",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "47230-20140", "source": "catalog"},
+          "catalog_groups": ["47230"],
+          "accuracy": "shaped",
+          "nodes": ["brake-fluid-cap"],
+          "facts": {"on_this_car": {"value": "Replaced in 2023", "source": "this-car"}},
+          "motion": [
+            {
+              "id": "brake-fluid-cap-screw",
+              "joint": "screw",
+              "to": "brake-fluid-tank",
+              "axis": {"value": [0, 1, 0], "source": "engine-bay-photos", "basis": "estimated", "why": "Its neck stands upright in this car’s photo"},
+              "pitch_mm": {"value": 4, "source": "reasoning", "basis": "estimated", "why": "A coarse thread. Right-hand, by its look"},
+              "limits": {"min": 0, "max": 360, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 1 turns"},
+              "node": "brake-fluid-cap"
+            }
+          ],
+          "removal": {"out": [0, 0.08, 0], "how": "Wipe around it first, so that no dirt falls in.", "source": "reasoning catalog-drawings"}
+        },
+        {
+          "id": "brake-tank-bolt",
+          "name": "Bolt of the brake fluid tank",
+          "parent": "brake-hydraulics",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "91631-G0612", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": ["brake-tank-bolt-1", "brake-tank-bolt-2"],
+          "fastener": {"thread": "M6x1.0", "length_mm": 12, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "brake-tank-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 3888, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 10.8 turns"},
+              "nodes": ["brake-tank-bolt-1", "brake-tank-bolt-2"]
+            }
+          ]
+        },
+        {
+          "id": "brake-tank-bracket",
+          "name": "Bracket of the brake fluid tank",
+          "parent": "brake-hydraulics",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "47233-47050", "source": "catalog"},
+          "catalog_groups": ["47233"],
+          "accuracy": "rough",
+          "nodes": ["brake-tank-bracket"],
+          "missing": ["Its shape: by eye from the drawing"]
+        },
+        {
+          "id": "brake-booster",
+          "name": "Brake booster with its valves and computer",
+          "parent": "brake-hydraulics",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "47050-47781", "source": "toyotaepc"},
+          "catalog_groups": ["47210L"],
+          "accuracy": "rough",
+          "nodes": ["brake-booster"],
+          "removal": {
+            "undo": ["brake-booster-nut"],
+            "out": [0, -0.1, 0.15],
+            "how": "Work for a workshop: it holds brake fluid at high pressure.",
+            "source": "reasoning catalog-drawings"
+          },
+          "missing": ["Its place: on the firewall in front of the pedal, ± 50 mm. No photo shows it in the car", "Its size: from photos of a used one without a scale"]
+        },
+        {
+          "id": "brake-booster-boot",
+          "name": "Boot of the booster’s rod",
+          "parent": "brake-hydraulics",
+          "quantity": {"value": 1, "source": "engine-bay-photos"},
+          "applies": {"value": "yes", "source": "engine-bay-photos", "why": "On a used one with this number"},
+          "accuracy": "rough",
+          "nodes": ["brake-booster-boot"],
+          "missing": ["It has no part number of its own"]
+        },
+        {
+          "id": "brake-booster-rod",
+          "name": "Rod from the brake pedal into the booster",
+          "parent": "brake-hydraulics",
+          "quantity": {"value": 1, "source": "engine-bay-photos"},
+          "applies": {"value": "yes", "source": "engine-bay-photos", "why": "On a used one with this number"},
+          "accuracy": "rough",
+          "nodes": ["brake-booster-rod"],
+          "motion": [
+            {
+              "id": "brake-booster-rod-slide",
+              "node": "brake-booster-rod",
+              "joint": "slide",
+              "to": "brake-booster",
+              "axis": {"value": [0, 0, 1], "source": "reasoning", "basis": "estimated", "why": "Along the car, as the booster sits on the firewall"},
+              "limits": {"min": 0, "max": 35, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "How far the pedal pushes it: a guess"}
+            }
+          ]
+        },
+        {
+          "id": "brake-booster-nut",
+          "name": "Nut of the brake booster, on the cabin’s side",
+          "parent": "brake-hydraulics",
+          "quantity": {"value": 4, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "94151-80800", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": ["brake-booster-nut-1", "brake-booster-nut-2", "brake-booster-nut-3", "brake-booster-nut-4"],
+          "fastener": {"thread": "M8x1.25", "wrench_mm": 12, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "brake-booster-nut-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.25, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 3110, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 8.6 turns"},
+              "nodes": ["brake-booster-nut-1", "brake-booster-nut-2", "brake-booster-nut-3", "brake-booster-nut-4"]
+            }
+          ],
+          "missing": ["The drawing gives 90179-08179. This M8 stands in"]
+        },
+        {
+          "id": "brake-fluid-hose-1",
+          "name": "First hose from the tank to the booster",
+          "parent": "brake-hydraulics",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "47234-47060", "source": "catalog"},
+          "catalog_groups": ["47234L"],
+          "accuracy": "rough",
+          "nodes": ["brake-fluid-hose-1"],
+          "motion": [{"id": "brake-fluid-hose-1-flex", "node": "brake-fluid-hose-1", "joint": "flex", "to": "brake-fluid-tank", "also_to": "brake-booster"}],
+          "missing": ["Its way between two ends, one of them a guess"]
+        },
+        {
+          "id": "brake-fluid-hose-2",
+          "name": "Second hose from the tank to the booster",
+          "parent": "brake-hydraulics",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "47235-47060", "source": "catalog"},
+          "catalog_groups": ["47235G"],
+          "accuracy": "rough",
+          "nodes": ["brake-fluid-hose-2"],
+          "motion": [{"id": "brake-fluid-hose-2-flex", "node": "brake-fluid-hose-2", "joint": "flex", "to": "brake-fluid-tank", "also_to": "brake-booster"}],
+          "missing": ["Its way between two ends, one of them a guess"]
+        },
+        {
+          "id": "brake-fluid-hose-clamp",
+          "name": "Clamp of a hose at the brake fluid tank or the booster",
+          "parent": "brake-hydraulics",
+          "quantity": {"value": 4, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "96137-41501", "source": "catalog"},
+          "catalog_groups": ["47234U", "47235J"],
+          "accuracy": "rough",
+          "nodes": ["brake-fluid-hose-1-clamp-1", "brake-fluid-hose-1-clamp-2", "brake-fluid-hose-2-clamp-1", "brake-fluid-hose-2-clamp-2"],
+          "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
+        }
+      ]
+    },
     {"id": "abs", "name": "ABS and stability control", "catalog_sections": ["8414"], "status": "skeleton"}
   ]
 }

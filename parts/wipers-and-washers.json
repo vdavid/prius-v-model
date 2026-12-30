@@ -371,6 +371,120 @@
         }
       ]
     },
-    {"id": "washers", "name": "Washers", "catalog_sections": ["8503", "8504", "8505"], "status": "skeleton"}
+    {
+      "id": "washers",
+      "name": "Washers",
+      "catalog_sections": ["8503", "8504", "8505"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "washer-tank",
+          "name": "Washer fluid tank",
+          "parent": "washers",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "85315-47221", "source": "toyotaepc"},
+          "catalog_groups": ["85330"],
+          "accuracy": "rough",
+          "nodes": ["washer-tank", "washer-fluid"],
+          "removal": {
+            "after": ["washer-filler"],
+            "undo": ["washer-tank-bolt"],
+            "out": [0, -0.3, 0],
+            "how": "With the front bumper off. Three bolts.",
+            "source": "reasoning catalog-drawings"
+          },
+          "missing": ["Its place: ± 50 mm. Only its cap shows in photos", "Its size: from photos of used ones without a scale"]
+        },
+        {
+          "id": "washer-filler",
+          "name": "Filler neck of the washer tank",
+          "parent": "washers",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "85319-47220", "source": "catalog"},
+          "catalog_groups": ["85319A"],
+          "accuracy": "rough",
+          "nodes": ["washer-filler"],
+          "removal": {"out": [0, 0.15, 0], "how": "Pull it up and out of the tank.", "source": "reasoning catalog-drawings"},
+          "missing": ["Its way below the cap"]
+        },
+        {
+          "id": "washer-cap",
+          "name": "Cap of the washer tank",
+          "parent": "washers",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "85316-47220", "source": "catalog"},
+          "catalog_groups": ["85332"],
+          "accuracy": "shaped",
+          "nodes": ["washer-cap"],
+          "sizes": {"diameter": {"value": 69, "unit": "mm", "source": "scan-prius-under-bonnet", "basis": "measured", "why": "± 3"}},
+          "motion": [
+            {
+              "id": "washer-cap-turn",
+              "node": "washer-cap",
+              "joint": "turn",
+              "to": "washer-filler",
+              "axis": {
+                "value": [1, 0, 0],
+                "source": "engine-bay-photos",
+                "basis": "estimated",
+                "why": "Along its rear edge, so its front lifts. Whether it hinges there or hangs on a strap isn’t known"
+              },
+              "limits": {"min": -110, "max": 0, "unit": "deg", "source": "engine-bay-photos", "basis": "estimated", "why": "Negative opens it. By eye"}
+            }
+          ]
+        },
+        {
+          "id": "washer-pump-front",
+          "name": "Washer pump for the windshield",
+          "parent": "washers",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "85330-47010", "source": "catalog"},
+          "catalog_groups": ["85310"],
+          "accuracy": "shaped",
+          "nodes": ["washer-pump-front"],
+          "removal": {"out": [-0.03, 0, -0.08], "how": "Pull it out of its rubber. The tank runs empty.", "source": "reasoning catalog-drawings"},
+          "missing": ["Its place, with the tank"]
+        },
+        {
+          "id": "washer-pump-rear",
+          "name": "Washer pump for the rear window",
+          "parent": "washers",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "85330-60180", "source": "catalog"},
+          "catalog_groups": ["85330F"],
+          "accuracy": "rough",
+          "nodes": ["washer-pump-rear"],
+          "removal": {"out": [-0.03, 0, -0.08], "how": "Pull it out of its rubber. The tank runs empty.", "source": "reasoning catalog-drawings"},
+          "missing": ["Its shape: drawn like the front one"]
+        },
+        {
+          "id": "washer-tank-bolt",
+          "name": "Bolt of the washer tank",
+          "parent": "washers",
+          "quantity": {"value": 3, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "91551-80616", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": ["washer-tank-bolt-1", "washer-tank-bolt-2", "washer-tank-bolt-3"],
+          "fastener": {"thread": "M6x1.0", "length_mm": 16, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "washer-tank-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 5184, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 14.4 turns"},
+              "nodes": ["washer-tank-bolt-1", "washer-tank-bolt-2", "washer-tank-bolt-3"]
+            }
+          ],
+          "missing": ["The drawing gives 90119-06767. This M6 stands in"]
+        }
+      ]
+    }
   ]
 }
