@@ -6,12 +6,13 @@
  *
  * The single pictures go to blender/.out/<assembly>/ (not in git). The shots are in assemblies/<assembly>/shots.mjs, `SHOTS`:
  * `{ name, from, at?, roll?, fov?, hide?: [nodes], fade?: { node: opacity }, apart?: 0..1, color?: { node: color },
- * pose?: { node: { turn?: degrees, about?: [x, y, z], slide?: [x, y, z] } }, width?, height?, background? }`.
+ * joints?: { joint id: deg or mm } (from the parts list), width?, height?, background? }`.
  * Places are the file's own, in meters. `apart` moves each part along its `extras.out`.
  */
 import { mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { withPage } from './browser.mjs';
+import { poseOf } from './motions.mjs';
 
 const page = `<!doctype html><script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
 <canvas id=c></canvas><script type="module">
@@ -90,7 +91,7 @@ const save = (path, data) => writeFileSync(path, Buffer.from(data, 'base64'));
 export async function stills(file, shots, outdir, { sheet, columns = shots.length > 4 ? 3 : 2 } = {}) {
 	mkdirSync(outdir, { recursive: true });
 	await withPage(page, { '/model.glb': file }, async (tab) => {
-		for (const shot of shots) save(join(outdir, `${shot.name}.webp`), await tab.evaluate((s) => window.shoot(s), shot));
+		for (const { joints = {}, ...shot } of shots) save(join(outdir, `${shot.name}.webp`), await tab.evaluate((s) => window.shoot(s), { ...shot, pose: poseOf(joints) }));
 		if (sheet) save(sheet, await tab.evaluate((n, w) => window.sheet(n, w), columns, columns === 3 ? 640 : 960));
 	});
 }

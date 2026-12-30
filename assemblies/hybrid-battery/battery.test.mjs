@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
-import { statSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { open } from '../../blender/gltf.mjs';
+import { badJoints, open } from '../../blender/gltf.mjs';
+import { motions } from '../../blender/motions.mjs';
 
 const file = join(import.meta.dirname, 'battery.glb');
 const { nodes, bounds, size, cost } = await open(file);
@@ -47,8 +48,8 @@ test('it stays light enough for a phone', () => {
 
 test("the plug's lever turns around its pins", () => {
 	const lever = nodes.get('service-plug-handle');
-	assert.equal(lever.getMesh(), null, 'packing would move the origin of a node with a mesh');
-	assert.deepEqual(lever.getRotation(), [0, 0, 0, 1]);
+	assert.equal(motions().get('service-plug-lever-turn').node, 'service-plug-handle');
+	assert.deepEqual(badJoints(nodes), []);
 	assert.equal(lever.getParentNode().getName(), 'service-plug', 'it comes along when the plug is pulled');
 	// The pins stick out on both sides, 6.5 mm around the origin, and nothing of the lever is further forward or lower.
 	const [x, y, z] = lever.getWorldTranslation();
@@ -56,4 +57,10 @@ test("the plug's lever turns around its pins", () => {
 	near(((min[0] + max[0]) / 2 - x) * 1000, 0, 0.2);
 	near((y - min[1]) * 1000, 6.5, 0.6);
 	near((max[2] - z) * 1000, 7, 0.6);
+});
+
+test('the nodes that the parts list names are in the file', () => {
+	const { assemblies } = JSON.parse(readFileSync(join(import.meta.dirname, '../../parts/hybrid-battery.json'), 'utf8'));
+	const named = assemblies.flatMap(({ parts }) => parts.flatMap((part) => part.nodes ?? []));
+	assert.deepEqual(named.filter((name) => !nodes.has(name)), []);
 });

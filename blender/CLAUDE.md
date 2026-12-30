@@ -12,5 +12,6 @@
 - **`pack.mjs`**: Blender's raw export to a small .glb (meshopt). **It moves and scales nodes that hold a mesh**: only ever add to their position.
 - **`stills.mjs`**: draws `shots.mjs` with three.js. One picture of all goes to `renders/<assembly>.webp`, in git; single ones to `.out/`.
 - **`photos.mjs`**: fits sizes and cameras to points on photos, and lays the model over them.
+- **`motions.mjs`**: the joints from the parts list, for poses in `shots.mjs` and for the tests.
 - **`gltf.mjs`**: reads a .glb for the tests. **`browser.mjs`**: the headless browser.
 - The assemblies have no packages of their own: what they need from npm goes through here.

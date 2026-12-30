@@ -22,7 +22,7 @@ const read = (places, pixels) => Object.fromEntries(Object.entries(pixels).map((
 export const PHOTOS = {
 	'06-left-side.jpg': {
 		size: [1600, 1200], eye: [450, -1300, 600], at: [450, 0, 150],
-		shot: { hide: ['ducts'], pose: { 'service-plug-handle': { turn: 95 } } },
+		shot: { hide: ['ducts'], joints: { 'service-plug-lever-turn': 95 } },
 		points: read(left, {
 			lidRear: [1543, 398], hole3: [1465, 950], hole2: [865, 1005], hole1: [335, 1010],
 			recessFrontTop: [590, 680], recessRearTop: [1365, 630], recessRearBottom: [1350, 735], recessFrontBottom: [615, 808],
@@ -31,7 +31,7 @@ export const PHOTOS = {
 	},
 	'07-right-side.jpg': {
 		size: [1600, 1200], eye: [450, 1300, 600], at: [450, 0, 150],
-		shot: { hide: ['ducts'], pose: { 'service-plug-handle': { turn: 95 } } },
+		shot: { hide: ['ducts'], joints: { 'service-plug-lever-turn': 95 } },
 		points: read(right, {
 			lidRear: [52, 400], hole3: [130, 973], hole2: [750, 980], hole1: [1248, 957],
 			recessRearTop: [255, 620], recessFrontTop: [1015, 650], recessFrontBottom: [995, 770], recessRearBottom: [275, 740],

@@ -7,7 +7,7 @@
  * assemblies/<assembly>/photos.mjs exports:
  * - `ORIGIN`: the place in the build's frame (mm: X rear, Y right, Z up) that is the file's origin
  * - `SIZES`: { name: a first guess in mm }, what to find out
- * - `PHOTOS`: { file: { size: [w, h], eye: [mm], at: [mm], lens?: px, shot?: {hide, pose, ...}, points: { name: [x, y, (sizes) => [X, Y, Z]] } } }
+ * - `PHOTOS`: { file: { size: [w, h], eye: [mm], at: [mm], lens?: px, shot?: {hide, joints, ...}, points: { name: [x, y, (sizes) => [X, Y, Z]] } } }
  *
  * The photos themselves stay in the gitignored private/photos/<assembly>/. Fix the scale with one published size: use its number
  * in the points, and leave it out of `SIZES`.

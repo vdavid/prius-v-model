@@ -60,9 +60,9 @@ This should end up as a working car. So:
 - **At rest it isn't rotated**, and its axis is one of its own x, y, or z. When the real axis is slanted, put a turned parent node above it, `mount-<name>`, which never moves.
 - **A moving node holds no mesh.** Its shape is in the child `look-<name>`. Packing moves and scales nodes that have a mesh, which would take the origin off the pivot.
 - **How it's drawn in the file is position 0.** Right hand rule: turning around +x lifts what points to the rear, and lowers what points to the front.
-- **The motion itself (kind, axis, limits) is only in the parts list**, linked by the node's name. So are couplings, as entries of their own: linear (gears, belts, linkages), crank-slider (pistons), or planetary (the transaxle). Not in the .glb's extras, and not in `build.py`: two places would drift apart.
-- **`extras.out` is no motion.** It's the way a part goes for an exploded view.
-- **Test each one**: no mesh, no rotation, the origin on its pin, and the right parent (see the battery's test). **Draw each at both ends of its travel**, with `pose` in `shots.mjs`, and look for parts that cut through each other.
+- **The motion itself (kind, axis, limits) is only in the parts list**, linked by the node's name. So are couplings, as entries of their own: linear, crank-slider, planetary, or a table of points. See [format.md](format.md), "Motion" and "Couplings". Not in the .glb's extras, and not in `build.py`: two places would drift apart.
+- **`extras.out` is no motion.** It's the way a part goes in an exploded view, where all come apart at once. How one really comes off for maintenance is `removal` in the parts list.
+- **Test each one**: `badJoints(nodes)` from `gltf.mjs` finds a mesh, a rotation, or a slanted axis; check the origin on its pin and the parent yourself (see the battery's test). **Draw each at both ends of its travel**, with `joints: { '<joint id>': 95 }` in `shots.mjs`, which takes the axis from the parts list, and look for parts that cut through each other.
 
 ## What to check in the renders
 

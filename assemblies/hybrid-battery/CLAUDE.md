@@ -6,7 +6,7 @@ The lithium-ion pack between the front seats: 56 cells, 201.6 V. `blender/make.s
 - **`block-1`** … `block-8` hold `cell-<block>-1` … `-7` and `spacers-<block>`. **All 56 cells share one mesh and one material**: clone the material before coloring one, and lower its `metalness` (0.2), or the color looks dull.
 - **Which block is where is assumed.** No public source says. The table is `BLOCKS` in `build.py`, and in the file `extras.blocks` of the node `battery`, beside `blocksAssumed`. An app has to say so.
 - **`case`** holds `case-top`, `case-front`, `case-sides` (`case-side-left`, `-right`), and `case-base`. Beside it: `frame` (end plates, straps, rails), `busbars` (with `busbar-lid`), `wiring`, `ecu`, `relays` (with the plug's socket), `service-plug`, `air-channels` (they hide the cells from the side), and `ducts`.
-- **What moves**: `service-plug-handle`, on its two pins, around x. The plug itself pulls straight up. The real one also slides a bit forward first, which isn't modeled.
+- **What moves**: `service-plug-handle`, on its two pins, around x: the joint `service-plug-lever-turn` in `parts/hybrid-battery.json`. The plug itself pulls straight up. The real one also slides a bit forward first, which isn't modeled.
 - A part with several materials becomes a group in three.js, so `traverse` it to fade or color it. Steel and black sheets are two-sided, since one looks into them.
 - No baked shadows: the parts come off and fade, and a painted shadow would stay behind.
 
