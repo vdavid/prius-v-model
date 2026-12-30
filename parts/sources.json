@@ -56,5 +56,9 @@
     "title": "How to read Toyota’s bolt numbers, from a Toyota forklift repair manual",
     "url": "https://toyotaspace.com/toyota-forklift-bolt-torque-chart/",
     "note": "docs/fasteners.md says what it’s good for."
+  },
+  "toyota-ersg-2012": {
+    "title": "Toyota emergency response guide, Prius+ (2012-01-30), page 12",
+    "note": "Read through a search index’s text of a copy, not in the document itself. No link: copies on the web are not Toyota’s."
   }
 }
