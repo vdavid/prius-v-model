@@ -10,7 +10,7 @@ const arms = ['wiper-arm-left', 'wiper-arm-right'];
 const both = (name) => [`${name}-left`, `${name}-right`];
 /** The motor's crank turned by `by` degrees, and everything that follows it. */
 const wipe = (by) => ({ 'wiper-crank-turn': by, ...angles(by) });
-const glass = { from: [0.5, 2.5, 2.35], at: [0.1, 1.12, 1.2], fov: 36, ground: false };
+const glass = { with: ['glass'], from: [0.5, 2.5, 2.35], at: [0.1, 1.12, 1.2], fov: 36, ground: false };
 
 export const SHOTS = [
 	{ name: 'closed', ...view, place: 'outdoor' },
@@ -29,5 +29,7 @@ export const SHOTS = [
 	{ name: 'wipers parked', ...glass },
 	{ name: 'wipers halfway', ...glass, joints: wipe(97) },
 	{ name: 'wipers all the way up', ...glass, joints: wipe(180) },
+	{ name: 'blade', with: ['glass'], from: [0.35, 1.32, 1.75], at: [0.05, 1.05, 1.24], fov: 14, ground: false },
+	{ name: 'linkage from below', from: [0.1, 0.4, 1.9], at: [0.4, 0.95, 1.33], fov: 26, hide: ['cowl-louver', 'cowl-tray', 'engine-cover', 'head-cover', 'cowl-reinforcement', 'mount-wells', 'mount-engine'], ground: false },
 	{ name: 'phone', ...view, fov: 32, width: 412, height: 300, light: true }
 ];

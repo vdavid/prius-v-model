@@ -5,6 +5,8 @@ import { test } from 'node:test';
 import { badJoints, open } from '../../blender/gltf.mjs';
 import { nodesOf, parts, takenOff } from '../../blender/motions.mjs';
 import LAYOUT from './layout.json' with { type: 'json' };
+import { ARMS, own, surface } from './blades.mjs';
+import { scene } from '../../blender/scene.mjs';
 import { angles, pins, span, STEPS } from './linkage.mjs';
 
 const file = join(import.meta.dirname, 'spark-plug-area.glb');
@@ -15,7 +17,7 @@ const place = (name) => nodes.get(name).getWorldTranslation().map((value) => val
 const gap = (p, q) => Math.hypot(...p.map((value, k) => value - q[k]));
 const LISTS = { 'engine.json': ['spark-plug-area', 'cylinder-head'], 'body.json': ['cowl'], 'wipers-and-washers.json': ['front-wipers'] };
 /** In the same lists, but drawn in engine-core and glass. */
-const ELSEWHERE = ['cylinder-head-casting', 'head-gasket', 'cylinder-head-bolt', 'camshaft-housing', 'windshield'];
+const ELSEWHERE = ['cylinder-head-casting', 'head-gasket', 'cylinder-head-bolt', 'camshaft-housing', 'windshield', 'windshield-molding', 'rear-window-glue'];
 const ours = Object.entries(LISTS).flatMap(([name, ids]) => read(name).assemblies.filter(({ id }) => ids.includes(id)).flatMap((one) => one.parts));
 
 test('the cylinders are 87.5 mm apart, and their plugs lean to the rear at the top, more than the engine', () => {
@@ -63,8 +65,27 @@ test('the metal tray hangs over the coils, so it has to go', () => {
 });
 
 test('sizes that someone published are kept', () => {
-	near(size('wiper-blade-left')[0], 700, 15);
 	near(size('engine-cover')[0], 566, 2);
 	const plug = bounds('spark-plug-1');
 	assert.ok(plug.max[1] - plug.min[1] > 0.075);
+});
+
+test('both blades have their published length, and their lips stay on the glass all the way', async () => {
+	const height = await surface();
+	const { parts: posed } = await scene(['spark-plug-area'], { wants: (name) => /^wiper-(rubber|blade)-(left|right)-/.test(name) });
+	for (const [side, long] of [['left', 700], ['right', 400]]) {
+		const ends = posed({}, (name) => name.startsWith(`wiper-blade-${side}-`)).flatMap(({ points }) => { const all = []; for (let i = 0; i < points.length; i += 3) all.push([points[i], points[i + 1], points[i + 2]]); return all; });
+		near(Math.max(...ends.map(([x]) => x)) - Math.min(...ends.map(([x]) => x)), long, 18);
+		for (const crank of [0, 45, 90, 135, 180, 270]) {
+			// The lowest place of the rubber in each piece of 35 mm.
+			const low = new Map();
+			for (const { points } of posed({ 'wiper-crank-turn': crank }, (name) => name.startsWith(`wiper-rubber-${side}-`))) for (let i = 0; i < points.length; i += 3) {
+				const [a, b, c] = own([points[i], points[i + 1], points[i + 2]]), glass = height(a, b), piece = Math.round(Math.hypot(a - ARMS[side].u, b) / 35);
+				if (glass !== null) low.set(piece, Math.min(low.get(piece) ?? 99, c - glass));
+			}
+			const all = [...low.values()].filter((v) => v < 6);
+			assert.ok(all.length >= long / 40, `${side} at ${crank}: only ${all.length} pieces of the lip are near the glass`);
+			assert.ok(Math.min(...all) > -2 && Math.max(...all) < 2.5, `${side} at ${crank}: ${Math.min(...all).toFixed(1)} to ${Math.max(...all).toFixed(1)} mm over the glass`);
+		}
+	}
 });

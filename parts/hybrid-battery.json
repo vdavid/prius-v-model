@@ -237,7 +237,7 @@
         {
           "id": "battery-temperature-sensor",
           "name": "Temperature sensors on the cells",
-          "kind": "sensors-and-switches",
+          "kind": "sealed-units",
           "parent": "hybrid-battery-pack",
           "quantity": {"value": 3, "source": "reasoning", "why": "A guess: other Toyota batteries of the time have three"},
           "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that the catalog fits to this car"},

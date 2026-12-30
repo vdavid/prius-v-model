@@ -9,7 +9,9 @@ Everything that comes off to change the spark plugs, in the order of the job: wi
 - **The wipers**: turn `wiper-crank-turn`, and four tables in `parts/couplings.json` move the rest. `node assemblies/spark-plug-area/linkage.mjs` writes them from the bars' lengths. Change `layout.json`, run it, then build.
 - **Bolts whose number has a shape** are empty nodes with `extras.shape`. The special ones (90119-06786, 90119-06864, 90182-10006, 90109-06385, and the clips) are drawn here, by eye: only their thread is known.
 - **`mount-` nodes** hold what's slanted, so every joint turns around its own y (or x, for lifting an arm).
-- The windshield isn't here, so the wipers sweep in the air.
+- **The blades lie on the glass, wherever they are**: `node assemblies/spark-plug-area/blades.mjs` measures the windshield under each blade, and writes `blades.json` (how they rest) and eight tables: the arm's spring (`-press`), the blade's rocking, and how both halves bend. **Changed the glass? Run it, then build.** The test holds each lip within 2.5 mm of the glass.
+- **How a blade bends**: `wiper-blade-left-heel` and `-tip` are empty nodes in the blade's middle, and the cover, strips, and rubber are skins between the middle and them.
+- **`-press` and `-lift` turn around the same pin**: one is the spring, the other a hand that lifts the arm.
 
 ## This car isn't the American one
 
@@ -28,6 +30,7 @@ Fitted together: 182 points in 12 photos, 6.2 px off on average at 1,600 px. Amo
 - **Cowl plastic**: its long edges ± 5 to 10 mm.
 - **Tray**: outline ± 15, floor ± 25. Without ribs. Both ends are shallow, over the strut towers: photos show it, and the struts' nuts leave no other room.
 - **Head cover**: a shell with a higher end over the chain, since both sprockets stand 23 mm above the rim. The breather's pipe is where the notch in the engine cover is.
+- **How the arms sit on their teeth** follows from the glass: 3 degrees more for the right one than in the photo's fit, or its blade would lie below the glass's edge. The left blade's clip sits 35 mm off its middle for the same reason, and a photo of this car rather shows it on the other side.
 - **By eye**: motor, blades, corner covers, seal, clips, and felt mat.
 - **Doesn't add up yet**: the coil as measured ends 14 mm lower than the plug's hexagon can be, if its tip is to stay above the piston. The plug follows the chamber, so the coil's boot covers its hexagon.
 - **Guessed**: how deep the plugs sit (± 4), and where the brace is. The drawing shows its bolts, but not on which side.

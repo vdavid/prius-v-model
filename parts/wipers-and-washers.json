@@ -52,7 +52,20 @@
           "sizes": {"length": {"value": 178, "unit": "mm", "source": "spark-area-photos", "basis": "estimated", "why": "From the plug to the end of the can, beside a ruler"}},
           "nodes": ["wiper-motor"],
           "accuracy": "rough",
-          "missing": ["Its outline was read off one photo with a ruler: about 5 mm"]
+          "missing": ["Its outline was read off one photo with a ruler: about 5 mm"],
+          "catalog_groups": ["85110"]
+        },
+        {
+          "id": "wiper-motor-clamp",
+          "name": "Clamp between the wiper motor and its tube",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "wiper-link",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "85152-47010", "source": "catalog"},
+          "catalog_groups": ["85169"],
+          "nodes": ["wiper-motor-clamp"],
+          "accuracy": "rough"
         },
         {
           "id": "wiper-crank",
@@ -74,7 +87,8 @@
           ],
           "nodes": ["wiper-crank"],
           "accuracy": "shaped",
-          "missing": ["Its spring, which seems to change its length when the motor turns back, to park the wipers lower. Not drawn"]
+          "missing": ["Its spring, which seems to change its length when the motor turns back, to park the wipers lower. Not drawn"],
+          "catalog_groups": ["85012A"]
         },
         {
           "id": "wiper-crank-rod",
@@ -214,7 +228,8 @@
           "part_number": {"value": "85292-13010", "source": "catalog"},
           "removal": {"out": [0, 0.05, 0.02], "how": "Pry it off with a small flat screwdriver.", "source": "rm-spark-plugs"},
           "nodes": ["wiper-arm-cap-left", "wiper-arm-cap-right"],
-          "accuracy": "rough"
+          "accuracy": "rough",
+          "catalog_groups": ["85292B"]
         },
         {
           "id": "wiper-arm-nut",
@@ -258,6 +273,21 @@
           "sizes": {"spindle_to_hook": {"value": 572, "unit": "mm", "source": "spark-area-photos", "basis": "fitted", "why": "± 10, in two photos that agree within 4"}},
           "motion": [
             {
+              "id": "wiper-arm-left-press",
+              "node": "wiper-arm-left-press",
+              "joint": "turn",
+              "to": "wiper-spindle-left",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "The same hinge pin. The mount above it holds the slant"},
+              "limits": {
+                "min": -3,
+                "max": 1,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "The arm’s spring keeps the blade on the glass. Worked out on the model’s windshield"
+              }
+            },
+            {
               "id": "wiper-arm-left-lift",
               "node": "wiper-arm-left-outer",
               "joint": "turn",
@@ -280,8 +310,9 @@
             "how": "Mark the blade’s place on the glass with tape. Wiggle the arm off its spindle.",
             "source": "rm-spark-plugs"
           },
-          "nodes": ["wiper-arm-left", "wiper-arm-left-outer"],
-          "accuracy": "shaped"
+          "nodes": ["wiper-arm-left", "wiper-arm-left-press", "wiper-arm-left-outer"],
+          "accuracy": "shaped",
+          "catalog_groups": ["85221B"]
         },
         {
           "id": "wiper-blade-left",
@@ -292,9 +323,78 @@
           "applies": {"value": "yes", "source": "this-car", "why": "Not Toyota’s: see docs/this-car.md"},
           "sizes": {"length": {"value": 700, "unit": "mm", "source": "skruvat-blades", "basis": "published"}},
           "catalog_groups": ["85222A"],
-          "nodes": ["wiper-blade-left"],
+          "nodes": [
+            "wiper-blade-left",
+            "wiper-blade-left-heel",
+            "wiper-blade-left-tip",
+            "wiper-blade-left-heel-cover",
+            "wiper-blade-left-tip-cover",
+            "wiper-strips-left-heel",
+            "wiper-strips-left-tip"
+          ],
           "accuracy": "rough",
-          "missing": ["Its shape: drawn as a plain one with a spoiler"]
+          "missing": ["Its shape: drawn as a plain one with a spoiler"],
+          "motion": [
+            {
+              "id": "wiper-blade-left-rock",
+              "node": "wiper-blade-left",
+              "joint": "turn",
+              "to": "wiper-arm-left",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Across the blade, through the pin of its clip"},
+              "limits": {
+                "min": -1,
+                "max": 8,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "The arm’s spring keeps the blade on the glass. Worked out on the model’s windshield"
+              }
+            },
+            {
+              "id": "wiper-blade-left-heel-bend",
+              "node": "wiper-blade-left-heel",
+              "joint": "turn",
+              "to": "wiper-arm-left",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Across the blade. The half toward the spindle bends evenly by this much at its end"},
+              "limits": {
+                "min": -7,
+                "max": 1,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "The arm’s spring keeps the blade on the glass. Worked out on the model’s windshield"
+              }
+            },
+            {
+              "id": "wiper-blade-left-tip-bend",
+              "node": "wiper-blade-left-tip",
+              "joint": "turn",
+              "to": "wiper-arm-left",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Across the blade. The outer half bends evenly by this much at its end"},
+              "limits": {
+                "min": -2,
+                "max": 4,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "The arm’s spring keeps the blade on the glass. Worked out on the model’s windshield"
+              }
+            }
+          ],
+          "part_number": {"value": "85222-47151", "source": "catalog"}
+        },
+        {
+          "id": "wiper-rubber-left",
+          "name": "Rubber of the left wiper blade, with its lip",
+          "kind": "seals-and-gaskets",
+          "parent": "wiper-blade-left",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "85214-47150", "source": "catalog"},
+          "catalog_groups": ["85214B"],
+          "nodes": ["wiper-rubber-left-heel", "wiper-rubber-left-tip"],
+          "accuracy": "rough",
+          "missing": ["Its profile, by eye", "The lip leans over at each turn, which isn’t modeled"]
         },
         {
           "id": "wiper-arm-right",
@@ -314,6 +414,21 @@
             }
           },
           "motion": [
+            {
+              "id": "wiper-arm-right-press",
+              "node": "wiper-arm-right-press",
+              "joint": "turn",
+              "to": "wiper-spindle-right",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "The same hinge pin. The mount above it holds the slant"},
+              "limits": {
+                "min": -2,
+                "max": 5,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "The arm’s spring keeps the blade on the glass. Worked out on the model’s windshield"
+              }
+            },
             {
               "id": "wiper-arm-right-lift",
               "node": "wiper-arm-right-outer",
@@ -337,8 +452,9 @@
             "how": "Mark the blade’s place on the glass with tape. Wiggle the arm off its spindle.",
             "source": "rm-spark-plugs"
           },
-          "nodes": ["wiper-arm-right", "wiper-arm-right-outer"],
-          "accuracy": "shaped"
+          "nodes": ["wiper-arm-right", "wiper-arm-right-press", "wiper-arm-right-outer"],
+          "accuracy": "shaped",
+          "catalog_groups": ["85211B"]
         },
         {
           "id": "wiper-blade-right",
@@ -349,9 +465,78 @@
           "applies": {"value": "yes", "source": "this-car", "why": "Not Toyota’s: see docs/this-car.md"},
           "sizes": {"length": {"value": 400, "unit": "mm", "source": "skruvat-blades", "basis": "published"}},
           "catalog_groups": ["85212A"],
-          "nodes": ["wiper-blade-right"],
+          "nodes": [
+            "wiper-blade-right",
+            "wiper-blade-right-heel",
+            "wiper-blade-right-tip",
+            "wiper-blade-right-heel-cover",
+            "wiper-blade-right-tip-cover",
+            "wiper-strips-right-heel",
+            "wiper-strips-right-tip"
+          ],
           "accuracy": "rough",
-          "missing": ["Its shape: drawn as a plain one with a spoiler"]
+          "missing": ["Its shape: drawn as a plain one with a spoiler"],
+          "motion": [
+            {
+              "id": "wiper-blade-right-rock",
+              "node": "wiper-blade-right",
+              "joint": "turn",
+              "to": "wiper-arm-right",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Across the blade, through the pin of its clip"},
+              "limits": {
+                "min": -1,
+                "max": 9,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "The arm’s spring keeps the blade on the glass. Worked out on the model’s windshield"
+              }
+            },
+            {
+              "id": "wiper-blade-right-heel-bend",
+              "node": "wiper-blade-right-heel",
+              "joint": "turn",
+              "to": "wiper-arm-right",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Across the blade. The half toward the spindle bends evenly by this much at its end"},
+              "limits": {
+                "min": -4,
+                "max": 1,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "The arm’s spring keeps the blade on the glass. Worked out on the model’s windshield"
+              }
+            },
+            {
+              "id": "wiper-blade-right-tip-bend",
+              "node": "wiper-blade-right-tip",
+              "joint": "turn",
+              "to": "wiper-arm-right",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Across the blade. The outer half bends evenly by this much at its end"},
+              "limits": {
+                "min": -1,
+                "max": 3,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "The arm’s spring keeps the blade on the glass. Worked out on the model’s windshield"
+              }
+            }
+          ],
+          "part_number": {"value": "85212-47201", "source": "catalog"}
+        },
+        {
+          "id": "wiper-rubber-right",
+          "name": "Rubber of the right wiper blade, with its lip",
+          "kind": "seals-and-gaskets",
+          "parent": "wiper-blade-right",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "85214-47160", "source": "catalog"},
+          "catalog_groups": ["85214A"],
+          "nodes": ["wiper-rubber-right-heel", "wiper-rubber-right-tip"],
+          "accuracy": "rough",
+          "missing": ["Its profile, by eye", "The lip leans over at each turn, which isn’t modeled"]
         }
       ]
     },

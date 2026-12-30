@@ -23,11 +23,13 @@ from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
 import kit
-from details import label
-from kit import Geo, begin, box, carve, cast, circle, fastener, fillet, finish, lathe, loft, node, rect, revolve, size, slab, tube
+from details import has, label
+from kit import Geo, begin, box, carve, cast, circle, fastener, fillet, finish, flex, lathe, loft, node, rect, revolve, size, slab, tube
 
 with open(os.path.join(HERE, 'layout.json'), encoding='utf8') as file:
     LAYOUT = json.load(file)
+with open(os.path.join(HERE, 'blades.json'), encoding='utf8') as file:
+    BLADES = json.load(file)  # where the arms lie, and the glass below each blade, by blades.mjs
 
 # ---------------------------------------------------------------- Frames
 
@@ -129,7 +131,7 @@ PLUG = size({'thread': 6, 'reach': 26.5, 'hex': 14}, 'published')
 PLUG_TOP = size(50.6, 'measured', 'above its seat, off a picture of the NGK plug with the same thread')
 SEAT = size(-124, 'guessed', 'how deep the plug sits: its tip has to be in the chamber, above the piston. The coil as measured ends 14 mm lower than this leaves room for')
 CAP = size((14.2, 54.2, 70.7), 'measured')
-BLADE_LEFT, BLADE_RIGHT = size(700, 'published', 'the blades on this car since 2026'), size(400, 'published')
+BLADE_LEFT, BLADE_RIGHT = size(700, 'published', 'the blades on this car since 2026; blades.mjs has them'), size(400, 'published')
 COIL_BOLT = [(-28.5, 18)] * 3 + [(-28, -16)]
 
 # ---------------------------------------------------------------- Surfaces: grids that need few points
@@ -401,7 +403,23 @@ def motor():
 def crank():
     geo = bar(Geo(), 'steel-galvanized', [L['shaft'], L['crank']], CRANK_W - 2, CRANK_W + 2, 11)
     lathe(geo, 'steel-zinc-plated', [(7, CRANK_W + 2), (7, CRANK_W + 7), (6, CRANK_W + 8)], at(*L['shaft'], 0), 6)
-    return geo
+    # The spring takes the play out of the joints, so that the arms don't knock where they turn around.
+    a, b = Vector((*L['shaft'], CRANK_W + 6)), Vector((*L['crank'], CRANK_W + 6))
+    aside = Vector((0, 0, 1)).cross((b - a).normalized()) * 9
+    spring(geo, a.lerp(b, 0.05) + aside, a.lerp(b, 0.72) + aside, 3.4, 1.3, 8)
+    return has(geo, 'machined', 'bolts')
+
+
+def motor_clamp():
+    """The curved plate that presses the motor's saddle onto the tube, with its two long bolts."""
+    geo = Geo()
+    lie = axes(Vector((0, -1, 0)), Vector((0, 0, 1)), Vector((-1, 0, 0)), (167, -11, TUBE_W))
+    revolve(geo, 'steel-galvanized', [(12.2, -30), (14.4, -30), (14.4, 30), (12.2, 30)], lie, 28, start=-80, end=48)
+    for u in (149, 185):
+        box(geo, 'steel-galvanized', u - 9, u + 9, -36, -24, TUBE_W - 1.4, TUBE_W, 0.6)
+        lathe(geo, 'steel-zinc-plated', [(5, TUBE_W), (5, TUBE_W + 1), (5, TUBE_W + 1), (5.4, TUBE_W + 5.4), (4.8, TUBE_W + 6)], at(u, -34, 0), 6)
+        lathe(geo, 'steel-zinc-plated', [(3, TUBE_W - 3.4), (3, TUBE_W - 2)], at(u, -31, 0), 8)
+    return has(geo, 'bolts', 'pressing')
 
 
 def spindle(u, side):
@@ -419,14 +437,25 @@ def spindle(u, side):
 # ---------------------------------------------------------------- Wiper arms
 
 ARMS = {
-    # In the link's u and v from the spindle: the hinge, and where the hook holds the blade. `w`: at the hinge, in between, at the hook.
-    'right': {'u': 0, 'hinge': (-95, 11), 'hook': (-510, 135), 'w': (33, 26, -2), 'blade': BLADE_RIGHT, 'slope': (-1, 0.2), 'bow': 12},
-    'left': {'u': D, 'hinge': (-115, 27), 'hook': (-552, 149), 'w': (33, 40, 18), 'blade': BLADE_LEFT, 'slope': (-1, 0.15), 'bow': 26},
+    # In the link's u and v from the spindle: the hinge, and where the hook holds the blade. `w`: at the hinge, in between, and the clip on the blade's back.
+    side: {'u': u, 'hinge': one['hinge'], 'hook': one['hook'], 'w': (38, middle, one['rest'][0] + 17), 'slope': one['slope'], 'halves': one['halves'], 'rest': one['rest'], 'bow': bow}
+    for (side, one), u, middle, bow in zip(BLADES.items(), (0, D), (34, 41), (12, 26))
 }
 
 
+def spring(geo, a, b, radius, wire, turns, mat='steel-bare'):
+    """A coil spring from `a` to `b`, with a straight hook at each end."""
+    a, b = Vector(a), Vector(b)
+    way = (b - a).normalized()
+    side = way.orthogonal().normalized()
+    up = way.cross(side)
+    n = int(turns * 9)
+    line = [a.lerp(b, 0.12 + 0.76 * k / n) + (side * math.cos(2 * math.pi * turns * k / n) + up * math.sin(2 * math.pi * turns * k / n)) * radius for k in range(n + 1)]
+    return tube(geo, mat, [a, a.lerp(b, 0.09), *line, a.lerp(b, 0.91), b], wire / 2, 4, 5)
+
+
 def along(points, widths, talls, geo, mat='paint-black'):
-    """A bar with a flat back and broken edges through places in the link's frame."""
+    """A pressed channel with broken edges through places in the link's frame."""
     sections = []
     points = [Vector(p) for p in points]
     for k, p in enumerate(points):
@@ -434,7 +463,8 @@ def along(points, widths, talls, geo, mat='paint-black'):
         side = Vector((0, 0, 1)).cross(way).normalized()
         high = way.cross(side)
         a, h = widths[k] / 2, talls[k]
-        sections.append([p + side * s * a + high * z for s, z in ((-1, 0), (-1, h * 0.55), (-0.6, h), (0.6, h), (1, h * 0.55), (1, 0))])
+        # Pressed steel, open below, where the spring lies.
+        sections.append([p + side * s * a + high * z for s, z in ((-1, 0), (-1, h * 0.55), (-0.6, h), (0.6, h), (1, h * 0.55), (1, 0), (0.86, 0), (0.86, h * 0.5), (0.5, h - 1.8), (-0.5, h - 1.8), (-0.86, h * 0.5), (-0.86, 0))])
     return loft(geo, mat, sections)
 
 
@@ -443,7 +473,7 @@ def arm_head(one):
     hu, hv = one['hinge']
     w = one['w'][0]
     revolve(geo, 'paint-black', [(7.4, 3), (15, 3), (16.5, 5), (16.5, 17), (9, 17), (7.4, 15)], at(u, 0, 0), 20)
-    along([(u - 10, hv * 0.1, 6), (u - 34, hv * 0.36, 11), (u + hu * 0.75, hv * 0.75, w - 13), (u + hu, hv, w - 10)], [27, 24, 25, 25], [12, 14, 16, 17], geo)
+    along([(u - 10, hv * 0.1, 14), (u - 32, hv * 0.34, 26), (u + hu * 0.62, hv * 0.62, w - 7), (u + hu, hv, w - 7)], [27, 24, 25, 25], [8, 9, 12, 14], geo)
     return geo
 
 
@@ -465,29 +495,72 @@ def arm_outer(one):
         p = a.lerp(b, t) - bow * math.sin(math.pi * min(1, t / 0.85)) * (1 if t < 0.85 else 0)
         return (u + p.x, p.y, w)
 
-    along([spot(0, w0 - 6), spot(0.12, w0 - 2), spot(0.3, w0 * 0.45 + w1 * 0.55 - 2), spot(0.5, w1 - 2), spot(0.68, w1 - 1)], [29, 30, 27, 21, 13], [14, 13, 11, 9, 7], geo)
-    along([spot(0.66, w1), spot(0.8, w1), spot(0.88, w1 - 1), spot(0.95, w2 + 8), spot(1.0, w2 + 7)], [9, 9, 8, 8, 8], [4, 4, 4, 4, 4], geo, 'paint-black')
-    return geo
+    along([spot(0, w0 - 7), spot(0.12, w0 - 2), spot(0.3, w0 * 0.45 + w1 * 0.55 - 2), spot(0.5, w1 - 2), spot(0.68, w1 - 1)], [29, 30, 27, 21, 13], [14, 13, 11, 9, 7], geo)
+    # The spring that presses the blade onto the glass, from the hinge's far side to a pin in the arm, and the hinge's pin.
+    spring(geo, spot(0.03, w0 - 4), spot(0.34, w0 * 0.4 + w1 * 0.6 + 1), 4.6, 1.6, 17)
+    way = (b - a).normalized()
+    pin = at(u + a.x, a.y, w0) @ turn(math.degrees(math.atan2(way.y, way.x))) @ turn(90, 'X')
+    lathe(geo, 'steel-zinc-plated', [(3.4, -15.6), (3.4, 15.6), (2.6, 16.4)], pin, 12)
+    # A flat bar, riveted into the arm and bent into a hook at its end.
+    bar_ = [spot(0.6, w1 + 1.5), spot(0.72, w1 + 1.5), spot(0.84, w1 + 1.5), spot(0.9, (w1 + w2) / 2 + 2), spot(0.95, w2 + 1), spot(1.0, w2 + 1), spot(1.02, w2)]
+    line = [Vector(p) for p in bar_]
+    rows = []
+    for k, p in enumerate(line):
+        ahead = (line[min(k + 1, len(line) - 1)] - line[max(k - 1, 0)]).normalized()
+        side = Vector((0, 0, 1)).cross(ahead).normalized()
+        rows.append([p + side * x + ahead.cross(side) * z for x, z in ((-4.5, 0), (4.5, 0), (4.5, 3), (-4.5, 3))])
+    loft(geo, 'paint-black', rows)
+    lathe(geo, 'paint-black', [(3, 0), (2, 1.6)], at(*spot(0.64, w1 + 5.6)), 10)
+    return has(geo, 'bolts', 'pressing', 'holes')
 
 
-def blade(one):
-    geo, u = Geo(), one['u']
-    middle = Vector((u + one['hook'][0], one['hook'][1]))
-    way = Vector(one['slope']).normalized()
+# The blade across: y to its lower side, z up from the glass. A steel strip on each side of the rubber's neck keeps it bent, and the cover is a spoiler.
+LIP = [(-0.5, 0.1), (0.5, 0.1), (0.9, 4), (1.6, 6.4), (3.6, 7), (3.6, 8.2), (1.1, 8.6), (1.1, 10), (3.4, 10), (3.4, 11.6), (-3.4, 11.6), (-3.4, 10), (-1.1, 10), (-1.1, 8.6), (-3.6, 8.2), (-3.6, 7), (-1.6, 6.4), (-0.9, 4)]
+COVER = [(-7, 8.8), (-7.6, 11), (-6, 14), (0.5, 21), (2.5, 21.4), (4.4, 19), (7.4, 11.4), (7, 8.8), (5.4, 8.8), (5.4, 12.2), (-5.4, 12.2), (-5.4, 8.8)]
+
+
+def blade_spot(one, x, y, z):
+    """A place of the blade at rest: `x` from its hook outward, `y` to its lower side, `z` over the glass that's below it."""
+    c, m, near, far = one['rest']
+    way = Vector(one['slope'])
     side = Vector((way.y, -way.x))
-    half, w = one['blade'] / 2, one['w'][2]
-    sections, rubber = [], []
-    for t, wide, tall in ((-1, 5, 4), (-0.97, 9, 8), (-0.6, 11, 11), (-0.12, 11, 13), (0.12, 11, 13), (0.6, 11, 11), (0.97, 9, 8), (1, 5, 4)):
-        p = middle + way * half * t
-        z = w - 9
-        sections.append([(*(p + side * s), z + h) for s, h in ((-wide, 0), (-wide, 2), (-wide * 0.2, tall), (wide * 0.35, tall * 0.8), (wide, 2), (wide, 0))])
-        rubber.append([(*(p + side * s), z + h) for s, h in ((-3.5, 0), (3.5, 0), (0.6, -11), (-0.6, -11))])
-    loft(geo, 'plastic-black', sections)
-    loft(geo, 'rubber', rubber)
-    # The clip that the arm's hook goes into.
-    clip = box(Geo(), 'plastic-black', -24, 24, -7, 7, w - 5, w + 10, 2.5)
-    turned = Matrix.Rotation(math.atan2(way.y, way.x), 4, 'Z')
-    return geo.put(clip, at(*middle, 0) @ turned)
+    return Vector((*(Vector((one['u'] + one['hook'][0], one['hook'][1])) + way * x + side * y), c + m * x + (near if x < 0 else far) * x * x + z))
+
+
+def drawn(geo, one, mat, section, x0, x1, ends=()):
+    """`section` pulled along the blade. `ends`: (x, how big) where it gets smaller."""
+    n = max(2, int(abs(x1 - x0) / 12))
+    xs = sorted({x0 + (x1 - x0) * k / n for k in range(n + 1)} | {x for x, _ in ends}, reverse=x1 < x0)
+    big = dict(ends)
+    low = min(z for _, z in section)
+    return loft(geo, mat, [[blade_spot(one, x, y * big.get(x, 1), low + (z - low) * big.get(x, 1)) for y, z in section] for x in xs])
+
+
+def blade_clip(one):
+    """The blade's middle: a housing with the slot for the arm's hook, and the button that lets go of it."""
+    geo = Geo()
+    drawn(geo, one, 'plastic-black', [(-8.6, 8.4), (-9.2, 11), (-7.4, 17), (-6, 24), (6, 24), (7.4, 17), (9.2, 11), (8.6, 8.4)], -30, 30, ((-30, 0.86), (-27, 1), (27, 1), (30, 0.86)))
+    drawn(geo, one, 'plastic-gray', [(-4.4, 23.6), (-4, 26), (4, 26), (4.4, 23.6)], 8, 24)
+    for side in (-1, 1):
+        lathe(geo, 'plastic-black', [(3.4, 0), (3.4, 1.4), (2.6, 2)], axes(Vector((0, 0, 1)), Vector((-side * one['slope'][0], -side * one['slope'][1], 0)), Vector((side * one['slope'][1], -side * one['slope'][0], 0)), blade_spot(one, 0, side * 7.6, 15)), 12)
+    return has(geo, 'molding', 'holes')
+
+
+def blade_half(one, outward):
+    """One half: its cover with the joint in its middle and its end cap, both steel strips, and the rubber."""
+    end = one['halves'][1] if outward else -one['halves'][0]
+    s = 1 if outward else -1
+    cover, strips, rubber = Geo(), Geo(), Geo()
+    middle = end * 0.52
+    drawn(cover, one, 'plastic-black', COVER, 31 * s, middle - s * 0.6)
+    drawn(cover, one, 'plastic-black', [(y * 0.93, z - 0.5 if z > 9 else z) for y, z in COVER], middle - s, middle + s)
+    drawn(cover, one, 'plastic-black', COVER, middle + s * 0.6, end - s * 14)
+    cap = [(-7.8, 7.6), (-8.2, 11), (-6.4, 14.4), (0.4, 21.6), (2.6, 22), (4.8, 19.4), (8, 11.4), (7.8, 7.6)]
+    drawn(cover, one, 'plastic-black', cap, end - s * 13.6, end + s * 2, ((end - s * 4, 0.92), (end, 0.72), (end + s * 2, 0.5)))
+    for y in (-2.5, 2.5):
+        drawn(strips, one, 'steel-bare', [(y - 1.3, 8.8), (y + 1.3, 8.8), (y + 1.3, 9.8), (y - 1.3, 9.8)], 0, end - s * 3)
+    drawn(rubber, one, 'rubber', LIP, 0, end - s * 1)
+    return has(cover, 'molding', 'clips'), strips, has(rubber, 'molding')
 
 
 def arm_nut():
@@ -696,6 +769,7 @@ def wipers(top):
     node('wiper-link', 'mount-wiper-link', out=[0, 0.22, 0.1])
     part('wiper-link-frame', 'wiper-link', LINK, (0, 0, -50), link_frame())
     part('wiper-motor', 'wiper-link', LINK, (*L['shaft'], -120), motor(), out=[0, -0.1, 0.05])
+    part('wiper-motor-clamp', 'wiper-link', LINK, (167, -11, TUBE_W + 10), motor_clamp(), out=[0, 0.08, 0.04])
     part('wiper-crank', 'wiper-link', LINK, (*L['shaft'], CRANK_W), crank(), True)
     pins = {side: Vector((one['u'], 0)) for side, one in ARMS.items()}
     rod_pin, tie = pins['left'] + Vector(L['rodPin']), pins['left'] + Vector(L['tieLeft'])
@@ -712,8 +786,19 @@ def wipers(top):
         lift = f'mount-wiper-arm-{side}-lift'
         spot = (one['u'] + a.x, a.y, one['w'][0])
         node(lift, f'wiper-arm-{side}', BAY @ LINK @ Vector(spot), aim=(BAY @ LINK).to_3x3() @ Vector((way.y, -way.x, 0)))
-        part(f'wiper-arm-{side}-outer', lift, LINK, spot, arm_outer(one), True)
-        part(f'wiper-blade-{side}', f'wiper-arm-{side}-outer', LINK, (one['u'] + b.x, b.y, one['w'][2]), blade(one), out=[0, 0.05, 0])
+        # The spring lets it down onto the glass, wherever that is, and a hand lifts it off.
+        part(f'wiper-arm-{side}-press', lift, LINK, spot)
+        part(f'wiper-arm-{side}-outer', f'wiper-arm-{side}-press', LINK, spot, arm_outer(one), True)
+        blade = f'wiper-blade-{side}'
+        hook, lies = blade_spot(one, 0, 0, 14), Vector(one['slope'])
+        node(f'mount-{blade}', f'wiper-arm-{side}-outer', BAY @ LINK @ hook, aim=(BAY @ LINK).to_3x3() @ Vector((lies.y, -lies.x, 0)), out=[0, 0.05, 0])
+        part(blade, f'mount-{blade}', LINK, hook, blade_clip(one), True)
+        # Both halves bend: each hangs between the middle and an empty node that turns with the glass's curve.
+        for name, outward in (('heel', False), ('tip', True)):
+            part(f'{blade}-{name}', blade, LINK, hook)
+            end = blade_spot(one, one['halves'][1] if outward else -one['halves'][0], 0, 14)
+            for what, geo in zip(('blade', 'strips', 'rubber'), blade_half(one, outward)):
+                flex(f'wiper-{what}-{side}-{name}' + ('-cover' if what == 'blade' else ''), blade, Geo().put(geo, BAY @ LINK), [blade, f'{blade}-{name}'], BAY @ LINK @ hook, BAY @ LINK @ end, straight=True, out=[0, {'blade': 0.03, 'strips': 0.01, 'rubber': -0.02}[what], 0])
     part('wiper-tie-rod', 'wiper-spindle-left', LINK, (*tie, TIE_W), rod(tie, L['tieRight'], TIE_W), True)
     for k, end in enumerate((L['mountRight'], L['mountLeft']), 1):
         spot = Vector(end) + Vector((0, 0, 8))
@@ -769,7 +854,7 @@ MEANT = [
     ('wiper-link-frame', 'cowl-tray$'),
     ('head-cover-bolt', 'camshaft-housing'), ('head-cover-bolt', 'timing-cover'), ('head-cover-long-bolt', 'camshaft-cap-'),
     ('head-cover', 'ignition-coil-bolt'), ('head-cover', 'head-cover-'), ('head-cover', 'look-engine-cover-stud'), ('head-cover', 'look-oil-filler-cap'), ('cylinder-head', 'head-cover-'),
-    ('look-ignition-coil', 'look-spark-plug'), ('ignition-coil-connector', 'look-ignition-coil'), ('wiper-link-frame', 'wiper-motor'), ('wiper-link-frame', 'look-wiper-'), ('wiper-arm-cap', 'wiper-arm'), ('look-wiper-arm', 'wiper-'), ('look-wiper-crank', 'look-wiper-crank-rod'),
+    ('look-ignition-coil', 'look-spark-plug'), ('ignition-coil-connector', 'look-ignition-coil'), ('wiper-link-frame', 'wiper-motor'), ('wiper-link-frame', 'look-wiper-'), ('wiper-arm-cap', 'wiper-arm'), ('look-wiper-arm', 'wiper-'), ('wiper-blade-', 'wiper-strips-'), ('wiper-blade-', 'wiper-rubber-'), ('wiper-strips-', 'wiper-rubber-'), ('wiper-blade-', 'look-wiper-blade-'), ('look-wiper-blade-', 'wiper-strips-'), ('look-wiper-blade-', 'wiper-rubber-'), ('wiper-motor-clamp', 'wiper-link-frame'), ('wiper-motor-clamp', 'wiper-motor$'), ('look-wiper-crank', 'look-wiper-crank-rod'),
     ('look-cowl-', 'cowl-'), ('cowl-tray', 'cowl-tray-insulator'), ('look-wiper-arm-nut', 'look-wiper-spindle')
 ]
 
