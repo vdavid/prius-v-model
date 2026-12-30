@@ -23,6 +23,13 @@ def made(name):
     return mesh
 
 
+def placed(name, at):
+    """A shape from several photos by Pixal3D, which is in the car's axes and millimeters already: solid.py made it. In mm from `at`, meters."""
+    mesh = trimesh.load(os.path.join(root, 'private/imports/ai-pixal3d/solid', name + '.stl'), force='mesh')
+    mesh.vertices -= 1000 * np.array(at)
+    return mesh
+
+
 def ours(model, nodes, about=None, skip=(), only=None):
     """Our own nodes in millimeters, in the car's axes, with the origin on the node `about`. Pieces by material."""
     text = subprocess.run(['node', os.path.join(here, 'ours.mjs'), model, json.dumps({'nodes': nodes, 'about': about or nodes[0]})], capture_output=True, text=True, check=True).stdout
