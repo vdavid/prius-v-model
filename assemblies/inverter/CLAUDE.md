@@ -10,8 +10,8 @@ The inverter with everything bolted onto it: guard, lid, control socket, three o
 ## How sure it is
 
 - **The scanned inverter is G9200-47140, ours G9200-29015.** This car's number is 29015, by a lookup with its chassis number (one number for 2014-11 to 2021-09). The label on the used unit that a seller lists as 29015 reads G9200-28030, so that's what the photos in `private/photos/inverter` show: the label may name the unit inside the assembly. Photos of a used 29015 show the same casting, plus the plastic guard, which is here. No surface of the scan is in the model: bolts, ports, feet, and openings were read as places and diameters, good to 1 mm, and the shapes between them are drawn.
-- **Tank**: front, top, and cap from two photos with fitted cameras, ± 5. Depth and foot by proportions of used ones, ± 10.
-- **Orange cables**: the upper 20 cm from a photo of this car and the scan, ± 8. They end in shoes on the transaxle's top. For the generator's that's right by photos of used ones, and the drive motor's really goes to the case's rear side. Which one goes to which motor is a guess.
+- **Tank**: front, top, and cap from two photos with fitted cameras, ± 5. Its height, both nozzles, and the arm below by photos of two used ones, ± 8. They also make it 108 deep, and the brake fluid tank behind it leaves 87: one of the two is off by 20 mm.
+- **Orange cables**: the upper 20 cm from a photo of this car and the scan, ± 8. The generator's ends in a shoe on the transaxle's top, and the drive motor's in a long one on its rear side, both by photos of used ones. The way between is a guess. Which one goes to which motor is a guess.
 - **The tray is `rough`**: one photo of a used one, and its foot points. Its beam touches the feet's webs by up to 6 mm.
 - **What's inside is in `inverter_inside.py`** and only shows how such an inverter is built: power module, current sensors, the motors' board, and a fuse. By three drawings of the catalog. Capacitors and the coil below are missing.
 - **Left out**: the wires' clips, and the plug of the air conditioning's cable, whose round hole on the right is open here.

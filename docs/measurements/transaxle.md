@@ -74,6 +74,17 @@ From CAD of a plate that was made and bolted on (`maguire-gen3`, a third-generat
 - Outline: 369 mm wide, 363 mm high
 - These are the holes in the maker's plate. The threads in the case aren't stated.
 
+## The outside, by photos of used ones
+
+Fitted by `assemblies/transaxle/photos.mjs`, in mm to the front, to the left from the engine's face, and up from the input shaft. ± 4 to 6.
+
+- Parking motor: middle at 252 left and 79 down, its front at 219. Bolts at (219 left, -48), (297, -73), (232, -128). Its can is 84 across
+- Cover over the drive motor's water: its face at 139 to the front. Bolts at (212 left, 96 up), (274, 105), (334, 93), (210, 27), (247, 11), (271, -25), (328, -25). Pipes at (247, 83) and (295, 26)
+- Cover over the generator's water: pipes at (115 left, -52) and (90, -118), whose ends are at 188 and 194
+- Drive motor's cable: enters the case at 185 to the rear, 288 left (± 13), 64 up. Its shoe ends at 263
+- First to third shaft: 197 ± 3, with the third 23 degrees below the first
+- The plate's drawing above is turned by 5 degrees against the car: what's in front goes up
+
 ## What the teeth say about the distances
 
 - 109 teeth on 165 mm and 102 on 136 mm need 3.03 and 2.67 mm per tooth across the axis. Standard modules of 2.75 and 2.5 mm do that with helixes of 24.7 and 20.4 degrees, both usual. But with a free helix other modules fit too, so it's no proof

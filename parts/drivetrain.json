@@ -628,7 +628,7 @@
               "node": "parking-pawl",
               "joint": "turn",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "The shafts lie across the car"},
-              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "0 is lifted, as drawn"}
+              "limits": {"min": -10, "max": 0, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "0 is lifted, as drawn. At -10 its tooth sits between two of the gear's, as far as the rod's cone pushes it"}
             }
           ]
         },
@@ -1254,10 +1254,8 @@
           "catalog_groups": ["35580"],
           "nodes": ["parking-motor"],
           "accuracy": "rough",
-          "missing": [
-            "Its place: photos of two used transaxles (private/photos/by-number/30900-47060) have it about 75 mm further to the car's left and 70 lower than ours, and twice as wide. Our case has no metal there, since its front is by eye. It stays with the lever and rod that we drew",
-            "What's inside"
-          ]
+          "sizes": {"can": {"value": 84, "unit": "mm", "source": "transaxle-photos", "basis": "fitted", "why": "Across its round part, ± 4"}, "from_engine": {"value": 252, "unit": "mm", "source": "transaxle-photos", "basis": "fitted", "why": "Its middle, to the left of the engine's face, ± 4"}, "below_input_shaft": {"value": 79, "unit": "mm", "source": "transaxle-photos", "basis": "fitted", "why": "Its middle, ± 5"}},
+          "missing": ["What's inside", "The steel plate below it, with the holders for cables"]
         },
         {
           "id": "parking-motor-bolt",
@@ -2452,10 +2450,7 @@
             "how": "No work for an owner: 650 V can stay in it for minutes after the car is off, even with the service plug out.",
             "source": "reasoning catalog-drawings"
           },
-          "missing": [
-            "Which of the two is the motor’s: the outer one is a guess",
-            "Its lower end is wrong: photos of used transaxles have its shoe on the case's rear side, at half its height (about x 310, y 530, z 1,290). Our brake pump stands there, so one of the two has to move first"
-          ],
+          "missing": ["Which of the two is the motor's: the outer one is a guess", "Its way between inverter and transaxle: around the rear of the case, as on used ones, and by eye in between"],
           "catalog_groups": ["G1148"],
           "part_number": {"value": "G1148-47051", "source": "catalog"}
         },
@@ -2651,7 +2646,8 @@
           "accuracy": "shaped",
           "nodes": ["inverter-coolant-tank", "inverter-coolant"],
           "sizes": {
-            "width": {"value": 118, "unit": "mm", "source": "engine-bay-photos scan-prius-under-bonnet", "basis": "fitted", "why": "± 5"},
+            "width": {"value": 118, "unit": "mm", "source": "engine-bay-photos scan-prius-under-bonnet", "basis": "fitted", "why": "With the rim of its seam, ± 5"},
+            "height": {"value": 168, "unit": "mm", "source": "photos", "basis": "fitted", "why": "Of its body, which is 104 wide: 1.6 times that, by photos of two used ones, ± 8"},
             "neck_to_car_middle": {"value": 345, "unit": "mm", "source": "engine-bay-photos scan-prius-under-bonnet", "basis": "fitted", "why": "± 5"}
           },
           "facts": {

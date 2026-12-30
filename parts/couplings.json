@@ -3206,5 +3206,18 @@
     "input": "parking-lock-lever-turn",
     "output": "parking-rod-slide",
     "ratio": {"value": 0.409, "source": "reasoning", "basis": "estimated", "why": "24 mm times the sine of 22 degrees, over 22 degrees"}
+  },
+  {
+    "id": "parking-pawl-by-rod",
+    "type": "table",
+    "why": "The rod’s cone slides under the arm, and its thick end pushes the arm’s tooth into the gear. The real rod pushes through a spring, and waits when a tooth is in the way: here the arm always drops in",
+    "input": "parking-rod-slide",
+    "output": "parking-pawl-turn",
+    "points": {
+      "value": [[-9, -10], [-5.9, -10], [-5, -5], [-4.2, 0], [0, 0]],
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "From the drawn cone, 3.6 to 8.4 mm thick, and the arm’s edge 7 mm beside the rod"
+    }
   }
 ]

@@ -39,6 +39,7 @@ Each id is a folder in `private/sources/`. "This car" is the seven-seat ZVW40 fo
 
 Read online, with nothing kept:
 
+- **`toyota-d0h`**: Toyota's 27 pages on changing the brake booster's pump of a 2010 Prius, on priuschat.com. **Drawings of the bay under the brake fluid's tank**, which no photo shows. Recall instructions are a source worth trying for other hidden corners.
 - **`weber-p410`**: WeberAuto's 83-minute teardown of a P410, with subtitles. The best way to see how it goes together. <https://www.youtube.com/watch?v=5lg6yC5_-Bs>
 - **`epa-2016`**: the US EPA's draft technical assessment, EPA-420-D-16-900, on engine technology. Only a search excerpt was read, so the page is missing. It puts the crank on the wrong side of the bores. <https://downloads.regulations.gov/EPA-HQ-OAR-2015-0827-9579/attachment_12.pdf>
 

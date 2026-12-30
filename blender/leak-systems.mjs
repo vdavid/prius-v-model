@@ -135,7 +135,7 @@ export const SYSTEMS = {
 			'hose from the pump to the transaxle': { at: bay(226, 332, 416), in: 'inverter-hose-3' },
 			'water room at the generator': { at: bay(165, 280, 342), in: 'transaxle-coolant-cover-generator' },
 			'hose from the generator to the motor': { at: bay(246, 272, 421), in: 'inverter-hose-4' },
-			'water room at the motor': { at: bay(365, 340, 348), in: 'transaxle-coolant-cover-motor' },
+			'water room at the motor': { at: bay(340, 440, 346), in: 'transaxle-coolant-cover-motor' },
 			'hose from the transaxle to the radiator': { at: bay(-60, 194, 590), in: 'inverter-hose-5' },
 			'radiator, right tank': { at: bay(-321, 566, 663), in: 'inverter-radiator' },
 			'radiator\'s tubes': { at: bay(0, 566, 663), in: 'inverter-radiator' },

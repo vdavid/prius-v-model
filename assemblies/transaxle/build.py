@@ -395,14 +395,15 @@ def compound():
     # The parking gear: teeth with slanted sides that push the pawl out until the car nearly stands.
     many, outline = PARK['teeth'], []
     for k in range(many):
-        mid = 2 * math.pi * k / many
+        mid = 2 * math.pi * k / many + PARK['phase']
         w = math.pi / many
         outline += [Vector((q * math.cos(mid + t * w), q * math.sin(mid + t * w))) for q, t in ((PARK['root'], -0.58), (PARK['tip'], -0.36), (PARK['tip'], 0.36), (PARK['root'], 0.58))]
     slab(geo, STEEL, outline, PARK['z'][1] - PARK['z'][0], at(0, 0, PARK['z'][0]), [circle(0, 0, 60.5, 96)], 0.6)
     return geo
 
 
-PARK = {'teeth': size(18, 'guessed', 'the parking gear'), 'root': 63, 'tip': size(70.5, 'guessed', 'section shows its place'), 'z': size((168.5, 181), 'measured', 'section')}
+PARK = {'teeth': size(18, 'guessed', 'the parking gear'), 'phase': math.radians(-8),  # so that at rest the arm's tooth stands in front of a gap
+         'root': 63, 'tip': size(70.5, 'guessed', 'section shows its place'), 'z': size((168.5, 181), 'measured', 'section')}
 
 
 def motor_sun():
@@ -576,20 +577,21 @@ def pawl():
 # The hybrid system's coolant goes through two rooms in front of the motors. Three covers close them, in the bay's millimeters (blender/bay.py).
 # Which pipe is on which cover, and how they sit to each other: the drawings 390218H, 390521A, and 84B989D. Across and along, by a photo from below
 # (NHTSA's P024, frame/below.mjs): the lower cover's bolts and its plug, the lower pipe in front of the generator, and the lower one in front of the motor.
+# Heights, and the front covers' outlines and bolts: eight photos of used ones (photos.mjs), ± 5. The motor's cover hides an L-shaped room.
 _plug = L['coolant']['drain']
 LOWER = size({'at': _plug[1], 'plug': (_plug[0], _plug[2]), 'bolts': [(131, 295), (182, 295), (121, 230), (191, 230), (125, 170), (187, 170)]}, 'measured', 'a photo from below, ± 15. The two rear bolts are guesses')
 # Each pipe: x, y, and z of its cover's face. The height is worked out from how far apart they are drawn: ± 40.
-PIPES = size(L['coolant']['pipes'], 'measured', 'x and z ± 20, from below. Heights by the drawings, ± 40')
+PIPES = size(L['coolant']['pipes'], 'measured', 'photos.mjs, ± 5')
 PIPE_LONG = L['coolant']['pipeLong']
-FRONT = [(126, 208), (190, 208), (204, 222), (204, 318), (194, 328), (146, 328), (126, 306)]
-SIDE = [(334, 284), (396, 284), (396, 432), (384, 445), (290, 445), (280, 434), (280, 392), (334, 338)]
-FRONT_BOLTS = [(136, 218), (194, 224), (194, 271), (194, 318), (136, 290), (154, 317)]
-SIDE_BOLTS = [(344, 294), (386, 294), (386, 326), (386, 358), (384, 431), (347, 435), (291, 434), (290, 400), (328, 356), (344, 325)]
+FRONT = [(112, 266), (200, 266), (207, 274), (212, 376), (140, 378), (112, 330)]
+SIDE = [(322, 362), (354, 360), (372, 350), (374, 319), (400, 319), (410, 440), (406, 502), (396, 510), (262, 506), (260, 414), (296, 398)]
+FRONT_BOLTS = [(122, 276), (196, 278), (200, 318), (201, 367), (148, 367), (122, 318)]
+SIDE_BOLTS = [(272.5, 493), (334.5, 500), (395, 490), (270.5, 424), (307.5, 408), (331.5, 372), (388.5, 372), (394, 432), (387, 331), (360, 371)]  # the last two are guesses: the drawing has ten
 
 
 # Where the coolant runs in the castings, in the bay's millimeters: x, y, and z from and to. Nobody shows them open, so they're a guess that fits:
 # between the covers' bolts, as deep as the wall around the stators lets them, and with one way from the lower room up to the generator's.
-WATER = size([((146, 228, 246), (184, 303, 341)), ((129, 180, 182), (178, 197, 286)), ((146, 190, 250), (176, 230, 284)), ((354, 304, 290), (376, 428, 345))], 'guessed', 'see above')
+WATER = size([((136, 272, 246), (184, 356, 341)), ((129, 180, 182), (178, 197, 286)), ((146, 190, 250), (176, 274, 284)), ((298, 424, 290), (388, 484, 345)), ((346, 384, 290), (376, 430, 345))], 'guessed', 'see above')
 BULGE = size(10, 'guessed', 'how far the covers bulge over their rooms, for the water')
 
 
@@ -602,7 +604,7 @@ def _own(low, high, edge=4):
 
 def pads():
     """What the case has behind those covers."""
-    return [_own(*one) for one in (((126, 208, 230), (204, 328, 338)), ((334, 284, 280), (396, 445, 342)), ((280, 392, 280), (396, 445, 342)), ((113, 182, 160), (199, 206, 304)), ((126, 200, 230), (199, 214, 304)))]
+    return [_own(*one) for one in (((112, 266, 230), (212, 378, 338)), ((262, 398, 270), (406, 506, 342)), ((322, 362, 270), (406, 420, 342)), ((113, 182, 160), (199, 206, 304)), ((126, 200, 230), (199, 280, 304)))]
 
 
 def water():
@@ -612,8 +614,8 @@ def water():
 
 
 # Where the two front covers bulge: clear of their bolts.
-FRONT_ROOM = [(141, 223), (189, 223), (189, 313), (163, 313), (141, 293)]
-SIDE_ROOM = [(349, 299), (381, 299), (381, 430), (295, 430), (295, 407), (349, 407)]
+FRONT_ROOM = [(136, 272), (182, 272), (186, 300), (186, 356), (162, 356), (136, 326)]
+SIDE_ROOM = [(344, 385), (376, 385), (382, 400), (382, 440), (390, 448), (390, 476), (380, 486), (288, 486), (284, 440), (316, 422)]
 
 
 def ledge(outline, inset, low, high, place):
@@ -635,7 +637,7 @@ def cover_front(outline, bulging, holes, face, pipes):
     bulge = carve(Geo(), m, [ledge(bulging, 0, 3, 7 + BULGE, place)], heads)
     room = carve(Geo(), m, [ledge(bulging, 4, -2, 3 + BULGE, place)], [solid_at(14, 3.5, 40, x, y, place) for x, y in holes])
     foot = [revolve(Geo(), m, [(0, 0), (15, 0), (15, BULGE + 2), (11, BULGE + 5), (10, BULGE + 6), (0, BULGE + 6)], toward((*PIPES[name][:2], face - 1), (0, 0, 1)), 28) for name in pipes]
-    vessel(g, m, [slab(Geo(), m, outline, 7, place, [circle(x, y, 4.5, 14) for x, y in holes], bevel=0.8), bulge, *foot], [room], [neck(PIPES[name], (0, 0, 1), 20, 15, PIPE_LONG, deep=PIPES[name][2] - face + 8) for name in pipes])
+    vessel(g, m, [slab(Geo(), m, outline, 7, place, [circle(x, y, 4.5, 14) for x, y in holes], bevel=0.8), bulge, *foot], [room], [neck(PIPES[name], (0, 0, 1), 20, 15, PIPE_LONG[name], deep=PIPES[name][2] - face + 8) for name in pipes])
     return seal_bead(g, bulging, 4, place)
 
 
@@ -686,6 +688,13 @@ def case():
     foot = box(Geo(), 'aluminum-cast', f.x - 131, f.x - 60, -95, 70, 60, 200, 4)
     outside.append(foot)
     outside += pads()
+    # What the parking motor stands on, in front of the drive motor's wall: photos.mjs. Below the L-shaped cover, and flush with its face.
+    outside.append(box(Geo(), 'aluminum-cast', -134, -36, 60, 143, 204, 352, 5))
+    outside += [Geo().put(solid(15, 0, 28, O, 13, 28), bits.motor_frame(*spot)) for spot in bits.MOTOR_BOLTS]
+    outside.append(Geo().put(solid(27, 0, 26, O, 25, 32), bits.motor_frame(*bits.SHAFT)))
+    # Behind, the drive motor's cable comes in through a thick flange.
+    c0 = L['motorCable']
+    outside.append(box(Geo(), 'aluminum-cast', c0['up'] - 54, c0['up'] + 52, -c0['rear'], -110, c0['left'] - 42, c0['left'] + 38, 8))
     # The rooms inside. What's left between them are the walls that hold the bearings.
     rooms = [solid(138, -5, 52), solid(131, 57, 126), solid(23, 40, 150), solid(35.5, 128, 150), solid(90, 145.5, 236), solid(80, 143, 150, O),
              solid(91, 119.5, 211.2, c), solid(91, 211, 221, c, 44), solid(42, 221, 236, c), solid(116, 139.5, 187.5, f), solid(89, 146, 164, f + (c - f) * 0.45), solid(58, 60, 150, f), solid(43.4, 44, 200, f), solid(30, 0, 230, f), solid(SEALS['left'][2] / 2, 190, 230, f), solid(SEALS['right'][2] / 2, 0, SEALS['right'][0] + SEAL + 1, f),
@@ -698,6 +707,12 @@ def case():
     arm = PAWL['spot'] * (86 / 96) + Vector((PAWL['spot'].y, -PAWL['spot'].x, 0)).normalized() * 22
     rooms.append(solid(42, 163, 187, arm))
     rooms.append(solid(27, 163, 199, (-80, 70)))  # for the parking lock's lever and rod
+    # The lever turns outside the drive motor's wall, and its rod runs along it to the pawl.
+    rooms += [carve(Geo(), 'aluminum-cast', [box(Geo(), 'aluminum-cast', -118, -52, 100, 136.5, 210, 274, 0)], [solid(142, 236, 400)]), box(Geo(), 'aluminum-cast', -112, -76, 57, 82, 186, 232, 2), box(Geo(), 'aluminum-cast', -114, -84, 72, 118, 209, 233, 2)]
+    rooms.append(Geo().put(solid(12.6, 19, 60, O, None, 28), bits.motor_frame(*bits.SHAFT)))
+    rooms.append(Geo().put(solid(5.3, -10, 60, O, None, 24), bits.motor_frame(*bits.SHAFT)))
+    # The room where the cable's three ends are screwed to the windings.
+    rooms.append(box(Geo(), 'aluminum-cast', c0['up'] - 36, c0['up'] + 36, -c0['rear'] - 20, -100, c0['left'] - 24, c0['left'] + 22, 4))
     rooms += water()
     # Holes for the bolts of the stators come with the ears' rooms.
     ears = lambda z0, z1, r, start: [solid(15, z0, z1, (r * math.cos(2 * math.pi * k / 3 + start), r * math.sin(2 * math.pi * k / 3 + start)), None, 20) for k in range(3)]

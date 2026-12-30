@@ -144,11 +144,11 @@ def flip(points):
     return [Vector((-p[0], p[1], p[2])) for p in points]
 
 
-FRONT_RIGHT = [PORT['front-right'], (300, 781, 1384), (284, 752, 1330), (270, 700, 1240), (232, 690, 1215), (100, 690, 1212), (-200, 690, 1212), (-380, 690, 1212), (-436, 686, 1240), (-450, 676, 1290), (-462, 656, 1329), *flip([UNION])]
+FRONT_RIGHT = [PORT['front-right'], (300, 781, 1384), (284, 752, 1330), (270, 700, 1240), (232, 690, 1215), (100, 690, 1202), (-200, 690, 1202), (-380, 690, 1202), (-436, 686, 1240), (-450, 676, 1290), (-462, 656, 1329), *flip([UNION])]
 FRONT_LEFT = [PORT['front-left'], (302, 781, 1416), (292, 752, 1424), (296, 690, 1410), (318, 648, 1382), (372, 644, 1350), (424, 646, 1330), (450, 652, 1330), (462, 640, 1330), UNION]
-TO_PUMP = [PORT['pump'], (302, 755, 1412), (278, 738, 1404), (276, 676, 1392), (304, 628, 1370), (352, 596, 1330), (366, 560, 1246), (384, 528, 1210)]
+TO_PUMP = [PORT['pump'], (302, 755, 1412), (278, 738, 1404), (276, 680, 1392), (286, 648, 1340), (320, 646, 1296), (343, 643, 1278), (347, 614, 1276)]
 REAR_1 = [PORT['rear-right'], (296, 781, 1398), (270, 750, 1330), (236, 700, 1238), (190, 660, 1212), (176, 630, 1206), (176, 584, 1206)]
-REAR_2 = [PORT['rear-left'], (298, 755, 1388), (276, 738, 1332), (250, 690, 1240), (206, 652, 1214), (194, 626, 1206), (194, 584, 1206)]
+REAR_2 = [PORT['rear-left'], (298, 755, 1388), (276, 738, 1332), (250, 690, 1240), (220, 678, 1200), (196, 660, 1190), (194, 626, 1200), (194, 584, 1206)]
 
 
 def joint_block():
@@ -170,7 +170,23 @@ def hold_bracket(x):
 
 # ---------------------------------------------------------------- The pump that feeds the booster
 
-PUMP = size(Vector((420, 505, 1266)), 'guessed', 'the free room under the booster, between transaxle, strut tower, and drive shaft. The diagram has it near the booster, and no photo shows where: ± 150')
+# Toyota's instructions for changing it (toyota-d0h) draw it in place: it lies across the car, under the booster and the fluid's tank. Its block is on the
+# engine's side with the fuel tubes beside it, both cans point to the left, and their studs go through a sheet there, one beside the bulkhead and
+# one in front of it. The drive motor's cable passes below and beside it. No numbers there, so its place is the room that all of that leaves.
+AT = size(Vector((403, 571, 1240)), 'guessed', 'see above: ± 50. That it lies across the car, and which end is where, is sure')
+PUMP = Vector((420, 505, 1266))  # where it's drawn, with its cans to the front. `PLACE` turns it and moves it to `AT`.
+PLACE = Matrix.Translation(AT) @ Matrix(((0, 0, 1, 0), (0, 1, 0, 0), (-1, 0, 0, 0), (0, 0, 0, 1))) @ Matrix.Translation(-PUMP)
+
+
+def placed(g):
+    return Geo().put(g, PLACE)
+
+
+def way_(v):
+    return PLACE.to_3x3() @ Vector(v)
+
+
+
 MOTOR, TANK = PUMP + Vector((-39, 0, 0)), PUMP + Vector((41, 0, 0))
 
 
@@ -182,7 +198,7 @@ def pump():
     shapes += [Geo().put(drum(Geo(), ALU, MOTOR - FRONT * 80, FRONT, 38, 48, 3), CAR), Geo().put(drum(Geo(), ALU, TANK - FRONT * 76, FRONT, 26, 40, 3), CAR)]
     shapes += [Geo().put(drum(Geo(), ALU, PUMP + Vector((s * 66, 14, -60)), Vector((s, 0, 0)), 11, 16, 2), CAR) for s in (-1, 1)]
     # The pressure tube's port. What's further in isn't drawn.
-    end, way = Vector(TO_PUMP[-1]), (Vector(TO_PUMP[-2]) - Vector(TO_PUMP[-1])).normalized()
+    end, way = PLACE.inverted() @ Vector(TO_PUMP[-1]), UP
     port = Geo().put(revolve(Geo(), ALU, [(0, -10), (4.7, -10), (4.7, 40), (0, 40)], toward(end, way), 20), CAR)
     g.put(cast(Geo(), ALU, shapes, 5000, [port], voxel=1.8), CAR.inverted())
     lathe(g, 'aluminum-machined', [(37, -34), (37, 42), (33, 50), (30, 51), (12, 52), (0.01, 52)], toward(MOTOR, FRONT), 36)
@@ -202,12 +218,13 @@ def pump():
     for y in (-10, 14):
         plug(g, MOTOR + Vector((-34, y, -22)), (-1, 0, 0), UP, 20, 14, 26, 2, mat='plastic-gray')
     spout(g, ZINC, INLET, UP, 9.5, 6, 26)
-    revolve(g, ZINC, [(5, -8), (8, -8), (8, 8), (5, 8)], toward(TO_PUMP[-1], Vector(TO_PUMP[-2]) - Vector(TO_PUMP[-1])), 6, sharp=30)
+    revolve(g, ZINC, [(5, -8), (8, -8), (8, 8), (5, 8)], toward(end, way), 6, sharp=30)
     return g
 
 
 INLET = PUMP + Vector((14, 34, -58))
-FEED = [(436, 825, 1444), (449, 800, 1452), (458, 740, 1446), (456, 660, 1424), (446, 600, 1340), (438, 578, 1248), (434, 558, 1212), INLET + UP * 4]
+_in = PLACE @ INLET
+FEED = [(436, 825, 1444), (449, 800, 1452), (464, 745, 1448), (470, 692, 1412), (471, 670, 1362), (466, 662, 1318), (436, 652, 1282), (386, 648, 1244), _in + UP * 36 + LEFT * 6, _in + UP * 18, _in + UP * 4]
 WALLS = (PUMP.z + 58, PUMP.z - 94)
 
 
@@ -237,10 +254,10 @@ FEET = [(PUMP.x + 62, 424, PUMP.z + 24, LEFT), (PUMP.x + 62, 424, PUMP.z - 40, L
 
 
 def pump_strap():
-    """44595: the second bracket, from the first one up to the body."""
+    """44595: the second bracket, from the first one up, with a short foot toward the bulkhead."""
     x = PUMP.x + 87
-    g = slab(Geo(), DARK, fillet([(-(WALLS[1] + 8), 520), (-(WALLS[1] + 36), 520), (-(WALLS[1] + 30), 600), (-(WALLS[1] + 14), 600)], 5, 3), 2.4, frame((x, 0, 0), -FRONT, UP), [circle(-(WALLS[1] + 22), 536, 3.6, 12)], 0.5)
-    return has(slab(g, DARK, fillet([(0, -(WALLS[1] + 12)), (0, -(WALLS[1] + 32)), (36, -(WALLS[1] + 32)), (36, -(WALLS[1] + 12))], 5, 3), 2.4, frame((x, 597.6, 0), LEFT, -FRONT), [circle(24, -(WALLS[1] + 22), 3.6, 12)], 0.5), 'pressing', 'holes', 'flange')
+    g = slab(Geo(), DARK, fillet([(-(WALLS[1] + 8), 520), (-(WALLS[1] + 36), 520), (-(WALLS[1] + 32), 556), (-(WALLS[1] + 12), 556)], 5, 3), 2.4, frame((x, 0, 0), -FRONT, UP), [circle(-(WALLS[1] + 22), 536, 3.6, 12)], 0.5)
+    return has(slab(g, DARK, fillet([(-15, -(WALLS[1] + 12)), (-15, -(WALLS[1] + 32)), (2.4, -(WALLS[1] + 32)), (2.4, -(WALLS[1] + 12))], 4, 3), 2.4, frame((x, 553.6, 0), LEFT, -FRONT), [circle(-6, -(WALLS[1] + 22), 3.6, 12)], 0.5), 'pressing', 'flange', 'holes')
 
 
 def bush(at, way, r=17, hole=6.4, thick=12):
@@ -480,7 +497,7 @@ def tubes(root):
     at, way = along(FRONT_RIGHT, 0.885)
     part('brake-tube-clip-3', root, at, has(grommet(at, way, 19), 'clips'), out=[0.04, 0.12, 0])
     for name, x in (('4', -240), ('5', 60)):
-        part(f'brake-tube-clip-{name}', root, (x, 690, 1212), push_clip((x, 690, 1212), LEFT, -FRONT), out=[0, 0.12, 0.05])
+        part(f'brake-tube-clip-{name}', root, (x, 690, 1202), push_clip((x, 690, 1202), LEFT, -FRONT), out=[0, 0.12, 0.05])
     at, way = along(FRONT_LEFT, 0.55)
     part('brake-tube-clip-6', root, at, push_clip(at, way, UP), out=[0, 0.14, 0])
     for name, share, reach in (('7', 0.5, 24), ('8', 0.66, 30), ('9', 0.8, 26)):
@@ -501,22 +518,22 @@ def tubes(root):
 
 
 def pump_parts(root):
-    part('brake-pump', root, PUMP, pump(), out=[0, 0.1, 0])
-    part('brake-pump-bracket', root, PUMP - UP * 50, pump_bracket(), out=[0, -0.06, 0])
-    part('brake-pump-strap', root, PUMP + LEFT * 91, pump_strap(), out=[0.07, 0.02, 0])
+    left = way_(FRONT)
+    part('brake-pump', root, AT, placed(pump()), out=[0, 0.1, 0])
+    part('brake-pump-bracket', root, AT - UP * 50, placed(pump_bracket()), out=[0, -0.06, 0])
+    part('brake-pump-strap', root, PLACE @ (PUMP + LEFT * 91), placed(pump_strap()), out=[0, 0.02, -0.07])
     z = WALLS[0] + 7.3
     for k, at in enumerate((MOTOR, TANK), 1):
-        spot = Vector((at.x, at.y, z))
-        part(f'brake-pump-bush-{k}', root, spot, bush(spot, FRONT), out=[0, 0, 0.05])
-        part(f'brake-pump-collar-{k}', root, spot, collar(spot, FRONT), out=[0, 0, 0.08])
-        cushion = Vector((PUMP.x + (-38 if k == 1 else 38), 462, WALLS[1] + 26))
+        spot = PLACE @ Vector((at.x, at.y, z))
+        part(f'brake-pump-bush-{k}', root, spot, bush(spot, left), out=[0.05, 0, 0])
+        part(f'brake-pump-collar-{k}', root, spot, collar(spot, left), out=[0.08, 0, 0])
+        cushion = PLACE @ Vector((PUMP.x + (-38 if k == 1 else 38), 462, WALLS[1] + 26))
         g = lathe(Geo(), 'rubber', [(6, -7.4), (15, -7), (17, -3), (17, 5), (13, 9), (0.01, 9.4)], toward(cushion, UP), 24)
         lathe(g, ZINC, [(3, -22), (3, -6)], toward(cushion, UP), 10)
         part(f'brake-pump-cushion-{k}', root, cushion, g, out=[0, 0.03, 0])
-    bolts('brake-pump-nut', root, [(at.x, at.y, z + 9.6) for at in (MOTOR, TANK)], FRONT, 'nut-9415180800', way=[0, 0, 0.12])
-    bolts('brake-pump-bracket-nut', root, [Vector((x + 2.6, y, zz)) for x, y, zz, _ in FEET], LEFT, 'nut-9415180800', way=[0.08, -0.06, 0])
-    x = PUMP.x + 89.4
-    bolts('brake-pump-strap-nut', root, [(x, 536, WALLS[1] + 22)], LEFT, 'nut-9415180600', way=[0.12, 0, 0])
+    bolts('brake-pump-nut', root, [PLACE @ Vector((at.x, at.y, z + 9.6)) for at in (MOTOR, TANK)], left, 'nut-9415180800', way=[0.12, 0, 0])
+    bolts('brake-pump-bracket-nut', root, [PLACE @ Vector((x + 2.6, y, zz)) for x, y, zz, _ in FEET], way_(LEFT), 'nut-9415180800', way=[0, -0.06, -0.08])
+    bolts('brake-pump-strap-nut', root, [PLACE @ Vector((PUMP.x + 89.4, 536, WALLS[1] + 22))], way_(LEFT), 'nut-9415180600', way=[0, 0, -0.12])
     part('brake-pump-hose', root, Vector(FEED[2]), hose(Geo(), FEED, 13.5, 2.4), out=[0.05, 0.08, 0])
     clamps('brake-pump-hose-clamp', root, [Vector(p) for p in FEED], 'spring-clamp-9613741501', 8)
 

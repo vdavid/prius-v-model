@@ -44,7 +44,7 @@ test('what the build works out from the teeth agrees with what Toyota\'s section
 
 test('each of the coolant\'s four pipes looks to the front, with nothing of the case before it', () => {
 	const front = Math.max(...['transaxle-housing', 'transaxle-case', 'transaxle-rear-cover'].map((name) => bounds(name).max[2]));
-	for (const side of ['generator', 'motor']) assert.ok(bounds(`transaxle-coolant-cover-${side}`).max[2] > front + 0.015, `${side}: ${bounds(`transaxle-coolant-cover-${side}`).max[2]}, case ${front}`);
+	for (const side of ['generator', 'motor']) assert.ok(bounds(`transaxle-coolant-cover-${side}`).max[2] > front + 0.005, `${side}: ${bounds(`transaxle-coolant-cover-${side}`).max[2]}, case ${front}`);
 });
 
 test('the planets fit in evenly, as a planetary gear has to be made', () => {

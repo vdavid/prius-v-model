@@ -14,8 +14,17 @@ from kit import Geo, circle, fillet, frame, lathe, revolve, size, slab, tube
 ST, ZINC, RUB, ALU, SHEET, BLACK = 'steel-bare', 'steel-zinc-plated', 'rubber', 'aluminum-machined', 'steel-galvanized', 'plastic-black'
 T_ = Matrix.Translation
 
-SHAFT = size((-70, 175), 'guessed', 'the shift shaft runs to the front, below the pawl: height, and place along the shafts')
-CASE_AT = size(116, 'measured', 'the case\'s front wall as it\'s drawn, where that shaft comes out')
+SHAFT = size((-79, 252), 'measured', 'the shift shaft runs to the front, into the middle of its motor: photos.mjs, ± 5')
+CASE_AT = size(143, 'measured', 'the case\'s front face, where that shaft comes out: the same, ± 4')
+FOOT = size(168, 'measured', 'how far in front of the input shaft the motor\'s feet stand: the same, ± 7')
+MOTOR_BOLTS = size([(-48, 219), (-73, 297), (-128, 232)], 'measured', 'the same, ± 5: up from the input shaft, and to the left of the engine')
+
+
+def motor_frame(x, z):
+    """In the transaxle's own axes: on the case's face at a height and a place along the shafts, z to the front."""
+    return T_((x, CASE_AT - 1, z)) @ Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))
+
+
 ENGINE_BOLTS = size([(143, 41), (128, -109), (17, -146), (-101, -106), (-140, -52), (-146, 24), (-117, 88)], 'measured', 'the drawing 390218H, by the bell\'s own size, ± 6')
 TANK_TOP = size(180.8, 'measured', 'the case\'s flat top as it\'s drawn')
 SHIM = size({'counter': 2.0, 'final': 2.05, 'sun': 3.88}, 'published', 'the catalog\'s notes: one of a row of thicknesses that\'s chosen when it\'s put together')
@@ -24,8 +33,10 @@ SHIM = size({'counter': 2.0, 'final': 2.05, 'sun': 3.88}, 'published', 'the cata
 def add(B, top):
     at, shaft, turning, node, ring, STEEL = B.at, B.shaft, B.turning, B.node, B.ring, B.STEEL
     out = lambda x=0.0, y=0.0, z=0.0: [x, y, z]
-    # A frame that looks to the front at a place: its x up, its y to the car's left, its z to the front.
+    # A frame that looks to the front at a place: its x up, its y to the car's right, its z to the front.
     ahead = lambda x, y, z: at(x, y, z) @ Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))
+    # Looks to the rear: its x up, its y to the car's right.
+    behind = lambda x, y, z: at(x, y, z) @ Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
     # Looks up and down.
     up = lambda x, y, z: at(x, y, z) @ Matrix(((0, 0, 1, 0), (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
     down = lambda x, y, z: up(x, y, z) @ Matrix.Rotation(math.pi, 4, 'X')
@@ -99,56 +110,68 @@ def add(B, top):
     # ------------------------------------------------ The parking lock: motor, shaft, lever, rod with its cone, and what guides them
     x, z = SHAFT
     axis = ahead(x, 0, z)  # its z to the front, so heights along it are y
-    geo = revolve(Geo(), ST, [(0, 87), (4.6, 87), (5, 87.4), (5, 138), (0, 138)], axis, 24)
-    lathe(geo, ST, [(4.6, 138), (4.6, 150)], axis, 6)
+    geo = revolve(Geo(), ST, [(0, 121), (4.6, 121), (5, 121.4), (5, 176), (0, 176)], axis, 24)
+    lathe(geo, ST, [(4.6, 176), (4.6, 186)], axis, 6)
     # The lever: long upward and downward, with two notches above for `P` and all else.
     side = [(-29, -6), (-8, -9), (8, -9), (13, -8), (14.6, -9), (13, -4.4), (15, 0), (13, 4.4), (14.6, 9), (13, 8), (8, 9), (-8, 9), (-29, 6)]
-    slab(geo, SHEET, [Vector(p) for p in side], 3, axis @ T_((0, 0, 89)), [circle(-24, 0, 2.6, 14)], 0.3)
-    turned(B, 'parking-lock-lever', top, axis @ T_((0, 0, 94)), geo, out(0, -0.1, 0.24))
-    # The rod: hooked into the lever, and bent so that it runs along the car's left and right. Its cone slides under the pawl's edge and lifts it.
-    cone = Vector((-90, 66))
-    way = [(x - 24, 94.5, z), (x - 24, 86, z), (x - 23, 80, z + 3), (-90.6, 70, z + 14), (cone.x, cone.y, z + 17), (cone.x, cone.y, z + 13), (cone.x, cone.y, z + 5)]
-    spot = at(cone.x, cone.y, z + 9)
+    slab(geo, SHEET, [Vector(p) for p in side], 3, axis @ T_((0, 0, 130)), [circle(-24, 0, 2.6, 14)], 0.3)
+    turned(B, 'parking-lock-lever', top, axis @ T_((0, 0, 134)), geo, out(0, -0.1, 0.24))
+    # The rod: hooked into the lever, and bent so that it runs to the car's right. Its cone slides under the pawl's edge and lifts it by 10 degrees, into the gear.
+    cone = Vector((-89.5, 65.6))
+    z0 = 175  # the cone's own place along the shafts
+    way = [(x - 24, 135, z), (x - 24, 127, z), (x - 23.6, 119, z - 5), (x - 20, 106, z - 17), (-95, 80, z - 34), (cone.x, cone.y, z0 + 27), (cone.x, cone.y, z0 + 18), (cone.x, cone.y, z0 + 5)]
+    spot = at(cone.x, cone.y, z0 + 9)
     node('parking-rod', top, spot.translation, out=out(0.06, -0.16, 0.1))
     node('look-parking-rod', 'parking-rod', spot.translation, tube(Geo(), ST, [at(*p) @ Vector((0, 0, 0)) for p in way], 1.9, 2, 10))
     lie = at(cone.x, cone.y, 0)
-    node('parking-rod-sleeve', 'parking-rod', spot.translation, revolve(Geo(), ST, [(2.1, z + 6.4), (3.6, z + 6.4), (4.2, z + 7), (8.4, z + 11.4), (8.4, z + 13), (2.1, z + 13)], lie, 32), out=out(-0.03))
+    node('parking-rod-sleeve', 'parking-rod', spot.translation, revolve(Geo(), ST, [(2.1, z0 + 6.4), (3.6, z0 + 6.4), (4.2, z0 + 7), (8.4, z0 + 11.4), (8.4, z0 + 13), (2.1, z0 + 13)], lie, 32), out=out(-0.03))
     # The plate that the cone runs on: so it lifts the pawl, and doesn't sink away.
-    geo = slab(Geo(), SHEET, fillet([Vector(p) for p in ((-13, -11), (13, -11), (13, 16), (-13, 16))], 3, 2), 2, up(-101.2, 66, z + 6), (), 0.3)
-    slab(geo, SHEET, [Vector(p) for p in ((-101, 56), (-92, 56), (-91, 76), (-84, 80), (-84, 93), (-98, 93), (-101, 80))], 2, at(0, 0, z + 20), [circle(-91, 86, 2.6, 14)], 0.3)
-    node('parking-stopper', top, at(-96, 66, z + 10).translation, geo, out=out(-0.06, -0.16, 0.04))
-    # A strip of spring steel whose roller falls into the lever's notches.
-    geo = slab(Geo(), SHEET, [Vector(p) for p in ((-36, 60), (-44, 58), (-56, 87), (-49, 90), (-41, 78), (-34, 70))], 1, at(0, 0, 163.4), [circle(-40.6, 65, 3, 12)], 0.1)
-    revolve(geo, ST, [(0, 86.4), (2.6, 86.4), (2.6, 93.6), (0, 93.6)], ahead(x + 17.4, 0, 167), 20)
-    slab(geo, SHEET, [Vector(p) for p in ((-56, 85.4), (-49, 85.4), (-49, 86.2), (-56, 86.2))], 3.4, at(0, 0, 164), (), 0.1)
-    node('parking-detent-spring', top, at(-48, 78, 166).translation, geo, out=out(-0.06, 0.02, 0.2))
+    geo = slab(Geo(), SHEET, fillet([Vector(p) for p in ((-13, -11), (13, -11), (13, 16), (-13, 16))], 3, 2), 2, up(-101.2, 66, z0 + 6), (), 0.3)
+    slab(geo, SHEET, [Vector(p) for p in ((-101, 56), (-94, 56), (-93, 76), (-84, 80), (-84, 93), (-98, 93), (-101, 80))], 2, at(0, 0, z0 + 20), [circle(-91, 86, 2.6, 14)], 0.3)
+    node('parking-stopper', top, at(-96, 66, z0 + 10).translation, geo, out=out(-0.06, -0.16, 0.04))
+    # A strip of spring steel whose roller falls into the lever's notches. Its screw is on the case's wall, toward the engine.
+    strip = up(x + 20.2, 131.5, z - 8)
+    geo = slab(Geo(), SHEET, [Vector(p) for p in ((-4, 3), (4, 3), (4, -18), (5, -22), (5, -33), (-5, -33), (-5, -22), (-4, -20))], 1, strip, [circle(0, -27, 2.6, 12)], 0.1)
+    revolve(geo, ST, [(0, 127.6), (2.6, 127.6), (2.6, 135.4), (0, 135.4)], ahead(x + 17.4, 0, z - 8), 20)
+    node('parking-detent-spring', top, at(x + 20, 131.5, z - 20).translation, geo, out=out(-0.06, 0.02, 0.2))
     # Around the pawl's pin: it holds the pawl out of the gear as long as nothing pushes.
     p = B.PAWL['spot']
     turns = [shaft(p) @ Vector((6.6 * math.cos(t), 6.6 * math.sin(t), 182 + 3.6 * t / (2 * math.pi * 3))) for t in [2 * math.pi * 3 * k / 48 for k in range(49)]]
     ends = shaft(p) @ Vector((21, -9, 182)), shaft(p) @ Vector((18, 14, 185.6))
     node('parking-pawl-spring', top, shaft(p, 184).translation, tube(Geo(), ST, [ends[0], *turns, ends[1]], 0.7, 2.5, 6), out=out(0.08, -0.1, 0.1))
-    node('parking-shaft-spacer', top, (axis @ Vector((0, 0, 97))), revolve(Geo(), ST, [(5.2, 94.4), (8.6, 94.4), (8.6, 100), (5.2, 100)], axis, 28), out=out(0, -0.06, 0.28))
-    hair = [axis @ Vector(q) for q in ((13, 3.6, 101.6), (4, 5.6, 101.6), (-3, 6, 101.6), (-9, 4.4, 101.6), (-11, 0, 101.6), (-9, -4.4, 101.6), (-3, -6, 101.6), (4, -5.6, 101.6), (13, -3.6, 101.6))]
-    node('parking-shaft-clip', top, (axis @ Vector((0, 0, 101.6))), tube(Geo(), ST, hair, 0.7, 2, 6), out=out(0, -0.04, 0.32))
+    node('parking-shaft-spacer', top, (axis @ Vector((0, 0, 127))), revolve(Geo(), ST, [(5.2, 125.4), (8.6, 125.4), (8.6, 129.4), (5.2, 129.4)], axis, 28), out=out(0, -0.06, 0.28))
+    hair = [axis @ Vector(q) for q in ((-13, 3.6, 124.2), (-4, 5.6, 124.2), (3, 6, 124.2), (9, 4.4, 124.2), (11, 0, 124.2), (9, -4.4, 124.2), (3, -6, 124.2), (-4, -5.6, 124.2), (-13, -3.6, 124.2))]
+    node('parking-shaft-clip', top, (axis @ Vector((0, 0, 124.2))), tube(Geo(), ST, hair, 0.7, 2, 6), out=out(0, -0.04, 0.32))
     # The motor outside, with its seal, its bolts, and the caps on them.
     c = CASE_AT
     node('parking-motor-seal', top, (axis @ Vector((0, 0, c))), revolve(Geo(), RUB, [(5.05, c - 2), (8.4, c - 2), (8.4, c + 5), (5.05, c + 5)], axis, 32), out=out(0, 0, 0.12))
-    low = c + 18
-    flange = [Vector((q * math.cos(math.radians(a)), q * -math.sin(math.radians(a)))) for a, q in ((-60, 29), (-30, 29), (0, 29), (30, 30), (50, 45), (70, 45), (92, 31), (113, 45), (133, 45), (152, 32), (170, 45), (190, 45), (215, 30), (240, 29), (270, 28))]
-    eyes = [Vector((36 * math.cos(math.radians(a)), -36 * math.sin(math.radians(a)))) for a in (60, 123, 180)]
-    geo = slab(Geo(), 'aluminum-cast', fillet(flange[::-1], 4, 2), 7, axis @ T_((0, 0, low)), [circle(e.x, e.y, 3.5, 14) for e in eyes] + [circle(0, 0, 5.4, 24)], 0.8)
-    revolve(geo, 'aluminum-cast', [(5.4, low - 12.6), (8.8, low - 12.6), (8.8, low - 4), (13, low), (13, low + 1), (5.4, low + 1)], axis, 28)
-    revolve(geo, 'aluminum-cast', [(0, low + 6), (27, low + 6), (27, low + 20), (25, low + 22), (0, low + 22)], axis, 40)
-    revolve(geo, BLACK, [(0, low + 21), (24.5, low + 21), (24.5, low + 42), (21, low + 46), (0, low + 46)], axis, 40)
-    socket = axis @ T_((-22, 0, low + 32)) @ Matrix.Rotation(-math.pi / 2, 4, 'Y')
-    slab(geo, BLACK, fillet([Vector(p) for p in ((-9, -13), (9, -13), (9, 13), (-9, 13))], 3, 2), 22, socket, [fillet([Vector(p) for p in ((-7, -11), (7, -11), (7, 11), (-7, 11))], 2, 2)], 0.6)
+    low = FOOT
+    # Seen from the front: up is x, the car's right is y. Three ears around a round can, and the socket on top, slanted to the left.
+    eyes = [Vector((bx - x, z - bz)) for bx, bz in MOTOR_BOLTS]
+    ear = lambda e: [revolve(Geo(), BLACK, [(0, 0), (12, 0), (12, 22), (10, 24), (0, 24)], T_((e.x, e.y, 0)), 24), slab(Geo(), BLACK, [Vector(p) for p in _bar(e, 9)], 20, T_((0, 0, 1)), (), 1)]
+    shapes = [revolve(Geo(), BLACK, [(0, 0), (40, 0), (42, 2), (42, 24), (0, 24)], Matrix.Identity(4), 56)]
     for e in eyes:
-        revolve(geo, 'aluminum-cast', [(3.5, -3), (6.5, -3), (7.5, 1), (3.5, 1)], axis @ T_((e.x, e.y, low)), 20)
-    geo.details.update(['plug', 'casting', 'bosses'])
+        shapes += ear(e)
+    from kit import cast
+    can = cast(Geo(), BLACK, shapes, 5000, [revolve(Geo(), BLACK, [(0, -5), (9, -5), (9, 14), (0, 14)], Matrix.Identity(4), 24), *(revolve(Geo(), BLACK, [(0, -5), (3.6, -5), (3.6, 40), (0, 40)], T_((e.x, e.y, 0)), 14) for e in eyes)], 1.6, 3)
+    geo = Geo().put(can, axis @ T_((0, 0, low)))
+    revolve(geo, BLACK, [(0, low + 23), (40.6, low + 23), (40.6, low + 33), (39, low + 34.4), (37, low + 34.4), (37, low + 40), (33, low + 45), (12, low + 47), (11, low + 45), (0, low + 45)], axis, 64)
+    for k in range(16):
+        a = 2 * math.pi * k / 16
+        slab(geo, BLACK, [Vector((q * math.cos(a) - w * math.sin(a), q * math.sin(a) + w * math.cos(a))) for q, w in ((37, -1), (40.2, -1), (40.2, 1), (37, 1))], 4, axis @ T_((0, 0, low + 34)), (), 0.3)
+    way = Vector((math.cos(math.radians(31)), -math.sin(math.radians(31)), 0))
+    from bay import toward
+    socket = axis @ toward(way * 30 + Vector((0, 0, low + 29)), way, (0, 0, 1))
+    slab(geo, BLACK, fillet([Vector(p) for p in ((-11, -17), (11, -17), (11, 17), (-11, 17))], 3, 2), 27, socket, [fillet([Vector(p) for p in ((-8.6, -14.6), (8.6, -14.6), (8.6, 14.6), (-8.6, 14.6))], 2, 2)], 0.6)
+    for k in range(6):
+        slab(geo, 'copper', [Vector(p) for p in ((-0.6, -11 + 4.4 * k), (0.6, -11 + 4.4 * k), (0.6, -9.4 + 4.4 * k), (-0.6, -9.4 + 4.4 * k))], 12, socket @ T_((0, 0, 10)), (), 0.1)
+    # The steel plate under it, and the neck that its shaft comes through.
+    revolve(geo, 'aluminum-cast', [(5.4, low - 4), (12, low - 4), (12, low + 4), (5.4, low + 4)], axis, 28)
+    geo.details.update(['plug', 'casting', 'bosses', 'molding', 'ribs', 'seam'])
     node('parking-motor', top, (axis @ Vector((0, 0, low))), geo, out=out(0, 0, 0.18))
     for k, e in enumerate(eyes, 1):
-        place = axis @ T_((e.x, e.y, low + 7.2))
-        geo = revolve(Geo(), ZINC, [(0, -32), (2.6, -32), (3, -31), (3, 0), (6.8, 0), (6.8, 1), (5, 2), (5, 6), (4.4, 6.6), (0, 6.6)], place, 20)
+        place = axis @ T_((e.x, e.y, low + 24.2))
+        geo = revolve(Geo(), ZINC, [(0, -42), (2.6, -42), (3, -41), (3, 0), (6.8, 0), (6.8, 1), (5, 2), (5, 6), (4.4, 6.6), (0, 6.6)], place, 20)
         turned(B, f'parking-motor-bolt-{k}', top, place, geo, out(0, 0, 0.25))
         node(f'parking-motor-bolt-cap-{k}', top, place.translation, revolve(Geo(), RUB, [(5.05, 2.2), (7, 2.2), (7, 8), (6, 9), (0, 9), (0, 7), (5.05, 7)], place, 20), out=out(0, 0, 0.3))
 
@@ -156,6 +179,10 @@ def add(B, top):
     for name, (cx, cz) in B.CABLES.items():
         place = up(TANK_TOP, cz, cx)
         node(f'{name}-cable-cap', top, place.translation, slab(Geo(), RUB, fillet([Vector(p) for p in ((-9, -20), (9, -20), (9, 20), (-9, 20))], 7, 3), 4, place @ T_((0, 0, -0.4)), (), 0.8), out=out(0, 0.05))
+    # The drive motor's comes in at the rear: a flat seal around its room.
+    c = B.L['motorCable']
+    place = behind(c['up'], -c['rear'], c['left'])
+    node('motor-cable-cap', top, place.translation, slab(Geo(), RUB, fillet([Vector(p) for p in ((-41, -27), (41, -27), (41, 27), (-41, 27))], 9, 3), 2.4, place @ T_((0, 0, -1.2)), [fillet([Vector(p) for p in ((-36, -22), (36, -22), (36, 22), (-36, 22))], 5, 3)], 0.5), out=out(0, 0, -0.05))
     m = SHEET
     place = up(181.4, -30, 176)
     geo = slab(Geo(), m, fillet([Vector(p) for p in ((-8, -30), (8, -30), (8, 24), (-8, 24))], 4, 2), 1.8, place, [circle(0, -20, 3.4, 14), circle(0, 14, 3.4, 14)], 0.3)
@@ -167,6 +194,12 @@ def add(B, top):
     slab(geo, m, fillet([Vector(p) for p in ((0, -8), (40, -6), (40, 6), (0, 8))], 3, 2), 1.8, place @ frame((0, 30, 0), (0, 0, 1), (1, 0, 0)), [circle(31, 0, 3.2, 12)], 0.3)
     geo.details.update(['pressing'])
     node('transaxle-cable-bracket-2', top, place.translation, geo, out=out(0, 0.12, 0.04))
+
+
+def _bar(e, half):
+    """A strip from the middle out to `e`."""
+    side = Vector((-e.y, e.x)).normalized() * half
+    return [-side, e - side, e + side, side]
 
 
 def o_ring(place, inner, thick):
@@ -221,6 +254,6 @@ MEANT = [
     ('oil-pump-cover-seal', 'oil-pump-cover$'), ('oil-pump-cover-seal', 'transaxle-rear-cover'), ('oil-pump-cover-plug', 'oil-pump-cover'), ('look-oil-pump-cover-plug', 'oil-pump-cover'),
     ('generator-shaft-ring', 'look-power-split-sun'), ('motor-shaft-ring', 'look-motor-sun'), ('counter-gear-shim', 'transaxle-housing'), ('differential-shim', 'transaxle-housing'), ('counter-gear-shim', 'bearing-counter-right'), ('differential-shim', 'bearing-differential-right'),
     ('look-parking-lock-lever', 'parking-'), ('parking-rod-sleeve', 'look-parking-rod'), ('look-parking-rod', 'look-parking-lock-lever'), ('parking-stopper', 'transaxle-housing'), ('parking-stopper', 'transaxle-case'), ('parking-pawl-spring', 'parking-pawl'), ('parking-pawl-spring', 'look-parking-pawl'), ('look-parking-lock-lever', 'transaxle-case'), ('parking-shaft-', 'transaxle-case'),
-    ('parking-motor', 'parking-motor'), ('look-parking-motor-bolt-', 'parking-motor'), ('look-parking-motor-bolt-', 'transaxle-case'), ('parking-motor-seal', 'transaxle-'), ('parking-motor$', 'look-parking-lock-lever'), ('parking-detent-spring', 'transaxle-housing'),
+    ('parking-motor', 'parking-motor'), ('look-parking-motor-bolt-', 'parking-motor'), ('look-parking-motor-bolt-', 'transaxle-case'), ('parking-motor-seal', 'transaxle-'), ('parking-motor$', 'look-parking-lock-lever'), ('parking-motor$', 'transaxle-case'), ('parking-detent-spring', 'transaxle-housing'), ('parking-detent-spring', 'transaxle-case'),
     ('transaxle-cable-bracket-', 'transaxle-'), ('generator-cable-cap', 'transaxle-'), ('motor-cable-cap', 'transaxle-'), ('generator-cable-cap', 'generator-cable$'), ('motor-cable-cap', 'motor-cable$'),
 ]

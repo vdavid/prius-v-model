@@ -335,5 +335,15 @@
     "title": "Makers' sizes of the engine's small parts, by Toyota number: febi, Blue Print, Ajusa, Metelli, TRW",
     "url": "https://carparts247.co.uk",
     "note": "Read by `parts sizes`, kept in private/sizes"
+  },
+  "transaxle-photos": {
+    "title": "Eight photos of used P410 transaxles, three of them from a Prius Plus, fitted together",
+    "url": "https://www.autoparts-24.com",
+    "note": "119 points, 2.8 px off on average, by blender/photos.mjs in assemblies/transaxle. The plate of maguire-gen3 sets the scale. Kept in private/photos/by-number/30900-47060 and -47073"
+  },
+  "toyota-d0h": {
+    "title": "Toyota's instructions for recall D0H: changing the brake booster's pump on a 2010 Prius, 27 pages",
+    "url": "https://attachments.priuschat.com/attachment-files/2020/10/196057_153405_D0H-TechnicalInstructions_Brake_Booster_Pump_Replacement.pdf",
+    "note": "Drawings of the bay under the brake fluid's tank: which way the pump lies, its two nuts, its bracket, and the fuel tubes beside it. No sizes"
   }
 }

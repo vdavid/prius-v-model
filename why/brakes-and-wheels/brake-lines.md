@@ -33,7 +33,7 @@ Fluid can't be squeezed, so a push at one end is a push at the other, around any
 
 ## The pump
 
-- `brake-pump`: makes the pressure and stores it. The engine often stands still, so there's no vacuum to help the foot. (likely)
+- `brake-pump`: lies on its side below the booster, since the booster needs the place by the pedal. Makes the pressure and stores it. The engine often stands still, so there's no vacuum to help the foot. (likely)
   - **Compared, usual for hybrids**: In an ordinary car, the engine sucks air out of a big round can behind the pedal, and that helps the foot. This engine is too often off for that. One hears the pump when the driver's door opens. (likely)
 - `brake-pump-bracket`, `brake-pump-strap`: hold it to the body. (likely)
 - `brake-pump-bush`, `brake-pump-collar`, `brake-pump-cushion`: rubber, since one would hear it buzz when a door opens. The collar keeps the rubber from being crushed. (likely)

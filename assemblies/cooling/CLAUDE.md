@@ -19,6 +19,7 @@ From the drawings for this car. Read them again before you change it: the dashed
 - **Sizes**: both cores are published. Frame and fans are scaled from that in two photos, ± 10 mm. Nothing is published for the pumps.
 - **Places seen in photos**, ± 8: the engine's tank and cap, the hose along the front with its branch, and the hose from the inverter's left to its tank.
 - **Seen from below**, in NHTSA's photo (`frame/underbody.mjs`), so across and along the car ± 15, and in height a guess, ± 50: the radiator by its frame's two bolts, the hybrid pump, the drain plug, and three hoses: both of the radiator's, and hose 4 between the transaxle's two rooms.
+- **The transaxle's four pipes** are measured ([photos.mjs](../transaxle/photos.mjs)), so hoses 3, 4, and 5 start and end at the right height. Hose 4 passes in front of the parking motor, as on a used one from a Prius Plus.
 - **By reasoning only**: engine pump and thermostat ± 25. A photo from below shows the lower hose arriving where the thermostat is here.
 - **Hoses whose way is only a guess between two ends** are marked `ends` in `ROUTES`, and `rough` in the parts list: seven of fourteen. They keep 3 mm from all else, which says that such a way exists, and not that it's the real one.
 - **Left out**: the condenser of the air conditioning in front, and the heater's hoses. Foam strips and the throttle's hoses are in [engine-outside](../engine-outside/CLAUDE.md).

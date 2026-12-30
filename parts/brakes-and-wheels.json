@@ -3247,7 +3247,7 @@
           "accuracy": "rough",
           "look": {"grade": "plain", "by": "builder", "photo": "pedals/pump-3.jpg", "view": [0, 89, 0], "triangles": 9028, "why": "The real block is a casting with many bosses and ports; ours is boxes"},
           "nodes": ["brake-pump"],
-          "missing": ["Its place in the engine bay: no photo shows it, ± 150 mm", "Its size: four photos of used ones with this number show its shape, without a scale"]
+          "missing": ["Its place: Toyota's drawings (toyota-d0h) show that it lies across the car under the booster, its cans to the left, but no distances: ± 50 mm", "Its size: four photos of used ones with this number show its shape, without a scale"]
         },
         {
           "id": "brake-pump-bracket",

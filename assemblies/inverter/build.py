@@ -7,6 +7,7 @@ Two frames, both in mm: the bay's (blender/bay.py), and `INV`, the inverter's ow
 lid. It sits tilted forward by 18 degrees, so `INV` leads into the bay. Sizes in it were read off a laser scan of the same casting
 (docs/measurements/inverter.md), as places and diameters of features. The scan's surface isn't in here.
 """
+import json
 import math
 import os
 import sys
@@ -278,7 +279,11 @@ def rings(line, half, n=24):
 
 DC = [(245, 781, 317), (249, 794, 285), (250, 806, 250), (253, 812, 226), (262, 822, 195), (270, 829, 165), (276, 828, 130), (276, 822, 105), (268, 806, 78), (262, 770, 58), (262, 720, 50)]
 GEN = [(332, 788, 288), (326, 779, 268), (310, 766, 254), (285, 758, 240), (255, 750, 218), (233, 746, 196), (216, 731, 170), (210, 712, 142), (210, 688, 128), (216, 655, 136), (224, 625, 142)]
-MOT = [(430, 788, 288), (415, 779, 264), (392, 773, 246), (360, 760, 240), (325, 744, 242), (292, 722, 232), (272, 700, 212), (262, 676, 194), (256, 650, 188), (254, 625, 190)]
+with open(os.path.join(HERE, '../transaxle/layout.json'), encoding='utf8') as _file:
+    _case = json.load(_file)['motorCable']
+# The middle of the flange on the transaxle's rear side. From the transaxle's frame into the bay's.
+REAR_ROOM = Vector((60.5 + _case['left'], 397 + _case['up'], 199 - _case['rear']))
+MOT = [(430, 788, 288), (415, 779, 264), (392, 773, 246), (360, 760, 240), (325, 744, 242), (292, 722, 232), (272, 700, 212), (264, 672, 180), (252, 644, 130), (226, 616, 60), (208, 588, -10), (206, 548, -76), (226, 500, -112), (264, 462, -118), (302, 444, -112), (334, 446, -98), REAR_ROOM + Vector((0, -8, -80))]
 
 
 def high_voltage():
@@ -311,6 +316,17 @@ def cable_foot(g, at):
     revolve(g, 'plastic-black', [(11, 22), (15, 22), (14, 34), (11, 36)], place, 28)
 
 
+def cable_shoe(g):
+    """The drive motor's cable ends in a long cast shoe on the transaxle's rear side: wide at its flange with four bolts, and round at its end."""
+    place = toward(REAR_ROOM + Vector((0, 0, -1.4)), (0, 0, -1), (0, 1, 0))  # its x up
+    slab(g, A, fillet([Vector(p) for p in ((-46, -24), (-30, -34), (30, -34), (48, -26), (48, 26), (30, 34), (-30, 34), (-46, 24))], 7, 3), 8, place, bevel=0.8)
+    oval = lambda h, w, z: [place @ Vector((h * math.copysign(abs(math.cos(t)) ** 0.7, math.cos(t)), w * math.copysign(abs(math.sin(t)) ** 0.7, math.sin(t)), z)) for t in [2 * math.pi * k / 32 for k in range(32)]]
+    loft(g, A, [oval(36, 23, 6), oval(35, 22, 20), oval(32, 20, 62), oval(30, 18.5, 66), oval(22, 13, 66.5)], (True, True))
+    revolve(g, 'plastic-black', [(11, 64), (15, 64), (14, 84), (11, 86)], place @ I(-8, 0, 0), 28)
+    for x, y in ((38, -25), (38, 25), (-37, -25), (-37, 25)):
+        D.bolt(g, place @ Vector((x, y, 8)), Vector((0, 0, -1)), 6)
+
+
 def motor_cable(points, socket):
     """One of the two cables to the transaxle: an aluminum shoe bolted to the inverter, a steel braid, and three wires in an orange sleeve."""
     g = Geo()
@@ -332,7 +348,10 @@ def motor_cable(points, socket):
     tail = [p for p, (d, _) in zip(line, whole) if d >= 54]
     hose(g, tail, 23, 3, 'cable-orange', ridge=1.2, pitch=6)
     lathe(g, 'plastic-black', [(12, 0), (14, 1), (14, 11), (12, 12)], toward(tail[0], tail[1] - tail[0]), 20)
-    cable_foot(g, Vector(points[-1]))
+    if socket == OVAL[0]:
+        cable_shoe(g)
+    else:
+        cable_foot(g, Vector(points[-1]))
     return g
 
 
@@ -407,7 +426,7 @@ def tray():
         rows.append([p + side * a + top * b for a, b in ((-w, -8), (-w, 0), (-w * 0.4, 0), (-w * 0.3, 3), (w * 0.3, 3), (w * 0.4, 0), (w, 0), (w, -8))])
     skin(g, m, rows)
     # The shelf under the tank, with its brace.
-    slab(g, m, fillet([(-50, -200), (48, -200), (56, -120), (56, -54), (-36, -54), (-50, -110)], 10), 2.2, toward((372, 701, 0), (0, 1, 0), (1, 0, 0)), [circle(-20, -150, 13), circle(28, -110, 9)], bevel=0.5)
+    slab(g, m, fillet([(-50, -200), (48, -200), (70, -158), (88, -148), (90, -114), (60, -112), (30, -106), (-36, -96), (-50, -110)], 7), 2.2, toward((372, 646.6, 0), (0, 1, 0), (1, 0, 0)), [circle(-20, -150, 13), circle(75, -130, 4.6, 14)], bevel=0.5)
     for p in foot:
         lathe(g, 'steel-zinc-plated', [(7, -8), (7, -2)], toward(p, up), 6)
     return g
@@ -416,7 +435,11 @@ def tray():
 # ---------------------------------------------------------------- The tank, in the bay's frame
 
 CAP_AT = size((345, 862, 173), 'measured', 'the neck: two photos and the scan')
-TANK = size({'x': (317, 435), 'z': (118, 205), 'low': 708, 'seam': 789, 'high': 860}, 'measured', 'x, front, and top by scan and photos. Its rear has to clear the brake fluid tank, and its foot is by a used one\'s proportions')
+TANK = size({'x': (317, 435), 'z': (118, 205), 'low': 692, 'seam': 778, 'high': 860}, 'measured', 'x with the seam\'s rim, front, and top by scan and photos. Its body is 104 wide and 1.6 times as high, by three photos of a used one. By those it\'s also 108 deep, and the brake fluid tank leaves 87')
+# Both nozzles are on its left side: where they leave the wall, and their way. The upper one is metal, and set into the wall.
+TANK_UP, TANK_LOW = size((Vector((422, 742, 160)), Vector((420, 706, 174))), 'measured', 'the same photos, ± 8')
+TANK_WAY = Vector((0.8, -0.2, 0.57)).normalized()
+ARM = size(Vector((447, 652, 130)), 'measured', 'the lower arm\'s hole, below the rear edge and outside of the left side: the same photos, ± 10')
 UP = toward((0, 0, 0), (0, 1, 0), (1, 0, 0))
 
 
@@ -424,7 +447,7 @@ def tank_shape(inset, top=None):
     """The rows of the tank's outline, `inset` in from its wall, up to `top`: for the tank, and for its fluid."""
     x0, x1 = TANK['x']
     z0, z1 = TANK['z']
-    rows = [(TANK['low'], 16, 16, 12), (TANK['low'] + 4, 10, 10, 14), (TANK['low'] + 14, 6, 7, 15), (TANK['seam'] - 3, 5, 5, 16), (TANK['seam'] + 3, 5, 5, 16), (TANK['high'] - 26, 7, 8, 16), (TANK['high'] - 9, 10, 12, 16), (TANK['high'] - 2, 16, 18, 14), (TANK['high'], 24, 26, 10)]
+    rows = [(TANK['low'], 18, 16, 12), (TANK['low'] + 4, 12, 10, 14), (TANK['low'] + 14, 8, 7, 15), (TANK['seam'] - 3, 7, 5, 16), (TANK['seam'] + 3, 7, 5, 16), (TANK['high'] - 26, 8, 8, 16), (TANK['high'] - 9, 11, 12, 16), (TANK['high'] - 2, 17, 18, 14), (TANK['high'], 24, 26, 10)]
     out = []
     for k, (y, a, b, r) in enumerate(rows):
         last = top and y >= top
@@ -448,16 +471,27 @@ def tank():
     z0, z1 = TANK['z']
     round_ = lambda r, low, high: revolve(Geo(), m, [(0, low), (r, low), (r, high), (0, high)], UP @ I(CAP_AT[0], -CAP_AT[2], CAP_AT[1]), 28)
     high = lambda rows: [(y - (WALL if k == len(rows) - 1 else 0), *rest) for k, (y, *rest) in enumerate(rows)]
-    pipe, way = Vector((x1 - 12, 772, 174)), Vector((0.5, -0.4, 0.77)).normalized()
+    pipe, way = TANK_UP, TANK_WAY
     # The metal pipe is set into its wall.
-    vessel(g, m, [stack(Geo(), m, UP, tank_shape(0), 5), round_(20, -16, 12)], [stack(Geo(), m, UP, high(tank_shape(WALL)), 5), round_(17, -20, 13)], [neck((x1 - 30, 728, z1 - 12), (0.55, -0.35, 0.75), 19.6, 15, 40)], [revolve(Geo(), m, [(0, -2), (9, -2), (9, 40), (0, 40)], toward(pipe, way), 24)])
+    vessel(g, m, [stack(Geo(), m, UP, tank_shape(0), 5), round_(20, -16, 12)], [stack(Geo(), m, UP, high(tank_shape(WALL)), 5), round_(17, -20, 13)], [neck(TANK_LOW, way, 19.6, 15, 40)], [revolve(Geo(), m, [(0, -2), (9, -2), (9, 40), (0, 40)], toward(pipe, way), 24)])
     ring = lambda by, y: [Vector((p.x, y, -p.y)) for p in rect(x0 + 5 - by, x1 - 5 + by, -(z1 - 5 + by), -(z0 + 5 - by), 16 + by, 5)]
     D.label(g, toward((x1 - 5.6, TANK['seam'] + 32, (z0 + z1) / 2), (1, 0, 0), (0, 1, 0)), 'inverter-coolant', 50)
     loft(g, m, [ring(-0.5, TANK['seam'] - 2.5), ring(5, TANK['seam'] - 2), ring(5, TANK['seam'] + 2), ring(-0.5, TANK['seam'] + 2.5), ring(-0.5, TANK['seam'] - 2.5)], (False, False))
     # The front tab on the tray's arm, and the foot at the rear.
     tab(g, m, (351, 748, 215), (0, 0, 1), (0, 1, 0), 30, 24, 5, 7, 15)
     box(g, m, 341, 361, 758, 782, 198, 219, 2)
-    tab(g, m, (376, 706, 72), (0, 1, 0), (0, 0, 1), 58, 24, 6, 7, 15)
+    # The lower arm leaves the bottom's rear edge on the nozzles' side, goes down, and bends outward to a flat foot.
+    shape = [Vector((410, 700, 129)), Vector((410, 684, 128)), Vector((412, 668, 129)), Vector((419, 656.5, 130)), Vector((432, 653, 130)), ARM + Vector((-8, 0, 0))]
+    line = spline(shape, 5)
+    rows = []
+    for i, p in enumerate(line):
+        d = (line[min(i + 1, len(line) - 1)] - line[max(0, i - 1)]).normalized()
+        side, n = Vector((0, 0, 1)), d.cross(Vector((0, 0, 1))).normalized()
+        w = 12
+        rows.append([p + side * a + n * b for a, b in ((-w, -3), (w, -3), (w, 3), (-w, 3))])
+    loft(g, m, rows, (True, True))
+    slab(g, m, circle(0, 0, 13, 28), 6, toward(ARM - Vector((0, 3, 0)), (0, 1, 0)), [circle(0, 0, 5, 16)], 0.6)
+    revolve(g, 'steel-zinc-plated', [(4.2, -3.4), (5.2, -3.4), (5.2, 3.4), (4.2, 3.4)], toward(ARM, (0, 1, 0)), 20)
     spout(g, 'aluminum-machined', pipe, way, 19.6, 15.6, 46)
     for y in (806, 768):
         box(g, m, 352, 376, y - 0.8, y + 0.8, z1 - 7, z1 - 4.2, 0.3)
@@ -518,8 +552,8 @@ def build():
     bolts('motor-cable-bolt', root, [(x, 85, 88.2) for x in (-46, 36, 52, 134)], z, 'bolt-9167380622', INV, [0.05, 0.18, -0.24])
     bolts('high-voltage-cable-bolt', root, [(-122, 85, 84), (-64, 85, 84)], z, 'bolt-9167380622', INV, [-0.1, 0.2, -0.24])
     bolts('inverter-tray-bolt', root, [(x, y, -46) for x, y in FEET], z, 'bolt-9167180820', INV, [0, 0.03, 0.0])
-    bolts('inverter-tank-bolt', root, [(351, 748, 220.3), (376, 712.3, 72)][:1], (0, 0, 1), 'bolt-9167380622', way=[0.06, 0.12, -0.33])
-    bolts('inverter-tank-foot-bolt', root, [(376, 712.3, 72)], (0, 1, 0), 'bolt-9167380622', way=[0.06, 0.18, -0.44])
+    bolts('inverter-tank-bolt', root, [(351, 748, 220.3)], (0, 0, 1), 'bolt-9167380622', way=[0.06, 0.12, -0.33])
+    bolts('inverter-tank-foot-bolt', root, [ARM + Vector((0, 3.4, 0))], (0, 1, 0), 'bolt-9167380622', way=[0.06, 0.18, -0.44])
 
 
 if __name__ == '__main__':

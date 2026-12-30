@@ -2361,22 +2361,6 @@
 	},
 	{
 		"pair": [
-			"look-parking-rod$",
-			"transaxle-case$"
-		],
-		"most": 2.5,
-		"why": "The parking lock's room is by eye: nobody shows it"
-	},
-	{
-		"pair": [
-			"parking-motor$",
-			"transaxle-case$"
-		],
-		"most": 2,
-		"why": "Its flange lies on the rough casting"
-	},
-	{
-		"pair": [
 			"crank-position-sensor$",
 			"oil-way-ring$"
 		],
