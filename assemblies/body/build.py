@@ -242,10 +242,10 @@ def bumpers():
     panel(geo, ring, PAINT, front_bumper(), holes=[slot()], gap=GAP, mirror=True, grid=14, flange=26)
     # Its top runs on below the hood's edge, to where the cover over the radiators begins, as photos of this car with its hood open show.
     lip = L['hood-front'][L['hood-front'][:, 0] < 560][::-1]
-    back = np.array([[0, 805, 2114], [212, 806, 2095], [357, 808, 2043], [450, 810, 2008], [556, 812, 1960]], float)
+    back = np.array([[0, 805, 2114], [80, 805, 2109], [160, 806, 2098], [240, 806, 2079], [300, 807, 2063], [357, 808, 2046], [450, 810, 2011], [507, 811, 1989], [556, 812, 1966]], float) + [0, 0, 6.5]  # just before the rubber
     # Round where it leaves the front, then flat.
     foot = np.stack([lip[:, 0], *(np.interp(lip[:, 0], back[:, 0], back[:, k]) for k in (1, 2))], 1)
-    shelf(geo, [lip + [0, -3.5, 2], lip + [0, -6, -3], lip * [1, 0.4, 0.4] + foot * [0, 0.6, 0.6] + [0, -4, 0], foot, foot + [0, -12, -2]])
+    shelf(geo, [lip + [0, -3.5, 2], lip + [0, -6, -3], lip * [1, 0.4, 0.4] + foot * [0, 0.6, 0.6] + [0, -4, 0], foot + [0, 0, 1.5], foot + [0, -2.5, 1.5]])
     node('front-bumper', 'body', car([0, 600, 2200]), geo)
     geo = Geo()
     # The reflector sits in a shallow pocket that opens toward the car's middle.
@@ -259,6 +259,9 @@ def bumpers():
     xs = np.linspace(0, 1, 40)
     along_ = lambda line: np.stack([np.interp(xs, np.linspace(0, 1, len(line)), line[:, k]) for k in range(3)], 1)
     rows = [along_(face), along_(edge) + [0, -0.5, 1], along_(edge) + [0, 2, 3.5], along_(edge) + [0, 4.5, 9], along_(foot) + [0, -14, 6], along_(foot) + [0, -10, 60]]
+    # Below the tailgate's edge by the usual gap, also at its corner, where rain has to get out.
+    for row in rows[1:4]:
+        row[:, 1] = np.minimum(row[:, 1], along_(foot)[:, 1] - 16)
     shelf(geo, rows)
     node('rear-bumper', 'body', car([0, 500, -2250]), geo)
     geo = Geo()

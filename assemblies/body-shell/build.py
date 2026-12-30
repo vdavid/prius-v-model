@@ -244,6 +244,9 @@ def wheel_houses(geo, ends=(1390, -1390), flips=(1, -1)):
         far = np.hypot(lip[:, 1] - 326, lip[:, 2] - z)
         cross = lambda x, r_: [[a, 326 + q * math.sin(b), z + q * math.cos(b)] for a, q, b in zip(np.broadcast_to(x, len(t)), np.broadcast_to(r_, len(t)), t)]
         tunnel = np.maximum(r, far + 4)
+        if not front:
+            # The 12 V battery stands right behind it.
+            tunnel = np.where(np.sin(t) > 0.3, np.minimum(tunnel, 374), tunnel)
         along, up = tunnel * np.cos(t), np.sin(t) > 0
         if front:
             # At full lock the tire's edge comes in to 488 mm from the middle. Above the wheel the liner ends at the spring.

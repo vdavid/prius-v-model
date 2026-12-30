@@ -26,6 +26,7 @@ export const WAYS = {
 	'rear-door-window-turn': [...OUTSIDE, ...CABIN, 'wiring'],
 	'hood-turn': [...OUTSIDE, ...BAY],
 	'tailgate-turn': [...OUTSIDE, ...REAR],
+	'fuel-lid-turn': ['body', 'body-shell', 'outside-fittings', 'fuel'],
 };
 
 const given = process.argv.slice(2);
