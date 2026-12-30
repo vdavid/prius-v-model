@@ -31,7 +31,7 @@ def I(x=0, y=0, z=0):
 FUSE_AT = size((646, 806, 199), 'measured', 'the lid\'s rim and corners in three photos of this car with known cameras, ± 6')
 LEAN = size(11, 'measured', 'the lid is 44 mm lower in front than at the rear')
 FUSE = toward(FUSE_AT, (0, math.cos(math.radians(LEAN)), math.sin(math.radians(LEAN))), (1, 0, 0))
-LID = size([(-78, 117), (58, 117), (68, 100), (64, -108), (52, -118), (-52, -118), (-62, -108), (-61, 82), (-70, 92), (-78, 94)], 'measured', 'its outline from above, in the same photos: it steps out at its rear corner beside the engine computer')
+LID = size([(-78, 117), (54, 117), (61, 100), (60, -108), (50, -118), (-52, -118), (-62, -108), (-61, 82), (-70, 92), (-78, 94)], 'measured', 'its outline from above, in the same photos: it steps out at its rear corner beside the engine computer')
 
 
 def around(by=0):
@@ -308,6 +308,8 @@ def booster():
         cuts += [closed(at + way * 6, -way, 4.5, 14), closed(at - way * 5, foot - (at - way * 5), 3.4, (foot - at).length)]
     # In front, the tubes' ports open into a wider room. In the real one valves sit between them.
     cuts.append(drum(Geo(), ALU, q(0, 0, 176), (0, 0, 1), 18, 40, 0.1))
+    # The chamber on top is a cylinder with a piston and springs, not a rod of metal: its lid is 48 across.
+    cuts.append(drum(Geo(), ALU, q(-58, 66, 58), (1, 0, 0), 23, 104, 1))
     shapes += [closed(at + Vector((-1, 0, 0)), (1, 0, 0), 7.8, 12) for at in TUBE_PORTS]
     cuts += [closed(at + Vector((-4, 0, 0)), (1, 0, 0), 6, 34) for at in TUBE_PORTS]
     g = cast(Geo(), ALU, shapes, 15000, cuts, voxel=1.7, soften=3)
@@ -320,7 +322,9 @@ def booster():
             lathe(g, 'steel-zinc-plated', [(4, -30), (4, 4)], B @ I(a, b, 0), 12)
     # Its computer hangs below, with ribs and the wide plug on the car's left.
     box(g, 'aluminum-machined', BOOSTER[0] - 48, BOOSTER[0] + 40, BOOSTER[1] - 62, BOOSTER[1] - 47, BOOSTER[2] + 40, BOOSTER[2] + 156, 1)
-    box(g, ALU, BOOSTER[0] - 50, BOOSTER[0] + 42, BOOSTER[1] - 92, BOOSTER[1] - 61, BOOSTER[2] + 34, BOOSTER[2] + 160, 4, 2)
+    down = UP @ I(BOOSTER[0] - 4, -BOOSTER[2] - 97, BOOSTER[1] - 92)
+    pillow(g, ALU, down, rect(-46, 46, -63, 63, 5), 0, 31, edge=3)
+    D.insides(g, ALU, down, rect(-46, 46, -63, 63, 5), 0, 31)
     for k in range(14):
         z = BOOSTER[2] + 44 + 8 * k
         box(g, ALU, BOOSTER[0] - 44, BOOSTER[0] + 36, BOOSTER[1] - 98, BOOSTER[1] - 90, z - 1.2, z + 1.2, 0.5)

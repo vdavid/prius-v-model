@@ -7027,7 +7027,7 @@
           "accuracy": "rough",
           "nodes": ["egr-valve"],
           "removal": {"after": ["egr-pipe"], "out": [0.1, 0.1, 0], "how": "Unplug it. Three nuts and two bolts.", "source": "reasoning catalog-drawings"},
-          "missing": ["Its body: from four photos that nobody fitted. Its place: ± 15 mm", "The moving valve inside isn’t modeled"]
+          "missing": ["Its body: by a drawing and photos that nobody fitted. Its place along the car: ± 15 mm", "The moving valve inside isn’t modeled"]
         },
         {
           "id": "egr-cooler",

@@ -102,7 +102,7 @@ export const SYSTEMS = {
 			'hose from the throttle to the cooler': { at: bay(-8, 608, 352), in: 'throttle-water-hose-2' },
 			'exhaust gas cooler': { at: bay(129, 709, -18), in: 'egr-cooler' },
 			'upper tank hose': { at: bay(-466, 746, 420), in: 'coolant-tank-hose-upper' },
-			'branch of the bleed hoses': { at: bay(-322, 745, 488), in: 'coolant-tee' },
+			'branch of the bleed hoses': { at: bay(-316, 754, 520), in: 'coolant-tee' },
 			'long bleed hose': { at: bay(30, 690, 568), in: 'coolant-bleed-hose-long' },
 			'radiator\'s bleed hose': { at: bay(100, 686, 594), in: 'coolant-bleed-hose-radiator' },
 			'hose from the engine': { at: [80, 690, 1430], in: 'heater-hose-in' },
@@ -427,7 +427,7 @@ export const SYSTEMS = {
 			'rear silencer': { at: [-445, 345, -1700], in: 'tail-pipe' },
 			'tailpipe\'s end': { at: [-460, 343, -2060], in: 'tail-pipe' },
 			'exhaust gas cooler': { at: bay(124.8, 681, -111), in: 'egr-cooler' },
-			'pipe to the intake': { at: bay(106, 737, 252), in: 'egr-pipe' }
+			'pipe to the intake': { at: bay(137, 656, 244), in: 'egr-pipe' }
 		},
 		links: [
 			...[1, 2, 3, 4].map((k) => [`exhaust port ${k}`, 'where the four pipes meet']), ['where the four pipes meet', 'first can'], ['first can', 'second can'], ['second can', 'heat recovery'], ['heat recovery', 'middle silencer'], ['middle silencer', 'middle pipe'],

@@ -16,7 +16,7 @@ from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
 import bay  # noqa: E402
-from bay import bolts, drum, part, toward  # noqa: E402
+from bay import pillow, bolts, drum, part, toward  # noqa: E402
 from engine import in_car as on_engine  # noqa: E402
 from kit import Geo, begin, box, carve, cast, circle, fillet, finish, loft, node, revolve, size, slab  # noqa: E402
 
@@ -24,7 +24,7 @@ BLACK, IRON, ALU, RUB, BARE, ZINC = 'paint-black', 'iron-cast', 'aluminum-cast',
 
 FRONT = size(Vector((85, 281, 1829)), 'measured', 'its bushing: across and along by the frame\'s point, ± 35 and 40. The height is its own size on the front member')
 REAR = size(Vector((85, 352, 1226)), 'measured', 'its bushing: across by the frame\'s point, ± 16. It has to clear the steering rack below, so the height is a guess')
-RIGHT = size(Vector((-401, 815, 1658)), 'measured', 'the nut on top, in a photo of this very car, ± 5')
+RIGHT = size(Vector((-416, 755, 1632)), 'measured', 'its stud, whose top ends at 783, in two photos of this very car with known cameras, ± 6')
 LEFT = size(Vector((356, 626, 1545)), 'guessed', 'over the transaxle, below the inverter: the only free room there. No photo shows it in place')
 FRONT_SIZE = size({'wide': 70, 'hole': 14, 'apart': 95}, 'published', 'makers of the front mount')
 
@@ -148,9 +148,11 @@ def rear_damper():
 
 # ---------------------------------------------------------------- On the right, at the engine's chain end
 
-SHELF = size([(-396, 1631), (-401, 1658), (-409, 1682)], 'measured', 'three bolts in a row on top of the bracket: the middle and the front one in the photo of this car\'s bay, ± 6')
-TOP = 787
-ON_COVER = size([(-49, 133), (-132, 108), (-66, 48)], 'measured', 'the rear upper one shows in the same photo, ± 8. The other two are guesses. y and z on the timing cover')
+SHELF = size([(-415, 1574), (-416, 1632), (-431, 1649)], 'measured', 'the bolt behind, the stud, and what holds the front corner, in the same photos: ± 6')
+TOP = size(731, 'measured', 'so that the bolt\'s head and the stud\'s end are as high as there: 766 and 783, ± 5')
+# The aluminum arm's outline from above, in the same photos: x and z.
+ARM = size([(-437, 1551), (-446, 1578), (-461, 1591), (-461, 1636), (-440, 1656), (-409, 1652), (-398, 1621), (-405, 1594), (-399, 1573), (-406, 1557), (-420, 1549)], 'measured', 'see above, ± 5')
+ON_COVER = size([(-124, 133), (-207, 108), (-141, 48)], 'guessed', 'below the arm: nothing of the bracket shows above it in the photos. y and z on the timing cover')
 
 
 def right_bracket():
@@ -178,18 +180,23 @@ def right_mount():
     """An aluminum arm on the bracket goes into a steel cup with rubber. The cup stands on three legs on the body."""
     x, y, z = RIGHT
     geo, base = Geo(), TOP + 0.2
-    arm = [revolve(Geo(), ALU, [(0, 0), (13.5, 0), (12.5, 22), (0, 22)], toward((a, base, b), (0, 1, 0)), 24) for a, b in SHELF]
-    arm += [Geo().put(box(Geo(), ALU, -9, 9, 0, 17, 0, 64, 2), toward((SHELF[0][0], base, SHELF[0][1]), Vector((SHELF[2][0] - SHELF[0][0], 0, SHELF[2][1] - SHELF[0][1])), (1, 0, 0))), box(Geo(), ALU, -462, x, base + 3, base + 19, z - 20, z + 16, 4)]
-    cast(geo, ALU, arm, 5000, [revolve(Geo(), ALU, [(0, -2), (6.3, -2), (6.3, 40), (0, 40)], toward((a, base, b), (0, 1, 0)), 20) for a, b in SHELF], 1.5, 3)
+    # The arm: a flat casting with a rounded rim, a boss at each bolt, and a tongue into the cup.
+    flat_ = lambda points, low, high, edge: pillow(Geo(), ALU, toward((0, base, 0), (0, 1, 0), (1, 0, 0)), [Vector((a, -b)) for a, b in points], low, high, edge=edge)
+    tongue = [(-512, 1594), (-512, 1632), (-452, 1636), (-452, 1590)]
+    arm = [flat_(fillet([Vector(p) for p in ARM], 7, 3), 0, 17, 4), flat_(tongue, 1, 15, 3)]
+    arm += [revolve(Geo(), ALU, [(0, 0), (14.5, 0), (14.5, 18), (13, 20), (0, 20)], toward((a, base, b), (0, 1, 0)), 28) for a, b in SHELF[:2]]
+    arm.append(revolve(Geo(), ALU, [(0, 0), (8, 0), (7, 19), (0, 19)], toward((-424, base, 1596), (0, 1, 0)), 20))
+    holes = [revolve(Geo(), ALU, [(0, -2), (r, -2), (r, 40), (0, 40)], toward((a, base, b), (0, 1, 0)), 20) for a, b, r in (*((a, b, 6.3) for a, b in SHELF), (-424, 1596, 4))]
+    cast(geo, ALU, arm, 7000, holes, 1.5, 3)
     # The cup: a pressed shell, open toward the engine, with rubber around the arm's end.
-    cx, cz = -468, z - 15
-    ring_ = lambda grow, h, r: [Vector((p.x, h, p.y)) for p in fillet([Vector(q) for q in ((cx - 34 - grow, cz - 42 - grow), (cx + 30 + grow, cz - 42 - grow), (cx + 30 + grow, cz + 42 + grow), (cx - 34 - grow, cz + 42 + grow))], r, 5)]
-    shell = loft(Geo(), BLACK, [ring_(0, 768, 12), ring_(0, 836, 12), ring_(-5, 846, 12), ring_(-16, 851, 10)])
-    room = loft(Geo(), BLACK, [ring_(-3, 760, 10), ring_(-3, 834, 10), ring_(-9, 843, 9), ring_(-18, 847, 8)])
-    carve(geo, BLACK, [shell], [room, box(Geo(), BLACK, cx + 10, cx + 50, base - 8, base + 32, cz - 21, cz + 37, 0), revolve(Geo(), BLACK, [(0, 0), (9, 0), (9, 30), (0, 30)], toward((cx, 835, cz), (0, 1, 0)), 24)])
-    carve(geo, RUB, [loft(Geo(), RUB, [ring_(-3.2, 772, 10), ring_(-3.2, 830, 10)])], [box(Geo(), RUB, -470, -420, base + 2, base + 20, z - 21, z + 17, 0), box(Geo(), RUB, cx - 20, cx + 60, base + 24, base + 34, cz - 26, cz + 26, 0)])
+    cx, cz = -500, 1613
+    ring_ = lambda grow, h, r: [Vector((p.x, h, p.y)) for p in fillet([Vector(q) for q in ((cx - 34 - grow, cz - 38 - grow), (cx + 30 + grow, cz - 38 - grow), (cx + 30 + grow, cz + 38 + grow), (cx - 34 - grow, cz + 38 + grow))], r, 6)]
+    shell = loft(Geo(), BLACK, [ring_(0, TOP - 25, 26), ring_(0, TOP + 32, 26), ring_(-5, TOP + 41, 24), ring_(-14, TOP + 45, 18)])
+    room = loft(Geo(), BLACK, [ring_(-3, TOP - 33, 24), ring_(-3, TOP + 30, 24), ring_(-8, TOP + 38, 20), ring_(-16, TOP + 41, 16)])
+    carve(geo, BLACK, [shell], [room, box(Geo(), BLACK, cx + 10, cx + 50, base - 8, base + 26, cz - 25, cz + 25, 0), revolve(Geo(), BLACK, [(0, 0), (9, 0), (9, 40), (0, 40)], toward((cx, TOP + 25, cz), (0, 1, 0)), 24)])
+    carve(geo, RUB, [loft(Geo(), RUB, [ring_(-3.2, TOP - 20, 24), ring_(-3.2, TOP + 26, 24)])], [box(Geo(), RUB, -522, -450, base, base + 17, cz - 22, cz + 23, 0), box(Geo(), RUB, cx - 20, cx + 60, base + 20, base + 25, cz - 22, cz + 22, 0)])
     # The legs, each a channel that bends down to its bolt on the body.
-    for spot, start in zip(RIGHT_FEET, ((cx - 12, 790, cz - 40), (cx - 12, 790, cz + 40), (cx - 32, 800, cz))):
+    for spot, start in zip(RIGHT_FEET, ((cx - 10, TOP + 3, cz - 34), (cx - 10, TOP + 3, cz + 34), (cx - 22, TOP - 14, cz - 2))):
         a, b = Vector(start), Vector(spot)
         mid = Vector((a.x + (b.x - a.x) * 0.5, a.y - 2, a.z + (b.z - a.z) * 0.6))
         across = Vector((b.x - a.x, 0, b.z - a.z)).normalized().cross(Vector((0, 1, 0)))
@@ -200,12 +207,12 @@ def right_mount():
     return geo
 
 
-RIGHT_FEET = size([(-484, 752, 1574), (-484, 752, 1710), (-516, 786, 1646)], 'guessed', 'three bolts, says the drawing. The coolant tank leaves only this room')
+RIGHT_FEET = size([(-520, 690, 1545), (-508, 700, 1674), (-500, 680, 1612)], 'guessed', 'three bolts, says the drawing. The coolant tank leaves only this room')
 
 
 def right_stud():
     x, y, z = RIGHT
-    return revolve(Geo(), ZINC, [(0, 748), (4, 748), (5, 750), (5, 786), (6, 787), (6, y + 21), (4.6, y + 23), (4.6, y + 27), (3, y + 28), (0, y + 28)], toward((x, 0, z), (0, 1, 0)), 20)
+    return revolve(Geo(), ZINC, [(0, TOP - 39), (4, TOP - 39), (5, TOP - 37), (5, TOP - 1), (6, TOP), (6, y + 21), (4.6, y + 23), (4.6, y + 27), (3, y + 28), (0, y + 28)], toward((x, 0, z), (0, 1, 0)), 20)
 
 
 # ---------------------------------------------------------------- On the left, over the transaxle
@@ -266,12 +273,11 @@ def build():
         long_bolt('engine-mount-rear-bolt', root, (x + 40.2, y, z), (1, 0, 0), 12, 92, 17, [0.12, 0.02, -0.16])
 
         x, y, z = RIGHT
-        part('engine-mount-right', root, (-468, 800, z), right_mount(), out=[-0.08, 0.16, 0])
-        part('engine-mount-right-bracket', root, (-395, 750, 1640), right_bracket(), out=[-0.06, 0.02, 0])
+        part('engine-mount-right', root, (-468, TOP + 13, z), right_mount(), out=[-0.08, 0.16, 0])
+        part('engine-mount-right-bracket', root, (-395, TOP - 30, 1610), right_bracket(), out=[-0.06, 0.02, 0])
         part('engine-mount-right-stud', root, RIGHT, right_stud(), out=[-0.06, 0.09, 0])
-        bolts('engine-mount-right-nut', root, [(x, TOP + 22.4, z)], (0, 1, 0), 'nut-9415121241', way=[-0.08, 0.24, 0])
-        (a, _), (c, d) = SHELF[0], SHELF[2]
-        bolts('engine-mount-right-arm-bolt', root, [(c, TOP + 22.4, d)], (0, 1, 0), 'bolt-91552l1255', way=[-0.08, 0.24, 0])
+        bolts('engine-mount-right-nut', root, [(x, TOP + 20.4, z)], (0, 1, 0), 'nut-9415121241', way=[-0.08, 0.24, 0])
+        bolts('engine-mount-right-arm-bolt', root, [(SHELF[0][0], TOP + 20.4, SHELF[0][1])], (0, 1, 0), 'bolt-91552l1255', way=[-0.08, 0.24, 0])
         bolts('engine-mount-right-foot-bolt', root, [foot_of(k) for k in range(3)], (0, 1, 0), 'bolt-91552l1230', way=[-0.08, 0.22, 0])
         spots = [Vector(on_engine(-134, b, c)) + Vector((-18.2, 0, 0)) for b, c in ON_COVER]
         bolts('engine-mount-right-bracket-bolt', root, spots, (-1, 0, 0), 'bolt-9155281080', way=[-0.16, 0.02, 0])

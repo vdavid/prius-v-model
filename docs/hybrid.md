@@ -57,10 +57,10 @@ A cast or molded part whose free surface comes from a photo, by an image-to-3D m
     - Engine coolant tank: its side photo is slanted, so the shape came out sheared, and the one from above has no depth. It showed the arch below, which is in our drawing now. Inverter coolant tank: ours lies on this car's photo within 5 mm now, and the made one adds only rounder shoulders.
     - Head cover: 13 photos, and the one from straight above came out as a thin sheet with terraces and holes. Its ribs are drawn.
     - Brake booster: from one slanted photo its upper cylinder leans over by 40 degrees. It takes Pixal3D and three fitted cameras, and `booster-a-1` to `-3` would do, but we have hardly a measured point on it.
-    - EGR valve and cooler: photos show the valve's motor opposite the cooler's flange, and ours has it at a right angle. The places come first.
+    - EGR cooler: its lean isn't known.
     - Left engine mount: thin sheets came out molten. Right one: the photos are of the 2010 Prius' mount, with other legs. Rear one: no photo by our number, only of 12371-37200.
     - Transaxle case: 36 photos in `private/photos/by-number/30900-47060`, `-47073`, and `-47084`, but its cables hide parts of it in most, and it's hollow with a lot inside.
-- **Next**: EGR valve (`egr-valve.intake-egrvalve-a-2` is made, and rich in detail) once its drawing is right. `private/photos/engine-bay/this-car-engine-bay-from-above-2026-12-30.jpg` is this very car, straight from above.
+- **Next**: EGR valve (`egr-valve.intake-egrvalve-a-2` is made, and rich in detail): its drawing has the motor and the outlet where they belong now, so it can be fused. `private/photos/engine-bay/this-car-engine-bay-from-above-2026-12-30.jpg` is this very car, straight from above.
 
 ## What we learned
 

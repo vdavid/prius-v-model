@@ -48,13 +48,22 @@ Poured in through its filler, 9.3 l of its room keep air, since they have no way
 
 ## Fuel, from the filler to the injectors
 
-11 of 11 steps of its way are open. Its closed rooms hold 52.4 l. Published: 45 l (Toyota, for the Prius Plus. The tank keeps some air above it). Cubes of 4 mm, and 40 joints looked at with 0.5 mm.
+7 of 11 steps of its way are open. Its closed rooms hold 52.3 l. Published: 45 l (Toyota, for the Prius Plus. The tank keeps some air above it). Cubes of 4 mm, and 56 joints looked at with 0.5 mm.
 
-No leaks in the rooms that are closed.
+**Has to be hollow or connected**, in order of use:
+
+1. filter > tube on the tank: blocked by `fuel-filter` (4 mm), `fuel-pump-plate` (12 mm), `fuel-tank-tube` (8 mm), first at (-0.006, 0.340, -0.637)
+2. tube on the tank > line below the floor: blocked by `fuel-tank-tube` (8 mm), `fuel-pump-plate` (12 mm), `fuel-tank` (12 mm), 88 mm of open air, `fuel-main-line` (400 mm), first at (-0.002, 0.392, -0.629)
+3. line below the floor > hose at the engine: blocked by `fuel-main-line` (1580 mm), `fuel-line-holder-bay-2` (4 mm), `fuel-hose` (424 mm), `fuel-hose-sleeve-rear` (148 mm), `fuel-hose-sleeve-front` (8 mm), first at (0.322, 0.236, 0.779)
+4. hose at the engine > rail: blocked by `fuel-hose` (80 mm), `fuel-hose-sleeve-front` (72 mm), `fuel-hose-lock-front` (20 mm), `fuel-rail` (260 mm), first at (0.110, 0.628, 1.587)
+
+**Leaks**, the widest first:
+
+- A slit 4 mm wide at (0.326, 0.396, -1.117), between `fuel-tank-breather` and `fuel-filler-pipe`. It leaves from: filler.
 
 **Through the pump into the filter**: looked at with cubes of 0.5 mm. Open and tight.
 
-**From the filter to the rail**: looked at with cubes of 0.4 mm. Open and tight.
+**From the filter to the rail**: looked at with cubes of 0.4 mm. Blocked or leaking, first at (0.110, 0.627, 1.603), where it leaks.
 
 **Into injector 1**: looked at with cubes of 0.4 mm. Open and tight.
 
@@ -64,7 +73,9 @@ No leaks in the rooms that are closed.
 
 **Into injector 4**: looked at with cubes of 0.4 mm. Open and tight.
 
-Poured in through its filler, 19.8 l of its room keep air, since they have no way up to it.
+**Pumped around, it never gets to**: rail. They're only connected the wrong way around, through the pump's inlet.
+
+Poured in through its filler, 19.7 l of its room keep air, since they have no way up to it.
 
 45.0 l stand 336 mm above the ground.
 
@@ -163,11 +174,12 @@ Poured in through its filler, 5.9 l of its room keep air, since they have no way
 
 ## Air for the cabin, half warm, to the feet
 
-13 of 13 steps of its way are open. Its closed rooms hold 47.2 l. No published volume in our documents. Cubes of 2.5 mm, and 40 joints looked at with 0.5 mm.
+13 of 13 steps of its way are open. Its closed rooms hold 47.3 l. No published volume in our documents. Cubes of 2.5 mm, and 40 joints looked at with 0.5 mm.
 
 **Leaks**, the widest first:
 
-- A slit 2 mm wide at (-0.151, 0.891, 0.872), between `heater-box` and `face-flap`, the widest of 2 spots up to 117 mm apart. It leaves from: intake.
+- A slit 2 mm wide at (-0.154, 0.769, 0.863), between `air-duct-foot-right` and `heater-box`. It leaves from: intake.
+- A slit 2 mm wide at (-0.151, 0.891, 0.872), between `heater-box` and `face-flap`, the widest of 3 spots up to 131 mm apart. It leaves from: intake.
 
 Poured in through its filler, 18.5 l of its room keep air, since they have no way up to it.
 

@@ -20,6 +20,8 @@ From the drawings for this car. Read them again before you change it: the dashed
 - **Places seen in photos**, ± 8: the engine's tank and cap, the hose along the front with its branch, and the hose from the inverter's left to its tank.
 - **Seen from below**, in NHTSA's photo (`frame/underbody.mjs`), so across and along the car ± 15, and in height a guess, ± 50: the radiator by its frame's two bolts, the hybrid pump, the drain plug, and three hoses: both of the radiator's, and hose 4 between the transaxle's two rooms.
 - **The transaxle's four pipes** are measured ([photos.mjs](../transaxle/photos.mjs)), so hoses 3, 4, and 5 start and end at the right height. Hose 4 passes in front of the parking motor, as on a used one from a Prius Plus.
+- **The engine pump's wheel** turns in the middle of its housing's round part, by two straight photos. The housing sits 20 mm lower for that.
+- **The branch of the bleed hoses and its black clip** in front of the air inlet: by two photos of this car, ± 5.
 - **The thermostat's housing sits right behind the pump**, by photos of a used pump with it still on: ± 10 across the car. It was 60 mm too far left, where the throttle is.
 - **By reasoning only**: engine pump and thermostat ± 25 in height and along the car. A photo from below shows the lower hose arriving where the thermostat is here.
 - **Hoses whose way is only a guess between two ends** are marked `ends` in `ROUTES`, and `rough` in the parts list: seven of fourteen. They keep 3 mm from all else, which says that such a way exists, and not that it's the real one.

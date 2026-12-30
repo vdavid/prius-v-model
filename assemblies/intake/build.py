@@ -466,43 +466,63 @@ def port_seals():
 
 # ---------------------------------------------------------------- Exhaust gas, back into the intake
 
-EGR = [Vector(p) for p in ((62, 706, 306), (78, 710, 303), (92, 728, 280), (106, 737, 252), (120, 749, 222), (130, 755, 196))]
-VALVE = size((144, 748, 140.5), 'measured', 'its body and screw in a photo of this car: ± 12')
+# From the manifold, below the head's water hose, to the valve's outlet. That hangs 90 mm below the motor's axis and looks to the front: the drawing
+# 250482E, and three photos of used valves for how far, ± 10.
+EGR = [Vector(p) for p in ((62, 706, 306), (80, 707, 305), (104, 699, 296), (124, 677, 274), (137, 656, 244), (141, 648, 214), (142, 647, 188))]
+EGR_WAY, EGR_EARS = Vector((0.08, 0, -1)), (0.25, 1, 0.02)
+VALVE = size((130, 752, 140.5), 'measured', 'by the motor\'s left screw, which shows in a photo of this car with a known camera: ± 8, and its depth ± 15')
 COOLER = size([(134, 742, 92), (124.2, 677.1, -124.3)], 'guessed', 'behind the valve, toward the exhaust. Its length is by photos, its lean isn\'t known')
 
 
 def egr_pipe():
     g = Geo()
     hose(g, EGR, 19, 1.4, 'steel-bare', 4, 20)
-    for at, way in ((EGR[0], (1, 0, 0)), (EGR[-1], (0.25, 0, -1))):
-        place = toward(at, way, (0, 1, 0.2) if at is EGR[-1] else (0, 0, 1))
+    for at, way in ((EGR[0], (1, 0, 0)), (EGR[-1], EGR_WAY)):
+        place = toward(at, way, EGR_EARS if at is EGR[-1] else (0, 0, 1))
         slab(g, 'steel-bare', fillet([(-27, -8), (-12, -15), (12, -15), (27, -8), (27, 8), (12, 15), (-12, 15), (-27, 8)], 6), 7, place @ I(0, 0, 0 if at is EGR[0] else -7), [circle(0, 0, 7.9, 20), circle(-19, 0, 3.4, 12), circle(19, 0, 3.4, 12)], bevel=0.7)
     return g
 
 
+MOTOR_WAY = Vector((0, 0.28, 0.96))  # away from the cooler's flange, as photos of three used ones have it
+
+
 def egr_valve():
-    """The valve's aluminum body, with its step motor on the car's left."""
-    x, y, z = VALVE
-    c = Vector(VALVE)
+    """
+    The valve's aluminum body, with its step motor straight across from the cooler: so in the car it looks to the front, under the engine's cover.
+    The drawing 250482E has it so, and one of its two screws shows beside the cover in this car's photo. The outlet to the manifold is an elbow below.
+    """
+    c, d = Vector(VALVE), MOTOR_WAY.normalized()
+    end = EGR[-1]
+    knee = Vector((end.x - 1, end.y, c.z + 6))
     shapes = [
-        box(Geo(), ALU, x - 28, x + 20, y - 24, y + 20, z - 30, z + 32, 0), drum(Geo(), ALU, c + Vector((-10, 0, 20)), (0, 0, 1), 20, 34),
-        drum(Geo(), ALU, c + Vector((0, 0, -20)), (0, -0.05, -1), 22, 24), drum(Geo(), ALU, c + Vector((0, 4, 0)), (1, 0.25, 0), 27, 26),
-        pillow(Geo(), ALU, toward(c + Vector((-8, 4, 48)), (0.25, 0, 1), (0, 1, 0)), fillet([(-28, -10), (28, -10), (28, 10), (-28, 10)], 8), 0, 9, edge=0),
-        pillow(Geo(), ALU, toward(COOLER[0], (0, 0.28, 0.96), (1, 0.6, 0)), fillet([(-34, -12), (-14, -24), (14, -24), (34, -12), (34, 12), (14, 24), (-14, 24), (-34, 12)], 8), 0, 9, edge=0)
+        drum(Geo(), ALU, c - d * 48, d, 24, 54), drum(Geo(), ALU, c - d * 4, d, 26.5, 34), box(Geo(), ALU, c.x - 24, c.x + 24, c.y - 22, c.y + 18, c.z - 28, c.z + 18, 0),
+        rod([c, c.lerp(knee, 0.5), knee], 29, 4, 20), rod([knee - Vector((0, 0, 12)), knee, end + Vector((0, 0, -4))], 32, 4, 20), drum(Geo(), ALU, knee - Vector((0, 16, 0)), (0, 1, 0), 17, 34),
+        pillow(Geo(), ALU, toward(end - EGR_WAY.normalized() * -9, -EGR_WAY, EGR_EARS), fillet([(-28, -9), (-12, -15), (12, -15), (28, -9), (28, 9), (12, 15), (-12, 15), (-28, 9)], 7), 0, 9, edge=0),
+        pillow(Geo(), ALU, toward(COOLER[0], (0, 0.28, 0.96), (1, 0.6, 0)), fillet([(-34, -12), (-14, -24), (14, -24), (34, -12), (34, 12), (14, 24), (-14, 24), (-34, 12)], 8), 0, 9, edge=0),
+        # The motor's seat, with an ear for each screw.
+        pillow(Geo(), ALU, toward(c + d * 22, d, (1, 0, 0)), fillet([(-34, -7), (-20, -20), (20, -20), (34, -7), (34, 7), (20, 20), (-20, 20), (-34, 7)], 6), 0, 8, edge=0)
     ]
-    for at, way in ((c + Vector((-22, 16, 26)), (0, 1, 0)), (c + Vector((-22, 18, -16)), (0, 1, 0)), (c + Vector((14, -26, -20)), (0.3, -1, 0))):
-        shapes.append(drum(Geo(), ALU, at, way, 9, 16))
-    # The gas's way from the cooler to the pipe. The valve's plunger isn't drawn: it closes this way at idle.
-    way = [Vector(COOLER[0]) - Vector((0, 0.28, 0.96)) * 6, Vector(COOLER[0]) + Vector((0, 0.28, 0.96)) * 10, c + Vector((-4, 2, 4)), EGR[-1] - Vector((0.25, 0, -1)) * -14, EGR[-1] + Vector((0.25, 0, -1)) * -4]
-    g = cast(Geo(), ALU, shapes, 7000, [rod(way, 17, 4, 20)], voxel=1.4, soften=3)
-    way = Vector((1, 0.25, 0)).normalized()
-    place = toward(c + Vector((0, 4, 0)) + way * 25.5, way, (0, 0, 1))
+    # A boss with a hole beside the body, and two on top.
+    cuts = []
+    for at, way in ((c + Vector((30, -12, 2)), (0.3, 0.6, 0.7)), (c + Vector((-14, 20, -6)), (0, 1, 0)), (c + Vector((16, 20, -14)), (0, 1, 0))):
+        shapes.append(drum(Geo(), ALU, Vector(at) - Vector(way).normalized() * 9, way, 9, 18))
+        cuts.append(drum(Geo(), ALU, Vector(at) - Vector(way).normalized() * 4, way, 3.8, 20))
+    # The gas's way from the cooler down to the pipe. The valve's plunger isn't drawn: it closes this way at idle.
+    way = [Vector(COOLER[0]) - d * 6, Vector(COOLER[0]) + d * 10, c + Vector((0, -4, 0)), c.lerp(knee, 0.6), knee, end + EGR_WAY.normalized() * -6]
+    g = cast(Geo(), ALU, shapes, 9000, [rod(way, 17, 4, 20), *cuts], voxel=1.4, soften=3)
+    place = toward(c + d * 30, d, (1, 0, 0))
     lathe(g, BLACK, [(27, 0), (27, 4), (23.5, 6), (23.5, 32), (20, 36), (9, 36), (9, 38), (0.01, 38)], place, 32)
-    slab(g, BLACK, fillet([(-33, -8), (33, -8), (33, 8), (-33, 8)], 8), 4, place, bevel=0.6)
+    slab(g, BLACK, fillet([(-35, -5), (-22, -20), (22, -20), (35, -5), (35, 5), (22, 20), (-22, 20), (-35, 5)], 6), 4, place, bevel=0.6)
     for s in (1, -1):
-        lathe(g, 'steel-zinc-plated', [(5, 4), (5, 5.6), (3.6, 7.4)], place @ I(29 * s, 0, 0), 16)
-    plug(g, place @ Vector((-20, 0, 20)), place.to_3x3() @ Vector((-1, 0, 0)), way, 26, 18, 30, 6, 'plastic-gray')
-    slab(g, 'steel-galvanized', fillet([(-12, -10), (56, -10), (62, 4), (40, 10), (-12, 10)], 5), 2.4, toward(c + Vector((4, 22, -44)), (0.4, 1, 0), (0, 0.2, -1)), [circle(0, 0, 4, 12)], bevel=0.4)
+        # Pan heads with a cross.
+        revolve(g, 'steel-zinc-plated', [(0, 4), (5, 4), (4.6, 6.4), (3, 7.2), (0, 7.2)], place @ I(29 * s, 0, 0), 20)
+        for t in (0, math.pi / 2):
+            slab(g, 'plastic-black', rect(-2.4, 2.4, -0.5, 0.5), 0.12, place @ I(29 * s, 0, 7.15) @ Matrix.Rotation(t + 0.4, 4, 'Z'), bevel=0)
+    turn = math.radians(80)
+    out = place.to_3x3() @ Vector((math.cos(turn), math.sin(turn), 0))
+    plug(g, place @ Vector((20 * math.cos(turn), 20 * math.sin(turn), 20)), out, d, 26, 18, 24, 6, 'plastic-gray')
+    # The black strap on its rear: it goes to the head.
+    slab(g, BLACK, fillet([(-12, -10), (46, -10), (52, 4), (30, 10), (-12, 10)], 5), 2.4, toward(c + Vector((-22, 12, -30)), (-1, 0.3, 0), (0, 0.6, -1)), [circle(0, 0, 4, 12), circle(42, -2, 3.6, 12)], bevel=0.4)
     return g
 
 
@@ -518,7 +538,7 @@ def egr_gasket(which):
     a, b = (Vector(p) for p in COOLER)
     way = (b - a).normalized()
     if which == 'pipe':
-        place, bead = toward(EGR[-1], (0.25, 0, -1), (0, 1, 0.2)), (8.4, 12.5, 2)
+        place, bead = toward(EGR[-1], EGR_WAY, EGR_EARS), (8.4, 12.5, 2)
         outline = [(-half, -7), (-11, -14), (11, -14), (half, -7), (half, 7), (11, 14), (-11, 14), (-half, 7)]
         bolts_at = 19
     else:
@@ -622,9 +642,9 @@ def build():
         part(name, root, at, egr_gasket(which), out=out)
     part('egr-pipe', root, EGR[2], egr_pipe(), out=[0.08, 0.05, 0.05])
     part('egr-cooler', root, COOLER[0], egr_cooler(), out=[0.12, 0.04, -0.12])
-    way = Vector((0.25, 0, -1)).normalized()
+    way = Vector(EGR_WAY).normalized()
     bolts('egr-pipe-bolt', root, [EGR[0] + Vector((7.1, 0, s * 19)) for s in (1, -1)], (1, 0, 0), 'bolt-9155180616', way=[0.14, 0.05, 0.05])
-    on = toward(EGR[-1], (0.25, 0, -1), (0, 1, 0.2))
+    on = toward(EGR[-1], EGR_WAY, EGR_EARS)
     bolts('egr-valve-bolt', root, [on @ Vector((s * 19, 0, -7.1)) for s in (1, -1)], -way, 'bolt-9155180616', way=[0.1, 0.07, 0.1])
     feet = [Vector(p) for p in FEET]
     bolts('air-box-bolt', root, [p + Vector((0, 7.4, 0)) for p in feet], (0, 1, 0), 'bolt-9155180625', way=[0, 0.1, 0])

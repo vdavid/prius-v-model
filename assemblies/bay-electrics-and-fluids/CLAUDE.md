@@ -15,4 +15,4 @@ What else one opens, tops up, or hears: fuse box with the jump terminal, engine 
 - **Guessed places**, ± 50 or 60: brake booster on the firewall, washer tank behind the bumper, both horns. Their shapes follow photos of used ones with our numbers, or their older ones, without a scale.
 - **Fuses are only typical**: how many there are, and their colors, aren't read off the lid.
 - **Left out**: the washer's hoses and nozzles, the brake lines, and the wiring around the fuse box.
-- **Brake and washer fluid run through it.** The booster has one plain cylinder and a room before the tubes' ports: the real one has valves and two circuits there. Plausible, not known. The washers' hoses aren't built, so both pumps end in the open.
+- **Brake and washer fluid run through it.** The booster weighs 5.7 kg here: most of it is a real block of valves, and we have no published weight. Its computer and the chamber on top are hollow. It has one plain cylinder and a room before the tubes' ports: the real one has valves and two circuits there. Plausible, not known. The washers' hoses aren't built, so both pumps end in the open.
