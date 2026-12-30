@@ -1,7 +1,6 @@
 /** What else is on the road: others' cars, a parked truck, roadworks, elk, and Swedish signs. */
 import {
 	AdditiveBlending,
-	CapsuleGeometry,
 	Color,
 	CylinderGeometry,
 	DoubleSide,
@@ -12,15 +11,14 @@ import {
 	MeshLambertMaterial,
 	MeshStandardMaterial,
 	PlaneGeometry,
-	SphereGeometry,
 	Sprite,
 	SpriteMaterial,
 	type Object3D,
-	type Texture,
-	type Vector3
+	type Texture
 } from 'three';
-import type { Game, Sign, SignKind, Thing } from '../game';
+import type { ElkForm, Game, Sign, SignKind, Thing } from '../game';
 import { height } from '../land';
+import { Elk, elkShape, fur, shines } from './elk';
 import { box, faces, merge, paint, picture, spot } from './shapes';
 
 // ---------------------------------------------------------------- Cars
@@ -230,7 +228,8 @@ export function shade(wide: number, long: number, dark = 0.8) {
 interface Shown {
 	root: Object3D;
 	/** What moves on it, each frame. */
-	step?: (thing: Thing, time: number) => void;
+	step?: (thing: Thing, time: number, game: Game, lit: boolean) => void;
+	dispose?: () => void;
 }
 const lamps = (
 	z: number,
@@ -448,108 +447,33 @@ function digger(): Shown {
 
 // ---------------------------------------------------------------- Elk
 
-/** Looks along +z. The legs are apart, since they walk. */
-function elk(look: number): Shown {
+function elk(form: ElkForm, look: number): Shown {
 	const root = new Group();
-	const bull = look < 0.55;
-	const coat = (at: Vector3) =>
-		new Color('#2b211b').lerp(new Color('#40362f'), Math.max(0, Math.min(1, (1.15 - at.y) / 0.9)));
-	const ball = (
-		size: [number, number, number],
-		at: [number, number, number],
-		turn = 0,
-		how: string | typeof coat = '#2f241d'
-	) =>
-		paint(
-			new SphereGeometry(1, 12, 9)
-				.scale(...size)
-				.rotateX(turn)
-				.translate(...at),
-			how
-		);
-	const body = once(`elk-${bull}`, () => {
-		const parts = [
-			ball([0.36, 0.46, 0.85], [0, 1.42, -0.1]),
-			ball([0.33, 0.5, 0.5], [0, 1.6, 0.42]),
-			ball([0.32, 0.42, 0.46], [0, 1.42, -0.62]),
-			ball([0.19, 0.27, 0.52], [0, 1.78, 0.98], -0.5),
-			// A long face with a hanging nose, and the skin below the chin.
-			ball([0.13, 0.17, 0.27], [0, 2.0, 1.4], 0.35),
-			ball([0.1, 0.13, 0.32], [0, 1.86, 1.68], 0.55, '#3a2e26'),
-			ball([0.09, 0.11, 0.12], [0, 1.7, 1.9], 0.3, '#4a3d34'),
-			ball([0.045, 0.2, 0.06], [0, 1.6, 1.38]),
-			ball([0.05, 0.17, 0.07], [0.19, 2.2, 1.24], -0.3),
-			ball([0.05, 0.17, 0.07], [-0.19, 2.2, 1.24], -0.3)
-		];
-		if (bull)
-			for (const side of [-1, 1]) {
-				parts.push(
-					paint(
-						new CylinderGeometry(0.03, 0.04, 0.42, 6)
-							.rotateZ(-side * 1.35)
-							.translate(side * 0.3, 2.2, 1.3),
-						'#8a7a62'
-					)
-				);
-				// A shovel with points.
-				const edge = [
-					[0.42, 2.16],
-					[0.78, 2.12],
-					[0.98, 2.26],
-					[0.92, 2.36],
-					[1.04, 2.52],
-					[0.9, 2.5],
-					[0.9, 2.72],
-					[0.78, 2.56],
-					[0.7, 2.74],
-					[0.62, 2.5],
-					[0.46, 2.34]
-				];
-				parts.push(
-					faces(
-						edge.slice(1, -1).map(([x, y], k) => {
-							const next = edge[k + 2];
-							const depth = (px: number) => 1.3 - (px - 0.42) * 0.35;
-							return [
-								[side * 0.42, 2.22, 1.3],
-								[side * x, y, depth(x)],
-								[side * next[0], next[1], depth(next[0])]
-							];
-						}),
-						'#94846b'
-					)
-				);
-			}
-		return merge(parts);
+	const shape = once(`elk-${form}`, () => elkShape(form));
+	const one = new Elk(form, look, shape, once('fur', fur));
+	const eyes = [-1, 1].map((side) => {
+		const eye = glow('#e6f0c4', 0.1, [0, 0, 0], 1.1);
+		eye.position.copy(one.eyes(side));
+		one.head.add(eye);
+		return eye;
 	});
-	root.add(new Mesh(body, solid), shade(1.6, 3.2, 0.55));
-	const leg = once('elk-leg', () =>
-		merge([
-			paint(new CapsuleGeometry(0.1, 0.45, 3, 8).translate(0, -0.25, 0), coat),
-			paint(new CylinderGeometry(0.055, 0.045, 0.85, 7).translate(0, -0.85, 0), '#5a524a'),
-			box([0.1, 0.09, 0.14], [0, -1.28, 0.02], '#16130f')
-		])
-	);
-	const legs = [
-		[0.17, 0.45],
-		[-0.17, 0.45],
-		[0.17, -0.68],
-		[-0.17, -0.68]
-	].map(([x, z]) => {
-		const mesh = new Mesh(leg, solid);
-		mesh.position.set(x, 1.32, z);
-		root.add(mesh);
-		return mesh;
-	});
-	const eyes = [-1, 1].map((side) => glow('#cfe6b8', 0.16, [side * 0.13, 2.03, 1.5], 0.8));
-	for (const one of eyes) root.add(one);
+	root.add(one.root, shade(1.7, 3.3, 0.55));
 	return {
 		root,
-		step: (one) =>
-			legs.forEach(
-				(mesh, k) =>
-					(mesh.rotation.x = one.speed ? 0.42 * Math.sin(one.d * 3.1 + (k % 3 ? Math.PI : 0)) : 0)
-			)
+		step(thing, time, game, lit) {
+			const to = Math.atan2(game.car.x - thing.box.x, game.car.z - thing.box.z) - thing.box.heading;
+			const yaw = Math.atan2(Math.sin(to), Math.cos(to));
+			const far = Math.hypot(game.car.x - thing.box.x, game.car.z - thing.box.z);
+			one.step(time, Math.abs(thing.across) * thing.speed, yaw, far < 130);
+			// Each eye shows only from its own side, and from ahead.
+			const shine = shines(game, thing, lit);
+			eyes.forEach((eye, k) => {
+				const seen = Math.max(0, Math.sin(yaw * 0.35) * (k ? 1 : -1) * 0.7 + 0.75);
+				eye.visible = shine > 0.02;
+				eye.scale.setScalar(shine * seen * (0.13 + far * 0.0028));
+			});
+		},
+		dispose: () => one.dispose()
 	};
 }
 
@@ -807,16 +731,18 @@ export class Things {
 			case 'digger':
 				return digger();
 			case 'elk':
-				return elk(thing.look);
+				return elk(thing.form ?? 'cow', thing.look);
 		}
 	}
-	step(time: number) {
+	/** `lit`: the headlights are on. */
+	step(time: number, lit = true) {
 		const { things, signs, road, version } = this.#game;
 		if (version !== this.#version) {
 			this.#version = version;
 			const here = new Set([...things, ...signs].map(({ id }) => id));
-			for (const [id, { root }] of this.#shown)
+			for (const [id, { root, dispose }] of this.#shown)
 				if (!here.has(id)) {
+					dispose?.();
 					root.removeFromParent();
 					this.#shown.delete(id);
 				}
@@ -833,7 +759,7 @@ export class Things {
 			const { x, z, heading } = one.box;
 			root.position.set(x, height(road, x, z, one), z);
 			root.rotation.y = heading;
-			step?.(one, time);
+			step?.(one, time, this.#game, lit);
 		}
 	}
 	#plant({ id, kind, s, d }: Sign) {
@@ -848,10 +774,12 @@ export class Things {
 	/** Makes one of each, so that none has to be made while driving. */
 	warm(): Object3D {
 		const all = new Group();
-		const kinds: Thing['kind'][] = ['car', 'lorry', 'truck', 'tractor', 'board', 'digger', 'elk'];
+		const kinds: Thing['kind'][] = ['car', 'lorry', 'truck', 'tractor', 'board', 'digger'];
 		for (const kind of kinds)
 			for (const look of [0, 0.2, 0.4, 0.6, 0.8, 0.99])
 				all.add(this.#make({ kind, look, s: 0 } as Thing).root);
+		for (const form of ['bull', 'young', 'shed', 'cow', 'calf'] as const)
+			all.add(elk(form, 0).root);
 		for (const kind of Object.keys(PLATES) as SignKind[]) all.add(sign(kind));
 		return all;
 	}

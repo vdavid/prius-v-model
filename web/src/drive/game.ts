@@ -10,6 +10,8 @@ import { REAL } from './real';
 import { TUNE } from './tune';
 
 export type Kind = 'car' | 'lorry' | 'tractor' | 'truck' | 'board' | 'digger' | 'elk';
+/** `young` is a bull with small antlers, and `shed` one that has lost them, as most have by late December. */
+export type ElkForm = 'bull' | 'young' | 'shed' | 'cow' | 'calf';
 export interface Thing {
 	id: number;
 	kind: Kind;
@@ -19,8 +21,13 @@ export interface Thing {
 	speed: number;
 	/** What it would like to drive. */
 	wish: number;
-	/** For elk: across the road, in m/s to the left. */
+	/** For elk: across the road, in m/s to the left. `speed` is then how much of it, from 0 to 1. */
 	across: number;
+	form?: ElkForm;
+	/** How it stands, against the road, in radians. */
+	turn?: number;
+	/** Where on the road it stops to look, and for how many seconds. */
+	stops?: { d: number; for: number };
 	wakes: number;
 	box: Box;
 	/** Its look, 0 to 1. */
@@ -116,7 +123,8 @@ export class Game {
 	// ---------------------------------------------------------------- What comes
 
 	#thing(kind: Kind, s: number, d: number, more: Partial<Thing> = {}) {
-		const [long, wide] = HALVES[kind];
+		const small = more.form === 'calf' ? 0.72 : 1;
+		const [long, wide] = HALVES[kind].map((half) => half * small);
 		const thing: Thing = {
 			id: ++this.#ids,
 			kind,
@@ -147,7 +155,7 @@ export class Game {
 		thing.box.z = z;
 		thing.box.heading =
 			thing.kind === 'elk'
-				? heading + (Math.sign(thing.across) * Math.PI) / 2
+				? heading + (thing.turn ?? (Math.sign(thing.across) * Math.PI) / 2)
 				: heading + (thing.wish < 0 ? Math.PI : 0);
 	}
 	/** Makes what stands on the road, up to as far as it matters. */
@@ -190,13 +198,8 @@ export class Game {
 			return 260;
 		}
 		if (kind === 'elk') {
-			const side = this.#next() < 0.5 ? 1 : -1;
-			const walks = this.#next() < 0.75;
 			this.#sign('elk', s - 210);
-			this.#thing('elk', s, side * mix(6, 7.5, this.#next()), {
-				across: -side * mix(1.3, mix(1.8, 3, hardness(s)), this.#next()),
-				wakes: walks ? mix(65, 105, this.#next()) : 0
-			});
+			this.#elk(s);
 			return 0;
 		}
 		// Roadworks: boards guide around a hole with a digger in it.
@@ -208,6 +211,30 @@ export class Game {
 		this.#thing('digger', s + 16 + long * 2.7, -2.3);
 		this.#sign('limit-80', s + 60 + long * 5);
 		return 16 + long * 5;
+	}
+	/** One at the roadside that may walk across, or that only stands there and looks. A cow often has her calf behind her. */
+	#elk(s: number) {
+		const next = this.#next;
+		const side = next() < 0.5 ? 1 : -1;
+		const pick = next();
+		const form: ElkForm =
+			pick < 0.22 ? 'bull' : pick < 0.36 ? 'young' : pick < 0.52 ? 'shed' : 'cow';
+		if (next() < 0.25) {
+			this.#thing('elk', s, side * mix(8, 12, next()), { form, turn: next() * Math.PI * 2 });
+			return;
+		}
+		const d = side * mix(6, 7.5, next());
+		const across = -side * mix(1.3, mix(1.8, 3, hardness(s)), next());
+		const wakes = mix(65, 105, next());
+		const stops = next() < 0.3 ? { d: mix(-2, 2, next()), for: mix(1.5, 3.5, next()) } : undefined;
+		this.#thing('elk', s, d, { form, across, wakes, stops });
+		if (form === 'cow' && next() < 0.6)
+			this.#thing('elk', s - 1.2, d + side * 3.4, {
+				form: 'calf',
+				across,
+				wakes: wakes - 1.2,
+				stops: stops && { ...stops, d: stops.d + side * 3.4 }
+			});
 	}
 	/** Something in its lane within that distance ahead: how near, or `Infinity`. `way` is 1 with the car's direction. */
 	#room(one: Thing, way: number): number {
@@ -231,6 +258,15 @@ export class Game {
 		);
 		return near;
 	}
+	#walk(one: Thing, dt: number) {
+		if (!one.wakes || (!one.speed && one.s - this.s > one.wakes)) return;
+		const { stops } = one;
+		const there = stops && stops.for > 0 && (stops.d - one.d) * one.across < 0.3;
+		if (there) stops.for -= dt;
+		// It takes a moment to start and to stop, and goes on into the woods.
+		one.speed = toward(one.speed, there || Math.abs(one.d) > 26 ? 0 : 1, dt * 1.6);
+		one.d += one.across * one.speed * dt;
+	}
 	#traffic(dt: number) {
 		this.#oncoming -= dt * clamp(this.car.kmh / 40, 0.25, 1);
 		if (this.#oncoming < 0) {
@@ -247,8 +283,7 @@ export class Game {
 		for (const one of this.things) {
 			if (STILL.has(one.kind)) continue;
 			if (one.kind === 'elk') {
-				if (one.wakes && one.s - this.s < one.wakes && Math.abs(one.d) < 16) one.speed = 1;
-				if (one.speed) one.d += one.across * dt;
+				this.#walk(one, dt);
 			} else {
 				// They look ahead, too, and brake for what's in their lane.
 				const way = Math.sign(one.wish);
