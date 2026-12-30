@@ -1,0 +1,351 @@
+package sizes
+
+import (
+	"database/sql"
+	_ "embed"
+	"errors"
+	"fmt"
+	"net/url"
+	"os"
+	"regexp"
+	"strings"
+)
+
+//go:embed seeds.txt
+var seedText string
+
+// Seeds reads the list of starting points: Toyota's number to addresses and other makers' numbers.
+func Seeds(text string) map[string][]string {
+	out := map[string][]string{}
+	for line := range strings.Lines(text) {
+		line, _, _ = strings.Cut(line, "#")
+		if words := strings.Fields(line); len(words) > 1 {
+			out[Plain(words[0])] = append(out[Plain(words[0])], words[1:]...)
+		}
+	}
+	return out
+}
+
+// Collector asks the sources and fills the store.
+type Collector struct {
+	Web   *Web
+	Store *Store
+	Seeds map[string][]string
+	// Skipped holds the sites that refused us in this run, and why.
+	Skipped map[string]error
+}
+
+// NewCollector makes one with the repo's own seeds.
+func NewCollector(w *Web, s *Store) *Collector {
+	return &Collector{Web: w, Store: s, Seeds: Seeds(seedText), Skipped: map[string]error{}}
+}
+
+// skip remembers a site that refuses us. Any other trouble goes on up.
+func (c *Collector) skip(source string, err error) error {
+	if errors.Is(err, ErrRefused) {
+		c.Skipped[source] = err
+		return nil
+	}
+	return err
+}
+
+// Lookup asks every source about a Toyota part number, given with its older and newer ones.
+func (c *Collector) Lookup(numbers ...string) error {
+	for _, oe := range numbers {
+		if err := c.febest(oe); err != nil {
+			return err
+		}
+		for _, seed := range c.Seeds[Plain(oe)] {
+			if !strings.HasPrefix(seed, "https://") {
+				if err := c.shopNumber(seed, ""); err != nil {
+					return err
+				}
+				continue
+			}
+			if err := c.page(seed); err != nil {
+				return err
+			}
+		}
+	}
+	return c.follow(numbers)
+}
+
+func (c *Collector) febest(oe string) error {
+	if c.Skipped["febest"] != nil {
+		return nil
+	}
+	page, err := c.Web.Get(febestAPI + url.QueryEscape(oe))
+	if errors.Is(err, ErrMissing) {
+		return nil
+	}
+	if err != nil {
+		return c.skip("febest", err)
+	}
+	items, err := parseFebest(page.Body, page.Date)
+	if err != nil {
+		return err
+	}
+	for _, it := range items {
+		// The number may match in part only. What we keep has to name it as Toyota's.
+		for _, r := range it.Refs {
+			if Plain(r.Number) == Plain(oe) {
+				if err := c.Store.Save(it); err != nil {
+					return err
+				}
+				break
+			}
+		}
+	}
+	return nil
+}
+
+// follow reads the shop's pages for every other number that a known page gives, until nothing new turns up.
+func (c *Collector) follow(numbers []string) error {
+	asked := map[Ref]bool{}
+	for {
+		var next []Ref
+		for _, oe := range numbers {
+			items, err := c.Store.Items(oe)
+			if err != nil {
+				return err
+			}
+			for _, it := range items {
+				for _, r := range it.Refs {
+					if n := (Ref{r.Maker, Plain(r.Number)}); !asked[n] && !strings.HasPrefix(r.Maker, "TOYOTA") {
+						asked[n] = true
+						next = append(next, n)
+					}
+				}
+			}
+		}
+		if len(next) == 0 {
+			return nil
+		}
+		for _, n := range next {
+			if err := c.shopNumber(n.Number, n.Maker); err != nil {
+				return err
+			}
+		}
+	}
+}
+
+// shopNumber reads the shop's pages for a number. With a maker, only that maker's: short numbers mean many parts.
+func (c *Collector) shopNumber(number, maker string) error {
+	urls, err := c.Store.shopURLs(number)
+	if err != nil {
+		return err
+	}
+	for _, u := range urls {
+		if name := u[strings.LastIndex(u, "/")+1:]; !strings.HasPrefix(name, slug(maker)) {
+			continue
+		}
+		if err := c.page(u); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// slug is how the shop writes a maker's name in an address.
+func slug(maker string) string {
+	name := strings.NewReplacer("ä", "ae", "ö", "oe", "ü", "ue").Replace(strings.ToLower(maker))
+	return strings.Trim(notWord.ReplaceAllString(name, "-"), "-")
+}
+
+// page reads one page of a site that we know how to read.
+func (c *Collector) page(address string) error {
+	source, parse := "ws-autoteile", parseShop
+	switch {
+	case strings.HasPrefix(address, quaro+"/"):
+		source, parse = "quaro", parseQuaro
+	case !strings.HasPrefix(address, shop+"/"):
+		return fmt.Errorf("no way to read %s: sources.go knows febest, quaro.eu, and ws-autoteile.com", address)
+	}
+	if c.Skipped[source] != nil {
+		return nil
+	}
+	page, err := c.Web.Get(address)
+	if errors.Is(err, ErrMissing) {
+		return nil
+	}
+	if err != nil {
+		return c.skip(source, err)
+	}
+	it, err := parse(page.Body, address, page.Date)
+	if err != nil {
+		return err
+	}
+	return c.Store.Save(it)
+}
+
+// Index reads the shop's list of addresses, which is how we find a page there without its search.
+func (c *Collector) Index() (int, error) {
+	list, err := c.Web.Fresh(shop + "/feeds/sitemap-index.xml")
+	if err != nil {
+		return 0, err
+	}
+	total := 0
+	for _, u := range regexp.MustCompile(`https://www\.ws-autoteile\.com/feeds/sitemap-products-\d+\.xml`).FindAllString(string(list), -1) {
+		data, err := c.Web.Fresh(u)
+		if err != nil {
+			return total, err
+		}
+		n, err := c.Store.addShop(shopItem.FindAllString(string(data), -1))
+		total += n
+		if err != nil {
+			return total, err
+		}
+	}
+	return total, nil
+}
+
+// Harvest reads the shop's pages whose address matches, to find Toyota numbers that nothing else leads to.
+func (c *Collector) Harvest(pattern string) (int, error) {
+	re, err := regexp.Compile(pattern)
+	if err != nil {
+		return 0, err
+	}
+	urls, err := c.Store.shopAll()
+	if err != nil {
+		return 0, err
+	}
+	n := 0
+	for _, u := range urls {
+		if !re.MatchString(u) {
+			continue
+		}
+		if err := c.page(u); err != nil {
+			return n, err
+		}
+		if why := c.Skipped["ws-autoteile"]; why != nil {
+			return n, why
+		}
+		n++
+	}
+	return n, nil
+}
+
+func (s *Store) addShop(urls []string) (int, error) {
+	tx, err := s.db.Begin()
+	if err != nil {
+		return 0, err
+	}
+	defer tx.Rollback()
+	n := 0
+	for _, u := range urls {
+		res, err := tx.Exec(`insert or ignore into shop values(?,?)`, u, u[strings.LastIndex(u, "-")+1:])
+		if err != nil {
+			return 0, err
+		}
+		added, _ := res.RowsAffected()
+		n += int(added)
+	}
+	return n, tx.Commit()
+}
+
+func (s *Store) shopURLs(number string) ([]string, error) {
+	key := strings.ToLower(Plain(number))
+	if len(key) < 4 {
+		return nil, nil // too short to mean one part
+	}
+	return s.strings(`select url from shop where last = ? order by url`, key)
+}
+
+func (s *Store) shopAll() ([]string, error) { return s.strings(`select url from shop order by url`) }
+
+func (s *Store) strings(query string, args ...any) ([]string, error) {
+	rows, err := s.db.Query(query, args...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []string
+	for rows.Next() {
+		var v string
+		if err := rows.Scan(&v); err != nil {
+			return nil, err
+		}
+		out = append(out, v)
+	}
+	return out, rows.Err()
+}
+
+// Wanted is a part number from the catalog, with the older, newer, and alternative ones that mean the same part.
+type Wanted struct {
+	Number  string   `json:"number"`
+	Name    string   `json:"name"`
+	Applies string   `json:"applies"`
+	Others  []string `json:"other_numbers,omitempty"`
+}
+
+// All returns the number with its others.
+func (w Wanted) All() []string { return append([]string{w.Number}, w.Others...) }
+
+// FromCatalog reads part numbers from the catalog's database: by section, by number, or by words in the name.
+func FromCatalog(path, sections, number, words string) ([]Wanted, error) {
+	if _, err := os.Stat(path); err != nil {
+		return nil, fmt.Errorf("no catalog at %s: run `import` first", path)
+	}
+	db, err := sql.Open("sqlite", "file:"+path+"?mode=ro&_pragma=busy_timeout(10000)")
+	if err != nil {
+		return nil, err
+	}
+	defer db.Close()
+	db.SetMaxOpenConns(1)
+	where, args := []string{"1"}, []any{}
+	if sections != "" {
+		var in []string
+		for _, s := range strings.Split(sections, ",") {
+			in, args = append(in, "?"), append(args, s)
+		}
+		where = append(where, `grp in (select grp from section_groups where section in (`+strings.Join(in, ",")+`))`)
+	}
+	if number != "" {
+		where, args = append(where, `replace(number, '-', '') = ?`), append(args, Plain(number))
+	} else {
+		where = append(where, `applies <> 'no'`)
+	}
+	for _, w := range strings.Fields(words) {
+		where, args = append(where, `name like '%' || ? || '%'`), append(args, w)
+	}
+	rows, err := db.Query(`select number, min(name), max(applies) from lines where `+strings.Join(where, " and ")+` group by number order by min(grp), number`, args...)
+	if err != nil {
+		return nil, err
+	}
+	var out []Wanted
+	for rows.Next() {
+		var w Wanted
+		if err := rows.Scan(&w.Number, &w.Name, &w.Applies); err != nil {
+			rows.Close()
+			return nil, err
+		}
+		out = append(out, w)
+	}
+	rows.Close()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	for i := range out {
+		if err := others(db, &out[i]); err != nil {
+			return nil, err
+		}
+	}
+	return out, nil
+}
+
+// others takes one step along the catalog's links. Further ones can lead to a part that no longer fits.
+func others(db *sql.DB, w *Wanted) error {
+	rows, err := db.Query(`select other from number_links where number = ?1 and other <> ?1 union select number from number_links where other = ?1 and number <> ?1`, w.Number)
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var o string
+		if err := rows.Scan(&o); err != nil {
+			return err
+		}
+		w.Others = append(w.Others, o)
+	}
+	return rows.Err()
+}

@@ -1,0 +1,230 @@
+package main
+
+import (
+	"encoding/json"
+	"errors"
+	"flag"
+	"fmt"
+	"net/http"
+	"os"
+	"path/filepath"
+	"strings"
+	"time"
+
+	"github.com/vdavid/prius-v-model/internal/sizes"
+)
+
+const sizesUsage = `Published sizes from replacement parts. Run from the repo's root:
+  sizes find 43512-42050          what's published for a Toyota number, and who said it. Asks the sources first
+  sizes find "disc front"         the same for parts with these words in their name, from what's on disk only
+  sizes run -sections 4705,4707   ask the sources about every number in these catalog sections
+  sizes report -sections 4705     which numbers have sizes, and where the sources disagree
+  sizes index                     read the shop's list of pages. Once, and again after some months
+  sizes harvest 'regex'           read the shop's pages whose address matches, to find numbers nothing else leads to
+
+Flags go before the number or words: -offline, -json, -max 50 (requests), -dir private.
+`
+
+func runSizes(args []string) error {
+	if len(args) == 0 {
+		fmt.Print(sizesUsage)
+		return nil
+	}
+	command := args[0]
+	fs := flag.NewFlagSet("sizes", flag.ExitOnError)
+	fs.Usage = func() { fmt.Fprint(os.Stderr, sizesUsage) }
+	dir := fs.String("dir", "private", "where the private files are")
+	offline := fs.Bool("offline", false, "only what's on disk")
+	asJSON := fs.Bool("json", false, "print JSON")
+	budget := fs.Int("max", -1, "stop after this many requests")
+	sections := fs.String("sections", "", "catalog sections, with commas between")
+	if strings.HasPrefix(command, "-") {
+		fs.Usage()
+		return nil
+	}
+	if err := fs.Parse(args[1:]); err != nil {
+		return err
+	}
+	store, err := sizes.Open(filepath.Join(*dir, "sizes", "sizes.sqlite"))
+	if err != nil {
+		return err
+	}
+	defer store.Close()
+	web := &sizes.Web{Dir: filepath.Join(*dir, "sizes", "pages"), Pause: 2 * time.Second, Budget: *budget, Offline: *offline,
+		Client: &http.Client{Timeout: 2 * time.Minute}, Log: func(s string) { fmt.Fprintln(os.Stderr, s) }}
+	c := sizes.NewCollector(web, store)
+	catalog := filepath.Join(*dir, "catalog.sqlite")
+	asked := strings.Join(fs.Args(), " ")
+
+	switch command {
+	case "index":
+		n, err := c.Index()
+		fmt.Printf("%d new pages known\n", n)
+		return err
+	case "harvest":
+		n, err := c.Harvest(asked)
+		fmt.Printf("%d pages read\n", n)
+		return err
+	case "find":
+		if asked == "" {
+			return errors.New("find what? A part number, or words from a name")
+		}
+		isNumber := strings.ContainsAny(asked, "0123456789") && !strings.Contains(asked, " ")
+		var wanted []sizes.Wanted
+		if isNumber {
+			wanted, err = sizes.FromCatalog(catalog, "", asked, "")
+			if err == nil && len(wanted) == 0 {
+				wanted = []sizes.Wanted{{Number: asked, Name: "not in this car's catalog", Applies: "unknown"}}
+			}
+		} else {
+			wanted, err = sizes.FromCatalog(catalog, *sections, "", asked)
+			web.Offline = true
+		}
+		if err != nil {
+			return err
+		}
+		for _, w := range wanted {
+			if err := c.Lookup(w.All()...); err != nil && !errors.Is(err, sizes.ErrBudget) {
+				return err
+			}
+			if err := printSizes(store, w, *asJSON, isNumber); err != nil {
+				return err
+			}
+		}
+		printSkipped(c)
+		return nil
+	case "run", "report":
+		if *sections == "" {
+			return errors.New("name some sections: `query -sections` lists them")
+		}
+		wanted, err := sizes.FromCatalog(catalog, *sections, "", asked)
+		if err != nil {
+			return err
+		}
+		if command == "run" {
+			for _, w := range wanted {
+				if err := c.Lookup(w.All()...); err != nil {
+					return err
+				}
+			}
+			printSkipped(c)
+		}
+		return report(store, wanted)
+	}
+	return fmt.Errorf("no such command as sizes %s", command)
+}
+
+func printSkipped(c *sizes.Collector) {
+	for source, why := range c.Skipped {
+		fmt.Fprintf(os.Stderr, "Skipped %s: %v\n", source, why)
+	}
+}
+
+// evidence collects the pages for a number and for the older and newer ones, and says through which each came.
+func evidence(store *sizes.Store, w sizes.Wanted) ([]sizes.Item, map[string]string, error) {
+	var items []sizes.Item
+	via := map[string]string{}
+	for _, n := range w.All() {
+		found, err := store.Items(n)
+		if err != nil {
+			return nil, nil, err
+		}
+		for _, it := range found {
+			if via[it.URL] == "" {
+				via[it.URL] = n
+				items = append(items, it)
+			}
+		}
+	}
+	return items, via, nil
+}
+
+func printSizes(store *sizes.Store, w sizes.Wanted, asJSON, empty bool) error {
+	items, via, err := evidence(store, w)
+	if err != nil {
+		return err
+	}
+	if len(items) == 0 && !empty {
+		return nil
+	}
+	compared := sizes.Compare(items)
+	if asJSON {
+		enc := json.NewEncoder(os.Stdout)
+		enc.SetIndent("", "  ")
+		return enc.Encode(map[string]any{"part": w, "sizes": compared, "pages": via})
+	}
+	fmt.Printf("\n%s  %s  (on this car: %s)", w.Number, w.Name, w.Applies)
+	if len(w.Others) > 0 {
+		fmt.Printf("  also as %s", strings.Join(w.Others, ", "))
+	}
+	fmt.Println()
+	if len(items) == 0 {
+		fmt.Println("  Nothing published that we know of. A seed may help: docs/part-sizes.md.")
+		return nil
+	}
+	for _, sz := range compared {
+		fmt.Printf("  %-10s %s", strings.ToUpper(sz.Verdict), sz.Name)
+		if sz.Unit != "" {
+			fmt.Printf(" [%s]", sz.Unit)
+		}
+		fmt.Println()
+		for _, said := range sz.Said {
+			fmt.Printf("             %-12s %s\n", said.Value, strings.Join(said.By, ", "))
+		}
+	}
+	for _, it := range items {
+		fmt.Printf("  - %s %s: %s | %s, read %s, by %s\n    %s\n", it.Maker, it.Number, it.Title, it.Source, it.Date, via[it.URL], it.URL)
+		var words []string
+		for _, p := range it.Props {
+			if len(p.Nums) == 0 {
+				words = append(words, p.Raw+": "+p.Value)
+			}
+		}
+		if len(words) > 0 {
+			fmt.Printf("    %s\n", strings.Join(words, "; "))
+		}
+	}
+	return nil
+}
+
+func report(store *sizes.Store, wanted []sizes.Wanted) error {
+	covered, agree, single, disagree := 0, 0, 0, 0
+	for _, w := range wanted {
+		items, _, err := evidence(store, w)
+		if err != nil {
+			return err
+		}
+		var differ []string
+		n := 0
+		for _, sz := range sizes.Compare(items) {
+			if sz.Unit != "mm" {
+				continue
+			}
+			n++
+			switch sz.Verdict {
+			case "agree", "rounding":
+				agree++
+			case "disagree":
+				disagree++
+				var values []string
+				for _, s := range sz.Said {
+					values = append(values, fmt.Sprintf("%s (×%d)", s.Value, len(s.By)))
+				}
+				differ = append(differ, sz.Name+" "+strings.Join(values, " or "))
+			default:
+				single++
+			}
+		}
+		if n > 0 {
+			covered++
+		}
+		fmt.Printf("%-12s %-7s %2d pages %2d sizes  %s", w.Number, w.Applies, len(items), n, w.Name)
+		if len(differ) > 0 {
+			fmt.Printf("  DISAGREE: %s", strings.Join(differ, "; "))
+		}
+		fmt.Println()
+	}
+	fmt.Printf("%d of %d numbers have a size in mm. Sizes: %d where makers agree, %d from one maker, %d where they disagree.\n",
+		covered, len(wanted), agree, single, disagree)
+	return nil
+}
