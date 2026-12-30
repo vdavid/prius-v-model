@@ -144,13 +144,26 @@
             "source": "rm-spark-plugs",
             "after": ["cowl-tray"]
           },
-          "nodes": ["engine-cover", "engine-cover-badge"],
+          "nodes": ["engine-cover"],
           "part_number": {"value": "11212-37090", "source": "toyotaepc catalog"},
           "catalog_groups": ["11212"],
           "sizes": {
             "width": {"value": 566, "unit": "mm", "source": "scan-prius-under-bonnet", "basis": "measured", "why": "± 7, on a Prius of 2009 to 2011 with the same part"},
             "depth": {"value": 194, "unit": "mm", "source": "scan-prius-under-bonnet", "basis": "measured", "why": "± 5"}
           }
+        },
+        {
+          "id": "engine-name-plate",
+          "name": "Plate “Hybrid Synergy Drive” on the engine cover, with the emblem beside it",
+          "kind": "labels-and-emblems",
+          "parent": "engine-cover",
+          "quantity": {"value": 1, "source": "photos", "why": "The owner's photo of this car"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "11291-37060", "source": "catalog"},
+          "catalog_groups": ["11291B"],
+          "nodes": ["engine-cover-badge"],
+          "accuracy": "rough",
+          "missing": ["The plate's size, measured: its height is by the photo's proportions", "The emblem's own number"]
         },
         {
           "id": "engine-cover-stud",

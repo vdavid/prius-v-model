@@ -2,7 +2,214 @@
   "id": "labels-and-tools",
   "name": "Labels and tools",
   "assemblies": [
-    {"id": "labels", "name": "Warning labels", "catalog_sections": ["7403"], "status": "skeleton"},
-    {"id": "tools", "name": "The car’s own tools", "catalog_sections": ["0901"], "status": "skeleton"}
+    {
+      "id": "labels",
+      "name": "Warning labels",
+      "catalog_sections": ["7403"],
+      "status": "listed",
+      "parts": [
+        {
+          "id": "hybrid-battery-label-a",
+          "name": "Danger label on the hybrid battery",
+          "kind": "labels-and-emblems",
+          "parent": "labels",
+          "quantity": {"value": null, "source": "catalog", "why": "The catalog has no quantities. Likely one"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G9275-47090", "source": "catalog"},
+          "catalog_groups": ["G9275"],
+          "accuracy": "none",
+          "facts": {"drawing": {"value": "labels/hybrid-battery-a.svg", "source": "photos", "why": "Which label belongs to which number is likely, not proven"}},
+          "missing": ["A node of its own: it's part of the battery's case in the model, where it can be seen", "Which of the battery's three labels has this number"]
+        },
+        {
+          "id": "refrigerant-label",
+          "name": "Label with the air conditioning's refrigerant",
+          "kind": "labels-and-emblems",
+          "parent": "labels",
+          "quantity": {"value": null, "source": "catalog", "why": "The catalog has no quantities. Likely one"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "88723-47120", "source": "catalog"},
+          "catalog_groups": ["88723E"],
+          "accuracy": "none",
+          "facts": {"drawing": {"value": "labels/ac-refrigerant.svg", "source": "photos", "why": "Only partly read: from the American twin and this type of compressor"}},
+          "missing": ["A photo of this label: it settles which refrigerant this car has, and how much", "Its place under the hood"]
+        },
+        {
+          "id": "cooling-fan-label",
+          "name": "Label that warns of the radiator fan",
+          "kind": "labels-and-emblems",
+          "parent": "labels",
+          "quantity": {"value": null, "source": "catalog", "why": "The catalog has no quantities. Likely one"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16793-28040", "source": "catalog"},
+          "catalog_groups": ["16793B"],
+          "accuracy": "none",
+          "facts": {"drawing": {"value": "labels/cooling-fan.svg", "source": "photos", "why": "Blurred: nobody could read one"}},
+          "missing": ["A photo of it", "The cover over the radiator that it sits on"]
+        },
+        {
+          "id": "tire-pressure-label",
+          "name": "Label with the tire pressures",
+          "kind": "labels-and-emblems",
+          "parent": "labels",
+          "quantity": {"value": null, "source": "catalog", "why": "The catalog has no quantities. Likely one"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "42661-47810", "source": "catalog"},
+          "catalog_groups": ["74751"],
+          "accuracy": "none",
+          "facts": {"drawing": {"value": "labels/tire-pressure.svg", "source": "photos", "why": "The numbers are the manual's (p550), the layout is ours"}},
+          "missing": ["A photo of it, for its layout, and whether it says 240 and 230 or 250 and 240 kPa", "A node in the driver's door opening"]
+        },
+        {
+          "id": "engine-caution-label",
+          "name": "Label about the engine",
+          "kind": "labels-and-emblems",
+          "parent": "labels",
+          "quantity": {"value": null, "source": "catalog", "why": "The catalog has no quantities. Likely one"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "11293-36070", "source": "catalog"},
+          "catalog_groups": ["11293D"],
+          "accuracy": "none",
+          "missing": ["What it says, and where it is"]
+        },
+        {
+          "id": "child-lock-label",
+          "name": "Label at the rear doors' child lock",
+          "kind": "labels-and-emblems",
+          "parent": "labels",
+          "quantity": {"value": null, "source": "catalog", "why": "The catalog has no quantities. Likely one"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "69339-33040", "source": "catalog"},
+          "catalog_groups": ["69339C"],
+          "accuracy": "none",
+          "missing": ["A photo of it"]
+        },
+        {
+          "id": "fuel-label",
+          "name": "Label with the kind of fuel",
+          "kind": "labels-and-emblems",
+          "parent": "labels",
+          "quantity": {"value": null, "source": "catalog", "why": "The catalog has no quantities. Likely one"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "74559-11030", "source": "catalog"},
+          "catalog_groups": ["74559B"],
+          "accuracy": "none",
+          "missing": ["A photo of it, by the filler's lid"]
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "name": "The car’s own tools",
+      "catalog_sections": ["0901"],
+      "status": "listed",
+      "parts": [
+        {
+          "id": "jack",
+          "name": "Jack",
+          "kind": "kits-and-tools",
+          "parent": "tools",
+          "quantity": {"value": null, "source": "catalog", "why": "The catalog has no quantities. Likely one"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "09111-50080", "source": "catalog"},
+          "catalog_groups": ["09110"],
+          "accuracy": "none",
+          "missing": [
+            "Its shape and size: there's one photo of it in its holder",
+            "Its place. The boot's floor in our model lies right under the center box, with no room for the tool holder that the manual (p494) shows there"
+          ]
+        },
+        {
+          "id": "jack-handle",
+          "name": "Handle that turns the jack",
+          "kind": "kits-and-tools",
+          "parent": "tools",
+          "quantity": {"value": null, "source": "catalog", "why": "The catalog has no quantities. Likely one"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "09113-52031", "source": "catalog"},
+          "catalog_groups": ["09113"],
+          "accuracy": "none",
+          "missing": [
+            "Its shape and size",
+            "Its place. The boot's floor in our model lies right under the center box, with no room for the tool holder that the manual (p494) shows there"
+          ]
+        },
+        {
+          "id": "wheel-nut-wrench",
+          "name": "Wrench for the wheel nuts",
+          "kind": "kits-and-tools",
+          "parent": "tools",
+          "quantity": {"value": null, "source": "catalog", "why": "The catalog has no quantities. Likely one"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "09150-40010", "source": "catalog"},
+          "catalog_groups": ["09150"],
+          "accuracy": "none",
+          "missing": [
+            "Its shape and size",
+            "Its place. The boot's floor in our model lies right under the center box, with no room for the tool holder that the manual (p494) shows there"
+          ]
+        },
+        {
+          "id": "towing-eyelet",
+          "name": "Eyelet for towing, screwed into the front bumper",
+          "kind": "kits-and-tools",
+          "parent": "tools",
+          "quantity": {"value": null, "source": "catalog", "why": "The catalog has no quantities. Likely one"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "51961-47020", "source": "catalog"},
+          "catalog_groups": ["51960"],
+          "accuracy": "none",
+          "missing": [
+            "Its thread and length: there's one photo without a scale",
+            "Its place. The boot's floor in our model lies right under the center box, with no room for the tool holder that the manual (p494) shows there"
+          ]
+        },
+        {
+          "id": "tire-repair-compressor",
+          "name": "Compressor of the tire repair kit",
+          "kind": "kits-and-tools",
+          "parent": "tools",
+          "quantity": {"value": null, "source": "catalog", "why": "The catalog has no quantities. Likely one"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "44890-52021", "source": "catalog"},
+          "catalog_groups": ["44890D"],
+          "accuracy": "none",
+          "missing": [
+            "A photo and its size",
+            "Its place. The boot's floor in our model lies right under the center box, with no room for the tool holder that the manual (p494) shows there"
+          ]
+        },
+        {
+          "id": "tire-repair-kit",
+          "name": "Tire repair kit, 470 ml",
+          "kind": "kits-and-tools",
+          "parent": "tools",
+          "quantity": {"value": null, "source": "catalog", "why": "The catalog has no quantities. Likely one"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "42683-47040", "source": "catalog"},
+          "catalog_groups": ["C6048"],
+          "accuracy": "none",
+          "missing": [
+            "What's in this number: the bottle and compressor have their own",
+            "Its place. The boot's floor in our model lies right under the center box, with no room for the tool holder that the manual (p494) shows there"
+          ]
+        },
+        {
+          "id": "tire-sealant",
+          "name": "Bottle of tire sealant, 470 ml",
+          "kind": "kits-and-tools",
+          "parent": "tools",
+          "quantity": {"value": null, "source": "catalog", "why": "The catalog has no quantities. Likely one"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "C6048-47070", "source": "catalog"},
+          "catalog_groups": ["C6048A"],
+          "accuracy": "none",
+          "missing": [
+            "A photo and its size",
+            "Its place. The boot's floor in our model lies right under the center box, with no room for the tool holder that the manual (p494) shows there"
+          ]
+        }
+      ]
+    }
   ]
 }

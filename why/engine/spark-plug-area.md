@@ -10,6 +10,7 @@ The lid over the camshafts, and what lights the fire. Each cylinder has its own 
 - `ignition-coil`: turns 12 V into many thousands, for one plug. (likely)
 - `ignition-coil-bolt`: holds the coil down, against the shaking. (likely)
 - `engine-cover`: hides and quiets the top: the injectors tick. (likely)
+- `engine-name-plate`: tells whoever opens the hood that this isn't an ordinary engine, and makes the cover look good. (likely)
 - `engine-cover-stud`: a ball that the cover snaps on, with rubber between, so that it comes off without a tool and can't buzz. (likely)
 - `head-cover`: keeps the oil in, brings it to the rockers through a pipe of its own, and has a well for each plug so that the plug stays dry. (known: toyota-club-zr)
 - `head-cover-bolt`, `head-cover-long-bolt`: press the cover on its gasket. Many small ones make an even line. (likely)

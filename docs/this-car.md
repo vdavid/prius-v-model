@@ -61,3 +61,7 @@ The options above are rules in `internal/catalog/applies.go`, so `query` and `st
 - **`O/S`**: oversize parts for repairs. **`LABEL=422136-082*`**: the original radiator, which is gone anyway.
 - **Rules by reading, not by a source**: `TRIM1#` and `TRIM2#` stand for trim codes that end in 10 to 19 and in 20 to 29, since the colors beside them fit. `*119` means engines that aren't British, since it stands beside `*149` for the same part.
 - **A line without a note beside one that fits by its note**: both say `yes`, and the one with the note is the likelier one. Ask `cmd/epc`.
+
+## A question for the owner's camera
+
+- **Open: which refrigerant it has.** The compressor of this type in a shop's photo says HFC134a. But EU rules have asked for another one (HFO1234yf in most cars) in all new cars since 2017, and this one is from 2019. The label under the hood settles it. `parts/climate.json` says HFC134a everywhere, from the shop's photo alone.
