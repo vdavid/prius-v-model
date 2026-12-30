@@ -6,5 +6,37 @@
 		],
 		"most": 5.5,
 		"why": "The radiator’s two lower pins stand in rubber, through holes in the frame’s shelf that aren’t drawn"
+	},
+	{
+		"pair": [
+			"egr-valve$",
+			"heater-hose-egr-front$"
+		],
+		"most": 1.5,
+		"why": "Open: the valve's place is ± 12, and the hose sits on the cooler's pipe right beside it"
+	},
+	{
+		"pair": [
+			"inverter-radiator$",
+			"condenser$"
+		],
+		"most": 1.2,
+		"why": "The condenser's brackets are bolted to the front of the inverter's radiator"
+	},
+	{
+		"pair": [
+			"egr-cooler$",
+			"heater-hose-egr-"
+		],
+		"most": 1.5,
+		"why": "The bead of the cooler's pipe presses into the rubber"
+	},
+	{
+		"pair": [
+			"heat-recovery-pipe$",
+			"heater-hose-warmer-out$"
+		],
+		"most": 1.5,
+		"why": "The pipe's bead presses into the rubber"
 	}
 ]

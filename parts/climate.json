@@ -3,6 +3,649 @@
   "name": "Climate",
   "assemblies": [
     {"id": "cabin-air", "name": "Cabin air: fan, heater, ducts, and controls", "catalog_sections": ["8714", "8715"], "status": "skeleton"},
-    {"id": "climate-lines", "name": "Compressor, pipes, and hoses", "catalog_sections": ["8716", "8718", "8719"], "status": "skeleton"}
+    {
+      "id": "climate-lines",
+      "name": "Compressor, pipes, and hoses",
+      "catalog_sections": ["8716", "8718", "8719"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "compressor",
+          "name": "Electric air conditioning compressor (Denso ES27C)",
+          "kind": "sealed-units",
+          "parent": "climate-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "88370-76020", "source": "catalog"},
+          "catalog_groups": ["88370"],
+          "sizes": {
+            "length": {"value": 222.4, "unit": "mm", "source": "climate-makers", "basis": "published", "why": "Denso, for this number"},
+            "height": {"value": 132, "unit": "mm", "source": "climate-makers", "basis": "published", "why": "Denso, for this number"},
+            "port_low": {"value": 18.3, "unit": "mm", "source": "climate-makers", "basis": "published", "why": "NRF, for an ES27C without our number"},
+            "port_high": {"value": 15.5, "unit": "mm", "source": "climate-makers", "basis": "published", "why": "NRF, for an ES27C without our number"}
+          },
+          "facts": {
+            "oil": {"value": 120, "unit": "ml", "source": "climate-makers"},
+            "weight": {
+              "value": 5.6,
+              "unit": "kg",
+              "source": "climate-makers",
+              "also": [{"value": 7, "unit": "kg", "source": "climate-makers"}],
+              "why": "Denso makes it. Airstal says 7"
+            },
+            "oil_type": {"value": "ND-OIL 11", "source": "climate-photos"},
+            "refrigerant": {"value": "HFC-134a", "source": "climate-photos"}
+          },
+          "removal": {
+            "after": ["engine-under-cover", "discharge-hose", "suction-hose", "compressor-plug"],
+            "out": [0, -0.2, 0.1],
+            "how": "Only a workshop with a machine for HFC-134a may open the refrigerant's lines. Its orange plug comes off only with the service plug of the hybrid battery out, and after ten minutes.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["compressor"],
+          "accuracy": "shaped",
+          "missing": ["Its height in the car: a photo from below gives only the two other directions, ± 15 mm", "Its inside is only a room: scroll and motor aren't drawn"]
+        },
+        {
+          "id": "compressor-plug",
+          "name": "Orange plug of the compressor",
+          "kind": "wires-and-connectors",
+          "parent": "climate-lines",
+          "quantity": {"value": 1, "source": "climate-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "removal": {
+            "after": ["service-plug"],
+            "out": [0.05, 0, 0],
+            "how": "High voltage. Pull the hybrid battery's service plug first, wait ten minutes, and measure.",
+            "source": "reasoning toyota-ersg-2012"
+          },
+          "nodes": ["compressor-plug"],
+          "accuracy": "rough",
+          "missing": ["No photo shows the plug itself, only the socket"]
+        },
+        {
+          "id": "compressor-cable",
+          "name": "Orange cable from the inverter to the compressor",
+          "kind": "wires-and-connectors",
+          "parent": "climate-lines",
+          "quantity": {"value": 1, "source": "nhtsa-underbody"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "sizes": {"outer": {"value": 15.8, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "A usual size of sleeve. The photo from below shows about that"}},
+          "removal": {"after": ["compressor-plug"], "out": [0, -0.1, 0.1], "how": "High voltage: only with the service plug out.", "source": "reasoning catalog-drawings"},
+          "nodes": ["compressor-cable"],
+          "accuracy": "rough",
+          "missing": ["Its way: a photo from below shows the first 15 cm at the compressor. The rest and its end at the inverter are by eye"]
+        },
+        {
+          "id": "condenser",
+          "name": "Condenser with receiver",
+          "kind": "castings-and-machined",
+          "parent": "climate-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "88460-47170", "source": "catalog"},
+          "catalog_groups": ["88450"],
+          "sizes": {
+            "core_width": {
+              "value": 675,
+              "unit": "mm",
+              "source": "climate-makers",
+              "basis": "published",
+              "also": [
+                {"value": 655, "unit": "mm", "source": "climate-makers", "basis": "published"},
+                {"value": 670, "unit": "mm", "source": "climate-makers", "basis": "published"},
+                {"value": 671, "unit": "mm", "source": "climate-makers", "basis": "published"},
+                {"value": 682, "unit": "mm", "source": "climate-makers", "basis": "published"}
+              ],
+              "why": "Nissens and AVA. The makers measure between different edges"
+            },
+            "core_height": {
+              "value": 292,
+              "unit": "mm",
+              "source": "climate-makers",
+              "basis": "published",
+              "also": [
+                {"value": 274, "unit": "mm", "source": "climate-makers", "basis": "published"},
+                {"value": 280, "unit": "mm", "source": "climate-makers", "basis": "published"},
+                {"value": 287, "unit": "mm", "source": "climate-makers", "basis": "published"},
+                {"value": 288, "unit": "mm", "source": "climate-makers", "basis": "published"},
+                {"value": 293, "unit": "mm", "source": "climate-makers", "basis": "published"}
+              ],
+              "why": "Nissens and AVA"
+            },
+            "core_depth": {
+              "value": 20,
+              "unit": "mm",
+              "source": "climate-makers",
+              "basis": "published",
+              "also": [{"value": 16, "unit": "mm", "source": "climate-makers", "basis": "published"}, {"value": 22, "unit": "mm", "source": "climate-makers", "basis": "published"}],
+              "why": "Nissens, AVA, and Van Wezel"
+            },
+            "inlet": {
+              "value": 15.5,
+              "unit": "mm",
+              "source": "climate-makers",
+              "basis": "published",
+              "also": [{"value": 15.3, "unit": "mm", "source": "climate-makers", "basis": "published"}],
+              "why": "Three makers"
+            },
+            "outlet": {
+              "value": 10.2,
+              "unit": "mm",
+              "source": "climate-makers",
+              "basis": "published",
+              "also": [{"value": 10.1, "unit": "mm", "source": "climate-makers", "basis": "published"}],
+              "why": "Three makers"
+            }
+          },
+          "removal": {
+            "after": ["front-bumper-cover", "discharge-hose", "liquid-pipe"],
+            "out": [0, 0, 0.25],
+            "how": "Only a workshop with a machine for HFC-134a may open the refrigerant's lines. Two bolts on each side hold its brackets to the inverter's radiator.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["condenser"],
+          "accuracy": "shaped",
+          "missing": ["Its place in the car, ± 25 mm: by the drawing, between the horns and the inverter's radiator"]
+        },
+        {
+          "id": "condenser-dryer",
+          "name": "Dryer and plug in the condenser's receiver",
+          "kind": "mechanisms",
+          "parent": "climate-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "88474-47030", "source": "catalog"},
+          "catalog_groups": ["88474"],
+          "removal": {
+            "after": ["condenser"],
+            "out": [0, -0.25, 0],
+            "how": "Only a workshop with a machine for HFC-134a may open the refrigerant's lines. The plug sits under the receiver.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["condenser-dryer"],
+          "accuracy": "rough",
+          "missing": ["Its sizes. No shop shows it"]
+        },
+        {
+          "id": "condenser-cushion",
+          "name": "Rubber cushion under the condenser",
+          "kind": "seals-and-gaskets",
+          "parent": "climate-lines",
+          "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16716-28010", "source": "catalog"},
+          "catalog_groups": ["88467"],
+          "nodes": ["condenser-cushion-left", "condenser-cushion-right"],
+          "accuracy": "rough",
+          "missing": ["Its sizes"]
+        },
+        {
+          "id": "discharge-hose",
+          "name": "Refrigerant hose from the compressor to the condenser, with its muffler",
+          "kind": "hoses-and-pipes",
+          "parent": "climate-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "88711-47040", "source": "catalog"},
+          "catalog_groups": ["88711"],
+          "sizes": {
+            "seal_inner": {"value": 10.8, "unit": "mm", "source": "catalog-drawings", "basis": "published"},
+            "seal_outer": {"value": 15.6, "unit": "mm", "source": "catalog-drawings", "basis": "published"}
+          },
+          "removal": {
+            "after": ["engine-under-cover"],
+            "out": [-0.1, -0.1, 0.1],
+            "how": "Only a workshop with a machine for HFC-134a may open the refrigerant's lines.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["discharge-hose"],
+          "accuracy": "rough",
+          "missing": ["Its way in the car. Four photos of used ones show its parts and their order, and here it's bent to fit between compressor and condenser"]
+        },
+        {
+          "id": "suction-hose",
+          "name": "Refrigerant hose from the firewall's pipe to the compressor",
+          "kind": "hoses-and-pipes",
+          "parent": "climate-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "88712-47052", "source": "catalog"},
+          "catalog_groups": ["88712"],
+          "sizes": {
+            "seal_inner": {"value": 13.4, "unit": "mm", "source": "catalog-drawings", "basis": "published"},
+            "seal_outer": {"value": 18.2, "unit": "mm", "source": "catalog-drawings", "basis": "published"}
+          },
+          "removal": {
+            "after": ["engine-under-cover"],
+            "out": [-0.15, 0.1, 0],
+            "how": "Only a workshop with a machine for HFC-134a may open the refrigerant's lines.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["suction-hose"],
+          "accuracy": "rough",
+          "missing": ["Its way below the coolant tank. Above, a photo of a Prius v's engine bay shows it, ± 30 mm"]
+        },
+        {
+          "id": "suction-pipe",
+          "name": "Cold refrigerant pipe along the firewall",
+          "kind": "hoses-and-pipes",
+          "parent": "climate-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "88707-47070", "source": "catalog"},
+          "catalog_groups": ["88707"],
+          "sizes": {
+            "seal_inner": {"value": 13.4, "unit": "mm", "source": "catalog-drawings", "basis": "published"},
+            "seal_outer": {"value": 18.2, "unit": "mm", "source": "catalog-drawings", "basis": "published"}
+          },
+          "removal": {
+            "after": ["suction-hose"],
+            "out": [-0.05, 0.15, 0.05],
+            "how": "Only a workshop with a machine for HFC-134a may open the refrigerant's lines.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["suction-pipe"],
+          "accuracy": "rough",
+          "missing": ["Its way behind the engine. Beside the coolant tank a photo shows it, ± 30 mm"]
+        },
+        {
+          "id": "liquid-pipe",
+          "name": "Thin refrigerant pipe from the condenser to the firewall",
+          "kind": "hoses-and-pipes",
+          "parent": "climate-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "88710-47130", "source": "catalog"},
+          "catalog_groups": ["88710E"],
+          "sizes": {
+            "seal_inner": {"value": 6.7, "unit": "mm", "source": "catalog-drawings", "basis": "published"},
+            "seal_outer": {"value": 10.3, "unit": "mm", "source": "catalog-drawings", "basis": "published"}
+          },
+          "removal": {
+            "after": ["front-bumper-cover"],
+            "out": [-0.1, 0.15, 0.05],
+            "how": "Only a workshop with a machine for HFC-134a may open the refrigerant's lines.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["liquid-pipe"],
+          "accuracy": "rough",
+          "missing": ["Its way in front of the coolant tank and behind the engine"]
+        },
+        {
+          "id": "pressure-sensor",
+          "name": "Refrigerant pressure sensor",
+          "kind": "sealed-units",
+          "parent": "liquid-pipe",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "88719-33020", "source": "catalog"},
+          "catalog_groups": ["88719A"],
+          "sizes": {"thread": {"value": 11, "unit": "mm", "source": "climate-makers", "basis": "published", "why": "M11 x 1, by Topran and Mahle"}},
+          "facts": {"pins": {"value": 3, "source": "climate-makers"}},
+          "removal": {
+            "after": ["pressure-sensor-plug"],
+            "out": [0, 0.06, 0],
+            "how": "Only a workshop with a machine for HFC-134a may open the refrigerant's lines.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["pressure-sensor"],
+          "accuracy": "rough",
+          "missing": ["Its height and its hexagon"]
+        },
+        {
+          "id": "pressure-sensor-plug",
+          "name": "Plug of the pressure sensor",
+          "kind": "wires-and-connectors",
+          "parent": "liquid-pipe",
+          "quantity": {"value": 1, "source": "engine-bay-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "removal": {"out": [0, 0.06, 0], "how": "Press its lock, and pull it up.", "source": "reasoning catalog-drawings"},
+          "nodes": ["pressure-sensor-plug"],
+          "accuracy": "rough",
+          "missing": ["Its shape and wires"]
+        },
+        {
+          "id": "service-cap-low",
+          "name": "Cap of the low side's service port",
+          "kind": "mechanisms",
+          "parent": "suction-pipe",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "88375-30310", "source": "catalog"},
+          "catalog_groups": ["88375B", "88374B"],
+          "motion": [
+            {
+              "id": "service-cap-low-screw",
+              "node": "service-cap-low",
+              "joint": "screw",
+              "to": "suction-pipe",
+              "axis": {"value": [0, 1, 0], "source": "engine-bay-photos", "basis": "estimated", "why": "Both ports stand upright in the photo"},
+              "pitch_mm": {"value": 1, "source": "reasoning", "basis": "estimated", "why": "A fine thread. Right-hand, as nothing says otherwise"},
+              "limits": {"unit": "deg", "min": 0, "max": 1080, "source": "reasoning", "basis": "estimated", "why": "About three turns"}
+            }
+          ],
+          "removal": {"out": [0, 0.04, 0], "how": "By hand. The valve below it closes by itself.", "source": "reasoning engine-bay-photos"},
+          "nodes": ["service-cap-low"],
+          "accuracy": "rough",
+          "missing": ["Its size: read off one photo, ± 2 mm"]
+        },
+        {
+          "id": "service-cap-high",
+          "name": "Cap of the high side's service port",
+          "kind": "mechanisms",
+          "parent": "liquid-pipe",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "88375-30320", "source": "catalog"},
+          "catalog_groups": ["88375D", "88374C"],
+          "motion": [
+            {
+              "id": "service-cap-high-screw",
+              "node": "service-cap-high",
+              "joint": "screw",
+              "to": "liquid-pipe",
+              "axis": {"value": [0, 1, 0], "source": "engine-bay-photos", "basis": "estimated", "why": "Both ports stand upright in the photo"},
+              "pitch_mm": {"value": 1, "source": "reasoning", "basis": "estimated", "why": "A fine thread. Right-hand, as nothing says otherwise"},
+              "limits": {"unit": "deg", "min": 0, "max": 1080, "source": "reasoning", "basis": "estimated", "why": "About three turns"}
+            }
+          ],
+          "removal": {"out": [0, 0.04, 0], "how": "By hand. The valve below it closes by itself.", "source": "reasoning engine-bay-photos"},
+          "nodes": ["service-cap-high"],
+          "accuracy": "rough",
+          "missing": ["Its size: read off one photo, ± 2 mm"]
+        },
+        {
+          "id": "refrigerant-hose-clip",
+          "name": "Clip of the suction hose at the body",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "climate-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "88688-47150", "source": "catalog"},
+          "catalog_groups": ["88688E"],
+          "nodes": ["refrigerant-hose-clip"],
+          "accuracy": "rough",
+          "missing": ["Its shape and place: only the drawing shows it"]
+        },
+        {
+          "id": "refrigerant-pipe-clip",
+          "name": "Bracket of the suction pipe",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "climate-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "88688-1E381", "source": "catalog"},
+          "catalog_groups": ["88688F"],
+          "nodes": ["refrigerant-pipe-clip"],
+          "accuracy": "rough",
+          "missing": ["Its shape and place: only the drawing shows it"]
+        },
+        {
+          "id": "heater-pipes",
+          "name": "Steel pipes of the heater's water at the firewall",
+          "kind": "hoses-and-pipes",
+          "parent": "climate-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "87208-47050", "source": "catalog"},
+          "catalog_groups": ["87208"],
+          "facts": {"only_with": {"value": "Cold area equipment: the way through the exhaust's heat recovery", "source": "catalog"}},
+          "nodes": ["heater-pipes"],
+          "accuracy": "rough",
+          "missing": ["Its shape: only the drawing shows it"]
+        },
+        {
+          "id": "heater-joint",
+          "name": "Joint of two heater hoses, with the seat of the temperature sensor",
+          "kind": "covers-and-trims",
+          "parent": "climate-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "87251-47020", "source": "catalog"},
+          "catalog_groups": ["87251D"],
+          "nodes": ["heater-joint"],
+          "accuracy": "rough",
+          "missing": ["Its shape and place: only the drawing shows it"]
+        },
+        {
+          "id": "heater-joint-sensor",
+          "name": "Temperature sensor of the heater's water",
+          "kind": "sealed-units",
+          "parent": "heater-joint",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "89429-47010", "source": "catalog"},
+          "catalog_groups": ["89429E"],
+          "nodes": ["heater-joint-sensor"],
+          "accuracy": "rough",
+          "missing": ["Its size: no shop shows it"]
+        },
+        {
+          "id": "heater-hose-in",
+          "name": "Heater hose from the engine's head to the heater",
+          "kind": "hoses-and-pipes",
+          "parent": "climate-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "87245-47260", "source": "catalog"},
+          "catalog_groups": ["87245A"],
+          "sizes": {"outer": {"value": 25, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp's number, and the heater core's pipes of 17 mm"}},
+          "removal": {
+            "undo": ["heater-hose-in-clamp"],
+            "out": [0, 0.1, 0.05],
+            "how": "Drain the coolant first, and only when the engine is cold.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["heater-hose-in"],
+          "accuracy": "rough",
+          "missing": ["Its way: the drawing says what it connects, and the rest is the shortest way that clears the neighbors"]
+        },
+        {
+          "id": "heater-hose-in-clamp",
+          "name": "Clamp of the heater hose from the engine's head to the heater",
+          "kind": "clips-and-clamps",
+          "parent": "climate-lines",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "96138-42501", "source": "catalog"},
+          "nodes": ["heater-hose-in-clamp-1", "heater-hose-in-clamp-2"],
+          "accuracy": "rough",
+          "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
+        },
+        {
+          "id": "heater-hose-out",
+          "name": "Heater hose from the heater to the steel pipes",
+          "kind": "hoses-and-pipes",
+          "parent": "climate-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "87245-47320", "source": "catalog"},
+          "catalog_groups": ["87246A"],
+          "sizes": {"outer": {"value": 25, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp's number, and the heater core's pipes of 17 mm"}},
+          "removal": {
+            "undo": ["heater-hose-out-clamp"],
+            "out": [0, 0.1, 0.05],
+            "how": "Drain the coolant first, and only when the engine is cold.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["heater-hose-out"],
+          "accuracy": "rough",
+          "missing": ["Its way: the drawing says what it connects, and the rest is the shortest way that clears the neighbors"]
+        },
+        {
+          "id": "heater-hose-out-clamp",
+          "name": "Clamp of the heater hose from the heater to the steel pipes",
+          "kind": "clips-and-clamps",
+          "parent": "climate-lines",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90467-22011", "source": "catalog"},
+          "nodes": ["heater-hose-out-clamp-1", "heater-hose-out-clamp-2"],
+          "accuracy": "rough",
+          "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
+        },
+        {
+          "id": "heater-hose-egr-rear",
+          "name": "Heater hose from the steel pipes to the exhaust gas cooler",
+          "kind": "hoses-and-pipes",
+          "parent": "climate-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "87245-47310", "source": "catalog"},
+          "catalog_groups": ["87246B"],
+          "sizes": {"outer": {"value": 25, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp's number, and the heater core's pipes of 17 mm"}},
+          "removal": {
+            "undo": ["heater-hose-egr-rear-clamp"],
+            "out": [0, 0.1, 0.05],
+            "how": "Drain the coolant first, and only when the engine is cold.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["heater-hose-egr-rear"],
+          "accuracy": "rough",
+          "missing": ["Its way: the drawing says what it connects, and the rest is the shortest way that clears the neighbors"]
+        },
+        {
+          "id": "heater-hose-egr-rear-clamp",
+          "name": "Clamp of the heater hose from the steel pipes to the exhaust gas cooler",
+          "kind": "clips-and-clamps",
+          "parent": "climate-lines",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90467-22011", "source": "catalog"},
+          "nodes": ["heater-hose-egr-rear-clamp-1", "heater-hose-egr-rear-clamp-2"],
+          "accuracy": "rough",
+          "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
+        },
+        {
+          "id": "heater-hose-warmer-out",
+          "name": "Heater hose from the exhaust's heat recovery to the steel pipes",
+          "kind": "hoses-and-pipes",
+          "parent": "climate-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "87245-47300", "source": "catalog"},
+          "catalog_groups": ["87246C"],
+          "sizes": {"outer": {"value": 24, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp's number, and the heater core's pipes of 17 mm"}},
+          "removal": {
+            "undo": ["heater-hose-warmer-out-clamp"],
+            "out": [0, 0.1, 0.05],
+            "how": "Drain the coolant first, and only when the engine is cold.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["heater-hose-warmer-out"],
+          "accuracy": "rough",
+          "missing": ["Its way: the drawing says what it connects, and the rest is the shortest way that clears the neighbors"]
+        },
+        {
+          "id": "heater-hose-warmer-out-clamp",
+          "name": "Clamp of the heater hose from the exhaust's heat recovery to the steel pipes",
+          "kind": "clips-and-clamps",
+          "parent": "climate-lines",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90467-22011", "source": "catalog"},
+          "nodes": ["heater-hose-warmer-out-clamp-1", "heater-hose-warmer-out-clamp-2"],
+          "accuracy": "rough",
+          "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
+        },
+        {
+          "id": "heater-hose-warmer-in",
+          "name": "Heater hose from the steel pipes to the exhaust's heat recovery",
+          "kind": "hoses-and-pipes",
+          "parent": "climate-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "87245-47290", "source": "catalog"},
+          "catalog_groups": ["87246D"],
+          "sizes": {"outer": {"value": 25, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp's number, and the heater core's pipes of 17 mm"}},
+          "removal": {
+            "undo": ["heater-hose-warmer-in-clamp"],
+            "out": [0, 0.1, 0.05],
+            "how": "Drain the coolant first, and only when the engine is cold.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["heater-hose-warmer-in"],
+          "accuracy": "rough",
+          "missing": ["Its way: the drawing says what it connects, and the rest is the shortest way that clears the neighbors"]
+        },
+        {
+          "id": "heater-hose-warmer-in-clamp",
+          "name": "Clamp of the heater hose from the steel pipes to the exhaust's heat recovery",
+          "kind": "clips-and-clamps",
+          "parent": "climate-lines",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90467-22011", "source": "catalog"},
+          "nodes": ["heater-hose-warmer-in-clamp-1", "heater-hose-warmer-in-clamp-2"],
+          "accuracy": "rough",
+          "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
+        },
+        {
+          "id": "heater-hose-joint",
+          "name": "Heater hose from the steel pipes to the joint",
+          "kind": "hoses-and-pipes",
+          "parent": "climate-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "87245-47280", "source": "catalog"},
+          "catalog_groups": ["87246E"],
+          "sizes": {"outer": {"value": 25, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp's number, and the heater core's pipes of 17 mm"}},
+          "removal": {
+            "undo": ["heater-hose-joint-clamp"],
+            "out": [0, 0.1, 0.05],
+            "how": "Drain the coolant first, and only when the engine is cold.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["heater-hose-joint"],
+          "accuracy": "rough",
+          "missing": ["Its way: the drawing says what it connects, and the rest is the shortest way that clears the neighbors"]
+        },
+        {
+          "id": "heater-hose-joint-clamp",
+          "name": "Clamp of the heater hose from the steel pipes to the joint",
+          "kind": "clips-and-clamps",
+          "parent": "climate-lines",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90467-22011", "source": "catalog"},
+          "nodes": ["heater-hose-joint-clamp-1", "heater-hose-joint-clamp-2"],
+          "accuracy": "rough",
+          "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
+        },
+        {
+          "id": "heater-hose-egr-front",
+          "name": "Heater hose from the joint to the exhaust gas cooler",
+          "kind": "hoses-and-pipes",
+          "parent": "climate-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "87245-47270", "source": "catalog"},
+          "catalog_groups": ["87246G"],
+          "sizes": {"outer": {"value": 24, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp's number, and the heater core's pipes of 17 mm"}},
+          "removal": {
+            "undo": ["heater-hose-egr-front-clamp"],
+            "out": [0, 0.1, 0.05],
+            "how": "Drain the coolant first, and only when the engine is cold.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["heater-hose-egr-front"],
+          "accuracy": "rough",
+          "missing": ["Its way: the drawing says what it connects, and the rest is the shortest way that clears the neighbors"]
+        },
+        {
+          "id": "heater-hose-egr-front-clamp",
+          "name": "Clamp of the heater hose from the joint to the exhaust gas cooler",
+          "kind": "clips-and-clamps",
+          "parent": "climate-lines",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90467-22011", "source": "catalog"},
+          "nodes": ["heater-hose-egr-front-clamp-1", "heater-hose-egr-front-clamp-2"],
+          "accuracy": "rough",
+          "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
+        }
+      ]
+    }
   ]
 }
