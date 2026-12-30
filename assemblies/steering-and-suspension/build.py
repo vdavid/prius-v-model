@@ -18,8 +18,8 @@ from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
 import field
-from bay import CAR
-from details import has, plug, raised, seam_line, spot_welds, sticker, weld, wires
+from bay import CAR, inside_out
+from details import has, label, plug, raised, seam_line, spot_welds, sticker, weld, wires
 from kit import Geo, begin, box, cast, circle, fastener, fillet, finish, flex, frame, lathe, loft, node, rect, revolve, size, slab, spline, tube
 
 with open(os.path.join(HERE, 'points.json'), encoding='utf8') as file:
@@ -366,6 +366,72 @@ def brace():
     return has(pressed_sheet(edged(outline, 8, 6), relief, 4, holes, 7), 'pressing', 'holes', 'beads', 'flange', 'spot-welds')
 
 
+# ---------------------------------------------------------------- What closes the frame in front
+
+# The cross member below the radiator, off NHTSA's photo from below: +- 8 mm. Its height is what's left between the radiator's feet and the cover below.
+MEMBER = (196, 224)
+MEMBER_BOLTS = [(462, 1905), (498, 1905)]
+BAR_BOLTS = [(98, 1770), (100, 1366)]
+
+
+def cross_member():
+    """Two sheets welded into a box, with a wavy lip in front, broad ends for the side rails, and a tongue that carries the engine's lower bar."""
+    y0, y1 = MEMBER
+    front = [(x, 1944 + 3.5 * math.cos(x / 25 * 2 * math.pi)) for x in range(-425, 426, 5)]
+    edge = [*front, (438, 1972), (470, 1980), (520, 1976), (526, 1950), (526, 1872), (430, 1870), (340, 1864), (200, 1851), (168, 1846), (163, 1826), (142, 1800), (124, 1764), (116, 1744), (66, 1742), (46, 1782), (14, 1818), (-14, 1830), (-20, 1838), (-150, 1845), (-300, 1858), (-430, 1870), (-526, 1872), (-526, 1950), (-520, 1976), (-470, 1980), (-438, 1972)]
+    low = field.Relief(lambda q: y0 + 0 * q[:, 0])
+    low.band([(-420, 1878), (-150, 1857), (0, 1850)], 2, 2.5, 4).band([(180, 1862), (420, 1878)], 2, 2.5, 4)
+    for x in (36, 122):
+        low.cup(x, 1903, 14, 2.5, 5)
+    low.band([(30, 1826), (72, 1752)], 5, 4, 5).band([(142, 1826), (112, 1752)], 5, 4, 5)
+    low.field([(-8, 1938), (-8, 1840), (6, 1840), (6, 1938)], 1.2, 2, 1)
+    low.field([(160, 1938), (160, 1840), (174, 1840), (174, 1938)], 1.2, 2, 1)
+    high = field.Relief(lambda q: y0 + 4 + 0 * q[:, 0])
+    top = y1 - y0 - 4
+    high.field([(-600, 1931), (600, 1931), (600, 1840), (164, 1838), (136, 1800), (112, 1762), (70, 1762), (48, 1790), (10, 1826), (-20, 1826), (-20, 1800), (-600, 1800)], top, 11, 6)
+    for x in (-250, 250):
+        high.band([(x - 70, 1890), (x + 70, 1890)], 7, top - 4, 6)
+    slot = lambda x, z, wide, tall: edged([(x - wide / 2, z - tall / 2), (x + wide / 2, z - tall / 2), (x + wide / 2, z + tall / 2), (x - wide / 2, z + tall / 2)], tall / 2 - 0.5, 4)
+    holes = [slot(-153, 1896, 53, 24), slot(-70, 1895, 46, 34)] + [field.disc(x, z, r, 24 if r > 9 else 14) for x, z, r in ((-250, 1895, 7), (-221, 1893, 3), (-38, 1896, 4), (80, 1900, 17), (195, 1903, 16), (278, 1899, 4), (308, 1901, 8), (382, 1898, 4), (80, 1818, 16), (18, 1874, 5), (140, 1874, 5), (80, 1857, 4), (-390, 1892, 3), (BAR_BOLTS[0][0], BAR_BOLTS[0][1], 7))]
+    holes += [field.disc(s * x, z, r, 16) for s in (1, -1) for x, z, r in (*((x, z, 6.8) for x, z in MEMBER_BOLTS), (462, 1952, 7), (500, 1952, 7))]
+    geo = Geo().put(field.shell(Geo(), BLACK, edged(edge, 1, 5), low, high, holes, 9, (2.0, 5.0)), CAR)
+    # The room between the two sheets.
+    within = edged([(-520, 1921), (520, 1921), (520, 1876), (430, 1874), (340, 1869), (165, 1856), (150, 1822), (126, 1788), (52, 1788), (18, 1826), (-20, 1848), (-150, 1856), (-300, 1864), (-430, 1874), (-520, 1876)], 5, 8)
+    grown = [np.array([(p - h.mean(0)) * (1 + 3 / np.linalg.norm(h - h.mean(0), axis=1).min()) + h.mean(0) for p in h]) for h in holes if field.within(h, within).all()]
+    grown = [h for h in grown if field.within(h, within).all() and field.off(h, within).min() > 1]
+    geo.put(inside_out(field.shell(Geo(), BLACK, within, lambda q: y0 + 4.5 + 0 * q[:, 0], lambda q: y1 - 6 + 0 * q[:, 0], grown, 14, ())), CAR)
+    weld(geo, [C(x, y0 - 0.2, z) for x, z in ((-16, 1838), (-16, 1936))], -UP, 4, BLACK)
+    spot_welds(geo, [C(x, y0 - 0.1, 1937) for x in range(-400, 401, 40)], -UP, 2.4, BLACK)
+    return has(geo, 'pressing', 'holes', 'beads', 'flange', 'spot-welds', 'weld')
+
+
+def side_rail():
+    """A hat-shaped channel from the cross member to the subframe's shelf: its floor is what one sees from below. The right one is taken as its mirror."""
+    edge = [(520, 1924), (440, 1926), (430, 1912), (428, 1860), (431, 1800), (427, 1700), (420, 1600), (411, 1510), (402, 1466), (368, 1454), (360, 1430), (372, 1424), (408, 1424), (434, 1430), (448, 1452), (456, 1500), (466, 1600), (474, 1700), (479, 1790), (488, 1850), (520, 1884)]
+    floor = lambda q: 188.6 + 4.4 * field.ramp(q[:, 1], 1470, 1880) - 0 * q[:, 0]
+    h = field.Relief(floor)
+    # Its sides go up, and end in a narrow flange with small scallops.
+    h.band([(434, 1848), (437, 1800), (433, 1700), (426, 1600), (418, 1512), (413, 1478)], 4, 32, 6)
+    h.band([(478, 1842), (472, 1790), (467, 1700), (459, 1600), (449, 1506), (443, 1474)], 4, 32, 6)
+    h.band([(455, 1720), (447, 1590)], 5, 3, 5)
+    slot = lambda x, z: edged([(x - 9, z - 15), (x + 9, z - 15), (x + 9, z + 15), (x - 9, z + 15)], 8, 4)
+    holes = [slot(456, 1836), field.disc(456, 1792, 11, 22), slot(440, 1622)] + [field.disc(x, z, r, 14) for x, z, r in ((455, 1755, 4), (452, 1712, 4.5), (437, 1560, 4), (*MEMBER_BOLTS[0], 6.8), (*MEMBER_BOLTS[1], 6.8), (P_RAIL[0] + 17, P_RAIL[2], 6.6), (P_RAIL[0] - 17, P_RAIL[2] + 2, 6.6))]
+    geo = pressed_sheet(edged(edge, 8, 6), h, 2.6, holes, 8)
+    return has(geo, 'pressing', 'holes', 'beads', 'flange', 'spot-welds')
+
+
+def lower_bar():
+    """51408: a flat bar below the engine, from the cross member's tongue to the subframe's tab, with two ears."""
+    h = field.Relief(lambda q: 180 + 8.6 * field.ramp(q[:, 1], 1378, 1420) + 4 * field.ramp(q[:, 1], 1715, 1752))
+    h.band([(98, 1440), (97, 1700)], 3, -1.6, 3)
+    edge = [(76, 1788), (120, 1788), (122, 1756), (111, 1738), (111, 1724), (136, 1722), (142, 1708), (134, 1696), (111, 1695), (110, 1530), (137, 1528), (144, 1514), (136, 1502), (110, 1501), (110, 1420), (124, 1386), (124, 1356), (76, 1356), (76, 1386), (86, 1420), (85, 1738), (74, 1756)]
+    geo = pressed_sheet(edged(edge, 5, 6), h, 3, [*(field.disc(x, z, 6.8, 16) for x, z in BAR_BOLTS), field.disc(131, 1709, 4.5, 14), field.disc(132, 1515, 4.5, 14)], 7)
+    # A washer plate is welded on at its rear end.
+    for x, z in BAR_BOLTS[1:]:
+        weld(geo, [C(x + 17 * math.cos(math.radians(a)), h(np.array([[x, z]]))[0] + 3, z + 17 * math.sin(math.radians(a))) for a in range(0, 361, 24)], UP, 3, BLACK)
+    return has(geo, 'pressing', 'holes', 'beads', 'flange', 'weld')
+
+
 # ---------------------------------------------------------------- Lower arm
 
 A = P['armFront']
@@ -681,7 +747,7 @@ def rack_housing():
     lathe(geo, 'aluminum-machined', [(19, -1), (19, 3), (18, 4)], cap, 24)
     lathe(geo, ZINC, [(12, 3), (12, 7), (11, 8)], cap, 6)
     revolve(geo, 'rubber', [(10.4, 65), (21, 65), (21, 67), (15, 69), (10.4, 69)], upright(PINION, PIN_UP), 28)
-    sticker(geo, upright(C(40, RACK_Y + 0.4, RACK_Z), FRONT, OUT) @ T(0, 0, 23.2), 34, 14, 'code')
+    label(geo, upright(C(40, RACK_Y + 0.4, RACK_Z), FRONT, OUT) @ T(0, 0, 23.2), 'unread-code', 34)
     return has(geo, 'casting', 'machined', 'bosses')
 
 
@@ -814,7 +880,7 @@ def column_housing():
     for a in (30, 150, 270):
         p = polar(41, a)
         lathe(geo, ZINC, [(5.8, 45.6), (5.8, 41), (5, 40.4)], CP @ T(p.x, p.y, 0), 6)
-    sticker(geo, frame(at(0, 22.4, COL_LONG - 160), axes @ V(0, 0, 1), axes @ V(-1, 0, 0)) , 46, 18, 'code', seed=4)
+    label(geo, frame(at(0, 22.4, COL_LONG - 160), axes @ V(0, 0, 1), axes @ V(-1, 0, 0)), 'unread-code', 46)
     return has(geo, 'machined', 'bosses')
 
 
@@ -831,7 +897,7 @@ def column_motor():
     for a in (40, 220):
         p = polar(48, a)
         lathe(geo, ZINC, [(5.8, 14), (5.8, 19), (5, 19.6)], place @ T(p.x, p.y, 0), 6)
-    sticker(geo, frame(place @ V(0, -42.3, 46), place.to_3x3() @ V(1, 0, 0), place.to_3x3() @ V(0, 0, 1)), 30, 22, 'code', seed=5)
+    label(geo, frame(place @ V(0, -42.3, 46), place.to_3x3() @ V(1, 0, 0), place.to_3x3() @ V(0, 0, 1)), 'unread-tag', 30)
     return has(geo, 'casting', 'bosses')
 
 
@@ -941,7 +1007,8 @@ def rear_arm():
     shapes = [rod(eye - EYE * 33, eye + EYE * 33, 43.5, n=36, mat=BLACK)]
     seam = []
     # The arm itself: one swept hollow of two pressed halves, narrow behind the bushing and widest where the beam goes in.
-    shapes.append(swept([(575, 309, -1004, 56, 52), (570, 303, -1045, 60, 56), (558, 291, -1105, 72, 64), (554, 283, -1165, 88, 78), (570, 285, -1222, 90, 80), (610, 298, -1282, 80, 74), (660, 314, -1336, 72, 70), (704, 325, -1392, 66, 70)], seam))
+    way = [(575, 309, -1004, 56, 52), (570, 303, -1045, 60, 56), (558, 291, -1105, 72, 64), (554, 283, -1165, 88, 78), (570, 285, -1222, 90, 80), (610, 298, -1282, 80, 74), (660, 314, -1336, 72, 70), (704, 325, -1392, 66, 70)]
+    shapes.append(swept(way, seam))
     shapes += [rod(beside(690, 0, 0), beside(HUB_REAR, 0, 0), 52, n=36, mat=BLACK), bar(c(556, 278, -1180), c(470, 277, -1180), 74, 92, mat=BLACK)]
     shapes.append(slab(Geo(), BLACK, fillet([(-62, -60), (62, -60), (64, 62), (-60, 64)], 18, 4), 9, frame(beside(HUB_REAR - 9, 0, 0), V(1, 0, 0), UP) @ Matrix.Rotation(0, 4, 'Z'), (), 1))
     ears = [polar(84, 25) + V(-t * math.sin(math.radians(25)), t * math.cos(math.radians(25))) for t in (56, -56)]
@@ -959,6 +1026,14 @@ def rear_arm():
     cuts += [rod(beside(700, *p), beside(760, *p), 5.7) for p in ears] + [rod(beside(HUB_REAR - 20, *polar(54, 45 + 90 * k)), beside(HUB_REAR + 10, *polar(54, 45 + 90 * k)), 6.4) for k in range(4)]
     cuts += [rod(c(dx - 60, dy, dz), c(dx + 60, dy, dz), 6.4), *(rod(D_LOW, D_LOW + Matrix.Rotation(math.radians(a), 3, 'Y') @ DAMP * 170, 30) for a in (-9, 0, 9)), bar(c(dx - 21.6, dy, dz), c(dx + 21.6, dy, dz), 74, 74, mat=BLACK), rod(c(sx, sy + 3, sz), c(sx, sy + 260, sz + 6), 68, n=36)]
     geo = cast(Geo(), BLACK, shapes, 36000, cuts, voxel=2, soften=4)
+    # What's inside: it's welded from sheet, 3 mm thick, so the rooms in it are walls that look inward.
+    w = 3
+    inner = [swept([(x, y, z, wide - 2 * w, tall - 2 * w) for x, y, z, wide, tall in way]), bar(c(556, 278, -1180), c(470 + w, 277, -1180), 74 - 2 * w, 92 - 2 * w, mat=BLACK)]
+    inner += [bar(c(618 + w, 258, -1330), c(690, 292, -1378), 74 - 2 * w, 40 - 2 * w, 80 - 2 * w, 50 - 2 * w, (1, 0, 0), BLACK), bar(c(540, 250, -1262), c(560, 262, -1200), 70 - 2 * w, 24 - 2 * w, 60 - 2 * w, 40 - 2 * w, (0, 1, 0), BLACK)]
+    keep = [rod(eye - EYE * 60, eye + EYE * 60, 43.5 + w, n=36), rod(beside(680, 0, 0), beside(800, 0, 0), 38.5 + w + 2, n=36), rod(c(sx, sy + 3, sz), c(sx, sy + 260, sz + 6), 68 + w, n=36), rod(c(sx, sy - 60, sz), c(sx, sy + 40, sz), 25.5 + w, n=28)]
+    keep += [bar(c(HUB_REAR - 9 - w, hy, hz), c(HUB_REAR + 40, hy, hz), 200, 200, mat=BLACK), bar(c(dx - 21.6 - w, dy, dz), c(dx + 21.6 + w, dy, dz), 74 + 2 * w, 74 + 2 * w, mat=BLACK)]
+    keep += [rod(D_LOW, D_LOW + Matrix.Rotation(math.radians(a), 3, 'Y') @ DAMP * 170, 30 + w) for a in (-9, 0, 9)]
+    geo.put(inside_out(cast(Geo(), BLACK, inner, 14000, keep, voxel=2, soften=4)), I)
     geo.put(spring_pan(), I)
     # Seams: along the arm's lower side, around the bushing, and where the beam goes in.
     weld(geo, seam[2:-5], OUT, 5, BLACK)
@@ -1050,9 +1125,8 @@ def damper_tube():
     revolve(geo, BLACK, [(15, -20), (20, -20), (20, 20), (15, 20)], eye, 32)
     revolve(geo, RUBBER, [(9, -19), (15, -19), (15, 19), (9, 19)], eye, 28)
     weld(geo, [D @ polar3(17, a, low + 1) for a in range(0, 361, 20)], -DAMP, 5, BLACK)
-    # The maker's label around the tube, as on all five photos: blue, white, and a red edge.
-    for z0, z1, mat in ((low + 60, low + 74, 'label-blue'), (low + 74, low + 92, 'label-white'), (low + 92, low + 95, 'label-red')):
-        revolve(geo, mat, [(r - 0.5, z0), (r + 0.18, z0), (r + 0.18, z1), (r - 0.5, z1)], D, 20, 20, 150)
+    # The maker's label around the tube, as on all five photos. It reads along the tube.
+    label(geo, D @ T(r + 0.05, 0, low + 90) @ frame((0, 0, 0), (0, 0, 1), (0, -1, 0)), 'shock-absorber', bend=r, across='y')
     has(geo, 'sticker', 'weld', 'shape', 'pressing', 'machined')
     return revolve(geo, STEEL, [(6.2, -21.4), (9, -21.4), (9, 21.4), (6.2, 21.4)], eye, 24)
 
@@ -1074,6 +1148,10 @@ def front_center(root):
     top, middle = 'front-axle-center', C(0, RACK_Y, RACK_Z)
     node(top, root, (0, 0, 0))
     node('front-subframe', top, C(0, 200, P['armRear'][2]), subframe(), out=[0, -0.42, -0.1])
+    node('front-crossmember', top, C(0, 210, 1900), cross_member(), out=[0, -0.3, 0.3])
+    node('engine-lower-bar', top, C(98, 187, 1570), lower_bar(), out=[0, -0.42, 0.1])
+    for k, (x, z) in enumerate(BAR_BOLTS, 1):
+        screw(f'engine-lower-bar-bolt-{k}', top, C(x, 192.4 if k == 1 else 174, z), -UP, 12, 17, 24, out=[0, -0.5, 0.1])
     node('steering-rack-housing', top, middle, rack_housing(), out=[0, 0.16, -0.32])
     node('steering-rack', top, middle, out=[0, 0.24, -0.4])
     node('look-steering-rack', 'steering-rack', middle, rack())
@@ -1098,6 +1176,9 @@ def front_center(root):
 def subframe_side(s):
     screw('subframe-front-bolt', s, C(P_FRONT[0], 298, P_FRONT[2]), -UP, 14, 19, 118, out=[0, -0.5, 0])
     screw('subframe-rear-bolt', s, C(P_REAR[0], 161, P_REAR[2]), -UP, 14, 19, 95, out=[0, -0.5, -0.1])
+    node('front-side-rail', s, C(450, 200, 1680), side_rail(), out=[0, -0.36, 0.2])
+    for k, (x, z) in enumerate((*MEMBER_BOLTS, (P_RAIL[0] + 17, P_RAIL[2]), (P_RAIL[0] - 17, P_RAIL[2] + 2)), 1):
+        screw(f'front-side-rail-bolt-{k}', s, C(x, 193 if k < 3 else 180, z), -UP, 12, 17, 28 if k < 3 else 20, out=[0, -0.5, 0.2])
     node('front-subframe-brace', s, C(255, 156, 1196), brace(), out=[0, -0.5, -0.1])
     for k, (x, z) in enumerate(BRACE, 1):
         screw(f'subframe-brace-bolt-{k}', s, C(x, 154, z), -UP, 12, 17, 28, out=[0, -0.58, -0.1])
@@ -1255,6 +1336,8 @@ def rear_side(root):
 
 # What touches or goes into each other on purpose, by the start of their names: for blender/clash.py.
 MEANT = [
+    ('front-side-rail', 'look-front-side-rail-bolt'), ('front-crossmember', 'look-front-side-rail-bolt'), ('front-subframe', 'look-front-side-rail-bolt'), ('engine-lower-bar', 'look-engine-lower-bar-bolt'), ('front-crossmember', 'look-engine-lower-bar-bolt'), ('front-subframe', 'look-engine-lower-bar-bolt'),
+    ('front-crossmember', 'look-engine-under-cover-bolt'), ('front-crossmember', 'engine-under-cover-clip'), ('front-side-rail', 'engine-under-cover-clip'), ('front-crossmember', 'radiator-cushion'),
     ('look-steering-rack-bolt', 'look-steering-rack-nut'), ('look-rear-axle-arm', 'rear-caliper-bracket'),
     # Threads, pins, and presses.
     ('front-subframe', 'look-subframe'), ('front-subframe', 'look-steering-rack-'), ('front-subframe', 'look-front-lower-arm-'), ('steering-rack-housing', 'look-steering-rack-bolt'), ('front-subframe', 'front-stabilizer-clamp'),

@@ -23,8 +23,10 @@ Everything between the body and the wheels: subframe, arms, struts, bar, rack, c
 - **Measured beside a ruler**: the strut's tube and lengths, the left drive shaft.
 - **Read off straightened photos** (`frame/straight.mjs`, ± 8 mm): both sheets of the subframe, the spring's pan and the arm of the rear beam. Each sheet is a `field.Relief`: outline, fields, beads, and holes in the car's millimeters, so a correction is one number.
 - **By eye**: how deep those sheets are pressed, the knuckle between its holes, the bar's bends, the rear damper.
+- **The cross member, its rails, and the bar below the engine** have their outline and holes from NHTSA's photo from below (± 8 mm). Their heights are what's left between the radiator's feet and the engine cover. The right rail is the left one's mirror, though some holes differ.
+- **The rear springs' length** follows from the weight they carry (`node blender/balance.mjs`), and so does the height of their upper seat.
 - **Guessed**: the column's slant (21 degrees) and joints, the pinion's place, how long the bolts are, the size of the steering wheel, the rack's housing (no photo of one), and the clamp over the bar's bushing.
-- **Left out**: that universal joints turn unevenly, that rubber gives way, toe and camber at rest (both 0), and the front member with its rails.
+- **Left out**: that universal joints turn unevenly, that rubber gives way, toe and camber at rest (both 0).
 
 ## Checked for collisions
 

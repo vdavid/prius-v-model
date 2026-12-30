@@ -138,7 +138,7 @@ export function weigh(piece, rule = {}, data = DATA) {
 	let kg = 0, sheet = 0, volume = 0, area = 0;
 	const at = [0, 0, 0];
 	for (const one of all) {
-		const share = [...one.by].map(([name, part]) => [data.materials[rule.material ?? name] ?? (() => { throw new Error(`weights.json has no material ${name}`); })(), part / one.area]);
+		const share = [...one.by].map(([name, part]) => [data.materials[rule.material ?? (name.startsWith('label:') ? 'label-white' : name)] ?? (() => { throw new Error(`weights.json has no material ${name}`); })(), part / one.area]);
 		// A label or a coat of another color on a closed body is no part of its inside.
 		const main = share.toSorted((a, b) => b[1] - a[1])[0][0];
 		const twice = !one.closed && one.area > 5000 ? backed(piece, one) : { share: 0, wall: 0 };

@@ -390,5 +390,13 @@
 		],
 		"most": 6,
 		"why": "Its nose is screwed into a port that isn't drawn"
+	},
+	{
+		"pair": [
+			"inverter-hose-5$",
+			"front-crossmember$"
+		],
+		"most": 5,
+		"why": "Open: the member is measured in a photo from below (± 8 mm), and the hose's way under the radiator is by eye. The hose has to give way"
 	}
 ]

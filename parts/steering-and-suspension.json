@@ -442,7 +442,14 @@
           },
           "nodes": ["front-lower-arm", "look-front-lower-arm"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "by-number/48069-12300/c-1.jpg", "view": [150, 45, 0], "triangles": 10474, "why": "Outline, holes, collar, seam, and arch agree; the real one's shoulders are rounder and its front stub is boxier"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "by-number/48069-12300/c-1.jpg",
+            "view": [150, 45, 0],
+            "triangles": 10474,
+            "why": "Outline, holes, collar, seam, and arch agree; the real one's shoulders are rounder and its front stub is boxier"
+          },
           "missing": ["Its depth and beads"],
           "motion": [
             {
@@ -701,7 +708,14 @@
           },
           "nodes": ["front-knuckle", "look-front-knuckle"],
           "accuracy": "shaped",
-          "look": {"grade": "plain", "by": "builder", "photo": "steering-and-suspension/knuckle-l5.jpg", "view": [90, 5, 0], "triangles": 27536, "why": "Holes are fitted, but the real one is a plate with webs between them, and ours is made of bars"},
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "steering-and-suspension/knuckle-l5.jpg",
+            "view": [90, 5, 0],
+            "triangles": 27536,
+            "why": "Holes are fitted, but the real one is a plate with webs between them, and ours is made of bars"
+          },
           "missing": ["Its places along the axle, which are only good to 7 mm", "Ribs and the speed sensor’s hole"],
           "removal": {"after": ["front-hub"], "undo": ["front-knuckle-bolt", "front-ball-joint-castle-nut", "front-tie-rod-castle-nut"], "out": [0.2, 0, 0], "source": "reasoning"},
           "catalog_groups": ["43211", "43212"]
@@ -774,7 +788,14 @@
           },
           "nodes": ["front-strut-rake", "front-strut-lean", "front-strut-turn", "front-strut", "look-front-strut"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "steering-and-suspension/strut-l-1.jpg", "view": [180, 5, 90], "triangles": 9416, "why": "Seat, cheeks, ear, and spring with its paint are there; the real seat has a bigger bulge on one side"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "steering-and-suspension/strut-l-1.jpg",
+            "view": [180, 5, 90],
+            "triangles": 9416,
+            "why": "Seat, cheeks, ear, and spring with its paint are there; the real seat has a bigger bulge on one side"
+          },
           "missing": ["Its travel. A used one’s length and its spring give about 60 mm down from where the car stands"],
           "motion": [
             {
@@ -1123,7 +1144,14 @@
           },
           "nodes": ["rear-axle-arm", "look-rear-axle-arm", "rear-axle-middle", "rear-axle-beam"],
           "accuracy": "shaped",
-          "look": {"grade": "plain", "by": "builder", "photo": "by-number/42101-64010/a-1.jpg", "view": [20, 55, 0], "triangles": 48802, "why": "Arm, pan, and beam are right in shape; brackets for hoses and cables, and the gusset's folds, are missing"},
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "by-number/42101-64010/a-1.jpg",
+            "view": [20, 55, 0],
+            "triangles": 48802,
+            "why": "Arm, pan, and beam are right in shape; brackets for hoses and cables, and the gusset's folds, are missing"
+          },
           "missing": ["Its sheets: only holes and seats are fitted. How high its front end sits"],
           "motion": [
             {
@@ -1289,7 +1317,14 @@
           "part_number": {"value": "48530-80746", "source": "catalog"},
           "nodes": ["rear-damper-swing", "rear-damper-lean", "rear-damper", "look-rear-damper", "rear-damper-rod"],
           "accuracy": "rough",
-          "look": {"grade": "good", "by": "builder", "photo": "steering-and-suspension/damper-3.jpg", "view": [0, 5, -90], "triangles": 2778, "why": "Length, cover, label, and eye agree; the rubber mount is simpler"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "steering-and-suspension/damper-3.jpg",
+            "view": [0, 5, -90],
+            "triangles": 2778,
+            "why": "Length, cover, label, and eye agree; the rubber mount is simpler"
+          },
           "missing": ["Its length and diameter: a photo without a ruler"],
           "motion": [
             {
@@ -1449,7 +1484,14 @@
           },
           "nodes": ["front-subframe"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "frame/subframe-1.jpg", "view": [0, 57, 0], "triangles": 67188, "why": "Both sheets, posts, holes, and beads are there; the real walls are softer, and its front corners have more folds"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "frame/subframe-1.jpg",
+            "view": [0, 57, 0],
+            "triangles": 67188,
+            "why": "Both sheets, posts, holes, and beads are there; the real walls are softer, and its front corners have more folds"
+          },
           "missing": ["Its beads and wall edges"]
         },
         {
@@ -1548,6 +1590,124 @@
             {
               "id": "subframe-brace-bolt-screw",
               "nodes": ["subframe-brace-bolt-1", "subframe-brace-bolt-2", "subframe-brace-bolt-3"],
+              "joint": "screw",
+              "why": "Comes out along its own axis",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Its mount points out of the metal"},
+              "pitch_mm": {"value": null, "why": "Nothing says so for this one"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+            }
+          ]
+        },
+        {
+          "id": "front-crossmember",
+          "name": "Cross member below the radiator",
+          "kind": "body-structure",
+          "parent": "subframes-and-under-cover",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "57104-47020", "source": "catalog"},
+          "catalog_groups": ["57104"],
+          "removal": {
+            "undo": ["front-side-rail-bolt", "engine-lower-bar-bolt"],
+            "after": ["engine-under-cover"],
+            "out": [0, -0.3, 0],
+            "how": "The radiator stands on it, so hang that up first.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["front-crossmember"],
+          "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "by-number/57104-47020/b-2.jpg", "view": [180, -89, 180], "triangles": 23126, "why": "Outline, lip, tongue, and holes agree; the real one has seams of a second sheet around the tongue, and its box is a bit deeper"},
+          "missing": ["How high it is: 28 mm, what's left between the radiator's feet and the cover below"],
+          "look": {"photo": "by-number/57104-47020/b-2.jpg", "view": [180, -80, 180]}
+        },
+        {
+          "id": "front-side-rail",
+          "name": "Side rail from the cross member to the subframe",
+          "kind": "body-structure",
+          "parent": "subframes-and-under-cover",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Left and right, each with its own number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "51108-12010", "source": "catalog"},
+          "catalog_groups": ["51107", "51108"],
+          "removal": {
+            "undo": ["front-side-rail-bolt"],
+            "after": ["engine-under-cover"],
+            "out": [0, -0.3, 0],
+            "how": "Its bolts come out from below.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["front-side-rail"],
+          "accuracy": "shaped",
+          "look": {"grade": "plain", "by": "builder", "photo": "by-number/51108-12010/b-2.jpg", "view": [270, -85, 90], "triangles": 5056, "why": "The real one is a deeper channel with folded side walls, and small holes in its flange"},
+          "missing": ["Which holes the left and the right one don't share: the left one is drawn, and mirrored"],
+          "look": {"photo": "by-number/51108-12010/b-2.jpg", "view": [90, -80, 0]}
+        },
+        {
+          "id": "engine-lower-bar",
+          "name": "Flat bar below the engine",
+          "kind": "body-structure",
+          "parent": "subframes-and-under-cover",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "51408-47020", "source": "catalog"},
+          "catalog_groups": ["51425"],
+          "removal": {
+            "undo": ["engine-lower-bar-bolt"],
+            "after": ["engine-under-cover"],
+            "out": [0, -0.3, 0],
+            "how": "Two bolts from below.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["engine-lower-bar"],
+          "accuracy": "shaped",
+          "missing": ["Any photo of a loose one"]
+        },
+        {
+          "id": "front-side-rail-bolt",
+          "name": "Bolt of the front side rail",
+          "kind": "fasteners",
+          "parent": "subframes-and-under-cover",
+          "quantity": {"value": 8, "source": "catalog-drawings", "why": "The drawing prints (4) at the cross member and (4) at the subframe"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "Printed on the drawing for this version"},
+          "part_number": {"value": "90105-12371", "source": "catalog-drawings"},
+          "sizes": {
+            "thread_diameter": {"value": 12, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"},
+            "length": {"value": 28, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "What the parts it holds need"}
+          },
+          "nodes": ["front-side-rail-bolt-1", "front-side-rail-bolt-2", "front-side-rail-bolt-3", "front-side-rail-bolt-4"],
+          "accuracy": "rough",
+          "missing": ["Its real length and wrench: no maker lists it", "Torque for this car"],
+          "motion": [
+            {
+              "id": "front-side-rail-bolt-screw",
+              "nodes": ["front-side-rail-bolt-1", "front-side-rail-bolt-2", "front-side-rail-bolt-3", "front-side-rail-bolt-4"],
+              "joint": "screw",
+              "why": "Comes out along its own axis",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Its mount points out of the metal"},
+              "pitch_mm": {"value": null, "why": "Nothing says so for this one"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+            }
+          ]
+        },
+        {
+          "id": "engine-lower-bar-bolt",
+          "name": "Bolt of the bar below the engine",
+          "kind": "fasteners",
+          "parent": "subframes-and-under-cover",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "The drawing prints (2)"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "Printed on the drawing for this version"},
+          "part_number": {"value": "90105-12346", "source": "catalog-drawings"},
+          "sizes": {
+            "thread_diameter": {"value": 12, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"},
+            "length": {"value": 24, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "What the parts it holds need"}
+          },
+          "nodes": ["engine-lower-bar-bolt-1", "engine-lower-bar-bolt-2"],
+          "accuracy": "rough",
+          "missing": ["Its real length and wrench: no maker lists it", "Torque for this car"],
+          "motion": [
+            {
+              "id": "engine-lower-bar-bolt-screw",
+              "nodes": ["engine-lower-bar-bolt-1", "engine-lower-bar-bolt-2"],
               "joint": "screw",
               "why": "Comes out along its own axis",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Its mount points out of the metal"},
