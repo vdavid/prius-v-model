@@ -207,9 +207,13 @@ function joinsOf(folder) {
 }
 
 /** Draws `shots` of the .glb `file` into `outdir`, and all of them into the picture `sheet`. */
-export async function stills(file, shots, outdir, { sheet, columns = shots.length > 4 ? 3 : 2, wide = columns === 3 ? 640 : 960 } = {}) {
+/** `joined`: `{ name: file }` of what stands around it, in place of its joins.json. */
+export async function stills(file, shots, outdir, { sheet, joined, columns = shots.length > 4 ? 3 : 2, wide = columns === 3 ? 640 : 960 } = {}) {
 	mkdirSync(outdir, { recursive: true });
-	await withPage(page, { ...joinsOf(dirname(file)), '/model.glb': file, '/assembly/right.mjs': join(dirname(file), 'right.mjs'), '/blender/right.mjs': join(import.meta.dirname, 'right.mjs'), '/attach.mjs': join(root, 'factory/attach.mjs'), '/hardware.glb': join(root, 'assemblies/hardware/hardware.glb') }, async (tab) => {
+	const around = join(outdir, 'joins.json');
+	if (joined) writeFileSync(around, JSON.stringify(Object.fromEntries(Object.keys(joined).map((name) => [name, {}]))));
+	const beside = joined ? { '/joins.json': around, ...Object.fromEntries(Object.entries(joined).map(([name, one]) => [`/joined/${name}.glb`, one])) } : joinsOf(dirname(file));
+	await withPage(page, { ...beside, '/model.glb': file, '/assembly/right.mjs': join(dirname(file), 'right.mjs'), '/blender/right.mjs': join(import.meta.dirname, 'right.mjs'), '/attach.mjs': join(root, 'factory/attach.mjs'), '/hardware.glb': join(root, 'assemblies/hardware/hardware.glb') }, async (tab) => {
 		for (const { joints = {}, takeOff = [], alsoOff = [], hide = [], ...shot } of shots) {
 			const { gone, out } = takenOff(takeOff, alsoOff);
 			save(join(outdir, `${shot.name.replace(': ', '-')}.webp`), await tab.evaluate((s) => window.shoot(s), { ...shot, hide: [...hide, ...gone], out, pose: posed(joints) }));

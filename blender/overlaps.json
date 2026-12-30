@@ -132,7 +132,7 @@
 			"parking-brake-tunnel-bracket$",
 			"case-base$"
 		],
-		"most": 1.3,
+		"most": 3,
 		"why": "The battery’s height on the floor is ± 50"
 	},
 	{
@@ -2350,5 +2350,13 @@
 		],
 		"most": 5,
 		"why": "Foam, pressed against the glass"
+	},
+	{
+		"pair": [
+			"parking-brake-equalizer",
+			"battery-guide-rear"
+		],
+		"most": 1.8,
+		"why": "The battery’s height on the floor is ± 50"
 	}
 ]

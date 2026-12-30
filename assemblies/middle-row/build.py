@@ -30,7 +30,7 @@ MEANT = [('middle-belt-left-shoulder', 'middle-seat-left-lever-frame'), ('middle
 def cushion(geo, x, half):
     """Two seams that spread to the front, a crease across the thighs, and a strip of its own at the rear, where the back meets it."""
     seat = Flat((HY, HZ))
-    on = Pad(geo, seat, [(-16, -34), (20, -20), (70, -10), (150, -4), (300, 6), (400, 17), (458, -2)], [(-16, -70), (40, -86), (250, -84), (380, -70), (458, -30)], [(-16, half - 24), (200, half), (380, half), (430, half - 8), (458, half - 24)],
+    on = Pad(geo, seat, [(-16, -34), (20, -20), (70, -10), (150, -4), (300, 6), (400, 17), (458, -2)], [(-16, -70), (40, -88), (250, -96), (400, -98), (458, -62)], [(-16, half - 24), (200, half), (380, half), (430, half - 8), (458, half - 24)],
              seams=[(-16, 0.5), (150, 0.5), (300, 0.56), (400, 0.66), (458, 0.74)], fade=[(-16, 0), (84, 0), (100, 1), (458, 1)], crosses=[(235, 30, 0.53), (92, 0, 0.93)], bolster=[(-16, 0), (120, 5), (300, 9), (400, 5), (458, 0)], puff=4, x=x, power=5)
     on.dress(100, 444, across=False)
     for u in (451,):
@@ -54,7 +54,7 @@ def rails(geo, x, half, short=0):
     for hand in (-1, 1):
         at = x + hand * (half - 114)
         rail = [(-21, 0), (21, 0), (21, 30), (13, 30), (13, 4), (-13, 4), (-13, 30), (-21, 30)]
-        loft(geo, 'steel-galvanized', [[C(at + a, REAR_FLOOR + 12 + b, z) for a, b in rail] for z in (HZ + 625 - (12 if short else 0), HZ - 95)])
+        loft(geo, STEEL, [[C(at + a, REAR_FLOOR + 12 + b, z) for a, b in rail] for z in (HZ + 625 - (12 if short else 0), HZ - 95)])
         # The front foot steps down to the lower floor, the rear one lies on the upper.
         z = HZ + 625 - (12 if short else 0)
         toe = 22 if short else 0
@@ -65,8 +65,8 @@ def rails(geo, x, half, short=0):
 
 def covers(geo, x, half, outer):
     """Plastic along both sides. The outer one stands up around the hinges, with a hollow for its lever and one for the button."""
-    high = fillet([(-78, -98), (-84, 20), (-78, 108), (-48, 140), (-6, 138), (22, 96), (40, 30), (110, -34), (430, -34), (446, -60), (420, -104)], [16, 40, 30, 22, 22, 40, 40, 50, 12, 14, 24], 6)
-    low = fillet([(-66, -98), (-72, 20), (-62, 90), (-34, 112), (0, 108), (18, 70), (30, 10), (80, -50), (360, -52), (370, -98)], [16, 40, 26, 18, 18, 30, 30, 40, 10, 10], 6)
+    high = fillet([(-80, -100), (-84, 20), (-78, 108), (-48, 140), (-6, 138), (22, 96), (40, 30), (110, -52), (300, -66), (440, -64), (452, -84), (430, -117), (-60, -117)], [14, 40, 30, 22, 22, 40, 40, 80, 60, 10, 10, 20, 14], 6)
+    low = fillet([(-66, -98), (-72, 20), (-62, 90), (-34, 112), (0, 108), (18, 70), (30, 10), (80, -56), (360, -66), (372, -106), (-50, -106)], [12, 40, 26, 18, 18, 30, 30, 40, 10, 10, 10], 6)
     for hand in (-1, 1):
         tall = outer and hand > 0
         side = more.facing(C(x + hand * (half + 0.5), HY, HZ), C(hand, 0, 0), C(0, 0, 1))
@@ -75,7 +75,7 @@ def covers(geo, x, half, outer):
         more.body(geo, PLASTIC, side, turn(high if tall else low), 0, 15 if tall else 7, 7 if tall else 3.5, draft=3, steps=5)
         if tall:
             # The lip around the lever's hollow, and the round cap over the hinge.
-            hollow = fillet(turn([(66, -44), (196, -48), (214, -66), (196, -90), (90, -88), (62, -70)]), 10, 5)
+            hollow = fillet(turn([(66, -60), (196, -74), (214, -86), (196, -106), (90, -104), (62, -84)]), 10, 5)
             slab(geo, 'plastic-black', hollow, 1.2, side @ Matrix.Translation((0, 0, 17)), bevel=0.4)
             lathe(geo, PLASTIC, [(22, 16), (22, 18.5), (19, 20), (0.1, 20)], side @ Matrix.Translation((-22, 52 * up, 0)), 28)
 
@@ -161,12 +161,12 @@ def seat(name, x, half, outer):
     headrest(name.replace('seat', 'headrest'), f'{name}-back', UP, (482, -18), x, [(6, 38), (40, 58), (90, 60), (125, 42), (142, 14)], [(6, -28), (60, -44), (110, -36), (142, -14)], [(6, 118), (70, 126), (142, 116)], posts=58, long_=130, round_=54, seam=0.84)
     if outer:
         geo = Geo()
-        m = more.facing(C(x + half + 18, HY - 66, HZ + 90), C(1, 0, 0), C(0, 0, 1))
+        m = more.facing(C(x + half + 18, HY - 84, HZ + 90), C(1, 0, 0), C(0, 0, 1))
         up = 1 if (m.to_3x3() @ Vector((0, 1, 0))).z > 0 else -1
         paddle = [(-14, -18), (60, -12), (104, 2), (110, 14), (92, 20), (-8, 20)]
         more.body(geo, PLASTIC, m, fillet([Vector((a, b * up)) for a, b in (paddle if up > 0 else paddle[::-1])], 8, 5), 0, 14, 4.5, steps=4)
         more.has(geo, 'bosses')
-        moving(f'{name}-side-lever', name, (x + half + 24, HY - 62, HZ + 90), geo)
+        moving(f'{name}-side-lever', name, (x + half + 24, HY - 80, HZ + 90), geo)
         geo = Geo()
         m = more.facing(C(x + half + 14, HY + 92, HZ - 28), C(1, 0, 0), C(*LOWWAY))
         more.body(geo, 'plastic-black', m, rect(-22, 22, -14, 14, 6, 5), 0, 7, 2.5, steps=4)

@@ -48,7 +48,7 @@ def ground(x, z):
     if middle > y:
         y += (middle - y) * (1 - ease((a - 212 + 20 * ease((z - 800) / 60)) / 26))
     # The scuff plates hold its edge down at the sills.
-    y -= (11 if z > -380 else 15) * ease((a - 636) / 40)
+    y -= (11 if z > -380 else 0) * ease((a - 636) / 40)
     # Over the battery's fan and its duct, below the right front seat.
     y += 8 * ease((x + 620) / 30) * ease((-330 - x) / 30) * ease((z + 260) / 25) * ease((60 - z) / 25)
     # Molded carpet over pads is never quite flat.

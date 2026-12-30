@@ -1959,7 +1959,7 @@
           },
           "nodes": ["front-seat-left-cushion", "front-seat-right-cushion"],
           "accuracy": "shaped",
-          "look": {"photo": "seats/us-five-12.jpg", "view": [60, 42, 0], "crop": [380, 380, 1300, 1060]},
+          "look": {"grade": "plain", "by": "builder", "photo": "seats/us-five-12.jpg", "view": [60, 42, 0], "crop": [380, 380, 1300, 1060], "triangles": 78620, "why": "Seams and sides are there. The real one is thicker, and its sides stand higher beside the thighs"},
           "missing": ["Its height above the floor: the side view is good to 45 mm"],
           "motion": [
             {
@@ -1985,7 +1985,7 @@
           },
           "nodes": ["front-seat-left-back", "front-seat-right-back"],
           "accuracy": "shaped",
-          "look": {"photo": "seats/us-front-a.jpg", "view": [62, 18, 0], "crop": [90, 0, 420, 640]},
+          "look": {"grade": "good", "by": "builder", "photo": "seats/us-front-a.jpg", "view": [62, 18, 0], "crop": [90, 0, 420, 640], "triangles": 89016, "why": "Outline, seams, yoke, and bolsters as in the photo. The bolsters are a bit flatter, and leather lies smoother than a used seat's"},
           "motion": [
             {
               "id": "front-seat-left-recline",
@@ -2028,7 +2028,7 @@
           "part_number": {"value": "71910-47341-C4", "source": "catalog"},
           "nodes": ["front-headrest-left", "front-headrest-right"],
           "accuracy": "shaped",
-          "look": {"photo": "seats/us-five-11.jpg", "view": [30, 12, 0], "crop": [640, 0, 480, 480]},
+          "look": {"grade": "plain", "by": "builder", "photo": "seats/us-five-11.jpg", "view": [30, 12, 0], "crop": [640, 0, 480, 480], "triangles": 29736, "why": "The real one is taller and rounder on top"},
           "motion": [
             {
               "id": "front-headrest-left-slide",
@@ -2408,7 +2408,7 @@
           "catalog_groups": ["71017", "71018", "79109D", "79013", "79014", "71095S", "71651S", "71652S", "71667C", "71881", "71882A", "71703B"],
           "nodes": ["middle-seat-left-back", "middle-seat-right-back", "middle-seat-center-back"],
           "accuracy": "shaped",
-          "look": {"photo": "seats/uk-15.jpg", "view": [-40, 38, 0], "crop": [40, 130, 460, 540]},
+          "look": {"grade": "good", "by": "builder", "photo": "seats/uk-15.jpg", "view": [-40, 38, 0], "crop": [40, 130, 460, 540], "triangles": 104732, "why": "Seams, crease, and lever as in the photo. The gap to the cushion is wider than on the real one"},
           "motion": [
             {
               "id": "middle-seat-left-fold",
