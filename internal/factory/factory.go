@@ -27,6 +27,7 @@ type Shape struct {
 	Thread     string                    `json:"thread,omitempty"`
 	Material   string                    `json:"material,omitempty"`
 	File       string                    `json:"file,omitempty"` // a CAD file under factory/cad/ that takes the generator's place
+	FileSource string                    `json:"file_source,omitempty"`
 	Accuracy   string                    `json:"accuracy"`
 	Sizes      map[string]partslist.Fact `json:"sizes"`
 	Missing    []string                  `json:"missing,omitempty"`
@@ -352,7 +353,7 @@ func (f Facts) Make(numbers []string) ([]Shape, map[string]string) {
 		}
 		s.ID = s.Kind + "-" + strings.ToLower(strings.ReplaceAll(plain, "-", ""))
 		if file, ok := f.Files[s.ID]; ok {
-			s.File, s.Accuracy = file.Path, file.Accuracy
+			s.File, s.Accuracy, s.FileSource = file.Path, file.Accuracy, file.Source
 		}
 		out = append(out, s)
 	}
@@ -406,6 +407,9 @@ func Check(dir, partsDir string, shapes []Shape) ([]string, error) {
 		seen[s.ID] = true
 		if !slices.Contains(partslist.Grades, s.Accuracy) || s.Accuracy == "none" {
 			out = append(out, s.ID+": accuracy "+s.Accuracy)
+		}
+		if _, ok := sources[s.FileSource]; s.File != "" && !ok {
+			out = append(out, fmt.Sprintf("%s: the source of its file, %q, isn't known", s.ID, s.FileSource))
 		}
 		for name, size := range s.Sizes {
 			for id := range strings.FieldsSeq(size.Source) {

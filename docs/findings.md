@@ -10,6 +10,8 @@ The big picture: how much there is, what it takes, and what's out of reach. Tech
 
 ## How exact it can get
 
+By kind of part, with counts: [factory.md](factory.md), "Families".
+
 - Screws, bearings, plugs: near exact, from standards.
 - Brake discs, pads, filters, tires: 1 mm, since makers of replacement parts publish their sizes.
 - Big castings and housings: 2 to 10 mm, from photos.

@@ -2,6 +2,16 @@
 
 The guide for whoever builds the next one. **You make it better before you finish**: write down what worked, what wasted time, and which sources were good. Rewrite and prune, since it's a guide and never a log. Whatever you did twice becomes a tool.
 
+## How far to go with a part
+
+David's rule:
+
+1. **Where a standard or published sizes exist, go for `exact` or `sized` right away.**
+2. **The rest gets one quick version**, good enough to see, understand, and maintain the car. Don't polish it by eye.
+3. **Replace it only when there's a real source.** Nobody will scan or measure a part, so don't plan on it. A swapped shape keeps the part's id, node name, pivot, motion, and place.
+
+Bolts, nuts, clips, and seals may already have a shape: `go run ./cmd/factory shapes -why`, and [factory.md](factory.md). Use it by its id, and don't draw your own.
+
 ## Steps
 
 1. **Note the numbers**: `go run ./cmd/parts status`. You report them again at the end.

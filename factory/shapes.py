@@ -55,7 +55,7 @@ def washers(geo, traits, s, place):
 
 
 def shank(geo, d, length, place, top=0, tip=None, mat=STEEL):
-    """Drawn at the thread's middle, so it's off by less than half a millimeter up to M10."""
+    """Smooth, at the thread's outer diameter."""
     tip = d * 0.12 if tip is None else tip
     lathe(geo, mat, [(d / 2, -top), (d / 2, length - tip), (d / 2 - tip, length)], place @ DOWN, 10)
 

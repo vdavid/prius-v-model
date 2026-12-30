@@ -25,6 +25,7 @@
 - `fastener`: `{ thread: "M10x1.25", length_mm, wrench_mm, class, torque_nm, source, torque_source, why }`. Read [fasteners.md](fasteners.md) before you take a size from a number.
 - `material`, `color`: facts. `sizes`: named facts with a unit and a basis. `facts`: anything else.
 - `nodes`: the 3D nodes in this repo that show it. **A part counts as modeled only with a node of its own**, and never through a node that shows several parts. `accuracy`: the grade, `none` without nodes.
+- **Shape and place are counted apart.** `nodes` means that it's in the car, at its place. A part whose number has a shape in `factory/shapes.json`, and that has no `nodes` yet, counts as "shape only" in `status`. Never give it a node at a made-up place.
 - `replaces`: nodes of car-logger's rough model that this part should take over once it's modeled.
 - `catalog_groups`: the catalog's codes for this part. Only needed when the part number doesn't find them: for one entry that stands for a left and a right number, or when the number is unknown. `status` matches by them, or else by the part number within the assembly's `catalog_sections`.
 - `missing`: what to measure or look up to make it better.

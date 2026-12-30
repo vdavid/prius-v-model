@@ -5,11 +5,14 @@ A parts list and a 3D model of a 2019 Toyota Prius Plus (ZVW40, seven seats, lit
 - `parts/`: our list. System > assembly > part, with sources, sizes, motion, and how each comes off. [docs/format.md](docs/format.md)
 - `assemblies/`, `blender/`: the 3D models and the tools that build them. [docs/modeling.md](docs/modeling.md)
 - `materials/`: every material by name, and the light to show them in. Pick from [the board](renders/materials.webp). [materials/CLAUDE.md](materials/CLAUDE.md)
+- `factory/`, `cmd/factory`: shapes from part numbers, and places from what parts touch. [docs/factory.md](docs/factory.md)
 - `cmd/parts`: `import`, `query`, `check`, `fmt`, `status`, `sizes`. `cmd/source`: technical documents. `cmd/epc`: a question about this very car's parts. `cmd/scan`: measures in phone scans, whose picked points are in `scans/`. Go, no framework.
 - `private/`: everything from others. Never in git.
 
 **Read [docs/workflow.md](docs/workflow.md) before you build an assembly.** Then what you need of:
 
+- [docs/plan.md](docs/plan.md): the order of work, who can work in parallel, and what's worth paying for
+- [docs/factory.md](docs/factory.md): making many parts without an agent each: families, shapes from part numbers, places from contacts, and size budgets
 - [docs/this-car.md](docs/this-car.md): exactly which car it is: equipment, wheels, replaced parts, what's still open
 - [docs/findings.md](docs/findings.md): how much there is, how exact it can get, and what's special about this model
 - [docs/sources.md](docs/sources.md), [docs/measurements/](docs/measurements/): technical documents and the numbers from them

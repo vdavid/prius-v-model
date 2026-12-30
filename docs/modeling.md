@@ -57,11 +57,11 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 Per assembly, as drawn (copies count):
 
 - **Under 60,000 triangles, 150 draws, and 400 KB** for one shown alone on a phone. The battery: 59,438, 129, and 337 KB. The test holds them.
-- **In a whole car**, that's too much for everything at once: about 100 assemblies would be 6 million triangles. An app has to load and show only some, or we need lighter versions. Undecided.
+- **In a whole car**, that's too much for everything at once: 70 assemblies would be 4 million triangles. So an app loads an assembly when someone opens it, and light versions stand in for the rest: see [factory.md](factory.md), "Size".
 - **Draws**: each node costs one per material. Merge what never comes apart and never moves, and use few materials.
 - **Wheels are the exception**: 30,000 triangles for tire, rim, and cover, so a corner of the car has 50,000. Its file has two corners and two sets of wheels.
 - **Rough costs per piece**: bolt 56 triangles (200 from `fastener`, with its shank), a caliper 4,000, a tire with its tread 7,300, beveled box 44, plain box 12, a cable 1,000, a pressed side with 20 fields 3,000.
-- **Bolts are merged into their part** in the battery. A guide that has someone undo a bolt needs it as a node of its own, with one shared mesh.
+- **Bolts are merged into their part** in the battery. A guide that has someone undo a bolt needs it as a node of its own. In new assemblies, make that an empty node with `extras.shape`, the id of a shape in `assemblies/hardware`: see [factory.md](factory.md), "Size".
 
 ## Moving parts
 
