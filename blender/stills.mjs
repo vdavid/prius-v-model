@@ -5,7 +5,7 @@
  *   node blender/stills.mjs hybrid-battery nose rear    # only these, bigger
  *
  * The single pictures go to blender/.out/<assembly>/ (not in git). The shots are in assemblies/<assembly>/shots.mjs, `SHOTS`:
- * `{ name, from, at?, roll?, fov?, hide?: [nodes], fade?: { node: opacity }, apart?: 0..1, color?: { node: color },
+ * `{ name, from, at?, roll? (radians), fov?, hide?: [nodes], fade?: { node: opacity }, apart?: 0..1, color?: { node: color },
  * joints?: { joint id: deg or mm } (from the parts list; what's coupled to them follows), width?, height?, background?, place?: 'studio' | 'outdoor', light?: true
  * (the phone's materials), takeOff?: [parts] (held beside their place, and what comes off before them is gone), alsoOff?: [parts],
  * cut?: [{ nodes: [nodes], away: [[x, y, z, d], …] }] (cut open: what's in front of all these planes, x·X + y·Y + z·Z > d, is gone, and cut metal is one flat color),

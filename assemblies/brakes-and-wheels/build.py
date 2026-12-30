@@ -19,7 +19,7 @@ from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
-from kit import Geo, begin, box, cast, circle, drilled, fastener, fillet, finish, frame, lathe, mesh_of, node, rect, revolve, size, slab, standard, tube
+from kit import Geo, begin, box, cast, circle, drilled, fastener, fillet, finish, flex, frame, lathe, mesh_of, node, rect, revolve, size, slab, standard, tube
 
 # ---------------------------------------------------------------- Sizes
 
@@ -570,13 +570,22 @@ def bleeder_cap():
     return lathe(Geo(), 'rubber', [(4.8, 7), (6, 7.5), (6, 10), (5, 11.5), (4.8, 17), (3.4, 19)], I, 14)
 
 
-def hose_end(turn):
-    """The hose's ring, held by a hollow bolt, with a piece of hose. z points out of the caliper, and the hose leaves along +x."""
+def hose_end():
+    """The hose's ring, held by a hollow bolt, and the sleeve that grips the rubber. z points out of the caliper, and the hose leaves along +x."""
     geo = revolve(Geo(), 'steel-zinc-plated', [(5.2, 1.5), (9.5, 1.5), (9.5, 11.5), (5.2, 11.5)], I, 20)
     for z in (0, 11.5):
         revolve(geo, 'copper', [(5.2, z), (8.5, z), (8.5, z + 1.5), (5.2, z + 1.5)], I, 20)
-    lathe(geo, 'steel-zinc-plated', [(4.5, 6), (4.5, 28), (6.2, 28), (6.2, 44), (5.4, 45)], frame((0, 0, 6.5), (0, 1, 0), (0, 0, 1)), 12)
-    return tube(geo, 'rubber', [(40, 0, 6.5), (75, turn * 2, 7), (115, turn * 14, 10), (155, turn * 38, 16)], 5.2, 12, 9)
+    return lathe(geo, 'steel-zinc-plated', [(4.5, 6), (4.5, 28), (6.2, 28), (6.2, 44), (5.4, 45)], frame((0, 0, 6.5), (0, 1, 0), (0, 0, 1)), 12)
+
+
+def hose(corner, ring_):
+    """The rubber from the caliper to its next hold: in front the ear on the strut, at the rear the tube on the axle's arm. In the build's own frame."""
+    points = [ring_ @ Vector((38, 0, 6.5)), ring_ @ Vector((56, 0, 6.5))] + [Vector((-z, -x, y)) for x, y, z in LAYOUT[corner]['hose']]
+    geo = tube(Geo(), 'rubber', points, 5.2, 8, 10)
+    end, before = points[-1], points[-2]
+    side_ = (end - before).normalized()
+    lathe(geo, 'steel-zinc-plated', [(5.5, -24), (6.4, -23), (6.4, 0), (4.5, 1), (4.5, 8)], frame(end, side_.orthogonal(), side_.cross(side_.orthogonal())), 14)
+    return geo, points
 
 
 def hose_bolt():
@@ -601,7 +610,8 @@ def shoe():
 
 def brake_lever():
     """It hangs beside the rear shoe's web. The cable pulls its lower end forward, and its pin pushes the shoes apart."""
-    way = [(LEVER_PIN.x - 4, 80), (LEVER_PIN.x + 11, 76), (54, 61), (65, 42), (66, 12), (65, -11), (57, -21), (50, -17), (54, 8), (55, 30), (50, 49), (36, 59), (LEVER_PIN.x - 6, 58), (LEVER_PIN.x - 12, 68)]
+    way = [(LEVER_PIN.x - 4, 80), (LEVER_PIN.x + 11, 76), (54, 61), (65, 42), (68, 4), (74, -36), (59, -60), (42, -65), (33, -61), (34, -53), (50, -53), (61, -45), (63, -30), (56, 6), (55, 30), (50, 49), (36, 59), (LEVER_PIN.x - 6, 58), (LEVER_PIN.x - 12, 68)]
+    # Its lower end reaches around the hub's bolts, so that the cable's wire passes below the hub.
     geo = slab(Geo(), 'steel-bare', fillet(way, 5, 3), 4, at(0, 0, SHOE_Z - 6.4), [circle(*LEVER_PIN, 4, 12)], 0.7)
     return lathe(geo, 'steel-bare', [(7, 0), (7, 2), (4.5, 2.4), (4.5, 12), (3.8, 13)], at(LEVER_PIN.x, LEVER_PIN.y, SHOE_Z - 8.8), 14)
 
@@ -787,7 +797,7 @@ def caliper_side(corner):
     if front:
         bt, br = F['bleed']
         spot, aim = place(m, bt - 1, br - 9, -104), way(m, 0, 1, 0)
-        port, out, turn = place(m, -6, mid - 6, F['back'] - 6.3), way(m, 0, 0, -1), way(m, 0.55, 0.83, 0)
+        port, out, turn = place(m, -6, mid - 6, F['back'] - 6.3), way(m, 0, 0, -1), way(m, 0.93, 0.36, 0)
     else:
         spot, aim = place(m, 12, R['port'][1] + 18, -103), way(m, 0, 0.55, -0.83)
         port, out, turn = place(m, R['port'][0], R['port'][1], -86), way(m, 1, 0, 0), way(m, 0, -0.75, -0.66)
@@ -796,7 +806,10 @@ def caliper_side(corner):
     side = aim.orthogonal()
     node(f'{corner}-bleeder-cap', f'{corner}-bleeder', spot, moved(bleeder_cap(), frame(spot, side, aim.cross(side))), out=[0.03, 0, 0])
     ring_ = frame(port, turn, out.cross(turn))
-    node(f'{corner}-brake-hose', slide, port, moved(hose_end(1), ring_), out=[round(-out.y * 0.05, 4), round(out.z * 0.05, 4), round(-out.x * 0.05, 4)])
+    node(f'{corner}-brake-hose', slide, port, moved(hose_end(), ring_), out=[round(-out.y * 0.05, 4), round(out.z * 0.05, 4), round(-out.x * 0.05, 4)])
+    # It hangs between the caliper, which slides, and what turns along with the knuckle or the axle.
+    rubber, points = hose(corner, ring_)
+    flex(f'{corner}-brake-hose-rubber', parent, rubber, (slide, parent), points[0], points[-1], out=off(0, 90, -60))
     slanted(f'{corner}-hose-bolt', slide, port, out, hose_bolt(), out=[0.1, 0, 0])
 
     back, lining, top, whole, half = (F_BACK, F_LINING, F_TOP, F_PAD[2], 14) if front else (R_BACK, R_LINING, R_TOP, R_PAD[2], 6)
@@ -874,6 +887,7 @@ def rear_rest():
 
 # What touches or goes into each other on purpose, by the start of their names: for blender/clash.py.
 MEANT = [
+    ('front-brake-hose', 'front-brake-hose-rubber'), ('rear-brake-hose', 'rear-brake-hose-rubber'),
     ('tire', 'rim'), ('look-tire', 'rim'), ('tire-valve', 'rim'), ('hub-bolt', 'look-'), ('hub-bolt', ''), ('look-wheel-nut', 'rim'), ('look-front-bleeder', 'look-front-caliper'),
     ('look-rear-bleeder', 'look-rear-caliper'), ('look-front-hose-bolt', ''), ('look-rear-hose-bolt', ''), ('front-pad-wear-plate', 'look-front-brake-pad'),
     ('parking-brake-return-spring', 'parking-brake-plate'), ('front-hub-body', 'look-front-hub-body-bolt'), ('front-piston-boot', 'look-front-caliper'), ('rear-piston-boot', 'look-rear-caliper'),

@@ -27,5 +27,6 @@
 - **`load.mjs`**: how big, and how fast to load and draw, here or on a phone (`--serve`).
 - **`couplings.mjs`** has every rule of what moves what. **`right.mjs`** makes the right side, with states of its own.
 - **Assemblies that hang on each other**: `joins.json` in the one that carries, `{ "brakes-and-wheels": { "front-left": "front-knuckle" } }`. A shot asks for them with `with: ['brakes-and-wheels']`, and `clash.py` always takes them along.
+- **`where.mjs <assembly> [names]`**: where nodes and their boxes are, in the car's mm. `--near x y z far` lists what of all assemblies is around a place: start with it before you put something into the engine bay. The box of a skin (`flex`) means nothing.
 - **`gltf.mjs`**: reads a .glb for the tests. **`browser.mjs`**: the headless browser.
 - The assemblies have no packages of their own: what they need from npm goes through here.

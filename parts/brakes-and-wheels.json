@@ -822,16 +822,16 @@
         },
         {
           "id": "front-brake-hose",
-          "name": "End of the front brake hose, at the caliper",
+          "name": "Front brake hose, from the caliper up to the strut",
           "parent": "front-brakes",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "reasoning", "why": "Every caliper has one"},
           "part_number": {"value": null, "why": "90947-02G30 or 90947-02G31: the catalog doesn’t say which is the left one"},
           "material": {"value": "rubber", "source": "reasoning"},
-          "nodes": ["front-brake-hose"],
+          "nodes": ["front-brake-hose", "front-brake-hose-rubber"],
           "accuracy": "rough",
-          "missing": ["Where it leads: only its first 15 cm are drawn"],
-          "motion": [{"id": "front-brake-hose-flex", "joint": "flex", "to": "front-caliper"}]
+          "missing": ["Its way: by eye"],
+          "motion": [{"id": "front-brake-hose-flex", "joint": "flex", "to": "front-caliper", "also_to": "front-caliper-bracket"}]
         },
         {
           "id": "front-hose-bolt",
@@ -1330,16 +1330,18 @@
         },
         {
           "id": "rear-brake-hose",
-          "name": "End of the rear brake hose, at the caliper",
+          "name": "Rear brake hose, from the axle to the caliper",
           "parent": "rear-brakes",
-          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "quantity": {"value": 2, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "reasoning", "why": "Every caliper has one"},
-          "part_number": {"value": null, "why": "90947-02F86 (rear left) or 90947-02F87: the catalog doesn’t say which one meets the caliper"},
+          "part_number": {"value": "90947-02F87", "source": "ws-autoteile catalog", "why": "Herth+Buss’s one for this number has a ring at one end, as the caliper needs"},
           "material": {"value": "rubber", "source": "reasoning"},
-          "nodes": ["rear-brake-hose"],
+          "nodes": ["rear-brake-hose", "rear-brake-hose-rubber"],
           "accuracy": "rough",
-          "missing": ["Where it leads: only its first 15 cm are drawn"],
-          "motion": [{"id": "rear-brake-hose-flex", "joint": "flex", "to": "rear-caliper"}]
+          "missing": ["Its way: by eye"],
+          "motion": [{"id": "rear-brake-hose-flex", "joint": "flex", "to": "rear-caliper", "also_to": "rear-caliper-bracket"}],
+          "catalog_groups": ["47316A"],
+          "sizes": {"length": {"value": 212, "unit": "mm", "source": "ws-autoteile", "basis": "published", "why": "Herth+Buss, for this number"}}
         },
         {
           "id": "rear-hose-bolt",
@@ -1368,7 +1370,7 @@
       "id": "parking-brake",
       "name": "Parking brake",
       "catalog_sections": ["4601"],
-      "status": "listed",
+      "status": "modeled",
       "note": "A small drum brake inside each rear disc, worked by a pedal.",
       "parts": [
         {
@@ -1604,23 +1606,150 @@
         },
         {
           "id": "parking-brake-cable-rear-right",
-          "name": "Rear parking brake cable, one side",
+          "name": "Rear parking brake cable, right side",
           "parent": "parking-brake",
-          "quantity": {"value": 1, "source": "reasoning", "why": "Which side isn’t looked up"},
+          "quantity": {"value": 1, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "46420-47090", "source": "catalog"},
-          "accuracy": "none",
-          "motion": [{"id": "parking-cable-rear-1-flex", "joint": "flex", "also_to": "parking-brake-lever"}]
+          "accuracy": "shaped",
+          "motion": [{"id": "parking-cable-rear-1-flex", "joint": "flex", "to": "foot-controls", "also_to": "parking-brake-plate"}],
+          "nodes": ["parking-brake-cable-rear-right"],
+          "sizes": {
+            "length": {"value": 1850, "unit": "mm", "source": "triscan-cables", "basis": "published", "why": "With its wire"},
+            "tube_length": {"value": 1618, "unit": "mm", "source": "triscan-cables", "basis": "published", "why": "The outer tube alone"}
+          },
+          "missing": ["Which side it’s for: the longer one fits the left, whose way under the car is longer in the photos", "Its height under the floor, ± 25 mm"]
         },
         {
           "id": "parking-brake-cable-rear-left",
-          "name": "Rear parking brake cable, other side",
+          "name": "Rear parking brake cable, left side",
           "parent": "parking-brake",
-          "quantity": {"value": 1, "source": "reasoning", "why": "Which side isn’t looked up"},
+          "quantity": {"value": 1, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "46430-47090", "source": "catalog"},
-          "accuracy": "none",
-          "motion": [{"id": "parking-cable-rear-2-flex", "joint": "flex", "also_to": "parking-brake-lever"}]
+          "accuracy": "shaped",
+          "motion": [{"id": "parking-cable-rear-2-flex", "joint": "flex", "to": "foot-controls", "also_to": "parking-brake-plate"}],
+          "nodes": ["parking-brake-cable-rear-left", "parking-cable-bend", "parking-cable-arm"],
+          "sizes": {
+            "length": {"value": 1898, "unit": "mm", "source": "triscan-cables", "basis": "published", "why": "With its wire"},
+            "tube_length": {"value": 1677, "unit": "mm", "source": "triscan-cables", "basis": "published", "why": "The outer tube alone"}
+          },
+          "missing": ["Which side it’s for: the longer one fits the left, whose way under the car is longer in the photos", "Its height under the floor, ± 25 mm"]
+        },
+        {
+          "id": "parking-brake-rear-wire",
+          "name": "Rear cable’s wire, with the end that hooks into the lever",
+          "parent": "parking-brake",
+          "quantity": {"value": 2, "source": "reasoning"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "note": "Part of the cable.",
+          "accuracy": "rough",
+          "nodes": ["parking-brake-rear-wire", "look-parking-brake-rear-wire"],
+          "missing": ["Its end piece"],
+          "motion": [
+            {
+              "id": "parking-rear-wire-slide",
+              "node": "parking-brake-rear-wire",
+              "joint": "slide",
+              "to": "parking-brake-plate",
+              "axis": {"value": [0, 0, 1], "source": "reasoning", "basis": "estimated", "why": "As it sits in the car"},
+              "limits": {"min": 0, "max": 15, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "As far as the equalizer goes"}
+            }
+          ]
+        },
+        {
+          "id": "parking-cable-spring",
+          "name": "Spring around that wire, which lets the lever go back",
+          "parent": "parking-brake",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "note": "Part of the cable.",
+          "accuracy": "rough",
+          "nodes": ["parking-cable-spring"],
+          "motion": [{"id": "parking-cable-spring-flex", "joint": "flex", "to": "parking-brake-rear-wire", "also_to": "parking-brake-plate"}]
+        },
+        {
+          "id": "parking-cable-saddle",
+          "name": "Band that holds a rear cable",
+          "parent": "parking-brake",
+          "quantity": {"value": 10, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "note": "Part of the cables.",
+          "accuracy": "rough",
+          "nodes": [
+            "parking-cable-saddle-left-1",
+            "parking-cable-saddle-left-2",
+            "parking-cable-saddle-left-3",
+            "parking-cable-saddle-left-4",
+            "parking-cable-saddle-right-1",
+            "parking-cable-saddle-right-2",
+            "parking-cable-saddle-right-3",
+            "parking-cable-saddle-right-4",
+            "parking-cable-saddle-arm"
+          ],
+          "missing": ["Their places: the third and the one on the arm show in a photo, the rest are guesses"]
+        },
+        {
+          "id": "parking-brake-cable-rear-bolt",
+          "name": "Bolt of the rear cables",
+          "parent": "parking-brake",
+          "quantity": {"value": 10, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "sized",
+          "nodes": [
+            "parking-brake-cable-rear-bolt-left-1",
+            "parking-brake-cable-rear-bolt-left-2",
+            "parking-brake-cable-rear-bolt-left-3",
+            "parking-brake-cable-rear-bolt-left-4",
+            "parking-brake-cable-rear-bolt-right-1",
+            "parking-brake-cable-rear-bolt-right-2",
+            "parking-brake-cable-rear-bolt-right-3",
+            "parking-brake-cable-rear-bolt-right-4",
+            "parking-cable-bolt-arm"
+          ],
+          "part_number": {"value": "91671-80614", "source": "catalog-drawings"},
+          "fastener": {"thread": "M6x1.0", "length_mm": 14, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "parking-brake-cable-rear-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 5040, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 14.0 turns"},
+              "nodes": [
+                "parking-brake-cable-rear-bolt-left-1",
+                "parking-brake-cable-rear-bolt-left-2",
+                "parking-brake-cable-rear-bolt-left-3",
+                "parking-brake-cable-rear-bolt-left-4",
+                "parking-brake-cable-rear-bolt-right-1",
+                "parking-brake-cable-rear-bolt-right-2",
+                "parking-brake-cable-rear-bolt-right-3",
+                "parking-brake-cable-rear-bolt-right-4",
+                "parking-cable-bolt-arm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "parking-cable-bolt-plate",
+          "name": "Bolt of a rear cable at the backing plate",
+          "parent": "parking-brake",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "sized",
+          "nodes": ["parking-cable-bolt-plate"],
+          "part_number": {"value": "91611-G0612", "source": "catalog-drawings"},
+          "fastener": {"thread": "M6x1.0", "length_mm": 12, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "parking-cable-bolt-plate-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 4320, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 12.0 turns"},
+              "node": "parking-cable-bolt-plate"
+            }
+          ]
         }
       ]
     },
@@ -2313,6 +2442,827 @@
         }
       ]
     },
-    {"id": "abs", "name": "ABS and stability control", "catalog_sections": ["8414"], "status": "skeleton"}
+    {
+      "id": "brake-lines",
+      "name": "Brake lines, and the pump that feeds the booster",
+      "catalog_sections": ["4708"],
+      "status": "modeled",
+      "note": "Tubes for both sides. The corners’ hoses are the left ones, and the right ones mirror them.",
+      "parts": [
+        {
+          "id": "brake-tube-front-right",
+          "name": "Tube from the booster to the right front wheel",
+          "parent": "brake-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "47313-75021", "source": "catalog"},
+          "sizes": {"tube_diameter": {"value": 4.76, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The usual brake tube for M10x1 unions, 3/16 inch"}},
+          "note": "Along the firewall.",
+          "accuracy": "rough",
+          "nodes": ["brake-tube-front-right"],
+          "missing": ["Its way through the engine bay: a guess between its ends, by the line diagram"]
+        },
+        {
+          "id": "brake-tube-front-left",
+          "name": "Tube from the booster to the left front wheel",
+          "parent": "brake-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "47314-47070", "source": "catalog"},
+          "sizes": {"tube_diameter": {"value": 4.76, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The usual brake tube for M10x1 unions, 3/16 inch"}},
+          "accuracy": "rough",
+          "nodes": ["brake-tube-front-left"],
+          "missing": ["Its way through the engine bay: a guess between its ends, by the line diagram"]
+        },
+        {
+          "id": "brake-tube-pump",
+          "name": "Tube from the pump to the booster",
+          "parent": "brake-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "47311-76020", "source": "catalog"},
+          "sizes": {"tube_diameter": {"value": 4.76, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The usual brake tube for M10x1 unions, 3/16 inch"}},
+          "note": "High pressure, from the pump’s tank.",
+          "accuracy": "rough",
+          "nodes": ["brake-tube-pump"],
+          "missing": ["Its way through the engine bay: a guess between its ends, by the line diagram"]
+        },
+        {
+          "id": "brake-tube-rear-1",
+          "name": "Tube from the booster to the joint for the right rear wheel",
+          "parent": "brake-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "47317-76020", "source": "catalog"},
+          "sizes": {"tube_diameter": {"value": 4.76, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The usual brake tube for M10x1 unions, 3/16 inch"}},
+          "accuracy": "rough",
+          "nodes": ["brake-tube-rear-1"],
+          "missing": ["Its way through the engine bay: a guess between its ends, by the line diagram", "Which of both is which"]
+        },
+        {
+          "id": "brake-tube-rear-2",
+          "name": "Tube from the booster to the joint for the left rear wheel",
+          "parent": "brake-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "47318-76020", "source": "catalog"},
+          "sizes": {"tube_diameter": {"value": 4.76, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The usual brake tube for M10x1 unions, 3/16 inch"}},
+          "accuracy": "rough",
+          "nodes": ["brake-tube-rear-2"],
+          "missing": ["Its way through the engine bay: a guess between its ends, by the line diagram", "Which of both is which"]
+        },
+        {
+          "id": "brake-line-way",
+          "name": "Joint for both rear tubes, on the firewall",
+          "parent": "brake-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90412-10279", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["brake-line-way"],
+          "missing": ["Its place and size"]
+        },
+        {
+          "id": "brake-line-way-bolt",
+          "name": "Bolt of that joint",
+          "parent": "brake-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "sized",
+          "nodes": ["brake-line-way-bolt"],
+          "part_number": {"value": "91671-A0616", "source": "catalog-drawings"},
+          "fastener": {"thread": "M6x1.0", "length_mm": 16, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "brake-line-way-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 5760, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 16.0 turns"},
+              "node": "brake-line-way-bolt"
+            }
+          ]
+        },
+        {
+          "id": "brake-tube-floor-right",
+          "name": "Tube under the floor to the right rear wheel",
+          "parent": "brake-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "47321-47060", "source": "catalog"},
+          "sizes": {"tube_diameter": {"value": 4.76, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The usual brake tube for M10x1 unions, 3/16 inch"}},
+          "note": "It crosses the tunnel in front of the fuel tank.",
+          "accuracy": "rough",
+          "nodes": ["brake-tube-floor-right"],
+          "missing": [
+            "Its way under the floor follows the crash lab’s photos of an American car, ± 25 mm. The catalog has one number for the five-seater’s years and this one, but nobody checked that it’s the same tube"
+          ]
+        },
+        {
+          "id": "brake-tube-floor-left",
+          "name": "Tube under the floor to the left rear wheel",
+          "parent": "brake-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "47322-47060", "source": "catalog"},
+          "sizes": {"tube_diameter": {"value": 4.76, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The usual brake tube for M10x1 unions, 3/16 inch"}},
+          "accuracy": "rough",
+          "nodes": ["brake-tube-floor-left"],
+          "missing": [
+            "Its way under the floor follows the crash lab’s photos of an American car, ± 25 mm. The catalog has one number for the five-seater’s years and this one, but nobody checked that it’s the same tube"
+          ]
+        },
+        {
+          "id": "brake-tube-arm",
+          "name": "Tube along the rear axle’s arm, between its two hoses",
+          "parent": "brake-lines",
+          "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "47324-47050", "source": "catalog"},
+          "catalog_groups": ["47323", "47324"],
+          "sizes": {"tube_diameter": {"value": 4.76, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The usual brake tube for M10x1 unions, 3/16 inch"}},
+          "accuracy": "rough",
+          "nodes": ["brake-tube-arm"],
+          "missing": ["Its way over the beam: only its start shows in a photo"]
+        },
+        {
+          "id": "front-brake-hose-upper",
+          "name": "Front brake hose, from the strut up to the wheel house",
+          "parent": "brake-lines",
+          "quantity": {"value": 2, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90947-02G31", "source": "catalog"},
+          "catalog_groups": ["47313A", "47313J"],
+          "sizes": {
+            "length": {
+              "value": 670,
+              "unit": "mm",
+              "source": "brembo",
+              "basis": "published",
+              "also": [
+                {"value": 668, "unit": "mm", "source": "ws-autoteile", "basis": "published", "why": "Herth+Buss"},
+                {"value": 690, "unit": "mm", "source": "ws-autoteile", "basis": "published", "why": "Meyle"}
+              ],
+              "why": "Of the whole hose, with the part below the strut’s ear"
+            }
+          },
+          "note": "90947-02G30 on the right, says Herth+Buss.",
+          "accuracy": "rough",
+          "nodes": ["front-brake-hose-upper"],
+          "missing": ["Where it’s held on strut and wheel house: a guess"],
+          "motion": [{"id": "front-brake-hose-upper-flex", "joint": "flex", "to": "front-hose-ear", "also_to": "front-hose-bracket"}]
+        },
+        {
+          "id": "front-hose-ear",
+          "name": "Ear of the front brake hose, on the strut",
+          "parent": "brake-lines",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "note": "Part of the hose.",
+          "accuracy": "rough",
+          "nodes": ["front-hose-ear"],
+          "missing": ["Its place on the strut"]
+        },
+        {
+          "id": "front-hose-ear-bolt",
+          "name": "Bolt of the front hose’s ear",
+          "parent": "brake-lines",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "sized",
+          "nodes": ["front-hose-ear-bolt"],
+          "part_number": {"value": "91551-80818", "source": "catalog-drawings"},
+          "fastener": {"thread": "M8x1.25", "length_mm": 18, "wrench_mm": 12, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "front-hose-ear-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.25, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 5184, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 14.4 turns"},
+              "node": "front-hose-ear-bolt"
+            }
+          ]
+        },
+        {
+          "id": "front-brake-union",
+          "name": "Union at the front hose’s upper end",
+          "parent": "brake-lines",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "note": "Part of the hose.",
+          "accuracy": "rough",
+          "nodes": ["front-brake-union"]
+        },
+        {
+          "id": "front-hose-bracket",
+          "name": "Bracket on the wheel house for the front hose",
+          "parent": "brake-lines",
+          "quantity": {"value": 2, "source": "reasoning"},
+          "applies": {"value": "unknown", "source": "reasoning", "why": "Nothing lists it: probably welded to the body"},
+          "accuracy": "rough",
+          "nodes": ["front-hose-bracket-left", "front-hose-bracket-right"]
+        },
+        {
+          "id": "brake-hose-clip",
+          "name": "Fork that locks a brake hose into its bracket",
+          "parent": "brake-lines",
+          "quantity": {"value": 7, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "90468-08035", "source": "catalog-drawings"},
+          "note": "A new one each time, says the drawing.",
+          "accuracy": "rough",
+          "nodes": ["brake-hose-clip-front", "brake-hose-clip-body", "brake-hose-clip-arm"],
+          "missing": ["The drawing counts seven, and six places are clear"]
+        },
+        {
+          "id": "rear-brake-hose-inner",
+          "name": "Rear brake hose, from the body to the axle",
+          "parent": "brake-lines",
+          "quantity": {"value": 2, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90947-02F86", "source": "catalog"},
+          "catalog_groups": ["47318F", "47319F"],
+          "note": "90947-02F85 on the right.",
+          "accuracy": "rough",
+          "nodes": ["rear-brake-hose-inner"],
+          "missing": ["Its length"],
+          "motion": [{"id": "rear-brake-hose-inner-flex", "joint": "flex", "to": "rear-hose-bracket", "also_to": "rear-hose-strap"}]
+        },
+        {
+          "id": "rear-hose-strap",
+          "name": "Ear of that hose, on the axle",
+          "parent": "brake-lines",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "note": "Part of the hose. A photo from below shows it.",
+          "accuracy": "rough",
+          "nodes": ["rear-hose-strap"]
+        },
+        {
+          "id": "rear-hose-strap-bolt",
+          "name": "Bolt of that ear",
+          "parent": "brake-lines",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "rough",
+          "nodes": ["rear-hose-strap-bolt"],
+          "part_number": {"value": "90119-08415", "source": "catalog-drawings"},
+          "fastener": {
+            "thread": "M8x1.25",
+            "length_mm": 18,
+            "wrench_mm": 12,
+            "source": "toyota-bolt-numbers catalog-drawings",
+            "why": "The drawing gives 22 mm (90119-08415) or 16 mm (90119-08868). An 18 mm one stands in"
+          },
+          "missing": ["The drawing gives 22 mm (90119-08415) or 16 mm (90119-08868). An 18 mm one stands in"],
+          "motion": [
+            {
+              "id": "rear-hose-strap-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.25, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 5184, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 14.4 turns"},
+              "node": "rear-hose-strap-bolt"
+            }
+          ]
+        },
+        {
+          "id": "rear-hose-bracket",
+          "name": "Bracket on the body for the rear hose",
+          "parent": "brake-lines",
+          "quantity": {"value": 2, "source": "reasoning"},
+          "applies": {"value": "unknown", "source": "reasoning", "why": "Nothing lists it: probably welded to the body"},
+          "accuracy": "rough",
+          "nodes": ["rear-hose-bracket"]
+        },
+        {
+          "id": "brake-tube-clip-1",
+          "name": "Double clip on both rear tubes, first",
+          "parent": "brake-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90464-00904", "source": "catalog"},
+          "catalog_groups": ["47372"],
+          "accuracy": "rough",
+          "nodes": ["brake-tube-clip-1"],
+          "missing": ["Its place"]
+        },
+        {
+          "id": "brake-tube-clip-2",
+          "name": "Double clip on both rear tubes, second",
+          "parent": "brake-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90464-00904", "source": "catalog"},
+          "catalog_groups": ["47371A"],
+          "accuracy": "rough",
+          "nodes": ["brake-tube-clip-2"],
+          "missing": ["Its place"]
+        },
+        {
+          "id": "brake-tube-clip-3",
+          "name": "Grommet of the right front tube",
+          "parent": "brake-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "note": "Comes with the tube.",
+          "accuracy": "rough",
+          "nodes": ["brake-tube-clip-3"],
+          "missing": ["Its place"]
+        },
+        {
+          "id": "brake-tube-clip-4",
+          "name": "Clips that come with the front tubes",
+          "parent": "brake-lines",
+          "quantity": {"value": 3, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "rough",
+          "nodes": ["brake-tube-clip-4", "brake-tube-clip-5", "brake-tube-clip-6"],
+          "missing": ["Their places"]
+        },
+        {
+          "id": "brake-tube-bracket-7",
+          "name": "Bracket of the pump’s tube, first",
+          "parent": "brake-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "47371-47060", "source": "catalog"},
+          "catalog_groups": ["47371C"],
+          "accuracy": "rough",
+          "nodes": ["brake-tube-bracket-7"],
+          "missing": ["Its shape and place: it’s drawn as a plain band"]
+        },
+        {
+          "id": "brake-tube-bracket-8",
+          "name": "Bracket of the pump’s tube, second",
+          "parent": "brake-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "47381-75010", "source": "catalog"},
+          "catalog_groups": ["47381"],
+          "accuracy": "rough",
+          "nodes": ["brake-tube-bracket-8"],
+          "missing": ["Its shape and place: it’s drawn as a plain band"]
+        },
+        {
+          "id": "brake-tube-bracket-9",
+          "name": "Bracket of the pump’s tube, third",
+          "parent": "brake-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "47381-75020", "source": "catalog"},
+          "catalog_groups": ["47381J"],
+          "accuracy": "rough",
+          "nodes": ["brake-tube-bracket-9"],
+          "missing": ["Its shape and place: it’s drawn as a plain band"]
+        },
+        {
+          "id": "brake-tube-bracket-bolt",
+          "name": "Bolt of these brackets, and of one clamp",
+          "parent": "brake-lines",
+          "quantity": {"value": 4, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "sized",
+          "nodes": ["brake-tube-bracket-bolt-7", "brake-tube-bracket-bolt-8", "brake-tube-bracket-bolt-9", "brake-tube-clamp-bolt-11"],
+          "part_number": {"value": "91671-80614", "source": "catalog-drawings"},
+          "fastener": {"thread": "M6x1.0", "length_mm": 14, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "brake-tube-bracket-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 5040, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 14.0 turns"},
+              "nodes": ["brake-tube-bracket-bolt-7", "brake-tube-bracket-bolt-8", "brake-tube-bracket-bolt-9", "brake-tube-clamp-bolt-11"]
+            }
+          ]
+        },
+        {
+          "id": "brake-tube-clamp-10",
+          "name": "Clamp of the left front tube, first",
+          "parent": "brake-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90461-10781", "source": "catalog"},
+          "catalog_groups": ["47371D"],
+          "accuracy": "rough",
+          "nodes": ["brake-tube-clamp-10"],
+          "missing": ["Its place"]
+        },
+        {
+          "id": "brake-tube-clamp-11",
+          "name": "Clamp of the left front tube, second",
+          "parent": "brake-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90461-10840", "source": "catalog"},
+          "catalog_groups": ["47373B"],
+          "accuracy": "rough",
+          "nodes": ["brake-tube-clamp-11"],
+          "missing": ["Its place"]
+        },
+        {
+          "id": "brake-tube-clamp-bolt",
+          "name": "Bolt of the first of these clamps",
+          "parent": "brake-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "sized",
+          "nodes": ["brake-tube-clamp-bolt-10"],
+          "part_number": {"value": "91671-A0616", "source": "catalog-drawings"},
+          "fastener": {"thread": "M6x1.0", "length_mm": 16, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "brake-tube-clamp-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 5760, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 16.0 turns"},
+              "node": "brake-tube-clamp-bolt-10"
+            }
+          ]
+        },
+        {
+          "id": "brake-tube-clamp-9",
+          "name": "Clamp of the tube on the rear axle’s arm",
+          "parent": "brake-lines",
+          "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90461-10837", "source": "catalog"},
+          "catalog_groups": ["47371E"],
+          "accuracy": "rough",
+          "nodes": ["brake-tube-clamp-9"],
+          "missing": ["Its place"]
+        },
+        {
+          "id": "brake-tube-clamp-nut",
+          "name": "Nut of that clamp",
+          "parent": "brake-lines",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "rough",
+          "nodes": ["brake-tube-clamp-nut"],
+          "part_number": {"value": "90179-06274", "source": "catalog-drawings"},
+          "fastener": {"thread": "M6x1.0", "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings", "why": "Nobody told us its size. A plain M6 stands in"},
+          "missing": ["Nobody told us its size. A plain M6 stands in"],
+          "motion": [
+            {
+              "id": "brake-tube-clamp-nut-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 2880, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 8.0 turns"},
+              "node": "brake-tube-clamp-nut"
+            }
+          ]
+        },
+        {
+          "id": "brake-tube-clip-14",
+          "name": "Clip of the right rear tube",
+          "parent": "brake-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90949-01D17", "source": "catalog"},
+          "catalog_groups": ["47371F"],
+          "accuracy": "rough",
+          "nodes": ["brake-tube-clip-14"],
+          "missing": ["Its place"]
+        },
+        {
+          "id": "brake-tube-clip-15",
+          "name": "Clip of the rear tubes",
+          "parent": "brake-lines",
+          "quantity": {"value": 5, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90949-01E45", "source": "catalog"},
+          "catalog_groups": ["47371G"],
+          "accuracy": "rough",
+          "nodes": ["brake-tube-clip-15-1", "brake-tube-clip-15-2", "brake-tube-clip-15-3", "brake-tube-clip-15-4", "brake-tube-clip-15-5"],
+          "missing": ["Their places"]
+        },
+        {
+          "id": "brake-tube-clip-12",
+          "name": "Clip of the left rear tube",
+          "parent": "brake-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "77286-75020", "source": "catalog"},
+          "catalog_groups": ["47371H"],
+          "accuracy": "rough",
+          "nodes": ["brake-tube-clip-12"],
+          "missing": ["Its place"]
+        },
+        {
+          "id": "brake-pump",
+          "name": "Pump that makes the brakes’ pressure, with its tank",
+          "parent": "brake-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "47070-12020", "source": "catalog"},
+          "catalog_groups": ["47070"],
+          "note": "It fills the black tank with fluid under pressure, which the booster’s valves take from.",
+          "accuracy": "rough",
+          "nodes": ["brake-pump"],
+          "missing": ["Its place in the engine bay: no photo shows it, ± 150 mm", "Its size: four photos of used ones with this number show its shape, without a scale"]
+        },
+        {
+          "id": "brake-pump-bracket",
+          "name": "Bracket of the brake pump",
+          "parent": "brake-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "44590-47050", "source": "catalog"},
+          "catalog_groups": ["44590"],
+          "accuracy": "rough",
+          "nodes": ["brake-pump-bracket"],
+          "missing": ["Its shape and place: by eye from the drawing"]
+        },
+        {
+          "id": "brake-pump-strap",
+          "name": "Second bracket of the brake pump",
+          "parent": "brake-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "44595-47010", "source": "catalog"},
+          "catalog_groups": ["44595"],
+          "accuracy": "rough",
+          "nodes": ["brake-pump-strap"],
+          "missing": ["Its shape and place: by eye from the drawing"]
+        },
+        {
+          "id": "brake-pump-bush",
+          "name": "Rubber ring that holds the pump in its bracket",
+          "parent": "brake-lines",
+          "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "47965-30010", "source": "catalog"},
+          "catalog_groups": ["47965", "47999A"],
+          "accuracy": "rough",
+          "nodes": ["brake-pump-bush-1", "brake-pump-bush-2"],
+          "missing": ["Its size"]
+        },
+        {
+          "id": "brake-pump-collar",
+          "name": "Collar in that ring",
+          "parent": "brake-lines",
+          "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "47962-60090", "source": "catalog"},
+          "catalog_groups": ["47962"],
+          "accuracy": "rough",
+          "nodes": ["brake-pump-collar-1", "brake-pump-collar-2"],
+          "missing": ["Its size. The drawing also has 44521-47010, a collar on the other side of the sheet"]
+        },
+        {
+          "id": "brake-pump-cushion",
+          "name": "Rubber foot below the pump",
+          "parent": "brake-lines",
+          "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "47131-47070", "source": "catalog"},
+          "catalog_groups": ["44547B"],
+          "accuracy": "rough",
+          "nodes": ["brake-pump-cushion-1", "brake-pump-cushion-2"],
+          "missing": ["Its size"]
+        },
+        {
+          "id": "brake-pump-nut",
+          "name": "Nut of the brake pump",
+          "parent": "brake-lines",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "rough",
+          "nodes": ["brake-pump-nut-1", "brake-pump-nut-2"],
+          "part_number": {"value": "94151-80600", "source": "catalog-drawings"},
+          "fastener": {
+            "thread": "M6x1.0",
+            "wrench_mm": 10,
+            "source": "toyota-bolt-numbers catalog-drawings",
+            "why": "The drawing gives an M6 nut. An M8 is drawn, since the stud’s size isn’t known"
+          },
+          "missing": ["The drawing gives an M6 nut. An M8 is drawn, since the stud’s size isn’t known"],
+          "motion": [
+            {
+              "id": "brake-pump-nut-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 2880, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 8.0 turns"},
+              "nodes": ["brake-pump-nut-1", "brake-pump-nut-2"]
+            }
+          ]
+        },
+        {
+          "id": "brake-pump-bracket-nut",
+          "name": "Nut of the pump’s bracket",
+          "parent": "brake-lines",
+          "quantity": {"value": 3, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "rough",
+          "nodes": ["brake-pump-bracket-nut-1", "brake-pump-bracket-nut-2"],
+          "part_number": {"value": "90179-08200", "source": "catalog-drawings"},
+          "fastener": {
+            "thread": "M8x1.25",
+            "wrench_mm": 12,
+            "source": "toyota-bolt-numbers catalog-drawings",
+            "why": "Nobody told us its size. A plain M8 stands in, and the third one’s place isn’t clear"
+          },
+          "missing": ["Nobody told us its size. A plain M8 stands in, and the third one’s place isn’t clear"],
+          "motion": [
+            {
+              "id": "brake-pump-bracket-nut-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.25, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 2304, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 6.4 turns"},
+              "nodes": ["brake-pump-bracket-nut-1", "brake-pump-bracket-nut-2"]
+            }
+          ]
+        },
+        {
+          "id": "brake-pump-strap-nut",
+          "name": "Nut of the pump’s second bracket",
+          "parent": "brake-lines",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "rough",
+          "nodes": ["brake-pump-strap-nut"],
+          "part_number": {"value": "90178-06008", "source": "catalog-drawings"},
+          "fastener": {
+            "thread": "M6x1.0",
+            "wrench_mm": 10,
+            "source": "toyota-bolt-numbers catalog-drawings",
+            "why": "Nobody told us its size. A plain M6 stands in, and the one into the body is left out"
+          },
+          "missing": ["Nobody told us its size. A plain M6 stands in, and the one into the body is left out"],
+          "motion": [
+            {
+              "id": "brake-pump-strap-nut-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 2880, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 8.0 turns"},
+              "node": "brake-pump-strap-nut"
+            }
+          ]
+        },
+        {
+          "id": "brake-pump-hose",
+          "name": "Hose from the fluid tank to the pump",
+          "parent": "brake-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "44571-47050", "source": "catalog"},
+          "catalog_groups": ["44571"],
+          "accuracy": "rough",
+          "nodes": ["brake-pump-hose"],
+          "missing": ["Its way and its thickness"]
+        },
+        {
+          "id": "brake-pump-hose-clamp",
+          "name": "Clamp of that hose",
+          "parent": "brake-lines",
+          "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "96137-41501", "source": "catalog"},
+          "catalog_groups": ["44515A"],
+          "accuracy": "rough",
+          "nodes": ["brake-pump-hose-clamp-1", "brake-pump-hose-clamp-2"]
+        }
+      ]
+    },
+    {
+      "id": "abs",
+      "name": "ABS and stability control",
+      "catalog_sections": ["8414"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "front-speed-sensor",
+          "name": "Front wheel speed sensor",
+          "parent": "abs",
+          "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "89543-12080", "source": "catalog"},
+          "catalog_groups": ["89542", "89543"],
+          "note": "89542-12080 on the right.",
+          "accuracy": "rough",
+          "nodes": ["front-speed-sensor"],
+          "missing": ["Its place on the knuckle, and the cable’s way: by eye from the drawing"],
+          "removal": {"undo": ["front-speed-sensor-bolt"], "out": [0.02, 0.06, -0.03], "source": "catalog-drawings"}
+        },
+        {
+          "id": "front-speed-wire",
+          "name": "Cable of the front speed sensor",
+          "parent": "abs",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "note": "Part of the sensor.",
+          "sizes": {
+            "length": {
+              "value": 1035,
+              "unit": "mm",
+              "source": "ws-autoteile",
+              "basis": "published",
+              "also": [{"value": 940, "unit": "mm", "source": "febest", "basis": "published"}],
+              "why": "febi’s. It includes no word on where they measure from"
+            }
+          },
+          "accuracy": "rough",
+          "nodes": ["front-speed-wire-low", "front-speed-wire-bend", "front-speed-wire-body"],
+          "missing": ["Its place on the knuckle, and the cable’s way: by eye from the drawing"],
+          "motion": [{"id": "front-speed-wire-flex", "joint": "flex", "to": "front-hose-ear", "also_to": "front-hose-bracket"}]
+        },
+        {
+          "id": "front-speed-sensor-bolt",
+          "name": "Bolt of the front speed sensor",
+          "parent": "abs",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "sized",
+          "nodes": ["front-speed-sensor-bolt"],
+          "part_number": {"value": "91671-A0616", "source": "catalog-drawings"},
+          "fastener": {"thread": "M6x1.0", "length_mm": 16, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "front-speed-sensor-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 5760, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 16.0 turns"},
+              "node": "front-speed-sensor-bolt"
+            }
+          ]
+        },
+        {
+          "id": "front-speed-wire-bolt",
+          "name": "Bolt of the front sensor’s cable",
+          "parent": "abs",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "sized",
+          "nodes": ["front-speed-wire-bolt"],
+          "part_number": {"value": "91671-A0616", "source": "catalog-drawings"},
+          "fastener": {"thread": "M6x1.0", "length_mm": 16, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "front-speed-wire-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 5760, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 16.0 turns"},
+              "node": "front-speed-wire-bolt"
+            }
+          ]
+        },
+        {
+          "id": "rear-speed-wire",
+          "name": "Cable of the rear speed sensor",
+          "parent": "abs",
+          "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "89516-47100", "source": "catalog"},
+          "catalog_groups": ["89516C", "89516D"],
+          "note": "89516-47090 on the right. The sensor itself is inside the hub.",
+          "accuracy": "rough",
+          "nodes": ["rear-speed-wire-arm", "rear-speed-wire-bend", "rear-speed-wire-body"],
+          "missing": ["Its way: by eye from the drawing"],
+          "motion": [{"id": "rear-speed-wire-flex", "joint": "flex", "to": "rear-hose-strap", "also_to": "rear-hose-bracket"}]
+        },
+        {
+          "id": "rear-speed-wire-nut",
+          "name": "Nut of the rear sensor’s cable",
+          "parent": "abs",
+          "quantity": {"value": 4, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "sized",
+          "nodes": ["rear-speed-wire-nut-1", "rear-speed-wire-nut-2"],
+          "part_number": {"value": "94150-10641", "source": "catalog-drawings"},
+          "fastener": {"thread": "M6x1.0", "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "rear-speed-wire-nut-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 2880, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 8.0 turns"},
+              "nodes": ["rear-speed-wire-nut-1", "rear-speed-wire-nut-2"]
+            }
+          ]
+        },
+        {
+          "id": "skid-buzzer",
+          "name": "Buzzer of the stability control",
+          "parent": "abs",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "86652-50010", "source": "catalog"},
+          "catalog_groups": ["86652A"],
+          "accuracy": "none",
+          "missing": ["Not modeled: behind the dashboard, and no source shows where"]
+        }
+      ]
+    }
   ]
 }

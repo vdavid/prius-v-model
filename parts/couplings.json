@@ -1665,5 +1665,23 @@
     "output": "fuel-lid-pin-slide",
     "ratio": {"value": -0.2571, "unit": "mm/deg", "source": "reasoning", "basis": "estimated", "why": "The lever’s whole way pulls the pin all the way back"},
     "why": "The lever in the footwell pulls the pin out of the lid by a cable"
+  },
+  {
+    "id": "parking-equalizer-wires",
+    "type": "linear",
+    "why": "The equalizer pulls both rear cables, and each its lever",
+    "input": "parking-equalizer-slide",
+    "output": "parking-rear-wire-slide",
+    "mirror": {"parking-equalizer-slide": 1},
+    "ratio": {"value": 1, "source": "reasoning", "basis": "estimated", "why": "It tilts when one side is slacker. Here both are alike"}
+  },
+  {
+    "id": "parking-wire-lever",
+    "type": "linear",
+    "why": "The wire pulls the lever’s lower end forward",
+    "input": "parking-rear-wire-slide",
+    "output": "parking-lever-turn",
+    "mirror": {},
+    "ratio": {"value": -0.4512, "source": "reasoning", "basis": "estimated", "why": "Its hook is 127 mm below the pin that it turns around"}
   }
 ]

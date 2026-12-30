@@ -40,6 +40,9 @@ Bolts, nuts, clips, and seals may already have a shape: `go run ./cmd/factory sh
 - **Check numbers against each other before you draw.** The engine's rod, block, roof, and valves came from four sources, and the compression that follows is Toyota's to 0.03. Two numbers that disagreed (which side the crank lies on, how far the engine leans) were each settled by a third thing that hangs on both: a drawing's section, the oil pan in a photo from below.
 - **A shape by others can be right as a whole, and wrong in one place.** The Corolla's CAD has the block within 2 mm, and its plug wells don't stand where the bores are.
 - **Search excerpts show numbers from sites we stay out of**, such as copies of repair manuals. Exclude those hosts in the query, and don't use what still shows up. Makers of rods, bearings, and chains give the same sizes.
+- **A cable's published length is a measuring tape.** Lay its way by photos, add it up from the end that you know, and it says where the other end is. The parking brake's two rear cables have different lengths and different ways, and both ended within 10 mm of the same place.
+- **The catalog's line diagrams** (brake tubes, hoses) say what connects to what, in which order, and with which clip. Never where. Photos from below do, for all that's under the floor.
+- **Read what a photo collection already has before you search**: the shot of a cabin without its console was filed under the rear brakes, and shows where the parking brake's cable runs.
 - **`unknown` is a result.** Write why, so nobody looks in the same place twice.
 - **The catalog's "2017-12" is only its label**: it has changes up to 2021.
 - **`applies` is worked out, not printed**: from months, conditions, and notes, in `internal/catalog/applies.go`. If a kind of note turns up often, teach it there.
@@ -47,6 +50,7 @@ Bolts, nuts, clips, and seals may already have a shape: `go run ./cmd/factory sh
 ## Several agents at once
 
 - **Commit by path** (`git commit -- <paths>`), since others have changes in the same folder. One agent per file in `parts/`.
+- **Only some entries of a shared file are yours?** `node cmd/commit-own.mjs message.txt --entries parts/couplings.json=your-id,… -- your/paths` commits those as they are on disk, and leaves what others have changed in the same file. It also leaves what others have staged alone.
 - **In `parts/sources.json`, only add.** Others refer to what's there.
 - **Someone else's entries in the same list?** `node blender/commit-own.mjs message.txt --own parts/couplings.json:third-seat- <your paths>` commits only yours, and leaves the rest as it is.
 - `private/catalog.sqlite` is rebuilt as a whole. Only one `import` at a time.

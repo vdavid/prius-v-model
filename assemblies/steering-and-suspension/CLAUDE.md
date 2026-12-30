@@ -5,6 +5,7 @@ Everything between the body and the wheels: subframe, arms, struts, bar, rack, c
 - **Its frame** is the car's: meters, y up, front `+z`, left `+x`, and 0 is on the ground between the axles. The car stands on its wheels, with the brakes' unloaded tires.
 - **`points.json` has all pivots, `linkage.mjs` solves how they move.** Changed a pivot? Run `linkage.mjs` (it shows caster, wheel angles, and bump steer beside what's published), then `linkage.mjs --write`, which puts the solved tables into `parts/couplings.json`. The test holds file, list, and pivots to each other.
 - **The brakes and wheels hang on it**: `joins.json` puts `front-left` onto `front-knuckle`, and `rear-left` onto `rear-axle-arm`. An app does the same: move that node there and keep its place in the world.
+- **The brake lines hang on it too**, by the same file: [brake-lines](../brake-lines/CLAUDE.md). `clash.py` takes them along.
 - **Left only**: `front-left-side` and `rear-left-side`. `addRight(scene)` in `right.mjs` makes the right one, with the brakes if they were hung on before. The two drive shafts differ in length, so both are drawn on the left, and `extras.side` says which side keeps which. Without `addRight`, hide `side: 'right'`.
 
 ## What moves

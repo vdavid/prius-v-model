@@ -7,6 +7,8 @@ The left front and left rear corner: wheel, brake, hub, and the parking brake. `
 - **Two sets of wheels are in it, so hide one**: `wheel-summer-*` or `wheel-winter-*` (`extras.season`).
 - **The right corners**: `addRight(scene)` in `right.mjs`, which is `blender/right.mjs`. It mirrors, and turns `extras.same` nodes around instead, since hubs, discs, wheels, and nuts have one number for both sides. Copied nodes end in `@right`. Positive angles and slides mean the same there: rolling forward, unscrewing, wearing.
 - **Three frames in `build.py`**, explained at its top. `layout.json` says where the corners are, for `build.py` and `photos.mjs`.
+- **The rest of the brakes** is in [brake-lines](../brake-lines/CLAUDE.md) (tubes, hoses up from the strut, the parking brake's cables, speed sensors) and [pedals](../pedals/CLAUDE.md). `hose` in `layout.json` is the hoses' way from the caliper to their next hold, for both files.
+- **The parking brake's lever ends below the hub**, so that the cable's wire passes under it, between the hub's bolts and the adjuster. Its reach (127 mm from the pin) sets how far the pedal has to pull.
 - `extras.out` is for exploded views only. The real order is `removal` in the parts list.
 
 ## How sure it is

@@ -68,7 +68,7 @@ def bracket():
     g = Geo()
     f = toward((356, 767, WALL), (0, 0, -1), (1, 0, 0))
     base = fillet([(-56, -60), (56, -60), (58, 50), (38, 66), (-38, 66), (-58, 50)], 10, 3)
-    slab(g, SHEET, base, 2.6, f, [circle(0, 0, 25, 24), *(circle(x, y, 4.6, 12) for x in (-38, 38) for y in (-38, 38))], 0.5)
+    slab(g, SHEET, base, 2.6, f, [circle(0, 0, 29, 24), *(circle(x, y, 4.6, 12) for x in (-38, 38) for y in (-38, 38))], 0.5)
     wall = fillet([(WALL - 2, 722), (WALL - 2, 832), (1150, 902), (1060, 912), (1052, 884), (1100, 838), (1112, 800), (1150, 738)], [6, 14, 16, 8, 10, 24, 20, 10], 4)
     for x in (328, 386.4):
         slab(g, SHEET, wall, 2.4, side(x), [circle(PIVOT.z, PIVOT.y, 6.2, 16), circle(1160, 800, 13, 18)], 0.5)
@@ -76,7 +76,7 @@ def bracket():
     loft(g, SHEET, [[(x, y + dy, z) for x, dy in ((325, 0), (387, 0), (387, 2.4), (325, 2.4))] for z, y in roof])
     # The ear for the bolt into the cowl's reinforcement, and a rib across, below the pivot.
     slab(g, SHEET, fillet([(-24, -30), (24, -30), (24, 14), (-24, 14)], 8, 3), 2.6, toward((356, 913, 1050), UP, LEFT), [circle(0, -12, 4.6, 14)], 0.5)
-    box(shape := Geo(), SHEET, 327, 386, 744, 746.4, 1152, 1190, 0.5)
+    box(shape := Geo(), SHEET, 327, 386, 728, 730.4, 1160, 1190, 0.5)
     g.put(shape, Matrix.Identity(4))
     # The axle that the pedal turns on.
     lathe(g, ZINC, [(0.01, 0), (9, 0), (9, 5), (6, 5), (6, 68), (8.5, 68), (8.5, 74), (0.01, 74)], toward((394, PIVOT.y, PIVOT.z), -LEFT), 18)
@@ -216,8 +216,8 @@ FOOT = size(Vector((560, 640, 1000)), 'guessed', 'the axis of the parking brake\
 FOOT_PAD = size(Vector((552, 505, 915)), 'guessed', 'inside the frame\'s range: 550 ± 70, 520 ± 80, 930 ± 80')
 PULL = size(28.6, 'guessed', 'how far from the axis the cable hooks in: 30 degrees pull the 15 mm that the shoes\' levers need')
 HOOK = FOOT + FRONT * PULL
-EQUALIZER = size(Vector((0, 338, 186)), 'measured', 'on the tunnel, under the plate between the seats, as a Prius v without its console shows. Along the car it follows from the rear cables\' published lengths and their way under the car: ± 30')
-CABLE = [Vector(p) for p in ((560, 548, 1028.6), (560, 505, 1028), (557, 430, 1006), (546, 345, 955), (520, 290, 890), (470, 262, 800), (380, 250, 705), (290, 252, 630), (190, 272, 565), (90, 316, 500), (20, 338, 430), (0, 338, 360), (0, 338, 325))]
+EQUALIZER = size(Vector((0, 338, 10)), 'measured', 'on the tunnel, under the plate between the seats, as a Prius v without its console shows. Along the car it follows from the rear cables\' published lengths and their way under the car: ± 30')
+CABLE = [Vector(p) for p in ((560, 548, 1028.6), (560, 505, 1028), (557, 430, 1006), (546, 345, 955), (520, 290, 890), (470, 262, 800), (380, 250, 705), (290, 252, 630), (190, 272, 565), (100, 312, 490), (24, 338, 400), (0, 338, 320), (0, 338, 157))]
 
 
 def foot_bracket():
@@ -323,14 +323,14 @@ def equalizer():
     # Both rear cables' own wires, up to where they go into their tubes.
     for x in (-22, 22):
         drum(g, ZINC, EQUALIZER + Vector((x, -2, -2)), UP, 5, 5)
-        tube(g, 'steel-bare', [EQUALIZER + Vector((x, 0, z)) for z in (-4, -60, -120, -190)], 1.6, 20, 8)
+        tube(g, 'steel-bare', [EQUALIZER + Vector((x, 0, z)) for z in (-4, -60, -120, -192)], 1.6, 20, 8)
     return g
 
 
 def tunnel_bracket():
     """What the front cable's tube ends in, and both rear ones, on the tunnel. Nobody lists it: part of the floor."""
     g = Geo()
-    for z, xs in ((340, (0,)), (22, (-22, 22))):
+    for z, xs in ((EQUALIZER.z + 154, (0,)), (EQUALIZER.z - 164, (-22, 22))):
         wide = 26 + max(xs)
         slab(g, SHEET, fillet([(-wide, 316), (wide, 316), (wide, 352), (-wide, 352)], 6, 3), 2.4, frame((0, 0, z), (1, 0, 0), (0, 1, 0)), [circle(x, 338, 6.2, 14) for x in xs], 0.5)
         box(shape := Geo(), SHEET, -wide, wide, 314, 316.4, z, z + 26, 0.5)
@@ -340,7 +340,7 @@ def tunnel_bracket():
 
 # ---------------------------------------------------------------- Together
 
-MEANT = [('brake-pedal-pad', 'look-brake-pedal'), ('brake-pedal-pin', ''), ('brake-pedal-bracket', 'look-brake-pedal'), ('brake-stroke-sensor', ''), ('brake-stroke-lever', ''), ('stop-lamp-switch', 'brake-pedal-bracket'),
+MEANT = [('brake-pedal-pad', 'look-brake-pedal'), ('brake-pedal-pin', ''), ('brake-pedal-bracket', 'look-brake-pedal'), ('brake-stroke-sensor', ''), ('look-brake-stroke-lever', ''), ('stop-lamp-switch', 'brake-pedal-bracket'),
          ('look-accelerator-pedal', 'accelerator-body'), ('parking-brake-pedal-pad', 'look-parking-brake-pedal'), ('look-parking-brake-pedal', 'parking-brake-pedal-bracket'), ('look-parking-brake-front-wire', ''), ('parking-brake-adjusting-nut', ''),
          ('parking-brake-cable-front', 'parking-brake-tunnel-bracket'), ('parking-brake-cable-front', 'parking-brake-pedal-bracket'), ('look-parking-brake-equalizer', 'parking-brake-cable-front'), ('brake-pedal-spring', ''), ('parking-brake-pedal-spring', ''),
          ('parking-brake-cable-saddle', ''), ('parking-brake-cable-clamp', ''), ('parking-brake-switch', 'parking-brake-pedal-bracket')]
@@ -400,7 +400,7 @@ def build():
     way = line[48] - line[46]
     part('parking-brake-cable-clamp', root, line[47], box_clamp(line[47], way), out=[0, 0.09, 0])
     part('parking-brake-equalizer', root, EQUALIZER, equalizer(), moves=True, out=[0, 0.08, 0])
-    part('parking-brake-tunnel-bracket', root, (0, 316, 180), tunnel_bracket())
+    part('parking-brake-tunnel-bracket', root, (0, 316, 20), tunnel_bracket())
 
 
 def box_clamp(at, way):
