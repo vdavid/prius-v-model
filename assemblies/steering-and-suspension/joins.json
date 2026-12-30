@@ -1,4 +1,5 @@
 {
 	"brakes-and-wheels": {"front-left": "front-knuckle", "rear-left": "rear-axle-arm"},
-	"brake-lines": {"front-left-lines": "front-left-side", "front-line-knuckle": "front-knuckle", "rear-left-lines": "rear-left-side", "rear-line-arm": "rear-axle-arm"}
+	"brake-lines": {"front-left-lines": "front-left-side", "front-line-knuckle": "front-knuckle", "rear-left-lines": "rear-left-side", "rear-line-arm": "rear-axle-arm"},
+	"steering-wheel": {"steering-wheel-dress": "steering-wheel"}
 }

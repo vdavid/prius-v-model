@@ -2,7 +2,1272 @@
   "id": "interior",
   "name": "Interior",
   "assemblies": [
-    {"id": "dashboard", "name": "Dashboard and glove box", "catalog_sections": ["5501"], "status": "skeleton"},
+    {
+      "id": "dashboard",
+      "name": "Dashboard and glove box",
+      "catalog_sections": ["5501", "8301", "8603"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "dash-pad",
+          "name": "Dashboard’s soft upper part",
+          "kind": "covers-and-trims",
+          "parent": "dashboard",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55302-47100-C0", "source": "catalog"},
+          "catalog_groups": ["55302A", "55301"],
+          "nodes": ["dash-pad"],
+          "accuracy": "shaped",
+          "missing": ["Its edges are read off photos with fitted cameras. How it curves in between, and all behind it, is by eye"],
+          "removal": {
+            "after": ["dash-end-bezel", "dash-meter", "dash-vent-center", "glove-box-upper", "dash-driver-panel"],
+            "out": [0, 0.15, -0.2],
+            "how": "Lift its rear edge, then pull it back out of the clips below the windshield.",
+            "source": "catalog-drawings reasoning"
+          }
+        },
+        {
+          "id": "dash-lower-frame",
+          "name": "Dashboard’s lower frame",
+          "kind": "covers-and-trims",
+          "parent": "dashboard",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55303-47060-C1", "source": "catalog"},
+          "catalog_groups": ["55303B"],
+          "nodes": ["dash-lower-frame"],
+          "accuracy": "rough",
+          "missing": ["Only its rails and posts are drawn, by the catalog’s drawing"]
+        },
+        {
+          "id": "dash-beam",
+          "name": "Steel beam behind the dashboard",
+          "kind": "body-structure",
+          "parent": "dashboard",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55330-47135", "source": "catalog"},
+          "catalog_groups": ["55330B"],
+          "nodes": ["dash-beam"],
+          "accuracy": "rough",
+          "missing": ["Its diameter, bends, and place: ± 40 mm"],
+          "removal": {
+            "after": ["dash-pad", "dash-lower-frame"],
+            "out": [0, 0.1, -0.3],
+            "how": "The column hangs on it, so that comes down first.",
+            "source": "catalog-drawings reasoning"
+          }
+        },
+        {
+          "id": "dash-beam-bolt",
+          "name": "Bolt of the dashboard’s beam at the pillars",
+          "kind": "fasteners",
+          "parent": "dashboard",
+          "quantity": {"value": 6, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["dash-beam-bolt-1", "dash-beam-bolt-2", "dash-beam-bolt-3", "dash-beam-bolt-right-1", "dash-beam-bolt-right-2", "dash-beam-bolt-right-3"],
+          "accuracy": "rough",
+          "missing": ["How many there are, and their size"]
+        },
+        {
+          "id": "dash-leg-driver",
+          "name": "Dashboard’s leg on the tunnel, driver’s side",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "dashboard",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55306-47091", "source": "catalog"},
+          "catalog_groups": ["55306A"],
+          "nodes": ["dash-leg-driver"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "dash-leg-passenger",
+          "name": "Dashboard’s leg on the tunnel, passenger’s side",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "dashboard",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55307-47040", "source": "catalog"},
+          "catalog_groups": ["55307C"],
+          "nodes": ["dash-leg-passenger"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "dash-leg-strut",
+          "name": "Strut between the dashboard’s legs",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "dashboard",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55309-47020", "source": "catalog"},
+          "catalog_groups": ["55309C"],
+          "nodes": ["dash-leg-strut"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "dash-stay",
+          "name": "Stay at the dashboard’s end",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "dashboard",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["55326A", "55327A"],
+          "nodes": ["dash-stay-left", "dash-stay-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "dash-brace-cowl",
+          "name": "Brace from the beam to the wall below the windshield",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "dashboard",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55343-47030", "source": "catalog"},
+          "catalog_groups": ["55343B"],
+          "nodes": ["dash-brace-cowl"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "dash-pad-retainer",
+          "name": "Holder below the instruments’ hood",
+          "kind": "covers-and-trims",
+          "parent": "dashboard",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55466-47040", "source": "catalog"},
+          "catalog_groups": ["55466A"],
+          "nodes": ["dash-pad-retainer"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "dash-meter-hood",
+          "name": "Hood over the instruments",
+          "kind": "covers-and-trims",
+          "parent": "dashboard",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55404-47040", "source": "catalog"},
+          "catalog_groups": ["55404D"],
+          "nodes": ["dash-meter-hood"],
+          "accuracy": "shaped",
+          "missing": ["Its edges are read off photos with fitted cameras. How it curves in between, and all behind it, is by eye"],
+          "removal": {"after": ["dash-vent-center"], "out": [0, 0.05, -0.15], "how": "Pull it to the rear, out of its clips.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "dash-meter-shelf",
+          "name": "Shelf below the instruments",
+          "kind": "covers-and-trims",
+          "parent": "dashboard",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55406-47110", "source": "catalog"},
+          "catalog_groups": ["55406B"],
+          "nodes": ["dash-meter-shelf"],
+          "accuracy": "shaped",
+          "missing": ["Its edges are read off photos with fitted cameras. How it curves in between, and all behind it, is by eye"]
+        },
+        {
+          "id": "dash-meter",
+          "name": "Instruments, in the middle of the car",
+          "kind": "sealed-units",
+          "parent": "dashboard",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["83800"],
+          "nodes": ["dash-meter"],
+          "accuracy": "shaped",
+          "missing": ["What it shows is laid out as in a British car of 2015"],
+          "removal": {"after": ["dash-meter-hood"], "out": [0, 0.02, -0.2], "how": "Two screws, then its plug.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "dash-vent-center",
+          "name": "Center vents with their frame",
+          "kind": "covers-and-trims",
+          "parent": "dashboard",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["55670A", "55660"],
+          "nodes": ["dash-vent-center"],
+          "accuracy": "shaped",
+          "missing": ["Their depth behind the frame"],
+          "removal": {"out": [0, 0.03, -0.15], "how": "Pull it out of six clips.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "dash-vent-blades",
+          "name": "Blades of a center vent",
+          "kind": "mechanisms",
+          "parent": "dash-vent-center",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55061-47080", "source": "catalog"},
+          "catalog_groups": ["55061A"],
+          "nodes": ["dash-vent-blades-left", "dash-vent-blades-right"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "dash-vent-blades-left-tilt",
+              "node": "dash-vent-blades-left",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -25, "max": 25, "unit": "deg", "source": "cabin-photos", "basis": "estimated", "why": "By eye: from up to down"}
+            },
+            {
+              "id": "dash-vent-blades-right-tilt",
+              "node": "dash-vent-blades-right",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -25, "max": 25, "unit": "deg", "source": "cabin-photos", "basis": "estimated", "why": "By eye: from up to down"}
+            }
+          ]
+        },
+        {
+          "id": "dash-end-bezel",
+          "name": "Frame of a side vent",
+          "kind": "covers-and-trims",
+          "parent": "dashboard",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["55661A", "55662A"],
+          "nodes": ["dash-end-bezel-left", "dash-end-bezel-right"],
+          "accuracy": "shaped",
+          "missing": ["Its edges are read off photos with fitted cameras. How it curves in between, and all behind it, is by eye"],
+          "removal": {
+            "after": ["dash-end-cover"],
+            "out": [0.02, 0, -0.15],
+            "how": "Pull it to the rear out of its clips, after the end cover and one screw.",
+            "source": "catalog-drawings reasoning"
+          }
+        },
+        {
+          "id": "dash-side-vent",
+          "name": "Side vent",
+          "kind": "covers-and-trims",
+          "parent": "dashboard",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["55061", "55652", "55062"],
+          "nodes": ["dash-side-vent-left", "dash-side-vent-right"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "dash-side-vent-blades",
+          "name": "Blades of a side vent",
+          "kind": "mechanisms",
+          "parent": "dash-side-vent",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["dash-vent-blades-side-left", "dash-vent-blades-side-right"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "dash-side-vent-left-turn",
+              "node": "dash-vent-blades-side-left",
+              "joint": "turn",
+              "axis": {"value": [0, 1, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -30, "max": 30, "unit": "deg", "source": "cabin-photos", "basis": "estimated", "why": "By eye: from left to right"}
+            },
+            {
+              "id": "dash-side-vent-right-turn",
+              "node": "dash-vent-blades-side-right",
+              "joint": "turn",
+              "axis": {"value": [0, 1, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -30, "max": 30, "unit": "deg", "source": "cabin-photos", "basis": "estimated", "why": "By eye: from left to right"}
+            }
+          ]
+        },
+        {
+          "id": "dash-demister",
+          "name": "Small vent for the side window",
+          "kind": "covers-and-trims",
+          "parent": "dashboard",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["55686"],
+          "nodes": ["dash-demister-left", "dash-demister-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "dash-hole-cover",
+          "name": "Cover where cars with a head-up display have its switches",
+          "kind": "covers-and-trims",
+          "parent": "dashboard",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55548-47040-C0", "source": "catalog"},
+          "catalog_groups": ["55549B"],
+          "note": "The catalog draws it only for cars without a head-up display, so this car has none",
+          "nodes": ["dash-hole-cover"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "dash-cup-holder-case",
+          "name": "Case of the passenger’s cup holder",
+          "kind": "covers-and-trims",
+          "parent": "dashboard",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["dash-cup-holder-case"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "dash-cup-holder",
+          "name": "Passenger’s cup holder in the dashboard",
+          "kind": "covers-and-trims",
+          "parent": "dash-cup-holder-case",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55620-47071-C0", "source": "catalog"},
+          "catalog_groups": ["55620C"],
+          "nodes": ["dash-cup-holder"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "dash-cup-holder-pull",
+              "node": "dash-cup-holder",
+              "joint": "slide",
+              "axis": {"value": [0, 0, -1], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 82, "unit": "mm", "source": "cabin-photos", "basis": "estimated", "why": "By eye: until its ring is out"}
+            }
+          ]
+        },
+        {
+          "id": "dash-end-cover",
+          "name": "Cover at the dashboard’s end",
+          "kind": "covers-and-trims",
+          "parent": "dashboard",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["55435A", "55436A"],
+          "nodes": ["dash-end-cover-left", "dash-end-cover-right"],
+          "accuracy": "rough",
+          "removal": {"out": [0.1, 0, 0], "how": "Open the door and pull it off sideways.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "dash-speaker-lid",
+          "name": "Lid over a dashboard speaker",
+          "kind": "covers-and-trims",
+          "parent": "dashboard",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["55408F", "55409F"],
+          "nodes": ["dash-speaker-lid-left", "dash-speaker-lid-right"],
+          "accuracy": "shaped",
+          "removal": {"out": [0, 0.1, 0], "how": "Pull it up.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "dash-speaker",
+          "name": "Speaker in the dashboard",
+          "kind": "sealed-units",
+          "parent": "dashboard",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "86160-47070", "source": "catalog"},
+          "catalog_groups": ["86160P"],
+          "nodes": ["dash-speaker-left", "dash-speaker-right"],
+          "accuracy": "rough",
+          "removal": {"after": ["dash-speaker-lid"], "out": [0, 0.1, 0], "how": "Two screws and a plug.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "dash-sun-sensor",
+          "name": "Sunlight sensor on the dashboard",
+          "kind": "sealed-units",
+          "parent": "dashboard",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["dash-sun-sensor"],
+          "accuracy": "rough",
+          "missing": ["Its part number: it belongs to the climate control. On the photo of a used dashboard it sits on the passenger’s side"]
+        },
+        {
+          "id": "dash-switch-panel",
+          "name": "Silver panel around the shift lever",
+          "kind": "covers-and-trims",
+          "parent": "dashboard",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55446-47110", "source": "catalog"},
+          "catalog_groups": ["55446A"],
+          "nodes": ["dash-switch-panel"],
+          "accuracy": "shaped",
+          "missing": ["Its hollows are by eye"],
+          "removal": {"out": [0.03, 0.03, -0.15], "how": "Pull it out of its clips. The switches come along.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "hazard-switch",
+          "name": "Hazard switch",
+          "kind": "sealed-units",
+          "parent": "dash-switch-panel",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "84330-47040", "source": "catalog"},
+          "catalog_groups": ["84330"],
+          "nodes": ["hazard-switch"],
+          "accuracy": "shaped",
+          "motion": [
+            {
+              "id": "hazard-switch-press",
+              "node": "hazard-switch",
+              "joint": "slide",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "Out of the panel: its node is turned so"},
+              "limits": {"min": -2.5, "max": 0, "unit": "mm", "source": "cabin-photos", "basis": "estimated", "why": "By eye"}
+            }
+          ]
+        },
+        {
+          "id": "hazard-switch-case",
+          "name": "Hazard switch: its case behind the panel",
+          "kind": "sealed-units",
+          "parent": "dash-switch-panel",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["hazard-switch-case"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "trip-switch",
+          "name": "Switch for the trip meter",
+          "kind": "sealed-units",
+          "parent": "dash-switch-panel",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["trip-switch"],
+          "accuracy": "shaped",
+          "motion": [
+            {
+              "id": "trip-switch-press",
+              "node": "trip-switch",
+              "joint": "slide",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "Out of the panel: its node is turned so"},
+              "limits": {"min": -2.5, "max": 0, "unit": "mm", "source": "cabin-photos", "basis": "estimated", "why": "By eye"}
+            }
+          ]
+        },
+        {
+          "id": "trip-switch-case",
+          "name": "Switch for the trip meter: its case behind the panel",
+          "kind": "sealed-units",
+          "parent": "dash-switch-panel",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["trip-switch-case"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "power-switch",
+          "name": "Power switch",
+          "kind": "sealed-units",
+          "parent": "dash-switch-panel",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "89611-33023", "source": "catalog"},
+          "catalog_groups": ["89611"],
+          "nodes": ["power-switch"],
+          "accuracy": "shaped",
+          "motion": [
+            {
+              "id": "power-switch-press",
+              "node": "power-switch",
+              "joint": "slide",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "Out of the panel: its node is turned so"},
+              "limits": {"min": -2.5, "max": 0, "unit": "mm", "source": "cabin-photos", "basis": "estimated", "why": "By eye"}
+            }
+          ]
+        },
+        {
+          "id": "power-switch-case",
+          "name": "Power switch: its case behind the panel",
+          "kind": "sealed-units",
+          "parent": "dash-switch-panel",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["power-switch-case"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "park-switch",
+          "name": "P switch",
+          "kind": "sealed-units",
+          "parent": "dash-switch-panel",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "84718-47041", "source": "catalog"},
+          "catalog_groups": ["84718"],
+          "nodes": ["park-switch"],
+          "accuracy": "shaped",
+          "motion": [
+            {
+              "id": "park-switch-press",
+              "node": "park-switch",
+              "joint": "slide",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "Out of the panel: its node is turned so"},
+              "limits": {"min": -2.5, "max": 0, "unit": "mm", "source": "cabin-photos", "basis": "estimated", "why": "By eye"}
+            }
+          ]
+        },
+        {
+          "id": "park-switch-case",
+          "name": "P switch: its case behind the panel",
+          "kind": "sealed-units",
+          "parent": "dash-switch-panel",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["park-switch-case"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "shift-unit",
+          "name": "Shift lever’s unit",
+          "kind": "sealed-units",
+          "parent": "dashboard",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "33550-47122-B0", "source": "catalog"},
+          "catalog_groups": ["33560"],
+          "nodes": ["shift-unit"],
+          "accuracy": "rough",
+          "missing": ["Its real shape: the drawing shows a cast box with three nuts"],
+          "removal": {"after": ["dash-switch-panel", "dash-low-center"], "out": [0.03, -0.02, -0.15], "how": "Three nuts and a plug.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "shift-lever",
+          "name": "Shift lever",
+          "kind": "mechanisms",
+          "parent": "shift-unit",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "note": "It always springs back to the middle",
+          "nodes": ["shift-lever-side", "shift-lever"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "shift-lever-left",
+              "node": "shift-lever-side",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "Up along the panel"},
+              "limits": {"min": -13, "max": 0, "unit": "deg", "source": "cabin-photos", "basis": "estimated", "why": "By eye, off the slot: to the left is N"}
+            },
+            {
+              "id": "shift-lever-up-down",
+              "node": "shift-lever",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "Across the car"},
+              "limits": {
+                "min": -13,
+                "max": 13,
+                "unit": "deg",
+                "source": "cabin-photos",
+                "basis": "estimated",
+                "why": "By eye, off the slot: up for R, down for D, and down without going left for B"
+              }
+            }
+          ]
+        },
+        {
+          "id": "shift-knob",
+          "name": "Shift lever’s knob",
+          "kind": "covers-and-trims",
+          "parent": "shift-lever",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "33504-49055-B0", "source": "catalog"},
+          "catalog_groups": ["33504F"],
+          "nodes": ["shift-knob"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "dash-radio",
+          "name": "Radio with its 6.1 inch screen",
+          "kind": "sealed-units",
+          "parent": "dashboard",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["86140A"],
+          "sizes": {
+            "screen_diagonal": {
+              "value": 155,
+              "unit": "mm",
+              "source": "this-car reasoning",
+              "basis": "published",
+              "why": "6.1 inches, as the radio is called. It sets the scale of the photos"
+            }
+          },
+          "nodes": ["dash-radio"],
+          "accuracy": "shaped",
+          "missing": ["Two numbers fit this car. What the keys say on it"],
+          "removal": {"after": ["dash-vent-center", "dash-climate-panel"], "out": [0, 0.03, -0.25], "how": "Four bolts and its plugs.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "dash-radio-knob",
+          "name": "Knob of the radio",
+          "kind": "covers-and-trims",
+          "parent": "dash-radio",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90010-24176", "source": "catalog"},
+          "catalog_groups": ["86140B"],
+          "nodes": ["dash-radio-knob-left", "dash-radio-knob-right"],
+          "accuracy": "shaped",
+          "motion": [
+            {
+              "id": "dash-radio-knob-left-turn",
+              "node": "dash-radio-knob-left",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "Out of the radio: its node is turned so"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "estimated", "why": "It turns forever"}
+            },
+            {
+              "id": "dash-radio-knob-right-turn",
+              "node": "dash-radio-knob-right",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "Out of the radio: its node is turned so"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "estimated", "why": "It turns forever"}
+            }
+          ]
+        },
+        {
+          "id": "dash-radio-bracket",
+          "name": "Bracket of the radio",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "dashboard",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["86211J", "86212C"],
+          "nodes": ["dash-radio-bracket-left", "dash-radio-bracket-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "dash-climate-panel",
+          "name": "Climate panel",
+          "kind": "sealed-units",
+          "parent": "dashboard",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55900-47270", "source": "catalog"},
+          "catalog_groups": ["55900"],
+          "nodes": ["dash-climate-panel"],
+          "accuracy": "shaped",
+          "removal": {"after": ["dash-switch-panel"], "out": [0, 0, -0.2], "how": "Pull it out of its clips, then its plug.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "dash-climate-dial-ring",
+          "name": "Ring around the climate dial",
+          "kind": "covers-and-trims",
+          "parent": "dash-climate-panel",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["dash-climate-dial-ring"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "dash-climate-dial",
+          "name": "Climate dial",
+          "kind": "covers-and-trims",
+          "parent": "dash-climate-panel",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["dash-climate-dial"],
+          "accuracy": "shaped",
+          "motion": [
+            {
+              "id": "dash-climate-dial-turn",
+              "node": "dash-climate-dial",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "Out of the panel: its node is turned so"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "estimated", "why": "It turns forever"}
+            }
+          ]
+        },
+        {
+          "id": "dash-low-center",
+          "name": "Panel below the climate panel",
+          "kind": "covers-and-trims",
+          "parent": "dashboard",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55432-47080-C0", "source": "catalog"},
+          "catalog_groups": ["55432B"],
+          "nodes": ["dash-low-center"],
+          "accuracy": "shaped",
+          "missing": ["Its edges are read off photos with fitted cameras. How it curves in between, and all behind it, is by eye"],
+          "removal": {"out": [0, -0.03, -0.15], "how": "Pull it out of its clips.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "seat-heater-switch",
+          "name": "Switches of the seat heaters",
+          "kind": "sealed-units",
+          "parent": "dash-low-center",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "84751-47031", "source": "catalog"},
+          "catalog_groups": ["84751"],
+          "nodes": ["seat-heater-switch"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "dash-socket",
+          "name": "12 V socket in the dashboard",
+          "kind": "sealed-units",
+          "parent": "dash-low-center",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "85530-42010", "source": "catalog"},
+          "catalog_groups": ["85530E"],
+          "nodes": ["dash-socket"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "dash-socket-lid",
+          "name": "Lid of the 12 V socket",
+          "kind": "covers-and-trims",
+          "parent": "dash-socket",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["85535E"],
+          "nodes": ["dash-socket-lid"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "dash-socket-lid-lift",
+              "node": "dash-socket-lid",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 110, "unit": "deg", "source": "cabin-photos", "basis": "estimated", "why": "By eye"}
+            }
+          ]
+        },
+        {
+          "id": "dash-usb-socket",
+          "name": "USB and AUX sockets",
+          "kind": "sealed-units",
+          "parent": "dash-low-center",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "86190-42040", "source": "catalog"},
+          "catalog_groups": ["86190C"],
+          "nodes": ["dash-usb-socket"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "glove-box-upper",
+          "name": "Upper glove box",
+          "kind": "covers-and-trims",
+          "parent": "dashboard",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55440-47020-C0", "source": "catalog"},
+          "catalog_groups": ["55440D"],
+          "nodes": ["glove-box-upper"],
+          "accuracy": "rough",
+          "missing": ["Its depth: what beam and airbag leave"],
+          "removal": {"out": [0, 0.02, -0.25], "how": "Open it, take out its screws, and pull it to the rear.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "glove-lid-upper",
+          "name": "Lid of the upper glove box",
+          "kind": "covers-and-trims",
+          "parent": "glove-box-upper",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["glove-lid-upper"],
+          "accuracy": "shaped",
+          "missing": ["Where its arms turn"],
+          "motion": [
+            {
+              "id": "glove-lid-upper-open",
+              "node": "glove-lid-upper",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 50,
+                "unit": "deg",
+                "source": "cabin-photos",
+                "basis": "estimated",
+                "why": "By eye, off photos of a used one: it swings up on two curved arms"
+              }
+            }
+          ]
+        },
+        {
+          "id": "glove-cushion-upper",
+          "name": "Rubber stop of the upper glove box",
+          "kind": "seals-and-gaskets",
+          "parent": "glove-box-upper",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "58959-60060", "source": "catalog"},
+          "catalog_groups": ["55441B"],
+          "nodes": ["glove-cushion-upper-1", "glove-cushion-upper-2"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "glove-door-lower",
+          "name": "Lower glove box",
+          "kind": "covers-and-trims",
+          "parent": "dashboard",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55550-47121-C0", "source": "catalog"},
+          "catalog_groups": ["55550"],
+          "nodes": ["glove-door-lower"],
+          "accuracy": "shaped",
+          "missing": ["Its depth, and where it turns"],
+          "motion": [
+            {
+              "id": "glove-door-lower-open",
+              "node": "glove-door-lower",
+              "joint": "turn",
+              "axis": {"value": [-1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 42, "unit": "deg", "source": "cabin-photos", "basis": "estimated", "why": "By eye"}
+            }
+          ],
+          "removal": {
+            "out": [0, -0.06, -0.25],
+            "how": "Open it, take off the damper’s string, squeeze its sides past the stops, and lift it off its lower hinges. It takes no tools. The cabin filter’s lid is right behind it.",
+            "source": "catalog-drawings reasoning"
+          }
+        },
+        {
+          "id": "glove-filter-lid",
+          "name": "Lid in the lower glove box, in front of the cabin filter",
+          "kind": "covers-and-trims",
+          "parent": "glove-door-lower",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55459-47010-C0", "source": "catalog"},
+          "catalog_groups": ["55458B"],
+          "nodes": ["glove-filter-lid"],
+          "accuracy": "rough",
+          "missing": ["That it is there for the filter follows from where it sits: no document of ours says so"],
+          "removal": {"out": [0, 0.02, -0.15], "how": "Open the glove box, and pull the bowed grip.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "glove-stopper",
+          "name": "Rubber stop of the lower glove box",
+          "kind": "seals-and-gaskets",
+          "parent": "glove-door-lower",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55557-60050", "source": "catalog"},
+          "catalog_groups": ["55557A"],
+          "nodes": ["glove-stopper-1", "glove-stopper-2"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "glove-damper",
+          "name": "Damper of the lower glove box",
+          "kind": "mechanisms",
+          "parent": "dashboard",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55054-47010", "source": "catalog"},
+          "catalog_groups": ["55054"],
+          "nodes": ["glove-damper"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "dash-driver-panel",
+          "name": "Panel around the steering column",
+          "kind": "covers-and-trims",
+          "parent": "dashboard",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55044-47080-C0", "source": "catalog"},
+          "catalog_groups": ["55044B"],
+          "nodes": ["dash-driver-panel"],
+          "accuracy": "rough",
+          "missing": ["Its opening is hidden behind the steering wheel in every photo"],
+          "removal": {
+            "after": ["dash-end-bezel", "dash-switch-panel"],
+            "out": [0, 0.05, -0.15],
+            "how": "Pull it out of its clips. Turn the wheel first.",
+            "source": "catalog-drawings reasoning"
+          }
+        },
+        {
+          "id": "dash-driver-spacer",
+          "name": "Spacer behind the panel around the steering column",
+          "kind": "covers-and-trims",
+          "parent": "dashboard",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55418-47050", "source": "catalog"},
+          "catalog_groups": ["55418B"],
+          "nodes": ["dash-driver-spacer"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "dash-driver-low-panel",
+          "name": "Panel below the driver’s vent",
+          "kind": "covers-and-trims",
+          "parent": "dashboard",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55480-47081-C0", "source": "catalog"},
+          "catalog_groups": ["55480D"],
+          "nodes": ["dash-driver-low-panel"],
+          "accuracy": "rough",
+          "removal": {"out": [0.02, -0.03, -0.15], "how": "Pull it out of its clips.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "dash-driver-switch",
+          "name": "Switch for the high beam, and for the lane warning",
+          "kind": "sealed-units",
+          "parent": "dash-driver-low-panel",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "84010-47460", "source": "catalog"},
+          "catalog_groups": ["84010D"],
+          "nodes": ["dash-driver-switch-1", "dash-driver-switch-2"],
+          "accuracy": "rough",
+          "missing": ["The catalog has one unit with three fields. Which fields this car has: its photo shows AUTO and lane warning beside a blank"]
+        },
+        {
+          "id": "dash-driver-blank",
+          "name": "Blank where a switch could be",
+          "kind": "covers-and-trims",
+          "parent": "dash-driver-low-panel",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55539-47070", "source": "catalog"},
+          "catalog_groups": ["55539", "55539B"],
+          "nodes": ["dash-driver-blank-1", "dash-driver-blank-2"],
+          "accuracy": "rough",
+          "missing": ["How many this car has"]
+        },
+        {
+          "id": "knee-airbag",
+          "name": "Driver’s knee airbag, with its panel",
+          "kind": "sealed-units",
+          "parent": "dashboard",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "73900-47031-C0", "source": "catalog"},
+          "catalog_groups": ["73900"],
+          "nodes": ["knee-airbag"],
+          "accuracy": "rough",
+          "removal": {
+            "after": ["dash-driver-low-panel"],
+            "out": [0, -0.03, -0.2],
+            "how": "Battery off, and wait 90 seconds. Then its bolts and its yellow plug.",
+            "source": "catalog-drawings reasoning"
+          }
+        },
+        {
+          "id": "passenger-airbag",
+          "name": "Passenger’s airbag",
+          "kind": "sealed-units",
+          "parent": "dashboard",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "73960-47080", "source": "catalog"},
+          "catalog_groups": ["73960A"],
+          "nodes": ["passenger-airbag"],
+          "accuracy": "rough",
+          "removal": {
+            "after": ["dash-pad"],
+            "out": [0, 0.15, 0.05],
+            "how": "Battery off, and wait 90 seconds. Then its bolts and its yellow plug.",
+            "source": "catalog-drawings reasoning"
+          }
+        },
+        {
+          "id": "dash-under-cover-driver",
+          "name": "Cover above the driver’s feet",
+          "kind": "covers-and-trims",
+          "parent": "dashboard",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55606-47040", "source": "catalog"},
+          "catalog_groups": ["55606"],
+          "nodes": ["dash-under-cover-driver"],
+          "accuracy": "rough",
+          "removal": {"out": [0, -0.1, -0.05], "how": "Two clips, then pull it to the rear.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "dash-under-cover-passenger",
+          "name": "Cover above the passenger’s feet",
+          "kind": "covers-and-trims",
+          "parent": "dashboard",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55607-47060", "source": "catalog"},
+          "catalog_groups": ["55607"],
+          "nodes": ["dash-under-cover-passenger"],
+          "accuracy": "rough",
+          "removal": {"out": [0, -0.1, -0.05], "how": "Two clips, then pull it to the rear.", "source": "catalog-drawings reasoning"}
+        }
+      ]
+    },
+    {
+      "id": "steering-wheel-trim",
+      "name": "Spokes, keys, and airbag of the steering wheel, and stalks",
+      "catalog_sections": ["4504"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "wheel-airbag",
+          "name": "Driver’s airbag, in the steering wheel’s cover",
+          "kind": "sealed-units",
+          "parent": "steering-wheel-trim",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "45130-47100-C0", "source": "catalog"},
+          "catalog_groups": ["45130"],
+          "nodes": ["wheel-airbag"],
+          "accuracy": "shaped",
+          "missing": ["Its crown, and what is behind it"],
+          "removal": {
+            "after": ["wheel-hole-cover"],
+            "out": [0, 0.06, -0.15],
+            "how": "Battery off, and wait 90 seconds. Loosen a screw behind each side cover, then pull it off, and take out its yellow plug.",
+            "source": "catalog-drawings reasoning"
+          }
+        },
+        {
+          "id": "wheel-spoke-switches",
+          "name": "Silver spoke of the steering wheel, with its keys",
+          "kind": "sealed-units",
+          "parent": "steering-wheel-trim",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["84244B", "84247A"],
+          "nodes": ["wheel-spoke-switches-left", "wheel-spoke-switches-right"],
+          "accuracy": "shaped",
+          "missing": ["Which signs are on this car’s keys: read off a British car of 2015"],
+          "removal": {"after": ["wheel-airbag"], "out": [0, 0.03, -0.12], "how": "Two screws from the front.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "wheel-key-round",
+          "name": "Round key with four ways on the steering wheel",
+          "kind": "sealed-units",
+          "parent": "wheel-spoke-switches",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["wheel-key-round-left", "wheel-key-round-right"],
+          "accuracy": "shaped",
+          "motion": [
+            {
+              "id": "wheel-key-round-left-press",
+              "node": "wheel-key-round-left",
+              "joint": "slide",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "Along the column: its node is turned so"},
+              "limits": {"min": -1.5, "max": 0, "unit": "mm", "source": "cabin-photos", "basis": "estimated", "why": "By eye"}
+            },
+            {
+              "id": "wheel-key-round-right-press",
+              "node": "wheel-key-round-right",
+              "joint": "slide",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "Along the column: its node is turned so"},
+              "limits": {"min": -1.5, "max": 0, "unit": "mm", "source": "cabin-photos", "basis": "estimated", "why": "By eye"}
+            }
+          ]
+        },
+        {
+          "id": "wheel-key-upper",
+          "name": "Upper small key on the steering wheel",
+          "kind": "sealed-units",
+          "parent": "wheel-spoke-switches",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["wheel-key-upper-left", "wheel-key-upper-right"],
+          "accuracy": "shaped",
+          "motion": [
+            {
+              "id": "wheel-key-upper-left-press",
+              "node": "wheel-key-upper-left",
+              "joint": "slide",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "Along the column: its node is turned so"},
+              "limits": {"min": -1.5, "max": 0, "unit": "mm", "source": "cabin-photos", "basis": "estimated", "why": "By eye"}
+            },
+            {
+              "id": "wheel-key-upper-right-press",
+              "node": "wheel-key-upper-right",
+              "joint": "slide",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "Along the column: its node is turned so"},
+              "limits": {"min": -1.5, "max": 0, "unit": "mm", "source": "cabin-photos", "basis": "estimated", "why": "By eye"}
+            }
+          ]
+        },
+        {
+          "id": "wheel-key-lower",
+          "name": "Lower pair of keys on the steering wheel",
+          "kind": "sealed-units",
+          "parent": "wheel-spoke-switches",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["wheel-key-lower-left", "wheel-key-lower-right"],
+          "accuracy": "shaped",
+          "motion": [
+            {
+              "id": "wheel-key-lower-left-press",
+              "node": "wheel-key-lower-left",
+              "joint": "slide",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "Along the column: its node is turned so"},
+              "limits": {"min": -1.5, "max": 0, "unit": "mm", "source": "cabin-photos", "basis": "estimated", "why": "By eye"}
+            },
+            {
+              "id": "wheel-key-lower-right-press",
+              "node": "wheel-key-lower-right",
+              "joint": "slide",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "Along the column: its node is turned so"},
+              "limits": {"min": -1.5, "max": 0, "unit": "mm", "source": "cabin-photos", "basis": "estimated", "why": "By eye"}
+            }
+          ]
+        },
+        {
+          "id": "wheel-rear-cover",
+          "name": "Cover behind the steering wheel’s hub",
+          "kind": "covers-and-trims",
+          "parent": "steering-wheel-trim",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "45184-47010-C0", "source": "catalog"},
+          "catalog_groups": ["45184"],
+          "nodes": ["wheel-rear-cover"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "wheel-hole-cover",
+          "name": "Lid over a screw of the airbag",
+          "kind": "covers-and-trims",
+          "parent": "steering-wheel-trim",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["45186", "45187"],
+          "nodes": ["wheel-hole-cover-1", "wheel-hole-cover-2"],
+          "accuracy": "rough",
+          "removal": {"out": [0.05, 0, 0.02], "how": "Pry it off with a small screwdriver.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "steering-wheel-nut",
+          "name": "Nut that holds the steering wheel",
+          "kind": "fasteners",
+          "parent": "steering-wheel-trim",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90179-12071", "source": "catalog"},
+          "catalog_groups": ["45201P"],
+          "nodes": ["steering-wheel-nut"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "steering-wheel-nut-screw",
+              "node": "steering-wheel-nut",
+              "joint": "screw",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "Out of the shaft: its node is turned so"},
+              "limits": {"min": 0, "max": 3600, "unit": "deg", "source": "cabin-photos", "basis": "estimated", "why": "By eye: until it is off its thread"},
+              "pitch_mm": {"value": 1.25, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "Usual for this diameter"}
+            }
+          ],
+          "removal": {"after": ["wheel-airbag"], "out": [0, 0.05, -0.15], "how": "Mark how the wheel sits on its shaft first.", "source": "catalog-drawings reasoning"},
+          "fastener": {"thread": "M12x1.25", "source": "catalog reasoning", "why": "The diameter follows from the number. The pitch is a guess"}
+        },
+        {
+          "id": "wheel-damper",
+          "name": "Weight that calms the steering wheel",
+          "kind": "mechanisms",
+          "parent": "steering-wheel-trim",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "45713-47030", "source": "catalog"},
+          "catalog_groups": ["45713A"],
+          "nodes": ["wheel-damper"],
+          "accuracy": "rough",
+          "removal": {"after": ["wheel-airbag"], "out": [0, 0.1, -0.1], "how": "Two screws.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "column-cover",
+          "name": "Cover around the steering column",
+          "kind": "covers-and-trims",
+          "parent": "steering-wheel-trim",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "45286-12993-C0", "source": "catalog"},
+          "catalog_groups": ["45286"],
+          "nodes": ["column-cover-upper", "column-cover-lower"],
+          "accuracy": "rough",
+          "missing": ["Hidden behind the wheel in every photo. The catalog lists both halves as one"],
+          "removal": {"out": [0, -0.1, -0.03], "how": "Turn the wheel to reach the screws, then part the halves.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "column-switches",
+          "name": "Holder of the stalks",
+          "kind": "sealed-units",
+          "parent": "steering-wheel-trim",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["84310"],
+          "nodes": ["column-switches"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "stalk-lights",
+          "name": "Stalk for lights and turn signals",
+          "kind": "sealed-units",
+          "parent": "column-switches",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "84140-42111", "source": "catalog"},
+          "catalog_groups": ["84140"],
+          "nodes": ["stalk-lights"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "stalk-lights-tip",
+              "node": "stalk-lights",
+              "joint": "turn",
+              "axis": {"value": [0, 0, 1], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -8, "max": 8, "unit": "deg", "source": "cabin-photos", "basis": "estimated", "why": "By eye: up for right, down for left"}
+            }
+          ]
+        },
+        {
+          "id": "stalk-wipers",
+          "name": "Stalk for the wipers",
+          "kind": "sealed-units",
+          "parent": "column-switches",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "84652-52290", "source": "catalog"},
+          "catalog_groups": ["84650"],
+          "nodes": ["stalk-wipers"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "stalk-wipers-tip",
+              "node": "stalk-wipers",
+              "joint": "turn",
+              "axis": {"value": [0, 0, 1], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -12, "max": 12, "unit": "deg", "source": "cabin-photos", "basis": "estimated", "why": "By eye"}
+            }
+          ]
+        },
+        {
+          "id": "stalk-cruise",
+          "name": "Stalk for the cruise control",
+          "kind": "sealed-units",
+          "parent": "column-switches",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "84632-47010", "source": "catalog"},
+          "catalog_groups": ["84632"],
+          "nodes": ["stalk-cruise"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "stalk-cruise-tip",
+              "node": "stalk-cruise",
+              "joint": "turn",
+              "axis": {"value": [0, 0, 1], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -8, "max": 8, "unit": "deg", "source": "cabin-photos", "basis": "estimated", "why": "By eye: up to go faster, down to go slower"}
+            }
+          ]
+        }
+      ]
+    },
     {"id": "console", "name": "Center console and shifter", "catalog_sections": ["5806", "3312"], "status": "skeleton"},
     {
       "id": "front-seats",
@@ -1334,7 +2599,6 @@
           "removal": {"after": ["deck-board", "deck-side-board"], "out": [0, 0.4, 0], "how": "Lift the middle board, and take out the side boards.", "source": "toyota-eu-om47821e"}
         }
       ]
-    },
-    {"id": "pedals", "name": "Accelerator pedal", "catalog_sections": ["7801"], "status": "skeleton"}
+    }
   ]
 }

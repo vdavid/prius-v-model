@@ -17,10 +17,10 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "45100-47210-C0", "source": "catalog"},
           "material": {"value": "leather", "source": "this-car"},
-          "sizes": {"diameter": {"value": 370, "unit": "mm", "source": "axle-photos", "basis": "estimated", "why": "A guess: usual, and nobody lists it"}},
+          "sizes": {"diameter": {"value": 385, "unit": "mm", "source": "cabin-photos", "basis": "fitted", "why": "Across, by a photo with a fitted camera, ± 12. It is 347 high"}},
           "nodes": ["steering-wheel", "look-steering-wheel"],
-          "accuracy": "rough",
-          "missing": ["Its diameter. Buttons, and the airbag’s cover, are only hinted at"],
+          "accuracy": "shaped",
+          "missing": ["Its thickness. Spokes, keys, and the airbag are parts of their own: steering-wheel-trim in interior.json"],
           "motion": [
             {
               "id": "steering-wheel-turn",

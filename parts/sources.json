@@ -292,5 +292,10 @@
   },
   "climate-makers": {"title": "Shop data by makers of compressors, condensers, heater cores, pressure sensors, blowers, and cabin filters, for this car's Toyota numbers", "url": "https://carparts247.co.uk/denso-121631349.html", "note": "Read with `parts sizes`, which names each maker and page: `go run ./cmd/parts sizes find -offline 88460-47170`."},
   "climate-photos": {"title": "Photos of used compressors, condensers, refrigerant hoses, heater cores, electric heaters, blowers, servo motors, and the climate computer, by this car's Toyota numbers", "url": "https://www.autoparts-24.com/oem/88370-76020/", "note": "Kept in private/photos/climate, each with its page in sources.txt."},
-  "priuschat-dash-out": {"title": "PriusChat thread 234706: a third-generation Prius with its dashboard out, for a new evaporator", "url": "https://priuschat.com/threads/replaced-the-ac-evaporator-this-weekend-about-at-expected.234706", "note": "Left-hand drive. The regular Prius has another heater box number, and the same layout as our drawing."}
+  "priuschat-dash-out": {"title": "PriusChat thread 234706: a third-generation Prius with its dashboard out, for a new evaporator", "url": "https://priuschat.com/threads/replaced-the-ac-evaporator-this-weekend-about-at-expected.234706", "note": "Left-hand drive. The regular Prius has another heater box number, and the same layout as our drawing."},
+  "cabin-photos": {
+    "title": "Photos of the cabin: Toyota UK's pictures of the 2015 Prius+, and used parts at autoparts-24.com by Toyota number",
+    "url": "https://media.toyota.co.uk/images/prius-interior-2015-current/",
+    "note": "Photos stay in private/photos/cabin. Three have fitted cameras: assemblies/dashboard/fit. That car is right-hand drive, so they are mirrored"
+  }
 }
