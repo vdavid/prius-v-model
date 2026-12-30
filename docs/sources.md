@@ -31,6 +31,7 @@ Each id is a folder in `private/sources/`. "This car" is the seven-seat ZVW40 fo
 - **`maguire-gen3`**: Damien Maguire's CAD of the face where the third-generation Prius transaxle meets its engine, with a photo of the plate bolted on. GPL-3.0. <https://github.com/damienmaguire/Prius-Gen3-Inverter> (`Transaxle/CAD/`) How its license matters: `imports/files.json`.
 - **`maguire-gen3-3dparts`**: jamiejones85's covers and connector shrouds for the same generation's inverter, as STL. MIT. <https://github.com/jamiejones85/Gen3PriusInverter3DParts>
 - **`toyota-club-zr`** and **`toyota-club-hybrid-trans`**: an enthusiast site's careful write-ups of the engine family and the transaxles. Second hand, but **the first one shows Toyota's own sections of the ZR block and head, to scale** (up and down 3% more than sideways). In `private/photos/engine-core/club-*.png`. <https://toyota-club.net/files/faq/19-09-30_faq_zr-engine_eng.htm>, <https://toyota-club.net/files/faq/21-12-01_faq_hybrid_tr_en.htm>
+- **`adac-prius-plus-2015`**: ADAC's test of the facelifted car: load volumes by its own rule, and the sill's height. <https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT5336_Toyota_Prius_1_8_Hybrid_Comfort/Toyota_Prius_1_8_Hybrid_Comfort.pdf>
 - **`toyota-ttr57-prius`**: Toyota Technical Review 57-1, July 2010, in English, with an article on the third Prius' hybrid system (PDF p12 to 19): the reduction's teeth, magnets, and engine maps. Scanned, so its text is garbled: use `look`. <https://global.toyota/pages/global_toyota/mobility/technology/toyota-technical-review/TTR_Vol57-1_E.pdf>
 - **`maxpeedingrods-2zr`, `taiho-2zr-main`, `asumi-2zr-chain`**: shops' pages with the sizes of rods, main bearings, and chains. The links are in `parts/sources.json`.
 - **`priuschat-cams`**: an owner's measurements of both camshafts, with photos.
@@ -50,6 +51,7 @@ Read online, with nothing kept:
 - **NHTSA's photos of tests 8106 and 8108** are in `private/sources/`: a 2013 Prius v from straight ahead, behind, both sides, and below. Good for doors, glass, and roof, not for nose and lamps.
 - **Struts and drive shafts there lie beside rulers** (Atracco, LKQ): search by the number from this car's year, and look at every seller.
 - **For many numbers at once**: `images` on `/oem/<number>/` gives one picture per item for sale, and its address has the item's id. A list of eight numbers takes two minutes.
+- **The cabin, black seats like this car's** (`private/photos/seats/`): 18 pictures by Toyota UK at <https://media.toyota.co.uk/images/prius-interior-2015-current/>, with seats folded, and three of the boot from one place. One of a seven-seat Prius α with its second row flat, through <https://matome.response.jp/articles/5550>. What each shows: [seats.md](measurements/seats.md).
 - **`ws-autoteile.com`**: makers' photos. `parts sizes` has already read the pages, so search `private/sizes/pages/` for `/img/`.
 - **What parts lie on sets the scale**: a EUR pallet is 1,200 x 800 mm, with boards 145 and 100 wide.
 - **`priuschat.com`**: owners' repairs, American cars. **Threads 179092 (page 18), 195023, and 221919 have the 2ZR-FXE taken apart**: chains, deck, crank from below, open head, and camshafts.
@@ -82,4 +84,5 @@ Never take a size from one.
 - **`myportalcontent.toyota-europe.com`** (European owner's manuals) refuses robots.txt, and **`australiancar.reviews`** (engine descriptions) refuses our fetcher. Leave both alone.
 - **Toyota's emergency response guide** for Australia (ERG300E, with a Prius V page) answers 301 to nowhere. It shows places, no sizes.
 - **SAE papers** cost money. These would help most: 2009-01-1061 (the 2ZR-FXE) and 2009-01-0726 (the P410). A library may have them.
+- **`gazoo.com`** (Toyota's own magazine, with a test of the Prius α's seats and load space) answers 403.
 - **`enginetechspecs.com`, `tractortechspecs.com`, `cartimeline.com`**: written by a machine, or mixed from several engines. They contradict Toyota on valves, brakes, and steering.

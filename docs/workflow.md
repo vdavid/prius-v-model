@@ -48,4 +48,5 @@ Bolts, nuts, clips, and seals may already have a shape: `go run ./cmd/factory sh
 
 - **Commit by path** (`git commit -- <paths>`), since others have changes in the same folder. One agent per file in `parts/`.
 - **In `parts/sources.json`, only add.** Others refer to what's there.
+- **Someone else's entries in the same list?** `node blender/commit-own.mjs message.txt --own parts/couplings.json:third-seat- <your paths>` commits only yours, and leaves the rest as it is.
 - `private/catalog.sqlite` is rebuilt as a whole. Only one `import` at a time.

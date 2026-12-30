@@ -21,7 +21,7 @@ X, HALF = T['x'] + 3, 232
 UP = Back((HY, HZ), T['lean'])
 # How far the back's rear lies behind its hinge, so that it ends at the load floor when it's flat.
 BEHIND = T['top'] - HY
-BASE = 400  # the body's floor under this row, and a bit
+BASE = 449  # the body's floor under this row, and a bit
 ARM = HALF - 42
 MEANT = [('look-third-headrest', 'look-third-seat'), ('third-belt', 'third-belt'), ('third-seat-base', 'third-seat-bolt'), ('look-third-seat-left-back', 'look-third-seat-left-lever'), ('look-third-seat-right-back', 'look-third-seat-right-lever')]
 
@@ -62,16 +62,16 @@ def cushion(geo):
 def base(geo):
     """The frame on the floor that carries both seats."""
     for x in (-X - ARM, -X + ARM - 10, X - ARM + 10, X + ARM):
-        loft(geo, STEEL, [[C(x + a, b, z) for a, b in ((-20, 0 + BASE), (20, BASE), (20, BASE + 30), (-20, BASE + 30))] for z in (HZ - 60, FOOT[1] + 46)])
+        loft(geo, STEEL, [[C(x + a, b, z) for a, b in ((-20, 0 + BASE), (20, BASE), (20, BASE + 14), (-20, BASE + 14))] for z in (HZ - 60, FOOT[1] + 46)])
     for z in (HZ + 20, FOOT[1] - 30):
-        bar(geo, STEEL, [C(-X - ARM, BASE + 16, z), C(0, BASE + 16, z), C(X + ARM, BASE + 16, z)], 14)
+        bar(geo, STEEL, [C(-X - ARM, BASE + 8, z), C(0, BASE + 8, z), C(X + ARM, BASE + 8, z)], 7)
     for side in (-1, 1):
         for hand in (-1, 1):
             # Up to the back's hinge, beside it, and to the arm's foot.
             x = side * X + hand * (HALF - 6 if side * hand > 0 else HALF - 14)
-            slab(geo, STEEL, fillet([(HZ - 40, BASE + 20), (HZ + 46, BASE + 20), (HZ + 24, HY + 16), (HZ - 20, HY + 16)], [4, 4, 20, 20]), 4, frame(C(x, 0, 0), C(0, 0, 1), C(0, 1, 0)))
+            slab(geo, STEEL, fillet([(HZ - 40, BASE + 8), (HZ + 46, BASE + 8), (HZ + 24, HY + 16), (HZ - 20, HY + 16)], [4, 4, 20, 20]), 4, frame(C(x, 0, 0), C(0, 0, 1), C(0, 1, 0)))
             x = side * X + hand * (ARM - 6)
-            slab(geo, STEEL, fillet([(FOOT[1] - 26, BASE + 20), (FOOT[1] + 26, BASE + 20), (FOOT[1] + 13, FOOT[0] + 12), (FOOT[1] - 13, FOOT[0] + 12)], [3, 3, 11, 11]), 4, frame(C(x, 0, 0), C(0, 0, 1), C(0, 1, 0)))
+            slab(geo, STEEL, fillet([(FOOT[1] - 26, BASE + 8), (FOOT[1] + 26, BASE + 8), (FOOT[1] + 13, FOOT[0] + 12), (FOOT[1] - 13, FOOT[0] + 12)], [3, 3, 11, 11]), 4, frame(C(x, 0, 0), C(0, 0, 1), C(0, 1, 0)))
 
 
 def seat():
@@ -108,7 +108,7 @@ def wall(y, z, deep):
 def belts():
     high, z = 1300, -1660
     inner = wall(high, z, 92)
-    low = (HALF + X + 26, 560, HZ + 190)
+    low = (HALF + X + 7, 560, HZ + 190)
     geo = Geo()
     block(geo, 'plastic-black', (inner, high, z), (0, 1, 0), (0, 0, 1), (72, 18, 44), 6)
     node('third-belt-left-guide', 'rear-row', C(inner, high, z), geo)
@@ -119,8 +119,8 @@ def belts():
     geo = Geo()
     strip(geo, BELT, [(reel[0] - 6, 1052, reel[2]), (inner + 18, 1180, z + 34), (inner, high - 6, z)])
     # Held against the trim by its hanger, then down over the wheel arch to the floor.
-    strip(geo, BELT, [(inner - 14, high - 8, z + 4), (inner - 26, 1160, z + 36), (590, 1010, HZ + 105), (520, 900, HZ + 150), (low[0] + 2, 740, HZ + 176), low])
-    tongue(geo, (590, 1010, HZ + 105), (0.35, 0.9, -0.25))
+    strip(geo, BELT, [(inner - 14, high - 8, z + 4), (inner - 26, 1160, z + 36), (600, 1035, HZ + 90), (518, 952, HZ + 130), (low[0], 890, HZ + 150), (low[0], 740, HZ + 176), low])
+    tongue(geo, (600, 1035, HZ + 90), (0.45, 0.85, -0.25))
     block(geo, 'steel-bare', (low[0], low[1] - 8, low[2]), (0, 1, 0), (0, 0, 1), (32, 4, 34), 1)
     node('third-belt-left', 'rear-row', C(inner, 1000, z), geo)
 
@@ -131,7 +131,7 @@ def build():
     geo = Geo()
     base(geo)
     node('third-seat-base', 'rear-row', C(0, BASE, HZ), geo)
-    bolts('third-seat-bolt', 'rear-row', [(side * (X + hand * ARM), BASE + 32, z) for side in (1, -1) for hand in (1,) for z in (FOOT[1] + 34, HZ - 48)] + [(0 + side * (X - ARM + 10), BASE + 32, FOOT[1] + 34) for side in (1, -1)])
+    bolts('third-seat-bolt', 'rear-row', [(side * (X + hand * ARM), BASE + 16, z) for side in (1, -1) for hand in (1,) for z in (FOOT[1] + 34, HZ - 48)] + [(0 + side * (X - ARM + 10), BASE + 16, FOOT[1] + 34) for side in (1, -1)])
     seat()
     belts()
     mirrored('rear-row-mirror', bpy.data.objects['third-seat-left-group'], ('left', 'right'), 'rear-row')

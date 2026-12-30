@@ -34,24 +34,24 @@ def cushion(geo, x, half):
 def frame_(geo, x, half):
     """What slides: both upper rails, the plates that carry the cushion, and the bars between them."""
     for hand in (-1, 1):
-        at = x + hand * (half - 62)
-        box(geo, STEEL, -HZ - 420, -HZ + 40, -(at + 10), -(at - 10), REAR_FLOOR + 22, REAR_FLOOR + 48, 2)
+        at = x + hand * (half - 114)
+        box(geo, STEEL, -HZ - 420, -HZ + 40, -(at + 10), -(at - 10), REAR_FLOOR + 19, REAR_FLOOR + 41, 2)
         slab(geo, STEEL, [(-30, -110), (430, -110), (400, -88), (60, -90), (0, -72), (-32, -80)], 3, frame(C(at + hand * 12, HY, HZ), C(0, 0, 1), C(0, 1, 0)))
         plate = x + hand * (half - 6)
         slab(geo, STEEL, fillet([(-34, -100), (46, -100), (40, 10), (22, 30), (-22, 30), (-38, 0)], 12), 4, frame(C(plate, HY, HZ), C(0, 0, 1), C(0, 1, 0)))
         bar(geo, STEEL, [C(at, HY - 100, HZ + 5), C((at + plate) / 2, HY - 98, HZ + 5), C(plate, HY - 98, HZ + 5)], 7)
     for z in (20, 390):
-        bar(geo, STEEL, [C(x - half + 60, HY - 100, HZ + z), C(x, HY - 100, HZ + z), C(x + half - 60, HY - 100, HZ + z)], 9)
+        bar(geo, STEEL, [C(x - half + 60, HY - 74, HZ + z), C(x, HY - 74, HZ + z), C(x + half - 60, HY - 74, HZ + z)], 9)
 
 
 def rails(geo, x, half):
     for hand in (-1, 1):
-        at = x + hand * (half - 62)
-        rail = [(-21, 0), (21, 0), (21, 38), (13, 38), (13, 4), (-13, 4), (-13, 38), (-21, 38)]
-        loft(geo, 'steel-galvanized', [[C(at + a, REAR_FLOOR + 12 + b, z) for a, b in rail] for z in (HZ + 565, HZ - 95)])
+        at = x + hand * (half - 114)
+        rail = [(-21, 0), (21, 0), (21, 30), (13, 30), (13, 4), (-13, 4), (-13, 30), (-21, 30)]
+        loft(geo, 'steel-galvanized', [[C(at + a, REAR_FLOOR + 12 + b, z) for a, b in rail] for z in (HZ + 625, HZ - 95)])
         # The front foot steps down to the lower floor, the rear one lies on the upper.
-        z = HZ + 565
-        rows = [(z - 34, REAR_FLOOR + 12), (z + 4, REAR_FLOOR + 6), (z + 26, FRONT_FLOOR + 50), (z + 34, FRONT_FLOOR + 14), (z + 48, FRONT_FLOOR + 4), (z + 84, FRONT_FLOOR + 4)]
+        z = HZ + 625
+        rows = [(z - 34, REAR_FLOOR + 12), (z + 4, REAR_FLOOR + 6), (z + 26, FRONT_FLOOR + 50), (z + 34, FRONT_FLOOR + 14), (z + 48, FRONT_FLOOR + 4), (z + 72, FRONT_FLOOR + 4)]
         strip(geo, STEEL, [(at, b, a) for a, b in rows], 40, 5, (1, 0, 0))
         slab(geo, STEEL, rect(-20, 20, -40, 20, 10), 4, frame(C(at, REAR_FLOOR + 4, HZ - 90), C(1, 0, 0), C(0, 0, 1)))
 
@@ -83,7 +83,7 @@ def seat(name, x, half, outer):
     geo = Geo()
     rails(geo, x, half)
     node(f'{name}-rails', f'{name}-group', C(x, REAR_FLOOR, HZ), geo)
-    spots = [(x + hand * (half - 62), y, HZ + z) for hand in (-1, 1) for y, z in ((FRONT_FLOOR + 6.6, 632), (REAR_FLOOR + 6.1, -112))]
+    spots = [(x + hand * (half - 114), y, HZ + z) for hand in (-1, 1) for y, z in ((FRONT_FLOOR + 6.6, 684), (REAR_FLOOR + 6.1, -112))]
     for k, spot in enumerate(spots, 1):
         bolts(f'{name}-bolt-{k}', f'{name}-group', [spot])
     geo = Geo()
@@ -121,7 +121,7 @@ def seat(name, x, half, outer):
         moving(f'{name}-fold-button', name, (x + half + 14, HY + 92, HZ - 28), geo)
     geo = Geo()
     y = REAR_FLOOR + 27
-    r = half - 97
+    r = half - 149
     bar(geo, STEEL, [C(x - r, y, HZ + 270), C(x - r, y, HZ + 400), C(x - r + 30, y - 6, HZ + 484), C(x + r - 30, y - 6, HZ + 484), C(x + r, y, HZ + 400), C(x + r, y, HZ + 270)], 5.5)
     moving(f'{name}-slide-bar', name, (x, y, HZ + 270), geo)
 
@@ -134,16 +134,16 @@ def wall(y, z, deep):
 
 
 def belts():
-    z, high, low = -1085, 1270, 560
-    inner = lambda y, more=0: wall(y, z, 96 + more)
+    z, high, low = -1112, 1270, 560
+    inner = lambda y, more=0: wall(y, z, 124 + more)
     geo = Geo()
     block(geo, 'plastic-black', (inner(high, 6), high, z), (0, 1, 0), (0, 0, 1), (70, 16, 44), 6)
     node('middle-belt-left-guide', 'middle-row', C(inner(high, 6), high, z), geo)
     geo = Geo()
-    block(geo, 'plastic-black', (inner(1010, -26), 1010, z - 60), (0, 1, 0), (0, 0, 1), (60, 46, 80), 6)
-    node('middle-belt-left-reel', 'middle-row', C(inner(1010, -26), 1010, z - 60), geo)
+    block(geo, 'plastic-black', (inner(1010, -46), 1010, z - 52), (0, 1, 0), (0, 0, 1), (60, 46, 80), 6)
+    node('middle-belt-left-reel', 'middle-row', C(inner(1010, -46), 1010, z - 52), geo)
     geo = Geo()
-    strip(geo, BELT, [(inner(1052, -26), 1052, z - 60), (inner(1160, -14), 1160, z - 34), (inner(high - 6, 0), high - 6, z - 4)])
+    strip(geo, BELT, [(inner(1052, -46), 1052, z - 52), (inner(1160, -24), 1160, z - 30), (inner(high - 6, 0), high - 6, z - 4)])
     strip(geo, BELT, [(inner(y, 16), y, z + (high - y) * 0.05) for y in (high - 8, 1080, 860, 680, low + 6)])
     tongue(geo, (inner(900, 16), 900, z + 18), (0, 1, 0))
     block(geo, 'steel-bare', (inner(low, 16), low, z + 36), (0, 1, 0), (0, 0, 1), (34, 4, 34), 1)

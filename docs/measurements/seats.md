@@ -21,7 +21,7 @@ What the seats and the load floor are built from. **The numbers that everything 
 - Leans: about 20 degrees for all. Shoulders at 1,100, 1,090, and 1,130. Headrests end at 1,335, 1,300, and 1,345.
 - Widths: front seat 115 to 630 from the middle of the car. Middle row 225 to 670 outside, and ± 205 for the seat between. Third 5 to 497.
 
-**What we build with moves them within their errors, until the published lengths come out**: front (550, −25), middle (585, −1000), third (640, −1649). Then the rows are 975 and 1,624 apart, against 965 and 1,635. **The two can't both be met exactly**, since Toyota measures between hips and we between hinges.
+**What we build with moves them within their errors, until the published lengths come out**: front (550, −25), middle (585, −1000), third (640, −1649). Then the rows are 975 and 1,624 apart, against 965 and 1,635. The middle row's 0 is 30 mm in front of its rear end. **The two can't both be met exactly**, since Toyota measures between hips and we between hinges.
 
 ## How they fold
 
@@ -39,6 +39,6 @@ From the manual (p107 to 116), the catalog's drawings, and photos:
 
 ## Not known
 
-- Where the rails and feet are bolted down. The floor's height under the seats is reasoned: 1,220 published from floor to roof lining.
+- Where the rails and feet are bolted down. The floor's height under the seats is reasoned: 1,220 published from floor to roof lining, and the body's tunnel and tank below it.
 - How far each back tips forward, headrests move, and cushions are thick. By eye.
 - Whether "35 degrees" counts from upright or from the first notch. We take it from upright.

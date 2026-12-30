@@ -15,8 +15,8 @@ Written on 2026-12-30, with 81 of 1,883 named parts placed and 62 with only a sh
 1. **The frame: done.** [frame/](../frame/CLAUDE.md) has the hard points in the car's axes, each with its error. Every assembly starts from it, or else parallel agents build things that don't meet. Weak or empty: pedals, exhaust, fuel tank, both batteries, seat bolts, and the heights under the car.
 2. **Tools that serve many parts (5 runs, in parallel)**: an app that loads by assembly, and a first test on the phone; a generator for boxes with plugs and feet (about 100 sealed units); connectors and springs; brackets from a short description; more clip and special bolt sizes from makers' lists.
 3. **Maintenance (about 14 runs)**. Done: spark plugs, and the rest of the engine bay in one long run (inverter, both coolant loops, intake, oil and filter, fuse box, brake and washer tanks, horns) with the 12 V battery. Open: cabin filter, wipers and washers, lamps, under covers, brake lines and pedal.
-4. **What moves (about 12)**: doors, hood, tailgate, seats. The engine's inside, the transaxle, steering, suspension, and drive shafts are done.
-5. **What one sees (about 17)**: body panels, bumpers, glass, and lamps are done, in one run instead of about six. Then dashboard, console, trim, seats. Weatherstrips and door linings start from [the body's lines](../assemblies/body/shape.py).
+4. **What moves (about 12)**: doors, hood, tailgate. The seats, the engine's inside, the transaxle, steering, suspension, and drive shafts are done.
+5. **What one sees (about 17)**: body panels, bumpers, glass, and lamps are done, in one run instead of about six. Then dashboard, console, and trim. All three rows of seats and the load floor took one run. Weatherstrips and door linings start from [the body's lines](../assemblies/body/shape.py).
 6. **The rest (about 12)**: exhaust, fuel, climate, wiring, computers, labels.
 
 That's about 61 runs, and 15 for reviews and repairs.
@@ -24,7 +24,7 @@ That's about 61 runs, and 15 for reviews and repairs.
 ## By system
 
 - **engine**: 195 named parts, 13 assemblies, 9 runs
-- **interior**: 360, 8 assemblies, 9 runs. Many are the same seat twice.
+- **interior**: 360, 8 assemblies. Seats, belts, and load floor are done; about 5 runs are left.
 - **body**: 338, of which about 180 become the shell: 6 runs
 - **electrics**: 200, 9 assemblies, 6 runs, once the box generator exists
 - **doors**: 190, 5 assemblies, 4 runs. Front and rear share most kinds.

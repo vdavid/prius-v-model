@@ -30,6 +30,7 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 - **A plate with holes**: `kit.drilled` cuts real ones, also with steps and chamfers, and leaves its rim open for `revolve`. No dark dots laid on top.
 - **`lathe` is open at the bottom, so `cast` can't cut with it.** Holes just don't appear. Use a closed `revolve`.
 - **One failing shape at a time.** Before the first full build of a big assembly, call every drawing function once in a loop with `kit.cast` switched off, and print all that fail. That's two seconds against fifteen per try.
+- **`MEANT` that's too wide hides everything.** Two names that both start with the assembly's own match each other, and `--clash` then says that all is fine. Name pairs, and look at the first run without any.
 - **`cast` keeps thin walls only above three voxels**, and what's left standing between two cuts disappears without a word. Look at a cut view.
 - **Guessing why `slab` fails.** It now says where a hole crosses the outline: usually the bevel made both grow into each other.
 
@@ -120,6 +121,9 @@ This should end up as a working car. So:
 - **Try whole cycles, never only the ends**: `CYCLES` in a `build.py`. The stabilizer bar went through the tie rod only at full lock with the wheel hanging.
 - **A pivot from one photo is a guess about depth.** What moves there tells you: the rack's end couldn't be where we had put it, because it would have hit its own pinion at full lock.
 - **Several bars that move together**: compute them from their lengths, write the angles as `table` couplings by script, and let the test hold both to each other. `assemblies/spark-plug-area/linkage.mjs` does it for four bars and a crank.
+- **Things that fold: start from the folded state.** It says more than the open one: a seatback that lies level with the floor fixes its hinge's height by its thickness, and shows at once that the cushion has to get out of the way.
+- **Four bars whose pins nobody publishes: search, don't guess.** Of the pins that looked right for the third row's cushion, most lock halfway or leave one end up. A loop over some thousand sets, with "never locks" and "drops enough at both ends" as the test, took a second. Say that the pins are guesses.
+- **Published lengths can place a thing better than a drawing.** The rescue sheet gives seats to 45 mm, and the load space's three lengths to about 10.
 - **A whole slanted unit**: turn one `mount-` node so that its y is the way out, as `mount()` in `assemblies/spark-plug-area/build.py` does. Below it all bolts, coils, and shafts have the axis `[0, 1, 0]`, and library shapes stand right.
 - **Test each one**: `badJoints(nodes)` from `gltf.mjs` finds a mesh, a rotation, or a slanted axis; check the origin on its pin and the parent yourself (see the battery's test). **Draw each at both ends of its travel**, with `joints: { '<joint id>': 95 }` in `shots.mjs`, which takes the axis from the parts list, and look for parts that cut through each other.
 

@@ -1,0 +1,158 @@
+/**
+ * How much fits: free space over the load floor, measured in the built models, for all seats up, five up, and two up.
+ *
+ *     node assemblies/load-floor/space.mjs                      the sizes, beside Toyota's
+ *     node assemblies/load-floor/space.mjs 1700x900x600         does a box of this length, width, and height fit, and where
+ *     node assemblies/load-floor/space.mjs 1700x900x600 '{"middle-seat-left-tilt": 40, …}'     with seats of your choice
+ *
+ * It looks down on a grid of 1 cm: the highest thing in each cell is the floor there, and the roof is above it. So nothing counts as free
+ * that's below an overhang, and a box has to lie level. A box also has to pass the tailgate's published opening, straight in.
+ */
+import { join } from 'node:path';
+import { ROWS, seats } from '../../blender/seats.test.mjs';
+
+const root = join(import.meta.dirname, '..');
+const { top: FLOOR, tail: TAIL, opening: OPENING } = ROWS.floor;
+const { tilt, fold } = ROWS.middle;
+const STEP = 10;
+/** The lining under the roof's bars. A guess: no source. */
+export const LINING = 12;
+const [X0, Z0, ACROSS, ALONG] = [-850, TAIL, 170, 260];
+const cell = (x, z) => z * ACROSS + x;
+
+const third = { 'third-seat-left-fold': ROWS.third.fold, 'third-seat-right-fold': ROWS.third.fold, 'third-buckle-left-stow': 90, 'third-buckle-right-stow': 90 };
+const back = { 'front-seat-left-slide': ROWS.front.slide[0], 'front-seat-right-slide': ROWS.front.slide[0] };
+export const REAR = Object.fromEntries(['left', 'right', 'center'].map((one) => [`middle-seat-${one}-slide`, ROWS.middle.slide[0]]));
+export const POSES = {
+	'seven seats': {},
+	'five seats, second row all the way back': { ...third, ...REAR },
+	'two seats, front ones all the way back': { ...third, ...back, 'middle-seat-left-tilt': tilt, 'middle-seat-left-fold': fold, 'middle-seat-right-tilt': tilt, 'middle-seat-right-fold': fold, 'middle-seat-center-fold': tilt + fold }
+};
+
+/** All triangles of a model as [left, up, front] in mm, without what `skip` matches. */
+function* triangles({ nodes }, skip) {
+	for (const [name, node] of nodes) {
+		const mesh = node.getMesh();
+		if (!mesh || skip?.test(name)) continue;
+		const m = node.getWorldMatrix();
+		for (const one of mesh.listPrimitives()) {
+			const at = one.getAttribute('POSITION');
+			const index = one.getIndices().getArray();
+			const p = [];
+			const points = Array.from({ length: at.getCount() }, (_, k) => {
+				const [x, y, z] = at.getElement(k, p);
+				return [0, 1, 2].map((a) => 1000 * (m[a] * x + m[4 + a] * y + m[8 + a] * z + m[12 + a]));
+			});
+			for (let k = 0; k < index.length; k += 3) yield [points[index[k]], points[index[k + 1]], points[index[k + 2]]];
+		}
+	}
+}
+
+/** Calls `mark(cell, height)` for all cells that a triangle covers, seen from above. */
+function rasterize([a, b, c], mark) {
+	const flat = [a, b, c].map(([x, y, z]) => [(x - X0) / STEP - 0.5, (z - Z0) / STEP - 0.5, y]);
+	const [p, q, r] = flat;
+	const area = (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+	const range = (k, most) => [Math.max(0, Math.ceil(Math.min(p[k], q[k], r[k]))), Math.min(most - 1, Math.floor(Math.max(p[k], q[k], r[k])))];
+	// Steep and small ones cover no cell's middle, so their edges count too.
+	for (const [s, t] of [[p, q], [q, r], [r, p]]) {
+		const steps = Math.ceil(Math.max(Math.abs(t[0] - s[0]), Math.abs(t[1] - s[1])) * 1.5) + 1;
+		for (let k = 0; k <= steps; k++) {
+			const [x, z, y] = s.map((value, i) => value + ((t[i] - value) * k) / steps);
+			const [i, j] = [Math.round(x), Math.round(z)];
+			if (i >= 0 && i < ACROSS && j >= 0 && j < ALONG) mark(cell(i, j), y);
+		}
+	}
+	if (Math.abs(area) < 1e-6) return;
+	const [[x0, x1], [z0, z1]] = [range(0, ACROSS), range(1, ALONG)];
+	for (let z = z0; z <= z1; z++) for (let x = x0; x <= x1; x++) {
+		const u = ((x - p[0]) * (r[1] - p[1]) - (z - p[1]) * (r[0] - p[0])) / area;
+		const v = ((q[0] - p[0]) * (z - p[1]) - (q[1] - p[1]) * (x - p[0])) / area;
+		if (u >= -1e-9 && v >= -1e-9 && u + v <= 1 + 1e-9) mark(cell(x, z), p[2] + u * (q[2] - p[2]) + v * (r[2] - p[2]));
+	}
+}
+
+const file = (name) => join(root, name, `${name}.glb`);
+const all = ['front-seats', 'seat-belts', 'rear-seats', 'boot-trim', 'cabin-trim'];
+const [front, middle, rear, load, shell] = await Promise.all(['front-seats', 'middle-row', 'rear-row', 'load-floor', 'body-shell'].map((name) => seats(file(name), all)));
+
+/** Per cell: `low` and `high`, the floor and the roof in mm, and `wall`, whether something stands on the floor. */
+export function space(joints) {
+	const low = new Float32Array(ACROSS * ALONG).fill(-Infinity);
+	const high = new Float32Array(ACROSS * ALONG).fill(Infinity);
+	// What stands on the floor: anything between 25 and 85 mm above it.
+	const wall = new Uint8Array(ACROSS * ALONG);
+	for (const one of [front, middle, rear, load]) {
+		one.pose(joints);
+		// Belts hang aside, and hooks fold down.
+		for (const t of triangles(one, /belt|hook|ring/)) rasterize(t, (k, y) => {
+			low[k] = Math.max(low[k], y);
+			if (y > FLOOR + 25 && y < FLOOR + 85) wall[k] = 1;
+		});
+		one.pose({});
+	}
+	for (const t of triangles(shell)) if (Math.min(...t.map(([, y]) => y)) > 1250) rasterize(t, (k, y) => (high[k] = Math.min(high[k], y - LINING)));
+	// Between the bars the lining hangs at their height: each cell takes the nearest bar's before and behind it.
+	for (let x = 0; x < ACROSS; x++) {
+		const known = [];
+		for (let z = 0; z < ALONG; z++) if (high[cell(x, z)] < Infinity) known.push(z);
+		for (let z = 0; z < ALONG && known.length; z++) {
+			if (high[cell(x, z)] < Infinity) continue;
+			const [after, before] = [known.find((one) => one > z) ?? known.at(-1), known.findLast((one) => one < z) ?? known[0]];
+			const t = after === before ? 0 : (z - before) / (after - before);
+			high[cell(x, z)] = high[cell(x, before)] * (1 - t) + high[cell(x, after)] * t;
+		}
+	}
+	return { low, high, wall };
+}
+
+/** The place for a level box of `length` along the car, `width`, and `height`, or null. The one that needs the least height wins. */
+export function fits({ low, high }, length, width, height, opening = true) {
+	if (opening && (width > OPENING[0] || height > OPENING[1])) return null;
+	const [w, l] = [Math.ceil(width / STEP), Math.ceil(length / STEP)];
+	let best = null;
+	for (let z = 0; z + l <= ALONG; z++) for (let x = 0; x + w <= ACROSS; x++) {
+		let [floor, roof] = [FLOOR, Infinity];
+		for (let j = z; j < z + l && roof - floor >= height; j++) for (let i = x; i < x + w; i++) {
+			const k = cell(i, j);
+			if (low[k] > floor) floor = low[k];
+			if (high[k] < roof) roof = high[k];
+		}
+		if (roof - floor >= height && (!best || floor < best.floor - 1)) best = { floor, from: Z0 + z * STEP, left: X0 + (x + w) * STEP, right: X0 + x * STEP, spare: roof - floor - height };
+	}
+	return best;
+}
+
+/** The free sizes of a pose, in mm. Length and width at the floor, where Toyota measures. `volume`: to the roof, as if poured in from above. */
+export function sizes({ low, high, wall }) {
+	const column = (x) => Math.floor((x - X0) / STEP);
+	const middle = column(0);
+	const long = (x) => { let z = 1; while (z < ALONG && !wall[cell(x, z)]) z++; return z * STEP; };
+	const wide = (z) => { let [a, b] = [middle, middle]; while (a > 0 && !wall[cell(a - 1, z)]) a--; while (b < ACROSS - 1 && !wall[cell(b + 1, z)]) b++; return (b - a + 1) * STEP; };
+	const length = Math.min(long(column(-250)), long(column(250)));
+	const rows = Array.from({ length: Math.floor(length / STEP) }, (_, z) => z);
+	const tall = rows.map((z) => high[cell(middle, z)] - Math.max(FLOOR, low[cell(middle, z)]));
+	let volume = 0;
+	for (const z of rows) for (let x = 0; x < ACROSS; x++) {
+		const [floor, roof] = [Math.max(FLOOR, low[cell(x, z)]), high[cell(x, z)]];
+		if (low[cell(x, z)] > -Infinity && roof < Infinity && roof > floor) volume += (roof - floor) * STEP * STEP;
+	}
+	// Behind the arches is the wide part. In front of them, only doors are left.
+	return { length, between: wide(Math.floor((-1500 - Z0) / STEP)), widest: Math.max(...rows.filter((z) => z * STEP < 330).map(wide)), height: Math.max(...tall), volume: volume / 1e6 };
+}
+
+if (import.meta.filename === process.argv[1]) {
+	const [box, joints] = process.argv.slice(2);
+	const poses = joints ? { 'your seats': JSON.parse(joints) } : POSES;
+	for (const [name, pose] of Object.entries(poses)) {
+		const free = space(pose);
+		if (!box) {
+			const { length, between, widest, height, volume } = sizes(free);
+			console.log(`${name}: ${length} long, ${between} wide between the arches and ${widest} behind them, ${Math.round(height)} high, ${Math.round(volume)} l to the roof`);
+			continue;
+		}
+		const [length, width, height] = box.split('x').map(Number);
+		const place = fits(free, length, width, height);
+		console.log(`${name}: ${place ? `fits. From ${Math.round(place.from - TAIL)} mm inside the sill, between ${place.right} and ${place.left} across, standing ${Math.round(place.floor)} above the ground, ${Math.round(place.spare)} below the roof` : "doesn't fit"}`);
+	}
+}

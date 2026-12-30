@@ -66,19 +66,19 @@ def seat(side='left'):
     for hand in (-1, 1):
         x = X + hand * RAIL
         rail = [(-24, 352), (24, 352), (24, 378), (15, 378), (15, 356), (-15, 356), (-15, 378), (-24, 378)]
-        loft(geo, 'steel-galvanized', [[C(x + a, b, z) for a, b in rail] for z in (440, -235)])
-        for z, way in ((455, 1), (-250, -1)):
-            slab(geo, STEEL, rect(-22, 22, -26, 34, 12), 5, frame(C(x, 334 if way > 0 else 336, z), C(1, 0, 0), C(0, 0, way)), holes=[circle(0, 14, 6)])
-            slab(geo, STEEL, rect(-20, 20, 0, 24), 4, frame(C(x, 334, z - way * 24), C(1, 0, 0), C(0, 1, 0)))
+        loft(geo, 'steel-galvanized', [[C(x + a, b, z) for a, b in rail] for z in (410, -235)])
+        for z, way in ((425, 1), (-250, -1)):
+            slab(geo, STEEL, rect(-22, 22, -26, 34, 12), 5, frame(C(x, 353, z), C(1, 0, 0), C(0, 0, way)), holes=[circle(0, 14, 6)])
+            slab(geo, STEEL, rect(-20, 20, 0, 24), 4, frame(C(x, 353, z - way * 24), C(1, 0, 0), C(0, 1, 0)))
     node(f'{name}-rails', f'{name}-group', C(X, 352, 0), geo)
-    for k, (z, way) in enumerate(((455, 1), (-250, -1)), 1):
+    for k, (z, way) in enumerate(((425, 1), (-250, -1)), 1):
         for j, hand in enumerate((-1, 1)):
-            bolts(f'{name}-bolt-{2 * k - 1 + j}', f'{name}-group', [(X + hand * RAIL, 341.5, z + way * 14)])
+            bolts(f'{name}-bolt-{2 * k - 1 + j}', f'{name}-group', [(X + hand * RAIL, 360.5, z + way * 14)])
     # The slide.
     geo = Geo()
     for hand in (-1, 1):
         x = X + hand * RAIL
-        box(geo, STEEL, -400, 210, -(x + 11), -(x - 11), 360, 398, 2)
+        box(geo, STEEL, -340, 210, -(x + 11), -(x - 11), 364, 398, 2)
     moving(name, f'{name}-group', (X, 360, 0), geo)
     # The arms lift the cushion and keep it level: four of the same length, two axles.
     a0, L_ = math.radians(F['arm_from']), F['arm']
@@ -127,7 +127,7 @@ def belts():
     for side in ('left',):
         z = -178
         low, high = 410, 1175
-        inner = lambda y, more=0: wall(y, z, 112 + more)
+        inner = lambda y, more=0: wall(y, z, 130 + more)
         geo = Geo()
         block(geo, 'plastic-black', (inner(low), low, z), (0, 1, 0), (0, 0, 1), (62, 58, 92), 6)
         node('front-belt-left-reel', 'front-seats', C(inner(low), low, z), geo)

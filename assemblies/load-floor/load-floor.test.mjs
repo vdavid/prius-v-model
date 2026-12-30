@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import { join } from 'node:path';
+import { test } from 'node:test';
+import { seats } from '../../blender/seats.test.mjs';
+import { POSES, fits, sizes, space } from './space.mjs';
+
+const it = await seats(join(import.meta.dirname, 'load-floor.glb'), ['boot-trim', 'cabin-trim']);
+const near = (value, wanted, within, what) => assert.ok(Math.abs(value - wanted) <= within, `${what}: ${value.toFixed(0)}, not ${wanted}`);
+const [seven, five, two] = Object.values(POSES).map(space);
+
+test('nodes and joints agree with the parts list', () => it.agrees());
+
+test('the load space has the published sizes', () => {
+	// Backs lean, so a few cm above the floor each length is up to 35 shorter than at it.
+	near(sizes(seven).length, 375, 45, 'length with all seats');
+	near(sizes(five).length, 985, 45, 'length with five');
+	near(sizes(two).length, 1830, 60, 'length with two');
+	near(sizes(five).between, 995, 25, 'between the arches');
+	near(sizes(five).widest, 1580, 20, 'behind the arches');
+});
+
+test('and the published volumes, within an eighth', () => {
+	for (const [free, liters] of [[seven, 232], [five, 784], [two, 1750]]) near(sizes(free).volume, liters, liters / 8, 'liters');
+});
+
+test('a box fits only when the seats are down', () => {
+	const box = [1500, 900, 500];
+	assert.equal(fits(seven, ...box), null);
+	assert.equal(fits(five, ...box), null);
+	assert.ok(fits(two, ...box));
+	assert.equal(fits(two, 1000, 1200, 300), null, 'too wide for the tailgate');
+});

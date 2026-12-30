@@ -373,12 +373,12 @@
               "node": "middle-seat-left",
               "axis": {"value": [0, 0, 1], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
               "limits": {
-                "min": -40,
-                "max": 140,
+                "min": -30,
+                "max": 150,
                 "unit": "mm",
                 "source": "toyota-eu-prius-plus-interior reasoning",
                 "basis": "estimated",
-                "why": "180 mm in all is published. Where 0 lies in it is chosen, so that the load space is 985 long and the folded third row just clears the back"
+                "why": "180 mm in all is published. Where 0 lies in it is chosen, so that the load space behind is 985 long at the rear end"
               }
             },
             {
@@ -387,12 +387,12 @@
               "node": "middle-seat-right",
               "axis": {"value": [0, 0, 1], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
               "limits": {
-                "min": -40,
-                "max": 140,
+                "min": -30,
+                "max": 150,
                 "unit": "mm",
                 "source": "toyota-eu-prius-plus-interior reasoning",
                 "basis": "estimated",
-                "why": "180 mm in all is published. Where 0 lies in it is chosen, so that the load space is 985 long and the folded third row just clears the back"
+                "why": "180 mm in all is published. Where 0 lies in it is chosen, so that the load space behind is 985 long at the rear end"
               }
             },
             {
@@ -401,12 +401,12 @@
               "node": "middle-seat-center",
               "axis": {"value": [0, 0, 1], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
               "limits": {
-                "min": -40,
-                "max": 125,
+                "min": -30,
+                "max": 135,
                 "unit": "mm",
                 "source": "toyota-eu-prius-plus-interior reasoning",
                 "basis": "estimated",
-                "why": "165 mm in all is published. Where 0 lies in it is chosen, so that the load space is 985 long and the folded third row just clears the back"
+                "why": "165 mm in all is published. Where 0 lies in it is chosen, so that the load space behind is 985 long at the rear end"
               }
             }
           ],
@@ -1106,8 +1106,181 @@
         }
       ]
     },
-    {"id": "cabin-trim", "name": "Trim, headlining, visors, and carpets", "catalog_sections": ["5802", "5804", "6401", "6402", "7401"], "status": "skeleton"},
-    {"id": "boot-trim", "name": "Boot floor and trim, spare wheel", "catalog_sections": ["6404", "5104"], "status": "skeleton"},
+    {
+      "id": "cabin-trim",
+      "name": "Trim, headlining, visors, and carpets",
+      "catalog_sections": ["5802", "5804", "6401", "6402", "7401"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "cabin-carpet",
+          "name": "Carpet of the cabin floor",
+          "parent": "cabin-trim",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "One"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "sizes": {
+            "floor_to_roof_lining": {"value": 1220, "unit": "mm", "source": "carblo-prius-alpha", "basis": "published", "why": "So the front floor is about 333 above the ground"}
+          },
+          "nodes": ["cabin-carpet"],
+          "accuracy": "rough",
+          "missing": ["The tunnel, the slope under the pedals, and its real height"]
+        }
+      ]
+    },
+    {
+      "id": "boot-trim",
+      "name": "Boot floor and trim, spare wheel",
+      "catalog_sections": ["6404", "5104"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "deck-board",
+          "name": "Load floor, the middle board",
+          "parent": "boot-trim",
+          "quantity": {"value": 1, "source": "toyotaepc", "why": "One"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "58410-47011-C0", "source": "catalog"},
+          "sizes": {
+            "height_above_ground": {"value": 700, "unit": "mm", "source": "toyota-uk-prius-plus-2020", "basis": "published"},
+            "width": {"value": 956, "unit": "mm", "source": "toyota-de-prius-plus-rescue seat-photos", "basis": "estimated", "why": "By the space between the wheel arches, 995"}
+          },
+          "nodes": ["deck-board"],
+          "accuracy": "shaped",
+          "motion": [
+            {
+              "id": "deck-board-lift",
+              "joint": "turn",
+              "node": "deck-board",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 65,
+                "unit": "deg",
+                "source": "seat-photos toyota-eu-om47821e",
+                "basis": "estimated",
+                "why": "By eye, from the manual’s picture: it lifts at the rear, and trays below hold it open"
+              }
+            }
+          ],
+          "removal": {"out": [0, 0.4, -0.2], "how": "Lift it at the rear.", "source": "toyota-eu-om47821e"}
+        },
+        {
+          "id": "deck-side-board",
+          "name": "Load floor, the board beside the middle one",
+          "parent": "boot-trim",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One on each side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["58411A", "58412A"],
+          "nodes": ["deck-side-board-left", "deck-side-board-right"],
+          "accuracy": "rough",
+          "removal": {"after": ["deck-board"], "out": [0, 0.3, 0], "how": "Lift it at the front end first, or it hits the hook.", "source": "toyota-eu-om47821e"}
+        },
+        {
+          "id": "deck-tray",
+          "name": "Tray under the load floor",
+          "parent": "boot-trim",
+          "quantity": {"value": 1, "source": "toyotaepc", "why": "One"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "64993-47040", "source": "catalog"},
+          "sizes": {
+            "depth": {
+              "value": 345,
+              "unit": "mm",
+              "source": "toyota-uk-prius-plus-release-2020",
+              "basis": "published",
+              "why": "Counted from the load floor’s upper face, which is our reading"
+            }
+          },
+          "nodes": ["deck-tray"],
+          "accuracy": "rough",
+          "missing": ["Its length and width"],
+          "removal": {"after": ["deck-board", "deck-side-board", "luggage-cover"], "out": [0, 0.4, 0], "how": "Lift it out.", "source": "catalog-drawings"}
+        },
+        {
+          "id": "deck-side-box",
+          "name": "Small box under the right side board",
+          "parent": "boot-trim",
+          "quantity": {"value": 1, "source": "toyotaepc", "why": "One"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "64995-47010", "source": "catalog"},
+          "nodes": ["deck-side-box"],
+          "accuracy": "rough",
+          "missing": ["Its size"]
+        },
+        {
+          "id": "deck-trim",
+          "name": "Trim beside the load space, over the wheel arch",
+          "parent": "boot-trim",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["64730B", "64740C"],
+          "sizes": {
+            "between_the_arches": {"value": 995, "unit": "mm", "source": "carblo-prius-alpha", "basis": "published", "why": "For the Japanese seven-seater"},
+            "widest": {"value": 1580, "unit": "mm", "source": "toyota-uk-prius-plus-2020", "basis": "published"}
+          },
+          "nodes": ["deck-trim-left", "deck-trim-right"],
+          "accuracy": "rough",
+          "missing": ["Its height over the arch. By eye"]
+        },
+        {
+          "id": "tailgate-sill-plate",
+          "name": "Plate over the tailgate’s sill",
+          "parent": "boot-trim",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "One"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["67935A"],
+          "nodes": ["tailgate-sill-plate"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "cargo-hook",
+          "name": "Cargo hook’s plate",
+          "parent": "boot-trim",
+          "quantity": {"value": 4, "source": "toyota-eu-om47821e", "why": "Four in the manual’s picture"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["58460D"],
+          "nodes": ["cargo-hook-left-rear", "cargo-hook-left-front", "cargo-hook-right-rear", "cargo-hook-right-front"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "cargo-ring",
+          "name": "Cargo hook’s ring",
+          "parent": "cargo-hook",
+          "quantity": {"value": 4, "source": "toyota-eu-om47821e", "why": "Four in the manual’s picture"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["cargo-ring-left-rear", "cargo-ring-left-front", "cargo-ring-right-rear", "cargo-ring-right-front"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "cargo-ring-rear-turn",
+              "joint": "turn",
+              "nodes": ["cargo-ring-left-rear", "cargo-ring-right-rear"],
+              "axis": {"value": [0, 0, 1], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 90, "unit": "deg", "source": "seat-photos toyota-eu-om47821e", "basis": "estimated", "why": "It folds up to be used"}
+            },
+            {
+              "id": "cargo-ring-front-turn",
+              "joint": "turn",
+              "nodes": ["cargo-ring-left-front", "cargo-ring-right-front"],
+              "axis": {"value": [0, 0, 1], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -90, "max": 0, "unit": "deg", "source": "seat-photos toyota-eu-om47821e", "basis": "estimated", "why": "It folds up to be used"}
+            }
+          ]
+        },
+        {
+          "id": "luggage-cover",
+          "name": "Luggage cover, rolled up and put away under the load floor",
+          "parent": "boot-trim",
+          "quantity": {"value": 1, "source": "toyotaepc", "why": "One"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "64910-47040-B0", "source": "catalog"},
+          "nodes": ["luggage-cover"],
+          "accuracy": "rough",
+          "missing": ["Its holders behind the second row, and how far it pulls out"],
+          "removal": {"after": ["deck-board", "deck-side-board"], "out": [0, 0.4, 0], "how": "Lift the middle board, and take out the side boards.", "source": "toyota-eu-om47821e"}
+        }
+      ]
+    },
     {"id": "pedals", "name": "Accelerator pedal", "catalog_sections": ["7801"], "status": "skeleton"}
   ]
 }
