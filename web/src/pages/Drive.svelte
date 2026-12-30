@@ -741,10 +741,10 @@
 		.inside .dash {
 			--light: 24px;
 			top: calc(var(--head) + 4px);
-			right: 276px;
+			right: 286px;
 			left: auto;
 			gap: 14px;
-			width: calc(100% - 366px);
+			width: calc(100% - 374px);
 			padding: 3px 16px;
 		}
 		.helps {
