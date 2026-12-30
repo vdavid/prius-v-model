@@ -572,7 +572,7 @@
               "unit": "mm",
               "source": "own-plate-photos",
               "basis": "measured",
-              "why": "Two photos laid flat, scaled by the plate's 520 mm. The six letters agree within 0.4, and the scale is good to 1"
+              "why": "Two photos laid flat, scaled by the plate's 520 mm. The six letters lie between 75.4 and 76.3, and the scale is good to 1"
             },
             "sheet": {"value": 1, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "Usual for European plates by DIN 74069"},
             "raised": {
