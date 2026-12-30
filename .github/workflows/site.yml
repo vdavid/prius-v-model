@@ -1,7 +1,7 @@
 name: Site
 
-# Checks and deploys web/ to prius.veszelovszki.com, after each push to main that changes what it shows. The site is private behind Cloudflare
-# Access (infra repo, cloudflare/access-apps.tf). The build reads the models, parts/, why/, and docs/course.md: web/CLAUDE.md.
+# Checks and deploys web/ to prius.veszelovszki.com, after each push to main that changes what it shows. The site is public, except /gallery,
+# which is behind Cloudflare Access (infra repo, cloudflare/access-apps.tf). The build reads the models, parts/, why/, and docs/course.md: web/CLAUDE.md.
 #
 # Secret: CLOUDFLARE_API_TOKEN (the same as `secret CLOUDFLARE_API_TOKEN`). The account's id is in web/wrangler.jsonc.
 
