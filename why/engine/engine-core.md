@@ -12,8 +12,8 @@ The engine's backbone. It holds the bores in line with the crank, and carries wa
 
 - **Aluminum with thin iron liners cast in**: light, and it carries heat well. But rings would eat it, so the bores are iron. (known: toyota-club-zr; in the model)
 - **Rough, spiny outside of the liners**: the aluminum grips it. So the liner can't move, and heat gets across. (known: toyota-club-zr; missing)
-- **Only a thin wall between two bores**: the engine gets short, and fits across the car. The price: it can't be bored out for a second life. (known: toyota-club-zr; in the model)
-- **Water room open at the top**: the mold is a steel tool that has to be pulled out upward. That makes the casting quick and cheap. (known: toyota-club-zr; in the model)
+- **Only a thin wall between two bores**: the engine gets short, and fits across the car. The price: it can't be bored out for a second life. (likely: toyota-club-zr; in the model)
+- **Water room open at the top**: the mold is a steel tool that has to be pulled out upward. That makes the casting quick and cheap. (likely: toyota-club-zr; in the model)
 - **Crank a bit beside the bores' middle**: when the fire pushes hardest, the rod stands nearly upright. So the piston leans less on the wall, and there's less friction and wear. (known: toyota-club-zr; in the model)
 - **Ribs and a diamond net outside**: a flat wall would sound like a drum. They also stiffen it toward the transaxle. (likely; partly in the model)
 - **Wide flange at the flywheel's end**: engine and transaxle become one stiff beam, which hangs in its mounts and doesn't hum. (likely; in the model)
@@ -31,7 +31,7 @@ It turns the pistons' push into rotation. (likely)
 
 - **Four crank pins, two up and two down**: a cylinder fires each half turn, and the outer pistons balance the inner ones. (likely; in the model)
 - **Eight weights opposite of the pins**: they balance pin and rod, so that the bearings aren't pulled around. (known: toyota-club-zr; in the model)
-- **Slim bearings**: a smaller circle means a shorter way to slide, so less friction. (known: toyota-club-zr; in the model)
+- **Slim bearings**: a smaller circle means a shorter way to slide, so less friction. (likely: toyota-club-zr; in the model)
 - **Rounded corners between pin and web**: cracks begin at sharp corners, and the crank is bent millions of times. (likely; partly in the model)
 - **Slanted holes from bearing to pin**: the oil's only way to the rods is through the crank itself. (likely; missing)
 - **Shallow holes in the weights**: a machine drilled them until the crank ran true. (likely; missing)
@@ -50,7 +50,7 @@ Thin shells of soft metal on steel. In use, they touch nothing: the shaft swims 
 
 It holds the crank up against the fire. (likely)
 
-- **One for each bearing**: smaller and lighter than one big frame. The lower crankcase does the stiffening. (known: toyota-club-zr; in the model)
+- **One for each bearing**: smaller and lighter than one big frame. The lower crankcase does the stiffening. (likely: toyota-club-zr; in the model)
 - **Marks for number and direction**: each was bored together with the block, so it fits only there. (likely; missing)
 
 ## `piston`
@@ -58,10 +58,10 @@ It holds the crank up against the fire. (likely)
 A moving floor. It takes the fire's push, and seals it with its rings. (likely)
 
 - **Nearly flat crown**: small surface, so less heat is lost. (likely; in the model)
-- **Slanted rim that follows the roof**: near the top, the gas between them is squeezed to the middle and swirls, so it burns fast. (known: toyota-club-zr; missing)
-- **Skirt only at the front and the rear**: the rod pushes the piston only that way. Elsewhere, the skirt would be weight and friction. (known: toyota-club-zr; in the model)
+- **Slanted rim that follows the roof**: near the top, the gas between them is squeezed to the middle and swirls, so it burns fast. (likely: toyota-club-zr; missing)
+- **Skirt only at the front and the rear**: the rod pushes the piston only that way. Elsewhere, the skirt would be weight and friction. (likely: toyota-club-zr; in the model)
 - **Dark coat on the skirt**: a slippery resin, for the first seconds after a start, and against friction. (known: toyota-club-zr; missing)
-- **Hard-treated upper groove**: the top ring hammers it in the hottest place. (known: toyota-club-zr; missing)
+- **Hard-treated upper groove**: the top ring hammers it in the hottest place. (likely: toyota-club-zr; missing)
 - **Slightly oval and barrel-shaped**: it's round only when it's hot. (likely; missing)
 - **Holes in the oil ring's groove**: what the ring wipes off runs back inside. When they clog, the engine drinks oil, which this family is known for. (likely; missing)
 - **Mark on the crown**: it points to the chain, since the piston isn't the same on both sides. (likely; missing)
@@ -74,7 +74,7 @@ Three springy rings between piston and bore. (likely)
 - **A gap in each**: a ring has to open to get into its groove, and to grow when it's hot. (likely; in the model)
 - **Gaps that look in different directions**: gas would find a straight way otherwise. (likely; in the model)
 - **Weak springs**: a hybrid's engine turns slowly at full power, so its bores stay cooler and rounder. Less tension is enough, and that saves friction. (known: sae-2009-01-1061; missing)
-- **Oil ring of two thin steel bands and a spring**: they follow a bore that isn't quite round. (known: toyota-club-zr; missing)
+- **Oil ring of two thin steel bands and a spring**: they follow a bore that isn't quite round. (likely: toyota-club-zr; missing)
 
 ## `piston-pin`
 
@@ -97,7 +97,7 @@ It swings between the piston and the crank. (likely)
 The lid over the fire. Gas, water, oil, and four plugs cross in it, and none may meet. (likely)
 
 - **Roof like a tent, with a plug in the middle**: two big valves fit on each slope, and the flame has the same way to all sides. (likely; in the model)
-- **Slanted ledge at the roof's edges**: together with the piston's rim, it squeezes the gas inward. (known: toyota-club-zr; missing)
+- **Slanted ledge at the roof's edges**: together with the piston's rim, it squeezes the gas inward. (likely: toyota-club-zr; missing)
 - **Four valves for each cylinder**: more opening than two big ones, and each is light. (likely; in the model)
 - **Two short ports that join into one**: less wall, so less drag and less lost heat. (likely; in the model)
 - **Water room that wraps around roof and exhaust ports**: that's the hottest place in the engine. A core of sand shapes it, and is shaken out afterward. (likely; in the model)
@@ -109,7 +109,7 @@ The lid over the fire. Gas, water, oil, and four plugs cross in it, and none may
 
 It seals three things at once, a few millimeters apart: fire, water, and oil. It's one of this engine's weak spots. (known: toyota-club-zr)
 
-- **Several thin layers of steel**: they're springs. The head lifts by a hair with each shot, and they follow. (known: motorreviewer-2zr; missing)
+- **Several thin layers of steel**: they're springs. The head lifts by a hair with each shot, and they follow. (likely: motorreviewer-2zr; missing)
 - **Raised bead around each hole**: the pressure sits on a line, and not on a wide field. The one around the fire is the highest. (likely; missing)
 - **Water holes of odd sizes**: small ones slow the water down, so that it also reaches the far cylinders. (likely; partly in the model)
 
@@ -128,7 +128,7 @@ Shafts with egg-shaped bumps. They turn once for two turns of the crank, since e
 - **Hollows in the lobes' sides**: for a roller, the valve can be opened faster that way. If they're here isn't known. (unknown; missing)
 - **Lower lobes than in the ordinary engine**: it needs less air, and a smaller lift costs less friction. An owner measured the difference, and the reason is ours. (guess; in the model)
 - **Toothed wheel at the far end**: a sensor sees where the camshaft stands. Its teeth are of different length, so the computer knows at once which cylinder is next. (likely; in the model)
-- **Hexagon between two lobes**: a wrench holds the shaft for the sprocket's bolt. (known: toyota-club-zr; missing)
+- **Hexagon between two lobes**: a wrench holds the shaft for the sprocket's bolt. (likely: toyota-club-zr; missing)
 
 ## `camshaft-timing-gear`
 
@@ -211,7 +211,7 @@ It closes the chain's room, and is a piece of plumbing. (likely)
 
 ## `crankcase-lower`
 
-The upper half of the oil pan, in thick cast aluminum. It's also half of the engine's stiffness. (known: toyota-club-zr)
+The upper half of the oil pan, in thick cast aluminum. It's also half of the engine's stiffness. (likely: toyota-club-zr)
 
 - **It closes the block from below like a lid on a box**: an open box twists, and a closed one doesn't. (likely; in the model)
 - **It reaches back to the transaxle**: one more place that ties both together, against humming. (likely; in the model)
@@ -222,7 +222,7 @@ The upper half of the oil pan, in thick cast aluminum. It's also half of the eng
 
 It holds the oil. (likely)
 
-- **Pressed steel, and small**: when a stone hits it, it bends and doesn't crack, and it's cheap to replace. (known: toyota-club-zr; in the model)
+- **Pressed steel, and small**: when a stone hits it, it bends and doesn't crack, and it's cheap to replace. (likely: toyota-club-zr; in the model)
 - **Lowest spot at one end**: the strainer and the drain sit there, so the last oil is found in a bend too. It's level only because the engine leans. (likely; in the model)
 
 ## `oil-pump-housing`

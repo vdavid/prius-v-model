@@ -176,7 +176,7 @@ func list(text string) (out []string) {
 	return out
 }
 
-// read takes the mark off the end: (known: a b), (likely), (guess), and for a feature also "; missing" and the like.
+// read takes the mark off the end: (known: a b), (likely), (likely: a), and for a feature also "; missing" and the like.
 func read(text string, isFeature bool) (string, Mark, error) {
 	var mark Mark
 	m := marked.FindStringSubmatch(text)
@@ -191,8 +191,6 @@ func read(text string, isFeature bool) (string, Mark, error) {
 		return m[1], mark, fmt.Errorf("%q: use one of %s", sure, strings.Join(Sures, ", "))
 	case sure == "known" && len(mark.Sources) == 0:
 		return m[1], mark, errors.New("what's known has a source: (known: toyota-club-zr)")
-	case sure != "known" && len(mark.Sources) > 0:
-		return m[1], mark, errors.New("only what's known has a source")
 	case isFeature && (!has || !slices.Contains(InModel, model)):
 		return m[1], mark, fmt.Errorf("say if our model has it: one of %s", strings.Join(InModel, ", "))
 	case !isFeature && has:

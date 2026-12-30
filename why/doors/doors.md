@@ -4,7 +4,7 @@ A thin painted skin outside, a pressed frame inside, folded together at the edge
 
 **Read the inner frame from the outside in.** At the rim it's flat, for the fold and the seal. Then it drops inward, which makes the room for the glass. The field in the middle has beads wherever it would hum, and big holes wherever nothing pulls. Around the holes runs the glue line of the plastic sheet: inside of it the door is wet, outside of it it's dry.
 
-The rear door's features below were read off two photos of this very door without its lining. The front one was seen only in a drawing.
+The rear door's features below were read off two photos of this very door without its lining. The front one was seen only in a drawing. `likely: door-photos` means that the photos show it, and the reason is ours.
 
 ## `front-door`, `rear-door`
 
@@ -30,11 +30,11 @@ The door's skeleton. The hinges, the lock, the lifter, the speaker, and the lini
 - **Upper hole toward the lock**: the way in for lock, rod, and the outer handle's nuts. (likely; in the model)
 - **Upper hole toward the hinges**: the inner handle and its cables pass here. (likely; in the model)
 - **Rolled or bent edge around the big holes**: a hole's edge is where a sheet tears and flutters, so it gets a small wall. It also doesn't cut hands. (likely; missing)
-- **Round hole with a flat ring, low and in front**: the speaker's seat. It's outside of the sheet's glue line, so the speaker has to seal its own hole. (known: door-photos; partly in the model)
-- **Smooth, even track around all big holes**: the sheet's glue needs a flat bed without a break. The beads end before it. (known: door-photos; missing)
+- **Round hole with a flat ring, low and in front**: the speaker's seat. It's outside of the sheet's glue line, so the speaker has to seal its own hole. (likely: door-photos; partly in the model)
+- **Smooth, even track around all big holes**: the sheet's glue needs a flat bed without a break. The beads end before it. (likely: door-photos; missing)
 - **Oblong slot at the track's lowest point**: what runs down the sheet on the wet side goes back into the door here. (guess; missing)
 - **Small round and oblong holes with a dimple around them**: bolts of lifter and guides. The dimple brings the sheet to meet the part behind, and an oblong hole lets it be adjusted. (likely; missing)
-- **Round holes along the edge**: for the lining's clips. They sit outside of the glue line, so rain can't get in through them. (known: door-photos; partly in the model)
+- **Round holes along the edge**: for the lining's clips. They sit outside of the glue line, so rain can't get in through them. (likely: door-photos; partly in the model)
 - **Bigger holes with a rubber plug**: the way for a tool on the line, or for the paint to run out after the dip bath. Then closed against water and noise. (guess; missing)
 - **Two yellow square nuts in the middle**: the lining's armrest is screwed to them, so that a pull on the grip goes into steel. Which screw exactly isn't known. (guess; partly in the model)
 - **Drain slots in the lowest edge**: the door never stays dry inside, so the water needs a way out. When they clog, one hears it slosh, and the door rusts from inside. (known: patent-hem-flange; missing)
@@ -46,7 +46,7 @@ The door's skeleton. The hinges, the lock, the lifter, the speaker, and the lini
 
 A thin plastic sheet, glued over the frame's big holes. It's the real border between rain and cabin. (likely)
 
-- **Unbroken line of black, sticky butyl around it**: a gap of a finger's width is enough for a wet carpet. Butyl never dries, so it can be opened and pressed on again. (known: door-photos; missing)
+- **Unbroken line of black, sticky butyl around it**: a gap of a finger's width is enough for a wet carpet. Butyl never dries, so it can be opened and pressed on again. (likely: door-photos; missing)
 - **Its lower edge**: it ends above the drain slot, so that drops fall back into the door. (likely; in the model)
 - **Loose folds**: room for handle cables and wires behind it. (guess; missing)
 - **It's quiet, too**: it stops the wind noise that comes through the window's slot. (likely; in the model)
@@ -64,7 +64,7 @@ The long arm that lifts the glass. (likely)
 
 - **Toothed sector at its short end**: the motor's small wheel pushes far from the pivot, so a small motor can lift heavy glass, slowly. (likely; in the model)
 - **Only a piece of a gear wheel**: the arm turns less than half a turn, so the rest of the wheel would be dead weight. (likely; in the model)
-- **Long hole and raised edges in the arm**: less weight in the middle, and stiffness at the edges, where the bending is. (known: door-photos; partly in the model)
+- **Long hole and raised edges in the arm**: less weight in the middle, and stiffness at the edges, where the bending is. (likely: door-photos; partly in the model)
 
 ## `front-door-lifter-cross-arm`, `rear-door-lifter-cross-arm`
 
@@ -101,7 +101,7 @@ A soft channel around the window. It guides the glass, seals it, and lets it sli
 
 - **Two lips, one on each side of the glass**: they press on it wherever it stands, and wipe it. (likely; partly in the model)
 - **Flocked, velvety surface**: rubber on glass would squeal and stick. (likely; missing)
-- **Thick corner pieces**: molded, since a bent strip would fold and leak there. (known: door-photos; missing)
+- **Thick corner pieces**: molded, since a bent strip would fold and leak there. (likely: door-photos; missing)
 - **It goes on down into the door**: the glass is still held when the window is open. (likely; in the model)
 
 ## `front-door-glass-guide`, `rear-door-glass-guide`
@@ -147,22 +147,22 @@ It holds the door at set angles, so that wind or a slope doesn't move it. (likel
 - **Swellings along the bar**: two spring-loaded rollers or blocks in the box have to climb them. The door rests behind each. (known: patent-door-check; in the model)
 - **Bar bent sideways**: it has to follow the arc of the door around the hinge, and leave its box straight. (guess; missing)
 - **Plastic over a steel core**: it slides without squeaking. (guess; in the model)
-- **Pin across its end**: the last stop. Without it, the door's edge would hit the fender. (known: door-photos; partly in the model)
+- **Pin across its end**: the last stop. Without it, the door's edge would hit the fender. (likely: door-photos; partly in the model)
 
 ## `front-door-check-strap-box`, `rear-door-check-strap-box`
 
 It hides in the door's front edge, and squeezes the strap with springs. (likely)
 
 - **Two bolts through the door's front wall**: the wall is upright and short there, so it takes the jerk of a door that's thrown open. (likely; missing)
-- **Rubber behind it**: the last stop is soft. (known: door-photos; missing)
+- **Rubber behind it**: the last stop is soft. (likely: door-photos; missing)
 
 ## `front-door-lock`, `rear-door-lock`
 
 It holds the door in a crash and in a storm, and lets go for a finger. (likely)
 
-- **Steel face with a slot, plastic case behind**: steel where the crash pulls, plastic for all that only has to move easily. (known: door-photos; in the model)
-- **Three bolts around the slot**: the pull comes at the slot, so the bolts sit close around it. Screwed in from the door's edge, where one reaches them. (known: door-photos; partly in the model)
-- **Foam frame around the face**: it keeps the door's water away from the slot, and the lock from rattling. (known: door-photos; missing)
+- **Steel face with a slot, plastic case behind**: steel where the crash pulls, plastic for all that only has to move easily. (likely: door-photos; in the model)
+- **Three bolts around the slot**: the pull comes at the slot, so the bolts sit close around it. Screwed in from the door's edge, where one reaches them. (likely: door-photos; partly in the model)
+- **Foam frame around the face**: it keeps the door's water away from the slot, and the lock from rattling. (likely: door-photos; missing)
 - **Roof-like plastic cover over the case**: rain runs down the glass right onto it, so the cover leads it past the motor and the plug. (guess; missing)
 - **Plug and cable ends point down or forward**: water can't collect in them. (guess; in the model)
 
@@ -203,7 +203,7 @@ It has to work with gloves, in ice, and from any side. (likely)
 
 A stiff strip behind the skin. It takes the handle's pull, which would dent the skin. (likely)
 
-- **Ribs along its back**: a long, thin plastic part would bend otherwise. (known: door-photos; missing)
+- **Ribs along its back**: a long, thin plastic part would bend otherwise. (likely: door-photos; missing)
 - **Flat in the middle, thick at one end**: the window passes behind the middle. Lever and lock cylinder sit beside the glass. (likely; in the model)
 - **Sealing pads between it and the skin**: they keep water out, and the paint whole. (likely; missing)
 
@@ -212,7 +212,7 @@ A stiff strip behind the skin. It takes the handle's pull, which would dent the 
 A wire that brings the handle's push down to the lock. (likely)
 
 - **Kinks along its way**: it has to pass the window's guide and the lock's case. (likely; partly in the model)
-- **Colored clip at its end**: it snaps on by hand, takes up play, and doesn't rattle. (known: door-photos; missing)
+- **Colored clip at its end**: it snaps on by hand, takes up play, and doesn't rattle. (likely: door-photos; missing)
 
 ## `front-door-inner-handle`, `rear-door-inner-handle`
 
@@ -225,7 +225,7 @@ The way out. It has to be found in the dark. (likely)
 
 Bowden cables from the inner handle back to the lock: a wire that slides in a sleeve. A cable can go around the window, and a rod couldn't. (likely)
 
-- **Foam sleeve in the middle**: it can't knock on the steel. (known: door-photos; in the model)
+- **Foam sleeve in the middle**: it can't knock on the steel. (likely: door-photos; in the model)
 - **Colored ends**: the two can't be swapped. (guess; missing)
 
 ## `front-door-lining`, `rear-door-lining`

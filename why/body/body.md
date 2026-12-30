@@ -12,7 +12,7 @@ Panels that a crash or rust may ruin are screwed on, and those that carry load a
 - `radiator-grille`: kept as small as it can be, since air that goes through the bay costs more than air that goes over it. (known: toyota-eu-prius-plus-interior)
 - `rear-bumper-cover`: soft, too. Its sharp corners make the air let go cleanly. (known: toyota-eu-prius-plus-interior)
 - `rear-lower-panel`: dark, so the tail looks thinner, and it can be scratched. (guess)
-- `hood`: aluminum, to save weight in front. It bends easily in the middle, for a head that hits it, and has folds so that it doesn't come into the cabin. (known: toyota-eu-prius-plus-chassis)
+- `hood`: aluminum, to save weight in front. It bends easily in the middle, for a head that hits it, and has folds so that it doesn't come into the cabin. (likely: toyota-eu-prius-plus-chassis)
 - `front-fender`: bolted on, thin, and cheap to replace. It carries nothing. (likely)
 - `fuel-lid`: closes the filler's hole flush with the side. (likely)
 - `front-side-pane-frame`: covers the edge and the glue of the small pane. (likely)

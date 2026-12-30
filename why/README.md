@@ -43,8 +43,9 @@ It holds the door at half open and full open, so that wind or a slope doesn't sl
 - **Ids in backticks make it a part's heading or line.** Several ids share one when all of it holds for each. Other headings and lists are free text.
 - **One plain sentence for the purpose**, or two. Then a feature per line: a notch, bend, bead, hole, rib, or slant, and its reason.
 - **Each ends with how sure it is**, in parentheses:
-    - `known: source`: a source says so. The ids are those of `parts/sources.json`, or of `sources.json` here for sources that only explain. A source about such parts in general is fine when its title says so.
+    - `known: source`: a source says **the reason**. The ids are those of `parts/sources.json`, or of `sources.json` here for sources that only explain. A source about such parts in general is fine when its title says so.
     - `likely`: that's how such parts work in general, or it follows from how this one works.
+    - `likely: source`: the source, such as a photo, shows the feature, and the reason is ours.
     - `guess`: it makes sense, and nobody said so.
     - `unknown`: it's there, on a photo, and we don't know why. **Write these down too.** They're questions for a mechanic.
 - **A feature also says if our model has it**: `in the model`, `partly in the model`, or `missing`. So `go run ./cmd/parts why -missing doors` is a list of what to build next, with the reason for each.
