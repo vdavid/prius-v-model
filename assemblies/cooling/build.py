@@ -417,7 +417,7 @@ def pump_gasket():
     return tube(g, RUB, [W @ Vector((p.x, p.y, -0.8)) for p in [*line, line[0]]], 1.6, 6, 6)
 
 
-INLET = size((38, -372, 188), 'guessed', 'on the other side of the pump\'s housing')
+INLET = size((-22, -372, 188), 'measured', 'right behind the pump, on its short housing: photos of a used pump with both on it, ± 10. Its height and depth are guesses')
 N = toward(INLET, (1, 0, 0), (0, 0, 1))  # z out to the car's left, x to the front
 _up = 1 if (N.to_3x3() @ Vector((0, 1, 0))).y > 0 else -1
 EARS = [(0, 43 * _up), (38, -24 * _up), (-38, -24 * _up)]
@@ -429,7 +429,7 @@ def inlet():
     flange = fillet([(-13, 52), (13, 52), (52, -17), (42, -36), (-42, -36), (-52, -17)], 9)
     # The big pipe, to the radiator, leaves to the front, and the small one upward, to the engine's own round.
     big, way = N @ Vector((14, 0, 27)), (0.12, -0.12, 1)
-    small, rise = N @ Vector((-14, 22 * _up, 26)), (0.9, 0.45, 0)
+    small, rise = N @ Vector((-14, -18 * _up, 26)), (0.95, -0.3, 0)
     solids = [
         slab(Geo(), BLACK, [(x, y * _up) for x, y in flange], 7, N, [circle(x, y, 3.5, 12) for x, y in EARS], bevel=0.8), revolve(Geo(), BLACK, [(0, 0.4), (33, 0.4), (33, 26), (31, 33), (25, 41), (14, 46), (0, 47)], N, 36),
         revolve(Geo(), BLACK, [(0, 0), (18.6, 0), (18.6, 32), (17, 34), (0, 34)], toward(big, way), 24), revolve(Geo(), BLACK, [(0, 0), (12.5, 0), (12.5, 22), (10.5, 24), (0, 24)], toward(small, rise), 20)
@@ -573,8 +573,8 @@ _l = (INV.to_3x3() @ Vector((0.6, 0.774, 0.117))).normalized()
 _r = (INV.to_3x3() @ Vector((0, -0.3, -0.95))).normalized()
 _big = ENGINE @ (N @ Vector((14, 0, 27)))
 _bigWay = (ENGINE.to_3x3() @ Vector((0.12, -0.12, 1))).normalized()
-_small = ENGINE @ (N @ Vector((-14, 22 * _up, 26)))
-_smallWay = (ENGINE.to_3x3() @ Vector((0.9, 0.45, 0))).normalized()
+_small = ENGINE @ (N @ Vector((-14, -18 * _up, 26)))
+_smallWay = (ENGINE.to_3x3() @ Vector((0.95, -0.3, 0))).normalized()
 _out = Vector(ELECTRIC) + Vector((Vector(PUMP_OUT).normalized().z, 0, -Vector(PUMP_OUT).normalized().x)) * 26 + Vector(PUMP_OUT).normalized() * 12
 # The metal pipe on the hybrid system's tank, as assemblies/inverter draws it.
 _tankWay = _tankLowWay = _inverter.TANK_WAY
@@ -596,13 +596,13 @@ def P(*points):
 # is known, and the way between is the shortest that clears the rest: blender/route.mjs found it.
 ROUTES = {
     'radiator-hose-1': (P((_w + 30, 359, 577), (_w + 28, 361, 548), (318, 372, 506), (268, 392, 474), (212, 420, 440), (182, 437.5, 422.3), (158, 453.7, 421)), 42, 5.4, 'spring-clamp-9613644301', 'below'),
-    'radiator-hose-2': (P(_big + _bigWay * 46, _big + _bigWay * 72, (-244, 372, 486), (-284, 326, 484), (-322, 288, 500), (-331, 267, 532), (-330, 263, 577)), 42, 4.5, 'spring-clamp-9613644301', 'below'),
+    'radiator-hose-2': (P(_big + _bigWay * 46, _big + _bigWay * 72, (-263, 368, 500), (-284, 326, 500), (-314, 288, 506), (-331, 267, 532), (-330, 263, 577)), 42, 4.5, 'spring-clamp-9613644301', 'below'),
     'radiator-hose-3': (P((84, 699, 193), (140, 700, 194), (200, 700, 195)), 41, 4.5, 'spring-clamp-9613643901', 'photo'),
     'coolant-tank-hose-lower': (P((-572, 661, 340), (-570, 656, 354), (-552, 643, 384), (-518, 633, 412), (-482, 625, 440), (-446, 616, 467), (-410, 607, 494), (-373, 598, 519), (-336, 589, 545), (-326, 584, 579)), 24, 3.5, 'spring-clamp-9613642501', 'ends'),
     'coolant-tank-hose-upper': (P((-540.4, 768.5, 340.2), (-533.2, 770.5, 358.8), (-523, 764, 388), (-500, 746, 414), (-466, 738, 423), (-434, 737, 438), (-414, 741, 462), (-398, 745, 482), (-372, 745, 488), (-344, 745, 488)), 22, 3.2, 'spring-clamp-9613642101', 'photo'),
     'coolant-bleed-hose-long': (P((-300, 745, 488), (-285, 744, 490), (-248, 746, 498), (-202, 744, 496), (-159, 745, 504), (-120, 735, 526), (-81, 726, 548), (-39, 712, 559), (5, 700, 565), (40, 681, 555), (58, 652, 527), (75, 622, 499), (93, 593, 471), (115, 583, 436), (117, 565, 409), (115.3, 555, 394)), 19, 3, 'spring-clamp-9613641901', 'photo'),
     'coolant-bleed-hose-radiator': (P((-322, 741, 510), (-320, 737, 524), (-299, 724, 551), (-264, 704, 574), (-223, 695, 590), (-175, 695, 591), (-128, 694, 591), (-80, 694, 591), (-32, 693, 592), (16, 692, 592), (63, 691, 592), (110, 689, 590), (152, 684, 578), (194, 680, 566), (236, 675, 553), (269, 652, 539), (299, 618, 539), (325, 585, 548), (326, 584, 579)), 16, 2.8, 'spring-clamp-9613641901', 'ends'),
-    'coolant-hose-egr': (P(_small + _smallWay * 34, _small + _smallWay * 50, _small + _smallWay * 64, (-128, 510, 330), (-94, 533, 316), (-59, 556, 302), (-23, 578, 289), (12, 600, 276), (48, 620, 263), (72, 624, 236), (82, 628, 196), (92, 638, 160), (94, 648.5, 146.7), (94, 658, 134), (94, 667, 122)), 27, 3.5, 'spring-clamp-9613642501', 'ends'),
+    'coolant-hose-egr': (P(_small + _smallWay * 34, _small + _smallWay * 50, _small + _smallWay * 64, (-166, 406, 349), (-136, 420, 341), (-112, 453, 328), (-93, 490, 309), (-72, 523, 293), (-43, 553, 282), (-22, 570, 279), (10, 592, 267), (45, 616, 262), (72, 626, 240), (84, 630, 190), (92, 638, 160), (94, 648.5, 146.7), (94, 658, 134), (94, 667, 122)), 27, 3.5, 'spring-clamp-9613642501', 'ends'),
     'inverter-hose-1': (P(_right + _r * 14, _right + _r * 28, _right + _r * 46, (127, 570, 463), (163, 577, 448), (199, 567, 471), (237, 559, 491), (280, 553, 505), (322, 546, 519), (359, 552, 540), (386, 562, 570), (397, 573, 602), (394, 583, 628), *(Vector((330, 580, SMALL_AT[2] - 6)) + Vector((0.94, 0.1, -0.32)) * d for d in (38, 26, 14))), 26, 3.5, 'spring-clamp-9613842501', 'ends'),
     'inverter-hose-2': (P(_tankLow + _tankLowWay * 20, _tankLow + _tankLowWay * 32, _tankLow + _tankLowWay * 42, (484, 666, 225), (498, 635, 251), (512, 606, 283), (526, 577, 315), (533, 548, 348), (507, 536, 381), (482, 520, 416), (456, 500, 450), (424, 491, 474), (396, 485, 482), (390, 468, 482), (390, 450, 482)), 26, 3.5, 'spring-clamp-9613842501', 'ends'),
     'inverter-hose-3': (P(_out + Vector(PUMP_OUT).normalized() * 42, _out + Vector(PUMP_OUT).normalized() * 56, _out + Vector(PUMP_OUT).normalized() * 68, (286, 386, 443), (253, 369, 441), (217, 367, 434), (186, 347, 420), _on('in', 28), _on('in', 12), _on('in')), 26, 3.5, 'spring-clamp-9613842501', 'ends'),

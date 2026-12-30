@@ -169,9 +169,10 @@ function slits(grid, things, boxes, rooms, cubes, most = 60, but = new Set()) {
 	};
 	const fine = Math.min(h / 5, 0.5);
 	for (let n = 0; n < spots.length; n += every) {
-		// Twice, with other cubes: a line can slip through between two triangles that only meet at a point, but hardly ever at the same place again.
+		// Three times, with other cubes: a line can slip through between two triangles that only meet at a point, but hardly ever at the same place again. Twice
+		// wasn't enough: with cubes of 2.4, 2.5, and 2.6 mm, the coolant had slits of 1 mm at seven places, and never the same one again.
 		const hole = look(spots[Math.floor(n)], fine);
-		if (hole && look(spots[Math.floor(n)].map((v) => v + 0.31), fine * 0.87)) found.push(hole);
+		if (hole && look(spots[Math.floor(n)].map((v) => v + 0.31), fine * 0.87) && look(spots[Math.floor(n)].map((v) => v - 0.23), fine * 0.79)) found.push(hole);
 	}
 	return { looked: Math.ceil(spots.length / every), of: spots.length, found };
 }

@@ -28,6 +28,8 @@ const leaning = (deg, [ox, oy, oz], flip = 1) => {
 const { x, y, z, lean } = layout.engine;
 /** x along the cylinders from number 1, y up along them, z to the front. */
 export const engine = leaning(lean, [x, y, z], -1);
+/** The transaxle's own axes: up and to the front from the input shaft, and to the car's left from the engine's face. */
+const transaxle = (up, front, left) => { const [a, b, c] = engine(328.7, -385, 10); return [a + left, b + up, c + front]; };
 /** The inverter's and the air box's own frames: x to the left, y to the rear, z up, both leaning forward. */
 const inverter = leaning(18, [337, 680, 400]);
 const air = leaning(16, [24, 773.5, 415]);
@@ -56,12 +58,12 @@ const brakeWay = (names) => {
 export const SYSTEMS = {
 	'engine-coolant': {
 		name: 'Engine coolant',
-		assemblies: ['cooling', 'engine-core', 'intake', 'climate-bay', 'climate-cabin', 'exhaust'],
-		parts: ['heater-hose-*', 'heater-pipes', 'heater-joint', 'heater-joint-sensor', 'heater-core', 'heat-recovery-pipe*', 'front-pipe', 'coolant-*', 'radiator', 'radiator-hose-*', 'radiator-drain-cock', 'water-*', 'thermostat*', 'cylinder-block', 'cylinder-head', 'head-gasket', 'timing-cover', 'egr-cooler', 'throttle-water-hose-*', 'coolant-temperature-sensor*', 'head-water-plug*'],
+		assemblies: ['cooling', 'engine-core', 'intake', 'climate-bay', 'climate-cabin', 'exhaust', 'engine-outside'],
+		parts: ['heater-hose-*', 'heater-pipes', 'heater-joint', 'heater-joint-sensor', 'heater-core', 'heat-recovery-pipe*', 'front-pipe', 'coolant-*', 'radiator', 'radiator-hose-*', 'radiator-drain-cock', 'water-*', 'thermostat*', 'cylinder-block', 'cylinder-head', 'head-gasket', 'timing-cover', 'egr-cooler', 'throttle-water-hose-*', 'throttle-body', 'coolant-temperature-sensor*', 'head-water-plug*'],
 		published: { liters: 6.9, why: 'Toyota\'s European manual, with the exhaust heat recovery system, which this car has. It includes the heater' },
 		voxel: 2.5,
 		walled: ['coolant-tank'],
-		flow: { from: 'pump chamber', gates: [{ at: engine(12, -372, 188), r: 32 }, { at: bay(-236, 392, 484), r: 26, late: true }] },
+		flow: { from: 'pump chamber', gates: [{ at: engine(-46, -372, 188), r: 30 }, { at: bay(-262, 372, 497), r: 26, late: true }] },
 		full: { in: 'coolant-tank', level: 748 + layout.lift },
 		narrow: [...tubes('radiator', [0, 425, 617], 360, 10), ...Array.from({ length: 24 }, (_, k) => ({ name: 'The core\'s tubes', in: 'heater-core', voxel: 0.4, r: 14, mouth: 6, line: [[-98.5 + (197 / 24) * (k + 0.5), 592, 908], [-98.5 + (197 / 24) * (k + 0.5), 726, 908]] }))],
 		joints: { 'thermostat-valve-slide': 9 },
@@ -72,7 +74,7 @@ export const SYSTEMS = {
 			'lower tank hose': { at: bay(-420, 594, 530), in: 'coolant-tank-hose-lower' },
 			'radiator, right tank': { at: bay(-330, 440, 617), in: 'radiator' },
 			'radiator, lower hose': { at: bay(-284, 326, 484), in: 'radiator-hose-2' },
-			'thermostat housing': { at: engine(66, -372, 188), in: 'water-inlet-with-thermostat' },
+			'thermostat housing': { at: engine(6, -372, 188), in: 'water-inlet-with-thermostat' },
 			'pump chamber': { at: engine(-78, -354, 200), in: 'water-pump-impeller' },
 			'water around the cylinders': { at: engine(0, -210, 18 + 50), in: 'cylinder-block' },
 			'water room of the head': { at: engine(43.75, DECK + 22, 18), in: 'cylinder-head' },
@@ -82,6 +84,8 @@ export const SYSTEMS = {
 			'radiator, left tank': { at: bay(330, 440, 617), in: 'radiator' },
 			'radiator\'s tubes': { at: bay(0, 425, 617), in: 'radiator' },
 			'hose to the exhaust gas cooler': { at: bay(-20, 520, 346), in: 'coolant-hose-egr' },
+			'hose from the head to the throttle': { at: bay(48, 578, 294), in: 'throttle-water-hose-1' },
+			'hose from the throttle to the cooler': { at: bay(-8, 608, 352), in: 'throttle-water-hose-2' },
 			'exhaust gas cooler': { at: bay(129, 709, -18), in: 'egr-cooler' },
 			'upper tank hose': { at: bay(-466, 746, 420), in: 'coolant-tank-hose-upper' },
 			'branch of the bleed hoses': { at: bay(-322, 745, 488), in: 'coolant-tee' },
@@ -103,6 +107,7 @@ export const SYSTEMS = {
 			'heat recovery in the exhaust': { at: [36, 240, 620], in: 'front-pipe' }
 		},
 		links: [
+			['water room of the head', 'hose from the head to the throttle'], ['hose from the head to the throttle', 'hose from the throttle to the cooler'], ['hose from the throttle to the cooler', 'exhaust gas cooler'],
 			['filler', 'tank'], ['tank', 'lower tank hose'], ['lower tank hose', 'radiator, right tank'], ['radiator, right tank', 'radiator, lower hose'], ['radiator, lower hose', 'thermostat housing'],
 			['thermostat housing', 'pump chamber'], ['pump chamber', 'water around the cylinders'], ['water around the cylinders', 'water room of the head'], ['water room of the head', 'hose at the head'],
 			['hose at the head', 'steel pipe'], ['steel pipe', 'radiator, upper hose'], ['radiator, upper hose', 'radiator, left tank'], ['radiator, left tank', 'radiator\'s tubes'], ['radiator\'s tubes', 'radiator, right tank'],
@@ -185,6 +190,32 @@ export const SYSTEMS = {
 		links: [['filler', 'room of the camshafts'], ['room of the camshafts', 'return way beside the cylinders'], ['return way beside the cylinders', 'crankcase'], ['crankcase', 'oil pan'], ['oil pan', 'strainer\'s pipe'], ['strainer\'s pipe', 'oil pump'], ['oil pump', 'way up to the filter'], ['way up to the filter', 'filter'], ['filter', 'main oil way in the block'], ['main oil way in the block', 'first main bearing'], ['main oil way in the block', 'oil way in the head'], ['oil way in the head', 'room of the camshafts'], ['dipstick', 'oil pan']],
 		view: { from: [-1.5, 0.95, 3.4], at: [-0.17, 0.53, 1.52], fov: 21 }
 	},
+	'transaxle-fluid': {
+		name: 'Transaxle fluid',
+		color: '#b5533c',
+		assemblies: ['transaxle', 'inverter'],
+		parts: ['transaxle-housing', 'transaxle-case', 'transaxle-rear-cover', 'transaxle-coolant-cover-*', 'transaxle-drain-*', 'transaxle-filler-*', 'transaxle-top-*', 'transaxle-breather', 'transaxle-strainer*', 'transaxle-magnet', 'transaxle-oil-separator', 'transaxle-case-bolts', 'transaxle-cover-bolts', 'input-shaft-seal', 'differential*', 'side-gear-*', 'counter-*', 'power-split-*', 'motor-*', 'generator-*', 'ring-gear', 'reduction-carrier', 'bearing-*', 'oil-pump-*', 'parking-*', 'sun-thrust-race', 'motor-cable', 'motor-cable-cap'],
+		published: { liters: 3.4, why: 'Toyota\'s American manual for the Prius v. It fills only the lower part of the room: the rest is air' },
+		partly: true,
+		voxel: 2.5,
+		pour: 'filler plug',
+		places: {
+			'filler plug': { at: transaxle(-84.4 - 2, -198.8 - 57, 58), in: 'transaxle-housing', what: 'behind the filler plug' },
+			'room of the final gear': { at: transaxle(-84.4, -198.8 - 112, 170), in: 'transaxle-case' },
+			'above the drain plug': { at: transaxle(-84.4 - 108, -198, 143.5), in: 'transaxle-housing' },
+			'room of the counter gears': { at: transaxle(45.5 + 84, -158.6, 200), in: 'transaxle-case' },
+			'catch tank on top': { at: transaxle(150, 0, 170), in: 'transaxle-case' },
+			'below the ring gear': { at: transaxle(-84, 0, 200), in: 'transaxle-case' },
+			'generator\'s room': { at: transaxle(-126, 0, 115), in: 'transaxle-housing' },
+			'drive motor\'s room': { at: transaxle(-60, 0, 268), in: 'transaxle-case' },
+			'room of the parking lock\'s lever': { at: transaxle(-104, 110, 226), in: 'transaxle-case' },
+			'room of the motor cable\'s ends': { at: transaxle(64, -150, 288), in: 'transaxle-case' },
+			'sump with the strainer': { at: transaxle(-160, -34, 162), in: 'transaxle-housing' }
+		},
+		links: [['filler plug', 'room of the final gear'], ['room of the final gear', 'above the drain plug'], ['room of the final gear', 'room of the counter gears'], ['room of the counter gears', 'catch tank on top'], ['room of the counter gears', 'below the ring gear'], ['below the ring gear', 'generator\'s room'], ['below the ring gear', 'drive motor\'s room'], ['below the ring gear', 'room of the parking lock\'s lever'], ['drive motor\'s room', 'room of the motor cable\'s ends'], ['above the drain plug', 'sump with the strainer']],
+		ends: [{ name: 'the left drive shaft', at: transaxle(-84.4, -198.8, 197), r: 27 }, { name: 'the right drive shaft', at: transaxle(-84.4, -198.8, 30), r: 24 }, { name: 'the input shaft\'s bore', at: transaxle(0, 0, 12), r: 8 }],
+		view: { from: [1.7, 0.95, 2.9], at: [0.25, 0.4, 1.48], fov: 18 }
+	},
 	'brake-fluid': {
 		name: 'Brake fluid',
 		color: '#d9a92e',
@@ -257,7 +288,7 @@ export const SYSTEMS = {
 		color: '#4fb4e8',
 		gas: true,
 		assemblies: ['intake', 'engine-core', 'spark-plug-area', 'engine-outside'],
-		parts: ['air-*', 'throttle-*', 'intake-manifold*', 'cylinder-head', 'valve-intake-*', 'crankcase-hose', 'egr-pipe', 'fuel-injector-*', 'egr-pipe-gasket', 'egr-inlet-gasket'],
+		parts: ['air-*', 'throttle-body', 'throttle-plate', 'intake-manifold*', 'manifold-pressure-sensor', 'cylinder-head', 'valve-intake-*', 'crankcase-hose', 'egr-pipe', 'fuel-injector-*', 'egr-pipe-gasket', 'egr-inlet-gasket'],
 		joints: { 'throttle-plate-turn': 80 },
 		ignore: ['paper-filter'],
 		published: null,
@@ -265,7 +296,7 @@ export const SYSTEMS = {
 		open: 45,
 		flow: { from: 'mouth of the inlet' },
 		pour: 'mouth of the inlet',
-		ends: [{ name: 'the inlet\'s mouth', at: bay(-562, 686, 414), r: 41 }, { name: 'the hose to the crankcase', at: bay(-182, 813, 226), r: 12 }],
+		ends: [{ name: 'the inlet\'s mouth', at: bay(-562, 686, 414), r: 41 }, { name: 'the hose to the crankcase', at: bay(-182, 813, 226), r: 12 }, { name: 'the crankcase valve\'s hose', at: bay(-58, 541, 311), r: 6 }, { name: 'the vapor\'s hose', at: bay(-103, 475, 364), r: 5 }],
 		places: {
 			'mouth of the inlet': { at: bay(-490, 685.5, 442), in: 'air-inlet' },
 			'inlet pipe': { at: bay(-270, 691, 511), in: 'air-inlet' },
@@ -275,11 +306,11 @@ export const SYSTEMS = {
 			'outlet with the flow sensor': { at: air(-70, 45, 30), in: 'air-box-lid' },
 			elbow: { at: bay(-168, 806, 384), in: 'air-hose-elbow' },
 			'small silencer': { at: bay(-168.5, 735, 432), in: 'air-silencer-small' },
-			'lower hose': { at: bay(-168, 660, 440), in: 'air-hose-lower' },
-			throttle: { at: bay(-150, 586, 440), in: 'throttle-body' },
-			'arm of the manifold': { at: bay(-168, 555, 396), in: 'intake-manifold' },
-			'manifold\'s big room': { at: bay(-130, 612, 352), in: 'intake-manifold' },
-			...Object.fromEntries([1, 2, 3, 4].flatMap((k) => [[`pipe to cylinder ${k}`, { at: bay(x + 87.5 * (k - 1), 698, 342), in: 'intake-manifold' }], [`intake port ${k}`, { at: engine(87.5 * (k - 1), -115, 112), in: 'cylinder-head' }]]))
+			'lower hose': { at: bay(-164, 660, 424), in: 'air-hose-lower' },
+			throttle: { at: bay(-150, 525, 380), in: 'throttle-body' },
+			'arm of the manifold': { at: bay(-168, 545, 303), in: 'intake-manifold' },
+			'manifold\'s big room': { at: bay(-130, 607, 311), in: 'intake-manifold' },
+			...Object.fromEntries([1, 2, 3, 4].flatMap((k) => [[`pipe to cylinder ${k}`, { at: bay(x + 87.5 * (k - 1), 690, 336), in: 'intake-manifold' }], [`intake port ${k}`, { at: engine(87.5 * (k - 1), -115, 112), in: 'cylinder-head' }]]))
 		},
 		links: [
 			['mouth of the inlet', 'inlet pipe'], ['inlet pipe', 'silencer beside the inlet'], ['inlet pipe', 'air box below the filter'], ['air box below the filter', 'air box above the filter'], ['air box above the filter', 'outlet with the flow sensor'], ['outlet with the flow sensor', 'elbow'],
@@ -446,4 +477,4 @@ export const CYLINDERS = {
 };
 
 /** What needs a part list instead of a test: rooms that lead out of the engine. */
-export const LATER = ['Transaxle fluid (3.4 l) and fuel (45 l): no system here yet'];
+export const LATER = [];

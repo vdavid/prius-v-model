@@ -4,7 +4,7 @@ Made by `node blender/leaks.mjs`, never by hand. It fills each system with small
 
 ## Engine coolant
 
-38 of 38 steps of its way are open. Its closed rooms hold 8.1 l, and 7.2 l with the tank filled to its mark. Published: 6.9 l (Toyota's European manual, with the exhaust heat recovery system, which this car has. It includes the heater). Cubes of 2.5 mm, and 40 joints looked at with 0.5 mm.
+41 of 41 steps of its way are open. Its closed rooms hold 8.0 l, and 7.1 l with the tank filled to its mark. Published: 6.9 l (Toyota's European manual, with the exhaust heat recovery system, which this car has. It includes the heater). Cubes of 2.5 mm, and 40 joints looked at with 0.5 mm.
 
 No leaks in the rooms that are closed.
 
@@ -12,7 +12,7 @@ No leaks in the rooms that are closed.
 
 **The core's tubes**: 24 narrow ways, looked at with cubes of 0.4 mm. Open and tight, all of them.
 
-Poured in through its filler, 1.8 l of its room keep air, since they have no way up to it.
+Poured in through its filler, 1.9 l of its room keep air, since they have no way up to it.
 
 ## Hybrid coolant
 
@@ -35,6 +35,16 @@ No leaks in the rooms that are closed.
 Poured in through its filler, 2.1 l of its room keep air, since they have no way up to it.
 
 4.2 l stand 337 mm above the ground.
+
+## Transaxle fluid
+
+10 of 10 steps of its way are open. Its closed rooms hold 11.5 l. Published: 3.4 l (Toyota's American manual for the Prius v. It fills only the lower part of the room: the rest is air). Cubes of 2.5 mm, and 40 joints looked at with 0.5 mm.
+
+No leaks in the rooms that are closed.
+
+Poured in through its filler, 7.6 l of its room keep air, since they have no way up to it.
+
+2.5 l stand 338 mm above the ground.
 
 ## Brake fluid
 
@@ -64,19 +74,19 @@ Poured in through its filler, 0.1 l of its room keep air, since they have no way
 
 ## Washer fluid
 
-5 of 5 steps of its way are open. Its closed rooms hold 3.9 l. No published volume in our documents. Cubes of 1.25 mm, and 40 joints looked at with 0.25 mm.
+5 of 5 steps of its way are open. Its closed rooms hold 3.1 l. No published volume in our documents. Cubes of 1.25 mm, and 40 joints looked at with 0.25 mm.
 
 No leaks in the rooms that are closed.
 
-Poured in through its filler, 0.3 l of its room keep air, since they have no way up to it.
+Poured in through its filler, 0.2 l of its room keep air, since they have no way up to it.
 
 ## Air, from the inlet to the valves
 
-19 of 19 steps of its way are open. Its closed rooms hold 11.4 l. No published volume in our documents. Cubes of 2.5 mm, and 40 joints looked at with 0.5 mm.
+19 of 19 steps of its way are open. Its closed rooms hold 11.3 l. No published volume in our documents. Cubes of 2.5 mm, and 40 joints looked at with 0.5 mm.
 
 No leaks in the rooms that are closed.
 
-Poured in through its filler, 8.3 l of its room keep air, since they have no way up to it.
+Poured in through its filler, 8.0 l of its room keep air, since they have no way up to it.
 
 **Drawn inside out**, so apps show their far inner side: `air-hose-lower`.
 
@@ -136,4 +146,3 @@ Poured in through its filler, 18.5 l of its room keep air, since they have no wa
 
 ## Not tested yet
 
-- Transaxle fluid (3.4 l) and fuel (45 l): no system here yet

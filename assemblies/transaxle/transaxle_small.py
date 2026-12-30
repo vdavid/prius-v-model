@@ -51,7 +51,7 @@ def add(B, top):
         geo = revolve(Geo(), ZINC, [(0, -12), (d / 2 - 1, -12), (d / 2, -11), (d / 2, 2), (head, 2), (head, 6), (head - 1.2, 7.4), (6.2, 7.4), (6.2, 1), (0, 1)], place, 32)
         lathe(geo, ZINC, [(6.6, 7.2), (6.6, 7.4)], place, 6)
         turned(B, name, top, place, geo, way)
-        node(gasket, top, place.translation, revolve(Geo(), ALU, [(9, 0), (12, 0), (12, 2), (9, 2)], place, 32), out=[v * 0.6 for v in way])
+        node(gasket, top, place.translation, revolve(Geo(), ALU, [(9, -1.4), (12, -1.4), (12, 2), (9, 2)], place, 32), out=[v * 0.6 for v in way])
 
     fin = B.FINAL
     plug('transaxle-drain-plug', down(fin.x - 122.2, fin.y + 6, 160), 'transaxle-drain-gasket', out(0, -0.09))

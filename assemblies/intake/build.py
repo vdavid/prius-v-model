@@ -15,7 +15,7 @@ from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
-from bay import ENGINE, bolts, clamps, drum, hose, inside_out, mount, neck, part, pillow, plug, rod, spout, stack, tab, toward, vessel
+from bay import ENGINE, bolts, clamps, drum, hose, inside_out, mount, neck, part, pillow, plug, rod, spout, stack, tab, toward, turned_out, vessel
 from kit import Geo, begin, box, carve, cast, circle, fillet, finish, frame, lathe, loft, node, rect, revolve, shrink, size, slab, spline, tube
 
 BLACK, GRAIN, ALU = 'plastic-black', 'plastic-black-grained', 'aluminum-cast'
@@ -172,7 +172,15 @@ def sensor():
 
 # ---------------------------------------------------------------- From the air box to the throttle
 
-THROTTLE = size((-163, 576, 434), 'guessed', 'below the small silencer, where the manifold\'s arm ends: no photo shows it in place')
+# Four photos of a used manifold, fitted together by its ports (photos.mjs), have the throttle's flange here, ± 16. Its bolts' long side runs along the
+# car, so its cover looks to the car's right and the water's nozzle to the left, as Toyota's drawing 223038F has it too. How far it leans forward follows from
+# where the hose comes down from the elbow. The fit says 29 ± 5 degrees.
+THROTTLE = Vector((0, 0, 0))  # it's drawn here, with its cover to the front, and `SEAT` puts it into its place
+THROTTLE_AT = size(Vector((-168, 497, 371)), 'measured', 'see above')
+_lean = math.atan2(434 - THROTTLE_AT.z, 690 - THROTTLE_AT.y)
+OUT = Vector((0, math.cos(_lean), math.sin(_lean)))
+SEAT = Matrix((Vector((0, -OUT.z, OUT.y)), OUT, Vector((-1, 0, 0)))).transposed().to_4x4()
+SEAT.translation = THROTTLE_AT
 
 
 def core(points, radii, by, n=28, over=2.0):
@@ -240,9 +248,10 @@ def silencer():
 
 def lower_hose():
     """The rubber hose down to the throttle (17882), with one fold so that engine and air box can move."""
-    g = duct([(-163, 706, 433), (-163, 690, 434), (-163, 678, 434), (-163, 660, 434), (-163, 626, 434)], [36, 36, 36, 36, 35], 'rubber')
-    for y, r in ((664, 40.5), (655, 40.5)):
-        revolve(g, 'rubber', [(35, -5), (r - 1, -3), (r, 0), (r - 1, 3), (35, 5)], toward((-163, y, 434), (0, 1, 0)), 36)
+    way = [Vector((-163, 706, 433)), Vector((-163, 692, 433.5)), Vector((-163.6, 676, 430)), THROTTLE_AT + OUT * 142 + Vector((2, 0, 0)), THROTTLE_AT + OUT * 88, THROTTLE_AT + OUT * 62]
+    g = duct(way, [36, 36, 36, 36, 35, 35], 'rubber')
+    for d, r in ((122, 40.5), (113, 40.5)):
+        revolve(g, 'rubber', [(35, -5), (r - 1, -3), (r, 0), (r - 1, 3), (35, 5)], toward(THROTTLE_AT + OUT * d + Vector((1, 0, 0)), OUT), 36)
     return g
 
 
@@ -363,12 +372,14 @@ CAVE_FEET = size([(-262, 792, 342), (-452, 768, 336)], 'measured', 'two ears: th
 
 PORT = size({'y': -111, 'z': 141, 'high': 30, 'wide': 52}, 'measured', 'the fit of used heads: assemblies/spark-plug-area/photos.mjs')
 CYL = [87.5 * k for k in range(4)]
-PLENUM = size({'y': 612, 'z': 352, 'r': 41, 'x': (-318, 30)}, 'guessed', 'below the air box, in front of the head')
+PLENUM = size({'y': 607, 'z': 311, 'r': 40, 'flat': 27 / 40, 'x': (-318, 30)}, 'measured', 'its lug by the same fit, ± 10, and how deep it is by the throttle\'s nozzle that stands in front of it')
 FACE = ENGINE @ toward((0, PORT['y'], PORT['z']), (0, 0, 1), (1, 0, 0))
-MOUNTS = [(-46, 28), (43.75, -30), (131.25, 30), (218.75, -30), (308, 28)]
+MOUNTS = size([(-44, -11), (43.75, 11), (131.25, -11), (218.75, 11), (306.5, -11)], 'measured', 'the same fit, ± 1. A used head has the same: low at both ends, and up and down between the ports')
 
 
 WALL = size(3.2, 'guessed', 'how thick the manifold is')
+CRANK_GAS = (-58, 569, 311), (0, -1, 0)
+VAPOR_IN = tuple(THROTTLE_AT - OUT * 23 + Vector((38, 0, 0))), (1, 0, 0)
 GAS = (706, 306)  # up and to the front: where the exhaust gas comes in, and runs along all four pipes
 
 
@@ -382,7 +393,7 @@ def manifold():
     for x in CYL:
         start = FACE @ Vector((x, 0, 10))
         car = start.x
-        line = spline([start, FACE @ Vector((x, 4, 36)), (car, 712, 312), (car, 698, 342), (car, 668, 364), (car, 636, 366), (car, 614, 352)], 7)
+        line = spline([start, FACE @ Vector((x, 4, 36)), (car, 712, 306), (car, 704, 328), (car, 678, 341), (car, 645, 336), (car, 615, 316)], 7)
         both = ([], [])
         for i, p in enumerate(line):
             way = (line[min(i + 1, len(line) - 1)] - line[max(0, i - 1)]).normalized()
@@ -401,7 +412,8 @@ def manifold():
             way = (line[i + 1] - line[i - 1]).normalized()
             solids.append(loft(Geo(), m, [[c + (p - c) * 1.11 + way * d for p in rows[i]] for d in (-0.8, 0.8)]))
     x0, x1 = PLENUM['x']
-    body = toward((x0, PLENUM['y'], PLENUM['z']), (1, 0, 0), (0, 0, 1))
+    # An oval, flatter along the car than it's high.
+    body = toward((x0, PLENUM['y'], PLENUM['z']), (1, 0, 0), (0, 0, 1)) @ Matrix.Diagonal((PLENUM['flat'], 1, 1, 1))
     r = PLENUM['r']
     drum_ = lambda by: [(0, by), (r - 12, by), (r - 3 - by, 5 + by), (r - by, 14 + by / 2), (r - by, x1 - x0 - 14 - by / 2), (r - 3 - by, x1 - x0 - 5 - by), (r - 12, x1 - x0 - by), (0, x1 - x0 - by)]
     solids.append(revolve(Geo(), m, drum_(0), body, 36))
@@ -410,19 +422,20 @@ def manifold():
     for k in range(9):
         t = math.radians(-60 + 22 * k)
         solids.append(Geo().put(box(Geo(), m, r - 1, r + 3.5, -0.9, 0.9, 14, x1 - x0 - 14, 0.3), body @ Matrix.Rotation(t, 4, 'Z')))
-    # The arm to the throttle: a wide neck that ends in a square flange.
-    tx, ty, tz = THROTTLE
-    line = spline([(tx, 588, 350), (tx, 564, 380), (tx, 546, 412), (tx, 540, 440)], 6)
+    # The arm to the throttle: a wide neck from the room's bottom down below the throttle's flange.
+    tx = THROTTLE_AT.x
+    under = THROTTLE_AT - OUT * 27
+    line = spline([(tx, 600, 308), (tx, 565, 302), (tx, 525, 304), (tx, under.y + 8, 318), (tx, under.y - 1, 340), under], 5)
     both = ([], [])
     for i, p in enumerate(line):
         t = i / (len(line) - 1)
-        way = Vector((0, -0.5 + 0.2 * t, 1)).normalized()
+        way = (line[min(i + 1, len(line) - 1)] - line[max(0, i - 1)]).normalized()
         up = way.cross(Vector((1, 0, 0))).normalized()
         for rows, by in zip(both, (0, WALL)):
-            rows.append([p + Vector((1, 0, 0)) * (52 - 14 * t - by) * math.cos(q) + up * (32 * 0.72 - by) * math.sin(q) for q in (2 * math.pi * k / 28 for k in range(28))])
+            rows.append([p + Vector((1, 0, 0)) * (52 - 14 * t - by) * math.cos(q) + up * (21 - by) * math.sin(q) for q in (2 * math.pi * k / 28 for k in range(28))])
     solids.append(loft(Geo(), m, both[0]))
-    rooms.append(loft(Geo(), m, both[1][2:-2]))
-    up = toward((tx, ty, tz), (0, 1, 0), (1, 0, 0))
+    rooms.append(loft(Geo(), m, both[1][1:-1]))
+    up = SEAT @ toward((0, 0, 0), (0, 1, 0), (1, 0, 0))
     solids += [revolve(Geo(), m, [(0, -44), (24, -44), (36, -36), (40, -20), (38, -5), (0, -5)], up, 32), slab(Geo(), m, fillet([(-48, -44), (48, -44), (48, 44), (-48, 44)], 13), 11, up @ I(0, 0, -11.5), [circle(a, -b, 3.6, 12) for a, b in THROTTLE_BOLTS], bevel=1)]
     rooms.append(revolve(Geo(), m, [(0, -40.5), (22, -40.5), (33, -34), (36.5, -20), (28.5, -12), (28.5, 1), (0, 1)], up, 32))
     # The flange for the exhaust gas on its left end, and the way that spreads it over all four pipes. That way is plausible, and shows in no photo.
@@ -431,12 +444,11 @@ def manifold():
     solids += [slab(Geo(), m, fillet([(-24, -14), (24, -14), (24, 14), (-24, 14)], 9), 12, toward(EGR[0] - Vector((12, 0, 0)), (1, 0, 0), (0, 0, 1)), bevel=0.8), box(Geo(), m, EGR[0].x - 46, EGR[0].x - 11, y - 13, y + 13, z - 14, z + 14, 4, 2), bar(-272, 9.5, 300)]
     rooms += [bar(-262, 6.4, 300), revolve(Geo(), m, [(0, -8), (8, -8), (8, 1), (0, 1)], toward(EGR[0], (1, 0, 0)), 20)]
     # A nozzle on top for the brakes, which this car leaves closed.
-    blind, _ = neck((-235, 640, 380), (0, 0.6, 0.8), 14, 10, 30, inward=4)
-    # Two more for hoses, closed here too: the crankcase's gas comes in below, and the tank's vapor beside the throttle.
-    crank, _ = neck((-58, 577, 345), (0, -1, 0), 10.8, 7, 27, 0.8, inward=8)
-    vapor, _ = neck((-122, 551, 434), (1, 0, 0), 8.8, 6, 26, 0.7, inward=8)
-    vessel(g, m, [*solids, blind, crank, vapor], rooms, sharp=35)
-    revolve(g, 'rubber', [(29, -2), (32, -2), (32, 1.5), (29, 1.5)], up, 40)
+    blind, _ = neck((-235, 618, 335), (0, 0.6, 0.8), 14, 10, 30, inward=6)
+    # Two more for hoses: the crankcase's gas comes in below, and the tank's vapor from the left, right below the throttle.
+    more = [neck(*CRANK_GAS, 10.8, 7, 27, 0.8, inward=8, deep=14), neck(*VAPOR_IN, 8.8, 6, 26, 0.7, inward=10, deep=16)]
+    vessel(g, m, [*solids, blind], rooms, more, sharp=35)
+    revolve(g, 'rubber', [(29, -2), (32, -2), (32, 2.6), (29, 2.6)], up, 40)
     return g
 
 
@@ -540,9 +552,9 @@ def egr_cooler():
     # The thermostat's hose comes to its side.
     side = a + way * 52 + Vector((-32, 0, 0))
     pipe = [side + Vector((8, 1, 0)), side + Vector((-4, -2, 2)), (87, 714, 52), (86, 698, 68), (90, 684, 92), (94, 671, 116), (94, 658, 134)]
-    # A small nozzle on that pipe, for the throttle's water: closed here.
-    small, _ = neck((94, 686, 88), (1, 0, 0), 9, 6, 28, 0.7, inward=6)
-    vessel(g, m, [skin(ROWS), rod(pipe, 21, 4, 20), small], [*gas, room, rod(pipe, 17.6, 4, 20, 2)], ends, [hole(x, y, z) for x, y in spots for z in (low, high)])
+    # A small nozzle on that pipe, for the throttle's water.
+    small = neck((94, 686, 88), (1, 0, 0), 9, 6, 28, 0.7, inward=6, deep=12)
+    vessel(g, m, [skin(ROWS), rod(pipe, 21, 4, 20)], [*gas, room, rod(pipe, 17.6, 4, 20, 2)], [*ends, small], [hole(x, y, z) for x, y in spots for z in (low, high)])
     for x, y in spots:
         revolve(g, m, [(4.4, low - 4), (5.2, low - 4), (5.2, high + 4), (4.4, high + 4)], place @ I(x, y, 0), 16)
     flange = fillet([(-38, -11), (-14, -26), (14, -26), (38, -11), (38, 11), (14, 26), (-14, 26), (-38, 11)], 8)
@@ -587,19 +599,20 @@ def build():
     part('air-silencer-small', root, (-163, 740, 434), silencer(), out=[-0.05, 0.17, 0.05])
     part('air-hose-lower', root, (-163, 680, 434), lower_hose(), out=[-0.05, 0.1, 0.05])
     part('air-hose-clamp-upper', root, (-163, 698, 434), band((-163, 701, 432.5), (0, 1, 0), 36, (0.3, 0, 1)), out=[-0.05, 0.13, 0.07])
-    part('air-hose-clamp-throttle', root, (-163, 640, 434), band((-163, 639, 434), (0, 1, 0), 36.4, (0.3, 0, 1)), out=[-0.05, 0.07, 0.07])
+    part('air-hose-clamp-throttle', root, THROTTLE_AT + OUT * 73, band(THROTTLE_AT + OUT * 72, OUT, 36.4, (0.3, 0, 1)), out=[-0.05, 0.07, 0.07])
     part('air-inlet', root, (-300, 740, 460), inlet(), out=[-0.14, 0.14, 0.1])
     part('crankcase-hose', root, VENT[2], hose(Geo(), VENT, 24, 3.9), out=[-0.05, 0.36, -0.08])
     clamps('crankcase-hose-clamp', root, VENT, 'spring-clamp-9613641901', 8)
 
-    part('throttle-body', root, THROTTLE, throttle(), out=[-0.02, 0.03, 0.06])
-    part('throttle-plate', 'throttle-body', (THROTTLE[0], THROTTLE[1] + PLATE_AT, THROTTLE[2]), butterfly(), moves=True)
+    # Below this mount, the throttle's axes are those that it's drawn in, also for its hybrid.
+    seat = mount('mount-throttle', root, THROTTLE_AT, OUT, SEAT.col[0].to_3d())
+    part('throttle-body', seat, THROTTLE_AT, Geo().put(throttle(), SEAT), out=turned_out(seat, [-0.02, 0.03, 0.06]))
+    part('throttle-plate', 'throttle-body', SEAT @ Vector((0, PLATE_AT, 0)), Geo().put(butterfly(), SEAT), moves=True)
     part('intake-manifold', root, (-130, 640, 340), manifold(), out=[0, -0.12, 0.12])
     part('intake-manifold-seal', root, FACE @ Vector((131, 0, 0)), port_seals(), out=[0, -0.1, 0.06])
     f = (0, 0, 1)
     bolts('intake-manifold-bolt', root, [FACE @ Vector((x, y, 12.2)) for x, y in MOUNTS], FACE.to_3x3() @ Vector(f), 'bolt-9155180835', way=[0, -0.1, 0.2])
-    x, y, z = THROTTLE
-    bolts('throttle-body-bolt', root, [(x + a, y + EAR, z + b) for a, b in THROTTLE_BOLTS], (0, 1, 0), 'bolt-9167180650', way=[-0.02, 0.12, 0.06])
+    bolts('throttle-body-bolt', root, [SEAT @ Vector((a, EAR, b)) for a, b in THROTTLE_BOLTS], OUT, 'bolt-9167180650', way=[-0.02, 0.12, 0.06])
 
     part('egr-valve', root, VALVE, egr_valve(), out=[0.12, 0.1, 0])
     for name, which, at, out in (('egr-valve-gasket', 'valve', COOLER[0], [0.12, 0.08, -0.05]), ('egr-pipe-gasket', 'pipe', EGR[-1], [0.1, 0.08, 0.03]), ('egr-cooler-gasket', 'cooler', COOLER[1], [0.12, 0.02, -0.18]), ('egr-inlet-gasket', 'inlet', EGR[0], [0.04, 0.03, 0.05])):

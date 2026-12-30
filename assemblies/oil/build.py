@@ -31,7 +31,7 @@ SEAT = size(Vector((-326, 262, 95)), 'measured', 'behind the pan, on the car\'s 
 WAY = size((0.9, -0.42, 0), 'measured', 'to the car\'s left and down: one sees its end from below, about 25 degrees')
 FILTER = toward(SEAT, WAY, (0, 0, 1))
 DRAIN = size((-184, 200.5, 191), 'measured', 'the photo from below, laid on the pan: ± 10')
-STICK = size([(-365, 716, 309), (-363, 690, 305), (-354, 655, 300), (-330, 598, 306), (-292, 540, 304), (-222, 498, 303), (-170, 440, 318), (-160, 384, 330), (-163, 344, 322)], 'measured', 'its handle is in the scan. The way below is a guess')
+STICK = size([(-365, 716, 309), (-363, 690, 305), (-354, 655, 300), (-334, 600, 297), (-306, 545, 288), (-270, 494, 287), (-226, 444, 300), (-181, 411, 322), (-162, 380, 330), (-163, 344, 322)], 'measured', 'its handle is in the scan. The way below is a guess')
 
 
 def can():

@@ -11,5 +11,4 @@ Fuel rail, injectors, and their hose; the vapor valve with its hoses; the crankc
 - **Rail and injectors**: across the car and along it ± 6, by a photo of this car's bay. The photo's camera is fitted to ten known places, 5 px off on average, with a very wide lens. How steep the injectors stand follows from that and from the port.
 - **Vapor valve, PCV valve, pressure sensor, temperature sensor**: by the drawings, ± 20 to 40.
 - **The engine computer's bracket**: ± 100.
-- **Open**: a photo of the throttle has its rear nozzle where our manifold is. So `throttle-water-hose-1` starts beside it.
-- **Closed on purpose**: nozzles on manifold, head, and exhaust gas cooler for these hoses. So neither gas nor water runs through them in the leak test.
+- **Water and gas run through these hoses**: their nozzles on throttle, manifold, head, and exhaust gas cooler are open, and the throttle has a way between its two. How that way runs inside is a guess.

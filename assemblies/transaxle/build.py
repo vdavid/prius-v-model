@@ -670,7 +670,7 @@ def case():
     """
     c, f = COUNTER, FINAL
     wide = 150
-    outside = [solid(156, 0.5, 24), solid(143, 10, 130, O, 138), solid(138, 125, 250), solid(142, 245, COVER),
+    outside = [solid(156, 0.5, 24), solid(143, 10, 130, O, 138), solid(138, 125, 250), solid(146, 245, COVER),
                solid(100, 116, 213, c), solid(100, 212.5, 225, c, 54), solid(50, 224, 242, c), solid(122, 134, 193, f), solid(100, 105, 140, f, 118), solid(66, 24, 110, f, 92), solid(58, SEALS['right'][0] - 2, 60, f), solid(100, 188, 197, f, 60), solid(57, 190, SEALS['left'][0] + SEAL + 1, f)]
     # A round bell outside, with ears for the engine's bolts, and the tank above that catches the oil.
     outside += [solid(13, 0.5, 34, (x, y), 9, 20) for x, y in bolt_circle(12, 160, 0.2)]
@@ -678,14 +678,14 @@ def case():
     slab(tank, 'aluminum-cast', [(96, -78), (178, -62), (182, 40), (150, 78), (96, 70)], 96, Matrix.Translation((0, 0, 128)), (), 3)
     outside.append(tank)
     outside += [solid(12, 148, 192, (x, y), None, 20) for x, y in PARTING]
-    outside += [solid(11, 322, COVER, (x, y), None, 20) for x, y in bolt_circle(12, 143, 0.13)]
+    outside += [solid(11, 322, COVER, (x, y), None, 20) for x, y in bolt_circle(12, 151, 0.13)]
     ribs = []
     for k in range(9):
         a = math.radians(-100 + 25 * k)
         rib = box(Geo(), 'aluminum-cast', 134, 153, -3, 3, 24, 330, 1)
         ribs.append(Geo().put(rib, Matrix.Rotation(a, 4, 'Z')))
     outside += ribs
-    foot = box(Geo(), 'aluminum-cast', f.x - 131, f.x - 60, -95, 70, 60, 200, 4)
+    foot = box(Geo(), 'aluminum-cast', f.x - 131, f.x - 28, -150, 70, 60, 200, 4)
     outside.append(foot)
     outside += pads()
     # What the parking motor stands on, in front of the drive motor's wall: photos.mjs. Below the L-shaped cover, and flush with its face.
@@ -696,35 +696,53 @@ def case():
     c0 = L['motorCable']
     outside.append(box(Geo(), 'aluminum-cast', c0['up'] - 54, c0['up'] + 52, -c0['rear'], -110, c0['left'] - 42, c0['left'] + 38, 8))
     # The rooms inside. What's left between them are the walls that hold the bearings.
-    rooms = [solid(138, -5, 52), solid(131, 57, 126), solid(23, 40, 150), solid(35.5, 128, 150), solid(90, 145.5, 236), solid(80, 143, 150, O),
-             solid(91, 119.5, 211.2, c), solid(91, 211, 221, c, 44), solid(42, 221, 236, c), solid(116, 139.5, 187.5, f), solid(89, 146, 164, f + (c - f) * 0.45), solid(58, 60, 150, f), solid(43.4, 44, 200, f), solid(30, 0, 230, f), solid(SEALS['left'][2] / 2, 190, 230, f), solid(SEALS['right'][2] / 2, 0, SEALS['right'][0] + SEAL + 1, f),
+    # The wall between the bell and the generator is stepped, since damper and rotor both reach into it.
+    rooms = [solid(138, -5, 46), solid(75, -5, 52), revolve(Geo(), 'aluminum-cast', [(0, 62), (81, 62), (84, 57), (131, 57), (131, 126), (0, 126)], Matrix.Identity(4), 48), solid(23, 40, 150), solid(35.5, 128, 150), solid(90, 145.5, 236), solid(80, 143, 150, O),
+             solid(91, 119.5, 211.2, c), solid(91, 211, 221, c, 44), solid(42, 221, 236, c), solid(116, 139.5, 187.5, f), solid(89, 146, 164, f + (c - f) * 0.45), solid(58, 60, 150, f), solid(43.4, 44, 189.6, f), solid(30, 0, 230, f), solid(SEALS['left'][2] / 2, 190, 230, f), solid(SEALS['right'][2] / 2, 0, SEALS['right'][0] + SEAL + 1, f),
              solid(137, 241.5, 350), solid(60.4, 230, 246), solid(26.4, 226, 262), solid(48, 246, 250), solid(38, 122.6, 141, c), solid(38, 217, 237, c)]
     inner = Geo()
     slab(inner, 'aluminum-cast', [(80, -70), (172, -56), (176, 36), (146, 72), (80, 64)], 82, Matrix.Translation((0, 0, 135)), (), 2)
     rooms.append(inner)
     sump = box(Geo(), 'aluminum-cast', f.x - 124, f.x - 40, -88, 40, 140, 186, 3)
     rooms.append(sump)
+    # And toward the engine, beside the lower water room: a solid block there would be too heavy.
+    rooms.append(box(Geo(), 'aluminum-cast', f.x - 122, -150, -138, -28, 68, 150, 3))
+    # Below the oil separator, the final gear's room is open to the sump.
+    rooms.append(box(Geo(), 'aluminum-cast', -196, -162, -140, -80, 145, 184, 3))
     arm = PAWL['spot'] * (86 / 96) + Vector((PAWL['spot'].y, -PAWL['spot'].x, 0)).normalized() * 22
     rooms.append(solid(42, 163, 187, arm))
     rooms.append(solid(27, 163, 199, (-80, 70)))  # for the parking lock's lever and rod
     # The lever turns outside the drive motor's wall, and its rod runs along it to the pawl.
-    rooms += [carve(Geo(), 'aluminum-cast', [box(Geo(), 'aluminum-cast', -118, -52, 100, 136.5, 210, 274, 0)], [solid(142, 236, 400)]), box(Geo(), 'aluminum-cast', -112, -76, 57, 82, 186, 232, 2), box(Geo(), 'aluminum-cast', -114, -84, 72, 118, 209, 233, 2)]
+    rooms += [carve(Geo(), 'aluminum-cast', [box(Geo(), 'aluminum-cast', -118, -52, 100, 136.5, 210, 274, 0)], [solid(142, 236, 400)]), box(Geo(), 'aluminum-cast', -104, -76, 57, 80, 186, 232, 2), box(Geo(), 'aluminum-cast', -114, -84, 72, 118, 209, 233, 2)]
     rooms.append(Geo().put(solid(12.6, 19, 60, O, None, 28), bits.motor_frame(*bits.SHAFT)))
     rooms.append(Geo().put(solid(5.3, -10, 60, O, None, 24), bits.motor_frame(*bits.SHAFT)))
     # The room where the cable's three ends are screwed to the windings.
     rooms.append(box(Geo(), 'aluminum-cast', c0['up'] - 36, c0['up'] + 36, -c0['rear'] - 20, -100, c0['left'] - 24, c0['left'] + 22, 4))
+    # What the three plugs close, and the way into the pump's cover.
+    f0 = FINAL
+    rooms += [Geo().put(solid(8.8, 0, long, O, None, 24), toward(at_, way)) for at_, way, long in (((f0.x - 2, f0.y - 57, 22), (0, 0, 1), 50), ((f0.x - 124, f0.y + 6, 160), (1, 0, 0), 16), ((160, 34, 208), (1, 0, 0), 24))]
     rooms += water()
     # Holes for the bolts of the stators come with the ears' rooms.
     ears = lambda z0, z1, r, start: [solid(15, z0, z1, (r * math.cos(2 * math.pi * k / 3 + start), r * math.sin(2 * math.pi * k / 3 + start)), None, 20) for k in range(3)]
-    outside += ears(60, 122, 131, 0.2) + ears(245, 338, 140, 0.5)
+    outside += ears(58, 124, 134, 0.2) + ears(245, 350, 141, 0.5)
     rooms += ears(70, 122, 125, 0.2) + ears(268, 345, 133, 0.5)
     away = lambda z0, z1: box(Geo(), 'aluminum-cast', -420, 320, -420, 320, z0, z1, 0)
     front = cast(Geo(), 'aluminum-cast', outside, 42000, [*rooms, away(JOINT, 500)], 2.4, 3)
     rear = cast(Geo(), 'aluminum-cast', outside, 42000, [*rooms, away(-50, JOINT + 0.3), away(COVER, 500)], 2.4, 3)
-    cover_out = [solid(142, COVER, 352, O, 140), solid(140, 350, 368, O, 108), solid(108, 366, 371.8, O, 100), solid(50, 360, 374)] + [solid(11, COVER, 354, (x, y), None, 20) for x, y in bolt_circle(12, 143, 0.13)]
+    cover_out = [*ears(COVER, 350, 141, 0.5), solid(146, COVER, 352, O, 143), solid(143, 350, 368, O, 110), solid(108, 366, 371.8, O, 100), solid(50, 360, 374)] + [solid(11, COVER, 354, (x, y), None, 20) for x, y in bolt_circle(12, 151, 0.13)]
     cover_out += [Geo().put(box(Geo(), 'aluminum-cast', 30, 128, -3, 3, 362, 376, 1), Matrix.Rotation(2 * math.pi * k / 7, 4, 'Z')) for k in range(7)]
-    cover_in = [solid(137, 330, 350, O, 135), solid(134, 348, 364.5, O, 104), solid(36.4, 360, 376.5), solid(21, 370, 380)]
+    cover_in = [*ears(330, 345, 133, 0.5), solid(137, 330, 350, O, 135), solid(134, 348, 364.5, O, 104), solid(36.4, 360, 376.5), solid(21, 370, 380)]
     cover = cast(Geo(), 'aluminum-cast', [*cover_out, solid(44, 362, 379)], 22000, [*cover_in, away(200, COVER + 0.3)], 2.0, 3)
+    # Liquid gasket where the castings meet, some mm into both: around every room that crosses the seam.
+    low_, high_ = JOINT - 3, JOINT + 3
+    spots = [(90, O), (91, c), (116, f), (42, arm), (27, (-80, 70))]
+    tank_ = lambda by: slab(Geo(), 'rubber', shrink([Vector(p) for p in ((80, -70), (172, -56), (176, 36), (146, 72), (80, 64))], -by), 6 + (by < 1) * 2, Matrix.Translation((0, 0, low_ - (by < 1))), bevel=0.01)
+    sump_ = lambda by: box(Geo(), 'rubber', f.x - 124 - by, f.x - 40 + by, -88 - by, 40 + by, low_ - (by < 1), high_ + (by < 1), 0)
+    disc = lambda r, z0, z1, spot=O: solid(r, z0, z1, spot, None, 48)
+    front = Geo().put(front, Matrix.Identity(4))
+    carve(front, 'rubber', [*(disc(r + 5.5, low_, high_, at_) for r, at_ in spots), tank_(5), sump_(5)], [*(disc(r + 0.4, low_ - 1, high_ + 1, at_) for r, at_ in spots), tank_(0.4), sump_(0.4)])
+    ear_ = lambda r, z0, z1: [solid(r, z0, z1, (133 * math.cos(2 * math.pi * k / 3 + 0.5), 133 * math.sin(2 * math.pi * k / 3 + 0.5)), None, 24) for k in range(3)]
+    carve(cover, 'rubber', [disc(143.5, COVER - 3, COVER + 3), *ear_(20, COVER - 3, COVER + 3)], [disc(137.3, COVER - 4, COVER + 4), *ear_(15.3, COVER - 4, COVER + 4)])
     return tuple(Geo().put(one, T) for one in (front, rear, cover))
 
 
@@ -753,7 +771,7 @@ def case_bolts():
 
 def cover_bolts():
     geo = Geo()
-    for x, y in bolt_circle(12, 143, 0.13):
+    for x, y in bolt_circle(12, 151, 0.13):
         fastener(geo, at(x, y, 354), 10, 5.5, 8, 24, 15)
     return geo
 
@@ -844,7 +862,7 @@ def build():
     node('input-shaft-seal', top, at(0, 0, 53).translation, seal(O, 50, 26.4, 45, 7), out=out(-0.4))
     for side, way in (('right', -0.6), ('left', 0.75)):
         z, bore, outer = SEALS[side]
-        node(f'differential-seal-{side}', top, shaft(FINAL, z + SEAL / 2).translation, seal(FINAL, z, bore, outer, SEAL), out=out(way))
+        node(f'differential-seal-{side}', top, shaft(FINAL, z + SEAL / 2).translation, seal(FINAL, z, bore, outer + 2, SEAL), out=out(way))
 
     part('transaxle-coolant-cover-lower', top, (LOWER['plug'][0], LOWER['at'], LOWER['plug'][1]), cover_lower(), out=[0, -0.12, 0])
     part('transaxle-coolant-cover-generator', top, PIPES['in'], cover_front(FRONT, FRONT_ROOM, FRONT_BOLTS, 345, ('in', 'to-motor')), out=[0, 0, 0.12])

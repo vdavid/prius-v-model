@@ -545,7 +545,9 @@ def cylinder_head():
     cuts += [solid(6.2, y0 - 5, y1, up(x, 0, z), None, 16) for x, z in HEAD_BOLTS]
     # Oil falls back beside the cylinders, and comes up at the chain's end.
     cuts += [solid(6.5, y0 - 5, -92, up(x, 0, z)) for x, z in RETURNS] + [solid(4, y0 - 5, -92, up(RISE[-1][0], 0, RISE[-1][2]), None, 16)]
-    cuts += head_water()
+    cuts += head_water() + [solid(3.4, 318, 333, S(-133.6, 59.8), None, 16)]
+    # Threads for the intake manifold's bolts: low at both ends, and up and down between the ports, as assemblies/intake has them.
+    cuts += [one for x, y in ((-44, -122), (43.75, -100), (131.25, -122), (218.75, -100), (306.5, -122)) for one in drill([(x, y, 150), (x, y, 114)], 4.2, 0)]
     boss, holes = bits.bores(HERE_)
     body += boss
     cuts += holes
@@ -572,8 +574,8 @@ def cylinder_head():
     y, z = OUTLET
     slab(posts, AL, fillet([Vector((y + a, z + b)) for a, b in ((-24, -8), (-24, 8), (-8, 34), (8, 34), (24, 8), (24, -8), (8, -34), (-8, -34))], 8, 3), 18, S(0, 0, 325), [circle(y, z, 13, 28)], 1)
     revolve(posts, AL, [(13, 342.8), (17, 342.8), (17, 372), (18, 374), (17, 378), (16, 380), (13, 380)], S(y, z), 32)
-    # A nozzle beside it for the throttle's water. It's closed here.
-    revolve(posts, 'steel-galvanized', [(0, 328), (4.4, 328), (4.4, 345), (5.2, 347), (5.2, 349), (4.2, 354), (0, 354)], S(-133.6, 59.8), 20)
+    # A nozzle beside it for the throttle's water.
+    revolve(posts, 'steel-galvanized', [(2.9, 325), (4.4, 325), (4.4, 345), (5.2, 347), (5.2, 349), (4.2, 354), (2.9, 354)], S(-133.6, 59.8), 20)
     return local.put(posts, Matrix.Identity(4))
 
 
@@ -975,6 +977,9 @@ CHEST_ROOM = [(-104, 8), (-93, -34), (-85, -64), (-81, -164), (-79, -250), (-85,
 PUMP_HOUSE = size((-372, 188), 'guessed', 'y and z of the pump\'s shaft, ± 25: the drawing 165705C shows the housing at the cover\'s front, and the block\'s front wall leaves no room behind 188')
 
 
+PUMP_LONG = size(-22, 'measured', 'where the thermostat\'s housing begins: photos of a used pump with that housing on it have only the pump\'s own depth between the two, ± 10')
+
+
 def timing_cover():
     """Closes the chains' chest from cover rim to pan. Its edge carries the bolts, and a round window holds the crank's seal."""
     body = [plate(COVER, -76, FRONT - 0.2, 1), plate([(p.x, p.y) for p in kit.shrink([Vector((z, y)) for z, y in COVER], 3)], -104, -72, 3)]
@@ -994,11 +999,11 @@ def timing_cover():
     body.append(plate([(p.z, p.y) for p in back], -104, FRONT - 0.2, 3))
     # The water pump's housing, in front of the block: the pump closes its right end, and the thermostat's housing its left one (assemblies/cooling).
     y, z = PUMP_HOUSE
-    body += [solid(47, -91.5, 37.5, S(y, z)), solid(66, -91.5, -80, S(y, z)), block_of(-91, FRONT - 0.2, y - 44, y + 44, 96, z, 4)]
+    body += [solid(47, -91.5, PUMP_LONG - 0.5, S(y, z)), solid(66, -91.5, -80, S(y, z)), block_of(-91, FRONT - 0.2, y - 44, y + 44, 96, z, 4)]
     cuts = [plate(CHEST_ROOM, -98.5, FRONT + 5, 2), plate(upper(5), -124, -90, 3), solid(25, -120, -60, S(CY, CZ)), solid(24, -112, -90, S(-292, 74))]
     cuts += [solid(3.4, -90, FRONT + 5, S(y, z), None, 14) for z, y in edge]
     cuts.append(solid(41, -98.5, -60, S(CY, CZ)))
-    cuts.append(solid(29, -95, 41, S(y, z)))
+    cuts.append(solid(29, -95, PUMP_LONG + 3, S(y, z)))
     # From the pump's room up to the block, outside the chest.
     v, w = INLET_AT
     up_, over = (-77.5, y + 30, z - 16), (-77.5, v, w)
