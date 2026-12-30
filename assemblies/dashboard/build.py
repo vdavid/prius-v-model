@@ -651,17 +651,21 @@ def ends():
         more.raised(geo, BLACK, more.facing(C(s * 718, 900, 860), C(-s, 0, 0)), '>PP<', 8)
         node(f'dash-end-cover-{side}', ROOT, C(s * 719, 900, 850), more.has(geo, 'molding'), out=[s * 0.2, 0, 0])
     # The covers above the feet: felt on a molded frame, with vents for the feet.
-    for name, x0, x1 in (('driver', 176, 640), ('passenger', -610, -176)):
+    for name, x0, x1, drop in (('driver', 176, 640, 0.0), ('passenger', -610, -176, 0.52)):  # the fan's motor hangs above the passenger's, so that slopes down to the front
         geo = Geo()
         y, holes = 621, [rect(p - 32, p + 32, 880, 930, 8) for p in ((x0 + x1) / 2 - 80, (x0 + x1) / 2 + 60)]
         mat = GRAIN
-        place = frame(C(0, y, 0), C(1, 0, 0), C(0, 0.0, 1))
+        low = lambda z: y - (z - 770) * drop
+        k = math.hypot(1, drop)
+        place = frame(C(0, low(0), 0), C(1, 0, 0), C(0, -drop, 1))
+        holes = [[Vector((p.x, p.y * k)) for p in h] for h in holes]
         outline = fillet([(x0, 770), (x1, 770), (x1 - 10, 960), (x0 + 30, 985)], 16)
+        outline = [Vector((p.x, p.y * k)) for p in outline]
         slab(geo, mat, outline, 3, place, holes)
-        more.ribs(geo, BLACK, more.facing(C((x0 + x1) / 2, y + 2, 815), C(0, 1, 0), C(1, 0, 0)), -(x1 - x0) / 2 + 30, (x1 - x0) / 2 - 30, -30, 30, 8, 9, 2)
+        more.ribs(geo, BLACK, more.facing(C((x0 + x1) / 2, low(815) + 2, 815), C(0, 1, drop), C(1, 0, 0)), -(x1 - x0) / 2 + 30, (x1 - x0) / 2 - 30, -30, 30, 8, 9, 2)
         for x in (x0 + 40, x1 - 40):
-            more.clip(geo, BLACK, more.facing(C(x, y + 2, 780), C(0, 1, 0)))
-        more.raised(geo, BLACK, more.facing(C((x0 + x1) / 2, y + 3, 952), C(0, 1, 0)), '>PP<', 8)
+            more.clip(geo, BLACK, more.facing(C(x, low(780) + 2, 780), C(0, 1, drop)))
+        more.raised(geo, BLACK, more.facing(C((x0 + x1) / 2, low(952) + 3, 952), C(0, 1, drop)), '>PP<', 8)
         node(f'dash-under-cover-{name}', ROOT, C((x0 + x1) / 2, y, 860), more.has(geo, 'molding'), out=[0, -0.18, -0.1])
 
 
