@@ -28,8 +28,12 @@ type Fact struct {
 	Value  any    `json:"value"`
 	Unit   string `json:"unit,omitempty"`
 	Source string `json:"source,omitempty"`
+	Basis  string `json:"basis,omitempty"`
 	Why    string `json:"why,omitempty"`
 }
+
+// Bases says how we know a fact.
+var Bases = []string{"standard", "published", "measured", "estimated"}
 
 // Fastener is a screw's, bolt's, or nut's size.
 type Fastener struct {
@@ -38,6 +42,8 @@ type Fastener struct {
 	WrenchMM float64 `json:"wrench_mm,omitempty"`
 	Class    string  `json:"class,omitempty"`
 	Source   string  `json:"source"`
+	TorqueNM float64 `json:"torque_nm,omitempty"`
+	TorqueBy string  `json:"torque_source,omitempty"`
 	Why      string  `json:"why,omitempty"`
 }
 
@@ -55,6 +61,8 @@ type Part struct {
 	Sizes      map[string]Fact `json:"sizes,omitempty"`
 	Facts      map[string]Fact `json:"facts,omitempty"`
 	Nodes      []string        `json:"nodes,omitempty"`
+	Motion     []Joint         `json:"motion,omitempty"`
+	Removal    *Removal        `json:"removal,omitempty"`
 	Accuracy   string          `json:"accuracy"`
 	Missing    []string        `json:"missing,omitempty"`
 	Note       string          `json:"note,omitempty"`
@@ -81,8 +89,9 @@ type System struct {
 
 // List is everything in parts/.
 type List struct {
-	Sources map[string]Source
-	Systems []System
+	Sources   map[string]Source
+	Systems   []System
+	Couplings []Coupling
 }
 
 func readStrict(path string, into any) error {
@@ -106,6 +115,12 @@ func Load(dir string) (*List, []string) {
 	for _, file := range files {
 		if filepath.Base(file) == "sources.json" {
 			if err := readStrict(file, &list.Sources); err != nil {
+				problems = append(problems, fmt.Sprintf("%s: %v", file, err))
+			}
+			continue
+		}
+		if filepath.Base(file) == "couplings.json" {
+			if err := readStrict(file, &list.Couplings); err != nil {
 				problems = append(problems, fmt.Sprintf("%s: %v", file, err))
 			}
 			continue
@@ -200,41 +215,53 @@ func (l *List) Check() []string {
 			}
 		}
 	}
+	l.checkMotion(seen, say)
+	l.checkRemoval(say)
 	sort.Strings(out)
 	return out
 }
 
-func (l *List) checkPart(p Part, where string, seen, nodes map[string]string, say func(string, string, ...any)) {
+type sayer func(where, format string, args ...any)
+
+func (l *List) checkSource(where, field, id string, say sayer) {
+	if id == "" {
+		say(where, "%s has no source", field)
+		return
+	}
+	for one := range strings.SplitSeq(id, " ") {
+		if _, ok := l.Sources[one]; !ok {
+			say(where, "%s: source %q isn't in sources.json", field, one)
+		}
+	}
+}
+
+func (l *List) checkFact(where, field string, f *Fact, say sayer) {
+	if f == nil {
+		return
+	}
+	if f.Value != nil || f.Source != "" {
+		l.checkSource(where, field, f.Source, say)
+	}
+	if f.Basis != "" && !slices.Contains(Bases, f.Basis) {
+		say(where, "%s: basis %q: use one of %s", field, f.Basis, strings.Join(Bases, ", "))
+	}
+	if f.Basis == "estimated" && f.Why == "" {
+		say(where, "%s is estimated, so it needs a why", field)
+	}
+	if text := fmt.Sprint(f.Value, " ", f.Why); vinShape.MatchString(text) {
+		say(where, "%s looks like a VIN", field)
+	}
+}
+
+func (l *List) checkPart(p Part, where string, seen, nodes map[string]string, say sayer) {
 	if p.Name == "" {
 		say(where, "no name")
 	}
 	if p.Parent == "" || seen[p.Parent] == "" {
 		say(where, "parent %q doesn't exist", p.Parent)
 	}
-	source := func(field, id string) {
-		if id == "" {
-			say(where, "%s has no source", field)
-			return
-		}
-		for one := range strings.SplitSeq(id, " ") {
-			if _, ok := l.Sources[one]; !ok {
-				say(where, "%s: source %q isn't in sources.json", field, one)
-			}
-		}
-	}
-	fact := func(field string, f *Fact) {
-		if f == nil {
-			return
-		}
-		if f.Value != nil {
-			source(field, f.Source)
-		} else if f.Source != "" {
-			source(field, f.Source)
-		}
-		if text := fmt.Sprint(f.Value, f.Why); vinShape.MatchString(text) {
-			say(where, "%s looks like a VIN", field)
-		}
-	}
+	source := func(field, id string) { l.checkSource(where, field, id, say) }
+	fact := func(field string, f *Fact) { l.checkFact(where, field, f, say) }
 	if p.Quantity == nil {
 		say(where, "no quantity: write a null value when it's unknown")
 	} else if n, ok := p.Quantity.Value.(float64); p.Quantity.Value != nil && (!ok || n < 1 || n != float64(int(n))) {
@@ -265,6 +292,9 @@ func (l *List) checkPart(p Part, where string, seen, nodes map[string]string, sa
 		if !threadShape.MatchString(f.Thread) {
 			say(where, "thread %q: write it like M10x1.25", f.Thread)
 		}
+		if f.TorqueNM != 0 {
+			source("torque", f.TorqueBy)
+		}
 	}
 	fact("material", p.Material)
 	fact("color", p.Color)
@@ -276,6 +306,9 @@ func (l *List) checkPart(p Part, where string, seen, nodes map[string]string, sa
 			}
 			if size.Unit == "" {
 				say(where, "size %s has no unit", name)
+			}
+			if size.Basis == "" {
+				say(where, "size %s has no basis", name)
 			}
 		}
 	}
@@ -317,6 +350,10 @@ func (l *List) Summary() string {
 	for _, g := range Grades {
 		by = append(by, fmt.Sprintf("%s %d", g, grades[g]))
 	}
-	return fmt.Sprintf("All good. %d systems, %d assemblies (%d with parts), %d parts. On this car: yes %d, no %d, unknown %d. 3D: %s.",
-		len(l.Systems), assemblies, listed, parts, applies["yes"], applies["no"], applies["unknown"], strings.Join(by, ", "))
+	joints := 0
+	for _, p := range l.parts() {
+		joints += len(p.Motion)
+	}
+	return fmt.Sprintf("All good. %d systems, %d assemblies (%d with parts), %d parts. On this car: yes %d, no %d, unknown %d. 3D: %s. Motion: %d joints, %d couplings.",
+		len(l.Systems), assemblies, listed, parts, applies["yes"], applies["no"], applies["unknown"], strings.Join(by, ", "), joints, len(l.Couplings))
 }
