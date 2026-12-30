@@ -5,6 +5,7 @@ A parts list and a 3D model of a 2019 Toyota Prius Plus (ZVW40, seven seats, lit
 - `parts/`: our list. System > assembly > part, with sources, sizes, motion, and how each comes off. [docs/format.md](docs/format.md)
 - `assemblies/`, `blender/`: the 3D models and the tools that build them. [docs/modeling.md](docs/modeling.md)
 - `materials/`: every material by name, and the light to show them in. Pick from [the board](renders/materials.webp). [materials/CLAUDE.md](materials/CLAUDE.md)
+- `frame/`, `cmd/frame`: where the big things sit in the car, each with its error. **Place assemblies by it.** [frame/CLAUDE.md](frame/CLAUDE.md)
 - `factory/`, `cmd/factory`: shapes from part numbers, and places from what parts touch. [docs/factory.md](docs/factory.md)
 - `cmd/parts`: `import`, `query`, `check`, `fmt`, `status`, `sizes`. `cmd/source`: technical documents. `cmd/epc`: a question about this very car's parts. `cmd/scan`: measures in phone scans, whose picked points are in `scans/`. Go, no framework.
 - `private/`: everything from others. Never in git.
@@ -13,6 +14,7 @@ A parts list and a 3D model of a 2019 Toyota Prius Plus (ZVW40, seven seats, lit
 
 - [docs/plan.md](docs/plan.md): the order of work, who can work in parallel, and what's worth paying for
 - [docs/factory.md](docs/factory.md): making many parts without an agent each: families, shapes from part numbers, places from contacts, and what the files weigh
+- [docs/questions-for-toyota-tech.md](docs/questions-for-toyota-tech.md): what to look up if David ever buys a day at Toyota's site
 - [docs/this-car.md](docs/this-car.md): exactly which car it is: equipment, wheels, replaced parts, what's still open
 - [docs/findings.md](docs/findings.md): how much there is, how exact it can get, and what's special about this model
 - [docs/sources.md](docs/sources.md), [docs/measurements/](docs/measurements/): technical documents and the numbers from them
@@ -39,6 +41,6 @@ A parts list and a 3D model of a 2019 Toyota Prius Plus (ZVW40, seven seats, lit
 The same as car-logger's model, so parts fit into it.
 
 - **Meters. Wheels on `y` = 0, `y` up. Front toward `+z`. The car's left is `+x`**, and `x` = 0 is its middle.
-- `z` = 0 is near the middle between the axles: car-logger has the front wheels at `z` = 1.42 and the rear ones at −1.46. Its car is a drawn one, 10 cm longer between the axles than the real 2.78 m. **Take distances from sources, never from that model.**
+- `z` = 0 is near the middle between the axles: car-logger has the front wheels at `z` = 1.42 and the rear ones at −1.46. Its car is a drawn one, 10 cm longer between the axles than the real 2.78 m. **Take distances from [the frame](frame/CLAUDE.md) and from sources, never from that model.**
 - Blender is `z`-up: its `(x, y, z)` is `(x, −z, y)` here. The glTF export turns it.
 - An assembly's file has its own origin. Its `CLAUDE.md` says where that is.

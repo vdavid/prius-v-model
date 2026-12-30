@@ -24,6 +24,8 @@ Each id is a folder in `private/sources/`. "This car" is the seven-seat ZVW40 fo
 - **`toyota-eu-prius-plus-chassis`**: Toyota Europe on the suspension and steering, 2012. This car. <https://newsroom.toyota.eu/2019-prius-2012-dpl-a-flat-ride-combined-with-smooth-handling>
 - **`toyota-eu-prius-plus-interior`**: the same for body, seats, and luggage. This car. <https://newsroom.toyota.eu/2019-prius-2012-dpl-iconic-styling-and-new-design-approach-to-spacious-interior>
 - **`toyota-prius-v-dismantling`**: Toyota's dismantling guide for the US Prius v, 2011. Five seats and a nickel battery in the trunk, so its battery pages don't apply. Good for where things are. <https://techinfo.toyota.com/techInfoPortal/staticcontent/en/techinfo/html/prelogin/docs/priusvdisman.pdf>
+- **`toyota-de-prius-plus-rescue`**: Toyota Germany's rescue sheet for the Prius+, January 2013. **The best picture of where things are in this car**: side and top view as exact vectors, with seven seats, tank, and both batteries. How to read it: [frame/CLAUDE.md](../frame/CLAUDE.md). Listed with those of other models at <https://www.toyota.de/zubehoer-service/fahrzeuginformationen/rettungsdatenblaetter>. All rights are Toyota's: numbers only.
+- **`nhtsa-8106`**: 20 distances measured on a 2013 Prius v before a crash test, as JSON. Public domain. <https://nrd.api.nhtsa.dot.gov/nhtsa/vehicle/api/v1/vehicle-database-test-results/get-vehicle-detail-info/1/8106>. Tests 8108 and 8110 are the same model from the side.
 - **`ornl-2010-prius`**: Oak Ridge National Laboratory's teardown of the 2010 Prius, ORNL/TM-2010/253. Measured motors, gears, and inverter. <https://info.ornl.gov/sites/publications/files/Pub26762.pdf>
 - **`toyota-evs24-p410`**: Toyota's own paper on the P410 transaxle, EVS24, 2009. Main sizes, and a cross section. <https://citelec.vub.ac.be/EVS24/files/proceedings/EVS-24-740055.pdf>
 - **`maguire-gen3`**: Damien Maguire's CAD of the face where the third-generation Prius transaxle meets its engine, with a photo of the plate bolted on. GPL-3.0. <https://github.com/damienmaguire/Prius-Gen3-Inverter> (`Transaxle/CAD/`) **Our models must not be made from its geometry** until David picks a license for them: GPL's terms could then cover them. The file stays in `private/`. Even the single hole positions in [transaxle.md](measurements/transaxle.md) need their own look at the license before a published model uses them.
@@ -42,6 +44,7 @@ Read online, with nothing kept:
 
 - **`autoparts-24.com`**: used parts of European cars, by Toyota number (`/oem/47730-42091/`), often with four sides. The best for castings, and for covers, trays, and linkages too. An item's pictures all have its number in their address: `photos spark-plug-area motor-a https://www.autoparts-24.com/item/D_0122_3013090/ D/0122/3013090/`.
 - **`ws-autoteile.com`**: makers' photos. `parts sizes` has already read the pages, so search `private/sizes/pages/` for `/img/`.
+- **What parts lie on sets the scale**: a EUR pallet is 1,200 x 800 mm, with boards 145 and 100 wide.
 - **`priuschat.com`**: owners' repairs, American cars.
 - **Refuse us, so leave them**: pictures of Toyota dealers on `s3.amazonaws.com`, `customwheeloffset.com`. `factorywheelreplacement.com` allows it, and answers 429 after two.
 
@@ -68,5 +71,6 @@ Never take a size from one.
 - **David's folder of car papers has no European owner's manual**, only the two American ones.
 - **`myportalcontent.toyota-europe.com`** (European owner's manuals) refuses robots.txt, and **`australiancar.reviews`** (engine descriptions) refuses our fetcher. Leave both alone.
 - **Toyota's emergency response guide** for Australia (ERG300E, with a Prius V page) answers 301 to nowhere. It shows places, no sizes.
+- **NHTSA's reports and photos** of the three Prius v tests, with sharp pictures of the whole underbody before the crash (`v08106P024` and `P026`), are public domain. But their host, `nrd-static.nhtsa.dot.gov`, answers 403 for robots.txt, so agents stay out. **A person can open them in a browser**, and it would help the rear axle, exhaust, and tank most: search for test 8106 at <https://www.nhtsa.gov/research-data/research-testing-databases>.
 - **SAE papers** cost money. These would help most: 2009-01-1061 (the 2ZR-FXE) and 2009-01-0726 (the P410). A library may have them.
 - **`enginetechspecs.com`, `tractortechspecs.com`, `cartimeline.com`**: written by a machine, or mixed from several engines. They contradict Toyota on valves, brakes, and steering.

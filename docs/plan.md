@@ -12,7 +12,7 @@ Written on 2026-12-30, with 81 of 1,883 named parts placed and 62 with only a sh
 
 ## The order
 
-1. **The frame (1 run, before all else).** One page with the hard points, in the car's axes, each with its error: hubs, strut tops, subframe, engine, transaxle, inverter, tank, seat rails, hinges. Every assembly starts from it, or else parallel agents build things that don't meet. The brakes and [engine-bay.md](measurements/engine-bay.md) give about half of it today.
+1. **The frame: done.** [frame/](../frame/CLAUDE.md) has the hard points in the car's axes, each with its error. Every assembly starts from it, or else parallel agents build things that don't meet. Weak or empty: pedals, exhaust, fuel tank, both batteries, seat bolts, and the heights under the car.
 2. **Tools that serve many parts (5 runs, in parallel)**: an app that loads by assembly, and a first test on the phone; a generator for boxes with plugs and feet (about 100 sealed units); connectors and springs; brackets from a short description; more clip and special bolt sizes from makers' lists.
 3. **Maintenance (about 14 runs)**: coolant, oil and filter, intake, spark plugs, 12 V battery, inverter cooling, cabin filter, wipers and washers, lamps, under covers, brake lines and pedal.
 4. **What moves (about 12)**: suspension, steering, drive shafts, engine inside, transaxle, doors, hood, tailgate, seats.
@@ -49,7 +49,7 @@ With the frame (1) and the tools (5), that's 61.
 
 Best first, by how many parts it reaches. Prices were read on 2026-12-30.
 
-1. **A day at Toyota's own site, 20 EUR** ([toyota-tech.eu](https://toyota-tech.eu/OnlineSubscriptions.aspx), eight for two hours). Body dimensions put the frame's points from centimeters to a few millimeters, so **every place in the car gets better**, and the 204 body parts get a source. Also torques and removal steps for all assemblies, and connector views. Do it once the frame's page exists, so the list of questions is complete.
+1. **A day at Toyota's own site, 20 EUR** ([toyota-tech.eu](https://toyota-tech.eu/OnlineSubscriptions.aspx), eight for two hours). Body dimensions would bring about 70 of the frame's 118 points from centimeters to 5 to 20 mm, and the 204 body parts get a source. Also torques and removal steps for all assemblies, and connector views. The prepared list: [questions-for-toyota-tech.md](questions-for-toyota-tech.md).
 2. **toyotaepc.com's offline catalog of this car, 19 USD once** ([pricing](https://toyotaepc.com/pricing)). By chassis number: quantities, and which parts fit. It would settle the 166 named parts that are open, and which of the 460 drawn fasteners this car has. **It has no sizes**, so no grade gets better. Whether its terms let agents read the file isn't checked.
 3. **toyotaepc.com's repair manual for this car, 29 USD a year** (19 for a close match). Torques and steps, like in 1, without body dimensions as far as its page says. Only if 1 doesn't work out.
 4. **Free: makers' lists.** Three shops' lists of clips gave 24 shapes in this run. Still open: 59 special bolts (90119), 49 (90105), 34 clips, and 29 nuts (90179), whose numbers give at most a diameter.
@@ -58,14 +58,7 @@ Best first, by how many parts it reaches. Prices were read on 2026-12-30.
 
 ## Questions for the day at Toyota's site
 
-Add to this list while you work. Answers go into `measurements/`, in our own words, and nothing else is copied.
-
-- Body dimensions: strut tops, front and rear subframe bolts, engine mounts, rear axle pivots and spring seats, seat rails, door hinges and strikers, hood and tailgate hinges, tank straps
-- Suspension: travel, alignment, spring lengths. Steering: the rack's travel in mm
-- Engine: rod length, valve sizes, chain and sprocket teeth, how far it leans
-- Transaxle: final drive teeth. Inverter: height and mounting bolts
-- Torques and one-time bolts for all assemblies in "Maintenance"
-- Where the wiring runs, and which connector is where
+In [questions-for-toyota-tech.md](questions-for-toyota-tech.md), ranked by what they'd place. Add yours there while you work.
 
 ## Risks
 

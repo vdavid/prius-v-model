@@ -1,0 +1,56 @@
+{
+  "toyota-de-prius-plus-rescue": {
+    "title": "Toyota Germany's rescue sheet for the Prius+ from 2012: side view and top view, drawn to scale",
+    "url": "https://www.toyota.de/zubehoer-service/fahrzeuginformationen/rettungsdatenblaetter",
+    "license": "Toyota's, all rights reserved. Numbers read off it only, never the drawing",
+    "note": "The seven-seat car with the battery in the console. Its lines are exact, its colored boxes are symbols. frame/CLAUDE.md says how to read it"
+  },
+  "nhtsa-8106": {
+    "title": "NHTSA crash test 8106, 2013 Prius v into a barrier: places measured before the test",
+    "url": "https://nrd.api.nhtsa.dot.gov/nhtsa/vehicle/api/v1/vehicle-database-test-results/get-vehicle-detail-info/1/8106",
+    "license": "US government work, public domain",
+    "note": "The American car from before the facelift, 4,615 mm long: 905 behind the rear axle. Doors and steering wheel repeat within 10 mm between labs, engine and firewall don't"
+  },
+  "transport-canada": {
+    "title": "Transport Canada's vehicle specifications, 2012 Prius v, through NHTSA's vPIC",
+    "url": "https://vpic.nhtsa.dot.gov/api/vehicles/GetCanadianVehicleSpecifications/?Year=2015&Make=Toyota&Model=Prius&units=Metric&format=json",
+    "license": "Public data",
+    "note": "In whole centimeters"
+  },
+  "frame-photos": {
+    "title": "Photos of used parts with this car's numbers at autoparts-24.com: subframe 51201-12442, rear beam 42101-64010, lower arm 48068-12300",
+    "url": "https://autoparts-24.com/oem/51201-12442/",
+    "license": "The sellers' photos, private use only. Numbers fitted to them, never the photos",
+    "note": "Fitted by frame/subframe.mjs, beam.mjs, and arm.mjs"
+  },
+  "spark-plug-photos": {
+    "title": "The fit of the spark plug area, assemblies/spark-plug-area/photos.mjs",
+    "license": "Private photos, numbers only",
+    "note": "Its layout.json has the places"
+  },
+  "prius-under-bonnet": {
+    "title": "\"Prius under bonnet\", a phone scan by TheHybridFix.Co.uk",
+    "url": "https://sketchfab.com/3d-models/prius-under-bonnet-5e6a2be323f343528b86700c66681cd4",
+    "license": "CC BY-NC-SA 4.0. Measurements only, no geometry",
+    "note": "Another Prius. docs/measurements/engine-bay.md says what carries over"
+  },
+  "prius-v-lhd-photo": {
+    "title": "Photo of a 2012 Prius v's engine bay",
+    "url": "https://wildsau.ca/2012/06/2012-toyota-prius-v/",
+    "license": "Unknown, private use only"
+  },
+  "car-logger-car": {
+    "title": "The 3D car in car-logger, after \"2012 Toyota Prius V\" by Nieve5677",
+    "url": "https://github.com/vdavid/car-logger",
+    "license": "CC BY 4.0, and its origin is doubtful",
+    "note": "Drawn, never measured. 100 mm too long between the axles and 4% too high: scaled back before use"
+  },
+  "hjdp": {
+    "title": "HJDP, a maker of drive shafts, for 43420-12A60. Search excerpt only",
+    "url": "https://ms.jnhjdp.com/product/43420-12a60-front-left-right-cv-axle-assembly-for-lexus-ct200h-toyota-prius-hjdp",
+    "license": "Facts only"
+  },
+  "parts-list": {
+    "title": "Our own parts list, with its sources there"
+  }
+}

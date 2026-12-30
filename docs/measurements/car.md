@@ -7,7 +7,7 @@ From `toyota-uk-prius-plus-2020` p2 (Prius+, 2020, Europe) unless it says otherw
 - Length: 4,645 mm, and Toyota Sweden says the same (`toyota-se-prius-plus-2018-09` p4). `toyota-uk-prius-plus-2013` p13 has 4,615 mm: that's the car before the 2015 facelift. Japan's 2016 car is 4,630 mm, or 4,645 mm with the touring package (`toyota-jp-prius-alpha-2016` p1).
 - Width: 1,775 mm. Height: 1,575 mm, or 1,600 mm with the panoramic roof (`toyota-uk-prius-plus-2013` p13, `toyota-us-prius-v-my17` p554).
 - Wheelbase: 2,780 mm
-- Overhang: **front 920 mm, rear 945 mm** (`toyota-se-prius-plus-2018-09` p5). With the wheelbase that's exactly 4,645. The British sheet still has 930 and 905, which add up to the old car's 4,615 (`toyota-uk-prius-plus-2013` p13).
+- Overhang: **front 945 mm, rear 920 mm** (`toyota-se-prius-plus-2018-09` p5). With the wheelbase that's exactly 4,645. In that drawing the car faces right, so the 920 on the left is the rear one. The British sheet still has 930 and 905, the old car's, which add up to 4,615 (`toyota-uk-prius-plus-2013` p13): the facelift added 15 mm at each end.
 - Track with 16-inch wheels: front 1,540 mm, rear 1,545 mm. With 17-inch: 1,530 and 1,535 mm.
 - Ground clearance: 145 mm
 
@@ -30,5 +30,5 @@ From `toyota-uk-prius-plus-2020` p2 (Prius+, 2020, Europe) unless it says otherw
 
 ## Missing
 
-- Where anything is mounted: body points, engine mounts, subframe
+- Where things are mounted, better than in [the frame](../../frame/CLAUDE.md), which has it to a few centimeters
 - Door, hood, and tailgate opening angles

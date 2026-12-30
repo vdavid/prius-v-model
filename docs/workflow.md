@@ -22,7 +22,7 @@ Bolts, nuts, clips, and seals may already have a shape: `go run ./cmd/factory sh
 6. **Collect sizes**: by part number in [part-sizes.md](part-sizes.md), from documents in [measurements/](measurements/) and [sources.md](sources.md), and for bolts in [fasteners.md](fasteners.md). When sources disagree, keep both, and say which one you build with.
 7. **Write down motion and removal**: what moves against what, around which axis, how far, and what drives it. Then what comes off first, and which bolts hold it.
 8. **`go run ./cmd/parts check`**, then commit, before you model. Changed the list by script? `go run ./cmd/parts fmt parts/<system>.json` lays it out as before.
-9. **Model it** by [modeling.md](modeling.md). Set `nodes` and an honest `accuracy`.
+9. **Place it by [the frame](../frame/CLAUDE.md)**: `go run ./cmd/frame list <region>`. Add the points you need, and better ones that you find. Then **model it** by [modeling.md](modeling.md). Set `nodes` and an honest `accuracy`.
 10. **`check` and `status` again**, commit, push, and report the numbers before and after.
 
 ## What to watch for

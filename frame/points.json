@@ -1,0 +1,638 @@
+{
+	"unit": "mm",
+	"regions": {
+		"wheels": {"name": "Hubs and wheels", "sections": ["4103", "4303", "4102", "4705", "4707"]},
+		"front-suspension": {"name": "Front struts, lower arms, and the subframe", "sections": ["4802", "4803", "5102"]},
+		"steering": {"name": "Rack, column, and steering wheel", "sections": ["4501", "4504", "4505"]},
+		"pedals": {"name": "Pedals", "sections": ["4701", "7801", "4601"]},
+		"engine": {"name": "Engine, its mounts, and what sits on it", "sections": ["1104", "1105", "1107", "1301", "1302", "1501", "1502", "1601", "1701", "1703", "1901", "2211", "2501"]},
+		"transaxle": {"name": "Transaxle and drive shafts", "sections": ["3901", "4302"]},
+		"inverter": {"name": "Inverter and its cooling", "sections": ["8431", "8432"]},
+		"front-end": {"name": "Radiator, hood, and front bumper", "sections": ["1603", "5201", "5301", "5302", "5303", "8718"]},
+		"cowl": {"name": "Windshield, cowl, and wipers", "sections": ["5503", "8501"]},
+		"rear-axle": {"name": "Rear beam, springs, and dampers", "sections": ["4804"]},
+		"exhaust": {"name": "Exhaust line", "sections": ["1702"]},
+		"fuel": {"name": "Fuel tank and filler", "sections": ["7701"]},
+		"batteries": {"name": "Hybrid battery and 12 V battery", "sections": ["8201", "7402"]},
+		"cabin": {"name": "Seats", "sections": ["7101", "7102", "7104"]},
+		"doors": {"name": "Doors and tailgate", "sections": ["6701", "6703", "6704", "6705", "6706", "6707", "6708", "6709"]},
+		"body": {"name": "Outside of the body", "sections": ["5202", "5304", "5305", "5801", "6101", "6104"]}
+	},
+	"points": [
+		{
+			"id": "front-wheel-center", "region": "wheels",
+			"what": "Middle of the front tire, on the wheel's axis",
+			"at": [770, 326, 1390], "error": [3, 3, 3], "mirror": true, "axis": [1, 0, 0],
+			"basis": "published", "source": "toyota-uk-prius-plus-2020",
+			"why": "Half the track and half the wheelbase. The height is the unloaded tire's, as in the brakes' model"
+		},
+		{
+			"id": "front-wheel-seat", "region": "wheels",
+			"what": "Where the front wheel presses on the disc's hat, on the axis",
+			"at": [809, 326, 1390], "error": [5, 3, 3], "mirror": true, "axis": [1, 0, 0],
+			"basis": "published", "source": "toyota-uk-prius-plus-2020 parts-list",
+			"why": "Track plus the rim's 39 mm offset. Same as layout.json of the brakes"
+		},
+		{
+			"id": "rear-wheel-center", "region": "wheels",
+			"what": "Middle of the rear tire, on the wheel's axis",
+			"at": [772.5, 326, -1390], "error": [3, 3, 3], "mirror": true, "axis": [1, 0, 0],
+			"basis": "published", "source": "toyota-uk-prius-plus-2020",
+			"why": "As in front"
+		},
+		{
+			"id": "rear-wheel-seat", "region": "wheels",
+			"what": "Where the rear wheel presses on the disc's hat, on the axis",
+			"at": [811.5, 326, -1390], "error": [5, 3, 3], "mirror": true, "axis": [1, 0, 0],
+			"basis": "published", "source": "toyota-uk-prius-plus-2020 parts-list",
+			"why": "As in front"
+		},
+		{
+			"id": "lower-ball-joint", "region": "front-suspension",
+			"what": "Middle of the ball joint under the knuckle",
+			"at": [705, 192, 1400], "error": [20, 25, 20], "mirror": true,
+			"basis": "estimated", "source": "reasoning frame-photos",
+			"why": "Just clear of the brake disc's inner face and its shield, and as low as the rim allows. 10 mm ahead of the axle follows from the 6.5 degree caster"
+		},
+		{
+			"id": "strut-top", "region": "front-suspension",
+			"what": "Middle of the strut's upper bearing, on the steering axis",
+			"at": [546, 910, 1318], "error": [35, 45, 30], "mirror": true,
+			"basis": "estimated", "source": "reasoning toyota-eu-prius-plus-chassis prius-under-bonnet",
+			"why": "From the ball joint up along the steering axis: 6.5 degrees caster is published, 12.5 +- 2 inward is usual for such a strut. The height is a guess below the cowl. The sheet metal in front of the tower in the scan, x 490 to 590, agrees"
+		},
+		{
+			"id": "lower-arm-front-pivot", "region": "front-suspension",
+			"what": "Middle of the arm's front bushing, whose axis runs along the car",
+			"at": [310, 205, 1362], "error": [25, 30, 25], "mirror": true, "axis": [0, 0, 1],
+			"basis": "fitted", "source": "frame-photos",
+			"why": "Placed as one piece with the arm and the subframe, from the ball joint inward. If that joint moves, all of them move with it. Within the arm: +-15"
+		},
+		{
+			"id": "lower-arm-rear-pivot", "region": "front-suspension",
+			"what": "Middle of the arm's rear bushing, whose bolt stands upright",
+			"at": [342, 205, 1051], "error": [25, 30, 25], "mirror": true, "axis": [0, 1, 0],
+			"basis": "fitted", "source": "frame-photos",
+			"why": "Placed as one piece with the arm and the subframe, from the ball joint inward. If that joint moves, all of them move with it. Within the arm: +-13"
+		},
+		{
+			"id": "subframe-front-mount", "region": "front-suspension",
+			"what": "Top of the subframe's front post, where it's bolted to the body",
+			"at": [425, 389, 1256], "error": [30, 45, 35], "mirror": true, "axis": [0, 1, 0],
+			"basis": "fitted", "source": "frame-photos",
+			"why": "Placed as one piece with the arm and the subframe, from the ball joint inward. If that joint moves, all of them move with it. Within the subframe: x +-8, y +-35, z +-25"
+		},
+		{
+			"id": "subframe-rear-mount", "region": "front-suspension",
+			"what": "Top of the subframe's rear tube, where it's bolted to the body",
+			"at": [314, 211, 954], "error": [25, 35, 25], "mirror": true, "axis": [0, 1, 0],
+			"basis": "fitted", "source": "frame-photos",
+			"why": "Placed as one piece with the arm and the subframe, from the ball joint inward. If that joint moves, all of them move with it. Within the subframe: x +-4, y +-18, z +-6"
+		},
+		{
+			"id": "subframe-rail-bolts", "region": "front-suspension",
+			"what": "Middle between the two holes at the subframe's front corner, where the side rail to the front member starts",
+			"at": [371, 197, 1395], "error": [30, 60, 30], "mirror": true, "axis": [0, 1, 0],
+			"basis": "fitted", "source": "frame-photos",
+			"why": "Placed as one piece with the arm and the subframe, from the ball joint inward. If that joint moves, all of them move with it. Within the subframe: x +-8, y unsure, z +-10"
+		},
+		{
+			"id": "rack-mount-bolt", "region": "steering",
+			"what": "Bolt that holds the steering gear on the subframe, at its upper face",
+			"at": [243, 224, 1129], "error": [20, 35, 25], "mirror": true, "axis": [0, 1, 0],
+			"basis": "fitted", "source": "frame-photos catalog",
+			"why": "Placed as one piece with the arm and the subframe, from the ball joint inward. If that joint moves, all of them move with it. Two bolts in the drawing, and one hole of that size on each side. Within the subframe: x +-3, z +-5"
+		},
+		{
+			"id": "rack-end-joint", "region": "steering",
+			"what": "Inner ball joint, where the tie rod leaves the rack, steering straight",
+			"at": [300, 260, 1135], "error": [45, 45, 55], "mirror": true,
+			"basis": "estimated", "source": "frame-photos reasoning",
+			"why": "The rack lies beside its two bolts, and nobody says on which side or how far. The boot is 182 mm long, so the joint is just outside the housing"
+		},
+		{
+			"id": "tie-rod-end", "region": "steering",
+			"what": "Outer ball joint, on the knuckle's arm",
+			"at": [680, 260, 1265], "error": [30, 45, 40], "mirror": true,
+			"basis": "estimated", "source": "catalog reasoning",
+			"why": "The arm points to the rear in the drawing. Length by eye, about 125 mm"
+		},
+		{
+			"id": "steering-column-lower-joint", "region": "steering",
+			"what": "Universal joint at the lower end of the column",
+			"at": [null, null, null], "error": [null, null, null],
+			"basis": "estimated", "source": "catalog",
+			"why": "The drawing shows an intermediate shaft with two joints, without a size"
+		},
+		{
+			"id": "steering-wheel-center", "region": "steering",
+			"what": "Middle of the steering wheel's hub",
+			"at": [370, 1000, 455], "error": [20, 45, 30],
+			"basis": "published", "source": "nhtsa-8106 toyota-de-prius-plus-rescue",
+			"why": "z is measured on a 2013 Prius v, 2,750 mm from the rear end, less a rear overhang of 905. It counts 415 mm from hub to headliner too, which gives y 965. x is from the rescue drawing. The wheel can be moved, and nobody says how it stood",
+			"also": [{"at": [377, 1043, 470], "source": "toyota-de-prius-plus-rescue", "why": "Middle of the airbag's symbol"}]
+		},
+		{
+			"id": "steering-column-axis", "region": "steering",
+			"what": "How far the column leans",
+			"at": [null, null, null], "error": [null, null, null],
+			"basis": "estimated", "source": "reasoning",
+			"why": "About 20 to 25 degrees in cars like this. No source"
+		},
+		{
+			"id": "brake-pedal-pad", "region": "pedals",
+			"what": "Middle of the brake pedal's pad, at rest",
+			"at": [330, 480, 900], "error": [50, 60, 70],
+			"basis": "estimated", "source": "car-logger-car reasoning",
+			"why": "By eye, left of the column's foot. The dash panel is about 1,180 in front of it"
+		},
+		{
+			"id": "accelerator-pad", "region": "pedals",
+			"what": "Middle of the accelerator pedal",
+			"at": [230, 440, 920], "error": [60, 70, 80],
+			"basis": "estimated", "source": "reasoning",
+			"why": "Right of the brake pedal"
+		},
+		{
+			"id": "parking-brake-pad", "region": "pedals",
+			"what": "Middle of the parking brake's pedal, released",
+			"at": [550, 520, 930], "error": [70, 80, 80],
+			"basis": "estimated", "source": "reasoning",
+			"why": "Far left in the footwell"
+		},
+		{
+			"id": "pedal-pivots", "region": "pedals",
+			"what": "Shafts that the pedals turn on",
+			"at": [null, null, null], "error": [null, null, null],
+			"basis": "estimated", "source": "reasoning",
+			"why": "Never seen in a source"
+		},
+		{
+			"id": "cylinder-1", "region": "engine",
+			"what": "Cylinder 1's axis at the head cover's rim",
+			"at": [-268.2, 774, 1481], "error": [12, 30, 20], "axis": [0, 0.99, -0.139],
+			"basis": "fitted", "source": "prius-under-bonnet spark-plug-photos",
+			"why": "From the fit of the spark plug area: used heads and head covers, and two photos of the bay, one of this very car. y counts from the ground of the scanned Prius, whose axle sits about 25 mm lower than here, so the engine may be up to 25 mm higher. Between two cylinders: 87.5 +- 0.5"
+		},
+		{
+			"id": "cylinder-2", "region": "engine",
+			"what": "Cylinder 2's axis at the head cover's rim",
+			"at": [-180.7, 774, 1481], "error": [12, 30, 20], "axis": [0, 0.99, -0.139],
+			"basis": "fitted", "source": "prius-under-bonnet spark-plug-photos",
+			"why": "From the fit of the spark plug area: used heads and head covers, and two photos of the bay, one of this very car. y counts from the ground of the scanned Prius, whose axle sits about 25 mm lower than here, so the engine may be up to 25 mm higher. Between two cylinders: 87.5 +- 0.5"
+		},
+		{
+			"id": "cylinder-3", "region": "engine",
+			"what": "Cylinder 3's axis at the head cover's rim",
+			"at": [-93.2, 774, 1481], "error": [12, 30, 20], "axis": [0, 0.99, -0.139],
+			"basis": "fitted", "source": "prius-under-bonnet spark-plug-photos",
+			"why": "From the fit of the spark plug area: used heads and head covers, and two photos of the bay, one of this very car. y counts from the ground of the scanned Prius, whose axle sits about 25 mm lower than here, so the engine may be up to 25 mm higher. Between two cylinders: 87.5 +- 0.5"
+		},
+		{
+			"id": "cylinder-4", "region": "engine",
+			"what": "Cylinder 4's axis at the head cover's rim",
+			"at": [-5.7, 774, 1481], "error": [12, 30, 20], "axis": [0, 0.99, -0.139],
+			"basis": "fitted", "source": "prius-under-bonnet spark-plug-photos",
+			"why": "From the fit of the spark plug area: used heads and head covers, and two photos of the bay, one of this very car. y counts from the ground of the scanned Prius, whose axle sits about 25 mm lower than here, so the engine may be up to 25 mm higher. Between two cylinders: 87.5 +- 0.5"
+		},
+		{
+			"id": "crank-axis", "region": "engine",
+			"what": "Crankshaft's axis, halfway between cylinders 2 and 3",
+			"at": [-137, 439, 1537], "error": [15, 45, 38], "axis": [1, 0, 0],
+			"basis": "estimated", "source": "prius-under-bonnet toyota-club-zr reasoning",
+			"why": "339 +- 25 mm from the head cover's rim along the cylinders (half the stroke, rod, piston, and head, the last three estimated), then 8 mm to the front. The engine leans 8 +- 4 degrees to the rear by the fit"
+		},
+		{
+			"id": "engine-front", "region": "engine",
+			"what": "Foremost point of the engine with its intake",
+			"at": [null, null, 1870], "error": [null, null, 25],
+			"basis": "measured", "source": "prius-under-bonnet",
+			"why": "The intake manifold's front in the scan",
+			"also": [{"at": [null, null, 1875], "source": "nhtsa-8106", "why": "Measured on a Prius v, 4,170 from the rear end. But two labs disagree by 140 mm on the same measure of a 2010 Prius, so it's only a hint that the bay sits at the same place in both cars"}]
+		},
+		{
+			"id": "oil-cap", "region": "engine",
+			"what": "Top of the oil filler cap",
+			"at": [-255, 838, 1545], "error": [8, 25, 18],
+			"basis": "measured", "source": "prius-under-bonnet",
+			"why": "The same cover as ours"
+		},
+		{
+			"id": "engine-mount-right", "region": "engine",
+			"what": "Bolt on top of the engine's right mount",
+			"at": [-410, 790, 1677], "error": [40, 28, 30],
+			"basis": "measured", "source": "prius-under-bonnet",
+			"why": "The photo of a Prius v has it 38 mm farther to the left, or one of the two points is misread",
+			"also": [{"at": [-393, 786, 1677], "source": "prius-v-lhd-photo", "why": "If the photo is right"}]
+		},
+		{
+			"id": "engine-mount-rear", "region": "engine",
+			"what": "Middle between the four holes for the rear mount, on the subframe's upper face",
+			"at": [80, 243, 1163], "error": [25, 40, 30], "axis": [0, 1, 0],
+			"basis": "fitted", "source": "frame-photos catalog",
+			"why": "Placed as one piece with the arm and the subframe, from the ball joint inward. If that joint moves, all of them move with it. The mount's foot has two bolts and two nuts in the drawing. Within the subframe: x +-3, z +-5"
+		},
+		{
+			"id": "engine-mount-front", "region": "engine",
+			"what": "Mount on the front member, below the radiator",
+			"at": [null, null, null], "error": [null, null, null],
+			"basis": "estimated", "source": "catalog",
+			"why": "The drawing shows two bolts from below. No photo with a scale yet"
+		},
+		{
+			"id": "engine-mount-left", "region": "engine",
+			"what": "Mount on top of the transaxle, at the left side rail",
+			"at": [null, null, null], "error": [null, null, null],
+			"basis": "estimated", "source": "catalog",
+			"why": "Hidden below the control unit in every photo. The rail is near x 425, as the subframe's posts"
+		},
+		{
+			"id": "transaxle-face", "region": "transaxle",
+			"what": "Where engine and transaxle meet, on the crank's axis",
+			"at": [55, 439, 1537], "error": [25, 45, 38], "axis": [1, 0, 0],
+			"basis": "estimated", "source": "reasoning prius-under-bonnet",
+			"why": "Cylinder 4, half a bore, a wall, and the block's rear edge"
+		},
+		{
+			"id": "transaxle-left-end", "region": "transaxle",
+			"what": "Left end of the case, on the crank's axis",
+			"at": [427, 439, 1537], "error": [40, 45, 38], "axis": [1, 0, 0],
+			"basis": "published", "source": "toyota-evs24-p410",
+			"why": "372 mm from the face. About 410 with the oil pump",
+			"also": [{"at": [465, 439, 1537], "source": "toyota-evs24-p410", "why": "Read off its section, with the oil pump"}]
+		},
+		{
+			"id": "counter-shaft", "region": "transaxle",
+			"what": "Second shaft",
+			"at": [null, null, null], "error": [null, null, null], "axis": [1, 0, 0],
+			"basis": "estimated", "source": "toyota-evs24-p410",
+			"why": "165 mm from the first shaft and 136 from the third, so it's above or below the line between them, and nobody shows which"
+		},
+		{
+			"id": "differential-axis", "region": "transaxle",
+			"what": "Third shaft, which turns the drive shafts, in the middle of the case around it",
+			"at": [165, 305, 1390], "error": [50, 35, 30], "axis": [1, 0, 0],
+			"basis": "estimated", "source": "maguire-gen3 reasoning",
+			"why": "About 200 mm behind and below the first shaft in a photo, +-20. With the crank where it is, that's level with the hubs, as it should be. x follows from the left drive shaft's length"
+		},
+		{
+			"id": "drive-shaft-outer-joint", "region": "transaxle",
+			"what": "Middle of the outer joint, on the steering axis",
+			"at": [678, 326, 1384], "error": [20, 10, 15], "mirror": true,
+			"basis": "estimated", "source": "reasoning",
+			"why": "Where the steering axis passes the hub's height, so that it only bends when steering"
+		},
+		{
+			"id": "drive-shaft-inner-joint-left", "region": "transaxle",
+			"what": "Middle of the left inner joint",
+			"at": [315, 312, 1390], "error": [50, 35, 30],
+			"basis": "estimated", "source": "hjdp reasoning",
+			"why": "A replacement is 625 mm long, pushed together, from end to end. Search excerpt only"
+		},
+		{
+			"id": "drive-shaft-inner-joint-right", "region": "transaxle",
+			"what": "Middle of the right inner joint",
+			"at": [10, 312, 1390], "error": [70, 35, 30],
+			"basis": "estimated", "source": "reasoning",
+			"why": "Right beside the case around the differential"
+		},
+		{
+			"id": "inverter-top-center", "region": "inverter",
+			"what": "Middle of the housing's upper face",
+			"at": [337, 785, 1830], "error": [10, 25, 18],
+			"basis": "measured", "source": "prius-under-bonnet",
+			"why": "The scan's other Prius, tested against a photo of a Prius v: within 3 mm across the view. Between two bolts: +-4. 325 wide, 218 deep. It slopes 34 mm down to the front"
+		},
+		{
+			"id": "inverter-bolt-rear-right", "region": "inverter",
+			"what": "Upper cover's bolt, rear row, first from the right",
+			"at": [193, 799, 1751], "error": [8, 25, 18],
+			"basis": "measured", "source": "prius-under-bonnet",
+			"why": "The scan's other Prius, tested against a photo of a Prius v: within 3 mm across the view. Between two bolts: +-4"
+		},
+		{
+			"id": "inverter-bolt-rear-left", "region": "inverter",
+			"what": "Upper cover's bolt, rear row, last",
+			"at": [492, 800, 1754], "error": [8, 25, 18],
+			"basis": "measured", "source": "prius-under-bonnet",
+			"why": "The scan's other Prius, tested against a photo of a Prius v: within 3 mm across the view. Between two bolts: +-4"
+		},
+		{
+			"id": "inverter-feet", "region": "inverter",
+			"what": "Where the inverter is bolted to its bracket",
+			"at": [null, null, null], "error": [null, null, null],
+			"basis": "estimated", "source": "prius-under-bonnet",
+			"why": "Below what the scan sees"
+		},
+		{
+			"id": "inverter-tank-cap", "region": "inverter",
+			"what": "Cap of its coolant tank",
+			"at": [345, 882, 1563], "error": [8, 25, 18],
+			"basis": "measured", "source": "prius-under-bonnet",
+			"why": "The same tank as ours. Within 6 mm in the photo of a Prius v"
+		},
+		{
+			"id": "radiator-center", "region": "front-end",
+			"what": "Middle of the radiator's core",
+			"at": [0, 440, 1945], "error": [80, 60, 45],
+			"basis": "estimated", "source": "prius-under-bonnet reasoning",
+			"why": "Behind the clips of its cover (z 1,970) and in front of the air filter box (z 1,914). Its size isn't published"
+		},
+		{
+			"id": "front-member-mounts", "region": "front-end",
+			"what": "Bolts of the front member under the radiator",
+			"at": [null, null, null], "error": [null, null, null],
+			"basis": "estimated", "source": "catalog",
+			"why": "Eight bolts in the drawing"
+		},
+		{
+			"id": "hood-hinge", "region": "front-end",
+			"what": "The hood's hinge pin",
+			"at": [650, 960, 1330], "error": [50, 60, 60], "mirror": true, "axis": [1, 0, 0],
+			"basis": "estimated", "source": "car-logger-car toyota-de-prius-plus-rescue",
+			"why": "Behind the hood's rear edge, which is at z 1,430 at the side in the rescue drawing. In the 3D car: z 1,268, y 1,057, at the sheet's edge"
+		},
+		{
+			"id": "front-bumper", "region": "front-end",
+			"what": "Foremost point of the car",
+			"at": [0, 540, 2335], "error": [5, 60, 8],
+			"basis": "published", "source": "toyota-se-prius-plus-2018-09",
+			"why": "Front overhang 945 mm"
+		},
+		{
+			"id": "washer-cap", "region": "front-end",
+			"what": "Cap of the washer tank",
+			"at": [-458, 788, 1905], "error": [8, 28, 18],
+			"basis": "measured", "source": "prius-under-bonnet",
+			"why": "Within 5 mm in the photo of a Prius v"
+		},
+		{
+			"id": "windshield-lower-middle", "region": "cowl",
+			"what": "The glass' lower edge at the car's middle, under the cowl's cover",
+			"at": [0, 1015, 1310], "error": [3, 45, 60],
+			"basis": "estimated", "source": "toyota-de-prius-plus-rescue car-logger-car transport-canada",
+			"why": "Three sources, up to 125 mm apart. The outer ones may mean another edge: the drawing the cowl's, and Transport Canada the first glass one sees",
+			"also": [{"at": [0, 1050, 1342], "source": "toyota-de-prius-plus-rescue", "why": "Where the outline turns into the glass"}, {"at": [0, 1011, 1355], "source": "car-logger-car", "why": "The lower edge of its glass, scaled to the real wheelbase and height"}, {"at": [0, null, 1230], "source": "transport-canada", "why": "1,090 mm from the front bumper, for the car from before the facelift, whose overhang was 930"}]
+		},
+		{
+			"id": "windshield-lower-corner", "region": "cowl",
+			"what": "The glass' lower corner",
+			"at": [690, 1010, 1224], "error": [30, 45, 45], "mirror": true,
+			"basis": "estimated", "source": "toyota-de-prius-plus-rescue",
+			"why": "The arc's end in the view from above"
+		},
+		{
+			"id": "windshield-upper-middle", "region": "cowl",
+			"what": "The glass' upper edge at the car's middle",
+			"at": [0, 1422, 425], "error": [3, 25, 35],
+			"basis": "estimated", "source": "toyota-de-prius-plus-rescue car-logger-car",
+			"why": "Two sources that agree within 25 mm",
+			"also": [{"at": [0, 1421, 407], "source": "car-logger-car", "why": "Scaled as above"}]
+		},
+		{
+			"id": "windshield-upper-corner", "region": "cowl",
+			"what": "The glass' upper corner",
+			"at": [609, 1385, 394], "error": [35, 40, 45], "mirror": true,
+			"basis": "estimated", "source": "toyota-de-prius-plus-rescue",
+			"why": "Read off the view from above. y from the side view"
+		},
+		{
+			"id": "wiper-pivot-left", "region": "cowl",
+			"what": "The left wiper's shaft, at the arm",
+			"at": [600, 977, 1306], "error": [20, 30, 22],
+			"basis": "fitted", "source": "spark-plug-photos",
+			"why": "From the fit of the spark plug area: photos of the used linkage laid into photos of the bay. y as for the engine",
+			"also": [{"at": [470, null, 1344], "source": "car-logger-car", "why": "By trying axes until the blades followed the glass. The photos are better"}]
+		},
+		{
+			"id": "wiper-pivot-right", "region": "cowl",
+			"what": "The right wiper's shaft, at the arm",
+			"at": [206, 970, 1354], "error": [20, 30, 22],
+			"basis": "fitted", "source": "spark-plug-photos",
+			"why": "From the fit of the spark plug area: photos of the used linkage laid into photos of the bay. y as for the engine",
+			"also": [{"at": [160, null, 1398], "source": "car-logger-car", "why": "As on the left"}]
+		},
+		{
+			"id": "beam-bushing", "region": "rear-axle",
+			"what": "Middle of the beam's front bushing, which it swings on",
+			"at": [575, 312, -990], "error": [15, 45, 28], "mirror": true,
+			"basis": "fitted", "source": "frame-photos reasoning",
+			"why": "From three photos of used beams, one of them on a EUR pallet, whose size is a standard. 400 mm ahead of the hub's axis. The height on the parked car is a guess, level with the hubs +-45, and hardly changes z. The bolt's axis is slanted, and by how much isn't measured"
+		},
+		{
+			"id": "rear-spring-seat-lower", "region": "rear-axle",
+			"what": "Middle of the spring's lower seat, on the beam",
+			"at": [512, 209, -1344], "error": [15, 40, 30], "mirror": true,
+			"basis": "fitted", "source": "frame-photos reasoning",
+			"why": "From three photos of used beams, one of them on a EUR pallet, whose size is a standard. 46 mm ahead of the axle, below it"
+		},
+		{
+			"id": "rear-spring-seat-upper", "region": "rear-axle",
+			"what": "Middle of the spring's upper seat, on the body",
+			"at": [512, 440, -1335], "error": [35, 70, 50], "mirror": true,
+			"basis": "estimated", "source": "reasoning",
+			"why": "Straight above the lower one. The loaded spring's length is a guess, 230 mm"
+		},
+		{
+			"id": "rear-damper-lower", "region": "rear-axle",
+			"what": "The damper's lower bolt",
+			"at": [613, 206, -1442], "error": [18, 45, 40], "mirror": true, "axis": [1, 0, 0],
+			"basis": "fitted", "source": "frame-photos reasoning",
+			"why": "From three photos of used beams, one of them on a EUR pallet, whose size is a standard. In a fork behind the axle"
+		},
+		{
+			"id": "rear-damper-upper", "region": "rear-axle",
+			"what": "The damper's upper mount, on the body",
+			"at": [590, 620, -1470], "error": [50, 80, 60], "mirror": true,
+			"basis": "estimated", "source": "toyota-eu-prius-plus-chassis reasoning",
+			"why": "Toyota only says that it's 42 mm lower than in the Prius, and apart from the spring"
+		},
+		{
+			"id": "exhaust-manifold-flange", "region": "exhaust",
+			"what": "Where the front pipe starts, behind the engine",
+			"at": [null, null, null], "error": [null, null, null],
+			"basis": "estimated", "source": "catalog",
+			"why": "Two bolts with springs in the drawing"
+		},
+		{
+			"id": "exhaust-under-floor", "region": "exhaust",
+			"what": "The pipe's middle, halfway along the cabin",
+			"at": [0, 235, 400], "error": [70, 60, 150],
+			"basis": "estimated", "source": "car-logger-car",
+			"why": "By eye, from photos from below. It runs in the middle tunnel, below the hybrid battery"
+		},
+		{
+			"id": "exhaust-silencer", "region": "exhaust",
+			"what": "Middle of the rear silencer",
+			"at": [-300, 290, -1720], "error": [150, 80, 120],
+			"basis": "estimated", "source": "car-logger-car catalog",
+			"why": "By eye. It lies across the car, behind the axle"
+		},
+		{
+			"id": "fuel-tank-center", "region": "fuel",
+			"what": "Middle of the tank",
+			"at": [235, 290, -870], "error": [90, 70, 70],
+			"basis": "estimated", "source": "toyota-de-prius-plus-rescue",
+			"why": "The drawing has a box for it, under the second row, from x -170 to 640 and z -690 to -1,050. A symbol, so its edges aren't the tank's. Its box is higher than the tank can be: the floor is there"
+		},
+		{
+			"id": "fuel-tank-straps", "region": "fuel",
+			"what": "Bolts of the tank's straps",
+			"at": [null, null, null], "error": [null, null, null],
+			"basis": "estimated", "source": "catalog",
+			"why": "No source"
+		},
+		{
+			"id": "fuel-filler-door", "region": "fuel",
+			"what": "Middle of the filler's door",
+			"at": [870, 860, -1613], "error": [15, 25, 25],
+			"basis": "estimated", "source": "toyota-de-prius-plus-rescue",
+			"why": "A circle in both views. On the car's left"
+		},
+		{
+			"id": "hybrid-battery-floor", "region": "batteries",
+			"what": "Middle of the battery's 830 mm case, on the floor",
+			"at": [0, 345, 95], "error": [20, 50, 75],
+			"basis": "estimated", "source": "toyota-de-prius-plus-rescue car-logger-car",
+			"why": "In the console between the front seats. The drawing's box is only 525 mm long, so its ends say little",
+			"also": [{"at": [0, null, 138], "source": "toyota-de-prius-plus-rescue", "why": "Middle of the box"}, {"at": [0, null, 66], "source": "car-logger-car", "why": "By eye"}]
+		},
+		{
+			"id": "hybrid-battery-bolts", "region": "batteries",
+			"what": "Bolts that hold the battery on the floor",
+			"at": [null, null, null], "error": [null, null, null],
+			"basis": "estimated", "source": "reasoning",
+			"why": "No source. The battery's own holes are fitted in its assembly"
+		},
+		{
+			"id": "battery-12v-center", "region": "batteries",
+			"what": "Middle of the 12 V battery",
+			"at": [-690, 640, -1830], "error": [80, 130, 80],
+			"basis": "estimated", "source": "toyota-de-prius-plus-rescue car-logger-car",
+			"why": "Behind the right rear wheel. The drawing has it turned by about 12 degrees, and higher than the boot floor",
+			"also": [{"at": [-740, 900, -1878], "source": "toyota-de-prius-plus-rescue", "why": "Middle of the box"}, {"at": [-620, null, -1777], "source": "car-logger-car", "why": "By eye"}]
+		},
+		{
+			"id": "front-seat-hinge", "region": "cabin",
+			"what": "Where the front seat's back meets its cushion",
+			"at": [370, 507, -100], "error": [20, 45, 50], "mirror": true,
+			"basis": "estimated", "source": "toyota-de-prius-plus-rescue",
+			"why": "Read off the rescue drawing, which shows this car's seven seats. Heights: its seats are only outlines. The seat slides 260 mm and rises 60, and the drawing doesn't say where it stands"
+		},
+		{
+			"id": "second-row-hinge", "region": "cabin",
+			"what": "Where the second row's outer back meets its cushion",
+			"at": [424, 594, -920], "error": [25, 45, 45], "mirror": true,
+			"basis": "estimated", "source": "toyota-de-prius-plus-rescue",
+			"why": "Read off the rescue drawing, which shows this car's seven seats. Heights: its seats are only outlines. It slides 180 mm. The middle seat is at x 0. From the first row, the drawing has 820 where Toyota says 965 between the seats, so one of them isn't in its normal place"
+		},
+		{
+			"id": "third-row-hinge", "region": "cabin",
+			"what": "Where the third row's back meets its cushion",
+			"at": [262, 614, -1620], "error": [25, 45, 45], "mirror": true,
+			"basis": "estimated", "source": "toyota-de-prius-plus-rescue",
+			"why": "Read off the rescue drawing, which shows this car's seven seats. Heights: its seats are only outlines. The third row doesn't slide"
+		},
+		{
+			"id": "front-seat-rail-bolts", "region": "cabin",
+			"what": "The four bolts of each front seat",
+			"at": [null, null, null], "error": [null, null, null],
+			"basis": "estimated", "source": "catalog",
+			"why": "No source"
+		},
+		{
+			"id": "rear-seat-mounts", "region": "cabin",
+			"what": "Bolts of the second and third row",
+			"at": [null, null, null], "error": [null, null, null],
+			"basis": "estimated", "source": "catalog",
+			"why": "No source"
+		},
+		{
+			"id": "front-door-front-edge", "region": "doors",
+			"what": "The front door's front edge, at mid height",
+			"at": [870, 650, 927], "error": [20, 60, 12], "mirror": true,
+			"basis": "published", "source": "nhtsa-8106 toyota-de-prius-plus-rescue",
+			"why": "Measured on both sides of a 2013 Prius v: 3,232 mm from the rear end above, and 3,215 below. The drawing agrees within 10",
+			"also": [{"at": [870, 650, 925], "source": "toyota-de-prius-plus-rescue", "why": "The gap between fender and door"}]
+		},
+		{
+			"id": "front-door-rear-edge", "region": "doors",
+			"what": "The front door's rear edge, at mid height",
+			"at": [868, 650, -135], "error": [20, 60, 12], "mirror": true,
+			"basis": "published", "source": "nhtsa-8106 toyota-de-prius-plus-rescue",
+			"why": "2,151 mm from the rear end above, and 2,170 below",
+			"also": [{"at": [868, 650, -135], "source": "toyota-de-prius-plus-rescue", "why": "The gap between the doors"}]
+		},
+		{
+			"id": "front-door-hinge-axis", "region": "doors",
+			"what": "The front door's hinge line",
+			"at": [830, 650, 925], "error": [30, 120, 30], "mirror": true, "axis": [0, 1, 0],
+			"basis": "estimated", "source": "nhtsa-8106 reasoning",
+			"why": "Just inside its front edge. The two hinges' heights are unknown, and so is how much the line leans",
+			"also": [{"at": [838, null, 954], "source": "car-logger-car", "why": "At the sheet's edge"}]
+		},
+		{
+			"id": "rear-door-hinge-axis", "region": "doors",
+			"what": "The rear door's hinge line",
+			"at": [830, 650, -155], "error": [30, 120, 30], "mirror": true, "axis": [0, 1, 0],
+			"basis": "estimated", "source": "nhtsa-8106 reasoning",
+			"why": "As in front",
+			"also": [{"at": [832, null, -125], "source": "car-logger-car", "why": "At the sheet's edge"}]
+		},
+		{
+			"id": "tailgate-hinge", "region": "doors",
+			"what": "The tailgate's hinge pins",
+			"at": [450, 1480, -1790], "error": [130, 35, 45], "mirror": true, "axis": [1, 0, 0],
+			"basis": "estimated", "source": "toyota-de-prius-plus-rescue car-logger-car",
+			"why": "Under the roof's rear edge. How far apart they are is unknown",
+			"also": [{"at": [null, 1462, -1758], "source": "car-logger-car", "why": "Its hinge line"}]
+		},
+		{
+			"id": "tailgate-damper-top", "region": "doors",
+			"what": "The tailgate damper's end on the body",
+			"at": [524, 1377, -1720], "error": [60, 50, 50], "mirror": true,
+			"basis": "estimated", "source": "toyota-de-prius-plus-rescue",
+			"why": "A symbol, but drawn in both views"
+		},
+		{
+			"id": "rear-bumper", "region": "body",
+			"what": "Rearmost point of the car",
+			"at": [0, 460, -2310], "error": [5, 60, 8],
+			"basis": "published", "source": "toyota-se-prius-plus-2018-09",
+			"why": "Rear overhang 920 mm"
+		},
+		{
+			"id": "roof-top", "region": "body",
+			"what": "Highest point of the roof",
+			"at": [0, 1588, -480], "error": [5, 8, 100],
+			"basis": "published", "source": "toyota-se-prius-plus-2018-09 toyota-de-prius-plus-rescue",
+			"why": "1,575 mm above the ground that the parked car stands on, which is 13 mm above ours. z from the drawing"
+		},
+		{
+			"id": "body-side", "region": "body",
+			"what": "Widest point of the body, without mirrors",
+			"at": [887.5, null, null], "error": [3, null, null], "mirror": true,
+			"basis": "published", "source": "toyota-uk-prius-plus-2020",
+			"why": "1,775 mm wide. Where along the car isn't said"
+		},
+		{
+			"id": "rocker-lower-edge", "region": "body",
+			"what": "The body's lower edge between the wheels, at the car's middle",
+			"at": [790, 195, 0], "error": [60, 25, 100], "mirror": true,
+			"basis": "estimated", "source": "toyota-de-prius-plus-rescue",
+			"why": "y from the side view. It's nearly level"
+		}
+	],
+	"links": [
+		{"a": "front-wheel-center", "b": "rear-wheel-center", "mm": 2780, "within": 6, "source": "toyota-uk-prius-plus-2020", "why": "Wheelbase"},
+		{"a": "lower-arm-front-pivot", "b": "lower-arm-rear-pivot", "mm": 313, "within": 20, "source": "frame-photos", "why": "Within the arm"},
+		{"a": "lower-arm-rear-pivot", "b": "lower-ball-joint", "mm": 504, "within": 25, "source": "frame-photos", "why": "Within the arm: 349 along the car and 363 across it"},
+		{"a": "lower-arm-front-pivot", "b": "subframe-rail-bolts", "mm": 70, "within": 35, "source": "reasoning", "why": "The arm's front bushing sits in the subframe's front corner"},
+		{"a": "cylinder-1", "b": "cylinder-4", "mm": 262.5, "within": 1, "source": "toyota-club-zr", "why": "Three bores of 87.5"},
+		{"a": "transaxle-face", "b": "transaxle-left-end", "mm": 372, "within": 1, "source": "toyota-evs24-p410", "why": "The case's length"},
+		{"a": "beam-bushing", "b": "rear-wheel-seat", "mm": 465, "within": 25, "source": "frame-photos", "why": "400 along the car"},
+		{"a": "inverter-bolt-rear-right", "b": "inverter-bolt-rear-left", "mm": 299, "within": 5, "source": "prius-under-bonnet", "why": "In the scan"},
+		{"a": "front-door-front-edge", "b": "front-door-rear-edge", "mm": 1062, "within": 8, "source": "nhtsa-8106", "why": "The door's length"},
+		{"a": "front-bumper", "b": "rear-bumper", "mm": 4645, "within": 85, "source": "toyota-se-prius-plus-2018-09", "why": "The car's length"}
+	]
+}

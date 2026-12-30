@@ -38,7 +38,7 @@
 - **Suspension travel**, up and down, front and rear. No free source.
 - **Steering rack travel** in mm, and the length of the steering arms
 - Camber, toe, and the slant of the steering axis: only in the repair manual
-- All pivots: arm, ball joint, strut top, beam bushings
+- All pivots, from a source: [the frame](../../frame/CLAUDE.md) has them from photos of used parts, to 15 to 45 mm
 - Spring sizes and rates, bar diameter
 
 Until then, a model can pose steering from the angles above, with the rack following. The photos in [photo-list.md](../photo-list.md) could settle the droop and the rack.
