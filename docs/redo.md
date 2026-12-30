@@ -1,6 +1,6 @@
 # What to redo first for its looks
 
-Written by `node blender/seen.mjs`, so don't edit it: run it again after each land. It draws the finished car from 22 views (outside, hood, doors, and boot open, driver's seat, middle row, on a lift) and counts each part's pixels, so the order is what people see, times how plain it is. How it counts is on top of that script, and how to redo a part is in [looks.md](looks.md). It doesn't know whether the shape itself is right. 556 of 1666 parts show in no view.
+Written by `node blender/seen.mjs`, so don't edit it: run it again after each land. It draws the finished car from 22 views (outside, hood, doors, and boot open, driver's seat, middle row, on a lift) and counts each part's pixels, so the order is what people see, times how plain it is. How it counts is on top of that script, and how to redo a part is in [looks.md](looks.md). It doesn't know whether the shape itself is right. For that there's [gaps.md](gaps.md), a list by hand of what's missing, one lump, or loose, and nothing on that one gets fixed unless the owner picks it. 556 of 1666 parts show in no view.
 
 ## By part
 

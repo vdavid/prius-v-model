@@ -42,6 +42,7 @@
 - **`couplings.mjs`** has every rule of what moves what. **`right.mjs`** makes the right side, with states of its own.
 - **Assemblies that hang on each other**: `joins.json` in the one that carries, `{ "brakes-and-wheels": { "front-left": "front-knuckle" } }`. A shot asks for them with `with: ['brakes-and-wheels']`, and `clash.py` always takes them along.
 - **`where.mjs <assembly> [names]`**: where nodes and their boxes are, in the car's mm. `--near x y z far` lists what of all assemblies is around a place: start with it before you put something into the engine bay. The box of a skin (`flex`) means nothing.
+- **`gaps.mjs`**: what's glossed over. Without arguments it lists parts that touch nothing, lumps, and parts with hardly any triangles; with a drawing's figure number it puts Toyota's drawing beside each part that it names. The list from it: [docs/gaps.md](../docs/gaps.md).
 - **`slice.mjs x=0 --with dashboard,climate-cabin --from 480,380 --to 1330,1180`**: a cut through any assemblies as a drawing with a grid and every part's name, also with joints moved (`--pose`). The quickest way to see how much room there is, or why a pipe leaks.
 - **`gltf.mjs`**: reads a .glb for the tests. **`browser.mjs`**: the headless browser.
 - The assemblies have no packages of their own: what they need from npm goes through here.
