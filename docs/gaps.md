@@ -40,7 +40,7 @@ By how visible it is, whether it's wrong or only plain, and whether something el
 
 ## In progress, so not judged here
 
-- Door mirrors, the bare body's sheets, the door linings, and the fuel leak. Airbags too: their bags are being drawn.
+- Door mirrors, the bare body's sheets, the door linings, and the fuel leak. The airbags' bags landed while this list was made, and weren't looked at.
 
 ## Lamps
 
