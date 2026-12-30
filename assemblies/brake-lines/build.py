@@ -26,14 +26,20 @@ BLACK, ALU, SHEET, DARK, ZINC = 'plastic-black', 'aluminum-cast', 'steel-galvani
 LEFT, UP, FRONT = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
 with open(os.path.join(HERE, 'lines.json'), encoding='utf8') as file:
     LINES = {name: [Vector(p) for p in points] for name, points in json.load(file).items() if isinstance(points, list)}
+# Both floor tubes meet their hoses straight: their last corner lies within what the photos allow (± 15).
+for _one in ('tubeRight', 'tubeLeft'):
+    _end = LINES[_one][-1]
+    LINES[_one][-2] = _end + Vector((math.copysign(1.5, _end.x), 0, 17))
 with open(os.path.join(HERE, '../brakes-and-wheels/layout.json'), encoding='utf8') as file:
     HOLD = {corner: Vector(one['hose'][-1]) for corner, one in json.load(file).items()}
 
 TUBE = size(2.38, 'published', 'steel brake tube is 4.76 mm across, for M10x1 unions') + 0.2
+BORE = size(1.68, 'published', 'a wall of 0.7 mm is usual for 4.76 mm tube, and `TUBE` is drawn 0.2 thicker')
+WAYS = {}  # each line's middle, for the test in blender/leak-systems.mjs
 NUT = size(10, 'published', 'the wrench on an M10x1 union')
 
 
-def line(points, radius=TUBE, mat=SHEET, nuts=(True, True), bend=22):
+def line(points, radius=TUBE, mat=SHEET, nuts=(True, True), bend=22, name=None):
     """A steel tube: straight between its bends, with a union nut on each end."""
     points = [Vector(p) for p in points]
     path = [points[0]]
@@ -47,22 +53,27 @@ def line(points, radius=TUBE, mat=SHEET, nuts=(True, True), bend=22):
     for a, b in zip(path, path[1:]):
         n = max(1, round((b - a).length / 30))
         dense += [a.lerp(b, k / n) for k in range(1, n + 1) if (b - a).length > 0.01]
-    g = tube(Geo(), mat, dense, radius, 9, 10)
+    if name:
+        WAYS[name] = [[round(c, 1) for c in p] for p in spline(dense, 9)]
+    g = hose(Geo(), dense, 2 * radius, radius - BORE, mat, 9, 12)
     for wanted, at, to in ((nuts[0], points[0], points[1]), (nuts[1], points[-1], points[-2])):
         if wanted:
             way = (to - at).normalized()
-            lathe(g, ZINC, [(5, -7), (5, 2)], toward(at, way), 12)
-            lathe(g, ZINC, [(NUT / 2 / math.cos(math.pi / 6), 2), (NUT / 2 / math.cos(math.pi / 6), 12), (TUBE + 1, 15)], toward(at, way), 6)
+            wide = NUT / 2 / math.cos(math.pi / 6)
+            revolve(g, ZINC, [(BORE + 0.2, -7), (5, -7), (5, 2), (BORE + 0.2, 2)], toward(at, way), 16)
+            revolve(g, ZINC, [(TUBE, 2), (wide, 2), (wide, 12), (TUBE + 1, 15), (TUBE, 15)], toward(at, way), 6, sharp=30)
     return g
 
 
-def rubber(points, r=5.2, cuffs=(24, 24), mat='rubber'):
+def rubber(points, r=5.2, cuffs=(24, 24), mat='rubber', name=None):
     """A brake hose with the steel sleeves that grip its ends."""
     points = [Vector(p) for p in points]
-    g = tube(Geo(), mat, points, r, 7, 12)
+    if name:
+        WAYS[name] = [[round(c, 1) for c in p] for p in spline(points, 7)]
+    g = hose(Geo(), points, 2 * r, r - 1.6, mat, 7, 14)
     for at, to, long in ((points[0], points[1], cuffs[0]), (points[-1], points[-2], cuffs[1])):
         if long:
-            lathe(g, ZINC, [(5.4, -1), (6.8, 0), (6.8, long), (5.6, long + 1)], toward(at, to - at), 16)
+            revolve(g, ZINC, [(5, -1), (5.4, -1), (6.8, 0), (6.8, long), (5.6, long + 1), (5, long + 1)], toward(at, to - at), 16)
     return g
 
 
@@ -131,7 +142,7 @@ def flip(points):
 
 FRONT_RIGHT = [PORT['front-right'], (300, 781, 1384), (284, 752, 1330), (270, 700, 1240), (232, 690, 1215), (100, 690, 1212), (-200, 690, 1212), (-380, 690, 1212), (-436, 686, 1240), (-450, 676, 1290), (-462, 656, 1329), *flip([UNION])]
 FRONT_LEFT = [PORT['front-left'], (302, 781, 1416), (292, 752, 1424), (296, 690, 1410), (318, 648, 1382), (372, 644, 1350), (424, 646, 1330), (450, 652, 1330), (462, 640, 1330), UNION]
-TO_PUMP = [PORT['pump'], (302, 755, 1412), (278, 738, 1404), (276, 676, 1392), (304, 628, 1370), (352, 596, 1330), (366, 552, 1262), (384, 528, 1230)]
+TO_PUMP = [PORT['pump'], (302, 755, 1412), (278, 738, 1404), (276, 676, 1392), (304, 628, 1370), (352, 596, 1330), (366, 560, 1246), (384, 528, 1210)]
 REAR_1 = [PORT['rear-right'], (296, 781, 1398), (270, 750, 1330), (236, 700, 1238), (190, 660, 1212), (176, 630, 1206), (176, 584, 1206)]
 REAR_2 = [PORT['rear-left'], (298, 755, 1388), (276, 738, 1332), (250, 690, 1240), (206, 652, 1214), (194, 626, 1206), (194, 584, 1206)]
 
@@ -155,7 +166,7 @@ def hold_bracket(x):
 
 # ---------------------------------------------------------------- The pump that feeds the booster
 
-PUMP = size(Vector((420, 505, 1286)), 'guessed', 'the free room under the booster, between transaxle, strut tower, and drive shaft. The diagram has it near the booster, and no photo shows where: ± 150')
+PUMP = size(Vector((420, 505, 1266)), 'guessed', 'the free room under the booster, between transaxle, strut tower, and drive shaft. The diagram has it near the booster, and no photo shows where: ± 150')
 MOTOR, TANK = PUMP + Vector((-39, 0, 0)), PUMP + Vector((41, 0, 0))
 
 
@@ -166,7 +177,10 @@ def pump():
     shapes = [box(Geo(), ALU, -z1, -z0, -(PUMP.x + 72), -(PUMP.x - 74), PUMP.y - 26, PUMP.y + 26, 0), box(Geo(), ALU, -z1 + 2, -z0 + 6, -(PUMP.x + 30), -(PUMP.x - 40), PUMP.y - 34, PUMP.y + 38, 0)]
     shapes += [Geo().put(drum(Geo(), ALU, MOTOR - FRONT * 80, FRONT, 38, 48, 3), CAR), Geo().put(drum(Geo(), ALU, TANK - FRONT * 76, FRONT, 26, 40, 3), CAR)]
     shapes += [Geo().put(drum(Geo(), ALU, PUMP + Vector((s * 66, 14, -60)), Vector((s, 0, 0)), 11, 16, 2), CAR) for s in (-1, 1)]
-    g.put(cast(Geo(), ALU, shapes, 5000, voxel=1.8), CAR.inverted())
+    # The pressure tube's port. What's further in isn't drawn.
+    end, way = Vector(TO_PUMP[-1]), (Vector(TO_PUMP[-2]) - Vector(TO_PUMP[-1])).normalized()
+    port = Geo().put(revolve(Geo(), ALU, [(0, -10), (4.7, -10), (4.7, 40), (0, 40)], toward(end, way), 20), CAR)
+    g.put(cast(Geo(), ALU, shapes, 5000, [port], voxel=1.8), CAR.inverted())
     lathe(g, 'aluminum-machined', [(37, -34), (37, 42), (33, 50), (30, 51), (12, 52), (0.01, 52)], toward(MOTOR, FRONT), 36)
     lathe(g, DARK, [(26, -40), (36, -36), (38.5, -28), (38.5, 40), (35, 50), (26, 56), (12, 57), (0.01, 57)], toward(TANK, FRONT), 36)
     revolve(g, 'label-yellow', [(38.4, -14), (38.8, -14), (38.8, 26), (38.4, 26)], toward(TANK, FRONT), 24, 20, 150)
@@ -181,7 +195,7 @@ def pump():
 
 
 INLET = PUMP + Vector((14, 34, -58))
-FEED = [(436, 825, 1444), (449, 800, 1452), (458, 740, 1446), (456, 660, 1424), (446, 600, 1350), (438, 575, 1262), (434, 556, 1230), INLET + UP * 4]
+FEED = [(436, 825, 1444), (449, 800, 1452), (458, 740, 1446), (456, 660, 1424), (446, 600, 1340), (438, 578, 1248), (434, 558, 1212), INLET + UP * 4]
 WALLS = (PUMP.z + 58, PUMP.z - 94)
 
 
@@ -244,7 +258,7 @@ def strut_ear():
     return g, STRUT + out * 27 + UP * -15, out
 
 
-HOSE_FRONT = [HOLD['front'] + UP * -4, HOLD['front'] + Vector((0, -30, 2)), (592, 538, 1420), (566, 506, 1420), (524, 490, 1390), (484, 508, 1358), (464, 544, 1334), (462, 587, 1330)]
+HOSE_FRONT = [HOLD['front'] + Vector((-0.1, -4, -1)), HOLD['front'] + Vector((-0.7, -30, -7)), (592, 538, 1420), (566, 506, 1420), (524, 490, 1390), (484, 508, 1358), (464, 544, 1334), (462, 587, 1330)]
 SENSOR = size(Vector((712, 414, 1385)), 'guessed', 'on the knuckle, above the hub, between its bolts: no photo shows it in place')
 SENSOR_WAY = (Vector((752, 344, 1386)) - SENSOR).normalized()
 WIRE_LOW = [SENSOR - SENSOR_WAY * 16, (692, 452, 1372), (668, 484, 1332), (642, 520, 1318), (618, 566, 1352), (612, 606, 1378)]
@@ -273,7 +287,7 @@ def grommet(at, way, r=14):
 REAR_UNION = LINES['tubeLeft'][-1]
 ARM_HOLD = size(Vector((474, 276, -1056)), 'measured', 'where a strap on the axle holds the first rear hose: NHTSA\'s photo from below')
 HOSE_REAR = [REAR_UNION + FRONT * -4, REAR_UNION + FRONT * -26, (481, 266, -998), (477, 270, -1026), ARM_HOLD + FRONT * 4]
-ARM_TUBE = [ARM_HOLD + FRONT * -6, (471, 278, -1082), (466, 312, -1104), (464, 366, -1136), (470, 388, -1180), (504, 390, -1232), (560, 380, -1290), HOLD['rear'] + Vector((-10, 8, 22)), HOLD['rear'] + Vector((-2.5, 2.6, 8))]
+ARM_TUBE = [ARM_HOLD + FRONT * -1, (471, 278, -1082), (466, 312, -1104), (464, 366, -1136), (470, 388, -1180), (504, 390, -1232), (560, 380, -1290), HOLD['rear'] + Vector((-10, -11, 24)), HOLD['rear'] + Vector((-2.2, -2.4, 5.4))]
 WIRE_HUB = [(728, 330, -1390), (706, 340, -1386), (680, 400, -1340), (640, 432, -1300), (586, 424, -1220), (556, 420, -1130), (548, 416, -1060)]
 WIRE_REAR = [(548, 416, -1060), (546, 424, -1030), (540, 420, -985), (536, 440, -950), (530, 480, -935)]
 WIRE_IN = [(530, 480, -935), (524, 540, -930), (520, 610, -935), (518, 668, -950)]
@@ -335,7 +349,7 @@ def front_corner(root):
     g, at, out = strut_ear()
     part('front-hose-ear', n, HOLD['front'], g, out=[0.08, 0, 0.05])
     bolts('front-hose-ear-bolt', n, [at], out, 'bolt-9155180818', way=[0.1, 0, 0.12])
-    bent('front-brake-hose-upper', s, rubber(HOSE_FRONT), (n, s), HOSE_FRONT[0], HOSE_FRONT[-1], out=[-0.02, -0.08, 0.1])
+    bent('front-brake-hose-upper', s, rubber(HOSE_FRONT, name='front-brake-hose-upper'), (n, s), HOSE_FRONT[0], HOSE_FRONT[-1], out=[-0.02, -0.08, 0.1])
     part('front-brake-union', s, UNION, revolve(Geo(), ZINC, [(5, -16), (7.2, -16), (7.2, -24), (6.6, -24), (6.6, -16), (6.6, -16)][:3] + [(9, -14), (9, 0), (5, 0)], toward(UNION, UP), 6, sharp=30))
     part('brake-hose-clip-front', s, (462, 582, 1330), u_clip((462, 578.6, 1330), UP, FRONT), out=[0, 0, 0.06])
     g, at, out = speed_sensor()
@@ -363,7 +377,7 @@ def rear_corner(root):
     node(s, root, CAR @ REAR_UNION)
     n = 'rear-line-arm'
     node(n, s, CAR @ ARM_HOLD)
-    bent('rear-brake-hose-inner', s, rubber(HOSE_REAR, 5.2, (20, 18)), (s, n), HOSE_REAR[0], HOSE_REAR[-1], out=[0, -0.08, 0])
+    bent('rear-brake-hose-inner', s, rubber(HOSE_REAR, 5.2, (20, 18), name='rear-brake-hose-inner'), (s, n), HOSE_REAR[0], HOSE_REAR[-1], out=[0, -0.08, 0])
     part('rear-hose-strap', n, ARM_HOLD, arm_strap(), out=[-0.03, -0.06, 0.02])
     bolts('rear-hose-strap-bolt', n, [ARM_HOLD + Vector((48, 8, 2.4))], FRONT, 'bolt-9155180818', way=[0, 0, 0.1])
     part('brake-hose-clip-body', s, REAR_UNION, u_clip(REAR_UNION + FRONT * -8, FRONT, LEFT), out=[0, -0.05, 0.02])
@@ -371,7 +385,7 @@ def rear_corner(root):
     g = slab(Geo(), SHEET, fillet([(-14, -14), (14, -14), (14, 14), (-14, 14)], 4, 3), 2.4, toward(REAR_UNION + FRONT * -6, FRONT, LEFT), [circle(0, 0, 7.4, 16)], 0.4)
     slab(g, SHEET, fillet([(-14, 12), (14, 12), (14, 40), (-14, 40)], 4, 3), 2.4, toward(REAR_UNION + FRONT * -6, FRONT, LEFT), (), 0.4)
     part('rear-hose-bracket', s, REAR_UNION, g)
-    part('brake-tube-arm', n, ARM_TUBE[4], line(ARM_TUBE, bend=30), out=[-0.02, 0.1, 0])
+    part('brake-tube-arm', n, ARM_TUBE[4], line(ARM_TUBE, bend=30, name='brake-tube-arm'), out=[-0.02, 0.1, 0])
     at, way = along(ARM_TUBE, 0.66)
     g, bolt_at, out = band(at, way, TUBE + 1.4, 20, 14, ear=(1, -0.1, 0.3))
     revolve(g, 'rubber', [(TUBE, -8), (TUBE + 1.4, -8), (TUBE + 1.4, 8), (TUBE, 8)], toward(at, way), 14)
@@ -426,7 +440,7 @@ def rear_corner(root):
 def tubes(root):
     for name, points, way in (('front-right', FRONT_RIGHT, [0, 0.12, 0]), ('front-left', FRONT_LEFT, [0.02, 0.1, 0]), ('pump', TO_PUMP, [-0.06, 0, 0]), ('rear-1', REAR_1, [-0.06, 0.05, 0]), ('rear-2', REAR_2, [-0.03, 0.05, 0]),
                               ('floor-right', LINES['tubeRight'], [0, -0.1, 0]), ('floor-left', LINES['tubeLeft'], [0, -0.1, 0])):
-        part(f'brake-tube-{name}', root, Vector(points[3]), line(points, bend=26), out=way)
+        part(f'brake-tube-{name}', root, Vector(points[3]), line(points, bend=26, name=f'brake-tube-{name}'), out=way)
     part('brake-line-way', root, WAY, joint_block(), out=[0, 0, 0.05])
     bolts('brake-line-way-bolt', root, [(185, 598, 1196)], FRONT, 'bolt-91671a0616', way=[0, 0, 0.1])
     for x, side in ((462, 'left'), (-462, 'right')):
@@ -497,4 +511,7 @@ def build():
 
 if __name__ == '__main__':
     build()
+    with open(os.path.join(HERE, 'ways.json'), 'w', encoding='utf8') as out_:
+        json.dump(WAYS, out_, separators=(',', ':'))
+        out_.write('\n')
     finish(os.path.join(HERE, 'brake-lines.glb'))

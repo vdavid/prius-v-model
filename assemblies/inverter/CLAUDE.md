@@ -14,3 +14,4 @@ The inverter with everything bolted onto it: guard, lid, control socket, three o
 - **Orange cables**: the upper 20 cm from a photo of this car and the scan, ± 8. They end in the air, below what photos show. Which one goes to which motor is a guess.
 - **The tray is `rough`**: one photo of a used one, and its foot points. Its beam touches the feet's webs by up to 6 mm.
 - **Left out**: everything inside, the wires' clips, and the plug of the air conditioning's cable, whose round hole on the right is open here.
+- **The coolant's way is open** from port to port: a plate with ribs in the floor of the upper casting (`WATER`). Nobody shows it open, so it's plausible, not known.

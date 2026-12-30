@@ -259,7 +259,7 @@ def elbow(way, to):
     shell = revolve(Geo(), 'plastic-black', [(0, 0), (14.5, 0), (15.5, 1), (15.5, 17), (13, 19), (13, 33), (11, 36), (0, 36)], place, 28)
     vessel(g, 'plastic-black', [shell], [revolve(Geo(), 'plastic-black', [(0, -1), (9, -1), (9, 21), (7, 22), (7, 32), (0, 32)], place, 28)], [neck(middle + Vector(to) * 6, to, 20, 14, 36, 1.2, inward=5, deep=8)])
     # The rubber ring around the port's pipe.
-    revolve(g, 'rubber', [(8.1, 5), (9.3, 5), (9.3, 8.5), (8.1, 8.5)], place, 28)
+    revolve(g, 'rubber', [(8.1, 0.6), (9.3, 0.6), (9.3, 8.5), (8.1, 8.5)], place, 28)
     for k in (1, -1):
         box(g, 'plastic-white', tip - way * 11 - 3.5, tip - way * 11 + 3.5, y - 5, y + 5, *sorted((z + k * 14.5, z + k * 18)), 0.8)
     return g

@@ -10,7 +10,7 @@
  * - `ends`: openings that are meant to be open, closed by a ball of radius `r` for the test.
  * - `skins`: parts drawn as one closed skin that are hollow in the car. See-through tanks (`plastic-tank`) count as such by themselves.
  * - `walled`: see-through tanks that have a real inner wall.
- * - `narrow`: ways that are narrower than the cubes: `{ name, in, line, voxel, r }`. `line` runs along the middle and ends in the rooms at both ends. They're looked at with smaller cubes, `r` mm around the line.
+ * - `narrow`: ways that are narrower than the cubes: `{ name, in, line, voxel, r }`. `line` runs along the middle and ends in the rooms at both ends. They're looked at with smaller cubes, `r` mm around the line. `inRoom`: how far from its ends the line still runs in a wide room.
  * - `without`: parts of `parts` that are the fluid itself.
  * - `ignore`: materials that let the fluid through, such as a filter's paper.
  */
@@ -33,6 +33,21 @@ const DECK = -163.9;
 /** A radiator's flat tubes, as assemblies/cooling draws them. */
 const tubes = (part, [, my, mz], high, pitch) => { const n = Math.round(high / pitch); return Array.from({ length: n + 1 }, (_, k) => ({ name: 'Its tubes', in: part, voxel: 0.4, r: 9.5, line: [bay(-322, my - high / 2 + (high / n) * k, mz), bay(322, my - high / 2 + (high / n) * k, mz)] })); };
 
+/** The brake tubes' and hoses' middles, from the booster outward, as their builds write them down. */
+const WAYS = Object.assign({}, ...['brake-lines', 'brakes-and-wheels'].map((name) => JSON.parse(readFileSync(join(import.meta.dirname, `../assemblies/${name}/ways.json`), 'utf8'))));
+const PORTS = ['front-right', 'rear-1', 'front-left', 'rear-2', 'pump'].map((name) => WAYS[`brake-tube-${name}`][0].slice(1));
+const brakeWay = (names) => {
+	const line = [];
+	for (const name of names) {
+		let way = WAYS[name];
+		const far = (p) => Math.hypot(...p.map((v, k) => v - line.at(-1)[k]));
+		if (line.length && far(way[0]) > far(way.at(-1))) way = way.toReversed();
+		line.push(...way);
+	}
+	const [, y, z] = line[0];
+	return [[353, y, z], ...line];
+};
+
 export const SYSTEMS = {
 	'engine-coolant': {
 		name: 'Engine coolant',
@@ -50,8 +65,8 @@ export const SYSTEMS = {
 			'lower tank hose': { at: bay(-420, 594, 530), in: 'coolant-tank-hose-lower' },
 			'radiator, right tank': { at: bay(-330, 440, 617), in: 'radiator' },
 			'radiator, lower hose': { at: bay(-284, 326, 484), in: 'radiator-hose-2' },
-			'thermostat housing': { at: engine(66, -372, 178), in: 'water-inlet-with-thermostat' },
-			'pump chamber': { at: engine(-78, -354, 190), in: 'water-pump-impeller' },
+			'thermostat housing': { at: engine(66, -372, 188), in: 'water-inlet-with-thermostat' },
+			'pump chamber': { at: engine(-78, -354, 200), in: 'water-pump-impeller' },
 			'water around the cylinders': { at: engine(0, -210, 18 + 50), in: 'cylinder-block' },
 			'water room of the head': { at: engine(43.75, DECK + 22, 18), in: 'cylinder-head' },
 			'hose at the head': { at: bay(140, 700, 194), in: 'radiator-hose-3' },
@@ -142,10 +157,11 @@ export const SYSTEMS = {
 	'brake-fluid': {
 		name: 'Brake fluid',
 		color: '#d9a92e',
-		assemblies: ['bay-electrics-and-fluids'],
-		parts: ['brake-fluid-*', 'brake-booster'],
+		assemblies: ['bay-electrics-and-fluids', 'brake-lines'],
+		parts: ['brake-fluid-*', 'brake-booster', 'brake-pump', 'brake-pump-hose'],
 		published: null,
 		voxel: 1.25,
+		walled: ['brake-fluid-tank'],
 		pour: 'filler',
 		places: {
 			filler: { at: bay(384, 911, 70), in: 'brake-fluid-tank', what: 'the filler neck' },
@@ -153,10 +169,33 @@ export const SYSTEMS = {
 			'first hose': { at: bay(396, 800, -42), in: 'brake-fluid-hose-1' },
 			'second hose': { at: bay(430, 802, -18), in: 'brake-fluid-hose-2' },
 			'booster\'s cylinder': { at: bay(356, 742, -30), in: 'brake-booster' },
-			'lines to the wheels': { at: null, what: 'being built now by others' }
+			'hose to the pump': { at: bay(456, 640, 60), in: 'brake-pump-hose' },
+			'front block of the booster': { at: bay(356, 742, 31), in: 'brake-booster' }
 		},
-		links: [['filler', 'tank'], ['tank', 'first hose'], ['tank', 'second hose'], ['first hose', 'booster\'s cylinder'], ['second hose', 'booster\'s cylinder'], ['booster\'s cylinder', 'lines to the wheels']],
+		links: [['filler', 'tank'], ['tank', 'first hose'], ['tank', 'second hose'], ['first hose', 'booster\'s cylinder'], ['second hose', 'booster\'s cylinder'], ['tank', 'hose to the pump'], ['booster\'s cylinder', 'front block of the booster']],
+		ends: PORTS.map(([y, z]) => ({ name: 'a brake tube\'s end', at: [314, y, z], r: 5 })),
 		view: { from: [1.5, 1.45, 2.3], at: [0.38, 0.82, 1.35], fov: 20 }
+	},
+	'brake-lines': {
+		name: 'Brake fluid, from the booster to the wheels',
+		color: '#d9a92e',
+		assemblies: ['bay-electrics-and-fluids', 'brake-lines', 'brakes-and-wheels'],
+		parts: ['brake-booster', 'brake-pump', 'brake-tube-front-*', 'brake-tube-rear-*', 'brake-tube-floor-*', 'brake-tube-arm', 'brake-tube-pump', 'brake-line-way', 'front-brake-union', 'front-brake-hose*', 'rear-brake-hose*', 'front-caliper', 'front-caliper-piston', 'rear-caliper', 'rear-caliper-piston', 'front-hose-bolt', 'rear-hose-bolt'],
+		published: null,
+		voxel: 4,
+		pour: 'front block of the booster',
+		first: 'front block of the booster',
+		narrow: Object.entries({
+			'front-left': ['brake-tube-front-left', 'front-brake-hose-upper', 'front-brake-hose-rubber'], 'front-right': ['brake-tube-front-right'], 'rear-left': ['brake-tube-rear-2', 'brake-tube-floor-left', 'rear-brake-hose-inner', 'brake-tube-arm', 'rear-brake-hose-rubber'], 'rear-right': ['brake-tube-rear-1', 'brake-tube-floor-right'], pump: ['brake-tube-pump']
+		}).map(([name, ways]) => ({ name: `Way to the ${name}${name === 'pump' ? '' : ' wheel'}`, in: ['brake-*', 'front-*', 'rear-*'], voxel: 0.4, r: 7, inRoom: 30, line: brakeWay(ways) })),
+		places: {
+			'front block of the booster': { at: bay(356, 742, 31), in: 'brake-booster' },
+			...Object.fromEntries([['front left', 'brake-tube-front-left'], ['front right', 'brake-tube-front-right'], ['rear left', 'brake-tube-floor-left'], ['rear right', 'brake-tube-floor-right'], ['pump', 'brake-tube-pump']].map(([name, part]) => [`tube to the ${name}`, { at: WAYS[part][20], in: part }])),
+			'front left caliper': { at: WAYS['front-brake-hose-rubber'][0], in: 'front-caliper' },
+			'rear left caliper': { at: WAYS['rear-brake-hose-rubber'][0], in: 'rear-caliper' }
+		},
+		links: [...['front left', 'front right', 'rear left', 'rear right', 'pump'].map((name) => ['front block of the booster', `tube to the ${name}`]), ['tube to the front left', 'front left caliper'], ['tube to the rear left', 'rear left caliper']],
+		view: { from: [3.4, 3.0, 3.2], at: [0, 0.4, 0.1], fov: 34 }
 	},
 	'washer-fluid': {
 		name: 'Washer fluid',
@@ -165,8 +204,10 @@ export const SYSTEMS = {
 		parts: ['washer-*'],
 		without: ['washer-fluid'],
 		published: null,
-		voxel: 1.5,
+		voxel: 1.25,
+		walled: ['washer-tank'],
 		pour: 'filler',
+		ends: [{ name: 'the front pump\'s pipe', at: [-589.6, 366, 1873], r: 5 }, { name: 'the rear pump\'s pipe', at: [-633.6, 361, 1878], r: 5 }],
 		places: {
 			filler: { at: bay(-456, 770, 514), in: 'washer-filler', what: 'below the cap' },
 			'filler pipe': { at: bay(-520, 636, 552), in: 'washer-filler' },
@@ -213,6 +254,107 @@ export const SYSTEMS = {
 			...[1, 2, 3, 4].flatMap((k) => [['manifold\'s big room', `pipe to cylinder ${k}`], [`pipe to cylinder ${k}`, `intake port ${k}`]])
 		],
 		view: { from: [-1.2, 1.7, 3.6], at: [-0.2, 0.68, 1.75], fov: 22 }
+	},
+	'heater-coolant': {
+		name: 'Coolant in the heater',
+		color: '#e07ab0',
+		assemblies: ['climate-bay', 'climate-cabin'],
+		parts: ['heater-hose-*', 'heater-pipes', 'heater-joint', 'heater-joint-sensor', 'heater-core'],
+		published: null,
+		voxel: 1.25,
+		pour: 'hose from the engine',
+		ends: [
+			{ name: 'the head\'s port', at: [64, 690, 1430], r: 13 }, { name: 'the exhaust gas cooler\'s rear pipe', at: [126, 762, 1294], r: 13 }, { name: 'the exhaust gas cooler\'s front pipe', at: [131, 794, 1403], r: 13 },
+			{ name: 'the heat recovery\'s inlet', at: [90, 262, 830], r: 13 }, { name: 'the heat recovery\'s outlet', at: [75, 324, 848], r: 13 }
+		],
+		places: {
+			'hose from the engine': { at: [80, 690, 1430], in: 'heater-hose-in' },
+			'heater core, lower tank': { at: [0, 590, 908], in: 'heater-core' },
+			'heater core\'s tubes': { at: [-94.4, 659, 908], in: 'heater-core' },
+			'heater core, upper tank': { at: [0, 728, 908], in: 'heater-core' },
+			'hose to the steel pipes': { at: [118, 796, 1170], in: 'heater-hose-out' },
+			'steel pipe down': { at: [80, 660, 1158], in: 'heater-pipes' },
+			'hose to the exhaust gas cooler': { at: [116, 772, 1222], in: 'heater-hose-egr-rear' },
+			'hose to the heat recovery': { at: [182, 330, 960], in: 'heater-hose-warmer-in' },
+			'hose from the heat recovery': { at: [112, 356, 950], in: 'heater-hose-warmer-out' },
+			'steel pipe up': { at: [44, 660, 1158], in: 'heater-pipes' },
+			'hose to the joint': { at: [48, 804, 1214], in: 'heater-hose-joint' },
+			joint: { at: [81, 820, 1294], in: 'heater-joint' },
+			'hose from the joint': { at: [122, 828, 1360], in: 'heater-hose-egr-front' }
+		},
+		links: [
+			['hose from the engine', 'heater core, lower tank'], ['heater core, lower tank', 'heater core\'s tubes'], ['heater core\'s tubes', 'heater core, upper tank'], ['heater core, upper tank', 'hose to the steel pipes'],
+			['hose to the steel pipes', 'steel pipe down'], ['steel pipe down', 'hose to the exhaust gas cooler'], ['steel pipe down', 'hose to the heat recovery'], ['hose from the heat recovery', 'steel pipe up'], ['steel pipe up', 'hose to the joint'],
+			['hose to the joint', 'joint'], ['joint', 'hose from the joint']
+		],
+		view: { from: [1.6, 1.3, 1.9], at: [0.05, 0.6, 1.1], fov: 26 }
+	},
+	refrigerant: {
+		name: 'Refrigerant',
+		color: '#7fd4c1',
+		gas: true,
+		assemblies: ['climate-bay', 'climate-cabin'],
+		parts: ['compressor', 'discharge-hose', 'condenser', 'condenser-dryer', 'liquid-pipe', 'pressure-sensor', 'service-cap-*', 'expansion-valve', 'evaporator', 'suction-pipe', 'suction-hose'],
+		published: null,
+		voxel: 1.25,
+		pour: 'compressor',
+		places: {
+			compressor: { at: [-261, 316, 1782], in: 'compressor' },
+			'hose to the condenser': { at: [-458, 306, 1998], in: 'discharge-hose' },
+			'condenser, right end': { at: [-346.5, 400, 2056], in: 'condenser' },
+			'condenser, left end': { at: [346.5, 400, 2056], in: 'condenser' },
+			receiver: { at: [388, 560, 2060], in: 'condenser' },
+			'condenser, right end below': { at: [-346.5, 250, 2056], in: 'condenser' },
+			'thin pipe in front': { at: [-503, 632, 1730], in: 'liquid-pipe' },
+			'block with the sensor': { at: [-508, 806, 1452], in: 'liquid-pipe' },
+			'thin pipe behind': { at: [-280, 772, 1144], in: 'liquid-pipe' },
+			'expansion valve, way in': { at: [-126, 780, 1129], in: 'expansion-valve' },
+			'evaporator, upper tank': { at: [0, 745, 1034], in: 'evaporator' },
+			'evaporator, lower tank': { at: [0, 524, 1034], in: 'evaporator' },
+			'expansion valve, way out': { at: [-126, 804, 1129], in: 'expansion-valve' },
+			'cold pipe': { at: [-280, 798, 1166], in: 'suction-pipe' },
+			'hose to the compressor': { at: [-476, 480, 1818], in: 'suction-hose' }
+		},
+		links: [
+			['compressor', 'hose to the condenser'], ['hose to the condenser', 'condenser, right end'], ['condenser, right end', 'condenser, left end'], ['condenser, left end', 'receiver'], ['condenser, left end', 'condenser, right end below'],
+			['condenser, right end below', 'thin pipe in front'], ['thin pipe in front', 'block with the sensor'], ['block with the sensor', 'thin pipe behind'], ['thin pipe behind', 'expansion valve, way in'], ['expansion valve, way in', 'evaporator, upper tank'],
+			['evaporator, upper tank', 'evaporator, lower tank'], ['evaporator, upper tank', 'expansion valve, way out'], ['expansion valve, way out', 'cold pipe'], ['cold pipe', 'hose to the compressor'], ['hose to the compressor', 'compressor']
+		],
+		view: { from: [-1.9, 1.5, 3.4], at: [-0.1, 0.55, 1.6], fov: 26 }
+	},
+	'cabin-air': {
+		name: 'Air for the cabin, half warm, to the feet',
+		color: '#9ad0f5',
+		gas: true,
+		assemblies: ['climate-cabin', 'climate-ducts'],
+		parts: ['heater-box', 'blower-case', 'blower-motor', 'blower-wheel', 'cabin-filter', 'cabin-filter-lid', 'intake-flap', 'temperature-flap', 'face-flap', 'foot-flap', 'windshield-flap', 'evaporator', 'heater-core', 'electric-heater', 'air-duct-*'],
+		joints: { 'temperature-servo-gear-turn': 11, 'mode-servo-gear-turn': 78 },
+		ignore: ['paper-filter', 'steel-galvanized'],
+		published: null,
+		voxel: 2.5,
+		open: 60,
+		pour: 'intake',
+		ends: [{ name: 'the fresh air\'s opening', at: [-329, 852, 1130], r: 46 }],
+		places: {
+			intake: { at: [-329, 850, 1085], in: 'blower-case' },
+			'above the filter': { at: [-329, 800, 975], in: 'blower-case' },
+			'below the filter': { at: [-329, 720, 975], in: 'blower-case' },
+			'fan\'s outlet': { at: [-240, 625, 1070], in: 'blower-case' },
+			'in front of the evaporator': { at: [0, 640, 1075], in: 'heater-box' },
+			'behind the evaporator': { at: [0, 640, 980], in: 'heater-box' },
+			'mixing room': { at: [0, 830, 980], in: 'heater-box' },
+			'behind the heater core': { at: [0, 660, 881], in: 'heater-box' },
+			'channel to the feet': { at: [0, 700, 852], in: 'heater-box' },
+			'duct to the left feet': { at: [181, 720, 852], in: 'air-duct-foot-left' },
+			'duct to the right feet': { at: [-181, 720, 852], in: 'air-duct-foot-right' },
+			'left floor duct': { at: [268, 290, 560], in: 'air-duct-floor-left' },
+			'right floor duct': { at: [-268, 290, 560], in: 'air-duct-floor-right' }
+		},
+		links: [
+			['intake', 'above the filter'], ['above the filter', 'below the filter'], ['below the filter', 'fan\'s outlet'], ['fan\'s outlet', 'in front of the evaporator'], ['in front of the evaporator', 'behind the evaporator'], ['behind the evaporator', 'mixing room'],
+			['behind the evaporator', 'behind the heater core'], ['behind the heater core', 'mixing room'], ['mixing room', 'channel to the feet'], ['channel to the feet', 'duct to the left feet'], ['channel to the feet', 'duct to the right feet'], ['channel to the feet', 'left floor duct'], ['channel to the feet', 'right floor duct']
+		],
+		view: { from: [0.9, 1.5, -0.9], at: [-0.05, 0.75, 0.95], fov: 30 }
 	}
 };
 

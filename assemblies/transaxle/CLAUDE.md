@@ -38,3 +38,4 @@ Turn any shaft, and `blender/couplings.mjs` turns the rest: `node blender/coupli
 ## Tests
 
 `transaxle.test.mjs` holds the drawn ring gears to Toyota's section, the differential's place to a photo of an opened case, the drawn teeth to the list's ratios, and those to known states: engine off at 50 km/h, 1,500 rpm standing still, and the motor just below its limit at the car's top speed. `make.sh transaxle --cycles 0.05` turns each pair through a whole tooth (one minute).
+- **The coolant's rooms** (`WATER`, `BULGE`): as deep as the walls around the stators let them, and the front covers bulge by 10 mm. Plausible, not known. Behind the motor's cover there's little room in the casting, so most of the water is in the cover.

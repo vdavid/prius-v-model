@@ -14,8 +14,8 @@ from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
-from bay import bolts, clamps, drum, hose, inside_out, knurled, part, pillow, plug, spout, stack, tab, toward
-from kit import Geo, begin, box, cast, circle, fillet, finish, frame, lathe, loft, node, rect, revolve, shrink, size, slab, spline, tube
+from bay import LAYOUT, bolts, clamps, drum, hose, inside_out, knurled, neck, part, pillow, plug, spout, stack, tab, toward, vessel
+from kit import Geo, begin, box, carve, cast, circle, fillet, finish, frame, lathe, loft, node, rect, revolve, shrink, size, slab, spline, tube
 
 BLACK, GRAIN, ALU = 'plastic-black', 'plastic-black-grained', 'aluminum-cast'
 UP = toward((0, 0, 0), (0, 1, 0), (1, 0, 0))
@@ -175,6 +175,7 @@ FLUID = size({'low': (318, 452, 4, 112), 'high': (346, 452, 20, 110), 'y': (806,
 
 
 def brake_rows(inset, top=None):
+    """`inset` in from its wall, also where that lies nearly flat: at its foot, its step, and its roof."""
     a0, a1, b0, b1 = FLUID['low']
     c0, c1, d0, d1 = FLUID['high']
     y0, y1, y2 = FLUID['y']
@@ -184,24 +185,31 @@ def brake_rows(inset, top=None):
         if top and y > top:
             out.append((top, *out[-1][1:]))
             break
-        out.append((y + (inset if not out else 0), x0 + inset, x1 - inset, -(z1 - inset), -(z0 + inset), max(2, r - inset)))
+        flat = inset if not out else -inset if y1 - 7 < y < y1 + 5 or y > y2 - 3 else 0
+        out.append((y + flat, x0 + inset, x1 - inset, -(z1 - inset), -(z0 + inset), max(2, r - inset)))
     return out
+
+
+WALL = size(2.2, 'guessed', 'how thick a molded tank is')
+_spouts = [((388, 816, 8), (0, -0.3, -1)), ((430, 818, 8), (0.2, -0.2, -1))]
 
 
 def brake_tank():
     g = Geo()
     m = 'plastic-tank'
-    stack(g, m, UP, brake_rows(0), 4)
+    x, y, z = NECK
+    round_ = lambda r, low, high: revolve(Geo(), m, [(0, low), (r, low), (r, high), (0, high)], UP @ I(x, -z, y), 32)
+    # Two pipe ends for the booster's hoses, one below for the pump's (assemblies/brake-lines), and a blind one, since nothing hangs on it here.
+    necks = [neck(at, way, 13, 9, 34, 0.8, inward=9) for at, way in _spouts]
+    necks.append(neck((432, 806.7, 72.5), (13, -25, 8), 10.2, 7, 25, 0.5, 16, inward=5))
+    blind, _ = neck((330, 822, 20), (-0.6, -0.1, -0.8), 13, 9, 34, 0.8, inward=4)
+    vessel(g, m, [stack(Geo(), m, UP, brake_rows(0), 4), round_(25, -6, 14), blind], [stack(Geo(), m, UP, brake_rows(WALL), 4), round_(22, -12, 15)], necks)
     a0, a1, b0, b1 = FLUID['low']
     y1 = FLUID['y'][0] + 30
     ring = lambda by, y: [Vector((p.x, y, -p.y)) for p in rect(a0 - by, a1 + by, -(b1 + by), -(b0 - by), 11 + by, 4)]
-    loft(g, m, [ring(-0.5, y1 - 2.4), ring(4, y1 - 2), ring(4, y1 + 2), ring(-0.5, y1 + 2.4)], (False, False))
-    x, y, z = NECK
-    revolve(g, m, [(22, -6), (25, -6), (25, 14), (22, 14)], UP @ I(x, -z, y), 32)
+    loft(g, m, [ring(-0.5, y1 - 2.4), ring(4, y1 - 2), ring(4, y1 + 2), ring(-0.5, y1 + 2.4), ring(-0.5, y1 - 2.4)], (False, False))
     tab(g, m, (292, 850, 92), (0, 1, 0), (1, -0.1, 0), 40, 24, 5, 7, 14)
     tab(g, m, (474, 858, 40), (0, 1, 0), (-1, 0, 0), 32, 24, 5, 7, 14)
-    for at, way in (((330, 822, 20), (-0.6, -0.1, -0.8)), ((388, 816, 8), (0, -0.3, -1)), ((430, 818, 8), (0.2, -0.2, -1))):
-        spout(g, m, at, way, 13, 9, 34, 0.8)
     pillow(g, 'label-yellow', toward((402, 864, 109.3), (0, 0, 1), (1, 0, 0)), rect(-25, 25, -11, 11, 1), 0, 0.5, edge=0)
     for h in (889, 868):
         box(g, m, 434, 447, h - 0.7, h + 0.7, 106, 109, 0.3)
@@ -216,14 +224,27 @@ def brake_cap():
     g = Geo()
     x, y, z = NECK
     place = UP @ I(x, -z, y)
-    knurled(g, BLACK, place, 28, 1, 13, 40, 0.9)
-    lathe(g, BLACK, [(24, 13), (23, 15.5), (13.5, 16), (13, 24), (11, 27), (5, 28), (0.01, 28)], place, 32)
-    slab(g, 'label-yellow', [(18.5 + 5 * math.cos(t), 5 * math.sin(t)) for t in (math.pi / 4 * k + math.pi / 8 for k in range(8))], 0.4, place @ I(0, 0, 15.4), bevel=0.08)
+    carve(g, BLACK, [knurled(Geo(), BLACK, place, 28, 1, 18, 40, 0.9)], [revolve(Geo(), BLACK, [(0, 0), (25.4, 0), (25.4, 14.6), (0, 14.6)], place, 36)])
+    # The rubber that sits on the neck's edge.
+    revolve(g, 'rubber', [(0, 13.8), (25.2, 13.8), (25.2, 14.8), (0, 14.8)], place, 36)
+    lathe(g, BLACK, [(24, 17), (23, 19), (13.5, 19.4), (13, 25), (11, 27), (5, 28), (0.01, 28)], place, 32)
+    slab(g, 'label-yellow', [(18.5 + 5 * math.cos(t), 5 * math.sin(t)) for t in (math.pi / 4 * k + math.pi / 8 for k in range(8))], 0.4, place @ I(0, 0, 19), bevel=0.08)
     return g
 
 
 BOOSTER = size((356, 742, -165), 'guessed', 'on the firewall in front of the brake pedal: no photo shows it in place, ± 50')
 B = toward(BOOSTER, (0, 0, 1), (1, 0, 0))  # x to the left, y up, z to the front
+
+
+NOZZLES = [(22, 122), (28, 160)]
+# The ports of the brake tubes, as assemblies/brake-lines has them in the car's millimeters: up and to the front.
+TUBE_PORTS = [(781, 1384), (781, 1400), (781, 1416), (755, 1390), (755, 1412)]
+TUBE_PORTS = [Vector((318, y - LAYOUT['lift'], z + LAYOUT['axle'] + LAYOUT.get('back', 0))) for y, z in TUBE_PORTS]
+
+
+def closed(at, way, r, long):
+    """A plain closed cylinder, for cuts."""
+    return revolve(Geo(), ALU, [(0, 0), (r, 0), (r, long), (0, long)], toward(at, way), 20)
 
 
 def booster():
@@ -237,7 +258,19 @@ def booster():
     shapes += [drum(Geo(), ALU, q(-62, 66, 58), (1, 0, 0), 31, 118, 4), drum(Geo(), ALU, q(50, 74, 58), (1, 0.1, 0), 20, 46, 4), box(Geo(), ALU, BOOSTER[0] - 24, BOOSTER[0] + 24, BOOSTER[1] + 10, BOOSTER[1] + 60, BOOSTER[2] + 34, BOOSTER[2] + 82, 0)]
     for k in range(4):
         shapes.append(drum(Geo(), ALU, q(-32 + 22 * k, 20, 112 + 18 * (k % 2)), (0, 1, 0), 9, 16, 1))
-    g = cast(Geo(), ALU, shapes, 15000, [], voxel=1.7, soften=3)
+    # Inside, as far as the fluid goes: the main cylinder, a way into it from each nozzle, and one out to the front block's ports. Nobody shows it open.
+    way = Vector((0.5, 0.8, 0.1)).normalized()
+    cuts = [drum(Geo(), ALU, q(0, 0, 46), (0, 0, 1), 11, 168, 0.1)]
+    for x, z in NOZZLES:
+        at, foot = q(x, 24, z), q(0, 0, z)
+        cuts += [closed(at + way * 6, -way, 4.5, 14), closed(at - way * 5, foot - (at - way * 5), 3.4, (foot - at).length)]
+    # In front, the tubes' ports open into a wider room. In the real one valves sit between them.
+    cuts.append(drum(Geo(), ALU, q(0, 0, 176), (0, 0, 1), 18, 40, 0.1))
+    shapes += [closed(at + Vector((-1, 0, 0)), (1, 0, 0), 7.8, 12) for at in TUBE_PORTS]
+    cuts += [closed(at + Vector((-4, 0, 0)), (1, 0, 0), 6, 34) for at in TUBE_PORTS]
+    g = cast(Geo(), ALU, shapes, 15000, cuts, voxel=1.7, soften=3)
+    for at in TUBE_PORTS:
+        revolve(g, 'aluminum-machined', [(4.7, 0), (7.6, 0), (7.6, 28), (1.9, 28), (1.9, 7), (4.7, 7)], toward(at + Vector((-1.2, 0, 0)), (1, 0, 0)), 20)
     drum(g, 'aluminum-machined', q(-66, 66, 58), (1, 0, 0), 24, 6, 1.5, 32)
     slab(g, 'paint-black', fillet([(-50, -50), (50, -50), (50, 50), (-50, 50)], 12), 5, B, [circle(0, 0, 27, 32), *[circle(a, b, 4.4, 12) for a in (-38, 38) for b in (-38, 38)]], bevel=0.8)
     for a in (-38, 38):
@@ -255,8 +288,8 @@ def booster():
     for line in ([q(-36, 92, 74), q(-40, 112, 96), q(-30, 100, 130), q(-20, 60, 150), q(-16, 32, 156)], [q(10, 92, 74), q(12, 108, 98), q(14, 80, 128), q(16, 34, 136)]):
         tube(g, 'steel-galvanized' if line[0].x < BOOSTER[0] - 20 else 'paint-black', line, 3, 5, 10)
     # The two nozzles for the tank's hoses.
-    for x, z in ((22, 122), (28, 160)):
-        spout(g, 'plastic-white', q(x, 24, z), (0.5, 0.8, 0.1), 13, 9, 30, 0.8)
+    for x, z in NOZZLES:
+        spout(g, 'plastic-white', q(x, 24, z) - way * 6, way, 13, 9, 36, 0.8)
     return g
 
 
@@ -282,9 +315,8 @@ def booster_boot():
     return g
 
 
-_spouts = [((388, 816, 8), (0, -0.3, -1)), ((430, 818, 8), (0.2, -0.2, -1))]
 _ways = [Vector(w).normalized() for _, w in _spouts]
-_nozzles = [Vector((BOOSTER[0] + x, BOOSTER[1] + 24, BOOSTER[2] + z)) for x, z in ((22, 122), (28, 160))]
+_nozzles = [Vector((BOOSTER[0] + x, BOOSTER[1] + 24, BOOSTER[2] + z)) for x, z in NOZZLES]
 _up = Vector((0.5, 0.8, 0.1)).normalized()
 BRAKE_HOSES = [[Vector(_spouts[0][0]) + _ways[0] * 10, Vector(_spouts[0][0]) + _ways[0] * 34, Vector((396, 800, -44)), _nozzles[0] + _up * 26, _nozzles[0] + _up * 8],
                [Vector(_spouts[1][0]) + _ways[1] * 10, Vector(_spouts[1][0]) + _ways[1] * 32, Vector((432, 802, -20)), Vector((420, 796, -10)), _nozzles[1] + _up * 26, _nozzles[1] + _up * 8]]
@@ -318,7 +350,7 @@ def washer_shape(inset=0, top=None):
             break
         ring = fillet([(a * k + move[0], b * k + move[1]) for a, b in body], 20 * k + 3, 5)
         ring = shrink(ring, inset) if inset else ring
-        rows.append([Vector((x + p.x, y + h + (inset if not rows else 0), z - p.y)) for p in ring])
+        rows.append([Vector((x + p.x, y + h + (inset if not rows else -inset if h > 200 else 0), z - p.y)) for p in ring])
     return rows
 
 
@@ -329,16 +361,18 @@ PUMP_WAY = Vector((0.25, 0, -1)).normalized()
 def washer_tank():
     g = Geo()
     m = 'plastic-tank'
-    loft(g, m, washer_shape())
     x, y, z = WASHER
+    bosses = [pillow(Geo(), m, toward(Vector(at) - PUMP_WAY * 30, PUMP_WAY), circle(0, 0, 21, 24), 0, 28, edge=2) for at in PUMPS]
+    # Open at the filler's seal, and where each pump is pushed in.
+    holes = [closed((x + 40, y + 200, z + 26), (0, 1, 0), 19.5, 40), *(closed(Vector(at) - PUMP_WAY * 26, PUMP_WAY, 14, 32) for at in PUMPS)]
+    vessel(g, m, [loft(Geo(), m, washer_shape()), *bosses], [loft(Geo(), m, washer_shape(WALL))], (), holes)
     seam = lambda by, h: [Vector((x + p.x, y + h, z - p.y)) for p in fillet([(-78 - by, -74 - by), (30 + by * 0.4, -96 - by), (92 + by, -40), (84 + by, 62 + by * 0.6), (-62 - by, 84 + by)], 23, 5)]
-    loft(g, m, [seam(-0.5, 101), seam(4, 101.5), seam(4, 105.5), seam(-0.5, 106)], (False, False))
-    revolve(g, 'rubber', [(19.6, 0), (26, 0), (26, 4), (23, 5), (23, 9), (19.6, 9)], toward((x + 40, y + 223, z + 26), (0, 1, 0)), 32)
+    loft(g, m, [seam(-0.5, 101), seam(4, 101.5), seam(4, 105.5), seam(-0.5, 106), seam(-0.5, 101)], (False, False))
+    revolve(g, 'rubber', [(18.4, 0), (26, 0), (26, 4), (23, 5), (23, 9), (18.4, 9)], toward((x + 40, y + 223, z + 26), (0, 1, 0)), 32)
     for at, along, long in (((x + 128, y + 250, z - 60), (-0.75, -0.5, 0.2), 74), ((x - 98, y + 140, z + 30), (1, 0, -0.2), 34), ((x + 84, y + 30, z + 24), (-1, 0.2, 0), 40)):
         tab(g, m, at, (0, 0.1, 1), along, long, 26, 6, 7.5, 15)
     for at in PUMPS:
-        revolve(g, 'rubber', [(14, -3), (20, -3), (20, 5), (14, 5)], toward(Vector(at) + PUMP_WAY * -1, PUMP_WAY), 24)
-        pillow(g, m, toward(Vector(at) - PUMP_WAY * 30, PUMP_WAY), circle(0, 0, 21, 24), 0, 28, edge=2)
+        revolve(g, 'rubber', [(12.2, -3), (20, -3), (20, 5), (12.2, 5)], toward(Vector(at) + PUMP_WAY * -1, PUMP_WAY), 24)
     return g
 
 
@@ -346,11 +380,11 @@ def washer_filler():
     """The neck from the cap down to the tank, in three pieces that slide into each other."""
     x, y, z = WASHER
     a, b = Vector(WASHER_CAP), Vector((x + 40, y + 222, z + 26))
-    line = [a + Vector((0, -6, 0)), a + Vector((0, -40, 2)), a + Vector((-16, -88, 12)), a + Vector((-70, -150, 40)), b + Vector((0, 40, 0)), b + Vector((0, -14, 0))]
+    line = [a + Vector((0, -6, 0)), a + Vector((0, -40, 2)), a + Vector((-16, -88, 12)), a + Vector((-70, -150, 40)), b + Vector((0, 48, 0)), b + Vector((0, 22, 0)), b + Vector((0, -14, 0))]
     g = Geo()
     m = 'plastic-white'
     hose(g, line, 38, 2.4, m, 6, 24)
-    revolve(g, m, [(26, -34), (30, -30), (33, -6), (33, 0), (30.5, 0), (30.5, -6), (27.5, -29), (23, -32)], toward(a, (0, 1, 0)), 40)
+    revolve(g, m, [(18, -37), (26, -34), (30, -30), (33, -6), (33, 0), (30.5, 0), (30.5, -6), (27.5, -29), (23, -32), (18, -34)], toward(a, (0, 1, 0)), 40)
     revolve(g, m, [(19, 0), (23, 0), (23, 26), (19, 26)], toward(a + Vector((0, -50, 3)), (-0.1, -1, 0.1)), 28)
     tab(g, m, a + Vector((-56, -16, -8)), (0, 1, 0), (1, 0, 0), 28, 20, 4, 7)
     # The stick that shows the level.
@@ -364,6 +398,8 @@ def washer_cap():
     place = UP @ I(WASHER_CAP[0], -WASHER_CAP[2], WASHER_CAP[1])
     lathe(g, BLACK, [(33.4, -5), (34.5, -4), (34.5, 2.5), (33, 4), (28, 4), (27, 3), (0.01, 3)], place, 44)
     revolve(g, BLACK, [(27, -14), (29.4, -14), (30, -4), (27, -4)], place, 36)
+    # The rubber that closes the neck's edge.
+    revolve(g, 'rubber', [(29.6, -0.6), (33.4, -0.6), (33.4, 3.4), (29.6, 3.4)], place, 44)
     slab(g, BLACK, fillet([(-9, 30), (9, 30), (9, 44), (-9, 44)], 5), 3, place, bevel=0.6)
     # A sign: a windshield as an arc, with drops.
     arc = [(22 * math.sin(t), -2 + 14 * math.cos(t)) for t in (math.radians(-50 + 10 * k) for k in range(11))]
@@ -378,12 +414,14 @@ def washer_pump(at, m='rubber'):
     """A pump the size of a thumb: a white sieve, a rubber seal, the motor, its nozzle, and its plug."""
     g = Geo()
     place = toward(Vector(at), PUMP_WAY, (1, 0, 0))
-    lathe(g, 'plastic-white', [(0.01, -26), (11, -26), (12, -25), (12, -21)], place, 24)
-    lathe(g, BLACK, [(12.4, -22), (12.4, 2), (18, 3), (18, 7), (15.5, 9), (15.5, 30), (13, 33), (0.01, 33)], place, 28)
+    s = 1 if (place.to_3x3() @ Vector((0, 1, 0))).y > 0 else -1
+    revolve(g, 'plastic-white', [(6, -26), (11, -26), (12, -25), (12, -21), (6, -21)], place, 24)
+    shell = revolve(Geo(), BLACK, [(0, -22), (12.4, -22), (12.4, 2), (18, 3), (18, 7), (15.5, 9), (15.5, 30), (13, 33), (0, 33)], place, 28)
+    # The room of its wheel. The motor above it is one solid piece.
+    room = revolve(Geo(), BLACK, [(0, -23), (9, -23), (9, 18), (0, 18)], place, 24)
+    vessel(g, BLACK, [shell], [room], [neck(place @ Vector((0, -s * 12, 14)), (0.2, -1, -0.1), 6.6, 3.8, 24, 0.5, 14, inward=2, deep=6)])
     for z in (-14, -8):
         revolve(g, 'rubber', [(12.4, z - 1.4), (14.3, z), (12.4, z + 1.4)], place, 24)
-    s = 1 if (place.to_3x3() @ Vector((0, 1, 0))).y > 0 else -1
-    spout(g, BLACK, place @ Vector((0, -s * 12, 14)), (0.2, -1, -0.1), 6.6, 3.8, 24, 0.5, 14)
     plug(g, place @ Vector((0, s * 10, 22)), place.to_3x3() @ Vector((0, s * 1, 0.2)), PUMP_WAY, 18, 13, 26, 2, 'plastic-gray')
     return g
 
@@ -451,7 +489,7 @@ def build():
     part('brake-booster-rod', 'brake-booster', BOOSTER, booster_rod(), moves=True)
     bolts('brake-booster-nut', root, [B @ Vector((a, b, -12)) for a in (-38, 38) for b in (-38, 38)], (0, 0, -1), 'nut-9415180800', way=[0, -0.06, -0.12])
     for k, line in enumerate(BRAKE_HOSES, 1):
-        part(f'brake-fluid-hose-{k}', root, line[2], hose(Geo(), line, 18, 2.6), out=[0.06, 0.04, 0])
+        part(f'brake-fluid-hose-{k}', root, line[2], hose(Geo(), line, 18, 2.9), out=[0.06, 0.04, 0])
         clamps(f'brake-fluid-hose-{k}-clamp', root, line, 'spring-clamp-9613741501', 6)
 
     part('washer-tank', root, WASHER, washer_tank(), out=[-0.1, -0.05, 0])

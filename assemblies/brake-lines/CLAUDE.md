@@ -17,3 +17,4 @@ What runs from the booster to the four corners: tubes, joints, clips, and hoses,
 - **Left out**: the sensor in the rear hub, the plugs' wiring, 44521-47010, and the third nut of the pump's bracket.
 - **The three clips that hold brake and fuel tubes together under the floor** (77298) belong to the fuel lines.
 - **The body shell's plain floor is at 205 to 212**, so it hides the tubes, which are at 222. The real one is higher there.
+- **Tubes and hoses are hollow**, and the build writes their middles to `ways.json`. The leak test follows them from the booster to the left calipers, and on the right to the union and the axle: the right corner's hoses are the left ones mirrored.

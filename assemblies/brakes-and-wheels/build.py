@@ -19,7 +19,8 @@ from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
-from kit import Geo, begin, box, cast, circle, drilled, fastener, fillet, finish, flex, frame, lathe, mesh_of, node, rect, revolve, size, slab, standard, tube
+from bay import hose as hollow
+from kit import Geo, begin, box, carve, cast, circle, drilled, fastener, fillet, finish, flex, frame, lathe, mesh_of, node, rect, revolve, size, slab, spline, standard, tube
 
 # ---------------------------------------------------------------- Sizes
 
@@ -436,6 +437,11 @@ def arm(pin, r, z0, z1, wide=9):
     return [plate([Vector((0, pin[1] - 24)), Vector((0, pin[1] + 6)), Vector((pin[0], pin[1] + wide)), Vector((pin[0], pin[1] - wide))][::side], z0, z1), rod(*pin, r, z0, z1)]
 
 
+def piston_seal(geo, mid, r, z):
+    """The square ring in the bore that keeps the fluid in, and pulls the piston back."""
+    return revolve(geo, 'rubber', [(r - 0.15, z), (r + 2.6, z), (r + 2.6, z + 4), (r - 0.15, z + 4)], at(0, mid, 0), 48)
+
+
 def front_caliper():
     mat, mid = 'steel-galvanized', LAYOUT['front']['pistonR']
     b, h, e = F['bridge'], F['half'], F['edge']
@@ -452,11 +458,12 @@ def front_caliper():
     cuts = [
         *(rod(side * F['pin'][0], F['pin'][1], 4.8, -120, -60, 16) for side in (-1, 1)),
         rod(0, mid, 24.5, 20, 80, 24), plate(rect(-24.5, 24.5, 60, mid), 20, 80),
-        plate(rect(-15, 5, b - 30, b + 20, 5), s0, s1), rod(0, mid, F_PISTON[0] + 7, -60, -30, 32), rod(0, mid, F_PISTON[0] + 0.4, -96, -30, 32)
+        plate(rect(-15, 5, b - 30, b + 20, 5), s0, s1), rod(0, mid, F_PISTON[0] + 7, -60, -30, 32), rod(0, mid, F_PISTON[0] + 0.4, -96, -30, 32),
+        # The fluid's way in, from the hose's bolt.
+        rod(-6, mid - 6, 4.6, -125, -90)
     ]
     geo = cast(Geo(), mat, shapes, 4200, cuts, voxel=1.6, soften=5)
-    lathe(geo, 'plastic-black', [(5, 0), (5, 0.4)], frame((-6, mid - 6, F['back'] - 6.2), (0, 1, 0), (1, 0, 0)), 14)
-    return geo
+    return piston_seal(geo, mid, F_PISTON[0], -68)
 
 
 def piston(r, length, front):
@@ -535,7 +542,12 @@ def rear_caliper():
         shapes += arm((side * R['pin'][0], R['pin'][1]), 11.5, R['head'] + 6, R['head'] + 20)
     cuts = [rod(side * R['pin'][0], R['pin'][1], 4.8, -120, -60, 16) for side in (-1, 1)]
     cuts += [rod(0, mid - 6, 25, 10, 34, 24), plate(rect(-25, 25, 60, mid - 6), 10, 80), rod(0, mid - 6, 25, 30, 80, 24), plate(rect(-wt, wt, b - 40, b + 20, 3), w0, w1), rod(0, mid, R_PISTON[0] + 7, -48, -10, 28), rod(0, mid, R_PISTON[0] + 0.4, -80, -10, 28)]
-    return cast(Geo(), mat, shapes, 4200, cuts, voxel=1.6, soften=5)
+    # The fluid's way in, from the hose's bolt: along the car, and then into the cylinder.
+    cuts += [moved(rod(0, 0, 4.6, 0, pt + 6), frame((-1, pr, -86), (0, 1, 0), (0, 0, 1))), rod(2, pr, 4.6, -88, -76)]
+    geo = cast(Geo(), mat, shapes, 4200, cuts, voxel=1.6, soften=5)
+    # The turned face that the hose's washer presses on.
+    revolve(geo, 'iron-machined', [(4.4, -8), (9.6, -8), (9.6, 0.2), (4.4, 0.2)], frame((pt, pr, -86), (0, 1, 0), (0, 0, 1)), 24)
+    return piston_seal(geo, mid, R_PISTON[0], -58)
 
 
 def rear_bracket():
@@ -572,24 +584,39 @@ def bleeder_cap():
 
 def hose_end():
     """The hose's ring, held by a hollow bolt, and the sleeve that grips the rubber. z points out of the caliper, and the hose leaves along +x."""
-    geo = revolve(Geo(), 'steel-zinc-plated', [(5.2, 1.5), (9.5, 1.5), (9.5, 11.5), (5.2, 11.5)], I, 20)
+    steel = 'steel-zinc-plated'
+    drum = lambda rings, m=I: revolve(Geo(), steel, [(0, rings[0][1]), *rings, (0, rings[-1][1])], m, 20)
+    along = frame((0, 0, 6.5), (0, 1, 0), (0, 0, 1))
+    solids = [drum([(9.5, 1.5), (9.5, 11.5)]), drum([(4.5, 2), (4.5, 28)], along), drum([(6.4, 27.5), (6.4, 44), (5.8, 45)], along)]
+    # A groove around the bolt, and a bore from there to the hose.
+    geo = carve(Geo(), steel, solids, [drum([(5.2, 0), (5.2, 13)]), drum([(7.2, 4.5), (7.2, 8.5)]), drum([(1.7, 5), (1.7, 32)], along), drum([(5.05, 30), (5.05, 46)], along)])
     for z in (0, 11.5):
-        revolve(geo, 'copper', [(5.2, z), (8.5, z), (8.5, z + 1.5), (5.2, z + 1.5)], I, 20)
-    return lathe(geo, 'steel-zinc-plated', [(4.5, 6), (4.5, 28), (6.2, 28), (6.2, 44), (5.4, 45)], frame((0, 0, 6.5), (0, 1, 0), (0, 0, 1)), 12)
+        revolve(geo, 'copper', [(4.7, z), (8.5, z), (8.5, z + 1.5), (4.7, z + 1.5)], I, 20)
+    return geo
 
 
 def hose(corner, ring_):
     """The rubber from the caliper to its next hold: in front the ear on the strut, at the rear the tube on the axle's arm. In the build's own frame."""
     points = [ring_ @ Vector((38, 0, 6.5)), ring_ @ Vector((56, 0, 6.5))] + [Vector((-z, -x, y)) for x, y, z in LAYOUT[corner]['hose']]
-    geo = tube(Geo(), 'rubber', points, 5.2, 8, 10)
+    geo = hollow(Geo(), points, 10.4, 3.6, 'rubber', 8, 14)
     end, before = points[-1], points[-2]
     side_ = (end - before).normalized()
-    lathe(geo, 'steel-zinc-plated', [(5.5, -24), (6.4, -23), (6.4, 0), (4.5, 1), (4.5, 8)], frame(end, side_.orthogonal(), side_.cross(side_.orthogonal())), 14)
+    revolve(geo, 'steel-zinc-plated', [(5, -24), (5.5, -24), (6.4, -23), (6.4, 0), (4.5, 1), (4.5, 8), (1.6, 8), (1.6, -1.5), (5, -1.5)], frame(end, side_.orthogonal(), side_.cross(side_.orthogonal())), 14)
+    # Its middle in the car's axes, from the cylinder to there, for the test in blender/leak-systems.mjs.
+    whole = [ring_ @ Vector(p) for p in ((0, 0, -13), (0, 0, 6.5))] + spline(points, 8) + [end + side_ * 7]
+    WAYS[f'{corner}-brake-hose-rubber'] = [[round(-p.y, 1), round(p.z, 1), round(-p.x, 1)] for p in whole]
     return geo, points
 
 
+WAYS = {}
+
+
 def hose_bolt():
-    return fastener(Geo(), at(0, 0, 13), 14, 7, 10, 28, 18, 1.5)
+    """Hollow from its tip to the hose's ring, with a hole across."""
+    bore = lambda r, long: revolve(Geo(), 'steel-zinc-plated', [(0, 0), (r, 0), (r, long), (0, long)], I, 16)
+    shank = revolve(Geo(), 'steel-zinc-plated', [(0, -15), (3.5, -15), (5, -13.5), (5, 12.8), (0, 12.8)], I, 20)
+    geo = fastener(Geo(), at(0, 0, 13), 14, 7, 10, 1.6, 18)
+    return carve(geo, 'steel-zinc-plated', [shank], [moved(bore(2, 25), at(0, 0, -16.5)), moved(bore(1.7, 12), frame((-6, 0, 6.5), (0, 1, 0), (0, 0, 1)))], 40)
 
 
 # ---------------------------------------------------------------- Parking brake: in the wheel's frame
@@ -911,4 +938,7 @@ def build():
 
 if __name__ == '__main__':
     build()
+    with open(os.path.join(HERE, 'ways.json'), 'w', encoding='utf8') as out_:
+        json.dump(WAYS, out_, separators=(',', ':'))
+        out_.write('\n')
     finish(os.path.join(HERE, 'brakes-and-wheels.glb'))
