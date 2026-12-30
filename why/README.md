@@ -51,6 +51,8 @@ It holds the door at half open and full open, so that wind or a slope doesn't sl
 - **A feature also says if our model has it**: `in the model`, `partly in the model`, or `missing`. So `go run ./cmd/parts why -missing doors` is a list of what to build next, with the reason for each.
 - **No sizes, numbers, torques, joints, or orders of removal.** They're in `parts/`. If a size matters, say what it does ("thinner in the middle"), and refer to the part.
 
+**A reason that surprises you also goes into [docs/oddities.md](../docs/oddities.md)**, with what one would expect instead, and whether it's standard in other cars.
+
 ## Reasons that come back everywhere
 
 Look here first. A shape in a car part nearly always has one of these:
