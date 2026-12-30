@@ -19,7 +19,8 @@ HERE = Path(__file__).parent
 read = lambda name: json.loads((HERE / name).read_text())
 LINES = {k: np.array(v) for k, v in read('laid.json').items()}
 POINTS = read('cameras.json')['points']
-ACROSS = ('windshield-upper', 'hood-front', 'rear-glass-low', 'tailgate-bottom', 'valance', 'ledge', 'grille-lower', 'grille-upper', 'mask-edge')
+TOLD = read('curves.json')
+ACROSS = ('windshield-upper', 'hood-front', 'rear-glass-low', 'tailgate-bottom', 'valance', 'strip-low', 'ledge', 'grille-lower', 'grille-upper', 'mask-edge')
 
 
 def near(q, seen):
@@ -39,7 +40,12 @@ def main():
             continue
         flip = np.array([one['side'], 1, 1])
         lines = {}
-        for k in one['lines']:
+        read_off = dict(one['lines'])
+        for k, curve in TOLD['curves'].items():
+            for crop, seen in curve['views'].items():
+                if TOLD['crops'][crop]['photo'] == name and k in LINES:
+                    read_off[k] = seen
+        for k in read_off:
             line = LINES[k]
             if k in ACROSS:
                 line = line[::-1] if abs(line[0, 0]) > abs(line[-1, 0]) else line
@@ -49,7 +55,7 @@ def main():
 
         def each(c):
             yield from ((k, project(c, size, np.array(POINTS[k])[None] * flip) - p) for k, p in one['points'].items())
-            yield from ((k, near(project(c, size, lines[k]), p)) for k, p in one['lines'].items())
+            yield from ((k, near(project(c, size, lines[k]), p)) for k, p in read_off.items())
 
         misses = lambda c: np.r_[np.vstack([m for _, m in each(c)]).ravel() * 1600 / size[0] / 3, c[7] / 0.03, c[5] / 0.1]
         done = least_squares(misses, one['start'], loss='soft_l1', x_scale=[1, 1, 1, 0.1, 0.1, 0.1, 0.3, 0.02], max_nfev=600)

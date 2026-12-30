@@ -300,7 +300,8 @@ def rear_bumper_():
     g = patch(BLACK, us, vs, lambda uv: -40 - 16 * np.sin((uv[:, 1] - 330) / 280 * math.pi), rib_every=3)
     p = ring(np.array([[us[6], 470]]))[0][0]
     put('rear-bumper-corner', D.has(g, 'molding', 'ribs', 'clips'), p, out=(0.12, 0, -0.08))
-    low = lambda x: ring(ring.onto([[x, 300, -2240 if x < 500 else -2150]]))[0][0]
+    edge = L['strip-low'][np.argsort(L['strip-low'][:, 0])]
+    low = lambda x: np.array([x, *(np.interp(x, edge[:, 0], edge[:, k]) for k in (1, 2))])
     many('rear-bumper-rivet', rivet, both([(low(x) + [0, -4, 24], (0, -1, 0)) for x in (240, 560)]))
     top = on('valance')
     pts = top[np.linspace(4, len(top) - 4, 4).astype(int)]

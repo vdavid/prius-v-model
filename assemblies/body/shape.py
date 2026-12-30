@@ -179,10 +179,38 @@ def slot():
 END = ring.along[-1]
 
 
+def _strip_foot():
+    """The black strip's lower edge: (u, v) along the skin, and how far it stands out from it there. One slow curve, since photos leave its depth vague."""
+    uv = on('strip-low')
+    place, normal, *_ = ring(uv)
+    out = ((L['strip-low'] - place) * normal).sum(1).clip(-10, 25)
+    order = np.argsort(uv[:, 0])
+    uv, out = uv[order], out[order]
+    u = np.linspace(uv[0, 0], END, 60)
+    wide = np.hanning(15) / np.hanning(15).sum()
+    slow = lambda a: np.convolve(np.concatenate([2 * a[0] - a[7:0:-1], a, a[-2:-9:-1]]), wide, 'valid')
+    return u, slow(np.interp(u, uv[:, 0], uv[:, 1])), slow(np.interp(u, uv[:, 0], out))
+
+
+STRIP_FOOT = _strip_foot()
+
+
 def valance():
-    """The black part under the rear bumper: its upper edge, then 150 mm down and a bit in."""
+    """The black strip under the rear bumper, both edges off photos of this car: 20 mm high at the wheel, 105 in the middle."""
+    return sk.join(on('valance'), np.stack(STRIP_FOOT[:2], 1)[::-1])
+
+
+def valance_form(uv):
+    """How deep the strip is pressed in: a round lip along the paint, a groove below it, in the middle a long slot, and further out toward its foot."""
     top = on('valance')
-    return sk.join(top, [[END, 300], [top[8][0] + 60, 285], [top[0][0] + 12, top[0][1] - 45]])
+    top = np.interp(uv[:, 0], *top[np.argsort(top[:, 0])].T)
+    low, out = (np.interp(uv[:, 0], STRIP_FOOT[0], one) for one in STRIP_FOOT[1:])
+    down, high = top - uv[:, 1], np.clip((top - low - 50) / 30, 0, 1)
+    soft = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))
+    lip = -7 * np.exp(-(((down - 12) / 9) ** 4))
+    groove = 5 * np.exp(-(((down - 29) / 4) ** 2))
+    slot = 9 * soft((down - 58) / 3) * soft((76 - down) / 3) * soft((490 - np.abs(END - uv[:, 0])) / 8)
+    return lip + high * (groove + slot) - out * soft(down / np.maximum(top - low, 10))
 
 
 def rear_bumper():

@@ -43,7 +43,7 @@ HINGE = {
     'rear-door': size([836, 640, -178], 'guessed', 'rear door hinges'),
     'hood': size([0, 1008, 1276], 'guessed', 'hood hinges'),
     'tailgate': size([0, 1481, -1826], 'measured', 'tailgate hinges: just under the spoiler, 40 mm behind its front edge. Further in front, that edge would run into the roof when the tailgate opens; and here the struts fit at their published lengths'),
-    'fuel-lid': size([828, 886, -1540], 'measured', 'fuel lid: its front edge'),
+    'fuel-lid': size([831, 881, -1541], 'measured', 'fuel lid: its front edge'),
     'mirror': size([905, 960, 900], 'measured', 'mirror: its foot'),
 }
 
@@ -148,9 +148,10 @@ def handle(name, pivot):
 
 
 def fuel_lid():
-    outline = ellipse(ring.onto([[840, 887, -1609]])[0], 84, 81)
+    # Its gap's edges are read off a photo of this car.
+    outline = ellipse(ring.onto([[820, 881, -1617]])[0], 77, 72.5)
     geo = Geo()
-    panel(geo, ring, PAINT, outline, gap=3, edge=1.4, flange=5, step=6, grid=11, thick=1.2)
+    panel(geo, ring, PAINT, outline, gap=GAP, edge=1.8, flange=5, step=6, grid=11, thick=1.2)
     p = car(HINGE['fuel-lid'])
     node('fuel-lid', 'body', p)
     node('look-fuel-lid', 'fuel-lid', p, geo)
@@ -161,10 +162,13 @@ def fixed(lid):
     geo = Geo()
     panel(geo, ring, PAINT, fender(), gap=GAP, flange=7)
     side_pair('front-fender', car([850, 700, 1300]), geo)
-    # The big side pressing differs: only the left one has the hole for the fuel lid.
-    for hand, holes in (('left', [lid]), ('right', [])):
+    # The big side pressing differs: only the left one has the hole for the fuel lid. `panel` makes a hole smaller by half a gap, too, so it starts a gap wider.
+    for hand, holes in (('left', [moved(ring, lid, -GAP)]), ('right', [])):
         geo = Geo()
         panel(geo, ring, PAINT, side(), holes=holes, gap=GAP, flange=14)
+        if holes:
+            # A black rubber around the hole, which makes the gap dark.
+            strip(geo, 'rubber', ring, np.vstack([lid, lid[:2]]), 10, -9, 2, step=6)
         node(f'side-panel-{hand}', 'body' if hand == 'left' else 'right', car([850, 700, -500]), geo)
     geo = Geo()
     panel(geo, roof, PAINT, roof_line(), gap=6, mirror=True, grid=24, flange=8)
@@ -224,27 +228,47 @@ def prop():
     node('look-hood-prop-rod', 'hood-prop-rod', at_, mesh=mesh_of('hood-prop-rod', geo, at_, aimed['hood-prop-rod']))
 
 
+def shelf(geo, rows):
+    """A painted surface over rows of places [left, up, front], each from the car's left to its middle or back, and the same on the right."""
+    rows = [row if abs(row[0, 0]) > abs(row[-1, 0]) else row[::-1] for row in rows]
+    rows = [np.vstack([row, (row * [-1, 1, 1])[-2::-1]]) for row in rows]
+    n = len(rows[0])
+    geo.add([car(q) for row in rows for q in row], [(k * n + i, k * n + i + 1, (k + 1) * n + i + 1, (k + 1) * n + i)[::-1] for k in range(len(rows) - 1) for i in range(n - 1)], PAINT, sharp=60)
+
+
 def bumpers():
     # Where the black lower panel meets the paint, the paint turns in like a frame.
     geo = Geo()
     panel(geo, ring, PAINT, front_bumper(), holes=[slot()], gap=GAP, mirror=True, grid=14, flange=26)
+    # Its top runs on below the hood's edge, to where the cover over the radiators begins, as photos of this car with its hood open show.
+    lip = L['hood-front'][L['hood-front'][:, 0] < 560][::-1]
+    back = np.array([[0, 805, 2114], [212, 806, 2095], [357, 808, 2043], [450, 810, 2008], [556, 812, 1960]], float)
+    # Round where it leaves the front, then flat.
+    foot = np.stack([lip[:, 0], *(np.interp(lip[:, 0], back[:, 0], back[:, k]) for k in (1, 2))], 1)
+    shelf(geo, [lip + [0, -3.5, 2], lip + [0, -6, -3], lip * [1, 0.4, 0.4] + foot * [0, 0.6, 0.6] + [0, -4, 0], foot, foot + [0, -12, -2]])
     node('front-bumper', 'body', car([0, 600, 2200]), geo)
     geo = Geo()
     # The reflector sits in a shallow pocket that opens toward the car's middle.
     a, b = on('reflector-outer')[[0, -1]]
-    pocket = sk.dent(ring, (a + b) / 2 + [26, 0], (44, abs(a[1] - b[1]) / 2 + 26), 9, soft=0.22)
-    panel(geo, ring, PAINT, rear_bumper(), gap=GAP, mirror=END, grid=14, flange=30, bump=pocket)
+    pocket = sk.dent(ring, (a + b) / 2 + [29, 0], (44, abs(a[1] - b[1]) / 2 + 18), 9, soft=0.27)
+    panel(geo, ring, PAINT, rear_bumper(), gap=GAP, mirror=END, grid=11, flange=30, bump=pocket)
     # Its shelf, in under the tailgate.
-    edge, foot = ring(even(moved(ring, on('ledge'), -3), 20))[0], L['tailgate-bottom']
+    # It rolls over the edge without a gap: one molded piece.
+    line = even(on('ledge'), 12)
+    face, edge, foot = ring(line - [0, 4], 0.25)[0], ring(line)[0], L['tailgate-bottom']
     xs = np.linspace(0, 1, 40)
     along_ = lambda line: np.stack([np.interp(xs, np.linspace(0, 1, len(line)), line[:, k]) for k in range(3)], 1)
-    rows = [along_(edge) + [0, -2, 6], along_(foot) + [0, -14, 6], along_(foot) + [0, -10, 60]]
-    for flip in (1, -1):
-        n = len(xs)
-        geo.add([car(q * [flip, 1, 1]) for row in rows for q in row], [(k * n + i, k * n + i + 1, (k + 1) * n + i + 1, (k + 1) * n + i)[::flip] for k in range(2) for i in range(n - 1)], PAINT, sharp=60)
+    rows = [along_(face), along_(edge) + [0, -0.5, 1], along_(edge) + [0, 2, 3.5], along_(edge) + [0, 4.5, 9], along_(foot) + [0, -14, 6], along_(foot) + [0, -10, 60]]
+    shelf(geo, rows)
     node('rear-bumper', 'body', car([0, 500, -2250]), geo)
     geo = Geo()
-    panel(geo, ring, BLACK, valance(), gap=1, mirror=END, grid=20, flange=20, lift=-3, bump=sk.press(ring, lambda uv: 10 * np.exp(-(((uv[:, 1] - 395) / 9) ** 2))))
+    panel(geo, ring, BLACK, valance(), gap=1, mirror=END, grid=8, step=6, flange=20, lift=-3, bump=sk.press(ring, valance_form))
+    # Four small teeth below it, seen in two photos of this car.
+    low = L['strip-low'][::-1]
+    for x in (150, 450):
+        y, z = (np.interp(x, low[:, 0], low[:, k]) for k in (1, 2))
+        for flip in (1, -1):
+            box(geo, BLACK, -z - 30, -z - 6, flip * x - 7, flip * x + 7, y - 10, y + 12, 2.5)
     node('rear-lower-panel', 'body', car([0, 400, -2250]), geo)
     # The black slot beside each fog lamp, with the running light in its lower end.
     geo = Geo()

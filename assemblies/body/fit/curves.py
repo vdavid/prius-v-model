@@ -10,7 +10,8 @@ Finds the car's lines in space: where its gaps, edges, and creases run.
 
 curves.json has each line as it was read off two or more photos, in the pixels of a cut-out (`crops`). No point has to be the
 same in two photos: only the line is. A line is a cubic spline whose distance from what was read is the smallest, seen from
-the cameras in cameras.json. `ends` are points of points.json, `middle` ends at the car's middle, level. `places` go before the points of cameras.json.
+the cameras in cameras.json. `ends` are points of points.json, `middle` ends at the car's middle, level. `sure` has places [left, up, front] from elsewhere:
+at this height (or at the line's end) it's this far out or back. `over`: it was read off beyond the car's middle, too. `places` go before the points of cameras.json.
 """
 import json
 import sys
@@ -20,7 +21,7 @@ import numpy as np
 from scipy.interpolate import BSpline
 from scipy.optimize import least_squares
 
-from cameras import project, rotation
+from cameras import every, project, rotation
 
 HERE = Path(__file__).parent
 
@@ -33,8 +34,8 @@ def basis(n, t):
 def main():
     told = json.loads((HERE / 'curves.json').read_text())
     cams = json.loads((HERE / 'cameras.json').read_text())
-    side = {k: v.get('side', 1) for k, v in json.loads((HERE / 'points.json').read_text())['photos'].items()}
-    where, photos = {k: np.array(v) for k, v in (cams['points'] | told.get('places', {})).items()}, cams['photos']
+    where, photos = {k: np.array(v) for k, v in (cams['points'] | told.get('places', {})).items()}, every()
+    side = {k: v['side'] for k, v in photos.items()}
     lines = {}
     for name, one in told['curves'].items():
         ends, middle, n = one['ends'], one.get('middle'), max(one['knots'], 4)
@@ -93,7 +94,11 @@ def main():
             p = curve(v)
             out = []
             for camera, size, flip, seen, _ in views:
-                q = project(camera, size, dense @ p * [flip, 1, 1])
+                line = dense @ p
+                if one.get('over'):
+                    # A photo from close behind sees beyond the car's middle.
+                    line = np.vstack([line, (line * [-1, 1, 1])[-2::-1]])
+                q = project(camera, size, line * [flip, 1, 1])
                 a, d = q[:-1], np.diff(q, axis=0)
                 rel = seen[:, None] - a[None]
                 s = np.clip((rel * d).sum(2) / np.maximum((d * d).sum(1), 1e-9), 0, 1)
@@ -111,6 +116,11 @@ def main():
             for i, end in ((0, ends[0]), (n - 1, ends[1])):
                 if end:
                     out.append((p[i] - where[end]) / 2)
+            if 'sure' in one:
+                line = dense @ p
+                for want in one['sure']:
+                    at = np.argmin(np.abs(line[:, 1] - want[1])) if want[1] is not None else -1
+                    out.append(np.array([(line[at, a] - want[a]) / 3 for a in (0, 2) if want[a] is not None]))
             out.append(np.array([0.0]) + (p[:, 0].clip(max=0)).sum() / 5)
             out.append((np.abs(p[:, 0]) - 890).clip(min=0) / 3)
             return np.concatenate([np.ravel(o) for o in out])
@@ -128,7 +138,7 @@ def main():
         out = root / 'private/compare/body'
         out.mkdir(parents=True, exist_ok=True)
         files = {k: v['file'] for k, v in json.loads((HERE / 'points.json').read_text())['photos'].items()}
-        for photo, one in photos.items():
+        for photo, one in cams['photos'].items():
             picture = Image.open(root / 'private/photos/body' / files[photo]).convert('RGB')
             pen = ImageDraw.Draw(picture)
             for line in lines.values():

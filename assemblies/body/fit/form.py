@@ -250,6 +250,18 @@ def with_nose(u, v, whole, ring):
     return out
 
 
+def with_tail(u, v, whole, ring):
+    """The rear bumper's own skin, faded into the ring's above its gap and in front of the wheel."""
+    skin = sf.tail(ring)
+    U, V = np.meshgrid(u, v, indexing='ij')
+    part = (U > sf.TAIL[0][0]) & (V < sf.TAIL[1][1])
+    soft = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))
+    w = soft((U - 4180) / 90) * soft((sf.tail_top(U.ravel()).reshape(U.shape) + 55 - V) / 50)
+    out = whole.copy()
+    out[part] += w[part] * (skin(np.minimum(U[part], sf.ALONG[-1] - 1e-6), V[part]) - whole[part])
+    return out
+
+
 def lift(name, shift, form, high, pairs, axes, sign=1, still=None):
     """How much higher or lower our lines lie than the source there: smooth, since single lines are vague in depth."""
     from scipy.interpolate import RBFInterpolator
@@ -369,7 +381,7 @@ def make():
         gap = gaussian_filter((~np.isfinite(got)).astype(float), 3)
         w = np.clip(gap * 2.5, 0, 1)
         whole = plain + (1 - w) * more + w * gaussian_filter(more, 3.5)
-        return Fine(skin, u, v, with_nose(u, v, whole, Fine(skin, u, v, whole)) if name == 'ring' else whole)
+        return Fine(skin, u, v, with_tail(u, v, with_nose(u, v, whole, Fine(skin, u, v, whole)), Fine(skin, u, v, whole)) if name == 'ring' else whole)
 
     # Near the seam the roof follows the side's skin, whose height the photos lifted.
     u, v, h = samples['roof']

@@ -40,6 +40,15 @@ def project(camera, size, points):
     return u * camera[6] * size[0] + np.array(size) / 2
 
 
+def every():
+    """All photos with their cameras and sides (-1: the car's right), also the ones that more.py placed."""
+    here = Path(__file__).parent
+    read = lambda name: json.loads((here / name).read_text())
+    told = read('points.json')['photos']
+    photos = {k: v | {'side': told[k].get('side', 1)} for k, v in read('cameras.json')['photos'].items()}
+    return photos | (read('cameras-more.json') if (here / 'cameras-more.json').exists() else {})
+
+
 def look(eye, at):
     d = np.array(at, float) - np.array(eye, float)
     return [np.arctan2(d[0], d[2]), np.arctan2(d[1], np.hypot(d[0], d[2]))]

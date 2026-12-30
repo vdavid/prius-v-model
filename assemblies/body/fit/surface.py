@@ -93,7 +93,7 @@ class Skin:
 
     def seen(self, photo, pixels):
         """Where the places at `pixels` of a photo lie on the skin, on the car's left: as (u, v)."""
-        from cameras import project
+        from cameras import every, project
 
         one = json.loads((HERE / 'cameras.json').read_text())['photos'][photo]
         found = []
@@ -196,11 +196,11 @@ def depth_error(name, pixel=2.5):
     How far each place of a line may be off in the skin's height, when what was read is off by `pixel` of 1,600. A line that all photos
     see from nearly the same side is sharp across and vague in depth, and the skin has to know: such a line must not dent it.
     """
-    from cameras import project
+    from cameras import every, project
 
     told = json.loads((HERE / 'curves.json').read_text())
-    photos = json.loads((HERE / 'cameras.json').read_text())['photos']
-    sides = {k: v.get('side', 1) for k, v in json.loads((HERE / 'points.json').read_text())['photos'].items()}
+    photos = every()
+    sides = {k: v['side'] for k, v in photos.items()}
     line = LINES[name]
     along = np.gradient(line, axis=0)
     along /= np.maximum(np.linalg.norm(along, axis=1, keepdims=True), 1e-9)
@@ -290,16 +290,69 @@ def nose(ring):
     return skin
 
 
+TAIL = (4150, ALONG[-1]), (150, 1000)
+TAIL_LINES = {'arch-rear-a': 1.5, 'valance': 3, 'ledge': 3, 'strip-low': 14, 'bumper-corner': 2}
+
+
+def tail_top(u):
+    """How high the rear bumper reaches at `u`: to the side panel, and then to the lamp."""
+    line = np.vstack([np.stack(onto(LINES[k])[:2], 1) for k in ('quarter-bumper', 'taillamp-bottom')])
+    line = line[np.argsort(line[:, 0])]
+    return np.interp(u, *line.T)
+
+
+def tail(ring):
+    """
+    The rear bumper, with a knot every 7 mm and the crisp corner beside the reflector. `ring` had only the lines around the side to go
+    by, and one of them, the wheel's edge, was read off photos from the side, which don't say how far out it is: 35 mm too far in, so
+    the side was bent in. Now its edges come from this car's own photos, and between the wheel and the corner the side is straight
+    along the car, with a slight bulge, as its reflections are: photos show the ground up to 640 mm high, and above it the sky.
+    """
+    skin = Skin(*TAIL, step=7, mirror=(ALONG[-1] - 1e-6,))
+    line = {}
+    for name, sure in TAIL_LINES.items():
+        line[name] = u, v, h = onto(LINES[name])
+        skin.add(u, v, h, sure)
+    # Above its gap the side panel and the lamp rule.
+    us, vs = (a.ravel() for a in np.meshgrid(np.arange(4155, ALONG[-1], 16.0), np.arange(160, 1000, 16.0), indexing='ij'))
+    over = vs > tail_top(us) + 8
+    skin.add(us[over], vs[over], ring(us[over], vs[over]), np.where(us[over] < 4860, 0.8, 4))
+    # The side, from the wheel to the corner.
+    a, b = (np.asarray(LINES[k]) for k in ('arch-rear-a', 'bumper-corner'))
+    places = []
+    for y in np.arange(300, 641, 34.0):
+        p, q = (np.array([np.interp(y, one[::-1, 1], one[::-1, k]) for k in (0, 2)]) for one in (a, b))
+        out = np.array([-(q - p)[1], (q - p)[0]]) / np.linalg.norm(q - p)
+        for t in np.linspace(0.12, 0.9, 9):
+            x, z = p + (q - p) * t + out * 5 * 4 * t * (1 - t)
+            if y > np.interp(-z, -LINES['valance'][:, 2], LINES['valance'][:, 1]) + 12:
+                places.append([x, y, z])
+    skin.add(*onto(places), 3)
+    # The rear face, from its upper edge to the black strip.
+    low, high = LINES['valance'][::-1], LINES['ledge'][::-1]
+    for x in np.arange(0, 521, 40.0):
+        p, q = ([np.interp(x, one[:, 0], one[:, k]) for k in (1, 2)] for one in (low, high))
+        skin.add(*onto([[x, p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t - 12 * t * (1 - t)] for t in (0.25, 0.5, 0.75)]), 3)
+    corner = np.stack(line['bumper-corner'][:2], 1)
+    skin.crease(corner[corner[:, 1] < 720], 20, 0.002)
+    skin.solve(1.2)
+    for name in TAIL_LINES:
+        u, v, h = line[name]
+        print(f'  tail, {name:15} {np.sqrt(((skin(u, v) - h) ** 2).mean()):5.1f} mm off')
+    print(f'  tail, side            {np.sqrt(((skin(*onto(places)[:2]) - onto(places)[2]) ** 2).mean()):5.1f} mm off')
+    return skin
+
+
 def laid(name, skin):
     """
     A line moved onto its skin, to where the photos still show it at the same place. Moved straight in, a gap that one photo sees from
     the side would shift by as much as the skin is off.
     """
-    from cameras import project
+    from cameras import every, project
 
     told = json.loads((HERE / 'curves.json').read_text())
-    photos = json.loads((HERE / 'cameras.json').read_text())['photos']
-    sides = {k: v.get('side', 1) for k, v in json.loads((HERE / 'points.json').read_text())['photos'].items()}
+    photos = every()
+    sides = {k: v['side'] for k, v in photos.items()}
     line = LINES[name]
     if skin.u.high > 1000:
         uv = np.stack(onto(line)[:2], 1)
@@ -357,7 +410,7 @@ def make(forms, finer):
     ring = Skin((0, ALONG[-1]), (150, 1620), mirror=(0, ALONG[-1] - 1e-6))
     on = ['hood-front', 'lamp-upper', 'lamp-lower', 'lamp-back', 'fender-bumper', 'grille-upper', 'grille-lower', 'mask-edge', 'bumper-bottom', 'arch-front-a', 'arch-front-b',
           'slot-outer', 'slot-inner', 'hood-side', 'pillar-a', 'dlo-upper', 'dlo-lower', 'door-front', 'door-mid', 'door-sill', 'door-rear', 'arch-rear-a', 'arch-rear-b', 'sill-low',
-          'tailgate-side', 'taillamp-front', 'taillamp-bottom', 'taillamp-inner', 'quarter-bumper', 'valance', 'reflector-outer', 'ledge']
+          'tailgate-side', 'taillamp-front', 'taillamp-bottom', 'taillamp-inner', 'quarter-bumper', 'valance', 'reflector-outer', 'ledge', 'bumper-corner']
     sure = {'taillamp-inner': 6, 'arch-rear-a': 6, 'arch-rear-b': 3, 'sill-low': 4, 'bumper-bottom': 4, 'arch-front-a': 3, 'slot-inner': 6, 'grille-upper': 4, 'grille-lower': 5, 'tailgate-side': 4, 'pillar-a': 4, 'ledge': 25, 'valance': 25}
     for name in on:
         ring.add(*onto(LINES[name]), np.clip(depth_error(name), max(5, sure.get(name, 2)), max(14, sure.get(name, 2))))
@@ -440,7 +493,8 @@ def write(skins, laid_to, skins_to):
         vague = f', depth +- {np.median(depth_error(name)):.0f}' if best == 'ring' else ''
         print(f'{name:18} {best:6} {np.sqrt((near[best]**2).mean()):6.1f} mm, at worst {np.abs(near[best]).max():6.1f}{vague}')
     homes = HOMES
-    moved = {k: laid(k, skins[homes.get(k, 'ring')]) if k in told['curves'] else v for k, v in LINES.items()}
+    # The black strip's lower edge stands out from the skin, and shape.py says by how much.
+    moved = {k: laid(k, skins[homes.get(k, 'ring')]) if k in told['curves'] and k != 'strip-low' else v for k, v in LINES.items()}
     moved = tie(moved, homes)
     # The front pillar's edge is one slow curve. Moved point by point it had waves of 2 to 6 mm, which show against the sky.
     edge = moved['pillar-a']
@@ -450,11 +504,11 @@ def write(skins, laid_to, skins_to):
     moved['seam'] = seam(ring)
     print('Moved onto their skins by at most:', ', '.join(f'{k} {np.linalg.norm(moved[k] - LINES[k], axis=1).max():.0f}' for k in LINES))
     # The check that counts: how far the panels' edges lie from what the photos show, at the car's distance.
-    from cameras import project
+    from cameras import every, project
 
     told = json.loads((HERE / 'curves.json').read_text())
-    photos = json.loads((HERE / 'cameras.json').read_text())['photos']
-    sides = {k: v.get('side', 1) for k, v in json.loads((HERE / 'points.json').read_text())['photos'].items()}
+    photos = every()
+    sides = {k: v['side'] for k, v in photos.items()}
     every = {}
     for name, line in moved.items():
         if name not in told['curves']:
@@ -462,7 +516,8 @@ def write(skins, laid_to, skins_to):
         for crop, seen in told['curves'][name]['views'].items():
             c = told['crops'][crop]
             one = photos[c['photo']]
-            q = project(one['camera'], one['size'], line * [sides[c['photo']], 1, 1])
+            whole = np.vstack([line, (line * [-1, 1, 1])[-2::-1]]) if told['curves'][name].get('over') else line
+            q = project(one['camera'], one['size'], whole * [sides[c['photo']], 1, 1])
             fine = np.concatenate([np.linspace(a, b, 8) for a, b in zip(q[:-1], q[1:])])
             far = np.linalg.norm(np.median(line, 0) * [sides[c['photo']], 1, 1] - np.array(one['camera'][:3]) * 1000)
             miss = [np.linalg.norm(fine - p, axis=1).min() for p in np.array(seen) * c['scale'] + c['at']]
