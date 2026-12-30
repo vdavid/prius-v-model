@@ -35,14 +35,22 @@ function forgeries(kid) {
 	};
 }
 
-/** Throws at the first answer that gives something out. `file` is one that's in the bucket, or will be. */
-export function checkLocked(file = 'index.json', site = SITE) {
+/** Throws at the first answer that gives something out. `file` is one that's in the bucket, or will be. `quick` asks only for the plain paths. */
+export function checkLocked(file = 'index.json', site = SITE, quick = false) {
 	const curl = (...args) =>
 		execFileSync('curl', ['-s', '--path-as-is', '--max-time', '30', ...args], {
 			encoding: 'latin1',
 			maxBuffer: 1e8
 		});
-	const doh = site === SITE ? ['--doh-url', 'https://1.1.1.1/dns-query'] : [];
+	// This machine may still remember that the host didn't exist.
+	const host = new URL(SITE).host;
+	const address =
+		site === SITE &&
+		execFileSync('dig', ['+short', '@1.1.1.1', host], { encoding: 'utf8' })
+			.trim()
+			.split('\n')
+			.at(-1);
+	const to = address ? ['--resolve', `${host}:443:${address}`] : [];
 	const [{ kid }] = JSON.parse(curl(`${TEAM}/cdn-cgi/access/certs`)).keys;
 	const paths = [
 		...[
@@ -105,26 +113,27 @@ export function checkLocked(file = 'index.json', site = SITE) {
 			])
 		)
 	};
+	if (quick) paths.length = 6;
 	const tally = {};
 	for (const path of paths)
 		for (const [way, args] of Object.entries(ways)) {
 			const answer = curl(
-				...doh,
+				...to,
 				...args,
 				'-w',
 				'\n%{http_code} %{redirect_url} %{content_type}',
 				site + path
 			);
 			const at = answer.lastIndexOf('\n');
-			const [code, to, type] = answer.slice(at + 1).split(' ');
+			const [code, onto, type] = answer.slice(at + 1).split(' ');
 			const body = answer.slice(0, at);
 			const inside = /^\/gallery\//.test(path);
 			const kind =
-				code === '302' && to.startsWith(`${TEAM}/`)
+				code === '302' && onto.startsWith(`${TEAM}/`)
 					? 'login'
 					: ['400', '403', '404', '405'].includes(code)
 						? 'no'
-						: code.startsWith('3') && to.startsWith(site)
+						: code.startsWith('3') && onto.startsWith(site)
 							? 'moved'
 							: code === '200' &&
 								  type?.startsWith('text/html') &&

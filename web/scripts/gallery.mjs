@@ -289,7 +289,7 @@ if (open.enabled || own.domains.length)
 		'The bucket has a public address. Take it away first: infra repo, cloudflare/access-apps.tf.'
 	);
 
-checkLocked([...wanted][0]);
+checkLocked([...wanted][0], SITE, true);
 console.log('Without a login, and with a made-up one, the site gives nothing out');
 
 // ---------------------------------------------------------------- To the bucket
