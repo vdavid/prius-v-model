@@ -199,6 +199,10 @@
 		"label-yellow": { "for": "warning signs on labels", "color": [0.87, 0.45, 0.028], "metalness": 0, "roughness": 0.5, "sure": { "color": "photos", "surface": "guessed" }, "source": "battery-photos" },
 		"label-blue": { "for": "signs and stripes on labels", "color": [0.026, 0.114, 0.423], "metalness": 0, "roughness": 0.5, "sure": { "color": "photos", "surface": "guessed" }, "source": "battery-photos" },
 		"wire-blue": { "for": "thin wires", "color": [0.05, 0.16, 0.46], "metalness": 0, "roughness": 0.45, "sure": { "color": "photos", "surface": "guessed" }, "source": "battery-photos" },
-		"wire-brown": { "for": "thin wires", "color": [0.195, 0.082, 0.037], "metalness": 0, "roughness": 0.45, "sure": { "color": "photos", "surface": "guessed" }, "source": "battery-photos" }
+		"wire-brown": { "for": "thin wires", "color": [0.195, 0.082, 0.037], "metalness": 0, "roughness": 0.45, "sure": { "color": "photos", "surface": "guessed" }, "source": "battery-photos" },
+		"leather-black": { "for": "the synthetic leather of seats, headrests, and armrests", "color": [0.019, 0.019, 0.02], "metalness": 0, "roughness": 0.46, "texture": "grain", "textureStrength": 0.6, "twoSided": true, "light": { "roughness": 0.52 }, "sure": { "color": "photos", "surface": "guessed" }, "source": "seat-photos: Toyota UK's black seats, by eye. The brochure calls this car's dark gray" },
+		"carpet-black": { "for": "carpet: floor, deck boards, and the rear of the third row's backs", "color": [0.014, 0.014, 0.015], "metalness": 0, "roughness": 0.97, "texture": "cast", "textureStrength": 0.9, "twoSided": true, "sure": { "color": "photos", "surface": "guessed" }, "source": "seat-photos, by eye" },
+		"belt-webbing": { "for": "seat belts and pull straps", "color": [0.028, 0.028, 0.03], "metalness": 0, "roughness": 0.78, "twoSided": true, "sure": { "color": "photos", "surface": "guessed" }, "source": "seat-photos, by eye" },
+		"thread-gray": { "for": "light stitching on seats", "color": [0.36, 0.36, 0.35], "metalness": 0, "roughness": 0.8, "sure": { "color": "guessed", "surface": "guessed" }, "source": "photos of the car show light stitching. How light is a guess" }
 	}
 }

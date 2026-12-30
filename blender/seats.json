@@ -1,0 +1,7 @@
+{
+	"note": "Where the seats sit, in the car's mm: hinge is [up, front]. How each was found: docs/measurements/seats.md",
+	"front": { "x": 375, "hinge": [550, -25], "lean": 20, "slide": [-140, 120], "arm": 95, "arm_from": 15, "arm_turn": 48.05 },
+	"middle": { "x": [447, 0], "hinge": [585, -1000], "lean": 20, "tilt": 40, "fold_at": 80, "fold": 70, "slide": [-40, 140], "slide_middle": [-40, 125], "top": 725 },
+	"third": { "x": 247, "hinge": [640, -1649], "lean": 21, "fold": 111, "top": 713 },
+	"floor": { "top": 713, "tail": -2130, "between_arches": 995, "widest": 1580, "carpet": 333, "rear_carpet": 430 }
+}

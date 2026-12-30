@@ -213,5 +213,12 @@
     "url": "https://priuschat.com/threads/blown-head-gasket-rebuild-297k.179092/page-18",
     "note": "The others: threads 195023 and 221919"
   },
-  "elring-135140": {"title": "Elring 135.140, a replacement for 90311-38096, at ws-autoteile.com", "url": "https://www.ws-autoteile.com/en/i209631/elring-wellendichtringe-135140"}
+  "elring-135140": {"title": "Elring 135.140, a replacement for 90311-38096, at ws-autoteile.com", "url": "https://www.ws-autoteile.com/en/i209631/elring-wellendichtringe-135140"},
+  "seat-photos": {"title": "Photos of the seats: Toyota UK's pictures of the 2015 Prius+ with black seats, and response.jp's of a seven-seat Prius α with the second row folded", "url": "https://media.toyota.co.uk/images/prius-interior-2015-current/", "note": "Photos stay in private/photos/seats. Which shows what: docs/measurements/seats.md"},
+  "toyota-de-prius-plus-rescue": {"title": "Toyota Germany's rescue sheet for the Prius+, January 2013: seats in side and top view", "url": "https://www.toyota.de/zubehoer-service/fahrzeuginformationen/rettungsdatenblaetter", "note": "How to read it: frame/CLAUDE.md"},
+  "toyota-uk-prius-plus-release-2020": {"title": "Toyota GB's press text for the Prius+, 2020", "url": "https://media.toyota.co.uk/wp-content/uploads/sites/5/2021/03/1599224530200312MPriusfullreleaseWLTP.pdf"},
+  "toyota-uk-prius-plus-2020": {"title": "Toyota GB's specification sheet for the Prius+, 2020", "url": "https://media.toyota.co.uk/wp-content/uploads/sites/5/2021/03/1599224534200312MPriustechspecWLTP.pdf"},
+  "toyota-eu-prius-plus-interior": {"title": "Toyota Europe on the Prius+' body, seats, and luggage, 2012", "url": "https://newsroom.toyota.eu/2019-prius-2012-dpl-iconic-styling-and-new-design-approach-to-spacious-interior"},
+  "toyota-eu-om47821e": {"title": "European owner's manual of the Prius+, OM47821E", "note": "Our copy only: see docs/sources.md. How the seats move, p103 to 119, and the load floor, p377 to 380"},
+  "carblo-prius-alpha": {"title": "carblo.net on the Prius α's load space, with the size between the wheel arches", "url": "https://carblo.net/prius-a-luggage"}
 }

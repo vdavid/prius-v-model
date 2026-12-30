@@ -4,9 +4,338 @@
   "assemblies": [
     {"id": "dashboard", "name": "Dashboard and glove box", "catalog_sections": ["5501"], "status": "skeleton"},
     {"id": "console", "name": "Center console and shifter", "catalog_sections": ["5806", "3312"], "status": "skeleton"},
-    {"id": "front-seats", "name": "Front seats", "catalog_sections": ["7101"], "status": "skeleton"},
+    {
+      "id": "front-seats",
+      "name": "Front seats",
+      "catalog_sections": ["7101"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "front-seat-rails",
+          "name": "Front seat rails and feet",
+          "parent": "front-seats",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One set per seat. Part of the cushion’s frame in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["front-seat-left-rails", "front-seat-right-rails"],
+          "accuracy": "rough",
+          "missing": ["Where the feet are bolted down: frame/points.json has no source for it"]
+        },
+        {
+          "id": "front-seat-bolt",
+          "name": "Bolt that holds a front seat to the floor",
+          "parent": "front-seats",
+          "quantity": {"value": 8, "source": "catalog-drawings", "why": "Counted on the drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90119-10966", "source": "catalog"},
+          "fastener": {"thread": "M10x1.25", "source": "catalog reasoning", "why": "The diameter follows from the number. Pitch, length, and head are guesses"},
+          "nodes": [
+            "front-seat-left-bolt-1",
+            "front-seat-left-bolt-2",
+            "front-seat-left-bolt-3",
+            "front-seat-left-bolt-4",
+            "front-seat-right-bolt-1",
+            "front-seat-right-bolt-2",
+            "front-seat-right-bolt-3",
+            "front-seat-right-bolt-4"
+          ],
+          "accuracy": "rough",
+          "missing": ["Its length, and its head"]
+        },
+        {
+          "id": "front-seat",
+          "name": "Front seat, on its slides",
+          "parent": "front-seats",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["71610S", "71620S"],
+          "facts": {
+            "drive": {
+              "value": "electric for the driver, by hand for the passenger",
+              "source": "toyotaepc",
+              "why": "The driver’s seat has a power switch. The passenger’s frame is another one, with a slide bar and a lever"
+            }
+          },
+          "nodes": ["front-seat-left", "front-seat-right"],
+          "accuracy": "rough",
+          "missing": ["Where in its travel the seat stands when Toyota measures 965 mm to the second row"],
+          "motion": [
+            {
+              "id": "front-seat-left-slide",
+              "joint": "slide",
+              "node": "front-seat-left",
+              "axis": {"value": [0, 0, 1], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": -140,
+                "max": 120,
+                "unit": "mm",
+                "source": "toyota-uk-prius-plus-release-2020 reasoning",
+                "basis": "estimated",
+                "why": "260 mm in all is published. Where 0 lies in it is a guess: from there to the other rows it is 965 and 1,635 mm, as Toyota says, and at the rear end the load floor is 1,830 long"
+              }
+            },
+            {
+              "id": "front-seat-right-slide",
+              "joint": "slide",
+              "node": "front-seat-right",
+              "axis": {"value": [0, 0, 1], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": -140,
+                "max": 120,
+                "unit": "mm",
+                "source": "toyota-uk-prius-plus-release-2020 reasoning",
+                "basis": "estimated",
+                "why": "260 mm in all is published. Where 0 lies in it is a guess: from there to the other rows it is 965 and 1,635 mm, as Toyota says, and at the rear end the load floor is 1,830 long"
+              }
+            }
+          ],
+          "removal": {
+            "undo": ["front-seat-bolt"],
+            "out": [0, 0.5, 0],
+            "how": "Take off the headrest, cover the bolts with nothing left in the way, and wait after unplugging the 12 V battery: airbag and belt sensor hang on its plugs.",
+            "source": "catalog-drawings"
+          }
+        },
+        {
+          "id": "front-seat-height-arms",
+          "name": "Arms that lift a front seat’s cushion",
+          "parent": "front-seat",
+          "quantity": {"value": 4, "source": "reasoning", "why": "Two pairs per seat, by how such a frame works. The passenger’s are fixed"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["front-seat-left-arm-rear", "front-seat-left-arm-front", "front-seat-right-arm-rear", "front-seat-right-arm-front"],
+          "accuracy": "rough",
+          "missing": ["The arms’ real length and pivots"],
+          "motion": [
+            {
+              "id": "front-seat-left-height",
+              "joint": "turn",
+              "node": "front-seat-left-arm-rear",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 48.05,
+                "unit": "deg",
+                "source": "toyota-uk-prius-plus-release-2020 reasoning",
+                "basis": "estimated",
+                "why": "Lifts the cushion by the published 60 mm. The arm’s length and angle are guesses. Only the driver’s seat has it"
+              }
+            },
+            {
+              "id": "front-seat-left-height-front",
+              "joint": "turn",
+              "node": "front-seat-left-arm-front",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 48.05, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "As the rear arm"}
+            }
+          ]
+        },
+        {
+          "id": "front-seat-cushion",
+          "name": "Front seat cushion, with its pan and side cover",
+          "parent": "front-seat",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["71071S", "71072S", "71511S", "71512S", "71811D", "71812D"],
+          "sizes": {
+            "width": {"value": 520, "unit": "mm", "source": "toyota-de-prius-plus-rescue seat-photos", "basis": "estimated", "why": "The top view of the rescue sheet, ± 15"}
+          },
+          "nodes": ["front-seat-left-cushion", "front-seat-right-cushion"],
+          "accuracy": "shaped",
+          "missing": ["Its height above the floor: the side view is good to 45 mm"],
+          "motion": [
+            {
+              "id": "front-seat-left-cushion-level",
+              "joint": "turn",
+              "node": "front-seat-left-cushion",
+              "to": "front-seat-height-arms",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -48.05, "max": 0, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "It stays level while the arms turn: a parallelogram"}
+            }
+          ]
+        },
+        {
+          "id": "front-seat-back",
+          "name": "Front seatback",
+          "parent": "front-seat-cushion",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["71073S", "71074S", "71551S", "71552S", "71630S", "71640S"],
+          "sizes": {
+            "width": {"value": 516, "unit": "mm", "source": "toyota-de-prius-plus-rescue seat-photos", "basis": "estimated", "why": "The top view of the rescue sheet, ± 15"}
+          },
+          "nodes": ["front-seat-left-back", "front-seat-right-back"],
+          "accuracy": "shaped",
+          "motion": [
+            {
+              "id": "front-seat-left-recline",
+              "joint": "turn",
+              "node": "front-seat-left-back",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": -70,
+                "max": 25,
+                "unit": "deg",
+                "source": "seat-photos toyota-eu-om47821e",
+                "basis": "estimated",
+                "why": "−70 is flat, as the manual shows it, for a back that leans by 20 degrees at 0. How far it folds forward is a guess"
+              }
+            },
+            {
+              "id": "front-seat-right-recline",
+              "joint": "turn",
+              "node": "front-seat-right-back",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": -70,
+                "max": 25,
+                "unit": "deg",
+                "source": "seat-photos toyota-eu-om47821e",
+                "basis": "estimated",
+                "why": "−70 is flat, as the manual shows it, for a back that leans by 20 degrees at 0. How far it folds forward is a guess"
+              }
+            }
+          ],
+          "removal": {"after": ["front-headrest"], "out": [0, 0.4, -0.1], "how": "Four bolts at the hinges, below the covers.", "source": "catalog-drawings"}
+        },
+        {
+          "id": "front-headrest",
+          "name": "Front headrest",
+          "parent": "front-seat-back",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "71910-47341-C4", "source": "catalog"},
+          "nodes": ["front-headrest-left", "front-headrest-right"],
+          "accuracy": "shaped",
+          "motion": [
+            {
+              "id": "front-headrest-left-slide",
+              "joint": "slide",
+              "node": "front-headrest-left",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 70, "unit": "mm", "source": "seat-photos toyota-eu-om47821e", "basis": "estimated", "why": "By eye. No source for how far"}
+            },
+            {
+              "id": "front-headrest-right-slide",
+              "joint": "slide",
+              "node": "front-headrest-right",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 70, "unit": "mm", "source": "seat-photos toyota-eu-om47821e", "basis": "estimated", "why": "By eye. No source for how far"}
+            }
+          ],
+          "removal": {"out": [0, 0.3, -0.1], "how": "Press the button at the foot of the post, and pull.", "source": "toyota-eu-om47821e"}
+        },
+        {
+          "id": "front-seat-power-switch",
+          "name": "Switch for the driver’s electric seat",
+          "parent": "front-seat-cushion",
+          "quantity": {"value": 1, "source": "toyotaepc", "why": "One, on the driver’s seat"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "84922-60180", "source": "catalog"},
+          "nodes": ["front-seat-power-switch"],
+          "accuracy": "rough",
+          "missing": ["How its two knobs move"]
+        },
+        {
+          "id": "front-seat-lumbar-switch",
+          "name": "Switch for the driver’s lumbar support",
+          "parent": "front-seat-cushion",
+          "quantity": {"value": 1, "source": "toyotaepc", "why": "One, on the driver’s seat"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "84920-60090-C0", "source": "catalog"},
+          "nodes": ["front-seat-lumbar-switch"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "front-seat-recline-lever",
+          "name": "Lever for the passenger’s seatback",
+          "parent": "front-seat-cushion",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Only the passenger’s seat is adjusted by hand"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["72525A"],
+          "nodes": ["front-seat-recline-lever"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "front-seat-recline-lever-turn",
+              "joint": "turn",
+              "node": "front-seat-recline-lever",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -25, "max": 0, "unit": "deg", "source": "seat-photos toyota-eu-om47821e", "basis": "estimated", "why": "By eye: it is pulled up in front"}
+            }
+          ]
+        },
+        {
+          "id": "front-seat-slide-bar",
+          "name": "Bar that unlocks the passenger’s seat rails",
+          "parent": "front-seat",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Only the passenger’s seat is adjusted by hand"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["72211C"],
+          "nodes": ["front-seat-slide-bar"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "front-seat-slide-bar-turn",
+              "joint": "turn",
+              "node": "front-seat-slide-bar",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -6, "max": 0, "unit": "deg", "source": "seat-photos toyota-eu-om47821e", "basis": "estimated", "why": "By eye: it is pulled up in front"}
+            }
+          ]
+        }
+      ]
+    },
     {"id": "rear-seats", "name": "Second and third row", "catalog_sections": ["7102"], "status": "skeleton"},
-    {"id": "seat-belts", "name": "Seat belts", "catalog_sections": ["7104"], "status": "skeleton"},
+    {
+      "id": "seat-belts",
+      "name": "Seat belts",
+      "catalog_sections": ["7104"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "front-belt-reel",
+          "name": "Front belt’s reel",
+          "parent": "seat-belts",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each door pillar. In the catalog it is one part with the belt"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["front-belt-left-reel", "front-belt-right-reel"],
+          "accuracy": "rough",
+          "missing": ["Where in the pillar it sits"]
+        },
+        {
+          "id": "front-belt",
+          "name": "Front seat belt, stowed",
+          "parent": "seat-belts",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["73210", "73220"],
+          "sizes": {"webbing_width": {"value": 47, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "Car belts are 46 to 48 mm wide"}},
+          "nodes": ["front-belt-left", "front-belt-right"],
+          "accuracy": "rough",
+          "missing": ["Its path when worn isn’t modeled"]
+        },
+        {
+          "id": "front-belt-guide",
+          "name": "Upper guide of a front belt",
+          "parent": "seat-belts",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["73023", "73024"],
+          "nodes": ["front-belt-left-guide", "front-belt-right-guide"],
+          "accuracy": "rough",
+          "missing": ["The catalog has an adjuster for its height (73200-12070). Its steps are unknown"]
+        },
+        {
+          "id": "front-buckle",
+          "name": "Front belt buckle",
+          "parent": "front-seat-cushion",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One on each seat’s inner side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["73230", "73240"],
+          "nodes": ["front-buckle-left", "front-buckle-right"],
+          "accuracy": "rough"
+        }
+      ]
+    },
     {"id": "cabin-trim", "name": "Trim, headlining, visors, and carpets", "catalog_sections": ["5802", "5804", "6401", "6402", "7401"], "status": "skeleton"},
     {"id": "boot-trim", "name": "Boot floor and trim, spare wheel", "catalog_sections": ["6404", "5104"], "status": "skeleton"},
     {"id": "pedals", "name": "Accelerator pedal", "catalog_sections": ["7801"], "status": "skeleton"}

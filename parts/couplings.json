@@ -1461,5 +1461,21 @@
       "source": "linkage",
       "basis": "fitted"
     }
+  },
+  {
+    "id": "front-seat-left-height-front-by-rear",
+    "type": "linear",
+    "why": "Both arms of the height adjuster are equally long, so they turn together",
+    "input": "front-seat-left-height",
+    "output": "front-seat-left-height-front",
+    "ratio": {"value": 1, "source": "reasoning", "basis": "standard", "why": "A parallelogram"}
+  },
+  {
+    "id": "front-seat-left-cushion-by-height",
+    "type": "linear",
+    "why": "The cushion stays level while its arms lift it",
+    "input": "front-seat-left-height",
+    "output": "front-seat-left-cushion-level",
+    "ratio": {"value": -1, "source": "reasoning", "basis": "standard", "why": "A parallelogram"}
   }
 ]
