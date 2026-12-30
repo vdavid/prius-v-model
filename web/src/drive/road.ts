@@ -2,7 +2,7 @@
  * The road: endless, and made as one drives. A place on it is `s`, meters from the start, and `d`, meters to the left of its middle. It always
  * leads more or less toward +z, so it never crosses itself, and any place on the map finds its spot on the road by `z` alone.
  */
-import type { Pocket } from './land';
+import type { Pocket, Site } from './land';
 import { clamp, mix, noise, random, smooth } from './random';
 import { TUNE } from './tune';
 
@@ -46,6 +46,8 @@ export class Road {
 	readonly #heading: number[] = [0];
 	/** Lay-bys by number, for `land.ts`: `null` where there's none. */
 	readonly pockets = new Map<number, Pocket | null>();
+	/** Lakes and power lines, likewise. */
+	readonly sites = new Map<number, Site | null>();
 	#straight = true;
 
 	constructor(readonly seed: number) {

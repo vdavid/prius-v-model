@@ -35,6 +35,7 @@ import { HAZE, Sky, Snowfall } from './sky';
 import { Sound } from './sound';
 import { SpeedScreen } from './speed';
 import { forget, glow, pool, shade, Things } from './things';
+import { Forest } from './trees';
 import { World } from './world';
 
 /** What one sees of the car from outside, and from its driver's seat. Those in one entry only work together. */
@@ -108,6 +109,7 @@ export class DriveScene {
 	/** The same camera as the car sees it, for which shapes to draw. */
 	readonly #seen = new PerspectiveCamera();
 	readonly #sky: Sky;
+	readonly #forest: Forest;
 	readonly #snow = new Snowfall();
 	readonly #controls: Controls;
 	readonly #told: Told;
@@ -161,6 +163,7 @@ export class DriveScene {
 		renderer.toneMapping = NeutralToneMapping;
 		renderer.setClearColor(HAZE);
 		this.#sky = new Sky(renderer);
+		this.#forest = new Forest(renderer);
 		const scene = this.#scene;
 		scene.environment = this.#sky.light;
 		scene.fog = new FogExp2(HAZE, 0.0052);
@@ -169,6 +172,7 @@ export class DriveScene {
 		last.position.set(0.62, 0.16, 0.78);
 		scene.add(
 			this.#sky.mesh,
+			this.#forest.group,
 			this.#snow.mesh,
 			new HemisphereLight('#a3b2c8', '#4a515c', 2.3 * dusk),
 			last,
@@ -312,7 +316,7 @@ export class DriveScene {
 		this.#world?.dispose();
 		this.#things?.group.removeFromParent();
 		this.#game = new Game(seed);
-		this.#world = new World(this.#game);
+		this.#world = new World(this.#game, this.#forest);
 		this.#things = new Things(this.#game);
 		this.#scene.add(this.#world.group, this.#things.group);
 		this.#signal = undefined;
@@ -408,6 +412,7 @@ export class DriveScene {
 		this.#world!.step();
 		this.#things.step(this.#time);
 		this.#aim(middle);
+		this.#forest.step(root.position, this.#camera.getWorldDirection(to));
 	}
 	#pose() {
 		const shown = this.#car;
@@ -651,6 +656,7 @@ export class DriveScene {
 		this.#speed?.dispose();
 		this.#car?.dispose();
 		this.#sky.dispose();
+		this.#forest.dispose();
 		this.#snow.dispose();
 		forget();
 		this.#renderer.dispose();

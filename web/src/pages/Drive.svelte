@@ -49,6 +49,7 @@
 		elk: 'That was an elk',
 		police: 'That was the police, of all cars',
 		tree: 'That was a tree',
+		rock: 'That was a boulder, left by the ice age',
 		house: 'That was somebody’s house',
 		bales: 'That was hay, so at least it was soft'
 	};

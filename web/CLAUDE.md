@@ -56,10 +56,14 @@ How it hangs together, as in `blender/seen.mjs`: joins.json, then `right.mjs` fo
 - **`tune.ts` has the numbers for how it feels**: grip, steering, camera, lean, light, and how hard it gets. Start there with any remark of David's. `real.ts` has the car's own numbers, with sources, and says which are guesses.
 - **The game knows nothing of the picture**: `game.ts` (`step(dt, input)`), `road.ts`, `land.ts`, `driving.ts`, `power.ts`, and `hits.ts`. A place on the road is `s`, meters along it, and `d`, meters to the left of its middle. The same seed gives the same road.
 - **The dashboard shows the real speed, READY, and D or R**: `view/speed.ts` paints them over the picture of the label `screen-speed`. When that label gets another drawing, its places there have to follow.
-- `view/` draws it: `scene.ts`, `world.ts` (made ahead of the car, dropped behind it), `things.ts` (others and signs), `sky.ts`, `controls.ts`, and `sound.ts`.
+- `view/` draws it: `scene.ts`, `world.ts` (road and ground, made ahead of the car, dropped behind it), `things.ts` (others and signs), `estate.ts` (their cars), `sky.ts`, `controls.ts`, and `sound.ts`.
+- **The land** (`land.ts`) is always the same for the same place and seed: forest, clearings, fields, lay-bys (`pocketAt`), and one lake or power line per 1.3 km at most (`siteAt`). Lakes and lines are laid out by `s` and `d`, so they can't meet the road. Plants come from `grows`, as a kind and a form (`FORMS`), and only those with a `stout` stop a car.
+- **The forest** (`view/trees.ts`) has one shape per form, grown from cards with branches from one painted picture (`view/leaves.ts`). Beyond 54 m each is a picture of itself, taken when the drive starts. One draw per form, and one for all far ones. A new kind needs its forms in `FORMS` and its shapes in `SHAPES`, and there's room for 20 tall ones.
+- **Elk** (`view/elk.ts`) are limbs that melt into one skin (`view/solid.ts`), on 19 bones. Feet are placed on the ground, and the legs follow. `BUILDS` has bulls, cows, and calves.
+- **The police** (`patrol.ts`) come toward you, measure speed in a lay-by, pass with blue lights, or stop who's more than 15 km/h too fast. `patrol.word` is what the page says, in `Police.svelte`. No points or penalties. **Their lights stay below three flashes a second**, both halves together, and steady with reduced motion (`pulses` in `things.ts`).
 - **Every way through has to stay fair**: `pilot.ts` drives by itself, and the tests fail when it hits something. In the console, `drive.auto(true)` lets it drive, `drive.run(60)` skips a minute, and `drive.again(5)` starts road number 5.
 - The wheels stay on the road while the body leans, by the suspension's own joints. `pnpm smoke` checks their height.
-- Simplified: two wheels instead of four, no sliding around, one real light (the headlights), and no shadows from them.
+- Simplified: two wheels instead of four, no sliding around, two real lights (the headlights, and blue ones), and no shadows from them.
 
 ## The lab: `src/lab/`, `src/pages/lab/`
 

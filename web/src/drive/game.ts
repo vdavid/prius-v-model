@@ -54,7 +54,7 @@ export interface Sign {
 	s: number;
 	d: number;
 }
-export type End = Kind | 'tree' | 'house' | 'bales';
+export type End = Kind | 'tree' | 'rock' | 'house' | 'bales';
 export type Phase = 'ready' | 'driving' | 'ending' | 'over';
 
 const HALVES: Record<Kind, [number, number]> = {
@@ -371,8 +371,9 @@ export class Game {
 		for (let u = i - 1; u <= i + 1; u++)
 			for (let v = j - 1; v <= j + 1; v++) {
 				const { trees, yards } = this.plot(u, v);
-				for (const { x, z, size } of trees)
-					if (touch(box, { x, z, heading: 0, long: 0.16 * size, wide: 0.16 * size })) return 'tree';
+				for (const { kind, x, z, stout } of trees)
+					if (stout && touch(box, { x, z, heading: 0, long: stout, wide: stout }))
+						return kind === 'rock' ? 'rock' : 'tree';
 				for (const { kind, x, z, turn, half } of yards)
 					if (touch(box, { x, z, heading: turn, long: half[0], wide: half[1] }))
 						return kind === 'bales' ? 'bales' : 'house';

@@ -58,7 +58,8 @@ describe('the road', () => {
 			const { x, z } = road.at(s);
 			const { trees: here, yards } = plot(road, Math.floor(x / 80), Math.floor(z / 80));
 			trees += here.length;
-			for (const one of here) expect(Math.abs(road.find(one.x, one.z).d)).toBeGreaterThan(8);
+			for (const one of here)
+				expect(Math.abs(road.find(one.x, one.z).d)).toBeGreaterThan(one.stout ? 8 : 6);
 			for (const one of yards) expect(Math.abs(road.find(one.x, one.z).d)).toBeGreaterThan(18);
 		}
 		expect(trees).toBeGreaterThan(1000);

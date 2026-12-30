@@ -7,6 +7,8 @@ import {
 	DoubleSide,
 	Group,
 	InstancedMesh,
+	LineBasicMaterial,
+	LineSegments,
 	Matrix4,
 	Mesh,
 	MeshBasicMaterial,
@@ -19,12 +21,27 @@ import {
 	type Texture
 } from 'three';
 import type { Game } from '../game';
-import { EDGE, forest, height, TILE, type TreeKind, type Yard } from '../land';
+import {
+	clearing,
+	EDGE,
+	forest,
+	ground,
+	height,
+	lane,
+	pocket,
+	shore,
+	siteAt,
+	SITES,
+	TILE,
+	type Yard
+} from '../land';
 import { hash, mix, noise, smooth } from '../random';
 import { HALF, hills, type Road } from '../road';
-import { TREES, windowPicture, yard } from './plants';
+import { icePicture, PORTAL, portal, windowPicture, yard, yule, yuleLights } from './plants';
 import { box, merge, paint, picture } from './shapes';
 import { HAZE } from './sky';
+import { glow, pool } from './things';
+import type { Forest } from './trees';
 
 const STRETCH = 80;
 const [FAR, BACK] = [460, 90];
@@ -123,20 +140,30 @@ const STUBBLE = new Color('#5a5648');
 const MOSS = new Color('#28322d');
 const GRAVEL = new Color('#55585c');
 const color = new Color();
-const scale = new Vector3();
 
 export class World {
 	readonly group = new Group();
 	readonly #game: Game;
 	readonly #tiles = new Map<string, Group>();
 	readonly #stretches = new Map<number, Group>();
-	readonly #textures: Texture[] = [asphalt(), shine(), grain(), windowPicture()];
+	readonly #textures: Texture[] = [asphalt(), shine(), grain(), windowPicture(), icePicture()];
 	readonly #road: MeshStandardMaterial;
 	readonly #ground: MeshLambertMaterial;
 	readonly #painted = new MeshLambertMaterial({ vertexColors: true, side: DoubleSide });
 	readonly #sticks = new MeshBasicMaterial({ vertexColors: true });
 	readonly #windows: MeshBasicMaterial;
-	readonly #trees = new Map<TreeKind, BufferGeometry>();
+	readonly #forest: Forest;
+	/** Lakes and power lines, by number. */
+	readonly #sites = new Map<number, Group>();
+	readonly #portal = portal();
+	readonly #yule = yule();
+	readonly #lights = yuleLights();
+	readonly #warm = new MeshBasicMaterial({
+		color: new Color('#ffcf8a').multiplyScalar(1.6),
+		fog: false
+	});
+	readonly #wire = new LineBasicMaterial({ color: '#0d1015', transparent: true, opacity: 0.75 });
+	readonly #ice: MeshStandardMaterial;
 	readonly #yards = new Map<Yard['kind'], ReturnType<typeof yard>>();
 	readonly #stick: BufferGeometry;
 	readonly #far = new Mesh(
@@ -144,9 +171,12 @@ export class World {
 		new MeshBasicMaterial({ color: HAZE })
 	);
 
-	constructor(game: Game) {
+	constructor(game: Game, forest: Forest) {
 		this.#game = game;
-		const [map, rough, grains, windows] = this.#textures;
+		this.#forest = forest;
+		const [map, rough, grains, windows, ice] = this.#textures;
+		ice.wrapS = ice.wrapT = RepeatWrapping;
+		this.#ice = new MeshStandardMaterial({ map: ice, roughness: 0.34, envMapIntensity: 0.75 });
 		map.wrapT = map.wrapS = rough.wrapT = RepeatWrapping;
 		map.anisotropy = 16;
 		this.#road = new MeshStandardMaterial({
@@ -157,7 +187,7 @@ export class World {
 		});
 		this.#ground = new MeshLambertMaterial({ vertexColors: true, map: grains });
 		this.#windows = new MeshBasicMaterial({ map: windows });
-		for (const kind of Object.keys(TREES) as TreeKind[]) this.#trees.set(kind, TREES[kind]());
+
 		for (const kind of ['house', 'barn', 'bales'] as const) this.#yards.set(kind, yard(kind));
 		// Orange sticks show the plow where the road is, all winter long.
 		this.#stick = merge([
@@ -181,19 +211,36 @@ export class World {
 			this.#stretches.set(k, this.#stretch(road, k));
 			if (!all && ++made) break;
 		}
+		const site = Math.floor(s / SITES);
+		for (const [key, one] of this.#sites)
+			if (key < site - 1 || key > site + 1) this.#drop(this.#sites, key, one);
+		for (let k = site - 1; k <= site + 1; k++)
+			if (!this.#sites.has(k)) this.#sites.set(k, this.#site(road, k));
 		const wanted = new Set<string>();
 		for (let along = s - BACK; along < s + FAR; along += TILE / 2) {
 			const { x, z } = road.at(along);
 			const [i, j] = [Math.floor(x / TILE), Math.floor(z / TILE)];
 			for (let u = -1; u <= 1; u++) for (let v = -1; v <= 1; v++) wanted.add(`${i + u}|${j + v}`);
 		}
-		for (const [key, one] of this.#tiles) if (!wanted.has(key)) this.#drop(this.#tiles, key, one);
+		let changed = false;
+		for (const [key, one] of this.#tiles)
+			if (!wanted.has(key)) {
+				this.#drop(this.#tiles, key, one);
+				changed = true;
+			}
 		for (const key of wanted) {
 			if (this.#tiles.has(key)) continue;
 			if (!all && made++) break;
 			const [i, j] = key.split('|').map(Number);
 			this.#tiles.set(key, this.#tile(i, j));
+			changed = true;
 		}
+		if (changed)
+			this.#forest.plant(
+				[...this.#tiles.keys()].map(
+					(key) => this.#game.plot(...(key.split('|').map(Number) as [number, number])).trees
+				)
+			);
 		const here = road.at(s + 150);
 		this.#far.position.set(here.x, here.y - 16, here.z);
 	}
@@ -202,13 +249,19 @@ export class World {
 		group.removeFromParent();
 		group.traverse((one) => {
 			if (one instanceof InstancedMesh) one.dispose();
-			else if (one instanceof Mesh && one.userData.own) one.geometry.dispose();
+			else if ((one instanceof Mesh || one instanceof LineSegments) && one.userData.own)
+				one.geometry.dispose();
 		});
 	}
 
 	/** The snow's color, and what looks through it. */
-	#look(x: number, z: number, d: number) {
-		const wood = forest(x, z);
+	#look(x: number, z: number, d: number, at: { s: number; d: number }) {
+		const open = Math.max(
+			lane(this.#game.road, at),
+			clearing(x, z),
+			smooth(1.5, 1.2, shore(this.#game.road, at))
+		);
+		const wood = forest(x, z) * (1 - 0.8 * open);
 		const patch = noise(x, z, 9, 11);
 		const rows = 0.5 + 0.5 * Math.sin(x * 1.3 + noise(x, z, 60, 12) * 8);
 		color.copy(SNOW).lerp(STUBBLE, (1 - wood) * smooth(0.45, 0.95, 0.6 * patch + 0.4 * rows) * 0.7);
@@ -217,7 +270,85 @@ export class World {
 		const near = Math.abs(d) - HALF;
 		if (near < 2)
 			color.lerp(GRAVEL, (1 - smooth(0.1, 1.6, near)) * (0.45 + 0.4 * noise(x, z, 1.7, 13)));
+		// Plowed, and driven on.
+		const flat = pocket(this.#game.road, at.s, at.d);
+		if (flat) color.lerp(GRAVEL, flat * (0.35 + 0.5 * noise(x, z, 2.2, 14)));
 		return color;
+	}
+	#site(road: Road, k: number): Group {
+		const group = new Group();
+		this.group.add(group);
+		const site = siteAt(road, k);
+		if (site?.kind === 'lake') {
+			// Rings from the middle of the lake to below its shore.
+			const middle = 24 + site.wide;
+			const [at, uv, index]: number[][] = [[], [], []];
+			const [rings, sides] = [8, 48];
+			const start = road.place(site.s, middle * site.side);
+			group.position.set(start.x, site.level + 0.03, start.z);
+			for (let i = 0; i <= rings; i++)
+				for (let j = 0; j <= sides; j++) {
+					const [far, turn] = [(i / rings) * 1.14, (j / sides) * Math.PI * 2];
+					const d = (middle + Math.sin(turn) * far * site.wide) * site.side;
+					const { x, z } = road.place(site.s + Math.cos(turn) * far * site.long, d);
+					at.push(x - start.x, 0, z - start.z);
+					uv.push(x / 38, z / 38);
+					if (i === rings || j === sides) continue;
+					const n = i * (sides + 1) + j;
+					index.push(
+						...(site.side > 0
+							? [n, n + sides + 1, n + 1, n + 1, n + sides + 1, n + sides + 2]
+							: [n, n + 1, n + sides + 1, n + 1, n + sides + 2, n + sides + 1])
+					);
+				}
+			const geometry = new BufferGeometry();
+			geometry.setAttribute('position', new BufferAttribute(new Float32Array(at), 3));
+			geometry.setAttribute(
+				'normal',
+				new BufferAttribute(
+					new Float32Array(at.length).map((_, n) => (n % 3 === 1 ? 1 : 0)),
+					3
+				)
+			);
+			geometry.setAttribute('uv', new BufferAttribute(new Float32Array(uv), 2));
+			geometry.setIndex(index);
+			const ice = new Mesh(geometry, this.#ice);
+			ice.userData.own = true;
+			group.add(ice);
+		} else if (site) {
+			// Poles far enough from the road, and wires that sag between them.
+			const spots = [-118, -40, 38, 116].map((d) => {
+				const { x, z } = road.place(site.s + site.slant * d, d);
+				return new Vector3(x, height(road, x, z), z);
+			});
+			const way = spots[2].clone().sub(spots[1]);
+			const turn = Math.atan2(way.x, way.z);
+			const start = spots[1];
+			group.position.copy(start);
+			const at: number[] = [];
+			spots.forEach((spot, n) => {
+				const pole = new Mesh(this.#portal, this.#painted);
+				pole.position.copy(spot).sub(start);
+				pole.rotation.y = turn;
+				group.add(pole);
+				const next = spots[n + 1];
+				if (!next) return;
+				for (const off of PORTAL.wires) {
+					const along = (t: number) => {
+						const one = spot.clone().lerp(next, t).sub(start);
+						one.y += PORTAL.high - PORTAL.hangs - 2.6 * 4 * t * (1 - t);
+						return [one.x + Math.cos(turn) * off, one.y, one.z - Math.sin(turn) * off];
+					};
+					for (let m = 0; m < 14; m++) at.push(...along(m / 14), ...along((m + 1) / 14));
+				}
+			});
+			const wires = new BufferGeometry();
+			wires.setAttribute('position', new BufferAttribute(new Float32Array(at), 3));
+			const lines = new LineSegments(wires, this.#wire);
+			lines.userData.own = true;
+			group.add(lines);
+		}
+		return group;
 	}
 
 	#stretch(road: Road, k: number): Group {
@@ -247,7 +378,8 @@ export class World {
 					let up = y;
 					let tilt = 0;
 					if (own === 'ground') {
-						up = far > EDGE ? hills(x, z) - 0.9 : lift(d) - (far < HALF ? 0.04 : 0);
+						up =
+							far > EDGE ? ground(road, x, z, { s, d }) - 0.9 : lift(d) - (far < HALF ? 0.04 : 0);
 						if (far <= EDGE) tilt = (lift(d + 0.2) - lift(d - 0.2)) / 0.4;
 					}
 					at.set([x - start.x, up - start.y, z - start.z], n * 3);
@@ -260,7 +392,7 @@ export class World {
 					if (own === 'road') uv.set([(d + HALF) / (HALF * 2), s / 12], n * 2);
 					else {
 						uv.set([x / 2.4, z / 2.4], n * 2);
-						this.#look(x, z, d).toArray(tint, n * 3);
+						this.#look(x, z, d, { s, d }).toArray(tint, n * 3);
 					}
 				}
 			}
@@ -310,6 +442,25 @@ export class World {
 		return mesh;
 	}
 
+	/** A spruce in the yard with lights on it, as many have until 13 January, and light from the windows on the snow. */
+	#feast(): Group {
+		const group = new Group();
+		group.position.set(6.6, 0, 3.4);
+		const lights = new Mesh(this.#lights, this.#warm);
+		group.add(new Mesh(this.#yule, this.#painted), lights, glow('#ffc070', 5.5, [0, 1.6, 0], 0.3));
+		for (const [x, z] of [
+			[-1.7, -1.8],
+			[-1.7, -5.1],
+			[-11.5, -1.8],
+			[-11.5, -5.1]
+		]) {
+			const light = pool('#ff9a4a', 3.4, 3.4, z, 0.3);
+			light.position.x = x;
+			light.position.y = 0.12;
+			group.add(light);
+		}
+		return group;
+	}
 	#tile(i: number, j: number): Group {
 		const { road } = this.#game;
 		const group = new Group();
@@ -324,22 +475,25 @@ export class World {
 			for (let u = 0; u < n; u++) {
 				const k = v * n + u;
 				const [x, z] = [x0 + u * CELL, z0 + v * CELL];
-				const { d } = road.find(x, z);
+				const place = road.find(x, z);
+				const { d } = place;
 				const far = Math.abs(d);
-				const up = hills(x, z);
+				const up = ground(road, x, z, place);
+				const wet = shore(road, place) < 2.4;
 				// The stretches have their own ground, so this one stays below it.
 				at.set(
 					[u * CELL, up - (far < EDGE + 1 ? mix(2.4, 0.5, smooth(5, EDGE + 1, far)) : 0), v * CELL],
 					k * 3
 				);
+				const land = wet ? (u: number, v: number) => ground(road, u, v) : hills;
 				const [a, b] = [
-					(hills(x + 1, z) - hills(x - 1, z)) / 2,
-					(hills(x, z + 1) - hills(x, z - 1)) / 2
+					(land(x + 1, z) - land(x - 1, z)) / 2,
+					(land(x, z + 1) - land(x, z - 1)) / 2
 				];
 				const long = Math.hypot(a, 1, b);
 				normal.set([-a / long, 1 / long, -b / long], k * 3);
 				uv.set([x / 2.4, z / 2.4], k * 2);
-				this.#look(x, z, Math.max(far, 9)).toArray(tint, k * 3);
+				this.#look(x, z, Math.max(far, 9), place).toArray(tint, k * 3);
 			}
 		const index: number[] = [];
 		for (let v = 0; v < n - 1; v++)
@@ -353,27 +507,17 @@ export class World {
 		geometry.setAttribute('uv', new BufferAttribute(uv, 2));
 		geometry.setAttribute('color', new BufferAttribute(tint, 3));
 		geometry.setIndex(index);
-		const ground = new Mesh(geometry, this.#ground);
-		ground.userData.own = true;
-		group.add(ground);
+		const land = new Mesh(geometry, this.#ground);
+		land.userData.own = true;
+		group.add(land);
 
-		const { trees, yards } = this.#game.plot(i, j);
-		for (const [kind, shape] of this.#trees) {
-			const all = trees.filter((one) => one.kind === kind);
-			if (!all.length) continue;
-			const places = all.map(({ x, y, z, size, turn }) =>
-				new Matrix4()
-					.makeRotationY(turn)
-					.scale(scale.setScalar(size))
-					.setPosition(x - x0, y, z - z0)
-			);
-			group.add(this.#many(shape, this.#painted, places));
-		}
+		const { yards } = this.#game.plot(i, j);
 		for (const { kind, x, y, z, turn } of yards) {
 			const { solid, lit } = this.#yards.get(kind)!;
 			const home = new Group();
 			home.add(new Mesh(solid, this.#painted));
 			if (lit) home.add(new Mesh(lit, this.#windows));
+			if (kind === 'house') home.add(this.#feast());
 			home.position.set(x - x0, y, z - z0);
 			home.rotation.y = turn;
 			group.add(home);
@@ -385,6 +529,7 @@ export class World {
 	dispose() {
 		for (const [key, one] of this.#tiles) this.#drop(this.#tiles, key, one);
 		for (const [key, one] of this.#stretches) this.#drop(this.#stretches, key, one);
+		for (const [key, one] of this.#sites) this.#drop(this.#sites, key, one);
 		for (const one of this.#textures) one.dispose();
 		for (const one of [
 			this.#road,
@@ -392,10 +537,15 @@ export class World {
 			this.#painted,
 			this.#sticks,
 			this.#windows,
+			this.#ice,
+			this.#wire,
 			this.#far.material
 		])
 			one.dispose();
-		for (const one of this.#trees.values()) one.dispose();
+		this.#portal.dispose();
+		this.#yule.dispose();
+		this.#lights.dispose();
+		this.#warm.dispose();
 		for (const { solid, lit } of this.#yards.values()) {
 			solid.dispose();
 			lit?.dispose();

@@ -1,89 +1,15 @@
-/** Trees, houses, and bales, as shapes with colors in them. */
+/** Houses, bales, and poles, as shapes with colors in them. */
 import {
 	BufferAttribute,
-	Color,
 	ConeGeometry,
 	CylinderGeometry,
-	IcosahedronGeometry,
-	type BufferGeometry,
-	type Vector3
+	OctahedronGeometry,
+	type BufferGeometry
 } from 'three';
-import { hash, random } from '../random';
-import type { TreeKind, Yard } from '../land';
+
+import type { Yard } from '../land';
+import { hash } from '../random';
 import { box, faces, merge, paint, picture } from './shapes';
-
-const snow = new Color('#8fa0b4');
-const tint = (base: string, white: (at: Vector3) => number) => {
-	const color = new Color(base);
-	return (at: Vector3) => color.clone().lerp(snow, white(at));
-};
-
-function spruce() {
-	const next = random(3);
-	const parts = [paint(new CylinderGeometry(0.1, 0.17, 2, 6).translate(0, 1, 0), '#2c211a')];
-	const tiers = 6;
-	for (let k = 0; k < tiers; k++) {
-		const t = k / tiers;
-		const [wide, high] = [2.15 * (1 - t) ** 0.85 + 0.25, 3.3 - 1.1 * t];
-		const cone = new ConeGeometry(wide, high, 9, 1, true, next() * 6);
-		const at = cone.getAttribute('position');
-		// The rim hangs unevenly, as branches do.
-		for (let n = 0; n < at.count; n++)
-			if (at.getY(n) < 0) {
-				const way = 0.78 + 0.4 * hash(Math.round(at.getX(n) * 50), Math.round(at.getZ(n) * 50), k);
-				at.setXYZ(n, at.getX(n) * way, at.getY(n) - 0.35 * (way - 0.9), at.getZ(n) * way);
-			}
-		const middle = 1.9 + t * 9.6;
-		cone.translate(0, middle, 0);
-		parts.push(
-			paint(
-				cone,
-				tint(k % 2 ? '#1b2a18' : '#22331d', (p) =>
-					p.y < middle ? 0.4 * hash(p.x * 90, p.z * 90, k) : 0.03
-				)
-			)
-		);
-	}
-	return merge(parts);
-}
-function pine() {
-	const parts = [
-		paint(new CylinderGeometry(0.11, 0.2, 9, 7).translate(0, 4.5, 0), (at: Vector3) =>
-			new Color('#33271f').lerp(new Color('#7a4a2c'), Math.min(at.y / 9, 1))
-		)
-	];
-	const crowns: number[][] = [
-		[0, 9.6, 0, 1.9],
-		[0.9, 8.4, 0.4, 1.35],
-		[-0.8, 8.1, -0.5, 1.3],
-		[0.1, 10.9, -0.2, 1.2]
-	];
-	for (const [x, y, z, size] of crowns)
-		parts.push(
-			paint(
-				new IcosahedronGeometry(size, 1).scale(1, 0.55, 1).translate(x, y, z),
-				tint('#27361f', (at) => (at.y > y + size * 0.2 ? 0.42 : 0.02))
-			)
-		);
-	return merge(parts);
-}
-function birch() {
-	const next = random(8);
-	const bark = (at: Vector3) =>
-		new Color(hash(Math.round(at.y * 3), Math.round(at.x * 40), 2) < 0.2 ? '#2a2c2f' : '#9aa1a6');
-	const parts = [paint(new CylinderGeometry(0.05, 0.14, 9, 6, 9).translate(0, 4.5, 0), bark)];
-	for (let k = 0; k < 13; k++) {
-		const long = 2.6 - k * 0.13;
-		const branch = new CylinderGeometry(0.008, 0.035, long, 3).translate(0, long / 2, 0);
-		branch
-			.rotateZ(0.55 + next() * 0.35)
-			.rotateY(next() * 6.28)
-			.translate(0, 2.8 + k * 0.48, 0);
-		parts.push(paint(branch, '#4a4344'));
-	}
-	return merge(parts);
-}
-export const TREES: Record<TreeKind, () => BufferGeometry> = { spruce, pine, birch };
 
 /** A house with a pitched roof, its ridge along z. */
 function shell(
@@ -302,3 +228,86 @@ export const windowPicture = () =>
 		context.fillRect(45, 0, 6, 128);
 		context.fillRect(0, 44, 96, 6);
 	});
+
+/** Two poles with a beam across, as lines through the woods have them. Three wires hang from it. */
+export const PORTAL = { high: 12.4, wires: [-3.6, 0, 3.6], hangs: 1.1 };
+export const portal = () => {
+	const wood = '#4a3d33';
+	return merge([
+		...[-1.9, 1.9].map((x) =>
+			paint(new CylinderGeometry(0.12, 0.18, 13.4, 8).translate(x, 6.2, 0), wood)
+		),
+		box([8.4, 0.2, 0.16], [0, PORTAL.high, 0.14], '#5b5e61'),
+		box([0.12, 5.2, 0.08], [0, 10, 0.1], wood).rotateZ(0),
+		...PORTAL.wires.map((x) =>
+			paint(
+				new CylinderGeometry(0.07, 0.07, PORTAL.hangs, 7).translate(
+					x,
+					PORTAL.high - PORTAL.hangs / 2,
+					0.14
+				),
+				'#5a3a2c'
+			)
+		)
+	]);
+};
+/** Ice with snow blown over it. */
+export const icePicture = () =>
+	picture(512, 512, (context) => {
+		context.fillStyle = '#5c6d80';
+		context.fillRect(0, 0, 512, 512);
+		for (let k = 0; k < 260; k++) {
+			const light = 0.12 + 0.3 * hash(k, 1);
+			context.fillStyle = `rgb(172 189 210 / ${light})`;
+			context.beginPath();
+			context.ellipse(
+				hash(k, 2) * 512,
+				hash(k, 3) * 512,
+				20 + 90 * hash(k, 4),
+				5 + 20 * hash(k, 5),
+				0.5 + 0.3 * hash(k, 6),
+				0,
+				7
+			);
+			context.fill();
+		}
+		context.strokeStyle = 'rgb(150 170 195 / 0.35)';
+		context.lineWidth = 1.2;
+		for (let k = 0; k < 16; k++) {
+			let [x, y] = [hash(k, 7) * 512, hash(k, 8) * 512];
+			context.beginPath();
+			context.moveTo(x, y);
+			for (let n = 0; n < 9; n++) {
+				x += (hash(k, 9) - 0.5) * 60 + (hash(k, n, 10) - 0.5) * 30;
+				y += (hash(k, 11) - 0.5) * 60 + (hash(k, n, 12) - 0.5) * 30;
+				context.lineTo(x, y);
+			}
+			context.stroke();
+		}
+	});
+
+/** A dark spruce for the yard, 3 m high, and its lights in a rising line around it. */
+export const yule = () =>
+	merge(
+		[0, 1, 2, 3, 4].map((k) =>
+			paint(
+				new ConeGeometry(1.05 - k * 0.19, 1.15, 11, 1, true).translate(0, 0.65 + k * 0.52, 0),
+				k % 2 ? '#1d2a1c' : '#223020'
+			)
+		)
+	);
+export const yuleLights = () =>
+	merge(
+		Array.from({ length: 46 }, (_, k) => {
+			const t = k / 45;
+			const [turn, out] = [t * 34, 1.08 * (1 - t) + 0.05];
+			return paint(
+				new OctahedronGeometry(0.045).translate(
+					Math.cos(turn) * out,
+					0.3 + 2.85 * t,
+					Math.sin(turn) * out
+				),
+				'#ffffff'
+			);
+		})
+	);
