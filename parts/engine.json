@@ -232,7 +232,8 @@
           },
           "note": "Read about the 2012 car, and you find the insert in a plastic cap. That one isn’t on this car.",
           "nodes": ["oil-filter", "oil-filter-gasket"],
-          "missing": ["Its height in the car: ± 20 mm", "That the screw-on filter hangs exactly as the older one"]
+          "missing": ["Its height in the car: ± 20 mm", "That the screw-on filter hangs exactly as the older one"],
+          "catalog_groups": ["15601"]
         },
         {
           "id": "oil-filter-union",
