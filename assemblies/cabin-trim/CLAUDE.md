@@ -4,7 +4,7 @@ Headlining, covers of the pillars and around the rear side windows, sill plates,
 
 - **It follows the body**: `opening()` finds the flange around each door opening from `assemblies/body/shape.py`, and the headlining hangs below the roof's skin. When the body's fit changes, build it again.
 - **The headlining's height: 56 mm below the roof's outer skin, in the middle.** At the map lamp two photos give 55 (± 16), at the room lamp one photo gives 58 (± 20). It wasn't fitted to the published load space, and still leaves 724 and 795 mm there, where Toyota says 730 and 775. So it's good to about ± 15. Toward the sides it goes down to the door openings, by eye.
-- **Inside height**: Toyota's 1,220 mm from floor to lining puts the front carpet at about 310 mm. The carpet of `load-floor` lies at 350, by an estimate. Not resolved.
+- **Inside height**: Toyota's 1,220 mm from floor to lining puts the front carpet at about 310 mm. `load-floor` has it at 312 in front of the seats since the accelerator's foot needs that too, and at 350 under them, where the rails stand.
 - **The photo from the side** (`private/photos/cabin/lhd-13.jpg`) was fitted with the right rear window's corners. It shows the rear door's handle near z −485, where `assemblies/doors` has it at −311.
 - **What moves**: visors (they flip down, then swing to the side window), grab handles, the box for glasses, lamp lenses, the room lamp's switch, and the mirror on its ball.
 - A visor that swings to the side runs into the front grab handle unless it's flipped down.

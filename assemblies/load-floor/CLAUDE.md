@@ -16,4 +16,5 @@ Free space, ours against Toyota's: length 340, 960, and 1,790 mm with seven, fiv
 - **By eye**: the trim's height over the arches, its shape beside the battery, boards' outlines, side box, hooks, tools, and the cover's size and holders.
 - **The tray is 345 deep, by Toyota**, counted from the load floor's upper face. That's our reading. Its deep part is 524 wide by eye, since the silencer and the filler pipe hang beside it, and 129 long.
 - **Between the folded third row and the board is a gap of about 5 cm.** The real seat has a flap there, or a longer carpet. No photo shows it.
-- **The carpet's** height is an estimate, ± 40 mm. The accelerator's foot hangs lower than it, so there's a hollow under it: the floor in front is lower than we have it.
+- **The carpet's height**: 312 in the front footwell, ± 15 (`FOOT`), by Toyota's 1,220 mm from floor to lining. The accelerator's foot, the ducts beside the tunnel, and the pads over the sheet at 256 fit with that. Under the front seats and in the second row's footwell it's 350, an estimate, ± 40.
+- **The rest for the left foot** is a ribbed pad on the carpet. By eye: no photo shows it.

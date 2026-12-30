@@ -30,7 +30,7 @@ TOP = [(1058, 1262), (1086, 1130), (1081, 930), (1065, 790), (1054, 722)]
 # From the seam down: the glove boxes bulge, the sides with their vents are flatter, and the driver's panel stands further in front.
 BOXES = [*TOP, (1015, 652), (947, 615), (894, 590), (866, 590), (844, 606), (806, 645), (740, 668), (660, 705), (610, 760)]
 SIDE = [*TOP, (1017, 684), (946, 660), (894, 646), (868, 642), (846, 644), (806, 655), (740, 675), (660, 712), (610, 760)]
-DRIVER = [*TOP, (1017, 700), (950, 690), (900, 684), (868, 682), (846, 684), (806, 690), (740, 705), (660, 735), (610, 780)]
+DRIVER = [*TOP, (1017, 700), (950, 690), (900, 684), (868, 682), (846, 684), (806, 690), (740, 705), (660, 731), (610, 750)]
 END = [(1050, 1262), (1078, 1130), (1072, 940), (1056, 806), (1046, 745), (1012, 714), (946, 692), (894, 680), (868, 676), (846, 678), (806, 688), (740, 706), (660, 740), (610, 790)]
 at_x = lambda x, line: (x, [(x, *p) for p in line])
 FACE = Surf([at_x(x, l) for x, l in ((-740, END), (-690, SIDE), (-600, SIDE), (-480, BOXES), (-340, BOXES), (-205, BOXES), (205, DRIVER), (370, DRIVER), (520, DRIVER), (600, SIDE), (690, SIDE), (740, END))], VIEW, 260)
@@ -650,7 +650,8 @@ def driver_side():
     arch = [(470, 1010), (440, 1032), (366, 1038), (290, 1032), (262, 1010), (268, 1002), (300, 1020), (366, 1026), (432, 1020), (464, 1002)]
     panel(geo, FACE, BLACK, arch, (), (), 3, 1, sunk=5.5, part=SEAM, corner=5, clips=3, letters='>PP<')
     node('dash-driver-spacer', ROOT, C(366, 1020, 705), more.has(geo), out=[0.05, 0.06, -0.14])
-    outline = [(618, 842), (452, 842), (456, 780), (470, 706), (600, 690), (612, 760)]
+    # Down to the cover above the feet, so that one doesn't look in at the beam's legs.
+    outline = [(618, 842), (452, 842), (456, 780), (468, 706), (470, 622), (640, 622), (640, 700), (622, 770)]
     holes = [loop_rect(476 + 28 * k, 500 + 28 * k, 796, 824, 3) for k in range(4)]
     geo = panel(Geo(), FACE, GRAIN, outline, [(loop_rect(470, 590, 790, 830, 5), 2.5, 3)], holes, 3, 3, part=SEAM, corner=9, clips=6, letters='>PP<')
     node('dash-driver-low-panel', ROOT, C(535, 770, 700), more.has(geo), out=[0.08, -0.05, -0.22])
@@ -662,7 +663,7 @@ def driver_side():
             more.plug(geo, at @ Vector((0, 0, -26)), at.to_3x3() @ Vector((0, 0, -1)), at.to_3x3() @ Vector((0, 1, 0)), 12, 9, 14, 'plastic-white', 4)
         more.raised(geo, 'plastic-gray', at @ Matrix.Translation((0, 12.1, -14)) @ Matrix.Rotation(-math.pi / 2, 4, 'X'), '>PBT<', 3)
         node(f'dash-driver-{"switch" if label else "blank"}-{k % 2 + 1}', ROOT, at.translation, more.has(geo, 'molding'), out=[0.08, -0.05, -0.28])
-    outline = [(446, 840), (140, 840), (136, 780), (134, 690), (464, 690), (450, 780)]
+    outline = [(446, 840), (140, 840), (136, 780), (148, 700), (152, 622), (464, 622), (462, 700), (450, 780)]
     geo = panel(Geo(), FACE, GRAIN, outline, [([(420, 796), (172, 796), (164, 712), (440, 712)], -3, 10, 14)], [[(x, 824), (x - 2.4, 824), (x - 2.4, 806), (x, 806)] for x in range(162, 186, 5)], 3.5, 4, part=SEAM, corner=14, clips=4, letters='>TPO<')
     here = more.facing(C(296, 752, 734), C(0, 0.1, 1), C(1, 0, 0))
     more.housing(geo, here, fillet([(-120, -40), (120, -40), (120, 40), (-120, 40)], 6), -14, 16, STEEL, 5, 10, 2, [(-126, 0), (126, 0)], 6, (0, 0), 3, '', STEEL)
@@ -691,7 +692,7 @@ def ends():
         more.raised(geo, BLACK, more.facing(C(s * 691, 900, 860), C(-s, 0, 0)), '>PP<', 8)
         node(f'dash-end-cover-{side}', ROOT, C(s * 692, 900, 850), more.has(geo, 'molding'), out=[s * 0.2, 0, 0])
     # The covers above the feet: felt on a molded frame, with vents for the feet.
-    for name, x0, x1, drop in (('driver', 176, 640, 0.0), ('passenger', -610, -176, 0.52)):  # the fan's motor hangs above the passenger's, so that slopes down to the front
+    for name, x0, x1, drop in (('driver', 178, 642, 0.0), ('passenger', -655, -176, 0.52)):  # the fan's motor hangs above the passenger's, so that slopes down to the front
         geo = Geo()
         y, holes = 621, [rect(p - 32, p + 32, 880, 930, 8) for p in ((x0 + x1) / 2 - 80, (x0 + x1) / 2 + 60)]
         mat = GRAIN
@@ -699,7 +700,7 @@ def ends():
         k = math.hypot(1, drop)
         place = frame(C(0, low(0), 0), C(1, 0, 0), C(0, -drop, 1))
         holes = [[Vector((p.x, p.y * k)) for p in h] for h in holes]
-        outline = fillet([(x0, 770), (x1, 770), (x1 - 10, 960), (x0 + 30, 985)], 16)
+        outline = fillet([(x0, 757), (x1, 757), (x1 - 10, 960), (x0 + 30, 985)], 16)
         outline = [Vector((p.x, p.y * k)) for p in outline]
         slab(geo, mat, outline, 3, place, holes)
         more.ribs(geo, BLACK, more.facing(C((x0 + x1) / 2, low(815) + 2, 815), C(0, 1, drop), C(1, 0, 0)), -(x1 - x0) / 2 + 30, (x1 - x0) / 2 - 30, -30, 30, 8, 9, 2)

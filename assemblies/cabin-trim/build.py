@@ -406,20 +406,20 @@ def rear_step(s, line):
     How wide it is, and its ribs, are by eye.
     """
     zs = [*np.arange(-900, -420, 16), *np.arange(-420, -360, 5), *np.arange(-360, -214, 14), -215]
-    inner = size(598, 'guessed', 'rear step: its inner edge, beside the seat’s outer rail')
+    inner = size(648, 'guessed', 'rear step: its inner edge, beside the seat’s outer rail')
     ease = lambda t: (lambda c: c * c * (3 - 2 * c))(min(1, max(0, t)))
     top, low = [], []
     count = 60
     for z in zs:
         e = line(z)
         # In front it ends beside the front seat's rail.
-        inner_ = inner + 16 * ease((z + 330) / 50)
+        inner_ = inner - 28 * ease((z + 380) / 50)
         for k in range(count):
             t = k / (count - 1)
             x = inner_ + (e[0] + 4 - inner_) * t
             out = e[0] - x
-            foot = 359 + 12 * ease((x - 676) / 26)
-            up = ease((-377 - z) / 18) * ease((690 - x) / 11)
+            foot = 366 + 5 * ease((x - 676) / 26)
+            up = ease((-377 - z) / 18) * ease((691 - x) / 10)
             y = foot + (466 - foot) * up
             # A round lip at the door, over the flange.
             y = max(y, e[1] + 19 - 0.03 * max(0, out - 6) ** 2 - 0.3 * max(0, 4 - out) ** 2)
@@ -468,11 +468,11 @@ def sills():
             node(f'sill-plate-outside-{name}-{side}', ROOT, C(s * 765, 310, (z0 + z1) / 2), more.has(geo), out=[s * 0.14, 0.1, 0])
         # Beside the feet, in front of the door.
         rows = []
-        for z in (838, 880, 940, 1010, 1070):
+        for z in (856, 890, 940, 1010, 1070):
             # Its foot follows the carpet up the slope.
             foot = min(374, 322 + 166 * (max(0, z - 780) / 220) ** 1.95)
             q = [shape.ring(shape.at(min(z, 1000), y)[None], -114 - max(0, z - 900) * 0.18)[0][0][0] for y in (610, 520, 430, 372)]
-            rows.append((z, [(s * min(x, 734), y, z) for x, y in zip(q, (616, 520, 430, foot))]))
+            rows.append((z, [(s * min(x, 731), y, z) for x, y in zip(q, (616, 520, 430, foot))]))
         face = Surf(rows, (-s, 0, 0), 90)
         L = face.long
         geo = panel(Geo(), face, GRAIN, whole(face), [(dense([(880, L * 0.15), (1040, L * 0.15), (1040, L * 0.85), (880, L * 0.85)], 24), 5, 12, 16)], (), 2.6, 3, uv=True, corner=16, clips=4, letters='>PP<', grid=20, step=12)

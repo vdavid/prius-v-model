@@ -143,6 +143,8 @@ def bin_():
     more.ribs(geo, BLACK, more.facing(C(X, 628, 476), C(0, 0, 1), C(-1, 0, 0)), -60, 60, -16, 16, 5, 5, 2)
     for s in (1, -1):
         more.clip(geo, BLACK, more.facing(C(X + s * 72, 640, 460), C(s, 0, 0)))
+    # The open tray between the console and the stack, with a wall up to the stack's foot.
+    loft(geo, GRAIN, [[C(X + x, y, z) for y, z in ((700, 452), (652, 474), (623, 504), (621, 640), (622, 712), (628, 742), (634, 748), (634, 751), (626, 745), (619, 712), (618, 640), (620, 502), (650, 471), (700, 449))] for x in np.linspace(-84, 84, 6)])
     node('console-support', ROOT, C(X, 640, 420), more.has(more.raised(geo, BLACK, more.facing(C(X, 612, 480), C(0, 0, 1)), '>PP<', 6), 'molding'), out=[0, -0.02, 0.25])
 
 
@@ -167,9 +169,9 @@ def around():
     """The covers beside the tunnel below the dashboard, brackets, and bolts."""
     for s, name in ((1, 'left'), (-1, 'right')):
         rows = []
-        face = Surf([(z, [(s * a, y, z) for a, y in ((133, 632), (167, 587), (201, 521), (215, 466), (223, 434))]) for z in (694, 760, 838)], (s, 0.2, 0), 80)
+        face = Surf([(z, [(s * a, y, z) for a, y in ((133 + 9 * (z > 730), 632 + 14 * (z > 730)), (167, 587), (201, 521), (216, 470), (220, 450))]) for z in (694, 760, 832, 842)], (s, 0.2, 0), 80)
         L = face.long
-        geo = panel(Geo(), face, GRAIN, [(696, 2), (766, 2), (836, 2), (836, L - 2), (766, L - 2), (696, L - 2)], (), (), 2.6, 2.5, uv=True, corner=8, clips=3, letters='>PP<', grid=12)
+        geo = panel(Geo(), face, GRAIN, [(696, 2), (766, 2), (832, 2), (838, L * 0.2), (840, L - 2), (832, L - 2), (766, L - 2), (696, L - 2)], (), (), 2.6, 2.5, uv=True, corner=8, clips=3, letters='>PP<', grid=12)
         node(f'console-tunnel-cover-{name}', ROOT, C(s * 190, 530, 765), more.has(geo), out=[s * 0.16, 0, -0.06])
         geo = Geo()
         slab(geo, 'steel-galvanized', fillet([(-20, -14), (20, -14), (20, 14), (-20, 14)], 4), 2, frame(C(s * 100, 427, 660), C(1, 0, 0), C(0, 0, 1)), [circle(0, 0, 4, 14)])

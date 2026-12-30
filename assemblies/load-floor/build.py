@@ -38,7 +38,7 @@ THROUGH = [(-134, 134, -315, 660), (-535, -395, -168, -62)]
 
 
 # Where the carpet lies over something: a line in (left, front), how far it bulges to each side of it, and how high. By what lies there in our model.
-BULGES = [([(-135, 930), (-85, 820), (-22, 665), (-22, 540)], 46, 36), ([(-392, -600), (-396, -640), (-402, -720)], 50, 18)]
+BULGES = [([(-135, 930), (-85, 820), (-22, 665), (-22, 540)], 46, 36), ([(-392, -600), (-396, -640), (-402, -720), (-407, -800)], 50, 20)]
 
 
 def bulge(x, z):
@@ -72,7 +72,7 @@ def bare_ground(x, z):
     # Over the battery's fan and its duct, below the right front seat.
     y += 8 * ease((x + 620) / 30) * ease((-330 - x) / 30) * ease((z + 260) / 25) * ease((60 - z) / 25)
     # The accelerator's foot hangs lowest there.
-    y -= 14 * math.exp(-(((x - 216) / 44) ** 4) - ((z - 912) / 50) ** 2)
+    y -= 20 * math.exp(-(((x - 210) / 44) ** 4) - ((z - 912) / 50) ** 2) + 26 * math.exp(-(((x - 222) / 44) ** 4)) * ease((z - 930) / 60)
     # Molded carpet over pads is never quite flat.
     return y + 0.5 * math.sin(x / 61 + 1.3 * math.sin(z / 97)) * math.sin(z / 73) * (z > -370)
 

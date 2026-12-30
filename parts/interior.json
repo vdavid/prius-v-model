@@ -4258,7 +4258,7 @@
           "nodes": ["cabin-carpet"],
           "place": {"basis": "unknown"},
           "accuracy": "rough",
-          "missing": ["How high it lies: ± 40 mm. Its folds around the seats’ feet"],
+          "missing": ["In front 312 mm high, ± 20: the published inside height gives 310 to 333, depending on where the lining is. Under the front seats and behind them ± 40", "Its folds around the seats’ feet", "The foot rest is by eye"],
           "catalog_groups": ["58510D"]
         },
         {
