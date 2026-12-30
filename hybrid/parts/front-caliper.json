@@ -214,5 +214,9 @@
   "front-brake-disc": 2.5,
   "front-brake-pad-inner": 0.8,
   "front-brake-pad-outer": 0.8
- }
+ },
+ "near": [
+  "steering-and-suspension:front-knuckle",
+  "steering-and-suspension:front-lower-arm"
+ ]
 }

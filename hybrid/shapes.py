@@ -1,4 +1,5 @@
 """What fuse.py and sides.py share: loading, looking at a shape from straight sides with rulers on, and picking points there."""
+import glob
 import json
 import os
 import subprocess
@@ -87,3 +88,23 @@ def sheet(mesh, out, sides=('+z', '+x', '+y', '-z', '-x', '-y'), size=520):
     for k, side in enumerate(sides):
         im.paste(picture(mesh, side, size), (k % 3 * (size + 4), k // 3 * (size + 4)))
     im.save(out)
+
+
+def place(model, node):
+    """Where a node's origin is in the car, in meters."""
+    code = f"const {{ open }} = await import({json.dumps(os.path.join(root, 'blender/gltf.mjs'))}); console.log(JSON.stringify((await open(process.argv[1])).nodes.get(process.argv[2]).getWorldTranslation()))"
+    return json.loads(subprocess.run(['node', '--input-type=module', '-e', code, model, node], capture_output=True, text=True, check=True).stdout)
+
+
+def neighbor(name, model, at):
+    """`node` in the same model, or `assembly:node` in another, in mm from `at`. Its hybrid, where it has one."""
+    if ':' in name:
+        folder, name = name.split(':')
+        model = os.path.join(root, 'assemblies', folder, folder + '.glb')
+    made = [trimesh.load(file, force='mesh') for file in glob.glob(os.path.join(root, 'private/imports/ai-triposg/parts', name + '.*.stl'))]
+    if made:
+        mesh = trimesh.util.concatenate(made)
+        mesh.vertices += 1000 * (np.array(place(model, name)) - at)
+        return mesh
+    text = subprocess.run(['node', os.path.join(here, 'ours.mjs'), model, json.dumps({'nodes': [name], 'about': name, 'at': list(at)})], capture_output=True, text=True, check=True).stdout
+    return trimesh.util.concatenate([trimesh.Trimesh(np.array(one['points']).reshape(-1, 3), np.array(one['faces']).reshape(-1, 3)) for one in json.loads(text)])

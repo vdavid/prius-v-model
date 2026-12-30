@@ -2,9 +2,10 @@
 import { open } from '../blender/gltf.mjs';
 
 const [file, ask] = process.argv.slice(2);
-const { nodes: names, about, others } = JSON.parse(ask);
+const { nodes: names, about, others, at: given } = JSON.parse(ask);
 const { nodes, every } = await open(file);
-const at = nodes.get(about).getWorldTranslation();
+// `at`: count from this place of the car instead, in meters, to see a neighbor in another model.
+const at = given ?? nodes.get(about).getWorldTranslation();
 const out = [];
 const visit = (node, first, name) => {
 	// Children with a name of their own in the parts list are other parts: ask for them by name. `look-` ones are the shape of this one.

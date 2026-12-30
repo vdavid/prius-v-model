@@ -5,6 +5,7 @@ the surface go, and what's left has at most 400,000 triangles, z up, 1 across it
 """
 import glob
 import os
+import subprocess
 import sys
 import time
 
@@ -50,6 +51,9 @@ def clean(v, f):
 
 pipe = None
 while todo := sorted(glob.glob(f'{here}/queue/*.png'), key=os.path.getmtime):
+    # One job at a time on that Mac, and none while others build there: together they once made it unreachable for ten minutes.
+    while subprocess.run(['pgrep', '-f', 'trellis-cli --views'], capture_output=True).returncode == 0 or os.getloadavg()[0] > 25:
+        time.sleep(15)
     pipe = pipe or TripoSGPipeline.from_pretrained(f'{here}/weights/triposg').to('mps', torch.float16)
     name, began = os.path.basename(todo[0])[:-4], time.time()
     try:

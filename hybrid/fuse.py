@@ -11,7 +11,6 @@ Where they meet, they blend. Then flat faces get flat, exact holes get cut, and 
 """
 import json
 import os
-import subprocess
 import sys
 
 import fast_simplification
@@ -177,18 +176,18 @@ near = np.abs(mixed) < h
 print(f'{100 * from_photos[near].mean():.0f}% of the surface comes from the photos')
 if recipe.get('room'):
     # Neighbors get their room: how many mm stay free around each.
-    text = subprocess.run(['node', os.path.join(shapes.here, 'ours.mjs'), os.path.join(shapes.root, recipe['model']), json.dumps({'nodes': recipe['nodes'], 'about': recipe.get('about') or recipe['nodes'][0], 'others': True})], capture_output=True, text=True, check=True).stdout
+    model = os.path.join(shapes.root, recipe['model'])
+    at = shapes.place(model, recipe.get('about') or recipe['nodes'][0])
     for other, free in recipe['room'].items():
-        pieces_of = [trimesh.Trimesh(np.array(one['points']).reshape(-1, 3), np.array(one['faces']).reshape(-1, 3)) for one in json.loads(text) if one['name'] == other]
-        if not pieces_of:
-            raise SystemExit(f'room: no node {other}')
-        mixed = np.maximum(mixed, free - field(trimesh.util.concatenate(pieces_of))[0])
+        mixed = np.maximum(mixed, free - field(shapes.neighbor(other, model, at))[0])
 mixed = gaussian_filter(mixed.reshape(size), recipe.get('soften', 0.5))
 v, f, _, _ = marching_cubes(np.pad(mixed, 1, constant_values=far), 0)
 mesh = trimesh.Trimesh((v - 1) * h + lo, f[:, ::-1])
 if mesh.volume < 0:
     mesh.invert()
 many = mesh.split(only_watertight=False)
+big = sorted((abs(one.volume) for one in many), reverse=True)
+lost = 0 if recipe.get('loose') else sum(big[1:]) / sum(big)
 mesh = max(many, key=lambda one: abs(one.volume)) if not recipe.get('loose') else trimesh.util.concatenate([one for one in many if abs(one.volume) > 200])
 trimesh.smoothing.filter_taubin(mesh, iterations=recipe.get('smooth', 6))
 
@@ -219,8 +218,13 @@ for step in recipe.get('then', []):
         mesh = trimesh.boolean.union([mesh, *(solid(*one) for one in step['add'])], engine='manifold')
     if 'cut' in step:
         mesh = trimesh.boolean.difference([mesh, *(solid(*one) for one in step['cut'])], engine='manifold')
-mesh = max(mesh.split(only_watertight=False), key=lambda one: abs(one.volume)) if not recipe.get('loose') else mesh
+pieces_before = mesh.split(only_watertight=False)
+mesh = max(pieces_before, key=lambda one: abs(one.volume)) if not recipe.get('loose') else mesh
 mesh.merge_vertices()
+
+
+if lost > 0.01:
+    print(f'WARNING: {100 * lost:.0f}% of it came loose and is gone. Look for a piece that a cut or a `room` separated')
 
 
 def thin(one, target):

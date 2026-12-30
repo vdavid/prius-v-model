@@ -155,7 +155,7 @@
       0
      ],
      [
-      -24,
+      -28,
       87,
       50
      ]
@@ -167,7 +167,7 @@
       0
      ],
      [
-      -24,
+      -28,
       -60,
       79
      ]
@@ -275,6 +275,34 @@
      -6,
      -62,
      40
+    ]
+   ]
+  },
+  {
+   "box": [
+    [
+     -37,
+     48,
+     16
+    ],
+    [
+     -22.5,
+     106,
+     74
+    ]
+   ]
+  },
+  {
+   "box": [
+    [
+     -37,
+     -84,
+     40
+    ],
+    [
+     -22.5,
+     -36,
+     104
     ]
    ]
   }
@@ -425,5 +453,16 @@
    "radius": 14,
    "within": 5
   }
- ]
+ ],
+ "near": [
+  "brakes-and-wheels:front-caliper-bracket",
+  "brakes-and-wheels:front-dust-shield",
+  "brakes-and-wheels:front-hub-body",
+  "brakes-and-wheels:front-caliper",
+  "brakes-and-wheels:front-brake-disc"
+ ],
+ "room": {
+  "brakes-and-wheels:front-dust-shield": 0.3,
+  "brakes-and-wheels:front-caliper-bracket": 0.3
+ }
 }

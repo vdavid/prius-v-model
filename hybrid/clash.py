@@ -4,7 +4,7 @@
 # dependencies = ["trimesh==4.12.2", "numpy", "scipy", "pillow", "embreex", "networkx", "libigl"]
 # ///
 """
-What a hybrid part runs into, within its own model, at rest: `hybrid/clash.py front-caliper`. For each neighbor, how deep one goes into the
+What a hybrid part runs into at rest, within its own model and in what its `near` names: `hybrid/clash.py front-caliper`. For each neighbor, how deep one goes into the
 other, for the hybrid and for ours. What touches in ours too is meant to, such as bolts in their holes. Only a hybrid that goes deeper is news.
 """
 import glob
@@ -27,6 +27,9 @@ for name in sys.argv[1:]:
     others = {}
     for one in json.loads(text):
         others.setdefault(one['name'], []).append(trimesh.Trimesh(np.array(one['points']).reshape(-1, 3), np.array(one['faces']).reshape(-1, 3)))
+    # `near` in the recipe: neighbors in other models, as `assembly:node`.
+    for one in recipe.get('near', []):
+        others[one] = [shapes.neighbor(one, model, shapes.place(model, about))]
     ours = trimesh.util.concatenate(list(shapes.ours(model, nodes, about).values()))
     parts = os.path.join(shapes.root, 'private/imports/ai-triposg/parts')
     made = trimesh.util.concatenate([trimesh.load(file, force='mesh') for file in glob.glob(f'{parts}/{name}.*.stl')])
