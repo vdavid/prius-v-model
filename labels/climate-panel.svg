@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 22">
+	<metadata>{"what": "On the back of the air conditioning’s panel", "read": "real", "source": "climate/panel-a-2.jpg", "size": "scaled by the panel, ± 3 mm", "number": "55900-47270", "round": 1, "serial": "left out"}</metadata>
+	<rect x="0" y="0" width="36" height="22" fill="#f4f4f1"/>
+	<text x="2" y="7" font-size="6" textLength="8" lengthAdjust="spacingAndGlyphs">A7</text>
+	<code x="3" y="9" size="5"/>
+	<text x="13" y="5.4" font-size="4" class="b" textLength="18" lengthAdjust="spacingAndGlyphs">TOYOTA</text>
+	<text x="12" y="10" font-size="3.4" textLength="22" lengthAdjust="spacingAndGlyphs">55900-47270</text>
+	<text x="12" y="14" font-size="3.4" textLength="22" lengthAdjust="spacingAndGlyphs">237000-8960</text>
+	<text x="12" y="18" font-size="3" class="b" textLength="18" lengthAdjust="spacingAndGlyphs">12V DENSO</text>
+	<text x="18" y="21" font-size="1.5">MADE IN JAPAN</text>
+	<unread x="2" y="19" width="8" size="1.8" lines="1"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 62">
+	<metadata>{"what": "On the smart key’s computer", "read": "real", "source": "by-number/89981-47340/a-4.jpg", "size": "scaled by the case, ± 4 mm", "number": "89990-47102", "round": 1, "serial": "left out"}</metadata>
+	<rect x="0" y="0" width="84" height="62" fill="#f4f4f1"/>
+	<rect x="0" y="0" width="35" height="12" fill="#1a1a1a"/>
+	<text x="17.5" y="4" font-size="3.4" class="m w" textLength="23" lengthAdjust="spacingAndGlyphs">SMART KEY</text>
+	<rect x="1" y="5.2" width="33" height="0.2" fill="#f4f4f1"/>
+	<text x="17.5" y="8.8" font-size="3.7" class="b m w" textLength="18" lengthAdjust="spacingAndGlyphs">TOYOTA</text>
+	<text x="17.5" y="11.6" font-size="3" class="m w" textLength="31" lengthAdjust="spacingAndGlyphs">89990-47102</text>
+	<text x="1" y="16" font-size="3.1" textLength="32" lengthAdjust="spacingAndGlyphs">232900-3791</text>
+	<text x="13" y="19.8" font-size="3.1">1 2 V</text>
+	<text x="1.6" y="23.8" font-size="3.1" class="b" textLength="14" lengthAdjust="spacingAndGlyphs" font-style="italic">DENSO</text>
+	<text x="17.5" y="23.6" font-size="2.2" textLength="17" lengthAdjust="spacingAndGlyphs">MADE IN JAPAN</text>
+	<text x="1.6" y="29" font-size="3.1" textLength="20" lengthAdjust="spacingAndGlyphs">TMLF8-2</text>
+	<text x="1.4" y="36.6" font-size="6.6" class="b" textLength="9" lengthAdjust="spacingAndGlyphs">CE</text>
+	<code x="38" y="1.4" size="7.4"/>
+	<circle cx="45" cy="15" r="4" class="line"/>
+	<text x="45" y="16.1" font-size="3" class="m" textLength="5.6" lengthAdjust="spacingAndGlyphs">E11</text>
+	<rect x="50.5" y="10.6" width="26" height="8" fill="none" stroke="#1a1a1a" stroke-width="0.2"/>
+	<path d="M50.5 14.6L76.5 14.6" fill="none" stroke="#1a1a1a" stroke-width="0.2"/>
+	<path d="M59.5 10.6L59.5 18.6" fill="none" stroke="#1a1a1a" stroke-width="0.2"/>
+	<text x="51.3" y="13.9" font-size="3">10</text>
+	<text x="61" y="13.9" font-size="3" textLength="13" lengthAdjust="spacingAndGlyphs">03 4727</text>
+	<text x="51.3" y="17.9" font-size="3" textLength="7" lengthAdjust="spacingAndGlyphs">116I</text>
+	<text x="61" y="17.9" font-size="3" textLength="12" lengthAdjust="spacingAndGlyphs">000195</text>
+	<rect x="70" y="1.2" width="10.5" height="8" fill="none" stroke="#1a1a1a" stroke-width="0.5"/>
+	<text x="75.3" y="8.2" font-size="8" class="b m" textLength="9" lengthAdjust="spacingAndGlyphs">3B</text>
+</svg>

@@ -1,0 +1,15 @@
+/* Sizes in mm. The faces are free ones close to Toyota's: Arimo for its Helvetica, Michroma for the wide letters of its badges. */
+@font-face { font-family: Label; src: url(/labels/fonts/arimo.woff2); font-weight: 400 700; }
+@font-face { font-family: Wide; src: url(/labels/fonts/michroma.woff2); }
+@font-face { font-family: Japanese; src: url(/labels/fonts/japanese.woff2); font-weight: 100 900; }
+@font-face { font-family: Chinese; src: url(/labels/fonts/chinese.woff2); font-weight: 100 900; }
+@font-face { font-family: Arabic; src: url(/labels/fonts/arabic.woff2); font-weight: 400 700; }
+text { font-family: Label, Japanese, Chinese, Arabic; fill: #1a1a1a; white-space: pre; }
+.b { font-weight: 700; }
+.w { fill: #f4f4f2; }
+.m { text-anchor: middle; }
+.e { text-anchor: end; }
+.wide { font-family: Wide; }
+.zh { font-family: Label, Chinese, Japanese; }
+.line { fill: none; stroke: #1a1a1a; stroke-width: 0.25; }
+.k { fill: #1a1a1a; }

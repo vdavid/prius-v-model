@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 78 9">
+	<metadata>{"what": "The number on top of the dashboard, seen through the windshield", "read": "partly", "source": "Its place: European owner’s manual OM47821E p541", "size": "a guess", "metal": true, "gloss": 0.5, "dark": true, "note": "The number comes from labels/car.json."}</metadata>
+	<rect x="0" y="0" width="78" height="9" fill="#26272a"/>
+	<text x="39" y="6.6" font-size="5.4" class="m" textLength="70" lengthAdjust="spacingAndGlyphs" fill="#e6e6e6" style="fill:#e6e6e6">{{vin}}</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 54">
+	<metadata>{"what": "Type label on the hybrid battery’s lid", "read": "partly", "source": "hybrid-battery/08-top-front.jpg (private/photos)", "size": "measured on the photo, ± 4 mm", "round": 3, "note": "The part number is too blurred to read. The long number is each battery’s own, so it stays out."}</metadata>
+	<rect x="0" y="0" width="70" height="54" fill="#f4f4f1"/>
+	<rect x="2" y="3" width="66" height="23" fill="#1d4f9e"/>
+	<rect x="3" y="5.5" width="53" height="7" fill="#f4f4f1"/>
+	<rect x="3" y="15.5" width="53" height="7.5" fill="#f4f4f1"/>
+	<unread x="16" y="11" width="28" size="4.4" lines="1"/>
+	<text x="5" y="21.7" font-size="6" textLength="49" lengthAdjust="spacingAndGlyphs">BATTERY ASSY, HV</text>
+	<text x="57" y="22" font-size="21" class="b w" textLength="10" lengthAdjust="spacingAndGlyphs">C</text>
+	<code x="28" y="28" size="9"/>
+	<text x="45" y="38" font-size="5" textLength="15" lengthAdjust="spacingAndGlyphs">1.0kWh</text>
+	<unread x="5" y="46.5" width="58" size="4.4" lines="1"/>
+</svg>

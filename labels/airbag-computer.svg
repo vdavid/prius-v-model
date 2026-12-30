@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 74 72">
+	<metadata>{"what": "On the airbags’ computer", "read": "partly", "source": "by-number/89170-47760/a-4.jpg, whose own number is 89170-47570", "size": "scaled by the case, ± 4 mm", "number": "89170-47760", "note": "Denso’s number and the barcode belong to the photo’s part, so they stay out. Arabic, Japanese, and Chinese rows are shortened to what we could read."}</metadata>
+	<rect x="0" y="0" width="74" height="72" fill="#f4f4f1"/>
+	<path d="M9.00 4h0.2v5h-0.2zM9.80 4h0.2v5h-0.2zM10.40 4h0.6v5h-0.6zM11.60 4h0.2v5h-0.2zM12.40 4h0.2v5h-0.2zM13.00 4h0.4v5h-0.4zM14.00 4h0.2v5h-0.2zM14.40 4h0.6v5h-0.6zM15.60 4h0.6v5h-0.6zM16.60 4h0.2v5h-0.2zM17.00 4h0.2v5h-0.2zM17.80 4h0.6v5h-0.6zM19.00 4h0.2v5h-0.2zM19.80 4h0.2v5h-0.2zM20.20 4h0.2v5h-0.2zM20.80 4h0.2v5h-0.2zM21.40 4h0.6v5h-0.6zM22.60 4h0.6v5h-0.6zM23.80 4h0.6v5h-0.6zM24.80 4h0.6v5h-0.6zM25.60 4h0.4v5h-0.4zM26.20 4h0.2v5h-0.2zM26.60 4h0.6v5h-0.6zM27.40 4h0.4v5h-0.4zM28.40 4h0.6v5h-0.6zM29.60 4h0.4v5h-0.4zM30.40 4h0.6v5h-0.6zM31.60 4h0.4v5h-0.4zM32.60 4h0.6v5h-0.6zM33.80 4h0.2v5h-0.2zM34.40 4h0.2v5h-0.2zM35.00 4h0.2v5h-0.2zM35.80 4h0.4v5h-0.4zM36.80 4h0.2v5h-0.2zM37.60 4h0.2v5h-0.2zM38.40 4h0.4v5h-0.4zM39.20 4h0.2v5h-0.2zM39.60 4h0.6v5h-0.6zM40.80 4h0.6v5h-0.6zM41.60 4h0.4v5h-0.4zM42.20 4h0.6v5h-0.6zM43.00 4h0.2v5h-0.2zM43.60 4h0.6v5h-0.6zM44.60 4h0.2v5h-0.2zM45.00 4h0.2v5h-0.2zM45.60 4h0.4v5h-0.4zM46.60 4h0.4v5h-0.4zM47.60 4h0.2v5h-0.2zM48.00 4h0.4v5h-0.4zM48.60 4h0.2v5h-0.2zM49.00 4h0.2v5h-0.2zM49.40 4h0.6v5h-0.6zM50.40 4h0.4v5h-0.4zM51.00 4h0.2v5h-0.2zM51.60 4h0.4v5h-0.4zM52.40 4h0.2v5h-0.2zM53.00 4h0.6v5h-0.6zM54.00 4h0.6v5h-0.6zM55.20 4h0.2v5h-0.2zM56.00 4h0.4v5h-0.4zM56.80 4h0.2v5h-0.2z" class="k"/>
+	<rect x="2" y="12" width="26" height="3.4" fill="#1a1a1a"/>
+	<text x="15" y="14.7" font-size="2.5" class="m w" textLength="22" lengthAdjust="spacingAndGlyphs">AIR BAG SENSOR</text>
+	<rect x="2" y="16" width="26" height="6.4" fill="#1a1a1a"/>
+	<text x="15" y="19" font-size="3" class="b m w" textLength="15" lengthAdjust="spacingAndGlyphs">TOYOTA</text>
+	<text x="15" y="21.9" font-size="2.7" class="m w" textLength="22" lengthAdjust="spacingAndGlyphs">89170-47760</text>
+	<unread x="4" y="25" width="22" size="2.4" lines="1"/>
+	<text x="12" y="28" font-size="2.4">12V</text>
+	<text x="2.5" y="31" font-size="2.8" class="b" textLength="10" lengthAdjust="spacingAndGlyphs">DENSO</text>
+	<text x="18" y="31" font-size="2">JAPAN</text>
+	<text x="44" y="26" font-size="14" class="b" textLength="20" lengthAdjust="spacingAndGlyphs">EX</text>
+	<rect x="0" y="33" width="74" height="39" fill="#f2cd10"/>
+	<rect x="1" y="33.4" width="24" height="2.6" fill="#1a1a1a"/>
+	<use href="#alert" x="1.6" y="33.7" width="2.2" height="2.2" style="color:#f2cd10;--in:#1a1a1a"/>
+	<text x="5" y="35.5" font-size="2.2" class="b" textLength="18" lengthAdjust="spacingAndGlyphs" fill="#f2cd10" style="fill:#f2cd10">CAUTION</text>
+	<text x="48" y="35.5" font-size="2.2" class="b m" textLength="26" lengthAdjust="spacingAndGlyphs">SRS AIRBAG</text>
+	<path d="M1 36.2L73 36.2" fill="none" stroke="#1a1a1a" stroke-width="0.15"/>
+	<text x="1.4" y="38.0" font-size="1.7" textLength="56" lengthAdjust="spacingAndGlyphs">•DO NOT DISASSEMBLE. •HANDLE CAREFULLY.</text>
+	<text x="1.4" y="39.9" font-size="1.7" textLength="66" lengthAdjust="spacingAndGlyphs">•SEE REPAIR MANUAL FOR MAINTENANCE.</text>
+	<path d="M1 40.3L73 40.3" fill="none" stroke="#1a1a1a" stroke-width="0.15"/>
+	<rect x="1" y="40.6" width="24" height="2.6" fill="#1a1a1a"/>
+	<use href="#alert" x="1.6" y="40.9" width="2.2" height="2.2" style="color:#f2cd10;--in:#1a1a1a"/>
+	<text x="5" y="42.7" font-size="2.2" class="b" textLength="18" lengthAdjust="spacingAndGlyphs" fill="#f2cd10" style="fill:#f2cd10">ATTENTION</text>
+	<text x="48" y="42.7" font-size="2.2" class="b m" textLength="26" lengthAdjust="spacingAndGlyphs">SAC GONFLABLE SRS</text>
+	<path d="M1 43.400000000000006L73 43.400000000000006" fill="none" stroke="#1a1a1a" stroke-width="0.15"/>
+	<text x="1.4" y="45.2" font-size="1.7" textLength="56" lengthAdjust="spacingAndGlyphs">•NE PAS DEMONTER. •MANIPULER AVEC PRECAUTION.</text>
+	<text x="1.4" y="47.1" font-size="1.7" textLength="66" lengthAdjust="spacingAndGlyphs">•POUR L’ENTRETIEN, VOIR LE MANUEL DE REPARATION.</text>
+	<path d="M1 47.5L73 47.5" fill="none" stroke="#1a1a1a" stroke-width="0.15"/>
+	<rect x="1" y="47.8" width="24" height="2.6" fill="#1a1a1a"/>
+	<use href="#alert" x="1.6" y="48.1" width="2.2" height="2.2" style="color:#f2cd10;--in:#1a1a1a"/>
+	<text x="5" y="49.9" font-size="2.2" class="b" textLength="18" lengthAdjust="spacingAndGlyphs" fill="#f2cd10" style="fill:#f2cd10">ACHTUNG</text>
+	<text x="48" y="49.9" font-size="2.2" class="b m" textLength="26" lengthAdjust="spacingAndGlyphs">SRS-AIRBAG</text>
+	<path d="M1 50.6L73 50.6" fill="none" stroke="#1a1a1a" stroke-width="0.15"/>
+	<text x="1.4" y="52.4" font-size="1.7" textLength="56" lengthAdjust="spacingAndGlyphs">•NICHT ZERLEGEN. •VORSICHTIG BEHANDELN.</text>
+	<text x="1.4" y="54.3" font-size="1.7" textLength="66" lengthAdjust="spacingAndGlyphs">•SIEHE DAS WARTUNGSHANDBUCH ZUR WARTUNG.</text>
+	<path d="M1 54.699999999999996L73 54.699999999999996" fill="none" stroke="#1a1a1a" stroke-width="0.15"/>
+	<rect x="1" y="55.0" width="24" height="2.6" fill="#1a1a1a"/>
+	<use href="#alert" x="1.6" y="55.3" width="2.2" height="2.2" style="color:#f2cd10;--in:#1a1a1a"/>
+	<text x="5" y="57.1" font-size="2.2" class="b" textLength="18" lengthAdjust="spacingAndGlyphs" fill="#f2cd10" style="fill:#f2cd10">PRECAUCIÓN</text>
+	<text x="48" y="57.1" font-size="2.2" class="b m" textLength="26" lengthAdjust="spacingAndGlyphs">SRS AIRBAG</text>
+	<path d="M1 57.800000000000004L73 57.800000000000004" fill="none" stroke="#1a1a1a" stroke-width="0.15"/>
+	<text x="1.4" y="59.6" font-size="1.7" textLength="56" lengthAdjust="spacingAndGlyphs">•NO DESMONTAR. •MANEJAR CON CUIDADO.</text>
+	<text x="1.4" y="61.5" font-size="1.7" textLength="66" lengthAdjust="spacingAndGlyphs">•VER MANUAL DE REPARACIONES PARA MANTENIMIENTO.</text>
+	<path d="M1 61.9L73 61.9" fill="none" stroke="#1a1a1a" stroke-width="0.15"/>
+	<rect x="1" y="62.199999999999996" width="24" height="2.6" fill="#1a1a1a"/>
+	<use href="#alert" x="1.6" y="62.5" width="2.2" height="2.2" style="color:#f2cd10;--in:#1a1a1a"/>
+	<text x="5" y="64.3" font-size="2.2" class="b" textLength="18" lengthAdjust="spacingAndGlyphs" fill="#f2cd10" style="fill:#f2cd10">CUIDADO</text>
+	<text x="48" y="64.3" font-size="2.2" class="b m" textLength="26" lengthAdjust="spacingAndGlyphs">SRS AIRBAG</text>
+	<path d="M1 65.0L73 65.0" fill="none" stroke="#1a1a1a" stroke-width="0.15"/>
+	<text x="1.4" y="66.8" font-size="1.7" textLength="56" lengthAdjust="spacingAndGlyphs">•NÃO DESMONTAR. •MANUSEAR COM CUIDADO.</text>
+	<text x="1.4" y="68.7" font-size="1.7" textLength="66" lengthAdjust="spacingAndGlyphs">•CONSULTE O MANUAL DE REPAROS PARA A MANUTENÇÃO.</text>
+	<path d="M1 69.1L73 69.1" fill="none" stroke="#1a1a1a" stroke-width="0.15"/>
+	<text x="2" y="71.4" font-size="2" class="zh b">警告　SRS空气囊 •禁止拆解。 •小心操作。</text>
+</svg>

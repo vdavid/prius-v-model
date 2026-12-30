@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 199 60">
+	<metadata>{"what": "On the hybrid battery’s left side: high voltage and organic electrolyte inside. Japanese", "read": "real", "source": "hybrid-battery/06-left-side.jpg, of a European Prius+ (private/photos)", "size": "measured on the photo", "number": "G9275-47090 (likely)", "note": "Small rows were read from a photo of 1,600 px, some characters by what fits. The square code isn’t the real one."}</metadata>
+	<rect x="0" y="0" width="199" height="60" fill="#f4f4f1"/>
+	<rect x="1.2" y="1.2" width="196.6" height="57.6" fill="none" rx="1.5" stroke="#1a1a1a" stroke-width="0.35"/>
+	<rect x="1.4" y="1.4" width="46.4" height="16.2" fill="#b3161d"/>
+	<use href="#alert" x="6.5" y="3.1" width="13" height="13" style="color:#fff;--in:#b3161d"/>
+	<text x="21" y="14" font-size="12.5" class="b w" textLength="25" lengthAdjust="spacingAndGlyphs">危険</text>
+	<use href="#volts" x="5.0" y="19.5" width="10" height="10"/>
+	<use href="#no-fire" x="19.5" y="19.5" width="10" height="10"/>
+	<use href="#goggles" x="34.0" y="19.5" width="10" height="10"/>
+	<use href="#no-child" x="5.0" y="32.5" width="10" height="10"/>
+	<use href="#read" x="19.5" y="32.5" width="10" height="10"/>
+	<use href="#acid" x="34.0" y="32.5" width="10" height="10"/>
+	<use href="#blast" x="5.0" y="45.5" width="10" height="10"/>
+	<text x="16.5" y="55.5" font-size="12" class="b" textLength="30" lengthAdjust="spacingAndGlyphs">Li-ion</text>
+	<path d="M48 1.4L48 58.6" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+	<text x="74" y="8.6" font-size="7" class="b" textLength="78" lengthAdjust="spacingAndGlyphs">内部高電圧／有機電解液封入</text>
+	<path d="M48 10.6L184 10.6" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+	<path d="M183 1.4L183 8L184 10.6L197.6 10.6" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+	<text x="185.6" y="9.6" font-size="11" class="b">A</text>
+	<code x="186" y="13" size="9"/>
+	<text x="185" y="26" font-size="3.2">47050</text>
+	<text x="50" y="14.4" font-size="2.75" textLength="132" lengthAdjust="spacingAndGlyphs">本電池の取扱いにおいては以下の事項をお守りください。火災や感電、最悪の場合、死亡のおそ</text>
+	<text x="50" y="17.65" font-size="2.75" textLength="132" lengthAdjust="spacingAndGlyphs">れがあります。また、有機電解液漏出により、失明やヒフ障害のおそれがあります。なお、目、</text>
+	<text x="50" y="20.9" font-size="2.75" textLength="132" lengthAdjust="spacingAndGlyphs">ヒフ、衣類についたときはただちに多量の水道水で洗い、早急に医師の治療を受けてください。</text>
+	<text x="50" y="24.15" font-size="2.75" textLength="132" lengthAdjust="spacingAndGlyphs">•取りはずし・分解・改造・転用などは一切おこなわないでください。（修理・廃棄等については</text>
+	<text x="50" y="27.4" font-size="2.75" textLength="132" lengthAdjust="spacingAndGlyphs">販売店もしくは専門業者にご相談ください。）•不法投棄・放置をしないでください。環境汚染や</text>
+	<text x="50" y="30.65" font-size="2.75" textLength="74" lengthAdjust="spacingAndGlyphs">第三者が触れるなどの事故の可能性があり危険です。</text>
+	<text x="50" y="33.9" font-size="2.75" textLength="72" lengthAdjust="spacingAndGlyphs">•破損させるような外部衝撃は与えないでください。</text>
+	<text x="50" y="37.15" font-size="2.75" textLength="130" lengthAdjust="spacingAndGlyphs">•火に近づけないでください。•水をかけないでください。•お子さまを近づけないでください。</text>
+	<path d="M48 39.6L197.8 39.6" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+	<path d="M48 44.6L197.8 44.6" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+	<path d="M83 39.6L83 58.6" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+	<path d="M130 39.6L130 58.6" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+	<text x="49.5" y="43.5" font-size="3.4" class="b" textLength="31" lengthAdjust="spacingAndGlyphs">修理技術者の方へ</text>
+	<text x="84.5" y="43.5" font-size="3.4" class="b" textLength="43" lengthAdjust="spacingAndGlyphs">運搬・解体事業者の方へ</text>
+	<text x="131.5" y="43.4" font-size="3" textLength="64" lengthAdjust="spacingAndGlyphs">バッテリ リサイクル インフォメーション</text>
+	<text x="49.5" y="47.8" font-size="2.5">整備・分解・修理時には</text>
+	<text x="49.5" y="50.75" font-size="2.5">修理書をご覧ください。</text>
+	<text x="49.5" y="53.699999999999996" font-size="2.5">学習値適正化のため、本</text>
+	<text x="49.5" y="56.65" font-size="2.5">電池交換後は必ず電池診</text>
+	<text x="84.5" y="48.0" font-size="2.7">運搬・解体時には</text>
+	<text x="84.5" y="51.2" font-size="2.7">弊社ホームページ記載の</text>
+	<text x="84.5" y="54.4" font-size="2.7">回収・リサイクルマニュアルを</text>
+	<text x="131.5" y="48.0" font-size="2.7">廃棄の依頼・ご相談は下記連絡先にて</text>
+	<text x="170" y="48" font-size="2.4">受け付けております。</text>
+	<text x="131.5" y="52.6" font-size="3.3" textLength="58" lengthAdjust="spacingAndGlyphs">URL http://www.hv-recycle.jp</text>
+	<text x="136" y="57.2" font-size="3.4" textLength="46" lengthAdjust="spacingAndGlyphs">TEL (0120)39-8120</text>
+</svg>

@@ -35,7 +35,7 @@ test('the libraries have them all, and stay small', () => {
 test("every assembly's materials are in the list and up to date", () => {
 	for (const file of models()) {
 		const { json } = split(file);
-		for (const { name } of json.materials) assert.ok(DATA.materials[name], `${file}: ${name}`);
+		for (const { name } of json.materials) if (!name.startsWith('label:')) assert.ok(DATA.materials[name], `${file}: ${name}`);
 		assert.deepEqual(json.materials, painted(json), `${file}: run \`node blender/materials.mjs\``);
 	}
 });

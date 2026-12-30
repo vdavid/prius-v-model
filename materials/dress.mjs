@@ -14,6 +14,8 @@ export function dress(model, library) {
 	model.updateWorldMatrix(true, true);
 	model.traverse((node) => {
 		if (!node.isMesh) return;
+		// A label brings its own picture, and looks the same in both versions. Seen from the side it blurs without this.
+		if (node.material.name.startsWith('label:')) return void (node.material.map && (node.material.map.anisotropy = 8));
 		const found = materials.get(node.material.name);
 		if (!found) return unknown.add(node.material.name);
 		node.material = found;

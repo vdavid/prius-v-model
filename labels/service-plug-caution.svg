@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 46">
+	<metadata>{"what": "Beside the hybrid battery’s service plug: don’t touch without gloves, high voltage inside", "read": "real", "source": "hybrid-battery/08-top-front.jpg (private/photos)", "size": "measured on the photo, ± 3 mm", "number": "82685-76020", "note": "Two signs in the first row are simplified."}</metadata>
+	<rect x="0" y="0" width="50" height="46" fill="#f4f4f1"/>
+	<rect x="0.8" y="0.8" width="48.4" height="44.4" fill="#1a1a1a"/>
+	<rect x="2" y="2" width="46" height="42" fill="#f4f4f1"/>
+	<rect x="2" y="2" width="13" height="10.5" fill="#ee5a24"/>
+	<use href="#alert" x="3.75" y="2.65" width="9.5" height="9.5" style="color:#1a1a1a;--in:#ee5a24"/>
+	<path d="M15 2L15 12.5" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+	<use href="#no-touch" x="17.0" y="2.7" width="9" height="9"/>
+	<path d="M29 4.2H32.5Q28.5 7.2 32.5 10.2H29Q26.8 7.2 29 4.2ZM33 3.5H42V4.6H46V6H43.5V8.6H46V10H42V11H33Z" fill="#ee5a24" stroke="#1a1a1a" stroke-width=".6"/>
+	<rect x="2" y="12.5" width="46" height="11.2" fill="#ee5a24"/>
+	<text x="3" y="17.6" font-size="4.6" class="b" textLength="10" lengthAdjust="spacingAndGlyphs">警告</text>
+	<text x="16" y="17.6" font-size="4.6" class="b" textLength="31" lengthAdjust="spacingAndGlyphs">AVERTISSEMENT</text>
+	<text x="3" y="22.8" font-size="4.6" class="b" textLength="20" lengthAdjust="spacingAndGlyphs">WARNING</text>
+	<text x="25" y="22.8" font-size="4.6" class="b" textLength="22" lengthAdjust="spacingAndGlyphs">ОСТОРОЖНО</text>
+	<path d="M2 23.7L48 23.7" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+	<use href="#volts" x="3.3" y="23.9" width="9.4" height="9.4"/>
+	<path d="M14.4 23.7L14.4 33.4L2 33.4" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+	<text x="16" y="28" font-size="3.7" textLength="31" lengthAdjust="spacingAndGlyphs">内部高電圧 内部高电压</text>
+	<text x="16" y="32.8" font-size="3.8" textLength="31" lengthAdjust="spacingAndGlyphs">HIGH VOLTAGE INSIDE</text>
+	<text x="3" y="37.9" font-size="3.9" textLength="44" lengthAdjust="spacingAndGlyphs">HAUTE TENSION À L’INTÉRIEUR</text>
+	<text x="3" y="42.8" font-size="3.9" textLength="44" lengthAdjust="spacingAndGlyphs">ВНУТРИ ВЫСОКОЕ НАПРЯЖЕНИЕ</text>
+</svg>

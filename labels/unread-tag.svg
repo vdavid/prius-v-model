@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 10">
+	<metadata>{"what": "A small tag with a number that nobody could read", "read": "unread", "source": "none", "size": "by its place", "round": 0.8, "note": "What it says isn’t known: no photo shows it well enough. It stands where a real one is."}</metadata>
+	<rect x="0" y="0" width="26" height="10" fill="#f4f4f1"/>
+	<unread x="2" y="4.6" width="22" size="2.8" lines="1"/>
+	<unread x="2" y="8.2" width="15" size="1.8" lines="1"/>
+</svg>

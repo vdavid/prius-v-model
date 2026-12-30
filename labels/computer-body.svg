@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 25">
+	<metadata>{"what": "On the body’s main computer", "read": "real", "source": "by-number/89221-4EC90/a-2.jpg, which shows 89221-47200", "size": "scaled by the case, ± 4 mm", "number": "89221-47200 in the photo", "round": 1, "serial": "left out"}</metadata>
+	<rect x="0" y="0" width="62" height="25" fill="#f4f4f1"/>
+	<rect x="0" y="0" width="31" height="13.2" fill="#1a1a1a"/>
+	<text x="15.5" y="3.9" font-size="3.3" class="m w" textLength="20" lengthAdjust="spacingAndGlyphs">MPX BODY</text>
+	<rect x="1" y="4.9" width="29" height="0.2" fill="#f4f4f1"/>
+	<text x="15.5" y="8.9" font-size="3.8" class="b m w" textLength="16" lengthAdjust="spacingAndGlyphs">TOYOTA</text>
+	<text x="15.5" y="12.4" font-size="3.1" class="m w" textLength="27" lengthAdjust="spacingAndGlyphs">89221-47200</text>
+	<code x="33" y="1" size="5.4"/>
+	<rect x="42" y="1" width="18" height="9" fill="none" stroke="#1a1a1a" stroke-width="0.35"/>
+	<text x="51" y="8.8" font-size="8.4" class="m" textLength="12" lengthAdjust="spacingAndGlyphs">HF</text>
+	<text x="2" y="17" font-size="3.1" textLength="28" lengthAdjust="spacingAndGlyphs">238100-3540</text>
+	<text x="13" y="20.6" font-size="3.1">12V</text>
+	<text x="1.5" y="24.2" font-size="2.9" class="b" textLength="12" lengthAdjust="spacingAndGlyphs" font-style="italic">DENSO</text>
+	<text x="15.5" y="24" font-size="2.1" textLength="15" lengthAdjust="spacingAndGlyphs">MADE IN JAPAN</text>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 54.4">
+	<metadata>{"what": "On both sides of the passenger’s sun visor: no rear-facing child seat in front of an active airbag. Lithuanian to Norwegian, with Swedish", "read": "real", "source": "European owner’s manual OM47821E p197, “Type D”, the one with Swedish", "size": "the manual’s proportions, at 120 mm; ± 15 mm", "round": 3, "note": "The manual draws it in gray. Yellow and red are as on such labels in Europe."}</metadata>
+	<rect x="0" y="0" width="120" height="54.4" fill="#f4f4f1"/>
+	<rect x="0" y="0" width="120" height="5.6" fill="#f2b01e"/>
+	<use href="#alert" x="2.9" y="0.7" width="4.6" height="4.6" style="color:#1a1a1a;--in:#f2b01e"/>
+	<text x="9.6" y="4.6" font-size="3.5" class="b" textLength="14.4" lengthAdjust="spacingAndGlyphs">ĮSPĖJIMAS</text>
+	<text x="25.6" y="4.6" font-size="3.5" class="b" textLength="11.7" lengthAdjust="spacingAndGlyphs">HOIATUS</text>
+	<text x="38.8" y="4.6" font-size="3.5" class="b" textLength="18.2" lengthAdjust="spacingAndGlyphs">BRĪDINĀJUMS</text>
+	<text x="58.5" y="4.6" font-size="3.5" class="b" textLength="14.4" lengthAdjust="spacingAndGlyphs">ADVARSEL</text>
+	<text x="74.5" y="4.6" font-size="3.5" class="b" textLength="13.4" lengthAdjust="spacingAndGlyphs">VAROITUS</text>
+	<text x="89.5" y="4.6" font-size="3.5" class="b" textLength="12" lengthAdjust="spacingAndGlyphs">VARNING</text>
+	<text x="103.0" y="4.6" font-size="3.5" class="b" textLength="14.2" lengthAdjust="spacingAndGlyphs">ADVARSEL</text>
+	<path d="M0 5.7L120 5.7" fill="none" stroke="#1a1a1a" stroke-width="0.35"/>
+	<path d="M24 5.7L24 54.4" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+	<g transform="translate(12 29) scale(.62)"><circle r="17" fill="#fff"/><path d="M-7.5-7 -7.6 5.8Q-7.6 8.2-5.4 8.2H1.6L2.8 6H-3.6L-5.6-6.6Q-6.5-8-7.5-7Z" fill="#fff" stroke="#1a1a1a" stroke-width=".7"/><path d="M-3.2 4.6 -.6 2.4 3.4 3.4 2.6 4.6-.2 4.2-2.2 5.4ZM5.2 2.2 8-1.8 9 -1 6.4 3.4ZM3 .6 5.2-1.4 6 -.4 4 1.6Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width=".6"/><circle cx="4.6" cy="-4" r="1.7" class="k"/><path d="M11.8-4.4Q5.4-1.2 10.6 4.6" fill="none" stroke="#1a1a1a" stroke-width="1.3"/><g fill="none" stroke="#d0202a" stroke-width="3.6"><circle r="14.6"/><path d="M-10.3-10.3 10.3 10.3"/></g></g>
+	<rect x="24.6" y="6.2" width="2.2" height="6.65" fill="none" rx="1.1" stroke="#1a1a1a" stroke-width="0.18"/>
+	<text x="25.7" y="9.28" font-size="1.6" class="m b">L</text>
+	<text x="25.7" y="10.97" font-size="1.6" class="m b">T</text>
+	<text x="27.4" y="7.75" font-size="2.2" textLength="91.6" lengthAdjust="spacingAndGlyphs"><tspan class="b">NETVIRTINKITE</tspan><tspan> į galą atsuktos vaikiškos automobilinės kėdutės ant priekinės keleivio sėdynės jei</tspan></text>
+	<text x="27.4" y="10.15" font-size="2.2" textLength="76.9" lengthAdjust="spacingAndGlyphs"><tspan>neišjungta oro pagalvė - </tspan><tspan class="b">GALITE RIMTAI AR MIRTINAI</tspan><tspan> sužaloti kėdutėje sėdintį vaiką. Žr.</tspan></text>
+	<text x="27.4" y="12.55" font-size="2.2" textLength="36.6" lengthAdjust="spacingAndGlyphs"><tspan>Instrukciją automobilio savininkui.</tspan></text>
+	<path d="M24 13.35L120 13.35" fill="none" stroke="#1a1a1a" stroke-width="0.2"/>
+	<rect x="24.6" y="13.85" width="2.2" height="6.65" fill="none" rx="1.1" stroke="#1a1a1a" stroke-width="0.18"/>
+	<text x="25.7" y="16.08" font-size="1.6" class="m b">E</text>
+	<text x="25.7" y="17.78" font-size="1.6" class="m b">S</text>
+	<text x="25.7" y="19.48" font-size="1.6" class="m b">T</text>
+	<text x="27.4" y="15.4" font-size="2.2" textLength="91.6" lengthAdjust="spacingAndGlyphs"><tspan class="b">ÄRGE</tspan><tspan> asetage seljaga sõidusuunas olevat lapse turvatooli esiistmele, välja arvatud juhul, kui kaassõitja</tspan></text>
+	<text x="27.4" y="17.8" font-size="2.2" textLength="87.0" lengthAdjust="spacingAndGlyphs"><tspan>turvapadi on välja lülitatud. Tagajärjeks võib olla </tspan><tspan class="b">SURM VÕI TÕSINE VIGASTUS</tspan><tspan>. Vaadake omaniku</tspan></text>
+	<text x="27.4" y="20.2" font-size="2.2" textLength="14.2" lengthAdjust="spacingAndGlyphs"><tspan>käsiraamatut.</tspan></text>
+	<path d="M24 21.0L120 21.0" fill="none" stroke="#1a1a1a" stroke-width="0.2"/>
+	<rect x="24.6" y="21.5" width="2.2" height="6.65" fill="none" rx="1.1" stroke="#1a1a1a" stroke-width="0.18"/>
+	<text x="25.7" y="24.57" font-size="1.6" class="m b">L</text>
+	<text x="25.7" y="26.28" font-size="1.6" class="m b">V</text>
+	<text x="27.4" y="23.05" font-size="2.2" textLength="91.6" lengthAdjust="spacingAndGlyphs"><tspan class="b">NENOVIETOJIET</tspan><tspan> uz aizmuguri vērstu bērna sēdeklīti uz priekšējā sēdekļa, izņemot, ja ir dezaktivizēts</tspan></text>
+	<text x="27.4" y="25.45" font-size="2.2" textLength="83.4" lengthAdjust="spacingAndGlyphs"><tspan>pasažiera gaisa spilvens. Tas var izraisīt </tspan><tspan class="b">NĀVI VAI NOPIETNU SAVAINOJUMU</tspan><tspan>. Skatiet lietotāja</tspan></text>
+	<text x="27.4" y="27.85" font-size="2.2" textLength="15.6" lengthAdjust="spacingAndGlyphs"><tspan>rokasgrāmatu.</tspan></text>
+	<path d="M24 28.65L120 28.65" fill="none" stroke="#1a1a1a" stroke-width="0.2"/>
+	<rect x="24.6" y="29.15" width="2.2" height="4.25" fill="none" rx="1.1" stroke="#1a1a1a" stroke-width="0.18"/>
+	<text x="25.7" y="31.02" font-size="1.6" class="m b">D</text>
+	<text x="25.7" y="32.73" font-size="1.6" class="m b">K</text>
+	<text x="27.4" y="30.7" font-size="2.2" textLength="91.6" lengthAdjust="spacingAndGlyphs"><tspan>Placer </tspan><tspan class="b">ALDRIG</tspan><tspan> et bagudvendt barnesæde på forsædet, uden at passagersædets airbag</tspan></text>
+	<text x="27.4" y="33.1" font-size="2.2" textLength="87.9" lengthAdjust="spacingAndGlyphs"><tspan>er frakoblet.  Risiko for </tspan><tspan class="b">DØD ELLER ALVORLIG PERSONSKADE</tspan><tspan>. Se instruktionsbog.</tspan></text>
+	<path d="M24 33.9L120 33.9" fill="none" stroke="#1a1a1a" stroke-width="0.2"/>
+	<rect x="24.6" y="34.4" width="2.2" height="6.65" fill="none" rx="1.1" stroke="#1a1a1a" stroke-width="0.18"/>
+	<text x="25.7" y="36.62" font-size="1.6" class="m b">F</text>
+	<text x="25.7" y="38.33" font-size="1.6" class="m b">I</text>
+	<text x="25.7" y="40.03" font-size="1.6" class="m b">N</text>
+	<text x="27.4" y="35.95" font-size="2.2" textLength="87.0" lengthAdjust="spacingAndGlyphs"><tspan class="b">ÄLÄ</tspan><tspan> aseta etuistuimelle selkä menosuuntaan asennettavaa lasten turvaistuinta silloin,</tspan></text>
+	<text x="27.4" y="38.35" font-size="2.2" textLength="81.5" lengthAdjust="spacingAndGlyphs"><tspan>kun matkustajan turvatyynyä ei ole kytketty pois toiminnasta. Seurauksena voi olla</tspan></text>
+	<text x="27.4" y="40.75" font-size="2.2" textLength="91.6" lengthAdjust="spacingAndGlyphs"><tspan class="b">KUOLEMA TAI VAKAVA LOUKKAANTUMINEN</tspan><tspan>. Katso lisäohjeet omistajan käsikirjasta.</tspan></text>
+	<path d="M24 41.55L120 41.55" fill="none" stroke="#1a1a1a" stroke-width="0.2"/>
+	<rect x="24.6" y="42.05" width="2.2" height="6.65" fill="none" rx="1.1" stroke="#1a1a1a" stroke-width="0.18"/>
+	<text x="25.7" y="45.98" font-size="1.6" class="m b">S</text>
+	<text x="27.4" y="43.6" font-size="2.2" textLength="87.9" lengthAdjust="spacingAndGlyphs"><tspan class="b">DU FÅR ALDRIG</tspan><tspan> placera en bakåtvänd barnstol i framsätet, om inte passagerar</tspan></text>
+	<text x="27.4" y="46.0" font-size="2.2" textLength="89.8" lengthAdjust="spacingAndGlyphs"><tspan>krockkudden är avaktiverad. </tspan><tspan class="b">DÖDSFALL ELLER ALLVARLIGA PERSONSKADOR</tspan></text>
+	<text x="27.4" y="48.4" font-size="2.2" textLength="38.5" lengthAdjust="spacingAndGlyphs"><tspan>kan inträffa.  Se instruktionsbok.</tspan></text>
+	<path d="M24 49.2L120 49.2" fill="none" stroke="#1a1a1a" stroke-width="0.2"/>
+	<rect x="24.6" y="49.7" width="2.2" height="4.25" fill="none" rx="1.1" stroke="#1a1a1a" stroke-width="0.18"/>
+	<text x="25.7" y="52.43" font-size="1.6" class="m b">N</text>
+	<text x="27.4" y="51.25" font-size="2.2" textLength="91.6" lengthAdjust="spacingAndGlyphs"><tspan class="b">IKKE</tspan><tspan> plasser et bakovervendt barnesete i passasjersetet foran med mindre kollisjonsputen er deaktivert.</tspan></text>
+	<text x="27.4" y="53.65" font-size="2.2" textLength="77.9" lengthAdjust="spacingAndGlyphs"><tspan>Dette kan medføre </tspan><tspan class="b">ALVORLIG PERSONSKADE</tspan><tspan>. Se brukerhåndboken for mer informasjon.</tspan></text>
+</svg>

@@ -6,8 +6,11 @@ Every function takes a `Geo` first, gives it back, and notes on it what it added
 `extras.details`, and `go run ./cmd/parts looks` compares it with what a part of its kind has to have (factory/kinds.json).
 Sizes come from standards or makers where there are any (SIZES below), else from photos of this car's parts.
 """
+import json
 import math
+import os
 import random
+import re
 
 import bpy
 from mathutils import Matrix, Vector
@@ -647,6 +650,49 @@ def weld(geo, points, out, leg=5.0, mat='steel-bare', ripple=2.2):
 
 
 # ---------------------------------------------------------------- Stickers
+
+
+LABELS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../labels')
+
+
+def label(geo, place, name, wide=None, bend=0.0, across='x', lift=0.12):
+    """
+    The real label `name` (labels/<name>.svg), its middle at `place`, reading along x, facing z. It has its own size, or `wide` mm
+    with its proportions. `bend`: the radius of the round thing it's on, and it curves along x, or along y with `across='y'`.
+    """
+    with open(os.path.join(LABELS, f'{name}.svg')) as file:
+        text = file.read()
+    w, h = map(float, re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', text).groups())
+    about = json.loads(re.search(r'<metadata>(.*?)</metadata>', text, re.S).group(1))
+    scale = (wide or w) / w
+    if about.get('round') == 'full':
+        outline = [Vector((p.x, p.y * h / w)) for p in circle(0, 0, w / 2, 36)]
+    else:
+        outline = rect(-w / 2, w / 2, -h / 2, h / 2, about.get('round', 0), 4)
+    flat = [Vector(p) for p in outline]
+    if bend:
+        long = w if across == 'x' else h
+        cuts = max(4, min(24, int(math.degrees(long * scale / bend) / 6)))
+        # Strips along the round side, each a flat field between two lines.
+        edges = [-long / 2 + long * k / cuts for k in range(cuts + 1)]
+        other = (h if across == 'x' else w) / 2
+        pick = (lambda a, b: (a, b)) if across == 'x' else (lambda a, b: (b, a))
+        flat = [Vector(pick(a, b)) for a in edges for b in (-other, other)]
+        faces = [[2 * k, 2 * k + 2, 2 * k + 3, 2 * k + 1] if across == 'x' else [2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2] for k in range(cuts)]
+    else:
+        faces = [list(range(len(flat)))]
+
+    def on(p):
+        x, y = p.x * scale, p.y * scale
+        if not bend:
+            return Vector((x, y, lift))
+        t = (x if across == 'x' else y) / bend
+        a, z = (bend + lift) * math.sin(t), (bend + lift) * math.cos(t) - bend
+        return Vector((a, y, z)) if across == 'x' else Vector((x, a, z))
+
+    uvs = [[(flat[i].x / w + 0.5, flat[i].y / h + 0.5) for i in face] for face in faces]
+    geo.add([place @ on(p) for p in flat], faces, f'label:{name}', sharp=60, uvs=uvs)
+    return has(geo, 'sticker')
 
 
 def sticker(geo, place, wide, high, kind='text', head=None, seed=1):

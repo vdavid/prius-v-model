@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 63">
+	<metadata>{"what": "On the hybrid battery’s right side: high voltage and organic electrolyte inside. English and French, with the bin", "read": "real", "source": "hybrid-battery/07-right-side.jpg, of a European Prius+ (private/photos)", "size": "measured on the photo", "number": "G9569-47120 (likely)", "note": "The square code isn’t the real one."}</metadata>
+	<rect x="0" y="0" width="352" height="63" fill="#f4f4f1"/>
+	<rect x="1" y="1" width="350" height="61" fill="none" rx="1.5" stroke="#1a1a1a" stroke-width="0.35"/>
+	<use href="#bin" x="4" y="2.5" width="46" height="46"/>
+	<path d="M53 1L53 50.6" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+	<rect x="53.2" y="1.2" width="46" height="12.8" fill="#b3161d"/>
+	<use href="#alert" x="55.75" y="2.75" width="10.5" height="10.5" style="color:#fff;--in:#b3161d"/>
+	<text x="68" y="11.4" font-size="9.4" class="b w" textLength="29.5" lengthAdjust="spacingAndGlyphs">DANGER</text>
+	<use href="#volts" x="57.2" y="15.7" width="9.6" height="9.6"/>
+	<use href="#no-fire" x="71.2" y="15.7" width="9.6" height="9.6"/>
+	<use href="#goggles" x="85.2" y="15.7" width="9.6" height="9.6"/>
+	<use href="#no-child" x="57.2" y="27.2" width="9.6" height="9.6"/>
+	<use href="#read" x="71.2" y="27.2" width="9.6" height="9.6"/>
+	<use href="#acid" x="85.2" y="27.2" width="9.6" height="9.6"/>
+	<use href="#blast" x="57.2" y="38.7" width="9.6" height="9.6"/>
+	<text x="72" y="47.5" font-size="8.6" class="b" textLength="24" lengthAdjust="spacingAndGlyphs">Li-ion</text>
+	<path d="M99.4 1L99.4 50.6" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+	<text x="104" y="6" font-size="4.2" class="b" textLength="107" lengthAdjust="spacingAndGlyphs">High Voltage Parts Inside / Contains Organic Electrolyte</text>
+	<text x="222" y="6" font-size="4.2" class="b" textLength="110" lengthAdjust="spacingAndGlyphs">Pièces à haute tension / Contient de l’électrolyte organique</text>
+	<path d="M99.4 8L341 8" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+	<path d="M338 1L338 10L351 10" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+	<text x="340.2" y="9" font-size="10" class="b">B</text>
+	<code x="341" y="12.5" size="8"/>
+	<text x="340" y="25" font-size="3">47060</text>
+	<path d="M215 1L215 50.6" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+	<text x="101" y="11.3" font-size="2.35" textLength="111" lengthAdjust="spacingAndGlyphs">Failure to observe the following may result in fire, electrical shock, or, in the worst case,</text>
+	<text x="101" y="13.85" font-size="2.35" textLength="88" lengthAdjust="spacingAndGlyphs">may result in death. Leakage of organic electrolyte from this battery unit</text>
+	<text x="101" y="16.4" font-size="2.35" textLength="91" lengthAdjust="spacingAndGlyphs">may cause blindness or skin problems if the electrolyte comes into contact</text>
+	<text x="101" y="18.95" font-size="2.35" textLength="102" lengthAdjust="spacingAndGlyphs">with the eyes, skin or clothes. In case of accidental contact, rinse the affected area</text>
+	<text x="101" y="21.5" font-size="2.35" textLength="87" lengthAdjust="spacingAndGlyphs">with a large quantity of water and seek medical attention immediately.</text>
+	<text x="101" y="24.05" font-size="2.35" textLength="106" lengthAdjust="spacingAndGlyphs">●Never attempt to remove, disassemble, or modify this unit or use it for other than</text>
+	<text x="101" y="26.6" font-size="2.35" textLength="113" lengthAdjust="spacingAndGlyphs">its intended purpose. (Please have your dealer or a qualified technician handle the battery.)</text>
+	<text x="101" y="29.15" font-size="2.35" textLength="101" lengthAdjust="spacingAndGlyphs">●Do not dispose of this unit illegally. It may result in pollution or in serious injury</text>
+	<text x="101" y="31.7" font-size="2.35" textLength="45" lengthAdjust="spacingAndGlyphs">due to a third party touching the unit.</text>
+	<text x="101" y="34.25" font-size="2.35" textLength="109" lengthAdjust="spacingAndGlyphs">●Do not subject this unit to physical impact that may cause damage.  ●Keep this unit</text>
+	<text x="101" y="36.8" font-size="2.35" textLength="107" lengthAdjust="spacingAndGlyphs">away from fire.  ●Do not pour water on this unit.  ●Keep children away from this unit.</text>
+	<text x="217" y="11.4" font-size="2.35" textLength="119" lengthAdjust="spacingAndGlyphs">Le non-respect de ces mesures peut provoquer un incendie ou une décharge électrique, voire entraîner</text>
+	<text x="217" y="14.2" font-size="2.35" textLength="117" lengthAdjust="spacingAndGlyphs">la mort dans les cas les plus graves. Une fuite d’électrolyte organique au niveau de cette batterie</text>
+	<text x="217" y="17.0" font-size="2.35" textLength="122" lengthAdjust="spacingAndGlyphs">peut entraîner la cécité ou des problèmes dermatologiques si l’électrolyte entre en contact avec les yeux,</text>
+	<text x="217" y="19.8" font-size="2.35" textLength="122" lengthAdjust="spacingAndGlyphs">la peau ou les vêtements. En cas de contact accidentel, rincer abondamment la zone touchée avec de l’eau</text>
+	<text x="217" y="22.6" font-size="2.35" textLength="123" lengthAdjust="spacingAndGlyphs">et consulter immédiatement un médecin.  ●Ne jamais essayer de déposer, démonter, ou modifier cette batterie,</text>
+	<text x="217" y="25.4" font-size="2.35" textLength="117" lengthAdjust="spacingAndGlyphs">ou de l’utiliser à d’autres fins que celles initialement prévues. (Demander à votre concessionnaire ou</text>
+	<text x="217" y="28.2" font-size="2.35" textLength="107" lengthAdjust="spacingAndGlyphs">à un technicien qualifié de manipuler la batterie.)  ●Ne pas jeter cette batterie de manière illégale.</text>
+	<text x="217" y="31.0" font-size="2.35" textLength="119" lengthAdjust="spacingAndGlyphs">Cela pourrait polluer l’environnement ou provoquer de graves blessures si des personnes viennent à toucher</text>
+	<text x="217" y="33.8" font-size="2.35" textLength="104" lengthAdjust="spacingAndGlyphs">la batterie.  ●Ne pas exposer cette batterie à des chocs physiques susceptibles de l’endommager.</text>
+	<text x="217" y="36.6" font-size="2.35" textLength="122" lengthAdjust="spacingAndGlyphs">●Tenir cette batterie éloignée du feu.  ●Ne pas verser d’eau sur cette batterie.  ●Garder hors de portée des enfants.</text>
+	<path d="M99.4 38.6L351 38.6" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+	<path d="M99.4 42.4L351 42.4" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+	<path d="M171 38.6L171 50.6" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+	<path d="M281 38.6L281 50.6" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+	<text x="101" y="41.6" font-size="2.9" class="b" textLength="66" lengthAdjust="spacingAndGlyphs">To Qualified (EV or HV) Technicians</text>
+	<text x="172.5" y="41.6" font-size="2.8" class="b" textLength="41" lengthAdjust="spacingAndGlyphs">To Haulers and Dismantlers</text>
+	<text x="217" y="41.5" font-size="2.6" class="b" textLength="62" lengthAdjust="spacingAndGlyphs">A l’attention des techniciens qualifiés en EV ou HV</text>
+	<text x="282" y="41.5" font-size="2.6" class="b" textLength="58" lengthAdjust="spacingAndGlyphs">A l’attention des transporteurs et des démonteurs</text>
+	<text x="101" y="45.0" font-size="2.35" textLength="62" lengthAdjust="spacingAndGlyphs">Be sure to read the Repair Manual when servicing</text>
+	<text x="101" y="47.45" font-size="2.35" textLength="68" lengthAdjust="spacingAndGlyphs">or replacing this unit. Please perform battery diagnostics</text>
+	<text x="101" y="49.9" font-size="2.35" textLength="58" lengthAdjust="spacingAndGlyphs">to correct ECU data after replacing this battery.</text>
+	<text x="172.5" y="45.0" font-size="2.35" textLength="39" lengthAdjust="spacingAndGlyphs">Please consult with your dealer</text>
+	<text x="172.5" y="47.45" font-size="2.35" textLength="41" lengthAdjust="spacingAndGlyphs">or your national distributor when</text>
+	<text x="172.5" y="49.9" font-size="2.35" textLength="40" lengthAdjust="spacingAndGlyphs">hauling or dismantling this unit.</text>
+	<text x="217" y="44.5" font-size="2.1" textLength="56" lengthAdjust="spacingAndGlyphs">Veiller à lire le manuel de réparation lors de l’entretien</text>
+	<text x="217" y="46.45" font-size="2.1" textLength="62" lengthAdjust="spacingAndGlyphs">ou du remplacement de cette batterie. Après le remplacement</text>
+	<text x="217" y="48.4" font-size="2.1" textLength="53" lengthAdjust="spacingAndGlyphs">de cette batterie, veiller à effectuer des diagnostics</text>
+	<text x="217" y="50.35" font-size="2.1" textLength="55" lengthAdjust="spacingAndGlyphs">de la batterie afin de corriger les données de l’ECU.</text>
+	<text x="282" y="45.0" font-size="2.35" textLength="46" lengthAdjust="spacingAndGlyphs">Veiller à consulter votre concessionnaire</text>
+	<text x="282" y="47.45" font-size="2.35" textLength="42" lengthAdjust="spacingAndGlyphs">ou votre distributeur national lorsque</text>
+	<text x="282" y="49.9" font-size="2.35" textLength="50" lengthAdjust="spacingAndGlyphs">vous transportez ou démontez cette batterie.</text>
+	<path d="M1 50.6L351 50.6" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+	<path d="M1 56L351 56" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+	<text x="3" y="54.6" font-size="2.9" textLength="290" lengthAdjust="spacingAndGlyphs"><tspan class="b">HV Battery Recycling Information:</tspan> Please transport this unit in accordance with all applicable laws. Please contact your nearest dealer or national distributor for inquiries or to request disposal of this unit.</text>
+	<text x="3" y="59.8" font-size="2.6" textLength="332" lengthAdjust="spacingAndGlyphs"><tspan class="b">Informations concernant le recyclage des batteries des HV:</tspan> Veiller à transporter cette batterie dans le respect des lois applicables. Contacter le concessionnaire ou le distributeur national le plus proche si vous avez des questions ou souhaitez demander la mise au rebut de cette batterie.</text>
+</svg>

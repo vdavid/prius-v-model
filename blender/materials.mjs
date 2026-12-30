@@ -17,8 +17,8 @@ export const named = (name) => {
 	return found;
 };
 
-/** Whether the mesh has to bring its texture coordinates: where grooves run a certain way, and where a texture follows a cable (`ownUv`). dress.mjs lays all others. */
-export const needsUv = (name) => !!(named(name).anisotropy || named(name).ownUv);
+/** Whether the mesh has to bring its texture coordinates: where grooves run a certain way, where a texture follows a cable (`ownUv`), and on a label. dress.mjs lays all others. */
+export const needsUv = (name) => name.startsWith('label:') || !!(named(name).anisotropy || named(name).ownUv);
 
 /** Writes the entry `name` into a glTF material. The light version is plain metal and roughness, which costs least. */
 export function fill(document, material, name, pictures) {

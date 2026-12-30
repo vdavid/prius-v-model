@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 58 24">
+	<metadata>{"what": "A type label that nobody could read", "read": "unread", "source": "none", "size": "by its place", "round": 1, "note": "What it says isn’t known: no photo shows it well enough. It stands where a real one is."}</metadata>
+	<rect x="0" y="0" width="58" height="24" fill="#f4f4f1"/>
+	<unread x="3" y="6" width="30" size="3.4" lines="1"/>
+	<unread x="3" y="11.4" width="24" size="2.4" lines="2"/>
+	<code x="44" y="3" size="11"/>
+	<unread x="3" y="20.6" width="50" size="2.6" lines="1"/>
+</svg>

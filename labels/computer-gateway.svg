@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 46">
+	<metadata>{"what": "Lasered into the network gateway’s case", "read": "real", "source": "by-number/89111-47080/a-2.jpg", "size": "scaled by the case, ± 3 mm", "number": "89111-47080", "clear": true, "dark": true, "serial": "left out"}</metadata>
+	<text x="18" y="5" font-size="4.6" class="m" textLength="24" lengthAdjust="spacingAndGlyphs" fill="#c9c8bf" style="fill:#c9c8bf">GATEWAY</text>
+	<text x="18" y="10.4" font-size="4.8" class="m b" textLength="23" lengthAdjust="spacingAndGlyphs" fill="#c9c8bf" style="fill:#c9c8bf">TOYOTA</text>
+	<text x="18" y="15.4" font-size="4.6" class="m" textLength="25" lengthAdjust="spacingAndGlyphs" fill="#c9c8bf" style="fill:#c9c8bf">89111-47080</text>
+	<text x="18" y="21" font-size="4.6" class="m" textLength="20" lengthAdjust="spacingAndGlyphs" fill="#c9c8bf" style="fill:#c9c8bf">5012-9896</text>
+	<unread x="6" y="25" width="8" size="2.2" lines="3" step="3" color="#c9c8bf"/>
+	<code x="20" y="23" size="7.4" color="#c9c8bf"/>
+	<rect x="9.5" y="32" width="13" height="12" fill="none" stroke="#c9c8bf" stroke-width=".7"/>
+	<text x="16" y="42.4" font-size="11" class="m" textLength="11" lengthAdjust="spacingAndGlyphs" fill="#c9c8bf" style="fill:#c9c8bf">30</text>
+</svg>

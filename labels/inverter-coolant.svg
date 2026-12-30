@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 42">
+	<metadata>{"what": "On the inverter’s coolant tank: when to change it. Japanese, English, French, and Chinese", "read": "partly", "source": "inverter/invtank-b-1.jpg. The same label is on this car’s tank in its owner’s photo", "size": "scaled by the tank, ± 4 mm", "number": "11285-37060 (likely)", "round": 2, "note": "The end of the first row runs around the tank’s corner and stays unread."}</metadata>
+	<rect x="0" y="0" width="62" height="42" fill="#f4f4f1"/>
+	<rect x="1" y="1" width="60" height="40" fill="none" rx="1.5" stroke="#1a1a1a" stroke-width="0.3"/>
+	<text x="12" y="6.2" font-size="5.2" class="b" textLength="42" lengthAdjust="spacingAndGlyphs">INVERTER COOLANT</text>
+	<path d="M1 7.4L61 7.4" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+	<text x="3" y="10.6" font-size="2.4">•</text>
+	<text x="3" y="17.2" font-size="2.4">•</text>
+	<text x="3" y="26.7" font-size="2.4">•</text>
+	<text x="3" y="36" font-size="2.4">•</text>
+	<text x="5" y="10.8" font-size="2.7" textLength="46" lengthAdjust="spacingAndGlyphs">インバータクーラント交換時期及び，作業手順は修理書に従い</text>
+	<unread x="51.5" y="10.8" width="8" size="2.5" lines="1"/>
+	<text x="5.2" y="14" font-size="2.8" textLength="33" lengthAdjust="spacingAndGlyphs">(初回交換時期：20万km又は15年)</text>
+	<text x="5" y="17.4" font-size="2.7" textLength="54" lengthAdjust="spacingAndGlyphs">Please follow the repair manual for inverter coolant replacement</text>
+	<text x="5" y="20.5" font-size="2.7">cycle and its procedure.</text>
+	<text x="5.2" y="23.6" font-size="2.7" textLength="44" lengthAdjust="spacingAndGlyphs">(The first replacement shall be at 150000 mile.)</text>
+	<text x="5" y="26.8" font-size="2.7" textLength="54" lengthAdjust="spacingAndGlyphs">Suivre les instructions du manuel de réparation pour le cycle de</text>
+	<text x="5" y="29.9" font-size="2.7" textLength="55" lengthAdjust="spacingAndGlyphs">remplacement du liquide de refroidissement d’inverseur et sa procédure.</text>
+	<text x="5.2" y="33" font-size="2.7" textLength="47" lengthAdjust="spacingAndGlyphs">(Le premier remplacement sera effectué après 240000 km.)</text>
+	<text x="5" y="36.2" font-size="2.7" class="zh" textLength="49" lengthAdjust="spacingAndGlyphs">请遵照修理手册中的变频器冷却液的更换周期和更换步骤。</text>
+	<text x="5.4" y="39.4" font-size="2.7" class="zh" textLength="45" lengthAdjust="spacingAndGlyphs">（在行驶里程达到 240000 公里时进行首次更换。）</text>
+</svg>

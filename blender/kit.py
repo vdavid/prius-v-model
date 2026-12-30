@@ -40,7 +40,7 @@ with open(os.path.join(HERE, '../materials/materials.json'), encoding='utf8') as
 
 def grained(mat):
     """Whether its full version has grooves that run a certain way, so that the mesh needs texture coordinates. dress.mjs lays the other textures."""
-    return 'anisotropy' in MATERIALS[mat] or MATERIALS[mat].get('ownUv', False)
+    return mat.startswith('label:') or 'anisotropy' in MATERIALS[mat] or MATERIALS[mat].get('ownUv', False)
 
 
 # ---------------------------------------------------------------- Drawing
@@ -68,7 +68,7 @@ class Geo:
 
     def add(self, verts, faces, mat, normals=None, sharp=40, uvs=None):
         """`normals` is one per vertex. Without it, big faces win over the bevels beside them, up to `sharp` degrees."""
-        if mat not in MATERIALS:
+        if mat not in MATERIALS and not mat.startswith('label:'):
             raise KeyError(f'{mat} is not in materials/materials.json. Close: ' + ', '.join(difflib.get_close_matches(mat, MATERIALS, 5, 0.3)))
         base = len(self.verts)
         verts = [Vector(v) for v in verts]
@@ -731,16 +731,17 @@ def material(name):
     """Only a name in Blender: pack.mjs fills in the looks."""
     if name not in materials:
         materials[name] = bpy.data.materials.new(name)
-        materials[name].use_backface_culling = not MATERIALS[name].get('twoSided', False)
+        materials[name].use_backface_culling = name.startswith('label:') or not MATERIALS[name].get('twoSided', False)
     return materials[name]
 
 
 def lay(geo):
     """
     Texture coordinates in meters, per corner. A face without its own gets them from the side that it faces most. They start
-    near 0 in each mesh: large ones would lose precision, and grain has no place where it must start.
+    near 0 in each mesh: large ones would lose precision, and grain has no place where it must start. A label brings its own,
+    from 0 to 1 across its picture, and they stay.
     """
-    out = []
+    out, own = [], []
     for face, normals, mat, uvs in zip(geo.faces, geo.normals, geo.mats, geo.uvs):
         if not grained(mat):
             uvs = [(0, 0)] * len(face)
@@ -749,8 +750,9 @@ def lay(geo):
             a, b = {0: (1, 2), 1: (0, 2), 2: (0, 1)}[max(range(3), key=lambda k: abs(n[k]))]
             uvs = [(geo.verts[i][a], geo.verts[i][b]) for i in face]
         out += uvs
-    low = [min(uv[k] for uv in out) for k in (0, 1)]
-    return [(uv[k] - low[k]) / 1000 for uv in out for k in (0, 1)]
+        own += [mat.startswith('label:')] * len(face)
+    low = [min((uv[k] for uv, mine in zip(out, own) if not mine), default=0) for k in (0, 1)]
+    return [uv[k] if mine else (uv[k] - low[k]) / 1000 for uv, mine in zip(out, own) for k in (0, 1)]
 
 
 def mesh_of(name, geo, origin, aim=None):

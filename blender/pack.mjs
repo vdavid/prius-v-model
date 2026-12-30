@@ -5,6 +5,7 @@ import { NodeIO, PropertyType } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { dedup, meshopt, weld } from '@gltf-transform/functions';
 import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
+import { stick } from './labels.mjs';
 import { DATA, fill, needsUv } from './materials.mjs';
 import { Matrix4 } from './matrix.mjs';
 
@@ -42,7 +43,7 @@ await Promise.all([MeshoptDecoder.ready, MeshoptEncoder.ready]);
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder });
 const document = await io.read(input);
 document.getRoot().getAsset().generator = 'prius-v-model';
-for (const material of document.getRoot().listMaterials()) fill(document, material, material.getName());
+for (const material of document.getRoot().listMaterials()) (material.getName().startsWith('label:') ? stick : fill)(document, material, material.getName());
 // What bends between two nodes, such as a boot or a spring, becomes a skin that follows both, so no app needs code for it.
 const named = new Map(document.getRoot().listNodes().map((node) => [node.getName(), node]));
 for (const node of named.values()) {
@@ -79,7 +80,7 @@ for (const mesh of document.getRoot().listMeshes()) for (const one of mesh.listP
 const same = dedup({ propertyTypes: [PropertyType.ACCESSOR, PropertyType.MESH] });
 await document.transform(same, weld());
 // A triangle has one direction of grooves, which shows as rays on a turned disc. One per corner, blended, makes them round.
-for (const mesh of document.getRoot().listMeshes()) for (const one of mesh.listPrimitives()) if (DATA.materials[one.getMaterial().getName()].anisotropy) one.setAttribute('TANGENT', tangents(document, one));
+for (const mesh of document.getRoot().listMeshes()) for (const one of mesh.listPrimitives()) if (DATA.materials[one.getMaterial().getName()]?.anisotropy) one.setAttribute('TANGENT', tangents(document, one));
 // Paint and glass mirror their surroundings: with 8 bits per normal, the reflections show steps, and `high` always takes 8.
 const mirrors = document.getRoot().listMaterials().some((one) => ['paint-car', 'glass-clear', 'glass-tinted'].includes(one.getName()));
 await document.transform(meshopt({ encoder: MeshoptEncoder, level: mirrors ? 'medium' : 'high', quantizePosition: 14, quantizeNormal: mirrors ? 12 : 8, quantizeTexcoord: 12 }));

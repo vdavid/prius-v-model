@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 30">
+	<metadata>{"what": "On the brake fluid tank: high pressure in the brakes. Japanese, English, French, and Chinese", "read": "real", "source": "This car’s own label, in its owner’s photo (spark-plug-area/david/cap-missing.jpg)", "size": "scaled by the tank, ± 2 mm", "number": "47997-76010", "note": "“DEPRESSURERIZE” is Toyota’s own spelling."}</metadata>
+	<rect x="0" y="0" width="46" height="30" fill="#f4f4f1"/>
+	<rect x="0" y="0" width="46" height="30" fill="#1a1a1a"/>
+	<rect x="1" y="1" width="44" height="4.8" fill="#cf1f26"/>
+	<rect x="1" y="5.8" width="44" height="23.2" fill="#f4f4f1"/>
+	<use href="#alert" x="4.2" y="1.4" width="4.4" height="4.4" style="color:#fff;--in:#cf1f26"/>
+	<text x="9" y="5" font-size="3.7" class="b w" textLength="6.4" lengthAdjust="spacingAndGlyphs">危険</text>
+	<text x="16.6" y="5" font-size="4" class="b w" textLength="17" lengthAdjust="spacingAndGlyphs">DANGER</text>
+	<text x="35" y="5" font-size="3.7" class="b w zh" textLength="6.6" lengthAdjust="spacingAndGlyphs">危险</text>
+	<text x="1.8" y="8.1" font-size="1.95" textLength="42" lengthAdjust="spacingAndGlyphs">高圧封入　ブレーキ機構の点検・整備・</text>
+	<text x="1.8" y="10.27" font-size="1.95" textLength="40" lengthAdjust="spacingAndGlyphs">交換前には機構内を減圧してください。</text>
+	<text x="1.8" y="12.44" font-size="1.95" textLength="35" lengthAdjust="spacingAndGlyphs">HIGH PRESSURE INSIDE BRAKE SYSTEM</text>
+	<text x="1.8" y="14.61" font-size="1.95" textLength="42" lengthAdjust="spacingAndGlyphs">DEPRESSURERIZE THE BRAKE SYSTEM BEFORE</text>
+	<text x="1.8" y="16.78" font-size="1.95" textLength="36" lengthAdjust="spacingAndGlyphs">INSPECTION, SERVICE, OR REPLACEMENT.</text>
+	<text x="1.8" y="18.95" font-size="1.95" textLength="42" lengthAdjust="spacingAndGlyphs">PRESSION ÉLEVÉE DANS LE SYSTÈME DE FREINAGE</text>
+	<text x="1.8" y="21.12" font-size="1.95" textLength="41" lengthAdjust="spacingAndGlyphs">ÉLIMINER LA PRESSION DU SYSTÈME DE FREINAGE</text>
+	<text x="1.8" y="23.29" font-size="1.95" textLength="41" lengthAdjust="spacingAndGlyphs">AVANT DE PROCÉDER À LA VÉRIFICATION, À L’ENT-</text>
+	<text x="1.8" y="25.46" font-size="1.95" textLength="37" lengthAdjust="spacingAndGlyphs">RETIEN OU AU REMPLACEMENT DE LA PIÈCE.</text>
+	<text x="1.8" y="27.63" font-size="1.95" class="zh" textLength="42.4" lengthAdjust="spacingAndGlyphs">制动系统内含高压气体　对此系统进行检查、保养或更换前，须降低系统内的压力。</text>
+</svg>

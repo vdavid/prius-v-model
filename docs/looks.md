@@ -13,7 +13,7 @@ A part can have the right size and still look like a toy: a cable without ribs, 
    - cast: `housing` for a whole box on its flange. For a free shape `kit.cast` or `loft`, plus `boss`, `rib`, `ribs`, `fins`, `seam_line`, `pins`, `raised` (letters)
    - molded: `molded` for a whole cover or box, or your own `loft` plus `clip`, `ribs`, `raised`, `seam_line`
    - pressed: `pressed` with `beads`, bolt `seats`, `holes`, a `flange`, and `spots`; `spot_welds`, `spot_line`, `weld`
-   - on all: `bolt` (Toyota's marks for its strength, a nut on a stud, a worker's paint `dab`), `sticker` ('warning', 'code', 'number', 'text')
+   - on all: `bolt` (Toyota's marks for its strength, a nut on a stud, a worker's paint `dab`), `label` (a real label by name, see [labels/CLAUDE.md](../labels/CLAUDE.md); one that nobody could read is `unread-code`, `unread-tag`, or `unread-warning`)
 3. **Something real is missing in the library? Ask if a second part would have it.** If so, it goes into `details.py`, with a sample in `assemblies/details/build.py`. If not, draw it in your `build.py`, and note it with `has(geo, 'clips')`.
 4. `blender/make.sh <assembly>`, then **`go run ./cmd/parts looks <assembly>`** lists which of your parts lack something. Before you finish, it's empty, or `-set <part> -without 'clips=held by two bolts, photo x'` says why.
 
@@ -27,7 +27,7 @@ A part can have the right size and still look like a toy: a cable without ribs, 
 
 1. **`go run ./cmd/source number <number or part id> …`** fetches up to three sellers' photos of the used part into `private/photos/by-number/<number>/`, with their source. It reads `autoparts-24.com`, and remembers what isn't for sale there. Hybrid parts and bare covers seldom are.
 2. **Nothing there?** An image search by number, then `go run ./cmd/source photo <assembly> <name> <picture> <page>`. Photos for an assembly that we have already show most of its parts: name a `crop`. Sites that refused us are in [sources.md](sources.md), "Photos of parts".
-3. **Never commit one**, and never copy a label's text or a logo off it.
+3. **Never commit one.** Its labels' texts and logos may be used: redraw them as a file in [labels/](../labels/CLAUDE.md), and say there which photo they come from.
 
 ## The look check
 
@@ -68,7 +68,7 @@ You didn't build it. You look for what's wrong, and when in doubt, you take the 
 
 ## What the battery taught
 
-- **The details alone did half of it.** Sleeves, plugs, marked bolts with a dab of paint, and stickers with word-sized bars made it look real at once. The other half was shape: a field with ribs across it in place of three fields, notches that run over the edge.
+- **The details alone did half of it.** Sleeves, plugs, marked bolts with a dab of paint, and stickers made it look real at once. The other half was shape: a field with ribs across it in place of three fields, notches that run over the edge.
 - **Coarse is worse than smooth.** Its first sleeve had ribs twice as far apart as real ones and hardly any depth, so it looked like a mistake. Count ribs in a photo.
 - **A grain that shows from 1 m is too strong.** Die-cast lids are nearly smooth.
 - **Flat light hides details.** The studio is even and gray, a garage has dark and bright sides. So a photo always has more contrast, and that's no reason to change a color.

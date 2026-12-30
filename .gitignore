@@ -14,6 +14,7 @@
 *.tiff
 *.heic
 !/renders/**
+!/labels/made/*.webp
 !/docs/marker-sheet.pdf
 
 .DS_Store

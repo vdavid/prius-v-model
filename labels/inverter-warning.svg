@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 74 34">
+	<metadata>{"what": "On the inverter’s lid: high voltage inside, don’t remove the covers. Six languages", "read": "real", "source": "European owner’s manual OM47821E p43, which draws it whole. Colors from inverter/g9200-29015-649c3d186f99d.jpg", "size": "the photo’s share of the lid, ± 4 mm", "round": 2, "note": "Our Arabic is set in another hand than Toyota’s."}</metadata>
+	<rect x="0" y="0" width="74" height="34" fill="#f4f4f1"/>
+	<rect x="1.5" y="1.3" width="71" height="31.4" fill="#1a1a1a"/>
+	<rect x="2.1" y="1.9" width="69.8" height="30.2" fill="#f4f4f1"/>
+	<rect x="14.6" y="1.9" width="57.3" height="9" fill="#f08a24"/>
+	<use href="#volts" x="3.7" y="2.0" width="9" height="9"/>
+	<path d="M14.3 1.9L14.3 10.9" fill="none" stroke="#1a1a1a" stroke-width="0.6"/>
+	<use href="#alert" x="15.2" y="2.3" width="8.4" height="8.4" style="color:#1a1a1a;--in:#f08a24"/>
+	<text x="24" y="6" font-size="4.9" class="b" textLength="17.5" lengthAdjust="spacingAndGlyphs">WARNING</text>
+	<text x="24" y="10.4" font-size="4.9" class="b" textLength="22" lengthAdjust="spacingAndGlyphs">AVERTISSEMENT</text>
+	<text x="48.5" y="5.8" font-size="4.2" textLength="8.2" lengthAdjust="spacingAndGlyphs">警告</text>
+	<text x="71" y="5.6" font-size="4.2" class="e">تحذير</text>
+	<text x="71" y="10.1" font-size="4" class="e" textLength="23" lengthAdjust="spacingAndGlyphs">предупреждение</text>
+	<path d="M2 11.2L72 11.2" fill="none" stroke="#1a1a1a" stroke-width="0.55"/>
+	<text x="2.5" y="15.6" font-size="4.4" class="b" textLength="23" lengthAdjust="spacingAndGlyphs">HIGH VOLTAGE INSIDE</text>
+	<text x="27.5" y="15.5" font-size="3.8" textLength="11" lengthAdjust="spacingAndGlyphs">内部高電圧</text>
+	<text x="39.6" y="15.5" font-size="3.8" class="zh" textLength="10.5" lengthAdjust="spacingAndGlyphs">内部高电压</text>
+	<text x="71.5" y="15.3" font-size="3" class="e">فولطية داخلية عالية</text>
+	<text x="2.5" y="19.9" font-size="4.2" class="b" textLength="30.5" lengthAdjust="spacingAndGlyphs">HAUTE TENSION À L’INTÉRIEUR</text>
+	<text x="71.5" y="19.9" font-size="4.2" class="e" textLength="37" lengthAdjust="spacingAndGlyphs">высокое напряжение внутри</text>
+	<path d="M2 20.8L72 20.8" fill="none" stroke="#1a1a1a" stroke-width="0.55"/>
+	<text x="2.5" y="23.8" font-size="2.7" class="b" textLength="68" lengthAdjust="spacingAndGlyphs">DO NOT remove these covers and/or connectors.</text>
+	<text x="2.5" y="26.4" font-size="2.5" textLength="69" lengthAdjust="spacingAndGlyphs">このカバーおよびコネクタは絶対に取り外さないでください。</text>
+	<text x="2.7" y="28.9" font-size="2.35" class="zh" textLength="35" lengthAdjust="spacingAndGlyphs">不要拆卸这些盖子和/或连接器。</text>
+	<text x="71.5" y="28.8" font-size="2.2" class="e">لا تعمد إلى نزع الغطاء والموصل</text>
+	<text x="2.5" y="31.3" font-size="2.45" textLength="37" lengthAdjust="spacingAndGlyphs">NE PAS enlever ces couvercles et connecteurs.</text>
+	<text x="71.5" y="31.3" font-size="2.3" class="e" textLength="31" lengthAdjust="spacingAndGlyphs">не убирайте эти крышки и/или коннекторы.</text>
+</svg>

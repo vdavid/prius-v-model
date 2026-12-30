@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 44">
+	<metadata>{"what": "The maker’s plate in the door frame: number, weights, paint, and trim", "read": "partly", "source": "EU 19/2011 says what has to be on it. Weights: toyota-uk-prius-plus-2013 and docs/measurements/car.md. Paint 218, trim LB22, and model from docs/this-car.md", "size": "a guess, by other Toyotas", "number": "74511-48020 (likely)", "round": 1.5, "note": "Our own layout: no photo of this plate. The type approval’s number is left unread."}</metadata>
+	<rect x="0" y="0" width="100" height="44" fill="#dfe0e0"/>
+	<rect x="1" y="1" width="98" height="42" fill="none" rx="1" stroke="#1a1a1a" stroke-width="0.35"/>
+	<text x="4" y="7" font-size="4.4" class="b" textLength="58" lengthAdjust="spacingAndGlyphs">TOYOTA MOTOR CORPORATION</text>
+	<unread x="4" y="12" width="40" size="3" lines="1"/>
+	<text x="4" y="18.6" font-size="5.2" class="b" textLength="62" lengthAdjust="spacingAndGlyphs">{{vin}}</text>
+	<path d="M1 21L99 21" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+	<text x="4" y="25.6" font-size="3.6">2115 kg</text>
+	<text x="28" y="25.6" font-size="3.6">—— kg</text>
+	<text x="4" y="30.4" font-size="3.6">1- 1110 kg</text>
+	<text x="28" y="30.4" font-size="3.6">2- 1110 kg</text>
+	<path d="M1 32.4L99 32.4" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+	<text x="4" y="36.4" font-size="2.4">MODEL</text>
+	<text x="4" y="40.8" font-size="3.6" class="b" textLength="34" lengthAdjust="spacingAndGlyphs">{{model}}</text>
+	<text x="46" y="36.4" font-size="2.4">C/TR</text>
+	<text x="46" y="40.8" font-size="3.6" class="b" textLength="19" lengthAdjust="spacingAndGlyphs">218/LB22</text>
+	<text x="72" y="36.4" font-size="2.4">ENGINE</text>
+	<text x="72" y="40.8" font-size="3.6" class="b" textLength="18" lengthAdjust="spacingAndGlyphs">2ZR-FXE</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 54">
+	<metadata>{"what": "In the driver’s door frame: tire pressures", "read": "partly", "source": "European owner’s manual OM47821E p550 for the numbers. No photo of the label", "size": "a guess, by other Toyotas", "number": "42661-47810", "round": 2, "note": "Our own layout: a drawing of the car, the size, and the numbers. The manual gives 250 and 240 kPa for the “eco package”, and nobody has checked which this car’s label says."}</metadata>
+	<rect x="0" y="0" width="84" height="54" fill="#f4f4f1"/>
+	<rect x="1.5" y="1.5" width="81" height="51" fill="none" rx="1.5" stroke="#1a1a1a" stroke-width="0.4"/>
+	<path d="M9 23C10 15 15 14 20 14H34C40 14 43 19 45 20L47 21.6C48 23 48 25.6 47 27L45 28.6C43 30 40 34.6 34 34.6H20C15 34.6 10 34 9 26Z" fill="none" stroke="#1a1a1a" stroke-width=".5"/><path d="M34 16.4Q37 24.3 34 32.2L30 30.4Q31.6 24.3 30 18.2ZM16 17.6Q13.6 24.3 16 31L19 29.6Q17.6 24.3 19 19Z" fill="none" stroke="#1a1a1a" stroke-width=".35"/>
+	<rect x="13" y="11.6" width="6" height="2.4" fill="#1a1a1a" rx="0.6"/>
+	<rect x="13" y="34.7" width="6" height="2.4" fill="#1a1a1a" rx="0.6"/>
+	<rect x="34" y="11.6" width="6" height="2.4" fill="#1a1a1a" rx="0.6"/>
+	<rect x="34" y="34.7" width="6" height="2.4" fill="#1a1a1a" rx="0.6"/>
+	<text x="54" y="9" font-size="4" class="b" textLength="26" lengthAdjust="spacingAndGlyphs">205/60R16 92V</text>
+	<path d="M51 11L81 11" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+	<text x="54" y="17" font-size="3.2" textLength="26" lengthAdjust="spacingAndGlyphs">kPa (kgf/cm²,bar) / psi</text>
+	<text x="54" y="25" font-size="6" class="b" textLength="11" lengthAdjust="spacingAndGlyphs">240</text>
+	<text x="66" y="25" font-size="3.4">(2.4)</text>
+	<text x="75" y="25" font-size="4">35</text>
+	<text x="54" y="34" font-size="6" class="b" textLength="11" lengthAdjust="spacingAndGlyphs">230</text>
+	<text x="66" y="34" font-size="3.4">(2.3)</text>
+	<text x="75" y="34" font-size="4">33</text>
+	<path d="M38 13L52 23" fill="none" stroke="#1a1a1a" stroke-width="0.25"/>
+	<path d="M18 36L18 41L52 41L52 34" fill="none" stroke="#1a1a1a" stroke-width="0.25"/>
+	<text x="4" y="49" font-size="2.6">T135/70D17 102M</text>
+	<text x="54" y="49" font-size="2.6">420 (4.2) / 60</text>
+</svg>

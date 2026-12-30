@@ -14,7 +14,7 @@ from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
-from details import bolt, clip, facing, flag, has, hexhead, loom, molded, pins, plug, raised, rib, ribs, seam_line, sticker, taped, tie, wires
+from details import bolt, clip, facing, flag, has, hexhead, label, loom, molded, pins, plug, raised, rib, ribs, seam_line, taped, tie, wires
 from kit import Geo, Press, Profile, begin, box, circle, fillet, finish, frame, lathe, loft, mesh_of, node, rect, sheet, size, slab, tube
 
 # ---------------------------------------------------------------- Sizes
@@ -144,9 +144,9 @@ def side_shell(side):
     for x, height in bolts:
         bolt(geo, (x, side * (BODY + 0.6), height), (0, side, 0))
 
-    # The warning label: its fields and bars for its words, no copied text.
+    # The danger labels: Japanese on the left, English and French with the bin on the right.
     a, b, c, d = LABEL_LEFT if side < 0 else LABEL_RIGHT
-    sticker(geo, frame(((a + b) / 2, side * (BODY + 0.15), (c + d) / 2), (-side, 0, 0), (0, 0, 1)), b - a, d - c, 'warning')
+    label(geo, frame(((a + b) / 2, side * (BODY + 0.15), (c + d) / 2), (-side, 0, 0), (0, 0, 1)), 'hybrid-battery-a' if side < 0 else 'hybrid-battery-b')
     return geo
 
 
@@ -170,7 +170,7 @@ def case_top():
     # The two tongues at the rear that the ducts hang on.
     for y in (-34, 34):
         slab(geo, 'steel-galvanized', fillet([(y - 14, LID - 34), (y + 14, LID - 34), (y + 14, LID + 1), (y - 14, LID + 1)], [11, 11, 0, 0], 3), 1.6, frame((CASE_LENGTH - 3, 0, 0), (0, 1, 0), (0, 0, 1)), [circle(y, LID - 20, 4, 10)], 0.4)
-    sticker(geo, frame((331, -13, LID + 4.75), (1, 0, 0), (0, 1, 0)), 70, 34, 'code', seed=2)
+    label(geo, frame((331, -13, LID + 4.75), (1, 0, 0), (0, 1, 0)), 'hybrid-battery-c')
     return geo
 
 
@@ -219,7 +219,7 @@ def case_front():
         clip(geo, 'plastic-black', holder, 0, 0, 6, 9, 7.4)
     for x, y in ((40, -74), (150, 72), (24, 68)):
         lathe(geo, 'steel-zinc-plated', [(4, 0), (3.4, 1.2), (1.6, 1.4)], facing((x, y, NOSE_TOP + 1.2), (0, 0, 1)), 14)
-    sticker(geo, frame((124, -23, NOSE_TOP + 2.2), (0, 1, 0), (-1, 0, 0)), 40, 58, 'warning', 'plastic-orange', seed=3)
+    label(geo, frame((124, -23, NOSE_TOP + 2.2), (0, 1, 0), (-1, 0, 0)), 'service-plug-caution')
     return geo
 
 
@@ -424,7 +424,7 @@ def ecu():
     loft(geo, 'aluminum-cast', [[up @ Vector((p.x, p.y, h)) for p in rect(z0 + 9, z1 - 9, x0 + 9, x1 - 9, 9)] for h in (0.2, -2.6)], (False, True))
     pins(geo, 'aluminum-cast', up, [(z0 + 24, x0 + 26), (z0 + 24, x1 - 26), (z1 - 26, x0 + 26)], 25.7)
     reading = up @ Matrix.Translation(((z0 + z1) / 2, (x0 + x1) / 2, 26)) @ Matrix.Rotation(math.pi / 2, 4, 'Z') @ Matrix.Rotation(math.pi, 4, 'Z')
-    sticker(geo, reading @ Matrix.Translation((-22, 14, 0.05)), 58, 24, 'code', seed=7)
+    label(geo, reading @ Matrix.Translation((-22, 14, 0.05)), 'unread-code')
     raised(geo, 'aluminum-cast', reading @ Matrix.Translation((30, -26, -0.1)), '>ADC12<', 6)
     for x in (x0 + 12, x1 - 12):
         bolt(geo, (x, -83, z1 + 7), (0, 1, 0), stud=13)
@@ -453,7 +453,7 @@ def relays():
         black(a, a + 28, y0 + 5, y0 + 47, z0 + 32, top, rib_grid=(0, 3))
         for y in (y0 + 16, y0 + 36):
             rib(geo, 'plastic-black', frame((a - 0.1, y, z0 + 34), (0, 0, 1), (0, 1, 0)), (0, 0), (top - z0 - 38, 0), 1.2, 1.4)
-    sticker(geo, frame((x0 + 56, y0 + 4.7, z0 + 52), (1, 0, 0), (0, 0, 1)), 20, 26, 'code', seed=5)
+    label(geo, frame((x0 + 56, y0 + 4.7, z0 + 52), (1, 0, 0), (0, 0, 1)), 'unread-tag', 20)
     black(x0 + 138, x1 - 4, y0 + 6, y0 + 44, z0 + 32, z1 - 24, clips=2)
     # The two poles that the car's cables bolt to, each between walls.
     for y in (4, 50):
@@ -466,7 +466,7 @@ def relays():
     # By the photo from the front right: a big relay carries a thin orange frame, and the wide socket stands in that.
     low = z1 + 10
     black(a - 6, b + 14, c - 4, d + 3, z0 + 32, low, clips=4, lip=2)
-    sticker(geo, frame(((a + b) / 2, c - 4.4, (z0 + 32 + low) / 2), (1, 0, 0), (0, 0, 1)), 52, 26, 'text', seed=9)
+    label(geo, frame(((a + b) / 2, c - 4.4, (z0 + 32 + low) / 2), (1, 0, 0), (0, 0, 1)), 'unread-warning', 52)
     molded(geo, flat, rect(a + 2, b - 2, c + 3, d - 3, 3, 2), low - 1, low + 9, 'plastic-orange', edge=1, wall=2, lip=3, clips=0, draft=0.4)
     for x in (a + 12, b - 28):
         for y, way in ((c + 2.4, -1), (d - 2.4, 1)):
@@ -500,7 +500,7 @@ def service_plug():
     molded(geo, here, rect(x0 + 6, x0 + 44, y0 + 3, y1 - 3, 2, 2), top - 0.5, top + 3, 'plastic-orange', edge=1.2, wall=1, lip=0, clips=0)
     raised(geo, 'plastic-orange', frame((x1 - 9, (y0 + y1) / 2, top), (0, 1, 0), (-1, 0, 0)), 'UNLOCK', 6, 0.5)
     plug(geo, (x1 - 22, y0 - 4, top - 6), (1, 0, 0), (0, 0, 1), 13, 13, 20, 'plastic-orange', ways=0, lock='top')
-    sticker(geo, frame((x0 + 25, (y0 + y1) / 2, top + 3.05), (0, 1, 0), (-1, 0, 0)), y1 - y0 - 8, 34, 'warning', 'plastic-orange', seed=6)
+    label(geo, frame((x0 + 25, (y0 + y1) / 2, top + 3.05), (0, 1, 0), (-1, 0, 0)), 'unread-warning', y1 - y0 - 8)
     # The pins that the lever's arms turn on.
     for y, way in ((y0, -1), (y1, 1)):
         lathe(geo, 'plastic-orange', [(5, -1), (5, 3), (4.4, 3.6)], frame((PLUG_HINGE[0], y, PLUG_HINGE[2] - 8), (1, 0, 0), (0, 0, -way)), 16)

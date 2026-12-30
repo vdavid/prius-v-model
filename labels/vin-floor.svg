@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 12">
+	<metadata>{"what": "The number stamped into the floor under the right front seat", "read": "partly", "source": "Its place: European owner’s manual OM47821E p541", "size": "a guess", "clear": true, "note": "The number comes from labels/car.json."}</metadata>
+	<text x="48" y="8.6" font-size="8" class="m" textLength="90" lengthAdjust="spacingAndGlyphs" fill="#26272a" style="fill:#26272a">{{vin}}</text>
+</svg>

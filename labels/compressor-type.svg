@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 20">
+	<metadata>{"what": "Type label on the air conditioning compressor", "read": "partly", "source": "climate/compressor-a-1.jpg", "size": "scaled by the housing, ± 3 mm", "round": 0.6}</metadata>
+	<rect x="0" y="0" width="42" height="20" fill="#dcdcda"/>
+	<rect x="0" y="0" width="42" height="6.5" fill="#1a1a1a"/>
+	<text x="21" y="5" font-size="4.6" class="b m w" textLength="16" lengthAdjust="spacingAndGlyphs">DENSO</text>
+	<text x="2" y="9" font-size="2.1">ES27C</text>
+	<unread x="20" y="9" width="19" size="2.1" lines="1"/>
+	<text x="2" y="11.1" font-size="1.7">DESIGN PRESS</text>
+	<unread x="16" y="11.1" width="22" size="1.7" lines="1"/>
+	<unread x="2" y="12.8" width="37" size="1.5" lines="1"/>
+	<text x="21" y="14.6" font-size="1.6" class="m">MADE IN JAPAN</text>
+	<text x="21" y="17.4" font-size="3.1" class="b m" textLength="19" lengthAdjust="spacingAndGlyphs">HFC134a</text>
+	<text x="21" y="19.5" font-size="1.9" class="m" textLength="22" lengthAdjust="spacingAndGlyphs">USE ONLY ND-OIL 11</text>
+</svg>

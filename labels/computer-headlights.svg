@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 38">
+	<metadata>{"what": "On the headlights’ leveling computer", "read": "real", "source": "by-number/89960-47200/a-4.jpg, which shows 89960-47121", "size": "scaled by the case, ± 3 mm", "number": "89960-47121 in the photo", "round": 1, "serial": "left out"}</metadata>
+	<rect x="0" y="0" width="46" height="38" fill="#f4f4f1"/>
+	<text x="23" y="4.4" font-size="3.1" class="m" textLength="43" lengthAdjust="spacingAndGlyphs">COMPUTER ASSY , HEADLAMP LEVELING</text>
+	<path d="M0 6L46 6" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+	<text x="23" y="11.6" font-size="5" class="b m" textLength="21" lengthAdjust="spacingAndGlyphs">TOYOTA</text>
+	<text x="23" y="17.2" font-size="5" class="b m" textLength="30" lengthAdjust="spacingAndGlyphs">89960-47121</text>
+	<path d="M0 19L46 19" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
+	<text x="2" y="24" font-size="4.2" textLength="36" lengthAdjust="spacingAndGlyphs">12V  35600 - 70406</text>
+	<code x="2.5" y="26.5" size="5.4"/>
+	<text x="11.5" y="30.4" font-size="4" class="b" textLength="13" lengthAdjust="spacingAndGlyphs">KOITO</text>
+	<text x="27" y="30.2" font-size="3.2">Japan</text>
+	<text x="36.6" y="35.6" font-size="13" class="b">L</text>
+	<unread x="10" y="36" width="25" size="3" lines="1"/>
+</svg>

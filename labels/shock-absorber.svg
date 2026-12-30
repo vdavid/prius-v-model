@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 52">
+	<metadata>{"what": "Around the rear shock absorber", "read": "partly", "source": "by-number/48530-80746/a-2.jpg, which shows 48530-47390", "size": "scaled by the tube, ± 5 mm", "number": "48530-47390 in the photo", "note": "The two small warnings are hidden at its edge."}</metadata>
+	<rect x="0" y="0" width="70" height="52" fill="#f4f4f1"/>
+	<rect x="0" y="0" width="70" height="40" fill="#2f86cf"/>
+	<rect x="0" y="40" width="70" height="12" fill="#c4213f"/>
+	<rect x="6" y="4" width="46" height="31" fill="#e9e9ea"/>
+	<text x="8" y="17" font-size="7.4" class="b" textLength="42" lengthAdjust="spacingAndGlyphs">48530-47390</text>
+	<text x="8" y="23" font-size="4">0J</text>
+	<text x="18" y="28" font-size="7.4" class="b" textLength="26" lengthAdjust="spacingAndGlyphs">TOKICO</text>
+	<text x="26" y="33.4" font-size="4">JAPAN</text>
+	<rect x="55" y="4" width="14" height="31" fill="#f2cd10"/>
+	<use href="#alert" x="56.0" y="6.0" width="6" height="6" style="color:#1a1a1a;--in:#f2cd10"/>
+	<use href="#alert" x="56.0" y="21.0" width="6" height="6" style="color:#1a1a1a;--in:#f2cd10"/>
+	<unread x="56" y="15" width="12" size="1.4" lines="3"/>
+	<unread x="56" y="30" width="12" size="1.4" lines="3"/>
+</svg>

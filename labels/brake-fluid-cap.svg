@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 66">
+	<metadata>{"what": "Raised letters on the brake fluid cap", "read": "partly", "source": "bay-electrics-and-fluids/reservoir-a-1.jpg, and a shop’s photo of this car’s new cap (spark-plug-area/david/cap-new.jpg)", "size": "`cap` of the tank", "round": "full", "clear": true, "dark": true, "note": "English is read. The French and Japanese around it are partly hidden by the tag, so they aren’t drawn."}</metadata>
+	<defs><path id="r1" d="M5.5 33A27.5 27.5 0 0 0 60.5 33"/><path id="r2" d="M10.5 33A22.5 22.5 0 0 0 55.5 33"/><path id="r3" d="M8.5 33A24.5 24.5 0 0 1 57.5 33"/></defs>
+	<text font-size="3.5" class="b m" style="fill:#4a4a4c"><textPath href="#r1" startOffset="50%">FROM A SEALED CONTAINER.</textPath></text>
+	<text font-size="3.5" class="b m" style="fill:#4a4a4c"><textPath href="#r2" startOffset="50%">REMOVING. USE ONLY DOT3 FLUID</textPath></text>
+	<text font-size="3.5" class="b m" style="fill:#4a4a4c"><textPath href="#r3" startOffset="50%">CLEAN FILLER CAP BEFORE</textPath></text>
+</svg>
