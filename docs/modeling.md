@@ -6,7 +6,7 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 
 ## The shortest path
 
-1. **Read the parts list** for the assembly: its parts, node names, published sizes, and motions.
+1. **Look up the real numbers** in [measurements/](measurements/README.md), also what's listed there as missing. **Read the parts list** for the assembly: its parts, node names, published sizes, and motions.
 2. **Collect photos** into the gitignored `private/photos/<assembly>/`. Look at each once, at full size, and write down what it shows. See "Photos" below.
 3. **Copy the battery's five files** as a pattern: `build.py`, `shots.mjs`, `photos.mjs`, `<name>.test.mjs`, `CLAUDE.md`. Start `photos.mjs` with the points you can read off at least two photos, and run `node blender/photos.mjs <assembly>`. That gives sizes with an error each, before anything is drawn.
 4. **Write all of `build.py` in one go**, rough where you don't know: first the sizes with their grades, then a function per part, then the tree of nodes. The battery's first full draft was right in most places, and the rest took one look to see.

@@ -14,6 +14,7 @@
 *.tiff
 *.heic
 !/renders/**
+!/docs/marker-sheet.pdf
 
 .DS_Store
 .env*
