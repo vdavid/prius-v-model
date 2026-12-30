@@ -220,5 +220,14 @@
   "toyota-uk-prius-plus-2020": {"title": "Toyota GB's specification sheet for the Prius+, 2020", "url": "https://media.toyota.co.uk/wp-content/uploads/sites/5/2021/03/1599224534200312MPriustechspecWLTP.pdf"},
   "toyota-eu-prius-plus-interior": {"title": "Toyota Europe on the Prius+' body, seats, and luggage, 2012", "url": "https://newsroom.toyota.eu/2019-prius-2012-dpl-iconic-styling-and-new-design-approach-to-spacious-interior"},
   "toyota-eu-om47821e": {"title": "European owner's manual of the Prius+, OM47821E", "note": "Our copy only: see docs/sources.md. How the seats move, p103 to 119, and the load floor, p377 to 380"},
-  "carblo-prius-alpha": {"title": "carblo.net on the Prius α's load space, with the size between the wheel arches", "url": "https://carblo.net/prius-a-luggage"}
+  "carblo-prius-alpha": {"title": "carblo.net on the Prius α's load space, with the size between the wheel arches", "url": "https://carblo.net/prius-a-luggage"},
+  "pedal-photos": {
+    "title": "Shops’ photos of used pedals, the stroke sensor, and the brake pump, listed by this car’s numbers, and of the Auris hybrid’s and Prius’s brake pedals",
+    "note": "Kept in private/photos/pedals, with their addresses in sources.txt."
+  },
+  "triscan-cables": {
+    "title": "Triscan’s two rear parking brake cables for the Prius+",
+    "url": "https://carparts247.co.uk/triscan-1691468703.html",
+    "note": "Read by parts sizes: go run ./cmd/parts sizes find -offline 46430-47090"
+  }
 }

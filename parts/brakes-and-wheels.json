@@ -1603,33 +1603,6 @@
           "removal": {"after": ["rear-brake-disc"], "out": [0.08, 0.02, 0], "source": "reasoning"}
         },
         {
-          "id": "parking-brake-pedal",
-          "name": "Parking brake pedal",
-          "parent": "parking-brake",
-          "quantity": {"value": 1, "source": "toyota-uk-2020", "why": "Foot-operated"},
-          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "part_number": {"value": "46200-47120", "source": "catalog"},
-          "accuracy": "none",
-          "motion": [
-            {
-              "id": "parking-pedal-turn",
-              "joint": "turn",
-              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "It swings forward and down"},
-              "limits": {"min": null, "max": null, "unit": "deg", "why": "Not looked up"}
-            }
-          ]
-        },
-        {
-          "id": "parking-brake-cable-front",
-          "name": "Front parking brake cable",
-          "parent": "parking-brake",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One pulls both"},
-          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "part_number": {"value": "46410-47120", "source": "catalog"},
-          "accuracy": "none",
-          "motion": [{"id": "parking-cable-front-flex", "joint": "flex", "to": "parking-brake-pedal"}]
-        },
-        {
           "id": "parking-brake-cable-rear-right",
           "name": "Rear parking brake cable, one side",
           "parent": "parking-brake",
@@ -1652,9 +1625,504 @@
       ]
     },
     {
+      "id": "foot-controls",
+      "name": "Pedals, and the parking brake’s pull",
+      "catalog_sections": ["4701", "4601"],
+      "status": "modeled",
+      "note": "The brake pedal hangs on the booster’s studs. The rear cables are with the brake lines, since they hang on the axle.",
+      "parts": [
+        {
+          "id": "brake-pedal-bracket",
+          "name": "Bracket of the brake pedal",
+          "parent": "foot-controls",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "47110-47090", "source": "catalog"},
+          "note": "The catalog sells it with the pedal and its pad.",
+          "accuracy": "rough",
+          "nodes": ["brake-pedal-bracket"],
+          "missing": ["Its place hangs on the booster’s: ± 50 mm", "Its sheets: by eye, from the catalog’s drawing and photos of the Auris hybrid’s and the Prius’s"],
+          "removal": {
+            "after": ["brake-pedal-pin", "brake-stroke-sensor"],
+            "undo": ["brake-booster-nut", "brake-pedal-top-bolt"],
+            "out": [0, -0.03, -0.12],
+            "how": "It comes out with the pedal in it, into the footwell.",
+            "source": "catalog-drawings reasoning"
+          }
+        },
+        {
+          "id": "brake-pedal",
+          "name": "Brake pedal",
+          "parent": "foot-controls",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "rough",
+          "nodes": ["brake-pedal", "look-brake-pedal"],
+          "missing": ["Its length (369 mm from the axis to the pad) and its lever ratio (4.4) are guesses"],
+          "motion": [
+            {
+              "id": "brake-pedal-turn",
+              "node": "brake-pedal",
+              "joint": "turn",
+              "to": "brake-pedal-bracket",
+              "axis": {"value": [-1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Pressing it takes its lower end to the front"},
+              "limits": {"min": 0, "max": 20, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "About 125 mm at the pad: a guess. Nobody published the stroke"}
+            }
+          ]
+        },
+        {
+          "id": "brake-pedal-pad",
+          "name": "Rubber on the brake pedal",
+          "parent": "foot-controls",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "47121-42010", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["brake-pedal-pad"],
+          "missing": ["Its size: by eye"],
+          "removal": {"out": [0, 0.03, -0.05], "how": "It’s only pulled over the plate.", "source": "reasoning"}
+        },
+        {
+          "id": "brake-pedal-pin",
+          "name": "Pin between the brake pedal and the booster’s rod",
+          "parent": "foot-controls",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "47148-47020", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["brake-pedal-pin", "look-brake-pedal-pin"],
+          "motion": [
+            {
+              "id": "brake-pedal-pin-slide",
+              "node": "brake-pedal-pin",
+              "joint": "slide",
+              "to": "brake-pedal",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "As it sits in the car"},
+              "limits": {"min": 0, "max": 35, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "Out of the fork"}
+            }
+          ],
+          "removal": {"after": ["brake-pedal-pin-clip"], "out": [0.05, 0, 0], "source": "catalog-drawings"}
+        },
+        {
+          "id": "brake-pedal-pin-clip",
+          "name": "Clip of that pin",
+          "parent": "foot-controls",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90468-16142", "source": "catalog-drawings"},
+          "note": "A new one each time, says the drawing.",
+          "accuracy": "rough",
+          "nodes": ["brake-pedal-pin-clip"],
+          "removal": {"out": [-0.03, 0, -0.02], "source": "catalog-drawings"}
+        },
+        {
+          "id": "brake-pedal-spring",
+          "name": "Return spring of the brake pedal",
+          "parent": "foot-controls",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90507-14050", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["brake-pedal-spring"],
+          "missing": ["Where it hooks in"],
+          "motion": [{"id": "brake-pedal-spring-flex", "joint": "flex", "to": "brake-pedal-bracket", "also_to": "brake-pedal"}]
+        },
+        {
+          "id": "brake-stroke-sensor",
+          "name": "Sensor that measures how far the brake pedal is pressed",
+          "parent": "foot-controls",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "89510-47050", "source": "catalog"},
+          "catalog_groups": ["89510D"],
+          "note": "The brakes work by wire: the computer reads this, and the booster’s valves make the pressure.",
+          "accuracy": "rough",
+          "nodes": ["brake-stroke-sensor"],
+          "missing": ["Its size: four photos of used ones with this number show its shape, without a scale"],
+          "removal": {"undo": ["brake-stroke-sensor-nut"], "out": [0.06, 0, 0], "source": "catalog-drawings"}
+        },
+        {
+          "id": "brake-stroke-lever",
+          "name": "Lever of the stroke sensor",
+          "parent": "foot-controls",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "note": "Part of the sensor.",
+          "accuracy": "rough",
+          "nodes": ["brake-stroke-lever", "look-brake-stroke-lever"],
+          "missing": ["Whether it has the pedal’s own axis"],
+          "motion": [
+            {
+              "id": "brake-stroke-lever-turn",
+              "node": "brake-stroke-lever",
+              "joint": "turn",
+              "to": "brake-stroke-sensor",
+              "axis": {"value": [-1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Drawn on the pedal’s own axis"},
+              "limits": {"min": 0, "max": 20, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Goes along with the pedal"}
+            }
+          ]
+        },
+        {
+          "id": "brake-stroke-sensor-nut",
+          "name": "Nut of the stroke sensor",
+          "parent": "foot-controls",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "sized",
+          "nodes": ["brake-stroke-sensor-nut-1", "brake-stroke-sensor-nut-2"],
+          "part_number": {"value": "94151-80600", "source": "catalog-drawings"},
+          "fastener": {"thread": "M6x1.0", "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "brake-stroke-sensor-nut-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 2880, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 8.0 turns"},
+              "nodes": ["brake-stroke-sensor-nut-1", "brake-stroke-sensor-nut-2"]
+            }
+          ]
+        },
+        {
+          "id": "stop-lamp-switch",
+          "name": "Stop lamp switch",
+          "parent": "foot-controls",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "84340-49065", "source": "catalog"},
+          "catalog_groups": ["84340"],
+          "accuracy": "rough",
+          "nodes": ["stop-lamp-switch"],
+          "missing": ["Its size and place: by eye"]
+        },
+        {
+          "id": "brake-pedal-top-bolt",
+          "name": "Bolt of the brake pedal’s bracket, up into the cowl",
+          "parent": "foot-controls",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "rough",
+          "nodes": ["brake-pedal-top-bolt"],
+          "part_number": {"value": "90119-08C42", "source": "catalog-drawings"},
+          "fastener": {
+            "thread": "M8x1.25",
+            "length_mm": 20,
+            "wrench_mm": 12,
+            "source": "toyota-bolt-numbers catalog-drawings",
+            "why": "The drawing gives 90119-08C42, whose length nobody told us. This M8 stands in"
+          },
+          "missing": ["The drawing gives 90119-08C42, whose length nobody told us. This M8 stands in"],
+          "motion": [
+            {
+              "id": "brake-pedal-top-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.25, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 5760, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 16.0 turns"},
+              "node": "brake-pedal-top-bolt"
+            }
+          ]
+        },
+        {
+          "id": "accelerator-body",
+          "name": "Accelerator’s housing with its sensor",
+          "parent": "foot-controls",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "78110-47100", "source": "catalog"},
+          "catalog_groups": ["78110K"],
+          "accuracy": "rough",
+          "nodes": ["accelerator-body"],
+          "missing": ["Its size and place: four photos of used ones with this number show its shape, without a scale"],
+          "removal": {"undo": ["accelerator-bolt"], "out": [0, 0, -0.1], "source": "catalog-drawings"}
+        },
+        {
+          "id": "accelerator-pedal",
+          "name": "Accelerator",
+          "parent": "foot-controls",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "note": "Part of the housing’s number.",
+          "accuracy": "rough",
+          "nodes": ["accelerator-pedal", "look-accelerator-pedal"],
+          "missing": ["Its size and its stroke"],
+          "motion": [
+            {
+              "id": "accelerator-pedal-turn",
+              "node": "accelerator-pedal",
+              "joint": "turn",
+              "to": "accelerator-body",
+              "axis": {"value": [-1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Pressing it takes its lower end to the front"},
+              "limits": {"min": 0, "max": 15, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "About 45 mm at the pad: a guess"}
+            }
+          ]
+        },
+        {
+          "id": "accelerator-bolt",
+          "name": "Bolt of the accelerator",
+          "parent": "foot-controls",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "sized",
+          "nodes": ["accelerator-bolt-1", "accelerator-bolt-2"],
+          "part_number": {"value": "91554-80622", "source": "catalog-drawings"},
+          "fastener": {"thread": "M6x1.0", "length_mm": 22, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "accelerator-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 7920, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 22.0 turns"},
+              "nodes": ["accelerator-bolt-1", "accelerator-bolt-2"]
+            }
+          ]
+        },
+        {
+          "id": "parking-brake-pedal-bracket",
+          "name": "Bracket of the parking brake’s pedal",
+          "parent": "foot-controls",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "46200-47120", "source": "catalog"},
+          "note": "The catalog sells it with pedal, front cable, and nuts.",
+          "accuracy": "rough",
+          "nodes": ["parking-brake-pedal-bracket"],
+          "missing": ["Its shape and place: by eye from the catalog’s drawing. No shop that we may read shows one"]
+        },
+        {
+          "id": "parking-brake-pedal",
+          "name": "Parking brake pedal",
+          "parent": "foot-controls",
+          "quantity": {"value": 1, "source": "toyota-uk-2020", "why": "Foot-operated"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "parking-pedal-turn",
+              "node": "parking-brake-pedal",
+              "joint": "turn",
+              "to": "parking-brake-pedal-bracket",
+              "axis": {"value": [-1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Pressing it takes its lower end to the front"},
+              "limits": {"min": 0, "max": 30, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "A guess. The teeth and the strut’s play aren’t counted"}
+            }
+          ],
+          "nodes": ["parking-brake-pedal", "look-parking-brake-pedal"],
+          "missing": ["Its length and stroke"],
+          "note": "One push sets it, the next one lets it go: a pawl drops into a toothed arc."
+        },
+        {
+          "id": "parking-brake-pedal-pad",
+          "name": "Rubber on the parking brake’s pedal",
+          "parent": "foot-controls",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "46252-47010", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["parking-brake-pedal-pad"],
+          "missing": ["Its size: by eye"]
+        },
+        {
+          "id": "parking-brake-pedal-spring",
+          "name": "Spring that lifts the parking brake’s pedal",
+          "parent": "foot-controls",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "note": "Part of the pedal’s number.",
+          "accuracy": "rough",
+          "nodes": ["parking-brake-pedal-spring"],
+          "missing": ["Where it hooks in"],
+          "motion": [{"id": "parking-brake-pedal-spring-flex", "joint": "flex", "to": "parking-brake-pedal-bracket", "also_to": "parking-brake-pedal"}]
+        },
+        {
+          "id": "parking-brake-switch",
+          "name": "Switch that lights the parking brake’s lamp",
+          "parent": "foot-controls",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "84550-47010", "source": "catalog"},
+          "catalog_groups": ["84550"],
+          "accuracy": "rough",
+          "nodes": ["parking-brake-switch"],
+          "missing": ["Its size and place"]
+        },
+        {
+          "id": "parking-brake-pedal-bolt",
+          "name": "Bolt of the parking brake’s pedal",
+          "parent": "foot-controls",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "sized",
+          "nodes": ["parking-brake-pedal-bolt-1", "parking-brake-pedal-bolt-2"],
+          "part_number": {"value": "91674-80818", "source": "catalog-drawings"},
+          "fastener": {"thread": "M8x1.25", "length_mm": 18, "wrench_mm": 12, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "parking-brake-pedal-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.25, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 5184, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 14.4 turns"},
+              "nodes": ["parking-brake-pedal-bolt-1", "parking-brake-pedal-bolt-2"]
+            }
+          ]
+        },
+        {
+          "id": "parking-brake-pedal-nut",
+          "name": "Nut of the parking brake’s pedal",
+          "parent": "foot-controls",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "sized",
+          "nodes": ["parking-brake-pedal-nut"],
+          "part_number": {"value": "94151-80800", "source": "catalog-drawings"},
+          "fastener": {"thread": "M8x1.25", "wrench_mm": 12, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "parking-brake-pedal-nut-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.25, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 2304, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 6.4 turns"},
+              "node": "parking-brake-pedal-nut"
+            }
+          ]
+        },
+        {
+          "id": "parking-brake-cable-front",
+          "name": "Front parking brake cable",
+          "parent": "foot-controls",
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "46410-47120", "source": "catalog"},
+          "accuracy": "rough",
+          "motion": [{"id": "parking-cable-front-fixed", "joint": "fixed"}],
+          "nodes": ["parking-brake-cable-front"],
+          "missing": ["Its way from the pedal to the tunnel: by reasoning. A photo of a Prius v without its console shows it on the tunnel, between the seats"]
+        },
+        {
+          "id": "parking-brake-front-wire",
+          "name": "Front cable’s threaded end, in the pedal’s lever",
+          "parent": "foot-controls",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "rough",
+          "nodes": ["parking-brake-front-wire", "look-parking-brake-front-wire"],
+          "missing": ["Its thread"],
+          "motion": [
+            {
+              "id": "parking-front-wire-slide",
+              "node": "parking-brake-front-wire",
+              "joint": "slide",
+              "to": "parking-brake-cable-front",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "As it sits in the car"},
+              "limits": {"min": 0, "max": 15, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "What the pedal pulls"}
+            }
+          ]
+        },
+        {
+          "id": "parking-brake-adjusting-nut-1",
+          "name": "Nut that adjusts the parking brake",
+          "parent": "foot-controls",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "46441-12010", "source": "catalog"},
+          "note": "Turn it down to take up slack.",
+          "accuracy": "rough",
+          "nodes": ["parking-brake-adjusting-nut-1", "look-parking-brake-adjusting-nut-1"],
+          "missing": ["Its size"]
+        },
+        {
+          "id": "parking-brake-adjusting-nut-2",
+          "name": "Nut that locks the adjusting nut",
+          "parent": "foot-controls",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90179-06299", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["parking-brake-adjusting-nut-2", "look-parking-brake-adjusting-nut-2"],
+          "missing": ["Its size"]
+        },
+        {
+          "id": "parking-brake-cable-saddle",
+          "name": "Clip that holds the front cable to the floor",
+          "parent": "foot-controls",
+          "quantity": {"value": 3, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "note": "Part of the cable. The drawing shows three, with four bolts.",
+          "accuracy": "rough",
+          "nodes": ["parking-brake-cable-saddle-1", "parking-brake-cable-saddle-2", "parking-brake-cable-saddle-3"],
+          "missing": ["Their places"]
+        },
+        {
+          "id": "parking-brake-cable-bolt",
+          "name": "Bolt of the front cable",
+          "parent": "foot-controls",
+          "quantity": {"value": 4, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "accuracy": "sized",
+          "nodes": ["parking-brake-cable-bolt-1", "parking-brake-cable-bolt-2", "parking-brake-cable-bolt-3"],
+          "part_number": {"value": "91674-80818", "source": "catalog-drawings"},
+          "fastener": {"thread": "M8x1.25", "length_mm": 18, "wrench_mm": 12, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "parking-brake-cable-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.25, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 5184, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 14.4 turns"},
+              "nodes": ["parking-brake-cable-bolt-1", "parking-brake-cable-bolt-2", "parking-brake-cable-bolt-3"]
+            }
+          ]
+        },
+        {
+          "id": "parking-brake-cable-clamp",
+          "name": "Plastic clamp on the front cable",
+          "parent": "foot-controls",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "46411-47050", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["parking-brake-cable-clamp"],
+          "missing": ["Its size and place"]
+        },
+        {
+          "id": "parking-brake-equalizer",
+          "name": "Equalizer, which shares the pull between both rear cables",
+          "parent": "foot-controls",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "46302-47030", "source": "catalog"},
+          "note": "On the tunnel, under the plate between the front seats.",
+          "accuracy": "rough",
+          "nodes": ["parking-brake-equalizer", "look-parking-brake-equalizer"],
+          "missing": ["Its size"],
+          "motion": [
+            {
+              "id": "parking-equalizer-slide",
+              "node": "parking-brake-equalizer",
+              "joint": "slide",
+              "to": "parking-brake-tunnel-bracket",
+              "axis": {"value": [0, 0, 1], "source": "reasoning", "basis": "estimated", "why": "As it sits in the car"},
+              "limits": {"min": 0, "max": 15, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "As far as the pedal pulls"}
+            }
+          ]
+        },
+        {
+          "id": "parking-brake-tunnel-bracket",
+          "name": "Plates on the tunnel that the cables’ tubes end in",
+          "parent": "foot-controls",
+          "quantity": {"value": 1, "source": "reasoning"},
+          "applies": {"value": "unknown", "source": "reasoning", "why": "Nothing lists them. The tubes have to end in something there: probably part of the floor"},
+          "accuracy": "rough",
+          "nodes": ["parking-brake-tunnel-bracket"]
+        }
+      ]
+    },
+    {
       "id": "brake-hydraulics",
-      "name": "Brake pedal, booster, and lines",
-      "catalog_sections": ["4701", "4702", "4708"],
+      "name": "Brake booster and fluid tank",
+      "catalog_sections": ["4702"],
       "status": "modeled",
       "parts": [
         {

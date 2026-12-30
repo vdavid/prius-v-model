@@ -1477,5 +1477,47 @@
     "input": "front-seat-left-height",
     "output": "front-seat-left-cushion-level",
     "ratio": {"value": -1, "source": "reasoning", "basis": "standard", "why": "A parallelogram"}
+  },
+  {
+    "id": "brake-pedal-rod",
+    "type": "table",
+    "why": "The pedal pushes the booster’s rod by the pin 84 mm below its axis",
+    "input": "brake-pedal-turn",
+    "output": "brake-booster-rod-slide",
+    "points": {
+      "value": [[0, 0], [4, 5.82], [8, 11.69], [12, 17.56], [16, 23.42], [20, 29.23]],
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "From where the pin sits: 83 mm below the axis, 14 behind it"
+    }
+  },
+  {
+    "id": "brake-pedal-sensor",
+    "type": "linear",
+    "why": "The stroke sensor’s lever goes along with the pedal",
+    "input": "brake-pedal-turn",
+    "output": "brake-stroke-lever-turn",
+    "ratio": {"value": 1, "source": "reasoning", "basis": "estimated", "why": "Both turn around one axis"}
+  },
+  {
+    "id": "parking-pedal-cable",
+    "type": "table",
+    "why": "The pedal’s lever pulls the front cable up",
+    "input": "parking-pedal-turn",
+    "output": "parking-front-wire-slide",
+    "points": {
+      "value": [[0, 0], [5, 2.49], [10, 4.97], [15, 7.4], [20, 9.78], [25, 12.09], [30, 14.3]],
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "The cable hooks in 28.6 mm in front of the axis: chosen so that 30 degrees spread the shoes"
+    }
+  },
+  {
+    "id": "parking-cable-equalizer",
+    "type": "linear",
+    "why": "The front cable pulls the equalizer forward",
+    "input": "parking-front-wire-slide",
+    "output": "parking-equalizer-slide",
+    "ratio": {"value": 1, "source": "reasoning", "basis": "estimated", "why": "A cable doesn’t stretch here"}
   }
 ]
