@@ -23,7 +23,7 @@ FY, FZ = LOW.at(M['fold_at'], 0)
 UP = Back((FY, FZ), M['lean'])
 # How far the back's rear lies behind the fold's pin: so that it ends at `top` when it's flat.
 BEHIND = M['top'] - FY
-SHORT = 34  # the rails of the seat between end this much earlier, behind the hybrid battery
+SHORT = 27  # the rails of the seat between end this much earlier, behind the hybrid battery
 MEANT = [('middle-belt-left-shoulder', 'middle-seat-left-lever-frame'), ('middle-belt-right-shoulder', 'middle-seat-right-lever-frame'), ('middle-seat-left-rails', 'middle-seat-left-track-cover'), ('middle-seat-right-rails', 'middle-seat-right-track-cover'), ('middle-seat-center-rails', 'middle-seat-center-track-cover'), ('middle-seat-left-hinge-cover', 'look-middle-seat-left'), ('middle-seat-right-hinge-cover', 'look-middle-seat-right'), ('middle-seat-center-hinge-cover', 'look-middle-seat-center'), ('look-middle-headrest', 'middle-seat'), ('middle-buckle', 'look-middle-buckle'), ('look-middle-belt', 'middle-buckle'), ('look-middle-belt', 'look-middle-buckle'), ('middle-belt-left-low', 'look-middle-seat-left'), ('middle-belt-right-low', 'look-middle-seat-right'), ('middle-belt-left-shoulder', 'look-middle-seat-left-back'), ('middle-belt-right-shoulder', 'look-middle-seat-right-back'), ('look-middle-headrest', 'look-middle-seat'), ('middle-belt', 'middle-belt'), ('look-middle-seat', 'middle-buckle'), ('look-middle-seat', 'middle-seat'), ('look-middle-seat-left-back', 'look-middle-seat-left-lever'), ('look-middle-seat-right-back', 'look-middle-seat-right-lever'), ('look-middle-seat-center-back', 'look-middle-seat-center-lever')]
 
 
@@ -54,10 +54,11 @@ def rails(geo, x, half, short=0):
     for hand in (-1, 1):
         at = x + hand * (half - 114)
         rail = [(-21, 0), (21, 0), (21, 30), (13, 30), (13, 4), (-13, 4), (-13, 30), (-21, 30)]
-        loft(geo, 'steel-galvanized', [[C(at + a, REAR_FLOOR + 12 + b, z) for a, b in rail] for z in (HZ + 625 - short, HZ - 95)])
+        loft(geo, 'steel-galvanized', [[C(at + a, REAR_FLOOR + 12 + b, z) for a, b in rail] for z in (HZ + 625 - (12 if short else 0), HZ - 95)])
         # The front foot steps down to the lower floor, the rear one lies on the upper.
-        z = HZ + 625 - short
-        rows = [(z - 34, REAR_FLOOR + 12), (z + 4, REAR_FLOOR + 6), (z + 26, FRONT_FLOOR + 50), (z + 34, FRONT_FLOOR + 14), (z + 48, FRONT_FLOOR + 4), (z + 72, FRONT_FLOOR + 4)]
+        z = HZ + 625 - (12 if short else 0)
+        toe = 22 if short else 0
+        rows = [(z - 34, REAR_FLOOR + 12), (z + 4, REAR_FLOOR + 6), (z + 26, FRONT_FLOOR + 50), (z + 34, FRONT_FLOOR + 14), (z + 48 - toe / 4, FRONT_FLOOR + 4), (z + 72 - toe, FRONT_FLOOR + 4)]
         strip(geo, STEEL, [(at, b, a) for a, b in rows], 40, 5, (1, 0, 0))
         slab(geo, STEEL, rect(-20, 20, -40, 20, 10), 4, frame(C(at, REAR_FLOOR + 4, HZ - 90), C(1, 0, 0), C(0, 0, 1)))
 
@@ -71,7 +72,7 @@ def covers(geo, x, half, outer):
         side = more.facing(C(x + hand * (half + 0.5), HY, HZ), C(hand, 0, 0), C(0, 0, 1))
         up = 1 if (side.to_3x3() @ Vector((0, 1, 0))).z > 0 else -1
         turn = lambda pts: [Vector((p[0], p[1] * up)) for p in (pts if up > 0 else pts[::-1])]
-        more.body(geo, PLASTIC, side, turn(high if tall else low), 0, 17 if tall else 7, 7 if tall else 3.5, draft=3, steps=5)
+        more.body(geo, PLASTIC, side, turn(high if tall else low), 0, 15 if tall else 7, 7 if tall else 3.5, draft=3, steps=5)
         if tall:
             # The lip around the lever's hollow, and the round cap over the hinge.
             hollow = fillet(turn([(66, -44), (196, -48), (214, -66), (196, -90), (90, -88), (62, -70)]), 10, 5)
@@ -125,7 +126,7 @@ def seat(name, x, half, outer):
     for k, (hand, y, z) in enumerate(((1, FRONT_FLOOR, HZ + 687 - SHORT * (not outer)), (-1, FRONT_FLOOR, HZ + 687 - SHORT * (not outer)), (1, REAR_FLOOR, HZ - 104), (-1, REAR_FLOOR, HZ - 104)), 1):
         geo = Geo()
         m = more.facing(C(x + hand * (half - 114), y, z), C(0, 1, 0), C(1, 0, 0))
-        more.body(geo, PLASTIC, m, rect(-27, 27, -24, 24, 8, 5), 9 if y == FRONT_FLOOR else 8, 27, 6, draft=8, steps=4)
+        more.body(geo, PLASTIC, m, rect(-27, 27, -24 + 6 * (k < 3 and not outer), 24 - 6 * (k < 3 and not outer), 8, 5), 9 if y == FRONT_FLOOR else 8, 27, 6, draft=8, steps=4)
         more.has(geo, 'clips', 'ribs')
         node(f'{name}-track-cover-{k}', f'{name}-group', C(x + hand * (half - 114), y + 12, z), geo)
     above = name
@@ -193,11 +194,12 @@ def belts():
     geo = Geo()
     guide(geo, over, (-1, 0, 0))
     node('middle-belt-left-guide', 'middle-row', C(*over), geo)
-    at = (inner(1010, -40), 1010, z - 52)
-    reel('middle-belt-left-reel', 'middle-row', at, (0, 1, 0), (0, 0, 1))
+    at = (666, 1000, -1345)
+    reel('middle-belt-left-reel', 'middle-row', at, (0, 1, 0), (0, 0, 1), wide=53)
     geo = Geo()
-    strip(geo, BELT, [(at[0] - 21, 1010, at[2]), (at[0] - 20, 1056, at[2]), (inner(1160, -24), 1160, z - 30), (inner(high, 3), high - 3, z - 3), over])
+    strip(geo, BELT, [(at[0] - 21, 1000, at[2]), (at[0] - 20, 1050, at[2] + 4), (inner(1170, -34), 1170, -1220), (inner(high, 3), high - 3, z - 3), over])
     node('middle-belt-left', 'middle-row', C(inner(1100), 1100, z), geo)
+    # The reel stands behind the door opening, above the wheel arch, and the belt comes up from there behind the trim.
     # The clip on the trim that holds the belt while the seat is folded.
     geo = Geo()
     spot = (inner(905, 10), 960, z + 12)
@@ -208,7 +210,7 @@ def belts():
     more.has(geo, 'clips', 'ribs')
     node('middle-belt-left-hanger', 'middle-row', C(*spot), geo)
     foot, top = Vector((M['x'][0] - 223, HY - 70, HZ + 20)), Vector((M['x'][0] - 223, HY + 60, HZ + 64))
-    worn('middle-belt-left', 'middle-row', over, (inner(900, 14), 900, z + 18), (top, top - foot), (inner(low, 14), low, -1010), bow=96, chest=26, twist=(55, 88), hump=(0, 40, 170))
+    worn('middle-belt-left', 'middle-row', over, (inner(900, 14), 900, z + 18), (top, top - foot), (inner(low, 18), low, -1010), bow=96, chest=26, twist=(55, 88), hump=(0, 40, 170))
     pulled = [f'middle-belt-left-{one}' for one in ('shoulder', 'low', 'end')] + ['mount-middle-belt-left-pull', 'mount-middle-belt-left-chest']
     for one in ('middle-belt-left-guide', 'middle-belt-left-reel', 'middle-belt-left', 'middle-belt-left-hanger', *pulled):
         mirrored(f'mirror-{one}', bpy.data.objects[one], ('left', 'right'), 'middle-row')

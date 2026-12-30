@@ -19,7 +19,7 @@ F = ROWS['front']
 X, (HY, HZ), LEAN = F['x'], F['hinge'], F['lean']
 RAIL = 205  # how far each rail is from the seat's middle
 # Upholstery touches what holds it, and posts stand in their guides.
-MEANT = [('front-seat-power-switch', 'look-front-seat-left-cushion'), ('front-seat-lumbar-switch', 'look-front-seat-left-cushion'), ('front-belt-left-low', 'front-seat-lumbar-switch'), ('front-belt-left-end-cover', 'front-belt-left-low'), ('front-belt-right-end-cover', 'front-belt-right-low'), ('front-belt-left-end-cover', 'front-belt-left-end$'), ('front-belt-right-end-cover', 'front-belt-right-end$'),
+MEANT = [('front-seat-left-bolt', 'front-seat-left-track-cover'), ('front-seat-right-bolt', 'front-seat-right-track-cover'), ('front-seat-power-switch', 'look-front-seat-left-cushion'), ('front-seat-lumbar-switch', 'look-front-seat-left-cushion'), ('front-belt-left-low', 'front-seat-lumbar-switch'), ('front-belt-left-end-cover', 'front-belt-left-low'), ('front-belt-right-end-cover', 'front-belt-right-low'), ('front-belt-left-end-cover', 'front-belt-left-end$'), ('front-belt-right-end-cover', 'front-belt-right-end$'),
          ('front-seat-left-rails', 'front-seat-left-track-cover'), ('front-seat-right-rails', 'front-seat-right-track-cover'), ('look-front-seat-recline-lever', 'look-front-seat-right-cushion'), ('front-buckle', 'look-front-buckle'), ('front-seat-left-inner-shield', 'look-front-seat-left'), ('front-seat-right-inner-shield', 'look-front-seat-right'), ('front-seat-left-hinge-cap', 'look-front-seat-left-cushion'), ('front-seat-right-hinge-cap', 'look-front-seat-right-cushion'),
          ('look-front-seat-left-back', 'front-seat-left-back-frame'), ('look-front-seat-right-back', 'front-seat-right-back-frame'), ('look-front-seat-left-back', 'front-seat-left-airbag'), ('look-front-seat-right-back', 'front-seat-right-airbag'),
          ('front-seat-left-airbag', 'front-seat-left-back-frame'), ('front-seat-right-airbag', 'front-seat-right-back-frame'), ('look-front-seat-left-back', 'look-front-seat-left-cushion'), ('look-front-seat-right-back', 'look-front-seat-right-cushion'),
@@ -218,7 +218,7 @@ def seat(side='left'):
     headrest(f'front-headrest-{side}', f'{name}-back', Back((HY, HZ), LEAN), (592, -8), X,
              [(28, 30), (110, 46), (190, 48), (250, 30)], [(28, -34), (110, -48), (200, -42), (250, -16)], [(28, 128), (110, 135), (180, 128), (250, 112)], round_=66)
     # The buckle rides on the seat's inner side.
-    buckle(f'front-buckle-{side}', f'{name}-cushion', (X - 268, HY - 85, HZ + 25), (X - 276, HY + 92, HZ + 62), stiff=True)
+    buckle(f'front-buckle-{side}', f'{name}-cushion', (X - 261, HY - 85, HZ + 25), (X - 269, HY + 92, HZ + 62), stiff=True)
 
 
 def controls():
@@ -285,7 +285,7 @@ def belts():
     geo = Geo()
     strip(geo, BELT, [(at[0] - 21, low, z), (at[0] - 20, low + 46, z), (inner(650), 650, z), (inner(900), 900, z), (inner(high, 5), high - 3, z), over])
     node('front-belt-left', 'front-seats', C(inner(900), 900, z), geo)
-    foot, top = Vector((X - 268, HY - 85, HZ + 25)), Vector((X - 276, HY + 92, HZ + 62))
+    foot, top = Vector((X - 261, HY - 85, HZ + 25)), Vector((X - 269, HY + 92, HZ + 62))
     worn('front-belt-left', 'front-seats', over, (inner(840, 16), 840, z + 10), (top, top - foot), (X + 298, HY - 70, HZ + 74), bow=96, chest=26, twist=(55, 88), hump=(0, 40, 170), low='front-seat-left-cushion')
 
 

@@ -1076,7 +1076,7 @@
 			"deck-trim",
 			"tail-lamp-inside"
 		],
-		"most": 2.4,
+		"most": 4,
 		"why": "A trim that lies on it. Both are ± 10 mm"
 	},
 	{
@@ -1862,5 +1862,45 @@
 		],
 		"most": 1.3,
 		"why": "Bolted to it. Its seat in the sheet isn’t drawn"
+	},
+	{
+		"pair": [
+			"front-seat-",
+			"cabin-carpet$"
+		],
+		"most": 4.5,
+		"why": "The seats’ bolts go through slits in the carpet, which aren’t drawn"
+	},
+	{
+		"pair": [
+			"middle-seat-",
+			"cabin-carpet$"
+		],
+		"most": 4.5,
+		"why": "The seats’ bolts go through slits in the carpet, which aren’t drawn"
+	},
+	{
+		"pair": [
+			"heater-box-drain-hose",
+			"cabin-carpet$"
+		],
+		"most": 3,
+		"why": "The hose goes out through the floor behind the carpet’s front edge, whose cutout isn’t drawn"
+	},
+	{
+		"pair": [
+			"battery-12v-positive-block",
+			"deck-trim-right$"
+		],
+		"most": 9.5,
+		"why": "Open: the trim’s bulge around the 12 V battery is by eye, and so are the blocks on its pole"
+	},
+	{
+		"pair": [
+			"middle-seat-left-rails",
+			"floor-wire$"
+		],
+		"most": 2.2,
+		"why": "Open: the harness’s way is good to ± 60 mm"
 	}
 ]

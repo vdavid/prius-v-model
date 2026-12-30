@@ -2913,7 +2913,7 @@
               "joint": "turn",
               "node": "front-belt-left-reel-spool",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": -61.1, "max": 1431.2, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 600 mm"}
+              "limits": {"min": -61, "max": 1405.1, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 589 mm"}
             },
             {
               "id": "front-belt-left-reel-pawl-turn",
@@ -2934,7 +2934,7 @@
               "joint": "turn",
               "node": "front-belt-right-reel-spool",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": -61.1, "max": 1431.2, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 600 mm"}
+              "limits": {"min": -61, "max": 1405.1, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 589 mm"}
             },
             {
               "id": "front-belt-right-reel-pawl-turn",
@@ -2995,7 +2995,7 @@
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
               "limits": {
                 "min": 0,
-                "max": 657.35,
+                "max": 651.02,
                 "unit": "mm",
                 "source": "reasoning",
                 "basis": "estimated",
@@ -3065,7 +3065,7 @@
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
               "limits": {
                 "min": 0,
-                "max": 657.35,
+                "max": 651.02,
                 "unit": "mm",
                 "source": "reasoning",
                 "basis": "estimated",
@@ -3185,7 +3185,7 @@
               "joint": "turn",
               "node": "middle-belt-left-reel-spool",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": 0, "max": 1181.4, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 495 mm"}
+              "limits": {"min": 0, "max": 1172.8, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 491 mm"}
             },
             {
               "id": "middle-belt-left-reel-pawl-turn",
@@ -3206,7 +3206,7 @@
               "joint": "turn",
               "node": "middle-belt-right-reel-spool",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": 0, "max": 1181.4, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 495 mm"}
+              "limits": {"min": 0, "max": 1172.8, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 491 mm"}
             },
             {
               "id": "middle-belt-right-reel-pawl-turn",
@@ -3284,7 +3284,7 @@
               "joint": "turn",
               "node": "middle-belt-left-tongue",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": 0, "max": 33, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
+              "limits": {"min": 0, "max": 32.91, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
             },
             {
               "id": "middle-belt-left-chest-turn",
@@ -3354,7 +3354,7 @@
               "joint": "turn",
               "node": "middle-belt-right-tongue",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": 0, "max": 33, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
+              "limits": {"min": 0, "max": 32.91, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
             },
             {
               "id": "middle-belt-right-chest-turn",
@@ -3944,7 +3944,8 @@
           },
           "nodes": ["cabin-carpet"],
           "accuracy": "rough",
-          "missing": ["The tunnel, the slope under the pedals, and its real height"]
+          "missing": ["How high it lies: ± 40 mm. Its folds around the seats’ feet"],
+          "catalog_groups": ["58510D"]
         },
         {
           "id": "headlining",
@@ -4544,6 +4545,64 @@
           "nodes": ["windshield-camera"],
           "accuracy": "rough",
           "missing": ["Its part number, and its shape: a photo of this car shows only that it’s there"]
+        },
+        {
+          "id": "floor-pad-front",
+          "name": "Foam below the carpet, in front",
+          "kind": "soft-trim",
+          "parent": "cabin-trim",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["58511", "58512J"],
+          "nodes": ["floor-pad-front-left", "floor-pad-front-right"],
+          "accuracy": "rough",
+          "missing": ["Its outline. The catalog’s drawing has steps and holes"]
+        },
+        {
+          "id": "floor-pad-rear",
+          "name": "Foam below the carpet, for the second row’s feet",
+          "kind": "soft-trim",
+          "parent": "cabin-trim",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["58514G", "58515F"],
+          "nodes": ["floor-pad-rear-left", "floor-pad-rear-right"],
+          "accuracy": "rough",
+          "missing": ["Its outline"]
+        },
+        {
+          "id": "floor-mat-front",
+          "name": "Rubber mat in front",
+          "kind": "soft-trim",
+          "parent": "cabin-trim",
+          "quantity": {"value": 2, "source": "this-car", "why": "A photo of this car shows them"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["floor-mat-front-left", "floor-mat-front-right"],
+          "accuracy": "rough",
+          "missing": ["Maker, and the pattern: by eye"]
+        },
+        {
+          "id": "floor-mat-hook",
+          "name": "Hook that holds the driver’s mat",
+          "kind": "clips-and-clamps",
+          "parent": "cabin-trim",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["58694B", "58698C"],
+          "nodes": ["floor-mat-hook-1", "floor-mat-hook-2"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "carpet-clip",
+          "name": "Clip that holds the carpet",
+          "kind": "clips-and-clamps",
+          "parent": "cabin-trim",
+          "quantity": {"value": 4, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "unknown", "source": "catalog", "why": "The catalog has several versions, and its note doesn’t settle which one this car has"},
+          "catalog_groups": ["58520C", "58530B"],
+          "nodes": ["carpet-clip-1", "carpet-clip-2", "carpet-clip-3", "carpet-clip-4"],
+          "accuracy": "rough",
+          "missing": ["How many there are, and where"]
         }
       ]
     },
@@ -4583,7 +4642,8 @@
               }
             }
           ],
-          "removal": {"out": [0, 0.4, -0.2], "how": "Lift it at the rear.", "source": "toyota-eu-om47821e"}
+          "removal": {"out": [0, 0.4, -0.2], "how": "Lift it at the rear.", "source": "toyota-eu-om47821e"},
+          "catalog_groups": ["58410B"]
         },
         {
           "id": "deck-side-board",
@@ -4617,7 +4677,8 @@
           "nodes": ["deck-tray"],
           "accuracy": "rough",
           "missing": ["Its length and width"],
-          "removal": {"after": ["deck-board", "deck-side-board", "luggage-cover"], "out": [0, 0.4, 0], "how": "Lift it out.", "source": "catalog-drawings"}
+          "removal": {"after": ["deck-board", "deck-side-board", "luggage-cover"], "out": [0, 0.4, 0], "how": "Lift it out.", "source": "catalog-drawings"},
+          "catalog_groups": ["64993"]
         },
         {
           "id": "deck-side-box",
@@ -4629,7 +4690,8 @@
           "part_number": {"value": "64995-47010", "source": "catalog"},
           "nodes": ["deck-side-box"],
           "accuracy": "rough",
-          "missing": ["Its size"]
+          "missing": ["Its size"],
+          "catalog_groups": ["64995"]
         },
         {
           "id": "deck-trim",
@@ -4638,7 +4700,7 @@
           "parent": "boot-trim",
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "catalog_groups": ["64730B", "64740C"],
+          "catalog_groups": ["64730B", "64730H", "64740C", "64750F"],
           "sizes": {
             "between_the_arches": {"value": 995, "unit": "mm", "source": "carblo-prius-alpha", "basis": "published", "why": "For the Japanese seven-seater"},
             "widest": {"value": 1580, "unit": "mm", "source": "toyota-uk-prius-plus-2020", "basis": "published"}
@@ -4654,7 +4716,7 @@
           "parent": "boot-trim",
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "One"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "catalog_groups": ["67935A"],
+          "catalog_groups": ["64342A", "67935A"],
           "nodes": ["tailgate-sill-plate"],
           "accuracy": "rough"
         },
@@ -4697,16 +4759,146 @@
         },
         {
           "id": "luggage-cover",
-          "name": "Luggage cover, rolled up and put away under the load floor",
+          "name": "Luggage cover: its case and flap",
           "kind": "covers-and-trims",
           "parent": "boot-trim",
           "quantity": {"value": 1, "source": "toyotaepc", "why": "One"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "64910-47040-B0", "source": "catalog"},
-          "nodes": ["luggage-cover"],
+          "nodes": ["luggage-cover", "luggage-cover-flap"],
           "accuracy": "rough",
-          "missing": ["Its holders behind the second row, and how far it pulls out"],
-          "removal": {"after": ["deck-board", "deck-side-board"], "out": [0, 0.4, 0], "how": "Lift the middle board, and take out the side boards.", "source": "toyota-eu-om47821e"}
+          "missing": ["Its size and holders: by eye, off the manual’s drawings. This car was sold with one, by the brochure, and no photo of the car shows it"],
+          "removal": {"after": ["deck-board", "deck-side-board"], "out": [0, 0.4, 0], "how": "Lift the middle board, and take out the side boards.", "source": "toyota-eu-om47821e"},
+          "catalog_groups": ["64910J"],
+          "motion": [
+            {
+              "id": "luggage-cover-hang",
+              "joint": "slide",
+              "node": "luggage-cover",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 763.4,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "From its place below the floor to the holders behind the second row, on a straight line. A hand takes it another way, with the boards out"
+              }
+            },
+            {
+              "id": "luggage-cover-flap-turn",
+              "joint": "turn",
+              "node": "luggage-cover-flap",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 172, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "It folds over the case when it’s stowed"}
+            }
+          ]
+        },
+        {
+          "id": "luggage-cover-roller",
+          "name": "Roller inside the luggage cover",
+          "kind": "mechanisms",
+          "parent": "luggage-cover",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["luggage-cover-roller"],
+          "accuracy": "rough",
+          "missing": ["Its spring"],
+          "motion": [
+            {
+              "id": "luggage-cover-roller-turn",
+              "joint": "turn",
+              "node": "luggage-cover-roller",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": -2765.5,
+                "max": 0,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "The bar’s way over a roll of 15 mm radius. The roll gets thinner as it unwinds, and ours doesn’t"
+              }
+            }
+          ]
+        },
+        {
+          "id": "luggage-cover-bar",
+          "name": "Bar at the end of the luggage cover, with its grip",
+          "kind": "covers-and-trims",
+          "parent": "luggage-cover",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["luggage-cover-bar"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "luggage-cover-pull",
+              "joint": "slide",
+              "node": "luggage-cover-bar",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -724, "max": 0, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From the case to the brackets beside the tailgate"}
+            }
+          ]
+        },
+        {
+          "id": "luggage-cover-sheet",
+          "name": "Sheet of the luggage cover",
+          "kind": "soft-trim",
+          "parent": "luggage-cover",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["luggage-cover-sheet"],
+          "accuracy": "rough",
+          "motion": [{"id": "luggage-cover-sheet-flex", "joint": "flex", "node": "luggage-cover-sheet", "to": "luggage-cover", "also_to": "luggage-cover-bar"}]
+        },
+        {
+          "id": "luggage-cover-bracket",
+          "name": "Bracket that holds the luggage cover’s bar",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "boot-trim",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["64938", "64946"],
+          "nodes": ["luggage-cover-bracket-left", "luggage-cover-bracket-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "deck-cup-holder",
+          "name": "Cup holder in the shelf over the wheel arch",
+          "kind": "covers-and-trims",
+          "parent": "boot-trim",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "66991-47010-C0", "source": "catalog"},
+          "catalog_groups": ["55548C"],
+          "nodes": ["deck-cup-holder-left", "deck-cup-holder-right"],
+          "accuracy": "rough",
+          "missing": ["The right one also has the lid of a 12 V outlet, which isn’t drawn"]
+        },
+        {
+          "id": "lamp-service-lid",
+          "name": "Lid that leads to the tail lamp’s bulbs",
+          "kind": "covers-and-trims",
+          "parent": "boot-trim",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["64745", "64746"],
+          "nodes": ["lamp-service-lid-left", "lamp-service-lid-right"],
+          "accuracy": "rough",
+          "missing": ["Its place and size: by eye, off the catalog’s drawing"]
+        },
+        {
+          "id": "tool-holder",
+          "name": "Holder of foam for the tools",
+          "kind": "covers-and-trims",
+          "parent": "deck-tray",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "64777-47070", "source": "catalog"},
+          "catalog_groups": ["64777J"],
+          "nodes": ["tool-holder"],
+          "accuracy": "rough",
+          "missing": ["Its shape and place: off two drawings in the manual, by eye"]
         }
       ]
     }

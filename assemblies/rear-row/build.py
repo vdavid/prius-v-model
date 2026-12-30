@@ -22,9 +22,9 @@ X, HALF = T['x'] + 3, 232
 UP = Back((HY, HZ), T['lean'])
 # How far the back's rear lies behind its hinge, so that it ends at the load floor when it's flat.
 BEHIND = T['top'] - HY
-BASE = 449  # the body's floor under this row, and a bit
+BASE = 454  # the body's floor under this row, and a bit
 ARM = HALF - 42
-MEANT = [('third-seat-left-headrest-support', 'look-third-seat-left-back'), ('third-seat-right-headrest-support', 'look-third-seat-right-back'), ('look-third-headrest', 'third-seat'), ('look-third-buckle', 'look-third-buckle'), ('look-third-belt', 'look-third-buckle'), ('third-belt-left-low', 'look-third-seat-left-cushion'), ('third-belt-right-low', 'look-third-seat-right-cushion'), ('look-third-seat-left-arm', 'third-seat-base'), ('look-third-seat-right-arm', 'third-seat-base'), ('look-third-headrest', 'look-third-seat'), ('third-belt', 'third-belt'), ('third-seat-base', 'third-seat-bolt'), ('look-third-seat-left-back', 'look-third-seat-left-lever'), ('look-third-seat-right-back', 'look-third-seat-right-lever')]
+MEANT = [('look-third-seat-left-arm', 'look-third-seat-left-cushion'), ('look-third-seat-right-arm', 'look-third-seat-right-cushion'), ('third-seat-left-headrest-support', 'look-third-seat-left-back'), ('third-seat-right-headrest-support', 'look-third-seat-right-back'), ('look-third-headrest', 'third-seat'), ('look-third-buckle', 'look-third-buckle'), ('look-third-belt', 'look-third-buckle'), ('third-belt-left-low', 'look-third-seat-left-cushion'), ('third-belt-right-low', 'look-third-seat-right-cushion'), ('look-third-seat-left-arm', 'third-seat-base'), ('look-third-seat-right-arm', 'third-seat-base'), ('look-third-headrest', 'look-third-seat'), ('third-belt', 'third-belt'), ('third-seat-base', 'third-seat-bolt'), ('look-third-seat-left-back', 'look-third-seat-left-lever'), ('look-third-seat-right-back', 'look-third-seat-right-lever')]
 
 
 def link(geo, x, a, b, wide=11, thick=4, mat=STEEL):

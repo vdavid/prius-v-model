@@ -135,11 +135,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "09111-50080", "source": "catalog"},
           "catalog_groups": ["09110"],
-          "accuracy": "none",
-          "missing": [
-            "Its shape and size: there's one photo of it in its holder",
-            "Its place. The boot's floor in our model lies right under the center box, with no room for the tool holder that the manual (p494) shows there"
-          ]
+          "accuracy": "rough",
+          "missing": ["Its shape and size: by eye, off the manual’s drawing (p495)"],
+          "nodes": ["jack"]
         },
         {
           "id": "jack-handle",
@@ -150,11 +148,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "09113-52031", "source": "catalog"},
           "catalog_groups": ["09113"],
-          "accuracy": "none",
-          "missing": [
-            "Its shape and size",
-            "Its place. The boot's floor in our model lies right under the center box, with no room for the tool holder that the manual (p494) shows there"
-          ]
+          "accuracy": "rough",
+          "missing": ["Its shape and size: by eye, off the manual’s drawing (p495)"],
+          "nodes": ["jack-handle"]
         },
         {
           "id": "wheel-nut-wrench",
@@ -165,11 +161,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "09150-40010", "source": "catalog"},
           "catalog_groups": ["09150"],
-          "accuracy": "none",
-          "missing": [
-            "Its shape and size",
-            "Its place. The boot's floor in our model lies right under the center box, with no room for the tool holder that the manual (p494) shows there"
-          ]
+          "accuracy": "rough",
+          "missing": ["Its shape and size: by eye, off the manual’s drawing (p495)"],
+          "nodes": ["wheel-nut-wrench"]
         },
         {
           "id": "towing-eyelet",
@@ -180,11 +174,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "51961-47020", "source": "catalog"},
           "catalog_groups": ["51960"],
-          "accuracy": "none",
-          "missing": [
-            "Its thread and length: there's one photo without a scale",
-            "Its place. The boot's floor in our model lies right under the center box, with no room for the tool holder that the manual (p494) shows there"
-          ]
+          "accuracy": "rough",
+          "missing": ["Its shape and size: by eye, off the manual’s drawing (p495)"],
+          "nodes": ["towing-eyelet"]
         },
         {
           "id": "tire-repair-compressor",
@@ -195,11 +187,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "44890-52021", "source": "catalog"},
           "catalog_groups": ["44890D"],
-          "accuracy": "none",
-          "missing": [
-            "A photo and its size",
-            "Its place. The boot's floor in our model lies right under the center box, with no room for the tool holder that the manual (p494) shows there"
-          ]
+          "accuracy": "rough",
+          "missing": ["Its shape and size: by eye, off the manual’s drawing (p495)"],
+          "nodes": ["tire-repair-compressor"]
         },
         {
           "id": "tire-repair-kit",
@@ -225,11 +215,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "C6048-47070", "source": "catalog"},
           "catalog_groups": ["C6048A"],
-          "accuracy": "none",
-          "missing": [
-            "A photo and its size",
-            "Its place. The boot's floor in our model lies right under the center box, with no room for the tool holder that the manual (p494) shows there"
-          ]
+          "accuracy": "rough",
+          "missing": ["Its shape and size: by eye, off the manual’s drawing (p495)"],
+          "nodes": ["tire-sealant"]
         }
       ]
     }

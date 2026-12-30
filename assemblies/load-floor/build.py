@@ -1,6 +1,6 @@
 """
-Builds what the seats stand on and fold level with, with Blender: carpet, deck boards, the tray below them, the trim beside the load space,
-hooks, sill plate, and the stowed cover. Run by blender/make.sh. Sources: docs/measurements/seats.md. Places are [left, up, front] in the car's mm.
+Builds what the seats stand on and fold level with, with Blender: carpet with its pads and mats, deck boards, the boxes and tools below them,
+the trim beside the load space, hooks, sill plate, and the luggage cover, which moves from below the floor to its place and rolls out. Run by blender/make.sh. Sources: docs/measurements/seats.md. Places are [left, up, front] in the car's mm.
 """
 import math
 import os
@@ -12,13 +12,16 @@ sys.path.insert(0, os.path.join(FOLDER, '../body'))
 sys.path.insert(0, os.path.join(FOLDER, '../../blender'))
 from kit import *  # noqa: E402, F403
 from seats import *  # noqa: E402, F403
+import details as more  # noqa: E402
 import shape  # noqa: E402
 
 G = ROWS['floor']
 TOP, TAIL, LOW, HIGH = G['top'], G['tail'], G['carpet'], G['rear_carpet']
 ARCH, WIDEST = G['between_arches'] / 2, G['widest'] / 2
 FRONT = -1764  # where the deck board begins
-MEANT = []
+MEANT = [('deck-cup-holder-left', 'deck-trim-left'), ('deck-cup-holder-right', 'deck-trim-right'), ('jack', 'tool-holder'), ('wheel-nut-wrench', 'tool-holder'), ('jack-handle', 'tool-holder'), ('tire-', 'tool-holder'), ('towing-eyelet', 'tool-holder'),
+         ('deck-side-box', 'luggage-cover'), ('lamp-service-lid-left', 'deck-trim-left'), ('lamp-service-lid-right', 'deck-trim-right'), ('cabin-carpet', 'floor-mat'), ('floor-mat-front-left', 'floor-mat-hook'), ('cabin-carpet', 'carpet-clip'), ('cabin-carpet', 'floor-mat-hook'),
+         ('deck-trim-left', 'luggage-cover-bracket-left'), ('deck-trim-right', 'luggage-cover-bracket-right'), ('cargo-hook', 'look-cargo-ring'), ('deck-side-board-left', 'deck-trim-left'), ('deck-side-board-right', 'deck-trim-right'), ('luggage-cover', 'luggage-cover'), ('luggage-cover-bar', 'luggage-cover-bracket')]
 
 
 def wall(y, z, deep):
@@ -30,26 +33,132 @@ def flat(geo, mat, outline, top, thick, bevel=1.5):
     slab(geo, mat, outline, thick, frame(C(0, top - thick / 2, 0), C(1, 0, 0), C(0, 0, 1)), bevel=bevel)
 
 
+# What stands through the carpet: the hybrid battery, and the grille of its fan below the right front seat, as (x0, x1, z0, z1).
+THROUGH = [(-134, 134, -315, 660), (-535, -395, -168, -62)]
+
+
+def ground(x, z):
+    """How high the carpet lies: footwells between the tunnel and the sills, a slope for the feet in front, and a step before the second row."""
+    a = abs(x)
+    base = LOW - 2.5 if z > -380 else HIGH - 1 - (HIGH - 1 - LOW) * ease((z + 398) / 24)
+    middle = float(np.interp(z, [-398, -376, 464, 482, 500, 560, 800, 1000], [HIGH - 1, LOW - 2.5, LOW - 2.5, 385, 413, 418, 425, 482]))
+    # Up the toe board, softly.
+    toe = 0.0 if z < 780 else 128 * ((z - 780) / 220) ** 1.95
+    y = base + toe
+    if middle > y:
+        y += (middle - y) * (1 - ease((a - 212 + 20 * ease((z - 800) / 60)) / 26))
+    # The scuff plates hold its edge down at the sills.
+    y -= (11 if z > -380 else 15) * ease((a - 636) / 40)
+    # Over the battery's fan and its duct, below the right front seat.
+    y += 8 * ease((x + 620) / 30) * ease((-330 - x) / 30) * ease((z + 260) / 25) * ease((60 - z) / 25)
+    # Molded carpet over pads is never quite flat.
+    # The accelerator's foot hangs lowest there.
+    y -= 53 * math.exp(-(((x - 222) / 54) ** 4) - ((z - 905) / 62) ** 2)
+    return y + 0.5 * math.sin(x / 61 + 1.3 * math.sin(z / 97)) * math.sin(z / 73) * (z > -370)
+
+
 def carpet():
     geo = Geo()
-    # In front, up the step before the second row, and back to the third row's frame. In the middle it goes over the body's tunnel.
-    rows = [(1000, LOW + 150, 482), (900, LOW + 40, 428), (800, LOW - 2, 425), (560, LOW - 2, 418), (474, LOW - 2, 413), (442, LOW - 2, LOW - 2), (-376, LOW - 2, LOW - 2), (-382, HIGH - 14, HIGH - 14), (-396, HIGH, HIGH), (-1000, HIGH, HIGH), (-1024, HIGH, HIGH), (-1160, HIGH, HIGH)]
-    sheets = []
-    for z, y, middle in rows:
-        half = 690 if z > -1010 else 555
-        middle = max(middle, y)
-        line = [(half, y), (244, y), (228, middle), (-228, middle), (-244, y), (-half, y)]
-        sheets.append([C(a, b, z) for a, b in line] + [C(a, b - 5, z) for a, b in line[::-1]])
-    loft(geo, CARPET, sheets)
+    xs = sorted({*np.arange(-690, 691, 20).tolist(), *(h * v for h in (1, -1) for v in (212, 222, 228, 234, 240, 246, 256, 676)), *(v for one in THROUGH for v in one[:2])})
+    zs = sorted({*np.arange(-1160, 1001, 24).tolist(), 1000, *np.arange(-402, -368, 4).tolist(), *np.arange(412, 480, 8).tolist(), *(v for one in THROUGH for v in one[2:])})
+    index, verts, faces = {}, [], []
+
+    def spot(i, k, low):
+        key = (i, k, low)
+        if key not in index:
+            index[key] = len(verts)
+            verts.append(C(xs[i], ground(xs[i], zs[k]) - 6 * low, zs[k]))
+        return index[key]
+
+    def there(i, k):
+        if not (0 <= i < len(xs) - 1 and 0 <= k < len(zs) - 1):
+            return False
+        x, z = (xs[i] + xs[i + 1]) / 2, (zs[k] + zs[k + 1]) / 2
+        return not any(x0 < x < x1 and z0 < z < z1 for x0, x1, z0, z1 in THROUGH) and not (abs(x) > 555 and z < -1010) and not (abs(x) > 676 and z < -380)
+
+    for i in range(len(xs) - 1):
+        for k in range(len(zs) - 1):
+            if not there(i, k):
+                continue
+            a, b, c, d = (i, k), (i + 1, k), (i + 1, k + 1), (i, k + 1)
+            faces.append([spot(*p, 0) for p in (a, d, c, b)])
+            faces.append([spot(*p, 1) for p in (a, b, c, d)])
+            for p, q, near in ((a, b, (i, k - 1)), (b, c, (i + 1, k)), (c, d, (i, k + 1)), (d, a, (i - 1, k))):
+                if not there(*near):
+                    faces.append([spot(*p, 0), spot(*q, 0), spot(*q, 1), spot(*p, 1)])
+    n = (verts[faces[0][1]] - verts[faces[0][0]]).cross(verts[faces[0][2]] - verts[faces[0][0]])
+    if n.z < 0:
+        faces = [f[::-1] for f in faces]
+    geo.add(verts, faces, CARPET, sharp=50)
+    more.has(geo, 'ribs')
     node('cabin-carpet', 'load-floor', C(0, LOW, 0), geo)
+    # Pads of foam below it make the floor level over ducts and wires, and swallow noise.
+    # The right one behind is short: the battery's fan and its duct lie in front of it.
+    for name, x0, x1, z0, z1 in (('front-left', 318, 636, 330, 770), ('front-right', -636, -318, 330, 770), ('rear-left', 318, 636, -350, -190), ('rear-right', -636, -318, -350, -236)):
+        geo = Geo()
+        slab(geo, 'foam', rect(x0, x1, z0, z1, 24), 26, frame(C(0, LOW - 21, 0), C(1, 0, 0), C(0, 0, 1)), bevel=3)
+        node(f'floor-pad-{name}', 'load-floor', C((x0 + x1) / 2, LOW - 21, (z0 + z1) / 2), geo)
+    for k, (x, z) in enumerate(((646, 640), (-646, 640), (646, -340), (-646, -340)), 1):
+        geo = Geo()
+        lathe(geo, 'plastic-black', [(11, 0), (10.6, 1.4), (7, 2.6), (0.1, 2.8)], more.facing(C(x, ground(x, z) + 0.2, z), C(0, 1, 0)), 24)
+        lathe(geo, 'plastic-black', [(3, -9), (4.4, -6), (3.2, -3), (3.2, 0)], more.facing(C(x, ground(x, z), z), C(0, 1, 0)), 12)
+        node(f'carpet-clip-{k}', 'load-floor', C(x, LOW, z), more.has(geo, 'clips'))
+
+
+def mats():
+    """Black rubber mats with a rim and ribs, as this car has. The driver's hangs on two hooks, so that it can't slide below the pedals."""
+    for name, outline in (('front', [(262, 470), (600, 470), (630, 580), (628, 780), (560, 838), (318, 838), (262, 780)]),):
+        geo = Geo()
+        loop = fillet(outline, 26, 5)
+        lift = lambda x, z, up: C(x, ground(x, z) + up, z)
+        xs, zs = np.arange(262, 632, 8.0), np.arange(470, 873, 8.0)
+        from kit import depth_in
+        verts, index, faces = [], {}, []
+        deep = {(i, k): depth_in(loop, x, z) for i, x in enumerate(xs) for k, z in enumerate(zs)}
+
+        def spot(i, k):
+            if (i, k) not in index:
+                d = deep[i, k]
+                # The rim stands up, and within it a grid of ribs.
+                rib = 2.2 if (i % 5 == 0 or k % 5 == 0) else 0
+                up = 9 if d < 10 else 9 - 6 * ease((d - 10) / 9) if d < 19 else 3 + rib
+                index[i, k] = len(verts)
+                verts.append(lift(xs[i], zs[k], up))
+            return index[i, k]
+
+        inside_ = lambda i, k: all(deep.get(p, -1) > -1 for p in ((i, k), (i + 1, k), (i + 1, k + 1), (i, k + 1)))
+        for i in range(len(xs) - 1):
+            for k in range(len(zs) - 1):
+                if inside_(i, k):
+                    faces.append([spot(i, k), spot(i, k + 1), spot(i + 1, k + 1), spot(i + 1, k)])
+        n = (verts[faces[0][1]] - verts[faces[0][0]]).cross(verts[faces[0][2]] - verts[faces[0][0]])
+        geo.add(verts, faces if n.z > 0 else [f[::-1] for f in faces], 'rubber', sharp=35)
+        ring = [Vector((p.x, p.y)) for p in shrink(loop, 3)]
+        tube(geo, 'rubber', [lift(p.x, p.y, 4.4) for p in ring + ring[:1]], 4.2, step=14, n=8)
+        more.has(geo, 'ribs')
+        node(f'floor-mat-{name}-left', 'load-floor', C(440, LOW, float(zs.mean())), geo)
+        mirrored(f'mirror-floor-mat-{name}', bpy.data.objects[f'floor-mat-{name}-left'], ('left', 'right'), 'load-floor')
+    for k, x in enumerate((330, 540), 1):
+        geo = Geo()
+        m = more.facing(C(x, ground(x, 494) + 5, 494), C(0, 1, 0), C(1, 0, 0))
+        lathe(geo, 'plastic-black', [(16, -4), (16, 1), (13, 3), (0.1, 3)], m, 28)
+        more.body(geo, 'plastic-black', m, rect(-4, 4, -13, 13, 3, 4), 2, 7, 1.5)
+        node(f'floor-mat-hook-{k}', 'load-floor', C(x, LOW, 494), more.has(geo, 'clips'))
 
 
 def boards():
     geo = Geo()
-    flat(geo, CARPET, rect(-478, 478, TAIL + 12, FRONT, 10), TOP, 16)
+    flat(geo, CARPET, rect(-478, 478, TAIL + 12, FRONT, 10), TOP, 16, 3)
+    # The hollow for a finger at its rear edge, and the plastic strip that it hinges on.
+    flat(geo, 'plastic-black', rect(-48, 48, TAIL + 20, TAIL + 46, 10), TOP + 0.6, 1.4, 0.5)
+    for x in (-300, 0, 300):
+        more.clip(geo, 'plastic-black', more.facing(C(x, TOP - 16, FRONT - 10), C(0, -1, 0)))
+    tube(geo, 'rubber', [C(0, TOP + 0.1, TAIL + 50), C(0, TOP + 0.1, FRONT - 3)], 0.9, step=60, n=6)
+    more.has(geo, 'molding', 'ribs')
     moving('deck-board', 'load-floor', (0, TOP - 14, FRONT - 4), geo)
     geo = Geo()
-    flat(geo, CARPET, fillet([(482, FRONT - 26), (482, TAIL + 12), (546, TAIL + 12), (552, -2076), (690, -2066), (774, -2044), (776, -1994), (584, -1945), (572, -1820)], [6, 6, 10, 10, 16, 16, 16, 16, 30]), TOP, 14)
+    flat(geo, CARPET, fillet([(482, FRONT - 26), (482, TAIL + 12), (546, TAIL + 12), (552, -2076), (690, -2066), (774, -2044), (776, -1994), (584, -1945), (572, -1820)], [6, 6, 10, 10, 16, 16, 16, 16, 30]), TOP, 14, 3)
+    more.has(geo, 'molding', 'shape', 'ribs')
     node('deck-side-board-left', 'load-floor', C(600, TOP, -1950), geo)
     mirrored('mirror-deck-side-board', bpy.data.objects['deck-side-board-left'], ('left', 'right'), 'load-floor')
 
@@ -72,78 +181,265 @@ def tub(geo, mat, x0, x1, z0, z1, low, high, lean=18, wall_=3, rim=14, hole=None
     geo.add(verts, faces, mat, sharp=40)
 
 
+# Where the center box goes deep. Behind it, in the rest of the body's hollow, lies the holder with the tools: that's why the holder is a half moon.
+DEEP = (-1945, FRONT - 52)
+
+
 def trays():
     geo = Geo()
     # 345 deep from the load floor's upper face. Wide on top, narrow where it goes deep.
     size(345, 'published', 'tray under the load floor')
-    tub(geo, PLASTIC, -400, 400, TAIL + 42, FRONT - 22, 454, TOP - 95, hole=(-262, 262, TAIL + 74, FRONT - 52))
-    tub(geo, PLASTIC, -262, 262, TAIL + 74, FRONT - 52, TOP - G['tray'], 457, 8, rim=0)
+    tub(geo, PLASTIC, -440, 440, TAIL + 42, FRONT - 22, 454, TOP - 95, hole=(-262, 262, *DEEP))
+    tub(geo, PLASTIC, -262, 262, *DEEP, TOP - G['tray'], 457, 8, rim=0)
+    # Ribs that stiffen its walls, and letters where the mold says what it's made of.
+    for k in range(-4, 5):
+        for z, way in ((TAIL + 46, 1), (FRONT - 26, -1)):
+            tube(geo, PLASTIC, [C(k * 90, TOP - 100, z), C(k * 90, 470, z + way * 15)], 2.2, step=60, n=6)
+    for k in (-1, 0, 1):
+        tube(geo, PLASTIC, [C(k * 130, 452, DEEP[0] + 4), C(k * 130, TOP - G['tray'] + 10, DEEP[0] + 11)], 2.2, step=60, n=6)
+    more.raised(geo, PLASTIC, more.facing(C(150, TOP - G['tray'] + 3, -1880), C(0, 1, 0), C(1, 0, 0)), '>PP<', 12, 0.6)
+    more.has(geo, 'molding', 'shape')
     node('deck-tray', 'load-floor', C(0, TOP - 95, -1940), geo)
     geo = Geo()
     tub(geo, PLASTIC, -640, -470, -2042, -1978, 600, TOP - 24, 12)
+    more.has(geo, 'molding', 'shape', 'ribs')
     node('deck-side-box', 'load-floor', C(-555, 690, -2010), geo)
+
+
+def tools():
+    """The holder of foam in the body's hollow, with what the manual (p494 to 496) shows in it. Its shapes and places are by eye, off those drawings."""
+    y = 345
+    rear = lambda x: -2124 + 74 * (x / 268) ** 2
+    outline = [Vector((x, rear(x))) for x in np.linspace(-268, 268, 25)] + [Vector((268, -1956)), Vector((-268, -1956))]
+    geo = Geo()
+    lay_ = frame(C(0, y, 0), C(1, 0, 0), C(0, 0, 1))
+    up = lay_.to_3x3() @ Vector((0, 0, 1))
+    side = 1 if up.z > 0 else -1
+    m = more.facing(C(0, y, 0), C(0, 1, 0), C(1, 0, 0))
+    flip = 1 if (m.to_3x3() @ Vector((0, 1, 0))).dot(C(0, 0, 1)) > 0 else -1
+    put = lambda pts: [Vector((p[0], p[1] * flip)) for p in (pts if flip > 0 else pts[::-1])]
+    more.body(geo, 'foam', m, put(outline), 0, 14, 4, steps=3)
+    # Walls between the hollows.
+    for x0, x1, z0, z1, high in ((-268, -222, -2058, -1984, 62), (-20, 40, -2106, -1984, 58), (224, 262, -2050, -1984, 60), (-206, -150, -2042, -2034, 46), (-90, -40, -2042, -2034, 46), (80, 200, -1984, -1977, 40), (-160, -60, -1980, -1975, 40)):
+        more.body(geo, 'foam', m, put(rect(x0, x1, z0, z1, min(6, (z1 - z0) / 2.5, (x1 - x0) / 2.5), 3)), 10, high, 3, steps=3)
+    node('tool-holder', 'load-floor', C(0, y, -2040), more.has(geo, 'molding', 'ribs', 'shape'))
+    # The scissor jack, folded: a foot, a saddle, four arms, and the screw with its eye.
+    geo = Geo()
+    a, z, low = -100, -2009, y + 15
+    more.body(geo, 'steel-zinc-plated', m, put(rect(a - 48, a + 48, z - 24, z + 24, 6, 3)), 15, 19, 1)
+    more.body(geo, 'steel-zinc-plated', m, put(rect(a - 24, a + 24, z - 20, z + 20, 5, 3)), 78, 84, 1.5)
+    for hand in (-1, 1):
+        for y0, y1 in ((low + 10, low + 34), (low + 58, low + 34)):
+            p, q = C(a + hand * 14, y0, z), C(a + hand * 118, y1, z)
+            along = (q - p).normalized()
+            for off in (-15, 15):
+                slab(geo, 'steel-zinc-plated', rect(-8, (q - p).length + 8, -10, 10, 8, 4), 2.2, frame(p + C(0, 0, off), along, C(0, 0, 1).cross(along)), holes=[circle(0, 0, 4, 14), circle((q - p).length, 0, 4, 14)])
+        lathe(geo, 'steel-bare', [(7, -19), (7, 19), (0.1, 19)], more.facing(C(a + hand * 118, low + 34, z), C(0, 0, 1)), 18)
+        for y0 in (low + 10, low + 58):
+            lathe(geo, 'steel-bare', [(5, -18), (5, 18), (0.1, 18)], more.facing(C(a + hand * 14, y0, z), C(0, 0, 1)), 14)
+    tube(geo, 'steel-bare', [C(a - 122, low + 34, z), C(a + 130, low + 34, z)], 5, step=200, n=14, ridge=0)
+    slab(geo, 'steel-bare', fillet([(-9, -9), (9, -9), (9, 9), (-9, 9)], 7, 4), 5, frame(C(a + 136, low + 34, z), C(1, 0, 0), C(0, 1, 0)), holes=[circle(0, 0, 5, 16)])
+    node('jack', 'load-floor', C(a, low, z), more.has(geo, 'machined'))
+    # Its handle with the hook, and the wrench for the wheel nuts beside it, along the straight edge.
+    geo = Geo()
+    tube(geo, 'steel-zinc-plated', [C(-250, y + 22, -1966), C(120, y + 22, -1966), C(150, y + 22, -1966), C(164, y + 34, -1966), C(150, y + 42, -1966)], 4.5, step=10, n=12)
+    node('jack-handle', 'load-floor', C(-50, y + 22, -1966), geo)
+    geo = Geo()
+    tube(geo, 'steel-zinc-plated', [C(-236, y + 48, -1966), C(-120, y + 48, -1966), C(-20, y + 48, -1966)], 7, step=8, n=14)
+    lathe(geo, 'steel-zinc-plated', [(9, -2), (14, 6), (14, 30), (11, 30), (11, 12), (0.1, 12)], more.facing(C(-26, y + 48, -1966), C(1, 0, 0)), 6)
+    node('wheel-nut-wrench', 'load-floor', C(-120, y + 48, -1966), geo)
+    # The eyelet: a ring on a thread.
+    geo = Geo()
+    ring = [C(243 + 17 * math.cos(t), y + 78, -2012 + 17 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 25)]
+    loft(geo, 'steel-zinc-plated', [[p + (p - C(243, y + 78, -2012)).normalized() * 5 * math.cos(q) + C(0, 1, 0) * 5 * math.sin(q) for q in np.linspace(0, 2 * math.pi, 10, endpoint=False)] for p in ring])
+    lathe(geo, 'steel-zinc-plated', [(6, 0), (6, 8), (8, 9), (8, 14), (6.4, 15), *[(6.4 if k % 2 else 7.6, 16 + 1.4 * k) for k in range(26)], (0.1, 53)], more.facing(C(243, y + 78, -2030), C(0, 0, -1)), 16)
+    node('towing-eyelet', 'load-floor', C(243, y + 78, -2012), geo)
+    # The compressor in its flat case, with its cable and gauge under a lid.
+    geo = Geo()
+    c, d = 130, -2042
+    more.body(geo, 'plastic-black', m, put(rect(c - 82, c + 82, d - 56, d + 56, 14, 5)), 15, 70, 8, steps=5)
+    slab(geo, 'plastic-black-grained', rect(c - 70, c + 20, d - 44, d + 44, 8, 4), 1.4, frame(C(0, y + 70.6, 0), C(1, 0, 0), C(0, 0, 1)), bevel=0.5)
+    lathe(geo, 'plastic-gray', [(17, 69), (17, 72), (14, 73.5), (0.1, 73.5)], more.facing(C(c + 50, y, d + 22), C(0, 1, 0)), 28)
+    more.label(geo, more.facing(C(c - 25, y + 71.6, d), C(0, 1, 0), C(1, 0, 0)), 'unread-tag', 60)
+    more.has(geo, 'plug', 'bosses')
+    node('tire-repair-compressor', 'load-floor', C(c, y + 40, d), geo)
+    # The bottle of sealant with its hose.
+    geo = Geo()
+    n, b = y + 45, -2074
+    rows = [[C(x, n + r * 0.92 * math.sin(t), b + r * math.cos(t)) for t in np.linspace(0, 2 * math.pi, 28, endpoint=False)] for x, r in ((-214, 8), (-211, 20), (-200, 28), (-190, 29.5), (-90, 29.5), (-78, 27), (-70, 19), (-66, 17))]
+    loft(geo, 'plastic-white', rows)
+    lathe(geo, 'plastic-black', [(21, 0), (21, 20), (18, 23), (0.1, 23)], more.facing(C(-66, n, b), C(1, 0, 0)), 28)
+    tube(geo, 'rubber', [C(-52, n + 18, b), C(-80, n + 33, b + 4), C(-150, n + 33, b + 6), C(-205, n + 27, b - 2)], 4, step=9, n=10)
+    more.label(geo, more.facing(C(-140, n, b + 29.7), C(0, 0, 1), C(-1, 0, 0)), 'unread-warning', 70)
+    node('tire-sealant', 'load-floor', C(-140, n, b), geo)
 
 
 def inner(z):
     """How far from the middle the side trim is at the load floor's height."""
-    line = [(TAIL, 554), (-2086, 562), (-2074, 700), (-2050, WIDEST), (-1990, WIDEST), (-1955, 600), (-1800, 588), (-1760, ARCH + 1), (-1310, ARCH + 1), (-1292, 560), (-1282, 700)]
+    line = [(TAIL, 554), (-2086, 562), (-2074, 700), (-2050, WIDEST + 3), (-1990, WIDEST + 3), (-1955, 600), (-1800, 588), (-1760, ARCH + 1), (-1310, ARCH + 1), (-1292, 560), (-1282, 632)]
     return min(float(np.interp(z, *zip(*line))), wall(TOP, z, 26))
+
+
+CUP = (ARCH + 88, -1345)  # the hole for a cup in the shelf over the wheel arch
 
 
 def trims():
     geo = Geo()
-    zs = [*np.linspace(TAIL, -1755, 40), *np.linspace(-1730, -1310, 14), -1301, -1292, -1287, -1282]
+    zs = [*sorted({*np.linspace(TAIL, -1755, 56).tolist(), -2086, -2074, -2050, -1990, -1955}), *np.linspace(-1740, -1310, 40), -1301, -1294, -1289, -1285, -1282]
     rows = []
     for z in zs:
         x, out = inner(z), wall(1000, z, 62)
-        low = HIGH if z > -1770 else TOP - 18
+        low = HIGH + 22 if z > -1770 else TOP - 18
         shelf = 915 if z > -1880 else 915 + (-1880 - z) * 0.1
         edge = min(x + 30, out - 12)
-        rows.append([(x, low), (x, TOP), (x + 4, shelf - 26), ((x + edge) / 2, shelf - 6), (edge, shelf), (max(edge + 4, out - 14), shelf + 8), (out, shelf + 30), (wall(1090, z, 60), 1090)])
+        # Its foot leans in, the edge over the arch is round, and the shelf falls a bit to the wall.
+        line = fillet([(x - 0.5, low), (x + 0.5, TOP + 10), (x + 9, shelf - 40), (min(x + 26, edge), shelf), (max(edge + 4, out - 14), shelf + 7), (out, shelf + 30), (wall(1090, z, 60), 1090)], [0, 30, 40, 16, 12, 24, 0], 6)
+        run = np.concatenate([[0], np.cumsum([(b - a).length for a, b in zip(line, line[1:])])])
+        at = np.linspace(0, run[-1], 46)
+        rows.append(list(zip(np.interp(at, run, [p.x for p in line]), np.interp(at, run, [p.y for p in line]))))
     verts = [C(x, y, z) for z, row in zip(zs, rows) for x, y in row]
     n = len(rows[0])
-    geo.add(verts, [(k * n + i, k * n + i + 1, (k + 1) * n + i + 1, (k + 1) * n + i) for k in range(len(zs) - 1) for i in range(n - 1)], PLASTIC, sharp=70)
-    # A cup holder on the shelf over the wheel arch, for the third row.
-    lathe(geo, 'plastic-black', [(44, 0), (40, 4), (36, 1)], frame(C(ARCH + 84, 920, -1330), C(1, 0, 0), C(0, 0, -1)), 28)
+    middle = lambda k, i: ((zs[k] + zs[k + 1]) / 2, sum(rows[a][b][0] for a in (k, k + 1) for b in (i, i + 1)) / 4, rows[k][i][1])
+    hole = lambda k, i: (lambda z, x, y: y > 880 and y < 960 and math.hypot(x - CUP[0], z - CUP[1]) < 47)(*middle(k, i))
+    geo.add(verts, [(k * n + i, k * n + i + 1, (k + 1) * n + i + 1, (k + 1) * n + i) for k in range(len(zs) - 1) for i in range(n - 1) if not hole(k, i)], PLASTIC, sharp=70)
+    # Lines where its pieces meet: a panel that hides the belt's lower end, by Toyota UK's photos.
+    face = lambda z, y, lift=0.4: C(float(np.interp(y, [p[1] for p in rows[int(np.argmin(np.abs(np.array(zs) - z)))][:26]], [p[0] for p in rows[int(np.argmin(np.abs(np.array(zs) - z)))][:26]])) - lift, y, z)
+    for line in ([(-1520, 720), (-1535, 780), (-1570, 850), (-1590, 885)], [(-1400, 720), (-1395, 750), (-1370, 768), (-1320, 772)]):
+        tube(geo, 'rubber', [face(z, y) for z, y in line], 0.9, step=10, n=6)
+    for z in (-1360, -1500, -1650):
+        more.clip(geo, 'plastic-white', more.facing(C(inner(z) + 24, 850, z), C(1, 0, 0)))
+    more.has(geo, 'molding', 'ribs')
     node('deck-trim-left', 'load-floor', C(ARCH, TOP, -1400), geo)
     mirrored('mirror-deck-trim', bpy.data.objects['deck-trim-left'], ('left', 'right'), 'load-floor')
 
+    # The plate with the cup holder, set into the shelf.
+    geo = Geo()
+    x0, x1 = ARCH + 34, ARCH + 146
+    m = frame(C(0, 921, 0), C(1, 0, 0), C(0, 0, 1))
+    slab(geo, 'plastic-soft-black', fillet([(x0, -1296), (x1, -1296), (x1, -1500), (x0 + 20, -1560), (x0, -1540)], [18, 16, 20, 14, 22], 6), 7, m, holes=[[Vector((CUP[0] + 40 * math.cos(t), CUP[1] + 40 * math.sin(t))) for t in np.linspace(0, 2 * math.pi, 40, endpoint=False)]], bevel=2.6)
+    revolve(geo, 'plastic-black', [(0, -62), (33, -62), (36, -58), (40.4, 0), (39, 0.5), (34.6, -56), (32, -59.5), (0, -59.5)], more.facing(C(CUP[0], 920, CUP[1]), C(0, 1, 0)), 40)
+    for z in (-1310, -1520):
+        more.clip(geo, 'plastic-black', more.facing(C(x0 + 12, 918, z), C(0, -1, 0)))
+    node('deck-cup-holder-left', 'load-floor', C(CUP[0], 921, CUP[1]), more.has(geo, 'molding', 'ribs'))
+    mirrored('mirror-deck-cup-holder', bpy.data.objects['deck-cup-holder-left'], ('left', 'right'), 'load-floor')
+
+    # The lid in the side wall that leads to the tail lamp's bulbs, with its finger hole.
+    geo = Geo()
+    z, y = -2022, 822
+    x = inner(z) + 6
+    m = more.facing(C(x, y, z), C(-1, 0, 0), C(0, 0, 1))
+    more.body(geo, PLASTIC, m, rect(-30, 30, -18, 18, 7, 5), -1, 3, 1.6, steps=3)
+    for k in range(5):
+        more.rib(geo, PLASTIC, m, (-20, -10 + 4 * k - 2), (20, -10 + 4 * k - 2), 1.2, 2.2, z=3)
+    slab(geo, 'rubber', rect(-9, 9, 9, 14, 2, 4), 0.5, m @ Matrix.Translation((0, 0, 3.1)))
+    node('lamp-service-lid-left', 'load-floor', C(x, y, z), more.has(geo, 'molding', 'clips'))
+    mirrored('mirror-lamp-service-lid', bpy.data.objects['lamp-service-lid-left'], ('left', 'right'), 'load-floor')
+
 
 def small():
+    # The sill: ribs along it take the scratches, and a hollow in its middle lets the lock reach its striker.
     geo = Geo()
-    rows = [(TAIL + 8, TOP - 3), (TAIL - 6, TOP + 2), (TAIL - 48, TOP - 2), (TAIL - 62, TOP - 22), (TAIL - 64, TOP - 70)]
-    loft(geo, PLASTIC, [[C(x, y, z) for z, y in rows] + [C(x, y - 4, z + 3) for z, y in rows[::-1]] for x in np.linspace(-552, 552, 12)])
+    base = [(TAIL + 8, TOP - 3), (TAIL + 2, TOP + 1), (TAIL - 6, TOP + 2)]
+    for k in range(5):
+        z = TAIL - 11 - 8 * k
+        base += [(z, TOP + 2 - 0.5 * k), (z - 1.4, TOP + 3.6 - 0.5 * k), (z - 3.4, TOP + 3.6 - 0.5 * k), (z - 4.8, TOP + 2 - 0.5 * k)]
+    base += [(TAIL - 54, TOP - 3), (TAIL - 60, TOP - 12), (TAIL - 63, TOP - 28), (TAIL - 64, TOP - 70)]
+    dip = lambda x: 1 - ease((abs(x) - 44) / 34)
+    loft(geo, PLASTIC, [[C(x, y - 13 * dip(x) * (TAIL - 58 < z < TAIL - 4), z) for z, y in base] + [C(x, y - 4 - 13 * dip(x) * (TAIL - 58 < z < TAIL - 4), z + 3) for z, y in base[::-1]] for x in sorted({*np.linspace(-552, 552, 40).tolist(), *np.linspace(-84, 84, 25).tolist()})])
+    for x in (-450, -150, 150, 450):
+        more.clip(geo, 'plastic-white', more.facing(C(x, TOP - 6, TAIL - 30), C(0, -1, 0)))
+    more.has(geo, 'pressing', 'molding', 'ribs', 'flange', 'bosses')
     node('tailgate-sill-plate', 'load-floor', C(0, TOP, TAIL - 30), geo)
-    for name, at, way in (('cargo-hook-left-rear', (524, TOP + 2, TAIL + 42), 'up'), ('cargo-hook-left-front', (ARCH - 1, 810, -1700), 'side')):
+    for name, at, way in (('cargo-hook-left-rear', (524, TOP + 2, TAIL + 48), 'up'), ('cargo-hook-left-front', (ARCH + 1, 822, -1430), 'side')):
         geo = Geo()
-        plate = frame(C(*at), C(0, 0, 1), C(1, 0, 0) if way == 'up' else C(0, 1, 0))
-        # Its plate stays, the ring folds down.
-        lathe(geo, 'plastic-black', [(21, 0), (21, 2), (18, 4)], frame(C(*at), C(0, 0, 1), C(1, 0, 0)) if way == 'up' else frame(C(*at), C(0, 1, 0), C(0, 0, 1)), 24)
+        # An oval bowl with its rim stays, the ring folds down into it.
+        m = more.facing(C(*at), C(0, 1, 0) if way == 'up' else C(-1, 0, 0), C(1, 0, 0) if way == 'up' else C(0, 0, 1))
+        more.body(geo, 'plastic-black', m, rect(-21, 21, -31, 31, 19, 8), -1, 2.6, 1.6, steps=4)
+        slab(geo, 'rubber', rect(-17, 17, -27, 27, 16, 8), 0.5, m @ Matrix.Translation((0, 0, 2.7)))
+        more.bolt(geo, m @ Vector((0, 0, 2.6)), m.to_3x3() @ Vector((0, 0, 1)), 6)
+        more.has(geo, 'pressing', 'flange')
         node(name, 'load-floor', C(*at), geo)
         geo = Geo()
         x, y, z = at
         spot = (lambda a, b: (x + b, y + 7, z + a)) if way == 'up' else (lambda a, b: (x - 7, y - b, z + a))
-        bar(geo, 'steel-zinc-plated', [C(*spot(16 * math.cos(t), 16 + 16 * math.sin(t))) for t in np.linspace(-math.pi / 2, 1.5 * math.pi, 17)], 2.6)
-        moving(name.replace('hook', 'ring'), name, spot(0, 0), geo)
+        bar(geo, 'chrome', [C(*spot(15 * math.cos(t), 13 + 14 * math.sin(t))) for t in np.linspace(-math.pi / 2, 1.5 * math.pi, 25)], 3)
+        moving(name.replace('hook', 'ring'), name, spot(0, 0), more.has(geo, 'machined', 'casting'))
         mirrored(f'mirror-{name}', bpy.data.objects[name], ('left', 'right'), 'load-floor')
-    # The luggage cover, rolled up and put away below the boards, where the manual has it.
+
+
+# The luggage cover: stowed below the boards, or behind the second row with its bar hooked in at the tailgate. [up, front] in the car's mm.
+STOWED, HUNG, PULLED = (TOP - 56, TAIL + 74), (893, -1330), 724
+
+
+def luggage_cover():
+    y, z = STOWED
+    way = C(0, HUNG[0] - y, HUNG[1] - z)
+    node('mount-luggage-cover', 'load-floor', C(0, y, z), aim=way)
+    node('luggage-cover', 'mount-luggage-cover', C(0, y, z))
     geo = Geo()
-    y, z = TOP - 56, TAIL + 74
-    tube(geo, PLASTIC, [C(-470, y, z), C(0, y, z), C(470, y, z)], 26, step=200, n=20)
+    # The case: a tube with a flat side, open along its rear for the sheet.
+    outline = [(25 * math.cos(t) - (3 if math.cos(t) < 0 else 0), 25 * math.sin(t)) for t in np.linspace(math.radians(195), math.radians(525), 26)]
+    loft(geo, 'plastic-black', [[C(x, y + b, z + a) for a, b in outline] + [C(x, y + b * 0.88, z + a * 0.88) for a, b in outline[::-1]] for x in (-468, 468)])
     for hand in (-1, 1):
-        block(geo, 'plastic-black', (hand * 484, y, z), (0, 1, 0), (1, 0, 0), (34, 50, 58), 8)
-    block(geo, SKIN, (0, y - 2, z + 31), (0, 1, 0), (1, 0, 0), (900, 10, 34), 2)
-    node('luggage-cover', 'load-floor', C(0, y, z), geo)
+        m = more.facing(C(hand * 467, y, z), C(hand, 0, 0), C(0, 0, 1))
+        more.body(geo, 'plastic-black', m, rect(-29, 29, -27, 27, 9, 5), 0, 22, 4, steps=4)
+        more.body(geo, 'plastic-black', m, rect(-14, 14, -20, 14, 5, 4), 20, 31, 3)
+    more.has(geo, 'molding', 'ribs', 'bosses')
+    node('look-luggage-cover', 'luggage-cover', C(0, y, z), geo)
+    # What rolls up in it.
+    roll = Geo()
+    lathe(roll, 'fabric-black', [(15, -455), (15, 455)], more.facing(C(0, y, z), C(1, 0, 0)), 32)
+    lathe(roll, 'aluminum-machined', [(9, -462), (9, 462), (0.1, 462)], more.facing(C(0, y, z), C(1, 0, 0)), 20)
+    node('mount-luggage-cover-roller', 'luggage-cover', C(0, y, z), aim=C(1, 0, 0))
+    node('luggage-cover-roller', 'mount-luggage-cover-roller', C(0, y, z))
+    node('look-luggage-cover-roller', 'luggage-cover-roller', C(0, y, z), roll)
+    # The flap in front with four straps for the headrests' posts. It folds over the case.
+    hinge = (y + 25, z + 14)
+    flap = Geo()
+    slab(flap, 'fabric-black', rect(-440, 440, 0, 88, 12, 5), 2.4, frame(C(0, hinge[0] + 2, hinge[1]), C(1, 0, 0), C(0, 0, -1)), bevel=0.8)
+    for x in (-330, -130, 130, 330):
+        slab(flap, 'plastic-black', fillet([(-16, -6), (16, -6), (16, 26), (6, 26), (6, 8), (-6, 8), (-6, 26), (-16, 26)], [3, 3, 4, 3, 5, 5, 3, 4], 4), 3, frame(C(x, hinge[0] + 5, hinge[1] - 70), C(1, 0, 0), C(0, 0, -1)), bevel=0.8)
+    more.has(flap, 'stitches')
+    node('mount-luggage-cover-flap', 'luggage-cover', C(0, *hinge), aim=C(1, 0, 0))
+    node('luggage-cover-flap', 'mount-luggage-cover-flap', C(0, *hinge))
+    node('look-luggage-cover-flap', 'luggage-cover-flap', C(0, *hinge), flap)
+    # The bar at the sheet's end, and the sheet between, which gets as long as the bar is pulled.
+    back = z - 40
+    rod = Geo()
+    more.body(rod, 'plastic-black', more.facing(C(0, y - 5, back), C(0, 1, 0), C(1, 0, 0)), rect(-486, 486, -9, 9, 7, 4), 0, 9, 2.5, steps=3)
+    more.body(rod, 'plastic-black', more.facing(C(0, y - 5, back - 12), C(0, 1, 0), C(1, 0, 0)), rect(-50, 50, -14, 10, 10, 5), 1, 8, 2, steps=3)
+    node('mount-luggage-cover-bar', 'luggage-cover', C(0, y, back), aim=C(0, 0, 1))
+    node('luggage-cover-bar', 'mount-luggage-cover-bar', C(0, y, back))
+    node('look-luggage-cover-bar', 'luggage-cover-bar', C(0, y, back), more.has(rod, 'molding', 'bosses', 'ribs'))
+    sheet_ = Geo()
+    loft(sheet_, 'fabric-black', [[C(x, y + b, one) for x, b in ((-462, 0.7), (462, 0.7), (462, -0.7), (-462, -0.7))] for one in np.linspace(z - 23, back + 6, 14)])
+    from kit import flex
+    flex('luggage-cover-sheet', 'load-floor', sheet_, ['luggage-cover', 'luggage-cover-bar'], C(0, y, z - 23), C(0, y, back + 6), straight=True)
+    # The brackets in the side walls that the bar's ends hook into.
+    end = HUNG[1] - 40 - PULLED
+    geo = Geo()
+    x = inner(end) + 10
+    m = more.facing(C(x, HUNG[0] - 4, end), C(-1, 0, 0), C(0, 0, 1))
+    more.body(geo, 'plastic-black', m, rect(-22, 22, -20, 20, 6, 4), -4, 3, 1.5)
+    far = x
+    box(geo, 'plastic-black', -end - 13, -end + 13, -far, -482, HUNG[0] - 18, HUNG[0] - 9, 2)
+    box(geo, 'plastic-black', -end - 13, -end + 13, -489, -482, HUNG[0] - 18, HUNG[0] - 2, 2)
+    node('luggage-cover-bracket-left', 'load-floor', C(x, HUNG[0], end), more.has(geo, 'clips', 'ribs', 'molding'))
+    mirrored('mirror-luggage-cover-bracket', bpy.data.objects['luggage-cover-bracket-left'], ('left', 'right'), 'load-floor')
+    print('luggage cover: way', round(way.length, 1), 'roller', round(math.degrees(PULLED / 15), 1))
 
 
 def build():
     begin((0, 0, 0))
     node('load-floor')
     carpet()
+    mats()
     boards()
     trays()
+    tools()
     trims()
     small()
+    luggage_cover()
 
 
 if __name__ == '__main__':

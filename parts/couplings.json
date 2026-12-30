@@ -2150,18 +2150,18 @@
     "points": {
       "value": [
         [0, 0],
-        [54.78, 59.23],
-        [109.56, 100.31],
-        [164.34, 132.35],
-        [219.12, 155.66],
-        [273.9, 169.87],
-        [328.68, 174.64],
-        [383.46, 169.87],
-        [438.24, 155.66],
-        [493.02, 132.35],
-        [547.79, 100.31],
-        [602.57, 59.23],
-        [657.35, 0]
+        [54.25, 59.23],
+        [108.5, 100.31],
+        [162.75, 132.35],
+        [217.01, 155.66],
+        [271.26, 169.87],
+        [325.51, 174.64],
+        [379.76, 169.87],
+        [434.01, 155.66],
+        [488.26, 132.35],
+        [542.52, 100.31],
+        [596.77, 59.23],
+        [651.02, 0]
       ],
       "source": "reasoning",
       "basis": "estimated",
@@ -2177,18 +2177,18 @@
     "points": {
       "value": [
         [0, 0],
-        [54.78, 0.85],
-        [109.56, 3.2],
-        [164.34, 6.75],
-        [219.12, 11.2],
-        [273.9, 16.25],
-        [328.68, 21.6],
-        [383.46, 26.96],
-        [438.24, 32.01],
-        [493.02, 36.46],
-        [547.79, 40.01],
-        [602.57, 42.36],
-        [657.35, 43.21]
+        [54.25, 0.85],
+        [108.5, 3.2],
+        [162.75, 6.75],
+        [217.01, 11.2],
+        [271.26, 16.25],
+        [325.51, 21.6],
+        [379.76, 26.96],
+        [434.01, 32.01],
+        [488.26, 36.46],
+        [542.52, 40.01],
+        [596.77, 42.36],
+        [651.02, 43.21]
       ],
       "source": "reasoning",
       "basis": "estimated",
@@ -2201,7 +2201,7 @@
     "why": "Its upper end turns a bit, so that it lies in front of the backrest",
     "input": "front-belt-left-pull",
     "output": "front-belt-left-chest-turn",
-    "points": {"value": [[0, 0], [657.35, 26]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
+    "points": {"value": [[0, 0], [651.02, 26]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
   },
   {
     "id": "front-belt-left-upper-by-pull",
@@ -2209,7 +2209,7 @@
     "why": "The belt turns flat onto the chest",
     "input": "front-belt-left-pull",
     "output": "front-belt-left-upper-turn",
-    "points": {"value": [[0, 0], [657.35, 55]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
+    "points": {"value": [[0, 0], [651.02, 55]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
   },
   {
     "id": "front-belt-left-lower-by-pull",
@@ -2217,7 +2217,7 @@
     "why": "The belt turns flat onto the chest",
     "input": "front-belt-left-pull",
     "output": "front-belt-left-lower-turn",
-    "points": {"value": [[0, 0], [657.35, 88]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
+    "points": {"value": [[0, 0], [651.02, 88]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
   },
   {
     "id": "front-belt-left-lap-by-pull",
@@ -2225,29 +2225,29 @@
     "why": "One end of the lap belt turns, so that its middle rises over the thighs",
     "input": "front-belt-left-pull",
     "output": "front-belt-left-lap-turn",
-    "points": {"value": [[0, 0], [657.35, 96]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
+    "points": {"value": [[0, 0], [651.02, 96]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
   },
   {
     "id": "front-belt-left-spool-by-pull",
     "type": "table",
-    "why": "The reel gives out 600 mm",
+    "why": "The reel gives out 589 mm",
     "input": "front-belt-left-pull",
     "output": "front-belt-left-reel-spool-turn",
     "points": {
       "value": [
         [0, 0],
-        [54.78, -61.1],
-        [109.56, -25.4],
-        [164.34, 65.8],
-        [219.12, 190.1],
-        [273.9, 331.9],
-        [328.68, 480.9],
-        [383.46, 631.8],
-        [438.24, 783.1],
-        [493.02, 936],
-        [547.79, 1093.5],
-        [602.57, 1258.9],
-        [657.35, 1431.2]
+        [54.25, -61],
+        [108.5, -25.9],
+        [162.75, 64],
+        [217.01, 186.7],
+        [271.26, 326.4],
+        [325.51, 473],
+        [379.76, 621.3],
+        [434.01, 769.7],
+        [488.26, 919.6],
+        [542.52, 1073.9],
+        [596.77, 1236.1],
+        [651.02, 1405.1]
       ],
       "source": "reasoning",
       "basis": "estimated",
@@ -2305,7 +2305,7 @@
   {
     "id": "front-belt-right-spool-by-pull",
     "type": "table",
-    "why": "The reel gives out 600 mm",
+    "why": "The reel gives out 589 mm",
     "input": "front-belt-right-pull",
     "output": "front-belt-right-reel-spool-turn",
     "like": "front-belt-left-spool-by-pull"
@@ -2348,16 +2348,16 @@
         [0, 0],
         [44.26, 0.65],
         [88.52, 2.44],
-        [132.78, 5.16],
-        [177.04, 8.56],
-        [221.3, 12.41],
-        [265.55, 16.5],
-        [309.81, 20.59],
-        [354.07, 24.45],
-        [398.33, 27.85],
-        [442.59, 30.56],
-        [486.85, 32.35],
-        [531.11, 33]
+        [132.78, 5.14],
+        [177.04, 8.53],
+        [221.3, 12.38],
+        [265.55, 16.45],
+        [309.81, 20.53],
+        [354.07, 24.38],
+        [398.33, 27.77],
+        [442.59, 30.47],
+        [486.85, 32.26],
+        [531.11, 32.91]
       ],
       "source": "reasoning",
       "basis": "estimated",
@@ -2399,24 +2399,24 @@
   {
     "id": "middle-belt-left-spool-by-pull",
     "type": "table",
-    "why": "The reel gives out 495 mm",
+    "why": "The reel gives out 491 mm",
     "input": "middle-belt-left-pull",
     "output": "middle-belt-left-reel-spool-turn",
     "points": {
       "value": [
         [0, 0],
-        [44.26, 9.6],
-        [88.52, 81.9],
-        [132.78, 185.8],
-        [177.04, 304],
-        [221.3, 425.2],
-        [265.55, 542.5],
-        [309.81, 652.8],
-        [354.07, 756.6],
-        [398.33, 857],
-        [442.59, 958.6],
-        [486.85, 1066.7],
-        [531.11, 1181.4]
+        [44.26, 8.6],
+        [88.52, 80.1],
+        [132.78, 183.2],
+        [177.04, 300.7],
+        [221.3, 421.3],
+        [265.55, 537.9],
+        [309.81, 647.5],
+        [354.07, 750.7],
+        [398.33, 850.4],
+        [442.59, 951.3],
+        [486.85, 1058.7],
+        [531.11, 1172.8]
       ],
       "source": "reasoning",
       "basis": "estimated",
@@ -2474,7 +2474,7 @@
   {
     "id": "middle-belt-right-spool-by-pull",
     "type": "table",
-    "why": "The reel gives out 495 mm",
+    "why": "The reel gives out 491 mm",
     "input": "middle-belt-right-pull",
     "output": "middle-belt-right-reel-spool-turn",
     "like": "middle-belt-left-spool-by-pull"
@@ -2757,5 +2757,14 @@
     "input": "third-belt-right-pull",
     "output": "third-belt-right-reel-spool-turn",
     "like": "third-belt-left-spool-by-pull"
+  },
+  {
+    "id": "luggage-cover-roller-by-pull",
+    "type": "linear",
+    "why": "The sheet unrolls as far as the bar is pulled",
+    "input": "luggage-cover-pull",
+    "output": "luggage-cover-roller-turn",
+    "ratio": {"value": 3.8197, "unit": "deg/mm", "source": "reasoning", "basis": "estimated", "why": "A roll of 15 mm radius"},
+    "offset": {"value": 0, "source": "reasoning", "basis": "estimated", "why": "Both are 0 when it’s closed"}
   }
 ]
