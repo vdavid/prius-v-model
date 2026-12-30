@@ -24,6 +24,7 @@ const usage = `Usage, from the repo's root:
   go run ./cmd/parts query -sections
   go run ./cmd/parts check
   go run ./cmd/parts status [-json]
+  go run ./cmd/parts sizes find 43512-42050     (more: sizes -help, and docs/part-sizes.md)
 
 import   fetches the catalog's pages into private/, one every 2.5 seconds, and builds private/catalog.sqlite.
          Stop it any time and run it again: it goes on where it was. -details also reads the lines' own pages,
@@ -48,6 +49,8 @@ func main() {
 		err = runStatus(os.Args[2:])
 	case "check":
 		err = runCheck(os.Args[2:])
+	case "sizes":
+		err = runSizes(os.Args[2:])
 	default:
 		fmt.Fprint(os.Stderr, usage)
 		os.Exit(2)
