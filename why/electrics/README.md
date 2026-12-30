@@ -6,5 +6,5 @@ There's no alternator and no starter motor. The inverter feeds the 12 V side, an
 
 One wire goes to each lamp or motor, and the body's steel is the way back.
 
-- [battery-12v.md](battery-12v.md), [bay-electrics-and-fluids.md](bay-electrics-and-fluids.md), [floor-cable.md](floor-cable.md)
+- [battery-12v.md](battery-12v.md), [bay-electrics-and-fluids.md](bay-electrics-and-fluids.md), [floor-cable.md](floor-cable.md), [computers.md](computers.md)
 - Not modeled yet: wiring, airbags' sensors, the locks' radio, cameras

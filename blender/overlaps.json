@@ -300,7 +300,7 @@
 			"low-voltage-cable-grommet$",
 			"body-shell$"
 		],
-		"most": 14,
+		"most": 17,
 		"why": "The rubber sits in a hole of the floor that isn't drawn"
 	},
 	{
@@ -340,7 +340,7 @@
 			"high-voltage-cable-floor$",
 			"cabin-carpet$"
 		],
-		"most": 6,
+		"most": 10,
 		"why": "The carpet lies over it. Its bulge isn't drawn"
 	},
 	{

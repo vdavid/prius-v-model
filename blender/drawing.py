@@ -8,7 +8,7 @@ Where something is that the catalog draws inside the outline of the whole car, s
     uv run blender/drawing.py 827439D '[[300, 555, "x", 720], [960, 570, "x", -700]]'     # pixels of private/drawings/827439D.png, and a plane that it lies on
     uv run blender/drawing.py --fit                                                        # how well the camera fits its points
 
-All these drawings share one camera, which we fitted to the car's handles, lids, wheels, and emblem: off by 6 pixels on average, so **good to 50 mm across the view**.
+All these drawings share one camera, which we fitted to the car's handles, lids, wheels, and emblem: off by 5 to 15 pixels, only the mirror's by 48, so **good to 50 mm across the view**.
 A drawing says nothing about depth: give a plane, in the car's mm (x left, y up, z front). Another height moves a place, so each line ends with
 how far, per 100 mm. For a new drawing, read both left door handles off it (`blender/grid.sh`), and put them into `HANDLES`.
 """
@@ -20,7 +20,7 @@ from scipy.optimize import least_squares
 from scipy.spatial.transform import Rotation
 
 # Middles of the front and the rear door's handle on the left, in each drawing's own pixels.
-HANDLES = {'827439D': ((411, 509), (666, 631)), '827441C': ((425, 488), (669, 604)), '827438': ((403, 447), (656, 570)), '84F688D': ((601, 327), (817, 435)), '864996A': ((411, 477), (666, 599))}
+HANDLES = {'827439D': ((411, 509), (666, 631)), '827441C': ((425, 488), (669, 604)), '827438': ((403, 447), (656, 570)), '84F688D': ((601, 327), (817, 435)), '864996A': ((416, 486), (660, 607)), '84I211A': ((219, 232), (344, 293))}
 # On 827439D: places in the car (left, up, front) from shape.py, the frame, and what's modeled, and their pixels.
 POINTS = [((858, 326, 1390), (168, 545)), ((858, 326, -1390), (748, 918)), ((854, 893, 28), (411, 509)), ((808, 963, -1100), (666, 631)), ((822, 886, -1607), (798, 732)), ((966, 1072, 887), (252, 355)), ((0, 1022, -2262), (1287, 680)), ((855, 320, -150), (447, 748))]
 CAMERA = [-0.8351, -0.5475, 2.8229, 5.5, 6.7, 5.8, -10.8]  # a start for the fit: rotation, lens, eye in m

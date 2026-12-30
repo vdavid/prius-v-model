@@ -277,3 +277,18 @@ def bracket(geo, mat, points, wide, across, thick=1.6, holes=()):
         n = across.cross((b - a).normalized()).normalized()
         D.bolt(geo, a.lerp(b, share) + n * thick, n, 6, '5T')
     return D.has(geo, 'pressing', 'flange', 'bolts', 'holes')
+
+
+# ---------------------------------------------------------------- Where things stand in the car
+
+FACES = {'rear': ((0, 0, -1), (-1, 0, 0)), 'front': ((0, 0, 1), (1, 0, 0)), 'left': ((1, 0, 0), (0, 0, -1)), 'right': ((-1, 0, 0), (0, 0, 1)), 'up': ((0, 1, 0), (1, 0, 0)), 'down': ((0, -1, 0), (1, 0, 0))}
+
+
+def facing(at, face, turn=0.0):
+    """A place in the car's axes whose z looks to its left, right, front, rear, up, or down, and whose y points up for the first four. `turn` it around z, in degrees."""
+    out, x = FACES[face]
+    out, x = V(out), V(x)
+    y = out.cross(x)
+    place = Matrix((x, y, out)).transposed().to_4x4()
+    place.translation = V(at)
+    return place @ Matrix.Rotation(math.radians(turn), 4, 'Z')

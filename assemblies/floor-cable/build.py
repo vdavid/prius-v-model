@@ -27,7 +27,7 @@ ORANGE = size(23, 'guessed', 'sleeve around both orange cables, as on the invert
 BLACK = size(15.8, 'guessed', 'sleeve of the 12 V cable under the floor')
 INSIDE = size(12.5, 'guessed', 'the same cable inside, in tape')
 PLATE = (-78, 412, 878)
-ROOF = 414.4  # the tunnel's underside there
+ROOF = 412  # the tunnel's underside at the plate's rear edge
 
 
 def orange():
@@ -93,7 +93,7 @@ def black():
     out, floor, cabin = WAY['black-out'], WAY['black-floor'], WAY['black-cabin']
     D.loom(g, [*out[:-1], *floor[2:-1], V((-392, 432, -636))], BLACK, 'plastic-black')
     D.taped(g, cabin, INSIDE)
-    for s in (300, 760, 1180, 1500, 1900):
+    for s in range(200, int(E.length(cabin)) - 60, 380):
         q = E.part_of(cabin, s, s + 30)
         D.tie(g, q[0], V(q[-1]) - V(q[0]), INSIDE + 0.6)
     # Its eye, on the battery's side fuse.
@@ -159,7 +159,7 @@ def build():
         part('high-voltage-cable-tray', root, tray[0], E.trough(Geo(), tray, 32, 27, (0, 0, 1), feet=((90, 1), (250, 1)), clips=3), out=[0, 0, 0.05])
         part('high-voltage-cable-tray-lid', root, tray[-1], E.trough(Geo(), tray, 32, 27, (0, 0, 1), lid=True, clips=3), out=[0, 0, 0.12])
         part('high-voltage-cable-plate', root, PLATE, rubber_plate(), out=[0, -0.06, 0])
-        spots = [(PLATE[0] + 66 * math.sin(math.radians(a)) * s, ROOF - 2, PLATE[2] + 66 * math.cos(math.radians(a))) for a, s in ((30, -1), (150, -1), (270, -1))]
+        spots = [(PLATE[0] + 66 * math.sin(math.radians(a)) * s, ROOF - 3.4, PLATE[2] + 66 * math.cos(math.radians(a))) for a, s in ((30, -1), (150, -1), (270, -1))]
         bolts('high-voltage-cable-plate-nut', root, spots, (0, -1, 0), 'nut-9017906178', way=[0, -0.14, 0])
         part('high-voltage-cable-end', root, (-22, 408, 552), battery_end(), out=[0, 0.05, 0.05])
         part('low-voltage-cable', root, WAY['black-out'][0], black(), out=[0, -0.1, 0])
