@@ -4,7 +4,7 @@
  *   node blender/room.mjs --without wiring                            # reads all assemblies but these into .out/room (20 s). Again after others changed something
  *   uv run blender/room.py free 120,40,90 -300,800,950 [150]          # the nearest place for a box of that size (across, up, along) around a point, and how far off it is
  *   uv run blender/room.py at -300,800,950 …                          # how much room there is at these places, and what's nearest
- *   uv run blender/room.py routes assemblies/wiring/plan.py           # lays all cables of a plan: its docstring says how
+ *   uv run blender/room.py routes assemblies/wiring/harness_ways.py           # lays all cables of a plan: its docstring says how
  *
  * All in the car's millimeters (left, up, front). route.mjs does the same for hoses of the engine bay, finer, and between two ports.
  */

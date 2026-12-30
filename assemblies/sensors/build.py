@@ -454,7 +454,7 @@ def build():
         part('microphone', root, (62, 1447, 330), microphone(56), out=[0, -0.05, 0])
         part('microphone-amplifier', root, (-58, 1447, 330), microphone(-62), out=[0, -0.05, 0])
         twice('front-door-switch', root, (803, 562, -150), door_switch((802.5, 562, -150), (0.97, 0, 0.24)), out=[0.06, 0, 0])
-        twice('rear-door-switch', root, (767, 550, -1038), door_switch((764, 550, -1038), (0.9, 0, 0.44)), out=[0.06, 0, 0.02])
+        twice('rear-door-switch', root, (771, 543, -1044), door_switch((768, 543, -1044), (0.9, 0, 0.44)), out=[0.06, 0, 0.02])
         part('mirror-switch', root, (707, 750, 570), mirror_switch(), out=[0, 0.05, 0])
         part('seat-knob-slide', root, (672, 538, 192), seat_knob((669, 530, 192), 56, 13, 0), out=[0.04, 0, 0])
         part('seat-knob-back', root, (672, 552, 140), seat_knob((669, 552, 143), 40, 12, 80), out=[0.04, 0, 0])

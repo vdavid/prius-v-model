@@ -9,9 +9,12 @@ A plan for `routes` is a Python file that needs no Blender, with
 
     WIRES = {'wire-floor': [Run(radius, [places], …), …]}        # any objects with .name, .radius, .via, and .skip (names of parts that aren't in its way)
 
+The first place of a run may be `('trunk', 0.4)`: 40% along a run that comes before it, where it branches off. A `clear` on a run asks for more room than its radius,
+for a channel around it. Harnesses keep clear of the ones before them in the plan, and runs of one harness may lie on each other.
+
 It writes `routes.json` beside the plan: for each run its line, how long it is, how near it comes to something, and what that is. **A way between two
 given places is a guess**: the shortest that keeps `WISH` away from all, where it can. Places that come from a photo or a drawing are the plan's `via`.
-A place that lies in something moves to the nearest free one, up to 60 mm away, and that's printed. Runs whose input didn't change are kept.
+A place that lies in something, or in a closed box, moves to the nearest one that's free, up to 110 mm away, and that's printed. Runs whose input didn't change are kept.
 """
 import heapq
 import importlib.util
@@ -174,7 +177,32 @@ def thin(line, gap=1.5):
     return np.vstack([thin(line[:k + 1], gap)[:-1], thin(line[k:], gap)])
 
 
-def route(grid, far, names, name, radius, via, skip=(), fixed=True):
+def in_one_room(open_, spots, last=None, reach=110):
+    """Moves places into the free cells that hang together and lie nearest to all of them. Closed boxes and ducts have rooms of their own, and a cable can't leave those.
+    `last`: where the last place may be, when a plug needs more room there.
+    """
+    rooms, count = ndimage.label(open_, np.ones((3, 3, 3)))
+    sizes = np.bincount(rooms.ravel())
+    best = None
+    for k in np.argsort(-sizes[1:])[:12] + 1:
+        cells = np.argwhere(rooms == k)
+        if len(cells) < 30:
+            break
+        found = []
+        for n, p in enumerate(spots):
+            of = np.argwhere((rooms == k) & last) if last is not None and n == len(spots) - 1 else cells
+            if len(of):
+                i = int(((of - p) ** 2).sum(1).argmin())
+                found.append((float(np.linalg.norm(of[i] - p)), of[i]))
+        if len(found) < len(spots) or max(gap for gap, _ in found) * STEP > reach:
+            continue
+        total = sum(gap for gap, _ in found)
+        if best is None or total < best[0]:
+            best = total, [c for _, c in found], [gap for gap, _ in found]
+    return best[1:] if best else (None, None)
+
+
+def route(grid, far, names, name, radius, via, skip=(), fixed=True, thick=0.0, branch=False, end=0.0, laid=None):
     """One cable through `via`. Its two ends stay where they are, even inside a plug's socket."""
     if skip:
         shut = np.isin(grid, [k for k, one in enumerate(names) if one in skip])
@@ -183,23 +211,28 @@ def route(grid, far, names, name, radius, via, skip=(), fixed=True):
         box = tuple(slice(a, b) for a, b in zip(lo, hi))
         far = far.copy()
         far[box] = ndimage.distance_transform_edt((grid[box] == 0) | shut[box]) * STEP
-    need = radius + 2.0
-    stops, said = [], []
-    for i, p in enumerate(via):
-        c = np.array(cell(p))
-        if far[tuple(c)] < need:
-            n = int(66 / STEP)
-            lo, hi = np.maximum(c - n, 0), np.minimum(c + n + 1, SHAPE)
-            spots = np.argwhere(far[lo[0]:hi[0], lo[1]:hi[1], lo[2]:hi[2]] >= need) + lo
-            if not len(spots):
-                said.append(f'no room at {p}')
-                return None, said
-            gaps = np.linalg.norm(spots - c, axis=1)
-            k = int(gaps.argmin())
-            if gaps[k] * STEP > 14:
-                said.append(f'{[round(v) for v in p]} moved by {gaps[k] * STEP:.0f} from {nearest(grid, names, p, 24)}')
-            c = spots[k]
-        stops.append(tuple(int(v) for v in c))
+        if laid is not None:
+            np.minimum(far[box], laid[box], out=far[box])
+    lo = np.maximum(np.min([cell(np.array(p) - 160) for p in via], 0), 0)
+    hi = np.max([cell(np.array(p) + 160) for p in via], 0) + 1
+    piece = far[lo[0]:hi[0], lo[1]:hi[1], lo[2]:hi[2]]
+    said = []
+    # With all the room it wants, else with less and less.
+    for need in dict.fromkeys((radius + 3.0, min(radius, thick / 2) + 3.0, min(radius, thick / 2) + 0.5)):
+        spots = [np.array(cell(p)) - lo for p in via]
+        stops, moves = in_one_room(piece >= need, spots, piece >= end + 2) if end > need else (None, None)
+        if not stops:
+            stops, moves = in_one_room(piece >= need, spots)
+        if stops:
+            break
+    else:
+        return None, [f'its places aren\'t in one room: ' + ', '.join(f'{[round(v) for v in p]} beside {nearest(grid, names, p, 24)}' for p in via)]
+    if need < radius + 3:
+        said.append(f'only {need:.1f} mm of room around its middle')
+    for p, gap in zip(via, moves):
+        if gap * STEP > 26:
+            said.append(f'{[round(v) for v in p]} moved by {gap * STEP:.0f} from {nearest(grid, names, p, 24)}')
+    stops = [tuple(int(v) for v in np.array(c) + lo) for c in stops]
     whole = []
     for a, b in zip(stops, stops[1:]):
         if a == b:
@@ -222,10 +255,34 @@ def route(grid, far, names, name, radius, via, skip=(), fixed=True):
     line = smooth(whole, far, need)
     line = thin(line)
     if fixed:
-        # The true ends, where they had to move to find room.
+        # A branch starts on its trunk, and an end that hardly moved stays where the plan has it.
         head, tail = np.array(via[0], float), np.array(via[-1], float)
+        if moves[-1] * STEP > 7:
+            tail = line[-1]
+        if moves[0] * STEP > 7 and not branch:
+            head = line[0]
         line = np.vstack([[head] if np.linalg.norm(line[0] - head) > 1 else np.empty((0, 3)), line, [tail] if np.linalg.norm(line[-1] - tail) > 1 else np.empty((0, 3))])
     return line, said
+
+
+def share(line, part):
+    """The place `part` (0 to 1) along a line."""
+    line = np.array(line)
+    far = np.r_[0, np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))]
+    return [float(np.interp(part * far[-1], far, line[:, k])) for k in range(3)]
+
+
+def fill(far, line, radius, reach=48.0):
+    """Tells the grid of distances about a finished cable."""
+    for a, b in zip(line, line[1:]):
+        lo, hi = np.maximum(np.array(cell(np.minimum(a, b) - reach)), 0), np.array(cell(np.maximum(a, b) + reach)) + 1
+        axes = [LOW[k] + (np.arange(lo[k], hi[k]) + 0.5) * STEP for k in range(3)]
+        at = np.stack(np.meshgrid(*axes, indexing='ij'), -1)
+        way = b - a
+        t = np.clip(((at - a) @ way) / max(way @ way, 1e-9), 0, 1)
+        gap = np.linalg.norm(at - a - t[..., None] * way, axis=-1) - radius
+        box = tuple(slice(x, y) for x, y in zip(lo, hi))
+        np.minimum(far[box], gap, out=far[box])
 
 
 def routes(file):
@@ -234,22 +291,34 @@ def routes(file):
     sys.modules['plan'] = plan
     spec.loader.exec_module(plan)
     grid, far, names = grids()
+    laid = np.full(far.shape, 1e3, np.float32)
     kept = os.path.join(os.path.dirname(file), 'routes.json')
     had = json.load(open(kept, encoding='utf8')) if os.path.exists(kept) and '--again' not in sys.argv else {}
-    out, bad = {}, 0
+    out, bad, forks = {}, 0, set()
     for wire, runs in plan.WIRES.items():
         for run in runs:
+            if isinstance(run.via[0][0], str):
+                if run.via[0][0] not in out:
+                    print(f'{run.name}: {run.via[0][0]} has no way yet')
+                    bad += 1
+                    continue
+                forks.add(run.name)
+                run.via[0] = share(out[run.via[0][0]]['line'], run.via[0][1])
             key = json.dumps([run.radius, [[round(float(v), 1) for v in p] for p in run.via], sorted(run.skip)])
             if had.get(run.name, {}).get('key') == key:
                 out[run.name] = had[run.name]
                 continue
-            line, said = route(grid, far, names, run.name, run.radius, run.via, run.skip)
+            line, said = route(grid, far, names, run.name, run.radius, run.via, run.skip, thick=getattr(run, 'thick', run.radius * 2), branch=run.name in forks, end=max(getattr(run, 'end', ())[:2] or (0,)) / 2, laid=laid)
             for one in said:
                 print(f'{run.name}: {one}')
             if line is None:
                 bad += 1
                 continue
             out[run.name] = {'key': key, 'long': round(float(np.linalg.norm(np.diff(line, axis=0), axis=1).sum())), 'line': [[round(float(v), 1) for v in p] for p in line]}
+        for run in runs:
+            if run.name in out:
+                for one in (far, laid):
+                    fill(one, np.array(out[run.name]['line']), run.radius)
     with open(kept, 'w', encoding='utf8') as to:
         to.write('{\n' + ',\n'.join(f'{json.dumps(k)}: {json.dumps(v)}' for k, v in out.items()) + '\n}\n')
     print(f'{len(out)} runs, {sum(one["long"] for one in out.values()) / 1000:.1f} m, {bad} without a way')

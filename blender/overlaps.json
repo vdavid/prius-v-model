@@ -393,10 +393,1330 @@
 	},
 	{
 		"pair": [
-			"inverter-hose-5$",
-			"front-crossmember$"
+			"grommet-",
+			"body-shell$"
 		],
-		"most": 5,
-		"why": "Open: the member is measured in a photo from below (± 8 mm), and the hose's way under the radiator is by eye. The hose has to give way"
+		"most": 18,
+		"why": "The rubber sits in a hole of the wall that isn't drawn"
+	},
+	{
+		"pair": [
+			"floor-wire",
+			"cabin-carpet$"
+		],
+		"most": 12,
+		"why": "It lies under the carpet, whose bulge isn't drawn"
+	},
+	{
+		"pair": [
+			"dash-wire$",
+			"cabin-carpet$"
+		],
+		"most": 12,
+		"why": "It lies under the carpet, whose bulge isn't drawn"
+	},
+	{
+		"pair": [
+			"seat-wire-",
+			"cabin-carpet$"
+		],
+		"most": 12,
+		"why": "It lies under the carpet, whose bulge isn't drawn"
+	},
+	{
+		"pair": [
+			"low-voltage-cable$",
+			"cabin-carpet$"
+		],
+		"most": 12,
+		"why": "It lies under the carpet, whose bulge isn't drawn"
+	},
+	{
+		"pair": [
+			"roof-wire$",
+			"roof-pad-front$"
+		],
+		"most": 10,
+		"why": "Soft foam gives way to the wires"
+	},
+	{
+		"pair": [
+			"antenna-cord-roof$",
+			"roof-pad-front$"
+		],
+		"most": 10,
+		"why": "Soft foam gives way to the wires"
+	},
+	{
+		"pair": [
+			"front-belt-right-guide",
+			"rear-door-opening-seal"
+		],
+		"most": 8.0,
+		"why": "The body’s seal lies over the edges of trims and guides with a soft lip, which is drawn as a round tube"
+	},
+	{
+		"pair": [
+			"front-belt-left-guide",
+			"rear-door-opening-seal"
+		],
+		"most": 8.0,
+		"why": "The body’s seal lies over the edges of trims and guides with a soft lip, which is drawn as a round tube"
+	},
+	{
+		"pair": [
+			"dash-pad",
+			"windshield$"
+		],
+		"most": 6.1,
+		"why": "Open: the dashboard’s and the glass’s edges are by eye, ± 10"
+	},
+	{
+		"pair": [
+			"middle-belt-right-guide",
+			"rear-door-opening-seal"
+		],
+		"most": 5.9,
+		"why": "The body’s seal lies over the edges of trims and guides with a soft lip, which is drawn as a round tube"
+	},
+	{
+		"pair": [
+			"middle-belt-left-guide",
+			"rear-door-opening-seal"
+		],
+		"most": 5.9,
+		"why": "The body’s seal lies over the edges of trims and guides with a soft lip, which is drawn as a round tube"
+	},
+	{
+		"pair": [
+			"front-belt",
+			"rear-door-opening-seal"
+		],
+		"most": 5.6,
+		"why": "The body’s seal lies over the edges of trims and guides with a soft lip, which is drawn as a round tube"
+	},
+	{
+		"pair": [
+			"windshield$",
+			"wiper-blade"
+		],
+		"most": 5.6,
+		"why": "Open: the dashboard’s and the glass’s edges are by eye, ± 10"
+	},
+	{
+		"pair": [
+			"rear-door-left$",
+			"rear-door-hinge-upper-door-half"
+		],
+		"most": 5.5,
+		"why": "Bolted to it through the folded edge. Hinges are guessed to ± 30 mm"
+	},
+	{
+		"pair": [
+			"rear-door-right$",
+			"rear-door-hinge-upper-door-half"
+		],
+		"most": 5.5,
+		"why": "Bolted to it through the folded edge. Hinges are guessed to ± 30 mm"
+	},
+	{
+		"pair": [
+			"pillar-center",
+			"rear-door-opening-seal"
+		],
+		"most": 5.5,
+		"why": "The body’s seal lies over the edges of trims and guides with a soft lip, which is drawn as a round tube"
+	},
+	{
+		"pair": [
+			"front-door-opening-seal",
+			"pillar-center"
+		],
+		"most": 5.4,
+		"why": "The body’s seal lies over the edges of trims and guides with a soft lip, which is drawn as a round tube"
+	},
+	{
+		"pair": [
+			"rear-door-inner-frame",
+			"rear-door-lock"
+		],
+		"most": 5.4,
+		"why": "Built into it: the hole or seat for it is simpler than the real one"
+	},
+	{
+		"pair": [
+			"middle-belt",
+			"rear-door-opening-seal"
+		],
+		"most": 5.3,
+		"why": "The body’s seal lies over the edges of trims and guides with a soft lip, which is drawn as a round tube"
+	},
+	{
+		"pair": [
+			"front-door-opening-seal",
+			"pillar-front-leg"
+		],
+		"most": 5.3,
+		"why": "The body’s seal lies over the edges of trims and guides with a soft lip, which is drawn as a round tube"
+	},
+	{
+		"pair": [
+			"rear-door-seal",
+			"sill-plate-outside-rear"
+		],
+		"most": 5.3,
+		"why": "Rubber that’s pressed, drawn at its free size"
+	},
+	{
+		"pair": [
+			"front-door-seal",
+			"rear-door-hinge-lower-body-half"
+		],
+		"most": 5.3,
+		"why": "Rubber that’s pressed, drawn at its free size"
+	},
+	{
+		"pair": [
+			"dash-pad",
+			"front-door-opening-seal"
+		],
+		"most": 5.2,
+		"why": "The body’s seal lies over the edges of trims and guides with a soft lip, which is drawn as a round tube"
+	},
+	{
+		"pair": [
+			"rear-door-glass-guide-front",
+			"rear-door-seal"
+		],
+		"most": 5.2,
+		"why": "Rubber that’s pressed, drawn at its free size"
+	},
+	{
+		"pair": [
+			"rear-door-seal",
+			"rear-door-striker"
+		],
+		"most": 5.1,
+		"why": "Rubber that’s pressed, drawn at its free size"
+	},
+	{
+		"pair": [
+			"front-door-check-strap-box",
+			"front-door-seal"
+		],
+		"most": 5.1,
+		"why": "Rubber that’s pressed, drawn at its free size"
+	},
+	{
+		"pair": [
+			"front-door-inner-lock-knob",
+			"front-door-lining"
+		],
+		"most": 5.1,
+		"why": "Built into it: the hole or seat for it is simpler than the real one"
+	},
+	{
+		"pair": [
+			"front-door-opening-seal",
+			"pillar-front"
+		],
+		"most": 5.1,
+		"why": "The body’s seal lies over the edges of trims and guides with a soft lip, which is drawn as a round tube"
+	},
+	{
+		"pair": [
+			"rear-door-handle-lever",
+			"rear-door-lock"
+		],
+		"most": 5.1,
+		"why": "Built into it: the hole or seat for it is simpler than the real one"
+	},
+	{
+		"pair": [
+			"rear-door-inner-frame",
+			"rear-door-window-motor"
+		],
+		"most": 4.9,
+		"why": "Open: how deep the lifter stands is only known to ± 15 mm, and no photo shows it from the side"
+	},
+	{
+		"pair": [
+			"dash-side-vent",
+			"front-door-lining"
+		],
+		"most": 4.8,
+		"why": "Open: the dashboard’s and the glass’s edges are by eye, ± 10"
+	},
+	{
+		"pair": [
+			"front-belt-right-reel",
+			"rear-door-opening-seal"
+		],
+		"most": 4.4,
+		"why": "The body’s seal lies over the edges of trims and guides with a soft lip, which is drawn as a round tube"
+	},
+	{
+		"pair": [
+			"front-belt-left-reel",
+			"rear-door-opening-seal"
+		],
+		"most": 4.4,
+		"why": "The body’s seal lies over the edges of trims and guides with a soft lip, which is drawn as a round tube"
+	},
+	{
+		"pair": [
+			"rear-door-left$",
+			"rear-door-hinge-upper-body-half"
+		],
+		"most": 4.3,
+		"why": "Bolted to it through the folded edge. Hinges are guessed to ± 30 mm"
+	},
+	{
+		"pair": [
+			"rear-door-right$",
+			"rear-door-hinge-upper-body-half"
+		],
+		"most": 4.3,
+		"why": "Bolted to it through the folded edge. Hinges are guessed to ± 30 mm"
+	},
+	{
+		"pair": [
+			"front-door-seal",
+			"sill-plate-outside-front"
+		],
+		"most": 4.2,
+		"why": "Rubber that’s pressed, drawn at its free size"
+	},
+	{
+		"pair": [
+			"headlining",
+			"rear-door-opening-seal"
+		],
+		"most": 4.1,
+		"why": "The body’s seal lies over the edges of trims and guides with a soft lip, which is drawn as a round tube"
+	},
+	{
+		"pair": [
+			"front-door-opening-seal",
+			"headlining"
+		],
+		"most": 4.1,
+		"why": "The body’s seal lies over the edges of trims and guides with a soft lip, which is drawn as a round tube"
+	},
+	{
+		"pair": [
+			"front-door-left$",
+			"front-door-hinge-upper-body-half"
+		],
+		"most": 3.9,
+		"why": "Bolted to it through the folded edge. Hinges are guessed to ± 30 mm"
+	},
+	{
+		"pair": [
+			"front-door-right$",
+			"front-door-hinge-upper-body-half"
+		],
+		"most": 3.9,
+		"why": "Bolted to it through the folded edge. Hinges are guessed to ± 30 mm"
+	},
+	{
+		"pair": [
+			"front-door-seal",
+			"front-door-striker"
+		],
+		"most": 3.9,
+		"why": "Rubber that’s pressed, drawn at its free size"
+	},
+	{
+		"pair": [
+			"front-door-left$",
+			"front-door-hinge-door-bolt"
+		],
+		"most": 3.9,
+		"why": "Bolted to it through the folded edge. Hinges are guessed to ± 30 mm"
+	},
+	{
+		"pair": [
+			"front-door-right$",
+			"front-door-hinge-door-bolt"
+		],
+		"most": 3.9,
+		"why": "Bolted to it through the folded edge. Hinges are guessed to ± 30 mm"
+	},
+	{
+		"pair": [
+			"rear-door-left$",
+			"rear-door-hinge-lower-door-half"
+		],
+		"most": 3.8,
+		"why": "Bolted to it through the folded edge. Hinges are guessed to ± 30 mm"
+	},
+	{
+		"pair": [
+			"rear-door-right$",
+			"rear-door-hinge-lower-door-half"
+		],
+		"most": 3.8,
+		"why": "Bolted to it through the folded edge. Hinges are guessed to ± 30 mm"
+	},
+	{
+		"pair": [
+			"curtain-airbag",
+			"side-panel-left$"
+		],
+		"most": 3.7,
+		"why": "A trim that lies on it. Both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"curtain-airbag",
+			"side-panel-right$"
+		],
+		"most": 3.7,
+		"why": "A trim that lies on it. Both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"middle-belt",
+			"rear-door-inner-frame"
+		],
+		"most": 3.7,
+		"why": "A trim that lies on it. Both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"front-door-left$",
+			"front-door-hinge-upper-door-half"
+		],
+		"most": 3.6,
+		"why": "Bolted to it through the folded edge. Hinges are guessed to ± 30 mm"
+	},
+	{
+		"pair": [
+			"front-door-right$",
+			"front-door-hinge-upper-door-half"
+		],
+		"most": 3.6,
+		"why": "Bolted to it through the folded edge. Hinges are guessed to ± 30 mm"
+	},
+	{
+		"pair": [
+			"front-door-lining",
+			"front-door-striker"
+		],
+		"most": 3.5,
+		"why": "The bar stands in a notch of the door’s edge that isn’t cut out"
+	},
+	{
+		"pair": [
+			"front-door-glass-run",
+			"front-door-striker"
+		],
+		"most": 3.3,
+		"why": "The window’s rubber channel is held between frame, skin, and lining"
+	},
+	{
+		"pair": [
+			"front-door-lining",
+			"front-door-seal"
+		],
+		"most": 3.1,
+		"why": "Rubber that’s pressed, drawn at its free size"
+	},
+	{
+		"pair": [
+			"rear-door-glass-run",
+			"rear-door-lining"
+		],
+		"most": 3.1,
+		"why": "The window’s rubber channel is held between frame, skin, and lining"
+	},
+	{
+		"pair": [
+			"front-door-inner-handle",
+			"front-door-lifter-cross-arm"
+		],
+		"most": 3.1,
+		"why": "Open: how deep the lifter stands is only known to ± 15 mm, and no photo shows it from the side"
+	},
+	{
+		"pair": [
+			"front-door-left$",
+			"front-door-glass-run"
+		],
+		"most": 3.1,
+		"why": "The window’s rubber channel is held between frame, skin, and lining"
+	},
+	{
+		"pair": [
+			"front-door-right$",
+			"front-door-glass-run"
+		],
+		"most": 3.1,
+		"why": "The window’s rubber channel is held between frame, skin, and lining"
+	},
+	{
+		"pair": [
+			"rear-door-left$",
+			"rear-door-glass-run"
+		],
+		"most": 3.1,
+		"why": "The window’s rubber channel is held between frame, skin, and lining"
+	},
+	{
+		"pair": [
+			"rear-door-right$",
+			"rear-door-glass-run"
+		],
+		"most": 3.1,
+		"why": "The window’s rubber channel is held between frame, skin, and lining"
+	},
+	{
+		"pair": [
+			"front-door-armrest-plate",
+			"front-door-lifter-cross-arm"
+		],
+		"most": 3.1,
+		"why": "Open: how deep the lifter stands is only known to ± 15 mm, and no photo shows it from the side"
+	},
+	{
+		"pair": [
+			"front-door-glass-run",
+			"front-door-inner-frame"
+		],
+		"most": 3.1,
+		"why": "The window’s rubber channel is held between frame, skin, and lining"
+	},
+	{
+		"pair": [
+			"rear-door-left$",
+			"rear-door-hinge-door-bolt"
+		],
+		"most": 3.1,
+		"why": "Bolted to it through the folded edge. Hinges are guessed to ± 30 mm"
+	},
+	{
+		"pair": [
+			"rear-door-right$",
+			"rear-door-hinge-door-bolt"
+		],
+		"most": 3.1,
+		"why": "Bolted to it through the folded edge. Hinges are guessed to ± 30 mm"
+	},
+	{
+		"pair": [
+			"front-door-glass-run",
+			"front-door-lining"
+		],
+		"most": 3.0,
+		"why": "The window’s rubber channel is held between frame, skin, and lining"
+	},
+	{
+		"pair": [
+			"front-door-lifter-cross-arm",
+			"front-door-window-key"
+		],
+		"most": 3.0,
+		"why": "Open: how deep the lifter stands is only known to ± 15 mm, and no photo shows it from the side"
+	},
+	{
+		"pair": [
+			"rear-door-inner-frame",
+			"rear-door-seal"
+		],
+		"most": 2.9,
+		"why": "Rubber that’s pressed, drawn at its free size"
+	},
+	{
+		"pair": [
+			"hood$",
+			"hood-seal"
+		],
+		"most": 2.8,
+		"why": "Rubber that’s pressed, drawn at its free size"
+	},
+	{
+		"pair": [
+			"front-door-inner-frame",
+			"front-door-seal"
+		],
+		"most": 2.8,
+		"why": "Rubber that’s pressed, drawn at its free size"
+	},
+	{
+		"pair": [
+			"fuel-lid-cable",
+			"rear-door-lining"
+		],
+		"most": 2.8,
+		"why": "The cable lies on it. Its way is by eye"
+	},
+	{
+		"pair": [
+			"front-door-lifter-arm",
+			"front-door-window-switch"
+		],
+		"most": 2.7,
+		"why": "Open: how deep the lifter stands is only known to ± 15 mm, and no photo shows it from the side"
+	},
+	{
+		"pair": [
+			"front-door-lock",
+			"front-door-striker"
+		],
+		"most": 2.7,
+		"why": "The bar stands in a notch of the door’s edge that isn’t cut out"
+	},
+	{
+		"pair": [
+			"rear-door-lock",
+			"rear-door-striker"
+		],
+		"most": 2.7,
+		"why": "The bar stands in a notch of the door’s edge that isn’t cut out"
+	},
+	{
+		"pair": [
+			"rear-door-inner-lock-knob",
+			"rear-door-lining"
+		],
+		"most": 2.7,
+		"why": "Built into it: the hole or seat for it is simpler than the real one"
+	},
+	{
+		"pair": [
+			"front-door-inner-frame",
+			"front-door-lock"
+		],
+		"most": 2.6,
+		"why": "Built into it: the hole or seat for it is simpler than the real one"
+	},
+	{
+		"pair": [
+			"rear-door-lining",
+			"rear-door-speaker"
+		],
+		"most": 2.6,
+		"why": "Built into it: the hole or seat for it is simpler than the real one"
+	},
+	{
+		"pair": [
+			"front-door-lining",
+			"front-door-speaker"
+		],
+		"most": 2.6,
+		"why": "Built into it: the hole or seat for it is simpler than the real one"
+	},
+	{
+		"pair": [
+			"rear-door-lining",
+			"rear-door-opening-seal"
+		],
+		"most": 2.6,
+		"why": "The body’s seal lies over the edges of trims and guides with a soft lip, which is drawn as a round tube"
+	},
+	{
+		"pair": [
+			"headlining",
+			"side-panel-left$"
+		],
+		"most": 2.6,
+		"why": "A trim that lies on it. Both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"headlining",
+			"side-panel-right$"
+		],
+		"most": 2.6,
+		"why": "A trim that lies on it. Both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"rear-door-glass-run",
+			"rear-door-seal"
+		],
+		"most": 2.5,
+		"why": "Rubber that’s pressed, drawn at its free size"
+	},
+	{
+		"pair": [
+			"front-door-cable",
+			"front-door-lock-cable"
+		],
+		"most": 2.5,
+		"why": "The cable lies on it. Its way is by eye"
+	},
+	{
+		"pair": [
+			"rear-door-cable",
+			"rear-door-lifter-cross-arm"
+		],
+		"most": 2.4,
+		"why": "The cable lies on it. Its way is by eye"
+	},
+	{
+		"pair": [
+			"rear-door-lifter-cross-arm",
+			"rear-door-lock-cable"
+		],
+		"most": 2.4,
+		"why": "The cable lies on it. Its way is by eye"
+	},
+	{
+		"pair": [
+			"rear-door-cable",
+			"rear-door-lock-cable"
+		],
+		"most": 2.4,
+		"why": "The cable lies on it. Its way is by eye"
+	},
+	{
+		"pair": [
+			"deck-trim",
+			"tail-lamp-inside"
+		],
+		"most": 2.4,
+		"why": "A trim that lies on it. Both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"rear-door-lifter-arm",
+			"rear-door-lifter-rail"
+		],
+		"most": 2.4,
+		"why": "Open: how deep the lifter stands is only known to ± 15 mm, and no photo shows it from the side"
+	},
+	{
+		"pair": [
+			"rear-door-lifter-cross-arm",
+			"rear-door-lifter-rail"
+		],
+		"most": 2.4,
+		"why": "Open: how deep the lifter stands is only known to ± 15 mm, and no photo shows it from the side"
+	},
+	{
+		"pair": [
+			"rear-door-left$",
+			"rear-door-check-strap"
+		],
+		"most": 2.4,
+		"why": "Bolted to it through the folded edge. Hinges are guessed to ± 30 mm"
+	},
+	{
+		"pair": [
+			"rear-door-right$",
+			"rear-door-check-strap"
+		],
+		"most": 2.4,
+		"why": "Bolted to it through the folded edge. Hinges are guessed to ± 30 mm"
+	},
+	{
+		"pair": [
+			"front-door-lifter-arm",
+			"front-door-lifter-rail"
+		],
+		"most": 2.4,
+		"why": "Open: how deep the lifter stands is only known to ± 15 mm, and no photo shows it from the side"
+	},
+	{
+		"pair": [
+			"front-door-lifter-cross-arm",
+			"front-door-lifter-rail"
+		],
+		"most": 2.4,
+		"why": "Open: how deep the lifter stands is only known to ± 15 mm, and no photo shows it from the side"
+	},
+	{
+		"pair": [
+			"rear-door-inner-frame",
+			"rear-door-lock-cable"
+		],
+		"most": 2.4,
+		"why": "The cable lies on it. Its way is by eye"
+	},
+	{
+		"pair": [
+			"front-door-cable",
+			"front-door-inner-frame"
+		],
+		"most": 2.4,
+		"why": "The cable lies on it. Its way is by eye"
+	},
+	{
+		"pair": [
+			"front-door-inner-frame",
+			"front-door-lock-cable"
+		],
+		"most": 2.3,
+		"why": "The cable lies on it. Its way is by eye"
+	},
+	{
+		"pair": [
+			"rear-door-cable",
+			"rear-door-inner-frame"
+		],
+		"most": 2.3,
+		"why": "The cable lies on it. Its way is by eye"
+	},
+	{
+		"pair": [
+			"front-door-armrest-plate",
+			"front-door-lifter-arm"
+		],
+		"most": 2.2,
+		"why": "Open: how deep the lifter stands is only known to ± 15 mm, and no photo shows it from the side"
+	},
+	{
+		"pair": [
+			"front-lower-grille",
+			"front-lower-panel"
+		],
+		"most": 2.1,
+		"why": "Clipped to each other"
+	},
+	{
+		"pair": [
+			"front-door-inner-frame",
+			"front-door-lock-pawl"
+		],
+		"most": 2.1,
+		"why": "Built into it: the hole or seat for it is simpler than the real one"
+	},
+	{
+		"pair": [
+			"front-door-film",
+			"front-door-lock-cable"
+		],
+		"most": 2.1,
+		"why": "The cable lies on it. Its way is by eye"
+	},
+	{
+		"pair": [
+			"rear-door-inner-frame",
+			"rear-door-striker"
+		],
+		"most": 2.1,
+		"why": "The bar stands in a notch of the door’s edge that isn’t cut out"
+	},
+	{
+		"pair": [
+			"front-door-glass-guide-rear",
+			"front-door-striker"
+		],
+		"most": 2.1,
+		"why": "The bar stands in a notch of the door’s edge that isn’t cut out"
+	},
+	{
+		"pair": [
+			"front-door-inner-frame",
+			"front-door-striker"
+		],
+		"most": 2.1,
+		"why": "The bar stands in a notch of the door’s edge that isn’t cut out"
+	},
+	{
+		"pair": [
+			"rear-door-lining",
+			"rear-door-striker"
+		],
+		"most": 2.1,
+		"why": "The bar stands in a notch of the door’s edge that isn’t cut out"
+	},
+	{
+		"pair": [
+			"reversing-lamp",
+			"tail-lamp-inside"
+		],
+		"most": 2.0,
+		"why": "Built into it: the hole or seat for it is simpler than the real one"
+	},
+	{
+		"pair": [
+			"front-door-lifter-cross-arm",
+			"front-door-window-switch"
+		],
+		"most": 2.0,
+		"why": "Open: how deep the lifter stands is only known to ± 15 mm, and no photo shows it from the side"
+	},
+	{
+		"pair": [
+			"rear-door-inner-frame",
+			"rear-door-lock-pawl"
+		],
+		"most": 2.0,
+		"why": "Built into it: the hole or seat for it is simpler than the real one"
+	},
+	{
+		"pair": [
+			"rear-door-speaker",
+			"rear-door-window-motor"
+		],
+		"most": 2.0,
+		"why": "Open: how deep the lifter stands is only known to ± 15 mm, and no photo shows it from the side"
+	},
+	{
+		"pair": [
+			"rear-door-cable",
+			"rear-door-film"
+		],
+		"most": 2.0,
+		"why": "The cable lies on it. Its way is by eye"
+	},
+	{
+		"pair": [
+			"front-door-left$",
+			"front-door-hinge-lower-door-half"
+		],
+		"most": 2.0,
+		"why": "Bolted to it through the folded edge. Hinges are guessed to ± 30 mm"
+	},
+	{
+		"pair": [
+			"front-door-right$",
+			"front-door-hinge-lower-door-half"
+		],
+		"most": 2.0,
+		"why": "Bolted to it through the folded edge. Hinges are guessed to ± 30 mm"
+	},
+	{
+		"pair": [
+			"rear-door-lock-pawl",
+			"rear-door-seal"
+		],
+		"most": 1.9,
+		"why": "Rubber that’s pressed, drawn at its free size"
+	},
+	{
+		"pair": [
+			"rear-door-film",
+			"rear-door-lock-cable"
+		],
+		"most": 1.9,
+		"why": "The cable lies on it. Its way is by eye"
+	},
+	{
+		"pair": [
+			"rear-door-inner-frame",
+			"rear-door-speaker"
+		],
+		"most": 1.9,
+		"why": "Built into it: the hole or seat for it is simpler than the real one"
+	},
+	{
+		"pair": [
+			"rear-door-left$",
+			"rear-door-hinge-lower-body-half"
+		],
+		"most": 1.9,
+		"why": "Bolted to it through the folded edge. Hinges are guessed to ± 30 mm"
+	},
+	{
+		"pair": [
+			"rear-door-right$",
+			"rear-door-hinge-lower-body-half"
+		],
+		"most": 1.9,
+		"why": "Bolted to it through the folded edge. Hinges are guessed to ± 30 mm"
+	},
+	{
+		"pair": [
+			"front-door-cable",
+			"front-door-film"
+		],
+		"most": 1.9,
+		"why": "The cable lies on it. Its way is by eye"
+	},
+	{
+		"pair": [
+			"rear-door-glass-run",
+			"rear-door-inner-frame"
+		],
+		"most": 1.8,
+		"why": "The window’s rubber channel is held between frame, skin, and lining"
+	},
+	{
+		"pair": [
+			"front-lower-grille",
+			"grille"
+		],
+		"most": 1.7,
+		"why": "Clipped to each other"
+	},
+	{
+		"pair": [
+			"tailgate$",
+			"tailgate-sill-plate"
+		],
+		"most": 1.7,
+		"why": "A trim that lies on it. Both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"front-bumper",
+			"grille"
+		],
+		"most": 1.6,
+		"why": "Clipped to each other"
+	},
+	{
+		"pair": [
+			"front-door-inner-frame",
+			"front-door-inner-handle-bowl"
+		],
+		"most": 1.6,
+		"why": "Built into it: the hole or seat for it is simpler than the real one"
+	},
+	{
+		"pair": [
+			"front-door-inner-handle-bowl",
+			"front-door-lifter-cross-arm"
+		],
+		"most": 1.6,
+		"why": "Open: how deep the lifter stands is only known to ± 15 mm, and no photo shows it from the side"
+	},
+	{
+		"pair": [
+			"front-door-inner-handle-bowl",
+			"front-door-lining"
+		],
+		"most": 1.6,
+		"why": "Built into it: the hole or seat for it is simpler than the real one"
+	},
+	{
+		"pair": [
+			"front-door-inner-handle-bowl",
+			"front-door-lifter-arm"
+		],
+		"most": 1.6,
+		"why": "Open: how deep the lifter stands is only known to ± 15 mm, and no photo shows it from the side"
+	},
+	{
+		"pair": [
+			"rear-door-inner-handle-bowl",
+			"rear-door-lining"
+		],
+		"most": 1.6,
+		"why": "Built into it: the hole or seat for it is simpler than the real one"
+	},
+	{
+		"pair": [
+			"rear-door-inner-frame",
+			"rear-door-inner-handle-bowl"
+		],
+		"most": 1.6,
+		"why": "Built into it: the hole or seat for it is simpler than the real one"
+	},
+	{
+		"pair": [
+			"front-door-film",
+			"front-door-inner-handle-bowl"
+		],
+		"most": 1.6,
+		"why": "A loose plastic sheet that gives way"
+	},
+	{
+		"pair": [
+			"dash-end-bezel",
+			"front-door-lining"
+		],
+		"most": 1.6,
+		"why": "Open: the dashboard’s and the glass’s edges are by eye, ± 10"
+	},
+	{
+		"pair": [
+			"rear-door-lining",
+			"rear-door-seal"
+		],
+		"most": 1.6,
+		"why": "Rubber that’s pressed, drawn at its free size"
+	},
+	{
+		"pair": [
+			"front-door-film",
+			"front-door-inner-frame"
+		],
+		"most": 1.5,
+		"why": "A loose plastic sheet that gives way"
+	},
+	{
+		"pair": [
+			"front-door-film",
+			"front-door-lining"
+		],
+		"most": 1.5,
+		"why": "A loose plastic sheet that gives way"
+	},
+	{
+		"pair": [
+			"rear-door-impact-beam",
+			"rear-door-inner-frame"
+		],
+		"most": 1.5,
+		"why": "Built into it: the hole or seat for it is simpler than the real one"
+	},
+	{
+		"pair": [
+			"rear-door-cable",
+			"rear-door-inner-handle-bowl"
+		],
+		"most": 1.5,
+		"why": "The cable lies on it. Its way is by eye"
+	},
+	{
+		"pair": [
+			"rear-door-film",
+			"rear-door-inner-frame"
+		],
+		"most": 1.5,
+		"why": "A loose plastic sheet that gives way"
+	},
+	{
+		"pair": [
+			"front-door-cable",
+			"front-door-inner-handle-bowl"
+		],
+		"most": 1.5,
+		"why": "The cable lies on it. Its way is by eye"
+	},
+	{
+		"pair": [
+			"front-door-inner-handle-bowl",
+			"front-door-lock-cable"
+		],
+		"most": 1.4,
+		"why": "The cable lies on it. Its way is by eye"
+	},
+	{
+		"pair": [
+			"rear-door-inner-handle-bowl",
+			"rear-door-lock-cable"
+		],
+		"most": 1.4,
+		"why": "The cable lies on it. Its way is by eye"
+	},
+	{
+		"pair": [
+			"windshield$",
+			"windshield-camera"
+		],
+		"most": 1.4,
+		"why": "Open: the dashboard’s and the glass’s edges are by eye, ± 10"
+	},
+	{
+		"pair": [
+			"front-door-inner-frame",
+			"sill-plate-front"
+		],
+		"most": 1.4,
+		"why": "A trim that lies on it. Both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"front-door-handle-lever",
+			"front-door-lock-rod"
+		],
+		"most": 1.4,
+		"why": "The cable lies on it. Its way is by eye"
+	},
+	{
+		"pair": [
+			"rear-door-lining",
+			"sill-plate-rear"
+		],
+		"most": 1.4,
+		"why": "A trim that lies on it. Both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"dash-end-cover",
+			"front-door-lining"
+		],
+		"most": 1.4,
+		"why": "Open: the dashboard’s and the glass’s edges are by eye, ± 10"
+	},
+	{
+		"pair": [
+			"front-door-lining",
+			"sill-plate-front"
+		],
+		"most": 1.4,
+		"why": "A trim that lies on it. Both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"rear-door-inner-frame",
+			"sill-plate-rear"
+		],
+		"most": 1.4,
+		"why": "A trim that lies on it. Both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"middle-belt",
+			"rear-door-lining-clip"
+		],
+		"most": 1.4,
+		"why": "A trim that lies on it. Both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"tailgate-inner-frame",
+			"tailgate-lining"
+		],
+		"most": 1.3,
+		"why": "Built into it: the hole or seat for it is simpler than the real one"
+	},
+	{
+		"pair": [
+			"front-door-seal",
+			"pillar-front-ledge"
+		],
+		"most": 1.3,
+		"why": "Rubber that’s pressed, drawn at its free size"
+	},
+	{
+		"pair": [
+			"rear-door-inner-frame",
+			"rear-door-lifter-arm"
+		],
+		"most": 1.3,
+		"why": "Open: how deep the lifter stands is only known to ± 15 mm, and no photo shows it from the side"
+	},
+	{
+		"pair": [
+			"front-door-lifter-cross-arm",
+			"front-door-lining"
+		],
+		"most": 1.3,
+		"why": "Open: how deep the lifter stands is only known to ± 15 mm, and no photo shows it from the side"
+	},
+	{
+		"pair": [
+			"front-door-inner-frame",
+			"front-door-lifter-cross-arm"
+		],
+		"most": 1.3,
+		"why": "Open: how deep the lifter stands is only known to ± 15 mm, and no photo shows it from the side"
+	},
+	{
+		"pair": [
+			"front-door-lifter-arm",
+			"front-door-lining"
+		],
+		"most": 1.3,
+		"why": "Open: how deep the lifter stands is only known to ± 15 mm, and no photo shows it from the side"
+	},
+	{
+		"pair": [
+			"front-door-film",
+			"front-door-lifter-arm"
+		],
+		"most": 1.3,
+		"why": "A loose plastic sheet that gives way"
+	},
+	{
+		"pair": [
+			"front-door-inner-frame",
+			"front-door-lifter-arm"
+		],
+		"most": 1.3,
+		"why": "Open: how deep the lifter stands is only known to ± 15 mm, and no photo shows it from the side"
+	},
+	{
+		"pair": [
+			"rear-door-inner-frame",
+			"rear-door-lifter-cross-arm"
+		],
+		"most": 1.3,
+		"why": "Open: how deep the lifter stands is only known to ± 15 mm, and no photo shows it from the side"
+	},
+	{
+		"pair": [
+			"front-door-film",
+			"front-door-lifter-cross-arm"
+		],
+		"most": 1.3,
+		"why": "A loose plastic sheet that gives way"
+	},
+	{
+		"pair": [
+			"front-door-film",
+			"sill-plate-front"
+		],
+		"most": 1.2,
+		"why": "A loose plastic sheet that gives way"
+	},
+	{
+		"pair": [
+			"rear-door-inner-frame",
+			"rear-door-lifter-base"
+		],
+		"most": 1.2,
+		"why": "Open: how deep the lifter stands is only known to ± 15 mm, and no photo shows it from the side"
+	},
+	{
+		"pair": [
+			"rear-door-film",
+			"rear-door-lifter-base"
+		],
+		"most": 1.2,
+		"why": "A loose plastic sheet that gives way"
+	},
+	{
+		"pair": [
+			"rear-door-film",
+			"rear-door-lining"
+		],
+		"most": 1.2,
+		"why": "A loose plastic sheet that gives way"
+	},
+	{
+		"pair": [
+			"rear-door-left$",
+			"rear-door-check-strap-box"
+		],
+		"most": 1.2,
+		"why": "Bolted to it through the folded edge. Hinges are guessed to ± 30 mm"
+	},
+	{
+		"pair": [
+			"rear-door-right$",
+			"rear-door-check-strap-box"
+		],
+		"most": 1.2,
+		"why": "Bolted to it through the folded edge. Hinges are guessed to ± 30 mm"
+	},
+	{
+		"pair": [
+			"rear-bumper",
+			"tailgate-sill-plate"
+		],
+		"most": 1.2,
+		"why": "A trim that lies on it. Both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"rear-window",
+			"tailgate-inner-frame"
+		],
+		"most": 1.1,
+		"why": "Built into it: the hole or seat for it is simpler than the real one"
+	},
+	{
+		"pair": [
+			"front-door-wire-",
+			"front-door-inner-frame-"
+		],
+		"most": 3,
+		"why": "The wire to the window's motor passes the edge of an opening. That edge is good to 10 mm"
+	},
+	{
+		"pair": [
+			"brake-booster-boot$",
+			"look-brake-pedal"
+		],
+		"most": 3,
+		"why": "Only with the pedal down: the rubber boot folds together then, and it's drawn stiff"
 	}
 ]
