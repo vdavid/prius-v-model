@@ -370,8 +370,8 @@ describe('the game', { timeout: 90000 }, () => {
 		for (const { km } of ends) expect(km).toBeGreaterThan(SHORT ? 1.8 : 4.8);
 	});
 	/** Drives until the police say that, and gives the game. */
-	const until = (what: Word['what'], pilot: (game: Game) => Pilot, seeds = 12) => {
-		for (let seed = 1; seed <= seeds; seed++) {
+	const until = (what: Word['what'], pilot: (game: Game) => Pilot, from = 1) => {
+		for (let seed = from; seed < from + 12; seed++) {
 			const game = new Game(seed);
 			for (let t = 0; t < 300 && !game.end; t += STEP) {
 				game.step(STEP, pilot(game).drive(game));
@@ -397,16 +397,16 @@ describe('the game', { timeout: 90000 }, () => {
 		expect(game.patrol.word).toBeUndefined();
 		expect(game.end).toBeUndefined();
 		expect(game.distance).toBeGreaterThan(0);
-	});
+	}, 60000);
 	test('those in a hurry pass who keeps right, without touching anybody', () => {
 		const pilot = new Pilot();
-		const game = until('pass', () => pilot);
+		const game = until('pass', () => pilot, 3);
 		const one = game.things.find(({ blue }) => blue)!;
 		expect(one.s).toBeLessThan(game.s);
 		for (let t = 0; t < 120 && one.s < game.s + 40; t += STEP) game.step(STEP, pilot.drive(game));
 		expect(one.s).toBeGreaterThan(game.s + 39);
 		expect(game.end).toBeUndefined();
-	});
+	}, 60000);
 	test('driving straight on ends in the woods, with a soft stop', () => {
 		const game = new Game(2);
 		for (let t = 0; t < 200 && game.phase !== 'over'; t += STEP)

@@ -479,7 +479,7 @@ export class DriveScene {
 		this.#pose();
 		this.#shine();
 		this.#world!.step();
-		this.#things.step(this.#time);
+		this.#things.step(this.#time, this.#lights === 'low' || this.#lights === 'high');
 		this.#aim(middle);
 		this.#forest.step(this.#root.position, this.#camera.getWorldDirection(to));
 	}
