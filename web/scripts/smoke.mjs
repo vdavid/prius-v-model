@@ -52,6 +52,8 @@ async function open(viewport, more = {}) {
 		(request) =>
 			!/^(blob:|data:)/.test(request.url()) &&
 			!request.url().startsWith(site) &&
+			// David's own Umami. It counts only on the real address (`data-domains`).
+			request.url() !== 'https://anal.veszelovszki.com/script.js' &&
 			problems.push(`Left the site: ${request.url()}`)
 	);
 	page.on('requestfailed', (request) =>

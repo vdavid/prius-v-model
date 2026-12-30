@@ -7,7 +7,7 @@ const root = join(import.meta.dirname, '..');
 // Everything comes from the site itself. `wasm-unsafe-eval` is for the shapes' decoder, a small WebAssembly module inside the bundle, and
 // `blob:` for the labels' pictures, which come out of the car's files.
 const policy =
-	"default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self'; font-src 'self'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'";
+	"default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://anal.veszelovszki.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self'; font-src 'self'; connect-src 'self' blob: https://anal.veszelovszki.com; base-uri 'none'; form-action 'none'";
 
 export default defineConfig({
 	test: { include: ['src/**/*.test.ts', 'prepare/**/*.test.ts'] },

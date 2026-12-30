@@ -18,7 +18,7 @@ pnpm icons                  # after adding a name in scripts/icons.mjs
 - **Visits** are counted by David's own Umami (`index.html`, `anal.veszelovszki.com`, site "Prius Plus"), without cookies. It's the only outside request.
 - `workers_dev` and `preview_urls` in `wrangler.jsonc` stay off, since those addresses would go around it.
 - After a change to either: without a login, `curl -sI` of `/gallery`, `/gallery/`, and a made-up path below it must all answer 302 to `cloudflareaccess.com`.
-- **Nothing comes from elsewhere at runtime.** The policy in `vite.config.ts` forbids it, and `pnpm smoke` fails on it.
+- **Nothing else comes from elsewhere at runtime.** The policy in `vite.config.ts` forbids it, and `pnpm smoke` fails on it.
 - Only what's in git gets here. Others' photos, drawings, and borrowed shapes stay in `private/`.
 
 ## Deploys
