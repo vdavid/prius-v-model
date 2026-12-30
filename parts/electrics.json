@@ -6,124 +6,275 @@
       "id": "battery-12v-area",
       "name": "12 V battery",
       "catalog_sections": ["7402", "8201"],
-      "status": "listed",
+      "status": "modeled",
       "note": "In the boot, on the right, under the floor. The hybrid battery shares its catalog section.",
       "parts": [
         {
           "id": "battery-12v",
           "name": "12 V battery",
           "parent": "battery-12v-area",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "part_number": {"value": "28800-21171", "source": "catalog"},
+          "part_number": {
+            "value": "28800-21171",
+            "source": "catalog",
+            "why": "Yuasa’s sizes are for this number",
+            "also": [{"value": "28800-37092", "source": "toyotaepc", "why": "What the lookup by chassis number gives. Its page has no sizes, and it isn’t known what differs"}]
+          },
           "sizes": {
             "length": {"value": 238, "unit": "mm", "source": "yuasa-s46b24r", "basis": "published"},
             "width": {"value": 129, "unit": "mm", "source": "yuasa-s46b24r", "basis": "published"},
-            "height": {"value": 227, "unit": "mm", "source": "yuasa-s46b24r", "basis": "published", "why": "Up to the posts"}
+            "height": {"value": 227, "unit": "mm", "source": "yuasa-s46b24r", "basis": "published", "why": "Up to the posts"},
+            "weight": {"value": 12.7, "unit": "kg", "source": "ws-autoteile yuasa-s46b24r", "basis": "published"}
           },
           "facts": {
             "type": {"value": "S46B24R", "source": "catalog", "basis": "published"},
-            "capacity": {"value": 45, "unit": "Ah", "source": "yuasa-s46b24r", "basis": "published"}
+            "capacity": {"value": 45, "unit": "Ah", "source": "yuasa-s46b24r", "basis": "published"},
+            "posts": {
+              "value": "Thin ones, T3",
+              "source": "yuasa-s46b24r",
+              "basis": "published",
+              "why": "A shop’s data for this very battery: connector type T3",
+              "also": [{"value": "T1", "source": "yuasa-s46b24r", "basis": "published", "why": "Another page on the same battery"}]
+            }
           },
-          "accuracy": "none",
-          "missing": ["Which one is in the car now, and its color"],
+          "accuracy": "sized",
+          "missing": ["Which one is in the car now, and its color", "Where it stands: ± 80 mm, and ± 130 in height", "Which way around it stands: plus to the rear is a guess"],
           "removal": {
-            "after": ["battery-12v-negative-clamp", "battery-12v-clamp"],
+            "after": ["battery-12v-negative-clamp", "battery-12v-clamp", "battery-12v-positive-block", "battery-12v-vent-hose"],
             "out": [0, 0.3, 0],
             "how": "Take the negative (−) clamp off first, and put it on last. Leave the tailgate open: its lock needs this battery.",
             "source": "this-car"
-          }
+          },
+          "nodes": ["battery-12v"]
         },
         {
           "id": "battery-12v-tray",
           "name": "Tray under the 12 V battery",
           "parent": "battery-12v-area",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "74440-47030", "source": "catalog"},
-          "accuracy": "none",
-          "removal": {"after": ["battery-12v"], "undo": ["battery-12v-tray-bolt"], "out": [0, 0.2, 0], "source": "catalog-drawings"}
+          "accuracy": "rough",
+          "removal": {"after": ["battery-12v"], "undo": ["battery-12v-tray-bolt"], "out": [0, 0.2, 0], "how": "Three bolts.", "source": "catalog-drawings"},
+          "nodes": ["battery-12v-tray"],
+          "missing": ["Its shape: by eye from the drawing, around the battery’s published size"]
         },
         {
           "id": "battery-12v-clamp",
           "name": "Bracket that holds the 12 V battery down",
           "parent": "battery-12v-area",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "74481-47050", "source": "catalog"},
-          "accuracy": "none",
-          "removal": {"undo": ["battery-12v-clamp-bolt", "battery-12v-clamp-nut"], "out": [0, 0.2, 0], "source": "reasoning"}
+          "accuracy": "rough",
+          "removal": {
+            "after": ["battery-12v-negative-clamp"],
+            "undo": ["battery-12v-clamp-bolt", "battery-12v-clamp-nut"],
+            "out": [0, 0.2, 0],
+            "how": "One nut and one bolt, both with 10 mm.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["battery-12v-clamp"],
+          "missing": ["Its shape: by eye from the drawing"]
         },
         {
           "id": "battery-12v-clamp-bolt",
           "name": "Bolt of the hold-down bracket",
           "parent": "battery-12v-area",
           "quantity": {"value": 1, "source": "catalog-drawings"},
-          "applies": {"value": "yes", "source": "catalog", "why": "Its drawing has one version only"},
-          "part_number": {"value": "91621-J0612", "source": "catalog"},
-          "fastener": {
-            "thread": "M6x1.0",
-            "length_mm": 12,
-            "source": "catalog-drawings toyota-bolt-numbers",
-            "why": "M6 and the length from the number: docs/fasteners.md. The pitch is Toyota’s only one for M6"
-          },
-          "accuracy": "none"
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "91621-J0612", "source": "catalog-drawings"},
+          "fastener": {"thread": "M6x1.0", "length_mm": 12, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": ["battery-12v-clamp-bolt"],
+          "motion": [
+            {
+              "id": "battery-12v-clamp-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 3888, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 10.8 turns"},
+              "node": "battery-12v-clamp-bolt"
+            }
+          ]
         },
         {
           "id": "battery-12v-clamp-nut",
           "name": "Nut of the hold-down bracket, on the tray’s post",
           "parent": "battery-12v-area",
           "quantity": {"value": 1, "source": "catalog-drawings"},
-          "applies": {"value": "yes", "source": "catalog", "why": "Its drawing has one version only"},
-          "part_number": {"value": "90179-06146", "source": "catalog"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "94151-80600", "source": "catalog-drawings"},
           "sizes": {"thread_diameter": {"value": 6, "unit": "mm", "source": "catalog-drawings toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"}},
-          "accuracy": "none"
+          "accuracy": "sized",
+          "nodes": ["battery-12v-clamp-nut"],
+          "fastener": {"thread": "M6x1.0", "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "battery-12v-clamp-nut-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 3888, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 10.8 turns"},
+              "node": "battery-12v-clamp-nut"
+            }
+          ],
+          "missing": ["The drawing gives 90179-06146. This M6 stands in"]
         },
         {
           "id": "battery-12v-tray-bolt",
           "name": "Bolt of the 12 V battery’s tray",
           "parent": "battery-12v-area",
           "quantity": {"value": 3, "source": "catalog-drawings"},
-          "applies": {"value": "yes", "source": "catalog", "why": "Its drawing has one version only"},
-          "part_number": {"value": "91621-J0612", "source": "catalog"},
-          "fastener": {
-            "thread": "M6x1.0",
-            "length_mm": 12,
-            "source": "catalog-drawings toyota-bolt-numbers",
-            "why": "M6 and the length from the number: docs/fasteners.md. The pitch is Toyota’s only one for M6"
-          },
-          "accuracy": "none"
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "91621-J0612", "source": "catalog-drawings"},
+          "fastener": {"thread": "M6x1.0", "length_mm": 12, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": ["battery-12v-tray-bolt-1", "battery-12v-tray-bolt-2", "battery-12v-tray-bolt-3"],
+          "motion": [
+            {
+              "id": "battery-12v-tray-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 3888, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 10.8 turns"},
+              "nodes": ["battery-12v-tray-bolt-1", "battery-12v-tray-bolt-2", "battery-12v-tray-bolt-3"]
+            }
+          ]
         },
         {
           "id": "battery-12v-vent-hose",
           "name": "Vent hose of the 12 V battery",
           "parent": "battery-12v-area",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "28885-37060", "source": "catalog"},
-          "accuracy": "none",
+          "accuracy": "rough",
           "motion": [{"id": "battery-12v-vent-hose-flex", "joint": "flex", "to": "battery-12v"}],
-          "note": "The battery sits inside the car, so its gas is led outside."
+          "note": "The battery sits inside the car, so its gas is led outside.",
+          "nodes": ["battery-12v-vent-hose"],
+          "removal": {
+            "out": [0, 0, -0.05],
+            "how": "Pull its elbow off the battery. Put it back on the new one: its gas has to get out of the car.",
+            "source": "reasoning catalog-drawings"
+          },
+          "missing": ["Its way, and where it leaves the car"]
         },
         {
           "id": "battery-12v-plate",
-          "name": "Plate beside the 12 V battery",
+          "name": "Sign on the 12 V battery",
           "parent": "battery-12v-area",
-          "quantity": {"value": null, "why": "Not counted yet"},
+          "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "28898-16020", "source": "catalog"},
-          "accuracy": "none"
+          "accuracy": "rough",
+          "nodes": ["battery-12v-plate"],
+          "missing": ["Where it sticks"]
         },
         {
           "id": "battery-12v-negative-clamp",
-          "name": "Clamp on the negative post",
+          "name": "Clamp on the negative post, with its cable",
           "parent": "battery-12v-area",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "this-car", "why": "Seen on the car"},
           "facts": {"wrench": {"value": 14, "unit": "mm", "source": "this-car", "basis": "measured"}},
-          "accuracy": "none",
-          "missing": ["Its part number"],
-          "removal": {"out": [0, 0.05, 0], "how": "Loosen its nut and lift it off, then tuck it away from the post.", "source": "this-car"}
+          "accuracy": "rough",
+          "missing": ["Where its cable meets the body"],
+          "removal": {"undo": ["battery-12v-negative-nut"], "out": [0, 0.05, 0], "how": "Loosen its nut and lift it off, then tuck it away from the post.", "source": "this-car"},
+          "part_number": {"value": "82123-47040", "source": "catalog"},
+          "catalog_groups": ["82123"],
+          "nodes": ["battery-12v-negative-clamp"]
+        },
+        {
+          "id": "battery-12v-negative-nut",
+          "name": "Bolt of the negative clamp",
+          "parent": "battery-12v-area",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "this-car", "why": "Its owner loosened it"},
+          "accuracy": "shaped",
+          "nodes": ["battery-12v-negative-nut"],
+          "fastener": {"thread": "M6x1.0", "wrench_mm": 14, "source": "this-car reasoning", "why": "14 mm is what fitted. The thread is the usual one"},
+          "motion": [
+            {
+              "id": "battery-12v-negative-nut-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "reasoning", "basis": "estimated", "why": "The usual pitch for M6. Right-hand"},
+              "limits": {"min": 0, "max": 2880, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 8 turns"},
+              "node": "battery-12v-negative-nut"
+            }
+          ],
+          "missing": ["Its number and its length"]
+        },
+        {
+          "id": "battery-12v-positive-block",
+          "name": "Block of fuses on the positive post",
+          "parent": "battery-12v-area",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "82675-47160", "source": "catalog"},
+          "catalog_groups": ["82675C"],
+          "accuracy": "rough",
+          "nodes": ["battery-12v-positive-block"],
+          "removal": {
+            "after": ["battery-12v-negative-clamp", "battery-12v-positive-cable"],
+            "out": [0, 0.08, 0],
+            "how": "Only after the minus is off.",
+            "source": "reasoning catalog-drawings"
+          }
+        },
+        {
+          "id": "battery-12v-positive-cable",
+          "name": "Thick cable to the positive post",
+          "parent": "battery-12v-area",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "82164-47161", "source": "catalog"},
+          "catalog_groups": ["82164"],
+          "accuracy": "rough",
+          "nodes": ["battery-12v-positive-cable"],
+          "removal": {
+            "after": ["battery-12v-negative-clamp", "battery-12v-positive-cover"],
+            "undo": ["battery-12v-positive-nut"],
+            "out": [0.05, 0.08, 0],
+            "how": "Only after the minus is off.",
+            "source": "reasoning catalog-drawings"
+          },
+          "missing": ["Its way to the front. It’s the same wire set as the orange cable"]
+        },
+        {
+          "id": "battery-12v-positive-cover",
+          "name": "Cover over the positive post",
+          "parent": "battery-12v-area",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "82821-47110", "source": "catalog"},
+          "catalog_groups": ["82821K"],
+          "accuracy": "rough",
+          "nodes": ["battery-12v-positive-cover"],
+          "removal": {"out": [0, 0.08, 0], "how": "It snaps off.", "source": "reasoning catalog-drawings"}
+        },
+        {
+          "id": "battery-12v-positive-nut",
+          "name": "Nut of the thick cable on the positive block",
+          "parent": "battery-12v-area",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "94151-80801", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": ["battery-12v-positive-nut"],
+          "fastener": {"thread": "M8x1.25", "wrench_mm": 12, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "battery-12v-positive-nut-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.25, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 3110, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 8.6 turns"},
+              "node": "battery-12v-positive-nut"
+            }
+          ]
         }
       ]
     },
