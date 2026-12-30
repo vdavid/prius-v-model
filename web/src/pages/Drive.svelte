@@ -51,8 +51,17 @@
 		tree: 'That was a tree',
 		rock: 'That was a boulder, left by the ice age',
 		house: 'That was somebody’s house',
-		bales: 'That was hay, so at least it was soft'
+		bales: 'That was hay, so at least it was soft',
+		roll: 'That was the wrong way up',
+		stuck: 'That was a lot of snow'
 	};
+	const LIGHTS: Record<State['lights'], string> = {
+		off: 'Lights off',
+		position: 'Position lights',
+		low: 'Low beams',
+		high: 'High beams'
+	};
+	const HELPS = { abs: 'ABS works', stability: 'Stability control works' };
 	// The bar goes to 100 kW on the right, and to 25 on the left.
 	const battery = $derived(Math.max(now?.battery ?? 0, 0));
 	const engine = $derived(Math.max(now?.engine ?? 0, 0));
@@ -163,6 +172,29 @@
 			>
 				<Icon name={inside ? 'car' : 'steering-wheel'} />
 			</button>
+			<button
+				class={{ dim: now?.lights === 'off' }}
+				aria-label="{LIGHTS[now?.lights ?? 'low']}, switch"
+				title="{LIGHTS[now?.lights ?? 'low']} (L)"
+				onclick={() => scene?.turnLights()}
+			>
+				<Icon
+					name={now?.lights === 'off'
+						? 'bulb-off'
+						: now?.lights === 'high'
+							? 'sun-high'
+							: now?.lights === 'position'
+								? 'sun-low'
+								: 'bulb'}
+				/>
+			</button>
+			<button
+				aria-label={now?.stability ? 'Stability control off' : 'Stability control on'}
+				title="Stability control (T)"
+				onclick={() => scene?.setStability()}
+			>
+				<Icon name={now?.stability ? 'shield-check' : 'shield-off'} />
+			</button>
 			{#if phase === 'driving'}
 				<button
 					aria-label={paused ? 'Go on' : 'Pause'}
@@ -173,6 +205,13 @@
 				</button>
 			{/if}
 		</div>
+
+		{#if phase === 'driving' && !paused && (now?.works || !now?.stability)}
+			<p class="helps">
+				<Icon name={now?.works ? 'car-crash' : 'shield-off'} size={18} />
+				{now?.works ? HELPS[now.works] : 'Stability control is off'}
+			</p>
+		{/if}
 
 		<section class="dash" aria-label="Speed and power">
 			<p class="speed">
@@ -195,11 +234,18 @@
 		{#if phase === 'ready'}
 			<div class="card">
 				<h2>Out into the evening</h2>
-				<p>Stay on the road, and mind trucks, roadworks, and elk.</p>
+				<p>
+					Stay on the road, and mind snow, ice, trucks, roadworks, and elk. Without stability
+					control the car slides more.
+				</p>
 				<p class="keys">
 					<kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> or <kbd>W</kbd> <kbd>A</kbd>
 					<kbd>S</kbd> <kbd>D</kbd> to drive, <kbd>Q</kbd> and <kbd>E</kbd> to signal, <kbd>C</kbd> to
 					change seats.
+				</p>
+				<p class="keys">
+					<kbd>L</kbd> for the lights, <kbd>T</kbd> for stability control, <kbd>M</kbd> for sound,
+					<kbd>P</kbd> to pause.
 				</p>
 				<p class="touch">Slide a finger over the picture to steer. The pedals are on the right.</p>
 			</div>
@@ -340,6 +386,29 @@
 		width: 44px;
 		height: 44px;
 		filter: drop-shadow(0 1px 4px rgb(11 13 16 / 0.7));
+	}
+	.tools .dim {
+		opacity: 0.6;
+	}
+	/* What the car's own warning lamp would say. */
+	.helps {
+		position: absolute;
+		bottom: calc(clamp(14px, 3vh, 28px) + 98px);
+		left: 50%;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 5px 14px;
+		transform: translateX(-50%);
+		border-radius: 14px;
+		background: var(--glass);
+		color: var(--fuel);
+		font-size: 14px;
+		white-space: nowrap;
+		pointer-events: none;
+	}
+	.inside .helps {
+		bottom: 24px;
 	}
 	.dash {
 		position: absolute;

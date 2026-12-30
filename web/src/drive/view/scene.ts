@@ -21,9 +21,11 @@ import { Car, parse } from '../../car/car';
 import { Motion, type Joint } from '../../car/motion';
 import { loadJson, loadPack } from '../../car/pack';
 import type { Manifest, PartFacts } from '../../facts';
-import { Game, type End, type Phase } from '../game';
+import { Game, type End, type Lights, type Phase } from '../game';
+import type { Hit } from '../hits';
 import { height } from '../land';
 import type { Word } from '../patrol';
+import type { Wheel } from '../driving';
 import { Pilot } from '../pilot';
 import type { Mode } from '../power';
 import { clamp, mix } from '../random';
@@ -36,6 +38,7 @@ import { Sound } from './sound';
 import { SpeedScreen } from './speed';
 import { forget, glow, pool, shade, Things } from './things';
 import { Forest } from './trees';
+import { Spray, Tracks } from './trail';
 import { World } from './world';
 
 /** What one sees of the car from outside, and from its driver's seat. Those in one entry only work together. */
@@ -61,6 +64,10 @@ export interface State {
 	uses?: number;
 	end?: End;
 	signal: 'left' | 'right' | undefined;
+	lights: Lights;
+	/** Whether stability control is on, and which of the car's helpers works right now. */
+	stability: boolean;
+	works: 'abs' | 'stability' | undefined;
 	police?: Word;
 }
 export interface Told {
@@ -70,6 +77,8 @@ export interface Told {
 	onstate(state: State): void;
 	/** `sound`, `pause`, and `again` are the page's to decide. */
 	onpress(what: Press): void;
+	/** The first touch of each hit: with what, from where, and how hard. */
+	onhit?(hit: Hit): void;
 	onfail(why: string): void;
 }
 
@@ -83,8 +92,14 @@ const dark = new Color(1, 1, 1);
 /** Rolling once around, in meters. */
 const AROUND = 1000 / 60 / REAL.wheelRpm;
 
-/** Low beam as Europe has it: dark above a line that rises to the right, so that it blinds nobody. */
-const beam = () =>
+/** One key goes through them, from what's on at the start. */
+const LIGHTS: Lights[] = ['low', 'high', 'off', 'position'];
+
+/**
+ * Low beam as Europe has it: dark above a line that rises to the right, so that it blinds nobody. In high beam a flap in the same lamp folds
+ * away, and the line with it.
+ */
+const beam = (high: boolean) =>
 	picture(256, 256, (context) => {
 		const image = context.createImageData(256, 256);
 		for (let y = 0; y < 256; y++)
@@ -96,6 +111,12 @@ const beam = () =>
 				// Brightest just below the line, since that's what's far away.
 				const near =
 					0.1 + 0.9 * Math.exp(-(((v - line + 0.06) / 0.15) ** 2)) * Math.exp(-((u / 0.34) ** 2));
+				if (high) {
+					const far = Math.exp(-((u / 0.3) ** 2) - ((v - 0.03) / 0.16) ** 2);
+					const all = 255 * Math.min(far + 0.5 * edge * wide * near + 0.04 * wide, 1);
+					image.data.set([all, all, all, 255], (y * 256 + x) * 4);
+					continue;
+				}
 				const light = 255 * Math.min(edge * wide * near + 0.03 * wide, 1);
 				image.data.set([light, light, light, 255], (y * 256 + x) * 4);
 			}
@@ -116,8 +137,17 @@ export class DriveScene {
 	readonly #manifest: Manifest;
 	readonly #stop = new AbortController();
 	readonly #still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-	/** Stands on the road and turns with it. The car leans in it. */
+	/** The car, wherever its body is. */
 	readonly #root = new Group();
+	/** What it throws on the road below it: its shade, and its lamps' red. */
+	readonly #under = new Group();
+	readonly #tracks = new Tracks();
+	readonly #spray = new Spray();
+	readonly #beams = { low: beam(false), high: beam(true) };
+	readonly #lamp = new SpotLight('#eef3ff', 0, 130, 0.62, 0.1, 1.15);
+	/** What the driver chose. It stays for the next run. */
+	#lights: Lights = 'low';
+	#stability = true;
 	#car?: Car;
 	#sound?: Sound;
 	#speed?: SpeedScreen;
@@ -135,7 +165,6 @@ export class DriveScene {
 	#inside = false;
 	#swing = 0;
 	#high = 0;
-	#rolled = 0;
 	#wiper = 0;
 	#signal: { side: 'left' | 'right'; since: number } | undefined;
 	#lit = '';
@@ -167,7 +196,7 @@ export class DriveScene {
 		const scene = this.#scene;
 		scene.environment = this.#sky.light;
 		scene.fog = new FogExp2(HAZE, 0.0052);
-		const { dusk, beam: power } = TUNE.light;
+		const { dusk } = TUNE.light;
 		const last = new DirectionalLight('#ffb48a', 0.3 * dusk);
 		last.position.set(0.62, 0.16, 0.78);
 		scene.add(
@@ -176,13 +205,17 @@ export class DriveScene {
 			this.#snow.mesh,
 			new HemisphereLight('#a3b2c8', '#4a515c', 2.3 * dusk),
 			last,
-			this.#root
+			this.#root,
+			this.#under,
+			this.#tracks.mesh,
+			this.#spray.mesh
 		);
-		const lamp = new SpotLight('#eef3ff', power, 130, 0.62, 0.1, 1.15);
-		lamp.map = beam();
+		const lamp = this.#lamp;
+		lamp.map = this.#beams.low;
 		lamp.position.set(0, 0.76, 1.95);
 		lamp.target.position.set(0, 0.76 - 0.42, 1.95 + 20);
-		this.#root.add(lamp, lamp.target, shade(2.75, 5.8, 0.88));
+		this.#root.add(lamp, lamp.target);
+		this.#under.add(shade(2.75, 5.8, 0.88));
 
 		this.#controls = new Controls(canvas, (what) => this.#press(what));
 		this.again();
@@ -235,7 +268,7 @@ export class DriveScene {
 		}
 		this.#root.add(car.group);
 		this.#car = car;
-		this.#lights(car);
+		this.#wire(car);
 		const screen = car.labelOf('screen-speed');
 		// Without it, the car just has no speed on its dashboard.
 		if (screen?.map) this.#speed = new SpeedScreen(screen);
@@ -249,7 +282,7 @@ export class DriveScene {
 		this.#frame = requestAnimationFrame(this.#tick);
 		this.#told.onready();
 	}
-	#lights(car: Car) {
+	#wire(car: Car) {
 		const at = (name: string, back = 0): [number, number, number] => {
 			const { x, y, z } = car.placeOf(name) ?? new Vector3();
 			return [x, y, z + back];
@@ -269,12 +302,7 @@ export class DriveScene {
 		add('back', glow('#ffffff', 0.7, at('reversing-lamp', -0.12), 0.6));
 		const red = pool('#a01810', 3.4, 5, -4.2, 0.5);
 		this.#glows.stop.push(red);
-		this.#root.add(red);
-		car.shine(
-			[...both('headlamp-projector'), ...both('headlamp-light-guide')],
-			new Color(3.2, 3.3, 3.5)
-		);
-		car.shine(both('daytime-lamp'), new Color(2, 2.05, 2.15));
+		this.#under.add(red);
 	}
 
 	// ---------------------------------------------------------------- What the page asks for
@@ -319,6 +347,13 @@ export class DriveScene {
 		this.#world = new World(this.#game, this.#forest);
 		this.#things = new Things(this.#game);
 		this.#scene.add(this.#world.group, this.#things.group);
+		this.#game.lights = this.#lights;
+		this.#game.car.stability = this.#stability;
+		this.#game.onhit = (hit) => {
+			if (this.#loud) this.#sound?.thud(hit.hard);
+			this.#told.onhit?.(hit);
+		};
+		this.#tracks.clear();
 		this.#signal = undefined;
 		this.#swing = this.#game.car.heading;
 		this.#high = this.#game.road.at(this.#game.s).y;
@@ -327,7 +362,18 @@ export class DriveScene {
 	#press(what: Press) {
 		if (what === 'left' || what === 'right')
 			this.#signal = this.#signal?.side === what ? undefined : { side: what, since: this.#time };
+		else if (what === 'lights') this.turnLights();
+		else if (what === 'stability') this.setStability(!this.#stability);
 		else this.#told.onpress(what);
+	}
+	/** To the next: low, high, off, and position lights. */
+	turnLights(to = LIGHTS[(LIGHTS.indexOf(this.#lights) + 1) % LIGHTS.length]) {
+		this.#game.lights = this.#lights = to;
+		this.#tell();
+	}
+	setStability(on = !this.#stability) {
+		this.#game.car.stability = this.#stability = on;
+		this.#tell();
 	}
 	#tell() {
 		const { phase, car, distance, uses, end } = this.#game;
@@ -347,6 +393,9 @@ export class DriveScene {
 			uses,
 			end,
 			signal: this.#signal?.side,
+			lights: this.#lights,
+			stability: this.#stability,
+			works: phase === 'driving' ? car.works : undefined,
 			police: this.#game.patrol.word
 		});
 	}
@@ -373,9 +422,11 @@ export class DriveScene {
 		this.#time += dt;
 		game.step(dt, input);
 		const { car } = game;
-		this.#rolled += car.speed * dt;
-		// Behind the car, but never as fast as it turns.
-		this.#swing += (car.heading - this.#swing) * (1 - Math.exp(-dt / TUNE.camera.lag));
+		this.#tracks.step(car);
+		// Behind the car, but never as fast as it turns. In a slide it also looks where the car goes.
+		const slides = car.speed > 3 ? Math.atan2(car.drift, car.speed) * TUNE.camera.slide : 0;
+		const off = car.heading + slides - this.#swing;
+		this.#swing += Math.atan2(Math.sin(off), Math.cos(off)) * (1 - Math.exp(-dt / TUNE.camera.lag));
 		// Wipers go as long as it snows, and then on to where they park.
 		if (game.snowing > 0.05 || this.#wiper % 360 > 1) this.#wiper += dt * 270;
 		else this.#wiper = 0;
@@ -398,15 +449,21 @@ export class DriveScene {
 			ground(0, half),
 			ground(0, -half)
 		];
-		const root = this.#root;
+		const { pose } = car;
 		const middle = (fl + fr + rl + rr) / 4;
-		root.position.set(car.x - sin * REAR, middle, car.z - cos * REAR);
-		root.rotation.set(
+		this.#root.position.set(pose.x, pose.y, pose.z);
+		this.#root.quaternion.set(...pose.turn);
+		const under = this.#under;
+		under.position.set(car.x - sin * REAR, middle, car.z - cos * REAR);
+		under.rotation.set(
 			Math.atan2(rl + rr - fl - fr, 2 * REAL.wheelbase),
 			car.heading,
 			Math.atan2(fl + rl - fr - rr, 4 * half),
 			'YXZ'
 		);
+		// On its side it throws another shade, and we have none for that.
+		under.visible = car.upright > 0.7;
+		this.#tracks.send();
 		this.#pose();
 		this.#shine();
 		this.#world!.step();
@@ -418,25 +475,24 @@ export class DriveScene {
 		const shown = this.#car;
 		if (!shown) return;
 		const { car } = this.#game;
-		shown.group.rotation.set(-car.dip, 0, car.lean);
-		// The body leans, and the wheels stay on the road: their arms swing by as much. In mm per degree, from the parts list's own tables.
+		// Each wheel hangs on its own arm, which swings by as much as the wheel goes up. In mm per degree, from the parts list's own tables.
 		const deg = 180 / Math.PI;
-		const down = (x: number, z: number) => (x * car.lean + z * car.dip) * 1000;
-		const swing = (x: number, z: number, most: number) => clamp(-down(x, z) / most, -9, 11);
-		const turned = ((this.#rolled / AROUND) * 360) % 360000;
+		const [fl, fr, rl, rr] = car.corners;
+		const swing = ({ up }: Wheel, most: number) => clamp((up * 1000) / most, -14, 12);
+		const turned = ({ rolled }: Wheel) => ((rolled / AROUND) * 360) % 360000;
 		shown.setJoints({
 			'steering-wheel-turn': clamp(
 				(car.wheels * deg * REAL.steeringMost) / 36.4,
 				-REAL.steeringMost,
 				REAL.steeringMost
 			),
-			'front-hub-turn': turned,
-			'rear-hub-turn': turned,
-			'rear-hub-turn@right': turned,
-			'front-lower-arm-swing': swing(0.77, 1.39, 6.45),
-			'front-lower-arm-swing@right': swing(-0.77, 1.39, 6.45),
-			'rear-axle-arm-swing': swing(0.77, -1.39, 7.9),
-			'rear-axle-arm-swing@right': swing(-0.77, -1.39, 7.9),
+			'front-hub-turn': turned(fl),
+			'rear-hub-turn': turned(rl),
+			'rear-hub-turn@right': turned(rr),
+			'front-lower-arm-swing': swing(fl, 6.45),
+			'front-lower-arm-swing@right': swing(fr, 6.45),
+			'rear-axle-arm-swing': swing(rl, 7.9),
+			'rear-axle-arm-swing@right': swing(rr, 7.9),
 			...(this.#wiper && { 'wiper-crank-turn': this.#wiper % 360 })
 		});
 	}
@@ -444,30 +500,47 @@ export class DriveScene {
 	#shine() {
 		const { car, phase } = this.#game;
 		const stops =
-			(car.push < -0.7 && car.speed > 0.2) ||
-			phase === 'ready' ||
-			phase === 'over' ||
-			(car.speed === 0 && !car.backward);
+			car.brakes || phase === 'ready' || phase === 'over' || (car.speed === 0 && !car.backward);
 		const blinks =
 			phase === 'ending' || phase === 'over'
 				? this.#time % 0.75 < 0.4
 				: (this.#time - (this.#signal?.since ?? 0)) % 0.75 < 0.4;
 		const side = phase === 'ending' || phase === 'over' ? 'both' : this.#signal?.side;
-		const now = `${stops}|${car.backward}|${side}|${side && blinks}`;
+		const lights = this.#lights;
+		const now = `${lights}|${stops}|${car.backward}|${side}|${side && blinks}`;
 		if (now === this.#lit || !this.#car) return;
 		if (side && this.#loud) this.#sound?.tick(blinks);
 		this.#lit = now;
 		const shown = this.#car;
+		const beams = lights === 'low' || lights === 'high';
+		const { beam: low, high } = TUNE.light;
+		this.#lamp.intensity = beams ? (lights === 'high' ? high : low) : lights === 'off' ? 0 : 25;
+		this.#lamp.distance = lights === 'high' ? 260 : 130;
+		this.#lamp.map = this.#beams[lights === 'high' ? 'high' : 'low'];
+		const bright = lights === 'high' ? 4.6 : 3.2;
+		shown.shine(
+			both('headlamp-projector'),
+			beams ? new Color(bright, bright, bright * 1.08) : dark
+		);
+		shown.shine(
+			both('headlamp-light-guide'),
+			lights === 'off' ? dark : beams ? new Color(3.2, 3.3, 3.5) : new Color(2, 2.05, 2.15)
+		);
+		// They shine by day, without other lights. With them, they stay on, but weaker.
+		shown.shine(
+			both('daytime-lamp'),
+			lights === 'off' ? new Color(2.8, 2.85, 3) : new Color(1.6, 1.65, 1.75)
+		);
 		shown.shine(
 			both('tail-lamp-red-cover'),
-			stops ? new Color(3.4, 1.15, 1.1) : new Color(1.5, 1.03, 1.02)
+			stops ? new Color(3.4, 1.15, 1.1) : lights === 'off' ? dark : new Color(1.5, 1.03, 1.02)
 		);
 		shown.shine(['high-stop-lamp'], stops ? new Color(3, 1.1, 1.08) : dark);
 		shown.shine(['reversing-lamp'], car.backward ? new Color(3, 3, 3) : dark);
 		const set = (which: Glow, on: boolean) =>
 			this.#glows[which].forEach((one) => (one.visible = on));
 		set('stop', stops);
-		set('tail', !stops);
+		set('tail', !stops && lights !== 'off');
 		set('back', car.backward);
 		for (const one of SIDES) {
 			const on = blinks && (side === one || side === 'both');
@@ -490,7 +563,8 @@ export class DriveScene {
 			Math.sin(this.#time * 47) * shakes,
 			Math.sin(this.#time * 61 + 1) * shakes
 		];
-		if (this.#inside && this.#car) {
+		// Once the car tips, one watches from outside.
+		if (this.#inside && this.#car && car.upright > 0.6) {
 			this.#car.group.updateWorldMatrix(true, false);
 			camera.position.copy(EYES).applyMatrix4(this.#car.group.matrixWorld);
 			camera.position.y += shakeY * 0.6;
@@ -540,6 +614,7 @@ export class DriveScene {
 		const passed = clamp(this.#time - this.#drawn, 0, 0.1);
 		this.#drawn = this.#time;
 		this.#snow.step(passed, camera.position, this.#inside ? 0 : this.#game.snowing, pixels);
+		this.#spray.step(passed, this.#game.car, pixels);
 		const { car, ground } = this.#game;
 		if (this.#sound && !this.#paused) {
 			this.#sound.step(car, this.#loud);
@@ -588,8 +663,10 @@ export class DriveScene {
 		/** How high the wheels' middles are above the road, in mm: they stay there while the body leans. */
 		const hubs = ['front-hub', 'front-hub@right', 'rear-hub', 'rear-hub@right'].map((name) => {
 			const at = this.#car?.placeOf(name);
-			this.#car?.group.updateMatrix();
-			return at && Math.round(at.applyMatrix4(this.#car!.group.matrix).y * 1000);
+			if (!at) return;
+			this.#car!.group.updateWorldMatrix(true, false);
+			at.applyMatrix4(this.#car!.group.matrixWorld);
+			return Math.round((at.y - this.#game.under(at.x, at.z).y) * 1000);
 		});
 		const { s, d, phase, end, distance, uses, car, things } = this.#game;
 		return {
@@ -602,6 +679,10 @@ export class DriveScene {
 			kmh: car.kmh,
 			charge: car.hybrid.charge,
 			lean: car.lean,
+			upright: car.upright,
+			drift: car.drift,
+			works: car.works,
+			hits: this.#game.hits,
 			dip: car.dip,
 			hubs,
 			snow: this.#game.snowing,
@@ -657,6 +738,10 @@ export class DriveScene {
 		this.#car?.dispose();
 		this.#sky.dispose();
 		this.#forest.dispose();
+		this.#tracks.dispose();
+		this.#spray.dispose();
+		this.#beams.low.dispose();
+		this.#beams.high.dispose();
 		this.#snow.dispose();
 		forget();
 		this.#renderer.dispose();

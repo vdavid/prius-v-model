@@ -58,7 +58,14 @@ const names = [
 	'volume',
 	'volume-off',
 	'arrow-big-up',
-	'arrow-big-down'
+	'arrow-big-down',
+	'bulb',
+	'bulb-off',
+	'sun-high',
+	'sun-low',
+	'shield-check',
+	'shield-off',
+	'car-crash'
 ];
 
 async function get(url) {

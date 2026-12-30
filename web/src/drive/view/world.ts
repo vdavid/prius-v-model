@@ -37,6 +37,7 @@ import {
 } from '../land';
 import { hash, mix, noise, smooth } from '../random';
 import { HALF, hills, type Road } from '../road';
+import { cover } from '../surface';
 import { icePicture, PORTAL, portal, windowPicture, yard, yule, yuleLights } from './plants';
 import { box, merge, paint, picture } from './shapes';
 import { HAZE } from './sky';
@@ -47,16 +48,12 @@ const STRETCH = 80;
 const [FAR, BACK] = [460, 90];
 /** The land's grid. */
 const CELL = 4;
-/** What lies beside the road, from its edge out. The last one goes below the land, so that no gap shows. */
+/** What lies beside the road, from its edge out, fine where the wheels feel it. The last one goes below the land, so that no gap shows. */
 const OUT = [
 	HALF - 0.12,
-	HALF + 0.25,
-	HALF + 0.6,
-	HALF + 1.1,
-	HALF + 1.9,
-	HALF + 2.8,
-	HALF + 4.2,
-	HALF + 6,
+	...[0.12, 0.25, 0.4, 0.6, 0.85, 1.1, 1.4, 1.75, 2.1, 2.6, 3.1, 3.6, 4.2, 4.8, 5.4, 6.4].map(
+		(out) => HALF + out
+	),
 	EDGE,
 	EDGE + 3
 ];
@@ -135,6 +132,50 @@ function grain() {
 	texture.wrapS = texture.wrapT = RepeatWrapping;
 	return texture;
 }
+/** Across the road, for snow and ice on it. */
+const ROAD = Array.from({ length: 33 }, (_, k) => (k / 16 - 1) * HALF);
+/** Draws packed snow and ice over the tarmac, where `surface.ts` has them. Their edges are frayed by noise. */
+function covered(material: MeshStandardMaterial) {
+	material.onBeforeCompile = (shader) => {
+		shader.vertexShader = shader.vertexShader
+			.replace(
+				'#include <common>',
+				`#include <common>
+				attribute vec4 cover;
+				varying vec4 vCover;`
+			)
+			.replace('#include <begin_vertex>', '#include <begin_vertex>\nvCover = cover;');
+		shader.fragmentShader = shader.fragmentShader
+			.replace(
+				'#include <common>',
+				`#include <common>
+				varying vec4 vCover;
+				float pick(vec2 at) { return fract(sin(dot(mod(at, 289.0), vec2(127.1, 311.7))) * 43758.5453); }
+				float rough2(vec2 at) {
+					vec2 i = floor(at), f = fract(at);
+					f = f * f * (3.0 - 2.0 * f);
+					return mix(mix(pick(i), pick(i + vec2(1, 0)), f.x), mix(pick(i + vec2(0, 1)), pick(i + vec2(1, 1)), f.x), f.y);
+				}
+				float snowy, icy;`
+			)
+			.replace(
+				'#include <map_fragment>',
+				`#include <map_fragment>
+				float coarse = rough2(vCover.zw * vec2(3.0, 1.3)), fine = rough2(vCover.zw * vec2(17.0, 11.0));
+				snowy = smoothstep(0.38, 0.62, vCover.x + 0.34 * (coarse - 0.5) + 0.22 * (fine - 0.5));
+				icy = smoothstep(0.35, 0.6, vCover.y + 0.2 * (coarse - 0.5));
+				vec3 packed_ = vec3(0.33, 0.4, 0.49) * (0.82 + 0.2 * coarse + 0.14 * fine);
+				float crack = smoothstep(0.06, 0.0, abs(rough2(vCover.zw * vec2(1.7, 1.1) + 40.0) - 0.5));
+				vec3 glass = mix(vec3(0.1, 0.17, 0.24), vec3(0.3, 0.42, 0.52), 0.55 * coarse + 0.45 * crack);
+				diffuseColor.rgb = mix(mix(diffuseColor.rgb, packed_, snowy * 0.94), glass, icy);`
+			)
+			.replace(
+				'#include <roughnessmap_fragment>',
+				`#include <roughnessmap_fragment>
+				roughnessFactor = mix(mix(roughnessFactor, 1.0, snowy), 0.16 + 0.12 * fine, icy);`
+			);
+	};
+}
 const SNOW = new Color('#a9b8ca');
 const STUBBLE = new Color('#5a5648');
 const MOSS = new Color('#28322d');
@@ -185,6 +226,7 @@ export class World {
 			roughnessMap: rough,
 			envMapIntensity: 0.4
 		});
+		covered(this.#road);
 		this.#ground = new MeshLambertMaterial({ vertexColors: true, map: grains });
 		this.#windows = new MeshBasicMaterial({ map: windows });
 
@@ -355,16 +397,18 @@ export class World {
 		const group = new Group();
 		const start = road.at(k * STRETCH);
 		group.position.set(start.x, start.y, start.z);
-		const steps = STRETCH / 2;
 		const mesh = (across: number[], own: 'road' | 'ground') => {
 			const wide = across.length;
+			const long = own === 'road' ? 1 : 2;
+			const steps = STRETCH / long;
 			const count = (steps + 1) * wide;
 			const at = new Float32Array(count * 3);
 			const normal = new Float32Array(count * 3);
 			const uv = new Float32Array(count * 2);
 			const tint = new Float32Array(count * 3);
+			const white = new Float32Array(own === 'road' ? count * 4 : 0);
 			for (let i = 0; i <= steps; i++) {
-				const s = k * STRETCH + i * 2;
+				const s = k * STRETCH + i * long;
 				const slope = (road.at(s + 1).y - road.at(s - 1).y) / 2;
 				for (let j = 0; j < wide; j++) {
 					const n = i * wide + j;
@@ -384,13 +428,17 @@ export class World {
 					}
 					at.set([x - start.x, up - start.y, z - start.z], n * 3);
 					const [sin, cos] = [Math.sin(heading), Math.cos(heading)];
-					const long = Math.hypot(1, slope, tilt);
+					const all = Math.hypot(1, slope, tilt);
 					normal.set(
-						[(-tilt * cos - slope * sin) / long, 1 / long, (tilt * sin - slope * cos) / long],
+						[(-tilt * cos - slope * sin) / all, 1 / all, (tilt * sin - slope * cos) / all],
 						n * 3
 					);
-					if (own === 'road') uv.set([(d + HALF) / (HALF * 2), s / 12], n * 2);
-					else {
+					if (own === 'road') {
+						uv.set([(d + HALF) / (HALF * 2), s / 12], n * 2);
+						const { snow, ice } = cover(road.seed, s, d);
+						// It starts over every 36 stretches, so that the shader's numbers stay small.
+						white.set([snow, ice, d, s - Math.floor(k / 36) * 36 * STRETCH], n * 4);
+					} else {
 						uv.set([x / 2.4, z / 2.4], n * 2);
 						this.#look(x, z, d, { s, d }).toArray(tint, n * 3);
 					}
@@ -407,12 +455,13 @@ export class World {
 			geometry.setAttribute('normal', new BufferAttribute(normal, 3));
 			geometry.setAttribute('uv', new BufferAttribute(uv, 2));
 			if (own === 'ground') geometry.setAttribute('color', new BufferAttribute(tint, 3));
+			else geometry.setAttribute('cover', new BufferAttribute(white, 4));
 			geometry.setIndex(index);
 			const made = new Mesh(geometry, own === 'road' ? this.#road : this.#ground);
 			made.userData.own = true;
 			group.add(made);
 		};
-		mesh([-HALF, 0, HALF], 'road');
+		mesh(ROAD, 'road');
 		mesh(OUT, 'ground');
 		mesh(OUT.map((d) => -d).reverse(), 'ground');
 

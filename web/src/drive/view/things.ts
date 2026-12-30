@@ -360,10 +360,16 @@ function police(waits: boolean): Shown {
 		dispose: () => bulbs.forEach(({ material }) => material.dispose())
 	};
 }
+/** How big an oncoming one's lights look. */
+const HEAD = 2.6;
 function oncoming(root: Group, nose: number, high: number, wide: number, slim = false) {
 	const size: [number, number, number] = slim ? [0.36, 0.055, 0.05] : [0.34, 0.13, 0.08];
 	root.add(...lamps(nose, high, wide, size, LAMP.white));
-	for (const side of [-1, 1]) root.add(glow('#eaf2ff', 2.6, [side * wide, high, nose + 0.12], 0.9));
+	for (const side of [-1, 1]) {
+		const light = glow('#eaf2ff', HEAD, [side * wide, high, nose + 0.12], 0.9);
+		light.name = 'head';
+		root.add(light);
+	}
 	root.add(pool('#b8c8dc', 7, 26, nose + 12, 0.2));
 }
 function rear(root: Group, tail: number, high: number, wide: number, slim = false) {
@@ -893,6 +899,9 @@ export class Things {
 			root.position.set(x, height(road, x, z, one), z);
 			root.rotation.y = heading;
 			step?.(one, time, this.#game, lit);
+			if (one.wish < 0)
+				for (const light of root.children)
+					if (light.name === 'head') light.scale.setScalar(one.flashes ? HEAD * 2.6 : HEAD);
 		}
 	}
 	#plant({ id, kind, s, d }: Sign) {

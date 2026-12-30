@@ -13,6 +13,7 @@ import { cover, gripOf } from './surface';
 import { TUNE } from './tune';
 
 const STEP = 1 / 120;
+const begin = (game: Game) => void (game.phase = 'driving');
 const G = 9.81;
 
 describe('the road', () => {
@@ -416,7 +417,7 @@ describe('the game', () => {
 	const thrown = (seed: number, s: number, forward: number, sideways: number, turned = 0) => {
 		const game = new Game(seed);
 		const { x, y, z, heading } = game.road.place(s, -2.5);
-		game.phase = 'driving';
+		begin(game);
 		game.car.place(x, y, z, heading + turned, forward, sideways);
 		game.s = s;
 		let [least, lifts] = [1, false];
@@ -462,7 +463,7 @@ describe('the game', () => {
 			game.onhit = (hit) => told.push(hit);
 			const truck = parked()!;
 			const { x, y, z, heading } = game.road.place(truck.s - 14, truck.d);
-			game.phase = 'driving';
+			begin(game);
 			const [sin, cos] = [Math.sin(turned), Math.cos(turned)];
 			game.car.place(x, y, z, heading + turned, forward * cos, -forward * sin);
 			game.s = truck.s - 14;
@@ -487,7 +488,7 @@ describe('the game', () => {
 	test('stuck in the ditch, the run ends too', () => {
 		const game = new Game(3);
 		const { x, z, heading } = game.road.place(60, -7);
-		game.phase = 'driving';
+		begin(game);
 		game.car.place(x, game.under(x, z).y, z, heading - Math.PI / 2);
 		game.s = 60;
 		for (let t = 0; t < 40 && game.phase !== 'over'; t += STEP)

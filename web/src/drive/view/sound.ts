@@ -7,7 +7,10 @@ export class Sound {
 	readonly #engine = this.#context.createOscillator();
 	readonly #low = this.#context.createOscillator();
 	readonly #motor = this.#context.createOscillator();
-	readonly #levels: Record<'engine' | 'motor' | 'air' | 'snow' | 'skid' | 'siren', GainNode>;
+	readonly #levels: Record<
+		'engine' | 'motor' | 'air' | 'snow' | 'skid' | 'hiss' | 'siren',
+		GainNode
+	>;
 	readonly #siren = this.#context.createOscillator();
 	readonly #tone = this.#context.createBiquadFilter();
 	readonly #air = this.#context.createBiquadFilter();
@@ -26,6 +29,7 @@ export class Sound {
 			air: level(),
 			snow: level(),
 			skid: level(),
+			hiss: level(),
 			siren: level()
 		};
 		// Far off and through glass, a siren has only its low part left.
@@ -63,6 +67,7 @@ export class Sound {
 		this.#air.connect(this.#levels.air);
 		band('lowpass', 210, 0.8).connect(this.#levels.snow);
 		band('bandpass', 1250, 5).connect(this.#levels.skid);
+		band('bandpass', 620, 0.7).connect(this.#levels.hiss);
 		for (const one of [this.#engine, this.#low, this.#motor, this.#siren, source]) one.start();
 	}
 	step(car: Driving, on: boolean) {
@@ -85,8 +90,28 @@ export class Sound {
 		set(this.#air.frequency, 180 + 900 * fast);
 		set(this.#levels.air.gain, 0.02 + 0.34 * fast ** 1.4);
 		set(this.#levels.snow.gain, 0);
-		set(this.#levels.skid.gain, car.slides ? 0.09 * Math.min(fast * 3, 1) : 0);
+		// On tarmac a sliding tire sings, and on snow it hisses.
+		const loud = (white: boolean) =>
+			car.corners.reduce(
+				(sum, { slides, under, load }) =>
+					sum + (load && under.white > 0.5 === white ? Math.min(slides / 6, 1) : 0),
+				0
+			) / 4;
+		set(this.#levels.skid.gain, 0.13 * loud(false));
+		set(this.#levels.hiss.gain, 0.2 * loud(true));
 		set(this.#all.gain, on ? 0.8 : 0);
+	}
+	/** A dull thud, from 0 to 1. */
+	thud(hard: number) {
+		const { currentTime: now } = this.#context;
+		const [tone, gain] = [this.#context.createOscillator(), this.#context.createGain()];
+		tone.frequency.setValueAtTime(95, now);
+		tone.frequency.exponentialRampToValueAtTime(38, now + 0.25);
+		gain.gain.setValueAtTime(0.25 + 0.45 * hard, now);
+		gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+		tone.connect(gain).connect(this.#all);
+		tone.start(now);
+		tone.stop(now + 0.36);
 	}
 	/** How much the wheels plow. */
 	plow(much: number) {
