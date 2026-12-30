@@ -10,7 +10,7 @@ Finds the car's lines in space: where its gaps, edges, and creases run.
 
 curves.json has each line as it was read off two or more photos, in the pixels of a cut-out (`crops`). No point has to be the
 same in two photos: only the line is. A line is a cubic spline whose distance from what was read is the smallest, seen from
-the cameras in cameras.json. `ends` are points of points.json, `middle` ends at the car's middle, level.
+the cameras in cameras.json. `ends` are points of points.json, `middle` ends at the car's middle, level. `places` go before the points of cameras.json.
 """
 import json
 import sys
@@ -34,7 +34,7 @@ def main():
     told = json.loads((HERE / 'curves.json').read_text())
     cams = json.loads((HERE / 'cameras.json').read_text())
     side = {k: v.get('side', 1) for k, v in json.loads((HERE / 'points.json').read_text())['photos'].items()}
-    where, photos = {k: np.array(v) for k, v in cams['points'].items()}, cams['photos']
+    where, photos = {k: np.array(v) for k, v in (cams['points'] | told.get('places', {})).items()}, cams['photos']
     lines = {}
     for name, one in told['curves'].items():
         ends, middle, n = one['ends'], one.get('middle'), max(one['knots'], 4)

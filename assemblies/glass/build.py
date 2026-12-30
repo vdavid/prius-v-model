@@ -48,7 +48,7 @@ class Drum:
         q, outside = ring(below, -self.CLEAR)[0], ring(below)[0]
         best = None
         # The body bulges out below its windows, so how far inside is allowed grows until some drum fits.
-        for deep in range(self.DEEP, 300, 20):
+        for deep in range(self.DEEP, 300, 5):
             for r in np.arange(700, 4200, 25.0):
                 # x = cx + kx·z + r·cos, with cos from the height over the axis: linear once r and cy are known.
                 for cy in np.arange(100, 1101, 25.0):

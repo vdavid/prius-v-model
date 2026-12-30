@@ -175,8 +175,9 @@ def soft(points, n=41):
 
 
 # The seam between roof and sides, as [left, up, front]: from the windshield's upper corner to the tailgate. The roof is highest in the middle,
-# 25 to 40 mm above it, as the photo from straight ahead shows.
-SEAM = np.array([[600, 1424, 470], [572, 1468, 300], [545, 1528, 0], [530, 1556, -400], [520, 1555, -800], [515, 1540, -1200], [511, 1514, -1500], [510, 1478, -1790]], float)
+# 25 to 40 mm above it, as the photo from straight ahead shows. Behind -1300 it's where three photos from behind see it, two of them of this
+# car: they agree within 2 to 5 pixels of 1,600. By eye it had been 50 mm too low there, with a dent in front of the spoiler.
+SEAM = np.array([[600, 1424, 470], [572, 1468, 300], [545, 1528, 0], [530, 1556, -400], [520, 1555, -800], [517, 1553, -1100], [518, 1552, -1300], [517, 1545, -1400], [512, 1536, -1500], [505, 1527, -1600], [500, 1517, -1700], [499, 1508, -1815]], float)
 
 
 def seam(ring):
@@ -356,8 +357,8 @@ def make(forms, finer):
     ring = Skin((0, ALONG[-1]), (150, 1620), mirror=(0, ALONG[-1] - 1e-6))
     on = ['hood-front', 'lamp-upper', 'lamp-lower', 'lamp-back', 'fender-bumper', 'grille-upper', 'grille-lower', 'mask-edge', 'bumper-bottom', 'arch-front-a', 'arch-front-b',
           'slot-outer', 'slot-inner', 'hood-side', 'pillar-a', 'dlo-upper', 'dlo-lower', 'door-front', 'door-mid', 'door-sill', 'door-rear', 'arch-rear-a', 'arch-rear-b', 'sill-low',
-          'tailgate-side', 'taillamp-front', 'taillamp-bottom', 'quarter-bumper', 'valance', 'reflector-outer', 'ledge']
-    sure = {'arch-rear-a': 6, 'arch-rear-b': 3, 'sill-low': 4, 'bumper-bottom': 4, 'arch-front-a': 3, 'slot-inner': 6, 'grille-upper': 4, 'grille-lower': 5, 'tailgate-side': 4, 'pillar-a': 4, 'ledge': 25, 'valance': 25}
+          'tailgate-side', 'taillamp-front', 'taillamp-bottom', 'taillamp-inner', 'quarter-bumper', 'valance', 'reflector-outer', 'ledge']
+    sure = {'taillamp-inner': 6, 'arch-rear-a': 6, 'arch-rear-b': 3, 'sill-low': 4, 'bumper-bottom': 4, 'arch-front-a': 3, 'slot-inner': 6, 'grille-upper': 4, 'grille-lower': 5, 'tailgate-side': 4, 'pillar-a': 4, 'ledge': 25, 'valance': 25}
     for name in on:
         ring.add(*onto(LINES[name]), np.clip(depth_error(name), max(5, sure.get(name, 2)), max(14, sure.get(name, 2))))
     # Both photos from behind look from the same angle, so how far back the bumper reaches is vague. Its overhang is published: 920 mm
@@ -365,7 +366,7 @@ def make(forms, finer):
     ring.add(*onto([[x, y, -2306 + x * x * 1.1e-4 + abs(y - 500) * 0.06] for x in (0, 120, 240, 360) for y in (430, 500, 570)]), 2)
     ring.add(*onto([[887, y, z] for z in (1680, 1760) for y in (420, 500, 580)]), 2)
     ring.crease(np.stack(onto(LINES['dlo-lower'][:38])[:2], 1), 14)
-    top = np.concatenate([np.stack(onto(LINES['hood-front'][::-1])[:2], 1), np.stack(onto(LINES['lamp-upper'][:14][::-1])[:2], 1), np.stack(onto(LINES['hood-side'][::-1])[:2], 1), np.stack(onto(LINES['pillar-a'][::-1])[:2], 1), np.array([[1810, 1420], [2300, 1530], [3300, 1580], [4300, 1520]]), [[ALONG[-1], 1500]]])
+    top = np.concatenate([np.stack(onto(LINES['hood-front'][::-1])[:2], 1), np.stack(onto(LINES['lamp-upper'][:14][::-1])[:2], 1), np.stack(onto(LINES['hood-side'][::-1])[:2], 1), np.stack(onto(LINES['pillar-a'][::-1])[:2], 1), np.array([[1810, 1420], [2300, 1530], [3300, 1580], [4300, 1530]]), [[ALONG[-1], 1500]]])
     order = np.argsort(top[:, 0])
     inside = lambda u, v: v < np.interp(u, top[order, 0], top[order, 1]) + 25
     more('ring', ring)

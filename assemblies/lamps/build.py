@@ -254,10 +254,15 @@ def rest(hinge):
     p = car(hinge['tailgate'])
     node('lamps-on-tailgate', 'lamps', p)
     geo = Geo()
-    # In the spoiler's rear face, 250 wide.
-    y, z = 1443, -2116
-    rows = [[car([x, y + h, z + d + 0.0012 * x * x]) for h, d in ((-11, 7), (-9, -5), (9, -9), (11, -6), (11, 6))] for x in np.linspace(-125, 125, 24)]
-    loft(geo, 'lamp-red', rows)
+    # Under the spoiler's lip, 285 wide at its top and leaning in: clear, with a row of lights behind, as in this car's photos.
+    y, z = 1451, -2086
+    row = lambda half, h, d: [car([x, y + h, z + d + 7 * (x / 143) ** 2]) for x in np.linspace(-half, half, 24)]
+    face = [row(143, 9.5, -12.5), row(137, -9, 5)]
+    back = [row(143, 9.5, 2), row(137, -9, 14)]
+    loft(geo, 'lamp-clear', [[face[0][i], face[1][i], back[1][i], back[0][i]] for i in range(24)])
+    for x in np.linspace(-112, 112, 9):
+        c = car([x, y + 1, z + 3 + 7 * (x / 143) ** 2])
+        box(geo, CHROME, c.x - 5, c.x + 3, c.y - 10, c.y + 10, c.z - 5, c.z + 5, 1)
     node('high-stop-lamp', 'lamps-on-tailgate', car([0, y, z]), geo)
     geo = Geo()
     for x in (-150, 150):

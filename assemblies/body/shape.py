@@ -129,19 +129,29 @@ def pane(which):
     return sk.join(between(lower, level(lower, -1250), lower[-1]), between(upper, upper[-1], level(upper, -1019)))
 
 
+# Where the spoiler's side meets the body: from the rear window's upper corner around to the roof, read off a photo of this car.
+BOW = pixels('this-car-rear', ring, [(2737, 833), (2700, 836), (2680, 820), (2664, 790), (2655, 755), (2655, 720)], ring.onto([[540, 1430, -1850]])[0])
+
+
 def side():
     """The one big pressing around the doors: sill, rear quarter, roof edge, and front pillar."""
     top_u = on('taillamp-front')[0]
-    rear = np.array([ring.onto([p])[0] for p in L['rear-glass-side'] if p[1] > L['taillamp-front'][0][1] + 4])
+    rear = np.array([ring.onto([p])[0] for p in L['rear-glass-side'] if L['taillamp-front'][0][1] + 4 < p[1] < BOW[0][1] - 6])
     ditch = ring.onto(DITCH_LINE)
     front, low, back = cut(on('arch-front-b'), 1, FOOT, True), on('sill-low'), on('arch-rear-b')[::-1]
     low = low[(low[:, 0] > front[-1][0] + 5) & (low[:, 0] < back[0][0] - 5)]
     return sk.join(front, low, back, on('quarter-bumper', back=True), on('taillamp-front', back=True),
-                   rear, ditch[::-1], between(on('pillar-a'), on('pillar-a')[0], SEAM[1]), [SEAM[0]],
+                   rear, BOW, ditch[::-1], between(on('pillar-a'), on('pillar-a')[0], SEAM[1]), [SEAM[0]],
                    between(upper, SEAM[0], upper[-1]), between(lower, lower[-1], BELT_R), on('door-rear', back=True), on('door-sill', back=True), cut(on('door-front'), 1, FOOT, True)[::-1])
 
 
 DITCH_LINE = L['seam']
+
+
+def roof_end():
+    """The roof's rear edge, in front of the spoiler, from the middle out: (x, z). It bends back at the sides."""
+    x, _, z = DITCH_LINE[-1]
+    return np.array([[0, -1772], [180, -1773], [300, -1777], [390, -1788], [x - 34, z + 14], [x - 4, z]])
 
 
 def front_bumper():
@@ -203,7 +213,7 @@ def rear_glass():
 def roof_line():
     ditch = DITCH_LINE[:, [0, 2]] - [4, 0]
     front = on('windshield-upper', roof, True) - [0, 3]
-    return sk.join(front, ditch, [[0, -1800]])
+    return sk.join(front, ditch[:-1], roof_end()[::-1])
 
 
 def windshield():

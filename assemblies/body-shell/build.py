@@ -92,7 +92,9 @@ def openings(geo):
     top = edge[(edge[:, 1] > 1405) & (edge[:, 0] >= -1)]
     top = top[np.argsort(top[:, 0])]
     top[0, 0] = 0
-    ends = np.stack([top[:, 0], roof(np.stack([top[:, 0], np.full(len(top), -1768.0)], 1))[0][:, 1] - 13, np.full(len(top), -1768.0)], 1)
+    # Under the roof only: from its edge on the side panel comes down.
+    across = np.minimum(top[:, 0], DITCH_LINE[-1][0] - 26)
+    ends = np.stack([across, roof(np.stack([across, np.full(len(top), -1768.0)], 1))[0][:, 1] - 13, np.full(len(top), -1768.0)], 1)
     low = (top + ends) / 2 - [0, 26, 0]
     wall(geo, PAINT, [top.tolist(), low.tolist(), ends.tolist()])
 
@@ -239,7 +241,7 @@ def wheel_houses(geo):
             pocket = up & (np.abs(along + 72) < 98)
             arm = (np.cos(t) > 0.25) & (np.sin(t) < 0.45)
             ahead = (np.cos(t) > 0.25) & up
-            inner, hole = np.where(pocket, 492, np.where(arm | ahead, 690, 652)), np.where(arm | ahead, tunnel, 240)
+            inner, hole = np.where(pocket, 492, np.where(arm, 690, np.where(ahead, 600, 652))), np.where(arm, tunnel, 240)
         start = lip[:, 0].min() - 30
         wall(geo, LINER, [lip.tolist(), (lip - [9, 0, 0]).tolist(), cross(start, tunnel), cross(np.minimum(start, inner + 12), tunnel), cross(inner, np.maximum(tunnel - 14, hole)), cross(inner, hole)])
 

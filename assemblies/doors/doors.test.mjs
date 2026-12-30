@@ -6,6 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import { follow } from '../../blender/couplings.mjs';
 import { badJoints, open } from '../../blender/gltf.mjs';
+import { scene } from '../../blender/scene.mjs';
 import { nodesOf, parts } from '../../blender/motions.mjs';
 
 const root = join(import.meta.dirname, '../..');
@@ -85,4 +86,36 @@ test('the strap points through its box however far the door is open', () => {
 
 test('either handle lifts the pawl', () => {
 	for (const which of both) for (const [handle, by] of [['handle', 12], ['inner-handle', 35]]) assert.ok(follow({ [`${which}-door-${handle}-turn`]: by })[`${which}-door-lock-pawl-turn`] >= 24 - 1e-6 || follow({ [`${which}-door-handle-turn`]: 0, [`${which}-door-inner-handle-turn`]: 0, [`${which}-door-${handle}-turn`]: by })[`${which}-door-lock-pawl-turn`] > 20, handle);
+});
+
+test('from the cabin one sees the lining, and not the lifter behind it', async () => {
+	const pieces = (await scene(['doors'], { wants: (name) => /door-(lining|lifter|window-motor|film|inner-frame)/.test(name) })).parts();
+	const out = [];
+	for (const which of both) {
+		const lining = pieces.filter(({ name }) => name === `${which}-door-lining-left`);
+		assert.ok(lining.length, 'no lining');
+		// The lining's innermost place in each square of 8 mm, seen along the car's width.
+		const near = new Map();
+		const square = (y, z) => `${Math.round(y / 8)},${Math.round(z / 8)}`;
+		for (const { points, index } of lining) {
+			for (let i = 0; i < index.length; i += 3) {
+				const [a, b, c] = [0, 1, 2].map((j) => [0, 1, 2].map((n) => points[index[i + j] * 3 + n]));
+				const steps = Math.ceil(Math.max(...[1, 2].map((n) => Math.max(a[n], b[n], c[n]) - Math.min(a[n], b[n], c[n]))) / 4) + 1;
+				for (let s = 0; s <= steps; s++) for (let t = 0; s + t <= steps; t++) {
+					const [x, y, z] = [0, 1, 2].map((n) => a[n] + ((b[n] - a[n]) * s + (c[n] - a[n]) * t) / steps);
+					const key = square(y, z);
+					near.set(key, Math.min(near.get(key) ?? 1e9, x));
+				}
+			}
+		}
+		for (const { name, points } of pieces.filter(({ name }) => name.startsWith(`${which}-door-`) && /-left/.test(name) && !/lining/.test(name))) {
+			let worst = 0;
+			for (let i = 0; i < points.length; i += 3) {
+				const cover = near.get(square(points[i + 1], points[i + 2]));
+				if (cover !== undefined) worst = Math.max(worst, cover - points[i]);
+			}
+			if (worst > 2) out.push(`${name} ${worst.toFixed(0)} mm`);
+		}
+	}
+	assert.deepEqual(out, [], 'in front of the lining');
 });

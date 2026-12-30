@@ -122,6 +122,7 @@ RING = {
     'fender-bumper': (('front-bumper',), ('fender',)), 'arch-front-b': (('fender', 'sill'), (1450, 500)), 'arch-front-a': (('front-bumper',), (1450, 500)), 'arch-rear-b': (('side', 'sill'), (4180, 500)),
     'arch-rear-a': (('rear-bumper',), (4180, 500)), 'quarter-bumper': (('side',), ('rear-bumper',)), 'taillamp-front': (('side',), (4830, 1000)), 'lamp-back': (('fender',), (720, 830)),
     'dlo-lower': (('fender', 'front-door', 'rear-door', 'side'), ('window-frame',)), 'dlo-upper': (('fender', 'side'), ('window-frame',)), 'pillar-a': (('fender', 'side'), (1000, 1300)), 'hood-side': (('fender',), (1000, 1300)),
+    'rear-glass-side': (('side',), ('rear-glass',)),
 }
 
 FLAT = {
@@ -292,7 +293,7 @@ def make():
     car['roof-panel'] = source.named(source.pieces('black'), (-54.4, 143.6, -104.5, 54.4, 162.9, 40.1))[1:]
     # Its glass roof stands 17 mm above the painted one, whose published height is 1,575 mm, 1,588 with round tires.
     car['roof-panel'][0][:, 1] -= 17
-    names = ('front-bumper', 'side', 'rear-bumper', 'fender', 'front-door', 'rear-door', 'sill', 'pane-back', 'pane-rear', 'pane-front', 'pane-tip', 'window-frame', 'spoiler')
+    names = ('front-bumper', 'side', 'rear-bumper', 'fender', 'front-door', 'rear-door', 'sill', 'pane-back', 'pane-rear', 'pane-front', 'pane-tip', 'window-frame', 'spoiler', 'rear-glass')
     fields, samples = {}, {}
     for name in ('ring', *FLAT):
         pairs, pieces, used, axes = (RING, names, tuple(RING_KEEP), None) if name == 'ring' else FLAT[name]
@@ -312,10 +313,26 @@ def make():
             ours = np.stack(sf.onto(sf.LINES[k])[:2], 1) if name == 'ring' else sf.LINES[k][:, axes[:2]]
             assert len(e), (name, k)
             found.append((k, ours, e))
+        if name == 'ring':
+            # At its rear end the roof's edge has to slide up along the side, by 30 mm, and not only out.
+            z = np.linspace(-1300, -1800, 24)
+            edge = np.stack([np.interp(-z, -sf.SEAM[:, 2], sf.SEAM[:, k]) for k in (0, 1)] + [z], 1)
+            u_, v_, far = sf.onto(edge)
+            ours, top = np.stack([u_, v_], 1), []
+            for a, b, c in zip(u_, v_, far):
+                # On the source's shoulder, the height at which it is as far in as our edge.
+                column = np.where(form.id == names.index('side'), form.h, np.nan)[int(round((a - form.u[0]) / STEP))]
+                k = np.flatnonzero((column >= c) & (form.v > b - 70) & (form.v < b + 70))
+                top.append([a, form.v[k[-1]] if len(k) else b])
+            top = np.array(top)
+            from scipy.ndimage import median_filter
+            top[:, 1] = median_filter(top[:, 1], 5)
+            print('roof edge: the source has it', np.round(top[::4, 1] - ours[::4, 1]).astype(int).tolist(), 'mm higher')
+            found.append(('seam', ours, top))
         still = {'roof': [[x, z] for x in range(0, 681, 60) for z in range(-1900, -700, 100)], 'glass': [[x, 1300 - x * x * 1.5e-4] for x in range(0, 641, 40)]}.get(name)
         shift = Shift([*found, *([('still', np.array(still, float), np.array(still, float))] if still else [])], both=name != 'ring')
         print(name, ', '.join(f'{k} {np.median(v):.1f}/{v.max():.0f}' for k, v in shift.left.items() if 'right' not in k))
-        level = [(k, a) for k, a, _ in found]
+        level = [(k, a) for k, a, _ in found if k != 'seam']
         if name == 'glass':
             level.append(('windshield-upper', sf.LINES['windshield-upper'][:, [0, 2]]))
         up = lift(name, shift, form, keep(form, [*used, 'rear-bumper'] if name == 'ring' else used, 0), level, axes, -1 if name == 'gate' else 1, still)

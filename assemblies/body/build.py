@@ -42,7 +42,7 @@ HINGE = {
     'front-door': size([832, 640, 893], 'guessed', 'front door hinges: behind the shut line, so that its edge clears the fender'),
     'rear-door': size([832, 640, -178], 'guessed', 'rear door hinges'),
     'hood': size([0, 1008, 1276], 'guessed', 'hood hinges'),
-    'tailgate': size([0, round(float(roof(np.array([[340, -1785]]))[0][0][1])) - 18, -1785], 'measured', 'tailgate hinges: 18 mm under the roof at its rear edge, where the struts fit at their published lengths'),
+    'tailgate': size([0, 1477, -1785], 'measured', 'tailgate hinges: 18 mm under the roof at its rear edge, where the struts fit at their published lengths'),
     'fuel-lid': size([828, 886, -1540], 'measured', 'fuel lid: its front edge'),
     'mirror': size([905, 960, 900], 'measured', 'mirror: its foot'),
 }
@@ -341,19 +341,57 @@ def smooth(t):
     return t * t * (3 - 2 * t)
 
 
-SPOILER = size({'half': 600, 'end': -2122}, 'measured', 'roof spoiler: half its width, and how far back it reaches')
+# From three to five photos each, two of them of this car: ± 10 mm. Its trailing edge from the middle out: a thin lip with the stop lamp under it, a step up
+# to the winglet, whose edge falls to the foot beside the rear window.
+SPOILER = size([(0, 1466, -2106), (100, 1465, -2104), (170, 1463, -2098), (240, 1464, -2080), (296, 1466, -2052), (306, 1468, -2047), (330, 1480, -2034), (344, 1483, -2026), (380, 1477, -2002), (430, 1464, -1968), (480, 1447, -1934), (520, 1431, -1908), (548, 1419, -1892)], 'measured', 'roof spoiler: its rear edge')
 
 
 def spoiler():
-    def above(p):
-        """Its underside lies on the tailgate, whose hinges and frame are right below."""
-        p = p.copy()
-        low = p[:, 1] < 1490
-        limit = gate(np.stack([np.minimum(np.abs(p[:, 0]), 560), p[:, 1]], 1))[0][:, 2] - 2
-        p[low, 2] = np.minimum(p[low, 2], limit[low])
-        return p
-
-    geo = ready(Geo(), PAINT, 'spoiler', shift=above, into=(np.array([-SPOILER['half'] + 20, 1420, SPOILER['end']]), [SPOILER['half'] - 20, 1505, -1815]))
+    """One skin from the roof's edge back to the lip, around it, and in under it to the glass. Its sides come down to the window's corners."""
+    x, _, z = DITCH_LINE[-1]
+    n = 90
+    back = np.array(SPOILER, float)
+    # Its front edge: along the roof's, then down the bow beside the window.
+    end = roof_end()
+    top = np.array([[a, roof(np.array([[a, b]]))[0][0][1], b] for a, b in end - [0, 5]])
+    side_ = ring(sk.moved(ring, side(), -4)[[int(np.argmin(np.linalg.norm(side() - p, axis=1))) for p in BOW[1:]]])[0][::-1]
+    front = np.vstack([top[:-1], side_])
+    along = lambda line, t: np.stack([np.interp(t, np.r_[0, np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))] / np.linalg.norm(np.diff(line, axis=0), axis=1).sum(), line[:, k]) for k in range(3)], 1)
+    # Stations: the roof's corner belongs to the winglet's peak, where the crease runs.
+    corner = np.linalg.norm(np.diff(top[:-1], axis=0), axis=1).sum() / np.linalg.norm(np.diff(front, axis=0), axis=1).sum()
+    peak = np.linalg.norm(np.diff(back[:8], axis=0), axis=1).sum() / np.linalg.norm(np.diff(back, axis=0), axis=1).sum()
+    t = np.r_[np.linspace(0, 0.62, 26)[:-1], np.linspace(0.62, 1, 40)]
+    m = 0.80
+    A = along(front, np.interp(t, [0, m, 1], [0, corner, 1]))
+    B = along(back, np.interp(t, [0, m, 1], [0, peak, 1]))
+    rows = []
+    slope = lambda p: (roof(np.array([[min(abs(p[0]), 470), p[2] + 8]]))[0][0][1] - roof(np.array([[min(abs(p[0]), 470), p[2]]]))[0][0][1]) / 8
+    for i, (a, b) in enumerate(zip(A, B)):
+        flat = np.clip((m - t[i]) / 0.06, 0, 1)
+        far = np.linalg.norm(b - a)
+        # Leaves the roof along its slope, and ends nearly level. Beside the crease it's straight.
+        da = np.array([0, -slope(a), -1.0]) * abs(b[2] - a[2])
+        db = np.array([0, -0.10, -1.0]) * abs(b[2] - a[2])
+        run = []
+        for s in np.linspace(0, 1, 16):
+            straight = a + (b - a) * s
+            h = (2 * s**3 - 3 * s**2 + 1) * a + (s**3 - 2 * s**2 + s) * da + (3 * s**2 - 2 * s**3) * b + (s**3 - s**2) * db
+            run.append(straight * (1 - flat) + h * flat)
+        # Behind the edge: a band that leans in, then the dark underside to the glass.
+        band = 30 * min(1, far / 90)
+        # Where the winglet stands up, its band goes on down to the lip's line.
+        low = b[1] - band - np.interp(b[0], [296, 330, 480, 548], [0, 12, 8, 0])
+        deep = min(1, far / 120)
+        run = [a + [0, -9 * deep, 0], *run, b + [0, -2.5, 0.5], [b[0], (b[1] + low) / 2, b[2] + 9 * deep], [b[0], low, b[2] + 22 * deep]]
+        c = np.array([b[0], min(low - 6 * deep, 1428)])
+        g = gate(c[None])[0][0]
+        run += [[c[0], c[1], max(g[2] - 3, b[2] + 2)] if g[2] - 3 > b[2] + 22 * deep else [c[0], c[1], b[2] + 24 * deep]]
+        rows.append(run)
+    count = len(rows[0])
+    geo = Geo()
+    for flip in (1, -1):
+        faces = [(i * count + k, i * count + k + 1, (i + 1) * count + k + 1, (i + 1) * count + k)[::flip] for i in range(len(rows) - 1) for k in range(count - 1)]
+        geo.add([car(np.asarray(q) * [flip, 1, 1]) for row in rows for q in row], faces, PAINT, sharp=32)
     node('spoiler', 'tailgate', car([0, 1490, -1900]), geo)
 
 
