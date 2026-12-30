@@ -8,10 +8,11 @@
     - `sheet` takes `Press` fields (pressed in or out, with a slope), a `Profile` (the bends, seen from the edge), holes, and `rolls` (round edges). A press's corner radius must be at least its slope.
     - `rect`, `circle`, `fillet`: outlines. `frame(origin, a, b)`: a matrix that lays an outline's x and y along `a` and `b`.
     - `mesh_of` for a mesh that several nodes share, and `node(name, parent, at, geo or mesh, **extras)`.
-    - `LOOKS`: one palette for the whole car. A material that only one assembly has is added there: `LOOKS['cell'] = …`.
-- **`pack.mjs`**: Blender's raw export to a small .glb (meshopt). **It moves and scales nodes that hold a mesh**: only ever add to their position.
-- **`stills.mjs`**: draws `shots.mjs` with three.js. One picture of all goes to `renders/<assembly>.webp`, in git; single ones to `.out/`.
-- **`photos.mjs`**: fits sizes and cameras to points on photos, and lays the model over them. `sheet()` makes the points of the [marker sheet](../docs/photo-list.md). Test: `node --test blender/photos.test.mjs`.
+    - **Materials go by name**, from [materials/materials.json](../materials/materials.json): `box(geo, 'steel-bare', …)`. A wrong name fails and says which are close. `turned(geo, center, axis)` lets the grooves of turned metal run around an axis; `lathe` does it by itself. Everything else gets its texture coordinates in `mesh_of`.
+- **`materials.mjs`**: writes the material libraries, and repaints all assemblies after a change. `node blender/materials.mjs orange` searches. **`textures.mjs`** computes the grain, **`board.mjs`** draws the board, **`cost.mjs`** times full against light. How to work with them: [materials/CLAUDE.md](../materials/CLAUDE.md).
+- **`pack.mjs`**: Blender's raw export to a small .glb (meshopt), with the light materials filled in. **It moves and scales nodes that hold a mesh**: only ever add to their position.
+- **`stills.mjs`**: draws `shots.mjs` with three.js. One picture of all goes to `renders/<assembly>.webp`, in git; single ones to `.out/`. It uses the full materials, a studio, and a live shadow. Per shot: `place: 'outdoor'`, `light: true` for the phone's materials, `ground: false`.
+- **`photos.mjs`**: fits sizes and cameras to points on photos, and lays the model over them. With `looks` (places in the photo's pixels, one of them `white`), `--draw` also prints the photo's color beside the model's. `sheet()` makes the points of the [marker sheet](../docs/photo-list.md). Test: `node --test blender/photos.test.mjs`.
 - **`motions.mjs`**: the joints from the parts list, for poses in `shots.mjs` and for the tests.
 - **`gltf.mjs`**: reads a .glb for the tests. **`browser.mjs`**: the headless browser.
 - The assemblies have no packages of their own: what they need from npm goes through here.

@@ -9,10 +9,11 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 1. **Look up the real numbers** in [measurements/](measurements/README.md), also what's listed there as missing. **Read the parts list** for the assembly: its parts, node names, published sizes, and motions.
 2. **Collect photos** into the gitignored `private/photos/<assembly>/`. Look at each once, at full size, and write down what it shows. See "Photos" below.
 3. **Copy the battery's five files** as a pattern: `build.py`, `shots.mjs`, `photos.mjs`, `<name>.test.mjs`, `CLAUDE.md`. Start `photos.mjs` with the points you can read off at least two photos, and run `node blender/photos.mjs <assembly>`. That gives sizes with an error each, before anything is drawn.
-4. **Write all of `build.py` in one go**, rough where you don't know: first the sizes with their grades, then a function per part, then the tree of nodes. The battery's first full draft was right in most places, and the rest took one look to see.
-5. **`blender/make.sh <assembly>`** builds, tests, and draws in about four seconds. Look at `renders/<assembly>.webp`: one picture with every view.
-6. **`node blender/photos.mjs <assembly> --draw`** lays the model over each photo, from the photo's own camera. Fix what doesn't line up. Repeat 5 and 6; three or four rounds are enough.
-7. **Write the assembly's `CLAUDE.md`** (nodes, what's guessed), set its parts' accuracy in the parts list, and commit.
+4. **Pick materials by name** off [the board](../renders/materials.webp): [materials/CLAUDE.md](../materials/CLAUDE.md). Never a color of your own in `build.py`.
+5. **Write all of `build.py` in one go**, rough where you don't know: first the sizes with their grades, then a function per part, then the tree of nodes. The battery's first full draft was right in most places, and the rest took one look to see.
+6. **`blender/make.sh <assembly>`** builds, tests, and draws in about four seconds. Look at `renders/<assembly>.webp`: one picture with every view.
+7. **`node blender/photos.mjs <assembly> --draw`** lays the model over each photo, from the photo's own camera. Fix what doesn't line up. Repeat 6 and 7; three or four rounds are enough.
+8. **Write the assembly's `CLAUDE.md`** (nodes, what's guessed), set its parts' accuracy in the parts list, and commit.
 
 ## What cost time
 
@@ -38,14 +39,14 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 
 - **Let Blender do**: beveled boxes, triangulating any outline with holes, normals per corner, the tree of nodes with shared meshes, and the glTF export.
 - **Our own math is better for**: pressed sheets (`sheet`: points only where the metal bends), cables, hoses, and turned parts (`tube`, `loft`, `lathe`). A subdivided mesh from Blender would spend triangles on flat steel too.
-- **Never tried yet**: cutting solids from each other, smoothing curved panels, and baked shadows. Painted body panels, which must meet in smooth reflections, are different work from this. Try one panel before planning on it.
+- **Never tried yet**: cutting solids from each other and smoothing curved panels. Painted body panels, which must meet in smooth reflections, are different work from this. Try one panel before planning on it.
 - **Never save a .blend by hand.** The script is the model, and it must give the same bytes every time.
 
 ## Budgets
 
 Per assembly, as drawn (copies count):
 
-- **Under 60,000 triangles, 150 draws, and 400 KB** for one shown alone on a phone. The battery: 59,438, 135, and 302 KB. The test holds them.
+- **Under 60,000 triangles, 150 draws, and 400 KB** for one shown alone on a phone. The battery: 59,438, 129, and 337 KB. The test holds them.
 - **In a whole car**, that's too much for everything at once: about 100 assemblies would be 6 million triangles. An app has to load and show only some, or we need lighter versions. Undecided.
 - **Draws**: each node costs one per material. Merge what never comes apart and never moves, and use few materials.
 - **Rough costs per piece**: bolt 56 triangles, beveled box 44, plain box 12, a cable 1,000, a pressed side with 20 fields 3,000.

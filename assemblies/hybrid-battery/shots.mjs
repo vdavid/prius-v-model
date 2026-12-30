@@ -18,5 +18,7 @@ export const SHOTS = [
 	{ name: 'rear', from: [0.5, 0.45, -1.1], at: [0, 0.16, -0.35], hide: ['ducts'] },
 	{ name: 'nose', from: [0.55, 0.55, 0.95], at: [0, 0.13, 0.3], hide: shell },
 	{ name: 'plug-up', from: [-0.55, 0.6, 0.95], at: [0, 0.18, 0.25], joints: { 'service-plug-lever-turn': 95 } },
-	{ name: 'phone', from: [1.75, 1.2, 1.75], at, fov: 18, width: 412, height: 380 }
+	{ name: 'phone', from: [1.75, 1.2, 1.75], at, fov: 18, width: 412, height: 380, light: true },
+	{ name: 'outdoors', from: front, at, fov: 19, place: 'outdoor' },
+	{ name: 'open-outdoors', from: [0.95, 0.6, 1.2], at: [0, 0.15, 0.1], fov: 24, place: 'outdoor', hide: shell }
 ];

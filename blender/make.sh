@@ -15,5 +15,5 @@ if ! "$blender" -b --factory-startup --python-exit-code 1 -P "$folder/build.py" 
 	exit 1
 fi
 grep -v 'INFO\|^prune:\|^Blender \|use_nodes\|^$' "$log" || true
-node --test --test-reporter=dot "$folder"
+node --test --test-reporter=dot "$folder" "$here/materials.test.mjs"
 [ "$2" = --no-pictures ] || node "$here/stills.mjs" "$name"

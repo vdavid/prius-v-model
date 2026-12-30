@@ -6,7 +6,8 @@
  *
  * The single pictures go to blender/.out/<assembly>/ (not in git). The shots are in assemblies/<assembly>/shots.mjs, `SHOTS`:
  * `{ name, from, at?, roll?, fov?, hide?: [nodes], fade?: { node: opacity }, apart?: 0..1, color?: { node: color },
- * joints?: { joint id: deg or mm } (from the parts list), width?, height?, background? }`.
+ * joints?: { joint id: deg or mm } (from the parts list), width?, height?, background?, place?: 'studio' | 'outdoor', light?: true
+ * (the phone's materials), ground?: false (no floor to cast a shadow on), material?: { node: material } }`.
  * Places are the file's own, in meters. `apart` moves each part along its `extras.out`.
  */
 import { mkdirSync, readdirSync, writeFileSync } from 'node:fs';
@@ -17,13 +18,20 @@ import { poseOf } from './motions.mjs';
 const page = `<!doctype html><script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
 <canvas id=c></canvas><script type="module">
 import * as T from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { dress } from '/materials/dress.mjs';
+import { light } from '/materials/lights.mjs';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 const renderer = new T.WebGLRenderer({ canvas: c, antialias: true, preserveDrawingBuffer: true });
-renderer.toneMapping = T.ACESFilmicToneMapping;
-const environment = new T.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-const file = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('/model.glb');
+renderer.toneMapping = T.NeutralToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = T.VSMShadowMap;
+const places = Object.fromEntries(['studio', 'outdoor'].map((name) => {
+	const made = light(T, renderer, name);
+	return [name, { ...made, way: made.sun.position.clone().normalize() }];
+}));
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const [file, ...libraries] = await Promise.all(['/model.glb', '/materials/full.glb', '/materials/light.glb'].map((url) => loader.loadAsync(url)));
 const find = (pack, name) => {
 	const node = pack.getObjectByName(name);
 	if (!node) throw new Error('No node named ' + name);
@@ -31,15 +39,18 @@ const find = (pack, name) => {
 };
 const kept = [];
 const encode = async (canvas) => new Uint8Array(await (await canvas.convertToBlob({ type: 'image/webp', quality: 0.9 })).arrayBuffer()).toBase64();
-window.shoot = async ({ name, from, at = [0, 0, 0], roll = 0, fov = 26, hide = [], fade = {}, apart = 0, color = {}, pose = {}, width = 1100, height = 700, background = '#0b0d10' }) => {
+window.shoot = async ({ name, from, at = [0, 0, 0], roll = 0, fov = 26, hide = [], fade = {}, apart = 0, color = {}, pose = {}, width = 1100, height = 700, background = '#8d9093', place = 'studio', light: isLight = false, ground = true, material = {} }) => {
 	const pack = file.scene.clone();
+	const unknown = dress(pack, libraries[isLight ? 1 : 0].scene);
+	if (unknown.length) throw new Error('Not in materials/materials.json: ' + unknown);
+	const library = libraries[isLight ? 1 : 0].scene.getObjectByName('materials');
+	for (const [one, name] of Object.entries(material)) library.traverse((node) => node.material?.name === name && find(pack, one).traverse((mesh) => mesh.isMesh && (mesh.material = node.material)));
+	const { environment, sun, sky, ground: tone } = places[place];
 	const scene = new T.Scene();
 	scene.background = new T.Color(background);
 	scene.environment = environment;
-	scene.environmentIntensity = 0.75;
-	const key = new T.DirectionalLight('#ffffff', 1.6);
-	key.position.set(1.5, 3, 2);
-	scene.add(pack, key);
+	scene.add(pack, sun, sun.target);
+	if (place === 'outdoor') scene.add(sky);
 	for (const one of hide) find(pack, one).visible = false;
 	pack.traverse((node) => node.userData.out && node.position.addScaledVector(new T.Vector3(...node.userData.out), apart));
 	for (const [one, { turn = 0, about = [1, 0, 0], slide = [0, 0, 0] }] of Object.entries(pose)) {
@@ -50,6 +61,30 @@ window.shoot = async ({ name, from, at = [0, 0, 0], roll = 0, fov = 26, hide = [
 	const each = (one, change) => find(pack, one).traverse((node) => node.isMesh && change((node.material = node.material.clone())));
 	for (const [one, opacity] of Object.entries(fade)) each(one, (m) => Object.assign(m, { transparent: true, opacity, depthWrite: false }));
 	for (const [one, value] of Object.entries(color)) each(one, (m) => (m.color.set(value), (m.metalness = 0.2)));
+	// The sun's shadow, sharp enough for a bolt: its picture covers just what's there.
+	pack.updateWorldMatrix(true, true);
+	const box = new T.Box3().setFromObject(pack, true);
+	const { center, radius } = box.getBoundingSphere(new T.Sphere());
+	pack.traverse((node) => {
+		if (!node.isMesh) return;
+		const see = node.material.transparent || node.material.transmission;
+		Object.assign(node, { castShadow: !see, receiveShadow: !see });
+	});
+	sun.target.position.copy(center);
+	sun.position.copy(places[place].way).multiplyScalar(radius * 3).add(center);
+	sun.castShadow = true;
+	Object.assign(sun.shadow.camera, { left: -radius, right: radius, top: radius, bottom: -radius, near: radius, far: radius * 6 });
+	sun.shadow.camera.updateProjectionMatrix();
+	sun.shadow.mapSize.set(2048, 2048);
+	Object.assign(sun.shadow, { radius: 6, blurSamples: 25, bias: -0.0002, normalBias: radius * 0.001 });
+	const seen = from[1] > box.min.y;
+	if (ground && seen) {
+		const floor = new T.Mesh(new T.CircleGeometry(place === 'outdoor' ? 40 : radius * 12, 64), place === 'outdoor' ? new T.MeshStandardMaterial({ color: tone, roughness: 0.95 }) : new T.ShadowMaterial({ opacity: 0.3 }));
+		floor.rotation.x = -Math.PI / 2;
+		floor.position.y = box.min.y - 0.0005;
+		floor.receiveShadow = true;
+		scene.add(floor);
+	}
 	const camera = new T.PerspectiveCamera(fov, width / height, 0.05, 60);
 	camera.position.set(...from);
 	camera.lookAt(...at);
@@ -70,14 +105,14 @@ window.sheet = (columns, wide) => {
 	const talls = Array.from({ length: rows }, (_, r) => Math.max(...kept.slice(r * columns, (r + 1) * columns).map((one) => one[1].height * scale(one))));
 	const all = new OffscreenCanvas(columns * wide, talls.reduce((sum, tall) => sum + tall, 0));
 	const pen = all.getContext('2d');
-	pen.fillStyle = '#0b0d10';
+	pen.fillStyle = '#8d9093';
 	pen.fillRect(0, 0, all.width, all.height);
 	kept.forEach(([name, one], k) => {
 		const row = Math.floor(k / columns);
 		const [x, y, by] = [(k % columns) * wide, talls.slice(0, row).reduce((sum, tall) => sum + tall, 0), scale(kept[k])];
 		pen.drawImage(one, x, y, one.width * by, one.height * by);
-		pen.font = '600 18px system-ui';
-		pen.fillStyle = '#98a1a9';
+		pen.font = '600 ' + (wide > 400 ? 18 : 13) + 'px system-ui';
+		pen.fillStyle = '#1b1e21';
 		pen.fillText(name, x + 14, y + 26);
 	});
 	return encode(all);
@@ -88,11 +123,11 @@ window.ready = true;
 const save = (path, data) => writeFileSync(path, Buffer.from(data, 'base64'));
 
 /** Draws `shots` of the .glb `file` into `outdir`, and all of them into the picture `sheet`. */
-export async function stills(file, shots, outdir, { sheet, columns = shots.length > 4 ? 3 : 2 } = {}) {
+export async function stills(file, shots, outdir, { sheet, columns = shots.length > 4 ? 3 : 2, wide = columns === 3 ? 640 : 960 } = {}) {
 	mkdirSync(outdir, { recursive: true });
 	await withPage(page, { '/model.glb': file }, async (tab) => {
-		for (const { joints = {}, ...shot } of shots) save(join(outdir, `${shot.name}.webp`), await tab.evaluate((s) => window.shoot(s), { ...shot, pose: poseOf(joints) }));
-		if (sheet) save(sheet, await tab.evaluate((n, w) => window.sheet(n, w), columns, columns === 3 ? 640 : 960));
+		for (const { joints = {}, ...shot } of shots) save(join(outdir, `${shot.name.replace(': ', '-')}.webp`), await tab.evaluate((s) => window.shoot(s), { ...shot, pose: poseOf(joints) }));
+		if (sheet) save(sheet, await tab.evaluate((n, w) => window.sheet(n, w), columns, wide));
 	});
 }
 

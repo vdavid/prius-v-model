@@ -1,4 +1,4 @@
-/** Places read off photos of three packs, for blender/photos.mjs. The photos are other people's, so only our pixel positions are here. */
+/** Places read off photos of three packs, for blender/photos.mjs. The photos are other people's, so only our pixel positions are here. `looks`: places to compare colors at. */
 export const ORIGIN = [415, 0, 0];
 
 // Published, so they set the scale: the case's 830 and the flange's 220 (its holes are 100 from the middle).
@@ -27,7 +27,8 @@ export const PHOTOS = {
 			lidRear: [1543, 398], hole3: [1465, 950], hole2: [865, 1005], hole1: [335, 1010],
 			recessFrontTop: [590, 680], recessRearTop: [1365, 630], recessRearBottom: [1350, 735], recessFrontBottom: [615, 808],
 			shellFoot: [524, 1005], noseFront: [85, 838, (o) => [0, -o.BODY, 135]]
-		})
+		}),
+		looks: { white: [893, 550], 'side, low': [850, 870], 'side, high': [1220, 510], nose: [290, 850], plug: [300, 655] }
 	},
 	'07-right-side.jpg': {
 		size: [1600, 1200], eye: [450, 1300, 600], at: [450, 0, 150],
@@ -36,13 +37,15 @@ export const PHOTOS = {
 			lidRear: [52, 400], hole3: [130, 973], hole2: [750, 980], hole1: [1248, 957],
 			recessRearTop: [255, 620], recessFrontTop: [1015, 650], recessFrontBottom: [995, 770], recessRearBottom: [275, 740],
 			shellFoot: [1085, 960], noseTop: [1440, 708, (o) => [2, o.BODY, o.NOSE_TOP]], shieldFoot: [1222, 712, (o) => [o.SHIELD, o.BODY, o.NOSE_TOP]]
-		})
+		}),
+		looks: { white: [845, 510], 'side, low': [450, 868], 'side, high': [980, 540], plug: [1330, 660] }
 	},
 	'10-rear-ducts.jpg': {
 		size: [1024, 768], eye: [1700, -1600, 1400], at: [450, 0, 150],
 		points: read(left, {
 			lidRear: [745, 372], lidRearRight: [826, 290, (o) => [830, o.BODY, o.LID]], hole3: [718, 635], hole2: [420, 507], hole1: [207, 398],
 			recessFrontTop: [300, 297], recessRearTop: [656, 455], recessRearBottom: [650, 492], recessFrontBottom: [305, 342], shellFoot: [283, 425]
-		})
+		}),
+		looks: { white: [420, 305], 'side, front': [370, 315], 'side, rear': [650, 438], duct: [780, 605] }
 	}
 };

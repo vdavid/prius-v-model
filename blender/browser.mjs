@@ -1,4 +1,4 @@
-/** The headless Chromium that Playwright keeps, and a page in it that serves only what it's given. */
+/** The headless Chromium that Playwright keeps, and a page in it that serves only what it's given, three.js, and `materials/`. */
 import { createServer } from 'node:http';
 import { readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -24,6 +24,10 @@ export async function withPage(html, files, work) {
 		if (path === '/') return response.setHeader('content-type', 'text/html').end(html);
 		try {
 			if (Object.hasOwn(files, path)) return response.end(readFileSync(files[path]));
+			if (/^\/materials\/[\w-]+\.(mjs|glb)$/.test(path)) {
+				if (path.endsWith('.mjs')) response.setHeader('content-type', 'text/javascript');
+				return response.end(readFileSync(join(import.meta.dirname, '..', path)));
+			}
 			if (/^\/three\/[\w./-]+\.js$/.test(path) && !path.includes('..')) {
 				response.setHeader('content-type', 'text/javascript');
 				return response.end(readFileSync(join(three, path.slice('/three/'.length))));

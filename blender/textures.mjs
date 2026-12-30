@@ -1,0 +1,74 @@
+/** The fine grain of materials/materials.json, computed: small pictures that repeat without a seam. Ours, so no license. */
+const SIZE = 256;
+
+const hash = (x, y, seed) => {
+	let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(seed, 2147483647);
+	h = Math.imul(h ^ (h >>> 13), 1274126177);
+	return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+};
+const wrap = (value, by) => ((value % by) + by) % by;
+const ease = (t) => t * t * t * (t * (t * 6 - 15) + 10);
+
+/** Smooth noise around 0 that repeats after 1 in both ways, with `cells` bumps across. */
+function noise(u, v, cells, seed) {
+	const [x, y] = [u * cells, v * cells];
+	const [i, j] = [Math.floor(x), Math.floor(y)];
+	const slope = (a, b) => {
+		const turn = hash(wrap(a, cells), wrap(b, cells), seed) * 2 * Math.PI;
+		return Math.cos(turn) * (x - a) + Math.sin(turn) * (y - b);
+	};
+	const [s, t] = [ease(x - i), ease(y - j)];
+	const mix = (a, b, k) => a + (b - a) * k;
+	return mix(mix(slope(i, j), slope(i + 1, j), s), mix(slope(i, j + 1), slope(i + 1, j + 1), s), t);
+}
+const layers = (u, v, list, seed) => list.reduce((sum, [cells, much], k) => sum + much * noise(u, v, cells, seed + k), 0);
+
+/** How much closer the nearest of scattered points is than the second one: 0 on the line between two cells. */
+function cell(u, v, cells, seed) {
+	const [x, y] = [u * cells, v * cells];
+	let [first, second] = [9, 9];
+	for (let j = Math.floor(y) - 1; j <= Math.floor(y) + 1; j++) {
+		for (let i = Math.floor(x) - 1; i <= Math.floor(x) + 1; i++) {
+			const [a, b] = [wrap(i, cells), wrap(j, cells)];
+			const far = Math.hypot(i + 0.15 + 0.7 * hash(a, b, seed) - x, j + 0.15 + 0.7 * hash(a, b, seed + 1) - y);
+			[first, second] = far < first ? [far, first] : [first, Math.min(second, far)];
+		}
+	}
+	return second - first;
+}
+
+/** Heights, in widths of the picture. */
+const HEIGHTS = {
+	cast: (u, v) => 0.05 * layers(u, v, [[9, 1], [18, 0.7], [37, 0.45]], 11),
+	grain: (u, v) => 0.012 * ease(Math.min(1, cell(u, v, 15, 5) / 0.45)) + 0.004 * noise(u, v, 40, 9),
+	turned: (u, v) => 0.0022 * layers(0.5 / 64, v, [[64, 1], [32, 0.8], [16, 0.6]], 21)
+};
+/** How rough, as a share of the roughest. */
+const ROUGH = { mottle: (u, v) => 0.94 + 0.1 * layers(u, v, [[4, 1], [9, 0.6], [21, 0.4], [60, 0.3]], 31) };
+
+const byte = (value) => Math.max(0, Math.min(255, Math.round(value * 255)));
+
+/** `{ width, height, pixels (RGBA), mean }` of one texture. `mean` is the average roughness. */
+export function texture(name) {
+	const pixels = new Uint8ClampedArray(SIZE * SIZE * 4).fill(255);
+	let sum = 0;
+	for (let y = 0; y < SIZE; y++) {
+		for (let x = 0; x < SIZE; x++) {
+			const [u, v, d] = [x / SIZE, y / SIZE, 1 / SIZE];
+			let rgb;
+			if (ROUGH[name]) {
+				const rough = byte(ROUGH[name](u, v));
+				sum += rough / 255;
+				rgb = [255, rough, 255];
+			} else {
+				const at = HEIGHTS[name];
+				// Green means up in the picture, and v grows downward.
+				const slope = [(at(u - d, v) - at(u + d, v)) / (2 * d), (at(u, v + d) - at(u, v - d)) / (2 * d)];
+				const long = Math.hypot(...slope, 1);
+				rgb = [...slope.map((s) => byte(0.5 + s / long / 2)), byte(0.5 + 0.5 / long)];
+			}
+			pixels.set(rgb, (y * SIZE + x) * 4);
+		}
+	}
+	return { width: SIZE, height: SIZE, pixels, mean: ROUGH[name] ? sum / SIZE / SIZE : 1 };
+}

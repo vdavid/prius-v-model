@@ -4,6 +4,8 @@ What the assemblies' Blender scripts share: drawing, materials, named nodes, and
 Sizes are millimeters in the assembly's own frame: X to the car's rear, Y to its right, Z up. `begin` says which place in
 it becomes the file's origin. The file itself is in meters, y up, front +z, and the car's left +x.
 """
+import difflib
+import json
 import math
 import os
 import subprocess
@@ -29,19 +31,16 @@ def size(value, grade, note=''):
     return value
 
 
-# ---------------------------------------------------------------- Materials: color (sRGB), metalness, roughness
+# ---------------------------------------------------------------- Materials: by name, from materials/materials.json
 
-LOOKS = {
-    'steel': ('#a3adb4', 0.85, 0.42), 'steel-inner': ('#b9c0c4', 0.9, 0.34), 'zinc': ('#d6dadc', 0.95, 0.24),
-    'copper': ('#c9a183', 0.95, 0.3), 'aluminum': ('#c4c8ca', 0.85, 0.36),
-    'black': ('#1d1f22', 0.0, 0.55), 'black-gloss': ('#151618', 0.0, 0.3), 'rubber': ('#101113', 0.0, 0.8),
-    'orange': ('#ee4d14', 0.0, 0.42), 'plug': ('#f4431a', 0.0, 0.36), 'connector': ('#e9e6da', 0.0, 0.5),
-    'label': ('#eceeee', 0.0, 0.6), 'label-red': ('#cf2f27', 0.0, 0.6), 'label-ink': ('#6d757b', 0.0, 0.7),
-    'label-yellow': ('#f0b31e', 0.0, 0.6), 'label-blue': ('#2d5fae', 0.0, 0.6), 'wire-blue': ('#3f6fb5', 0.0, 0.5),
-    'wire-brown': ('#7a5136', 0.0, 0.5),
-}  # fmt: skip
-# Thin sheets are seen from behind once the case is open.
-TWO_SIDED = {'steel', 'steel-inner', 'black', 'black-gloss'}
+with open(os.path.join(HERE, '../materials/materials.json'), encoding='utf8') as file:
+    MATERIALS = json.load(file)['materials']
+
+
+def grained(mat):
+    """Whether its full version lays something on the surface, so that the mesh needs texture coordinates."""
+    return 'texture' in MATERIALS[mat] or 'anisotropy' in MATERIALS[mat]
+
 
 # ---------------------------------------------------------------- Drawing
 
@@ -60,13 +59,15 @@ def to_blender(p):
 
 
 class Geo:
-    """Triangles with a normal per corner, by material."""
+    """Triangles with a normal per corner, by material. `uvs`: texture coordinates in mm per face, or None: `mesh_of` finds some."""
 
     def __init__(self):
-        self.verts, self.faces, self.normals, self.mats = [], [], [], []
+        self.verts, self.faces, self.normals, self.mats, self.uvs = [], [], [], [], []
 
-    def add(self, verts, faces, mat, normals=None, sharp=40):
+    def add(self, verts, faces, mat, normals=None, sharp=40, uvs=None):
         """`normals` is one per vertex. Without it, big faces win over the bevels beside them, up to `sharp` degrees."""
+        if mat not in MATERIALS:
+            raise KeyError(f'{mat} is not in materials/materials.json. Close: ' + ', '.join(difflib.get_close_matches(mat, MATERIALS, 5, 0.3)))
         base = len(self.verts)
         verts = [Vector(v) for v in verts]
         self.verts += verts
@@ -88,6 +89,7 @@ class Geo:
                 continue
             self.faces.append([base + v for v in face])
             self.mats.append(mat)
+            self.uvs.append(uvs[k] if uvs else None)
             if normals:
                 self.normals.append([Vector(normals[v]) for v in face])
             else:
@@ -100,12 +102,38 @@ class Geo:
         turn = place.to_3x3().inverted().transposed()
         flip = place.determinant() < 0
         self.verts += [place @ v for v in other.verts]
-        for face, normals, mat in zip(other.faces, other.normals, other.mats):
+        for face, normals, mat, uvs in zip(other.faces, other.normals, other.mats, other.uvs):
             step = -1 if flip else 1
             self.faces.append([base + v for v in face][::step])
             self.normals.append([(turn @ n).normalized() for n in normals][::step])
             self.mats.append(mat)
+            self.uvs.append(uvs and uvs[::step])
         return self
+
+
+def turned(geo, center, axis, mats=('iron-machined', 'aluminum-machined')):
+    """
+    Lets the grooves of turned metal run around an axis, on everything of `mats` that's in `geo` so far. `lathe` does it by
+    itself; this is for a disc made with `slab`, or a bore. Call it before `mesh_of`.
+    """
+    center, axis = Vector(center), Vector(axis).normalized()
+    side = axis.orthogonal().normalized()
+    up = axis.cross(side)
+    # One length around for all, so that the grooves are circles and meet at the seam.
+    far = max(((v - center) - axis * (v - center).dot(axis)).length for v in geo.verts)
+    for k, face in enumerate(geo.faces):
+        if geo.mats[k] not in mats:
+            continue
+        spots = [geo.verts[i] - center for i in face]
+        turns = [math.atan2(p.dot(up), p.dot(side)) / (2 * math.pi) for p in spots]
+        turns = [t + 1 if max(turns) - t > 0.5 else t for t in turns]
+        geo.uvs[k] = [(t * around(far), (p - axis * p.dot(axis)).length + p.dot(axis)) for t, p in zip(turns, spots)]
+    return geo
+
+
+def around(radius):
+    """A circle's length in mm, rounded to whole textures of 8 mm."""
+    return max(1, round(2 * math.pi * radius / 8)) * 8
 
 
 def frame(origin, a, b):
@@ -393,8 +421,10 @@ def slab(geo, mat, outline, thick, place, holes=(), bevel=0.8, both=True):
 
 
 def lathe(geo, mat, rings, place, n=12, turn=0.0):
-    """Rings of (radius, height) around z; a radius may be a function of the corner's index. Closed at the top."""
-    verts, faces = [], []
+    """Rings of (radius, height) around z. Closed at the top."""
+    verts, faces, uvs = [], [], []
+    along = [sum(math.dist(rings[i], rings[i + 1]) for i in range(row)) for row in range(len(rings))]
+    whole = around(max(r for r, _ in rings))
     for r, z in rings:
         for k in range(n):
             t = 2 * math.pi * k / n + turn
@@ -403,8 +433,11 @@ def lathe(geo, mat, rings, place, n=12, turn=0.0):
         for k in range(n):
             j = (k + 1) % n
             faces.append((row * n + k, row * n + j, (row + 1) * n + j, (row + 1) * n + k))
+            a, b = whole * k / n, whole * (k + 1) / n
+            uvs.append([(a, along[row]), (b, along[row]), (b, along[row + 1]), (a, along[row + 1])])
     faces.append(tuple(range((len(rings) - 1) * n, len(rings) * n)))
-    return geo.put(Geo().add(verts, faces, mat), place)
+    uvs.append(None)
+    return geo.put(Geo().add(verts, faces, mat, uvs=uvs), place)
 
 
 def bolt(geo, at, way, stud=0):
@@ -413,10 +446,10 @@ def bolt(geo, at, way, stud=0):
     side = Vector((0, 0, 1)).cross(way)
     side = side.normalized() if side.length > 0.1 else Vector((1, 0, 0))
     place = frame(at, side, way.cross(side))
-    lathe(geo, 'zinc', [(8.2, 0), (6.8, 2)], place, 10)
-    lathe(geo, 'zinc', [(5.9, 1.8), (5.9, 6.4), (4.9, 7.4)], place, 6)
+    lathe(geo, 'steel-zinc-plated', [(8.2, 0), (6.8, 2)], place, 10)
+    lathe(geo, 'steel-zinc-plated', [(5.9, 1.8), (5.9, 6.4), (4.9, 7.4)], place, 6)
     if stud:
-        lathe(geo, 'steel-inner', [(3, 7), (3, stud - 1), (2.3, stud)], place, 8)
+        lathe(geo, 'steel-zinc-plated', [(3, 7), (3, stud - 1), (2.3, stud)], place, 8)
 
 
 def spline(points, step):
@@ -491,17 +524,29 @@ materials = {}
 
 
 def material(name):
+    """Only a name in Blender: pack.mjs fills in the looks."""
     if name not in materials:
-        color, metal, rough = LOOKS[name]
-        m = materials[name] = bpy.data.materials.new(name)
-        m.use_nodes = True
-        shader = m.node_tree.nodes['Principled BSDF']
-        rgb = [int(color[i : i + 2], 16) / 255 for i in (1, 3, 5)]
-        shader.inputs['Base Color'].default_value = [*((c / 12.92 if c < 0.04045 else ((c + 0.055) / 1.055) ** 2.4) for c in rgb), 1]
-        shader.inputs['Metallic'].default_value = metal
-        shader.inputs['Roughness'].default_value = rough
-        m.use_backface_culling = name not in TWO_SIDED
+        materials[name] = bpy.data.materials.new(name)
+        materials[name].use_backface_culling = not MATERIALS[name].get('twoSided', False)
     return materials[name]
+
+
+def lay(geo):
+    """
+    Texture coordinates in meters, per corner. A face without its own gets them from the side that it faces most. They start
+    near 0 in each mesh: large ones would lose precision, and grain has no place where it must start.
+    """
+    out = []
+    for face, normals, mat, uvs in zip(geo.faces, geo.normals, geo.mats, geo.uvs):
+        if not grained(mat):
+            uvs = [(0, 0)] * len(face)
+        elif not uvs:
+            n = sum(normals, Vector())
+            a, b = {0: (1, 2), 1: (0, 2), 2: (0, 1)}[max(range(3), key=lambda k: abs(n[k]))]
+            uvs = [(geo.verts[i][a], geo.verts[i][b]) for i in face]
+        out += uvs
+    low = [min(uv[k] for uv in out) for k in (0, 1)]
+    return [(uv[k] - low[k]) / 1000 for uv in out for k in (0, 1)]
 
 
 def mesh_of(name, geo, origin):
@@ -514,6 +559,8 @@ def mesh_of(name, geo, origin):
         mesh.materials.append(material(m))
     mesh.polygons.foreach_set('material_index', [used.index(m) for m in geo.mats])
     mesh.polygons.foreach_set('use_smooth', [True] * len(geo.faces))
+    if any(grained(m) for m in used):
+        mesh.uv_layers.new(name='grain').data.foreach_set('uv', lay(geo))
     mesh.normals_split_custom_set([(-n.y, n.x, n.z) for face in geo.normals for n in face])
     mesh.update()
     return mesh
@@ -560,7 +607,7 @@ def finish(output):
     report()
     with tempfile.TemporaryDirectory() as folder:
         raw = os.path.join(folder, 'raw.glb')
-        bpy.ops.export_scene.gltf(filepath=raw, export_format='GLB', export_extras=True, export_yup=True, export_apply=False, export_texcoords=False, export_animations=False)
+        bpy.ops.export_scene.gltf(filepath=raw, export_format='GLB', export_extras=True, export_yup=True, export_apply=False, export_texcoords=True, export_animations=False)
         result = subprocess.run(['node', os.path.join(HERE, 'pack.mjs'), raw, output])
     sys.stdout.flush()
     # Blender ends with 0 even after an error, so say it ourselves.

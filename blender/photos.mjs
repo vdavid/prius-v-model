@@ -140,7 +140,7 @@ function shotOf(camera, { size: [width, height], shot }, origin) {
 
 const overlay = `<!doctype html><script>
 const load = async (url) => createImageBitmap(await (await fetch(url)).blob());
-window.pair = async (k) => {
+window.pair = async (k, looks) => {
 	const [photo, model] = await Promise.all([load('/photo-' + k), load('/model-' + k)]);
 	const [w, h] = [800, Math.round((800 * photo.height) / photo.width)];
 	const canvas = new OffscreenCanvas(w * 3, h);
@@ -151,7 +151,19 @@ window.pair = async (k) => {
 	pen.drawImage(model, w, 0, w, h);
 	pen.globalAlpha = 1;
 	pen.drawImage(model, w * 2, 0, w, h);
-	return new Uint8Array(await (await canvas.convertToBlob({ type: 'image/webp', quality: 0.85 })).arrayBuffer()).toBase64();
+	const linear = (value) => (value / 255 < 0.04045 ? value / 255 / 12.92 : ((value / 255 + 0.055) / 1.055) ** 2.4);
+	// The average of 24 x 24 pixels at a place of the photo, or its brightest tenth.
+	const look = (offset, [x, y], brightest) => {
+		const { data } = pen.getImageData(offset + (x * w) / photo.width - 12, (y * w) / photo.width - 12, 24, 24);
+		let all = Array.from({ length: 576 }, (_, i) => [0, 1, 2].map((c) => linear(data[i * 4 + c])));
+		if (brightest) all = all.sort((a, b) => b[1] - a[1]).slice(0, 58);
+		return [0, 1, 2].map((c) => all.reduce((sum, one) => sum + one[c], 0) / all.length);
+	};
+	const { white, ...others } = looks ?? {};
+	const paper = white && look(0, white, true);
+	// The renderer shows white paper as 0.8, which the photo's paper is taken for.
+	const told = Object.entries(others).map(([name, at]) => [name, look(0, at).map((value, c) => (0.8 * value) / paper[c]), look(w * 2, at)]);
+	return [new Uint8Array(await (await canvas.convertToBlob({ type: 'image/webp', quality: 0.85 })).arrayBuffer()).toBase64(), told];
 };
 window.ready = true;
 </script>`;
@@ -179,8 +191,11 @@ if (import.meta.filename === process.argv[1]) {
 		await withPage(overlay, files, async (tab) => {
 			for (const [k, { photo }] of cameras.entries()) {
 				const path = join(out, photo.replace(/\.\w+$/, '.webp'));
-				writeFileSync(path, Buffer.from(await tab.evaluate((n) => window.pair(n), k), 'base64'));
+				const [picture, looks] = await tab.evaluate((n, l) => window.pair(n, l), k, told.PHOTOS[photo].looks);
+				writeFileSync(path, Buffer.from(picture, 'base64'));
 				console.log(`photo, both, model: ${path}`);
+				const say = (color) => color.map((value) => value.toFixed(3)).join(' ');
+				for (const [name, real, drawn] of looks) console.log(`  ${name.padEnd(16)} photo ${say(real)}   model ${say(drawn)}`);
 			}
 		});
 		for (const k of cameras.keys()) rmSync(join(out, `model-${k}.webp`));

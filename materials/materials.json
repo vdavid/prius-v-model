@@ -1,0 +1,145 @@
+{
+	"about": "Every material of the car, by name. Colors are linear RGB, as published tables give them. How to pick, add, and check one: CLAUDE.md beside this.",
+	"sources": {
+		"pb": "Physically Based, https://physicallybased.info, CC0 1.0. Metals: computed from measured optical constants of clean, flat metal. Tire: its author's spectrophotometer.",
+		"battery-photos": "Compared with photos of several batteries, which are other people's and not in git. Case, orange, ducts: read off, relative to a white label. The rest, and all roughness: by eye."
+	},
+	"textures": {
+		"mottle": { "use": "roughness", "tile": 0.06, "note": "cloudy patches of slightly rougher and smoother zinc or steel" },
+		"cast": { "use": "normal", "tile": 0.01, "note": "sand-cast skin: round bumps of all sizes" },
+		"grain": { "use": "normal", "tile": 0.012, "note": "the leather-like cells of molded trim" },
+		"turned": { "use": "normal", "tile": 0.008, "note": "fine grooves along u, which a lathe or a grinder leaves" }
+	},
+	"materials": {
+		"steel-bare": {
+			"for": "uncoated or oiled steel: shafts, gears, springs, brackets inside a housing",
+			"color": [0.53, 0.513, 0.494], "metalness": 1, "roughness": 0.36, "texture": "mottle",
+			"sure": { "color": "published", "surface": "guessed" }, "source": "pb: iron"
+		},
+		"steel-zinc-plated": {
+			"for": "bolts, nuts, clips, and small brackets with a bright, even plating",
+			"color": [0.808, 0.844, 0.865], "metalness": 1, "roughness": 0.3, "twoSided": true,
+			"sure": { "color": "published", "surface": "photos" }, "source": "pb: zinc. Roughness: battery-photos"
+		},
+		"steel-galvanized": {
+			"for": "pressed galvanized sheet: covers, trays, the battery's case, the floor's underside where it isn't painted",
+			"color": [0.62, 0.66, 0.67], "metalness": 1, "roughness": 0.47, "texture": "mottle", "twoSided": true,
+			"sure": { "color": "photos", "surface": "photos" }, "source": "pb: zinc, darkened by a fifth for the dull skin that zinc grows. Tint and roughness: battery-photos"
+		},
+		"iron-cast": {
+			"for": "raw cast iron: hubs, brackets, the back and rim of a brake disc",
+			"color": [0.2, 0.193, 0.186], "metalness": 1, "roughness": 0.55, "texture": "cast", "textureStrength": 0.6,
+			"sure": { "color": "guessed", "surface": "guessed" }, "source": "none that fits: pb's cast iron (0.027, roughness 0.3) comes out blacker than black plastic, like a seasoned pan"
+		},
+		"iron-machined": {
+			"for": "the face of a brake disc, a flywheel: iron with grooves around its axis. Needs kit.turned or kit.lathe",
+			"color": [0.53, 0.513, 0.494], "metalness": 1, "roughness": 0.24, "anisotropy": 0.65, "texture": "turned",
+			"light": { "roughness": 0.38 },
+			"sure": { "color": "published", "surface": "guessed" }, "source": "pb: iron"
+		},
+		"aluminum-cast": {
+			"for": "cast housings: transaxle, engine block, inverter, brackets",
+			"color": [0.6, 0.605, 0.605], "metalness": 1, "roughness": 0.52, "texture": "cast", "textureStrength": 0.35,
+			"sure": { "color": "guessed", "surface": "guessed" }, "source": "pb: aluminum, darkened by a third for oxide and the rough skin"
+		},
+		"aluminum-machined": {
+			"for": "milled or turned faces, pulleys, pipe fittings, bare aluminum sheet and cans",
+			"color": [0.916, 0.923, 0.924], "metalness": 1, "roughness": 0.27, "anisotropy": 0.5, "texture": "turned", "textureStrength": 0.6,
+			"light": { "roughness": 0.36 },
+			"sure": { "color": "published", "surface": "guessed" }, "source": "pb: aluminum"
+		},
+		"chrome": {
+			"for": "chrome plating: badges, door handles, damper rods",
+			"color": [0.654, 0.685, 0.701], "metalness": 1, "roughness": 0.04,
+			"sure": { "color": "published", "surface": "guessed" }, "source": "pb: chromium"
+		},
+		"copper": {
+			"for": "bus bars, windings, washers, bare wire",
+			"color": [0.932, 0.623, 0.522], "metalness": 1, "roughness": 0.3,
+			"sure": { "color": "published", "surface": "guessed" }, "source": "pb: copper, clean. Old copper is browner"
+		},
+		"plastic-black": {
+			"for": "smooth black plastic: ducts, covers, connectors, relay boxes, fans",
+			"color": [0.015, 0.015, 0.016], "metalness": 0, "roughness": 0.32, "twoSided": true,
+			"sure": { "color": "photos", "surface": "photos" }, "source": "battery-photos: ducts and relay box"
+		},
+		"plastic-black-grained": {
+			"for": "grained black plastic that people see or touch: trim, cowl, mirror foot, unpainted bumper parts",
+			"color": [0.017, 0.017, 0.018], "metalness": 0, "roughness": 0.5, "texture": "grain", "twoSided": true,
+			"light": { "roughness": 0.6 },
+			"sure": { "color": "guessed", "surface": "guessed" }, "source": "no photo of this car's trim yet"
+		},
+		"plastic-white": {
+			"for": "natural white nylon: low-voltage connectors, clips, a coolant tank",
+			"color": [0.72, 0.68, 0.57], "metalness": 0, "roughness": 0.45,
+			"sure": { "color": "photos", "surface": "guessed" }, "source": "battery-photos: connectors"
+		},
+		"plastic-orange": {
+			"for": "hard high-voltage plastic: service plug, connectors, bus bar covers",
+			"color": [0.8, 0.06, 0.01], "metalness": 0, "roughness": 0.38,
+			"sure": { "color": "photos", "surface": "photos" }, "source": "battery-photos: green is 6 to 24% of red, by photo"
+		},
+		"cable-orange": {
+			"for": "high-voltage cables and their corrugated sleeve",
+			"color": [0.8, 0.135, 0.028], "metalness": 0, "roughness": 0.5,
+			"sure": { "color": "photos", "surface": "photos" }, "source": "battery-photos: paler and duller than the plugs"
+		},
+		"rubber": {
+			"for": "hoses, bushings, seals, black cables, wiper blades",
+			"color": [0.02, 0.02, 0.02], "metalness": 0, "roughness": 0.62, "twoSided": true,
+			"sure": { "color": "guessed", "surface": "guessed" }, "source": "close to pb: tire, a bit smoother"
+		},
+		"rubber-tire": {
+			"for": "tires",
+			"color": [0.023, 0.023, 0.023], "metalness": 0, "roughness": 0.7, "texture": "cast", "textureStrength": 0.35,
+			"sure": { "color": "published", "surface": "published" }, "source": "pb: tire"
+		},
+		"brake-pad": {
+			"for": "the friction lining of pads and shoes",
+			"color": [0.055, 0.05, 0.046], "metalness": 0.15, "roughness": 0.85, "texture": "cast", "textureStrength": 0.8,
+			"sure": { "color": "guessed", "surface": "guessed" }, "source": "none"
+		},
+		"paint-black": {
+			"for": "metal with a thin black coat: subframes, control arms, springs, brake calipers, brackets",
+			"color": [0.014, 0.014, 0.015], "metalness": 0, "roughness": 0.42, "texture": "cast", "textureStrength": 0.12, "twoSided": true,
+			"sure": { "color": "guessed", "surface": "guessed" }, "source": "none"
+		},
+		"paint-car": {
+			"for": "the painted body: a silver metallic for now, since this car's paint code isn't written down",
+			"color": [0.5, 0.51, 0.52], "metalness": 0.7, "roughness": 0.42, "clearcoat": 1, "clearcoatRoughness": 0.03, "twoSided": true,
+			"light": { "roughness": 0.24 },
+			"sure": { "color": "guessed", "surface": "guessed" }, "source": "none for the color. Clear coat over a base: pb: car paint"
+		},
+		"glass-clear": {
+			"for": "windshield, front windows, instrument covers",
+			"color": [0.9, 0.96, 0.94], "metalness": 0, "roughness": 0.02, "ior": 1.52, "transmission": 1, "twoSided": true,
+			"light": { "color": [0.1, 0.13, 0.12], "opacity": 0.16 },
+			"sure": { "color": "guessed", "surface": "published" }, "source": "pb: soda-lime glass, slightly greener for a car's thickness"
+		},
+		"glass-tinted": {
+			"for": "dark rear windows and the glass roof",
+			"color": [0.17, 0.2, 0.19], "metalness": 0, "roughness": 0.02, "ior": 1.52, "transmission": 1, "twoSided": true,
+			"light": { "color": [0.012, 0.016, 0.015], "opacity": 0.8 },
+			"sure": { "color": "guessed", "surface": "published" }, "source": "pb: soda-lime glass. How dark: guessed"
+		},
+		"lamp-clear": {
+			"for": "headlamp and fog lamp covers",
+			"color": [0.98, 0.98, 0.98], "metalness": 0, "roughness": 0.02, "ior": 1.585, "transmission": 1, "twoSided": true,
+			"light": { "color": [0.5, 0.5, 0.5], "opacity": 0.14 },
+			"sure": { "color": "guessed", "surface": "published" }, "source": "pb: polycarbonate"
+		},
+		"lamp-red": {
+			"for": "tail lamp covers and reflectors",
+			"color": [0.62, 0.008, 0.006], "metalness": 0, "roughness": 0.04, "ior": 1.49, "transmission": 0.85, "twoSided": true,
+			"light": { "color": [0.42, 0.006, 0.005], "opacity": 0.86 },
+			"sure": { "color": "guessed", "surface": "published" }, "source": "pb: acrylic. Red: guessed"
+		},
+		"label-white": { "for": "paper and foil labels", "color": [0.8, 0.82, 0.82], "metalness": 0, "roughness": 0.5, "sure": { "color": "photos", "surface": "guessed" }, "source": "taken as the white that battery-photos are compared with" },
+		"label-gray": { "for": "a label's text, as bars", "color": [0.153, 0.178, 0.198], "metalness": 0, "roughness": 0.6, "sure": { "color": "guessed", "surface": "guessed" }, "source": "what black print on white looks like from afar" },
+		"label-red": { "for": "warning fields on labels", "color": [0.62, 0.028, 0.02], "metalness": 0, "roughness": 0.5, "sure": { "color": "photos", "surface": "guessed" }, "source": "battery-photos" },
+		"label-yellow": { "for": "warning signs on labels", "color": [0.87, 0.45, 0.028], "metalness": 0, "roughness": 0.5, "sure": { "color": "photos", "surface": "guessed" }, "source": "battery-photos" },
+		"label-blue": { "for": "signs and stripes on labels", "color": [0.026, 0.114, 0.423], "metalness": 0, "roughness": 0.5, "sure": { "color": "photos", "surface": "guessed" }, "source": "battery-photos" },
+		"wire-blue": { "for": "thin wires", "color": [0.05, 0.16, 0.46], "metalness": 0, "roughness": 0.45, "sure": { "color": "photos", "surface": "guessed" }, "source": "battery-photos" },
+		"wire-brown": { "for": "thin wires", "color": [0.195, 0.082, 0.037], "metalness": 0, "roughness": 0.45, "sure": { "color": "photos", "surface": "guessed" }, "source": "battery-photos" }
+	}
+}
