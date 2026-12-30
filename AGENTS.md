@@ -39,7 +39,8 @@ A parts list and a 3D model of a 2019 Toyota Prius Plus (ZVW40, seven seats, lit
 - **Two layers, strictly apart.** `private/` has the catalog, drawings, photos, and manuals. Git has our own list, words, and models. We may look things up in a catalog, but not republish it, or Toyota's drawings. So: no bulk copies of the catalog's rows, no drawing traced or committed, our own names and ids.
 - **Shapes by others may be used, whatever their license, and never committed.** Their files and what's made from them stay in `private/`, and `imports/` has a record of each. Our own full version is the goal: [docs/imports.md](docs/imports.md).
 - **Before each push**: `git ls-files private` prints nothing. Never `git add -f`, and `git add` by path.
-- **No license plate, VIN, exact dates of the car, or anything else personal** in tracked files. What only the import needs to know about the car is in `private/car.json`.
+- **License plate and VIN are neutral facts** (David, 2026-12-30): use them where they belong, such as on the plate and the real labels, without hiding them and without spreading them. Names, addresses, and recorded drives stay out of tracked files.
+- **Keep every original photo.** Download it right into the project, next to what it's for (`private/photos/<assembly>/`, later the assembly's own folder), with its source, and never into scratch or `/tmp`. Git ignores all photo formats.
 - **Never invent** a size, a number, an axis, or that a part applies. Unknown is a fine value. An estimate says so, and why.
 - **Every fact has a source** from `parts/sources.json`.
 - **Any source that lets you in is fine, without asking David**: shops, makers, papers, forums, CAD sites. He said to get data from anywhere. Ask him only when it needs money, a new account, or his own hands.
