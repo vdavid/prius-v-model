@@ -262,7 +262,7 @@ def hood_seal():
 
 def side_cover(s):
     """The small corner piece between the cowl and the fender."""
-    xs = [s * 612, s * 630, s * 648][::s]
+    xs = [s * 621, s * 634, s * 648][::s]  # its inner edge leaves the wiper arm's root free
     rows = lambda x: [(x, 1017 + (abs(x) - 612) * 0.2, -160), (x, 1001 + (abs(x) - 612) * 0.2, -115), (x, 986, -65)]
     return skin(Geo(), 'plastic-black-grained', xs, rows, thick=2.2)
 
@@ -472,7 +472,8 @@ def arm_head(one):
     geo, u = Geo(), one['u']
     hu, hv = one['hinge']
     w = one['w'][0]
-    revolve(geo, 'paint-black', [(7.4, 3), (15, 3), (16.5, 5), (16.5, 17), (9, 17), (7.4, 15)], at(u, 0, 0), 20)
+    foot = 6 if u == 0 else 8.4  # over the cowl's plastic
+    revolve(geo, 'paint-black', [(7.4, foot), (15, foot), (16.5, foot + 1.6), (16.5, 17), (9, 17), (7.4, 15)], at(u, 0, 0), 20)
     along([(u - 10, hv * 0.1, 14), (u - 32, hv * 0.34, 26), (u + hu * 0.62, hv * 0.62, w - 7), (u + hu, hv, w - 7)], [27, 24, 25, 25], [8, 9, 12, 14], geo)
     return geo
 

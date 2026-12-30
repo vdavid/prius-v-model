@@ -9,22 +9,6 @@
 	},
 	{
 		"pair": [
-			"cowl-side-cover-left$",
-			"wiper-arm-left"
-		],
-		"most": 4.5,
-		"why": "Open: the plastic’s corners are by eye, ± 10, and so is the arm’s hinge. No source says which"
-	},
-	{
-		"pair": [
-			"cowl-louver$",
-			"wiper-arm-"
-		],
-		"most": 2.1,
-		"why": "Open: parked arms lie on the plastic, whose edges are ± 5 to 10 mm"
-	},
-	{
-		"pair": [
 			"look-camshaft-",
 			"look-rocker-"
 		],
@@ -465,6 +449,14 @@
 	},
 	{
 		"pair": [
+			"dash-",
+			"wiper-rubber-"
+		],
+		"most": 2.5,
+		"why": "The dashboard's front edge pokes through the windshield by up to 7 mm (open there), and the wiper's lip lies on the glass"
+	},
+	{
+		"pair": [
 			"dash-pad",
 			"windshield$"
 		],
@@ -494,14 +486,6 @@
 		],
 		"most": 5.6,
 		"why": "The body’s seal lies over the edges of trims and guides with a soft lip, which is drawn as a round tube"
-	},
-	{
-		"pair": [
-			"windshield$",
-			"wiper-blade"
-		],
-		"most": 5.6,
-		"why": "Open: the dashboard’s and the glass’s edges are by eye, ± 10"
 	},
 	{
 		"pair": [
@@ -1742,14 +1726,6 @@
 		],
 		"most": 7.5,
 		"why": "A trim that lies on it. Both are ± 10 mm"
-	},
-	{
-		"pair": [
-			"windshield-molding",
-			"wiper-blade"
-		],
-		"most": 5.0,
-		"why": "Open: the dashboard’s and the glass’s edges are by eye, ± 10"
 	},
 	{
 		"pair": [

@@ -31,11 +31,11 @@ export const ARMS = {
 	left: { u: span, hinge: [-115, 27], hook: [-552, 149], slope: [-1, 0.15], turn: 1, halves: [385, 315] }
 };
 
-/** How high the glass's outer face stands over the plane of the spindles' ends, or null beside it. */
-export async function surface() {
-	const [glass] = (await scene(['glass'])).parts({}, (name) => name === 'windshield').sort((a, b) => b.points.length - a.points.length);
+/** How high the glass's outer face stands over the plane of the spindles' ends, or null beside it. `axes` leads into another wiper's own. */
+export async function surface(pane = 'windshield', axes = own) {
+	const [glass] = (await scene(['glass'])).parts({}, (name) => name === pane).sort((a, b) => b.points.length - a.points.length);
 	const corners = [];
-	for (let i = 0; i < glass.points.length; i += 3) corners.push(own([glass.points[i], glass.points[i + 1], glass.points[i + 2]]));
+	for (let i = 0; i < glass.points.length; i += 3) corners.push(axes([glass.points[i], glass.points[i + 1], glass.points[i + 2]]));
 	return (a, b) => {
 		let best = null;
 		for (let i = 0; i < glass.index.length; i += 3) {
