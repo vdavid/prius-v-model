@@ -1,13 +1,14 @@
 /**
  * The game without its picture: the car on its road, and what comes toward it. `step` moves everything by a moment, so tests can drive it too.
  */
-import { Driving, type Ground, type Input } from './driving';
-import { touch, type Box } from './hits';
+import { Driving, type Input, type Under } from './driving';
+import { bump, meet, touch, type Box, type Hit, type Shove } from './hits';
 import { height, plot, POCKETS, pocketAt, pocket, TILE, type Plot } from './land';
 import { Patrol } from './patrol';
 import { clamp, mix, noise, random, smooth, toward } from './random';
 import { hardness, HALF, LANE, Road } from './road';
 import { REAL } from './real';
+import { cover, gripOf } from './surface';
 import { TUNE } from './tune';
 
 export type Kind = 'car' | 'lorry' | 'tractor' | 'truck' | 'board' | 'digger' | 'elk' | 'police';
@@ -36,6 +37,10 @@ export interface Thing {
 	/** Its look, 0 to 1. */
 	look: number;
 	brakes: boolean;
+	/** Flashes its lights, since the car's high beams dazzle it. */
+	flashes?: boolean;
+	/** Once the car has hit it, it slides over the map and not along the road. */
+	shove?: Shove;
 }
 export type SignKind =
 	| 'elk'
@@ -54,7 +59,19 @@ export interface Sign {
 	s: number;
 	d: number;
 }
-export type End = Kind | 'tree' | 'rock' | 'house' | 'bales';
+export type End = Kind | 'tree' | 'rock' | 'house' | 'bales' | 'roll' | 'stuck';
+export type Lights = 'off' | 'position' | 'low' | 'high';
+/** What the car is on, all in all. */
+export interface Ground {
+	/** How high it is, below the rear axle. */
+	y: number;
+	/** Meters up per meter ahead. */
+	slope: number;
+	/** 0 to 1: how much of it stands in loose snow. */
+	snow: number;
+	/** The road's own bend here, 0 when the car isn't on it. */
+	curve: number;
+}
 export type Phase = 'ready' | 'driving' | 'ending' | 'over';
 
 const HALVES: Record<Kind, [number, number]> = {
@@ -67,16 +84,31 @@ const HALVES: Record<Kind, [number, number]> = {
 	elk: [1.15, 0.35],
 	police: [2.47, 0.93]
 };
+/** What they weigh, in kg. All others weigh as much as a car. */
+const MASS: Partial<Record<Kind, number>> = {
+	lorry: 12000,
+	truck: 9000,
+	digger: 8000,
+	elk: 400,
+	board: 8
+};
 const STILL: ReadonlySet<Kind> = new Set(['truck', 'board', 'digger']);
 /** How far ahead things are made, beyond what one can see. */
 const AHEAD = 460;
 const BEHIND = 60;
-/** How long the car takes to come to rest after a hit. */
-const SOFT = 1.5;
+/** After a hit, the run is over once the car rests, but no sooner and no later than that, in seconds. */
+const [SOONEST, LATEST] = [1.6, 9];
+/** Standing in the snow with a foot on the gas for that long, it's stuck. */
+const STUCK = 5;
 
 export class Game {
 	readonly road: Road;
 	readonly car = new Driving();
+	lights: Lights = 'low';
+	/** All that the car has hit, in order. A thing counts once. */
+	readonly hits: Hit[] = [];
+	/** Called at the first touch of each hit, while the car still has its speed: this is what airbags wait for. */
+	onhit?: (hit: Hit) => void;
 	things: Thing[] = [];
 	signs: Sign[] = [];
 	phase: Phase = 'ready';
@@ -89,7 +121,7 @@ export class Game {
 	d = -LANE;
 	/** Meters, only what's driven forward along the road. */
 	distance = 0;
-	ground: Ground = { slope: 0, snow: 0, curve: 0 };
+	ground: Ground = { y: 0, slope: 0, snow: 0, curve: 0 };
 	/** Counts what was made and taken away, so that the picture knows when to look. */
 	version = 0;
 	readonly patrol: Patrol;
@@ -104,13 +136,19 @@ export class Game {
 	/** Where 50 is allowed, from and to. */
 	#slow: [number, number][] = [];
 	#oncoming = 6;
+	#dazzles = 0;
+	#stands = 0;
+	#rests = 0;
+	readonly #known = new Set<unknown>();
+	/** The car's own spot, from which its wheels find theirs. */
+	readonly #land = (x: number, z: number) => this.under(x, z);
 
 	constructor(seed: number) {
 		this.road = new Road(seed);
 		this.patrol = new Patrol(this, seed);
 		this.#next = random(seed ^ 0x5bd1e995);
-		const { x, z, heading } = this.road.place(8, -LANE);
-		Object.assign(this.car, { x, z, heading });
+		const { x, y, z, heading } = this.road.place(8, -LANE);
+		this.car.place(x, y, z, heading);
 		this.s = 8;
 		this.#plan();
 	}
@@ -124,6 +162,33 @@ export class Game {
 		const made = plot(this.road, i, j);
 		this.#plots.set(key, made);
 		return made;
+	}
+	/** The ground at a place near the car. */
+	under(x: number, z: number): Under {
+		const { road } = this;
+		const { s, d } = road.find(x, z, this.s);
+		const covered = cover(road.seed, s, d);
+		// Lay-bys are plowed.
+		const loose = smooth(HALF + 0.05, HALF + 0.7, Math.abs(d)) * (1 - pocket(road, s, d));
+		const packed = gripOf(covered);
+		const at = {
+			grip: mix(packed, TUNE.grip.loose, loose),
+			white: covered.snow * (1 - covered.ice),
+			loose
+		};
+		if (Math.abs(d) < HALF) {
+			// The road is flat from side to side.
+			const { y, heading } = road.at(s);
+			const rises = (road.at(s + 1).y - road.at(s - 1).y) / 2;
+			return { y, dx: rises * Math.sin(heading), dz: rises * Math.cos(heading), ...at };
+		}
+		const high = (u: number, v: number) => height(road, u, v, road.find(u, v, s));
+		return {
+			y: height(road, x, z, { s, d }),
+			dx: (high(x + 0.12, z) - high(x - 0.12, z)) / 0.24,
+			dz: (high(x, z + 0.12) - high(x, z - 0.12)) / 0.24,
+			...at
+		};
 	}
 	/** 0 to 1: it snows for a while now and then. */
 	get snowing() {
@@ -320,6 +385,10 @@ export class Game {
 		}
 		this.patrol.step(dt);
 		for (const one of this.things) {
+			if (one.shove) {
+				this.#slide(dt, one, one.shove);
+				continue;
+			}
 			if (STILL.has(one.kind)) continue;
 			if (this.patrol.owns(one)) {
 				this.#put(one);
@@ -363,21 +432,125 @@ export class Game {
 			wide: REAL.width / 2 - 0.05
 		};
 	}
-	#hit(): End | undefined {
+	/** What the car touches: how it's in the way, what it weighs, and how high it's hit. */
+	*#touched(): Generator<{ what: End; key: unknown; box: Box; mass: number; thing?: Thing }> {
 		const box = this.box;
-		for (const one of this.things) if (touch(box, one.box)) return one.kind;
-		if (Math.abs(this.d) < 7) return;
+		for (const thing of this.things)
+			if (touch(box, thing.box))
+				yield {
+					what: thing.kind,
+					key: thing,
+					box: thing.box,
+					mass: MASS[thing.kind] ?? 1500,
+					thing
+				};
+		if (Math.abs(this.d) < 6) return;
 		const [i, j] = [Math.floor(box.x / TILE), Math.floor(box.z / TILE)];
 		for (let u = i - 1; u <= i + 1; u++)
 			for (let v = j - 1; v <= j + 1; v++) {
 				const { trees, yards } = this.plot(u, v);
-				for (const { kind, x, z, stout } of trees)
-					if (stout && touch(box, { x, z, heading: 0, long: stout, wide: stout }))
-						return kind === 'rock' ? 'rock' : 'tree';
-				for (const { kind, x, z, turn, half } of yards)
-					if (touch(box, { x, z, heading: turn, long: half[0], wide: half[1] }))
-						return kind === 'bales' ? 'bales' : 'house';
+				for (const tree of trees) {
+					const { kind, x, z, stout } = tree;
+					const trunk = { x, z, heading: 0, long: stout, wide: stout };
+					if (stout && touch(box, trunk))
+						yield { what: kind === 'rock' ? 'rock' : 'tree', key: tree, box: trunk, mass: Infinity };
+				}
+				for (const yard of yards) {
+					const { kind, x, z, turn, half } = yard;
+					const walls = { x, z, heading: turn, long: half[0], wide: half[1] };
+					if (touch(box, walls))
+						yield {
+							what: kind === 'bales' ? 'bales' : 'house',
+							key: yard,
+							box: walls,
+							mass: Infinity
+						};
+				}
 			}
+	}
+	#collide(dt: number) {
+		const { car } = this;
+		for (const { what, key, box, mass, thing } of this.#touched()) {
+			const at = meet(this.box, box);
+			if (!at) continue;
+			const first = !this.#known.has(key);
+			let shove = thing?.shove;
+			if (thing && !shove) {
+				const { heading } = this.road.at(thing.s);
+				const [sin, cos] = [Math.sin(heading), Math.cos(heading)];
+				const across = thing.speed && thing.kind === 'elk' ? thing.across : 0;
+				const along = thing.kind === 'elk' ? 0 : thing.speed;
+				shove = {
+					x: sin * along + cos * across,
+					z: cos * along - sin * across,
+					turns: 0
+				};
+				if (mass < 5000 || along) thing.shove = shove;
+			}
+			const hit = bump(
+				car,
+				{ ...at, y: this.ground.y + 0.52 },
+				mass,
+				shove,
+				box,
+				dt,
+				what,
+				this.time
+			);
+			if (!first) continue;
+			this.#known.add(key);
+			this.#happened(hit);
+			this.#end(what);
+		}
+		// Onto its side or its roof.
+		if (car.lies && !this.#known.has('ground')) {
+			this.#known.add('ground');
+			const { pace } = car;
+			this.#happened({
+				what: 'roll',
+				time: this.time,
+				speed: pace,
+				change: Math.min(pace, 4),
+				from: car.lean > 0 ? -Math.PI / 2 : Math.PI / 2,
+				side: car.lean > 0 ? 'right' : 'left',
+				hard: clamp(pace / 25, 0.1, 0.5)
+			});
+			this.#end('roll');
+		}
+	}
+	#happened(hit: Hit) {
+		this.hits.push(hit);
+		this.onhit?.(hit);
+	}
+	#end(why: End) {
+		if (this.phase !== 'driving') return;
+		this.end = why;
+		this.phase = 'ending';
+		this.version++;
+	}
+	/** What the car has pushed slides on until the road stops it. */
+	#slide(dt: number, one: Thing, shove: Shove) {
+		const pace = Math.hypot(shove.x, shove.z);
+		const less = pace ? Math.max(pace - 5 * dt, 0) / pace : 0;
+		shove.x *= less;
+		shove.z *= less;
+		shove.turns = toward(shove.turns, 0, 3 * dt);
+		one.box.x += shove.x * dt;
+		one.box.z += shove.z * dt;
+		one.box.heading += shove.turns * dt;
+		Object.assign(one, this.road.find(one.box.x, one.box.z, one.s));
+		one.speed = 0;
+		one.brakes = true;
+	}
+	/** Who drives toward high beams for a while tells so. */
+	#flash(dt: number) {
+		const seen = this.things.filter(
+			({ wish, s }) => wish < 0 && s > this.s + 15 && s < this.s + 230
+		);
+		this.#dazzles = this.lights === 'high' && seen.length ? this.#dazzles + dt : 0;
+		const beat = this.#dazzles - TUNE.dazzled;
+		for (const one of this.things)
+			one.flashes = beat > 0 && seen.includes(one) && beat < 2.4 && beat % 0.5 < 0.24;
 	}
 
 	step(dt: number, input: Input) {
@@ -388,27 +561,27 @@ export class Game {
 			this.phase = 'driving';
 		}
 		this.time += dt;
-		if (this.phase === 'ending') {
-			// A soft stop: the car comes to rest, and so does everything else.
-			this.since += dt;
-			car.speed *= Math.exp(-dt * 7);
-			car.step(dt, { gas: 0, brake: 0, steer: 0 }, { ...this.ground, slope: 0 });
-			if (this.since > SOFT) this.phase = 'over';
-			return;
-		}
-		car.step(dt, input, this.ground);
-		const { s, d } = road.find(car.x, car.z);
-		if (s > this.s) this.distance += s - this.s;
+		const ending = this.phase === 'ending';
+		// After a hit the driver brakes, and all comes to rest.
+		car.step(
+			dt,
+			ending ? { gas: 0, brake: 0.6, steer: 0 } : input,
+			this.#land,
+			ending ? 0 : this.ground.curve
+		);
+		const { x, z, heading } = car;
+		const { s, d } = road.find(x, z);
+		if (s > this.s && !ending) this.distance += s - this.s;
 		this.s = s;
 		this.d = d;
-		// Two wheels off already slow it.
-		const off = Math.abs(d) + REAL.track / 2;
-		const snow = smooth(HALF - 0.05, HALF + 1.3, off) * (1 - pocket(road, s, d));
-		const { x, z, heading } = car;
+		const snow =
+			car.corners.reduce((sum, { load, under }) => sum + (load ? under.loose : 0), 0) / 4;
 		const [sin, cos] = [Math.sin(heading), Math.cos(heading)];
+		const y = height(road, x, z, { s, d });
 		const ahead = height(road, x + sin * REAL.wheelbase, z + cos * REAL.wheelbase);
 		this.ground = {
-			slope: (ahead - height(road, x, z)) / REAL.wheelbase,
+			y,
+			slope: (ahead - y) / REAL.wheelbase,
 			snow,
 			curve:
 				snow < 0.5 && cos * Math.cos(road.at(s).heading) > 0.5
@@ -417,12 +590,17 @@ export class Game {
 		};
 		this.#plan();
 		this.#traffic(dt);
-		const end = this.#hit();
-		if (end) {
-			this.end = end;
-			this.phase = 'ending';
-			this.version++;
+		this.#flash(dt);
+		this.#collide(dt);
+		if (ending) {
+			this.since += dt;
+			this.#rests = car.pace < 0.25 && Math.abs(car.turns) < 0.15 ? this.#rests + dt : 0;
+			if (this.since > LATEST || (this.since > SOONEST && this.#rests > 0.6)) this.phase = 'over';
+			return;
 		}
+		const tries = input.gas > 0 || input.brake > 0;
+		this.#stands = car.pace < 0.35 && snow > 0.2 && tries ? this.#stands + dt : 0;
+		if (this.#stands > STUCK) this.#end('stuck');
 	}
 	/** Liters per 100 km, once there's enough road to say so. */
 	get uses() {

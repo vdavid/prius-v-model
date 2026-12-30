@@ -3,19 +3,81 @@
  * Times are in seconds, lengths in meters, speeds in km/h where the name says so.
  */
 export const TUNE = {
-	/** 1 would be a dry summer road. Winter tires on a cold, damp one have about 0.75. */
-	grip: 0.75,
-	/** In the snow beside the road. */
-	gripInSnow: 0.42,
+	/**
+	 * How much the tires hold, as a share of the weight on them. Less is more sliding.
+	 */
+	grip: {
+		/** Winter tires on a cold, damp road. 1 would be a dry one in summer. */
+		tarmac: 0.75,
+		/** Packed snow. Measured by many at 0.3 to 0.4. */
+		snow: 0.38,
+		/** Measured at 0.1 to 0.2. Less than 0.15 is no fun with a keyboard. */
+		ice: 0.17,
+		/** The loose snow beside the road. */
+		loose: 0.36
+	},
+	/** Where it's white. */
+	road: {
+		/** The share of the road that packed snow covers. */
+		snowy: 0.4,
+		/** The chance of a patch of ice in each 110 m, from the start to the hardest. */
+		icy: [0.3, 0.6],
+		/** Half a patch's length and width, in meters, smallest and biggest. */
+		patch: { long: [5, 13], wide: [0.8, 1.7] },
+		/** Until there, the road is bare, so that one gets to know the car. */
+		bare: 260
+	},
+	tires: {
+		/** At which angle to their way they hold most, in degrees, front and rear. A bigger one in front keeps the car calm. */
+		peak: [8, 6.4],
+		/** On snow and ice that angle is so many times bigger: slides come slower and are easier to catch. */
+		softer: 1.6,
+		/** What's left once they slide far beyond it. Less makes slides harder to catch. */
+		sliding: 0.86,
+		/** How much less the rear ones hold sideways than the front ones. 1 makes a car that only runs wide, and less one whose tail comes around. */
+		tail: 0.87
+	},
+	/** Loose snow beside the road. */
+	loose: {
+		/** How much it holds a wheel back, as a share of the weight on it. */
+		drag: 0.15,
+		/** And per m/s. */
+		faster: 0.004,
+		/** The same for a wheel that goes sideways. */
+		side: 0.35,
+		/** How much more a wheel digs in where the snow rises before it. This trips the car: more tips it more often. */
+		digs: 3.4
+	},
+	brakes: {
+		/** The hardest that the pedal asks for, in g. The tires allow less on most roads, and then the ABS works. */
+		most: 0.95,
+		/** How much less the rear ones brake than their weight allows, so that the tail stays behind. */
+		rear: 0.8,
+		/** A key brakes that much at once, and the rest comes within `rises` seconds. */
+		first: 0.5,
+		rises: 0.7
+	},
+	stability: {
+		/** How far the car may turn otherwise than steered before it steps in, in radians per second. Less is stricter. */
+		allows: 0.09,
+		/** How hard it brakes one wheel, in N per radian per second beyond that. */
+		brakes: 30000,
+		/** How much of the gas it takes away for each radian per second. */
+		gas: 3.5,
+		/** How far the tail may come around before it steps in, in degrees. */
+		slip: 6
+	},
 	steering: {
 		/** How fast a key turns the wheels, in full turns of what's useful at that speed, per second. More is twitchier. */
 		speed: 2.1,
 		/** How fast they come back once the key is up. */
 		back: 3.4,
-		/** How much of what the tires can hold a held key asks for. */
-		most: 0.8,
+		/** How much of what the tires hold on tarmac a held key asks for. On snow, the same key asks for too much, and the car slides. */
+		most: 0.86,
 		/** How much of each bend the wheel takes by itself: 0 is none, 1 is all of it. */
-		help: 0.55
+		help: 0.55,
+		/** How much the wheel turns into a slide by itself, as a real one does in loose hands: 0 is none, 1 is all of it. */
+		catches: 0.4
 	},
 	camera: {
 		/** From behind: how far, how high, and what it looks at. */
@@ -26,18 +88,25 @@ export const TUNE = {
 		lag: 0.22,
 		view: 50,
 		/** How much wider it sees at top speed. */
-		wider: 12
+		wider: 12,
+		/** How much it looks where the car goes in a slide, and not where its nose points. */
+		slide: 0.45
 	},
-	/** Degrees at 1 g. */
-	body: { lean: 6.5, dip: 3.2 },
 	/** How hard the snow shakes the picture, in meters. */
 	shake: 0.035,
 	light: {
-		/** The headlights. */
+		/** The headlights, low and high. */
 		beam: 3000,
+		high: 7600,
 		/** What's left of the day. */
 		dusk: 1
 	},
+	/** What flies up behind the wheels, in flakes per second and wheel at most. */
+	spray: 70,
+	/** Someone who comes toward high beams flashes after that many seconds. */
+	dazzled: 1.1,
+	/** A hit stops the car over some 1/`soft` of a second. More is harder. */
+	soft: 38,
 	/** After that many meters, it's as hard as it gets. */
 	hardest: 9000,
 	/** From the start to the hardest. */

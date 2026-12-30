@@ -10,9 +10,19 @@ export const REAL = {
 	track: 1.54,
 	/** Curb weight 1,495 to 1,565 kg, and a driver. */
 	mass: 1530 + 75,
-	/** docs/balance.md: how high the weight's middle is, and the share on the front wheels. */
-	massHigh: 0.581,
+	/**
+	 * docs/balance.md: how high the weight's middle is, and the share on the front wheels. With the track that's a static stability factor of
+	 * 1.36, and the US authority measured 1.33 on the Prius before it: on level ground, tires would have to hold more than that to tip it.
+	 */
+	massHigh: 0.565,
 	front: 0.6,
+	/**
+	 * What a wheel's spring does at the wheel, in N per m, front and rear. docs/balance.md: 17.6 to 22.7 N/mm by a lever of 1.01, and 32.1 to
+	 * 38.1 by one of 1.09.
+	 */
+	springs: [20000, 29500],
+	/** docs/measurements/car.md */
+	high: 1.575,
 	/** docs/measurements/chassis.md. The mean of 39.7° inside and 32.5° outside. */
 	lock: (36.1 * Math.PI) / 180,
 	/** Degrees of the steering wheel to each side, and per degree of the wheels. */
@@ -41,5 +51,14 @@ export const REAL = {
 	/** Lights, fans, and computers, in kW. */
 	aside: 0.4,
 	/** Above that speed the car runs straighter than its wheels point, in m/s. */
-	understeer: 30
+	understeer: 30,
+	/** How hard it is to turn, in kg m²: nose up or down, around, and onto its side. Usual for a car of this weight and size. */
+	turning: [2500, 2750, 620],
+	/** What the front stabilizer adds between left and right, in N per m of difference. By a usual lean of 6° at 1 g. */
+	stabilizer: 7000,
+	/** Dampers, in N per m/s at a wheel: about 0.35 of what would stop all swinging. */
+	dampers: [2200, 2300],
+	/** How far a wheel goes down and up from where it rests, in m. */
+	droop: 0.09,
+	bump: 0.08
 };

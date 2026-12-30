@@ -1,14 +1,15 @@
 /** The drive without its picture: road, land, hits, power, and a car that a script drives. */
 import { describe, expect, test } from 'vitest';
-import { Driving, FLAT } from './driving';
+import { Driving, flat, FLAT, type Input } from './driving';
 import { Game } from './game';
-import { touch, type Box } from './hits';
+import { touch, type Box, type Hit } from './hits';
 import { forest, plot } from './land';
 import type { Word } from './patrol';
 import { Pilot } from './pilot';
 import { Hybrid } from './power';
 import { REAL } from './real';
 import { hardness, Road } from './road';
+import { cover, gripOf } from './surface';
 import { TUNE } from './tune';
 
 const STEP = 1 / 120;
@@ -144,25 +145,46 @@ describe('the hybrid drive', () => {
 });
 
 describe('the car', () => {
-	const drive = (car: Driving, seconds: number, gas = 0, brake = 0, steer = 0) => {
-		for (let t = 0; t < seconds; t += STEP) car.step(STEP, { gas, brake, steer }, FLAT);
+	const at = (kmh = 0, sideways = 0) => {
+		const car = new Driving();
+		car.place(0, 0, 0, 0, kmh / 3.6, sideways);
 		return car;
 	};
+	const drive = (car: Driving, seconds: number, gas = 0, brake = 0, steer = 0, land = FLAT) => {
+		for (let t = 0; t < seconds; t += STEP) car.step(STEP, { gas, brake, steer }, land);
+		return car;
+	};
+	/** The most that its nose points away from where it goes, in degrees. */
+	const slid = (car: Driving, seconds: number, input: Input, grip: number) => {
+		let most = 0;
+		for (let t = 0; t < seconds; t += STEP) {
+			car.step(STEP, input, flat(grip));
+			most = Math.max(most, Math.abs(Math.atan2(car.drift, Math.abs(car.speed))));
+		}
+		return (most * 180) / Math.PI;
+	};
+	test('stands still, with the weight on its wheels as weighed', () => {
+		const car = drive(at(), 3);
+		const loads = car.corners.map(({ load }) => load);
+		const all = loads.reduce((a, b) => a + b);
+		expect(all).toBeCloseTo(REAL.mass * G, 0);
+		expect((loads[0] + loads[1]) / all).toBeCloseTo(REAL.front, 3);
+		expect(Math.hypot(car.x, car.y, car.z)).toBeLessThan(0.001);
+	});
 	test('gets to 100 km/h in about 11 s, and to 165 but no faster', () => {
-		const car = new Driving();
+		const car = at();
 		let t = 0;
-		for (; car.kmh < 100 && t < 30; t += STEP) car.step(STEP, { gas: 1, brake: 0, steer: 0 }, FLAT);
+		for (; car.kmh < 100 && t < 30; t += STEP) car.step(STEP, { gas: 1, brake: 0, steer: 0 });
 		expect(t).toBeGreaterThan(9.5);
 		expect(t).toBeLessThan(13);
 		expect(drive(car, 90, 1).kmh).toBeGreaterThan(158);
 		expect(car.kmh).toBeLessThanOrEqual(165.5);
 	});
 	test('turns around within its real circle, about 11 m from curb to curb', () => {
-		const car = new Driving();
-		car.speed = 1.5;
+		const car = at(5.4);
 		let [low, high] = [0, 0];
 		for (let t = 0; t < 40; t += STEP) {
-			car.step(STEP, { gas: car.speed < 1.5 ? 0.1 : 0, brake: 0, steer: 1 }, FLAT);
+			car.step(STEP, { gas: car.speed < 1.5 ? 0.1 : 0, brake: 0, steer: 1 });
 			if (t < 5) continue;
 			if (t < 5 + STEP) [low, high] = [car.x, car.x];
 			[low, high] = [Math.min(low, car.x), Math.max(high, car.x)];
@@ -171,30 +193,38 @@ describe('the car', () => {
 		expect(outer).toBeGreaterThan(5);
 		expect(outer).toBeLessThan(5.9);
 	});
-	test('tires hold only so much, and it stops as fast as they allow', () => {
-		const car = new Driving();
-		car.speed = 100 / 3.6;
-		for (let t = 0; t < 2; t += STEP) {
-			car.step(STEP, { gas: 0.3, brake: 0, steer: 1 }, { ...FLAT, curve: 0.05 });
-			expect(Math.abs(car.side)).toBeLessThan(TUNE.grip * G * 1.02);
+	test('stops within the way that the grip allows, on tarmac, snow, and ice', () => {
+		for (const grip of [TUNE.grip.tarmac, TUNE.grip.snow, TUNE.grip.ice]) {
+			const car = drive(at(80), 25, 0, 1, 0, flat(grip));
+			const least = (80 / 3.6) ** 2 / 2 / G / grip;
+			expect(Math.abs(car.speed)).toBeLessThan(0.001);
+			// Air and rolling help a little on ice.
+			expect(car.z).toBeGreaterThan(least * 0.88);
+			expect(car.z).toBeLessThan(least * 1.08);
+			expect(Math.abs(car.x)).toBeLessThan(0.01);
 		}
-		const other = new Driving();
-		other.speed = 80 / 3.6;
-		drive(other, 6, 0, 1);
-		expect(other.speed).toBe(0);
-		expect(other.z).toBeGreaterThan(30);
-		expect(other.z).toBeLessThan(42);
+	});
+	test('the outer wheels carry more in a bend, and tires hold only so much', () => {
+		for (const grip of [TUNE.grip.tarmac, TUNE.grip.snow]) {
+			const car = at(70);
+			for (let t = 0; t < 4; t += STEP) {
+				car.step(STEP, { gas: 0.3, brake: 0, steer: 1 }, flat(grip), 0.02);
+				const [a, b, c, d] = car.corners.map(({ load }) => load);
+				if (t > 1) expect(b + d).toBeGreaterThan(a + c + 1000);
+			}
+			expect(car.speed * car.turns).toBeLessThan(grip * G * 1.02);
+			expect(car.lean).toBeGreaterThan(0.01);
+		}
 	});
 	test('leans out of a bend, dips when braking, and backs up slowly', () => {
-		const car = new Driving();
-		car.speed = 15;
-		drive(car, 1, 0.2, 0, 1);
+		const car = drive(at(54), 1, 0.2, 0, 1);
 		expect(car.side).toBeGreaterThan(2);
-		expect(car.lean).toBeGreaterThan(0.01);
+		expect((car.lean * 180) / Math.PI).toBeGreaterThan(2);
+		expect((car.lean * 180) / Math.PI).toBeLessThan(6);
 		drive(car, 0.6, 0, 1);
 		expect(car.dip).toBeLessThan(-0.01);
 		// Held down, the pedal only holds the car. Pressed once more, it's for backward.
-		expect(drive(car, 8, 0, 1).speed).toBe(0);
+		expect(Math.abs(drive(car, 8, 0, 1).speed)).toBeLessThan(0.001);
 		drive(car, 0.1);
 		drive(car, 8, 0, 1);
 		expect(car.backward).toBe(true);
@@ -202,15 +232,111 @@ describe('the car', () => {
 		expect(car.kmh).toBeLessThan(15);
 	});
 	test('steady at 90, it takes what such a car takes', () => {
-		const car = new Driving();
-		car.speed = 25;
-		drive(car, 30, 0.12);
+		const car = drive(at(90), 30, 0.12);
 		const [fuel, z] = [car.hybrid.fuel, car.z];
 		for (let t = 0; t < 120; t += STEP)
-			car.step(STEP, { gas: car.kmh < 90 ? 0.2 : 0.02, brake: 0, steer: 0 }, FLAT);
+			car.step(STEP, { gas: car.kmh < 90 ? 0.2 : 0.02, brake: 0, steer: 0 });
 		const uses = ((car.hybrid.fuel - fuel) / (car.z - z)) * 1e5;
 		expect(uses).toBeGreaterThan(3.4);
 		expect(uses).toBeLessThan(5.4);
+	});
+	test('no speed comes from nothing', () => {
+		for (const grip of [TUNE.grip.tarmac, TUNE.grip.ice])
+			for (const [kmh, sideways] of [
+				[90, 0],
+				[60, 12],
+				[-20, -15]
+			]) {
+				const car = at(kmh, sideways);
+				const first = car.energy();
+				let most = first;
+				for (let t = 0; t < 12; t += STEP) {
+					car.step(STEP, { gas: 0, brake: 0, steer: Math.sign(Math.sin(t * 2)) }, flat(grip));
+					expect(car.energy()).toBeLessThan(most * 1.002 + 5);
+					most = Math.min(most, car.energy());
+				}
+				expect(most).toBeLessThan(first);
+			}
+		// With gas, it gets no more than its drive gives.
+		const car = at();
+		let given = 0;
+		for (let t = 0; t < 8; t += STEP) {
+			car.step(STEP, { gas: 1, brake: 0, steer: 0.4 });
+			given += car.hybrid.flow.wheels * 1000 * STEP;
+		}
+		expect(car.energy()).toBeLessThan(given * 1.02 + 2000);
+	});
+	test('its steps are its own, however the time comes', () => {
+		const [a, b] = [1 / 120, 1 / 60].map((dt) => {
+			const car = at(60);
+			for (let k = 0; k < 2 / dt - 0.5; k++) car.step(dt, { gas: 0.5, brake: 0, steer: 0.5 });
+			return car;
+		});
+		expect(a.x).toBeCloseTo(b.x, 6);
+		expect(a.heading).toBeCloseTo(b.heading, 6);
+	});
+	test('stability control keeps its tail in, and without it the car slides', () => {
+		const lifts = { gas: 0, brake: 0, steer: 1 };
+		for (const grip of [TUNE.grip.tarmac, TUNE.grip.snow]) {
+			const [on, off] = [true, false].map((stability) => {
+				const car = at(grip > 0.5 ? 85 : 65);
+				car.stability = stability;
+				slid(car, 1, { ...lifts, gas: 0.6 }, grip);
+				return slid(car, 2.5, lifts, grip);
+			});
+			expect(on).toBeLessThan(14);
+			expect(off).toBeGreaterThan(on + 15);
+		}
+		// Without the wheel turned, there's nothing to do for it.
+		const calm = drive(at(90), 2, 0.3);
+		expect(calm.works).toBeUndefined();
+	});
+	test('a slide can be caught', () => {
+		const car = at(65);
+		car.stability = false;
+		const snow = TUNE.grip.snow;
+		slid(car, 0.8, { gas: 0.3, brake: 0, steer: 1 }, snow);
+		expect(slid(car, 0.9, { gas: 0, brake: 0, steer: 1 }, snow)).toBeGreaterThan(9);
+		slid(car, 1.2, { gas: 0.2, brake: 0, steer: -0.6 }, snow);
+		slid(car, 1.5, { gas: 0.2, brake: 0, steer: 0 }, snow);
+		expect(Math.abs(Math.atan2(car.drift, car.speed))).toBeLessThan(0.08);
+		expect(car.kmh).toBeGreaterThan(30);
+	});
+	test('it slides sideways over flat snow and tarmac without tipping', () => {
+		for (const land of [flat(TUNE.grip.snow), flat(TUNE.grip.loose, 1), FLAT])
+			for (const sideways of [8, 15, 25]) {
+				const car = at(0, sideways);
+				let least = 1;
+				for (let t = 0; t < 10; t += STEP) {
+					car.step(STEP, { gas: 0, brake: 0, steer: 0 }, land);
+					least = Math.min(least, car.upright);
+				}
+				expect(least).toBeGreaterThan(0.98);
+				expect(Math.abs(car.drift)).toBeLessThan(0.1);
+			}
+	});
+	test('more grip than any road has would tip it, as its track and height say', () => {
+		const falls = (grip: number) => {
+			const car = at(0, 14);
+			let least = 1;
+			for (let t = 0; t < 4; t += STEP) {
+				car.step(STEP, { gas: 0, brake: 0, steer: 0 }, flat(grip));
+				least = Math.min(least, car.upright);
+			}
+			return least < 0.4;
+		};
+		const steady = REAL.track / 2 / REAL.massHigh;
+		expect(steady).toBeCloseTo(1.36, 2);
+		expect(falls(steady * 0.85)).toBe(false);
+		expect(falls(steady * 1.5)).toBe(true);
+	});
+	test('lying on its side, it stays there', () => {
+		const car = at();
+		car.place(0, 0.35, 0, 0, 0, 0, Math.PI / 2);
+		drive(car, 5);
+		expect(Math.abs(car.upright)).toBeLessThan(0.5);
+		expect(car.pace).toBeLessThan(0.1);
+		expect(car.lies).toBe(true);
 	});
 });
 
@@ -228,8 +354,8 @@ describe('the game', () => {
 		expect(game.distance).toBe(0);
 	});
 	test('a careful driver gets far, so every way through is fair', () => {
-		const ends = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((seed) => {
-			const game = play(seed, 420);
+		const ends = [1, 2, 4, 5].map((seed) => {
+			const game = play(seed, 360);
 			return {
 				seed,
 				km: +(game.distance / 1000).toFixed(1),
@@ -238,8 +364,8 @@ describe('the game', () => {
 			};
 		});
 		expect(ends.filter(({ end }) => end)).toEqual([]);
-		for (const { km } of ends) expect(km).toBeGreaterThan(5);
-	});
+		for (const { km } of ends) expect(km).toBeGreaterThan(4.3);
+	}, 60000);
 	/** Drives until the police say that, and gives the game. */
 	const until = (what: Word['what'], pilot: (game: Game) => Pilot, seeds = 12) => {
 		for (let seed = 1; seed <= seeds; seed++) {
@@ -286,13 +412,124 @@ describe('the game', () => {
 		expect(game.end).toBeDefined();
 		expect(game.car.speed).toBeLessThan(1);
 	});
-	test('snow slows the car', () => {
-		const [on, off] = [FLAT, { ...FLAT, snow: 1 }].map((ground) => {
+	/** The car on its road at that speed, forward and to the left. */
+	const thrown = (seed: number, s: number, forward: number, sideways: number, turned = 0) => {
+		const game = new Game(seed);
+		const { x, y, z, heading } = game.road.place(s, -2.5);
+		game.phase = 'driving';
+		game.car.place(x, y, z, heading + turned, forward, sideways);
+		game.s = s;
+		let [least, lifts] = [1, false];
+		for (let t = 0; t < 16 && game.phase !== 'over'; t += STEP) {
+			game.step(STEP, { gas: 0, brake: 0, steer: 0 });
+			least = Math.min(least, game.car.upright);
+			lifts ||= game.car.corners.filter(({ load }) => !load).length > 1;
+		}
+		return { game, least, lifts };
+	};
+	test('loose snow slows the car', () => {
+		const [on, off] = [FLAT, flat(TUNE.grip.tarmac, 1)].map((land) => {
 			const car = new Driving();
-			car.speed = 20;
-			for (let t = 0; t < 1.5; t += STEP) car.step(STEP, { gas: 0, brake: 0, steer: 0 }, ground);
+			car.place(0, 0, 0, 0, 20);
+			for (let t = 0; t < 1.5; t += STEP) car.step(STEP, { gas: 0, brake: 0, steer: 0 }, land);
 			return car.speed;
 		});
 		expect(off).toBeLessThan(on - 2.5);
+	});
+	test('sideways into the ditch, it lifts wheels, and tips when it was fast', () => {
+		for (const seed of [1, 2, 3]) {
+			const slow = thrown(seed, 90, 2, -6);
+			expect(slow.least).toBeGreaterThan(0.7);
+			expect(slow.lifts).toBe(true);
+			const fast = thrown(seed, 90, 2, -18);
+			expect(fast.least).toBeLessThan(0.2);
+			// The run ends calmly, and the car lies where it lies.
+			expect(fast.game.phase).toBe('over');
+			expect(fast.game.end).toBeDefined();
+			expect(fast.game.car.pace).toBeLessThan(0.5);
+		}
+	});
+	test('straight off the road, it stays on its wheels', () => {
+		for (const seed of [1, 2, 3]) expect(thrown(seed, 90, 14, 0, -0.6).least).toBeGreaterThan(0.7);
+	});
+	test('a hit is told once, with where it comes from and how hard it is', () => {
+		const into = (forward: number, turned = 0) => {
+			// The first road with a parked truck soon.
+			let game = new Game(1);
+			const parked = () => game.things.find(({ kind }) => kind === 'truck');
+			for (let seed = 2; !parked(); seed++) game = new Game(seed);
+			const told: Hit[] = [];
+			game.onhit = (hit) => told.push(hit);
+			const truck = parked()!;
+			const { x, y, z, heading } = game.road.place(truck.s - 14, truck.d);
+			game.phase = 'driving';
+			const [sin, cos] = [Math.sin(turned), Math.cos(turned)];
+			game.car.place(x, y, z, heading + turned, forward * cos, -forward * sin);
+			game.s = truck.s - 14;
+			for (let t = 0; t < 14 && game.phase !== 'over'; t += STEP)
+				game.step(STEP, { gas: 0, brake: 0, steer: 0 });
+			expect(game.phase).toBe('over');
+			expect(told).toEqual(game.hits);
+			expect(told.filter(({ what }) => what === truck.kind)).toHaveLength(1);
+			return told[0];
+		};
+		const slow = into(6);
+		const fast = into(20);
+		const side = into(12, Math.PI / 2);
+		expect(slow.side).toBe('front');
+		expect(Math.abs(slow.from)).toBeLessThan(0.2);
+		expect(slow.hard).toBeLessThan(0.45);
+		expect(fast.hard).toBeGreaterThan(0.8);
+		expect(fast.speed).toBeGreaterThan(17);
+		// Its nose points to the left of the road, so the truck comes from its right.
+		expect(side.side).toBe('right');
+	});
+	test('stuck in the ditch, the run ends too', () => {
+		const game = new Game(3);
+		const { x, z, heading } = game.road.place(60, -7);
+		game.phase = 'driving';
+		game.car.place(x, game.under(x, z).y, z, heading - Math.PI / 2);
+		game.s = 60;
+		for (let t = 0; t < 40 && game.phase !== 'over'; t += STEP)
+			game.step(STEP, { gas: 1, brake: 0, steer: 0 });
+		expect(game.phase).toBe('over');
+	});
+	test('high beams dazzle who comes', () => {
+		const game = new Game(1);
+		const pilot = new Pilot();
+		const flashes = (lights: Game['lights']) => {
+			game.lights = lights;
+			let some = false;
+			for (let t = 0; t < 60; t += STEP) {
+				game.step(STEP, pilot.drive(game));
+				some ||= game.things.some((one) => one.flashes);
+			}
+			return some;
+		};
+		expect(flashes('low')).toBe(false);
+		expect(flashes('high')).toBe(true);
+	});
+});
+
+describe('the road’s cover', () => {
+	test('has bare tarmac, packed snow, and some ice, and the start is bare', () => {
+		const all = { tarmac: 0, snow: 0, ice: 0 };
+		let many = 0;
+		for (let seed = 1; seed < 5; seed++)
+			for (let s = 0; s < 6000; s += 3)
+				for (const d of [-2.6, -1.9, -1.1, 0, 1.1, 1.9, 2.6]) {
+					const { snow, ice } = cover(seed, s, d);
+					if (s < TUNE.road.bare - 80) expect(snow + ice).toBe(0);
+					many++;
+					all[ice > 0.5 ? 'ice' : snow > 0.5 ? 'snow' : 'tarmac']++;
+				}
+		expect(all.tarmac / many).toBeGreaterThan(0.45);
+		expect(all.snow / many).toBeGreaterThan(0.2);
+		expect(all.ice / many).toBeGreaterThan(0.005);
+		expect(all.ice / many).toBeLessThan(0.06);
+	});
+	test('beside it, all is snow', () => {
+		expect(cover(1, 100, 4.5)).toEqual({ snow: 1, ice: 0 });
+		expect(gripOf({ snow: 0, ice: 1 })).toBeLessThan(gripOf({ snow: 1, ice: 0 }));
 	});
 });

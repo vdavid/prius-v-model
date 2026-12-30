@@ -55,12 +55,12 @@ export interface Plot {
 	yards: Yard[];
 }
 
-/** The road's cross-section beyond its edge: what the plow left, then the ditch. */
+/** The road's cross-section beyond its edge: what the plow left, then the ditch, whose far side is steep enough to trip a car. */
 function verge(d: number) {
 	const out = Math.abs(d) - HALF;
 	if (out <= 0) return 0;
-	const bank = 0.2 * smooth(0, 0.5, out) * (1 - smooth(1, 2.4, out));
-	const ditch = -0.45 * smooth(0.9, 2.8, out) * (1 - smooth(4.4, EDGE - HALF, out));
+	const bank = 0.26 * smooth(0, 0.5, out) * (1 - smooth(0.9, 2.2, out));
+	const ditch = -0.75 * smooth(0.9, 2.6, out) * (1 - smooth(3.1, 5.2, out));
 	return bank + ditch;
 }
 /** Each stretch of that length may have one lay-by. */

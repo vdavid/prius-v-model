@@ -1,9 +1,10 @@
-/** Drives by itself, for the tests and `pnpm smoke`: keeps right, slows for bends, and goes around what's in the way once the other lane is free. */
+/** Drives by itself, for the tests and `pnpm smoke`: keeps right, slows for bends, snow, and ice, and goes around what's in the way once the other lane is free. */
 import type { Input } from './driving';
 import type { Game } from './game';
 import { clamp } from './random';
 import { HALF, LANE } from './road';
 import { REAL } from './real';
+import { cover, gripOf } from './surface';
 
 export class Pilot {
 	#out = false;
@@ -14,12 +15,19 @@ export class Pilot {
 		const front = s + REAL.wheelbase + 1;
 		let lane = -LANE;
 		let goal = this.most / 3.6;
-		for (let ahead = 0; ahead < 110; ahead += 10) {
-			const tight = Math.sqrt(2.4 / Math.max(Math.abs(road.at(s + ahead).curve), 1e-5));
-			goal = Math.min(goal, Math.sqrt(tight * tight + 2 * 2.5 * ahead));
+		// What the worst of its wheels will hold, in m/s².
+		let least = Infinity;
+		const holds = (at: number) =>
+			9.81 * Math.min(...[-1, 1].map((side) => gripOf(cover(road.seed, at, game.d + side * 0.8))));
+		for (let ahead = 0; ahead < 150; ahead += 6) {
+			const grip = holds(s + ahead);
+			const tight = Math.sqrt((grip * 0.34) / Math.max(Math.abs(road.at(s + ahead).curve), 1e-5));
+			goal = Math.min(goal, Math.sqrt(tight * tight + 2 * 1.4 * ahead));
+			if (ahead < 100) least = Math.min(least, grip);
 		}
+		const slows = clamp(least * 0.5, 1, 3);
 		const stopFor = (gap: number, speed = 0, near = 7) =>
-			(goal = Math.min(goal, Math.max(speed, 0) + Math.sqrt(2 * 3 * Math.max(gap - near, 0))));
+			(goal = Math.min(goal, Math.max(speed, 0) + Math.sqrt(2 * slows * Math.max(gap - near, 0))));
 		// What stands or crawls in the right lane.
 		const slow = things.filter(
 			(one) =>
@@ -30,24 +38,26 @@ export class Pilot {
 				one.d > -HALF - 1 &&
 				one.s > s - 10
 		);
-		const next = slow.filter((one) => one.s - front < 40 + car.speed);
+		const next = slow.filter(
+			(one) => one.s - front < 45 + car.speed + car.speed ** 2 / (2 * slows)
+		);
 		if (next.length) {
 			const gap = Math.min(...next.map((one) => one.s - one.box.long)) - front;
 			const far = Math.max(...next.map((one) => one.s)) + 30;
 			const needs = (far - s) / Math.max(car.speed - 9, 5);
-			const free = things.every(
-				(one) => one.wish >= 0 || one.s < s - 3 || one.s - s > needs * (car.speed + 26) + 25
-			);
+			// On its way already, it doesn't change its mind for somebody far away.
+			const room = needs * (car.speed + 26) * (this.#out ? 0.7 : 1) + (this.#out ? 0 : 25);
+			const free = things.every((one) => one.wish >= 0 || one.s < s - 3 || one.s - s > room);
 			// Once beside it, there's no way back.
 			if (free || (this.#out && gap < 9)) this.#out = true;
 			else if (gap >= 9) this.#out = false;
 			if (this.#out) {
 				lane = LANE - 0.15;
 				goal = Math.min(goal, 62 / 3.6);
-			} else stopFor(gap, Math.min(...next.map((one) => one.speed)), 17);
+			} else stopFor(gap, Math.min(...next.map((one) => one.speed)), game.d > 0.6 - LANE ? 6 : 17);
 		} else this.#out = false;
 		for (const one of things)
-			if (one.kind === 'elk' && one.s > front - 2 && one.s - front < 130) {
+			if (one.kind === 'elk' && one.s > front - 2 && one.s - front < 190) {
 				const waits = !one.speed && Math.abs(one.d) > HALF + 1;
 				const gone = one.across * one.d > 0 && Math.abs(one.d - lane) > 3.6;
 				if (!gone) stopFor(one.s - front + (waits ? 18 : 0));

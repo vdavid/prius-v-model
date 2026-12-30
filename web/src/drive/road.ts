@@ -125,17 +125,23 @@ export class Road {
 			curve
 		};
 	}
-	/** Where along the road a place is, and how far to the left. Exact near it, and good enough far from it. */
-	find(x: number, z: number): { s: number; d: number } {
+	/**
+	 * Where along the road a place is, and how far to the left. Exact near it, and good enough far from it. `near` is an `s` close by, if one
+	 * knows it: that's faster.
+	 */
+	find(x: number, z: number, near?: number): { s: number; d: number } {
 		if (z <= 0 && x * x < 1e4 && z < -1) return { s: z, d: x };
 		while (this.#z.at(-1)! < z + 40) this.reach(this.#curve.length * STEP + 200);
-		let [low, high] = [0, this.#z.length - 1];
-		while (low < high) {
-			const middle = (low + high) >> 1;
-			if (this.#z[middle] < z) low = middle + 1;
-			else high = middle;
+		let s = near ?? 0;
+		if (near === undefined) {
+			let [low, high] = [0, this.#z.length - 1];
+			while (low < high) {
+				const middle = (low + high) >> 1;
+				if (this.#z[middle] < z) low = middle + 1;
+				else high = middle;
+			}
+			s = low * STEP;
 		}
-		let s = low * STEP;
 		let d = 0;
 		for (let k = 0; k < 8; k++) {
 			const at = this.at(s);
