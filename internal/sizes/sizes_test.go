@@ -83,6 +83,24 @@ func TestRobots(t *testing.T) {
 	}
 }
 
+func TestTwoRunsTakeTurns(t *testing.T) {
+	var times []time.Time
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { times = append(times, time.Now()) }))
+	defer srv.Close()
+	dir := t.TempDir()
+	for range 3 { // each a run of its own
+		w := &Web{Dir: dir, Client: srv.Client()}
+		if _, err := w.request(&site{pause: 50 * time.Millisecond}, srv.URL+"/x"); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for i := 1; i < len(times); i++ {
+		if gap := times[i].Sub(times[i-1]); gap < 45*time.Millisecond {
+			t.Errorf("only %v between two requests", gap)
+		}
+	}
+}
+
 const shopPage = `<h1> ACME Test disc </h1><meta itemprop="mpn" content="AB-12.3"><meta itemprop="brand" content="Acme">
 <div class="name-col">Outer Diameter [mm]:</div>
 <div class="value-col">123,4</div>
@@ -106,6 +124,18 @@ func TestParsers(t *testing.T) {
 	items, err := parseFebest([]byte(`[{"name":"F-1","description":"bush","analogues":[{"name":"11111-22222","brand":"TOYOTA"}],"attributes":[{"name":"height [mm]","value":"45"}]}]`), "")
 	if err != nil || len(items) != 1 || items[0].Props[0].Name != "box_height" || items[0].Refs[0].Number != "11111-22222" {
 		t.Errorf("febest: %+v %v", items, err)
+	}
+}
+
+func TestBrembo(t *testing.T) {
+	car := parseBremboCar([]byte(`<a href="/europe/en/catalogue/disc/01-A234-56">x</a>`))
+	if car["01A23456"] != brembo+"/europe/en/markdown/catalogue/disc/01-A234-56" {
+		t.Errorf("%v", car)
+	}
+	it, err := parseBrembo([]byte("# Brembo Disc 01.A234.56\n- **Product code:** 01.A234.56\n| Feature | Value |\n|---|---|\n| Diameter (Ø) | 200 mm |\n| Thickness (TH) | 20 mm |\n| Brake disc type | Solid |\n"),
+		brembo+"/europe/en/markdown/catalogue/disc/01-A234-56", "")
+	if err != nil || it.Number != "01.A234.56" || len(it.Props) != 3 || it.Props[0].Name != "outer_diameter" || it.Props[1].Name != "disc_thickness" || strings.Contains(it.URL, "markdown") {
+		t.Errorf("%+v %v", it, err)
 	}
 }
 

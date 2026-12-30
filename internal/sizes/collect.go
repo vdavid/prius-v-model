@@ -33,6 +33,10 @@ type Collector struct {
 	Seeds map[string][]string
 	// Skipped holds the sites that refused us in this run, and why.
 	Skipped map[string]error
+	// Trouble holds the pages that failed.
+	Trouble []error
+
+	car map[string]string // Brembo's parts for this car
 }
 
 // NewCollector makes one with the repo's own seeds.
@@ -44,6 +48,10 @@ func NewCollector(w *Web, s *Store) *Collector {
 func (c *Collector) skip(source string, err error) error {
 	if errors.Is(err, ErrRefused) {
 		c.Skipped[source] = err
+		return nil
+	}
+	if errors.Is(err, ErrTrouble) {
+		c.Trouble = append(c.Trouble, err)
 		return nil
 	}
 	return err
@@ -99,6 +107,47 @@ func (c *Collector) febest(oe string) error {
 	return nil
 }
 
+// brembo reads Brembo's page for one of its numbers, when Brembo lists it for this car. Its pages don't name Toyota's
+// numbers, so the part goes under the ones that led here.
+func (c *Collector) brembo(number string, oe []string) error {
+	if c.Skipped["brembo"] != nil {
+		return nil
+	}
+	if c.car == nil {
+		page, err := c.Web.Get(bremboCar)
+		if err != nil {
+			c.car = map[string]string{} // once a run is enough
+			return c.skip("brembo", err)
+		}
+		if c.car = parseBremboCar(page.Body); len(c.car) == 0 {
+			return errors.New("brembo: no parts on the car's page, so its layout changed")
+		}
+	}
+	address := c.car[Plain(number)]
+	if address == "" {
+		return nil
+	}
+	page, err := c.Web.Get(address)
+	if errors.Is(err, ErrMissing) {
+		return nil
+	}
+	if err != nil {
+		return c.skip("brembo", err)
+	}
+	it, err := parseBrembo(page.Body, address, page.Date)
+	if err != nil {
+		return err
+	}
+	known, err := c.Store.strings(`select number from refs where url = ? and maker = 'TOYOTA'`, it.URL)
+	if err != nil {
+		return err
+	}
+	for _, n := range append(known, oe...) {
+		it.Refs = append(it.Refs, Ref{"TOYOTA", n})
+	}
+	return c.Store.Save(it)
+}
+
 // follow reads the shop's pages for every other number that a known page gives, until nothing new turns up.
 func (c *Collector) follow(numbers []string) error {
 	asked := map[Ref]bool{}
@@ -122,6 +171,11 @@ func (c *Collector) follow(numbers []string) error {
 			return nil
 		}
 		for _, n := range next {
+			if n.Maker == "BREMBO" {
+				if err := c.brembo(n.Number, numbers); err != nil {
+					return err
+				}
+			}
 			if err := c.shopNumber(n.Number, n.Maker); err != nil {
 				return err
 			}
@@ -136,7 +190,7 @@ func (c *Collector) shopNumber(number, maker string) error {
 		return err
 	}
 	for _, u := range urls {
-		if name := u[strings.LastIndex(u, "/")+1:]; !strings.HasPrefix(name, slug(maker)) {
+		if name := u[strings.LastIndex(u, "/")+1:]; !strings.HasPrefix(name, slug(maker)) || bundle.MatchString(name) {
 			continue
 		}
 		if err := c.page(u); err != nil {
@@ -145,6 +199,9 @@ func (c *Collector) shopNumber(number, maker string) error {
 	}
 	return nil
 }
+
+// bundle matches the shop's own packages, such as a filter with five liters of oil. Their sizes are of anything in them.
+var bundle = regexp.MustCompile(`-(pkt\d+w\d+|a\d+w\d+)$|inspektionspakete|oelwechsel-sets`)
 
 // slug is how the shop writes a maker's name in an address.
 func slug(maker string) string {

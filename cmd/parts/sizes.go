@@ -118,6 +118,9 @@ func printSkipped(c *sizes.Collector) {
 	for source, why := range c.Skipped {
 		fmt.Fprintf(os.Stderr, "Skipped %s: %v\n", source, why)
 	}
+	for _, why := range c.Trouble {
+		fmt.Fprintln(os.Stderr, why)
+	}
 }
 
 // evidence collects the pages for a number and for the older and newer ones, and says through which each came.
@@ -197,7 +200,7 @@ func report(store *sizes.Store, wanted []sizes.Wanted) error {
 		var differ []string
 		n := 0
 		for _, sz := range sizes.Compare(items) {
-			if sz.Unit != "mm" {
+			if sz.Unit != "mm" || sz.Verdict == "box" {
 				continue
 			}
 			n++
@@ -224,7 +227,7 @@ func report(store *sizes.Store, wanted []sizes.Wanted) error {
 		}
 		fmt.Println()
 	}
-	fmt.Printf("%d of %d numbers have a size in mm. Sizes: %d where makers agree, %d from one maker, %d where they disagree.\n",
+	fmt.Printf("%d of %d numbers have a size in mm, without FEBEST's boxes. Sizes: %d where makers agree, %d from one maker, %d where they disagree.\n",
 		covered, len(wanted), agree, single, disagree)
 	return nil
 }

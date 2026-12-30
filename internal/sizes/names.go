@@ -35,6 +35,9 @@ var same = map[string]string{
 	"minimum_thickness": "min_thickness", "min_thickness": "min_thickness", "net_weight": "weight",
 	"spanner_size": "wrench", "wheel_bolt_bore_diameter": "bolt_hole", "bore_o": "bolt_hole",
 	"width_across_flats": "wrench",
+	// Brembo's, with the letters of its drawings.
+	"thickness_th": "thickness", "height_a": "height", "centering_b": "center_bore",
+	"number_of_holes_c": "wheel_bolts", "diameter_piston": "piston_diameter",
 }
 
 var unitAtEnd = regexp.MustCompile(`\s*\[([^\]]+)\]\s*:?\s*$`)

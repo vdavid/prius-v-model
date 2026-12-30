@@ -29,6 +29,9 @@ const (
 	febestAPI = "https://catalog.febest.eu/api/v3/articles/strict-search?value="
 	shop      = "https://www.ws-autoteile.com"
 	quaro     = "https://quaro.eu"
+	brembo    = "https://www.bremboparts.com"
+	// What Brembo lists for this very car.
+	bremboCar = brembo + "/europe/en/catalogue/toyota-prius-plus-w4-1-8-hybrid-zvw40w-zvw41w/000010538-1"
 )
 
 // parseFebest reads the maker's own answer to a part number.
@@ -61,13 +64,15 @@ func parseFebest(data []byte, date string) ([]Item, error) {
 func (it *Item) settle() {
 	disc := false
 	for _, p := range it.Props {
-		disc = disc || p.Name == "disc_thickness"
+		disc = disc || p.Name == "disc_thickness" || p.Name == "brake_disc_type"
 	}
 	for i, p := range it.Props {
 		switch {
 		case it.Source == "febest" && (p.Name == "width" || p.Name == "height" || p.Name == "depth"):
-			// The box around the part in whatever way it lies, so it can't be compared with others' sizes.
+			// The box around the part, or around its packaging, so it can't be compared with others' sizes.
 			it.Props[i].Name = "box_" + p.Name
+		case disc && it.Source == "brembo" && p.Name == "thickness":
+			it.Props[i].Name = "disc_thickness"
 		case disc && p.Name == "thickness":
 			it.Props[i].Name = "height" // febi's word for a brake disc's height
 		case disc && (p.Name == "hub_diameter" || p.Name == "wheel_hub_diameter"):
@@ -192,6 +197,48 @@ func parseQuaro(data []byte, address, date string) (Item, error) {
 			}
 		case "Replacements", "EAN Code":
 		default:
+			it.Props = append(it.Props, Normalize(name, value))
+		}
+	}
+	if it.Number == "" {
+		return it, fmt.Errorf("%s: no part number on the page, so its layout changed", address)
+	}
+	it.settle()
+	return it, nil
+}
+
+var bremboLink = regexp.MustCompile(`/europe/en/catalogue/([a-z]+/[A-Z0-9_-]+)"`)
+
+// parseBremboCar lists the parts on Brembo's page for this car: the plain code to the page's address. The address is of
+// the version that Brembo publishes for AI assistants.
+func parseBremboCar(data []byte) map[string]string {
+	out := map[string]string{}
+	for _, m := range bremboLink.FindAllStringSubmatch(string(data), -1) {
+		out[Plain(m[1][strings.Index(m[1], "/")+1:])] = brembo + "/europe/en/markdown/catalogue/" + m[1]
+	}
+	return out
+}
+
+// parseBrembo reads a part's page. It doesn't name Toyota's numbers.
+func parseBrembo(data []byte, address, date string) (Item, error) {
+	it := Item{Source: "brembo", URL: strings.Replace(address, "/markdown", "", 1), Maker: "BREMBO", Date: date}
+	for line := range strings.Lines(string(data)) {
+		line = strings.TrimSpace(line)
+		if t, ok := strings.CutPrefix(line, "# "); ok && it.Title == "" {
+			it.Title = strings.Join(strings.Fields(t), " ")
+		}
+		if v, ok := strings.CutPrefix(line, "- **Product code:** "); ok {
+			it.Number = v
+		}
+		cells := strings.Split(strings.Trim(line, "|"), "|")
+		if !strings.HasPrefix(line, "|") || len(cells) != 2 || strings.HasPrefix(cells[0], "---") {
+			continue
+		}
+		name, value := strings.TrimSpace(cells[0]), strings.TrimSpace(cells[1])
+		if v, ok := strings.CutSuffix(value, " mm"); ok {
+			name, value = name+" [mm]", v
+		}
+		if name != "Feature" {
 			it.Props = append(it.Props, Normalize(name, value))
 		}
 	}

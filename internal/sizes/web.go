@@ -13,6 +13,7 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"syscall"
 	"time"
 )
 
@@ -23,6 +24,9 @@ var ErrRefused = errors.New("the site refuses automated reading")
 
 // ErrBudget means that this run made as many requests as it may. Run it again to go on.
 var ErrBudget = errors.New("this run's requests are used up")
+
+// ErrTrouble means that the site failed on this page. Others may work, and a later run asks again.
+var ErrTrouble = errors.New("the site has trouble with this page")
 
 // ErrMissing means that the site has no such page.
 var ErrMissing = errors.New("no such page")
@@ -42,7 +46,6 @@ type Web struct {
 type site struct {
 	rules []rule
 	pause time.Duration
-	last  time.Time
 }
 
 type rule struct {
@@ -150,9 +153,38 @@ func (w *Web) site(u *url.URL) (*site, error) {
 	return s, nil
 }
 
+// turn waits until it's our turn at the site. The lock is a file, so two runs at once still make one request at a time.
+func (w *Web) turn(s *site, address string) (func(), error) {
+	name := filepath.Dir(w.file(address)) + ".turn"
+	if err := os.MkdirAll(filepath.Dir(name), 0o755); err != nil {
+		return nil, err
+	}
+	f, err := os.OpenFile(name, os.O_CREATE|os.O_RDWR, 0o644)
+	if err != nil {
+		return nil, err
+	}
+	if err := syscall.Flock(int(f.Fd()), syscall.LOCK_EX); err != nil {
+		f.Close()
+		return nil, err
+	}
+	if last, err := io.ReadAll(f); err == nil {
+		if t, err := time.Parse(time.RFC3339Nano, string(last)); err == nil {
+			time.Sleep(time.Until(t.Add(s.pause)))
+		}
+	}
+	return func() {
+		f.Truncate(0)
+		f.WriteAt([]byte(time.Now().Format(time.RFC3339Nano)), 0)
+		f.Close()
+	}, nil
+}
+
 func (w *Web) request(s *site, address string) ([]byte, error) {
-	time.Sleep(time.Until(s.last.Add(s.pause)))
-	defer func() { s.last = time.Now() }()
+	free, err := w.turn(s, address)
+	if err != nil {
+		return nil, err
+	}
+	defer free()
 	req, err := http.NewRequest(http.MethodGet, address, nil)
 	if err != nil {
 		return nil, err
@@ -174,7 +206,7 @@ func (w *Web) request(s *site, address string) ([]byte, error) {
 	case http.StatusUnauthorized, http.StatusForbidden, http.StatusTooManyRequests, http.StatusServiceUnavailable:
 		return nil, fmt.Errorf("%w: %s answered %d", ErrRefused, address, resp.StatusCode)
 	default:
-		return nil, fmt.Errorf("%s answered %d", address, resp.StatusCode)
+		return nil, fmt.Errorf("%w: %s answered %d", ErrTrouble, address, resp.StatusCode)
 	}
 	return io.ReadAll(io.LimitReader(resp.Body, 64<<20))
 }

@@ -143,7 +143,7 @@ type Said struct {
 type Size struct {
 	Name    string `json:"name"`
 	Unit    string `json:"unit,omitempty"`
-	Verdict string `json:"verdict"` // agree, rounding, disagree, or one source
+	Verdict string `json:"verdict"` // agree, rounding, disagree, one source, or box
 	Said    []Said `json:"said"`
 }
 
@@ -187,6 +187,9 @@ func Compare(items []Item) []Size {
 		sz := byName[key]
 		sort.SliceStable(sz.Said, func(a, b int) bool { return len(sz.Said[a].By) > len(sz.Said[b].By) })
 		sz.Verdict = verdict(sz.Said)
+		if strings.HasPrefix(sz.Name, "box_") {
+			sz.Verdict = "box" // of the part or of its packaging, and we can't tell which
+		}
 		out = append(out, *sz)
 	}
 	return out
