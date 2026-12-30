@@ -1,0 +1,38 @@
+{
+  "front-dust-shield": {
+    "figure": "478311E", "zoom": 3.5, "corner": [740, 95],
+    "circle": { "what": "the shield's opening", "diameter": 90, "source": "ws-autoteile", "left": 168, "right": 432, "top": 473, "bottom": 790 },
+    "points": { "hole-1": [235, 472], "hole-2": [373, 430], "hole-3": [410, 756], "hole-4": [196, 816] },
+    "lengths": [["hole-1", "hole-2"], ["hole-3", "hole-4"], ["hole-1", "hole-4"], ["hole-2", "hole-3"]]
+  },
+  "front-knuckle": {
+    "figure": "432480D", "zoom": 3.3, "corner": [190, 260],
+    "circle": { "what": "the knuckle's bore, which the hub's 90 mm body fills", "diameter": 90, "source": "ws-autoteile", "left": 155, "right": 303, "top": 453, "bottom": 650 },
+    "points": { "hole-1": [197, 453], "hole-2": [301, 425], "hole-3": [323, 652], "hole-4": [175, 694] },
+    "lengths": [["hole-1", "hole-2"], ["hole-3", "hole-4"], ["hole-1", "hole-4"], ["hole-2", "hole-3"]]
+  },
+  "front-caliper": {
+    "figure": "478311E", "zoom": 5, "corner": [450, 860],
+    "circle": { "what": "the piston", "diameter": 63.3, "source": "ws-autoteile", "left": 490, "right": 750, "top": 320, "bottom": 602 },
+    "points": { "pin-1": [-440, -692], "pin-2": [-580, 52] },
+    "lengths": [["pin-1", "pin-2", 170, "fitted to photos: parts/brakes-and-wheels.json"]]
+  },
+  "rear-caliper": { "note": "The lower ear is half hidden, so pin-2 is a guess",
+    "figure": "477489H", "zoom": 3.5, "corner": [200, 610],
+    "circle": { "what": "the piston", "diameter": 43, "source": "ws-autoteile", "left": 1113, "right": 1290, "top": 880, "bottom": 1068 },
+    "points": { "pin-1": [188, 147], "pin-2": [447, 713] },
+    "lengths": [["pin-1", "pin-2", 150, "fitted to photos: parts/brakes-and-wheels.json"]]
+  },
+  "front-disc": {
+    "figure": "432480D", "zoom": 3.3, "corner": [190, 260],
+    "circle": { "what": "the disc's outer face", "diameter": 296, "source": "ws-autoteile", "left": 935, "right": 1523, "top": 757, "bottom": 1455 },
+    "points": { "stud-1": [1290, 1022], "stud-2": [1395, 1076], "stud-3": [1347, 1220], "stud-4": [1222, 1258], "stud-5": [1190, 1136] },
+    "lengths": [["stud-1", "stud-2", 67.2, "bolt circle of 114.3 mm"], ["stud-2", "stud-3", 67.2, "bolt circle"], ["stud-3", "stud-4", 67.2, "bolt circle"], ["stud-4", "stud-5", 67.2, "bolt circle"], ["stud-5", "stud-1", 67.2, "bolt circle"], ["stud-1", "stud-3", 108.7, "bolt circle"], ["stud-2", "stud-4", 108.7, "bolt circle"]]
+  },
+  "front-hub": {
+    "figure": "432480D", "zoom": 3.3, "corner": [190, 260],
+    "circle": { "what": "the hub's flange", "diameter": 139, "source": "ws-autoteile", "left": 628, "right": 928, "top": 664, "bottom": 1022 },
+    "points": { "stud-1": [803, 711], "stud-2": [900, 797], "stud-3": [855, 937], "stud-4": [705, 975], "stud-5": [688, 831] },
+    "lengths": [["stud-1", "stud-2", 67.2, "bolt circle of 114.3 mm"], ["stud-2", "stud-3", 67.2, "bolt circle"], ["stud-3", "stud-4", 67.2, "bolt circle"], ["stud-4", "stud-5", 67.2, "bolt circle"], ["stud-5", "stud-1", 67.2, "bolt circle"], ["stud-1", "stud-3", 108.7, "bolt circle"], ["stud-2", "stud-4", 108.7, "bolt circle"]]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "fasteners-overlandmetric": {"title": "Overland Metric: about 250 of Toyota's bolts, nuts, and screws, measured, by part number", "url": "https://overlandmetric.com/pages/toyota-hardware-database"},
+  "fasteners-toyotaspace": {"title": "ToyotaSpace, after Toyota's 8FBN forklift manual: what a bolt's number says", "url": "https://toyotaspace.com/toyota-forklift-bolt-torque-chart/"},
+  "jis-b1189-type1": {"title": "JIS B 1189:2005 type 1, hexagon flange bolts, as listed by YJT", "url": "https://164580.com/standard_1780.html"},
+  "jis-b1190-mcmaster": {"title": "JIS B 1190 flange nuts, as listed by McMaster-Carr. Search excerpt only", "url": "https://www.mcmaster.com/products/flange-nuts/jis-specification~jis"},
+  "toyota-shop-names": {"title": "What shops for Toyota's parts call its standard numbers (toyotapartsdeal, mdparts, jpparts, xparts). Search excerpts only"},
+  "fasteners-disco": {"title": "Disco Automotive: clips for Toyota, section 22-6, with hole, stem, and head", "url": "https://discoautomotive.com/wp-content/uploads/2025/04/Section-22-6-Toyota.pdf"},
+  "clips-lilparts": {"title": "Lil Parts: clips for Toyota, with sizes", "url": "https://lilparts.com/toyota.html"},
+  "clips-autoclips": {"title": "Auto Clips: clips with sizes, by the car makers' numbers", "url": "https://autoclips.com.au/auto-clips"},
+  "elring": {"title": "ELRING's sizes, at ws-autoteile", "url": "https://www.ws-autoteile.com/en/i209631/elring-wellendichtringe-135140"},
+  "reddit-90119-06915": {"title": "Someone who measured a 90119-06915. Search excerpt only", "url": "https://www.reddit.com/r/MechanicAdvice/comments/1htri4a/"},
+  "prius-under-bonnet": {"title": "Our own measuring in a phone scan of a third-generation Prius: docs/measurements/engine-bay.md"}
+}

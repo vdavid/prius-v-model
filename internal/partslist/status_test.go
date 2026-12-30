@@ -25,18 +25,21 @@ func TestStatus(t *testing.T) {
 	st := list.Status([]CatalogGroup{
 		{Code: "10001", Sections: []string{"0101"}, Applies: "yes", Numbers: []string{"10001-00010"}},
 		{Code: "10009", Sections: []string{"0909"}, Applies: "yes", Numbers: []string{"10001-00010"}}, // the same number elsewhere
-		{Code: "20001", Sections: []string{"0101"}, Applies: "yes"},
+		{Code: "20001", Sections: []string{"0101"}, Applies: "yes", Fitting: []string{"20001-00010-C0"}}, // the color doesn't matter
 		{Code: "20002", Sections: []string{"0101"}, Applies: "unknown"},
-		{Code: "20003", Sections: []string{"0101"}, Applies: "no"},
-	})
+		{Code: "20003", Sections: []string{"0101"}, Applies: "no", Numbers: []string{"20001-00010"}},
+	}, Made{Shapes: map[string]string{"20001-00010": "sized", "90001-00010": "rough"}, Drawn: []string{"90001-00010", "90001-00020"}})
 	if st.Named.Total != 5 || st.Named.OnCar != 3 || st.Named.Unknown != 1 || st.Named.No != 1 {
 		t.Errorf("named: %+v", st.Named)
 	}
 	if st.Modeled.Count != 1 || st.Modeled.Of != 3 {
 		t.Errorf("modeled: %+v", st.Modeled)
 	}
-	if row := st.Modeled.Systems[0]; row != (SystemStatus{"widgets", 2, 2, 1}) {
+	if row := st.Modeled.Systems[0]; row != (SystemStatus{"widgets", 2, 2, 1, 1}) {
 		t.Errorf("system: %+v", row)
+	}
+	if s := st.Shapes; s.Made != 2 || s.NamedOnly != 1 || s.Drawn != 2 || s.DrawnShaped != 1 || s.DrawnPlaced != 0 {
+		t.Errorf("a shape without a place counts apart: %+v", s)
 	}
 	if st.Sizes.Published != 1 || st.Sizes.Unknown != 1 || st.Sizes.Disputed != 1 {
 		t.Errorf("sizes: %+v", st.Sizes)

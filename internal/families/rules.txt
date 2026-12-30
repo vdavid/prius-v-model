@@ -1,0 +1,63 @@
+# Which family a named part belongs to. The first rule that fits wins. A line: family | what to look at | regular expression.
+# Look at `number` (any number that may be on this car), `name` (the catalog's name), `section`, or `both` (section and name, as "5304 Panel, Cowl").
+# Families, and what they mean for making a part: docs/factory.md.
+
+# Not parts to model: kits that repeat other parts, tools, and things that name a whole made of others.
+kits-and-tools | section | ^(0901|1101|1102|1103|7104X)$
+kits-and-tools | name | \bKit\b|Tool|Jack Assy|Wrench|Puller|Lock Cylinder Set|Key Set|^Handle, Jack
+
+labels-and-emblems | name | ^Label|Caution|Emblem|Name Plate|Information|^Plate, (Coolant|Tire|Service|Fuel|Name|Emission)|Stripe|Mark\b
+
+# Names that say something else than they mean.
+clips-and-clamps | name | ^(Clamp|Clip)\b
+brackets-and-pressed-sheets | name | ^Insulator.*Heat|^Cover, Disc Brake Dust|^Seat.*(Spring|Tank Band)|^Bar, Stabilizer
+covers-and-trims | name | ^Plate.*Scuff|^Shield, Front Seat|^Frame Sub-assy.*Outside Handle
+mechanisms | name | ^Insulator.*Engine Mounting|^Damper(,| Assy, Trans)|^Reserve Tank|^Stay Assy, Back Door
+castings-and-machined | name | ^Damper, Chain
+sealed-units | name | ^Damper Servo|^Brake Booster|^Lamp Cut
+wires-and-connectors | name | ^Block, Engine Room Relay
+body-structure | name | Wheel House|^Panel, Roof Side, Inner|Quarter, Inner|^Box, Torque
+soft-trim | name | ^Strap
+
+# By number: Toyota's standard parts have their kind in the first five digits.
+fasteners | number | ^(901[0-9]{2}|90080-1|9[1-4][0-9]{3}|90201|90210|90213|90269|90341|90345|90401|90942-0[12])
+bearings-pins-and-shims | number | ^(9025[0-9]|9024[0-9]|90280|90363|9036[0-9]|90387|9052[01]|90560|90561|90564|90999)
+seals-and-gaskets | number | ^(90301|90311|90430|9674|9672)
+springs | number | ^(9050[0-9]|90949)
+clips-and-clamps | number | ^(904(6|89|48)|9613|9611|90904|90950|90480|90541|90333)
+
+glass | name | ^Glass|Windshield$|^Window (Assy|Sub-assy)
+lamps | name | Lamp Assy|^Lamp|^Lens|^Bulb|^Reflector|Headlamp (Assy|Unit)|^Unit Assy, .*(Lamp|Headlamp)|^Body.*Lamp
+
+# The long rubber profiles, which run around an opening.
+weatherstrips | name | ^Weatherstrip|^Run|^Dam\b|^Channel.*Glass|^Seal.*(Hood|Cowl|Fender|Door|Radiator)|^Moulding.*(Windshield|Window|Drip)|^Tape|^Rubber, Wiper|^Rubber, Rear Wiper
+
+fasteners | name | ^(Bolt|Nut|Screw|Stud|Washer|Rivet|Union)\b
+clips-and-clamps | name | ^(Clip|Clamp|Retainer|Grommet|Fastener|Snap|Band|Hook|Way|Plug.*(Hole|Body)|Piece|Holder.*(Hose|Pipe|Wire))\b
+seals-and-gaskets | name | ^(Gasket|Packing|Seal|Oil Seal|Ring, O|Boot|Cap.*(Drain|Dust|Bleeder)|O-ring|Ring, Piston|Ring Set)
+bearings-pins-and-shims | name | ^(Bearing|Bush|Race|Shim|Spacer|Ring|Pin|Key|Collar|Sleeve|Seat, .*Valve|Lock, Valve|Cap, Valve|Stopper|Cushion, (Hood|Door|Back)|Cushion\(|Damper, (Hood|Door))\b
+springs | name | ^Spring
+
+hoses-and-pipes | name | ^(Hose|Tube|Pipe|Outlet.*Hose|Joint.*(Hose|Washer|Air)|Valve.*Check.*Washer|Inlet.*Fuel|Neck)\b
+wires-and-connectors | name | ^(Wire|Cable|Harness|Cord|Connector|Socket|Terminal|Fuse|Holder.*(Connector|Fuse)|Block Assy|Cover.*Relay|Cover.*Fus|Antenna.*Cord|Box.*(Relay|Junction)|Main.*Fuse|Lead)
+
+# What people see from the outside.
+body-panels | name | ^(Panel Sub-assy, (Hood|Front Door|Rear Door|Back Door|Quarter|Roof)|Hood Sub-assy|Fender Sub-assy|Cover, (Front|Rear) Bumper|Panel, (Quarter|Roof|Front Door|Rear Door|Back Door|Hood|Rocker, Outer)|Panel, Side, Outer|Lid.*Fuel|Door Sub-assy.*Back)|Outer Panel|^Lid Assy.*Fuel
+
+# Soft things.
+soft-trim | name | ^(Pad|Carpet|Mat|Headlining|Insulator|Silencer|Curtain|Cushion|Cover.*Seat (Cushion|Back)|Cover.*(Headrest|Armrest)|Headrest|Seat Assy|Sheet, |Sun|Visor|Belt|Absorber.*(Bumper|Door))|Seat.*Pad|Tonneau
+
+# Sealed: only sold whole, and their inside is for show.
+sealed-units | name | ^(Computer|Sensor|Relay|Switch|Motor|Actuator|Airbag|Amplifier|Speaker|Receiver|Buzzer|Horn|Transistor|Camera|Microphone|Antenna|Meter|Gage|Unit|Condenser|Converter|Inverter|Battery|Battery Assy|Thermistor|Resistor|Pump|Valve Assy|Compressor|Circuit|Cooler|Coil|Generator|Transmitter|Regulator Assy, .*(Volt|Pressure)|Retractor|Belt Assy|Module|Clock|Ecu|Control|Buckle|Aspirator|Magnet|Main Body|Injector|Igniter|Cylinder Assy, Brake|Cylinder.*Lock|Booster|Display|Radio|Tuner|Accumulator|Plug.*(Spark|Service)|Element|Filter|Heater|Evaporator|Radiator|Core|Damper Assy, Transmission|Canister|Reader|Blower|Dryer|Adapter|Ventilator)\b
+
+# The welded body: sheet metal that only comes off with a saw.
+body-structure | both | ^(5304|5305|5801|6101|6104|5302|5503|5102|5301|6103)[^|]* (Reinforce|Reinforcement|Member|Pillar|Panel|Pan|Gusset|Brace|Extension|Apron|Rail|Frame|Crossmember|Plate|Bracket|Support|Beam|Bar|Patch|Partition|Wheel|Trough|Outer|Sill)
+body-structure | name | ^(Reinforce|Reinforcement|Member|Pillar|Apron|Gusset|Crossmember)
+
+brackets-and-pressed-sheets | name | ^(Bracket|Stay|Support|Brace|Plate|Hanger|Extension|Frame|Shield|Holder|Gusset|Base|Leg|Rail|Bar|Baffle|Deflector.*Heat|Protector.*(Heat|Exhaust|Tank)|Insulator.*Heat|Carrier|Sheet)\b
+
+castings-and-machined | name | ^(Head Sub-assy|Block|Case|Housing|Knuckle|Crankcase|Manifold|Engine|Transaxle|Camshaft|Crankshaft|Piston|Rod.*Connecting|Flywheel|Pulley|Gear|Sprocket|Shaft|Disc|Hub|Hub & Bearing|Rotor|Carrier Assy|Joint|Counter|Drive|Valve|Strainer|Inlet Sub|Outlet|Water|Inlet|Body Assy, Throttle|Arm.*(Suspension|Rocker)|Cylinder|Pole|Pawl|Cam|Slipper|Tensioner|Chain|Damper.*Chain|Mounting|Wheel|End|Link|Weight|Race|Column|Fork|Crank|Shoe|Guide.*(Valve|Oil)|Fitting.*Transmission|Separator|Tank Assy, .*Oil|Pan|Case Sub-assy|Thermostat)\b
+
+mechanisms | name | ^(Lock|Hinge|Regulator|Handle|Arm|Lever|Pedal|Link|Latch|Striker|Check|Adjuster|Absorber|Strut|Blade|Mirror|Track|Guide|Roller|Knob|Push|Button|Rack|Rod|Tank|Reservoir|Jar|Nozzle|Curtain|Slide|Release|Wiper|Mechanism|Retractor|Cylinder|Beam|Muffler|Resonator|Cleaner|Fan|Master|Cap)\b
+
+covers-and-trims | name | ^(Cover|Garnish|Panel|Trim|Board|Box|Bezel|Lid|Tray|Moulding|Duct|Register|Grille|Protector|Spoiler|Louver|Liner|Mudguard|Shroud|Case|Door|Tape|Bumper|Grip|Insert|Rack|Ornament|Cup|Compartment|Seal|Shutter|Armrest|Console|Hood|Pocket|Deflector|Partition|Molding|Plug|Rest|Ring|Lens|Filler|Air|Inlet|Reinforcement|Cowl|Holder|Pad|Outer|Rim|Body)\b

@@ -239,6 +239,8 @@ type GroupInfo struct {
 	Sections []string
 	Applies  string
 	Numbers  []string
+	Fitting  []string // the ones among them that say yes
+	Name     string
 }
 
 // Groups returns all named parts.
@@ -250,7 +252,8 @@ func Groups(path string) ([]GroupInfo, error) {
 	defer db.Close()
 	rows, err := db.Query(`select g.code, (select group_concat(section, ' ') from section_groups where grp = g.code),
 		case when sum(l.applies = 'yes') > 0 then 'yes' when sum(l.applies = 'unknown') > 0 then 'unknown' else 'no' end,
-		coalesce(group_concat(distinct l.number), '') from groups g left join lines l on l.grp = g.code group by g.code order by g.code`)
+		coalesce(group_concat(distinct l.number), ''),
+		coalesce(group_concat(distinct case when l.applies = 'yes' then l.number end), ''), g.name from groups g left join lines l on l.grp = g.code group by g.code order by g.code`)
 	if err != nil {
 		return nil, err
 	}
@@ -258,11 +261,14 @@ func Groups(path string) ([]GroupInfo, error) {
 	var out []GroupInfo
 	for rows.Next() {
 		var g GroupInfo
-		var sections, numbers string
-		if err := rows.Scan(&g.Code, &sections, &g.Applies, &numbers); err != nil {
+		var sections, numbers, fitting string
+		if err := rows.Scan(&g.Code, &sections, &g.Applies, &numbers, &fitting, &g.Name); err != nil {
 			return nil, err
 		}
 		g.Sections, g.Numbers = strings.Fields(sections), strings.Split(numbers, ",")
+		if fitting != "" {
+			g.Fitting = strings.Split(fitting, ",")
+		}
 		out = append(out, g)
 	}
 	return out, rows.Err()

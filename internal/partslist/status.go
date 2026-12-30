@@ -14,6 +14,14 @@ type CatalogGroup struct {
 	Sections []string
 	Applies  string // its best line: yes, unknown, or no
 	Numbers  []string
+	Fitting  []string // the ones that fit this car
+	Name     string
+}
+
+// Made is what the factory has, for Status: its shapes by part number, and the standard fasteners that the catalog only draws.
+type Made struct {
+	Shapes map[string]string // part number to grade
+	Drawn  []string
 }
 
 // SystemStatus is one row of the status.
@@ -21,7 +29,8 @@ type SystemStatus struct {
 	ID      string `json:"id"`
 	OnCar   int    `json:"on_this_car"`
 	Listed  int    `json:"listed"`
-	Modeled int    `json:"modeled"`
+	Shape   int    `json:"shape_only"` // it has a shape, and no place in the car yet
+	Modeled int    `json:"modeled"`    // shape and place
 }
 
 // Status counts what we have. It keeps what's known apart from what's guessed, and has no single number for accuracy,
@@ -39,6 +48,14 @@ type Status struct {
 		Percent float64        `json:"percent"`
 		Systems []SystemStatus `json:"systems"`
 	} `json:"modeled"`
+	Shapes struct {
+		Made        int            `json:"made"` // part numbers with a shape from the factory
+		Grades      map[string]int `json:"grades"`
+		NamedOnly   int            `json:"named_parts_with_only_a_shape"`
+		Drawn       int            `json:"fasteners_only_drawn"`
+		DrawnShaped int            `json:"of_them_with_a_shape"`
+		DrawnPlaced int            `json:"of_them_placed"`
+	} `json:"shapes"`
 	List struct {
 		Parts           int      `json:"parts"`
 		Modeled         int      `json:"modeled"`
@@ -64,7 +81,7 @@ type Status struct {
 }
 
 // Status compares the list with the catalog.
-func (l *List) Status(groups []CatalogGroup) Status {
+func (l *List) Status(groups []CatalogGroup, made Made) Status {
 	var st Status
 	systemOf := map[string]string{} // catalog section to our system
 	for _, s := range l.Systems {
@@ -174,6 +191,28 @@ func (l *List) Status(groups []CatalogGroup) Status {
 		if modeled[g.Code] {
 			row.Modeled++
 			st.Modeled.Count++
+		} else if slices.ContainsFunc(g.Fitting, func(n string) bool { return made.Shapes[plainColor(n)] != "" }) {
+			row.Shape++
+			st.Shapes.NamedOnly++
+		}
+	}
+	st.Shapes.Made, st.Shapes.Grades = len(made.Shapes), map[string]int{}
+	for _, grade := range made.Shapes {
+		st.Shapes.Grades[grade]++
+	}
+	placed := map[string]bool{}
+	for _, p := range l.parts() {
+		if p.PartNumber != nil && len(p.Nodes) > 0 {
+			placed[fmt.Sprint(p.PartNumber.Value)] = true
+		}
+	}
+	st.Shapes.Drawn = len(made.Drawn)
+	for _, n := range made.Drawn {
+		if made.Shapes[plainColor(n)] != "" {
+			st.Shapes.DrawnShaped++
+		}
+		if placed[n] {
+			st.Shapes.DrawnPlaced++
 		}
 	}
 	st.Modeled.Of = st.Named.OnCar
@@ -200,6 +239,9 @@ func (l *List) Status(groups []CatalogGroup) Status {
 	sort.Strings(st.List.SectionsNowhere)
 	return st
 }
+
+// plainColor cuts off what follows a number for its color: 90467-08186-C0 has the shape of 90467-08186.
+func plainColor(number string) string { return number[:min(11, len(number))] }
 
 func (st *Status) countSize(f Fact) {
 	if f.Value == nil {
@@ -253,10 +295,17 @@ func (p Part) match(assembly, system []string, byCode map[string]CatalogGroup, b
 // Print writes the status for people.
 func (st Status) Print(w io.Writer) {
 	fmt.Fprintf(w, "Named parts in the catalog: %d. On this car: %d. Unknown: %d. Not on it: %d.\n", st.Named.Total, st.Named.OnCar, st.Named.Unknown, st.Named.No)
-	fmt.Fprintf(w, "Modeled: %d of %d named parts on this car (%.1f%%).\n\n", st.Modeled.Count, st.Modeled.Of, st.Modeled.Percent)
-	fmt.Fprintln(w, "system                   on car  listed  modeled")
+	fmt.Fprintf(w, "Placed: %d of %d named parts on this car have a shape at their place (%.1f%%). Shape only: %d more, with no place yet.\n",
+		st.Modeled.Count, st.Modeled.Of, st.Modeled.Percent, st.Shapes.NamedOnly)
+	fmt.Fprintf(w, "Fasteners that the catalog only draws: %d. With a shape: %d. Placed: %d.\n", st.Shapes.Drawn, st.Shapes.DrawnShaped, st.Shapes.DrawnPlaced)
+	fmt.Fprintf(w, "The factory's shapes: %d part numbers:", st.Shapes.Made)
+	for _, g := range Grades[:len(Grades)-1] {
+		fmt.Fprintf(w, " %s %d", g, st.Shapes.Grades[g])
+	}
+	fmt.Fprint(w, ".\n\n")
+	fmt.Fprintln(w, "system                   on car  listed  shape only  placed")
 	for _, s := range st.Modeled.Systems {
-		fmt.Fprintf(w, "%-24s %6d  %6d  %7d\n", s.ID, s.OnCar, s.Listed, s.Modeled)
+		fmt.Fprintf(w, "%-24s %6d  %6d  %10d  %6d\n", s.ID, s.OnCar, s.Listed, s.Shape, s.Modeled)
 	}
 	fmt.Fprintf(w, "\nOur list: %d parts, %d with a 3D node of their own. How true those are:", st.List.Parts, st.List.Modeled)
 	for _, g := range Grades[:len(Grades)-1] {

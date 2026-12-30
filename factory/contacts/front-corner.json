@@ -1,0 +1,17 @@
+{
+  "assembly": "brakes-and-wheels",
+  "axis": "x",
+  "root": { "at": [809, 326.2, 1390], "why": "The face where the wheel meets the disc, on the wheel's axis" },
+  "parts": [
+    { "node": "front-brake-disc", "on": "root", "from": -49.3, "to": 0, "faces": { "outer": -21.3, "inner": -49.3 }, "at": [0, 0], "knows": "published height and thickness" },
+    { "node": "look-front-brake-pad-outer", "on": "front-brake-disc.outer", "from": 0, "to": 17.5, "knows": "published thickness" },
+    { "node": "look-front-brake-pad-inner", "on": "front-brake-disc.inner", "from": -17.5, "to": 0, "faces": { "back": -17.5 }, "knows": "published thickness" },
+    { "node": "look-front-caliper-piston", "on": "look-front-brake-pad-inner.back", "from": -49, "to": 0, "knows": "published length" },
+    { "node": "rim-summer-front", "on": "root", "from": -130.55, "to": 52.55, "at": [0, 0], "knows": "published offset, width, and the standard's flanges" },
+    { "node": "hub-bolt-front-1", "on": "root", "circle": [57.15, -90], "knows": "published bolt circle" },
+    { "node": "hub-bolt-front-2", "on": "root", "circle": [57.15, -162], "knows": "published bolt circle" },
+    { "node": "hub-bolt-front-4", "on": "root", "circle": [57.15, 54], "knows": "published bolt circle" },
+    { "node": "wheel-nut-front-3", "on": "root", "circle": [57.15, 126], "knows": "published bolt circle" },
+    { "node": "front-caliper-bolt-1", "on": "front-brake-disc.inner", "shape": "bolt-9010508164", "way": -1, "seat": -74, "knows": "the caliper's ear, fitted to photos" }
+  ]
+}
