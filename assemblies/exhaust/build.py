@@ -396,7 +396,7 @@ def draw():
 
 # Sprung joints press their rings, rods stretch their rubbers, and threads sit in threads.
 MEANT = [('front-pipe', 'front-pipe-gasket'), ('front-pipe-gasket', 'exhaust-manifold'), ('tail-pipe', 'tail-pipe-gasket'), ('front-pipe', 'tail-pipe-gasket'), ('front-pipe', 'exhaust-hanger'), ('tail-pipe', 'exhaust-hanger'), ('look-front-pipe-bolt', ''), ('look-tail-pipe-bolt', ''),
-         ('exhaust-manifold-stud', ''), ('exhaust-manifold', 'exhaust-manifold-shield'), ('front-pipe', 'heat-recovery'), ('heat-recovery', 'heat-recovery')]
+         ('exhaust-manifold-stud', 'exhaust-manifold'), ('exhaust-manifold-stud', 'cylinder-head'), ('exhaust-manifold', 'exhaust-manifold-stay'), ('exhaust-manifold', 'exhaust-manifold-shield'), ('front-pipe', 'heat-recovery'), ('heat-recovery', 'heat-recovery')]
 
 
 if __name__ == '__main__':

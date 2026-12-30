@@ -38,3 +38,6 @@ Turn `crankshaft-turn`, and `blender/couplings.mjs` moves the rest. 0 is cylinde
 - **Guessed**: when the valves open and close, spring wire, ring thickness, teeth of the oil pump's sprockets, and where the cover's bolts are.
 - **Left out**: oil and water ways, the pump's inside, the tensioner's housing, sensors, oil nozzles, thrust washers, and the pan's bolt holes and drain plug.
 - Our model beside photos of open engines: `private/compare/engine-core/compare.mjs`.
+- **Water and oil run through it** (`--leaks`). Known: cylinders, chambers, ports, and valves. **Plausible only, since nobody shows them for this engine**: the head's water room (`head_water`: all that's left between chambers, ports, guides, plugs, and bolts), the ten holes from the moat up into it, the pump's way into the block (`INLET_AT`), and all oil ways (`GALLERY`, `RISE`, `RING_LOW`, `RING_HIGH`): pump > timing cover > filter bracket > timing cover > rear side of the block > five bearings, and up to the camshafts.
+- **Castings are joined by beads of liquid gasket**, drawn with one of the two. They go some mm into both, and `blender/overlaps.json` says so.
+- **A wall under 5 mm gets lost in `cast`** at these voxels. Every hole in the first leak test was one: look there first when you move a cut.

@@ -14,3 +14,4 @@ The way of the air: inlet with its big silencer, air box with filter and air flo
 - **Exhaust gas valve**: this car's photo shows its body and one screw, ± 15. The cooler hangs on it, and its rear end is ± 40.
 - **Throttle and manifold are `rough` in place**, ± 30: nothing shows them in the car. The ports' places are fitted ([spark-plug-area](../spark-plug-area/CLAUDE.md)).
 - **Left out**: fuel rail, injectors, the vapor valve on the manifold, and the two coolant hoses that warm the throttle.
+- **The exhaust gas cooler has ten tubes for the gas and water around them**, as such coolers are built. No photo shows it open.

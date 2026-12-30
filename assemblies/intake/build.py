@@ -15,8 +15,8 @@ from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
-from bay import ENGINE, bolts, clamps, drum, hose, inside_out, mount, part, pillow, plug, spout, stack, tab, toward
-from kit import Geo, begin, box, cast, circle, fillet, finish, frame, lathe, loft, node, rect, revolve, shrink, size, slab, spline, tube
+from bay import ENGINE, bolts, clamps, drum, hose, inside_out, mount, neck, part, pillow, plug, rod, spout, stack, tab, toward, vessel
+from kit import Geo, begin, box, carve, cast, circle, fillet, finish, frame, lathe, loft, node, rect, revolve, shrink, size, slab, spline, tube
 
 BLACK, GRAIN, ALU = 'plastic-black', 'plastic-black-grained', 'aluminum-cast'
 
@@ -408,7 +408,7 @@ def port_seals():
 
 EGR = [Vector(p) for p in ((62, 706, 306), (78, 710, 303), (92, 728, 280), (106, 737, 252), (120, 749, 222), (130, 755, 196))]
 VALVE = size((144, 748, 140.5), 'measured', 'its body and screw in a photo of this car: ± 12')
-COOLER = size([(134, 742, 92), (124, 676, -128)], 'guessed', 'behind the valve, toward the exhaust. Its length is by photos, its lean isn\'t known')
+COOLER = size([(134, 742, 92), (124.2, 677.1, -124.3)], 'guessed', 'behind the valve, toward the exhaust. Its length is by photos, its lean isn\'t known')
 
 
 def egr_pipe():
@@ -444,6 +444,9 @@ def egr_valve():
     return g
 
 
+PORTS_AT = lambda long: (58, long - 58)  # along the cooler, where the heater's two hoses go on
+
+
 def egr_cooler():
     """The exhaust gas cooler: a flat steel box between two flanges, with four water pipes."""
     g = Geo()
@@ -452,18 +455,28 @@ def egr_cooler():
     way = (b - a).normalized()
     long = (b - a).length
     place = toward(a, way, (1, 0, 0))
-    loft(g, m, [[place @ Vector((p.x, p.y, z)) for p in rect(-w, w, -h, h, r, 5)] for z, w, h, r in ((8, 17, 17, 16), (14, 19, 18, 14), (34, 33, 22, 6), (92, 33, 22, 6), (98, 35, 24, 6), (124, 35, 24, 6), (130, 33, 22, 6), (long - 36, 33, 22, 6), (long - 14, 19, 18, 14), (long - 8, 17, 17, 16))])
+    ROWS = ((8, 17, 17, 16), (14, 19, 18, 14), (34, 33, 22, 6), (92, 33, 22, 6), (98, 35, 24, 6), (124, 35, 24, 6), (130, 33, 22, 6), (long - 36, 33, 22, 6), (long - 14, 19, 18, 14), (long - 8, 17, 17, 16))
+    skin = lambda rows: loft(Geo(), m, [[place @ Vector((p.x, p.y, z)) for p in rect(-w, w, -h, h, r, 5)] for z, w, h, r in rows])
+    up = (place.to_3x3() @ Vector((0, 1, 0))).normalized()
+    up = up if up.y > 0 else -up
+    # Inside, as such coolers are built: a room for the gas at both ends, tubes between them, and water around the tubes. No photo shows it.
+    low, high = 34, long - 36
+    gas = [skin([(2, 14.5, 14.5, 14), (13, 16, 15.5, 12), (low - 2, 29, 19, 5)]), skin([(high + 2, 29, 19, 5), (long - 13, 16, 15.5, 12), (long - 2, 14.5, 14.5, 14)])]
+    room = skin([(low + 2, 31, 20, 5), (high - 2, 31, 20, 5)])
+    spots = [(x, y) for x in (-24, -12, 0, 12, 24) for y in (-10, 10)]
+    hole = lambda x, y, z: revolve(Geo(), m, [(0, z - 4), (4.9, z - 4), (4.9, z + 4), (0, z + 4)], place @ I(x, y, 0), 16)
+    ends = [neck(a + way * z + up * 20, up, 20, 17, 40, 0.8, inward=2) for z in PORTS_AT(long)]
+    # The thermostat's hose comes to its side.
+    side = a + way * 52 + Vector((-32, 0, 0))
+    pipe = [side + Vector((6, 0, 0)), side + Vector((-10, -2, 4)), (91, 690, 74), (93, 680, 104), (94, 668, 122), (94, 658, 134)]
+    vessel(g, m, [skin(ROWS), rod(pipe, 21, 4, 20)], [*gas, room, rod(pipe, 17.6, 4, 20, 2)], ends, [hole(x, y, z) for x, y in spots for z in (low, high)])
+    for x, y in spots:
+        revolve(g, m, [(4.4, low - 4), (5.2, low - 4), (5.2, high + 4), (4.4, high + 4)], place @ I(x, y, 0), 16)
     flange = fillet([(-38, -11), (-14, -26), (14, -26), (38, -11), (38, 11), (14, 26), (-14, 26), (-38, 11)], 8)
     for z in (0.6, long - 8):
         slab(g, m, flange, 7.5, place @ I(0, 0, z) @ Matrix.Rotation(math.radians(35), 4, 'Z'), [circle(0, 0, 16, 24), circle(-29, 0, 4.4, 12), circle(29, 0, 4.4, 12)], bevel=0.8)
-    up = (place.to_3x3() @ Vector((0, 1, 0))).normalized()
-    up = up if up.y > 0 else -up
-    for z, r in ((58, 9.5), (long - 58, 9.5)):
-        spout(g, m, a + way * z + up * 20, up, r * 2, r * 2 - 3, 40, 0.8)
     for k in range(6):
         drum(g, m, a + way * (50 + 24 * k) + Vector((33, 0, 0)), (1, 0, 0), 3.4, 1.2, 0.4, 10)
-    hose(g, [a + way * 40 + Vector((-26, -14, 0)), a + way * 34 + Vector((-34, -28, 0)), a + way * 20 + Vector((-39, -48, 0)), (94, 684, 100), (94, 668, 118), (94, 660, 132)], 20, 1.5, m, 4, 18)
-    spout(g, m, (86, 684, 98), (-0.9, 0, -0.3), 10, 7.5, 24, 0.6)
     tab(g, m, a + way * 120 + Vector((52, 22, 0)), (0, 1, 0), (-1, -0.2, 0), 26, 22, 3, 8.6)
     return g
 

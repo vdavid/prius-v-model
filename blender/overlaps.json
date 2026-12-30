@@ -185,10 +185,98 @@
 	},
 	{
 		"pair": [
+			"crankcase-lower$",
+			"timing-cover$"
+		],
+		"most": 3.8,
+		"why": "The liquid gasket between them, drawn as a part of one, goes some mm into the other: rough castings don't meet as flat as real ones"
+	},
+	{
+		"pair": [
+			"cylinder-block$",
+			"timing-cover$"
+		],
+		"most": 3.8,
+		"why": "The liquid gasket between them, drawn as a part of one, goes some mm into the other: rough castings don't meet as flat as real ones"
+	},
+	{
+		"pair": [
+			"camshaft-housing$",
+			"timing-cover$"
+		],
+		"most": 3.8,
+		"why": "The liquid gasket between them, drawn as a part of one, goes some mm into the other: rough castings don't meet as flat as real ones"
+	},
+	{
+		"pair": [
+			"camshaft-housing$",
+			"cylinder-head$"
+		],
+		"most": 3.8,
+		"why": "The liquid gasket between them, drawn as a part of one, goes some mm into the other: rough castings don't meet as flat as real ones"
+	},
+	{
+		"pair": [
+			"cylinder-head$",
+			"timing-cover$"
+		],
+		"most": 3.8,
+		"why": "The liquid gasket between them, drawn as a part of one, goes some mm into the other: rough castings don't meet as flat as real ones"
+	},
+	{
+		"pair": [
+			"oil-pan$",
+			"crankcase-lower$"
+		],
+		"most": 3.8,
+		"why": "The liquid gasket between them, drawn as a part of one, goes some mm into the other: rough castings don't meet as flat as real ones"
+	},
+	{
+		"pair": [
+			"head-cover$",
+			"camshaft-housing$"
+		],
+		"most": 3,
+		"why": "The head cover's rubber seal is pressed into what it lies on"
+	},
+	{
+		"pair": [
+			"head-cover$",
+			"timing-cover$"
+		],
+		"most": 3,
+		"why": "The head cover's rubber seal is pressed into what it lies on"
+	},
+	{
+		"pair": [
 			"air-duct-center-vents$",
 			"dash-vent-center$"
 		],
 		"most": 2.6,
 		"why": "The duct slips over the vents' rear edge"
+	},
+	{
+		"pair": [
+			"heater-box-drain-",
+			"body-shell$"
+		],
+		"most": 3.5,
+		"why": "The floor has a hole of 26 mm there that isn't drawn"
+	},
+	{
+		"pair": [
+			"look-blower-motor-screw-1$",
+			"dash-under-cover-passenger$"
+		],
+		"most": 1.5,
+		"why": "Open: the slope of the cover is a guess"
+	},
+	{
+		"pair": [
+			"heater-core-grommet$",
+			"body-shell$"
+		],
+		"most": 5.2,
+		"why": "The rubber sits in the wall's opening, with its groove around the edge"
 	}
 ]

@@ -34,7 +34,7 @@ const DECK = -163.9;
 const tubes = (part, [, my, mz], high, pitch) => { const n = Math.round(high / pitch); return Array.from({ length: n + 1 }, (_, k) => ({ name: 'Its tubes', in: part, voxel: 0.4, r: 9.5, line: [bay(-322, my - high / 2 + (high / n) * k, mz), bay(322, my - high / 2 + (high / n) * k, mz)] })); };
 
 /** The brake tubes' and hoses' middles, from the booster outward, as their builds write them down. */
-const WAYS = Object.assign({}, ...['brake-lines', 'brakes-and-wheels'].map((name) => JSON.parse(readFileSync(join(import.meta.dirname, `../assemblies/${name}/ways.json`), 'utf8'))));
+const WAYS = Object.assign({}, ...['brake-lines', 'brakes-and-wheels', 'oil'].map((name) => JSON.parse(readFileSync(join(import.meta.dirname, `../assemblies/${name}/ways.json`), 'utf8'))));
 const PORTS = ['front-right', 'rear-1', 'front-left', 'rear-2', 'pump'].map((name) => WAYS[`brake-tube-${name}`][0].slice(1));
 const brakeWay = (names) => {
 	const line = [];
@@ -130,9 +130,11 @@ export const SYSTEMS = {
 		name: 'Engine oil',
 		color: '#c98a1b',
 		assemblies: ['engine-core', 'spark-plug-area', 'oil', 'cooling'],
-		parts: ['oil-pan', 'crankcase-lower', 'cylinder-block', 'cylinder-head', 'camshaft-housing', 'head-cover', 'head-gasket', 'timing-cover', 'oil-*', 'crank-front-seal', 'crank-rear-seal', 'crankshaft', 'main-bearing-*', 'spark-plug-*', 'ignition-coil-*', 'piston-*', 'valve-intake-*', 'valve-exhaust-*', 'camshaft-intake', 'camshaft-exhaust', 'camshaft-cap-*', 'water-pump*'],
+		parts: ['oil-pan', 'crankcase-lower', 'cylinder-block', 'cylinder-head', 'camshaft-housing', 'head-cover', 'head-gasket', 'timing-cover', 'oil-*', 'crank-front-seal', 'crank-rear-seal', 'crankshaft', 'crank-pulley', 'crank-pulley-bolt', 'main-bearing-*', 'spark-plug-*', 'ignition-coil-*', 'piston-*', 'valve-intake-*', 'valve-exhaust-*', 'camshaft-intake', 'camshaft-exhaust', 'camshaft-cap-*', 'water-pump*'],
 		published: { liters: 4.2, why: 'Toyota\'s American manual, with the filter. It fills only a part of the room: the rest is air' },
 		partly: true,
+		ignore: ['paper-filter'],
+		narrow: [{ name: 'The dipstick\'s tube, without the stick', in: ['oil-dipstick-tube', 'crankcase-lower'], voxel: 0.5, r: 8, inRoom: 40, line: WAYS['oil-dipstick-tube'] }],
 		first: 'room of the camshafts',
 		voxel: 2.5,
 		pour: 'filler',
@@ -144,12 +146,12 @@ export const SYSTEMS = {
 			'oil pan': { at: engine(100, -562, 10), in: 'oil-pan' },
 			'strainer\'s pipe': { at: engine(8, -517, 17), in: 'oil-pump' },
 			'oil pump': { at: engine(-50, -464, 60), in: 'oil-pump' },
-			'way up to the filter': { at: bay(-354, 300, 102), in: 'oil-filter-bracket' },
+			'way up to the filter': { at: bay(-385, 290, 88), in: 'oil-filter-bracket' },
 			filter: { at: bay(-326 + 0.906 * 45, 262 - 0.423 * 45, 95), in: 'oil-filter' },
-			'main oil way in the block': { at: engine(131, -330, -70), in: 'cylinder-block' },
-			'first main bearing': { at: engine(-43.75, -358, 10), in: 'main-bearing-1' },
-			'oil way in the head': { at: engine(131, -80, 80), in: 'cylinder-head' },
-			dipstick: { at: bay(-292, 540, 291), in: 'oil-dipstick-tube' }
+			'main oil way in the block': { at: engine(131, -320, -102), in: 'cylinder-block' },
+			'first main bearing': { at: engine(-43.75, -345, 1), in: 'cylinder-block' },
+			'oil way in the head': { at: engine(-33, -130, -43), in: 'cylinder-head' },
+			dipstick: { at: WAYS['oil-dipstick-tube'][6], in: 'oil-dipstick-tube' }
 		},
 		links: [['filler', 'room of the camshafts'], ['room of the camshafts', 'return way beside the cylinders'], ['return way beside the cylinders', 'crankcase'], ['crankcase', 'oil pan'], ['oil pan', 'strainer\'s pipe'], ['strainer\'s pipe', 'oil pump'], ['oil pump', 'way up to the filter'], ['way up to the filter', 'filter'], ['filter', 'main oil way in the block'], ['main oil way in the block', 'first main bearing'], ['main oil way in the block', 'oil way in the head'], ['oil way in the head', 'room of the camshafts'], ['dipstick', 'oil pan']],
 		view: { from: [-1.5, 0.95, 3.4], at: [-0.17, 0.53, 1.52], fov: 21 }

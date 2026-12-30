@@ -23,7 +23,7 @@ from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
 import kit
-from kit import Geo, begin, box, cast, circle, fastener, fillet, finish, lathe, loft, node, rect, revolve, size, slab, tube
+from kit import Geo, begin, box, carve, cast, circle, fastener, fillet, finish, lathe, loft, node, rect, revolve, size, slab, tube
 
 with open(os.path.join(HERE, 'layout.json'), encoding='utf8') as file:
     LAYOUT = json.load(file)
@@ -579,7 +579,7 @@ def cover_plate():
 
 COVER_BOLTS = [(-90.6, -114.9), (-7.8, -106.9), (61, -102.7), (190.1, -104.3), (332.3, -104.5), (-134.3, 12.1), (-113.6, 140.9), (-31.4, 155.5), (65.1, 138), (201.8, 136.6), (316.2, 138.1), (349.2, 57)]
 STUDS = [(231, 16.5, 35), (-31.4, 137, 22), (345, 110, 22)]
-OUTLINE = [(-134, -92), (-100, -116), (-60, -108), (330, -107), (352, -88), (352, 128), (330, 140), (-20, 140), (-42, 152), (-112, 143), (-128, 128)]
+OUTLINE = [(-134, -102), (-120, -116), (-60, -110), (330, -107), (352, -88), (352, 128), (330, 140), (-20, 140), (-42, 152), (-120, 148), (-134, 134)]
 
 
 def flat(points):
@@ -613,10 +613,13 @@ def head_cover():
     # It's a shell: camshafts, sprockets, and the timing gear turn inside. The wells stay, and so does what the filler and the bolts sit in.
     wells = [circle(BORE * k, 0, WELL['outer'] + 4.5, 28) for k in range(4)]
     room = lambda x0, x1, z0, z1, y0, y1, holes=(): slab(Geo(), mat, fillet(flat([(x0, z0), (x1, z0), (x1, z1), (x0, z1)]), 8, 3), y1 - y0, up(0, y0, 0), holes, 0.01)
-    cuts += [room(-113, 335, -90, 124, -6, 18.5, wells), room(-122.5, -48, -92, 127, -6, 32), room(85, 233, 34, 97, 10, 57), moved(solid(mat, [(28, -4), (28, 60)], 28), up(CAP[0], 0, CAP[2]))]
+    cuts += [room(-113, 314, -90, 124, -6, 18.5, wells), room(-122.5, -48, -92, 127, -6, 32), room(85, 233, 34, 97, 10, 57), moved(solid(mat, [(28, -4), (28, 60)], 28), up(CAP[0], 0, CAP[2]))]
     geo = cast(Geo(), mat, shapes, 7000, cuts, voxel=2.4, soften=3)
     for k in range(4):
         revolve(geo, 'aluminum-machined', [(WELL['inner'], WELL['top'] - 14), (WELL['inner'], WELL['top']), (WELL['outer'], WELL['top']), (WELL['outer'], WELL['top'] - 6), (19, WELL['top'] - 14)], well(k), 28)
+    # Its seal, on the camshafts' housing and the timing cover: the real one lies in a groove.
+    ring = lambda points, y0, y1: slab(Geo(), mat, flat(points), y1 - y0, up(0, y0, 0), (), 0.01)
+    carve(geo, 'rubber', [ring([(-128.8, -107.5), (323, -107.5), (323, 141), (-128.8, 141)], -2.8, 3)], [ring([(-124.3, -102.5), (-70, -102.5), (-70, -93), (313, -93), (313, 126), (-70, 126), (-70, 137), (-124.3, 137)], -6, 6)])
     for k, (a, b) in enumerate(COIL_BOLT):
         revolve(geo, 'aluminum-machined', [(3, 28), (6.6, 28), (6.6, 31), (3, 31)], well(k) @ at(a, -b, 0), 12)
     revolve(geo, 'steel-galvanized', [(6.5, -10), (8.4, -10), (8.4, 30), (9.2, 32), (8.4, 36), (6.5, 38)], up(85, 14, 128) @ turn(90, 'X'), 20)
@@ -636,6 +639,7 @@ def ball_stud():
 def oil_cap():
     geo = Geo()
     lathe(geo, 'plastic-black', [(28, 36), (28, 40), (33.5, 41), (33.5, 47), (31, 48)], up(CAP[0], 0, CAP[2]), 28)
+    revolve(geo, 'rubber', [(26.5, 34.2), (32, 34.2), (32, 37.4), (26.5, 37.4)], up(CAP[0], 0, CAP[2]), 28)
     grip = box(Geo(), 'plastic-black', -29, 29, -8, 8, 46, CAP[1], 2.5)
     return geo.put(grip, up(CAP[0], 0, CAP[2]) @ turn(-55))
 

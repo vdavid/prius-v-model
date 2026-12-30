@@ -12,3 +12,4 @@ The filter that screws on, its bracket, the drain plug, and the dipstick. The pa
 - **Drain plug**: ± 10, laid on the pan. Its head follows the wrench size, 14 mm.
 - **Bracket**: by eye from the drawing. No used one was for sale.
 - **Dipstick**: the handle's place is measured in the scan. The tube's bends are by photos of used ones, and where it enters the engine is a guess.
+- **Oil runs through bracket and filter**: in at the lower ring, around the thread, through the paper, and back up to the upper ring. The ways inside are plausible, by the two rings and the two blind plugs. `ways.json` has the dipstick's tube, written by the build.
