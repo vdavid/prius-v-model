@@ -531,11 +531,17 @@ def seals(d):
         # At the hinges it runs behind them, and it comes back to the edge above and below.
         soft = np.clip((loop[:, 1] - 330) / 90, 0, 1) * np.clip((belt(loop) - 40 - loop[:, 1]) / 120, 0, 1)
         edge = d.front_u(loop[:, 1])
+        if not d.front and not on_body:
+            # The rear window's front corner comes down close behind the seal.
+            front = 84 + 28 * np.clip((loop[:, 1] - 882) / 22, 0, 1)
         loop[:, 0] = np.maximum(loop[:, 0], edge + by + (front - by) * soft * (soft > 0))
         above = loop[:, 1] > belt(loop) - 30
         loop[above] = even(rounded(frame, 40), 13, True)[above]
         loop = even(loop, 13, True)
-        q, *_ = ring(loop, -(deep + (pillar_face(loop) if on_body and d.front else 0)))
+        edge = d.front_u(loop[:, 1])
+        # At the rear door it lies a bit deeper where it crosses the window's rubber.
+        cross = 1.6 * np.exp(-(((loop[:, 1] - 890) / 28) ** 2)) * (loop[:, 0] < edge + 160) if not d.front and not on_body else 0
+        q, *_ = ring(loop, -(deep + cross + (pillar_face(loop) if on_body and d.front else 0)))
         pts = [car(one) for one in q]
         return tube(Geo(), 'rubber', [*pts, pts[0]], radius, step=13, n=10)
 
@@ -574,7 +580,7 @@ def hinges(d):
                 pair(f'{d.name}-hinge-{kind}-bolt', at_, geo, on_, look=True, tail=f'-{name}-{k}')
 
 
-STRAP = size({'body': (-36, 8), 'box': {'front': (-14, -42), 'rear': (-10, -42)}, 'long': 86}, 'guessed', 'check strap: its pivot on the body and its box in the door, from the hinge, as (left, front), and its length')
+STRAP = size({'body': (-36, 8), 'box': {'front': (-14, -42), 'rear': (-10, -31)}, 'long': 86}, 'guessed', 'check strap: its pivot on the body and its box in the door, from the hinge, as (left, front), and its length')
 
 
 def strap(d):
@@ -612,8 +618,8 @@ def strap(d):
     f = upright(at_)
     geo = Geo()
     for y0 in (-23, 10.5):
-        bar(geo, ZINC, f, (-10, 16), (y0, y0 + 12.5), (-15, 15), 2)
-    for z0 in (-17, 11):
+        bar(geo, ZINC, f, (-10, 16), (y0, y0 + 12.5), (-15 if d.front else -7, 15), 2)
+    for z0 in (-17 if d.front else -8, 11):
         bar(geo, ZINC, f, (-10, 16), (-23, 23), (z0, z0 + 6), 2)
     for y0 in (-34, 14):
         bar(geo, ZINC, f, (-13, -10), (y0, y0 + 20), (-13, 13), 0.8)
@@ -671,29 +677,31 @@ def lock(d):
     face = turn(m, 90, 'Y')
     geo, fork, pawl = latch(face)
     high = 86 if d.front else 8
-    bar(geo, GRAIN, m, (-120, -40), (-60, min(40, high)), (-44, -18), 4)
+    # The window goes down between the front lock's case and the lining.
+    o = 19 if d.front else 6
+    bar(geo, GRAIN, m, (-120, -40), (-60, min(40, high)), (o - 44, o - 18), 4)
     bar(geo, GRAIN, m, (-23, -13), (-34, 36), (-15, 8), 3)
-    bar(geo, GRAIN, m, (-46, -14), (-34, min(36, high)), (-32, -20), 3)
+    bar(geo, GRAIN, m, (-46, -14), (-34, min(36, high)), (o - 32, o - 20), 3)
     if d.front:
-        bar(geo, GRAIN, m, (-80, -40), (30, high), (-42, -20), 5)
-    bar(geo, 'plastic-white', m, (-116, -44), (-54, min(34, high - 4)), (-47, -43), 2)
-    lathe(geo, 'foam', [(15, 46), (15, 51), (9, 51)], turn(shift(m, -86, -30), 180, 'X'), 24)
+        bar(geo, GRAIN, m, (-80, -40), (30, high), (o - 42, o - 20), 5)
+    bar(geo, 'plastic-white', m, (-116, -44), (-54, min(34, high - 4)), (o - 47, o - 43), 2)
+    lathe(geo, 'foam', [(15, 46 - o), (15, 51 - o), (9, 51 - o)], turn(shift(m, -86, -30), 180, 'X'), 24)
     inner = lambda x, y, z=0: m.to_3x3() @ Vector((x, y, z))
-    more.plug(geo, m @ Vector((-100, -58, -32)), inner(0, -1), inner(0, 0, 1), 30, 14, 26, ways=8)
-    more.label(geo, turn(shift(m, -78, -16, -47.2), 180, 'Y'), 'unread-tag', 34)
+    more.plug(geo, m @ Vector((-100, -58, o - 32)), inner(0, -1), inner(0, 0, 1), 30, 14, 26, ways=8)
+    more.label(geo, turn(shift(m, -78, -16, o - 47.2), 180, 'Y'), 'unread-tag', 34)
     more.has(geo, 'molding', 'bolt')
     pair(f'{d.name}-lock', car(s0), geo, d.on)
     pair(f'{d.name}-lock-fork', car(s0 + [0, FORK['arm'], 0]), fork, d.on, look=True)
     pair(f'{d.name}-lock-pawl', face @ Vector((*PAWL, 0)), pawl, d.on, look=True)
     # The release lever, which the outer handle's rod and the inner handle's cable both pull.
-    l = shift(m, -46, -72, -14)
+    l = shift(m, -46, -72, o - 14)
     geo = Geo()
     for tip in ((-46, 6), (9, 8)):
         slab(geo, ZINC, capsule((0, 0), tip, 8, 6), 2, shift(l, 0, 0, -11), bevel=0.3)
     lathe(geo, ZINC, [(5, -13), (5, -7), (4, -6)], l, 14)
     pair(f'{d.name}-lock-release-lever', l @ Vector((0, 0, -10)), geo, d.on, look=True)
-    d.release = m @ Vector((-92, -66, -22))
-    d.cable_end = [m @ Vector((-124, high - 19, -32)), m @ Vector((-124, high - 10, -32))]
+    d.release = m @ Vector((-92, -66, o - 22))
+    d.cable_end = [m @ Vector((-124, high - 19, o - 32)), m @ Vector((-124, high - 10, o - 32))]
     turned_ = lambda t: round(min(FORK['open'], math.degrees(math.atan2((d.hinge[2] - z) * math.sin(math.radians(t)), FORK['arm']))), 2)
     points = [[t, turned_(t)] for t in (0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.3, 1.6, 2.0)]
     MOTION[d.which]['fork'] = [*points, [OPEN[d.which], points[-1][1]]]
