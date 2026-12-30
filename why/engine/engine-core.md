@@ -25,7 +25,7 @@ The engine's backbone. It holds the bores in line with the crank, and carries wa
 - **Holes beside the cylinders, from top to bottom**: oil falls back to the pan, and gas moves freely. (likely; in the model)
 - **Openings between the crank's rooms**: pistons push air back and forth below them, and through a hole that costs less power. (likely; missing)
 - **Long hole along one side**: the main oil way, bored straight through, with a branch to each bearing. (likely; in the model)
-- **Small jets that point up at the pistons**: oil cools their underside, so the engine can squeeze hard without knocking. A little ball shuts them when the pressure is low. (known: toyota-club-zr; missing)
+- **Small jets that point up at the pistons**: oil cools their underside, so the engine can squeeze hard without knocking. A little ball shuts them when the pressure is low. (known: toyota-club-zr; in the model)
 - **Boss with a flat face on its side**: the knock sensor's seat. It listens to the metal. (likely; missing)
 
 ## `crankshaft`
@@ -157,7 +157,7 @@ It carries the chain's turn to the exhaust camshaft. (likely)
 
 A small lever between cam and valve. The cam moves it a little, and the valve moves more. (likely)
 
-- **Roller on needles**: the cam rolls on it. A sliding pad would be one of the biggest losses in a slowly turning engine. (known: sae-2009-01-1061; in the model)
+- **Roller on needles**: the cam rolls on it. A sliding pad would be one of the biggest losses in a slowly turning engine. (likely; in the model)
 - **Pressed from sheet metal**: light and stiff like a small boat. (likely; in the model)
 - **Cup at one end, curved pad at the other**: it only lies there. Ball and valve hold it, and no shaft is needed. (likely; in the model)
 
@@ -212,7 +212,7 @@ It pushes the bent rail against the chain, by a spring and by oil. (known: toyot
 
 It closes the chain's room, and is a piece of plumbing. (likely)
 
-- **Ways for water and oil cast into it**: the water pump's housing and the oil filter's bracket sit on it. Fewer hoses, fewer leaks. (known: toyota-club-zr; in the model)
+- **Ways for water and oil cast into it**: the water pump's housing and the oil filter's bracket sit on it. Fewer hoses, fewer leaks. (likely: toyota-club-zr; in the model)
 - **Net of ribs**: a large thin wall beside a chain would sing. (likely; partly in the model)
 - **Bolts close together along its edge**: liquid gasket has to be pressed evenly, or oil weeps out. (likely; in the model)
 - **Small jet for the chain**: oil sprays on it. (known: toyota-club-zr; missing)
@@ -225,7 +225,7 @@ The upper half of the oil pan, in thick cast aluminum. It's also half of the eng
 - **It closes the block from below like a lid on a box**: an open box twists, and a closed one doesn't. (likely; in the model)
 - **It reaches back to the transaxle**: one more place that ties both together, against humming. (likely; in the model)
 - **Ribs**: as on the block. (likely; in the model)
-- **Bracket for the air conditioning's compressor, in the ordinary engine**: here the electric one hangs at the same place. (known: toyota-club-zr; partly in the model)
+- **Bracket for the air conditioning's compressor, in the ordinary engine**: here the electric one hangs at the same place. (likely: toyota-club-zr; partly in the model)
 
 ## `oil-pan`
 

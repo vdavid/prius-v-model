@@ -48,7 +48,7 @@ It listens for knocking, which would break pistons, and the engine then fires la
 
 - `radar-bracket`: holds the radar to the front. (likely)
 - `front-camera-latch`: presses it against the glass's holder, so its aim stays. (likely)
-- `front-camera-heater`: keeps that patch of glass free of fog and ice. (known: catalog)
+- `front-camera-heater`: keeps that patch of glass free of fog and ice. (likely: catalog)
 - `front-camera-lid`: lets one reach in without taking the cover off. (guess)
 - `tire-pressure-switch`: tells the car that the pressure is right now, after new tires or pumping. (likely)
 - `crash-sensor-front`: feels a frontal hit first, since it sits where the car folds first. (likely)

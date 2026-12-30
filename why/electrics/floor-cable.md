@@ -6,7 +6,7 @@ The hybrid battery and the 12 V battery are both behind the engine, and the inve
 
 ## `high-voltage-cable-floor`
 
-It carries direct current between the hybrid battery and the inverter, both ways: out when the motors pull, and in when they brake. (known: toyota-de-prius-plus-rescue)
+It carries direct current between the hybrid battery and the inverter, both ways: out when the motors pull, and in when they brake. (likely: toyota-de-prius-plus-rescue)
 
 - **Compared, usual for hybrids**: Ordinary cars have tubes for brakes and fuel down there, and no power line. (likely)
 - **Orange**: the color says high voltage in every car, so that nobody cuts it. (likely; in the model)

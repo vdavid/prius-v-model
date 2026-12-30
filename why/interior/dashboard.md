@@ -52,7 +52,7 @@ A steel beam goes from pillar to pillar, hidden behind the plastic. It carries t
 - `dash-radio-bracket`: carries it on the frame. (likely)
 - `dash-climate-panel`: shiny black, apart from the driving keys. (known: toyota-eu-prius-plus-interior)
 - `dash-climate-dial`: one knob for warmth, wind, and direction. (known: toyota-eu-prius-plus-interior)
-  - **Compared, unusual**: Most cars have a knob or key for each: warmth, wind, and direction. (known: toyota-eu-prius-plus-interior)
+  - **Compared, unusual**: Most cars have a knob or key for each: warmth, wind, and direction. (likely)
 - `dash-climate-dial-ring`: a frame for the finger to find. (guess)
 - `dash-low-center`: closes the front below it. (likely)
 - `seat-heater-switch`: warms people directly, which takes far less power than warming the air. (likely)

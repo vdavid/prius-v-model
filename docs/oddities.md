@@ -24,7 +24,7 @@ Source ids are those of [sources.json](../parts/sources.json) and [why/sources.j
 - **Really**: rain runs down the window, past the rubber lip, and into the door. It leaves through small openings in the lower edge. A thin plastic sheet, glued all around behind the lining, is the real border to the cabin.
 - **Why**: a window that moves can't be sealed perfectly, so letting water out is easier than keeping it out.
 - **Sure**: `checked`. Photos of this very door show the glue line (door-photos), and the catalog has the sheet (67832-47090).
-- **Model**: film ready, `private/videos/door-rain-hu.mp4`. Its 6.5 l are the model's, for a rear door without any drain. The real slots and the glue line aren't drawn.
+- **Model**: film ready, `private/videos/door-rain-hu.mp4`. Its 6.5 l are the model's, for a rear door without any drain. The model's doors have drain slots now, at guessed places. The glue line isn't drawn.
 - **See it**: open a door after rain and look at its lower edge.
 
 ### 2. The drive motor calms the car's nodding

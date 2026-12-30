@@ -47,7 +47,7 @@ One cage holds four boxes, so they go into the car as one, and air can pass betw
 - `wiper-relay`: switches the wipers' motor, which draws more than a small switch can take. (likely)
 - `smart-key-computer`: finds out if the key is near, and where. (likely)
 - `immobilizer-computer`: keeps the car from starting without the right key. (likely)
-- `key-receiver`: hears the key's buttons and the tires' sensors. (known: electrics-photos)
+- `key-receiver`: hears the key's buttons and the tires' sensors. (likely: electrics-photos)
 - `airbag-cutoff-switch`: turned off when a child's seat faces backward in front of the airbag. (likely)
 - `junction-fuse`, `junction-link-fuse`: burn through before a wire does. Their color says how much they carry. (likely)
 - `junction-block-cover`: keeps coins and feet off, and lists what's what. (likely)
