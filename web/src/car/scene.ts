@@ -316,8 +316,8 @@ export class CarScene {
 	/** From where the whole car fits. */
 	#home() {
 		const wide = Math.tan((this.#camera.fov * Math.PI) / 360) * this.#camera.aspect;
-		// At its own angle, the car needs this much to each side per meter of distance.
-		const far = Math.max(1, 0.335 / wide);
+		// Seen from the side, as it turns, the car needs this much to each side per meter of distance.
+		const far = Math.max(1, 0.39 / wide);
 		return HOME.from.clone().sub(HOME.at).multiplyScalar(far).add(HOME.at);
 	}
 	#shade() {
