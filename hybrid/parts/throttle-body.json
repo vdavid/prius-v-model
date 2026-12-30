@@ -585,6 +585,23 @@
      27.5
     ]
    ]
+  },
+  {
+   "cut": [
+    [
+     [
+      0,
+      41,
+      -31.6
+     ],
+     [
+      0,
+      41,
+      31.6
+     ],
+     4.7
+    ]
+   ]
   }
  ],
  "paint": [
@@ -631,6 +648,7 @@
  "seam": 1.5,
  "room": {
   "intake-manifold": 0.2,
-  "air-hose-clamp-throttle": 0.3
+  "air-hose-clamp-throttle": 0.3,
+  "air-hose-lower": 0
  }
 }
