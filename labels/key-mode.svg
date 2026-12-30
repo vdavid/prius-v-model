@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 11">
+	<metadata>{"what": "Key for where the air comes out", "read": "real", "source": "seats/uk-7.jpg and cabin/uk-1-big.jpg", "size": "by the key in the model, ± 1 mm", "clear": true, "dark": true}</metadata>
+	<rect x="4.5" y=".4" width="5" height="1.1" fill="#6d6d70"/>
+	<g transform="translate(7.6 6.6) scale(0.85)"><circle cx="1.6" cy="-3" r=".95" fill="#f6f8f2"/><path d="M1.6-1.7C2-.6 1.6 .4 1.7 1.4H-.9L-2.4 3.4" fill="none" stroke="#f6f8f2" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.9-1.6L2.9 2.4H.6" fill="none" stroke="#f6f8f2" stroke-width=".5"/></g>
+	<path d="M3 4L5 5.2M3 7.2L5.2 7.4" stroke="#f6f8f2" stroke-width=".7"/>
+</svg>

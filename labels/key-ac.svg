@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 11">
+	<metadata>{"what": "Key for the compressor", "read": "real", "source": "seats/uk-7.jpg and cabin/uk-1-big.jpg", "size": "by the key in the model, ± 1 mm", "clear": true, "dark": true}</metadata>
+	<rect x="7.5" y=".4" width="5" height="1.1" fill="#6d6d70"/>
+	<text x="10" y="8.6" font-size="5" class="b m" style="fill:#f6f8f2" >A/C</text>
+</svg>

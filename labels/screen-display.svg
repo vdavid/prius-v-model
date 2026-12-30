@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 56">
+	<metadata>{"what": "The color display in the middle of the instruments, with the hybrid system’s gauge", "read": "real", "source": "a forum photo of this display in kilometers (cabin/forum-d1527781.jpg)", "size": "by the window in the model, ± 4 mm", "gloss": 0.1, "dark": true, "note": "numbers are examples: this car's own aren't published. Real ones say km/L in Japan, and l/100km here, by the manual (toyota-eu-om47821e)"}</metadata>
+	<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02060c"/><stop offset=".45" stop-color="#062436"/><stop offset="1" stop-color="#04121f"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#59606a"/><stop offset=".5" stop-color="#23272d"/><stop offset="1" stop-color="#3b82c4"/></linearGradient></defs>
+	<rect width="92" height="56" fill="#0b0b0d"/><rect x="4" y="4" width="84" height="48" fill="url(#g)"/>
+	<g stroke="#1d5a78" stroke-width=".15"><path d="M4 4L31.3 16M4 43L31.3 32"/><path d="M11 4L33.8 16M11 43L33.8 32"/><path d="M18 4L36.2 16M18 43L36.2 32"/><path d="M25 4L38.6 16M25 43L38.6 32"/><path d="M32 4L41.1 16M32 43L41.1 32"/><path d="M39 4L43.5 16M39 43L43.5 32"/><path d="M46 4L46.0 16M46 43L46.0 32"/><path d="M53 4L48.5 16M53 43L48.5 32"/><path d="M60 4L50.9 16M60 43L50.9 32"/><path d="M67 4L53.4 16M67 43L53.4 32"/><path d="M74 4L55.8 16M74 43L55.8 32"/><path d="M81 4L58.2 16M81 43L58.2 32"/><path d="M88 4L60.7 16M88 43L60.7 32"/><path d="M4 7H88M4 11H88M4 15H88M4 33H88M4 37H88M4 41H88"/></g>
+	<path d="M4 44H88" stroke="#3aa0e0" stroke-width=".4"/>
+	<rect x="9" y="9.5" width="10" height="11.5" rx="1.2" fill="url(#b)" stroke="#c9d2da" stroke-width=".5"/><path d="M11 9.4h6v-1h-6z" fill="#c9d2da"/><path d="M10 12.4H18" stroke="#0a1622" stroke-width=".35"/><path d="M10 14.3H18" stroke="#0a1622" stroke-width=".35"/><path d="M10 16.2H18" stroke="#0a1622" stroke-width=".35"/><path d="M10 18.1H18" stroke="#0a1622" stroke-width=".35"/><path d="M10 20.0H18" stroke="#0a1622" stroke-width=".35"/>
+	<rect x="8" y="24" width="76" height="6" rx=".8" fill="#0d151b" stroke="#d9dee2" stroke-width=".5"/><rect x="21" y="24.4" width="38" height="5.2" fill="#1f8f6a"/><path d="M21 23.2V31M59 23.8V30.2" stroke="#fff" stroke-width=".6"/><path d="M8 32H21" stroke="#4aa3e8" stroke-width=".9"/><path d="M21 32H47" stroke="#2fb487" stroke-width=".9"/><path d="M47 32H70" stroke="#8f9ea8" stroke-width=".9"/><path d="M70 32H84" stroke="#e0413a" stroke-width=".9"/>
+	<text x="13" y="38.6" font-size="4.4" class="b m" style="fill:#f6f8f2" >CHG</text>
+	<text x="46" y="38.6" font-size="4.4" class="b m" style="fill:#f6f8f2" >ECO</text>
+	<text x="78" y="38.6" font-size="4.4" class="b m" style="fill:#f6f8f2" >PWR</text>
+	<text x="8.5" y="50.2" font-size="3.6" class="b " style="fill:#f6f8f2" >ODO</text>
+	<text x="38" y="50.4" font-size="6" class="b e" style="fill:#f6f8f2" >12345</text>
+	<text x="38.8" y="50.4" font-size="3.6" class="b " style="fill:#f6f8f2" >km</text>
+	<text x="47" y="50.2" font-size="3.6" class="b " style="fill:#f6f8f2" >AVG.</text>
+	<text x="68" y="50.4" font-size="6" class="b e" style="fill:#f6f8f2" >4.5</text>
+	<text x="68.6" y="50.4" font-size="3" class="b " style="fill:#f6f8f2" >l/100km</text>
+	<rect x="66.5" y="6.5" width="8" height="8" rx=".6" fill="#071521" stroke="#4aa3e8" stroke-width=".7"/>
+	<text x="70.5" y="13.3" font-size="7.6" class="b m" style="fill:#f6f8f2" font-style="italic">i</text>
+	<circle cx="62" cy="10.5" r="1.7" fill="none" stroke="#cfd8de" stroke-width="1.1" stroke-dasharray=".9 .43"/><circle cx="79.3" cy="10.5" r="2" fill="none" stroke="#cfd8de" stroke-width=".5"/><path d="M79.3 9.2V10.6H80.4" fill="none" stroke="#cfd8de" stroke-width=".4"/><path d="M58.6 9.4L57.5 10.5L58.6 11.6M82.8 9.4L83.9 10.5L82.8 11.6" fill="none" stroke="#4aa3e8" stroke-width=".5"/>
+</svg>

@@ -12,5 +12,5 @@ Pad, beam, both glove boxes, vents, instruments, radio, climate panel, switches,
 
 - **No head-up display**: the catalog draws the cover over its switches (55549B) only for cars without one, and this car has it. No photo of the car's dashboard top was looked at.
 - By eye: all behind the skin, the panel around the column (hidden by the wheel in every photo), and the upper box's depth. The beam's place is what the column, the heater box, and the boxes leave.
-- What the instruments and the radio show is made up, except for the layout.
+- **What the screens and keys show is real** (`labels/screen-*`, `labels/key-*`): signs, order, and style are from this car's own cabin photo and Toyota UK's. The numbers on them are examples.
 - 15 mm of the instruments' hood go into the pad: on the real one they're one piece.

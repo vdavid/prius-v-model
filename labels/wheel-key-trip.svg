@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 24">
+	<metadata>{"what": "Keys for the trip meter, and for the distance to the car in front", "read": "real", "source": "cabin/uk-1-big.jpg", "size": "by the key in the model, ± 1 mm", "clear": true, "dark": false}</metadata>
+	<text x="9.4" y="8.2" font-size="4.2" class=" m" style="fill:#2b2c2f" >TRIP</text>
+	<path d="M7.4 18.6V17L8.8 16.4L10 14.4H13L14.6 16.6L16 17.2V18.6ZM5.4 15.6Q4.4 17 5.4 18.6M3.8 14.8Q2.4 17 3.8 19.4" fill="none" stroke="#2b2c2f" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -10,6 +10,8 @@ Every sticker, plate, and lasered mark of the car, redrawn as vectors with its r
 
 `D.label(geo, place, 'inverter-warning')`: its middle is at `place`, it reads along x and faces z. `wide` scales it, and `bend=radius` wraps it around a tube (`across='y'` for the other way). It adds two to sixty triangles and one material, `label:<id>`, whose picture is in the .glb. `sticker(...)` with its bars is only for what hasn't been changed yet: don't use it for anything new.
 
+**Screens and keys are labels too**: `screen-*` for what a display shows, and `key-*` for the sign on a key (`clear`, so the key shows through). Put them on a flat face with `D.label`. On a dome, letters have to be shapes.
+
 ## Draw one
 
 1. **Look at a photo of the real one**, European if there is any: American ones say other things. Search `private/photos/` first: shops' photos of used parts show most type labels, and Toyota's owner's manual draws the inverter's and the visor's in full. New photos go into `private/photos/labels/` with `go run ./cmd/source photo`. A site that refuses is out, and so is the same picture from another server.

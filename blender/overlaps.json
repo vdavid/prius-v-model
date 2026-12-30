@@ -2342,5 +2342,13 @@
 		],
 		"most": 1.8,
 		"why": "The panel lies around the column. Both are by eye"
+	},
+	{
+		"pair": [
+			"dash-cushion-front$",
+			"windshield"
+		],
+		"most": 5,
+		"why": "Foam, pressed against the glass"
 	}
 ]

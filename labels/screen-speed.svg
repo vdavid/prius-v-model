@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 122 62">
+	<metadata>{"what": "What the instruments show left of the color display: speed, shift position, fuel, and READY", "read": "real", "source": "this car’s own cabin (this-car/ad-8.webp), and Toyota UK’s in miles (seats/uk-10.jpg)", "size": "by the window in the model, ± 4 mm", "gloss": 0.12, "dark": true, "note": "numbers are examples: this car's own aren't published"}</metadata>
+	<rect width="122" height="62" fill="#08080a"/>
+	<rect x="1" y="3" width="110" height="14" fill="#121214"/>
+	<rect x="58" y="6" width="22" height="8" rx="1.4" fill="none" stroke="#f0d21e" stroke-width=".7"/>
+	<text x="69" y="12.4" font-size="5.6" class="b m" style="fill:#f0d21e" >READY</text>
+	<path d="M24.67 26.00L36.83 26.00L33.71 29.25L27.21 29.25ZM37.21 26.42L33.67 29.67L33.06 36.45L36.16 38.08ZM35.04 50.58L32.08 47.33L32.69 40.55L36.09 38.92ZM22.42 51.00L34.58 51.00L32.04 47.75L25.54 47.75ZM22.04 50.58L25.58 47.33L26.19 40.55L23.09 38.92ZM24.21 26.42L27.17 29.67L26.56 36.45L23.16 38.08ZM24.75 38.50L26.52 36.88L33.02 36.88L34.50 38.50L32.73 40.12L26.23 40.12Z" fill="#141416"/>
+	<path d="M6.67 26.00L18.83 26.00L15.71 29.25L9.21 29.25ZM19.21 26.42L15.67 29.67L15.06 36.45L18.16 38.08ZM17.04 50.58L14.08 47.33L14.69 40.55L18.09 38.92ZM4.42 51.00L16.58 51.00L14.04 47.75L7.54 47.75ZM4.04 50.58L7.58 47.33L8.19 40.55L5.09 38.92ZM6.21 26.42L9.17 29.67L8.56 36.45L5.16 38.08ZM6.75 38.50L8.52 36.88L15.02 36.88L16.50 38.50L14.73 40.12L8.23 40.12Z" fill="#141416"/>
+	<path d="M24.67 26.00L36.83 26.00L33.71 29.25L27.21 29.25ZM37.21 26.42L33.67 29.67L33.06 36.45L36.16 38.08ZM35.04 50.58L32.08 47.33L32.69 40.55L36.09 38.92ZM22.42 51.00L34.58 51.00L32.04 47.75L25.54 47.75ZM22.04 50.58L25.58 47.33L26.19 40.55L23.09 38.92ZM24.21 26.42L27.17 29.67L26.56 36.45L23.16 38.08Z" fill="#f6f8f2"/>
+	<text x="47" y="51" font-size="6" class="b " style="fill:#f6f8f2" font-style="italic">km/h</text>
+	<rect x="64.5" y="23.5" width="9" height="7.6" fill="none" stroke="#f6f8f2" stroke-width=".7"/>
+	<text x="69" y="30" font-size="7.2" class="b m" style="fill:#f6f8f2" >P</text>
+	<text x="82" y="31.0" font-size="7" class="b m" style="fill:#f6f8f2" font-style="italic">R</text>
+	<text x="82" y="39.4" font-size="7" class="b m" style="fill:#f6f8f2" font-style="italic">N</text>
+	<text x="82" y="47.8" font-size="7" class="b m" style="fill:#f6f8f2" font-style="italic">D</text>
+	<text x="71.5" y="47.8" font-size="7" class="b m" style="fill:#1c1c1f" font-style="italic">B</text>
+	<circle cx="72.5" cy="36.6" r="1.5" fill="#f6f8f2"/><path d="M74 36.6H78M76.4 36.6V28.6L75.4 30M76.4 28.6L77.4 30M76.4 36.6V44.6L75.4 43.2M76.4 44.6L77.4 43.2" fill="none" stroke="#f6f8f2" stroke-width=".7"/>
+	<rect x="98.0" y="47.0" width="8" height="2.3" fill="#f6f8f2"/>
+	<rect x="98.3" y="44.1" width="8" height="2.3" fill="#f6f8f2"/>
+	<rect x="98.6" y="41.2" width="8" height="2.3" fill="#f6f8f2"/>
+	<rect x="98.8" y="38.3" width="8" height="2.3" fill="#f6f8f2"/>
+	<rect x="99.1" y="35.4" width="8" height="2.3" fill="#f6f8f2"/>
+	<rect x="99.4" y="32.5" width="8" height="2.3" fill="#f6f8f2"/>
+	<rect x="99.7" y="29.6" width="8" height="2.3" fill="#f6f8f2"/>
+	<rect x="100.0" y="26.7" width="8" height="2.3" fill="#f6f8f2"/>
+	<rect x="100.2" y="23.8" width="8" height="2.3" fill="#f6f8f2"/>
+	<path d="M96 50L98.4 23H101" fill="none" stroke="#f6f8f2" stroke-width=".6"/>
+	<text x="93.6" y="51" font-size="6.4" class="b m" style="fill:#f6f8f2" font-style="italic">E</text>
+	<text x="95.4" y="27.5" font-size="6.4" class="b m" style="fill:#f6f8f2" font-style="italic">F</text>
+	<g transform="translate(110.5 23) scale(1.05)" fill="#f6f8f2"><path d="M0 0h3.6v5.4H0z"/><path d="M.6 .6h2.4v1.6H.6z" fill="#0a0a0c"/><path d="M-.5 5.2h4.6v.8h-4.6z"/><path d="M3.6 2.6h.9v2a.5 .5 0 0 0 1 0V1.6L4.4 .5" fill="none" stroke="#f6f8f2" stroke-width=".5"/></g>
+	<path d="M109 26.4L106.8 27.6V25.2Z" fill="#f6f8f2"/>
+</svg>

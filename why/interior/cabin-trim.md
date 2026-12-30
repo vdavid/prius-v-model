@@ -33,3 +33,6 @@ It covers steel, wires, and airbags. It's also what makes the cabin quiet: soft 
 - `inner-mirror-foot`: glued to the glass, and lets go when a head hits it. (likely)
 - `windshield-camera`: sees lanes, lamps, and cars. It looks through the part that the wipers clean. (likely)
   - **Compared, standard**: It was rare when this model came out. Every new car in Europe has one by now. (likely)
+- `pillar-front-spacer`: gives way when a head hits the cover. (guess)
+- `floor-number-lid`: opens to the car’s number, stamped into the floor. (known: toyota-eu-om47821e)
+  - **Compared, standard**: Every car has its number stamped into the body somewhere, often under the hood. (likely)

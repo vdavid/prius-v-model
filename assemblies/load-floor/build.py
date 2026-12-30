@@ -19,7 +19,7 @@ G = ROWS['floor']
 TOP, TAIL, LOW, HIGH = G['top'], G['tail'], G['carpet'], G['rear_carpet']
 ARCH, WIDEST = G['between_arches'] / 2, G['widest'] / 2
 FRONT = -1764  # where the deck board begins
-MEANT = [('deck-cup-holder-left', 'deck-trim-left'), ('deck-cup-holder-right', 'deck-trim-right'), ('jack', 'tool-holder'), ('wheel-nut-wrench', 'tool-holder'), ('jack-handle', 'tool-holder'), ('tire-', 'tool-holder'), ('towing-eyelet', 'tool-holder'),
+MEANT = [('deck-trim-left', 'deck-trim-cap-left'), ('deck-trim-right', 'deck-trim-cap-right'), ('trunk-outlet-lid', 'deck-cup-holder-right'), ('cabin-carpet', 'floor-number-lid'), ('deck-cup-holder-left', 'deck-trim-left'), ('deck-cup-holder-right', 'deck-trim-right'), ('jack', 'tool-holder'), ('wheel-nut-wrench', 'tool-holder'), ('jack-handle', 'tool-holder'), ('tire-', 'tool-holder'), ('towing-eyelet', 'tool-holder'),
          ('deck-side-box', 'luggage-cover'), ('lamp-service-lid-left', 'deck-trim-left'), ('lamp-service-lid-right', 'deck-trim-right'), ('cabin-carpet', 'floor-mat'), ('floor-mat-front-left', 'floor-mat-hook'), ('cabin-carpet', 'carpet-clip'), ('cabin-carpet', 'floor-mat-hook'),
          ('deck-trim-left', 'luggage-cover-bracket-left'), ('deck-trim-right', 'luggage-cover-bracket-right'), ('cargo-hook', 'look-cargo-ring'), ('deck-side-board-left', 'deck-trim-left'), ('deck-side-board-right', 'deck-trim-right'), ('luggage-cover', 'luggage-cover'), ('luggage-cover-bar', 'luggage-cover-bracket')]
 
@@ -98,6 +98,11 @@ def carpet():
         geo = Geo()
         slab(geo, 'foam', rect(x0, x1, z0, z1, 24), 26, frame(C(0, LOW - 21, 0), C(1, 0, 0), C(0, 0, 1)), bevel=3)
         node(f'floor-pad-{name}', 'load-floor', C((x0 + x1) / 2, LOW - 21, (z0 + z1) / 2), geo)
+    # The lid over the number stamped into the floor.
+    geo = Geo()
+    m = more.facing(C(-500, ground(-500, 330) + 0.5, 330), C(0, 1, 0), C(1, 0, 0))
+    more.body(geo, 'plastic-black', m, rect(-62, 62, -17, 17, 5, 4), -2, 2.5, 1.4)
+    node('floor-number-lid', 'load-floor', C(-500, LOW, 330), more.has(geo, 'molding', 'clips', 'ribs'))
     for k, (x, z) in enumerate(((646, 640), (-646, 640), (646, -340), (-646, -340)), 1):
         geo = Geo()
         lathe(geo, 'plastic-black', [(11, 0), (10.6, 1.4), (7, 2.6), (0.1, 2.8)], more.facing(C(x, ground(x, z) + 0.2, z), C(0, 1, 0)), 24)
@@ -322,6 +327,19 @@ def trims():
         more.clip(geo, 'plastic-black', more.facing(C(x0 + 12, 918, z), C(0, -1, 0)))
     node('deck-cup-holder-left', 'load-floor', C(CUP[0], 921, CUP[1]), more.has(geo, 'molding', 'ribs'))
     mirrored('mirror-deck-cup-holder', bpy.data.objects['deck-cup-holder-left'], ('left', 'right'), 'load-floor')
+
+    # The right one has the lid of a 12 V outlet beside the cup.
+    geo = Geo()
+    m = more.facing(C(-(ARCH + 88), 925, -1448), C(0, 1, 0), C(1, 0, 0))
+    lathe(geo, 'plastic-black', [(17, 0), (17, 2.4), (15.6, 4), (0.1, 4.4)], m, 32)
+    more.raised(geo, 'label-white', m @ Matrix.Translation((0, 0, 4.3)), '12V', 5, 0.12)
+    node('trunk-outlet-lid', 'load-floor', C(-(ARCH + 88), 925, -1448), more.has(geo, 'molding', 'clips'))
+    # Round caps over the screws of the side walls.
+    for k, (y, z) in enumerate(((770, -1640), (850, -1310)), 1):
+        geo = Geo()
+        lathe(geo, PLASTIC, [(11, -1), (11, 1), (9.6, 2), (0.1, 2.2)], more.facing(face(z, y, 0), C(-1, 0, 0)), 24)
+        node(f'deck-trim-cap-left-{k}', 'load-floor', face(z, y, 0), more.has(geo, 'molding', 'clips', 'ribs'))
+        mirrored(f'mirror-deck-trim-cap-{k}', bpy.data.objects[f'deck-trim-cap-left-{k}'], ('left', 'right'), 'load-floor')
 
     # The lid in the side wall that leads to the tail lamp's bulbs, with its finger hole.
     geo = Geo()

@@ -16,7 +16,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "55302-47100-C0", "source": "catalog"},
-          "catalog_groups": ["55302A", "55301"],
+          "catalog_groups": ["55301", "55302A", "55312A"],
           "nodes": ["dash-pad"],
           "accuracy": "shaped",
           "look": {
@@ -257,7 +257,7 @@
           "parent": "dashboard",
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "catalog_groups": ["55661A", "55662A"],
+          "catalog_groups": ["55412A", "55661A", "55662A"],
           "nodes": ["dash-end-bezel-left", "dash-end-bezel-right"],
           "accuracy": "shaped",
           "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-1.jpg", "triangles": 5736, "why": "Outline lies on the photo. The skin has no fine lines"},
@@ -418,7 +418,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "55446-47110", "source": "catalog"},
-          "catalog_groups": ["55446A"],
+          "catalog_groups": ["55406D", "55446A"],
           "nodes": ["dash-switch-panel"],
           "accuracy": "shaped",
           "look": {
@@ -803,7 +803,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "55432-47080-C0", "source": "catalog"},
-          "catalog_groups": ["55432B"],
+          "catalog_groups": ["55432B", "55434D"],
           "nodes": ["dash-low-center"],
           "accuracy": "shaped",
           "missing": ["Its edges are read off photos with fitted cameras. How it curves in between, and all behind it, is by eye"],
@@ -1037,7 +1037,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "55480-47081-C0", "source": "catalog"},
-          "catalog_groups": ["55480D"],
+          "catalog_groups": ["55458E", "55480D"],
           "nodes": ["dash-driver-low-panel"],
           "accuracy": "rough",
           "removal": {"out": [0.02, -0.03, -0.15], "how": "Pull it out of its clips.", "source": "catalog-drawings reasoning"}
@@ -1129,6 +1129,53 @@
           "nodes": ["dash-under-cover-passenger"],
           "accuracy": "rough",
           "removal": {"out": [0, -0.1, -0.05], "how": "Two clips, then pull it to the rear.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "dash-cushion-front",
+          "name": "Foam strips between dashboard and windshield",
+          "kind": "seals-and-gaskets",
+          "parent": "dashboard",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["55349A", "55355"],
+          "nodes": ["dash-cushion-front"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "dash-cushion-end",
+          "name": "Foam strip at the dashboard’s end",
+          "kind": "seals-and-gaskets",
+          "parent": "dashboard",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "55448-47080", "source": "catalog"},
+          "catalog_groups": ["55448A"],
+          "nodes": ["dash-cushion-end-left", "dash-cushion-end-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "dash-felt",
+          "name": "Felt below the dashboard’s soft part",
+          "kind": "seals-and-gaskets",
+          "parent": "dashboard",
+          "quantity": {"value": 3, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["55356C", "55357B", "55358K"],
+          "nodes": ["dash-felt-1", "dash-felt-2", "dash-felt-3"],
+          "accuracy": "rough",
+          "missing": ["Where each lies, and its outline"]
+        },
+        {
+          "id": "dash-leg-foot",
+          "name": "Bracket at the lower end of a leg",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "dashboard",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["55376", "55377A"],
+          "nodes": ["dash-leg-foot-driver", "dash-leg-foot-passenger"],
+          "accuracy": "rough",
+          "missing": ["The two differ on the car, and ours don’t"]
         }
       ]
     },
@@ -1356,7 +1403,7 @@
           "parent": "steering-wheel-trim",
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "catalog_groups": ["84310"],
+          "catalog_groups": ["84307", "84310"],
           "nodes": ["column-switches"],
           "accuracy": "rough"
         },
@@ -1520,7 +1567,8 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["console-mode-switch"],
           "accuracy": "rough",
-          "missing": ["Its part number: no line of the catalog names it"]
+          "missing": ["Its part number: no line of the catalog names it"],
+          "catalog_groups": ["84970"]
         },
         {
           "id": "console-key-ev",
@@ -2913,7 +2961,7 @@
               "joint": "turn",
               "node": "front-belt-left-reel-spool",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": -61, "max": 1405.1, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 589 mm"}
+              "limits": {"min": -60.9, "max": 1390, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 582 mm"}
             },
             {
               "id": "front-belt-left-reel-pawl-turn",
@@ -2934,7 +2982,7 @@
               "joint": "turn",
               "node": "front-belt-right-reel-spool",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": -61, "max": 1405.1, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 589 mm"}
+              "limits": {"min": -60.9, "max": 1390, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 582 mm"}
             },
             {
               "id": "front-belt-right-reel-pawl-turn",
@@ -2995,7 +3043,7 @@
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
               "limits": {
                 "min": 0,
-                "max": 651.02,
+                "max": 647.34,
                 "unit": "mm",
                 "source": "reasoning",
                 "basis": "estimated",
@@ -3014,7 +3062,7 @@
               "joint": "turn",
               "node": "front-belt-left-tongue",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": 0, "max": 43.21, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
+              "limits": {"min": 0, "max": 43.17, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
             },
             {
               "id": "front-belt-left-chest-turn",
@@ -3065,7 +3113,7 @@
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
               "limits": {
                 "min": 0,
-                "max": 651.02,
+                "max": 647.34,
                 "unit": "mm",
                 "source": "reasoning",
                 "basis": "estimated",
@@ -3084,7 +3132,7 @@
               "joint": "turn",
               "node": "front-belt-right-tongue",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": 0, "max": 43.21, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
+              "limits": {"min": 0, "max": 43.17, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
             },
             {
               "id": "front-belt-right-chest-turn",
@@ -4320,7 +4368,7 @@
           "parent": "cabin-trim",
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "catalog_groups": ["62211", "62212"],
+          "catalog_groups": ["62211", "62211T", "62212", "62217G"],
           "nodes": ["pillar-front-left", "pillar-front-right"],
           "accuracy": "rough",
           "look": {"grade": "plain", "by": "builder", "photo": "seats/uk-13.jpg", "triangles": 4952, "why": "The right kind of shape, without the folds of the real ones"},
@@ -4361,7 +4409,7 @@
           "parent": "cabin-trim",
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "catalog_groups": ["62411", "62412"],
+          "catalog_groups": ["62401A", "62411", "62412", "62597D"],
           "nodes": ["pillar-center-upper-left", "pillar-center-upper-right"],
           "accuracy": "rough",
           "look": {"grade": "plain", "by": "builder", "photo": "seats/uk-13.jpg", "triangles": 4368, "why": "The right kind of shape, without the folds of the real ones"},
@@ -4380,7 +4428,7 @@
           "parent": "cabin-trim",
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "catalog_groups": ["62413A", "62414A"],
+          "catalog_groups": ["62413A", "62413C", "62414A"],
           "nodes": ["pillar-center-lower-left", "pillar-center-lower-right"],
           "accuracy": "rough",
           "look": {"grade": "plain", "by": "builder", "photo": "seats/uk-13.jpg", "triangles": 7560, "why": "The right kind of shape, without the folds of the real ones"},
@@ -4394,7 +4442,7 @@
           "parent": "cabin-trim",
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "catalog_groups": ["62471A", "62480A"],
+          "catalog_groups": ["62471A", "62471J", "62480A", "62638B"],
           "nodes": ["quarter-trim-left", "quarter-trim-right"],
           "accuracy": "rough",
           "look": {"grade": "plain", "by": "builder", "photo": "seats/uk-13.jpg", "triangles": 11884, "why": "The right kind of shape, without the folds of the real ones"},
@@ -4408,7 +4456,7 @@
           "parent": "cabin-trim",
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "catalog_groups": ["62451C", "62452C"],
+          "catalog_groups": ["62451C", "62452C", "62472G"],
           "nodes": ["quarter-rail-left", "quarter-rail-right"],
           "accuracy": "rough",
           "look": {"grade": "plain", "by": "builder", "photo": "seats/uk-13.jpg", "triangles": 5808, "why": "The right kind of shape, without the folds of the real ones"},
@@ -4421,7 +4469,7 @@
           "parent": "cabin-trim",
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "catalog_groups": ["67913", "67914"],
+          "catalog_groups": ["67913", "67914", "67923A"],
           "nodes": ["sill-plate-front-left", "sill-plate-front-right"],
           "accuracy": "rough",
           "missing": ["Its height above the sill"],
@@ -4446,7 +4494,7 @@
           "parent": "cabin-trim",
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "catalog_groups": ["67917A", "67918A"],
+          "catalog_groups": ["62566B", "67771H", "67917A", "67918A"],
           "nodes": ["sill-plate-rear-left", "sill-plate-rear-right"],
           "accuracy": "rough",
           "missing": ["The rear one’s step toward the wheel arch is drawn in the catalog, and not here"],
@@ -4471,7 +4519,7 @@
           "parent": "cabin-trim",
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "catalog_groups": ["62111C", "62112A"],
+          "catalog_groups": ["62111B", "62111C", "62112A", "62117B"],
           "nodes": ["kick-panel-left", "kick-panel-right"],
           "accuracy": "rough",
           "removal": {"after": ["sill-plate-front"], "out": [-0.08, 0, -0.05], "how": "One nut, then pull it off its clips.", "source": "catalog-drawings reasoning"}
@@ -4483,7 +4531,7 @@
           "parent": "cabin-trim",
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "catalog_groups": ["62170A", "62180A"],
+          "catalog_groups": ["62170A", "62170B", "62180A"],
           "nodes": ["curtain-airbag-left", "curtain-airbag-right"],
           "accuracy": "rough",
           "missing": ["How it runs behind the lining: by the drawing"],
@@ -4544,7 +4592,8 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["windshield-camera"],
           "accuracy": "rough",
-          "missing": ["Its part number, and its shape: a photo of this car shows only that it’s there"]
+          "missing": ["Its part number, and its shape: a photo of this car shows only that it’s there"],
+          "catalog_groups": ["86466D"]
         },
         {
           "id": "floor-pad-front",
@@ -4603,6 +4652,31 @@
           "nodes": ["carpet-clip-1", "carpet-clip-2", "carpet-clip-3", "carpet-clip-4"],
           "accuracy": "rough",
           "missing": ["How many there are, and where"]
+        },
+        {
+          "id": "pillar-front-spacer",
+          "name": "Block behind the cover beside the windshield",
+          "kind": "covers-and-trims",
+          "parent": "cabin-trim",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["62221P", "62231B"],
+          "nodes": ["pillar-front-spacer-left", "pillar-front-spacer-right"],
+          "accuracy": "rough",
+          "missing": ["Its size and place: by eye"]
+        },
+        {
+          "id": "floor-number-lid",
+          "name": "Lid in the carpet over the number in the floor",
+          "kind": "covers-and-trims",
+          "parent": "cabin-trim",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "58569-12010-C0", "source": "catalog"},
+          "catalog_groups": ["58569D"],
+          "nodes": ["floor-number-lid"],
+          "accuracy": "rough",
+          "missing": ["Its exact place. The manual (p541) says below the right front seat"]
         }
       ]
     },
@@ -4899,6 +4973,29 @@
           "nodes": ["tool-holder"],
           "accuracy": "rough",
           "missing": ["Its shape and place: off two drawings in the manual, by eye"]
+        },
+        {
+          "id": "trunk-outlet-lid",
+          "name": "Lid of the 12 V outlet in the boot",
+          "kind": "covers-and-trims",
+          "parent": "deck-cup-holder",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["trunk-outlet-lid"],
+          "accuracy": "rough",
+          "missing": ["The outlet below it"]
+        },
+        {
+          "id": "deck-trim-cap",
+          "name": "Cap over a screw of the boot’s side wall",
+          "kind": "covers-and-trims",
+          "parent": "boot-trim",
+          "quantity": {"value": 6, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["64712F", "64713F", "64714C", "64715C", "64721G"],
+          "nodes": ["deck-trim-cap-left-1", "deck-trim-cap-left-2", "deck-trim-cap-right-1", "deck-trim-cap-right-2"],
+          "accuracy": "rough",
+          "missing": ["Six in the catalog, in three shapes. We draw four alike"]
         }
       ]
     }

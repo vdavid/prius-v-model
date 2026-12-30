@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 5">
+	<metadata>{"what": "Letters over the three pins that set the clock", "read": "real", "source": "seats/uk-7.jpg and cabin/uk-1-big.jpg", "size": "by the key in the model, ± 1 mm", "clear": true, "dark": true}</metadata>
+	<text x="4.5" y="4" font-size="3.4" class="b m" style="fill:#3a3a3d" >H</text>
+	<text x="15.5" y="4" font-size="3.4" class="b m" style="fill:#3a3a3d" >M</text>
+	<text x="26" y="4" font-size="3.4" class="b m" style="fill:#3a3a3d" >:00</text>
+</svg>

@@ -35,6 +35,8 @@ From the manual (p107 to 116), the catalog's drawings, and photos:
 ## Photos, in private/photos/seats
 
 - `uk-12` to `uk-18` (Toyota UK, 2015, black with blue stitching): the best. 13: middle row from the side, with its covers and levers. 14: two of its seats folded. 16, 17, 18: the boot with all rows up, third folded, and the middle seat folded too. **All three from one place.**
+- `us-five-11`, `us-five-12`, `us-front-a` (American Prius v with leather, 2012): the front seats from the front, which no European photo shows. Same outline and seams as in this car's ad photo.
+- `../load-floor/de-boot.jpg` (DrivingElectric): the boot from behind, with the third row folded.
 - `rj-330862` (response.jp, 2011): middle row folded, third up, belts, and side trim.
 
 ## Not known

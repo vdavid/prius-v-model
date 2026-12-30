@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 142 67">
+	<metadata>{"what": "The radio’s touch screen, choosing where the sound comes from", "read": "real", "source": "this car’s own (this-car/ad-8.webp), and its style from Toyota UK’s (seats/uk-7.jpg)", "size": "6.1 inches, ± 2 mm", "gloss": 0.08, "dark": true}</metadata>
+	<defs><radialGradient id="r" cx=".72" cy=".62" r=".75"><stop offset="0" stop-color="#2236e8"/><stop offset=".35" stop-color="#1420a0"/><stop offset=".75" stop-color="#070a3a"/><stop offset="1" stop-color="#03030f"/></radialGradient></defs><rect width="142" height="67" fill="#02020a"/><path d="M0 34C50 30 90 26 142 40V60H0Z" fill="url(#r)"/><path d="M0 34C50 30 90 26 142 40" fill="none" stroke="#3448ff" stroke-width=".3" opacity=".5"/>
+	<text x="28.0" y="20.0" font-size="6" class="b m" style="fill:#eef1ff" >AM</text>
+	<g transform="translate(41.0 18.2)" fill="none" stroke="#e8ecff" stroke-width=".6"><path d="M0 3V-1.2M-1.8 3H1.8"/><circle cy="-1.8" r=".7" fill="#e8ecff"/><path d="M-1.8-3.6A2.6 2.6 0 0 0-1.8 0M1.8-3.6A2.6 2.6 0 0 1 1.8 0M-3.1-4.8A4.4 4.4 0 0 0-3.1 1.2M3.1-4.8A4.4 4.4 0 0 1 3.1 1.2"/></g>
+	<text x="50.5" y="30.2" font-size="6" class="b m" style="fill:#eef1ff" >FM</text>
+	<g transform="translate(63.5 28.4)" fill="none" stroke="#e8ecff" stroke-width=".6"><path d="M0 3V-1.2M-1.8 3H1.8"/><circle cy="-1.8" r=".7" fill="#e8ecff"/><path d="M-1.8-3.6A2.6 2.6 0 0 0-1.8 0M1.8-3.6A2.6 2.6 0 0 1 1.8 0M-3.1-4.8A4.4 4.4 0 0 0-3.1 1.2M3.1-4.8A4.4 4.4 0 0 1 3.1 1.2"/></g>
+	<text x="73.0" y="40.4" font-size="6" class="b m" style="fill:#eef1ff" >DAB</text>
+	<g transform="translate(86.0 38.6)" fill="none" stroke="#e8ecff" stroke-width=".6"><path d="M0 3V-1.2M-1.8 3H1.8"/><circle cy="-1.8" r=".7" fill="#e8ecff"/><path d="M-1.8-3.6A2.6 2.6 0 0 0-1.8 0M1.8-3.6A2.6 2.6 0 0 1 1.8 0M-3.1-4.8A4.4 4.4 0 0 0-3.1 1.2M3.1-4.8A4.4 4.4 0 0 1 3.1 1.2"/></g>
+	<text x="95.5" y="50.599999999999994" font-size="6" class="b m" style="fill:#eef1ff" >AUX</text>
+	<path d="M105.5 50.599999999999994l4-4m-1.2-1.2l2.4 2.4m-1.2-1.2l2-2" stroke="#e8ecff" stroke-width=".9" fill="none"/>
+	<g transform="translate(104 17) scale(1.5)" opacity="0.55" fill="none" stroke="#e8ecff" stroke-width=".7"><ellipse cx="0" cy="5" rx="1.5" ry="1.1" fill="#e8ecff"/><path d="M1.4 5V-3L6-4.4V3.6"/><ellipse cx="4.6" cy="3.6" rx="1.5" ry="1.1" fill="#e8ecff"/></g>
+	<path d="M0 58.5H142" stroke="#27306e" stroke-width=".4"/><rect y="58.6" width="142" height="8.4" fill="#05061c"/>
+	<text x="16" y="64.6" font-size="5" class=" m" style="fill:#dfe5ff" >Mute</text>
+	<path d="M55 63L59 60.8V65.2ZM87 63L83 60.8V65.2Z" fill="#eef1ff"/>
+	<text x="71" y="65" font-size="5.4" class="b m" style="fill:#eef1ff" >1/2</text>
+</svg>

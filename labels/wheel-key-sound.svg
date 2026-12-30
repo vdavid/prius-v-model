@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 42">
+	<metadata>{"what": "Round keys on the steering wheel’s left: sound", "read": "real", "source": "cabin/uk-1-big.jpg", "size": "by the key in the model, ± 1 mm", "clear": true, "dark": true}</metadata>
+	<text x="21" y="22.4" font-size="3.9" class="b m" style="fill:#d8dadc" >MODE</text>
+	<path d="M11 12.4H16M13.5 9.9V14.9" fill="none" stroke="#d8dadc" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+	<path d="M11 30H16" fill="none" stroke="#d8dadc" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+	<path d="M27 13.6L30 10.6L33 13.6M27 28.6L30 31.6L33 28.6" fill="none" stroke="#d8dadc" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+	<path d="M5.6 19.4H7.4L10 17V25L7.4 22.6H5.6Z" fill="none" stroke="#d8dadc" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

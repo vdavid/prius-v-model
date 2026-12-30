@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 134 17">
+	<metadata>{"what": "The climate panel’s display: outside, where air comes out, wanted temperature, and wind", "read": "real", "source": "this car’s own for the order (this-car/ad-8.webp), and Toyota UK’s for each sign (seats/uk-7.jpg)", "size": "by the panel in the model, ± 2 mm", "gloss": 0.12, "dark": true, "note": "numbers are examples: this car's own aren't published"}</metadata>
+	<rect width="134" height="17" fill="#0c0a12"/>
+	<text x="13" y="5.4" font-size="3.6" class=" m" style="fill:#efe6ff" >OUTSIDE</text>
+	<path d="M11.26 7.52L10.27 8.43L10.10 10.33L10.97 10.78ZM10.65 14.28L9.82 13.37L9.99 11.47L10.94 11.02Z" fill="#efe6ff"/><path d="M12.51 7.40L15.91 7.40L15.04 8.31L13.22 8.31ZM12.38 7.52L13.21 8.43L13.04 10.33L12.09 10.78ZM12.53 10.90L13.03 10.45L14.85 10.45L15.26 10.90L14.76 11.36L12.94 11.36ZM15.41 14.28L14.58 13.37L14.75 11.47L15.70 11.02ZM11.88 14.40L15.28 14.40L14.57 13.49L12.75 13.49Z" fill="#efe6ff"/>
+	<text x="20" y="14.4" font-size="4" class=" m" style="fill:#efe6ff" >°C</text>
+	<path d="M29 2.5H27.5V14.5H29M125 2.5H126.5V14.5H125" fill="none" stroke="#efe6ff" stroke-width=".6"/>
+	<g transform="translate(44 7.4) scale(1.25)"><circle cx="1.6" cy="-3" r=".95" fill="#efe6ff"/><path d="M1.6-1.7C2-.6 1.6 .4 1.7 1.4H-.9L-2.4 3.4" fill="none" stroke="#efe6ff" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.9-1.6L2.9 2.4H.6" fill="none" stroke="#efe6ff" stroke-width=".5"/></g>
+	<path d="M38 3.4L40.6 5.4M40.6 5.4L39.2 5.5M40.6 5.4L40.3 4M37.4 9.6L40.4 10M40.4 10L39.2 9.1M40.4 10L39.3 10.8" stroke="#efe6ff" stroke-width=".7" fill="none"/>
+	<text x="43" y="15.6" font-size="3.4" class=" m" style="fill:#efe6ff" >MODE</text>
+	<rect x="60" y="1.8" width="27" height="11.4" rx="2" fill="none" stroke="#efe6ff" stroke-width=".6"/>
+	<path d="M64.26 3.60L68.14 3.60L67.15 4.64L65.07 4.64ZM68.27 3.74L67.13 4.78L66.94 6.94L67.93 7.46ZM64.28 7.60L64.85 7.08L66.93 7.08L67.40 7.60L66.83 8.12L64.75 8.12ZM63.41 11.46L64.55 10.42L64.74 8.26L63.75 7.74ZM63.54 11.60L67.42 11.60L66.61 10.56L64.53 10.56Z" fill="#efe6ff"/><path d="M69.70 3.60L73.58 3.60L72.59 4.64L70.51 4.64ZM73.71 3.74L72.57 4.78L72.38 6.94L73.37 7.46ZM69.72 7.60L70.29 7.08L72.37 7.08L72.84 7.60L72.27 8.12L70.19 8.12ZM68.85 11.46L69.99 10.42L70.18 8.26L69.19 7.74ZM68.98 11.60L72.86 11.60L72.05 10.56L69.97 10.56Z" fill="#efe6ff"/><rect x="73.80" y="10.64" width="0.96" height="0.96" fill="#efe6ff"/><path d="M76.26 3.60L80.14 3.60L79.15 4.64L77.07 4.64ZM76.11 3.74L77.05 4.78L76.86 6.94L75.77 7.46ZM76.28 7.60L76.85 7.08L78.93 7.08L79.40 7.60L78.83 8.12L76.75 8.12ZM79.57 11.46L78.63 10.42L78.82 8.26L79.91 7.74ZM75.54 11.60L79.42 11.60L78.61 10.56L76.53 10.56Z" fill="#efe6ff"/>
+	<path d="M57.4 7.4L59 6V8.8ZM89.6 7.4L88 6V8.8Z" fill="#efe6ff"/>
+	<rect x="67" y="12" width="13" height="3" fill="#0c0a12"/>
+	<text x="73.5" y="15.7" font-size="3.4" class=" m" style="fill:#efe6ff" >TEMP</text>
+	<path d="M98 5.6L99 11.6H120L122 3.4" fill="none" stroke="#efe6ff" stroke-width=".6"/>
+	<path d="M100.0 10.8V8.6H102.4V10.8Z" fill="#efe6ff"/>
+	<path d="M103.4 10.8V7.7H105.80000000000001V10.8Z" fill="#efe6ff"/>
+	<path d="M106.8 10.8V6.8H109.2V10.8Z" fill="#2a2436"/>
+	<path d="M110.2 10.8V5.9H112.60000000000001V10.8Z" fill="#2a2436"/>
+	<path d="M113.6 10.8V5.0H116.0V10.8Z" fill="#2a2436"/>
+	<path d="M117.0 10.8V4.1H119.4V10.8Z" fill="#2a2436"/>
+	<g transform="translate(109 14.2) scale(0.62)" fill="#efe6ff"><path transform="rotate(0)" d="M0 0C.2-1 1.6-1.9 .8-2.9C0-3.4-1.2-2.6-1-1.6C-.8-.9-.3-.5 0 0Z"/><path transform="rotate(90)" d="M0 0C.2-1 1.6-1.9 .8-2.9C0-3.4-1.2-2.6-1-1.6C-.8-.9-.3-.5 0 0Z"/><path transform="rotate(180)" d="M0 0C.2-1 1.6-1.9 .8-2.9C0-3.4-1.2-2.6-1-1.6C-.8-.9-.3-.5 0 0Z"/><path transform="rotate(270)" d="M0 0C.2-1 1.6-1.9 .8-2.9C0-3.4-1.2-2.6-1-1.6C-.8-.9-.3-.5 0 0Z"/></g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 22">
+	<metadata>{"what": "Letters on the short stalk of the cruise control", "read": "real", "source": "cabin/uk-1-big.jpg", "size": "by the key in the model, ± 1 mm", "clear": true, "dark": true}</metadata>
+	<text x="15" y="4.4" font-size="3.6" class="b m" style="fill:#d8dadc" >CANCEL</text>
+	<text x="12.6" y="10" font-size="3.8" class="b m" style="fill:#d8dadc" >+ RES</text>
+	<path d="M22 9.8L23.8 6.6L25.6 9.8Z" fill="#d8dadc"/>
+	<path d="M9 15V13.6L10.4 13L11.4 11.6H14.4L15.6 13L17 13.6V15ZM19 12.6L22 13.6L19 14.6Z" fill="none" stroke="#d8dadc" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
+	<text x="12.4" y="20.4" font-size="3.8" class="b m" style="fill:#d8dadc" >− SET</text>
+	<path d="M22 17.2L23.8 20.4L25.6 17.2Z" fill="#d8dadc"/>
+</svg>

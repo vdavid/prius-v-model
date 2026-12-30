@@ -87,6 +87,16 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 
 `blender/cabin.py`, on top of `relief.py`: **draw one surface through profiles (`Surf`), and cut all panels out of it as outlines** (`panel`). They're flush, their gaps are even, and wells, holes, clips, and letters are one argument each. A better profile moves everything that lies in it. `button`, `knob`, `text`, and `stitches` sit on `face.on(x, height)`.
 
+## Seats, belts, and cloth
+
+`blender/seats.py`, on top of `kit.py`:
+
+- **`Pad`: upholstery as it's sewn.** Lines for front, rear, and width, then seams along it, creases across it, bolsters, and a relief for its rear. The mesh follows the seams, so a valley is as sharp as in leather with few triangles. `double` and `dress` sew every stitch as a shape of its own. **Stitches go beside the seam along the face**: moved sideways in space they sink into the valley's flank.
+- **`worn`: a belt that one pulls.** Its two lengths are skins between a guide, the tongue, and the lower end, so they reach wherever the tongue goes. A skin whose end turns bows out in its middle, by about a quarter of its length times the turn: that lays the lap belt over thighs. `node blender/belts.mjs` writes joints and couplings.
+- **Mirrored skins need mirrored ends**: both sides share one mesh with its weights, so `mirrored` turns `along` around too. Without that, the left belt followed the right one's ends.
+- **Joints inside a slanted `mount-` node** have its axes. Give each moving child a `mount-` of its own, with the axis as its x.
+- **`cross.mjs` alone looks only at the engine bay.** For the cabin: `--only front-seats --with load-floor,console,body-shell,wiring,…`. The first run found two reels inside the rear doors.
+
 ## Blender, or our own math?
 
 - **Let Blender do**: beveled boxes, triangulating any outline with holes, normals per corner, the tree of nodes with shared meshes, and the glTF export.

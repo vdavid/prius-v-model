@@ -19,7 +19,7 @@ ROOT = 'steering-wheel-dress'
 BLACK, SOFT, SILVER, GRAIN = 'plastic-black', 'plastic-soft-black', 'plastic-silver', 'plastic-black-grained'
 WHEEL = C(370, 1000, 455)  # as in assemblies/steering-and-suspension
 AXIS = C(0, math.sin(math.radians(21)), -math.cos(math.radians(21)))  # up the column, to the driver
-MEANT = [('wheel-spoke-switches', 'wheel-rear-cover'), ('wheel-spoke-switches', 'look-wheel-key'), ('wheel-spoke-switches', 'look-steering-wheel'), ('wheel-rear-cover', 'look-steering-wheel'), ('wheel-airbag', 'look-steering-wheel'), ('wheel-damper', 'look-steering-wheel'),
+MEANT = [('look-steering-wheel', 'wheel-hole-cover'), ('wheel-airbag', 'wheel-spoke-switches'), ('wheel-spoke-switches', 'wheel-rear-cover'), ('wheel-spoke-switches', 'look-wheel-key'), ('wheel-spoke-switches', 'look-steering-wheel'), ('wheel-rear-cover', 'look-steering-wheel'), ('wheel-airbag', 'look-steering-wheel'), ('wheel-damper', 'look-steering-wheel'),
          ('steering-wheel-nut', 'look-steering-wheel'), ('steering-wheel-nut', 'steering-column-shaft'), ('column-cover', 'column-switches'), ('column-switches', 'look-stalk'), ('column-cover', 'look-stalk')]
 
 
@@ -76,21 +76,19 @@ def spokes():
         at = flat(23, s * -111, 21)
         geo = Geo()
         lathe(geo, 'chrome', [(24, -2), (24, 1.6), (22.8, 2.4), (22, 1.4)], at, 40)
-        lathe(geo, BLACK, [(21.6, -2), (21.6, 2), (20.6, 3), (12, 2.4), (9.2, 2.0), (9, 3.2), (8, 3.6), (0.1, 3.4)], at, 40)
+        lathe(geo, BLACK, [(21.6, -2), (21.6, 2), (20.6, 3), (12, 2.4), (9.2, 2.4), (8, 2.6), (0.1, 2.6)], at, 40)
         for t in (45, 135, 225, 315):
             prism(geo, 'rubber', at @ Matrix.Rotation(math.radians(t), 4, 'Z'), 9.4, 21.2, -0.25, 0.25, 2.2, 2.9, 0.05)
-        words = {'left': (('+', 0, 13), ('-', 0, -13), ('<', -14, 0), ('>', 14, 0), ('MODE', 0, 0)), 'right': (('^', 0, 13), ('v', 0, -13), ('<', -14, 0), ('>', 14, 0), ('OK', 0, 0))}[side]
-        for w, x, y in words:
-            text(geo, at @ Matrix.Translation((x, y, 3.5 if abs(x) + abs(y) == 0 else 2.7)), w, 3.4 if len(w) > 1 else 6)
+        more.label(geo, at @ Matrix.Translation((0, 0, 2.95)), 'wheel-key-sound' if side == 'left' else 'wheel-key-display')
+        lathe(geo, 'rubber', [(9.3, 2.0), (9.3, 3.0), (9.0, 3.0), (9.0, 2.0)], at, 40)
         key(f'wheel-key-round-{side}', at, geo)
-        for k, (loop, words) in enumerate(((keys[0], ('VOICE',) if side == 'left' else ('BACK',)), (keys[1], ('CALL', 'END') if side == 'left' else ('TRIP', 'DIST')))):
+        for k, (loop, words) in enumerate(((keys[0], 'wheel-key-voice' if side == 'left' else 'wheel-key-back'), (keys[1], 'wheel-key-phone' if side == 'left' else 'wheel-key-trip'))):
             c = np.mean(loop, 0)
             at = flat(21.5, s * c[0], c[1])
             geo = Geo()
-            more.body(geo, 'plastic-gray', at, fillet([(s * (x - c[0]) * 0.94, (y - c[1]) * 0.94) for x, y in loop], 2.5), -4, 3, 1.2)
-            for i, w in enumerate(words):
-                text(geo, at @ Matrix.Translation((0, (0 if len(words) == 1 else 6.5 - 13 * i), 3)), w, 3.6)
-            if len(words) > 1:
+            more.body(geo, SILVER, at, fillet([(s * (x - c[0]) * 0.94, (y - c[1]) * 0.94) for x, y in loop], 2.5), -4, 3, 1.2)
+            more.label(geo, at @ Matrix.Translation((0, 0, 3)), words)
+            if k:
                 prism(geo, 'rubber', at, -9.5, 9.5, -0.3, 0.3, 2.6, 3.1, 0.05)
             key(f'wheel-key-{"upper" if k == 0 else "lower"}-{side}', at, geo)
 
@@ -106,11 +104,17 @@ def airbag():
     rows = dome(line, 30, 0.1, 80)
     foot = [flat(4) @ Vector((x, y, 0)) for x, y in line]
     loft(geo, SOFT, [foot, *rows], (True, True))
-    # An oval ring where the emblem is, without a sign.
-    ring = [flat(37.2) @ Vector((33 * math.cos(t), 20 * math.sin(t) + 14, 1.5 - 0.0012 * (33 * math.cos(t)) ** 2)) for t in np.linspace(0, 2 * math.pi, 41)]
-    path = more.along(ring, 5)
-    loft(geo, 'chrome', [[p + a * 2.6 * math.cos(t) + b * 1.6 * math.sin(t) for t in np.linspace(0, 2 * math.pi, 8, endpoint=False)] for p, a, b, *_ in path])
-    text(geo, flat(36.4, 0, -62), 'SRS AIRBAG', 5, BLACK)
+    # Toyota's emblem: a wide oval, a flat one in its upper half, and a narrow one that crosses both.
+    lies = lambda x, y: flat(37.4 + 1.2 - 0.0011 * x * x - 0.0008 * (y - 14) ** 2, x, y).translation
+    lathe(geo, BLACK, [(33, -1.4), (32, 0.2), (0.1, 1.2)], flat(36.6, 0, 14) @ Matrix.Diagonal((1, 0.66, 1, 1)), 48)
+    for a, b, y, thick in ((33, 21.5, 14, 2.9), (24, 8.2, 24.6, 1.9), (8.4, 20, 14.6, 1.9)):
+        path = more.along([lies(a * math.cos(t), y + b * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 61)], 3)
+        loft(geo, 'chrome', [[p + u * thick * math.cos(t) + v * thick * 0.62 * math.sin(t) for t in np.linspace(0, 2 * math.pi, 12, endpoint=False)] for p, u, v, *_ in path], (False, False))
+    # Pressed into the skin below it: the airbag's letters and the horn's sign.
+    text(geo, flat(36.6, 0, -40), 'SRS', 5.4, BLACK)
+    text(geo, flat(36.3, 0, -48), 'AIRBAG', 5.4, BLACK)
+    for line in ([(-5, -58), (-1, -58), (4, -55), (4, -63), (-1, -60), (-5, -60), (-5, -58)], [(-3.4, -60), (-3.4, -63.6), (0, -63.6), (0, -60.4)]):
+        tube(geo, BLACK, [flat(36, x, y).translation for x, y in line], 0.4, 2, 6)
     here = flat(14) @ Matrix.Rotation(math.pi, 4, 'Y')
     more.housing(geo, here, fillet([(-48, -48), (48, -48), (52, 40), (-52, 40)], 10), 0, 15, 'steel-galvanized', 4, 6, 2, [(-52, 0), (52, 0)], 6, (0, 0), 3, '', 'steel-galvanized')
     more.plug(geo, here @ Vector((30, 20, 15)), here.to_3x3() @ Vector((0, 0, 1)), here.to_3x3() @ Vector((0, 1, 0)), 16, 10, 9, 'plastic-yellow', 2, tail=8)
@@ -166,7 +170,7 @@ def column():
         geo = Geo()
         loft(geo, GRAIN, [a + b[::-1] for a, b in zip(rows, inner)])
         for d in (76, 170):
-            more.boss(geo, BLACK, at(d, 0, s * 18 - 6) @ Matrix.Rotation(-s * math.pi / 2, 4, 'X'), 0, 0, 14, 4)
+            more.boss(geo, BLACK, at(d, 0, s * 18 - 6) @ Matrix.Rotation(-s * math.pi / 2, 4, 'X'), 0, 0, 8, 4)
         more.raised(geo, BLACK, at(120, 0, s * 47 * 0.94 - 6 - s * 1.5) @ Matrix.Rotation(s * math.pi / 2, 4, 'X'), '>PP<', 6)
         node(f'column-cover-{half}', root, at(120, 0, s * 30).translation, more.has(more.clip(geo, BLACK, at(100, 52, -6)), 'molding'), out=[0, s * 0.14, -0.04])
     geo = Geo()
@@ -195,7 +199,10 @@ def column():
             ring = path[0] + way * long * d
             lathe(geo, GRAIN, [(10.2, -3), (10.6, -2), (10.6, 2), (10.2, 3), (9, 3)], more.facing(ring, way), 24)
         sees = more.facing(path[0] + way * long * 0.71 + front * 9.9, front, way if way.y < 0 else -way)
-        text(geo, sees, words, 5)
+        if name == 'cruise':
+            more.label(geo, sees, 'stalk-cruise', 27)
+        else:
+            text(geo, sees, words, 5)
         node(f'look-stalk-{name}', f'stalk-{name}', root_at.translation, more.has(geo, 'molding'))
 
 

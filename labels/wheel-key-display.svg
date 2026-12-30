@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 42">
+	<metadata>{"what": "Round keys on the steering wheel’s right: the instruments’ display", "read": "real", "source": "cabin/uk-1-big.jpg", "size": "by the key in the model, ± 1 mm", "clear": true, "dark": true}</metadata>
+	<circle cx="21" cy="21" r="1.2" fill="#d8dadc"/>
+	<path d="M17.8 9.4L21 6.4L24.2 9.4M17.8 32.6L21 35.6L24.2 32.6M9 17.8L6 21L9 24.2M33 17.8L36 21L33 24.2" fill="none" stroke="#d8dadc" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -218,7 +218,7 @@ def seat(side='left'):
     headrest(f'front-headrest-{side}', f'{name}-back', Back((HY, HZ), LEAN), (592, -8), X,
              [(28, 30), (110, 46), (190, 48), (250, 30)], [(28, -34), (110, -48), (200, -42), (250, -16)], [(28, 128), (110, 135), (180, 128), (250, 112)], round_=66)
     # The buckle rides on the seat's inner side.
-    buckle(f'front-buckle-{side}', f'{name}-cushion', (X - 261, HY - 85, HZ + 25), (X - 269, HY + 92, HZ + 62), stiff=True)
+    buckle(f'front-buckle-{side}', f'{name}-cushion', (X - 258, HY - 85, HZ + 25), (X - 265, HY + 92, HZ + 62), stiff=True)
 
 
 def controls():
@@ -285,7 +285,7 @@ def belts():
     geo = Geo()
     strip(geo, BELT, [(at[0] - 21, low, z), (at[0] - 20, low + 46, z), (inner(650), 650, z), (inner(900), 900, z), (inner(high, 5), high - 3, z), over])
     node('front-belt-left', 'front-seats', C(inner(900), 900, z), geo)
-    foot, top = Vector((X - 261, HY - 85, HZ + 25)), Vector((X - 269, HY + 92, HZ + 62))
+    foot, top = Vector((X - 258, HY - 85, HZ + 25)), Vector((X - 265, HY + 92, HZ + 62))
     worn('front-belt-left', 'front-seats', over, (inner(840, 16), 840, z + 10), (top, top - foot), (X + 298, HY - 70, HZ + 74), bow=96, chest=26, twist=(55, 88), hump=(0, 40, 170), low='front-seat-left-cushion')
 
 

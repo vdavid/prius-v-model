@@ -328,6 +328,10 @@ def pillars():
         face = strip_(st, 20, s)
         geo = panel(Geo(), face, GRAY, whole(face), (), (), 2.6, 3, uv=True, corner=8, clips=4, letters='>PP<', grid=20, step=11)
         node(f'pillar-front-{side}', ROOT, C(s * 640, 1200, 780), more.has(geo), out=[-s * 0.16, 0.02, -0.12])
+        # A block between it and the steel gives way when a head hits the cover.
+        geo = Geo()
+        more.body(geo, 'plastic-white', face.spot(110, face.long * 0.5, -4) @ Matrix.Rotation(math.pi, 4, 'Y'), rect(-34, 34, -8, 8, 3), 0, 9, 1)
+        node(f'pillar-front-spacer-{side}', ROOT, C(s * 620, 1240, 700), more.has(geo, 'molding', 'ribs', 'shape'), out=[-s * 0.1, 0.02, -0.08])
         f = lambda y: edge(FRONT, 1, y, lambda p: p[2] > 640 and 900 < p[1] < 1180)
         low = lambda z, y: shape.ring(shape.at(z, y)[None], -74)[0][0]
         st = [(f(1165) + [-12, 0, 5], up(758)), (f(1120) + [-12, 0, 5], low(790, 1120)), (f(1086) + [-12, 0, 5], low(806, 1086))]
