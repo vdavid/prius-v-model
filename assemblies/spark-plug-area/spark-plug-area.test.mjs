@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync, statSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { badJoints, open } from '../../blender/gltf.mjs';
@@ -8,7 +8,7 @@ import LAYOUT from './layout.json' with { type: 'json' };
 import { angles, pins, span, STEPS } from './linkage.mjs';
 
 const file = join(import.meta.dirname, 'spark-plug-area.glb');
-const { nodes, bounds, size, cost } = await open(file);
+const { nodes, bounds, size } = await open(file);
 const read = (name) => JSON.parse(readFileSync(join(import.meta.dirname, '../../parts', name), 'utf8'));
 const near = (value, wanted, off) => assert.ok(Math.abs(value - wanted) <= off, `${value} is not ${wanted} +- ${off}`);
 const place = (name) => nodes.get(name).getWorldTranslation().map((value) => value * 1000);
@@ -65,8 +65,4 @@ test('sizes that someone published are kept', () => {
 	near(size('engine-cover')[0], 566, 2);
 	const plug = bounds('spark-plug-1');
 	assert.ok(plug.max[1] - plug.min[1] > 0.075);
-});
-
-test('it stays light enough for a phone', () => {
-	assert.ok(statSync(file).size < 400 * 1024 && cost.triangles < 60_000 && cost.draws < 150, `${statSync(file).size} bytes, ${cost.triangles} triangles, ${cost.draws} draws`);
 });

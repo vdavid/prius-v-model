@@ -5,12 +5,18 @@ Finds parts that poke through each other, at rest and at both ends of every join
 
 It builds the assembly, but writes nothing. A depth is how far a corner of one mesh lies inside the other, in mm. At rest it
 lists every pair that isn't in the build's `MEANT`: pairs of how two names start. For a joint it lists what gets worse by moving, with
-the linear couplings followed.
+everything that's coupled to it (couplings.mjs has the rules).
+
+    … -- engine-core 0.3 --cycles
+
+A build's `CYCLES` names whole cycles: { 'one turn of the engine': [{ 'crankshaft-turn': 0 }, { 'crankshaft-turn': 5 }, …] }. Each pose is
+tried, and the worst depth of each pair is listed with the pose where it's worst.
 """
 import importlib.util
 import json
 import math
 import os
+import subprocess
 import sys
 
 import bpy
@@ -19,7 +25,9 @@ from mathutils.bvhtree import BVHTree
 
 sys.dont_write_bytecode = True
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-name, least = (sys.argv[sys.argv.index('--') + 1 :] + ['0.5'])[:2]
+args = sys.argv[sys.argv.index('--') + 1 :]
+cycles = '--cycles' in args
+name, least = ([one for one in args if one != '--cycles'] + ['0.5'])[:2]
 least = float(least)
 spec = importlib.util.spec_from_file_location('build', os.path.join(ROOT, 'assemblies', name, 'build.py'))
 module = importlib.util.module_from_spec(spec)
@@ -38,7 +46,7 @@ for thing in [thing for thing in bpy.data.objects if 'shape' in thing]:
 bpy.context.view_layer.update()
 
 with open(os.path.join(ROOT, 'parts/couplings.json'), encoding='utf8') as source:
-    couplings = [c for c in json.load(source) if c['type'] == 'linear']
+    couplings = json.load(source)
 meant = getattr(module, 'MEANT', [])
 joints = []
 for file in sorted(os.listdir(os.path.join(ROOT, 'parts'))):
@@ -135,49 +143,62 @@ def below(thing):
     return [thing, *(one for child in thing.children for one in below(child))]
 
 
-by_id = {j['id']: j for j in joints}
-
-
 def nodes_of(j):
     return [n for n in ([j['node']] if 'node' in j else j.get('nodes', [])) if n in things]
 
 
-def reach(j, by, found):
-    """Where a joint at `by` puts its node, and those of all joints that follow it."""
-    if j['joint'] == 'shrink':
-        axis, full = j['axis']['value'], j['full_mm']['value']
-        some = [abs(axis[0]), abs(axis[2]), abs(axis[1])]
-        for n in nodes_of(j)[:1]:
-            found[n] = rest[n] @ Matrix.Diagonal((*(1 - way * min(by / full, 0.999) for way in some), 1))
-        return found
-    axis, pitch = (j.get('axis') or {}).get('value'), (j.get('pitch_mm') or {}).get('value') if j['joint'] == 'screw' else 0
-    if axis and pitch is not None and j['joint'] in ('turn', 'slide', 'screw'):
-        way = Vector((axis[0], -axis[2], axis[1]))
-        slide = by if j['joint'] == 'slide' else by / 360 * pitch
-        # One of several equal ones is enough.
-        for n in nodes_of(j)[:1]:
-            found[n] = rest[n] @ Matrix.Translation(way * slide / 1000) @ Matrix.Rotation(math.radians(0 if j['joint'] == 'slide' else by), 4, way)
-    for c in couplings:
-        if c['input'] == j['id'] and c['output'] in by_id and c['ratio']['value'] is not None:
-            reach(by_id[c['output']], c['ratio']['value'] * by + c.get('offset', {'value': 0})['value'], found)
-    return found
+def poses(given):
+    """Where each set of joints puts the nodes, and all that follow them: couplings.mjs and motions.mjs know how."""
+    made = subprocess.run(['node', os.path.join(ROOT, 'blender/couplings.mjs'), '--poses'], input=json.dumps(given), capture_output=True, text=True, check=True)
+    return [{n: placed(n, one) for n, one in pose.items() if n in things} for pose in json.loads(made.stdout)]
 
 
-driven = {c['output'] for c in couplings if c['input'] in by_id and nodes_of(by_id[c['input']])}
+def placed(name, pose):
+    x, y, z = pose['slide']
+    sx, sy, sz = pose.get('scale', (1, 1, 1))
+    ax, ay, az = pose.get('about', (1, 0, 0))
+    move = Matrix.Translation((x, -z, y)) @ Matrix.Rotation(math.radians(pose.get('turn', 0)), 4, Vector((ax, -az, ay)))
+    return rest[name] @ move @ Matrix.Diagonal((sx, sz, sy, 1))
+
+
+def tried(moved):
+    """Which pairs are worse than at rest, with a pose."""
+    some = {thing.name for n in moved for thing in below(things[n]) if thing.type == 'MESH'}
+    solids = {**still, **{one: Solid(things[one], world(things[one], moved)) for one in some}}
+    return {pair: d for pair, d in pairs(some, solids).items() if d > base.get(pair, 0) + least} if some else {}
+
+
+if cycles:
+    for title, given in getattr(module, 'CYCLES', {}).items():
+        worst = {}
+        for joints_at, moved in zip(given, poses(given)):
+            for pair, d in tried(moved).items():
+                if d > worst.get(pair, (0,))[0]:
+                    worst[pair] = d, joints_at
+        print(f'{title}, {len(given)} poses: ' + ('fine' if not worst else ''))
+        for (a, b), (d, at) in sorted(worst.items(), key=lambda one: -one[1][0]):
+            print(f'  {d:5.1f} mm  {a} / {b}, at ' + ', '.join(f'{k} {v:g}' for k, v in at.items()))
+    sys.stdout.flush()
+    os._exit(0)
+
+by_id = {j['id']: j for j in joints}
+driven = set()
+for c in couplings:
+    if c.get('input') in by_id and nodes_of(by_id[c['input']]):
+        driven |= {c['output'], c.get('rod')}
+todo = []
 for j in joints:
     limits = j.get('limits') or {}
-    if not nodes_of(j) or j['id'] in driven:
+    if not nodes_of(j) or j['id'] in driven or j['joint'] not in ('turn', 'slide', 'screw', 'shrink'):
         continue
-    # A shaft without limits is tried in eight places.
+    if not (j.get('axis') or {}).get('value') or j['joint'] == 'screw' and not (j.get('pitch_mm') or {}).get('value'):
+        continue
+    # A shaft without limits is tried in eight places. Of several equal nodes, one is enough.
     ends = [limits[k] for k in ('min', 'max') if limits.get(k)] or ([45 * k + 9 for k in range(8)] if j['joint'] == 'turn' and 'min' not in limits else [])
-    for by in ends:
-        moved = reach(j, by, {})
-        some = {thing.name for n in moved for thing in below(things[n]) if thing.type == 'MESH'}
-        if not some:
-            continue
-        solids = {**still, **{one: Solid(things[one], world(things[one], moved)) for one in some}}
-        worse = {pair: d for pair, d in pairs(some, solids).items() if d > base.get(pair, 0) + least}
-        print(f'{j["id"]} at {by:g}: ' + ('fine' if not worse else ''))
-        for (a, b), d in sorted(worse.items(), key=lambda one: -one[1]):
-            print(f'  {d:5.1f} mm  {a} / {b}, at rest {base.get((a, b), 0):.1f}')
+    todo += [(j['id'], j['id'] if 'node' in j else f'{j["id"]}/{nodes_of(j)[0]}', by) for by in ends]
+for (title, joint, by), moved in zip(todo, poses([{joint: by} for _, joint, by in todo])):
+    worse = tried(moved)
+    print(f'{title} at {by:g}: ' + ('fine' if not worse else ''))
+    for (a, b), d in sorted(worse.items(), key=lambda one: -one[1]):
+        print(f'  {d:5.1f} mm  {a} / {b}, at rest {base.get((a, b), 0):.1f}')
 sys.stdout.flush()

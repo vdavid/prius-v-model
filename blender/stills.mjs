@@ -6,7 +6,7 @@
  *
  * The single pictures go to blender/.out/<assembly>/ (not in git). The shots are in assemblies/<assembly>/shots.mjs, `SHOTS`:
  * `{ name, from, at?, roll?, fov?, hide?: [nodes], fade?: { node: opacity }, apart?: 0..1, color?: { node: color },
- * joints?: { joint id: deg or mm } (from the parts list), width?, height?, background?, place?: 'studio' | 'outdoor', light?: true
+ * joints?: { joint id: deg or mm } (from the parts list; what's coupled to them follows), width?, height?, background?, place?: 'studio' | 'outdoor', light?: true
  * (the phone's materials), takeOff?: [parts] (held beside their place, and what comes off before them is gone), alsoOff?: [parts],
  * right?: [nodes] (also their right-side copies, by the assembly's own right.mjs), ground?: false (no floor to cast a shadow on), material?: { node: material } }`.
  * Places are the file's own, in meters. `apart` moves each part along its `extras.out`.
@@ -14,7 +14,8 @@
 import { mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { withPage } from './browser.mjs';
-import { poseOf, takenOff } from './motions.mjs';
+import { follow } from './couplings.mjs';
+import { motions, nodesOf, poseOf, takenOff } from './motions.mjs';
 
 const page = `<!doctype html><script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
 <canvas id=c></canvas><script type="module">
@@ -58,7 +59,9 @@ window.shoot = async ({ name, from, at = [0, 0, 0], roll = 0, fov = 26, hide = [
 	if (place === 'outdoor') scene.add(sky);
 	for (const one of hide) find(pack, one).visible = false;
 	pack.traverse((node) => node.userData.out && node.position.addScaledVector(new T.Vector3(...node.userData.out), apart));
-	for (const [one, { turn = 0, about = [1, 0, 0], slide = [0, 0, 0], scale = [1, 1, 1] }] of Object.entries(pose)) {
+	for (const [one, { maybe, turn = 0, about = [1, 0, 0], slide = [0, 0, 0], scale = [1, 1, 1] }] of Object.entries(pose)) {
+		// What only follows may be in another assembly's file.
+		if (maybe && !pack.getObjectByName(one)) continue;
 		const node = find(pack, one);
 		node.scale.multiply(new T.Vector3(...scale));
 		node.quaternion.setFromAxisAngle(new T.Vector3(...about), (turn * Math.PI) / 180);
@@ -139,13 +142,21 @@ window.ready = true;
 const root = join(import.meta.dirname, '..');
 const save = (path, data) => writeFileSync(path, Buffer.from(data, 'base64'));
 
+/** The pose of the joints in a shot, and of all that follow them. */
+function posed(joints) {
+	const all = motions();
+	const values = Object.entries(follow(joints)).filter(([id]) => nodesOf(all.get(id.split('/')[0]) ?? {}).length);
+	const given = poseOf(joints, all);
+	return Object.fromEntries(Object.entries(poseOf(Object.fromEntries(values), all)).map(([node, pose]) => [node, { ...pose, maybe: !given[node] }]));
+}
+
 /** Draws `shots` of the .glb `file` into `outdir`, and all of them into the picture `sheet`. */
 export async function stills(file, shots, outdir, { sheet, columns = shots.length > 4 ? 3 : 2, wide = columns === 3 ? 640 : 960 } = {}) {
 	mkdirSync(outdir, { recursive: true });
 	await withPage(page, { '/model.glb': file, '/assembly/right.mjs': join(dirname(file), 'right.mjs'), '/attach.mjs': join(root, 'factory/attach.mjs'), '/hardware.glb': join(root, 'assemblies/hardware/hardware.glb') }, async (tab) => {
 		for (const { joints = {}, takeOff = [], alsoOff = [], hide = [], ...shot } of shots) {
 			const { gone, out } = takenOff(takeOff, alsoOff);
-			save(join(outdir, `${shot.name.replace(': ', '-')}.webp`), await tab.evaluate((s) => window.shoot(s), { ...shot, hide: [...hide, ...gone], out, pose: poseOf(joints) }));
+			save(join(outdir, `${shot.name.replace(': ', '-')}.webp`), await tab.evaluate((s) => window.shoot(s), { ...shot, hide: [...hide, ...gone], out, pose: posed(joints) }));
 		}
 		if (sheet) save(sheet, await tab.evaluate((n, w) => window.sheet(n, w), columns, wide));
 	});

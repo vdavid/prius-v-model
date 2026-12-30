@@ -22,8 +22,39 @@ export function motions() {
 /** The nodes that a joint moves: one, or several equal ones that each move on their own. */
 export const nodesOf = ({ node, nodes = [] }) => (node ? [node, ...nodes] : nodes);
 
-/** How a joint that stands `by` deg or mm from rest places its node: `{ turn, about, slide, scale }`, the slide in meters. */
-export function place({ id, joint, axis, pitch_mm: pitch, full_mm: full }, by) {
+/** Where a place `along` a closed path lies, in mm. Straight between its points. */
+export function onPath(path, along) {
+	if (!path.lengths) {
+		let sum = 0;
+		const lengths = path.value.map((p, k) => (sum += Math.hypot(...p.map((value, i) => path.value[(k + 1) % path.value.length][i] - value))));
+		Object.defineProperty(path, 'lengths', { value: lengths });
+	}
+	const { lengths, value: points } = path;
+	const whole = lengths.at(-1);
+	const at = ((along % whole) + whole) % whole;
+	let k = 0;
+	for (let step = 1 << Math.floor(Math.log2(points.length)); step; step >>= 1) if (k + step <= points.length && lengths[k + step - 1] <= at) k += step;
+	const from = k ? lengths[k - 1] : 0;
+	const t = (at - from) / (lengths[k] - from || 1);
+	return points[k].map((value, i) => value + (points[(k + 1) % points.length][i] - value) * t);
+}
+
+/** Where link number `nth` of a chain stands: its first pin, and its angle around the chain's axis. */
+function link({ axis, path, pitch_mm: pitch }, along) {
+	const [a, b] = [onPath(path, along), onPath(path, along + pitch.value)];
+	const [x, y, z] = axis.value;
+	const way = b.map((value, i) => value - a[i]);
+	// The two directions across the axis, in the order that makes a turn from one to the other positive.
+	const [p, q] = Math.abs(x) > 0.5 ? [way[1], way[2] * x] : Math.abs(y) > 0.5 ? [way[2], way[0] * y] : [way[0], way[1] * z];
+	return { at: a, angle: (Math.atan2(q, p) * 180) / Math.PI };
+}
+
+/** How a joint that stands `by` deg or mm from rest places its node, the `nth` of its nodes: `{ turn, about, slide, scale }`, the slide in meters. */
+export function place({ id, joint, axis, path, pitch_mm: pitch, full_mm: full }, by, nth = 0) {
+	if (joint === 'path') {
+		const [rest, now] = [0, by].map((far) => link({ axis, path, pitch_mm: pitch }, nth * pitch.value + far));
+		return { turn: now.angle - rest.angle, about: axis.value, slide: now.at.map((value, i) => (value - rest.at[i]) / 1000) };
+	}
 	// Never quite 0: a shape without any thickness has no normals.
 	if (joint === 'shrink') return { slide: [0, 0, 0], scale: axis.value.map((one) => 1 - Math.abs(one) * Math.min(by / full.value, 0.999)) };
 	if (!axis?.value || !['turn', 'slide', 'screw'].includes(joint)) throw new Error(`${id} isn't a turn, a slide, or a screw with an axis in the parts list`);
@@ -33,15 +64,14 @@ export function place({ id, joint, axis, pitch_mm: pitch, full_mm: full }, by) {
 }
 
 /** `{ joint id: how far, in deg or mm }` as the `pose` of stills.mjs. `'wheel-nut-screw/wheel-nut-front-1'` moves only one of several nodes. */
-export function poseOf(joints) {
-	const all = motions();
+export function poseOf(joints, all = motions()) {
 	return Object.fromEntries(
 		Object.entries(joints).flatMap(([id, by]) => {
 			const [name, only] = id.split('/');
 			const motion = all.get(name);
-			const nodes = motion && nodesOf(motion).filter((node) => !only || node === only);
-			if (!nodes?.length) throw new Error(`${id} has no node in the parts list`);
-			return nodes.map((node) => [node, place(motion, by)]);
+			const nodes = motion && nodesOf(motion);
+			if (!nodes?.some((node) => !only || node === only)) throw new Error(`${id} has no node in the parts list`);
+			return nodes.flatMap((node, nth) => (only && node !== only ? [] : [[node, place(motion, by, nth)]]));
 		})
 	);
 }

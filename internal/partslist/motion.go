@@ -18,6 +18,7 @@ type Joint struct {
 	Axis   *Fact    `json:"axis,omitempty"`
 	Pivot  *Fact    `json:"pivot,omitempty"`
 	Pitch  *Fact    `json:"pitch_mm,omitempty"`
+	Path   *Fact    `json:"path,omitempty"`    // the closed line that a chain's links follow
 	Full   *Fact    `json:"full_mm,omitempty"` // how thick it is at 0, for what shrinks
 	Limits *Limits  `json:"limits,omitempty"`
 	Why    string   `json:"why,omitempty"`
@@ -74,6 +75,9 @@ type Coupling struct {
 	Ratio  *Fact  `json:"ratio,omitempty"`
 	Offset *Fact  `json:"offset,omitempty"`
 	Points *Fact  `json:"points,omitempty"`
+	Like   string `json:"like,omitempty"` // another table, whose points this one uses
+	Every  *Fact  `json:"every,omitempty"`
+	Plus   string `json:"plus,omitempty"` // a joint whose value is added to the input
 
 	Rod         string `json:"rod,omitempty"`
 	CrankRadius *Fact  `json:"crank_radius,omitempty"`
@@ -88,9 +92,13 @@ type Coupling struct {
 	SunTeeth    *Fact  `json:"sun_teeth,omitempty"`
 	RingTeeth   *Fact  `json:"ring_teeth,omitempty"`
 	PlanetTeeth *Fact  `json:"planet_teeth,omitempty"`
+
+	Left      string `json:"left,omitempty"`
+	Right     string `json:"right,omitempty"`
+	SideTeeth *Fact  `json:"side_teeth,omitempty"`
 }
 
-var jointUnits = map[string]string{"turn": "deg", "screw": "deg", "ball": "deg", "slide": "mm", "shrink": "mm", "flex": "", "fixed": ""}
+var jointUnits = map[string]string{"turn": "deg", "screw": "deg", "ball": "deg", "slide": "mm", "shrink": "mm", "path": "mm", "flex": "", "fixed": ""}
 
 func (l *List) parts() []Part {
 	var out []Part
@@ -138,7 +146,12 @@ func (l *List) checkMotion(seen map[string]string, say sayer) {
 			}
 		}
 	}
-	ids, setBy := map[string]bool{}, map[string]string{}
+	ids, setBy, tables := map[string]bool{}, map[string]string{}, map[string]Coupling{}
+	for _, c := range l.Couplings {
+		if c.Type == "table" && c.Points != nil {
+			tables[c.ID] = c
+		}
+	}
 	for _, c := range l.Couplings {
 		where := "couplings.json " + c.ID
 		if !idShape.MatchString(c.ID) || ids[c.ID] {
@@ -222,16 +235,47 @@ func (l *List) checkMotion(seen map[string]string, say sayer) {
 			joint("input", c.Input)
 			joint("output", c.Output)
 			sets(c.Output)
-			if c.Points == nil {
+			if c.Plus != "" {
+				joint("plus", c.Plus)
+			}
+			if c.Phase != nil {
+				number("phase", c.Phase, false)
+			}
+			points := c.Points
+			if c.Like != "" {
+				if points != nil {
+					say(where, "it has points of its own, so drop like")
+				}
+				if points = tables[c.Like].Points; points == nil {
+					say(where, "like: no table %q with points", c.Like)
+					break
+				}
+			}
+			if points == nil {
 				say(where, "points is missing")
+				break
+			}
+			if c.Every != nil && !around(points.Value, number("every", c.Every, true)) {
+				say(where, "every: the points have to go from 0 to it, and end where they start")
+			}
+			if c.Like != "" {
 				break
 			}
 			l.checkFact(where, "points", c.Points, say)
 			if list, ok := c.Points.Value.([]any); c.Points.Value != nil && (!ok || !rising(list)) {
 				say(where, "points: use two or more [input, output] pairs, with the input going up")
 			}
+		case "differential":
+			for field, id := range map[string]string{"left": c.Left, "right": c.Right, "carrier": c.Carrier} {
+				joint(field, id, "turn")
+			}
+			if c.Planet != "" {
+				joint("planet", c.Planet, "turn")
+				number("side_teeth", c.SideTeeth, true)
+				number("planet_teeth", c.PlanetTeeth, true)
+			}
 		default:
-			say(where, "type %q: use linear, crank-slider, planetary, or table", c.Type)
+			say(where, "type %q: use linear, crank-slider, planetary, differential, or table", c.Type)
 		}
 	}
 }
@@ -241,6 +285,16 @@ func limitsMax(l *Limits) json.RawMessage {
 		return nil
 	}
 	return l.Max
+}
+
+// around says whether a table can start over after `every`.
+func around(points any, every float64) bool {
+	list, _ := points.([]any)
+	if !rising(list) {
+		return false
+	}
+	first, last := list[0].([]any), list[len(list)-1].([]any)
+	return first[0] == 0.0 && last[0] == every && first[1] == last[1]
 }
 
 func rising(points []any) bool {
@@ -263,7 +317,7 @@ func rising(points []any) bool {
 func (l *List) checkJoint(where string, p Part, j Joint, seen map[string]string, say sayer) {
 	unit, ok := jointUnits[j.Kind]
 	if !ok {
-		say(where, "joint %q: use turn, slide, screw, ball, shrink, flex, or fixed", j.Kind)
+		say(where, "joint %q: use turn, slide, screw, ball, shrink, path, flex, or fixed", j.Kind)
 		return
 	}
 	for _, id := range []string{j.To, j.AlsoTo} {
@@ -328,6 +382,11 @@ func (l *List) checkJoint(where string, p Part, j Joint, seen map[string]string,
 			}
 		}
 	}
+	if j.Kind == "path" {
+		l.checkPath(where, j, say)
+	} else if j.Path != nil {
+		say(where, "path is only for a chain's links")
+	}
 	if j.Kind == "shrink" {
 		if j.Full == nil {
 			say(where, "full_mm is missing: how thick it is when new")
@@ -361,6 +420,40 @@ func (l *List) checkJoint(where string, p Part, j Joint, seen map[string]string,
 		if j.Limits.Basis == "" {
 			say(where, "limits has no basis")
 		}
+	}
+}
+
+// checkPath holds a chain to its line: as long as all its links together, so that it closes.
+func (l *List) checkPath(where string, j Joint, say sayer) {
+	if j.Path == nil || j.Pitch == nil {
+		say(where, "a path needs path, the closed line in mm, and pitch_mm, from one link to the next")
+		return
+	}
+	l.checkFact(where, "path", j.Path, say)
+	l.checkFact(where, "pitch_mm", j.Pitch, say)
+	list, _ := j.Path.Value.([]any)
+	pitch, _ := j.Pitch.Value.(float64)
+	if len(list) < 3 || pitch <= 0 {
+		say(where, "path: use three or more [x, y, z] in mm, and a pitch above 0")
+		return
+	}
+	long := 0.0
+	last, ok := triple(list[len(list)-1])
+	if !ok {
+		say(where, "path: use [x, y, z] in mm")
+		return
+	}
+	for _, p := range list {
+		at, ok := triple(p)
+		if !ok {
+			say(where, "path: use [x, y, z] in mm")
+			return
+		}
+		long += math.Hypot(math.Hypot(at[0]-last[0], at[1]-last[1]), at[2]-last[2])
+		last = at
+	}
+	if n := float64(len(j.Moves())); n > 0 && math.Abs(long-n*pitch) > 0.002*long {
+		say(where, "the path is %.1f mm long, but %v links of %v mm are %.1f", long, n, pitch, n*pitch)
 	}
 }
 

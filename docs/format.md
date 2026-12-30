@@ -65,6 +65,7 @@ A list, since a part can move in more than one way. Each entry is a joint. This 
   - `screw`: around `axis`, in `deg`, and along it by `pitch_mm` per turn (a fact). A right-hand thread has a positive pitch: point the axis out of the hole, and positive turns unscrew it. Only a left-hand thread is negative, and its `why` says "left-hand".
   - `ball`: any way around the pivot. `limits.max` is the biggest tilt from rest. `axis` is optional: the direction the tilt is counted from.
   - `shrink`: it gets thinner along `axis`, toward the node's origin, in `mm`. `full_mm` (a fact) is how thick it is at 0, so the node is scaled by `1 − by / full_mm`. A brake lining.
+  - `path`: a chain. Its links, all of them in `nodes` and in their order, go around a closed line, in `mm`. `path` (a fact) has the line's points in mm, in the axes of the links' parent, and `pitch_mm` is from one link to the next, so the line is as long as all links together. The first link's first pin is at the first point, and each link turns around `axis` to point at the next pin.
   - `flex`: it bends, like a hose, a boot, or a cable. No axis. `to` and `also_to` are its two ends.
   - `fixed`: it never moves against what it's attached to. The default without `motion`, so write it only when that's worth knowing.
 - `to`: the part or assembly it moves against. The `parent` when left out.
@@ -79,10 +80,16 @@ A list, since a part can move in more than one way. Each entry is a joint. This 
 
 `parts/couplings.json` is a list. Each names joints by id. A joint has at most one coupling that sets it. Angles in `deg`, slides and `shrink` in `mm`.
 
+**`blender/couplings.mjs` plays them**, for pictures, tests, `clash.py`, and any app: `follow({ 'crankshaft-turn': 90 })` gives every joint that follows, also backward through gears, and with `speeds` it takes rpm. What nobody sets: the car goes straight ahead, then it stands still, and then the engine is off.
+
 - **`linear`**: `output = ratio × input + offset`. `ratio` and `offset` are facts (`offset` is 0 when left out). For gears, chains, belts, and a rack and pinion (then `ratio` is in mm per deg). A minus turns the other way.
 - **`crank-slider`**: `input` is the crank's `turn`, `output` the piston's `slide`, `rod` (optional) the rod's `turn` around the piston pin. `crank_radius`, `rod_length` (mm), and `phase` (deg) are facts. `crank_offset` (mm, 0 when left out) is how far the cylinder's middle line passes beside the crank's axis: positive when it lies on the side that the crank pin swings to in the first quarter turn from the top, with `input` growing. With `a = input + phase`, `r` the radius, `l` the rod, and `e` the offset: the pin is `r·cos a + √(l² − (r·sin a − e)²)` above the crank's axis, `a = 0` points the crank along the cylinder, and the slide is that minus its value at `input = 0`.
 - **`planetary`**: `sun`, `ring`, and `carrier` are joints, `sun_teeth` and `ring_teeth` facts. Any two set the third: `sun_teeth × sun + ring_teeth × ring = (sun_teeth + ring_teeth) × carrier`. The carrier has no teeth of its own. `planet` and `planet_teeth` are optional, for drawing the small gears.
-- **`table`**: `points` is a fact, a list of `[input, output]` pairs with straight lines between. For whatever isn't linear, such as the steering arms and the suspension.
+- **`differential`**: `left`, `right`, and `carrier` are joints. Any two set the third: `left + right = 2 × carrier`. `planet`, `side_teeth`, and `planet_teeth` are optional, for the small gears on their pin: `(left − carrier) × side_teeth / planet_teeth`.
+- **`table`**: `points` is a fact, a list of `[input, output]` pairs with straight lines between. For whatever isn't linear, such as the steering arms, the suspension, and cams.
+    - `every` (a fact): it starts over after that much input. A cam: 360. The points go from 0 to it, and end where they start.
+    - `phase` (a fact) is added to the input, and `plus` names a joint whose value is added as well, such as the shift of a variable camshaft.
+    - `like` instead of `points`: the id of a table whose points this one uses. Four cylinders need one curve.
 
 Every coupling has an `id`, a `type`, and a `why` in plain words.
 
