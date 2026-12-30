@@ -1,0 +1,16 @@
+{
+	"name": "prius-v-model-blender",
+	"private": true,
+	"type": "module",
+	"packageManager": "pnpm@11.1.2",
+	"dependencies": {
+		"@gltf-transform/core": "4.5.1",
+		"@gltf-transform/extensions": "4.5.1",
+		"@gltf-transform/functions": "4.5.1",
+		"meshoptimizer": "1.3.0"
+	},
+	"devDependencies": {
+		"puppeteer-core": "26.3.0",
+		"three": "0.188.0"
+	}
+}

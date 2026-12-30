@@ -1,0 +1,167 @@
+/**
+ * Fits sizes and cameras to points read off photos, then draws the model from the same places:
+ *
+ *   node blender/photos.mjs hybrid-battery             # the sizes with their errors, and the worst points
+ *   node blender/photos.mjs hybrid-battery --draw      # and beside/over each photo, in private/compare/<assembly>/
+ *
+ * assemblies/<assembly>/photos.mjs exports:
+ * - `ORIGIN`: the place in the build's frame (mm: X rear, Y right, Z up) that is the file's origin
+ * - `SIZES`: { name: a first guess in mm }, what to find out
+ * - `PHOTOS`: { file: { size: [w, h], eye: [mm], at: [mm], lens?: px, shot?: {hide, pose, ...}, points: { name: [x, y, (sizes) => [X, Y, Z]] } } }
+ *
+ * The photos themselves stay in the gitignored private/photos/<assembly>/. Fix the scale with one published size: use its number
+ * in the points, and leave it out of `SIZES`.
+ */
+import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { withPage } from './browser.mjs';
+import { assembly, stills } from './stills.mjs';
+
+const root = resolve(import.meta.dirname, '..');
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+
+/** A camera is [eye x, y, z in m, yaw, pitch, roll, focal length in 1,000 px]. */
+function axes([, , , yaw, pitch]) {
+	const ahead = [Math.cos(yaw) * Math.cos(pitch), Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch)];
+	const right = [Math.sin(yaw), -Math.cos(yaw), 0];
+	const up = [right[1] * ahead[2] - right[2] * ahead[1], right[2] * ahead[0] - right[0] * ahead[2], right[0] * ahead[1] - right[1] * ahead[0]];
+	return { ahead, right, up };
+}
+
+function project(camera, [w, h], place) {
+	const { ahead, right, up } = axes(camera);
+	const d = place.map((value, k) => value - camera[k] * 1000);
+	const f = (camera[6] * 1000) / dot(d, ahead);
+	const [x, y, c, s] = [dot(d, right) * f, dot(d, up) * f, Math.cos(camera[5]), Math.sin(camera[5])];
+	return [w / 2 + c * x - s * y, h / 2 - (s * x + c * y)];
+}
+
+function start({ size: [w], eye, at, lens }) {
+	const d = at.map((value, k) => value - eye[k]);
+	// A phone's main camera sees about 70 degrees across.
+	return [...eye.map((v) => v / 1000), Math.atan2(d[1], d[0]), Math.atan2(d[2], Math.hypot(d[0], d[1])), 0, (lens ?? w * 0.72) / 1000];
+}
+
+function invert(matrix) {
+	const n = matrix.length;
+	const rows = matrix.map((row, i) => [...row, ...row.map((_, k) => +(i === k))]);
+	for (let i = 0; i < n; i++) {
+		let best = i;
+		for (let r = i; r < n; r++) if (Math.abs(rows[r][i]) > Math.abs(rows[best][i])) best = r;
+		[rows[i], rows[best]] = [rows[best], rows[i]];
+		const pivot = rows[i][i];
+		rows[i] = rows[i].map((value) => value / pivot);
+		for (let r = 0; r < n; r++) if (r !== i) {
+			const factor = rows[r][i];
+			if (factor) rows[r] = rows[r].map((value, k) => value - factor * rows[i][k]);
+		}
+	}
+	return rows.map((row) => row.slice(n));
+}
+
+/** Returns the sizes, how sure each is, the cameras, and every point's miss in pixels of a 1,600 px wide photo. */
+export function fit({ SIZES, PHOTOS }) {
+	const names = Object.keys(SIZES);
+	const photos = Object.entries(PHOTOS);
+	const first = photos.map(([, photo]) => start(photo));
+	const sizesIn = (v) => Object.fromEntries(names.map((name, i) => [name, v[first.length * 7 + i] * 100]));
+	const misses = (v) => {
+		const sizes = sizesIn(v);
+		const out = [];
+		photos.forEach(([, { size, points }], k) => {
+			for (const [x, y, where] of Object.values(points)) {
+				const [a, b] = project(v.slice(k * 7, k * 7 + 7), size, where(sizes));
+				out.push(((a - x) * 1600) / size[0], ((b - y) * 1600) / size[0]);
+			}
+		});
+		// Mild pulls: a photo with few points would else trade its lens against its distance.
+		photos.forEach((_, k) => out.push(Math.log(Math.abs(v[k * 7 + 6]) / first[k][6]) * 30));
+		names.forEach((name) => out.push((sizes[name] - SIZES[name]) * 0.05));
+		return out;
+	};
+	let v = [...first.flat(), ...names.map((name) => SIZES[name] / 100)];
+	let now = misses(v);
+	const cost = (list) => list.reduce((sum, value) => sum + value * value, 0);
+	let damping = 1;
+	let normal;
+	for (let round = 0; round < 400; round++) {
+		const slopes = v.map((_, j) => {
+			const moved = [...v];
+			moved[j] += 1e-5;
+			return misses(moved).map((value, i) => (value - now[i]) / 1e-5);
+		});
+		normal = slopes.map((a) => slopes.map((b) => a.reduce((sum, value, i) => sum + value * b[i], 0)));
+		const pull = slopes.map((a) => -a.reduce((sum, value, i) => sum + value * now[i], 0));
+		const inverse = invert(normal.map((row, i) => row.map((value, k) => (i === k ? value * (1 + damping) + 1e-9 : value))));
+		const next = v.map((value, i) => value + inverse[i].reduce((sum, w, k) => sum + w * pull[k], 0));
+		const then = misses(next);
+		if (cost(then) < cost(now)) {
+			const done = cost(now) - cost(then) < 1e-7 * cost(now);
+			[v, now, damping] = [next, then, Math.max(damping / 3, 1e-9)];
+			if (done) break;
+		} else if ((damping *= 4) > 1e9) break;
+	}
+	const spread = cost(now) / Math.max(1, now.length - v.length);
+	const inverse = invert(normal);
+	const sizes = Object.entries(sizesIn(v)).map(([name, value], i) => ({ name, guess: SIZES[name], value, error: Math.sqrt(inverse[first.length * 7 + i][first.length * 7 + i] * spread) * 100 }));
+	let i = 0;
+	const points = photos.flatMap(([photo, one]) => Object.keys(one.points).map((name) => ({ photo, name, miss: Math.hypot(now[i++], now[i++]) })));
+	return { sizes, points, cameras: photos.map(([photo], k) => ({ photo, camera: v.slice(k * 7, k * 7 + 7) })) };
+}
+
+/** A fitted camera as a shot of stills.mjs. */
+function shotOf(camera, { size: [width, height], shot }, origin) {
+	const place = ([x, y, z]) => [(origin[1] / 1000 - y), z - origin[2] / 1000, origin[0] / 1000 - x];
+	const { ahead } = axes(camera);
+	const eye = camera.slice(0, 3);
+	return { from: place(eye), at: place(eye.map((value, k) => value + ahead[k])), roll: -camera[5], fov: (2 * Math.atan(height / 2 / (camera[6] * 1000)) * 180) / Math.PI, width, height, ...shot };
+}
+
+const overlay = `<!doctype html><script>
+const load = async (url) => createImageBitmap(await (await fetch(url)).blob());
+window.pair = async (k) => {
+	const [photo, model] = await Promise.all([load('/photo-' + k), load('/model-' + k)]);
+	const [w, h] = [800, Math.round((800 * photo.height) / photo.width)];
+	const canvas = new OffscreenCanvas(w * 3, h);
+	const pen = canvas.getContext('2d');
+	pen.drawImage(photo, 0, 0, w, h);
+	pen.drawImage(photo, w, 0, w, h);
+	pen.globalAlpha = 0.5;
+	pen.drawImage(model, w, 0, w, h);
+	pen.globalAlpha = 1;
+	pen.drawImage(model, w * 2, 0, w, h);
+	return new Uint8Array(await (await canvas.convertToBlob({ type: 'image/webp', quality: 0.85 })).arrayBuffer()).toBase64();
+};
+window.ready = true;
+</script>`;
+
+if (import.meta.filename === process.argv[1]) {
+	const [name, draw] = process.argv.slice(2);
+	const { folder, file } = assembly(name);
+	const told = await import(join(folder, 'photos.mjs'));
+	const { sizes, points, cameras } = fit(told);
+	for (const { name: size, guess, value, error } of sizes) console.log(`${size.padEnd(14)} ${guess} -> ${value.toFixed(0)} +- ${Math.max(1, error).toFixed(0)}`);
+	const mean = Math.sqrt(points.reduce((sum, { miss }) => sum + miss * miss, 0) / points.length);
+	console.log(`${points.length} points in ${cameras.length} photos, ${mean.toFixed(1)} px off on average, at 1,600 px across. The worst:`);
+	for (const { photo, name: point, miss } of points.toSorted((a, b) => b.miss - a.miss).slice(0, 6)) console.log(`  ${miss.toFixed(0).padStart(3)} px  ${photo}: ${point}`);
+	if (draw === '--draw') {
+		const out = join(root, 'private/compare', name);
+		mkdirSync(out, { recursive: true });
+		const files = {};
+		const shots = cameras.map(({ photo, camera }, k) => {
+			files[`/photo-${k}`] = join(root, 'private/photos', name, photo);
+			files[`/model-${k}`] = join(out, `model-${k}.webp`);
+			if (!existsSync(files[`/photo-${k}`])) throw new Error(`Missing ${files[`/photo-${k}`]}`);
+			return { name: `model-${k}`, ...shotOf(camera, told.PHOTOS[photo], told.ORIGIN) };
+		});
+		await stills(file, shots, out);
+		await withPage(overlay, files, async (tab) => {
+			for (const [k, { photo }] of cameras.entries()) {
+				const path = join(out, photo.replace(/\.\w+$/, '.webp'));
+				writeFileSync(path, Buffer.from(await tab.evaluate((n) => window.pair(n), k), 'base64'));
+				console.log(`photo, both, model: ${path}`);
+			}
+		});
+		for (const k of cameras.keys()) rmSync(join(out, `model-${k}.webp`));
+	}
+}
