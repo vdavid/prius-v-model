@@ -13,4 +13,5 @@ The heater box with evaporator, heater core, electric heater, four flaps, and tw
 - **The box's outside** follows our drawing and a photo of a regular Prius without its dashboard, ± 30 mm. **Its inside is how such boxes work**, and nobody shows this one: grade `show`. So are the flaps' number, their pivots, and the grooved wheel, whose link to the flaps' arms isn't drawn.
 - Which of the two servo motors on the driver's side does what is a guess by their gears.
 - **The electric heater is in this car**: Toyota's lookup by chassis number has it, for cold area equipment. 495 W, by its label.
-- **The body's wall needs openings** that it doesn't have yet: heater pipes 48 x 94 around (150, 743), expansion valve 40 x 66 around (-126, 792), and a hole of 26 in the floor at (-245, 290, 1003) for the drain.
+- **The body's wall has two openings for it** (assemblies/body-shell), around the heater's pipes and the expansion valve. The drain's hole in the floor isn't drawn.
+- **The evaporator's upper tank is one room here.** In a real one a wall splits it, or the refrigerant would take the short way.

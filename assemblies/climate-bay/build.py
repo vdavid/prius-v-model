@@ -386,6 +386,7 @@ def sensor():
     place = toward((BLOCK[0], BLOCK[1] + 19.5, BLOCK[2] - 9), (0, 1, 0))
     D.hexhead(g, place, 22, 9, mat=ALU)
     revolve(g, ALU, [(2, -8), (5.2, -8), (5.2, 0), (2, 0)], place, 20)
+    drum(g, ALU, place @ V((0, 0, -7)), (0, 1, 0), 2.4, 6, 0.2, 14)
     lathe(g, BLACK, [(10, 9), (10, 14), (9, 15), (9, 34), (8, 35)], place, 28)
     return D.has(g, 'plug', 'machined', 'molding', 'bosses', 'letters')
 

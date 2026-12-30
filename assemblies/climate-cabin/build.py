@@ -104,6 +104,7 @@ def heater_case():
         wall(g, [(c['back'], c['low'] + 4), (c['back'] + 4, c['low']), (867, c['low'])], x[1], x[0])
     slope = [(c['back'], c['low'] + 5), (c['back'], c['bottom'])]
     wall(g, slope, c['half'] + T, -c['half'] - T)
+    wall(g, [(866.6, 534), (866.6, c['bottom'] - 0.4)], c['half'] + T, -c['half'] - T)
     for s in (1, -1):
         slab(g, CASE, [(c['back'], c['bottom']), (867, c['bottom']), (867, c['low'] + 1), (c['back'], c['low'] + 1)], T, side(s * c['half'] + (T if s > 0 else 0)), bevel=0.3)
     # Both side plates: holes for the fan's air, the pipes, the shafts, and the electric heater.
@@ -142,7 +143,7 @@ def heater_case():
         way = 1 if x > 0 else -1
         box(g, CASE, *sorted((x, x + way * 5)), 532, 535, 868, 1094, 0.6)
     # The feet of the wall in front of the defroster's opening, and the drain's nipple.
-    solid, bore = neck((-70, 503, 1012), (0, -1, 0), 17, 13, 14, 0.8, inward=2, deep=8)
+    solid, bore = neck((-70, 503, 1012), (0, -1, 0), 14, 11, 10, 0.4, inward=2, deep=8)
     vessel(g, CASE, [solid], [bore])
     return D.has(g, 'molding', 'ribs', 'bosses', 'clips', 'letters', 'sticker')
 
@@ -181,7 +182,8 @@ def evaporator():
     for y, way in ((high - 12, -1), (low + 12, 1)):
         tank(g, -w - 2, w + 2, y, z, 24, 2 * d, (way, xs, d - 6), bores=ways if way < 0 else ())
         for k in range(9):
-            box(g, ALU, -w + 12 + k * 28, -w + 14 + k * 28, y - 11, y + 11, z - d - 0.8, z + d + 0.8, 0.3)
+            for e in (-1, 1):
+                box(g, ALU, -w + 12 + k * 28, -w + 14 + k * 28, y - 8, y + 8, *sorted((z + e * (d - 0.4), z + e * (d + 0.8))), 0.3)
     for x in (-w - 1, w + 1):
         box(g, ALU, x - 0.7, x + 0.7, low + 20, high - 20, z - d + 1, z + d - 1, 0.3)
     # Pipes: out of the upper tank's end, through the side plate, and forward to the valve.
@@ -197,7 +199,7 @@ def evaporator():
     box(g, FOAM, -X + 1.5, X - 1.5, 508, 512, z - 14, z + 14, 1)
     for s in (1, -1):
         box(g, FOAM, *sorted((s * (w + 2.5), s * (X - 1))), 512, high - 26, z - 13, z + 13, 1)
-        box(g, FOAM, *sorted((s * (w + 2.5), s * (X - 1))), high - 26, 760, z - 13, z - 1 if s < 0 else z + 13, 1)
+        box(g, FOAM, *sorted((s * (w + 2.5), s * (X - 1))), high - 26, 760, z - 3.5 if s < 0 else z - 13, z + 1.5 if s < 0 else z + 13, 1)
     return D.has(g, 'casting', 'machined', 'pipe')
 
 
@@ -437,7 +439,7 @@ def blower_case():
     slab(g, CASE, strip([(1005, top - 3), (1012, top), (1102, top)]), x1 - x0, side(x1), bevel=0.3)
     slab(g, CASE, strip([(1070, low_), (1102, low_)]), x1 - x0, side(x1), bevel=0.3)
     for x in (x1 + T / 2, x0 + T / 2):
-        slab(g, CASE, [(1040, low_ - 1), (1102, low_ - 1), (1102, top + 1.2), (1020, top + 1.2)], T, side(x), bevel=0.3)
+        slab(g, CASE, [(1040, low_ - 1), (1102, low_ - 1), (1102, top + 1.2), (998, top + 1.2), (998, top - 8)], T, side(x), bevel=0.3)
     box(g, FOAM, x0 - 3, x1 + 3, top + 1.2, top + 10, 1090, 1105, 2)
     box(g, FOAM, x0 - 3, x1 + 3, low_ - 9, low_ - 1.2, 1090, 1105, 2)
     for x in (x0 - 9, x1 + 1.4):
@@ -641,10 +643,10 @@ def harness():
     D.taped(g, trunk, 9)
     for line in (P((206, 790, 1030), (206, 786, 1000), (205, 772, 960), (202, 768, 930), (196, 774, 908)), P((206, 790, 1030), (206, 800, 1052), (203, 800, 1074))):
         D.taped(g, line, 6)
-    front = P((196, 560, 1068), (188, 520, 1070), (150, 492, 1066), (60, 485, 1052), (-60, 488, 1050), (-160, 492, 1040), (-196, 540, 1020), (-215, 556, 1000), (-250, 545, 985))
+    front = P((196, 560, 1068), (190, 520, 1062), (152, 499, 1046), (60, 497.5, 1042), (-60, 497.5, 1042), (-160, 497, 1040), (-196, 540, 1020), (-215, 556, 1000), (-250, 545, 985))
     D.taped(g, front, 8)
     D.plug(g, (173, 529, 973), (0, -1, 0), (1, 0, 0), 24, 14, 20, CASE, 0)
-    for at, way in ((front[3], (1, 0, 0)), (trunk[2], (0, 1, 0.2)), (front[5], (1, 0, 0.1))):
+    for at, way in ((front[1], (0.6, 0.5, 0.4)), (trunk[2], (0, 1, 0.2)), (front[5], (1, 0, 0.1))):
         D.tie(g, at, way, 9)
     return D.has(g, 'tape', 'plug')
 
@@ -664,12 +666,12 @@ def cold_sensor():
 def drain_hose():
     """The evaporator's water runs over the tunnel to the passenger's side, and out through the floor."""
     g = Geo()
-    points = P((-70, 498, 1012), (-72, 486, 1012), (-88, 482, 1011), (-150, 482, 1009), (-214, 480, 1006), (-238, 462, 1004), (-245, 410, 1003), (-245, 340, 1003), (-245, 268, 1003))
-    return D.hose(g, points, 20, 1.6, clamps=None, sides=(True, False))
+    points = P((-70, 500, 1012), (-71, 493, 1011), (-80, 490.5, 1008), (-150, 490, 1004), (-216, 488, 1003), (-240, 468, 1003), (-245, 410, 1003), (-245, 340, 1003), (-245, 268, 1003))
+    return D.hose(g, points, 17, 1.4, clamps=None, sides=(True, False))
 
 
 def drain_grommet():
-    g = revolve(Geo(), RUB, [(10, -6), (13, -6), (13, -2.5), (17, -2.5), (17, 2.5), (10, 2.5)], toward((-245, 294, 1003), (0, 1, 0)), 28)
+    g = revolve(Geo(), RUB, [(8.4, -6), (13, -6), (13, -2.5), (17, -2.5), (17, 2.5), (8.4, 2.5)], toward((-245, 294, 1003), (0, 1, 0)), 28)
     return g
 
 
@@ -723,7 +725,7 @@ def build():
     n1, n2 = 20, 26
     geo = gear(Geo(), MODE['at'], X + 12.5, 7, wheel_outline(m * n1 / 2, n1, m, 0, a - 180 / n1, a - 180 / n1 + 360), 7, [(m * n1 / 2 - 5, 0, 359)])
     part('mode-servo-gear', root, (X + 10, MODE['at'][1], MODE['at'][0]), geo, moves=True, out=[0.14, 0, 0.03])
-    part('mode-servo', root, (X + 20, MODE['at'][1], MODE['at'][0]), servo(MODE['at'], X + 17, 1, -1.35, True), out=[0.24, 0, 0.03])
+    part('mode-servo', root, (X + 20, MODE['at'][1], MODE['at'][0]), servo(MODE['at'], X + 17, 1, 0.12, True), out=[0.24, 0, 0.03])
     geo = gear(Geo(), MODE['cam'], X + 10.5, 5, wheel_outline(m * n2 / 2, n2, m, 180 / n2, a + 180 - 180 / n2, a + 180 - 180 / n2 + 360), 6, [(m * n2 / 2 - 6, 20, 150), (m * n2 / 2 - 13, 150, 330)])
     part('mode-cam', root, (X + 8, MODE['cam'][1], MODE['cam'][0]), geo, moves=True, out=[0.1, 0, 0.03])
 

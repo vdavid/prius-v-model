@@ -100,7 +100,9 @@ def floor(geo):
         at_(*sorted((flip * 216, flip * 640)), 330, 880, 1108, 1116)
         at_(*sorted((flip * 188, flip * 700)), 250, 447, -372, -364)
         at_(*sorted((flip * 285, flip * 560)), 440, 447, -1500, -1290)
-    at_(-222, 222, 500, 880, 1108, 1116)
+    # The middle of that wall, with openings for the heater's pipes on the left and the expansion valve on the right (assemblies/climate-cabin).
+    for x0, x1, y0, y1 in ((-222, -146, 500, 880), (-146, -106, 500, 762), (-146, -106, 844, 880), (-106, 125, 500, 880), (125, 176, 500, 694), (125, 176, 792, 880), (176, 222, 500, 880)):
+        at_(x0, x1, y0, y1, 1108, 1116)
     at_(-190, 190, 338, 447, -372, -364)
     at_(-700, 700, 440, 447, -1010, -364)
     at_(-560, 560, 440, 447, -1300, -1010)
