@@ -4,10 +4,10 @@
 		"models": {
 			"assemblies/climate-bay/climate-bay.glb": "07512a7efd91ea93",
 			"assemblies/climate-cabin/climate-cabin.glb": "9bff9edf1e166454",
-			"assemblies/cooling/cooling.glb": "d8817f506ef816bc",
+			"assemblies/cooling/cooling.glb": "3251e07f791d3a04",
 			"assemblies/engine-core/engine-core.glb": "2b2d704c490fd64f",
-			"assemblies/engine-outside/engine-outside.glb": "bde4018aeb6df4a7",
-			"assemblies/exhaust/exhaust.glb": "91e1957332d79097",
+			"assemblies/engine-outside/engine-outside.glb": "7662aa16f112b87b",
+			"assemblies/exhaust/exhaust.glb": "e18461cc4beaa9dc",
 			"assemblies/intake/intake.glb": "4321e9d02c2c28d8"
 		},
 		"wrong": []
@@ -15,7 +15,7 @@
 	"hybrid-coolant": {
 		"settings": "d8446e367ff2e0be",
 		"models": {
-			"assemblies/cooling/cooling.glb": "d8817f506ef816bc",
+			"assemblies/cooling/cooling.glb": "3251e07f791d3a04",
 			"assemblies/inverter/inverter.glb": "ca894dbe45aa7107",
 			"assemblies/transaxle/transaxle.glb": "cc134e1767aafba2"
 		},
@@ -24,7 +24,7 @@
 	"engine-oil": {
 		"settings": "7d3fcc8e895f4270",
 		"models": {
-			"assemblies/cooling/cooling.glb": "d8817f506ef816bc",
+			"assemblies/cooling/cooling.glb": "3251e07f791d3a04",
 			"assemblies/engine-core/engine-core.glb": "2b2d704c490fd64f",
 			"assemblies/oil/oil.glb": "c5c239ef9101d94f",
 			"assemblies/spark-plug-area/spark-plug-area.glb": "727048a591042c2f"
@@ -42,15 +42,15 @@
 	"fuel": {
 		"settings": "af967b2aacc6a329",
 		"models": {
-			"assemblies/engine-outside/engine-outside.glb": "bde4018aeb6df4a7",
+			"assemblies/engine-outside/engine-outside.glb": "7662aa16f112b87b",
 			"assemblies/fuel/fuel.glb": "6fe84cabf1d883d5"
 		},
 		"wrong": []
 	},
 	"fuel-vapor": {
-		"settings": "88f2e0b44fb9d514",
+		"settings": "c37eafe9d8f684ac",
 		"models": {
-			"assemblies/engine-outside/engine-outside.glb": "bde4018aeb6df4a7",
+			"assemblies/engine-outside/engine-outside.glb": "7662aa16f112b87b",
 			"assemblies/fuel/fuel.glb": "6fe84cabf1d883d5"
 		},
 		"wrong": []
@@ -83,7 +83,7 @@
 		"settings": "fd4964033ca3a61b",
 		"models": {
 			"assemblies/engine-core/engine-core.glb": "2b2d704c490fd64f",
-			"assemblies/engine-outside/engine-outside.glb": "bde4018aeb6df4a7",
+			"assemblies/engine-outside/engine-outside.glb": "7662aa16f112b87b",
 			"assemblies/intake/intake.glb": "4321e9d02c2c28d8",
 			"assemblies/spark-plug-area/spark-plug-area.glb": "727048a591042c2f"
 		},
@@ -93,7 +93,7 @@
 		"settings": "57db5bf928e3f197",
 		"models": {
 			"assemblies/engine-core/engine-core.glb": "2b2d704c490fd64f",
-			"assemblies/exhaust/exhaust.glb": "91e1957332d79097",
+			"assemblies/exhaust/exhaust.glb": "e18461cc4beaa9dc",
 			"assemblies/intake/intake.glb": "4321e9d02c2c28d8"
 		},
 		"wrong": []

@@ -305,17 +305,20 @@ def build():
         part('lamp-cut-relay', root, (572, 884, 948), small_relay((572, 873, 948), 'up', 1), out=[0, 0.05, 0])
         part('rear-fog-relay', root, (590, 884, 948), small_relay((592, 873, 948), 'up', 2), out=[0, 0.05, 0])
         part('battery-fuse-block', root, (-628, 799, -1998), link_block((-628, 786, -1998), 'up', 44, 62, 20, [(-10, 18), (10, -18)], links=1), out=[0, 0.06, 0])
-        part('fuse-box-link-block', root, (524, 730, 1590), link_block((524, 706, 1590), 'up', 46, 52, 22, [(-11, 12), (11, 12)], links=2), out=[-0.06, -0.04, 0])
-        part('fuse-box-main-link', 'fuse-box-link-block', (524, 734, 1585), main_link(), out=[-0.06, 0.03, 0])
+        part('fuse-box-link-block', root, (BIG_FUSES[0], BIG_FUSES[1] + 24, BIG_FUSES[2]), link_block(BIG_FUSES, 'up', 46, 52, 22, [(-11, 12), (11, 12)], links=2), out=[-0.06, -0.04, 0])
+        part('fuse-box-main-link', 'fuse-box-link-block', (BIG_FUSES[0], BIG_FUSES[1] + 28, BIG_FUSES[2] - 5), main_link(), out=[-0.06, 0.03, 0])
         part('fuse-box-link-block-small', root, (635, 742, 1500), link_block((635, 726, 1500), 'up', 42, 44, 20, [(0, 10)], links=1), out=[0, -0.06, 0])
         part('fuse-box-relay-block', root, (659, 757, 1713), relay_block((659, 742, 1713)), out=[0.04, 0, 0.06])
         part('fuse-puller', root, (569, 824, 1659), fuse_puller(), out=[0.02, 0.06, 0])
 
 
+BIG_FUSES = (550, 634, 1578)  # below the engine computer, whose place three photos give. A guess: where the bay has room
+
+
 def main_link():
     """The 125 A link between the block's two studs."""
     g = Geo()
-    here = facing((524, 730.2, 1578), 'up')
+    here = facing((BIG_FUSES[0], BIG_FUSES[1] + 24.2, BIG_FUSES[2] - 12), 'up')
     slab(g, 'copper', rect(-18, 18, -5, 5, 2, 2), 1.2, here, (), 0.2)
     box(top := Geo(), 'label-red', -9, 9, -6.5, 6.5, 0.4, 9, 1.4)
     box(top, 'glass-clear', -6, 6, -4.4, 4.4, 8.8, 9.6, 0.3)

@@ -144,8 +144,8 @@ def manifold():
         shapes.append(drum(Geo(), IRON, V(spot) - V(way) * 30, way, 8.5, 29.5, 1, 14))
     cast(g, IRON, shapes, 26000, cuts, 1.8, 3)
     slab(g, IRON, fillet([(-30, -9), (-13, -17), (13, -17), (30, -9), (30, 9), (13, 17), (-13, 17), (-30, 9)], 6), 8, toward(RECIRC, TO_COOLER, ALONG) @ Matrix.Translation((0, 0, -8.4)), [circle(0, 0, 10, 20), circle(20, 0, 4.4, 12), circle(-20, 0, 4.4, 12)], 0.8)
-    # The gasket to the exhaust gas cooler.
-    revolve(g, 'steel-bare', [(9, -3), (18, -3), (18, 2.6), (9, 2.6)], toward(RECIRC, TO_COOLER, ALONG), 28)
+    # The machined seat for the exhaust gas cooler's gasket, which is a part of its own in assemblies/intake.
+    revolve(g, 'iron-machined', [(9, -3), (19, -3), (19, -0.25), (9, -0.25)], toward(RECIRC, TO_COOLER, ALONG), 28)
     ears(g, IRON, JOINT - LEAN * 9, LEAN, ALONG, 27, 47, 9)
     # The seat that the ring presses on.
     revolve(g, 'iron-machined', [(27, -1), (32, -1), (30, 6), (27, 6)], toward(JOINT, LEAN, ALONG), 40)
@@ -161,9 +161,10 @@ LUGS = [(p, UPWARD) for p in TOPS] + [(p, DOWN) for p in BELOW]
 def gasket():
     g = Geo()
     m = 'steel-bare'
-    slab(g, m, around_ports(1.5), 3.2, FLAT @ Matrix.Translation((0, 0, -1)), port_holes(16), 0.1)
+    slab(g, m, around_ports(1.5), 1.2, FLAT, port_holes(16), 0.1)
+    # The bead around each port: it bites into both faces.
     for k in range(4):
-        revolve(g, m, [(20.5, 1.1), (22, 1.1), (21.6, 1.5), (20.9, 1.5)], FLAT @ Matrix.Translation((SPACING * k, 0, 0)), 36)
+        revolve(g, m, [(19.2, -0.9), (22, -0.9), (22, 1.5), (19.2, 1.5)], FLAT @ Matrix.Translation((SPACING * k, 0, 0)), 36)
     return g
 
 
