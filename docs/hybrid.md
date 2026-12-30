@@ -39,6 +39,8 @@ A cast or molded part whose free surface comes from a photo, by an image-to-3D m
 - `ours`: how much ours counts everywhere, 0.03 when left out. Near 0 when ours is only rough. `ours_in`: zones that are ours alone. `ours_too`: zones where ours is joined onto the rest, such as the root of an arm that the photo flattened.
 - `room`: neighbors, and how many mm stay free around each: `node` in the same model, `assembly:node` in another. A neighbor's own hybrid counts, where it has one. `near`: neighbors in other models that `hybrid/clash.py <part>` looks at too, for a quick look while you work.
 - `tidy`: what's thinner than twice this many mm goes, such as pad clips and whiskers.
+- `close`: pits and cracks narrower than twice this many mm get filled. For the holes that thin covers come with.
+- `hollow`: a wall this many mm thick, and room behind it, for tanks. Bore the pipes in `then`.
 - `flat`: faces to make flat: `at`, `way`, `radius`. `then`: exact solids to `add` and `cut`, in order: `[[from], [to], radius]` is a rod, with a second radius a ring, and `[[low], [high]]` a box.
 - `paint`: where another material starts. `voxel`, `triangles`, `seam` (mm over which zones blend), `look` (photos and their `view`, for the comparison).
 

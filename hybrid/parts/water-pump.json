@@ -1,0 +1,133 @@
+{
+ "model": "assemblies/cooling/cooling.glb",
+ "nodes": [
+  "water-pump"
+ ],
+ "from": [
+  -35.0,
+  0.29,
+  -5.12
+ ],
+ "close": 2.5,
+ "exact": [
+  "plastic-black",
+  "steel-zinc-plated"
+ ],
+ "ours": 0.001,
+ "voxel": 0.7,
+ "triangles": 50000,
+ "seam": 3,
+ "views": [
+  {
+   "shape": "engine-water-pump.161A0-29015-b-2",
+   "seen": [
+    0,
+    0,
+    1
+   ],
+   "stiff": 0.0001,
+   "solid_behind": true,
+   "everywhere": 1,
+   "only": [
+    {
+     "box": [
+      [
+       -60,
+       -90,
+       -52
+      ],
+      [
+       17,
+       90,
+       52
+      ]
+     ]
+    }
+   ],
+   "fit": {
+    "cover's round end": [
+     [
+      -0.4,
+      -0.02,
+      0.0
+     ],
+     [
+      0,
+      72,
+      0
+     ]
+    ],
+    "its box's end": [
+     [
+      0.48,
+      -0.02,
+      0.0
+     ],
+     [
+      0,
+      -72,
+      0
+     ]
+    ],
+    "front side": [
+     [
+      0.0,
+      0.28,
+      0.0
+     ],
+     [
+      0,
+      6.5,
+      50
+     ]
+    ],
+    "rear side": [
+     [
+      0.0,
+      -0.33,
+      0.0
+     ],
+     [
+      0,
+      6.5,
+      -50
+     ]
+    ],
+    "face": [
+     [
+      0.35,
+      0,
+      0.2
+     ],
+     [
+      -29,
+      -50,
+      3
+     ]
+    ],
+    "flange": [
+     [
+      0.35,
+      0,
+      -0.15
+     ],
+     [
+      24,
+      -50,
+      3
+     ]
+    ]
+   }
+  }
+ ],
+ "look": [
+  {
+   "photo": "private/photos/by-number/161A0-29015/b-2.jpg",
+   "view": [
+    270,
+    0,
+    -90
+   ]
+  }
+ ]
+}

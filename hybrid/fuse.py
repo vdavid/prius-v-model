@@ -190,11 +190,19 @@ if recipe.get('room'):
     at = shapes.place(model, recipe.get('about') or recipe['nodes'][0])
     for other, free in recipe['room'].items():
         mixed = np.maximum(mixed, free - field(shapes.neighbor(other, model, at))[0])
+if recipe.get('close'):
+    # Pits and cracks narrower than twice `close` get filled, such as the holes that thin covers come with.
+    grown = distance_transform_edt(mixed.reshape(size) >= 0) * h < recipe['close']
+    mixed = np.minimum(mixed, (recipe['close'] - distance_transform_edt(grown) * h).ravel())
 if recipe.get('tidy'):
     # What's thinner than twice `tidy` goes, such as clips and whiskers.
     r = recipe['tidy']
     core = distance_transform_edt(mixed.reshape(size) < 0) * h > r
     mixed = np.maximum(mixed, (distance_transform_edt(~core) * h - r - h).ravel())
+if recipe.get('hollow'):
+    # A tank: everything deeper than its wall is room. Bore its pipes in `then`, so that the room has its ways out.
+    deep = distance_transform_edt(mixed.reshape(size) < 0).ravel() * h - 0.5 * h
+    mixed = np.maximum(mixed, np.where(deep > 0, deep - recipe['hollow'], -far))
 mixed = gaussian_filter(mixed.reshape(size), recipe.get('soften', 0.5))
 v, f, _, _ = marching_cubes(np.pad(mixed, 1, constant_values=far), 0)
 mesh = trimesh.Trimesh((v - 1) * h + lo, f[:, ::-1])
@@ -203,7 +211,9 @@ if mesh.volume < 0:
 many = mesh.split(only_watertight=False)
 big = sorted((abs(one.volume) for one in many), reverse=True)
 lost = 0 if recipe.get('loose') else sum(big[1:]) / sum(big)
-mesh = max(many, key=lambda one: abs(one.volume)) if not recipe.get('loose') else trimesh.util.concatenate([one for one in many if abs(one.volume) > 200])
+rooms = [one for one in many if one.volume < -1000] if recipe.get('hollow') else []
+lost -= 0 if recipe.get('loose') else sum(abs(one.volume) for one in rooms) / sum(big)
+mesh = trimesh.util.concatenate([max(many, key=lambda one: one.volume), *rooms]) if not recipe.get('loose') else trimesh.util.concatenate([one for one in many if abs(one.volume) > 200])
 trimesh.smoothing.filter_taubin(mesh, iterations=recipe.get('smooth', 6))
 
 for one in recipe.get('flat', []):
@@ -234,7 +244,7 @@ for step in recipe.get('then', []):
     if 'cut' in step:
         mesh = trimesh.boolean.difference([mesh, *(solid(*one) for one in step['cut'])], engine='manifold')
 pieces_before = mesh.split(only_watertight=False)
-mesh = max(pieces_before, key=lambda one: abs(one.volume)) if not recipe.get('loose') else mesh
+mesh = max(pieces_before, key=lambda one: abs(one.volume)) if not (recipe.get('loose') or rooms) else mesh
 mesh.merge_vertices()
 
 
