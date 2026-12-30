@@ -3,7 +3,7 @@
 What's behind the outer panels of all four side doors: inner frame, window lifter, glass channels, lock, handles, check strap, hinges, seals, lining, switches, and speaker. `blender/make.sh doors` builds `doors.glb` and draws [renders/doors.webp](../../renders/doors.webp).
 
 - **It hangs itself on the car**: its own `joins.json` puts `doors-on-front-door-left` and the like on the body's doors, and the lifters' rails on the windows in [glass](../glass/CLAUDE.md). So `body` needs to know nothing. An app loads body, glass, and doors, and joins them by that file.
-- **Nothing is placed by hand on the outside**: all follows `ring` and the outlines in [shape.py](../body/shape.py), as z, y, and a depth behind the skin. **Rebuild after each change there**, body and glass first. The test says when they're apart.
+- **Nothing is placed by hand on the outside**: all follows `ring` and the outlines in [shape.py](../body/shape.py), as z, y, and a depth behind the skin. **Rebuild after each change there**: body and glass first, then `make.sh doors`, `make.sh tailgate`, and `write-motion.mjs`. The tests say when they're apart.
 - **Front and rear share every function**, and the right side has the left one's meshes, below `doors-right`, which mirrors. Only the switches differ: four windows for the driver.
 
 ## What moves
@@ -12,7 +12,7 @@ What's behind the outer panels of all four side doors: inner frame, window lifte
 - **Door**: the check strap turns to point through its box, and the latch fork is turned by the striker, which stays on the body. Free after 2 degrees.
 - **Handles**: the outer and the inner one both turn `…-lock-release-lever`, a grid that takes the stronger of the two, and that lifts the pawl.
 - **For one door only**, name its node: `'front-door-turn/front-door-left': 58`. What's coupled follows on that side alone.
-- Curves are computed in `build.py` and written to `motion.json`. The couplings in the parts list are copies of them.
+- Curves are computed in `build.py` and written to `motion.json`. The couplings in the parts list are copies of them: after a rebuild on a changed outside, run `node assemblies/doors/write-motion.mjs`, for the tailgate too.
 
 ## How sure it is
 

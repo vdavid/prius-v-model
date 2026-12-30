@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import { follow } from '../../blender/couplings.mjs';
 import { badJoints, open } from '../../blender/gltf.mjs';
@@ -27,6 +28,11 @@ test('every part of the insides has its nodes, on both sides, and turns around i
 		const [left, right] = ['left', 'right'].map((hand) => at(doors, `${which}-door-${name}-${hand}`));
 		assert.ok(apart(left, [-right[0], right[1], right[2]]) < 0.1, name);
 	}
+});
+
+test('the parts list has the curves that the builds worked out', () => {
+	const { stdout, status } = spawnSync('node', [join(import.meta.dirname, 'write-motion.mjs'), '--check'], { encoding: 'utf8' });
+	assert.equal(status, 0, `${stdout}Run write-motion.mjs`);
 });
 
 test('what hangs on a door has its origin on the hinge', () => {
