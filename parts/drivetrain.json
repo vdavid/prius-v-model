@@ -664,7 +664,391 @@
         }
       ]
     },
-    {"id": "drive-shafts", "name": "Drive shafts", "catalog_sections": ["4302"], "status": "skeleton"},
+    {
+      "id": "drive-shafts",
+      "name": "Drive shafts",
+      "catalog_sections": ["4302"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "drive-shaft-left",
+          "name": "Left drive shaft",
+          "parent": "drive-shafts",
+          "quantity": {"value": 1, "source": "reasoning", "why": "The two sides differ in length"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "43420-12A60", "source": "catalog"},
+          "sizes": {
+            "joint_to_joint": {
+              "value": 435,
+              "unit": "mm",
+              "source": "axle-photos nhtsa-underbody",
+              "basis": "measured",
+              "why": "± 12. Beside a ruler, and between the joints’ places in the car"
+            }
+          },
+          "nodes": ["drive-shaft-left-plunge", "drive-shaft-left-swing", "drive-shaft-left-tilt", "drive-shaft-left", "look-drive-shaft-left"],
+          "accuracy": "shaped",
+          "missing": ["Its thickness along the way"],
+          "motion": [
+            {
+              "id": "drive-shaft-left-plunge",
+              "node": "drive-shaft-left-plunge",
+              "joint": "slide",
+              "why": "Its inner end slides in its joint as the wheel moves",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Across the car"},
+              "limits": {"min": null, "max": null, "unit": "mm", "why": "Its coupling sets it"}
+            },
+            {
+              "id": "drive-shaft-left-swing",
+              "node": "drive-shaft-left-swing",
+              "joint": "turn",
+              "why": "It points at the outer joint",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "standard", "why": "Upright"},
+              "limits": {"min": null, "max": null, "unit": "deg", "why": "Its coupling sets it"}
+            },
+            {
+              "id": "drive-shaft-left-tilt",
+              "node": "drive-shaft-left-tilt",
+              "joint": "turn",
+              "why": "It points at the outer joint",
+              "axis": {"value": [0, 0, 1], "source": "reasoning", "basis": "standard", "why": "The car’s length"},
+              "limits": {"min": null, "max": null, "unit": "deg", "why": "Its coupling sets it"}
+            },
+            {
+              "id": "drive-shaft-left-spin",
+              "node": "drive-shaft-left",
+              "joint": "turn",
+              "why": "It turns with the wheel",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Outward along the shaft"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
+            }
+          ],
+          "removal": {
+            "after": ["wheel-summer"],
+            "undo": ["drive-shaft-nut"],
+            "out": [0.05, -0.1, 0.1],
+            "how": "Transaxle fluid runs out of the hole. Never pull on the shaft: pry its inner joint out.",
+            "source": "reasoning"
+          },
+          "catalog_groups": ["43420"]
+        },
+        {
+          "id": "drive-shaft-left-inner-joint",
+          "name": "Inner joint of the left drive shaft",
+          "parent": "drive-shafts",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "43040-47030", "source": "catalog"},
+          "sizes": {
+            "diameter": {"value": 86, "unit": "mm", "source": "febest", "basis": "published"},
+            "seal_diameter": {"value": 50, "unit": "mm", "source": "febest", "basis": "published"}
+          },
+          "facts": {"teeth_outside": {"value": 24, "source": "febest", "basis": "published"}, "teeth_inside": {"value": 25, "source": "febest", "basis": "published"}},
+          "nodes": ["drive-shaft-left-inner", "look-drive-shaft-left-inner", "drive-shaft-left-rollers"],
+          "accuracy": "shaped",
+          "motion": [
+            {
+              "id": "drive-shaft-left-inner-turn",
+              "node": "drive-shaft-left-inner",
+              "joint": "turn",
+              "why": "The differential turns it",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Across the car"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
+            }
+          ],
+          "catalog_groups": ["43040"]
+        },
+        {
+          "id": "drive-shaft-left-outer-joint",
+          "name": "Outer joint of the left drive shaft",
+          "parent": "drive-shafts",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "43470-80406", "source": "catalog"},
+          "sizes": {
+            "diameter": {
+              "value": 85,
+              "unit": "mm",
+              "source": "febest",
+              "basis": "published",
+              "why": "The same maker lists both, at two shops: its own page has 85",
+              "also": [{"value": 84, "unit": "mm", "source": "febest", "basis": "published"}]
+            },
+            "seal_diameter": {"value": 55, "unit": "mm", "source": "febest", "basis": "published"}
+          },
+          "facts": {
+            "teeth_outside": {"value": 26, "source": "febest ws-autoteile", "basis": "published"},
+            "teeth_inside": {"value": 23, "source": "febest ws-autoteile", "basis": "published"}
+          },
+          "nodes": ["drive-shaft-left-outer", "look-drive-shaft-left-outer"],
+          "accuracy": "shaped",
+          "missing": ["Its stub’s length"],
+          "motion": [
+            {
+              "id": "drive-shaft-left-outer-turn",
+              "node": "drive-shaft-left-outer",
+              "joint": "turn",
+              "why": "It turns the hub",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "The hub’s axis"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
+            }
+          ],
+          "catalog_groups": ["43470"]
+        },
+        {
+          "id": "drive-shaft-left-inner-boot",
+          "name": "Inner boot of the left drive shaft",
+          "parent": "drive-shafts",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "04437-47033", "source": "catalog"},
+          "sizes": {
+            "length": {"value": 101, "unit": "mm", "source": "febest", "basis": "published"},
+            "small_end": {"value": 25, "unit": "mm", "source": "febest", "basis": "published"},
+            "large_end": {"value": 80, "unit": "mm", "source": "febest", "basis": "published", "why": "It sits on a joint of 86, so it’s stretched, or measured inside a groove"}
+          },
+          "nodes": ["drive-shaft-left-inner-boot", "drive-shaft-left-clamp-1", "drive-shaft-left-clamp-2"],
+          "accuracy": "sized",
+          "motion": [
+            {"id": "drive-shaft-left-inner-boot-bend", "node": "drive-shaft-left-inner-boot", "joint": "flex", "to": "drive-shaft-left-inner-joint", "also_to": "drive-shaft-left"}
+          ],
+          "catalog_groups": ["04438J"]
+        },
+        {
+          "id": "drive-shaft-left-outer-boot",
+          "name": "Outer boot of the left drive shaft",
+          "parent": "drive-shafts",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "04428-47065", "source": "catalog"},
+          "sizes": {
+            "length": {"value": 105, "unit": "mm", "source": "febest", "basis": "published"},
+            "small_end": {"value": 26, "unit": "mm", "source": "febest", "basis": "published"},
+            "large_end": {"value": 88, "unit": "mm", "source": "febest", "basis": "published"}
+          },
+          "nodes": ["drive-shaft-left-outer-boot", "drive-shaft-left-clamp-3", "drive-shaft-left-clamp-4"],
+          "accuracy": "sized",
+          "motion": [
+            {"id": "drive-shaft-left-outer-boot-bend", "node": "drive-shaft-left-outer-boot", "joint": "flex", "to": "drive-shaft-left", "also_to": "drive-shaft-left-outer-joint"}
+          ],
+          "catalog_groups": ["04438H"]
+        },
+        {
+          "id": "drive-shaft-left-damper",
+          "name": "Weight on the left drive shaft",
+          "parent": "drive-shafts",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "43474-12160", "source": "catalog"},
+          "material": {"value": "rubber around iron", "source": "axle-photos"},
+          "nodes": ["drive-shaft-left-damper"],
+          "accuracy": "rough",
+          "catalog_groups": ["43474E"]
+        },
+        {
+          "id": "drive-shaft-left-dust-ring",
+          "name": "Dust ring on the left drive shaft’s inner joint",
+          "parent": "drive-shafts",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "41336-28020", "source": "catalog"},
+          "nodes": ["drive-shaft-left-dust-ring"],
+          "accuracy": "rough",
+          "catalog_groups": ["41336E"]
+        },
+        {
+          "id": "drive-shaft-right",
+          "name": "Right drive shaft",
+          "parent": "drive-shafts",
+          "quantity": {"value": 1, "source": "reasoning", "why": "The two sides differ in length"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "43410-12B30", "source": "catalog"},
+          "sizes": {
+            "joint_to_joint": {"value": 698, "unit": "mm", "source": "axle-photos nhtsa-underbody", "basis": "measured", "why": "± 25. Between the joints’ places in the car"}
+          },
+          "nodes": ["drive-shaft-right-plunge", "drive-shaft-right-swing", "drive-shaft-right-tilt", "drive-shaft-right", "look-drive-shaft-right"],
+          "accuracy": "shaped",
+          "missing": ["Its thickness along the way"],
+          "motion": [
+            {
+              "id": "drive-shaft-right-plunge",
+              "node": "drive-shaft-right-plunge",
+              "joint": "slide",
+              "why": "Its inner end slides in its joint as the wheel moves",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Across the car"},
+              "limits": {"min": null, "max": null, "unit": "mm", "why": "Its coupling sets it"}
+            },
+            {
+              "id": "drive-shaft-right-swing",
+              "node": "drive-shaft-right-swing",
+              "joint": "turn",
+              "why": "It points at the outer joint",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "standard", "why": "Upright"},
+              "limits": {"min": null, "max": null, "unit": "deg", "why": "Its coupling sets it"}
+            },
+            {
+              "id": "drive-shaft-right-tilt",
+              "node": "drive-shaft-right-tilt",
+              "joint": "turn",
+              "why": "It points at the outer joint",
+              "axis": {"value": [0, 0, 1], "source": "reasoning", "basis": "standard", "why": "The car’s length"},
+              "limits": {"min": null, "max": null, "unit": "deg", "why": "Its coupling sets it"}
+            },
+            {
+              "id": "drive-shaft-right-spin",
+              "node": "drive-shaft-right",
+              "joint": "turn",
+              "why": "It turns with the wheel",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Outward along the shaft"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
+            }
+          ],
+          "removal": {
+            "after": ["wheel-summer"],
+            "undo": ["drive-shaft-nut"],
+            "out": [0.05, -0.1, 0.1],
+            "how": "Transaxle fluid runs out of the hole. Never pull on the shaft: pry its inner joint out.",
+            "source": "reasoning"
+          },
+          "catalog_groups": ["43410"]
+        },
+        {
+          "id": "drive-shaft-right-inner-joint",
+          "name": "Inner joint of the right drive shaft",
+          "parent": "drive-shafts",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "43040-47010", "source": "catalog"},
+          "sizes": {
+            "diameter": {"value": 86, "unit": "mm", "source": "febest", "basis": "published"},
+            "seal_diameter": {"value": 40, "unit": "mm", "source": "febest", "basis": "published"}
+          },
+          "facts": {"teeth_outside": {"value": 24, "source": "febest", "basis": "published"}, "teeth_inside": {"value": 25, "source": "febest", "basis": "published"}},
+          "nodes": ["drive-shaft-right-inner", "look-drive-shaft-right-inner", "drive-shaft-right-rollers"],
+          "accuracy": "shaped",
+          "motion": [
+            {
+              "id": "drive-shaft-right-inner-turn",
+              "node": "drive-shaft-right-inner",
+              "joint": "turn",
+              "why": "The differential turns it",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Across the car"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
+            }
+          ],
+          "catalog_groups": ["43030"]
+        },
+        {
+          "id": "drive-shaft-right-outer-joint",
+          "name": "Outer joint of the right drive shaft",
+          "parent": "drive-shafts",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "43460-80179", "source": "catalog"},
+          "sizes": {
+            "diameter": {
+              "value": 85,
+              "unit": "mm",
+              "source": "febest",
+              "basis": "published",
+              "why": "The same maker lists both, at two shops: its own page has 85",
+              "also": [{"value": 84, "unit": "mm", "source": "febest", "basis": "published"}]
+            },
+            "seal_diameter": {"value": 55, "unit": "mm", "source": "febest", "basis": "published"}
+          },
+          "facts": {
+            "teeth_outside": {"value": 26, "source": "febest ws-autoteile", "basis": "published"},
+            "teeth_inside": {"value": 23, "source": "febest ws-autoteile", "basis": "published"}
+          },
+          "nodes": ["drive-shaft-right-outer", "look-drive-shaft-right-outer"],
+          "accuracy": "shaped",
+          "missing": ["Its stub’s length"],
+          "motion": [
+            {
+              "id": "drive-shaft-right-outer-turn",
+              "node": "drive-shaft-right-outer",
+              "joint": "turn",
+              "why": "It turns the hub",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "The hub’s axis"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
+            }
+          ],
+          "catalog_groups": ["43460"]
+        },
+        {
+          "id": "drive-shaft-right-inner-boot",
+          "name": "Inner boot of the right drive shaft",
+          "parent": "drive-shafts",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "04437-47033", "source": "catalog"},
+          "sizes": {
+            "length": {"value": 101, "unit": "mm", "source": "febest", "basis": "published"},
+            "small_end": {"value": 25, "unit": "mm", "source": "febest", "basis": "published"},
+            "large_end": {"value": 80, "unit": "mm", "source": "febest", "basis": "published", "why": "It sits on a joint of 86, so it’s stretched, or measured inside a groove"}
+          },
+          "nodes": ["drive-shaft-right-inner-boot", "drive-shaft-right-clamp-1", "drive-shaft-right-clamp-2"],
+          "accuracy": "sized",
+          "motion": [
+            {
+              "id": "drive-shaft-right-inner-boot-bend",
+              "node": "drive-shaft-right-inner-boot",
+              "joint": "flex",
+              "to": "drive-shaft-right-inner-joint",
+              "also_to": "drive-shaft-right"
+            }
+          ],
+          "catalog_groups": ["04438G"]
+        },
+        {
+          "id": "drive-shaft-right-outer-boot",
+          "name": "Outer boot of the right drive shaft",
+          "parent": "drive-shafts",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "sizes": {
+            "length": {"value": 105, "unit": "mm", "source": "febest", "basis": "published"},
+            "small_end": {"value": 26, "unit": "mm", "source": "febest", "basis": "published"},
+            "large_end": {"value": 88, "unit": "mm", "source": "febest", "basis": "published"}
+          },
+          "nodes": ["drive-shaft-right-outer-boot", "drive-shaft-right-clamp-3", "drive-shaft-right-clamp-4"],
+          "accuracy": "sized",
+          "motion": [
+            {
+              "id": "drive-shaft-right-outer-boot-bend",
+              "node": "drive-shaft-right-outer-boot",
+              "joint": "flex",
+              "to": "drive-shaft-right",
+              "also_to": "drive-shaft-right-outer-joint"
+            }
+          ],
+          "note": "Toyota doesn’t sell this one alone."
+        },
+        {
+          "id": "drive-shaft-right-damper",
+          "name": "Weight on the right drive shaft",
+          "parent": "drive-shafts",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "43474-47020", "source": "catalog"},
+          "material": {"value": "rubber around iron", "source": "axle-photos"},
+          "nodes": ["drive-shaft-right-damper"],
+          "accuracy": "rough",
+          "catalog_groups": ["43474D"]
+        },
+        {
+          "id": "drive-shaft-right-dust-ring",
+          "name": "Dust ring on the right drive shaft’s inner joint",
+          "parent": "drive-shafts",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "41336-12020", "source": "catalog"},
+          "nodes": ["drive-shaft-right-dust-ring"],
+          "accuracy": "rough",
+          "catalog_groups": ["41336D"]
+        }
+      ]
+    },
     {
       "id": "inverter",
       "name": "Inverter",
@@ -1260,9 +1644,17 @@
           "accuracy": "shaped",
           "nodes": ["inverter-radiator"],
           "sizes": {
-            "core_width": {"value": 600, "unit": "mm", "source": "radiator-makers", "basis": "published", "why": "Denso 221-9349: 23.62 inches"},
-            "core_height": {"value": 102, "unit": "mm", "source": "radiator-makers", "basis": "published", "why": "Denso 221-9349: 4.02 inches"},
-            "core_depth": {"value": 22, "unit": "mm", "source": "radiator-makers", "basis": "published", "why": "Denso 221-9349: 0.87 inches"}
+            "core_width": {"value": 600, "unit": "mm", "source": "radiator-makers", "basis": "published", "why": "Three makers agree"},
+            "core_height": {
+              "value": 102,
+              "unit": "mm",
+              "source": "radiator-makers",
+              "basis": "published",
+              "why": "Denso and Koyorad",
+              "also": [{"value": 90, "unit": "mm", "source": "radiator-makers", "basis": "published", "why": "Nissens"}]
+            },
+            "core_depth": {"value": 22, "unit": "mm", "source": "radiator-makers", "basis": "published", "why": "Three makers agree"},
+            "pipe": {"value": 17, "unit": "mm", "source": "radiator-makers", "basis": "published", "why": "Nissens"}
           },
           "removal": {
             "after": ["inverter-hose-1", "inverter-hose-5", "radiator-top-bar"],

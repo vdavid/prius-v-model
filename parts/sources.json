@@ -169,13 +169,49 @@
     "url": "https://nrd-static.nhtsa.dot.gov/photos/vehdb/v00000/v08100/v08106P024.jpg",
     "note": "Public domain. The American five-seater. Fitted by frame/underbody.mjs."
   },
-  "linkage": {
-    "title": "Solved from the pivots by assemblies/steering-and-suspension/linkage.mjs",
-    "note": "Only as good as the pivots in frame/points.json."
-  },
+  "linkage": {"title": "Solved from the pivots by assemblies/steering-and-suspension/linkage.mjs", "note": "Only as good as the pivots in frame/points.json."},
   "radiator-makers": {
-    "title": "Makers of replacement radiators: Hella 8MK 376 790-581 and others for the engine's, Denso 221-9349 for the hybrid system's",
-    "url": "https://partshawk.com/toyota-prius-v-radiator-denso-221-9349.html",
-    "note": "Read as search excerpts on 2026-12-30. The Denso is for G9010-47050, our number. The others are for the regular Prius’ 16400-37230."
-  }
+    "title": "Makers of replacement radiators for our numbers: NRF 53926 and Abakus 051-017-0045-B, Denso DRM50135, Koyorad PL012867, and Nissens 646882",
+    "url": "https://carparts247.co.uk/nrf-122045434.html",
+    "note": "Read by parts sizes. Details: go run ./cmd/parts sizes find -offline 16400-37290, and G9010-47050."
+  },
+  "maxpeedingrods-2zr": {
+    "title": "Maxpeedingrods: replacement rods for the 1ZZ-FE and 2ZR-FE",
+    "url": "https://maxpeedingrods.com/product/arp-2000-bolts-and-4x-connecting-rods-for-toyota-1zz-fe-1zz2zr-fe-18l-engine.html",
+    "note": "For the sibling 2ZR-FE. The hybrid has the same rod in the catalog as other 2ZR engines (13201-39185)"
+  },
+  "taiho-2zr-main": {
+    "title": "Taiho main bearings for the 2ZR family with the 2ZR-FXE, at xtune.eu",
+    "url": "https://xtune.eu/en/2962-main-crankshaft-bearing-set-taiho-for-toyota-16l-18-hybrid-1zr-fe-2zr-fe-2zr-fae-2zr-fxe-set-taiho-m734a1.html"
+  },
+  "asumi-2zr-chain": {
+    "title": "Asumi timing chain kit for the 2ZR, at xtune.eu",
+    "url": "https://xtune.eu/en/4081-timing-chain-kit-asumi-for-toyota-corolla-20l-2zr-fe-23-02072.html",
+    "note": "Names 13506-37070 and 13507-28010, both ours"
+  },
+  "magengines-2zr-valves": {
+    "title": "Magengines: a set of valves for the ZR engines, 2ZR-FXE among them",
+    "url": "https://magengines.com/product/intake-exhaust-valve-set-toyota-1zr-fe-2zr-fe-2zr-fxe-3zr-fe-16v-1-6-1-8-2-0-ltr",
+    "note": "Search excerpt only: the shop’s server didn’t answer. Topu’s list has the same intake valve by the same Toyota number"
+  },
+  "priuschat-cams": {
+    "title": "PriusChat: an owner measures the cams of a third-generation Prius and of a Corolla",
+    "url": "https://priuschat.com/threads/2zr-fe-camshaft-swap.221919"
+  },
+  "priuschat-ivc": {
+    "title": "PriusChat: when the intake valves close",
+    "url": "https://priuschat.com/threads/pip-%E2%80%93-the-marvelous-mountain-machine.142187/page-3",
+    "note": "A member’s word, without a source"
+  },
+  "motorreviewer-2zr": {
+    "title": "MotorReviewer: the 2ZR engines",
+    "url": "http://motorreviewer.com/engine.php?engine_id=155",
+    "note": "Search excerpt only. Cam numbers are of the ordinary 2ZR-FE"
+  },
+  "engine-photos": {
+    "title": "Photos of taken-apart 2ZR-FXE engines on PriusChat, in private/photos/engine-core",
+    "url": "https://priuschat.com/threads/blown-head-gasket-rebuild-297k.179092/page-18",
+    "note": "The others: threads 195023 and 221919"
+  },
+  "elring-135140": {"title": "Elring 135.140, a replacement for 90311-38096, at ws-autoteile.com", "url": "https://www.ws-autoteile.com/en/i209631/elring-wellendichtringe-135140"}
 }

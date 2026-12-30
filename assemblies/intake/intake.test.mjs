@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import { join } from 'node:path';
+import { test } from 'node:test';
+import { bay, listed } from '../../blender/bay.test.mjs';
+
+const it = await bay(join(import.meta.dirname, 'intake.glb'));
+
+test('nodes and joints agree with the parts list', () => it.agrees(listed('engine', ['intake', 'engine-breathing', 'exhaust-gas-recirculation'])));
+
+test('the air box and the big silencer are where the scan has them', () => {
+	// docs/measurements/engine-bay.md: x and z of the seam, and the silencer from above.
+	const lid = it.box('look-air-box-lid');
+	assert.ok(Math.abs(lid.max[0] - 124) < 4 && Math.abs(lid.max[2] - 524) < 6 && Math.abs(lid.max[1] - 857) < 14, JSON.stringify(lid));
+	const inlet = it.box('air-inlet');
+	assert.ok(Math.abs(inlet.max[1] - 822) < 14, `${inlet.max[1]}`);
+});
+
+test('the filter keeps its published size', () => {
+	const { min, max } = it.box('air-filter');
+	assert.ok(Math.abs(max[0] - min[0] - 187) < 1);
+	assert.ok(Math.abs(Math.hypot(max[2] - min[2]) - 221 * Math.cos((16 * Math.PI) / 180) - 39 * Math.sin((16 * Math.PI) / 180)) < 12);
+});
+
+test('the lid’s hinge is at the rear, and the throttle turns in the middle of its bore', () => {
+	assert.ok(it.at('air-box-lid')[2] < it.at('air-filter')[2] - 90);
+	const [plate, body] = [it.at('throttle-plate'), it.at('throttle-body')];
+	assert.equal(plate[0].toFixed(1), body[0].toFixed(1));
+});

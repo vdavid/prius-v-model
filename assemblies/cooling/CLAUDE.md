@@ -16,7 +16,7 @@ From the drawings for this car. Read them again before you change it: the dashed
 
 ## How sure it is
 
-- **Sizes**: both cores are published, the big one for the regular Prius' number. Frame and fans are scaled from that in two photos, ± 10 mm. Nothing is published for the pumps.
+- **Sizes**: both cores are published. Frame and fans are scaled from that in two photos, ± 10 mm. Nothing is published for the pumps.
 - **Places seen in photos**, ± 8: the engine's tank and cap, the hose along the front with its branch, and the hose from the inverter's left to its tank.
 - **Places by reasoning**: radiator and all that hangs on it ± 40, pump and thermostat ± 25, hybrid pump ± 60, drain plug ± 40.
 - **Hoses whose way is only a guess between two ends** are marked `ends` in `ROUTES`, and `rough` in the parts list. That's nine of thirteen.

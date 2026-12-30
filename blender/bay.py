@@ -123,6 +123,14 @@ def stack(geo, mat, place, rows, steps=4, caps=(True, True)):
     return loft(geo, mat, [[place @ Vector((p.x, p.y, z)) for p in rect(x0, x1, y0, y1, r, steps)] for z, x0, x1, y0, y1, r in rows], caps)
 
 
+def inside_out(geo):
+    """The same faces, seen from within: the inner wall of a box that can be opened."""
+    geo.faces = [face[::-1] for face in geo.faces]
+    geo.normals = [[-n for n in normals][::-1] for normals in geo.normals]
+    geo.uvs = [uvs and uvs[::-1] for uvs in geo.uvs]
+    return geo
+
+
 def ribbed(geo, mat, place, x0, x1, y0, y1, z, high, across, along, thick=1.6):
     """Stiffening ribs on a face: `across` of them along y, `along` along x."""
     for k in range(across):
