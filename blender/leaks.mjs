@@ -280,7 +280,8 @@ function flowing(grid, places, { from, gates = [] }, skip) {
 	return { order, away };
 }
 
-export async function run(id, { voxel, fill, tilt, mesh = true } = {}) {
+/** `cells`: also gives back the `grid`, its rooms as `lists` of cubes, and the `order` that a pump fills them in. It leaves out the slits, and writes no files. */
+export async function run(id, { voxel, fill, tilt, mesh = true, cells = false } = {}) {
 	const system = SYSTEMS[id];
 	const began = performance.now();
 	const { grid, things, boxes, thin, turned } = await gridOf(system, voxel);
@@ -331,7 +332,7 @@ export async function run(id, { voxel, fill, tilt, mesh = true } = {}) {
 	const tight = [], rows = new Set(thinWays.flatMap(({ row }) => [...(row ?? [])]));
 	let looked = 0;
 	const known = new Set(leaks.map(({ between }) => between.toSorted().join()));
-	for (const [room, cubes] of lists) {
+	for (const [room, cubes] of cells ? [] : lists) {
 		const seam = slits(grid, things, boxes, rooms, cubes, 40, rows);
 		looked += seam.looked;
 		// One slit all around a joint is found at many places.
@@ -368,10 +369,11 @@ export async function run(id, { voxel, fill, tilt, mesh = true } = {}) {
 		const over = system.full ? (i) => { const m = grid.middle(i); return m[1] > system.full.level && m.every((v, k) => v > lo[k] && v < hi[k]); } : () => false;
 		const { order, away } = flowing(grid, places, system.flow, over);
 		const share = new Map(order.map((i, k) => [i, k / order.length]));
-		flow = { mesh: skin(grid, order), share, away };
+		flow = { mesh: mesh && !cells && skin(grid, order), share, away, order };
 		report.flow = { drains: system.flow.drains ?? [], liters: system.partly || system.flow.drains ? order.length * grid.h ** 3 / 1e6 : holds.find(({ room }) => room === places[[system.flow.from].flat()[0]].room).liters - above, reached: Object.entries(places).filter(([, { cube }]) => share.has(cube)).map(([name, { cube }]) => ({ name, at: mm(share.get(cube) * 1000) / 1000 })).sort((a, b) => a.at - b.at) };
 	}
 	report.seconds = [loaded - began, performance.now() - loaded].map((v) => mm(v / 1000));
+	if (cells) return Object.assign(report, { grid, lists, order: flow?.order });
 	mkdirSync(out, { recursive: true });
 	writeFileSync(join(out, `${id}.json`), JSON.stringify(report, null, '\t'));
 	if (mesh) for (const [room, cubes] of lists) { const { points, index } = skin(grid, cubes); writeFileSync(join(out, `${id}-${room}.mesh`), Buffer.concat([new Uint8Array(Uint32Array.of(points.length, index.length).buffer), new Uint8Array(points.buffer), new Uint8Array(index.buffer)])); }
