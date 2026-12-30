@@ -80,7 +80,7 @@ Poured in through its filler, 0.3 l of its room keep air, since they have no way
 
 **Leaks**, the widest first:
 
-- A slit 1 mm wide at (-0.129, 0.660, 1.551), in `cylinder-head`. It leaves from: mouth of the inlet.
+- A slit 1 mm wide at (-0.046, 0.660, 1.557), in `cylinder-head`. It leaves from: mouth of the inlet.
 
 Poured in through its filler, 8.3 l of its room keep air, since they have no way up to it.
 
