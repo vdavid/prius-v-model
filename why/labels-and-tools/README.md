@@ -4,7 +4,7 @@ What the car tells whoever opens it, and what it brings along for a bad day. Lab
 
 Without them, nothing breaks, and somebody may get hurt.
 
-The labels are drawn in `labels/`, each with its words and source, and sit on the parts of other assemblies. The tools aren't modeled yet. So there are no pages below.
+The labels are drawn in `labels/`, each with its words and source, and sit on the parts of other assemblies. The tools aren't modeled yet. So there's one page below: [door-labels.md](door-labels.md).
 
 ## Compared with an ordinary car
 

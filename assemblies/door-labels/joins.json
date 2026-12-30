@@ -1,0 +1,18 @@
+{
+ "body-shell": {},
+ "body": {},
+ "cabin-trim": {},
+ "doors": {
+  "doors-on-front-door-left": "front-door-left",
+  "doors-on-front-door-right": "front-door-right",
+  "doors-on-rear-door-left": "rear-door-left",
+  "doors-on-rear-door-right": "rear-door-right"
+ },
+ "glass": {
+  "glass-on-tailgate": "tailgate",
+  "glass-on-front-door-left": "front-door-left",
+  "glass-on-front-door-right": "front-door-right",
+  "glass-on-rear-door-left": "rear-door-left",
+  "glass-on-rear-door-right": "rear-door-right"
+ }
+}

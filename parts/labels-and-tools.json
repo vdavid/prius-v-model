@@ -52,13 +52,35 @@
           "name": "Label with the tire pressures",
           "kind": "labels-and-emblems",
           "parent": "labels",
-          "quantity": {"value": null, "source": "catalog", "why": "The catalog has no quantities. Likely one"},
-          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "quantity": {"value": 1, "source": "this-car", "why": "In the driver's door frame, seen in the owner's photo"},
+          "applies": {"value": "yes", "source": "catalog this-car", "why": "The label on this car says 47810"},
           "part_number": {"value": "42661-47810", "source": "catalog"},
           "catalog_groups": ["74751"],
-          "accuracy": "none",
-          "facts": {"drawing": {"value": "labels/tire-pressure.svg", "source": "photos", "why": "The numbers are the manual's (p550), the layout is ours"}},
-          "missing": ["A photo of it, for its layout, and whether it says 240 and 230 or 250 and 240 kPa", "A node in the driver's door opening"]
+          "sizes": {
+            "width": {"value": 61, "unit": "mm", "source": "this-car", "basis": "estimated", "why": "Off the photo, by a bolt's flange taken as 17 mm: ± 10%"},
+            "height": {"value": 168, "unit": "mm", "source": "this-car", "basis": "estimated", "why": "As the width. The photo gives 2.75 times the width"}
+          },
+          "nodes": ["tire-pressure-label"],
+          "accuracy": "shaped",
+          "facts": {"drawing": {"value": "labels/tire-pressure.svg", "source": "this-car", "why": "All of it read off a photo of this car's own label"}},
+          "missing": ["Its width with a ruler", "Its height on the pillar, ± 50 mm"]
+        },
+        {
+          "id": "maker-plate",
+          "name": "Maker's plate with the car's number, weights, paint, and model",
+          "kind": "labels-and-emblems",
+          "parent": "labels",
+          "quantity": {"value": 1, "source": "this-car", "why": "In the driver's door frame, seen in the owner's photo"},
+          "applies": {"value": "yes", "source": "this-car", "why": "The photo shows it"},
+          "part_number": {"value": null, "why": "The catalog has 74511-48020 and 74511-60480 for Europe, and says for neither that it fits this car"},
+          "sizes": {
+            "width": {"value": 55, "unit": "mm", "source": "this-car", "basis": "estimated", "why": "Off the photo, by a bolt's flange taken as 17 mm: ± 10%"},
+            "height": {"value": 117, "unit": "mm", "source": "this-car", "basis": "estimated", "why": "As the width. The photo gives 2.13 times the width"}
+          },
+          "nodes": ["maker-plate"],
+          "accuracy": "shaped",
+          "facts": {"drawing": {"value": "labels/maker-plate.svg", "source": "this-car", "why": "All of it read off a photo of this car's own plate"}},
+          "missing": ["Its width with a ruler", "Its height on the pillar, ± 50 mm", "What its 15 and 080 mean"]
         },
         {
           "id": "engine-caution-label",

@@ -21,10 +21,12 @@ Every sticker, plate, and lasered mark of the car, redrawn as vectors with its r
 
 ## Letters off a photo
 
+**Lay the photo flat first**: move the label's four corners onto a rectangle of 20 pixels per mm, and lay a grid over it. Then each row's start, end, and baseline can be read off in mm, as for the tire label and the maker's plate. A circle in the drawing tells whether the proportions are right.
+
 The license plate's letters are traced: `assemblies/license-plates/trace.py` lays two photos flat and follows the edges. David's Immich has photos of the car by the day, and finds text in them.
 
 ## Not drawn yet
 
-No photo or text found: child lock label (69339-33040), fuel label (74559-11030), the outlets' notes (85539-60020), the tires' and brake discs' lettering, glass stamps, belt tags, and the 12 V battery's label. **This car's own fan label, battery location label (missing here), and the warning on the radiator's cover show in `private/photos/labels/this-car-*.png`**: redraw them from there. The fuse box, tire pressure, and maker's plate labels still need a photo by the owner.
+No photo or text found: child lock label (69339-33040), fuel label (74559-11030), the outlets' notes (85539-60020), the tires' and brake discs' lettering, glass stamps, belt tags, and the 12 V battery's label. **This car's own fan label, battery location label (missing here), and the warning on the radiator's cover show in `private/photos/labels/this-car-*.png`**: redraw them from there. The fuse box label still needs a photo by the owner.
 
 The marks and texts belong to Toyota and the parts' makers: [CREDITS.md](../CREDITS.md).

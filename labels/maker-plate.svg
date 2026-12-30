@@ -1,20 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 44">
-	<metadata>{"what": "The maker’s plate in the door frame: number, weights, paint, and trim", "read": "partly", "source": "EU 19/2011 says what has to be on it. Weights: toyota-uk-prius-plus-2013 and docs/measurements/car.md. Paint 218, trim LB22, and model from docs/this-car.md", "size": "a guess, by other Toyotas", "number": "74511-48020 (likely)", "round": 1.5, "note": "Our own layout: no photo of this plate. The type approval’s number is left unread."}</metadata>
-	<rect x="0" y="0" width="100" height="44" fill="#dfe0e0"/>
-	<rect x="1" y="1" width="98" height="42" fill="none" rx="1" stroke="#1a1a1a" stroke-width="0.35"/>
-	<text x="4" y="7" font-size="4.4" class="b" textLength="58" lengthAdjust="spacingAndGlyphs">TOYOTA MOTOR CORPORATION</text>
-	<unread x="4" y="12" width="40" size="3" lines="1"/>
-	<text x="4" y="18.6" font-size="5.2" class="b" textLength="62" lengthAdjust="spacingAndGlyphs">{{vin}}</text>
-	<path d="M1 21L99 21" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
-	<text x="4" y="25.6" font-size="3.6">2115 kg</text>
-	<text x="28" y="25.6" font-size="3.6">—— kg</text>
-	<text x="4" y="30.4" font-size="3.6">1- 1110 kg</text>
-	<text x="28" y="30.4" font-size="3.6">2- 1110 kg</text>
-	<path d="M1 32.4L99 32.4" fill="none" stroke="#1a1a1a" stroke-width="0.3"/>
-	<text x="4" y="36.4" font-size="2.4">MODEL</text>
-	<text x="4" y="40.8" font-size="3.6" class="b" textLength="34" lengthAdjust="spacingAndGlyphs">{{model}}</text>
-	<text x="46" y="36.4" font-size="2.4">C/TR</text>
-	<text x="46" y="40.8" font-size="3.6" class="b" textLength="19" lengthAdjust="spacingAndGlyphs">218/LB22</text>
-	<text x="72" y="36.4" font-size="2.4">ENGINE</text>
-	<text x="72" y="40.8" font-size="3.6" class="b" textLength="18" lengthAdjust="spacingAndGlyphs">2ZR-FXE</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 55 117">
+	<metadata>{"what": "The maker’s plate in the driver’s door frame, upright as on the car, where most of it reads from bottom to top: type approval, number, weights, paint, trim, axle, transaxle, and model", "read": "real", "source": "David's photo of this car's driver's door frame, 2026-12-30 (private/photos/labels/this-car-driver-door-frame-2026-12-30.jpg)", "size": "Its proportions by the photo, laid flat. Its size by the flange of the hinge's bolt beside it, taken as 17 mm: ± 10%", "number": "74511-48020 (likely)", "round": 1.8, "gloss": 0.4, "dark": true, "note": "All of it can be read. The faces are close, not the same: the real rows are engraved with a single line. What 15 and 080 mean isn’t known."}</metadata>
+	<style>.g{fill:#e6d3ac}.n{letter-spacing:.16em}</style>
+	<rect width="55" height="117" fill="#0d0d0e"/>
+	<rect x=".35" y=".35" width="54.3" height="116.3" rx="1.6" fill="none" stroke="#e6d3ac" stroke-width=".5"/>
+	<path d="M.4 12.1H46.3V116.6" fill="none" stroke="#e6d3ac" stroke-width=".5"/>
+	<g transform="translate(50 4.8) rotate(-90)"><ellipse rx="2.55" ry="2.05" fill="#e6d3ac"/><g fill="none" stroke="#0d0d0e" stroke-width=".32"><ellipse cy="-.75" rx="1.65" ry=".85"/><ellipse rx=".7" ry="1.65"/></g></g>
+	<g fill="#e6d3ac">
+	<text x="1.8" y="6.1" font-size="3.5" class="g b" textLength="12.8" lengthAdjust="spacingAndGlyphs">C/TR</text>
+	<text x="15.1" y="6.4" font-size="5.2" class="g" textLength="9.8" lengthAdjust="spacingAndGlyphs">218</text>
+	<text x="28.2" y="6.4" font-size="5.2" class="g" textLength="16.2" lengthAdjust="spacingAndGlyphs">/LB22</text>
+	<text x="1.8" y="10.6" font-size="3.5" class="g b" textLength="12.8" lengthAdjust="spacingAndGlyphs">A/TM</text>
+	<text x="15.8" y="10.8" font-size="5.2" class="g" textLength="28.6" lengthAdjust="spacingAndGlyphs">-01A/P410</text>
+	<g transform="rotate(-90)">
+	<text x="-112.5" y="7.4" font-size="7.7" class="g" textLength="99.5" lengthAdjust="spacingAndGlyphs">TOYOTA MOTOR EUROPE NV/SA</text>
+	<text x="-112.5" y="13.9" font-size="7.9" class="g" textLength="73" lengthAdjust="spacingAndGlyphs">e6*2007/46*0347</text>
+	<text x="-112.5" y="19.9" font-size="7.9" class="g" textLength="81.3" lengthAdjust="spacingAndGlyphs">{{vin}}</text>
+	<text x="-72.4" y="26.2" font-size="7.9" class="g n" textLength="19" lengthAdjust="spacingAndGlyphs">2115</text>
+	<text x="-48.2" y="26.2" font-size="7.4" class="g b" textLength="7.4" lengthAdjust="spacingAndGlyphs">kg</text>
+	<text x="-72.4" y="32.3" font-size="7.9" class="g n" textLength="19" lengthAdjust="spacingAndGlyphs">2115</text>
+	<text x="-48.2" y="32.3" font-size="7.4" class="g b" textLength="7.4" lengthAdjust="spacingAndGlyphs">kg</text>
+	<text x="-72.4" y="38.3" font-size="7.9" class="g n" textLength="19" lengthAdjust="spacingAndGlyphs">1110</text>
+	<text x="-48.2" y="38.3" font-size="7.4" class="g b" textLength="7.4" lengthAdjust="spacingAndGlyphs">kg</text>
+	<text x="-72.4" y="44.3" font-size="7.9" class="g n" textLength="19" lengthAdjust="spacingAndGlyphs">1110</text>
+	<text x="-48.2" y="44.3" font-size="7.4" class="g b" textLength="7.4" lengthAdjust="spacingAndGlyphs">kg</text>
+	<text x="-112" y="38.2" font-size="7.7" class="g" textLength="4.8" lengthAdjust="spacingAndGlyphs">1-</text>
+	<text x="-112.3" y="44.3" font-size="7.7" class="g" textLength="5" lengthAdjust="spacingAndGlyphs">2-</text>
+	<text x="-112" y="52.1" font-size="4.3" class="g b" textLength="15.2" lengthAdjust="spacingAndGlyphs">MODEL</text>
+	<text x="-92" y="52.4" font-size="6.6" class="g" textLength="40" lengthAdjust="spacingAndGlyphs">{{model}}</text>
+	<text x="-32.8" y="54" font-size="9.8" class="g" textLength="6.9" lengthAdjust="spacingAndGlyphs">15</text>
+	<text x="-24.7" y="52.2" font-size="6.6" class="g" textLength="8" lengthAdjust="spacingAndGlyphs">080</text>
+	</g>
+	</g>
 </svg>

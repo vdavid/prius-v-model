@@ -14,6 +14,8 @@ Which Prius Plus we're building: what its papers, photos, and orders say. Privat
 - **Sold new in Sweden**, and a taxi for its first four years. The flap below the rear license plate still says CABONLINE.COM, a group of taxi companies.
 - **Open: which engine parts were made locally, and which in Japan.** The catalog has (L) and (J) for that, also for British engines. For the head, the block, and the crankshaft it makes no difference: today's numbers are the same (`toyotaepc`).
 
+- **Settled: the type approval is e6\*2007/46\*0347, by Toyota Motor Europe**, with 2,115 kg for the full car, 2,115 with a trailer (which leaves nothing for one), and 1,110 kg on each axle. Final drive 01A, transaxle P410 (its own plate, see below).
+
 ## Outside
 
 - **Settled: paint 218** (`toyotaepc`), called Attitude Black. The catalog adds MC, for mica, and Toyota Sweden counts it as metallic. **Its owner sees plain black, without sparkle**, so we draw no flakes. No conflict: the mica is fine, and black hides it.
@@ -28,13 +30,27 @@ Which Prius Plus we're building: what its papers, photos, and orders say. Privat
 - **Settled** (`toyotaepc`): cruise control with radar, and the pre-collision system, so the camera behind the windshield too. A photo shows its housing.
 - **Settled** (photos, ad, and owner): leather steering wheel with four spokes, 6.1-inch radio without navigation, reversing camera, seat heating, and an engine block heater with a socket inside.
 - **Settled: no head-up display.** The catalog draws the cover over its switches (55549B) only for cars without one, and the lookup lists it for this car. Toyota's lookup and the Swedish brochure name no display either.
-- **Likely**: a repair kit instead of a spare wheel.
+- **Likely**: a repair kit instead of a spare wheel. The label in the door frame has both, so it doesn't settle it.
 - Four small screw holes in the dashboard, right of the radio, from the taxi's card reader.
 
 ## Wheels
 
 - **Summer: Toyota's 16 x 6.5J alloy with ten spokes**, under silver covers, offset 39 mm (`parts/brakes-and-wheels.json`). Bridgestone Turanza T005, 205/60R16 92H, since 2025. Their pressure sensors are copies of the PMV-C010 for 315 MHz, which this car can't hear.
 - **Winter: silver alloy with five wide spokes, 16 inches.** Width, offset, and maker are **open**. It resembles Toyota's accessory wheel "Herena" (same brochure, p9), but the edges of the spokes differ. Continental WinterContact TS 870 P, 205/60R16 92H, since 2024. The car's original pressure sensors are in these.
+
+- **Settled: 250 kPa (2.5 bar) in front and behind, cold, for 205/60R16 92V**, with up to seven people, says this car's own label (42661-47810). A spare wheel, T145/70D17 106M, would take 420 kPa. The owner's manual has other numbers, for other versions.
+
+## The driver's door frame
+
+The owner's photo of 2026-12-30, from above and in front, with the front door open: `private/photos/labels/this-car-driver-door-frame-2026-12-30.jpg`. It shows the pillar between the doors down to the sill. Sizes are off the photo, by the flange of a hinge bolt taken as 17 mm, so ± 10%. More: [door-labels](../assemblies/door-labels/CLAUDE.md).
+
+- **Settled: the pillar's face with the labels is one flat face, 80 to 85 mm wide** beside the plate, and about 60 at the lower end of the tire label. Ours is a slope of 42 mm with a step in front of it.
+- **Settled: the maker's plate is above the tire label, 17 mm apart**, and the lower one ends about 40 mm above where the seal bends into the sill.
+- **Settled: further in, the pillar steps, and a plate stands on that step that faces out of the car.** It's upright, about 75 mm high, rounded, with one screw hole in its lower half and a thick, short, cone-shaped post above that, beside the upper half of the maker's plate.
+- **Open: whether that is the lock's striker.** A shop's photo of the striker by number (69410-33010, `private/photos/doors/striker-69410-33010.jpg`) has a thin loop between two screws, which looks different.
+- **Settled: the rear door's hinge in the photo** has a flat arm that comes out of the pillar in a bend, an upright pin with a wide round head, and a half on the door whose bolt sits above the pin. The pin is about 110 mm further out than the plate's inner edge, about as high as the plate's lower edge. **Likely** the lower hinge, since the door's lower corner shows below it. A second bolt, on the pillar's side, is about 70 mm lower.
+- **Not seen for sure**: the check strap.
+- **Settled: two seals run beside each other, black**, the inner one with a light seam along it. Their ends meet on the sill. The pillar and the sill are painted black like the car.
 
 ## Replaced parts
 
