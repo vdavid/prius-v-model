@@ -36,6 +36,8 @@ type Collector struct {
 	Seeds map[string][]string
 	// Direct asks only the sources that know Toyota's numbers, and doesn't follow other makers' numbers.
 	Direct bool
+	// OnlyNew makes Model leave out the parts that are stored already.
+	OnlyNew bool
 	// Skipped holds the sites that refused us in this run, and why.
 	Skipped map[string]error
 	// Trouble holds the pages that failed.
@@ -160,6 +162,15 @@ func (c *Collector) Model(kind string) ([]Item, error) {
 	}
 	var out []Item
 	for _, u := range urls {
+		if c.OnlyNew {
+			known, err := c.Store.strings(`select url from items where url = ?`, u)
+			if err != nil {
+				return out, err
+			}
+			if len(known) > 0 {
+				continue
+			}
+		}
 		page, err := c.Web.Get(u)
 		if errors.Is(err, ErrMissing) {
 			continue

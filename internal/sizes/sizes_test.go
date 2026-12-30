@@ -227,6 +227,11 @@ func TestWebCachesAndStops(t *testing.T) {
 	if _, err := w.Get(srv.URL + "/c"); !errors.Is(err, ErrBudget) {
 		t.Error(err)
 	}
+	asked := hits
+	again := &Web{Dir: w.Dir, Budget: 3, Client: srv.Client()}
+	if _, err := again.Get(srv.URL + "/d"); !errors.Is(err, ErrRefused) || hits != asked {
+		t.Errorf("a later run has to remember the refusal: %v", err)
+	}
 }
 
 func TestLookupFollowsNumbers(t *testing.T) {

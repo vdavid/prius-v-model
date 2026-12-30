@@ -186,6 +186,11 @@ func (w *Web) request(s *site, address string) ([]byte, error) {
 		return nil, err
 	}
 	defer free()
+	// A refusal counts for later runs too, so a queue of them can't go on asking.
+	no := filepath.Dir(w.file(address)) + ".refused"
+	if why, err := os.ReadFile(no); err == nil {
+		return nil, fmt.Errorf("%w: %s (remembered in %s)", ErrRefused, why, no)
+	}
 	req, err := http.NewRequest(http.MethodGet, address, nil)
 	if err != nil {
 		return nil, err
@@ -205,7 +210,11 @@ func (w *Web) request(s *site, address string) ([]byte, error) {
 	case http.StatusNotFound, http.StatusGone:
 		return nil, ErrMissing
 	case http.StatusUnauthorized, http.StatusForbidden, http.StatusTooManyRequests, http.StatusServiceUnavailable:
-		return nil, fmt.Errorf("%w: %s answered %d", ErrRefused, address, resp.StatusCode)
+		why := fmt.Sprintf("%s answered %d on %s", address, resp.StatusCode, time.Now().Format(time.DateOnly))
+		if err := os.WriteFile(no, []byte(why), 0o644); err != nil {
+			return nil, err
+		}
+		return nil, fmt.Errorf("%w: %s", ErrRefused, why)
 	default:
 		return nil, fmt.Errorf("%w: %s answered %d", ErrTrouble, address, resp.StatusCode)
 	}

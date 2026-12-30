@@ -26,7 +26,7 @@ const sizesUsage = `Published sizes from replacement parts. Run from the repo's 
   sizes harvest 'regex'           read the shop's pages whose address matches, to find numbers nothing else leads to
 
 Flags go before the number or words: -offline, -json, -max 50 (requests), -for 100s (then run it again to go on),
--brief (model: only count), -dir private, and -direct: only ask by Toyota's number, without following other makers' numbers. Much faster for many parts.
+-brief (model: only read and count what's new), -dir private, and -direct: only ask by Toyota's number, without following other makers' numbers. Much faster for many parts.
 `
 
 func runSizes(args []string) error {
@@ -42,7 +42,7 @@ func runSizes(args []string) error {
 	asJSON := fs.Bool("json", false, "print JSON")
 	budget := fs.Int("max", -1, "stop after this many requests")
 	limit := fs.Duration("for", 0, "stop asking after this time")
-	brief := fs.Bool("brief", false, "for model: count the parts, don't list them")
+	brief := fs.Bool("brief", false, "for model: read what isn't stored yet, and only count it")
 	direct := fs.Bool("direct", false, "only the sources that can be asked by Toyota's number")
 	sections := fs.String("sections", "", "catalog sections, with commas between")
 	if strings.HasPrefix(command, "-") {
@@ -64,6 +64,7 @@ func runSizes(args []string) error {
 	}
 	c := sizes.NewCollector(web, store)
 	c.Direct = *direct
+	c.OnlyNew = *brief
 	catalog := filepath.Join(*dir, "catalog.sqlite")
 	asked := strings.Join(fs.Args(), " ")
 
