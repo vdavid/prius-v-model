@@ -95,3 +95,11 @@ test('the middle of a twisting beam turns by the mean of its ends', () => {
 	near(follow({ arm: 6, 'arm@right': -2 }, { all: [beam] }).middle, 2);
 	near(follow({ arm: 6 }, { all: [beam] }).middle, 6);
 });
+
+test('one door moves only what hangs on that door', () => {
+	const values = follow({ 'front-door-turn/front-door-left': 58 });
+	assert.ok(values['front-door-check-strap-turn/front-door-check-strap-left'] > 10);
+	assert.ok(values['front-door-lock-fork-turn/front-door-lock-fork-left'] > 50);
+	assert.equal(values['front-door-check-strap-turn'], undefined);
+	assert.ok(!Object.keys(values).some((id) => id.includes('right')));
+});

@@ -52,6 +52,8 @@ Read online, with nothing kept:
 - **Struts and drive shafts there lie beside rulers** (Atracco, LKQ): search by the number from this car's year, and look at every seller.
 - **For many numbers at once**: `images` on `/oem/<number>/` gives one picture per item for sale, and its address has the item's id. A list of eight numbers takes two minutes.
 - **The cabin, black seats like this car's** (`private/photos/seats/`): 18 pictures by Toyota UK at <https://media.toyota.co.uk/images/prius-interior-2015-current/>, with seats folded, and three of the boot from one place. One of a seven-seat Prius α with its second row flat, through <https://matome.response.jp/articles/5550>. What each shows: [seats.md](measurements/seats.md).
+- **Doors and lids from inside**: `autoparts-24.com` under 67004-47180 and 67003-47180 (rear doors), 67005-47470 (tailgate), 69802-21010 (lifter), 69040-53140 (lock), 68610-47030 (check strap). **Not 67002-47040, which is another car.** Linings: only eBay, and only the American front one. In `private/photos/doors/`.
+- **An open Prius v from behind**, with struts, hinges, and seal: HighTechDad's photos of 2012 on [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rear_Cargo_-_2012_Toyota_Prius_V_(8228833548).jpg).
 - **`ws-autoteile.com`**: makers' photos. `parts sizes` has already read the pages, so search `private/sizes/pages/` for `/img/`.
 - **What parts lie on sets the scale**: a EUR pallet is 1,200 x 800 mm, with boards 145 and 100 wide.
 - **`priuschat.com`**: owners' repairs, American cars. **Threads 179092 (page 18), 195023, and 221919 have the 2ZR-FXE taken apart**: chains, deck, crank from below, open head, and camshafts.

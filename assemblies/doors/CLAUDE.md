@@ -1,0 +1,25 @@
+# Insides of the doors
+
+What's behind the outer panels of all four side doors: inner frame, window lifter, glass channels, lock, handles, check strap, hinges, seals, lining, switches, and speaker. `blender/make.sh doors` builds `doors.glb` and draws [renders/doors.webp](../../renders/doors.webp).
+
+- **It hangs itself on the car**: its own `joins.json` puts `doors-on-front-door-left` and the like on the body's doors, and the lifters' rails on the windows in [glass](../glass/CLAUDE.md). So `body` needs to know nothing. An app loads body, glass, and doors, and joins them by that file.
+- **Nothing is placed by hand on the outside**: all follows `ring` and the outlines in [shape.py](../body/shape.py), as z, y, and a depth behind the skin. **Rebuild after each change there**, body and glass first. The test says when they're apart.
+- **Front and rear share every function**, and the right side has the left one's meshes, below `doors-right`, which mirrors. Only the switches differ: four windows for the driver.
+
+## What moves
+
+- **Window**: `front-door-window-turn` leads (the glass's own joint). Its rail sits on the glass, a table gives the main arm's angle, the crossing arm turns twice as far back, and the motor's pinion follows by its teeth. The test holds the arm's end to the rail within 1.5 mm.
+- **Door**: the check strap turns to point through its box, and the latch fork is turned by the striker, which stays on the body. Free after 2 degrees.
+- **Handles**: the outer and the inner one both turn `…-lock-release-lever`, a grid that takes the stronger of the two, and that lifts the pawl.
+- **For one door only**, name its node: `'front-door-turn/front-door-left': 58`. What's coupled follows on that side alone.
+- Curves are computed in `build.py` and written to `motion.json`. The couplings in the parts list are copies of them.
+
+## How sure it is
+
+- **Rear door: off two photos of this very door from inside** (67004-47180), through a camera fitted to the body's lines (`fit/places.py`, corners miss by 4 to 35 px of 2,048). Holes, speaker, lock, handle, clips, and how low the window goes: ± 15 mm.
+- **Lifter**: its arm's length and where it stands come from the same photo. Front and rear have the same number, so the front one is a copy, carried along with the glass. ± 50 mm there.
+- **Front lining: off two straight photos**, ± 10 mm. The rear one follows a drawing and the frame's holes.
+- **The front inner frame's holes are off a drawing only.** Used doors that shops list as 67002-47040 are the second Prius', so don't take them.
+- **Guessed**: all depths (frame 44 and 96 mm behind the skin, lining 112), front lock's height, hinges' heights, check strap's ends (its stroke comes out at 18 mm, real ones have more), teeth, seals' sections.
+- **Known overlaps, 2 to 5 mm**: seals where they're pressed, striker and window run, front window and lock when fully open.
+- **Not here**: the sunshade can't be pulled out, no wiring, no key, and the outer handle's cover isn't a piece of its own.

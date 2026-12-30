@@ -54,6 +54,9 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 - **Tell it what neighbors allow**: `[guess, within]` in `SIZES`. A disc's thickness and two pads say where a caliper's plates can be, to 5 mm.
 - **A part that slides may sit elsewhere in each photo.** Fit it, then move it to where its neighbors hold it, and say so.
 - **Put photos of the car and photos of its loose parts into one fit.** Each has its own camera, and all share the car's coordinates. What's a few mm sure on the loose part then holds the few points that show in the car. For the wipers it took the error along the car from 40 mm to 9.
+- **A straight photo of a whole door or lid needs no points of its own**: fit its camera to the body's known lines (five or six corners), then send each pixel onto the skin, as deep as you believe. `assemblies/doors/fit/places.py` read 40 places off two photos that way, ± 15 mm.
+- **Check that a shop's part is this car's before you measure it**: 67002-47040 is a front door of the second Prius. The outline over the body's own lines shows it at once.
+- **Published lengths can place what no photo shows.** The struts' two lengths and the balls' rough places left one spot for the tailgate's hinge. Try your guesses in a loop of ten lines before you draw.
 - **Look for something to check that you didn't tell it**: left and right ends that should mirror, or a linkage that should be straight when parked. Say it in the assembly's `CLAUDE.md`.
 - **Swedish shops lay a ruler marked CABAS beside the part**: its pattern repeats every 100 mm.
 - **A thing lying upside down needs its own thinking**: which way does the camera look, and is left still left? The wiper linkage first came out with its motor on the wrong side.
@@ -69,6 +72,7 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 
 - **Let Blender do**: beveled boxes, triangulating any outline with holes, normals per corner, the tree of nodes with shared meshes, and the glTF export.
 - **Our own math is better for**: pressed sheets (`sheet`: points only where the metal bends), cables, hoses, and turned parts (`tube`, `loft`, `lathe`). A subdivided mesh from Blender would spend triangles on flat steel too.
+- **Inner frames, linings, and whatever follows a painted skin from behind**: `blender/relief.py`. A sheet's depth is a sum of `Step`s, each a closed outline with a slope, so a rim, a shelf, a bowl, or a bead is one line. `calm` takes the waves out of an outline that was moved far into itself.
 - **Castings**: Blender's voxel remesh does what we can't, in `kit.cast`. Its edges are off by 1 to 2 mm, so draw machined faces, seats, and threads separately, with `revolve` and `fastener`.
 - **Painted panels: neither. Fit a skin, then cut panels out of it.** See "Smooth panels" below.
 - **Never save a .blend by hand.** The script is the model, and it must give the same bytes every time.
@@ -142,6 +146,7 @@ This should end up as a working car. So:
 - `cut: [{ nodes: [...], away: [[x, y, z, d], …] }]` in a shot takes away what's in front of all those planes, and paints cut metal in one color. One plane halves it, two take out a quarter.
 - **Cut metal that fills a hollow space** means a skin that looks the wrong way or isn't closed: the oil pan's inside, once.
 - An assembly that needs its neighbor in the picture has a `joins.json`, and the shot says `with: ['transaxle']`.
+- **An assembly can also hang itself on another one**: `joins.json` in `assemblies/doors` says `"body": { "doors-on-front-door-left": "front-door-left" }`, with its own node first. So insides can be built while someone else works on what carries them.
 
 ## Does it hold water?
 

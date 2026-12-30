@@ -264,5 +264,30 @@
     "title": "ToyotaPartsDeal: item dimensions and which cars a number fits",
     "url": "https://toyotapartsdeal.com/oem/toyota~manifold~exhaust~17141-37150.html",
     "note": "An American dealer. Its dimensions may be the box’s, so they are only an upper limit."
+  },
+  "door-photos": {
+    "title": "Photos of used parts by part number: a left and a right rear door and a tailgate of this car from both sides, lifters, locks, check straps, a strut, a tailgate lock, and a handle frame",
+    "url": "https://www.autoparts-24.com/oem/67004-47180/",
+    "note": "The rear door and the tailgate are this car’s very numbers. Their cameras are fitted to the body’s lines in assemblies/doors/fit/places.py. Each photo’s address is in private/photos/doors/sources.txt."
+  },
+  "lining-photos": {
+    "title": "Two photos of the front door’s lining of an American Prius v of 2012 to 2014",
+    "url": "https://www.ebay.com/itm/296073803396",
+    "note": "Same shape as in the catalog’s drawing for this car, other colors."
+  },
+  "open-tailgate-photo": {
+    "title": "Rear Cargo, 2012 Toyota Prius V, by HighTechDad, on Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Rear_Cargo_-_2012_Toyota_Prius_V_(8228833548).jpg",
+    "note": "The open tailgate from behind: hinges, struts, seal, striker, and rubber stops on the body."
+  },
+  "strut-makers": {
+    "title": "Stabilus 756948, Magneti Marelli 430719159600, and others: gas strut for the tailgate, at carparts247.co.uk",
+    "url": "https://carparts247.co.uk/stabilus-121840393.html",
+    "note": "By Toyota’s numbers 68950-0W790 and 68960-0W790. 555 N, also printed on Toyota’s own."
+  },
+  "priuschat-door-lining": {
+    "title": "PriusChat: owners on taking the door linings and speakers out of a Prius of 2010",
+    "url": "https://priuschat.com/threads/removing-door-panels.124841",
+    "note": "The sister car. The two screws and the clips are the same in this car’s drawings."
   }
 }

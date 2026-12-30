@@ -33,7 +33,7 @@
           ],
           "nodes": ["front-door-left", "front-door-right"],
           "accuracy": "shaped",
-          "missing": ["Its hinges: ± 30 mm", "No lock, check strap, or lining"]
+          "missing": ["Its hinges: ± 30 mm"]
         },
         {
           "id": "front-door-window",
@@ -50,12 +50,12 @@
               "nodes": ["front-door-window-left", "front-door-window-right"],
               "joint": "turn",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "It slides in its own curve, a drum of about 1.6 m"},
-              "limits": {"min": 0, "max": 14, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye, from how such parts open"}
+              "limits": {"min": 0, "max": 14.01, "unit": "deg", "source": "door-photos", "basis": "estimated", "why": "Until its upper edge is at the belt"}
             }
           ],
           "nodes": ["front-door-window-left", "front-door-window-right"],
           "accuracy": "shaped",
-          "missing": ["Its curve: up to 12 mm off the door’s skin"]
+          "missing": ["Its curve: up to 12 mm off the door’s skin, from the need to stay inside the door"]
         },
         {
           "id": "front-door-handle",
@@ -78,6 +78,727 @@
           "nodes": ["front-door-handle-left", "front-door-handle-right"],
           "accuracy": "shaped",
           "missing": ["Its lock cover isn’t a piece of its own"]
+        },
+        {
+          "id": "front-door-inner-frame",
+          "name": "Inner frame of the front door",
+          "kind": "body-structure",
+          "parent": "front-door",
+          "quantity": {"value": 2, "source": "door-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "nodes": ["front-door-inner-frame-left", "front-door-inner-frame-right"],
+          "accuracy": "rough",
+          "missing": ["Its depth: by eye", "Its holes: off a drawing only, ± 30 mm. No photo of this very door was found"]
+        },
+        {
+          "id": "front-door-film",
+          "name": "Sheet behind the lining of the front door",
+          "kind": "weatherstrips",
+          "parent": "front-door",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "67832-47090", "source": "catalog"},
+          "catalog_groups": ["67831", "67832"],
+          "nodes": ["front-door-film-left", "front-door-film-right"],
+          "accuracy": "rough",
+          "removal": {
+            "after": ["front-door-lining"],
+            "out": [-0.25, 0, 0],
+            "how": "It sticks to black butyl. Pull it off slowly and use it again, or put in a new one: without it, rain gets inside.",
+            "source": "reasoning"
+          }
+        },
+        {
+          "id": "front-door-lifter",
+          "name": "Window lifter of the front door: base plate",
+          "kind": "mechanisms",
+          "parent": "front-door",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "69802-21010", "source": "catalog"},
+          "catalog_groups": ["69801", "69802"],
+          "nodes": ["front-door-lifter-base-left", "front-door-lifter-base-right"],
+          "accuracy": "shaped",
+          "missing": ["Where it sits: carried over from the rear door, ± 50 mm"],
+          "removal": {
+            "after": ["front-door-film"],
+            "out": [-0.2, -0.1, 0],
+            "how": "Hold the glass up with tape first: nothing else carries it. Then the lifter comes out through the big hole.",
+            "source": "reasoning"
+          }
+        },
+        {
+          "id": "front-door-lifter-arm",
+          "name": "Main arm of the window lifter, with its toothed sector",
+          "kind": "mechanisms",
+          "parent": "front-door-lifter",
+          "quantity": {"value": 2, "source": "door-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "motion": [
+            {
+              "id": "front-door-lifter-arm-turn",
+              "nodes": ["front-door-lifter-arm-left", "front-door-lifter-arm-right"],
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Worked out from the window’s way and the arm’s length"},
+              "limits": {"min": -85.568, "max": 0, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Worked out from the window’s way and the arm’s length"}
+            }
+          ],
+          "nodes": ["front-door-lifter-arm-left", "front-door-lifter-arm-right"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "front-door-lifter-cross-arm",
+          "name": "Crossing arm of the window lifter",
+          "kind": "mechanisms",
+          "parent": "front-door-lifter-arm",
+          "quantity": {"value": 2, "source": "door-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "motion": [
+            {
+              "id": "front-door-lifter-cross-arm-turn",
+              "nodes": ["front-door-lifter-cross-arm-left", "front-door-lifter-cross-arm-right"],
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "It mirrors the main arm"},
+              "limits": {"min": 0, "max": 171.14, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "It mirrors the main arm"}
+            }
+          ],
+          "nodes": ["front-door-lifter-cross-arm-left", "front-door-lifter-cross-arm-right"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "front-door-lifter-rail",
+          "name": "Rail under the glass, with its clamps",
+          "kind": "mechanisms",
+          "parent": "front-door-window",
+          "quantity": {"value": 2, "source": "door-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "nodes": ["front-door-lifter-rail-left", "front-door-lifter-rail-right"],
+          "accuracy": "shaped",
+          "missing": ["Its clamps: only seen from a distance"]
+        },
+        {
+          "id": "front-door-lifter-fixed-rail",
+          "name": "Fixed rail of the window lifter",
+          "kind": "mechanisms",
+          "parent": "front-door-lifter",
+          "quantity": {"value": 2, "source": "door-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "nodes": ["front-door-lifter-fixed-rail-left", "front-door-lifter-fixed-rail-right"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "front-door-lifter-pinion",
+          "name": "Pinion of the window motor",
+          "kind": "mechanisms",
+          "parent": "front-door-window-motor",
+          "quantity": {"value": 2, "source": "reasoning"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "motion": [
+            {
+              "id": "front-door-lifter-pinion-turn",
+              "nodes": ["front-door-lifter-pinion-left", "front-door-lifter-pinion-right"],
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By its teeth, which are a guess"},
+              "limits": {"min": 0, "max": 579.2, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By its teeth, which are a guess"}
+            }
+          ],
+          "nodes": ["front-door-lifter-pinion-left", "front-door-lifter-pinion-right"],
+          "accuracy": "show",
+          "missing": ["How many teeth: nobody publishes it"]
+        },
+        {
+          "id": "front-door-window-motor",
+          "name": "Window motor of the front door",
+          "kind": "sealed-units",
+          "parent": "front-door-lifter",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "85720-62010", "source": "catalog"},
+          "catalog_groups": ["85710E", "85720D"],
+          "nodes": ["front-door-window-motor-left", "front-door-window-motor-right"],
+          "accuracy": "rough",
+          "removal": {
+            "after": ["front-door-film"],
+            "out": [-0.2, 0, 0],
+            "how": "Never take the motor off a lifter that holds no glass: its spring turns the arms.",
+            "source": "reasoning"
+          }
+        },
+        {
+          "id": "front-door-glass-run",
+          "name": "Rubber run around the front door’s window",
+          "kind": "weatherstrips",
+          "parent": "front-door",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "68151-47042", "source": "catalog"},
+          "catalog_groups": ["68141C", "68151D"],
+          "nodes": ["front-door-glass-run-left", "front-door-glass-run-right"],
+          "accuracy": "rough",
+          "missing": ["Its section: by eye"]
+        },
+        {
+          "id": "front-door-glass-guide",
+          "name": "Steel guides that carry the front window’s run down into the door",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "front-door",
+          "quantity": {"value": 4, "source": "catalog-drawings", "why": "A rear one per door in the catalog. The front one belongs to the door’s frame"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "67404-47040", "source": "catalog"},
+          "catalog_groups": ["67403F", "67404F"],
+          "nodes": ["front-door-glass-guide-rear-left", "front-door-glass-guide-rear-right", "front-door-glass-guide-front-left", "front-door-glass-guide-front-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "front-door-belt-seal",
+          "name": "Inner belt seal of the front door",
+          "kind": "weatherstrips",
+          "parent": "front-door-lining",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "68172-47080", "source": "catalog"},
+          "catalog_groups": ["68171B", "68172A"],
+          "nodes": ["front-door-belt-seal-left", "front-door-belt-seal-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "front-door-seal",
+          "name": "Seal around the front door",
+          "kind": "weatherstrips",
+          "parent": "front-door",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "67862-47040", "source": "catalog"},
+          "catalog_groups": ["67861", "67862"],
+          "nodes": ["front-door-seal-left", "front-door-seal-right"],
+          "accuracy": "rough",
+          "missing": ["Its section: by eye", "At the hinges the body has no edge for it to press on yet"]
+        },
+        {
+          "id": "front-door-opening-seal",
+          "name": "Seal on the edge of the front door’s opening",
+          "kind": "weatherstrips",
+          "parent": "front-doors",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "62312-47040-C0", "source": "catalog"},
+          "catalog_groups": ["62311B", "62312B"],
+          "nodes": ["front-door-opening-seal-left", "front-door-opening-seal-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "front-door-hinge-upper",
+          "name": "Upper hinge of the front door",
+          "kind": "mechanisms",
+          "parent": "front-doors",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "68720-12151", "source": "catalog"},
+          "catalog_groups": ["68710", "68720"],
+          "nodes": [
+            "front-door-hinge-upper-body-half-left",
+            "front-door-hinge-upper-body-half-right",
+            "front-door-hinge-upper-door-half-left",
+            "front-door-hinge-upper-door-half-right"
+          ],
+          "accuracy": "rough",
+          "missing": ["Its place: ± 30 mm along the car, ± 40 in height"]
+        },
+        {
+          "id": "front-door-hinge-lower",
+          "name": "Lower hinge of the front door",
+          "kind": "mechanisms",
+          "parent": "front-doors",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "68740-12120", "source": "catalog"},
+          "catalog_groups": ["68730", "68740"],
+          "nodes": [
+            "front-door-hinge-lower-body-half-left",
+            "front-door-hinge-lower-body-half-right",
+            "front-door-hinge-lower-door-half-left",
+            "front-door-hinge-lower-door-half-right"
+          ],
+          "accuracy": "rough",
+          "missing": ["Its place: ± 30 mm along the car, ± 40 in height"]
+        },
+        {
+          "id": "front-door-hinge-body-bolt",
+          "name": "Bolt between a hinge of the front door and the body",
+          "kind": "fasteners",
+          "parent": "front-doors",
+          "quantity": {"value": 8, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "90105-08485", "source": "catalog"},
+          "fastener": {"thread": "M8x1.25", "source": "toyota-bolt-numbers", "why": "The number says 8 mm. Its pitch and length aren’t published"},
+          "nodes": [
+            "front-door-hinge-body-bolt-left-upper-1",
+            "front-door-hinge-body-bolt-right-upper-1",
+            "front-door-hinge-body-bolt-left-upper-2",
+            "front-door-hinge-body-bolt-right-upper-2",
+            "front-door-hinge-body-bolt-left-lower-1",
+            "front-door-hinge-body-bolt-right-lower-1",
+            "front-door-hinge-body-bolt-left-lower-2",
+            "front-door-hinge-body-bolt-right-lower-2"
+          ],
+          "accuracy": "rough"
+        },
+        {
+          "id": "front-door-hinge-door-bolt",
+          "name": "Bolt between a hinge and the front door",
+          "kind": "fasteners",
+          "parent": "front-door",
+          "quantity": {"value": 8, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "90105-08077", "source": "catalog"},
+          "fastener": {"thread": "M8x1.25", "source": "toyota-bolt-numbers", "why": "The number says 8 mm. Its pitch and length aren’t published"},
+          "nodes": [
+            "front-door-hinge-door-bolt-left-upper-1",
+            "front-door-hinge-door-bolt-right-upper-1",
+            "front-door-hinge-door-bolt-left-upper-2",
+            "front-door-hinge-door-bolt-right-upper-2",
+            "front-door-hinge-door-bolt-left-lower-1",
+            "front-door-hinge-door-bolt-right-lower-1",
+            "front-door-hinge-door-bolt-left-lower-2",
+            "front-door-hinge-door-bolt-right-lower-2"
+          ],
+          "accuracy": "rough"
+        },
+        {
+          "id": "front-door-check-strap",
+          "name": "Check strap of the front door",
+          "kind": "mechanisms",
+          "parent": "front-doors",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "68610-47030", "source": "catalog"},
+          "catalog_groups": ["68610B", "68620"],
+          "motion": [
+            {
+              "id": "front-door-check-strap-turn",
+              "nodes": ["front-door-check-strap-left", "front-door-check-strap-right"],
+              "joint": "turn",
+              "to": "front-doors",
+              "axis": {"value": [0, -1, 0], "source": "reasoning", "basis": "estimated", "why": "Worked out from its pivot and its box, which are guesses"},
+              "limits": {"min": 0, "max": 32.976, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Worked out from its pivot and its box, which are guesses"}
+            }
+          ],
+          "nodes": ["front-door-check-strap-left", "front-door-check-strap-right"],
+          "accuracy": "shaped",
+          "missing": ["Its pivot on the body and how far it runs: guesses. How it’s built is off photos of this very part"]
+        },
+        {
+          "id": "front-door-check-strap-box",
+          "name": "Box of the check strap, in the door",
+          "kind": "mechanisms",
+          "parent": "front-door",
+          "quantity": {"value": 2, "source": "door-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "nodes": ["front-door-check-strap-box-left", "front-door-check-strap-box-right"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "front-door-check-strap-bracket",
+          "name": "Bracket of the check strap, on the body",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "front-doors",
+          "quantity": {"value": 2, "source": "door-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "nodes": ["front-door-check-strap-bracket-left", "front-door-check-strap-bracket-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "front-door-striker",
+          "name": "Striker of the front door, on the body",
+          "kind": "mechanisms",
+          "parent": "front-doors",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "69410-33010", "source": "catalog"},
+          "catalog_groups": ["69410"],
+          "nodes": ["front-door-striker-left", "front-door-striker-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "front-door-lock",
+          "name": "Lock of the front door",
+          "kind": "sealed-units",
+          "parent": "front-door",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "69040-53140", "source": "catalog"},
+          "catalog_groups": ["69310", "69320"],
+          "nodes": ["front-door-lock-left", "front-door-lock-right"],
+          "accuracy": "shaped",
+          "missing": ["Its height: a guess, ± 50 mm", "Its levers and motor aren’t shown"],
+          "removal": {
+            "after": ["front-door-film"],
+            "out": [-0.2, -0.1, 0.05],
+            "how": "Close the window first. Unhook the cables and the rod, then undo three screws in the door’s edge.",
+            "source": "reasoning"
+          }
+        },
+        {
+          "id": "front-door-lock-fork",
+          "name": "Latch fork: it holds the striker",
+          "kind": "mechanisms",
+          "parent": "front-door-lock",
+          "quantity": {"value": 2, "source": "door-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "motion": [
+            {
+              "id": "front-door-lock-fork-turn",
+              "nodes": ["front-door-lock-fork-left", "front-door-lock-fork-right"],
+              "joint": "turn",
+              "axis": {"value": [0, 0, -1], "source": "reasoning", "basis": "estimated", "why": "By eye, from how a latch works"},
+              "limits": {"min": 0, "max": 62, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye, from how a latch works"}
+            }
+          ],
+          "nodes": ["front-door-lock-fork-left", "front-door-lock-fork-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "front-door-lock-pawl",
+          "name": "Pawl: it keeps the fork from turning",
+          "kind": "mechanisms",
+          "parent": "front-door-lock",
+          "quantity": {"value": 2, "source": "reasoning"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "motion": [
+            {
+              "id": "front-door-lock-pawl-turn",
+              "nodes": ["front-door-lock-pawl-left", "front-door-lock-pawl-right"],
+              "joint": "turn",
+              "axis": {"value": [0, 0, -1], "source": "reasoning", "basis": "estimated", "why": "By eye, until it’s clear of the fork"},
+              "limits": {"min": 0, "max": 24, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye, until it’s clear of the fork"}
+            }
+          ],
+          "nodes": ["front-door-lock-pawl-left", "front-door-lock-pawl-right"],
+          "accuracy": "show"
+        },
+        {
+          "id": "front-door-lock-release-lever",
+          "name": "Release lever of the lock",
+          "kind": "mechanisms",
+          "parent": "front-door-lock",
+          "quantity": {"value": 2, "source": "reasoning"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "motion": [
+            {
+              "id": "front-door-lock-release-lever-turn",
+              "nodes": ["front-door-lock-release-lever-left", "front-door-lock-release-lever-right"],
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By eye"},
+              "limits": {"min": 0, "max": 20, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye"}
+            }
+          ],
+          "nodes": ["front-door-lock-release-lever-left", "front-door-lock-release-lever-right"],
+          "accuracy": "show"
+        },
+        {
+          "id": "front-door-handle-frame",
+          "name": "Frame behind the outer handle",
+          "kind": "covers-and-trims",
+          "parent": "front-door",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "69202-30061", "source": "catalog"},
+          "catalog_groups": ["69201A", "69202A"],
+          "nodes": ["front-door-handle-frame-left", "front-door-handle-frame-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "front-door-handle-lever",
+          "name": "Lever that turns the handle’s pull into a push on the lock",
+          "kind": "mechanisms",
+          "parent": "front-door-handle-frame",
+          "quantity": {"value": 2, "source": "door-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "motion": [
+            {
+              "id": "front-door-handle-lever-turn",
+              "nodes": ["front-door-handle-lever-left", "front-door-handle-lever-right"],
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By eye"},
+              "limits": {"min": -26, "max": 0, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye"}
+            }
+          ],
+          "nodes": ["front-door-handle-lever-left", "front-door-handle-lever-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "front-door-lock-rod",
+          "name": "Rod from the outer handle to the lock",
+          "kind": "mechanisms",
+          "parent": "front-door",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "69312-47050", "source": "catalog"},
+          "catalog_groups": ["69311A", "69312"],
+          "motion": [
+            {
+              "id": "front-door-lock-rod-slide",
+              "nodes": ["front-door-lock-rod-left", "front-door-lock-rod-right"],
+              "joint": "slide",
+              "axis": {"value": [0, -1, 0], "source": "reasoning", "basis": "estimated", "why": "By the lever’s length"},
+              "limits": {"min": 0, "max": 12, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "By the lever’s length"}
+            }
+          ],
+          "nodes": ["front-door-lock-rod-left", "front-door-lock-rod-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "front-door-inner-handle",
+          "name": "Inner handle of the front door",
+          "kind": "mechanisms",
+          "parent": "front-door-lining",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "69206-33121-C0", "source": "catalog"},
+          "catalog_groups": ["69205", "69206B"],
+          "motion": [
+            {
+              "id": "front-door-inner-handle-turn",
+              "nodes": ["front-door-inner-handle-left", "front-door-inner-handle-right"],
+              "joint": "turn",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "By eye, from how such handles open"},
+              "limits": {"min": 0, "max": 35, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye, from how such handles open"}
+            }
+          ],
+          "nodes": ["front-door-inner-handle-left", "front-door-inner-handle-right"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "front-door-inner-lock-knob",
+          "name": "Lock lever in the inner handle",
+          "kind": "covers-and-trims",
+          "parent": "front-door-inner-handle-bowl",
+          "quantity": {"value": 2, "source": "lining-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "motion": [
+            {
+              "id": "front-door-inner-lock-knob-turn",
+              "nodes": ["front-door-inner-lock-knob-left", "front-door-inner-lock-knob-right"],
+              "joint": "turn",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "By eye"},
+              "limits": {"min": 0, "max": 20, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye"}
+            }
+          ],
+          "nodes": ["front-door-inner-lock-knob-left", "front-door-inner-lock-knob-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "front-door-inner-handle-bowl",
+          "name": "Bowl around the inner handle",
+          "kind": "covers-and-trims",
+          "parent": "front-door-lining",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "69284-47010-C0", "source": "catalog"},
+          "catalog_groups": ["69283", "69284C"],
+          "nodes": ["front-door-inner-handle-bowl-left", "front-door-inner-handle-bowl-right"],
+          "accuracy": "shaped",
+          "missing": ["The plug over its screw isn’t a piece of its own"]
+        },
+        {
+          "id": "front-door-cable",
+          "name": "Cable from the inner handle to the lock",
+          "kind": "mechanisms",
+          "parent": "front-door",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "69710-47050", "source": "catalog"},
+          "catalog_groups": ["69710B", "69720B"],
+          "nodes": ["front-door-cable-left", "front-door-cable-right"],
+          "accuracy": "rough",
+          "missing": ["Its route: by eye"]
+        },
+        {
+          "id": "front-door-lock-cable",
+          "name": "Cable from the inner lock lever to the lock",
+          "kind": "mechanisms",
+          "parent": "front-door",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "69750-47061", "source": "catalog"},
+          "catalog_groups": ["69750C", "69760C"],
+          "nodes": ["front-door-lock-cable-left", "front-door-lock-cable-right"],
+          "accuracy": "rough",
+          "missing": ["Its route: by eye"]
+        },
+        {
+          "id": "front-door-lining",
+          "name": "Lining of the front door",
+          "kind": "covers-and-trims",
+          "parent": "front-door",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "67620-47880-C0", "source": "catalog"},
+          "catalog_groups": ["67601", "67602"],
+          "nodes": ["front-door-lining-left", "front-door-lining-right"],
+          "accuracy": "shaped",
+          "missing": ["Its depth: by eye"],
+          "removal": {
+            "undo": ["front-door-lining-screw"],
+            "out": [-0.3, 0.06, 0],
+            "how": "Two screws: one behind the inner handle, one below the grip. Pull the lower edge off its clips, lift it out of the belt, and unhook both cables and the plugs. Hook the cables in again before you close the door: without them it won’t open.",
+            "source": "catalog-drawings priuschat-door-lining"
+          }
+        },
+        {
+          "id": "front-door-lining-clip",
+          "name": "Clip of the front door’s lining",
+          "kind": "clips-and-clamps",
+          "parent": "front-door",
+          "quantity": {"value": 18, "source": "catalog-drawings", "why": "Nine a side in the drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "90467-09206", "source": "catalog"},
+          "catalog_groups": ["67601A"],
+          "nodes": [
+            "front-door-lining-clip-left-1",
+            "front-door-lining-clip-left-2",
+            "front-door-lining-clip-left-3",
+            "front-door-lining-clip-left-4",
+            "front-door-lining-clip-left-5",
+            "front-door-lining-clip-left-6",
+            "front-door-lining-clip-left-7",
+            "front-door-lining-clip-left-8",
+            "front-door-lining-clip-left-9",
+            "front-door-lining-clip-right-1",
+            "front-door-lining-clip-right-2",
+            "front-door-lining-clip-right-3",
+            "front-door-lining-clip-right-4",
+            "front-door-lining-clip-right-5",
+            "front-door-lining-clip-right-6",
+            "front-door-lining-clip-right-7",
+            "front-door-lining-clip-right-8",
+            "front-door-lining-clip-right-9"
+          ],
+          "accuracy": "sized"
+        },
+        {
+          "id": "front-door-lining-screw",
+          "name": "Screw of the front door’s lining",
+          "kind": "fasteners",
+          "parent": "front-door-lining",
+          "quantity": {"value": 4, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "93568-55016", "source": "catalog"},
+          "sizes": {"length": {"value": 16, "unit": "mm", "source": "catalog-drawings", "basis": "published", "why": "Printed in the drawing"}},
+          "motion": [
+            {
+              "id": "front-door-lining-screw-screw",
+              "nodes": ["front-door-lining-screw-left-1", "front-door-lining-screw-left-2", "front-door-lining-screw-right-1", "front-door-lining-screw-right-2"],
+              "joint": "screw",
+              "axis": {"value": [-1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Out of the lining"},
+              "pitch_mm": {"value": 1.8, "source": "reasoning", "basis": "estimated", "why": "A self-tapping screw of 5 mm, by eye. Right-hand thread"},
+              "limits": {"min": 0, "max": 3200, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Its 16 mm of length"}
+            }
+          ],
+          "nodes": ["front-door-lining-screw-left-1", "front-door-lining-screw-left-2", "front-door-lining-screw-right-1", "front-door-lining-screw-right-2"],
+          "accuracy": "sized"
+        },
+        {
+          "id": "front-door-armrest-plate",
+          "name": "Plate on the front door’s armrest",
+          "kind": "covers-and-trims",
+          "parent": "front-door-lining",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "74232-47240", "source": "catalog"},
+          "catalog_groups": ["74230A", "74240A"],
+          "nodes": ["front-door-armrest-plate-left", "front-door-armrest-plate-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "front-door-speaker",
+          "name": "Speaker in the front door",
+          "kind": "sealed-units",
+          "parent": "front-door",
+          "quantity": {"value": 2, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "86160-58240", "source": "catalog"},
+          "catalog_groups": ["86160"],
+          "nodes": ["front-door-speaker-left", "front-door-speaker-right"],
+          "accuracy": "rough",
+          "missing": ["Its shape: an oval by the drawing"],
+          "removal": {
+            "after": ["front-door-lining"],
+            "out": [-0.25, 0, 0],
+            "how": "It’s riveted to the door: drill the rivets out, and put new ones or screws in.",
+            "source": "priuschat-door-lining"
+          }
+        },
+        {
+          "id": "front-door-speaker-grille",
+          "name": "Speaker grille in the front door’s lining",
+          "kind": "covers-and-trims",
+          "parent": "front-door-lining",
+          "quantity": {"value": 2, "source": "lining-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "nodes": ["front-door-speaker-grille-left", "front-door-speaker-grille-right"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "front-door-master-switch",
+          "name": "Driver’s switches: four windows, window lock, and door locks",
+          "kind": "sealed-units",
+          "parent": "front-door-lining",
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "84040-60160", "source": "catalog"},
+          "catalog_groups": ["84040"],
+          "nodes": ["front-door-window-switch-left"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "front-door-passenger-window-switch",
+          "name": "Window switch of the front passenger",
+          "kind": "sealed-units",
+          "parent": "front-door-lining",
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "84810-33120", "source": "catalog"},
+          "catalog_groups": ["84810"],
+          "nodes": ["front-door-window-switch-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "front-door-courtesy-lamp",
+          "name": "Lamp in the lower edge of the front door",
+          "kind": "lamps",
+          "parent": "front-door-lining",
+          "quantity": {"value": 2, "source": "lining-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "81230-30200", "source": "catalog"},
+          "catalog_groups": ["81230"],
+          "nodes": ["front-door-courtesy-lamp-left", "front-door-courtesy-lamp-right"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "front-door-window-key",
+          "name": "Key of a window switch",
+          "kind": "covers-and-trims",
+          "parent": "front-door-lining",
+          "quantity": {"value": 5, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "motion": [
+            {
+              "id": "front-door-window-key-turn",
+              "nodes": [
+                "front-door-window-key-left-1",
+                "front-door-window-key-left-2",
+                "front-door-window-key-left-3",
+                "front-door-window-key-left-4",
+                "front-door-window-key-right"
+              ],
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By eye: pull up to close, press to open"},
+              "limits": {"min": -8, "max": 8, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye: pull up to close, press to open"}
+            }
+          ],
+          "nodes": ["front-door-window-key-left-1", "front-door-window-key-left-2", "front-door-window-key-left-3", "front-door-window-key-left-4", "front-door-window-key-right"],
+          "accuracy": "rough"
         }
       ]
     },
@@ -112,7 +833,7 @@
           ],
           "nodes": ["rear-door-left", "rear-door-right"],
           "accuracy": "shaped",
-          "missing": ["Its hinges: ± 30 mm", "No lock, check strap, or lining"]
+          "missing": ["Its hinges: ± 30 mm"]
         },
         {
           "id": "rear-door-window",
@@ -129,12 +850,19 @@
               "nodes": ["rear-door-window-left", "rear-door-window-right"],
               "joint": "turn",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "It slides in its own curve, a drum of about 2.7 m"},
-              "limits": {"min": 0, "max": 6, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye, from how such parts open"}
+              "limits": {
+                "min": 0,
+                "max": 8.29,
+                "unit": "deg",
+                "source": "door-photos",
+                "basis": "estimated",
+                "why": "Its upper edge stays about 100 mm above the belt, as in photos of this very door"
+              }
             }
           ],
           "nodes": ["rear-door-window-left", "rear-door-window-right"],
           "accuracy": "shaped",
-          "missing": ["How far it opens"]
+          "missing": ["Its curve: up to 12 mm off the door’s skin, from the need to stay inside the door"]
         },
         {
           "id": "rear-door-handle",
@@ -155,7 +883,691 @@
             }
           ],
           "nodes": ["rear-door-handle-left", "rear-door-handle-right"],
+          "accuracy": "shaped",
+          "missing": ["Its lock cover isn’t a piece of its own"]
+        },
+        {
+          "id": "rear-door-inner-frame",
+          "name": "Inner frame of the rear door",
+          "kind": "body-structure",
+          "parent": "rear-door",
+          "quantity": {"value": 2, "source": "door-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "nodes": ["rear-door-inner-frame-left", "rear-door-inner-frame-right"],
+          "accuracy": "shaped",
+          "missing": ["Its depth: by eye"]
+        },
+        {
+          "id": "rear-door-film",
+          "name": "Sheet behind the lining of the rear door",
+          "kind": "weatherstrips",
+          "parent": "rear-door",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "67842-47090", "source": "catalog"},
+          "catalog_groups": ["67841E", "67842E"],
+          "nodes": ["rear-door-film-left", "rear-door-film-right"],
+          "accuracy": "rough",
+          "removal": {
+            "after": ["rear-door-lining"],
+            "out": [-0.25, 0, 0],
+            "how": "It sticks to black butyl. Pull it off slowly and use it again, or put in a new one: without it, rain gets inside.",
+            "source": "reasoning"
+          }
+        },
+        {
+          "id": "rear-door-lifter",
+          "name": "Window lifter of the rear door: base plate",
+          "kind": "mechanisms",
+          "parent": "rear-door",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "69802-21010", "source": "catalog"},
+          "catalog_groups": ["69803", "69804"],
+          "nodes": ["rear-door-lifter-base-left", "rear-door-lifter-base-right"],
+          "accuracy": "shaped",
+          "missing": ["Where it sits: off a photo of this very door, ± 15 mm"],
+          "removal": {
+            "after": ["rear-door-film"],
+            "out": [-0.2, -0.1, 0],
+            "how": "Hold the glass up with tape first: nothing else carries it. Then the lifter comes out through the big hole.",
+            "source": "reasoning"
+          }
+        },
+        {
+          "id": "rear-door-lifter-arm",
+          "name": "Main arm of the window lifter, with its toothed sector",
+          "kind": "mechanisms",
+          "parent": "rear-door-lifter",
+          "quantity": {"value": 2, "source": "door-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "motion": [
+            {
+              "id": "rear-door-lifter-arm-turn",
+              "nodes": ["rear-door-lifter-arm-left", "rear-door-lifter-arm-right"],
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Worked out from the window’s way and the arm’s length"},
+              "limits": {"min": -77.941, "max": 0, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Worked out from the window’s way and the arm’s length"}
+            }
+          ],
+          "nodes": ["rear-door-lifter-arm-left", "rear-door-lifter-arm-right"],
           "accuracy": "shaped"
+        },
+        {
+          "id": "rear-door-lifter-cross-arm",
+          "name": "Crossing arm of the window lifter",
+          "kind": "mechanisms",
+          "parent": "rear-door-lifter-arm",
+          "quantity": {"value": 2, "source": "door-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "motion": [
+            {
+              "id": "rear-door-lifter-cross-arm-turn",
+              "nodes": ["rear-door-lifter-cross-arm-left", "rear-door-lifter-cross-arm-right"],
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "It mirrors the main arm"},
+              "limits": {"min": 0, "max": 155.88, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "It mirrors the main arm"}
+            }
+          ],
+          "nodes": ["rear-door-lifter-cross-arm-left", "rear-door-lifter-cross-arm-right"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "rear-door-lifter-rail",
+          "name": "Rail under the glass, with its clamps",
+          "kind": "mechanisms",
+          "parent": "rear-door-window",
+          "quantity": {"value": 2, "source": "door-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "nodes": ["rear-door-lifter-rail-left", "rear-door-lifter-rail-right"],
+          "accuracy": "shaped",
+          "missing": ["Its clamps: only seen from a distance"]
+        },
+        {
+          "id": "rear-door-lifter-fixed-rail",
+          "name": "Fixed rail of the window lifter",
+          "kind": "mechanisms",
+          "parent": "rear-door-lifter",
+          "quantity": {"value": 2, "source": "door-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "nodes": ["rear-door-lifter-fixed-rail-left", "rear-door-lifter-fixed-rail-right"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "rear-door-lifter-pinion",
+          "name": "Pinion of the window motor",
+          "kind": "mechanisms",
+          "parent": "rear-door-window-motor",
+          "quantity": {"value": 2, "source": "reasoning"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "motion": [
+            {
+              "id": "rear-door-lifter-pinion-turn",
+              "nodes": ["rear-door-lifter-pinion-left", "rear-door-lifter-pinion-right"],
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By its teeth, which are a guess"},
+              "limits": {"min": 0, "max": 527.6, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By its teeth, which are a guess"}
+            }
+          ],
+          "nodes": ["rear-door-lifter-pinion-left", "rear-door-lifter-pinion-right"],
+          "accuracy": "show",
+          "missing": ["How many teeth: nobody publishes it"]
+        },
+        {
+          "id": "rear-door-window-motor",
+          "name": "Window motor of the rear door",
+          "kind": "sealed-units",
+          "parent": "rear-door-lifter",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "85720-47170", "source": "catalog"},
+          "catalog_groups": ["85710F", "85720E"],
+          "nodes": ["rear-door-window-motor-left", "rear-door-window-motor-right"],
+          "accuracy": "rough",
+          "removal": {
+            "after": ["rear-door-film"],
+            "out": [-0.2, 0, 0],
+            "how": "Never take the motor off a lifter that holds no glass: its spring turns the arms.",
+            "source": "reasoning"
+          }
+        },
+        {
+          "id": "rear-door-glass-run",
+          "name": "Rubber run around the rear door’s window",
+          "kind": "weatherstrips",
+          "parent": "rear-door",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "68152-47042", "source": "catalog"},
+          "catalog_groups": ["68142C", "68152C"],
+          "nodes": ["rear-door-glass-run-left", "rear-door-glass-run-right"],
+          "accuracy": "rough",
+          "missing": ["Its section: by eye"]
+        },
+        {
+          "id": "rear-door-glass-guide",
+          "name": "Steel guides that carry the rear window’s run down into the door",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "rear-door",
+          "quantity": {"value": 4, "source": "catalog-drawings", "why": "A rear one per door in the catalog. The front one belongs to the door’s frame"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "67408-47040", "source": "catalog"},
+          "catalog_groups": ["67407D", "67408D"],
+          "nodes": ["rear-door-glass-guide-rear-left", "rear-door-glass-guide-rear-right", "rear-door-glass-guide-front-left", "rear-door-glass-guide-front-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "rear-door-belt-seal",
+          "name": "Inner belt seal of the rear door",
+          "kind": "weatherstrips",
+          "parent": "rear-door-lining",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "68174-47050", "source": "catalog"},
+          "catalog_groups": ["68173B", "68174A"],
+          "nodes": ["rear-door-belt-seal-left", "rear-door-belt-seal-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "rear-door-seal",
+          "name": "Seal around the rear door",
+          "kind": "weatherstrips",
+          "parent": "rear-door",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "67872-47040", "source": "catalog"},
+          "catalog_groups": ["67871", "67872"],
+          "nodes": ["rear-door-seal-left", "rear-door-seal-right"],
+          "accuracy": "rough",
+          "missing": ["Its section: by eye", "At the hinges the body has no edge for it to press on yet"]
+        },
+        {
+          "id": "rear-door-opening-seal",
+          "name": "Seal on the edge of the rear door’s opening",
+          "kind": "weatherstrips",
+          "parent": "rear-doors",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "62332-47040-C0", "source": "catalog"},
+          "catalog_groups": ["62331A", "62332A"],
+          "nodes": ["rear-door-opening-seal-left", "rear-door-opening-seal-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "rear-door-hinge-upper",
+          "name": "Upper hinge of the rear door",
+          "kind": "mechanisms",
+          "parent": "rear-doors",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "68760-20122", "source": "catalog"},
+          "catalog_groups": ["68750", "68760"],
+          "nodes": [
+            "rear-door-hinge-upper-body-half-left",
+            "rear-door-hinge-upper-body-half-right",
+            "rear-door-hinge-upper-door-half-left",
+            "rear-door-hinge-upper-door-half-right"
+          ],
+          "accuracy": "rough",
+          "missing": ["Its place: ± 30 mm along the car, ± 40 in height"]
+        },
+        {
+          "id": "rear-door-hinge-lower",
+          "name": "Lower hinge of the rear door",
+          "kind": "mechanisms",
+          "parent": "rear-doors",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "68780-52031", "source": "catalog"},
+          "catalog_groups": ["68770", "68780"],
+          "nodes": [
+            "rear-door-hinge-lower-body-half-left",
+            "rear-door-hinge-lower-body-half-right",
+            "rear-door-hinge-lower-door-half-left",
+            "rear-door-hinge-lower-door-half-right"
+          ],
+          "accuracy": "rough",
+          "missing": ["Its place: ± 30 mm along the car, ± 40 in height"]
+        },
+        {
+          "id": "rear-door-hinge-body-bolt",
+          "name": "Bolt between a hinge of the rear door and the body",
+          "kind": "fasteners",
+          "parent": "rear-doors",
+          "quantity": {"value": 8, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "90105-08485", "source": "catalog"},
+          "fastener": {"thread": "M8x1.25", "source": "toyota-bolt-numbers", "why": "The number says 8 mm. Its pitch and length aren’t published"},
+          "nodes": [
+            "rear-door-hinge-body-bolt-left-upper-1",
+            "rear-door-hinge-body-bolt-right-upper-1",
+            "rear-door-hinge-body-bolt-left-upper-2",
+            "rear-door-hinge-body-bolt-right-upper-2",
+            "rear-door-hinge-body-bolt-left-lower-1",
+            "rear-door-hinge-body-bolt-right-lower-1",
+            "rear-door-hinge-body-bolt-left-lower-2",
+            "rear-door-hinge-body-bolt-right-lower-2"
+          ],
+          "accuracy": "rough"
+        },
+        {
+          "id": "rear-door-hinge-door-bolt",
+          "name": "Bolt between a hinge and the rear door",
+          "kind": "fasteners",
+          "parent": "rear-door",
+          "quantity": {"value": 8, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "90105-08077", "source": "catalog"},
+          "fastener": {"thread": "M8x1.25", "source": "toyota-bolt-numbers", "why": "The number says 8 mm. Its pitch and length aren’t published"},
+          "nodes": [
+            "rear-door-hinge-door-bolt-left-upper-1",
+            "rear-door-hinge-door-bolt-right-upper-1",
+            "rear-door-hinge-door-bolt-left-upper-2",
+            "rear-door-hinge-door-bolt-right-upper-2",
+            "rear-door-hinge-door-bolt-left-lower-1",
+            "rear-door-hinge-door-bolt-right-lower-1",
+            "rear-door-hinge-door-bolt-left-lower-2",
+            "rear-door-hinge-door-bolt-right-lower-2"
+          ],
+          "accuracy": "rough"
+        },
+        {
+          "id": "rear-door-check-strap",
+          "name": "Check strap of the rear door",
+          "kind": "mechanisms",
+          "parent": "rear-doors",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "68630-47040", "source": "catalog"},
+          "catalog_groups": ["68630D", "68640A"],
+          "motion": [
+            {
+              "id": "rear-door-check-strap-turn",
+              "nodes": ["rear-door-check-strap-left", "rear-door-check-strap-right"],
+              "joint": "turn",
+              "to": "rear-doors",
+              "axis": {"value": [0, -1, 0], "source": "reasoning", "basis": "estimated", "why": "Worked out from its pivot and its box, which are guesses"},
+              "limits": {"min": 0, "max": 38.472, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Worked out from its pivot and its box, which are guesses"}
+            }
+          ],
+          "nodes": ["rear-door-check-strap-left", "rear-door-check-strap-right"],
+          "accuracy": "shaped",
+          "missing": ["Its pivot on the body and how far it runs: guesses. How it’s built is off photos of this very part"]
+        },
+        {
+          "id": "rear-door-check-strap-box",
+          "name": "Box of the check strap, in the door",
+          "kind": "mechanisms",
+          "parent": "rear-door",
+          "quantity": {"value": 2, "source": "door-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "nodes": ["rear-door-check-strap-box-left", "rear-door-check-strap-box-right"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "rear-door-check-strap-bracket",
+          "name": "Bracket of the check strap, on the body",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "rear-doors",
+          "quantity": {"value": 2, "source": "door-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "nodes": ["rear-door-check-strap-bracket-left", "rear-door-check-strap-bracket-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "rear-door-striker",
+          "name": "Striker of the rear door, on the body",
+          "kind": "mechanisms",
+          "parent": "rear-doors",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "69410-33010", "source": "catalog"},
+          "catalog_groups": ["69410B"],
+          "nodes": ["rear-door-striker-left", "rear-door-striker-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "rear-door-lock",
+          "name": "Lock of the rear door",
+          "kind": "sealed-units",
+          "parent": "rear-door",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "69060-48060", "source": "catalog"},
+          "catalog_groups": ["69050A", "69060A"],
+          "nodes": ["rear-door-lock-left", "rear-door-lock-right"],
+          "accuracy": "shaped",
+          "missing": ["Its height: by the slot in a photo of this very door", "Its levers and motor aren’t shown"],
+          "removal": {
+            "after": ["rear-door-film"],
+            "out": [-0.2, -0.1, 0.05],
+            "how": "Close the window first. Unhook the cables, then undo three screws in the door’s edge.",
+            "source": "reasoning"
+          }
+        },
+        {
+          "id": "rear-door-lock-fork",
+          "name": "Latch fork: it holds the striker",
+          "kind": "mechanisms",
+          "parent": "rear-door-lock",
+          "quantity": {"value": 2, "source": "door-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "motion": [
+            {
+              "id": "rear-door-lock-fork-turn",
+              "nodes": ["rear-door-lock-fork-left", "rear-door-lock-fork-right"],
+              "joint": "turn",
+              "axis": {"value": [0, 0, -1], "source": "reasoning", "basis": "estimated", "why": "By eye, from how a latch works"},
+              "limits": {"min": 0, "max": 62, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye, from how a latch works"}
+            }
+          ],
+          "nodes": ["rear-door-lock-fork-left", "rear-door-lock-fork-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "rear-door-lock-pawl",
+          "name": "Pawl: it keeps the fork from turning",
+          "kind": "mechanisms",
+          "parent": "rear-door-lock",
+          "quantity": {"value": 2, "source": "reasoning"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "motion": [
+            {
+              "id": "rear-door-lock-pawl-turn",
+              "nodes": ["rear-door-lock-pawl-left", "rear-door-lock-pawl-right"],
+              "joint": "turn",
+              "axis": {"value": [0, 0, -1], "source": "reasoning", "basis": "estimated", "why": "By eye, until it’s clear of the fork"},
+              "limits": {"min": 0, "max": 24, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye, until it’s clear of the fork"}
+            }
+          ],
+          "nodes": ["rear-door-lock-pawl-left", "rear-door-lock-pawl-right"],
+          "accuracy": "show"
+        },
+        {
+          "id": "rear-door-lock-release-lever",
+          "name": "Release lever of the lock",
+          "kind": "mechanisms",
+          "parent": "rear-door-lock",
+          "quantity": {"value": 2, "source": "reasoning"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "motion": [
+            {
+              "id": "rear-door-lock-release-lever-turn",
+              "nodes": ["rear-door-lock-release-lever-left", "rear-door-lock-release-lever-right"],
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By eye"},
+              "limits": {"min": 0, "max": 20, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye"}
+            }
+          ],
+          "nodes": ["rear-door-lock-release-lever-left", "rear-door-lock-release-lever-right"],
+          "accuracy": "show"
+        },
+        {
+          "id": "rear-door-handle-frame",
+          "name": "Frame behind the outer handle",
+          "kind": "covers-and-trims",
+          "parent": "rear-door",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "69204-47020", "source": "catalog"},
+          "catalog_groups": ["69203A", "69204A"],
+          "nodes": ["rear-door-handle-frame-left", "rear-door-handle-frame-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "rear-door-handle-lever",
+          "name": "Lever that turns the handle’s pull into a push on the lock",
+          "kind": "mechanisms",
+          "parent": "rear-door-handle-frame",
+          "quantity": {"value": 2, "source": "door-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "motion": [
+            {
+              "id": "rear-door-handle-lever-turn",
+              "nodes": ["rear-door-handle-lever-left", "rear-door-handle-lever-right"],
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By eye"},
+              "limits": {"min": -26, "max": 0, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye"}
+            }
+          ],
+          "nodes": ["rear-door-handle-lever-left", "rear-door-handle-lever-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "rear-door-inner-handle",
+          "name": "Inner handle of the rear door",
+          "kind": "mechanisms",
+          "parent": "rear-door-lining",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "69206-33121-C0", "source": "catalog"},
+          "catalog_groups": ["69205A", "69206C"],
+          "motion": [
+            {
+              "id": "rear-door-inner-handle-turn",
+              "nodes": ["rear-door-inner-handle-left", "rear-door-inner-handle-right"],
+              "joint": "turn",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "By eye, from how such handles open"},
+              "limits": {"min": 0, "max": 35, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye, from how such handles open"}
+            }
+          ],
+          "nodes": ["rear-door-inner-handle-left", "rear-door-inner-handle-right"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "rear-door-inner-lock-knob",
+          "name": "Lock lever in the inner handle",
+          "kind": "covers-and-trims",
+          "parent": "rear-door-inner-handle-bowl",
+          "quantity": {"value": 2, "source": "lining-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "motion": [
+            {
+              "id": "rear-door-inner-lock-knob-turn",
+              "nodes": ["rear-door-inner-lock-knob-left", "rear-door-inner-lock-knob-right"],
+              "joint": "turn",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "By eye"},
+              "limits": {"min": 0, "max": 20, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye"}
+            }
+          ],
+          "nodes": ["rear-door-inner-lock-knob-left", "rear-door-inner-lock-knob-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "rear-door-inner-handle-bowl",
+          "name": "Bowl around the inner handle",
+          "kind": "covers-and-trims",
+          "parent": "rear-door-lining",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "69284-47010-C0", "source": "catalog"},
+          "catalog_groups": ["69283A", "69284D"],
+          "nodes": ["rear-door-inner-handle-bowl-left", "rear-door-inner-handle-bowl-right"],
+          "accuracy": "shaped",
+          "missing": ["The plug over its screw isn’t a piece of its own"]
+        },
+        {
+          "id": "rear-door-cable",
+          "name": "Cable from the inner handle to the lock",
+          "kind": "mechanisms",
+          "parent": "rear-door",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "69730-47070", "source": "catalog"},
+          "catalog_groups": ["69730D", "69740D"],
+          "nodes": ["rear-door-cable-left", "rear-door-cable-right"],
+          "accuracy": "rough",
+          "missing": ["Its route: by eye"]
+        },
+        {
+          "id": "rear-door-lock-cable",
+          "name": "Cable from the inner lock lever to the lock",
+          "kind": "mechanisms",
+          "parent": "rear-door",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "69770-47091", "source": "catalog"},
+          "catalog_groups": ["69770B", "69780B"],
+          "nodes": ["rear-door-lock-cable-left", "rear-door-lock-cable-right"],
+          "accuracy": "rough",
+          "missing": ["Its route: by eye"]
+        },
+        {
+          "id": "rear-door-lining",
+          "name": "Lining of the rear door",
+          "kind": "covers-and-trims",
+          "parent": "rear-door",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "67640-47A90-C1", "source": "catalog"},
+          "catalog_groups": ["67603", "67604"],
+          "nodes": ["rear-door-lining-left", "rear-door-lining-right"],
+          "accuracy": "rough",
+          "missing": ["Its depth: by eye", "Its fields: off a drawing only"],
+          "removal": {
+            "undo": ["rear-door-lining-screw"],
+            "out": [-0.3, 0.06, 0],
+            "how": "Two screws: one behind the inner handle, one below the grip. Pull the lower edge off its clips, lift it out of the belt, and unhook both cables and the plugs. Hook the cables in again before you close the door: without them it won’t open.",
+            "source": "catalog-drawings priuschat-door-lining"
+          }
+        },
+        {
+          "id": "rear-door-lining-clip",
+          "name": "Clip of the rear door’s lining",
+          "kind": "clips-and-clamps",
+          "parent": "rear-door",
+          "quantity": {"value": 18, "source": "door-photos", "why": "Nine holes a side in the photo"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "90467-09206", "source": "catalog"},
+          "catalog_groups": ["67603B"],
+          "nodes": [
+            "rear-door-lining-clip-left-1",
+            "rear-door-lining-clip-left-2",
+            "rear-door-lining-clip-left-3",
+            "rear-door-lining-clip-left-4",
+            "rear-door-lining-clip-left-5",
+            "rear-door-lining-clip-left-6",
+            "rear-door-lining-clip-left-7",
+            "rear-door-lining-clip-left-8",
+            "rear-door-lining-clip-left-9",
+            "rear-door-lining-clip-right-1",
+            "rear-door-lining-clip-right-2",
+            "rear-door-lining-clip-right-3",
+            "rear-door-lining-clip-right-4",
+            "rear-door-lining-clip-right-5",
+            "rear-door-lining-clip-right-6",
+            "rear-door-lining-clip-right-7",
+            "rear-door-lining-clip-right-8",
+            "rear-door-lining-clip-right-9"
+          ],
+          "accuracy": "sized"
+        },
+        {
+          "id": "rear-door-lining-screw",
+          "name": "Screw of the rear door’s lining",
+          "kind": "fasteners",
+          "parent": "rear-door-lining",
+          "quantity": {"value": 4, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "93568-55016", "source": "catalog"},
+          "sizes": {"length": {"value": 16, "unit": "mm", "source": "catalog-drawings", "basis": "published", "why": "Printed in the drawing"}},
+          "motion": [
+            {
+              "id": "rear-door-lining-screw-screw",
+              "nodes": ["rear-door-lining-screw-left-1", "rear-door-lining-screw-left-2", "rear-door-lining-screw-right-1", "rear-door-lining-screw-right-2"],
+              "joint": "screw",
+              "axis": {"value": [-1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Out of the lining"},
+              "pitch_mm": {"value": 1.8, "source": "reasoning", "basis": "estimated", "why": "A self-tapping screw of 5 mm, by eye. Right-hand thread"},
+              "limits": {"min": 0, "max": 3200, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Its 16 mm of length"}
+            }
+          ],
+          "nodes": ["rear-door-lining-screw-left-1", "rear-door-lining-screw-left-2", "rear-door-lining-screw-right-1", "rear-door-lining-screw-right-2"],
+          "accuracy": "sized"
+        },
+        {
+          "id": "rear-door-armrest-plate",
+          "name": "Plate on the rear door’s armrest",
+          "kind": "covers-and-trims",
+          "parent": "rear-door-lining",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "74272-47140", "source": "catalog"},
+          "catalog_groups": ["74270", "74280"],
+          "nodes": ["rear-door-armrest-plate-left", "rear-door-armrest-plate-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "rear-door-speaker",
+          "name": "Speaker in the rear door",
+          "kind": "sealed-units",
+          "parent": "rear-door",
+          "quantity": {"value": 2, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "86160-52331", "source": "catalog"},
+          "catalog_groups": ["86160B"],
+          "nodes": ["rear-door-speaker-left", "rear-door-speaker-right"],
+          "accuracy": "rough",
+          "missing": ["Its depth: by eye"],
+          "removal": {
+            "after": ["rear-door-lining"],
+            "out": [-0.25, 0, 0],
+            "how": "It’s riveted to the door: drill the rivets out, and put new ones or screws in.",
+            "source": "priuschat-door-lining"
+          }
+        },
+        {
+          "id": "rear-door-speaker-grille",
+          "name": "Speaker grille in the rear door’s lining",
+          "kind": "covers-and-trims",
+          "parent": "rear-door-lining",
+          "quantity": {"value": 2, "source": "lining-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "nodes": ["rear-door-speaker-grille-left", "rear-door-speaker-grille-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "rear-door-window-switch",
+          "name": "Window switch of a rear door",
+          "kind": "sealed-units",
+          "parent": "rear-door-lining",
+          "quantity": {"value": 2, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "84810-33120", "source": "catalog"},
+          "catalog_groups": ["84810D"],
+          "nodes": ["rear-door-window-switch-left", "rear-door-window-switch-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "rear-door-sunshade",
+          "name": "Sunshade of the rear door, in its case",
+          "kind": "covers-and-trims",
+          "parent": "rear-door-lining",
+          "quantity": {"value": 2, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "65908-47010", "source": "catalog"},
+          "catalog_groups": ["65907E", "65908D"],
+          "nodes": ["rear-door-sunshade-case-left", "rear-door-sunshade-case-right", "rear-door-sunshade-pull-left", "rear-door-sunshade-pull-right"],
+          "accuracy": "rough",
+          "missing": ["It can’t be pulled out yet"]
+        },
+        {
+          "id": "rear-door-window-key",
+          "name": "Key of a window switch",
+          "kind": "covers-and-trims",
+          "parent": "rear-door-lining",
+          "quantity": {"value": 2, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "motion": [
+            {
+              "id": "rear-door-window-key-turn",
+              "nodes": ["rear-door-window-key-left", "rear-door-window-key-right"],
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By eye: pull up to close, press to open"},
+              "limits": {"min": -8, "max": 8, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye: pull up to close, press to open"}
+            }
+          ],
+          "nodes": ["rear-door-window-key-left", "rear-door-window-key-right"],
+          "accuracy": "rough"
         }
       ]
     },
@@ -180,12 +1592,19 @@
               "node": "tailgate",
               "joint": "turn",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Nobody publishes where the hinge is. Set back so that the edge clears its neighbor"},
-              "limits": {"min": 0, "max": 66, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye, from how such parts open"}
+              "limits": {
+                "min": 0,
+                "max": 83.9,
+                "unit": "deg",
+                "source": "strut-makers open-tailgate-photo",
+                "basis": "estimated",
+                "why": "Until the struts are as long as makers say. ± 10 degrees, since their ends are only known to 20 or 30 mm"
+              }
             }
           ],
           "nodes": ["tailgate"],
           "accuracy": "shaped",
-          "missing": ["Its hinges: ± 45 mm", "No gas struts or lock"]
+          "missing": ["Its hinges: ± 25 mm, from the struts’ published lengths and two photos"]
         },
         {
           "id": "rear-window",
@@ -198,6 +1617,321 @@
           "catalog_groups": ["68131"],
           "nodes": ["rear-window"],
           "accuracy": "shaped"
+        },
+        {
+          "id": "tailgate-inner-frame",
+          "name": "Inner frame of the tailgate",
+          "kind": "body-structure",
+          "parent": "tailgate-panel",
+          "quantity": {"value": 1, "source": "door-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "nodes": ["tailgate-inner-frame"],
+          "accuracy": "shaped",
+          "missing": ["Its depth: by eye"]
+        },
+        {
+          "id": "tailgate-hinge",
+          "name": "Hinge of the tailgate",
+          "kind": "mechanisms",
+          "parent": "tailgate",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "68810-21050", "source": "catalog"},
+          "catalog_groups": ["68810C", "68820C"],
+          "nodes": ["tailgate-hinge-gate-half-left", "tailgate-hinge-gate-half-right", "tailgate-hinge-body-half-left", "tailgate-hinge-body-half-right"],
+          "accuracy": "rough",
+          "missing": ["Its place: ± 25 mm, from the struts’ published lengths and two photos"]
+        },
+        {
+          "id": "tailgate-strut",
+          "name": "Gas strut of the tailgate",
+          "kind": "mechanisms",
+          "parent": "tailgate-panel",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "68960-0W790", "source": "catalog"},
+          "catalog_groups": ["68950C", "68960"],
+          "sizes": {
+            "length": {"value": 615.5, "unit": "mm", "source": "strut-makers", "basis": "published", "why": "Stretched out. Others say 615 and 616"},
+            "stroke": {"value": 165.5, "unit": "mm", "source": "strut-makers", "basis": "published"},
+            "tube": {"value": 18.5, "unit": "mm", "source": "strut-makers", "basis": "published"},
+            "rod": {"value": 8, "unit": "mm", "source": "strut-makers", "basis": "published"}
+          },
+          "motion": [
+            {
+              "id": "tailgate-strut-turn",
+              "nodes": ["tailgate-strut-left", "tailgate-strut-right"],
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Worked out from where its ends are"},
+              "limits": {"min": 0, "max": 10.04, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Worked out from where its ends are"}
+            }
+          ],
+          "nodes": ["tailgate-strut-left", "tailgate-strut-right"],
+          "accuracy": "sized",
+          "missing": ["Where its ends sit: ± 20 mm on the tailgate, ± 30 on the body", "Its end pieces: by eye"],
+          "removal": {
+            "after": [],
+            "out": [0.08, 0, 0],
+            "how": "Prop the tailgate up first: one strut alone may not hold it. Lift the clip on each end with a small screwdriver, and pull the end off its ball. Never open or heat a strut: it’s full of gas under pressure.",
+            "source": "reasoning"
+          }
+        },
+        {
+          "id": "tailgate-strut-rod",
+          "name": "Rod of the gas strut",
+          "kind": "mechanisms",
+          "parent": "tailgate-strut",
+          "quantity": {"value": 2, "source": "strut-makers"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "motion": [
+            {
+              "id": "tailgate-strut-rod-slide",
+              "nodes": ["tailgate-strut-rod-left", "tailgate-strut-rod-right"],
+              "joint": "slide",
+              "axis": {"value": [1, 0, 0], "source": "strut-makers", "basis": "estimated", "why": "The published stroke"},
+              "limits": {"min": 0, "max": 165.5, "unit": "mm", "source": "strut-makers", "basis": "estimated", "why": "The published stroke"}
+            }
+          ],
+          "nodes": ["tailgate-strut-rod-left", "tailgate-strut-rod-right"],
+          "accuracy": "sized"
+        },
+        {
+          "id": "tailgate-strut-stud",
+          "name": "Ball stud of the strut, on the tailgate",
+          "kind": "mechanisms",
+          "parent": "tailgate-panel",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "68961-20140", "source": "catalog"},
+          "catalog_groups": ["68961"],
+          "nodes": ["tailgate-strut-stud-left", "tailgate-strut-stud-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "tailgate-strut-bracket",
+          "name": "Bracket with a ball for the strut, on the body",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "tailgate",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "68946-47020", "source": "catalog"},
+          "catalog_groups": ["68945", "68946"],
+          "nodes": ["tailgate-strut-bracket-left", "tailgate-strut-bracket-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "tailgate-lock",
+          "name": "Lock of the tailgate",
+          "kind": "sealed-units",
+          "parent": "tailgate-panel",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "69350-28151", "source": "catalog"},
+          "catalog_groups": ["69350P"],
+          "nodes": ["tailgate-lock"],
+          "accuracy": "rough",
+          "missing": ["Its place: ± 25 mm", "Its motor isn’t shown"],
+          "removal": {"after": ["tailgate-lining"], "out": [0, 0, 0.15], "how": "Unplug it, and undo three bolts.", "source": "catalog-drawings"}
+        },
+        {
+          "id": "tailgate-lock-fork",
+          "name": "Latch fork of the tailgate’s lock",
+          "kind": "mechanisms",
+          "parent": "tailgate-lock",
+          "quantity": {"value": 1, "source": "door-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "motion": [
+            {
+              "id": "tailgate-lock-fork-turn",
+              "node": "tailgate-lock-fork",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By eye, from how a latch works"},
+              "limits": {"min": 0, "max": 62, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye, from how a latch works"}
+            }
+          ],
+          "nodes": ["tailgate-lock-fork"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "tailgate-lock-pawl",
+          "name": "Pawl of the tailgate’s lock",
+          "kind": "mechanisms",
+          "parent": "tailgate-lock",
+          "quantity": {"value": 1, "source": "reasoning"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "motion": [
+            {
+              "id": "tailgate-lock-pawl-turn",
+              "node": "tailgate-lock-pawl",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By eye, until it’s clear of the fork"},
+              "limits": {"min": 0, "max": 24, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye, until it’s clear of the fork"}
+            }
+          ],
+          "nodes": ["tailgate-lock-pawl"],
+          "accuracy": "show"
+        },
+        {
+          "id": "tailgate-striker",
+          "name": "Striker of the tailgate, on the body",
+          "kind": "mechanisms",
+          "parent": "tailgate",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "69430-28050", "source": "catalog"},
+          "catalog_groups": ["69430C"],
+          "nodes": ["tailgate-striker"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "tailgate-opener",
+          "name": "Button that opens the tailgate, under the garnish",
+          "kind": "covers-and-trims",
+          "parent": "tailgate-panel",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "84840-28040", "source": "catalog"},
+          "catalog_groups": ["84840G"],
+          "motion": [
+            {
+              "id": "tailgate-opener-press",
+              "node": "tailgate-opener",
+              "joint": "slide",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By eye"},
+              "limits": {"min": 0, "max": 2, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "By eye"}
+            }
+          ],
+          "nodes": ["tailgate-opener"],
+          "accuracy": "rough",
+          "missing": ["Its place: on the right, off the opening for it in a photo"]
+        },
+        {
+          "id": "tailgate-weight",
+          "name": "Weight in the tailgate",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "tailgate-panel",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "67372-47030", "source": "catalog"},
+          "catalog_groups": ["67372A"],
+          "nodes": ["tailgate-weight"],
+          "accuracy": "shaped",
+          "missing": ["How thick it is"]
+        },
+        {
+          "id": "tailgate-seal",
+          "name": "Seal around the tailgate’s opening",
+          "kind": "weatherstrips",
+          "parent": "tailgate",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "67881-47040", "source": "catalog"},
+          "catalog_groups": ["67881A"],
+          "nodes": ["tailgate-seal"],
+          "accuracy": "rough",
+          "missing": ["Its section: by eye"]
+        },
+        {
+          "id": "tailgate-stop",
+          "name": "Rubber stop of the tailgate",
+          "kind": "weatherstrips",
+          "parent": "tailgate-panel",
+          "quantity": {"value": 4, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "90541-09125", "source": "catalog"},
+          "catalog_groups": ["67005B"],
+          "nodes": ["tailgate-stop-upper-left", "tailgate-stop-upper-right", "tailgate-stop-lower-left", "tailgate-stop-lower-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "tailgate-lining",
+          "name": "Lining of the tailgate",
+          "kind": "covers-and-trims",
+          "parent": "tailgate-panel",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "67750-47050-C0", "source": "catalog"},
+          "catalog_groups": ["67750"],
+          "nodes": ["tailgate-lining"],
+          "accuracy": "rough",
+          "missing": ["No photo of it was found: its outline follows the clips’ holes and a drawing"],
+          "removal": {"after": [], "out": [0, 0, 0.25], "how": "Pull it off its clips, from the window’s edge down.", "source": "catalog-drawings"}
+        },
+        {
+          "id": "tailgate-lining-lid",
+          "name": "Lid in the tailgate’s lining",
+          "kind": "covers-and-trims",
+          "parent": "tailgate-lining",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "67847-47020-C0", "source": "catalog"},
+          "catalog_groups": ["67847", "67848"],
+          "nodes": ["tailgate-lining-lid-left", "tailgate-lining-lid-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "tailgate-grip",
+          "name": "Grip in the lining, to pull the tailgate shut",
+          "kind": "covers-and-trims",
+          "parent": "tailgate-lining",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "74811-13010-C2", "source": "catalog"},
+          "catalog_groups": ["74811B"],
+          "nodes": ["tailgate-grip"],
+          "accuracy": "rough",
+          "missing": ["Its place: in the middle by eye. The drawing has it nearer to one side"]
+        },
+        {
+          "id": "tailgate-garnish-top",
+          "name": "Garnish above the rear window",
+          "kind": "covers-and-trims",
+          "parent": "tailgate-panel",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "67939-47010-B0", "source": "catalog"},
+          "catalog_groups": ["67939B"],
+          "nodes": ["tailgate-garnish-top"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "tailgate-garnish-side",
+          "name": "Garnish beside the rear window",
+          "kind": "covers-and-trims",
+          "parent": "tailgate-panel",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "67938-47051-B0", "source": "catalog"},
+          "catalog_groups": ["67937B", "67938A"],
+          "nodes": ["tailgate-garnish-side-left", "tailgate-garnish-side-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "tailgate-lining-clip",
+          "name": "Clip of the tailgate’s lining",
+          "kind": "clips-and-clamps",
+          "parent": "tailgate-panel",
+          "quantity": {"value": 14, "source": "door-photos", "why": "The holes in a photo of the frame"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "part_number": {"value": "90467-10161", "source": "catalog"},
+          "catalog_groups": ["67750A"],
+          "nodes": [
+            "tailgate-lining-clip-1",
+            "tailgate-lining-clip-2",
+            "tailgate-lining-clip-3",
+            "tailgate-lining-clip-4",
+            "tailgate-lining-clip-5",
+            "tailgate-lining-clip-6",
+            "tailgate-lining-clip-7",
+            "tailgate-lining-clip-8",
+            "tailgate-lining-clip-9",
+            "tailgate-lining-clip-10",
+            "tailgate-lining-clip-11",
+            "tailgate-lining-clip-12",
+            "tailgate-lining-clip-13",
+            "tailgate-lining-clip-14"
+          ],
+          "accuracy": "sized"
         }
       ]
     },

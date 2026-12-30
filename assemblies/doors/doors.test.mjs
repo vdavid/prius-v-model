@@ -1,0 +1,79 @@
+/** The doors' insides: nodes, pivots, and the lifter, strap, and latch as they move. `node --test assemblies/doors` */
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { test } from 'node:test';
+import { follow } from '../../blender/couplings.mjs';
+import { badJoints, open } from '../../blender/gltf.mjs';
+import { nodesOf, parts } from '../../blender/motions.mjs';
+
+const root = join(import.meta.dirname, '../..');
+const [doors, glass, body] = await Promise.all(['doors', 'glass', 'body'].map((name) => open(join(root, `assemblies/${name}/${name}.glb`))));
+const joins = JSON.parse(readFileSync(join(import.meta.dirname, 'joins.json'), 'utf8'));
+const at = (file, name) => file.nodes.get(name)?.getWorldTranslation().map((v) => v * 1000) ?? assert.fail(`no node ${name}`);
+const apart = (a, b) => Math.hypot(...a.map((v, k) => v - b[k]));
+const limit = (id) => [...parts().values()].flatMap((part) => part.motion ?? []).find((one) => one.id === id).limits.max;
+const both = ['front', 'rear'];
+
+test('every part of the insides has its nodes, on both sides, and turns around its own pivot', () => {
+	assert.deepEqual(badJoints(doors.nodes), []);
+	const others = new Map([...glass.nodes, ...body.nodes]);
+	for (const part of parts().values()) {
+		if (!/^(front|rear)-door-/.test(part.id)) continue;
+		const names = [...(part.nodes ?? []), ...(part.motion ?? []).flatMap(nodesOf)];
+		assert.deepEqual(names.filter((name) => !doors.nodes.has(name) && !others.has(name)), [], part.id);
+	}
+	for (const which of both) for (const name of ['lock', 'lining', 'speaker', 'lifter-arm']) {
+		const [left, right] = ['left', 'right'].map((hand) => at(doors, `${which}-door-${name}-${hand}`));
+		assert.ok(apart(left, [-right[0], right[1], right[2]]) < 0.1, name);
+	}
+});
+
+test('what hangs on a door has its origin on the hinge', () => {
+	for (const [mine, onto] of Object.entries(joins.body)) assert.ok(apart(at(doors, mine), at(body, onto)) < 0.1, `${mine} and ${onto} are apart: rebuild both`);
+});
+
+test('the arm carries the rail at every height of the window', () => {
+	for (const which of both) {
+		const pivot = at(doors, `${which}-door-lifter-arm-left`);
+		const cross = at(doors, `${which}-door-lifter-cross-arm-left`);
+		const rail = at(doors, `${which}-door-lifter-rail-left`);
+		// The arms' plane leans with the glass: `up` is the way up in it.
+		const [dx, dy, dz] = cross.map((v, k) => v - pivot[k]);
+		const [half, high] = [Math.hypot(dx, dy, dz), Math.hypot(dx, dy)];
+		assert.ok(Math.abs(half - 140) < 0.5, `half an arm is ${half}`);
+		const up = [dx / high, dy / high];
+		const start = Math.asin(high / half);
+		const axis = at(glass, `${which}-door-window-left`);
+		const down = limit(`${which}-door-window-turn`);
+		for (const share of [0, 0.25, 0.5, 0.75, 1]) {
+			const values = follow({ [`${which}-door-window-turn`]: down * share });
+			const end = 2 * half * Math.sin(start + (values[`${which}-door-lifter-arm-turn`] * Math.PI) / 180);
+			const [x, y, t] = [rail[0] - axis[0], rail[1] - axis[1], (-down * share * Math.PI) / 180];
+			const height = (axis[0] + x * Math.cos(t) - y * Math.sin(t) - pivot[0]) * up[0] + (axis[1] + y * Math.cos(t) + x * Math.sin(t) - pivot[1]) * up[1];
+			assert.ok(Math.abs(end - height) < 1.5, `${which} window at ${share}: the arm's end is at ${end.toFixed(0)}, the rail at ${height.toFixed(0)}`);
+			assert.ok(Math.abs(values[`${which}-door-lifter-cross-arm-turn`] + 2 * values[`${which}-door-lifter-arm-turn`]) < 1e-6);
+		}
+	}
+});
+
+test('the strap points through its box however far the door is open', () => {
+	for (const which of both) {
+		const [hinge, pin, box] = [at(body, `${which}-door-left`), at(doors, `${which}-door-check-strap-left`), at(doors, `${which}-door-check-strap-box-left`)];
+		const way = (deg) => {
+			const t = (deg * Math.PI) / 180;
+			const [x, z] = [box[0] - hinge[0], box[2] - hinge[2]];
+			return [x * Math.cos(t) - z * Math.sin(t) + hinge[0] - pin[0], z * Math.cos(t) + x * Math.sin(t) + hinge[2] - pin[2]];
+		};
+		const angle = ([x, z]) => (Math.atan2(x, -z) * 180) / Math.PI;
+		for (const deg of [0, 11, 30, limit(`${which}-door-turn`)]) {
+			const turned = follow({ [`${which}-door-turn`]: deg })[`${which}-door-check-strap-turn`];
+			assert.ok(Math.abs(angle(way(deg)) - angle(way(0)) - turned) < 0.2, `${which} at ${deg}`);
+			assert.ok(Math.hypot(...way(deg)) < 86, 'the strap is too short');
+		}
+	}
+});
+
+test('either handle lifts the pawl', () => {
+	for (const which of both) for (const [handle, by] of [['handle', 12], ['inner-handle', 35]]) assert.ok(follow({ [`${which}-door-${handle}-turn`]: by })[`${which}-door-lock-pawl-turn`] >= 24 - 1e-6 || follow({ [`${which}-door-handle-turn`]: 0, [`${which}-door-inner-handle-turn`]: 0, [`${which}-door-${handle}-turn`]: by })[`${which}-door-lock-pawl-turn`] > 20, handle);
+});

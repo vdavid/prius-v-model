@@ -8,6 +8,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { motions, nodesOf } from './motions.mjs';
 
 const deg = 180 / Math.PI;
 
@@ -125,7 +126,8 @@ const GIVEN = [
 
 /**
  * `{ joint id: deg or mm }` with every joint that follows from it. What's given stays as given. `speeds`: the numbers are per time,
- * such as rpm, so only what's in proportion follows. A joint for one of several nodes (`'nut/nut-3'`) moves nothing else.
+ * such as rpm, so only what's in proportion follows. A joint for one of several nodes (`'nut/nut-3'`) moves nothing else, unless its name
+ * says left or right and there's one on each side: `'front-door-turn/front-door-left'` moves the strap and the latch of that door only.
  */
 export function follow(given, { speeds = false, all = couplings() } = {}) {
 	const known = new Map(Object.entries(given));
@@ -144,7 +146,24 @@ export function follow(given, { speeds = false, all = couplings() } = {}) {
 	for (let guess = true; guess; settle()) guess = GIVEN.some((rule) => all.some((one) => rule(one, know)));
 	[know.last, changed] = [true, true];
 	settle();
+	for (const hand of ['left', 'right']) oneSide(hand, given, known, { speeds, all });
 	return Object.fromEntries(known);
+}
+
+/** What follows on one side of the car, for joints that have a node on each. */
+function oneSide(hand, given, known, options) {
+	const ofHand = (node) => node.split('-').includes(hand);
+	const mine = Object.entries(given).filter(([id]) => id.includes('/') && ofHand(id.split('/')[1]));
+	if (!mine.length) return;
+	const joints = motions();
+	const alone = (id) => nodesOf(joints.get(id) ?? {}).filter(ofHand);
+	const single = mine.map(([id, value]) => [id.split('/')[0], value]).filter(([id]) => alone(id).length === 1);
+	const rest = Object.entries(given).filter(([id]) => !id.includes('/'));
+	for (const [id, value] of Object.entries(follow(Object.fromEntries([...rest, ...single]), options))) {
+		const nodes = alone(id);
+		if (known.get(id) === value || nodes.length !== 1 || nodesOf(joints.get(id)).length !== 2) continue;
+		if (!(`${id}/${nodes[0]}` in given)) known.set(`${id}/${nodes[0]}`, value);
+	}
 }
 
 /** How far each coupling is from being kept by these values: for tests. Tables and pistons in deg or mm, gears in deg. */

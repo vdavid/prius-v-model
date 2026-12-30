@@ -50,6 +50,7 @@ On 2026-12-30, for numbers that are or may be on this car:
 - **Oil pump, brake booster, transaxle** (1501, 4702, 3901): asked in full, and only one gasket has a size. Don't ask again. Bumper and spoiler clips (7601): 3 of 11. Injection (2211): 5 of 16.
 - **Not asked at carparts247 yet**: exhaust, intake, air conditioning, inverter cooling, horns, mirrors, and the body.
 - **New with carparts247**: coil springs (front 363 mm long, 170 wide, wire 13.2; rear 325 long, 127 wide, wire 13.2, by most makers), engine radiator (core 600 × 370 × 16), inverter radiator (core 600 × 102 × 22), throttle body, valve guides, crankshaft front seal, EGR gaskets, stabilizer bushings, drive shafts.
+- **Doors and tailgate** (6701 to 6709): only the gas struts have sizes, four makers alike. Locks, hinges, check straps, speakers, seals, and window motors have none. Don't ask again.
 - **Good**: discs, pads, front and rear hub, air and cabin filter, spark plug, stabilizer link, steering boot, parking brake shoes, flexible hoses, dust shield.
 - **Thin**: calipers (piston only), thermostat (36 mm and 82 °C), ball joint, control arm (bushings only), drive shaft (joint and splines), strut bearing, head gasket (thickness).
 - **Pages, but no sizes**: engine water pump, coils.
