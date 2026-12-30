@@ -2,10 +2,1486 @@
   "id": "steering-and-suspension",
   "name": "Steering and suspension",
   "assemblies": [
-    {"id": "steering-column", "name": "Steering column and wheel", "catalog_sections": ["4501", "4504"], "status": "skeleton"},
-    {"id": "steering-gear", "name": "Steering rack and tie rods", "catalog_sections": ["4505"], "status": "skeleton"},
-    {"id": "front-suspension", "name": "Front arms, springs, and shock absorbers", "catalog_sections": ["4802", "4803"], "status": "skeleton"},
-    {"id": "rear-suspension", "name": "Rear springs and shock absorbers", "catalog_sections": ["4804"], "status": "skeleton"},
-    {"id": "subframes-and-under-cover", "name": "Subframes and the cover underneath", "catalog_sections": ["5102"], "status": "skeleton"}
+    {
+      "id": "steering-column",
+      "name": "Steering column and wheel",
+      "catalog_sections": ["4501", "4504"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "steering-wheel",
+          "name": "Steering wheel",
+          "parent": "steering-column",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "45100-47210-C0", "source": "catalog"},
+          "material": {"value": "leather", "source": "this-car"},
+          "sizes": {"diameter": {"value": 370, "unit": "mm", "source": "axle-photos", "basis": "estimated", "why": "A guess: usual, and nobody lists it"}},
+          "nodes": ["steering-wheel", "look-steering-wheel"],
+          "accuracy": "rough",
+          "missing": ["Its diameter. Buttons, and the airbag’s cover, are only hinted at"],
+          "motion": [
+            {
+              "id": "steering-wheel-turn",
+              "node": "steering-wheel",
+              "joint": "turn",
+              "why": "It drives the rack",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Along the column, toward the driver: a turn to the left is positive"},
+              "limits": {"min": -595.8, "max": 595.8, "unit": "deg", "source": "toyota-uk-2020", "basis": "published", "why": "Half of the published 3.31 turns to each side"}
+            }
+          ]
+        },
+        {
+          "id": "steering-column-housing",
+          "name": "Steering column with its gearbox",
+          "parent": "steering-column",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "45250-47310", "source": "catalog"},
+          "nodes": ["steering-column"],
+          "accuracy": "rough",
+          "missing": ["Its length and its slant: both follow from the wheel’s published place and a guess of 21 degrees"],
+          "catalog_groups": ["45250"]
+        },
+        {
+          "id": "steering-column-motor",
+          "name": "Electric motor that helps to steer",
+          "parent": "steering-column",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["steering-column-motor"],
+          "accuracy": "rough",
+          "note": "Comes with the column. It sits on its gearbox, below the instruments."
+        },
+        {
+          "id": "steering-column-lever",
+          "name": "Lever that unlocks the column",
+          "parent": "steering-column",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["steering-column-lever"],
+          "accuracy": "rough",
+          "missing": ["Its motion, and how far the wheel can be set"]
+        },
+        {
+          "id": "steering-column-shaft",
+          "name": "Shaft in the column",
+          "parent": "steering-column",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["steering-column-shaft"],
+          "accuracy": "rough",
+          "note": "Turns with the wheel."
+        },
+        {
+          "id": "steering-intermediate-shaft",
+          "name": "Shaft with two universal joints between column and rack",
+          "parent": "steering-column",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "45260-12761", "source": "catalog"},
+          "nodes": ["intermediate-shaft", "look-intermediate-shaft"],
+          "accuracy": "rough",
+          "missing": ["Its length: only the ends are known, and the lower one is a guess"],
+          "motion": [
+            {
+              "id": "intermediate-shaft-turn",
+              "node": "intermediate-shaft",
+              "joint": "turn",
+              "why": "Turns with the steering wheel",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Its mount points up along it"},
+              "limits": {"min": null, "max": null, "unit": "deg", "why": "Its coupling sets it"}
+            }
+          ]
+        },
+        {
+          "id": "steering-lower-shaft",
+          "name": "Shaft on the pinion",
+          "parent": "steering-column",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "45221-12330", "source": "catalog"},
+          "nodes": ["steering-lower-shaft"],
+          "accuracy": "rough",
+          "missing": ["Its length"],
+          "removal": {"out": [0, 0.1, -0.05], "how": "Mark how it sits on the pinion.", "source": "reasoning"},
+          "note": "Turns with the pinion."
+        }
+      ]
+    },
+    {
+      "id": "steering-gear",
+      "name": "Steering rack and tie rods",
+      "catalog_sections": ["4505"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "steering-gear-housing",
+          "name": "Housing of the steering rack",
+          "parent": "steering-gear",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "45510-47100", "source": "catalog"},
+          "material": {"value": "cast aluminum", "source": "catalog-drawings"},
+          "sizes": {"bolts_apart": {"value": 514, "unit": "mm", "source": "nhtsa-underbody", "basis": "fitted", "why": "± 24"}},
+          "nodes": ["steering-rack-housing"],
+          "accuracy": "rough",
+          "missing": ["No used one is for sale with a photo, so it follows the drawing by eye"],
+          "removal": {
+            "after": ["front-tie-rod-end", "steering-lower-shaft"],
+            "undo": ["steering-rack-bolt"],
+            "out": [0, 0, -0.3],
+            "how": "Lock the steering wheel first, or the airbag’s cable tears.",
+            "source": "reasoning"
+          },
+          "catalog_groups": ["45510"]
+        },
+        {
+          "id": "steering-rack",
+          "name": "Steering rack, the toothed bar",
+          "parent": "steering-gear",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "sizes": {
+            "travel_each_way": {
+              "value": 73.8,
+              "unit": "mm",
+              "source": "linkage",
+              "basis": "fitted",
+              "why": "So that the wheels’ mean angle is half the published turns divided by the published ratio"
+            }
+          },
+          "nodes": ["steering-rack", "look-steering-rack", "steering-rack-end", "look-steering-rack-end"],
+          "accuracy": "rough",
+          "missing": ["Teeth, diameter, and its real travel"],
+          "motion": [
+            {
+              "id": "steering-rack-slide",
+              "node": "steering-rack",
+              "joint": "slide",
+              "why": "To the car’s left is positive: that steers to the right",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Across the car"},
+              "limits": {"min": -73.8, "max": 73.8, "unit": "mm", "source": "linkage", "basis": "fitted", "why": "From the published turns and ratio, and the pivots"}
+            },
+            {
+              "id": "steering-rack-end-slide",
+              "node": "steering-rack-end",
+              "joint": "slide",
+              "why": "The end that carries a tie rod: one on each side",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Across the car"},
+              "limits": {"min": null, "max": null, "unit": "mm", "why": "Its coupling sets it"}
+            }
+          ]
+        },
+        {
+          "id": "steering-pinion",
+          "name": "Pinion of the steering rack",
+          "parent": "steering-gear",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["steering-pinion", "look-steering-pinion"],
+          "accuracy": "show",
+          "missing": ["Its place, slant, and teeth"],
+          "motion": [
+            {
+              "id": "steering-pinion-turn",
+              "node": "steering-pinion",
+              "joint": "turn",
+              "why": "Turns with the steering wheel",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Its mount points up along it"},
+              "limits": {"min": null, "max": null, "unit": "deg", "why": "Its coupling sets it"}
+            }
+          ]
+        },
+        {
+          "id": "steering-rack-bolt",
+          "name": "Bolt of the steering rack",
+          "parent": "steering-gear",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "The drawing prints (2)"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "Printed on the drawing for this version"},
+          "part_number": {"value": "90119-14156", "source": "catalog-drawings"},
+          "sizes": {
+            "thread_diameter": {"value": 14, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"},
+            "length": {"value": 150, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "Through the rack and the subframe"}
+          },
+          "nodes": ["steering-rack-bolt"],
+          "accuracy": "rough",
+          "missing": ["Its real length and wrench: no maker lists it", "Torque for this car"],
+          "motion": [
+            {
+              "id": "steering-rack-bolt-screw",
+              "node": "steering-rack-bolt",
+              "joint": "screw",
+              "why": "Comes out along its own axis",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Its mount points out of the metal"},
+              "pitch_mm": {"value": null, "why": "Nothing says so for this one"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+            }
+          ]
+        },
+        {
+          "id": "steering-rack-nut",
+          "name": "Nut of the steering rack’s bolt",
+          "parent": "steering-gear",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "The drawing prints (2)"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "Printed on the drawing for this version"},
+          "part_number": {"value": "90179-14068", "source": "catalog-drawings"},
+          "sizes": {"thread_diameter": {"value": 14, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"}},
+          "nodes": ["steering-rack-nut"],
+          "accuracy": "rough",
+          "missing": ["Its real height and wrench: no maker lists it", "Torque for this car"],
+          "motion": [
+            {
+              "id": "steering-rack-nut-screw",
+              "node": "steering-rack-nut",
+              "joint": "screw",
+              "why": "Comes out along its own axis",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Its mount points out of the metal"},
+              "pitch_mm": {"value": null, "why": "Nothing says so for this one"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+            }
+          ]
+        },
+        {
+          "id": "front-tie-rod",
+          "name": "Tie rod, from the rack to its outer end",
+          "parent": "steering-gear",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "sizes": {
+            "thread": {"value": 15, "unit": "mm", "source": "febest", "basis": "published", "why": "M15x1.5"},
+            "length_between_joints": {"value": 353, "unit": "mm", "source": "axle-photos", "basis": "fitted", "why": "± 25. With its outer end"}
+          },
+          "nodes": ["front-tie-rod-swing", "front-tie-rod", "look-front-tie-rod"],
+          "accuracy": "shaped",
+          "motion": [
+            {
+              "id": "front-tie-rod-swing",
+              "node": "front-tie-rod-swing",
+              "joint": "turn",
+              "why": "It swings along the car as the wheel steers",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "standard", "why": "Upright"},
+              "limits": {"min": null, "max": null, "unit": "deg", "why": "Its coupling sets it"}
+            },
+            {
+              "id": "front-tie-rod-tilt",
+              "node": "front-tie-rod",
+              "joint": "turn",
+              "why": "It goes up and down with the wheel",
+              "axis": {"value": [0, 0, 1], "source": "reasoning", "basis": "standard", "why": "The car’s length"},
+              "limits": {"min": null, "max": null, "unit": "deg", "why": "Its coupling sets it"}
+            }
+          ],
+          "note": "Part of the steering gear at Toyota."
+        },
+        {
+          "id": "front-tie-rod-end",
+          "name": "Outer tie rod end",
+          "parent": "steering-gear",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "45047-19215", "source": "catalog"},
+          "sizes": {
+            "length": {"value": 205, "unit": "mm", "source": "febest", "basis": "published", "why": "Its box"},
+            "stud_thread": {"value": 12, "unit": "mm", "source": "febest", "basis": "published", "why": "M12x1.25"}
+          },
+          "nodes": ["front-tie-rod-end", "front-tie-rod-end-boot", "front-tie-rod-pin"],
+          "accuracy": "shaped",
+          "missing": ["Its bend: by eye, from one photo"],
+          "removal": {
+            "after": ["wheel-summer"],
+            "undo": ["front-tie-rod-castle-nut"],
+            "out": [0.15, -0.05, 0],
+            "how": "Count the turns while it comes off the tie rod, and put it back with as many. Then have the toe set.",
+            "source": "reasoning"
+          },
+          "catalog_groups": ["45046", "45047"]
+        },
+        {
+          "id": "front-tie-rod-castle-nut",
+          "name": "Castle nut of the tie rod end",
+          "parent": "steering-gear",
+          "quantity": {"value": 2, "source": "reasoning", "why": "One per side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90171-12028", "source": "catalog"},
+          "sizes": {"thread_diameter": {"value": 12, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"}},
+          "nodes": ["front-tie-rod-castle-nut"],
+          "accuracy": "rough",
+          "missing": ["Its real height and wrench: no maker lists it", "Torque for this car"],
+          "catalog_groups": ["45046A"],
+          "motion": [
+            {
+              "id": "front-tie-rod-castle-nut-screw",
+              "node": "front-tie-rod-castle-nut",
+              "joint": "screw",
+              "why": "Comes out along its own axis",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Its mount points out of the metal"},
+              "pitch_mm": {"value": null, "why": "Nothing says so for this one"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+            }
+          ]
+        },
+        {
+          "id": "front-tie-rod-lock-nut",
+          "name": "Lock nut on the tie rod",
+          "parent": "steering-gear",
+          "quantity": {"value": 2, "source": "reasoning", "why": "One per side"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "Printed on the drawing for this version"},
+          "part_number": {"value": "90179-15006", "source": "catalog-drawings"},
+          "sizes": {"thread_diameter": {"value": 15, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"}},
+          "nodes": ["front-tie-rod-lock-nut"],
+          "accuracy": "rough",
+          "missing": ["Its real height and wrench: no maker lists it", "Torque for this car"],
+          "motion": [
+            {
+              "id": "front-tie-rod-lock-nut-screw",
+              "node": "front-tie-rod-lock-nut",
+              "joint": "screw",
+              "why": "Comes out along its own axis",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Its mount points out of the metal"},
+              "pitch_mm": {"value": null, "why": "Nothing says so for this one"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+            }
+          ]
+        },
+        {
+          "id": "steering-rack-boot",
+          "name": "Boot of the steering rack",
+          "parent": "steering-gear",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "45535-49015", "source": "catalog"},
+          "material": {"value": "rubber", "source": "axle-photos"},
+          "sizes": {
+            "length": {"value": 182, "unit": "mm", "source": "ws-autoteile", "basis": "published", "why": "Free. Built in it’s drawn 155 long"},
+            "large_end": {
+              "value": 60,
+              "unit": "mm",
+              "source": "febest ws-autoteile",
+              "basis": "published",
+              "why": "Two of three makers",
+              "also": [{"value": 59.5, "unit": "mm", "source": "ws-autoteile", "basis": "published"}]
+            },
+            "small_end": {
+              "value": 16,
+              "unit": "mm",
+              "source": "febest ws-autoteile",
+              "basis": "published",
+              "why": "Two of three makers",
+              "also": [{"value": 15.5, "unit": "mm", "source": "ws-autoteile", "basis": "published"}]
+            }
+          },
+          "nodes": ["steering-rack-boot"],
+          "accuracy": "sized",
+          "motion": [{"id": "steering-rack-boot-bend", "node": "steering-rack-boot", "joint": "flex", "to": "steering-gear-housing", "also_to": "front-tie-rod"}],
+          "catalog_groups": ["45535", "45536"]
+        },
+        {
+          "id": "steering-rack-boot-clamp",
+          "name": "Large clamp of the rack’s boot",
+          "parent": "steering-gear",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "45538-47010", "source": "catalog"},
+          "nodes": ["steering-rack-boot-clamp"],
+          "accuracy": "rough",
+          "catalog_groups": ["45535D", "45536A"]
+        },
+        {
+          "id": "steering-rack-boot-clip",
+          "name": "Small clip of the rack’s boot",
+          "parent": "steering-gear",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90467-19021", "source": "catalog"},
+          "nodes": ["steering-rack-boot-clip"],
+          "accuracy": "rough",
+          "catalog_groups": ["45535B"]
+        }
+      ]
+    },
+    {
+      "id": "front-suspension",
+      "name": "Front arms, springs, and shock absorbers",
+      "catalog_sections": ["4802", "4803"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "front-lower-arm",
+          "name": "Front lower arm",
+          "parent": "front-suspension",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "48069-12300", "source": "catalog"},
+          "material": {"value": "pressed steel, painted black", "source": "axle-photos"},
+          "sizes": {
+            "pivots_apart": {"value": 297, "unit": "mm", "source": "nhtsa-underbody", "basis": "fitted", "why": "± 14. Between its two bushings"},
+            "pivot_to_ball": {"value": 478, "unit": "mm", "source": "nhtsa-underbody", "basis": "fitted", "why": "± 18. From its rear bushing to the ball joint"},
+            "thickness": {"value": 30, "unit": "mm", "source": "axle-photos", "basis": "estimated", "why": "By eye, off three photos"}
+          },
+          "nodes": ["front-lower-arm", "look-front-lower-arm"],
+          "accuracy": "shaped",
+          "missing": ["Its depth and beads"],
+          "motion": [
+            {
+              "id": "front-lower-arm-swing",
+              "node": "front-lower-arm",
+              "joint": "turn",
+              "why": "The wheel goes over a bump",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Through both bushings, to the front: positive lifts the wheel"},
+              "limits": {
+                "min": -9.07,
+                "max": 11.56,
+                "unit": "deg",
+                "source": "linkage",
+                "basis": "estimated",
+                "why": "Nobody publishes it. 60 mm down is what a used strut is longer than a loaded one; 75 up is where the bump stop is pressed flat by three quarters"
+              }
+            }
+          ],
+          "removal": {
+            "after": ["wheel-summer"],
+            "undo": ["front-ball-joint-bolt", "front-ball-joint-nut", "front-lower-arm-front-bolt", "front-lower-arm-rear-bolt"],
+            "out": [0.1, -0.25, 0],
+            "how": "Tighten its bushings only when the car stands on its wheels.",
+            "source": "reasoning"
+          },
+          "catalog_groups": ["48068", "48069"]
+        },
+        {
+          "id": "front-lower-arm-front-bushing",
+          "name": "Front bushing of the lower arm",
+          "parent": "front-suspension",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "sizes": {
+            "length": {"value": 66, "unit": "mm", "source": "ws-autoteile", "basis": "published"},
+            "outer_diameter": {"value": 41.2, "unit": "mm", "source": "ws-autoteile", "basis": "published"},
+            "inner_diameter": {"value": 16.3, "unit": "mm", "source": "ws-autoteile", "basis": "published"}
+          },
+          "nodes": ["front-lower-arm-front-bushing"],
+          "accuracy": "sized",
+          "note": "Comes with the arm at Toyota. Others sell it alone."
+        },
+        {
+          "id": "front-lower-arm-rear-bushing",
+          "name": "Rear bushing of the lower arm",
+          "parent": "front-suspension",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "sizes": {
+            "height": {"value": 60, "unit": "mm", "source": "ws-autoteile", "basis": "published"},
+            "outer_diameter": {"value": 75, "unit": "mm", "source": "ws-autoteile", "basis": "published"},
+            "inner_diameter": {"value": 16, "unit": "mm", "source": "ws-autoteile", "basis": "published"}
+          },
+          "nodes": ["front-lower-arm-rear-bushing"],
+          "accuracy": "sized",
+          "note": "Comes with the arm at Toyota. Others sell it alone."
+        },
+        {
+          "id": "front-lower-arm-front-bolt",
+          "name": "Bolt through the lower arm’s front bushing",
+          "parent": "front-suspension",
+          "quantity": {"value": 2, "source": "toyotaepc", "why": "One per side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90105-16090", "source": "catalog"},
+          "sizes": {
+            "thread_diameter": {"value": 16, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"},
+            "length": {"value": 122, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "What the parts it holds need"}
+          },
+          "nodes": ["front-lower-arm-front-bolt"],
+          "accuracy": "rough",
+          "missing": ["Its real length and wrench: no maker lists it", "Torque for this car"],
+          "catalog_groups": ["48068H", "48069D"],
+          "motion": [
+            {
+              "id": "front-lower-arm-front-bolt-screw",
+              "node": "front-lower-arm-front-bolt",
+              "joint": "screw",
+              "why": "Comes out along its own axis",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Its mount points out of the metal"},
+              "pitch_mm": {"value": null, "why": "Nothing says so for this one"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+            }
+          ]
+        },
+        {
+          "id": "front-lower-arm-rear-bolt",
+          "name": "Bolt through the lower arm’s rear bushing",
+          "parent": "front-suspension",
+          "quantity": {"value": 2, "source": "toyotaepc", "why": "One per side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90105-16090", "source": "catalog"},
+          "sizes": {
+            "thread_diameter": {"value": 16, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"},
+            "length": {"value": 100, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The same number as the front one, so one of the two lengths is wrong"}
+          },
+          "nodes": ["front-lower-arm-rear-bolt"],
+          "accuracy": "rough",
+          "missing": ["Its real length and wrench: no maker lists it", "Torque for this car"],
+          "catalog_groups": ["48068M", "48069H"],
+          "motion": [
+            {
+              "id": "front-lower-arm-rear-bolt-screw",
+              "node": "front-lower-arm-rear-bolt",
+              "joint": "screw",
+              "why": "Comes out along its own axis",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Its mount points out of the metal"},
+              "pitch_mm": {"value": null, "why": "Nothing says so for this one"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+            }
+          ]
+        },
+        {
+          "id": "front-lower-arm-rear-nut",
+          "name": "Nut on the lower arm’s rear bolt",
+          "parent": "front-suspension",
+          "quantity": {"value": 2, "source": "toyotaepc", "why": "One per side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90178-16006", "source": "catalog"},
+          "sizes": {"thread_diameter": {"value": 16, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"}},
+          "nodes": ["front-lower-arm-rear-nut"],
+          "accuracy": "rough",
+          "missing": ["Its real height and wrench: no maker lists it", "Torque for this car"],
+          "catalog_groups": ["48068K", "48069F"],
+          "motion": [
+            {
+              "id": "front-lower-arm-rear-nut-screw",
+              "node": "front-lower-arm-rear-nut",
+              "joint": "screw",
+              "why": "Comes out along its own axis",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Its mount points out of the metal"},
+              "pitch_mm": {"value": null, "why": "Nothing says so for this one"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+            }
+          ]
+        },
+        {
+          "id": "front-ball-joint",
+          "name": "Lower ball joint",
+          "parent": "front-suspension",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "43330-19275", "source": "catalog"},
+          "sizes": {
+            "cone_large_end": {"value": 17.5, "unit": "mm", "source": "ws-autoteile", "basis": "published"},
+            "hole_diameter": {"value": 12.1, "unit": "mm", "source": "ws-autoteile", "basis": "published"},
+            "box_height": {"value": 107, "unit": "mm", "source": "febest", "basis": "published", "why": "The box around it"},
+            "box_width": {"value": 89, "unit": "mm", "source": "febest", "basis": "published"},
+            "box_depth": {"value": 87, "unit": "mm", "source": "febest", "basis": "published"}
+          },
+          "nodes": ["front-ball-joint", "front-ball-joint-boot", "front-ball-joint-pin"],
+          "accuracy": "shaped",
+          "missing": ["How deep the ball sits in its cup"],
+          "removal": {"after": ["front-lower-arm"], "undo": ["front-ball-joint-castle-nut"], "out": [0, -0.1, 0], "source": "reasoning"},
+          "catalog_groups": ["43330K", "43340A"]
+        },
+        {
+          "id": "front-ball-joint-bolt",
+          "name": "Bolt of the lower ball joint",
+          "parent": "front-suspension",
+          "quantity": {"value": 2, "source": "toyotaepc", "why": "One per side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90105-12346", "source": "catalog"},
+          "sizes": {
+            "thread_diameter": {"value": 12, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"},
+            "length": {"value": 38, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "What the parts it holds need"}
+          },
+          "nodes": ["front-ball-joint-bolt"],
+          "accuracy": "rough",
+          "missing": ["Its real length and wrench: no maker lists it", "Torque for this car"],
+          "catalog_groups": ["43330M", "43340C"],
+          "motion": [
+            {
+              "id": "front-ball-joint-bolt-screw",
+              "node": "front-ball-joint-bolt",
+              "joint": "screw",
+              "why": "Comes out along its own axis",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Its mount points out of the metal"},
+              "pitch_mm": {"value": null, "why": "Nothing says so for this one"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+            }
+          ]
+        },
+        {
+          "id": "front-ball-joint-nut",
+          "name": "Nut of the lower ball joint",
+          "parent": "front-suspension",
+          "quantity": {"value": 4, "source": "toyotaepc", "why": "Two per side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90178-12019", "source": "catalog"},
+          "sizes": {"thread_diameter": {"value": 12, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"}},
+          "nodes": ["front-ball-joint-nut-1", "front-ball-joint-nut-2"],
+          "accuracy": "rough",
+          "missing": ["Its real height and wrench: no maker lists it", "Torque for this car"],
+          "catalog_groups": ["43330S", "43340G"],
+          "motion": [
+            {
+              "id": "front-ball-joint-nut-screw",
+              "nodes": ["front-ball-joint-nut-1", "front-ball-joint-nut-2"],
+              "joint": "screw",
+              "why": "Comes out along its own axis",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Its mount points out of the metal"},
+              "pitch_mm": {"value": null, "why": "Nothing says so for this one"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+            }
+          ]
+        },
+        {
+          "id": "front-ball-joint-castle-nut",
+          "name": "Castle nut on the lower ball joint",
+          "parent": "front-suspension",
+          "quantity": {"value": 2, "source": "toyotaepc", "why": "One per side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90171-14003", "source": "catalog"},
+          "sizes": {"thread_diameter": {"value": 14, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"}},
+          "nodes": ["front-ball-joint-castle-nut"],
+          "accuracy": "rough",
+          "missing": ["Its real height and wrench: no maker lists it", "Torque for this car"],
+          "catalog_groups": ["43330L", "43340B"],
+          "motion": [
+            {
+              "id": "front-ball-joint-castle-nut-screw",
+              "node": "front-ball-joint-castle-nut",
+              "joint": "screw",
+              "why": "Comes out along its own axis",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Its mount points out of the metal"},
+              "pitch_mm": {"value": null, "why": "Nothing says so for this one"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+            }
+          ]
+        },
+        {
+          "id": "front-knuckle",
+          "name": "Front knuckle, which carries the wheel",
+          "parent": "front-suspension",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "43212-12410", "source": "catalog"},
+          "material": {"value": "cast iron", "source": "axle-photos"},
+          "sizes": {
+            "bearing_bore": {"value": 90, "unit": "mm", "source": "ws-autoteile", "basis": "published", "why": "The bearing’s outside"},
+            "hub_bolt_circle_radius": {"value": 58.5, "unit": "mm", "source": "axle-photos", "basis": "fitted", "why": "± 1"},
+            "hub_axis_to_ball_joint": {"value": 128, "unit": "mm", "source": "axle-photos", "basis": "fitted", "why": "± 6. Down from the hub’s axis"},
+            "hub_axis_to_steering_joint": {"value": 131, "unit": "mm", "source": "axle-photos", "basis": "fitted", "why": "± 3"},
+            "strut_bolts_apart": {"value": 79, "unit": "mm", "source": "axle-photos", "basis": "fitted", "why": "± 4"},
+            "box": {"value": 295, "unit": "mm", "source": "febest", "basis": "published", "why": "The longest side of its box"}
+          },
+          "nodes": ["front-knuckle", "look-front-knuckle"],
+          "accuracy": "shaped",
+          "missing": ["Its places along the axle, which are only good to 7 mm", "Ribs and the speed sensor’s hole"],
+          "removal": {"after": ["front-hub"], "undo": ["front-knuckle-bolt", "front-ball-joint-castle-nut", "front-tie-rod-castle-nut"], "out": [0.2, 0, 0], "source": "reasoning"},
+          "catalog_groups": ["43211", "43212"]
+        },
+        {
+          "id": "front-knuckle-bolt",
+          "name": "Bolt between knuckle and strut",
+          "parent": "front-suspension",
+          "quantity": {"value": 4, "source": "toyotaepc", "why": "Two per side. Thinner ones of three sizes exist to set the wheel’s angle"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90105-17021", "source": "catalog"},
+          "sizes": {
+            "thread_diameter": {"value": 17, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"},
+            "length": {"value": 62, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "What the parts it holds need"}
+          },
+          "nodes": ["front-knuckle-bolt-1", "front-knuckle-bolt-2"],
+          "accuracy": "rough",
+          "missing": ["Its real length and wrench: no maker lists it", "Torque for this car"],
+          "catalog_groups": ["43211K", "43212D"],
+          "motion": [
+            {
+              "id": "front-knuckle-bolt-screw",
+              "nodes": ["front-knuckle-bolt-1", "front-knuckle-bolt-2"],
+              "joint": "screw",
+              "why": "Comes out along its own axis",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Its mount points out of the metal"},
+              "pitch_mm": {"value": null, "why": "Nothing says so for this one"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+            }
+          ]
+        },
+        {
+          "id": "front-knuckle-nut",
+          "name": "Nut between knuckle and strut",
+          "parent": "front-suspension",
+          "quantity": {"value": 4, "source": "toyotaepc", "why": "Two per side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90178-17002", "source": "catalog"},
+          "sizes": {"thread_diameter": {"value": 17, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"}},
+          "nodes": ["front-knuckle-nut-1", "front-knuckle-nut-2"],
+          "accuracy": "rough",
+          "missing": ["Its real height and wrench: no maker lists it", "Torque for this car"],
+          "catalog_groups": ["43211L", "43212E"],
+          "motion": [
+            {
+              "id": "front-knuckle-nut-screw",
+              "nodes": ["front-knuckle-nut-1", "front-knuckle-nut-2"],
+              "joint": "screw",
+              "why": "Comes out along its own axis",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Its mount points out of the metal"},
+              "pitch_mm": {"value": null, "why": "Nothing says so for this one"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+            }
+          ]
+        },
+        {
+          "id": "front-strut",
+          "name": "Front strut: the tube with its spring seat",
+          "parent": "front-suspension",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "48520-80511", "source": "catalog"},
+          "sizes": {
+            "tube_diameter": {"value": 52, "unit": "mm", "source": "axle-photos", "basis": "measured", "why": "± 2. Beside a ruler"},
+            "bolt_to_link_hole": {"value": 78, "unit": "mm", "source": "axle-photos", "basis": "measured", "why": "± 4. From the upper knuckle bolt up the tube"},
+            "length_pulled_out": {"value": 445, "unit": "mm", "source": "axle-photos", "basis": "measured", "why": "± 12. From the upper knuckle bolt to its bearing, hanging free"}
+          },
+          "nodes": ["front-strut-rake", "front-strut-lean", "front-strut-turn", "front-strut", "look-front-strut"],
+          "accuracy": "shaped",
+          "missing": ["Its travel. A used one’s length and its spring give about 60 mm down from where the car stands"],
+          "motion": [
+            {
+              "id": "front-strut-rake",
+              "node": "front-strut-rake",
+              "joint": "turn",
+              "why": "It leans along the car, around its upper bearing",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "The car’s width"},
+              "limits": {"min": null, "max": null, "unit": "deg", "why": "Its coupling sets it"}
+            },
+            {
+              "id": "front-strut-lean",
+              "node": "front-strut-lean",
+              "joint": "turn",
+              "why": "It leans across the car, around its upper bearing",
+              "axis": {"value": [0, 0, 1], "source": "reasoning", "basis": "standard", "why": "The car’s length"},
+              "limits": {"min": null, "max": null, "unit": "deg", "why": "Its coupling sets it"}
+            },
+            {
+              "id": "front-strut-turn",
+              "node": "front-strut-turn",
+              "joint": "turn",
+              "why": "It turns with the wheel when steering, with the spring and its seat",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Its mount points up along the strut"},
+              "limits": {"min": null, "max": null, "unit": "deg", "why": "Its coupling sets it"}
+            },
+            {
+              "id": "front-strut-slide",
+              "node": "front-strut",
+              "joint": "slide",
+              "why": "The tube goes up and down along its rod",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Up along the strut"},
+              "limits": {"min": null, "max": null, "unit": "mm", "why": "Its coupling sets it"}
+            }
+          ],
+          "removal": {
+            "after": ["wheel-summer"],
+            "undo": ["front-knuckle-bolt", "front-strut-mount-nut", "front-stabilizer-link-nut"],
+            "out": [0, -0.15, 0.35],
+            "how": "Hold the knuckle up, so that the drive shaft isn’t pulled apart. Never undo the nut in the middle before the spring is squeezed by its tool.",
+            "source": "reasoning"
+          },
+          "catalog_groups": ["48510", "48520"]
+        },
+        {
+          "id": "front-strut-rod",
+          "name": "Rod of the front strut",
+          "parent": "front-suspension",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "sizes": {"diameter": {"value": 22, "unit": "mm", "source": "axle-photos", "basis": "estimated", "why": "By eye, usual for such a strut"}},
+          "nodes": ["front-strut-rod"],
+          "accuracy": "rough",
+          "note": "A piece of the strut. It doesn’t turn: its nut holds it in the upper mount."
+        },
+        {
+          "id": "front-strut-rod-nut",
+          "name": "Nut on top of the strut’s rod",
+          "parent": "front-suspension",
+          "quantity": {"value": 2, "source": "reasoning", "why": "One per side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90177-14005", "source": "catalog"},
+          "sizes": {"thread_diameter": {"value": 14, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"}},
+          "nodes": ["front-strut-rod-nut"],
+          "accuracy": "rough",
+          "missing": ["Its real height and wrench: no maker lists it", "Torque for this car"],
+          "catalog_groups": ["48603D", "48609E"],
+          "motion": [
+            {
+              "id": "front-strut-rod-nut-screw",
+              "node": "front-strut-rod-nut",
+              "joint": "screw",
+              "why": "Comes out along its own axis",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Its mount points out of the metal"},
+              "pitch_mm": {"value": null, "why": "Nothing says so for this one"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+            }
+          ]
+        },
+        {
+          "id": "front-strut-mount",
+          "name": "Upper mount of the front strut",
+          "parent": "front-suspension",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "48609-47040", "source": "catalog"},
+          "nodes": ["front-strut-mount"],
+          "accuracy": "rough",
+          "missing": ["Its thickness and the distance between its studs"],
+          "catalog_groups": ["48603", "48609"]
+        },
+        {
+          "id": "front-strut-mount-nut",
+          "name": "Nut of the strut’s upper mount",
+          "parent": "front-suspension",
+          "quantity": {"value": 6, "source": "toyotaepc", "why": "Three per side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90178-10030", "source": "catalog"},
+          "sizes": {"thread_diameter": {"value": 10, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"}},
+          "nodes": ["front-strut-mount-nut-1", "front-strut-mount-nut-2", "front-strut-mount-nut-3"],
+          "accuracy": "rough",
+          "missing": ["Its real height and wrench: no maker lists it", "Torque for this car"],
+          "catalog_groups": ["48603A"],
+          "motion": [
+            {
+              "id": "front-strut-mount-nut-screw",
+              "nodes": ["front-strut-mount-nut-1", "front-strut-mount-nut-2", "front-strut-mount-nut-3"],
+              "joint": "screw",
+              "why": "Comes out along its own axis",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Its mount points out of the metal"},
+              "pitch_mm": {"value": null, "why": "Nothing says so for this one"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+            }
+          ]
+        },
+        {
+          "id": "front-strut-bearing",
+          "name": "Bearing below the strut’s upper mount",
+          "parent": "front-suspension",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "48619-28010", "source": "catalog"},
+          "material": {"value": "plastic", "source": "ws-autoteile"},
+          "sizes": {
+            "outer_diameter": {"value": 104.5, "unit": "mm", "source": "ws-autoteile", "basis": "published"},
+            "inner_diameter": {"value": 75, "unit": "mm", "source": "ws-autoteile", "basis": "published"},
+            "height": {"value": 13.8, "unit": "mm", "source": "ws-autoteile", "basis": "published"}
+          },
+          "nodes": ["front-strut-bearing"],
+          "accuracy": "sized",
+          "catalog_groups": ["48619", "48619A"]
+        },
+        {
+          "id": "front-spring-seat",
+          "name": "Upper spring seat with the dust boot",
+          "parent": "front-suspension",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "48045-47020", "source": "catalog"},
+          "nodes": ["front-spring-seat", "front-strut-boot"],
+          "accuracy": "shaped",
+          "motion": [{"id": "front-strut-boot-bend", "node": "front-strut-boot", "joint": "flex", "to": "front-strut-bearing", "also_to": "front-strut"}],
+          "catalog_groups": ["48045", "48045A"]
+        },
+        {
+          "id": "front-spring",
+          "name": "Front spring",
+          "parent": "front-suspension",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "48131-47290", "source": "catalog"},
+          "sizes": {
+            "free_length": {
+              "value": 363,
+              "unit": "mm",
+              "source": "ws-autoteile",
+              "basis": "published",
+              "why": "KYB, Sachs, and SKF",
+              "also": [{"value": 362.5, "unit": "mm", "source": "ws-autoteile", "basis": "published", "why": "Ashika and Japko"}]
+            },
+            "outer_diameter": {"value": 170, "unit": "mm", "source": "ws-autoteile", "basis": "published"},
+            "wire_diameter": {
+              "value": 13.2,
+              "unit": "mm",
+              "source": "ws-autoteile",
+              "basis": "published",
+              "why": "Three of four makers",
+              "also": [{"value": 13.25, "unit": "mm", "source": "ws-autoteile", "basis": "published", "why": "SKF"}]
+            },
+            "loaded_length": {
+              "value": 167,
+              "unit": "mm",
+              "source": "axle-photos",
+              "basis": "estimated",
+              "why": "± 12. A used strut’s 225 beside a ruler, less 58 for the car’s weight, which fits the spring’s stiffness"
+            }
+          },
+          "nodes": ["front-spring"],
+          "accuracy": "sized",
+          "missing": ["Its number of turns: 4.4 is counted on photos"],
+          "motion": [{"id": "front-spring-squeeze", "node": "front-spring", "joint": "flex", "to": "front-spring-seat", "also_to": "front-strut"}],
+          "removal": {"after": ["front-strut"], "undo": ["front-strut-rod-nut"], "out": [0, 0.3, 0], "how": "Only with a spring compressor.", "source": "reasoning"},
+          "catalog_groups": ["48131", "48132"]
+        },
+        {
+          "id": "front-spring-pad",
+          "name": "Rubber below the front spring",
+          "parent": "front-suspension",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "48158-58010", "source": "catalog"},
+          "nodes": ["front-spring-pad"],
+          "accuracy": "rough",
+          "catalog_groups": ["48158B", "48158C"]
+        },
+        {
+          "id": "front-bump-stop",
+          "name": "Bump stop of the front strut",
+          "parent": "front-suspension",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "48331-21030", "source": "catalog"},
+          "material": {"value": "foam", "source": "axle-photos"},
+          "sizes": {
+            "box_height": {"value": 84, "unit": "mm", "source": "febest", "basis": "published"},
+            "box_diameter": {"value": 59, "unit": "mm", "source": "febest", "basis": "published"}
+          },
+          "nodes": ["front-bump-stop"],
+          "accuracy": "sized",
+          "catalog_groups": ["48331B", "48331C"]
+        },
+        {
+          "id": "front-stabilizer-bar",
+          "name": "Front stabilizer bar",
+          "parent": "front-suspension",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "48811-12A40", "source": "catalog"},
+          "sizes": {"diameter": {"value": 23, "unit": "mm", "source": "ws-autoteile", "basis": "published", "why": "Its bushing’s hole"}},
+          "nodes": ["front-stabilizer-bar", "look-front-stabilizer-bar"],
+          "accuracy": "shaped",
+          "missing": ["Its bends: from one photo, and from its ends in the photo from below"],
+          "motion": [
+            {
+              "id": "front-stabilizer-bar-turn",
+              "node": "front-stabilizer-bar",
+              "joint": "turn",
+              "why": "Each half turns with its own wheel. When they differ, the bar twists and pushes back",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Along its straight middle"},
+              "limits": {"min": null, "max": null, "unit": "deg", "why": "Its coupling sets it"}
+            }
+          ],
+          "note": "The file has its left half."
+        },
+        {
+          "id": "front-stabilizer-bushing",
+          "name": "Bushing of the stabilizer bar",
+          "parent": "front-suspension",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "48815-64021", "source": "catalog"},
+          "sizes": {
+            "bore": {"value": 23, "unit": "mm", "source": "ws-autoteile", "basis": "published"},
+            "height": {"value": 52, "unit": "mm", "source": "ws-autoteile", "basis": "published"},
+            "length": {"value": 60, "unit": "mm", "source": "ws-autoteile", "basis": "published"}
+          },
+          "nodes": ["front-stabilizer-bushing"],
+          "accuracy": "sized",
+          "catalog_groups": ["48815D", "48815E"]
+        },
+        {
+          "id": "front-stabilizer-link",
+          "name": "Link between stabilizer bar and strut",
+          "parent": "front-suspension",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "48820-47030", "source": "catalog"},
+          "sizes": {
+            "length": {"value": 360, "unit": "mm", "source": "ws-autoteile", "basis": "published", "why": "Between its two joints, by eight makers"},
+            "rod_diameter": {"value": 12, "unit": "mm", "source": "ws-autoteile", "basis": "published"},
+            "thread": {"value": 12, "unit": "mm", "source": "ws-autoteile", "basis": "published", "why": "M12x1.25"}
+          },
+          "nodes": ["front-stabilizer-link-swing", "front-stabilizer-link", "look-front-stabilizer-link", "front-stabilizer-link-pins"],
+          "accuracy": "sized",
+          "motion": [
+            {
+              "id": "front-stabilizer-link-swing",
+              "node": "front-stabilizer-link-swing",
+              "joint": "turn",
+              "why": "Its lower joint hangs on the bar, its upper one on the strut",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "The car’s width"},
+              "limits": {"min": null, "max": null, "unit": "deg", "why": "Its coupling sets it"}
+            },
+            {
+              "id": "front-stabilizer-link-tilt",
+              "node": "front-stabilizer-link",
+              "joint": "turn",
+              "why": "The other way",
+              "axis": {"value": [0, 0, 1], "source": "reasoning", "basis": "standard", "why": "The car’s length"},
+              "limits": {"min": null, "max": null, "unit": "deg", "why": "Its coupling sets it"}
+            }
+          ],
+          "removal": {"after": ["wheel-summer"], "undo": ["front-stabilizer-link-nut"], "out": [-0.03, 0, 0.2], "source": "reasoning"},
+          "catalog_groups": ["48810", "48820B"]
+        },
+        {
+          "id": "front-stabilizer-link-nut",
+          "name": "Nut of the stabilizer link",
+          "parent": "front-suspension",
+          "quantity": {"value": 4, "source": "toyotaepc", "why": "Two per link"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90179-12151", "source": "catalog"},
+          "sizes": {"thread_diameter": {"value": 12, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"}},
+          "nodes": ["front-stabilizer-link-nut-1", "front-stabilizer-link-nut-2"],
+          "accuracy": "rough",
+          "missing": ["Its real height and wrench: no maker lists it", "Torque for this car"],
+          "catalog_groups": ["48820A"],
+          "motion": [
+            {
+              "id": "front-stabilizer-link-nut-screw",
+              "nodes": ["front-stabilizer-link-nut-1", "front-stabilizer-link-nut-2"],
+              "joint": "screw",
+              "why": "Comes out along its own axis",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Its mount points out of the metal"},
+              "pitch_mm": {"value": null, "why": "Nothing says so for this one"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rear-suspension",
+      "name": "Rear springs and shock absorbers",
+      "catalog_sections": ["4804"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "rear-axle-beam",
+          "name": "Rear axle beam, with both arms",
+          "parent": "rear-suspension",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "42101-64010", "source": "catalog"},
+          "material": {"value": "pressed steel, painted black", "source": "axle-photos"},
+          "sizes": {
+            "bushings_apart": {"value": 1150, "unit": "mm", "source": "nhtsa-underbody", "basis": "fitted", "why": "± 20"},
+            "spring_seats_apart": {"value": 1026, "unit": "mm", "source": "nhtsa-underbody", "basis": "fitted", "why": "± 20"},
+            "bushing_to_hub": {"value": 410, "unit": "mm", "source": "nhtsa-underbody", "basis": "fitted", "why": "± 20"},
+            "beam_width": {"value": 82, "unit": "mm", "source": "nhtsa-underbody", "basis": "fitted", "why": "± 8. The U between the arms, as seen from below"}
+          },
+          "nodes": ["rear-axle-arm", "look-rear-axle-arm", "rear-axle-middle", "rear-axle-beam"],
+          "accuracy": "shaped",
+          "missing": ["Its sheets: only holes and seats are fitted. How high its front end sits"],
+          "motion": [
+            {
+              "id": "rear-axle-arm-swing",
+              "node": "rear-axle-arm",
+              "joint": "turn",
+              "why": "The wheel goes over a bump. When only one does, the beam twists",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Through both bushings: positive lifts the wheel"},
+              "limits": {
+                "min": -9.32,
+                "max": 11.58,
+                "unit": "deg",
+                "source": "linkage",
+                "basis": "estimated",
+                "why": "Nobody publishes it. Usual for such a car: 65 mm down, 80 up at the wheel"
+              }
+            },
+            {
+              "id": "rear-axle-middle-turn",
+              "node": "rear-axle-middle",
+              "joint": "turn",
+              "why": "The middle of the beam, halfway between both arms",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Through both bushings"},
+              "limits": {"min": null, "max": null, "unit": "deg", "why": "Its coupling sets it"}
+            },
+            {"id": "rear-axle-beam-twist", "node": "rear-axle-beam", "joint": "flex", "why": "It twists between its middle and the arm"}
+          ],
+          "note": "The file has its left half. Its bushings let it move a little in every direction, which is left out."
+        },
+        {
+          "id": "rear-axle-bushing",
+          "name": "Bushing of the rear axle beam",
+          "parent": "rear-suspension",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "48725-47060", "source": "catalog"},
+          "sizes": {
+            "box_length": {"value": 69, "unit": "mm", "source": "febest", "basis": "published"},
+            "box_diameter": {"value": 79, "unit": "mm", "source": "febest", "basis": "published"}
+          },
+          "nodes": ["rear-axle-bushing"],
+          "accuracy": "rough",
+          "missing": ["How slanted it is: 19 degrees by eye"],
+          "catalog_groups": ["48725F", "48725G"]
+        },
+        {
+          "id": "rear-axle-bolt",
+          "name": "Bolt of the rear axle beam",
+          "parent": "rear-suspension",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One on each side in the drawing"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "Printed on the drawing for this version"},
+          "part_number": {"value": "90119-14131", "source": "catalog-drawings"},
+          "sizes": {
+            "thread_diameter": {"value": 14, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"},
+            "length": {"value": 96, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "What the parts it holds need"}
+          },
+          "nodes": ["rear-axle-bolt"],
+          "accuracy": "rough",
+          "missing": ["Its real length and wrench: no maker lists it", "Torque for this car"],
+          "motion": [
+            {
+              "id": "rear-axle-bolt-screw",
+              "node": "rear-axle-bolt",
+              "joint": "screw",
+              "why": "Comes out along its own axis",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Its mount points out of the metal"},
+              "pitch_mm": {"value": null, "why": "Nothing says so for this one"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+            }
+          ]
+        },
+        {
+          "id": "rear-spring",
+          "name": "Rear spring",
+          "parent": "rear-suspension",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "48231-47280", "source": "catalog"},
+          "sizes": {
+            "free_length": {
+              "value": 325,
+              "unit": "mm",
+              "source": "ws-autoteile",
+              "basis": "published",
+              "why": "KYB, Ashika, and Japko",
+              "also": [
+                {"value": 329, "unit": "mm", "source": "ws-autoteile", "basis": "published", "why": "Monroe"},
+                {"value": 323, "unit": "mm", "source": "ws-autoteile", "basis": "published", "why": "Sachs"}
+              ]
+            },
+            "outer_diameter": {
+              "value": 127,
+              "unit": "mm",
+              "source": "ws-autoteile",
+              "basis": "published",
+              "why": "Four of five makers",
+              "also": [{"value": 129, "unit": "mm", "source": "ws-autoteile", "basis": "published", "why": "Monroe"}]
+            },
+            "wire_diameter": {
+              "value": 13.2,
+              "unit": "mm",
+              "source": "ws-autoteile",
+              "basis": "published",
+              "why": "Three of four makers",
+              "also": [{"value": 13.3, "unit": "mm", "source": "ws-autoteile", "basis": "published", "why": "Monroe"}]
+            },
+            "end_diameter": {"value": 71, "unit": "mm", "source": "ws-autoteile", "basis": "published", "why": "Inside, by Monroe"},
+            "loaded_length": {"value": 231, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "± 25. Its stiffness and the car’s weight say 238"}
+          },
+          "facts": {"turns": {"value": 6.8, "source": "ws-autoteile", "basis": "published"}},
+          "nodes": ["rear-spring"],
+          "accuracy": "sized",
+          "motion": [{"id": "rear-spring-squeeze", "node": "rear-spring", "joint": "flex", "to": "rear-axle-beam", "also_to": "rear-spring-upper-pad"}],
+          "removal": {"after": ["rear-damper"], "out": [0.05, -0.25, 0], "how": "Hold the beam up with a jack, and let it down slowly.", "source": "reasoning"},
+          "catalog_groups": ["48231A", "48231B"]
+        },
+        {
+          "id": "rear-spring-lower-pad",
+          "name": "Rubber below the rear spring",
+          "parent": "rear-suspension",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "48258-52030", "source": "catalog"},
+          "sizes": {
+            "box_diameter": {"value": 88, "unit": "mm", "source": "febest", "basis": "published"},
+            "box_height": {"value": 15, "unit": "mm", "source": "febest", "basis": "published"}
+          },
+          "nodes": ["rear-spring-lower-pad"],
+          "accuracy": "sized",
+          "catalog_groups": ["48258B", "48258C"]
+        },
+        {
+          "id": "rear-spring-upper-pad",
+          "name": "Rubber above the rear spring",
+          "parent": "rear-suspension",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "48257-52010", "source": "catalog"},
+          "sizes": {
+            "box_diameter": {"value": 91, "unit": "mm", "source": "febest", "basis": "published"},
+            "box_height": {"value": 24, "unit": "mm", "source": "febest", "basis": "published"},
+            "inner_diameter": {"value": 53, "unit": "mm", "source": "febest", "basis": "published"}
+          },
+          "nodes": ["rear-spring-upper-pad"],
+          "accuracy": "sized",
+          "catalog_groups": ["48257C", "48259A"]
+        },
+        {
+          "id": "rear-damper",
+          "name": "Rear shock absorber",
+          "parent": "rear-suspension",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "48530-80746", "source": "catalog"},
+          "nodes": ["rear-damper-swing", "rear-damper-lean", "rear-damper", "look-rear-damper", "rear-damper-rod"],
+          "accuracy": "rough",
+          "missing": ["Its length and diameter: a photo without a ruler"],
+          "motion": [
+            {
+              "id": "rear-damper-swing",
+              "node": "rear-damper-swing",
+              "joint": "turn",
+              "why": "It points at its lower bolt",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "The car’s width, through its upper mount"},
+              "limits": {"min": null, "max": null, "unit": "deg", "why": "Its coupling sets it"}
+            },
+            {
+              "id": "rear-damper-lean",
+              "node": "rear-damper-lean",
+              "joint": "turn",
+              "why": "The other way",
+              "axis": {"value": [0, 0, 1], "source": "reasoning", "basis": "standard", "why": "The car’s length"},
+              "limits": {"min": null, "max": null, "unit": "deg", "why": "Its coupling sets it"}
+            },
+            {
+              "id": "rear-damper-slide",
+              "node": "rear-damper",
+              "joint": "slide",
+              "why": "Its tube goes up and down along the rod",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Up along it"},
+              "limits": {"min": null, "max": null, "unit": "mm", "why": "Its coupling sets it"}
+            }
+          ],
+          "removal": {
+            "after": ["wheel-summer"],
+            "undo": ["rear-damper-bolt", "rear-damper-nut"],
+            "out": [0, -0.2, 0],
+            "how": "Hold the beam up first: only the dampers keep it from hanging too low.",
+            "source": "reasoning"
+          },
+          "catalog_groups": ["48530", "48540"]
+        },
+        {
+          "id": "rear-damper-cover",
+          "name": "Cover and bump stop of the rear shock absorber",
+          "parent": "rear-suspension",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "48341-47040", "source": "catalog"},
+          "nodes": ["rear-damper-cover"],
+          "accuracy": "rough",
+          "catalog_groups": ["48341A", "48341B"]
+        },
+        {
+          "id": "rear-damper-mount",
+          "name": "Upper mount of the rear shock absorber",
+          "parent": "rear-suspension",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "48755-47040", "source": "catalog"},
+          "nodes": ["rear-damper-mount"],
+          "accuracy": "rough",
+          "catalog_groups": ["48755"]
+        },
+        {
+          "id": "rear-damper-nut",
+          "name": "Nut on top of the rear shock absorber",
+          "parent": "rear-suspension",
+          "quantity": {"value": 2, "source": "reasoning", "why": "One per side"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "Printed on the drawing for this version"},
+          "part_number": {"value": "94130-61200", "source": "catalog-drawings"},
+          "sizes": {"thread_diameter": {"value": 10, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"}},
+          "nodes": ["rear-damper-nut"],
+          "accuracy": "rough",
+          "missing": ["Its real height and wrench: no maker lists it", "Torque for this car"],
+          "motion": [
+            {
+              "id": "rear-damper-nut-screw",
+              "node": "rear-damper-nut",
+              "joint": "screw",
+              "why": "Comes out along its own axis",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Its mount points out of the metal"},
+              "pitch_mm": {"value": null, "why": "Nothing says so for this one"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+            }
+          ]
+        },
+        {
+          "id": "rear-damper-bolt",
+          "name": "Lower bolt of the rear shock absorber",
+          "parent": "rear-suspension",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "The drawing prints (2)"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "Printed on the drawing for this version"},
+          "part_number": {"value": "90119-12393", "source": "catalog-drawings"},
+          "sizes": {
+            "thread_diameter": {"value": 12, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"},
+            "length": {"value": 66, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "What the parts it holds need"}
+          },
+          "nodes": ["rear-damper-bolt"],
+          "accuracy": "rough",
+          "missing": ["Its real length and wrench: no maker lists it", "Torque for this car"],
+          "motion": [
+            {
+              "id": "rear-damper-bolt-screw",
+              "node": "rear-damper-bolt",
+              "joint": "screw",
+              "why": "Comes out along its own axis",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Its mount points out of the metal"},
+              "pitch_mm": {"value": null, "why": "Nothing says so for this one"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+            }
+          ]
+        },
+        {
+          "id": "rear-damper-lower-nut",
+          "name": "Nut on the rear shock absorber’s lower bolt",
+          "parent": "rear-suspension",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "The drawing prints (2)"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "Printed on the drawing for this version"},
+          "part_number": {"value": "90178-12009", "source": "catalog-drawings"},
+          "sizes": {"thread_diameter": {"value": 12, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"}},
+          "nodes": ["rear-damper-lower-nut"],
+          "accuracy": "rough",
+          "missing": ["Its real height and wrench: no maker lists it", "Torque for this car"],
+          "motion": [
+            {
+              "id": "rear-damper-lower-nut-screw",
+              "node": "rear-damper-lower-nut",
+              "joint": "screw",
+              "why": "Comes out along its own axis",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Its mount points out of the metal"},
+              "pitch_mm": {"value": null, "why": "Nothing says so for this one"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subframes-and-under-cover",
+      "name": "Subframes and the cover underneath",
+      "catalog_sections": ["5102"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "front-subframe",
+          "name": "Front subframe",
+          "parent": "subframes-and-under-cover",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "51201-12442", "source": "catalog"},
+          "material": {"value": "pressed steel, painted black", "source": "axle-photos"},
+          "sizes": {
+            "arm_bolts_apart": {"value": 724, "unit": "mm", "source": "nhtsa-underbody", "basis": "fitted", "why": "± 28. Between the lower arms’ rear bolts"},
+            "rear_mounts_apart": {"value": 662, "unit": "mm", "source": "nhtsa-underbody", "basis": "fitted", "why": "± 28"},
+            "front_mounts_apart": {"value": 894, "unit": "mm", "source": "nhtsa-underbody", "basis": "fitted", "why": "± 36"}
+          },
+          "nodes": ["front-subframe"],
+          "accuracy": "shaped",
+          "missing": ["Its beads and wall edges"]
+        },
+        {
+          "id": "subframe-front-bolt",
+          "name": "Front bolt of the subframe",
+          "parent": "subframes-and-under-cover",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "The drawing prints (2)"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "Printed on the drawing for this version"},
+          "part_number": {"value": "90119-14204", "source": "catalog-drawings"},
+          "sizes": {
+            "thread_diameter": {"value": 14, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"},
+            "length": {"value": 118, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "What the parts it holds need"}
+          },
+          "nodes": ["subframe-front-bolt"],
+          "accuracy": "rough",
+          "missing": ["Its real length and wrench: no maker lists it", "Torque for this car"],
+          "motion": [
+            {
+              "id": "subframe-front-bolt-screw",
+              "node": "subframe-front-bolt",
+              "joint": "screw",
+              "why": "Comes out along its own axis",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Its mount points out of the metal"},
+              "pitch_mm": {"value": null, "why": "Nothing says so for this one"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+            }
+          ]
+        },
+        {
+          "id": "subframe-rear-bolt",
+          "name": "Rear bolt of the subframe",
+          "parent": "subframes-and-under-cover",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "The drawing prints (2)"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "Printed on the drawing for this version"},
+          "part_number": {"value": "90119-14101", "source": "catalog-drawings"},
+          "sizes": {
+            "thread_diameter": {"value": 14, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"},
+            "length": {"value": 95, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "What the parts it holds need"}
+          },
+          "nodes": ["subframe-rear-bolt"],
+          "accuracy": "rough",
+          "missing": ["Its real length and wrench: no maker lists it", "Torque for this car"],
+          "motion": [
+            {
+              "id": "subframe-rear-bolt-screw",
+              "node": "subframe-rear-bolt",
+              "joint": "screw",
+              "why": "Comes out along its own axis",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Its mount points out of the metal"},
+              "pitch_mm": {"value": null, "why": "Nothing says so for this one"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+            }
+          ]
+        },
+        {
+          "id": "front-subframe-brace",
+          "name": "Plate below the subframe that holds the stabilizer bar",
+          "parent": "subframes-and-under-cover",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "52256-12010", "source": "catalog"},
+          "nodes": ["front-subframe-brace"],
+          "accuracy": "shaped",
+          "missing": ["Its beads"],
+          "catalog_groups": ["52255", "52256"]
+        },
+        {
+          "id": "front-stabilizer-clamp",
+          "name": "Clamp over the stabilizer bar’s bushing",
+          "parent": "subframes-and-under-cover",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "unknown", "source": "catalog-drawings", "why": "The drawing shows the bushing and no clamp. Something has to hold it down"},
+          "nodes": ["front-stabilizer-clamp"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "subframe-brace-bolt",
+          "name": "Bolt of the plate below the subframe",
+          "parent": "subframes-and-under-cover",
+          "quantity": {"value": 8, "source": "catalog-drawings", "why": "The drawing prints (8) for both plates. Six are placed"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "Printed on the drawing for this version"},
+          "part_number": {"value": "90119-12400", "source": "catalog-drawings"},
+          "sizes": {
+            "thread_diameter": {"value": 12, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"},
+            "length": {"value": 28, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "What the parts it holds need"}
+          },
+          "nodes": ["subframe-brace-bolt-1", "subframe-brace-bolt-2", "subframe-brace-bolt-3"],
+          "accuracy": "rough",
+          "missing": ["Its real length and wrench: no maker lists it", "Torque for this car"],
+          "motion": [
+            {
+              "id": "subframe-brace-bolt-screw",
+              "nodes": ["subframe-brace-bolt-1", "subframe-brace-bolt-2", "subframe-brace-bolt-3"],
+              "joint": "screw",
+              "why": "Comes out along its own axis",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Its mount points out of the metal"},
+              "pitch_mm": {"value": null, "why": "Nothing says so for this one"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+            }
+          ]
+        }
+      ]
+    }
   ]
 }

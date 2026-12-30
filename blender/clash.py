@@ -144,6 +144,13 @@ def solid(thing, moved):
 still = {thing.name: solid(thing, {}) for thing in meshes}
 
 
+def side(thing):
+    while thing:
+        if 'side' in thing:
+            return thing['side']
+        thing = thing.parent
+
+
 def season(thing):
     while thing:
         if 'season' in thing:
@@ -157,8 +164,8 @@ def pairs(some, solids):
         for b in meshes[i + 1 :]:
             if (some and a.name not in some and b.name not in some) or not solids[a.name].near(solids[b.name]):
                 continue
-            # Alternatives, such as two sets of wheels, are never there at once.
-            if season(a) and season(b) and season(a) != season(b):
+            # Alternatives, such as two sets of wheels, or the left and the right drive shaft, are never there at once.
+            if season(a) and season(b) and season(a) != season(b) or side(a) and side(b) and side(a) != side(b):
                 continue
             if any(one.name.startswith(x) and two.name.startswith(y) for x, y in meant for one, two in ((a, b), (b, a))):
                 continue

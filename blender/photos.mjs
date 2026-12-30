@@ -6,8 +6,10 @@
  *
  * assemblies/<assembly>/photos.mjs exports:
  * - `ORIGIN`: the place in the build's frame (mm: X rear, Y right, Z up) that is the file's origin
+ * - `TO_FILE` instead, when the fit has axes of its own: a function from its meters to the file's
  * - `SIZES`: { name: a first guess in mm }, what to find out. `[guess, within]` pulls harder, for what a neighbor or a published part limits
- * - `PHOTOS`: { file: { size: [w, h], eye?: [mm], at?: [mm] (leave both out, and it finds them in some seconds per photo), roll?: degrees (for a photo that isn't upright), lens?: px (known, or shared by photos of one phone: held within some %), shot?: {hide, joints, ...}, points: { name: [x, y, (sizes) => [X, Y, Z]] } } }
+ * - `PHOTOS`: { file: { size: [w, h], eye?: [mm], at?: [mm] (leave both out, and it finds them in some seconds per photo), roll?: degrees (for a photo that isn't upright), lens?: px (known, or shared by photos of one phone: held within some %), shot?: {hide, joints, ...}, file?: where it is, from the repo's root, points: { name: [x, y, (sizes) => [X, Y, Z]] } } }
+ * - `FIXED`, optional: { file: { camera, size, file?, shot?, TO_FILE? } }, photos that another fit has already placed: only drawn
  *
  * The photos themselves stay in the gitignored private/photos/<assembly>/. Fix the scale with one published size: use its number
  * in the points, and leave it out of `SIZES`.
@@ -157,11 +159,18 @@ export function sheet(name, seen, fixed = {}) {
 }
 
 /** A fitted camera as a shot of stills.mjs. */
-function shotOf(camera, { size: [width, height], shot }, origin) {
-	const place = ([x, y, z]) => [(origin[1] / 1000 - y), z - origin[2] / 1000, origin[0] / 1000 - x];
-	const { ahead } = axes(camera);
+function shotOf(camera, { size: [width, height], shot }, { ORIGIN: origin = [0, 0, 0], TO_FILE: toFile }) {
+	const place = toFile ?? (([x, y, z]) => [(origin[1] / 1000 - y), z - origin[2] / 1000, origin[0] / 1000 - x]);
+	const { ahead, up } = axes(camera);
 	const eye = camera.slice(0, 3);
-	return { from: place(eye), at: place(eye.map((value, k) => value + ahead[k])), roll: -camera[5], fov: (2 * Math.atan(height / 2 / (camera[6] * 1000)) * 180) / Math.PI, width, height, ...shot };
+	const [from, at] = [place(eye), place(eye.map((value, k) => value + ahead[k]))];
+	// three.js holds a camera upright by the file's y, and a fit by its own third axis: the roll makes up for it.
+	const minus = (a, b) => a.map((value, k) => value - b[k]);
+	const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+	const [look, top] = [minus(at, from), minus(place(eye.map((value, k) => value + up[k])), from)];
+	const side = cross(look, [0, 1, 0]).map((value, _, all) => value / Math.hypot(...all));
+	const turned = Math.atan2(-dot(top, side), dot(top, cross(side, look)));
+	return { from, at, roll: turned - camera[5], fov: (2 * Math.atan(height / 2 / (camera[6] * 1000)) * 180) / Math.PI, width, height, ...shot };
 }
 
 const overlay = `<!doctype html><script>
@@ -198,25 +207,27 @@ if (import.meta.filename === process.argv[1]) {
 	const [name, draw] = process.argv.slice(2);
 	const told = await import(join(root, 'assemblies', name, 'photos.mjs'));
 	const { sizes, points, cameras } = fit(told);
+	for (const [photo, { camera }] of Object.entries(told.FIXED ?? {})) cameras.push({ photo, camera });
+	const photoOf = (photo) => told.PHOTOS[photo] ?? told.FIXED[photo];
 	for (const { name: size, guess, value, error } of sizes) console.log(`${size.padEnd(14)} ${guess} -> ${value.toFixed(0)} +- ${Math.max(1, error).toFixed(0)}`);
 	const mean = Math.sqrt(points.reduce((sum, { miss }) => sum + miss * miss, 0) / points.length);
-	console.log(`${points.length} points in ${cameras.length} photos, ${mean.toFixed(1)} px off on average, at 1,600 px across. The worst:`);
+	console.log(`${points.length} points in ${Object.keys(told.PHOTOS).length} photos, ${mean.toFixed(1)} px off on average, at 1,600 px across. The worst:`);
 	for (const { photo, name: point, miss } of points.toSorted((a, b) => b.miss - a.miss).slice(0, 6)) console.log(`  ${miss.toFixed(0).padStart(3)} px  ${photo}: ${point}`);
 	if (draw === '--draw') {
 		const out = join(root, 'private/compare', name);
 		mkdirSync(out, { recursive: true });
 		const files = {};
 		const shots = cameras.map(({ photo, camera }, k) => {
-			files[`/photo-${k}`] = join(root, 'private/photos', name, photo);
+			files[`/photo-${k}`] = photoOf(photo).file ? join(root, photoOf(photo).file) : join(root, 'private/photos', name, photo);
 			files[`/model-${k}`] = join(out, `model-${k}.webp`);
 			if (!existsSync(files[`/photo-${k}`])) throw new Error(`Missing ${files[`/photo-${k}`]}`);
-			return { name: `model-${k}`, ...shotOf(camera, told.PHOTOS[photo], told.ORIGIN) };
+			return { name: `model-${k}`, ...shotOf(camera, photoOf(photo), { ...told, ...photoOf(photo) }) };
 		});
 		await stills(assembly(name).file, shots, out);
 		await withPage(overlay, files, async (tab) => {
 			for (const [k, { photo }] of cameras.entries()) {
 				const path = join(out, photo.replace(/\.\w+$/, '.webp'));
-				const [picture, looks] = await tab.evaluate((n, l) => window.pair(n, l), k, told.PHOTOS[photo].looks);
+				const [picture, looks] = await tab.evaluate((n, l) => window.pair(n, l), k, photoOf(photo).looks);
 				writeFileSync(path, Buffer.from(picture, 'base64'));
 				console.log(`photo, both, model: ${path}`);
 				const say = (color) => color.map((value) => value.toFixed(3)).join(' ');

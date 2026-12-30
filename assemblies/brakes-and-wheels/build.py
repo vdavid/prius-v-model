@@ -42,7 +42,7 @@ R_HUB = size({'flange': 76, 'body': 37, 'depth': 64}, 'published')
 SHOE_W = size(37, 'published')
 
 # From blender/photos.mjs, moved along the pins to where new pads put the caliper. Errors: 3 to 8 mm, see CLAUDE.md.
-F = size({'hole': (79, 62), 'pin': (85, 138), 'plate': (-49, -36), 'head': -94, 'back': -108, 'bridge': 164, 'edge': 46, 'half': 64, 'slot': (-36, 8), 'bleed': (38, 168)}, 'measured')
+F = size({'hole': (75, 65), 'pin': (85, 138), 'plate': (-49, -36), 'head': -94, 'back': -108, 'bridge': 164, 'edge': 46, 'half': 64, 'slot': (-36, 8), 'bleed': (38, 168)}, 'measured')
 R = size({'hole': (56, 84), 'pin': (75, 151), 'plate': (-38, -25), 'head': -98, 'back': -96, 'bridge': 170, 'edge': 48, 'half': 58, 'window': (-42, -2, 18), 'port': (40, 126)}, 'measured')
 
 I = Matrix.Identity(4)
@@ -490,7 +490,7 @@ def front_bracket():
     mat = 'steel-galvanized'
     (ht, hr), (pt, pr), (z0, z1) = F['hole'], F['pin'], F['plate']
     wide = 109
-    spine = both([(0, 51), (40, 45), (66, 40), (90, 41), (100, 54), (wide, 90), (wide, 112), (68, 118), (68, 97), (60, 86), (42, 85), (28, 79), (0, 76)])
+    spine = both([(0, 68), (26, 65), (44, 60), (58, 49), (88, 47), (99, 58), (wide, 90), (wide, 112), (68, 118), (68, 97), (60, 86), (42, 83), (28, 80), (0, 78)])  # around the knuckle's ring
     shapes = [plate(spine, z0, z1)]
     for s in (-1, 1):
         flip = lambda points: [Vector((s * x, y)) for x, y in points]
@@ -787,10 +787,10 @@ def caliper_side(corner):
     if front:
         bt, br = F['bleed']
         spot, aim = place(m, bt - 1, br - 9, -104), way(m, 0, 1, 0)
-        port, out, turn = place(m, -6, mid - 6, F['back'] - 6.3), way(m, 0, 0, -1), way(m, -0.6, -0.8, 0)
+        port, out, turn = place(m, -6, mid - 6, F['back'] - 6.3), way(m, 0, 0, -1), way(m, 0.55, 0.83, 0)
     else:
         spot, aim = place(m, 12, R['port'][1] + 18, -103), way(m, 0, 0.55, -0.83)
-        port, out, turn = place(m, R['port'][0], R['port'][1], -86), way(m, 1, 0, 0), way(m, 0, 0.25, -0.97)
+        port, out, turn = place(m, R['port'][0], R['port'][1], -86), way(m, 1, 0, 0), way(m, 0, -0.75, -0.66)
     slanted(f'{corner}-bleeder', slide, spot, aim, bleeder(), out=[-0.0, 0, 0])
     aim = aim.normalized()
     side = aim.orthogonal()

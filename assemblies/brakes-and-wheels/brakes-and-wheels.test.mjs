@@ -9,7 +9,7 @@ import { addRight } from './right.mjs';
 const file = join(import.meta.dirname, 'brakes-and-wheels.glb');
 const { nodes, bounds, size } = await open(file);
 const near = (value, wanted, off) => assert.ok(Math.abs(value - wanted) <= off, `${value} is not ${wanted} +- ${off}`);
-const ours = JSON.parse(readFileSync(join(import.meta.dirname, '../../parts/brakes-and-wheels.json'), 'utf8')).assemblies.flatMap(({ parts: list = [] }) => list);
+const ours = JSON.parse(readFileSync(join(import.meta.dirname, '../../parts/brakes-and-wheels.json'), 'utf8')).assemblies.filter(({ id }) => id !== 'brake-hydraulics').flatMap(({ parts: list = [] }) => list);
 const middle = (name, k) => ((bounds(name).min[k] + bounds(name).max[k]) / 2) * 1000;
 
 test('the published sizes are kept', () => {

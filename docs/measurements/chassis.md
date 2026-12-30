@@ -13,6 +13,7 @@
 **Derived: wheel angles at full lock**
 
 - 16-inch: about **41 degrees inside, 30 outside**. 17-inch: **38 and 29**.
+- **The model's linkage gives 39.7 and 32.5**, from pivots that were fitted to photos without knowing these angles.
 - From the wheelbase, track, and turning radius, as if all wheels rolled around one point. Check: their mean (35.6 and 33.3) is what half the turns divided by the ratio gives (36.1 and 33.4). Two ways that agree, but the split between inside and outside rests on the ideal geometry: ±3 degrees.
 
 ## Suspension
@@ -35,10 +36,10 @@
 
 ## Missing
 
-- **Suspension travel**, up and down, front and rear. No free source.
-- **Steering rack travel** in mm, and the length of the steering arms
+- **Suspension travel**, up and down, front and rear. No free source. A used front strut hangs about 58 mm longer than a loaded one
+- **Steering rack travel** in mm. By the linkage and the published ratio it's 74 to each side
 - Camber, toe, and the slant of the steering axis: only in the repair manual
-- All pivots, from a source: [the frame](../../frame/CLAUDE.md) has them from photos of used parts, to 15 to 45 mm
-- Spring sizes and rates, bar diameter
+- All pivots, from a source: [the frame](../../frame/CLAUDE.md) has them from photos of used parts and of the car from below, the front ones to 10 to 20 mm
+- Spring rates, and the lengths of the dampers. Spring sizes are in the parts list: front 363 mm free, 170 across, wire 13.2. Rear 325, 127, and 13.2
 
 Until then, a model can pose steering from the angles above, with the rack following. The photos in [photo-list.md](../photo-list.md) could settle the droop and the rack.

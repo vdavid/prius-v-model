@@ -37,6 +37,9 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 
 - **Shops for used parts are the best source for castings**: one part, four sides, one phone, one place, listed by Toyota number. Makers' shop photos have good light, and often only one side. Forums show what's inside.
 - **Photos that look along a straight line need `roll`** when the part lies on its side. Pick the frame so that no camera looks up or down its Z: a caliper's Z is its pads' long side.
+- **Leave `eye` out**: `photos.mjs` finds by itself where a photo was taken from. Eight photos of a knuckle, lying every which way, took three seconds and no thinking.
+- **A JPEG straight from a camera says its lens** (`magick identify -format '%[EXIF:FocalLength]'`), which fixes what a flat scene can't.
+- **A circle's edge is a bad point**: chamfers move it by 2 mm. Take the middles of holes.
 - **One phone, one `lens`**: give it to all its photos. Without that, distances along the view were off by 30 to 60 mm in the calipers, with a fine-looking miss of 7 px.
 - **Tell it what neighbors allow**: `[guess, within]` in `SIZES`. A disc's thickness and two pads say where a caliper's plates can be, to 5 mm.
 - **A part that slides may sit elsewhere in each photo.** Fit it, then move it to where its neighbors hold it, and say so.
@@ -107,6 +110,10 @@ This should end up as a working car. So:
 - **Gears**: `blender/gears.py` draws involute teeth and says how the next gear has to stand to mesh. Start with the shaft distance and the teeth, take a standard module along the tooth, and let the helix fill the rest. Teeth that don't fit show up as overlaps of 1 mm and more, so a clash of 0.05 mm is a real test.
 - **Cams, chains, linkages: work them out in a small file without Blender** (`assemblies/engine-core/train.py`), and let the drawing, the parts list, and the test all read it. Then a cam touches its roller by construction, and one changed number moves everything.
 - **Whole cycles**: name them in the build's `CYCLES`, and run `make.sh <assembly> --cycles 0.2`. Steps of 10 degrees over two turns of the engine take two minutes.
+- **A linkage with two inputs**, such as steering and a bump: put all pivots into one `points.json`, solve it with a small script, and write `grid` couplings from there. `assemblies/steering-and-suspension/linkage.mjs` does it for a strut, with Newton's method in 25 lines. **Do that before drawing**: it takes minutes, and it shows whether the pivots can be right, by numbers that are published for the whole car. Then a test carries each joint's place along both of its sides, by the poses that apps use, and they have to meet.
+- **Boots, springs, and beams**: `kit.flex` between two nodes. They're skins, so nothing has to be coupled.
+- **Try whole cycles, never only the ends**: `CYCLES` in a `build.py`. The stabilizer bar went through the tie rod only at full lock with the wheel hanging.
+- **A pivot from one photo is a guess about depth.** What moves there tells you: the rack's end couldn't be where we had put it, because it would have hit its own pinion at full lock.
 - **Several bars that move together**: compute them from their lengths, write the angles as `table` couplings by script, and let the test hold both to each other. `assemblies/spark-plug-area/linkage.mjs` does it for four bars and a crank.
 - **A whole slanted unit**: turn one `mount-` node so that its y is the way out, as `mount()` in `assemblies/spark-plug-area/build.py` does. Below it all bolts, coils, and shafts have the axis `[0, 1, 0]`, and library shapes stand right.
 - **Test each one**: `badJoints(nodes)` from `gltf.mjs` finds a mesh, a rotation, or a slanted axis; check the origin on its pin and the parent yourself (see the battery's test). **Draw each at both ends of its travel**, with `joints: { '<joint id>': 95 }` in `shots.mjs`, which takes the axis from the parts list, and look for parts that cut through each other.
@@ -114,7 +121,7 @@ This should end up as a working car. So:
 ## Left and right
 
 - **Only the left side is in the file.** Which part is mirrored and which is the same one turned around is in the catalog: two part numbers or one.
-- An app makes the right side from it, by `right.mjs` in `assemblies/brakes-and-wheels`: it mirrors the corner, and what carries `extras.same` flips back. So a wheel stays the same wheel, and right-hand threads stay right-handed. Copy that file's idea for doors and suspension, or move it to `blender/` when a second assembly needs it.
+- An app makes the right side from it, by `blender/right.mjs`: it mirrors the corner, and what carries `extras.same` flips back. So a wheel stays the same wheel, and right-hand threads stay right-handed. Its joints have states of their own, `…@right`, and parts that only one side has carry `extras.side`.
 
 ## Cut open
 
