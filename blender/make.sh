@@ -19,7 +19,7 @@ fi
 grep -v 'INFO\|^prune:\|^Blender \|use_nodes\|^quantize:\|^$' "$log" || true
 node --test --test-reporter=dot "$folder" "$here/materials.test.mjs"
 if [ "$2" = --clash ] || [ "$2" = --cycles ]; then
-	[ "$2" = --cycles ] && cycles=--cycles
+	[ "$2" = --cycles ] && cycles=cycles
 	"$blender" -b --factory-startup --python-exit-code 1 -P "$here/clash.py" -- "$name" ${3:-0.5} $cycles 2>&1 | grep -v 'INFO\|^Blender '
 	exit
 fi

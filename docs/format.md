@@ -66,7 +66,7 @@ A list, since a part can move in more than one way. Each entry is a joint. This 
   - `ball`: any way around the pivot. `limits.max` is the biggest tilt from rest. `axis` is optional: the direction the tilt is counted from.
   - `shrink`: it gets thinner along `axis`, toward the node's origin, in `mm`. `full_mm` (a fact) is how thick it is at 0, so the node is scaled by `1 − by / full_mm`. A brake lining.
   - `path`: a chain. Its links, all of them in `nodes` and in their order, go around a closed line, in `mm`. `path` (a fact) has the line's points in mm, in the axes of the links' parent, and `pitch_mm` is from one link to the next, so the line is as long as all links together. The first link's first pin is at the first point, and each link turns around `axis` to point at the next pin.
-  - `flex`: it bends, like a hose, a boot, or a cable. No axis. `to` and `also_to` are its two ends.
+  - `flex`: it bends, like a hose, a boot, a spring, or a cable. No axis. `to` and `also_to` are its two ends. **Its node is a glTF skin** that hangs on both (`kit.flex`), so it follows by itself, in three.js too. Nothing has to be computed or coupled.
   - `fixed`: it never moves against what it's attached to. The default without `motion`, so write it only when that's worth knowing.
 - `to`: the part or assembly it moves against. The `parent` when left out.
 - **The node's origin is on the pivot, and its rotation is zero at rest.** 0 is how the part sits in the file.
@@ -90,6 +90,11 @@ A list, since a part can move in more than one way. Each entry is a joint. This 
     - `every` (a fact): it starts over after that much input. A cam: 360. The points go from 0 to it, and end where they start.
     - `phase` (a fact) is added to the input, and `plus` names a joint whose value is added as well, such as the shift of a variable camshaft.
     - `like` instead of `points`: the id of a table whose points this one uses. Four cylinders need one curve.
+
+- **`grid`**: a table with two `inputs`, `a` and `b`. `points` is a fact, `{ "a": [...], "b": [...], "out": [[...], ...] }`: a row for each value of `a`, with a number for each of `b`, straight in between. The rack and the arm together set how a front strut stands. An input that nobody sets counts as 0.
+- **`mean`**: `output` is the mean of its `inputs`. A twisting beam's middle, between both wheels.
+
+**Left and right**: models have the left side only, and the right side's joints are the same ids with `@right` at the end (`front-lower-arm-swing@right`). A coupling with **`mirror`** holds there too. `mirror` names the inputs that both sides share, each with the sign it has on the right: `{ "steering-rack-slide": -1 }`, since a rack that slides to the left moves outward on one side and inward on the other. `{}` when there's none. As long as nobody gives the right side a value of its own, it does what the left one does.
 
 Every coupling has an `id`, a `type`, and a `why` in plain words.
 

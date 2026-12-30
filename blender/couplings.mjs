@@ -17,6 +17,20 @@ export function couplings() {
 	return all.map((one) => (one.like ? { ...one, points: all.find(({ id }) => id === one.like).points } : one));
 }
 
+/**
+ * The same coupling on the car's right side, whose joints end in `@right`. `mirror` names the inputs that both sides share, with -1 when
+ * the right side sees them mirrored: a rack that slides to the left turns the left wheel in and the right one out.
+ */
+function onRight({ mirror }, know) {
+	const side = (id) => (mirror[id] !== undefined ? id : `${id}@right`);
+	return {
+		get last() { return know.last; },
+		// As long as nobody says anything else, the right side does what the left one does.
+		get: (id) => (mirror[id] === undefined ? (know.get(side(id)) ?? know.get(id)) : know.get(id) === undefined ? undefined : know.get(id) * mirror[id]),
+		set: (id, value) => know.set(side(id), value)
+	};
+}
+
 /** The table's output for an input, straight between its points. With `every`, it starts over after that much. */
 export function lookUp({ points: { value: points }, every, phase }, input) {
 	const by = every ? (((input + (phase?.value ?? 0)) % every.value) + every.value) % every.value : input + (phase?.value ?? 0);
@@ -25,6 +39,17 @@ export function lookUp({ points: { value: points }, every, phase }, input) {
 	if (k < 0) return points.at(-1)[1];
 	const [[a, p], [b, q]] = [points[k - 1], points[k]];
 	return p + ((q - p) * (by - a)) / (b - a);
+}
+
+/** A grid's output for two inputs, `a` (one row each) and `b` (one column each): straight between its four neighbors, and flat outside. */
+export function onGrid({ a: rows, b: columns, out }, x, y) {
+	const spot = (marks, value) => {
+		const k = Math.min(Math.max(marks.findIndex((mark) => mark >= value), 0) || (value > marks.at(-1) ? marks.length - 1 : 1), marks.length - 1);
+		return [k - 1, Math.min(Math.max((value - marks[k - 1]) / (marks[k] - marks[k - 1]), 0), 1)];
+	};
+	const [[i, s], [j, t]] = [spot(rows, x), spot(columns, y)];
+	const row = (k) => out[k][j] + (out[k][j + 1] - out[k][j]) * t;
+	return row(i) + (row(i + 1) - row(i)) * s;
 }
 
 /** Piston and rod for a crank angle: `{ slide, rod }`, both 0 at rest. The rod turns around the piston's pin. */
@@ -61,6 +86,16 @@ const RULES = {
 		if (one.plus && know.get(one.plus) === undefined && !know.last) return;
 		know.set(one.output, lookUp(one, know.get(one.input) + (one.plus ? (know.get(one.plus) ?? 0) : 0)));
 	},
+	grid({ inputs: [a, b], output, points }, know, speeds) {
+		// One input that nobody sets counts as 0: steering without a bump.
+		if (speeds || !points?.value || (know.get(a) ?? know.get(b)) === undefined || ((know.get(a) === undefined || know.get(b) === undefined) && !know.last)) return;
+		know.set(output, onGrid(points.value, know.get(a) ?? 0, know.get(b) ?? 0));
+	},
+	mean({ inputs, output }, know) {
+		// The right side, when nobody mentions it, does what the left one does.
+		const values = inputs.map((id) => know.get(id) ?? (know.last ? know.get(id.replace('@right', '')) : undefined));
+		if (values.every((value) => value !== undefined)) know.set(output, values.reduce((sum, value) => sum + value, 0) / values.length);
+	},
 	'crank-slider'(one, know, speeds) {
 		if (speeds || one.rod_length.value === null || know.get(one.input) === undefined) return;
 		const { slide, rod } = crankSlider(one, know.get(one.input));
@@ -96,7 +131,10 @@ export function follow(given, { speeds = false, all = couplings() } = {}) {
 	const settle = () => {
 		while (changed) {
 			changed = false;
-			for (const one of all) RULES[one.type](one, know, speeds);
+			for (const one of all) {
+				RULES[one.type](one, know, speeds);
+				if (one.mirror) RULES[one.type](one, onRight(one, know), speeds);
+			}
 		}
 	};
 	settle();
@@ -109,7 +147,7 @@ export function follow(given, { speeds = false, all = couplings() } = {}) {
 /** How far each coupling is from being kept by these values: for tests. Tables and pistons in deg or mm, gears in deg. */
 export function broken(values, { speeds = false, most = 1e-6, all = couplings() } = {}) {
 	return all.flatMap((one) => {
-		const ids = ['input', 'output', 'rod', 'sun', 'ring', 'carrier', 'planet', 'left', 'right'].map((key) => one[key]).filter((id) => id in values);
+		const ids = ['input', 'output', 'rod', 'sun', 'ring', 'carrier', 'planet', 'left', 'right'].map((key) => one[key]).concat(one.inputs ?? []).filter((id) => id in values);
 		return ids.flatMap((id) => {
 			const { [id]: value, ...rest } = values;
 			const again = new Map(Object.entries(rest));
@@ -122,11 +160,11 @@ export function broken(values, { speeds = false, most = 1e-6, all = couplings() 
 if (import.meta.filename === process.argv[1]) {
 	const [first, second] = process.argv.slice(2);
 	if (first === '--poses') {
-		const { motions, poseOf } = await import('./motions.mjs');
+		const { motions, poseOf, readId } = await import('./motions.mjs');
 		const known = motions();
 		const list = JSON.parse(readFileSync(0, 'utf8'));
 		const all = couplings();
-		const placed = (values) => Object.fromEntries(Object.entries(values).filter(([id]) => ((one) => one?.node || one?.nodes?.length)(known.get(id.split('/')[0]))));
+		const placed = (values) => Object.fromEntries(Object.entries(values).filter(([id]) => ((one) => one?.node || one?.nodes?.length)(known.get(readId(id).name)) && !readId(id).right));
 		console.log(JSON.stringify(list.map((given) => poseOf(placed(follow(given, { all })), known))));
 	} else if (first) {
 		const values = follow(JSON.parse(second ?? first), { speeds: first === '--rpm' });

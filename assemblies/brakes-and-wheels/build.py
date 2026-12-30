@@ -273,19 +273,20 @@ F_HAT, R_HAT = F_DISC['hat'], R_DISC['hat']  # how thick the hats are, and so wh
 def front_hub():
     geo = Geo()
     f, b = F_HUB['flange'], F_HUB['body']
-    revolve(geo, 'iron-machined', [(F_HUB['spline'], -56), (F_HUB['spline'], -10), (24, -8), (25, 9), (29.5, 9), (WHEEL_BORE / 2 - 0.1, 7), (WHEEL_BORE / 2 - 0.1, 0.5), (F_DISC['bore'] - 0.1, 0.5), (F_DISC['bore'] - 0.1, -F_HAT), (f, -F_HAT), (f, -F_HAT - 9), (36, -F_HAT - 12), (34, -56)], I, 40)
+    revolve(geo, 'iron-machined', [(F_HUB['spline'], KNUCKLE - 10), (F_HUB['spline'], -10), (24, -8), (25, 9), (29.5, 9), (WHEEL_BORE / 2 - 0.1, 7), (WHEEL_BORE / 2 - 0.1, 0.5), (F_DISC['bore'] - 0.1, 0.5), (F_DISC['bore'] - 0.1, -F_HAT), (f, -F_HAT), (f, -F_HAT - 9), (36, -F_HAT - 12), (34, KNUCKLE - 10)], I, 40)
     return geo
 
 
-F_EARS = (60, 120, 240, 300)  # by the drawing of the knuckle: closer to upright than to a square
+# By the fit of eight knuckles' photos (frame/knuckle.mjs): the bolts' angles, their circle, and where the knuckle's face is.
+F_EARS, F_EARS_R, KNUCKLE = (59.7, 109.7, 227.7, 300.7), size(58.5, 'measured', 'the front hub bolts\' circle, +- 1'), size(-62, 'measured', 'the knuckle\'s face behind the wheel\'s seat, +- 5')
 
 
 def front_hub_body():
     """The half that's bolted to the knuckle and stands still: its flange has four ears with threads."""
     geo = Geo()
-    ears = [p for a in F_EARS for p in (polar(48, a - 27), polar(68, a - 12), polar(68, a + 12), polar(48, a + 27), *([polar(49, a + 60 - 20), polar(49, a + 60 + 20)] if a in (120, 300) else []))]
-    slab(geo, 'iron-cast', fillet(ears, 9, 3), 12, at(0, 0, -46), [circle(0, 0, 38, 32), *(circle(*polar(56, a), 5.2, 10) for a in F_EARS)], 1.5)
-    return revolve(geo, 'iron-machined', [(37, -23), (42, -23), (43, -34), (F_HUB['body'], -46), (F_HUB['body'], -57), (37, -57)], I, 40)
+    ears = [p for a in F_EARS for p in (polar(48, a - 24), polar(70, a - 12), polar(70, a + 12), polar(48, a + 24), *([polar(49, a + 59 - 20), polar(49, a + 59 + 20)] if a > 100 and a != F_EARS[2] else []))]
+    slab(geo, 'iron-cast', fillet(ears, 9, 3), 12, at(0, 0, KNUCKLE + 1), [circle(0, 0, 38, 32), *(circle(*polar(F_EARS_R, a), 5.2, 10) for a in F_EARS)], 1.5)
+    return revolve(geo, 'iron-machined', [(37, -23), (42, -23), (43, -34), (F_HUB['body'] - 0.3, KNUCKLE + 1), (F_HUB['body'] - 0.3, KNUCKLE - 11), (37, KNUCKLE - 11)], I, 40)
 
 
 def rear_hub():
@@ -828,13 +829,13 @@ def front_rest():
     m = HUB['front']
     middle = place(m, 0, 0, 0)
     node('front-hub-body', 'front-left', middle, moved(front_hub_body(), m), out=[0, 0, 0])
-    holes = [circle(*polar(56, a), 6, 10) for a in F_EARS]
-    shield = dust_shield(155, 16, (125, 235), -59.5, 'steel-galvanized', 76, holes)
+    holes = [circle(*polar(F_EARS_R, a), 6, 10) for a in F_EARS]
+    shield = dust_shield(155, 16, (113.7, 223.7), KNUCKLE, 'steel-galvanized', 76, holes)
     node('front-dust-shield', 'front-left', middle, moved(shield, m), out=[-0.12, 0, 0])
     for k, a in enumerate(F_EARS):
-        x, y = polar(56, a)
-        # Its 50 mm end level with the ear that it's screwed into. So the knuckle, which isn't drawn, is about 24 mm thick here.
-        bolted(f'front-hub-body-bolt-{k + 1}', 'front-left', place(m, x, y, -84), 'bolt-91552l1250', way(m, 0, 0, -1), out=[-0.2, 0, 0])
+        x, y = polar(F_EARS_R, a)
+        # Its 50 mm end level with the ear that it's screwed into, so the knuckle is 37 mm thick here. Its photos say 24 to 37.
+        bolted(f'front-hub-body-bolt-{k + 1}', 'front-left', place(m, x, y, KNUCKLE - 37), 'bolt-91552l1250', way(m, 0, 0, -1), out=[-0.2, 0, 0])
 
 
 def rear_rest():

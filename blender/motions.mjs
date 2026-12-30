@@ -63,15 +63,22 @@ export function place({ id, joint, axis, path, pitch_mm: pitch, full_mm: full },
 	return { ...(joint !== 'slide' && { turn: by, about: axis.value }), slide: axis.value.map((one) => (one * along) / 1000) };
 }
 
-/** `{ joint id: how far, in deg or mm }` as the `pose` of stills.mjs. `'wheel-nut-screw/wheel-nut-front-1'` moves only one of several nodes. */
+/** A joint's id in a pose: `'wheel-nut-screw/wheel-nut-front-1'` means only one of several nodes, `'front-strut-turn@right'` the right side's (right.mjs). */
+export function readId(id) {
+	const [first, only] = id.split('/');
+	const right = first.endsWith('@right');
+	return { name: right ? first.slice(0, -6) : first, only, right };
+}
+
+/** `{ joint id: how far, in deg or mm }` as the `pose` of stills.mjs. The ids are as in `readId`. */
 export function poseOf(joints, all = motions()) {
 	return Object.fromEntries(
 		Object.entries(joints).flatMap(([id, by]) => {
-			const [name, only] = id.split('/');
+			const { name, only, right } = readId(id);
 			const motion = all.get(name);
 			const nodes = motion && nodesOf(motion);
 			if (!nodes?.some((node) => !only || node === only)) throw new Error(`${id} has no node in the parts list`);
-			return nodes.flatMap((node, nth) => (only && node !== only ? [] : [[node, place(motion, by, nth)]]));
+			return nodes.flatMap((node, nth) => (only && node !== only ? [] : [[right ? `${node}@right` : node, place(motion, by, nth)]]));
 		})
 	);
 }

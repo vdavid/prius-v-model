@@ -70,14 +70,16 @@ type Coupling struct {
 	Type string `json:"type"`
 	Why  string `json:"why"`
 
-	Input  string `json:"input,omitempty"`
-	Output string `json:"output,omitempty"`
-	Ratio  *Fact  `json:"ratio,omitempty"`
-	Offset *Fact  `json:"offset,omitempty"`
-	Points *Fact  `json:"points,omitempty"`
-	Like   string `json:"like,omitempty"` // another table, whose points this one uses
-	Every  *Fact  `json:"every,omitempty"`
-	Plus   string `json:"plus,omitempty"` // a joint whose value is added to the input
+	Input  string             `json:"input,omitempty"`
+	Inputs []string           `json:"inputs,omitempty"` // for a grid, which has two, and a mean
+	Mirror map[string]float64 `json:"mirror,omitempty"` // it exists on the right side too; the inputs that both sides share, and their sign there
+	Output string             `json:"output,omitempty"`
+	Ratio  *Fact              `json:"ratio,omitempty"`
+	Offset *Fact              `json:"offset,omitempty"`
+	Points *Fact              `json:"points,omitempty"`
+	Like   string             `json:"like,omitempty"` // another table, whose points this one uses
+	Every  *Fact              `json:"every,omitempty"`
+	Plus   string             `json:"plus,omitempty"` // a joint whose value is added to the input
 
 	Rod         string `json:"rod,omitempty"`
 	CrankRadius *Fact  `json:"crank_radius,omitempty"`
@@ -193,6 +195,11 @@ func (l *List) checkMotion(seen map[string]string, say sayer) {
 			}
 			return n
 		}
+		for id, sign := range c.Mirror {
+			if id != c.Input && !slices.Contains(c.Inputs, id) || math.Abs(sign) != 1 {
+				say(where, "mirror: %s has to be one of its inputs, with 1 or -1", id)
+			}
+		}
 		switch c.Type {
 		case "linear":
 			joint("input", c.Input)
@@ -265,6 +272,32 @@ func (l *List) checkMotion(seen map[string]string, say sayer) {
 			if list, ok := c.Points.Value.([]any); c.Points.Value != nil && (!ok || !rising(list)) {
 				say(where, "points: use two or more [input, output] pairs, with the input going up")
 			}
+		case "grid":
+			if len(c.Inputs) != 2 {
+				say(where, "inputs: a grid has two")
+				break
+			}
+			joint("inputs", c.Inputs[0])
+			joint("inputs", c.Inputs[1])
+			joint("output", c.Output)
+			sets(c.Output)
+			if c.Points == nil {
+				say(where, "points is missing")
+				break
+			}
+			l.checkFact(where, "points", c.Points, say)
+			if !isGrid(c.Points.Value) {
+				say(where, "points: use {a, b, out}: two lists that go up, and a row for each of a with a number for each of b")
+			}
+		case "mean":
+			for _, id := range c.Inputs {
+				joint("inputs", strings.TrimSuffix(id, "@right"))
+			}
+			joint("output", c.Output)
+			sets(c.Output)
+			if len(c.Inputs) < 2 {
+				say(where, "inputs: a mean needs two or more")
+			}
 		case "differential":
 			for field, id := range map[string]string{"left": c.Left, "right": c.Right, "carrier": c.Carrier} {
 				joint(field, id, "turn")
@@ -275,7 +308,7 @@ func (l *List) checkMotion(seen map[string]string, say sayer) {
 				number("planet_teeth", c.PlanetTeeth, true)
 			}
 		default:
-			say(where, "type %q: use linear, crank-slider, planetary, differential, or table", c.Type)
+			say(where, "type %q: use linear, crank-slider, planetary, differential, table, grid, or mean", c.Type)
 		}
 	}
 }
@@ -295,6 +328,40 @@ func around(points any, every float64) bool {
 	}
 	first, last := list[0].([]any), list[len(list)-1].([]any)
 	return first[0] == 0.0 && last[0] == every && first[1] == last[1]
+}
+
+// isGrid checks a table with two inputs.
+func isGrid(value any) bool {
+	grid, _ := value.(map[string]any)
+	marks := func(key string) int {
+		list, _ := grid[key].([]any)
+		last := math.Inf(-1)
+		for _, v := range list {
+			x, ok := v.(float64)
+			if !ok || x <= last {
+				return 0
+			}
+			last = x
+		}
+		return len(list)
+	}
+	rows, columns := marks("a"), marks("b")
+	out, _ := grid["out"].([]any)
+	if rows < 2 || columns < 2 || len(out) != rows {
+		return false
+	}
+	for _, row := range out {
+		list, _ := row.([]any)
+		if len(list) != columns {
+			return false
+		}
+		for _, v := range list {
+			if _, ok := v.(float64); !ok {
+				return false
+			}
+		}
+	}
+	return true
 }
 
 func rising(points []any) bool {

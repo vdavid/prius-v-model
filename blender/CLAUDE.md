@@ -8,6 +8,7 @@
     - `cast`: melts overlapping closed shapes into one casting with soft corners. `revolve`: a closed outline turned around z, hollow or partial, with a material per edge (disc, rim, tire). `drilled`: a round plate with real holes, also stepped or chamfered, to close a `revolve` that leaves an edge open with None. `fastener`: a hex bolt by its real sizes.
     - `sheet` takes `Press` fields (pressed in or out, with a slope), a `Profile` (the bends, seen from the edge), holes, and `rolls` (round edges). A press's corner radius must be at least its slope.
     - `rect`, `circle`, `fillet`: outlines. `frame(origin, a, b)`: a matrix that lays an outline's x and y along `a` and `b`.
+    - `flex`: what bends between two nodes, such as boots, springs, and a twisting beam. It becomes a skin, so no app needs code for it.
     - `mesh_of` for a mesh that several nodes share, and `node(name, parent, at, geo or mesh, **extras)`. `standard(name, parent, at, shape, way)`: a bolt from the shared library.
     - **Materials go by name**, from [materials/materials.json](../materials/materials.json): `box(geo, 'steel-bare', …)`. A wrong name fails and says which are close. `turned(geo, center, axis)` lets the grooves of turned metal run around an axis; `lathe` does it by itself. Everything else gets its texture coordinates in `mesh_of`.
 - **`materials.mjs`**: writes the material libraries, and repaints all assemblies after a change. `node blender/materials.mjs orange` searches. **`textures.mjs`** computes the grain, **`board.mjs`** draws the board, **`cost.mjs`** times full against light. How to work with them: [materials/CLAUDE.md](../materials/CLAUDE.md).
@@ -18,5 +19,7 @@
 - **`couplings.mjs`**: what follows what, by `parts/couplings.json`. The only code with those rules, so a new type goes into its `RULES`. `node blender/couplings.mjs '{"crankshaft-turn": 90}'` prints where everything stands, and `--rpm` does it for speeds. Shots name only what's turned: the rest follows.
 - **`motions.mjs`**: the parts and joints from the parts list, and what has to come off first, for poses in `shots.mjs` and for the tests.
 - **`load.mjs`**: how big, and how fast to load and draw, here or on a phone (`--serve`).
+- **`couplings.mjs`** has every rule of what moves what. **`right.mjs`** makes the right side, with states of its own.
+- **Assemblies that hang on each other**: `joins.json` in the one that carries, `{ "brakes-and-wheels": { "front-left": "front-knuckle" } }`. A shot asks for them with `with: ['brakes-and-wheels']`, and `clash.py` always takes them along.
 - **`gltf.mjs`**: reads a .glb for the tests. **`browser.mjs`**: the headless browser.
 - The assemblies have no packages of their own: what they need from npm goes through here.

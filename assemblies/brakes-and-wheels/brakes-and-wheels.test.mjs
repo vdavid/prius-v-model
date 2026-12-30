@@ -18,7 +18,8 @@ test('the published sizes are kept', () => {
 		near(along, across, 1);
 		near(thick, wide, name.endsWith('disc') ? 0.1 : name.startsWith('r') ? 1 : 2.5);
 	}
-	near(size('look-front-brake-pad-outer')[1], 146.7, 0.5);
+	// 146.7 mm long, and turned by the 11.3 degrees that the caliper sits above its axle.
+	near(size('look-front-brake-pad-outer')[1], 145.4, 0.5);
 	for (const [corner, whole] of [['front', 17.5], ['rear', 15.2]]) near(size(`look-${corner}-brake-pad-outer`)[0] + size(`look-${corner}-brake-pad-outer-lining`)[0], whole, 0.3);
 	near(size('look-front-caliper-piston')[1], 63.3, 0.3);
 });

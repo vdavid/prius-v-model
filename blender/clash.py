@@ -7,7 +7,7 @@ It builds the assembly, but writes nothing. A depth is how far a corner of one m
 lists every pair that isn't in the build's `MEANT`: pairs of how two names start. For a joint it lists what gets worse by moving, with
 everything that's coupled to it (couplings.mjs has the rules).
 
-    … -- engine-core 0.3 --cycles
+    … -- engine-core 0.3 cycles
 
 A build's `CYCLES` names whole cycles: { 'one turn of the engine': [{ 'crankshaft-turn': 0 }, { 'crankshaft-turn': 5 }, …] }. Each pose is
 tried, and the worst depth of each pair is listed with the pose where it's worst.
@@ -26,13 +26,30 @@ from mathutils.bvhtree import BVHTree
 sys.dont_write_bytecode = True
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 args = sys.argv[sys.argv.index('--') + 1 :]
-cycles = '--cycles' in args
-name, least = ([one for one in args if one != '--cycles'] + ['0.5'])[:2]
+cycles = 'cycles' in args
+name, least = ([one for one in args if one != 'cycles'] + ['0.5'])[:2]
 least = float(least)
 spec = importlib.util.spec_from_file_location('build', os.path.join(ROOT, 'assemblies', name, 'build.py'))
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 module.build()
+# What hangs on it: joins.json says which node goes where.
+joins = os.path.join(ROOT, 'assemblies', name, 'joins.json')
+for other, onto in (json.load(open(joins, encoding='utf8')) if os.path.exists(joins) else {}).items():
+    spec = importlib.util.spec_from_file_location(other.replace('-', '_'), os.path.join(ROOT, 'assemblies', other, 'build.py'))
+    second = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(second)
+    # Its own `begin` would empty Blender.
+    second.begin = lambda zero: None
+    second.build()
+    module.MEANT = getattr(module, 'MEANT', []) + getattr(second, 'MEANT', [])
+    module.UNLOADED = {*getattr(module, 'UNLOADED', ()), *getattr(second, 'UNLOADED', ())}
+    bpy.context.view_layer.update()
+    for one, above in onto.items():
+        thing, at = bpy.data.objects[one], bpy.data.objects[one].matrix_world.copy()
+        thing.parent = bpy.data.objects[above]
+        thing.matrix_parent_inverse = Matrix.Identity(4)
+        thing.matrix_local = bpy.data.objects[above].matrix_world.inverted() @ at
 # What comes from the shared library is only an empty node in a build.
 sys.path.insert(0, os.path.join(ROOT, 'factory'))
 for thing in [thing for thing in bpy.data.objects if 'shape' in thing]:
@@ -61,8 +78,8 @@ rest = {thing.name: thing.matrix_local.copy() for thing in things.values()}
 
 
 class Solid:
-    def __init__(self, thing, matrix):
-        self.points = [matrix @ v.co for v in thing.data.vertices]
+    def __init__(self, thing, matrix, points=None):
+        self.points = points or [matrix @ v.co for v in thing.data.vertices]
         self.faces = [p.vertices[:] for p in thing.data.polygons]
         self.tree = BVHTree.FromPolygons(self.points, self.faces, epsilon=0)
         self.low = [min(p[k] for p in self.points) for k in range(3)]
@@ -106,7 +123,25 @@ def world(thing, moved):
     return world(thing.parent, moved) @ matrix if thing.parent else matrix
 
 
-still = {thing.name: Solid(thing, world(thing, {})) for thing in meshes}
+def solid(thing, moved):
+    made = Solid(thing, world(thing, moved))
+    if 'flex' not in thing or not moved:
+        return made
+    # As pack.mjs and three.js do it: each point goes along with both ends, by its share.
+    moves = [world(things[end], moved) @ world(things[end], {}).inverted() for end in thing['flex']]
+    x0, y0, z0, x1, y1, z1 = thing['along']
+    start, way = Vector((x0, -z0, y0)), Vector((x1 - x0, z0 - z1, y1 - y0))
+    lying = world(thing, {})
+    points = []
+    for v in thing.data.vertices:
+        p = lying @ v.co
+        t = min(max((p - start).dot(way) / way.length_squared, 0), 1)
+        t = t if thing['straight'] else t * t * (3 - 2 * t)
+        points.append((moves[0] @ p) * (1 - t) + (moves[1] @ p) * t)
+    return Solid(thing, None, points)
+
+
+still = {thing.name: solid(thing, {}) for thing in meshes}
 
 
 def season(thing):
@@ -161,10 +196,16 @@ def placed(name, pose):
     return rest[name] @ move @ Matrix.Diagonal((sx, sz, sy, 1))
 
 
+def moves(thing, moved):
+    return thing is not None and (thing.name in moved or moves(thing.parent, moved))
+
+
 def tried(moved):
     """Which pairs are worse than at rest, with a pose."""
     some = {thing.name for n in moved for thing in below(things[n]) if thing.type == 'MESH'}
-    solids = {**still, **{one: Solid(things[one], world(things[one], moved)) for one in some}}
+    # Whatever hangs between two nodes follows if one of them moved.
+    some |= {thing.name for thing in meshes if 'flex' in thing and any(moves(things[end], moved) for end in thing['flex'])}
+    solids = {**still, **{one: solid(things[one], moved) for one in some}}
     return {pair: d for pair, d in pairs(some, solids).items() if d > base.get(pair, 0) + least} if some else {}
 
 
@@ -184,7 +225,7 @@ if cycles:
 by_id = {j['id']: j for j in joints}
 driven = set()
 for c in couplings:
-    if c.get('input') in by_id and nodes_of(by_id[c['input']]):
+    if any(one in by_id and nodes_of(by_id[one]) for one in [c.get('input'), *c.get('inputs', [])]):
         driven |= {c['output'], c.get('rod')}
 todo = []
 for j in joints:

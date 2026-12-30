@@ -153,5 +153,19 @@
     "title": "Photos of this car’s engine bay, of a US Prius v’s, and of used parts sold by this car’s numbers",
     "url": "https://wildsau.ca/2012/06/2012-toyota-prius-v/",
     "note": "Two photos of the bay with fitted cameras (assemblies/spark-plug-area), so what shows in both has a place within 5 to 10 mm. Each part’s photos are listed in private/photos/<assembly>/sources.txt."
+  },
+  "axle-photos": {
+    "title": "Photos of used parts with this car's numbers at autoparts-24.com: knuckle 43212-12410, strut 48520-80511, drive shafts 43420-12A60 and 43410-12B30, ball joint 43330-19275, tie rod ends, steering column 45250-47310, wheel, bar, links, damper, springs",
+    "url": "https://autoparts-24.com/oem/43212-12410/",
+    "note": "The sellers' photos stay in private/. Fitted by frame/knuckle.mjs, or measured beside the ruler in the photo."
+  },
+  "nhtsa-underbody": {
+    "title": "NHTSA crash test 8106: a 2013 Prius v from below, before the test",
+    "url": "https://nrd-static.nhtsa.dot.gov/photos/vehdb/v00000/v08100/v08106P024.jpg",
+    "note": "Public domain. The American five-seater. Fitted by frame/underbody.mjs."
+  },
+  "linkage": {
+    "title": "Solved from the pivots by assemblies/steering-and-suspension/linkage.mjs",
+    "note": "Only as good as the pivots in frame/points.json."
   }
 }

@@ -742,6 +742,16 @@ def node(name, parent=None, at=None, geo=None, mesh=None, aim=None, **extras):
     return thing
 
 
+def flex(name, parent, geo, ends, start, stop, straight=False, **extras):
+    """
+    What bends: a boot, a spring, a twisting beam. Its mesh hangs between the two nodes `ends`: at `start` it follows the first, at `stop`
+    the second, and between them it goes over smoothly, or evenly when `straight`. pack.mjs makes a glTF skin of it, which three.js plays by itself.
+    """
+    a, b = ((to_blender(p)) for p in (start, stop))
+    along = [round(v, 6) for p in (a, b) for v in (p.x, p.z, -p.y)]
+    return node(name, parent, start, geo, flex=list(ends), along=along, straight=straight, **extras)
+
+
 def standard(name, parent, at, shape, way, **extras):
     """
     A bolt, nut, or clip from the shared library: an empty node that asks for `shape`, an id in factory/shapes.json. `at` is where it

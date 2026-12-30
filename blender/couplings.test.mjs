@@ -62,3 +62,20 @@ test('a chain link stays on its line and points at the next one', () => {
 	near(turn, 90);
 	slide.forEach((value, k) => near(value, [0, 0.032, 0.008][k]));
 });
+
+test('a grid has two inputs, and the right side sees a shared one mirrored', () => {
+	const steer = { id: 'steer', type: 'grid', inputs: ['rack', 'arm'], output: 'wheel', mirror: { rack: -1 }, points: fact({ a: [-10, 0, 10], b: [0, 5], out: [[30, 32], [0, 1], [-40, -42]] }) };
+	const now = follow({ rack: 5, arm: 5 }, { all: [steer] });
+	near(now.wheel, -20.5);
+	near(now['wheel@right'], 16.5);
+	near(follow({ rack: 5 }, { all: [steer] }).wheel, -20);
+	// Each wheel goes over its own bump.
+	const bump = follow({ rack: 0, arm: 5, 'arm@right': 0 }, { all: [steer] });
+	assert.deepEqual([bump.wheel, bump['wheel@right']], [1, 0]);
+});
+
+test('the middle of a twisting beam turns by the mean of its ends', () => {
+	const beam = { id: 'beam', type: 'mean', inputs: ['arm', 'arm@right'], output: 'middle' };
+	near(follow({ arm: 6, 'arm@right': -2 }, { all: [beam] }).middle, 2);
+	near(follow({ arm: 6 }, { all: [beam] }).middle, 6);
+});
