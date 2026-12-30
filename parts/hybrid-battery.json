@@ -1,0 +1,228 @@
+{
+  "id": "hybrid-battery",
+  "name": "Hybrid battery",
+  "assemblies": [
+    {
+      "id": "hybrid-battery-assembly",
+      "name": "Hybrid battery and its cooling",
+      "catalog_sections": ["8201"],
+      "status": "modeled",
+      "note": "The big pack, in the center console. The 12 V battery is in electrics.",
+      "parts": [
+        {
+          "id": "hybrid-battery-pack",
+          "name": "Hybrid battery pack",
+          "parent": "hybrid-battery-assembly",
+          "quantity": {"value": 1, "source": "toyota-eu-2012"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G9510-47110", "source": "catalog"},
+          "sizes": {
+            "length": {"value": null, "why": "The modeler has a published 830 mm: add it with its source"},
+            "width": {"value": null, "why": "Published 220 mm over the flanges: add its source"},
+            "height": {"value": null, "why": "Published 370 mm: add its source"}
+          },
+          "facts": {
+            "voltage": {
+              "value": 201.6,
+              "unit": "V",
+              "source": "toyota-eu-2012",
+              "basis": "published",
+              "why": "Toyota writes 202 V, which is 56 cells at 3.6 V. Others count 3.7 V per cell",
+              "also": [{"value": 207.2, "unit": "V", "source": "priuschat-gen4 wards-primearth", "basis": "published"}]
+            },
+            "capacity": {"value": 5.0, "unit": "Ah", "source": "priuschat-gen4", "basis": "published"},
+            "weight": {"value": 34, "unit": "kg", "source": "toyota-eu-2012", "basis": "published"},
+            "place": {"value": "In the center console, between the front seats", "source": "toyota-eu-2012", "basis": "published"}
+          },
+          "accuracy": "none",
+          "missing": ["Where it sits in the car, against the floor and the seats"]
+        },
+        {
+          "id": "hybrid-battery-cell",
+          "name": "Lithium-ion cell",
+          "parent": "hybrid-battery-pack",
+          "quantity": {"value": 56, "source": "toyota-eu-2012 priuschat-gen4"},
+          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Toyota says so about the seven-seater"},
+          "facts": {"stacking": {"value": "Two stacks of 28, one on top of the other", "source": "toyota-eu-2012 priuschat-gen4", "basis": "published"}},
+          "accuracy": "none"
+        },
+        {
+          "id": "service-plug",
+          "name": "Service plug",
+          "parent": "hybrid-battery-pack",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One of each, from what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G3834-48010", "source": "catalog"},
+          "nodes": ["service-plug"],
+          "accuracy": "rough",
+          "missing": ["How far it slides before it comes out"],
+          "note": "It cuts the high voltage. The real one slides a bit forward before it pulls out, which isn’t modeled."
+        },
+        {
+          "id": "service-plug-lever",
+          "name": "Service plug’s lever",
+          "parent": "service-plug",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One of each, from what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["service-plug-handle"],
+          "accuracy": "rough",
+          "missing": ["How far it turns"],
+          "motion": [
+            {
+              "id": "service-plug-lever-turn",
+              "node": "service-plug-handle",
+              "joint": "turn",
+              "to": "service-plug",
+              "axis": {"value": [1, 0, 0], "source": "photos", "basis": "estimated", "why": "Across the car, seen in photos"},
+              "limits": {"min": 0, "max": 95, "unit": "deg", "source": "photos", "basis": "estimated", "why": "By eye from photos"}
+            }
+          ]
+        },
+        {
+          "id": "battery-junction-block",
+          "name": "High-voltage junction block, with the relays",
+          "parent": "hybrid-battery-pack",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One of each, from what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G92Z0-47030", "source": "catalog"},
+          "accuracy": "none"
+        },
+        {
+          "id": "battery-voltage-sensor",
+          "name": "Battery computer, which watches the cells’ voltages",
+          "parent": "hybrid-battery-pack",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One of each, from what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "89806-47010", "source": "catalog"},
+          "accuracy": "none"
+        },
+        {
+          "id": "battery-pack-wire",
+          "name": "Wiring inside the pack",
+          "parent": "hybrid-battery-pack",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One of each, from what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G92X2-47031", "source": "catalog"},
+          "accuracy": "none"
+        },
+        {
+          "id": "battery-shield-1",
+          "name": "First shield plate",
+          "parent": "hybrid-battery-pack",
+          "quantity": {"value": null, "why": "Not counted yet"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G920Q-47030", "source": "catalog"},
+          "accuracy": "none"
+        },
+        {
+          "id": "battery-shield-2",
+          "name": "Second shield plate",
+          "parent": "hybrid-battery-pack",
+          "quantity": {"value": null, "why": "Not counted yet"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G920R-47010", "source": "catalog"},
+          "accuracy": "none"
+        },
+        {
+          "id": "battery-shield-5",
+          "name": "Fifth shield plate",
+          "parent": "hybrid-battery-pack",
+          "quantity": {"value": null, "why": "Not counted yet"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G92Q7-47010", "source": "catalog"},
+          "accuracy": "none"
+        },
+        {
+          "id": "battery-left-cover",
+          "name": "Left cover panel",
+          "parent": "hybrid-battery-pack",
+          "quantity": {"value": null, "why": "Not counted yet"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G92N2-47020", "source": "catalog"},
+          "accuracy": "none"
+        },
+        {
+          "id": "battery-guide-front",
+          "name": "Front guide",
+          "parent": "hybrid-battery-pack",
+          "quantity": {"value": null, "why": "Not counted yet"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G92PA-47010", "source": "catalog"},
+          "accuracy": "none"
+        },
+        {
+          "id": "battery-guide-rear",
+          "name": "Rear guide",
+          "parent": "hybrid-battery-pack",
+          "quantity": {"value": null, "why": "Not counted yet"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G92PB-47010", "source": "catalog"},
+          "accuracy": "none"
+        },
+        {
+          "id": "battery-blower",
+          "name": "Cooling fan",
+          "parent": "hybrid-battery-assembly",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One of each, from what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G9230-47060", "source": "catalog"},
+          "accuracy": "none",
+          "missing": ["Size, place, and the direction it turns"],
+          "motion": [
+            {
+              "id": "battery-blower-turn",
+              "joint": "turn",
+              "axis": {"value": null, "why": "Not looked up"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A fan turns forever"}
+            }
+          ]
+        },
+        {
+          "id": "battery-blower-bracket",
+          "name": "Cooling fan bracket",
+          "parent": "hybrid-battery-assembly",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One of each, from what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G923B-47020", "source": "catalog"},
+          "accuracy": "none"
+        },
+        {
+          "id": "battery-intake-duct-1",
+          "name": "First air intake duct",
+          "parent": "hybrid-battery-assembly",
+          "quantity": {"value": null, "why": "Not counted yet"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G92D1-47050", "source": "catalog"},
+          "accuracy": "none"
+        },
+        {
+          "id": "battery-intake-duct-2",
+          "name": "Second air intake duct",
+          "parent": "hybrid-battery-assembly",
+          "quantity": {"value": null, "why": "Not counted yet"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G92D2-47050", "source": "catalog"},
+          "accuracy": "none"
+        },
+        {
+          "id": "battery-intake-duct-4",
+          "name": "Fourth air intake duct",
+          "parent": "hybrid-battery-assembly",
+          "quantity": {"value": null, "why": "Not counted yet"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G92D4-47030", "source": "catalog"},
+          "accuracy": "none"
+        },
+        {
+          "id": "battery-exhaust-duct",
+          "name": "Air exhaust duct",
+          "parent": "hybrid-battery-assembly",
+          "quantity": {"value": null, "why": "Not counted yet"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G92F1-47020", "source": "catalog"},
+          "accuracy": "none"
+        }
+      ]
+    }
+  ]
+}

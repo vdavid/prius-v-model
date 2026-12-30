@@ -30,7 +30,7 @@
 
 ## Motion
 
-A list, since a part can move in more than one way. Each entry is a joint:
+A list, since a part can move in more than one way. Each entry is a joint. This one belongs to the part `service-plug-lever`:
 
 ```json
 "motion": [{
