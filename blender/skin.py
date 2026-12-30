@@ -220,6 +220,7 @@ def panel(geo, skin, mat, outline, holes=(), gap=3.6, edge=1.6, flange=11, grid=
     `flange` mm, as the hem of a door. `thick` draws its back too, that far behind. `holes` have the same edge. `mirror`: also the other
     half, for a panel across the car's middle, whose outline has one side on u = 0, or on the u that `mirror` says. `bump(places, normals, uv)` may change both.
     """
+    geo.details.update(['hem'])
     loops = [np.asarray(l, float) for l in (outline, *holes)]
     loops = [l if (area(l) > 0) == (k == 0) else l[::-1] for k, l in enumerate(loops)]
     axis = 0.0 if mirror is True else None if mirror is False else mirror

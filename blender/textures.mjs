@@ -41,6 +41,10 @@ function cell(u, v, cells, seed) {
 const HEIGHTS = {
 	cast: (u, v) => 0.05 * layers(u, v, [[9, 1], [18, 0.7], [37, 0.45]], 11),
 	grain: (u, v) => 0.012 * ease(Math.min(1, cell(u, v, 15, 5) / 0.45)) + 0.004 * noise(u, v, 40, 9),
+	// Along v: the ribs of a sleeve, flat on top and steep beside it, and tape whose turns each end in a step.
+	loom: (u, v) => 0.036 * ease(Math.min(1, Math.max(0, 1.25 * Math.abs(wrap(v * 4, 1) - 0.5) * 2 - 0.05))),
+	tape: (u, v) => 0.016 * ease(Math.min(1, wrap(v * 2, 1) / 0.05)) * (1 - 0.35 * wrap(v * 2, 1)) + 0.006 * layers(u, v, [[5, 1], [13, 0.5]], 51),
+	weave: (u, v) => 0.006 * Math.sin(2 * Math.PI * 12 * u) * Math.sin(2 * Math.PI * 12 * v),
 	turned: (u, v) => 0.0022 * layers(0.5 / 64, v, [[64, 1], [32, 0.8], [16, 0.6]], 21)
 };
 /** How rough, as a share of the roughest. */

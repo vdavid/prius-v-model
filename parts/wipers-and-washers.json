@@ -11,6 +11,7 @@
         {
           "id": "wiper-link",
           "name": "Wiper linkage: tube, spindles, and rods, with the motor on it",
+          "kind": "hoses-and-pipes",
           "parent": "front-wipers",
           "quantity": {"value": 1, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
@@ -43,6 +44,7 @@
         {
           "id": "wiper-motor",
           "name": "Wiper motor",
+          "kind": "sealed-units",
           "parent": "wiper-link",
           "quantity": {"value": 1, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
@@ -55,6 +57,7 @@
         {
           "id": "wiper-crank",
           "name": "Crank on the wiper motor",
+          "kind": "castings-and-machined",
           "parent": "wiper-link",
           "quantity": {"value": 1, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
@@ -76,6 +79,7 @@
         {
           "id": "wiper-crank-rod",
           "name": "Rod from the crank to the driver’s wiper",
+          "kind": "castings-and-machined",
           "parent": "wiper-link",
           "quantity": {"value": 1, "source": "photos"},
           "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
@@ -95,6 +99,7 @@
         {
           "id": "wiper-spindle-left",
           "name": "Spindle of the driver’s wiper, with its lever",
+          "kind": "castings-and-machined",
           "parent": "wiper-link",
           "quantity": {"value": 1, "source": "photos"},
           "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
@@ -121,6 +126,7 @@
         {
           "id": "wiper-tie-rod",
           "name": "Rod between the two wipers",
+          "kind": "castings-and-machined",
           "parent": "wiper-link",
           "quantity": {"value": 1, "source": "photos"},
           "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
@@ -140,6 +146,7 @@
         {
           "id": "wiper-spindle-right",
           "name": "Spindle of the passenger’s wiper, with its lever",
+          "kind": "castings-and-machined",
           "parent": "wiper-link",
           "quantity": {"value": 1, "source": "photos"},
           "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
@@ -166,6 +173,7 @@
         {
           "id": "wiper-link-bolt",
           "name": "Bolt of the wiper linkage",
+          "kind": "fasteners",
           "parent": "front-wipers",
           "quantity": {
             "value": 2,
@@ -199,6 +207,7 @@
         {
           "id": "wiper-arm-cap",
           "name": "Cap over a wiper arm’s nut",
+          "kind": "castings-and-machined",
           "parent": "front-wipers",
           "quantity": {"value": 2, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
@@ -210,6 +219,7 @@
         {
           "id": "wiper-arm-nut",
           "name": "Nut of a wiper arm",
+          "kind": "fasteners",
           "parent": "front-wipers",
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "One per arm. The American Prius v has another passenger wiper, on two spindles, with two nuts"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -240,6 +250,7 @@
         {
           "id": "wiper-arm-left",
           "name": "Wiper arm, driver’s side",
+          "kind": "mechanisms",
           "parent": "front-wipers",
           "quantity": {"value": 1, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
@@ -275,6 +286,7 @@
         {
           "id": "wiper-blade-left",
           "name": "Wiper blade, driver’s side",
+          "kind": "mechanisms",
           "parent": "wiper-arm-left",
           "quantity": {"value": 1, "source": "this-car"},
           "applies": {"value": "yes", "source": "this-car", "why": "Not Toyota’s: see docs/this-car.md"},
@@ -287,6 +299,7 @@
         {
           "id": "wiper-arm-right",
           "name": "Wiper arm, passenger’s side",
+          "kind": "mechanisms",
           "parent": "front-wipers",
           "quantity": {"value": 1, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
@@ -330,6 +343,7 @@
         {
           "id": "wiper-blade-right",
           "name": "Wiper blade, passenger’s side",
+          "kind": "mechanisms",
           "parent": "wiper-arm-right",
           "quantity": {"value": 1, "source": "this-car"},
           "applies": {"value": "yes", "source": "this-car", "why": "Not Toyota’s: see docs/this-car.md"},
@@ -350,6 +364,7 @@
         {
           "id": "rear-wiper-arm",
           "name": "Rear wiper arm with its blade",
+          "kind": "mechanisms",
           "parent": "rear-wiper",
           "quantity": {"value": 1, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -380,6 +395,7 @@
         {
           "id": "washer-tank",
           "name": "Washer fluid tank",
+          "kind": "covers-and-trims",
           "parent": "washers",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -399,6 +415,7 @@
         {
           "id": "washer-filler",
           "name": "Filler neck of the washer tank",
+          "kind": "covers-and-trims",
           "parent": "washers",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -412,6 +429,7 @@
         {
           "id": "washer-cap",
           "name": "Cap of the washer tank",
+          "kind": "castings-and-machined",
           "parent": "washers",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -439,6 +457,7 @@
         {
           "id": "washer-pump-front",
           "name": "Washer pump for the windshield",
+          "kind": "sealed-units",
           "parent": "washers",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -452,6 +471,7 @@
         {
           "id": "washer-pump-rear",
           "name": "Washer pump for the rear window",
+          "kind": "sealed-units",
           "parent": "washers",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -465,6 +485,7 @@
         {
           "id": "washer-tank-bolt",
           "name": "Bolt of the washer tank",
+          "kind": "fasteners",
           "parent": "washers",
           "quantity": {"value": 3, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},

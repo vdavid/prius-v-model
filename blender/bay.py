@@ -149,6 +149,7 @@ def inside_out(geo):
 
 def ribbed(geo, mat, place, x0, x1, y0, y1, z, high, across, along, thick=1.6):
     """Stiffening ribs on a face: `across` of them along y, `along` along x."""
+    geo.details.update(['ribs'])
     for k in range(across):
         x = x0 + (x1 - x0) * (k + 0.5) / across
         slab(geo, mat, rect(x - thick / 2, x + thick / 2, y0, y1), high, place @ Matrix.Translation((0, 0, z)), bevel=0.3, both=False)
@@ -165,12 +166,14 @@ def drum(geo, mat, at, way, radius, length, edge=1.0, n=24):
 
 def spout(geo, mat, at, way, outer, bore, length, bead=1.2, n=24):
     """A pipe end that a hose slips over, open, with its bead."""
+    geo.details.update(['pipe'])
     r, b = outer / 2, bore / 2
     return revolve(geo, mat, [(b, 0), (r, 0), (r, length - 9), (r + bead, length - 7), (r + bead, length - 5), (r, length - 2), (r - 0.7, length), (b, length)], toward(at, way), n)
 
 
 def tab(geo, mat, at, normal, along, length, width, thick, hole=0, boss=0):
     """A flat ear with a round end and a hole: `at` is the hole's middle on its lower face, `along` points back to what it holds."""
+    geo.details.update(['bosses'])
     place = toward(at, normal, along)
     outline = [Vector((width / 2 * math.cos(t), width / 2 * math.sin(t))) for t in (math.radians(90 + 180 * k / 10) for k in range(11))]
     outline += [Vector((length, -width / 2)), Vector((length, width / 2))]
@@ -182,6 +185,7 @@ def tab(geo, mat, at, normal, along, length, width, thick, hole=0, boss=0):
 
 def hose(geo, points, outer, wall=3.5, mat='rubber', step=6, n=16, ridge=0, pitch=6):
     """A hose along a curve, open at both ends. With a `ridge` it's a corrugated one."""
+    geo.details.update(['hose'])
     line = spline(points, pitch / 4 if ridge else step)
     side = None
     loops = []
@@ -220,6 +224,7 @@ def clamps(name, parent, points, shape, inset=10, both=(True, True)):
 
 def plug(geo, at, way, up, wide, high, long, wires=0, mat='plastic-black', wire=1.6, lock=True):
     """A connector: its housing from `at` along `way`, a lock on the `up` side, a skirt, and short wires out of its rear."""
+    geo.details.update(['plug'])
     place = toward(at, way, Vector(way).cross(Vector(up)))
     stack(geo, mat, place, [(0, -wide / 2, wide / 2, -high / 2, high / 2, 1.5), (long * 0.55, -wide / 2, wide / 2, -high / 2, high / 2, 1.5), (long * 0.56, -wide / 2 + 1.2, wide / 2 - 1.2, -high / 2 + 1.2, high / 2 - 1.2, 1.5), (long, -wide / 2 + 1.6, wide / 2 - 1.6, -high / 2 + 1.6, high / 2 - 1.6, 1.5)], 2)
     side = 1 if (place.to_3x3() @ Vector((0, 1, 0))).dot(Vector(up)) > 0 else -1

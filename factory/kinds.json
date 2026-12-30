@@ -1,0 +1,25 @@
+{
+	"about": "What every real part of a kind has, by the names that blender/details.py notes on what it draws. In `needs`, each group wants one of its names (split by |). `details` says it in words. The kinds are the families of internal/families/rules.txt. `go run ./cmd/parts looks` checks it.",
+	"kinds": {
+		"covers-and-trims": { "details": "Molded: leaning walls, round edges, a lip or a wall that shows its thickness, clips or screw posts, ribs or letters where it isn't seen.", "needs": ["molding", "clips|bosses|bolt|shape", "ribs|letters|parting-line"] },
+		"body-structure": { "details": "Pressed: beads, holes, flanges, and spot welds every 25 to 50 mm.", "needs": ["pressing", "holes|beads", "spot-welds|weld"] },
+		"clips-and-clamps": { "details": "By number from the shared library, or a clamp or tie by its standard.", "needs": ["clamp|clips|tie|shape"] },
+		"sealed-units": { "details": "A cast, molded, or pressed housing with its plug, its bolts or feet, and a sticker or raised letters.", "needs": ["casting|molding|pressing", "plug", "sticker|letters", "bolt|bosses|holes|shape"] },
+		"mechanisms": { "details": "Pressed or cast arms with rivets, bolts, or bushings, and round edges.", "needs": ["pressing|casting|molding|machined", "bolt|holes|bosses|shape"] },
+		"brackets-and-pressed-sheets": { "details": "Pressed: round bends, beads or flanges that stiffen it, holes with their seats, and the bolts or welds that hold it.", "needs": ["pressing", "beads|flange|ribs", "holes|bolt|weld|spot-welds|shape"] },
+		"soft-trim": { "details": "Seams with stitches, piping, or a pressed grain.", "needs": ["stitches|weave|ribs"] },
+		"wires-and-connectors": { "details": "Ribbed sleeve or tape, plugs with their locks and wires, ties and tags.", "needs": ["loom|tape|wires", "plug"] },
+		"castings-and-machined": { "details": "Cast: leaning walls, round edges, a line where the mold's halves met, ribs and posts, letters, and milled faces where something sits. Turned parts need only their machined faces.", "needs": ["casting|teeth|machined", "machined"] },
+		"fasteners": { "details": "From the shared library.", "needs": [] },
+		"hoses-and-pipes": { "details": "A hose swells over its pipe's bead, has a clamp at each end, and a painted line. A pipe has beads, bends, and brackets.", "needs": ["hose|pipe|loom", "clamp|pipe|shape"] },
+		"bearings-pins-and-shims": { "details": "Turned faces.", "needs": [] },
+		"seals-and-gaskets": { "details": "Boots have folds and clamps. Rings are plain.", "needs": [] },
+		"weatherstrips": { "details": "One profile with its lip and its hollow bulb.", "needs": [] },
+		"lamps": { "details": "A clear cover over a reflector and a bulb, a molded housing behind it, and its plug.", "needs": ["molding", "plug"] },
+		"kits-and-tools": { "details": "No model.", "needs": [] },
+		"body-panels": { "details": "A smooth skin with folded hems, and a pressed frame inside.", "needs": ["hem|flange"] },
+		"springs": { "details": "Round wire with ground or bent ends.", "needs": [] },
+		"labels-and-emblems": { "details": "Fields, bars for words, and a barcode, never a real label's text.", "needs": ["sticker"] },
+		"glass": { "details": "A black printed edge, and the maker's small mark.", "needs": [] }
+	}
+}

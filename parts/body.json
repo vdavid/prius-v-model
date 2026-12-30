@@ -11,6 +11,7 @@
         {
           "id": "body-shell-frame",
           "name": "The welded body under its outer panels, in one piece",
+          "kind": "body-structure",
           "parent": "body-shell",
           "quantity": {"value": 1, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -21,6 +22,7 @@
         {
           "id": "side-panel",
           "name": "Outer side of the body in one pressing: sill, rear quarter, roof edge, and front pillar",
+          "kind": "body-panels",
           "parent": "body-shell",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -32,6 +34,7 @@
         {
           "id": "roof-panel",
           "name": "Roof",
+          "kind": "body-panels",
           "parent": "body-shell",
           "quantity": {"value": 1, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -52,6 +55,7 @@
         {
           "id": "front-bumper-cover",
           "name": "Front bumper cover",
+          "kind": "body-panels",
           "parent": "bumpers",
           "quantity": {"value": 1, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -64,6 +68,7 @@
         {
           "id": "front-lower-panel",
           "name": "Shiny black panel around the lower grille, with the plate and the fog lamps",
+          "kind": "covers-and-trims",
           "parent": "bumpers",
           "quantity": {"value": 1, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -74,6 +79,7 @@
         {
           "id": "front-side-slot",
           "name": "Black slot beside each fog lamp",
+          "kind": "lamps",
           "parent": "bumpers",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -86,6 +92,7 @@
         {
           "id": "radiator-grille",
           "name": "Upper grille",
+          "kind": "covers-and-trims",
           "parent": "bumpers",
           "quantity": {"value": 1, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -98,6 +105,7 @@
         {
           "id": "rear-bumper-cover",
           "name": "Rear bumper cover",
+          "kind": "body-panels",
           "parent": "bumpers",
           "quantity": {"value": 1, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -110,6 +118,7 @@
         {
           "id": "rear-lower-panel",
           "name": "Black panel under the rear bumper",
+          "kind": "covers-and-trims",
           "parent": "bumpers",
           "quantity": {"value": 1, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -128,6 +137,7 @@
         {
           "id": "hood",
           "name": "Hood",
+          "kind": "body-panels",
           "parent": "hood-and-fenders",
           "quantity": {"value": 1, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -155,6 +165,7 @@
         {
           "id": "front-fender",
           "name": "Front fender",
+          "kind": "body-panels",
           "parent": "hood-and-fenders",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -166,6 +177,7 @@
         {
           "id": "fuel-lid",
           "name": "Fuel lid",
+          "kind": "body-panels",
           "parent": "hood-and-fenders",
           "quantity": {"value": 1, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -195,6 +207,7 @@
         {
           "id": "cowl-louver",
           "name": "Black plastic cowl below the windshield",
+          "kind": "covers-and-trims",
           "parent": "cowl",
           "quantity": {"value": 1, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
@@ -214,6 +227,7 @@
         {
           "id": "hood-seal",
           "name": "Rubber seal between hood and cowl",
+          "kind": "weatherstrips",
           "parent": "cowl-louver",
           "quantity": {"value": 1, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
@@ -225,6 +239,7 @@
         {
           "id": "cowl-side-cover",
           "name": "Small cover at each end of the plastic cowl",
+          "kind": "covers-and-trims",
           "parent": "cowl",
           "quantity": {"value": 2, "source": "toyotaepc", "why": "Right and left. The left one is 55820-47010"},
           "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
@@ -238,6 +253,7 @@
         {
           "id": "cowl-clip",
           "name": "Push clip of the plastic cowl",
+          "kind": "clips-and-clamps",
           "parent": "cowl",
           "quantity": {"value": 2, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
@@ -258,6 +274,7 @@
         {
           "id": "cowl-reinforcement",
           "name": "Brace over the metal tray",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "cowl",
           "quantity": {"value": 1, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
@@ -270,6 +287,7 @@
         {
           "id": "cowl-reinforcement-bolt",
           "name": "Bolt of the brace",
+          "kind": "fasteners",
           "parent": "cowl",
           "quantity": {"value": 3, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -307,6 +325,7 @@
         {
           "id": "cowl-tray",
           "name": "Metal tray under the wipers, above the engine’s back",
+          "kind": "covers-and-trims",
           "parent": "cowl",
           "quantity": {"value": 1, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
@@ -326,6 +345,7 @@
         {
           "id": "cowl-tray-bolt",
           "name": "Bolt of the metal tray",
+          "kind": "fasteners",
           "parent": "cowl",
           "quantity": {
             "value": 8,
@@ -368,6 +388,7 @@
         {
           "id": "cowl-tray-insulator",
           "name": "Felt mat under the metal tray",
+          "kind": "soft-trim",
           "parent": "cowl-tray",
           "quantity": {"value": 1, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
@@ -379,6 +400,7 @@
         {
           "id": "windshield",
           "name": "Windshield",
+          "kind": "glass",
           "parent": "cowl",
           "quantity": {"value": 1, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -399,6 +421,7 @@
         {
           "id": "front-side-pane",
           "name": "Small fixed pane in front of the front door",
+          "kind": "glass",
           "parent": "quarter-windows",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -410,6 +433,7 @@
         {
           "id": "front-side-pane-frame",
           "name": "Black frame of that pane",
+          "kind": "body-structure",
           "parent": "quarter-windows",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -419,6 +443,7 @@
         {
           "id": "quarter-window",
           "name": "Rear side window",
+          "kind": "glass",
           "parent": "quarter-windows",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -438,6 +463,7 @@
         {
           "id": "roof-molding",
           "name": "Black strip along the roof’s edge",
+          "kind": "weatherstrips",
           "parent": "mouldings",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -449,6 +475,7 @@
         {
           "id": "front-door-belt-molding",
           "name": "Strip below the front door’s window",
+          "kind": "weatherstrips",
           "parent": "mouldings",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -460,6 +487,7 @@
         {
           "id": "rear-door-belt-molding",
           "name": "Strip below the rear door’s window",
+          "kind": "weatherstrips",
           "parent": "mouldings",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -471,6 +499,7 @@
         {
           "id": "front-emblem",
           "name": "Emblem in the nose",
+          "kind": "labels-and-emblems",
           "parent": "mouldings",
           "quantity": {"value": 1, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -483,6 +512,7 @@
         {
           "id": "rear-emblem",
           "name": "Emblem on the tailgate",
+          "kind": "labels-and-emblems",
           "parent": "mouldings",
           "quantity": {"value": 1, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -494,6 +524,7 @@
         {
           "id": "hybrid-badge",
           "name": "Badge on the front fender, drawn blank",
+          "kind": "labels-and-emblems",
           "parent": "mouldings",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -505,6 +536,7 @@
         {
           "id": "tailgate-badge",
           "name": "Badges on the tailgate, drawn blank",
+          "kind": "labels-and-emblems",
           "parent": "mouldings",
           "quantity": {"value": 3, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -515,6 +547,7 @@
         {
           "id": "tailgate-garnish",
           "name": "Painted bar over the rear plate",
+          "kind": "covers-and-trims",
           "parent": "mouldings",
           "quantity": {"value": 1, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -526,6 +559,7 @@
         {
           "id": "license-plate",
           "name": "License plate, blank",
+          "kind": "covers-and-trims",
           "parent": "mouldings",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -547,6 +581,7 @@
         {
           "id": "roof-spoiler",
           "name": "Spoiler over the rear window",
+          "kind": "covers-and-trims",
           "parent": "mudguards-and-spoiler",
           "quantity": {"value": 1, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},

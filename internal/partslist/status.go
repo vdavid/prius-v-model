@@ -63,6 +63,7 @@ type Status struct {
 		SectionsNowhere []string `json:"catalog_sections_in_no_assembly"`
 	} `json:"our_list"`
 	Grades map[string]int `json:"grades_of_modeled_parts"`
+	Looks  LookCount      `json:"looks_of_modeled_parts"`
 	Sizes  struct {
 		Published int `json:"published"`
 		Measured  int `json:"measured"`
@@ -121,6 +122,7 @@ func (l *List) Status(groups []CatalogGroup, made Made) Status {
 				if has3D {
 					st.List.Modeled++
 					st.Grades[p.Accuracy]++
+					st.Looks.add(p.Look)
 				}
 				matches := p.match(a.CatalogSections, sections, byCode, byNumber)
 				if len(matches) == 0 {
@@ -311,6 +313,7 @@ func (st Status) Print(w io.Writer) {
 	for _, g := range Grades[:len(Grades)-1] {
 		fmt.Fprintf(w, " %s %d", g, st.Grades[g])
 	}
+	fmt.Fprintf(w, ".\nHow real they look: %s", st.Looks)
 	z := st.Sizes
 	fmt.Fprintf(w, ".\nSizes: %d published or standard, %d measured, %d fitted to photos, %d guessed, %d unknown. Sources disagree on %d.\n",
 		z.Published, z.Measured, z.Fitted, z.Guessed, z.Unknown, z.Disputed)

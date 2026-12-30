@@ -4,6 +4,9 @@
  *   node cmd/commit-own.mjs message.txt --entries parts/couplings.json=brake-pedal-rod,parking-pedal-cable --entries parts/sources.json=pedal-photos \
  *       -- assemblies/pedals renders/pedals.webp parts/brakes-and-wheels.json
  *
+ * `--through 'go run ./cmd/parts looks -fill-kinds -filter=parts/fuel.json,parts/doors.json'`: these files go in as they're in HEAD, after a command
+ * that reads one from stdin and writes it to stdout. For a script's change to files in which others have changes too.
+ *
  * A shared file goes in as it's in HEAD, plus the named entries as they are on disk: an `id` in a list, or a key in an object. What others have
  * changed there stays uncommitted, and so does whatever they have staged. It works in an index of its own, and starts over when someone else
  * commits in between. Never pushes.
@@ -18,7 +21,9 @@ const cut = args.indexOf('--');
 const paths = args.slice(cut + 1);
 const message = args[0];
 if (cut < 1 || !paths.length) throw new Error('Usage: node cmd/commit-own.mjs message.txt [--entries file=id,id] -- paths…');
-const entries = args.slice(1, cut).filter((one) => one !== '--entries').map((one) => one.split('=')).map(([file, ids]) => [file, ids.split(',')]);
+const given = (flag) => args.slice(1, cut).flatMap((one, k, all) => (all[k - 1] === flag ? [[one.slice(0, one.lastIndexOf('=')), one.slice(one.lastIndexOf('=') + 1).split(',')]] : []));
+const entries = given('--entries');
+const through = given('--through').flatMap(([command, files]) => files.map((file) => [file, command]));
 if (paths.some((path) => /^(\.\/)?private(\/|$)/.test(path))) throw new Error('private/ never goes into git');
 
 const folder = mkdtempSync(join(tmpdir(), 'commit-own-'));
@@ -65,11 +70,16 @@ try {
 			const blob = git(['hash-object', '-w', '--stdin'], { input: merged(file, ids, `${git(['show', `${head}:${file}`])}\n`) });
 			git(['update-index', '--cacheinfo', `100644,${blob},${file}`]);
 		}
+		for (const [file, command] of through) {
+			const changed = execFileSync('sh', ['-c', command], { encoding: 'utf8', input: `${git(['show', `${head}:${file}`])}\n`, maxBuffer: 1e9 });
+			const blob = git(['hash-object', '-w', '--stdin'], { input: changed });
+			git(['update-index', '--cacheinfo', `100644,${blob},${file}`]);
+		}
 		if (git(['ls-files', 'private'])) throw new Error('private/ is in the index');
 		const made = git(['commit-tree', git(['write-tree']), '-p', head, '-F', message]);
 		try { git(['update-ref', 'HEAD', made, head]); } catch (error) { if (round < 5) continue; throw error; }
 		// The shared index still has the old versions of what we committed.
-		git(['reset', '-q', '--', ...paths, ...entries.map(([file]) => file)], { own: false });
+		git(['reset', '-q', '--', ...paths, ...[...entries, ...through].map(([file]) => file)], { own: false });
 		console.log(git(['show', '--stat', '--format=%h %s', made]));
 		break;
 	}

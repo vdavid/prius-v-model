@@ -52,6 +52,7 @@ type Fastener struct {
 type Part struct {
 	ID         string          `json:"id"`
 	Name       string          `json:"name"`
+	Kind       string          `json:"kind,omitempty"` // a family of internal/families: what every part of it has is in factory/kinds.json
 	Parent     string          `json:"parent"`
 	Quantity   *Fact           `json:"quantity"`
 	Applies    *Fact           `json:"applies"`
@@ -69,6 +70,7 @@ type Part struct {
 	// Replaces names nodes of car-logger's rough model that this part should take over.
 	Replaces []string `json:"replaces,omitempty"`
 	Accuracy string   `json:"accuracy"`
+	Look     *Look    `json:"look,omitempty"`
 	Missing  []string `json:"missing,omitempty"`
 	Note     string   `json:"note,omitempty"`
 }
@@ -311,6 +313,7 @@ func (l *List) checkPart(p Part, where string, seen, nodes map[string]string, sa
 			source("torque", f.TorqueBy)
 		}
 	}
+	checkLook(p, where, say)
 	fact("material", p.Material)
 	fact("color", p.Color)
 	for name, size := range p.Sizes {

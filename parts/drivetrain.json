@@ -12,6 +12,7 @@
         {
           "id": "input-damper",
           "name": "Damper between the engine and the transaxle",
+          "kind": "mechanisms",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -36,6 +37,7 @@
         {
           "id": "input-damper-bolt",
           "name": "Bolt from the damper to the flywheel",
+          "kind": "fasteners",
           "parent": "hybrid-gears",
           "quantity": {"value": 6, "source": "catalog-drawings", "why": "The drawing says six"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "Drawn for this version, with its number"},
@@ -47,6 +49,7 @@
         {
           "id": "power-split-carrier",
           "name": "Input shaft with the power split’s carrier",
+          "kind": "castings-and-machined",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "ornl-2010-prius"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it as the input shaft"},
@@ -78,6 +81,7 @@
         {
           "id": "power-split-sun",
           "name": "Sun gear of the power split, on the generator’s shaft",
+          "kind": "castings-and-machined",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "ornl-2010-prius"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -100,6 +104,7 @@
         {
           "id": "power-split-planet",
           "name": "Small gear of the power split",
+          "kind": "castings-and-machined",
           "parent": "power-split-carrier",
           "quantity": {"value": 4, "source": "ornl-2010-prius"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
@@ -121,6 +126,7 @@
         {
           "id": "ring-gear",
           "name": "Compound gear: both ring gears, the counter drive gear, and the parking gear",
+          "kind": "castings-and-machined",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "ornl-2010-prius"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
@@ -151,6 +157,7 @@
         {
           "id": "motor-sun",
           "name": "Sun gear of the reduction, on the drive motor’s shaft",
+          "kind": "castings-and-machined",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "ornl-2010-prius"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -175,6 +182,7 @@
         {
           "id": "reduction-carrier",
           "name": "Carrier of the reduction, which stands still",
+          "kind": "castings-and-machined",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "ornl-2010-prius"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -186,6 +194,7 @@
         {
           "id": "motor-planet",
           "name": "Small gear of the motor’s reduction",
+          "kind": "castings-and-machined",
           "parent": "reduction-carrier",
           "quantity": {"value": 5, "source": "ornl-2010-prius"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
@@ -209,6 +218,7 @@
         {
           "id": "counter-gear",
           "name": "Counter shaft with its two gears",
+          "kind": "castings-and-machined",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "ornl-2010-prius"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
@@ -247,6 +257,7 @@
         {
           "id": "differential",
           "name": "Differential’s case with the final gear and its pin",
+          "kind": "castings-and-machined",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
@@ -277,6 +288,7 @@
         {
           "id": "differential-pinion",
           "name": "Small gear on the differential’s pin",
+          "kind": "castings-and-machined",
           "parent": "differential",
           "quantity": {"value": 2, "source": "toyota-evs24-p410"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
@@ -314,6 +326,7 @@
         {
           "id": "side-gear",
           "name": "Gear that turns one drive shaft",
+          "kind": "castings-and-machined",
           "parent": "hybrid-gears",
           "quantity": {"value": 2, "source": "toyota-evs24-p410"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
@@ -343,6 +356,7 @@
         {
           "id": "generator-rotor",
           "name": "Rotor of the generator, MG1",
+          "kind": "castings-and-machined",
           "parent": "power-split-sun",
           "quantity": {"value": 1, "source": "ornl-2010-prius"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
@@ -358,6 +372,7 @@
         {
           "id": "generator-stator",
           "name": "Stator of the generator, MG1",
+          "kind": "sealed-units",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "ornl-2010-prius"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
@@ -374,6 +389,7 @@
         {
           "id": "motor-rotor",
           "name": "Rotor of the drive motor, MG2",
+          "kind": "castings-and-machined",
           "parent": "motor-sun",
           "quantity": {"value": 1, "source": "ornl-2010-prius"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
@@ -389,6 +405,7 @@
         {
           "id": "motor-stator",
           "name": "Stator of the drive motor, MG2",
+          "kind": "sealed-units",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "ornl-2010-prius"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
@@ -405,6 +422,7 @@
         {
           "id": "stator-bolt",
           "name": "Bolt that holds a stator in the case",
+          "kind": "fasteners",
           "parent": "hybrid-gears",
           "quantity": {"value": null, "why": "The section shows one in each. Drawn with three each"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
@@ -415,6 +433,7 @@
         {
           "id": "counter-bearing-right",
           "name": "Right bearing of the counter shaft",
+          "kind": "bearings-pins-and-shims",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "toyota-evs24-p410"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -428,6 +447,7 @@
         {
           "id": "counter-bearing-left",
           "name": "Left bearing of the counter shaft",
+          "kind": "bearings-pins-and-shims",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "toyota-evs24-p410"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -441,6 +461,7 @@
         {
           "id": "bearing-generator-right",
           "name": "Right bearing of the generator’s shaft",
+          "kind": "bearings-pins-and-shims",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "toyota-evs24-p410"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
@@ -451,6 +472,7 @@
         {
           "id": "bearing-generator-left",
           "name": "Left bearing of the generator’s shaft",
+          "kind": "bearings-pins-and-shims",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "toyota-evs24-p410"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
@@ -461,6 +483,7 @@
         {
           "id": "bearing-ring-right",
           "name": "Right bearing of the compound gear",
+          "kind": "bearings-pins-and-shims",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "toyota-evs24-p410"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
@@ -471,6 +494,7 @@
         {
           "id": "bearing-ring-left",
           "name": "Left bearing of the compound gear",
+          "kind": "bearings-pins-and-shims",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "toyota-evs24-p410"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
@@ -481,6 +505,7 @@
         {
           "id": "bearing-motor-right",
           "name": "Right bearing of the drive motor’s shaft",
+          "kind": "bearings-pins-and-shims",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "toyota-evs24-p410"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
@@ -491,6 +516,7 @@
         {
           "id": "bearing-motor-left",
           "name": "Left bearing of the drive motor’s shaft",
+          "kind": "bearings-pins-and-shims",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "toyota-evs24-p410"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
@@ -501,6 +527,7 @@
         {
           "id": "bearing-differential-right",
           "name": "Right bearing of the differential",
+          "kind": "bearings-pins-and-shims",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "toyota-evs24-p410"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
@@ -511,6 +538,7 @@
         {
           "id": "bearing-differential-left",
           "name": "Left bearing of the differential",
+          "kind": "bearings-pins-and-shims",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "toyota-evs24-p410"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
@@ -521,6 +549,7 @@
         {
           "id": "oil-pump-shaft",
           "name": "Shaft from the input shaft to the oil pump",
+          "kind": "castings-and-machined",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "toyota-evs24-p410"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -540,6 +569,7 @@
         {
           "id": "oil-pump-rotor-inner",
           "name": "Inner rotor of the oil pump",
+          "kind": "castings-and-machined",
           "parent": "oil-pump-shaft",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -552,6 +582,7 @@
         {
           "id": "oil-pump-rotor-outer",
           "name": "Outer rotor of the oil pump",
+          "kind": "castings-and-machined",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -572,6 +603,7 @@
         {
           "id": "oil-pump-cover",
           "name": "Oil pump’s cover",
+          "kind": "covers-and-trims",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -582,6 +614,7 @@
         {
           "id": "parking-pawl",
           "name": "Arm that locks the parking gear",
+          "kind": "mechanisms",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -602,6 +635,7 @@
         {
           "id": "parking-pawl-shaft",
           "name": "Shaft of the parking arm",
+          "kind": "castings-and-machined",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -612,6 +646,7 @@
         {
           "id": "transaxle-housing",
           "name": "Transaxle’s housing at the engine’s side",
+          "kind": "castings-and-machined",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
@@ -622,6 +657,7 @@
         {
           "id": "transaxle-case",
           "name": "Transaxle’s case around the drive motor, with its rear cover",
+          "kind": "castings-and-machined",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
@@ -633,6 +669,7 @@
         {
           "id": "transaxle-case-bolt",
           "name": "Bolt around the transaxle’s case",
+          "kind": "fasteners",
           "parent": "hybrid-gears",
           "quantity": {"value": null, "why": "The drawings show them without a full count"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
@@ -643,6 +680,7 @@
         {
           "id": "input-shaft-seal",
           "name": "Seal of the input shaft",
+          "kind": "seals-and-gaskets",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -655,6 +693,7 @@
         {
           "id": "differential-seal",
           "name": "Seal where a drive shaft enters the transaxle",
+          "kind": "seals-and-gaskets",
           "parent": "hybrid-gears",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
@@ -673,6 +712,7 @@
         {
           "id": "drive-shaft-left",
           "name": "Left drive shaft",
+          "kind": "castings-and-machined",
           "parent": "drive-shafts",
           "quantity": {"value": 1, "source": "reasoning", "why": "The two sides differ in length"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -735,6 +775,7 @@
         {
           "id": "drive-shaft-left-inner-joint",
           "name": "Inner joint of the left drive shaft",
+          "kind": "castings-and-machined",
           "parent": "drive-shafts",
           "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -761,6 +802,7 @@
         {
           "id": "drive-shaft-left-outer-joint",
           "name": "Outer joint of the left drive shaft",
+          "kind": "castings-and-machined",
           "parent": "drive-shafts",
           "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -798,6 +840,7 @@
         {
           "id": "drive-shaft-left-inner-boot",
           "name": "Inner boot of the left drive shaft",
+          "kind": "seals-and-gaskets",
           "parent": "drive-shafts",
           "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -817,6 +860,7 @@
         {
           "id": "drive-shaft-left-outer-boot",
           "name": "Outer boot of the left drive shaft",
+          "kind": "seals-and-gaskets",
           "parent": "drive-shafts",
           "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -836,6 +880,7 @@
         {
           "id": "drive-shaft-left-damper",
           "name": "Weight on the left drive shaft",
+          "kind": "mechanisms",
           "parent": "drive-shafts",
           "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -848,6 +893,7 @@
         {
           "id": "drive-shaft-left-dust-ring",
           "name": "Dust ring on the left drive shaft’s inner joint",
+          "kind": "castings-and-machined",
           "parent": "drive-shafts",
           "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -859,6 +905,7 @@
         {
           "id": "drive-shaft-right",
           "name": "Right drive shaft",
+          "kind": "castings-and-machined",
           "parent": "drive-shafts",
           "quantity": {"value": 1, "source": "reasoning", "why": "The two sides differ in length"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -915,6 +962,7 @@
         {
           "id": "drive-shaft-right-inner-joint",
           "name": "Inner joint of the right drive shaft",
+          "kind": "castings-and-machined",
           "parent": "drive-shafts",
           "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -941,6 +989,7 @@
         {
           "id": "drive-shaft-right-outer-joint",
           "name": "Outer joint of the right drive shaft",
+          "kind": "castings-and-machined",
           "parent": "drive-shafts",
           "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -978,6 +1027,7 @@
         {
           "id": "drive-shaft-right-inner-boot",
           "name": "Inner boot of the right drive shaft",
+          "kind": "seals-and-gaskets",
           "parent": "drive-shafts",
           "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1003,6 +1053,7 @@
         {
           "id": "drive-shaft-right-outer-boot",
           "name": "Outer boot of the right drive shaft",
+          "kind": "seals-and-gaskets",
           "parent": "drive-shafts",
           "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1027,6 +1078,7 @@
         {
           "id": "drive-shaft-right-damper",
           "name": "Weight on the right drive shaft",
+          "kind": "mechanisms",
           "parent": "drive-shafts",
           "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1039,6 +1091,7 @@
         {
           "id": "drive-shaft-right-dust-ring",
           "name": "Dust ring on the right drive shaft’s inner joint",
+          "kind": "castings-and-machined",
           "parent": "drive-shafts",
           "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1058,6 +1111,7 @@
         {
           "id": "inverter-unit",
           "name": "Inverter with converter",
+          "kind": "sealed-units",
           "parent": "inverter",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1090,6 +1144,7 @@
         {
           "id": "inverter-guard",
           "name": "Black plastic guard on the inverter",
+          "kind": "covers-and-trims",
           "parent": "inverter",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1102,6 +1157,7 @@
         {
           "id": "inverter-lid",
           "name": "Lid over the inverter’s cable ends",
+          "kind": "covers-and-trims",
           "parent": "inverter",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1119,6 +1175,7 @@
         {
           "id": "inverter-lid-bolt",
           "name": "Bolt of the inverter’s lid",
+          "kind": "fasteners",
           "parent": "inverter",
           "quantity": {"value": 9, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -1161,6 +1218,7 @@
         {
           "id": "inverter-seam-bolt",
           "name": "Bolt between the inverter’s two castings",
+          "kind": "fasteners",
           "parent": "inverter",
           "quantity": {"value": 11, "source": "inverter-scan"},
           "applies": {"value": "yes", "source": "inverter-scan inverter-photos", "why": "Counted in the scan and in photos of our number"},
@@ -1207,6 +1265,7 @@
         {
           "id": "inverter-pan",
           "name": "Pan under the inverter",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "inverter",
           "quantity": {"value": 1, "source": "inverter-scan"},
           "applies": {"value": "yes", "source": "inverter-photos", "why": "On the used inverter with our number"},
@@ -1217,6 +1276,7 @@
         {
           "id": "inverter-pan-bolt",
           "name": "Bolt of the pan under the inverter",
+          "kind": "fasteners",
           "parent": "inverter",
           "quantity": {"value": 10, "source": "inverter-scan"},
           "applies": {"value": "yes", "source": "inverter-scan inverter-photos", "why": "Counted in the scan and in photos of our number"},
@@ -1261,6 +1321,7 @@
         {
           "id": "inverter-front-bracket",
           "name": "Plate on the inverter’s two front posts",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "inverter",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1272,6 +1333,7 @@
         {
           "id": "inverter-front-bracket-bolt",
           "name": "Bolt of the plate on the inverter’s front",
+          "kind": "fasteners",
           "parent": "inverter",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -1294,6 +1356,7 @@
         {
           "id": "inverter-control-plug",
           "name": "Socket for the inverter’s control wires",
+          "kind": "wires-and-connectors",
           "parent": "inverter",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1312,6 +1375,7 @@
         {
           "id": "inverter-control-plug-bolt",
           "name": "Bolt of the control socket",
+          "kind": "fasteners",
           "parent": "inverter",
           "quantity": {"value": 4, "source": "inverter-scan"},
           "applies": {"value": "yes", "source": "inverter-scan inverter-photos", "why": "Counted in the scan and in photos of our number"},
@@ -1334,6 +1398,7 @@
         {
           "id": "inverter-control-connectors",
           "name": "Connectors of the inverter’s control wires",
+          "kind": "wires-and-connectors",
           "parent": "inverter",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "reasoning", "why": "Something has to go into the socket"},
@@ -1344,6 +1409,7 @@
         {
           "id": "high-voltage-cable",
           "name": "Orange cable from the hybrid battery to the inverter",
+          "kind": "wires-and-connectors",
           "parent": "inverter",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1364,6 +1430,7 @@
         {
           "id": "high-voltage-cable-bolt",
           "name": "Bolt of the orange cable’s plug",
+          "kind": "fasteners",
           "parent": "inverter",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -1386,6 +1453,7 @@
         {
           "id": "generator-cable",
           "name": "Orange cable from the inverter to the generator, MG1",
+          "kind": "wires-and-connectors",
           "parent": "inverter",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "this-car engine-bay-photos", "why": "Seen in a photo of this car"},
@@ -1405,6 +1473,7 @@
         {
           "id": "motor-cable",
           "name": "Orange cable from the inverter to the drive motor, MG2",
+          "kind": "wires-and-connectors",
           "parent": "inverter",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "this-car engine-bay-photos", "why": "Seen in a photo of this car"},
@@ -1424,6 +1493,7 @@
         {
           "id": "motor-cable-bolt",
           "name": "Bolt of the two orange motor cables’ shoes",
+          "kind": "fasteners",
           "parent": "inverter",
           "quantity": {"value": 4, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -1446,6 +1516,7 @@
         {
           "id": "inverter-power-output",
           "name": "Plug of the inverter’s 12 V output",
+          "kind": "wires-and-connectors",
           "parent": "inverter",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1463,6 +1534,7 @@
         {
           "id": "inverter-harness",
           "name": "Black bundle of wires along the inverter’s rear edge",
+          "kind": "wires-and-connectors",
           "parent": "inverter",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "this-car catalog", "why": "Seen in a photo of this car. The number is the one for cold areas"},
@@ -1477,6 +1549,7 @@
         {
           "id": "inverter-harness-guard",
           "name": "Plastic guard for the wires at the inverter’s right side",
+          "kind": "covers-and-trims",
           "parent": "inverter",
           "quantity": {"value": 1, "source": "engine-bay-photos"},
           "applies": {"value": "yes", "source": "this-car engine-bay-photos", "why": "Seen in a photo of this car"},
@@ -1487,6 +1560,7 @@
         {
           "id": "inverter-tray",
           "name": "Steel tray that carries the inverter and its coolant tank",
+          "kind": "covers-and-trims",
           "parent": "inverter",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1504,6 +1578,7 @@
         {
           "id": "inverter-tray-bolt",
           "name": "Bolt of the inverter’s three feet",
+          "kind": "fasteners",
           "parent": "inverter",
           "quantity": {"value": 3, "source": "inverter-scan"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -1534,6 +1609,7 @@
         {
           "id": "inverter-coolant-tank",
           "name": "Coolant tank of the hybrid system",
+          "kind": "covers-and-trims",
           "parent": "inverter-cooling",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1560,6 +1636,7 @@
         {
           "id": "inverter-coolant-cap",
           "name": "Cap of the hybrid system’s coolant tank",
+          "kind": "castings-and-machined",
           "parent": "inverter-cooling",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1584,6 +1661,7 @@
         {
           "id": "inverter-tank-bolt",
           "name": "Front bolt of the hybrid system’s coolant tank",
+          "kind": "fasteners",
           "parent": "inverter-cooling",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -1605,6 +1683,7 @@
         {
           "id": "inverter-tank-foot-bolt",
           "name": "Rear bolt of the hybrid system’s coolant tank",
+          "kind": "fasteners",
           "parent": "inverter-cooling",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -1626,6 +1705,7 @@
         {
           "id": "inverter-hose-connector",
           "name": "Quick connector of a hose on the inverter",
+          "kind": "wires-and-connectors",
           "parent": "inverter-cooling",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1638,6 +1718,7 @@
         {
           "id": "inverter-radiator",
           "name": "Radiator of the hybrid system",
+          "kind": "sealed-units",
           "parent": "inverter-cooling",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1668,6 +1749,7 @@
         {
           "id": "inverter-radiator-cushion",
           "name": "Rubber cushion of the hybrid system’s radiator",
+          "kind": "soft-trim",
           "parent": "inverter-cooling",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1679,6 +1761,7 @@
         {
           "id": "inverter-pump",
           "name": "Electric water pump of the hybrid system",
+          "kind": "sealed-units",
           "parent": "inverter-cooling",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1697,6 +1780,7 @@
         {
           "id": "inverter-pump-impeller",
           "name": "Impeller in the hybrid system’s pump",
+          "kind": "castings-and-machined",
           "parent": "inverter-cooling",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "reasoning", "why": "A pump has one"},
@@ -1716,6 +1800,7 @@
         {
           "id": "inverter-pump-bracket",
           "name": "Bracket of the hybrid system’s pump",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "inverter-cooling",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1727,6 +1812,7 @@
         {
           "id": "inverter-pump-strap",
           "name": "Plate over two ears of the hybrid system’s pump",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "inverter-cooling",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1738,6 +1824,7 @@
         {
           "id": "inverter-pump-bolt",
           "name": "Bolt of the hybrid system’s pump",
+          "kind": "fasteners",
           "parent": "inverter-cooling",
           "quantity": {"value": 3, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -1759,6 +1846,7 @@
         {
           "id": "inverter-hose-1",
           "name": "Hose from the hybrid system’s radiator to the inverter",
+          "kind": "hoses-and-pipes",
           "parent": "inverter-cooling",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1778,6 +1866,7 @@
         {
           "id": "inverter-hose-2",
           "name": "Hose from the hybrid system’s tank to its pump",
+          "kind": "hoses-and-pipes",
           "parent": "inverter-cooling",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1797,6 +1886,7 @@
         {
           "id": "inverter-hose-3",
           "name": "Hose from the hybrid system’s pump to the transaxle",
+          "kind": "hoses-and-pipes",
           "parent": "inverter-cooling",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1816,6 +1906,7 @@
         {
           "id": "inverter-hose-5",
           "name": "Hose from the transaxle to the hybrid system’s radiator",
+          "kind": "hoses-and-pipes",
           "parent": "inverter-cooling",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1835,6 +1926,7 @@
         {
           "id": "inverter-hose-6",
           "name": "Hose from the inverter to the hybrid system’s tank",
+          "kind": "hoses-and-pipes",
           "parent": "inverter-cooling",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1854,6 +1946,7 @@
         {
           "id": "inverter-hose-1-clamp",
           "name": "Clamp of hose 1 of the hybrid system",
+          "kind": "clips-and-clamps",
           "parent": "inverter-cooling",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1865,6 +1958,7 @@
         {
           "id": "inverter-hose-2-clamp",
           "name": "Clamp of hose 2 of the hybrid system",
+          "kind": "clips-and-clamps",
           "parent": "inverter-cooling",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1876,6 +1970,7 @@
         {
           "id": "inverter-hose-3-clamp",
           "name": "Clamp of hose 3 of the hybrid system",
+          "kind": "clips-and-clamps",
           "parent": "inverter-cooling",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1887,6 +1982,7 @@
         {
           "id": "inverter-hose-5-clamp",
           "name": "Clamp of hose 5 of the hybrid system",
+          "kind": "clips-and-clamps",
           "parent": "inverter-cooling",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1898,6 +1994,7 @@
         {
           "id": "inverter-hose-6-clamp",
           "name": "Clamp of hose 6 of the hybrid system",
+          "kind": "clips-and-clamps",
           "parent": "inverter-cooling",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1909,6 +2006,7 @@
         {
           "id": "inverter-coolant-drain-plug",
           "name": "Drain plug of the hybrid system’s coolant, in the transaxle",
+          "kind": "fasteners",
           "parent": "inverter-cooling",
           "quantity": {"value": 1, "source": "rm-inverter-coolant"},
           "applies": {

@@ -40,7 +40,7 @@ with open(os.path.join(HERE, '../materials/materials.json'), encoding='utf8') as
 
 def grained(mat):
     """Whether its full version has grooves that run a certain way, so that the mesh needs texture coordinates. dress.mjs lays the other textures."""
-    return 'anisotropy' in MATERIALS[mat]
+    return 'anisotropy' in MATERIALS[mat] or MATERIALS[mat].get('ownUv', False)
 
 
 # ---------------------------------------------------------------- Drawing
@@ -64,6 +64,7 @@ class Geo:
 
     def __init__(self):
         self.verts, self.faces, self.normals, self.mats, self.uvs = [], [], [], [], []
+        self.details = set()  # what details.py added, for the look check
 
     def add(self, verts, faces, mat, normals=None, sharp=40, uvs=None):
         """`normals` is one per vertex. Without it, big faces win over the bevels beside them, up to `sharp` degrees."""
@@ -109,6 +110,7 @@ class Geo:
             self.normals.append([(turn @ n).normalized() for n in normals][::step])
             self.mats.append(mat)
             self.uvs.append(uvs and uvs[::step])
+        self.details |= other.details
         return self
 
 
@@ -282,6 +284,7 @@ def sheet(geo, mat, outline, place, presses=(), holes=(), profile=None, rolls=No
     """
     outline = [Vector(p) for p in outline]
     holes = [[Vector(p) for p in hole] for hole in holes]
+    geo.details |= {'pressing', *(['beads'] if presses else []), *(['holes'] if holes else [])}
     loops = [outline, *holes, *extra]
     for press in presses:
         loops += press.lines()
@@ -553,6 +556,7 @@ def cast(geo, mat, shapes, triangles, cuts=(), voxel=1.5, soften=5):
     geo.add(verts, [p.vertices[:] for p in light.polygons], mat, [normal(p) for p in verts])
     for one in made:
         bpy.data.objects.remove(one)
+    geo.details.add('casting')
     return geo
 
 
@@ -564,6 +568,7 @@ def fastener(geo, place, wrench, head, shank, length, flange=0, tip=1.0, mat='st
     lathe(geo, mat, [(shank / 2, 0), (r, 0), (r, head - r * 0.12), (r * 0.86, head)], place, 6)
     down = place @ Matrix.Rotation(math.pi, 4, 'X')
     lathe(geo, mat, [(shank / 2, 0), (shank / 2, length - tip), (shank / 2 - tip, length)], down, 10)
+    geo.details.add('bolt')
     return geo
 
 
@@ -595,6 +600,7 @@ def bolt(geo, at, way, stud=0):
     place = frame(at, side, way.cross(side))
     lathe(geo, 'steel-zinc-plated', [(8.2, 0), (6.8, 2)], place, 10)
     lathe(geo, 'steel-zinc-plated', [(5.9, 1.8), (5.9, 6.4), (4.9, 7.4)], place, 6)
+    geo.details.add('bolt')
     if stud:
         lathe(geo, 'steel-zinc-plated', [(3, 7), (3, stud - 1), (2.3, stud)], place, 8)
 
@@ -711,9 +717,11 @@ def mesh_of(name, geo, origin, aim=None):
         mesh.uv_layers.new(name='grain').data.foreach_set('uv', lay(geo))
     mesh.normals_split_custom_set([back @ Vector((-n.y, n.x, n.z)) for face in geo.normals for n in face])
     mesh.update()
+    detailed[mesh.name] = geo.details | ({'machined'} if any(m.endswith('-machined') for m in used) else set())
     return mesh
 
 
+detailed = {}
 world = {}
 aimed = {}
 
@@ -737,6 +745,8 @@ def node(name, parent=None, at=None, geo=None, mesh=None, aim=None, **extras):
         thing.rotation_euler = (above.transposed() @ here).to_euler()
     if parent:
         thing.parent = bpy.data.objects[parent]
+    if data and detailed.get(data.name):
+        thing['details'] = ' '.join(sorted(detailed[data.name]))
     for key, value in extras.items():
         thing[key] = value
     return thing

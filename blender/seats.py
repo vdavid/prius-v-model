@@ -133,6 +133,7 @@ def pad(geo, mat, place, front, rear, half, x=0, wing=0, round_=34, power=5.5, r
 
 def seam(geo, on, line):
     """A double seam over a pad: `line` is (up, share of the half width) places."""
+    geo.details.update(['stitches'])
     for side in (-0.014, 0.014):
         tube(geo, THREAD, [on(up, share + side, 0.3) for up, share in line], 0.8, step=14, n=4)
 

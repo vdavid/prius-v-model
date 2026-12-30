@@ -26,6 +26,7 @@ const usage = `Usage, from the repo's root:
   go run ./cmd/parts fmt [parts/engine.json …]
   go run ./cmd/parts check
   go run ./cmd/parts status [-json]
+  go run ./cmd/parts looks [assembly or part …]   (-set part -grade good -photo … -why …)
   go run ./cmd/parts sizes find 43512-42050     (more: sizes -help, and docs/part-sizes.md)
 
 import   fetches the catalog's pages into private/, one every 2.5 seconds, and builds private/catalog.sqlite.
@@ -34,6 +35,7 @@ import   fetches the catalog's pages into private/, one every 2.5 seconds, and b
 query    searches that database. Without -applies it leaves out what can't be on this car.
 fmt      lays out the files of parts/, or only those named, the same way each time. Run it after changing one by script.
 check    validates parts/ and imports/. Run it before each commit.
+looks    which parts lack a detail that every part of their kind has (docs/looks.md), and writes grades for looks.
 status   how many named parts are found, listed, and modeled, how true they are, and what moves.
 `
 
@@ -54,6 +56,8 @@ func main() {
 		err = runFormat(os.Args[2:])
 	case "check":
 		err = runCheck(os.Args[2:])
+	case "looks":
+		err = runLooks(os.Args[2:])
 	case "sizes":
 		err = runSizes(os.Args[2:])
 	default:

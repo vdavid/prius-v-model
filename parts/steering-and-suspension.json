@@ -11,6 +11,7 @@
         {
           "id": "steering-wheel",
           "name": "Steering wheel",
+          "kind": "castings-and-machined",
           "parent": "steering-column",
           "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -34,6 +35,7 @@
         {
           "id": "steering-column-housing",
           "name": "Steering column with its gearbox",
+          "kind": "castings-and-machined",
           "parent": "steering-column",
           "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -46,6 +48,7 @@
         {
           "id": "steering-column-motor",
           "name": "Electric motor that helps to steer",
+          "kind": "sealed-units",
           "parent": "steering-column",
           "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -56,6 +59,7 @@
         {
           "id": "steering-column-lever",
           "name": "Lever that unlocks the column",
+          "kind": "mechanisms",
           "parent": "steering-column",
           "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -66,6 +70,7 @@
         {
           "id": "steering-column-shaft",
           "name": "Shaft in the column",
+          "kind": "castings-and-machined",
           "parent": "steering-column",
           "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -76,6 +81,7 @@
         {
           "id": "steering-intermediate-shaft",
           "name": "Shaft with two universal joints between column and rack",
+          "kind": "castings-and-machined",
           "parent": "steering-column",
           "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -97,6 +103,7 @@
         {
           "id": "steering-lower-shaft",
           "name": "Shaft on the pinion",
+          "kind": "castings-and-machined",
           "parent": "steering-column",
           "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -118,6 +125,7 @@
         {
           "id": "steering-gear-housing",
           "name": "Housing of the steering rack",
+          "kind": "castings-and-machined",
           "parent": "steering-gear",
           "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -139,6 +147,7 @@
         {
           "id": "steering-rack",
           "name": "Steering rack, the toothed bar",
+          "kind": "castings-and-machined",
           "parent": "steering-gear",
           "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -176,6 +185,7 @@
         {
           "id": "steering-pinion",
           "name": "Pinion of the steering rack",
+          "kind": "castings-and-machined",
           "parent": "steering-gear",
           "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -196,6 +206,7 @@
         {
           "id": "steering-rack-bolt",
           "name": "Bolt of the steering rack",
+          "kind": "fasteners",
           "parent": "steering-gear",
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "The drawing prints (2)"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "Printed on the drawing for this version"},
@@ -222,6 +233,7 @@
         {
           "id": "steering-rack-nut",
           "name": "Nut of the steering rack’s bolt",
+          "kind": "fasteners",
           "parent": "steering-gear",
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "The drawing prints (2)"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "Printed on the drawing for this version"},
@@ -245,6 +257,7 @@
         {
           "id": "front-tie-rod",
           "name": "Tie rod, from the rack to its outer end",
+          "kind": "castings-and-machined",
           "parent": "steering-gear",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -277,6 +290,7 @@
         {
           "id": "front-tie-rod-end",
           "name": "Outer tie rod end",
+          "kind": "castings-and-machined",
           "parent": "steering-gear",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -300,6 +314,7 @@
         {
           "id": "front-tie-rod-castle-nut",
           "name": "Castle nut of the tie rod end",
+          "kind": "fasteners",
           "parent": "steering-gear",
           "quantity": {"value": 2, "source": "reasoning", "why": "One per side"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -324,6 +339,7 @@
         {
           "id": "front-tie-rod-lock-nut",
           "name": "Lock nut on the tie rod",
+          "kind": "fasteners",
           "parent": "steering-gear",
           "quantity": {"value": 2, "source": "reasoning", "why": "One per side"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "Printed on the drawing for this version"},
@@ -347,6 +363,7 @@
         {
           "id": "steering-rack-boot",
           "name": "Boot of the steering rack",
+          "kind": "seals-and-gaskets",
           "parent": "steering-gear",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -379,6 +396,7 @@
         {
           "id": "steering-rack-boot-clamp",
           "name": "Large clamp of the rack’s boot",
+          "kind": "clips-and-clamps",
           "parent": "steering-gear",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -390,6 +408,7 @@
         {
           "id": "steering-rack-boot-clip",
           "name": "Small clip of the rack’s boot",
+          "kind": "clips-and-clamps",
           "parent": "steering-gear",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -409,6 +428,7 @@
         {
           "id": "front-lower-arm",
           "name": "Front lower arm",
+          "kind": "castings-and-machined",
           "parent": "front-suspension",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -451,6 +471,7 @@
         {
           "id": "front-lower-arm-front-bushing",
           "name": "Front bushing of the lower arm",
+          "kind": "bearings-pins-and-shims",
           "parent": "front-suspension",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -466,6 +487,7 @@
         {
           "id": "front-lower-arm-rear-bushing",
           "name": "Rear bushing of the lower arm",
+          "kind": "bearings-pins-and-shims",
           "parent": "front-suspension",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -481,6 +503,7 @@
         {
           "id": "front-lower-arm-front-bolt",
           "name": "Bolt through the lower arm’s front bushing",
+          "kind": "fasteners",
           "parent": "front-suspension",
           "quantity": {"value": 2, "source": "toyotaepc", "why": "One per side"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -508,6 +531,7 @@
         {
           "id": "front-lower-arm-rear-bolt",
           "name": "Bolt through the lower arm’s rear bushing",
+          "kind": "fasteners",
           "parent": "front-suspension",
           "quantity": {"value": 2, "source": "toyotaepc", "why": "One per side"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -535,6 +559,7 @@
         {
           "id": "front-lower-arm-rear-nut",
           "name": "Nut on the lower arm’s rear bolt",
+          "kind": "fasteners",
           "parent": "front-suspension",
           "quantity": {"value": 2, "source": "toyotaepc", "why": "One per side"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -559,6 +584,7 @@
         {
           "id": "front-ball-joint",
           "name": "Lower ball joint",
+          "kind": "castings-and-machined",
           "parent": "front-suspension",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -579,6 +605,7 @@
         {
           "id": "front-ball-joint-bolt",
           "name": "Bolt of the lower ball joint",
+          "kind": "fasteners",
           "parent": "front-suspension",
           "quantity": {"value": 2, "source": "toyotaepc", "why": "One per side"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -606,6 +633,7 @@
         {
           "id": "front-ball-joint-nut",
           "name": "Nut of the lower ball joint",
+          "kind": "fasteners",
           "parent": "front-suspension",
           "quantity": {"value": 4, "source": "toyotaepc", "why": "Two per side"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -630,6 +658,7 @@
         {
           "id": "front-ball-joint-castle-nut",
           "name": "Castle nut on the lower ball joint",
+          "kind": "fasteners",
           "parent": "front-suspension",
           "quantity": {"value": 2, "source": "toyotaepc", "why": "One per side"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -654,6 +683,7 @@
         {
           "id": "front-knuckle",
           "name": "Front knuckle, which carries the wheel",
+          "kind": "castings-and-machined",
           "parent": "front-suspension",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -676,6 +706,7 @@
         {
           "id": "front-knuckle-bolt",
           "name": "Bolt between knuckle and strut",
+          "kind": "fasteners",
           "parent": "front-suspension",
           "quantity": {"value": 4, "source": "toyotaepc", "why": "Two per side. Thinner ones of three sizes exist to set the wheel’s angle"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -703,6 +734,7 @@
         {
           "id": "front-knuckle-nut",
           "name": "Nut between knuckle and strut",
+          "kind": "fasteners",
           "parent": "front-suspension",
           "quantity": {"value": 4, "source": "toyotaepc", "why": "Two per side"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -727,6 +759,7 @@
         {
           "id": "front-strut",
           "name": "Front strut: the tube with its spring seat",
+          "kind": "mechanisms",
           "parent": "front-suspension",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -785,6 +818,7 @@
         {
           "id": "front-strut-rod",
           "name": "Rod of the front strut",
+          "kind": "castings-and-machined",
           "parent": "front-suspension",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -796,6 +830,7 @@
         {
           "id": "front-strut-rod-nut",
           "name": "Nut on top of the strut’s rod",
+          "kind": "fasteners",
           "parent": "front-suspension",
           "quantity": {"value": 2, "source": "reasoning", "why": "One per side"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -820,6 +855,7 @@
         {
           "id": "front-strut-mount",
           "name": "Upper mount of the front strut",
+          "kind": "mechanisms",
           "parent": "front-suspension",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -832,6 +868,7 @@
         {
           "id": "front-strut-mount-nut",
           "name": "Nut of the strut’s upper mount",
+          "kind": "fasteners",
           "parent": "front-suspension",
           "quantity": {"value": 6, "source": "toyotaepc", "why": "Three per side"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -856,6 +893,7 @@
         {
           "id": "front-strut-bearing",
           "name": "Bearing below the strut’s upper mount",
+          "kind": "mechanisms",
           "parent": "front-suspension",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -873,6 +911,7 @@
         {
           "id": "front-spring-seat",
           "name": "Upper spring seat with the dust boot",
+          "kind": "soft-trim",
           "parent": "front-suspension",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -885,6 +924,7 @@
         {
           "id": "front-spring",
           "name": "Front spring",
+          "kind": "springs",
           "parent": "front-suspension",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -925,6 +965,7 @@
         {
           "id": "front-spring-pad",
           "name": "Rubber below the front spring",
+          "kind": "springs",
           "parent": "front-suspension",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -936,6 +977,7 @@
         {
           "id": "front-bump-stop",
           "name": "Bump stop of the front strut",
+          "kind": "covers-and-trims",
           "parent": "front-suspension",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -952,6 +994,7 @@
         {
           "id": "front-stabilizer-bar",
           "name": "Front stabilizer bar",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "front-suspension",
           "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -975,6 +1018,7 @@
         {
           "id": "front-stabilizer-bushing",
           "name": "Bushing of the stabilizer bar",
+          "kind": "bearings-pins-and-shims",
           "parent": "front-suspension",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -991,6 +1035,7 @@
         {
           "id": "front-stabilizer-link",
           "name": "Link between stabilizer bar and strut",
+          "kind": "mechanisms",
           "parent": "front-suspension",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1026,6 +1071,7 @@
         {
           "id": "front-stabilizer-link-nut",
           "name": "Nut of the stabilizer link",
+          "kind": "fasteners",
           "parent": "front-suspension",
           "quantity": {"value": 4, "source": "toyotaepc", "why": "Two per link"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1058,6 +1104,7 @@
         {
           "id": "rear-axle-beam",
           "name": "Rear axle beam, with both arms",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "rear-suspension",
           "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1103,6 +1150,7 @@
         {
           "id": "rear-axle-bushing",
           "name": "Bushing of the rear axle beam",
+          "kind": "bearings-pins-and-shims",
           "parent": "rear-suspension",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1119,6 +1167,7 @@
         {
           "id": "rear-axle-bolt",
           "name": "Bolt of the rear axle beam",
+          "kind": "fasteners",
           "parent": "rear-suspension",
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "One on each side in the drawing"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "Printed on the drawing for this version"},
@@ -1145,6 +1194,7 @@
         {
           "id": "rear-spring",
           "name": "Rear spring",
+          "kind": "springs",
           "parent": "rear-suspension",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1190,6 +1240,7 @@
         {
           "id": "rear-spring-lower-pad",
           "name": "Rubber below the rear spring",
+          "kind": "springs",
           "parent": "rear-suspension",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1205,6 +1256,7 @@
         {
           "id": "rear-spring-upper-pad",
           "name": "Rubber above the rear spring",
+          "kind": "springs",
           "parent": "rear-suspension",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1221,6 +1273,7 @@
         {
           "id": "rear-damper",
           "name": "Rear shock absorber",
+          "kind": "mechanisms",
           "parent": "rear-suspension",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1266,6 +1319,7 @@
         {
           "id": "rear-damper-cover",
           "name": "Cover and bump stop of the rear shock absorber",
+          "kind": "covers-and-trims",
           "parent": "rear-suspension",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1277,6 +1331,7 @@
         {
           "id": "rear-damper-mount",
           "name": "Upper mount of the rear shock absorber",
+          "kind": "mechanisms",
           "parent": "rear-suspension",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1288,6 +1343,7 @@
         {
           "id": "rear-damper-nut",
           "name": "Nut on top of the rear shock absorber",
+          "kind": "fasteners",
           "parent": "rear-suspension",
           "quantity": {"value": 2, "source": "reasoning", "why": "One per side"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "Printed on the drawing for this version"},
@@ -1311,6 +1367,7 @@
         {
           "id": "rear-damper-bolt",
           "name": "Lower bolt of the rear shock absorber",
+          "kind": "fasteners",
           "parent": "rear-suspension",
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "The drawing prints (2)"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "Printed on the drawing for this version"},
@@ -1337,6 +1394,7 @@
         {
           "id": "rear-damper-lower-nut",
           "name": "Nut on the rear shock absorber’s lower bolt",
+          "kind": "fasteners",
           "parent": "rear-suspension",
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "The drawing prints (2)"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "Printed on the drawing for this version"},
@@ -1368,6 +1426,7 @@
         {
           "id": "front-subframe",
           "name": "Front subframe",
+          "kind": "body-structure",
           "parent": "subframes-and-under-cover",
           "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1385,6 +1444,7 @@
         {
           "id": "subframe-front-bolt",
           "name": "Front bolt of the subframe",
+          "kind": "fasteners",
           "parent": "subframes-and-under-cover",
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "The drawing prints (2)"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "Printed on the drawing for this version"},
@@ -1411,6 +1471,7 @@
         {
           "id": "subframe-rear-bolt",
           "name": "Rear bolt of the subframe",
+          "kind": "fasteners",
           "parent": "subframes-and-under-cover",
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "The drawing prints (2)"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "Printed on the drawing for this version"},
@@ -1437,6 +1498,7 @@
         {
           "id": "front-subframe-brace",
           "name": "Plate below the subframe that holds the stabilizer bar",
+          "kind": "body-structure",
           "parent": "subframes-and-under-cover",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1449,6 +1511,7 @@
         {
           "id": "front-stabilizer-clamp",
           "name": "Clamp over the stabilizer bar’s bushing",
+          "kind": "clips-and-clamps",
           "parent": "subframes-and-under-cover",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "unknown", "source": "catalog-drawings", "why": "The drawing shows the bushing and no clamp. Something has to hold it down"},
@@ -1458,6 +1521,7 @@
         {
           "id": "subframe-brace-bolt",
           "name": "Bolt of the plate below the subframe",
+          "kind": "fasteners",
           "parent": "subframes-and-under-cover",
           "quantity": {"value": 8, "source": "catalog-drawings", "why": "The drawing prints (8) for both plates. Six are placed"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "Printed on the drawing for this version"},

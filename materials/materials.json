@@ -8,7 +8,10 @@
 		"mottle": { "use": "roughness", "tile": 0.06, "note": "cloudy patches of slightly rougher and smoother zinc or steel" },
 		"cast": { "use": "normal", "tile": 0.01, "note": "sand-cast skin: round bumps of all sizes" },
 		"grain": { "use": "normal", "tile": 0.012, "note": "the leather-like cells of molded trim" },
-		"turned": { "use": "normal", "tile": 0.008, "note": "fine grooves along u, which a lathe or a grinder leaves" }
+		"turned": { "use": "normal", "tile": 0.008, "note": "fine grooves along u, which a lathe or a grinder leaves" },
+		"loom": { "use": "normal", "tile": 0.012, "note": "the ribs of a corrugated sleeve, 3 mm apart, across v" },
+		"tape": { "use": "normal", "tile": 0.019, "note": "tape 19 mm wide, each turn half over the last" },
+		"weave": { "use": "normal", "tile": 0.012, "note": "cloth: threads 1 mm apart" }
 	},
 	"materials": {
 		"steel-bare": {
@@ -39,7 +42,7 @@
 		},
 		"aluminum-cast": {
 			"for": "cast housings: transaxle, engine block, inverter, brackets",
-			"color": [0.6, 0.605, 0.605], "metalness": 1, "roughness": 0.52, "texture": "cast", "textureStrength": 0.35,
+			"color": [0.6, 0.605, 0.605], "metalness": 1, "roughness": 0.52, "texture": "cast", "textureStrength": 0.18,
 			"sure": { "color": "guessed", "surface": "guessed" }, "source": "pb: aluminum, darkened by a third for oxide and the rough skin"
 		},
 		"aluminum-machined": {
@@ -118,6 +121,27 @@
 			"for": "high-voltage cables and their corrugated sleeve",
 			"color": [0.8, 0.135, 0.028], "metalness": 0, "roughness": 0.5,
 			"sure": { "color": "photos", "surface": "photos" }, "source": "battery-photos: paler and duller than the plugs"
+		},
+		"loom-orange": {
+			"for": "a high-voltage sleeve that nobody sees up close: its ribs are a texture. details.loom takes it by itself",
+			"color": [0.8, 0.135, 0.028], "metalness": 0, "roughness": 0.5, "texture": "loom", "ownUv": true,
+			"light": { "color": [0.72, 0.115, 0.024] },
+			"sure": { "color": "photos", "surface": "photos" }, "source": "battery-photos: as cable-orange. Light: darker, for the grooves that it lacks"
+		},
+		"loom-black": {
+			"for": "a black corrugated sleeve that nobody sees up close: its ribs are a texture. details.loom takes it by itself",
+			"color": [0.024, 0.024, 0.025], "metalness": 0, "roughness": 0.46, "texture": "loom", "ownUv": true,
+			"sure": { "color": "photos", "surface": "guessed" }, "source": "battery-photos: the black sleeves beside the orange ones"
+		},
+		"tape-black": {
+			"for": "wires wrapped in black vinyl tape",
+			"color": [0.018, 0.018, 0.019], "metalness": 0, "roughness": 0.4, "texture": "tape", "ownUv": true,
+			"sure": { "color": "photos", "surface": "guessed" }, "source": "engine-bay-photos and battery-photos: duller than plastic, brighter than rubber"
+		},
+		"tape-cloth": {
+			"for": "woven tape around wires, and cloth sleeves",
+			"color": [0.022, 0.022, 0.023], "metalness": 0, "roughness": 0.85, "texture": "weave", "textureStrength": 0.7, "ownUv": true,
+			"sure": { "color": "guessed", "surface": "guessed" }, "source": "no source yet"
 		},
 		"rubber": {
 			"for": "hoses, bushings, seals, black cables, wiper blades",

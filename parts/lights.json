@@ -11,6 +11,7 @@
         {
           "id": "headlamp",
           "name": "Headlamp: its clear cover",
+          "kind": "lamps",
           "parent": "front-lights",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -22,6 +23,7 @@
         {
           "id": "headlamp-housing",
           "name": "Dark housing of the headlamp",
+          "kind": "lamps",
           "parent": "headlamp",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -31,6 +33,7 @@
         {
           "id": "headlamp-projector",
           "name": "Round lens of the headlamp, for low and high beam",
+          "kind": "lamps",
           "parent": "headlamp",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -40,6 +43,7 @@
         {
           "id": "headlamp-light-guide",
           "name": "Light strip along the headlamp’s upper edge",
+          "kind": "lamps",
           "parent": "headlamp",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -49,6 +53,7 @@
         {
           "id": "headlamp-reflector",
           "name": "Chromed shells in the headlamp",
+          "kind": "lamps",
           "parent": "headlamp",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -58,6 +63,7 @@
         {
           "id": "front-turn-signal",
           "name": "Front turn signal in the headlamp",
+          "kind": "lamps",
           "parent": "headlamp",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -67,6 +73,7 @@
         {
           "id": "front-fog-lamp",
           "name": "Front fog lamp: its glass",
+          "kind": "lamps",
           "parent": "front-lights",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -79,6 +86,7 @@
         {
           "id": "front-fog-lamp-reflector",
           "name": "Bowl of the front fog lamp",
+          "kind": "lamps",
           "parent": "front-fog-lamp",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -88,6 +96,7 @@
         {
           "id": "daytime-lamp",
           "name": "LED strip in the slot beside the fog lamp: its cover",
+          "kind": "lamps",
           "parent": "front-lights",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -99,6 +108,7 @@
         {
           "id": "daytime-lamp-leds",
           "name": "Its five LEDs",
+          "kind": "lamps",
           "parent": "daytime-lamp",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -116,6 +126,7 @@
         {
           "id": "tail-lamp",
           "name": "Tail lamp: its red upper field",
+          "kind": "lamps",
           "parent": "rear-lights",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -128,6 +139,7 @@
         {
           "id": "tail-lamp-clear-field",
           "name": "The clear lower field of the tail lamp",
+          "kind": "lamps",
           "parent": "tail-lamp",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -137,6 +149,7 @@
         {
           "id": "tail-lamp-inside",
           "name": "What’s behind the tail lamp’s cover",
+          "kind": "lamps",
           "parent": "tail-lamp",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -146,6 +159,7 @@
         {
           "id": "rear-fog-lamp",
           "name": "Rear fog lamp, on the left only",
+          "kind": "lamps",
           "parent": "tail-lamp",
           "quantity": {"value": 1, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -155,6 +169,7 @@
         {
           "id": "reversing-lamp",
           "name": "Reversing lamp, on the right only",
+          "kind": "lamps",
           "parent": "tail-lamp",
           "quantity": {"value": 1, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -164,6 +179,7 @@
         {
           "id": "high-stop-lamp",
           "name": "Stop lamp in the spoiler",
+          "kind": "lamps",
           "parent": "rear-lights",
           "quantity": {"value": 1, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -175,6 +191,7 @@
         {
           "id": "rear-reflector",
           "name": "Red reflector in the rear bumper",
+          "kind": "lamps",
           "parent": "rear-lights",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -186,6 +203,7 @@
         {
           "id": "license-plate-lamp",
           "name": "Lamps over the rear plate",
+          "kind": "lamps",
           "parent": "rear-lights",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -205,6 +223,7 @@
         {
           "id": "mirror-turn-signal",
           "name": "Turn signal in the door mirror",
+          "kind": "lamps",
           "parent": "side-lights",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},

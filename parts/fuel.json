@@ -11,6 +11,7 @@
         {
           "id": "fuel-tank",
           "name": "Fuel tank",
+          "kind": "covers-and-trims",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -42,6 +43,7 @@
         {
           "id": "fuel-tank-breather",
           "name": "Breather hose of the tank",
+          "kind": "hoses-and-pipes",
           "parent": "fuel-tank",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "fuel-tank-photos", "why": "It comes with the tank, and photos of used tanks show it"},
@@ -54,6 +56,7 @@
         {
           "id": "fuel-tank-pad",
           "name": "Foam pad on the tank",
+          "kind": "soft-trim",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 4, "source": "fuel-tank-photos"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -66,6 +69,7 @@
         {
           "id": "fuel-tank-band-left",
           "name": "Left band under the tank",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -85,6 +89,7 @@
         {
           "id": "fuel-tank-band-left-strip",
           "name": "Rubber strip on the left band",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "fuel-tank-band-left",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -96,6 +101,7 @@
         {
           "id": "fuel-tank-band-left-bolt",
           "name": "Bolt of the left band",
+          "kind": "fasteners",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -123,6 +129,7 @@
         {
           "id": "fuel-tank-band-right",
           "name": "Right band under the tank",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -142,6 +149,7 @@
         {
           "id": "fuel-tank-band-right-strip",
           "name": "Rubber strip on the right band",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "fuel-tank-band-right",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -153,6 +161,7 @@
         {
           "id": "fuel-tank-band-right-bolt",
           "name": "Bolt of the right band",
+          "kind": "fasteners",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -180,6 +189,7 @@
         {
           "id": "fuel-tank-shield",
           "name": "Heat shield under the tank",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -199,6 +209,7 @@
         {
           "id": "fuel-tank-shield-clip",
           "name": "Push nut of the heat shield",
+          "kind": "fasteners",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 4, "source": "fuel-tank-photos"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -219,6 +230,7 @@
         {
           "id": "fuel-tank-ring",
           "name": "Ring that holds the pump",
+          "kind": "castings-and-machined",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -247,6 +259,7 @@
         {
           "id": "fuel-tank-gasket",
           "name": "Gasket of the pump’s opening",
+          "kind": "seals-and-gaskets",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -259,6 +272,7 @@
         {
           "id": "fuel-pump-plate",
           "name": "Lid of the pump’s opening, with its frame",
+          "kind": "covers-and-trims",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -286,6 +300,7 @@
         {
           "id": "fuel-canister",
           "name": "Vapor canister",
+          "kind": "sealed-units",
           "parent": "fuel-pump-plate",
           "quantity": {"value": 1, "source": "reasoning catalog-drawings"},
           "applies": {
@@ -302,6 +317,7 @@
         {
           "id": "fuel-filter",
           "name": "Fuel filter",
+          "kind": "sealed-units",
           "parent": "fuel-pump-plate",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "It comes with the lid, and the drawing shows it as a cup with a white top"},
@@ -314,6 +330,7 @@
         {
           "id": "fuel-pump",
           "name": "Fuel pump, with its strainer",
+          "kind": "sealed-units",
           "parent": "fuel-pump-plate",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -327,6 +344,7 @@
         {
           "id": "fuel-pump-spacer",
           "name": "Rubber ring on the pump",
+          "kind": "bearings-pins-and-shims",
           "parent": "fuel-pump-plate",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -339,6 +357,7 @@
         {
           "id": "fuel-pump-o-ring",
           "name": "O-ring on the pump",
+          "kind": "seals-and-gaskets",
           "parent": "fuel-pump-plate",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -350,6 +369,7 @@
         {
           "id": "fuel-pressure-regulator",
           "name": "Pressure regulator",
+          "kind": "mechanisms",
           "parent": "fuel-pump-plate",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -362,6 +382,7 @@
         {
           "id": "fuel-suction-support",
           "name": "Clip around the filter",
+          "kind": "sealed-units",
           "parent": "fuel-pump-plate",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -373,6 +394,7 @@
         {
           "id": "fuel-pump-cup",
           "name": "Cup around the pump",
+          "kind": "sealed-units",
           "parent": "fuel-pump-plate",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing shows it as the module’s lowest part"},
@@ -385,6 +407,7 @@
         {
           "id": "fuel-level-sender",
           "name": "Fuel level sender",
+          "kind": "sealed-units",
           "parent": "fuel-pump-plate",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -397,6 +420,7 @@
         {
           "id": "fuel-level-arm",
           "name": "Float of the level sender",
+          "kind": "mechanisms",
           "parent": "fuel-level-sender",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "It comes with the sender"},
@@ -425,6 +449,7 @@
         {
           "id": "fuel-pump-harness",
           "name": "Wires inside the tank",
+          "kind": "wires-and-connectors",
           "parent": "fuel-pump-plate",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -436,6 +461,7 @@
         {
           "id": "fuel-filler-hose",
           "name": "Hose between tank and filler",
+          "kind": "hoses-and-pipes",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -449,6 +475,7 @@
         {
           "id": "fuel-filler-hose-clamp",
           "name": "Clamp of the filler hose",
+          "kind": "clips-and-clamps",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -460,6 +487,7 @@
         {
           "id": "fuel-filler-pipe",
           "name": "Filler pipe, with its breather",
+          "kind": "hoses-and-pipes",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -478,6 +506,7 @@
         {
           "id": "fuel-breather-thin",
           "name": "Thin breather of the canister",
+          "kind": "hoses-and-pipes",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -490,6 +519,7 @@
         {
           "id": "fuel-canister-hose",
           "name": "Canister’s air hose",
+          "kind": "hoses-and-pipes",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -502,6 +532,7 @@
         {
           "id": "fuel-breather-clamp",
           "name": "Clamp of the breather hose",
+          "kind": "clips-and-clamps",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -512,6 +543,7 @@
         {
           "id": "fuel-cap",
           "name": "Fuel cap",
+          "kind": "castings-and-machined",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -534,6 +566,7 @@
         {
           "id": "fuel-cap-gasket",
           "name": "Gasket of the fuel cap",
+          "kind": "seals-and-gaskets",
           "parent": "fuel-cap",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -545,6 +578,7 @@
         {
           "id": "fuel-cap-tether",
           "name": "Cord of the fuel cap",
+          "kind": "mechanisms",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "nhtsa-underbody-far", "why": "A crash lab’s photo of an open lid shows it"},
@@ -556,6 +590,7 @@
         {
           "id": "fuel-filler-shield",
           "name": "Rubber cup around the filler’s end",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -568,6 +603,7 @@
         {
           "id": "fuel-filler-shield-ring",
           "name": "Wire ring of the rubber cup",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -579,6 +615,7 @@
         {
           "id": "fuel-filler-clamp",
           "name": "Holder of the filler pipes, in front",
+          "kind": "clips-and-clamps",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -590,6 +627,7 @@
         {
           "id": "fuel-breather-holder",
           "name": "Holder of the filler pipes, at the rear",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -601,6 +639,7 @@
         {
           "id": "fuel-filler-support-lower",
           "name": "Lower bracket of the filler pipe",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -612,6 +651,7 @@
         {
           "id": "fuel-filler-support-upper",
           "name": "Upper bracket of the filler pipe",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -623,6 +663,7 @@
         {
           "id": "fuel-filler-protector",
           "name": "Stone guard of the filler pipe",
+          "kind": "covers-and-trims",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -635,6 +676,7 @@
         {
           "id": "fuel-tank-tube",
           "name": "Fuel tube on the tank",
+          "kind": "hoses-and-pipes",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -647,6 +689,7 @@
         {
           "id": "fuel-tank-tube-lock",
           "name": "Quick connector of the fuel tube",
+          "kind": "wires-and-connectors",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "It comes with the tube"},
@@ -658,6 +701,7 @@
         {
           "id": "fuel-tube-clip",
           "name": "Clip that locks the tube on the pump",
+          "kind": "clips-and-clamps",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -671,6 +715,7 @@
         {
           "id": "fuel-tank-vapor-tube",
           "name": "Vapor tube on the tank",
+          "kind": "hoses-and-pipes",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -683,6 +728,7 @@
         {
           "id": "fuel-main-line",
           "name": "Fuel line to the engine",
+          "kind": "hoses-and-pipes",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -696,6 +742,7 @@
         {
           "id": "fuel-vapor-line",
           "name": "Vapor line to the engine",
+          "kind": "hoses-and-pipes",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -709,6 +756,7 @@
         {
           "id": "fuel-line-holder",
           "name": "Holder of the lines, middle",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 3, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -720,6 +768,7 @@
         {
           "id": "fuel-line-holder-front",
           "name": "Holder of the lines, front",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -731,6 +780,7 @@
         {
           "id": "fuel-line-holder-rear",
           "name": "Holder of the lines, rear",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -742,6 +792,7 @@
         {
           "id": "fuel-line-holder-bay",
           "name": "Holder of the lines, behind the engine",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -753,6 +804,7 @@
         {
           "id": "fuel-lid-lever",
           "name": "Lever that opens the fuel lid",
+          "kind": "mechanisms",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -774,6 +826,7 @@
         {
           "id": "fuel-lid-pin",
           "name": "Pin that holds the fuel lid",
+          "kind": "bearings-pins-and-shims",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "nhtsa-underbody-far", "why": "The end of the cable. A crash lab’s photo shows it at the bowl’s rear edge"},
@@ -794,6 +847,7 @@
         {
           "id": "fuel-lid-retainer",
           "name": "Retainer of the lid’s pin",
+          "kind": "clips-and-clamps",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -805,6 +859,7 @@
         {
           "id": "fuel-lid-cable",
           "name": "Cable from the lever to the lid",
+          "kind": "wires-and-connectors",
           "parent": "fuel-tank-and-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},

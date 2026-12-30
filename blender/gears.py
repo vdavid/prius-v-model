@@ -86,6 +86,7 @@ def helical(geo, mat, gear, z0, z1, other, place, hand=1, rows=8, middle=None, c
     open, a `revolve` with None can go on. `middle` is the height where the teeth stand as `gear.at` says, and `hand` 1 leans them like a
     right-hand thread.
     """
+    geo.details.update(['teeth'])
     middle = (z0 + z1) / 2 if middle is None else middle
     verts, faces = [], []
     n = len(gear.outline())
@@ -114,6 +115,7 @@ def bevel(geo, mat, teeth, others, outer, inner, place, at=0.0, play=0.05, steps
     A straight bevel gear for shafts at a right angle, with the point where both axes meet at z = 0, and its teeth at z > 0. `outer` and `inner`
     are how far its teeth reach from that point. Its tooth shape is that of a flat gear rolled onto the cone's back, as gear books do it.
     """
+    geo.details.update(['teeth'])
     cone = math.atan(teeth / others)
     module = 2 * outer * math.sin(cone) / teeth
     flat = teeth / math.cos(cone)

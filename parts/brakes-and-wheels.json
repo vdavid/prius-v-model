@@ -11,6 +11,7 @@
         {
           "id": "wheel-summer",
           "name": "Summer wheel, 16-inch alloy with ten spokes",
+          "kind": "castings-and-machined",
           "parent": "wheels-and-hubs",
           "quantity": {"value": 4, "source": "reasoning", "why": "One per wheel"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -39,6 +40,7 @@
         {
           "id": "wheel-cover",
           "name": "Silver cover over the summer wheel",
+          "kind": "covers-and-trims",
           "parent": "wheel-summer",
           "quantity": {"value": 4, "source": "reasoning", "why": "One per wheel"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -53,6 +55,7 @@
         {
           "id": "tire",
           "name": "Summer tire, Bridgestone Turanza T005 205/60R16 92H",
+          "kind": "castings-and-machined",
           "parent": "wheel-summer",
           "quantity": {"value": 4, "source": "reasoning", "why": "One per wheel"},
           "applies": {"value": "yes", "source": "this-car", "why": "On the car since 2025"},
@@ -84,6 +87,7 @@
         {
           "id": "wheel-winter",
           "name": "Winter wheel, 16-inch alloy with five wide spokes",
+          "kind": "castings-and-machined",
           "parent": "wheels-and-hubs",
           "quantity": {"value": 4, "source": "reasoning", "why": "One per wheel"},
           "applies": {"value": "yes", "source": "this-car", "why": "On the car in winter"},
@@ -104,6 +108,7 @@
         {
           "id": "tire-winter",
           "name": "Winter tire, Continental WinterContact TS 870 P 205/60R16 92H",
+          "kind": "castings-and-machined",
           "parent": "wheel-winter",
           "quantity": {"value": 4, "source": "reasoning", "why": "One per wheel"},
           "applies": {"value": "yes", "source": "this-car", "why": "On the car in winter, since 2024"},
@@ -121,6 +126,7 @@
         {
           "id": "wheel-nut",
           "name": "Wheel nut",
+          "kind": "fasteners",
           "parent": "wheels-and-hubs",
           "quantity": {"value": 20, "source": "brembo reasoning", "why": "Five holes in each disc, four wheels"},
           "applies": {"value": "yes", "source": "catalog", "why": "For the alloy wheels: the catalog’s type A, which goes with the 16-inch wheel"},
@@ -176,6 +182,7 @@
         {
           "id": "hub-bolt",
           "name": "Hub bolt, which the wheel nut goes on",
+          "kind": "fasteners",
           "parent": "wheels-and-hubs",
           "quantity": {"value": 20, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -201,6 +208,7 @@
         {
           "id": "front-hub",
           "name": "Front hub with its bearing",
+          "kind": "castings-and-machined",
           "parent": "wheels-and-hubs",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -229,6 +237,7 @@
         {
           "id": "front-hub-body-bolt",
           "name": "Bolt of the front hub, from behind the knuckle",
+          "kind": "fasteners",
           "parent": "wheels-and-hubs",
           "quantity": {"value": 8, "source": "catalog-drawings", "why": "The drawing prints (8)"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "Printed on the drawing for this version"},
@@ -260,6 +269,7 @@
         {
           "id": "rear-hub",
           "name": "Rear hub with its bearing",
+          "kind": "castings-and-machined",
           "parent": "wheels-and-hubs",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -289,6 +299,7 @@
         {
           "id": "rear-hub-bearing-bolt",
           "name": "Bolt of the rear hub",
+          "kind": "fasteners",
           "parent": "wheels-and-hubs",
           "quantity": {"value": 8, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -312,6 +323,7 @@
         {
           "id": "drive-shaft-nut",
           "name": "Nut on the end of the front drive shaft",
+          "kind": "fasteners",
           "parent": "wheels-and-hubs",
           "quantity": {"value": 2, "source": "reasoning", "why": "One per front wheel"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -338,6 +350,7 @@
         {
           "id": "tire-valve",
           "name": "Tire valve with the pressure sensor",
+          "kind": "castings-and-machined",
           "parent": "wheels-and-hubs",
           "quantity": {"value": 4, "source": "reasoning", "why": "One per wheel"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -348,6 +361,7 @@
         {
           "id": "tire-valve-cap",
           "name": "Tire valve cap",
+          "kind": "castings-and-machined",
           "parent": "wheels-and-hubs",
           "quantity": {"value": 4, "source": "reasoning", "why": "One per wheel"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -367,6 +381,7 @@
         {
           "id": "front-brake-disc",
           "name": "Front brake disc",
+          "kind": "castings-and-machined",
           "parent": "front-brakes",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -443,6 +458,7 @@
         {
           "id": "front-brake-pad",
           "name": "Front brake pad",
+          "kind": "castings-and-machined",
           "parent": "front-brakes",
           "quantity": {"value": 4, "source": "reasoning", "why": "Two per wheel"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -552,6 +568,7 @@
         {
           "id": "front-caliper",
           "name": "Front caliper",
+          "kind": "castings-and-machined",
           "parent": "front-brakes",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -594,6 +611,7 @@
         {
           "id": "front-caliper-piston",
           "name": "Front caliper’s piston",
+          "kind": "castings-and-machined",
           "parent": "front-caliper",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -632,6 +650,7 @@
         {
           "id": "front-piston-boot",
           "name": "Rubber boot around the front piston",
+          "kind": "seals-and-gaskets",
           "parent": "front-caliper",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "Part of a kit that the catalog fits to this version"},
@@ -645,6 +664,7 @@
         {
           "id": "front-caliper-bolt",
           "name": "Bolt of the front caliper, into its slide pin",
+          "kind": "fasteners",
           "parent": "front-brakes",
           "quantity": {"value": 4, "source": "catalog-drawings", "why": "Two per caliper"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -673,6 +693,7 @@
         {
           "id": "front-slide-pin-1",
           "name": "Front caliper’s slide pin, plain",
+          "kind": "bearings-pins-and-shims",
           "parent": "front-brakes",
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "One per caliper"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -685,6 +706,7 @@
         {
           "id": "front-slide-pin-2",
           "name": "Front caliper’s slide pin with a bushing",
+          "kind": "bearings-pins-and-shims",
           "parent": "front-brakes",
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "One per caliper"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -697,6 +719,7 @@
         {
           "id": "front-slide-boot",
           "name": "Rubber boot of a front slide pin",
+          "kind": "seals-and-gaskets",
           "parent": "front-brakes",
           "quantity": {"value": 4, "source": "catalog-drawings", "why": "One per pin"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -709,6 +732,7 @@
         {
           "id": "front-caliper-bracket",
           "name": "Bracket that holds the front caliper",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "front-brakes",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -723,6 +747,7 @@
         {
           "id": "front-bracket-bolt",
           "name": "Bolt of the front caliper’s bracket",
+          "kind": "fasteners",
           "parent": "front-brakes",
           "quantity": {"value": 4, "source": "catalog-drawings", "why": "Two per bracket"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -746,6 +771,7 @@
         {
           "id": "front-pad-clip-1",
           "name": "Front pad clip, first kind",
+          "kind": "clips-and-clamps",
           "parent": "front-brakes",
           "quantity": {"value": 4, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -757,6 +783,7 @@
         {
           "id": "front-pad-clip-2",
           "name": "Front pad clip, second kind",
+          "kind": "clips-and-clamps",
           "parent": "front-brakes",
           "quantity": {"value": 4, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -768,6 +795,7 @@
         {
           "id": "front-pad-shim",
           "name": "Thin plate on the back of a front pad, against squealing",
+          "kind": "bearings-pins-and-shims",
           "parent": "front-brakes",
           "quantity": {"value": 8, "source": "catalog-drawings", "why": "Two layers per pad, drawn as one"},
           "applies": {"value": "yes", "source": "catalog", "why": "Part of a kit that the catalog fits to this version"},
@@ -779,6 +807,7 @@
         {
           "id": "front-pad-wear-plate",
           "name": "Metal tab that squeals when a front pad is worn",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "front-brakes",
           "quantity": {"value": 4, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -789,6 +818,7 @@
         {
           "id": "front-bleeder",
           "name": "Bleeder screw of the front caliper",
+          "kind": "fasteners",
           "parent": "front-brakes",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -812,6 +842,7 @@
         {
           "id": "front-bleeder-cap",
           "name": "Cap of the front bleeder screw",
+          "kind": "castings-and-machined",
           "parent": "front-brakes",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -823,6 +854,7 @@
         {
           "id": "front-brake-hose",
           "name": "Front brake hose, from the caliper up to the strut",
+          "kind": "hoses-and-pipes",
           "parent": "front-brakes",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "reasoning", "why": "Every caliper has one"},
@@ -836,6 +868,7 @@
         {
           "id": "front-hose-bolt",
           "name": "Hollow bolt of the front brake hose",
+          "kind": "fasteners",
           "parent": "front-brakes",
           "quantity": {"value": 2, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "toyotaepc", "why": "Listed for this car"},
@@ -857,6 +890,7 @@
         {
           "id": "front-dust-shield",
           "name": "Splash shield behind the front disc",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "front-brakes",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -884,6 +918,7 @@
         {
           "id": "rear-brake-disc",
           "name": "Rear brake disc, with the parking brake’s drum inside",
+          "kind": "castings-and-machined",
           "parent": "rear-brakes",
           "quantity": {"value": 2, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -956,6 +991,7 @@
         {
           "id": "rear-disc-plug",
           "name": "Rubber plug in the rear disc, over the parking brake’s adjuster",
+          "kind": "clips-and-clamps",
           "parent": "rear-brake-disc",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -970,6 +1006,7 @@
         {
           "id": "rear-brake-pad",
           "name": "Rear brake pad",
+          "kind": "castings-and-machined",
           "parent": "rear-brakes",
           "quantity": {"value": 4, "source": "reasoning", "why": "Two per wheel"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1086,6 +1123,7 @@
         {
           "id": "rear-pad-shim",
           "name": "Thin plate on the back of a rear pad, against squealing",
+          "kind": "bearings-pins-and-shims",
           "parent": "rear-brakes",
           "quantity": {"value": 8, "source": "catalog-drawings", "why": "Two layers per pad, drawn as one"},
           "applies": {"value": "yes", "source": "catalog", "why": "Part of a kit that the catalog fits to this version"},
@@ -1097,6 +1135,7 @@
         {
           "id": "rear-pad-clip",
           "name": "Rear pad clip",
+          "kind": "clips-and-clamps",
           "parent": "rear-brakes",
           "quantity": {"value": 8, "source": "catalog-drawings", "why": "Four per wheel"},
           "applies": {"value": "yes", "source": "catalog", "why": "Part of a kit that the catalog fits to this version"},
@@ -1108,6 +1147,7 @@
         {
           "id": "rear-caliper",
           "name": "Rear caliper",
+          "kind": "castings-and-machined",
           "parent": "rear-brakes",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1151,6 +1191,7 @@
         {
           "id": "rear-caliper-piston",
           "name": "Rear caliper’s piston",
+          "kind": "castings-and-machined",
           "parent": "rear-caliper",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1181,6 +1222,7 @@
         {
           "id": "rear-piston-boot",
           "name": "Rubber boot around the rear piston",
+          "kind": "castings-and-machined",
           "parent": "rear-caliper",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "Part of a kit that the catalog fits to this version"},
@@ -1194,6 +1236,7 @@
         {
           "id": "rear-caliper-bolt",
           "name": "Bolt of the rear caliper, into its slide pin",
+          "kind": "fasteners",
           "parent": "rear-brakes",
           "quantity": {"value": 4, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1224,6 +1267,7 @@
         {
           "id": "rear-slide-pin",
           "name": "Rear caliper’s slide pin",
+          "kind": "bearings-pins-and-shims",
           "parent": "rear-brakes",
           "quantity": {"value": 4, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1235,6 +1279,7 @@
         {
           "id": "rear-slide-boot",
           "name": "Rubber boot of a rear slide pin",
+          "kind": "seals-and-gaskets",
           "parent": "rear-brakes",
           "quantity": {"value": 4, "source": "catalog-drawings", "why": "One per pin"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1247,6 +1292,7 @@
         {
           "id": "rear-caliper-bracket",
           "name": "Bracket that holds the rear caliper",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "rear-brakes",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1262,6 +1308,7 @@
         {
           "id": "rear-bracket-bolt",
           "name": "Bolt of the rear caliper’s bracket",
+          "kind": "fasteners",
           "parent": "rear-brakes",
           "quantity": {"value": 4, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1297,6 +1344,7 @@
         {
           "id": "rear-bleeder",
           "name": "Bleeder screw of the rear caliper",
+          "kind": "fasteners",
           "parent": "rear-brakes",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1320,6 +1368,7 @@
         {
           "id": "rear-bleeder-cap",
           "name": "Cap of the rear bleeder screw",
+          "kind": "castings-and-machined",
           "parent": "rear-brakes",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1331,6 +1380,7 @@
         {
           "id": "rear-brake-hose",
           "name": "Rear brake hose, from the axle to the caliper",
+          "kind": "hoses-and-pipes",
           "parent": "rear-brakes",
           "quantity": {"value": 2, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "reasoning", "why": "Every caliper has one"},
@@ -1346,6 +1396,7 @@
         {
           "id": "rear-hose-bolt",
           "name": "Hollow bolt of the rear brake hose",
+          "kind": "fasteners",
           "parent": "rear-brakes",
           "quantity": {"value": 2, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "toyotaepc", "why": "Listed for this car"},
@@ -1376,6 +1427,7 @@
         {
           "id": "parking-brake-shoe-front",
           "name": "Parking brake shoe, first of a pair",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "parking-brake",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1427,6 +1479,7 @@
         {
           "id": "parking-brake-shoe-rear",
           "name": "Parking brake shoe, second of a pair",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "parking-brake",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1479,6 +1532,7 @@
         {
           "id": "parking-brake-lever",
           "name": "Lever that spreads the shoes",
+          "kind": "mechanisms",
           "parent": "parking-brake",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1507,6 +1561,7 @@
         {
           "id": "parking-brake-strut",
           "name": "Strut between the shoes",
+          "kind": "mechanisms",
           "parent": "parking-brake",
           "quantity": {"value": 2, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1519,6 +1574,7 @@
         {
           "id": "parking-brake-adjuster",
           "name": "Star wheel that adjusts the shoes",
+          "kind": "castings-and-machined",
           "parent": "parking-brake",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1541,6 +1597,7 @@
         {
           "id": "parking-brake-plate",
           "name": "Backing plate",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "parking-brake",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1552,6 +1609,7 @@
         {
           "id": "parking-brake-hold-spring",
           "name": "Spring that holds a shoe to the plate",
+          "kind": "springs",
           "parent": "parking-brake",
           "quantity": {"value": 4, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1563,6 +1621,7 @@
         {
           "id": "parking-brake-hold-pin",
           "name": "Pin of the hold-down spring",
+          "kind": "bearings-pins-and-shims",
           "parent": "parking-brake",
           "quantity": {"value": 4, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1573,6 +1632,7 @@
         {
           "id": "parking-brake-return-spring-1",
           "name": "Return spring of the shoes, first",
+          "kind": "springs",
           "parent": "parking-brake",
           "quantity": {"value": 2, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1584,6 +1644,7 @@
         {
           "id": "parking-brake-return-spring-2",
           "name": "Return spring of the shoes, second",
+          "kind": "springs",
           "parent": "parking-brake",
           "quantity": {"value": 2, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1596,6 +1657,7 @@
         {
           "id": "parking-brake-return-spring-3",
           "name": "Return spring of the shoes, third",
+          "kind": "springs",
           "parent": "parking-brake",
           "quantity": {"value": 2, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1607,6 +1669,7 @@
         {
           "id": "parking-brake-cable-rear-right",
           "name": "Rear parking brake cable, right side",
+          "kind": "wires-and-connectors",
           "parent": "parking-brake",
           "quantity": {"value": 1, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1623,6 +1686,7 @@
         {
           "id": "parking-brake-cable-rear-left",
           "name": "Rear parking brake cable, left side",
+          "kind": "wires-and-connectors",
           "parent": "parking-brake",
           "quantity": {"value": 1, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1639,6 +1703,7 @@
         {
           "id": "parking-brake-rear-wire",
           "name": "Rear cable’s wire, with the end that hooks into the lever",
+          "kind": "wires-and-connectors",
           "parent": "parking-brake",
           "quantity": {"value": 2, "source": "reasoning"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -1660,6 +1725,7 @@
         {
           "id": "parking-cable-spring",
           "name": "Spring around that wire, which lets the lever go back",
+          "kind": "springs",
           "parent": "parking-brake",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -1671,6 +1737,7 @@
         {
           "id": "parking-cable-saddle",
           "name": "Band that holds a rear cable",
+          "kind": "clips-and-clamps",
           "parent": "parking-brake",
           "quantity": {"value": 10, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -1692,6 +1759,7 @@
         {
           "id": "parking-brake-cable-rear-bolt",
           "name": "Bolt of the rear cables",
+          "kind": "fasteners",
           "parent": "parking-brake",
           "quantity": {"value": 10, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -1733,6 +1801,7 @@
         {
           "id": "parking-cable-bolt-plate",
           "name": "Bolt of a rear cable at the backing plate",
+          "kind": "fasteners",
           "parent": "parking-brake",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -1763,6 +1832,7 @@
         {
           "id": "brake-pedal-bracket",
           "name": "Bracket of the brake pedal",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1782,6 +1852,7 @@
         {
           "id": "brake-pedal",
           "name": "Brake pedal",
+          "kind": "mechanisms",
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -1802,6 +1873,7 @@
         {
           "id": "brake-pedal-pad",
           "name": "Rubber on the brake pedal",
+          "kind": "soft-trim",
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1814,6 +1886,7 @@
         {
           "id": "brake-pedal-pin",
           "name": "Pin between the brake pedal and the booster’s rod",
+          "kind": "bearings-pins-and-shims",
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1835,6 +1908,7 @@
         {
           "id": "brake-pedal-pin-clip",
           "name": "Clip of that pin",
+          "kind": "clips-and-clamps",
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1847,6 +1921,7 @@
         {
           "id": "brake-pedal-spring",
           "name": "Return spring of the brake pedal",
+          "kind": "springs",
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1859,6 +1934,7 @@
         {
           "id": "brake-stroke-sensor",
           "name": "Sensor that measures how far the brake pedal is pressed",
+          "kind": "sealed-units",
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1873,6 +1949,7 @@
         {
           "id": "brake-stroke-lever",
           "name": "Lever of the stroke sensor",
+          "kind": "mechanisms",
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -1894,6 +1971,7 @@
         {
           "id": "brake-stroke-sensor-nut",
           "name": "Nut of the stroke sensor",
+          "kind": "fasteners",
           "parent": "foot-controls",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -1915,6 +1993,7 @@
         {
           "id": "stop-lamp-switch",
           "name": "Stop lamp switch",
+          "kind": "sealed-units",
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1927,6 +2006,7 @@
         {
           "id": "brake-pedal-top-bolt",
           "name": "Bolt of the brake pedal’s bracket, up into the cowl",
+          "kind": "fasteners",
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -1955,6 +2035,7 @@
         {
           "id": "accelerator-body",
           "name": "Accelerator’s housing with its sensor",
+          "kind": "sealed-units",
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1968,6 +2049,7 @@
         {
           "id": "accelerator-pedal",
           "name": "Accelerator",
+          "kind": "castings-and-machined",
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -1989,6 +2071,7 @@
         {
           "id": "accelerator-bolt",
           "name": "Bolt of the accelerator",
+          "kind": "fasteners",
           "parent": "foot-controls",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -2010,6 +2093,7 @@
         {
           "id": "parking-brake-pedal-bracket",
           "name": "Bracket of the parking brake’s pedal",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2022,6 +2106,7 @@
         {
           "id": "parking-brake-pedal",
           "name": "Parking brake pedal",
+          "kind": "mechanisms",
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "toyota-uk-2020", "why": "Foot-operated"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -2043,6 +2128,7 @@
         {
           "id": "parking-brake-pedal-pad",
           "name": "Rubber on the parking brake’s pedal",
+          "kind": "soft-trim",
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2054,6 +2140,7 @@
         {
           "id": "parking-brake-pedal-spring",
           "name": "Spring that lifts the parking brake’s pedal",
+          "kind": "springs",
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -2066,6 +2153,7 @@
         {
           "id": "parking-brake-switch",
           "name": "Switch that lights the parking brake’s lamp",
+          "kind": "sealed-units",
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2078,6 +2166,7 @@
         {
           "id": "parking-brake-pedal-bolt",
           "name": "Bolt of the parking brake’s pedal",
+          "kind": "fasteners",
           "parent": "foot-controls",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -2099,6 +2188,7 @@
         {
           "id": "parking-brake-pedal-nut",
           "name": "Nut of the parking brake’s pedal",
+          "kind": "fasteners",
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -2120,6 +2210,7 @@
         {
           "id": "parking-brake-cable-front",
           "name": "Front parking brake cable",
+          "kind": "wires-and-connectors",
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2132,6 +2223,7 @@
         {
           "id": "parking-brake-front-wire",
           "name": "Front cable’s threaded end, in the pedal’s lever",
+          "kind": "wires-and-connectors",
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -2152,6 +2244,7 @@
         {
           "id": "parking-brake-adjusting-nut-1",
           "name": "Nut that adjusts the parking brake",
+          "kind": "fasteners",
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2164,6 +2257,7 @@
         {
           "id": "parking-brake-adjusting-nut-2",
           "name": "Nut that locks the adjusting nut",
+          "kind": "fasteners",
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2175,6 +2269,7 @@
         {
           "id": "parking-brake-cable-saddle",
           "name": "Clip that holds the front cable to the floor",
+          "kind": "clips-and-clamps",
           "parent": "foot-controls",
           "quantity": {"value": 3, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -2186,6 +2281,7 @@
         {
           "id": "parking-brake-cable-bolt",
           "name": "Bolt of the front cable",
+          "kind": "fasteners",
           "parent": "foot-controls",
           "quantity": {"value": 4, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -2207,6 +2303,7 @@
         {
           "id": "parking-brake-cable-clamp",
           "name": "Plastic clamp on the front cable",
+          "kind": "clips-and-clamps",
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2218,6 +2315,7 @@
         {
           "id": "parking-brake-equalizer",
           "name": "Equalizer, which shares the pull between both rear cables",
+          "kind": "castings-and-machined",
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2240,6 +2338,7 @@
         {
           "id": "parking-brake-tunnel-bracket",
           "name": "Plates on the tunnel that the cables’ tubes end in",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "reasoning"},
           "applies": {"value": "unknown", "source": "reasoning", "why": "Nothing lists them. The tubes have to end in something there: probably part of the floor"},
@@ -2257,6 +2356,7 @@
         {
           "id": "brake-fluid-tank",
           "name": "Brake fluid tank",
+          "kind": "covers-and-trims",
           "parent": "brake-hydraulics",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2279,6 +2379,7 @@
         {
           "id": "brake-fluid-cap",
           "name": "Cap of the brake fluid tank",
+          "kind": "castings-and-machined",
           "parent": "brake-hydraulics",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2303,6 +2404,7 @@
         {
           "id": "brake-tank-bolt",
           "name": "Bolt of the brake fluid tank",
+          "kind": "fasteners",
           "parent": "brake-hydraulics",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -2324,6 +2426,7 @@
         {
           "id": "brake-tank-bracket",
           "name": "Bracket of the brake fluid tank",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "brake-hydraulics",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2336,6 +2439,7 @@
         {
           "id": "brake-booster",
           "name": "Brake booster with its valves and computer",
+          "kind": "sealed-units",
           "parent": "brake-hydraulics",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2354,6 +2458,7 @@
         {
           "id": "brake-booster-boot",
           "name": "Boot of the booster’s rod",
+          "kind": "seals-and-gaskets",
           "parent": "brake-hydraulics",
           "quantity": {"value": 1, "source": "engine-bay-photos"},
           "applies": {"value": "yes", "source": "engine-bay-photos", "why": "On a used one with this number"},
@@ -2364,6 +2469,7 @@
         {
           "id": "brake-booster-rod",
           "name": "Rod from the brake pedal into the booster",
+          "kind": "castings-and-machined",
           "parent": "brake-hydraulics",
           "quantity": {"value": 1, "source": "engine-bay-photos"},
           "applies": {"value": "yes", "source": "engine-bay-photos", "why": "On a used one with this number"},
@@ -2383,6 +2489,7 @@
         {
           "id": "brake-booster-nut",
           "name": "Nut of the brake booster, on the cabin’s side",
+          "kind": "fasteners",
           "parent": "brake-hydraulics",
           "quantity": {"value": 4, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -2405,6 +2512,7 @@
         {
           "id": "brake-fluid-hose-1",
           "name": "First hose from the tank to the booster",
+          "kind": "hoses-and-pipes",
           "parent": "brake-hydraulics",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2418,6 +2526,7 @@
         {
           "id": "brake-fluid-hose-2",
           "name": "Second hose from the tank to the booster",
+          "kind": "hoses-and-pipes",
           "parent": "brake-hydraulics",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2431,6 +2540,7 @@
         {
           "id": "brake-fluid-hose-clamp",
           "name": "Clamp of a hose at the brake fluid tank or the booster",
+          "kind": "clips-and-clamps",
           "parent": "brake-hydraulics",
           "quantity": {"value": 4, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2452,6 +2562,7 @@
         {
           "id": "brake-tube-front-right",
           "name": "Tube from the booster to the right front wheel",
+          "kind": "hoses-and-pipes",
           "parent": "brake-lines",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2465,6 +2576,7 @@
         {
           "id": "brake-tube-front-left",
           "name": "Tube from the booster to the left front wheel",
+          "kind": "hoses-and-pipes",
           "parent": "brake-lines",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2477,6 +2589,7 @@
         {
           "id": "brake-tube-pump",
           "name": "Tube from the pump to the booster",
+          "kind": "hoses-and-pipes",
           "parent": "brake-lines",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2490,6 +2603,7 @@
         {
           "id": "brake-tube-rear-1",
           "name": "Tube from the booster to the joint for the right rear wheel",
+          "kind": "hoses-and-pipes",
           "parent": "brake-lines",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2502,6 +2616,7 @@
         {
           "id": "brake-tube-rear-2",
           "name": "Tube from the booster to the joint for the left rear wheel",
+          "kind": "hoses-and-pipes",
           "parent": "brake-lines",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2514,6 +2629,7 @@
         {
           "id": "brake-line-way",
           "name": "Joint for both rear tubes, on the firewall",
+          "kind": "castings-and-machined",
           "parent": "brake-lines",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2525,6 +2641,7 @@
         {
           "id": "brake-line-way-bolt",
           "name": "Bolt of that joint",
+          "kind": "fasteners",
           "parent": "brake-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -2546,6 +2663,7 @@
         {
           "id": "brake-tube-floor-right",
           "name": "Tube under the floor to the right rear wheel",
+          "kind": "hoses-and-pipes",
           "parent": "brake-lines",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2561,6 +2679,7 @@
         {
           "id": "brake-tube-floor-left",
           "name": "Tube under the floor to the left rear wheel",
+          "kind": "hoses-and-pipes",
           "parent": "brake-lines",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2575,6 +2694,7 @@
         {
           "id": "brake-tube-arm",
           "name": "Tube along the rear axle’s arm, between its two hoses",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "brake-lines",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2588,6 +2708,7 @@
         {
           "id": "front-brake-hose-upper",
           "name": "Front brake hose, from the strut up to the wheel house",
+          "kind": "hoses-and-pipes",
           "parent": "brake-lines",
           "quantity": {"value": 2, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2615,6 +2736,7 @@
         {
           "id": "front-hose-ear",
           "name": "Ear of the front brake hose, on the strut",
+          "kind": "clips-and-clamps",
           "parent": "brake-lines",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -2626,6 +2748,7 @@
         {
           "id": "front-hose-ear-bolt",
           "name": "Bolt of the front hose’s ear",
+          "kind": "clips-and-clamps",
           "parent": "brake-lines",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -2647,6 +2770,7 @@
         {
           "id": "front-brake-union",
           "name": "Union at the front hose’s upper end",
+          "kind": "castings-and-machined",
           "parent": "brake-lines",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -2657,6 +2781,7 @@
         {
           "id": "front-hose-bracket",
           "name": "Bracket on the wheel house for the front hose",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "brake-lines",
           "quantity": {"value": 2, "source": "reasoning"},
           "applies": {"value": "unknown", "source": "reasoning", "why": "Nothing lists it: probably welded to the body"},
@@ -2666,6 +2791,7 @@
         {
           "id": "brake-hose-clip",
           "name": "Fork that locks a brake hose into its bracket",
+          "kind": "clips-and-clamps",
           "parent": "brake-lines",
           "quantity": {"value": 7, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -2678,6 +2804,7 @@
         {
           "id": "rear-brake-hose-inner",
           "name": "Rear brake hose, from the body to the axle",
+          "kind": "hoses-and-pipes",
           "parent": "brake-lines",
           "quantity": {"value": 2, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2692,6 +2819,7 @@
         {
           "id": "rear-hose-strap",
           "name": "Ear of that hose, on the axle",
+          "kind": "clips-and-clamps",
           "parent": "brake-lines",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -2702,6 +2830,7 @@
         {
           "id": "rear-hose-strap-bolt",
           "name": "Bolt of that ear",
+          "kind": "clips-and-clamps",
           "parent": "brake-lines",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -2730,6 +2859,7 @@
         {
           "id": "rear-hose-bracket",
           "name": "Bracket on the body for the rear hose",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "brake-lines",
           "quantity": {"value": 2, "source": "reasoning"},
           "applies": {"value": "unknown", "source": "reasoning", "why": "Nothing lists it: probably welded to the body"},
@@ -2739,6 +2869,7 @@
         {
           "id": "brake-tube-clip-1",
           "name": "Double clip on both rear tubes, first",
+          "kind": "clips-and-clamps",
           "parent": "brake-lines",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2751,6 +2882,7 @@
         {
           "id": "brake-tube-clip-2",
           "name": "Double clip on both rear tubes, second",
+          "kind": "clips-and-clamps",
           "parent": "brake-lines",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2763,6 +2895,7 @@
         {
           "id": "brake-tube-clip-3",
           "name": "Grommet of the right front tube",
+          "kind": "clips-and-clamps",
           "parent": "brake-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -2774,6 +2907,7 @@
         {
           "id": "brake-tube-clip-4",
           "name": "Clips that come with the front tubes",
+          "kind": "clips-and-clamps",
           "parent": "brake-lines",
           "quantity": {"value": 3, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -2784,6 +2918,7 @@
         {
           "id": "brake-tube-bracket-7",
           "name": "Bracket of the pump’s tube, first",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "brake-lines",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2796,6 +2931,7 @@
         {
           "id": "brake-tube-bracket-8",
           "name": "Bracket of the pump’s tube, second",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "brake-lines",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2808,6 +2944,7 @@
         {
           "id": "brake-tube-bracket-9",
           "name": "Bracket of the pump’s tube, third",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "brake-lines",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2820,6 +2957,7 @@
         {
           "id": "brake-tube-bracket-bolt",
           "name": "Bolt of these brackets, and of one clamp",
+          "kind": "fasteners",
           "parent": "brake-lines",
           "quantity": {"value": 4, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -2841,6 +2979,7 @@
         {
           "id": "brake-tube-clamp-10",
           "name": "Clamp of the left front tube, first",
+          "kind": "clips-and-clamps",
           "parent": "brake-lines",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2853,6 +2992,7 @@
         {
           "id": "brake-tube-clamp-11",
           "name": "Clamp of the left front tube, second",
+          "kind": "clips-and-clamps",
           "parent": "brake-lines",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2865,6 +3005,7 @@
         {
           "id": "brake-tube-clamp-bolt",
           "name": "Bolt of the first of these clamps",
+          "kind": "fasteners",
           "parent": "brake-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -2886,6 +3027,7 @@
         {
           "id": "brake-tube-clamp-9",
           "name": "Clamp of the tube on the rear axle’s arm",
+          "kind": "clips-and-clamps",
           "parent": "brake-lines",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2898,6 +3040,7 @@
         {
           "id": "brake-tube-clamp-nut",
           "name": "Nut of that clamp",
+          "kind": "fasteners",
           "parent": "brake-lines",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -2920,6 +3063,7 @@
         {
           "id": "brake-tube-clip-14",
           "name": "Clip of the right rear tube",
+          "kind": "clips-and-clamps",
           "parent": "brake-lines",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2932,6 +3076,7 @@
         {
           "id": "brake-tube-clip-15",
           "name": "Clip of the rear tubes",
+          "kind": "clips-and-clamps",
           "parent": "brake-lines",
           "quantity": {"value": 5, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2944,6 +3089,7 @@
         {
           "id": "brake-tube-clip-12",
           "name": "Clip of the left rear tube",
+          "kind": "clips-and-clamps",
           "parent": "brake-lines",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2956,6 +3102,7 @@
         {
           "id": "brake-pump",
           "name": "Pump that makes the brakes’ pressure, with its tank",
+          "kind": "sealed-units",
           "parent": "brake-lines",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2969,6 +3116,7 @@
         {
           "id": "brake-pump-bracket",
           "name": "Bracket of the brake pump",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "brake-lines",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2981,6 +3129,7 @@
         {
           "id": "brake-pump-strap",
           "name": "Second bracket of the brake pump",
+          "kind": "mechanisms",
           "parent": "brake-lines",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2993,6 +3142,7 @@
         {
           "id": "brake-pump-bush",
           "name": "Rubber ring that holds the pump in its bracket",
+          "kind": "bearings-pins-and-shims",
           "parent": "brake-lines",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -3005,6 +3155,7 @@
         {
           "id": "brake-pump-collar",
           "name": "Collar in that ring",
+          "kind": "bearings-pins-and-shims",
           "parent": "brake-lines",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -3017,6 +3168,7 @@
         {
           "id": "brake-pump-cushion",
           "name": "Rubber foot below the pump",
+          "kind": "sealed-units",
           "parent": "brake-lines",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -3029,6 +3181,7 @@
         {
           "id": "brake-pump-nut",
           "name": "Nut of the brake pump",
+          "kind": "fasteners",
           "parent": "brake-lines",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -3056,6 +3209,7 @@
         {
           "id": "brake-pump-bracket-nut",
           "name": "Nut of the pump’s bracket",
+          "kind": "fasteners",
           "parent": "brake-lines",
           "quantity": {"value": 3, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -3083,6 +3237,7 @@
         {
           "id": "brake-pump-strap-nut",
           "name": "Nut of the pump’s second bracket",
+          "kind": "mechanisms",
           "parent": "brake-lines",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -3110,6 +3265,7 @@
         {
           "id": "brake-pump-hose",
           "name": "Hose from the fluid tank to the pump",
+          "kind": "hoses-and-pipes",
           "parent": "brake-lines",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -3122,6 +3278,7 @@
         {
           "id": "brake-pump-hose-clamp",
           "name": "Clamp of that hose",
+          "kind": "clips-and-clamps",
           "parent": "brake-lines",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -3141,6 +3298,7 @@
         {
           "id": "front-speed-sensor",
           "name": "Front wheel speed sensor",
+          "kind": "sealed-units",
           "parent": "abs",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -3155,6 +3313,7 @@
         {
           "id": "front-speed-wire",
           "name": "Cable of the front speed sensor",
+          "kind": "wires-and-connectors",
           "parent": "abs",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -3177,6 +3336,7 @@
         {
           "id": "front-speed-sensor-bolt",
           "name": "Bolt of the front speed sensor",
+          "kind": "fasteners",
           "parent": "abs",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -3198,6 +3358,7 @@
         {
           "id": "front-speed-wire-bolt",
           "name": "Bolt of the front sensor’s cable",
+          "kind": "fasteners",
           "parent": "abs",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -3219,6 +3380,7 @@
         {
           "id": "rear-speed-wire",
           "name": "Cable of the rear speed sensor",
+          "kind": "wires-and-connectors",
           "parent": "abs",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -3233,6 +3395,7 @@
         {
           "id": "rear-speed-wire-nut",
           "name": "Nut of the rear sensor’s cable",
+          "kind": "fasteners",
           "parent": "abs",
           "quantity": {"value": 4, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -3254,6 +3417,7 @@
         {
           "id": "skid-buzzer",
           "name": "Buzzer of the stability control",
+          "kind": "sealed-units",
           "parent": "abs",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},

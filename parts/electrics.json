@@ -12,6 +12,7 @@
         {
           "id": "battery-12v",
           "name": "12 V battery",
+          "kind": "sealed-units",
           "parent": "battery-12v-area",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -51,6 +52,7 @@
         {
           "id": "battery-12v-tray",
           "name": "Tray under the 12 V battery",
+          "kind": "covers-and-trims",
           "parent": "battery-12v-area",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -63,6 +65,7 @@
         {
           "id": "battery-12v-clamp",
           "name": "Bracket that holds the 12 V battery down",
+          "kind": "clips-and-clamps",
           "parent": "battery-12v-area",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -81,6 +84,7 @@
         {
           "id": "battery-12v-clamp-bolt",
           "name": "Bolt of the hold-down bracket",
+          "kind": "fasteners",
           "parent": "battery-12v-area",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -102,6 +106,7 @@
         {
           "id": "battery-12v-clamp-nut",
           "name": "Nut of the hold-down bracket, on the tray’s post",
+          "kind": "fasteners",
           "parent": "battery-12v-area",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -125,6 +130,7 @@
         {
           "id": "battery-12v-tray-bolt",
           "name": "Bolt of the 12 V battery’s tray",
+          "kind": "fasteners",
           "parent": "battery-12v-area",
           "quantity": {"value": 3, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -146,6 +152,7 @@
         {
           "id": "battery-12v-vent-hose",
           "name": "Vent hose of the 12 V battery",
+          "kind": "hoses-and-pipes",
           "parent": "battery-12v-area",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -164,6 +171,7 @@
         {
           "id": "battery-12v-plate",
           "name": "Sign on the 12 V battery",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "battery-12v-area",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -175,6 +183,7 @@
         {
           "id": "battery-12v-negative-clamp",
           "name": "Clamp on the negative post, with its cable",
+          "kind": "clips-and-clamps",
           "parent": "battery-12v-area",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "this-car", "why": "Seen on the car"},
@@ -189,6 +198,7 @@
         {
           "id": "battery-12v-negative-nut",
           "name": "Bolt of the negative clamp",
+          "kind": "fasteners",
           "parent": "battery-12v-area",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "this-car", "why": "Its owner loosened it"},
@@ -210,6 +220,7 @@
         {
           "id": "battery-12v-positive-block",
           "name": "Block of fuses on the positive post",
+          "kind": "wires-and-connectors",
           "parent": "battery-12v-area",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -227,6 +238,7 @@
         {
           "id": "battery-12v-positive-cable",
           "name": "Thick cable to the positive post",
+          "kind": "wires-and-connectors",
           "parent": "battery-12v-area",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -246,6 +258,7 @@
         {
           "id": "battery-12v-positive-cover",
           "name": "Cover over the positive post",
+          "kind": "covers-and-trims",
           "parent": "battery-12v-area",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -258,6 +271,7 @@
         {
           "id": "battery-12v-positive-nut",
           "name": "Nut of the thick cable on the positive block",
+          "kind": "fasteners",
           "parent": "battery-12v-area",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -288,6 +302,7 @@
         {
           "id": "fuse-box",
           "name": "Fuse box in the engine bay",
+          "kind": "covers-and-trims",
           "parent": "switches-and-computers",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -304,6 +319,7 @@
         {
           "id": "fuse-box-lid",
           "name": "Lid of the fuse box",
+          "kind": "covers-and-trims",
           "parent": "switches-and-computers",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -317,6 +333,7 @@
         {
           "id": "fuse-box-relay",
           "name": "Relays in the fuse box",
+          "kind": "sealed-units",
           "parent": "switches-and-computers",
           "quantity": {"value": 1, "source": "engine-bay-photos"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -328,6 +345,7 @@
         {
           "id": "fuse-box-fuse",
           "name": "Fuses in the fuse box",
+          "kind": "wires-and-connectors",
           "parent": "switches-and-computers",
           "quantity": {"value": 1, "source": "engine-bay-photos"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -339,6 +357,7 @@
         {
           "id": "jump-terminal",
           "name": "Jump start terminal in the fuse box",
+          "kind": "wires-and-connectors",
           "parent": "switches-and-computers",
           "quantity": {"value": 1, "source": "engine-bay-photos"},
           "applies": {"value": "yes", "source": "engine-bay-photos", "why": "A video on a Prius v shows it in the same fuse box"},
@@ -350,6 +369,7 @@
         {
           "id": "jump-terminal-flap",
           "name": "Red flap over the jump start terminal",
+          "kind": "covers-and-trims",
           "parent": "switches-and-computers",
           "quantity": {"value": 1, "source": "engine-bay-photos"},
           "applies": {"value": "yes", "source": "engine-bay-photos", "why": "In photos of two Prius v"},
@@ -374,6 +394,7 @@
         {
           "id": "fuse-box-bolt",
           "name": "Bolt of the fuse box",
+          "kind": "fasteners",
           "parent": "switches-and-computers",
           "quantity": {"value": 3, "source": "engine-bay-photos"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -396,6 +417,7 @@
         {
           "id": "engine-computer",
           "name": "Engine computer",
+          "kind": "sealed-units",
           "parent": "switches-and-computers",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -425,6 +447,7 @@
         {
           "id": "roof-antenna",
           "name": "Antenna on the roof: foot and rod",
+          "kind": "covers-and-trims",
           "parent": "radio",
           "quantity": {"value": 1, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -445,6 +468,7 @@
         {
           "id": "horn-high",
           "name": "Horn, high tone",
+          "kind": "sealed-units",
           "parent": "horn",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -458,6 +482,7 @@
         {
           "id": "horn-low",
           "name": "Horn, low tone",
+          "kind": "sealed-units",
           "parent": "horn",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -471,6 +496,7 @@
         {
           "id": "horn-bolt",
           "name": "Bolt of a horn",
+          "kind": "fasteners",
           "parent": "horn",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},

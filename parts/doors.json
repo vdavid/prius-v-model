@@ -11,6 +11,7 @@
         {
           "id": "front-door",
           "name": "Front door",
+          "kind": "body-panels",
           "parent": "front-doors",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -37,6 +38,7 @@
         {
           "id": "front-door-window",
           "name": "Window of the front door",
+          "kind": "glass",
           "parent": "front-door",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -58,6 +60,7 @@
         {
           "id": "front-door-handle",
           "name": "Outer handle of the front door",
+          "kind": "mechanisms",
           "parent": "front-door",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -87,6 +90,7 @@
         {
           "id": "rear-door",
           "name": "Rear door",
+          "kind": "body-panels",
           "parent": "rear-doors",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -113,6 +117,7 @@
         {
           "id": "rear-door-window",
           "name": "Window of the rear door",
+          "kind": "glass",
           "parent": "rear-door",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -134,6 +139,7 @@
         {
           "id": "rear-door-handle",
           "name": "Outer handle of the rear door",
+          "kind": "mechanisms",
           "parent": "rear-door",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -162,6 +168,7 @@
         {
           "id": "tailgate-panel",
           "name": "Tailgate: its painted part",
+          "kind": "body-panels",
           "parent": "tailgate",
           "quantity": {"value": 1, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -183,6 +190,7 @@
         {
           "id": "rear-window",
           "name": "Rear window",
+          "kind": "glass",
           "parent": "tailgate",
           "quantity": {"value": 1, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -203,6 +211,7 @@
         {
           "id": "door-mirror",
           "name": "Door mirror",
+          "kind": "covers-and-trims",
           "parent": "mirrors",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -224,6 +233,7 @@
         {
           "id": "door-mirror-foot",
           "name": "Black foot of the door mirror",
+          "kind": "covers-and-trims",
           "parent": "door-mirror",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -233,6 +243,7 @@
         {
           "id": "door-mirror-cover",
           "name": "Painted cover of the door mirror",
+          "kind": "covers-and-trims",
           "parent": "door-mirror",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
@@ -244,6 +255,7 @@
         {
           "id": "door-mirror-glass",
           "name": "Mirror glass",
+          "kind": "glass",
           "parent": "door-mirror",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},

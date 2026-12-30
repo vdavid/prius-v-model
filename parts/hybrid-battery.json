@@ -12,6 +12,7 @@
         {
           "id": "hybrid-battery-pack",
           "name": "Hybrid battery pack",
+          "kind": "sealed-units",
           "parent": "hybrid-battery-assembly",
           "quantity": {"value": 1, "source": "toyota-eu-2012"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -54,6 +55,7 @@
         {
           "id": "hybrid-battery-cell",
           "name": "Lithium-ion cell",
+          "kind": "sealed-units",
           "parent": "hybrid-battery-pack",
           "quantity": {"value": 56, "source": "toyota-eu-2012 toyota-uk-2020"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Toyota says so about the seven-seater"},
@@ -127,6 +129,7 @@
         {
           "id": "service-plug",
           "name": "Service plug",
+          "kind": "sealed-units",
           "parent": "hybrid-battery-pack",
           "quantity": {"value": 1, "source": "reasoning", "why": "One of each, from what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -139,6 +142,7 @@
         {
           "id": "service-plug-lever",
           "name": "Service plug’s lever",
+          "kind": "mechanisms",
           "parent": "service-plug",
           "quantity": {"value": 1, "source": "reasoning", "why": "One of each, from what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -159,6 +163,7 @@
         {
           "id": "battery-junction-block",
           "name": "High-voltage junction block, with the relays",
+          "kind": "wires-and-connectors",
           "parent": "hybrid-battery-pack",
           "quantity": {"value": 1, "source": "reasoning", "why": "One of each, from what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -169,6 +174,7 @@
         {
           "id": "battery-voltage-sensor",
           "name": "Battery computer, which watches the cells’ voltages",
+          "kind": "sealed-units",
           "parent": "hybrid-battery-pack",
           "quantity": {"value": 1, "source": "reasoning", "why": "One of each, from what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -179,6 +185,7 @@
         {
           "id": "battery-pack-wire",
           "name": "Wiring inside the pack",
+          "kind": "wires-and-connectors",
           "parent": "hybrid-battery-pack",
           "quantity": {"value": 1, "source": "reasoning", "why": "One of each, from what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -190,6 +197,7 @@
         {
           "id": "battery-shield-1",
           "name": "First shield plate",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "hybrid-battery-pack",
           "quantity": {"value": null, "why": "Not counted yet"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -200,6 +208,7 @@
         {
           "id": "battery-shield-2",
           "name": "Second shield plate",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "hybrid-battery-pack",
           "quantity": {"value": null, "why": "Not counted yet"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -209,6 +218,7 @@
         {
           "id": "battery-shield-5",
           "name": "Fifth shield plate",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "hybrid-battery-pack",
           "quantity": {"value": null, "why": "Not counted yet"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -218,6 +228,7 @@
         {
           "id": "battery-left-cover",
           "name": "Left cover panel",
+          "kind": "covers-and-trims",
           "parent": "hybrid-battery-pack",
           "quantity": {"value": null, "why": "Not counted yet"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -227,6 +238,7 @@
         {
           "id": "battery-guide-front",
           "name": "Front guide",
+          "kind": "covers-and-trims",
           "parent": "hybrid-battery-pack",
           "quantity": {"value": null, "why": "Not counted yet"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -236,6 +248,7 @@
         {
           "id": "battery-guide-rear",
           "name": "Rear guide",
+          "kind": "covers-and-trims",
           "parent": "hybrid-battery-pack",
           "quantity": {"value": null, "why": "Not counted yet"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -245,6 +258,7 @@
         {
           "id": "battery-blower",
           "name": "Cooling fan",
+          "kind": "sealed-units",
           "parent": "hybrid-battery-assembly",
           "quantity": {"value": 1, "source": "reasoning", "why": "One of each, from what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -263,6 +277,7 @@
         {
           "id": "battery-blower-bracket",
           "name": "Cooling fan bracket",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "hybrid-battery-assembly",
           "quantity": {"value": 1, "source": "reasoning", "why": "One of each, from what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -272,6 +287,7 @@
         {
           "id": "battery-intake-duct-1",
           "name": "First air intake duct",
+          "kind": "covers-and-trims",
           "parent": "hybrid-battery-assembly",
           "quantity": {"value": null, "why": "Not counted yet"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -281,6 +297,7 @@
         {
           "id": "battery-intake-duct-2",
           "name": "Second air intake duct",
+          "kind": "covers-and-trims",
           "parent": "hybrid-battery-assembly",
           "quantity": {"value": null, "why": "Not counted yet"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -290,6 +307,7 @@
         {
           "id": "battery-intake-duct-4",
           "name": "Fourth air intake duct",
+          "kind": "covers-and-trims",
           "parent": "hybrid-battery-assembly",
           "quantity": {"value": null, "why": "Not counted yet"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -301,6 +319,7 @@
         {
           "id": "battery-exhaust-duct",
           "name": "Air exhaust duct",
+          "kind": "covers-and-trims",
           "parent": "hybrid-battery-assembly",
           "quantity": {"value": null, "why": "Not counted yet"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},

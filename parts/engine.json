@@ -11,6 +11,7 @@
         {
           "id": "spark-plug",
           "name": "Spark plug",
+          "kind": "sealed-units",
           "parent": "spark-plug-area",
           "quantity": {"value": 4, "source": "toyota-uk-2020 reasoning", "why": "One per cylinder"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -52,6 +53,7 @@
         {
           "id": "ignition-coil",
           "name": "Ignition coil",
+          "kind": "sealed-units",
           "parent": "spark-plug-area",
           "quantity": {"value": 4, "source": "toyota-uk-2020 reasoning", "why": "One per cylinder"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -94,6 +96,7 @@
         {
           "id": "ignition-coil-bolt",
           "name": "Bolt of an ignition coil",
+          "kind": "fasteners",
           "parent": "spark-plug-area",
           "quantity": {"value": 4, "source": "catalog-drawings"},
           "applies": {"value": "unknown", "why": "This one when the engine was made in Japan. One made in the UK has 90105-W0033"},
@@ -129,6 +132,7 @@
         {
           "id": "engine-cover",
           "name": "Plastic cover on top of the engine",
+          "kind": "covers-and-trims",
           "parent": "spark-plug-area",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "this-car", "why": "Seen on the car"},
@@ -151,6 +155,7 @@
         {
           "id": "engine-cover-stud",
           "name": "Ball stud that the engine cover snaps onto",
+          "kind": "fasteners",
           "parent": "spark-plug-area",
           "quantity": {"value": 3, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -186,6 +191,7 @@
         {
           "id": "oil-filter",
           "name": "Oil filter, a can that screws on",
+          "kind": "sealed-units",
           "parent": "oil-and-filter",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {
@@ -238,6 +244,7 @@
         {
           "id": "oil-filter-union",
           "name": "Threaded pipe that the filter screws onto",
+          "kind": "hoses-and-pipes",
           "parent": "oil-and-filter",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "It comes with the screw-on filter, from 2017-09"},
@@ -250,6 +257,7 @@
         {
           "id": "oil-filter-bracket",
           "name": "Bracket that holds the filter to the engine",
+          "kind": "castings-and-machined",
           "parent": "oil-and-filter",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "toyotaepc", "why": "The lookup by chassis number names it"},
@@ -263,6 +271,7 @@
         {
           "id": "oil-filter-bracket-bolt",
           "name": "Bolt of the oil filter’s bracket",
+          "kind": "castings-and-machined",
           "parent": "oil-and-filter",
           "quantity": {"value": 4, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -284,6 +293,7 @@
         {
           "id": "oil-filter-bracket-ring",
           "name": "Ring between bracket and engine",
+          "kind": "castings-and-machined",
           "parent": "oil-and-filter",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -296,6 +306,7 @@
         {
           "id": "oil-filter-bracket-plug",
           "name": "Plug in the bracket",
+          "kind": "castings-and-machined",
           "parent": "oil-and-filter",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -307,6 +318,7 @@
         {
           "id": "oil-drain-plug",
           "name": "Oil drain plug",
+          "kind": "fasteners",
           "parent": "oil-and-filter",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -339,6 +351,7 @@
         {
           "id": "oil-drain-gasket",
           "name": "Gasket of the drain plug",
+          "kind": "seals-and-gaskets",
           "parent": "oil-and-filter",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -354,6 +367,7 @@
         {
           "id": "oil-dipstick",
           "name": "Oil dipstick",
+          "kind": "covers-and-trims",
           "parent": "oil-and-filter",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -381,6 +395,7 @@
         {
           "id": "oil-dipstick-tube",
           "name": "Tube of the dipstick",
+          "kind": "hoses-and-pipes",
           "parent": "oil-and-filter",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -393,6 +408,7 @@
         {
           "id": "oil-dipstick-tube-bolt",
           "name": "Bolt of the dipstick’s tube",
+          "kind": "fasteners",
           "parent": "oil-and-filter",
           "quantity": {"value": 2, "source": "engine-bay-photos"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -415,6 +431,7 @@
         {
           "id": "oil-pan",
           "name": "Lower oil pan",
+          "kind": "castings-and-machined",
           "parent": "oil-and-filter",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -446,6 +463,7 @@
         {
           "id": "radiator",
           "name": "Radiator",
+          "kind": "sealed-units",
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "toyotaepc this-car", "why": "The lookup says so. This car’s own was replaced in 2023, by an unknown maker"},
@@ -476,6 +494,7 @@
         {
           "id": "radiator-drain-cock",
           "name": "Drain cock of the radiator",
+          "kind": "covers-and-trims",
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -500,6 +519,7 @@
         {
           "id": "radiator-fan-shroud",
           "name": "Frame around both fans",
+          "kind": "sealed-units",
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "toyotaepc", "why": "The lookup says one, and the catalog marks it for one kind of label on the old radiator"},
@@ -513,6 +533,7 @@
         {
           "id": "radiator-top-bar",
           "name": "Upper bar of the fan frame",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -525,6 +546,7 @@
         {
           "id": "radiator-fan-1",
           "name": "Fan of the radiator, on the car’s left",
+          "kind": "sealed-units",
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -554,6 +576,7 @@
         {
           "id": "radiator-fan-motor-1",
           "name": "Motor of the fan on the car’s left",
+          "kind": "sealed-units",
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -566,6 +589,7 @@
         {
           "id": "radiator-fan-2",
           "name": "Fan of the radiator, on the car’s right",
+          "kind": "sealed-units",
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -595,6 +619,7 @@
         {
           "id": "radiator-fan-motor-2",
           "name": "Motor of the fan on the car’s right",
+          "kind": "sealed-units",
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -607,6 +632,7 @@
         {
           "id": "radiator-fan-motor-screw",
           "name": "Screw of a fan’s motor",
+          "kind": "fasteners",
           "parent": "engine-coolant-system",
           "quantity": {"value": 6, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -643,6 +669,7 @@
         {
           "id": "radiator-fan-nut",
           "name": "Nut that holds a fan on its motor",
+          "kind": "fasteners",
           "parent": "engine-coolant-system",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -665,6 +692,7 @@
         {
           "id": "radiator-hanger",
           "name": "Steel strap over the radiator’s upper corner",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "engine-coolant-system",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -676,6 +704,7 @@
         {
           "id": "radiator-hanger-bolt",
           "name": "Bolt of the radiator’s strap",
+          "kind": "fasteners",
           "parent": "engine-coolant-system",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -697,6 +726,7 @@
         {
           "id": "radiator-cushion-upper",
           "name": "Rubber cushion on top of the radiator",
+          "kind": "soft-trim",
           "parent": "engine-coolant-system",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -708,6 +738,7 @@
         {
           "id": "radiator-cushion-lower",
           "name": "Rubber foot of the radiator",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "engine-coolant-system",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -719,6 +750,7 @@
         {
           "id": "coolant-tank",
           "name": "Coolant tank of the engine",
+          "kind": "covers-and-trims",
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -742,6 +774,7 @@
         {
           "id": "coolant-tank-cap",
           "name": "Cap of the engine’s coolant tank",
+          "kind": "castings-and-machined",
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -765,6 +798,7 @@
         {
           "id": "coolant-tank-bolt",
           "name": "Bolt of the engine’s coolant tank",
+          "kind": "fasteners",
           "parent": "engine-coolant-system",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -786,6 +820,7 @@
         {
           "id": "radiator-hose-1",
           "name": "Hose from the engine’s pipe to the radiator",
+          "kind": "hoses-and-pipes",
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -805,6 +840,7 @@
         {
           "id": "radiator-hose-1-clamp",
           "name": "Clamp of the radiator’s hose from the engine",
+          "kind": "clips-and-clamps",
           "parent": "engine-coolant-system",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -816,6 +852,7 @@
         {
           "id": "radiator-hose-2",
           "name": "Hose from the radiator to the thermostat",
+          "kind": "hoses-and-pipes",
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -835,6 +872,7 @@
         {
           "id": "radiator-hose-2-clamp",
           "name": "Clamp of the radiator’s hose to the thermostat",
+          "kind": "clips-and-clamps",
           "parent": "engine-coolant-system",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -846,6 +884,7 @@
         {
           "id": "radiator-hose-3",
           "name": "Short hose between the head and the coolant pipe",
+          "kind": "hoses-and-pipes",
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -865,6 +904,7 @@
         {
           "id": "radiator-hose-3-clamp",
           "name": "Clamp of the short hose at the head",
+          "kind": "clips-and-clamps",
           "parent": "engine-coolant-system",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -876,6 +916,7 @@
         {
           "id": "radiator-pipe",
           "name": "Steel coolant pipe from the head to the radiator’s hose",
+          "kind": "hoses-and-pipes",
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -894,6 +935,7 @@
         {
           "id": "radiator-pipe-bolt",
           "name": "Lower bolt of the coolant pipe",
+          "kind": "fasteners",
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -915,6 +957,7 @@
         {
           "id": "radiator-pipe-top-bolt",
           "name": "Upper bolt of the coolant pipe",
+          "kind": "fasteners",
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -936,6 +979,7 @@
         {
           "id": "coolant-tank-hose-upper",
           "name": "Hose from the engine’s coolant tank along the front",
+          "kind": "hoses-and-pipes",
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -955,6 +999,7 @@
         {
           "id": "coolant-tank-hose-upper-clamp",
           "name": "Clamp of the tank’s front hose",
+          "kind": "clips-and-clamps",
           "parent": "engine-coolant-system",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -966,6 +1011,7 @@
         {
           "id": "coolant-tank-hose-lower",
           "name": "Hose from the engine’s coolant tank to the radiator",
+          "kind": "hoses-and-pipes",
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -986,6 +1032,7 @@
         {
           "id": "coolant-tank-hose-lower-clamp",
           "name": "Clamp of the tank’s hose to the radiator",
+          "kind": "clips-and-clamps",
           "parent": "engine-coolant-system",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -997,6 +1044,7 @@
         {
           "id": "coolant-bleed-hose-long",
           "name": "Hose from the branch to the coolant pipe",
+          "kind": "hoses-and-pipes",
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1016,6 +1064,7 @@
         {
           "id": "coolant-bleed-hose-long-clamp",
           "name": "Clamp of the long bleed hose",
+          "kind": "clips-and-clamps",
           "parent": "engine-coolant-system",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1027,6 +1076,7 @@
         {
           "id": "coolant-bleed-hose-radiator",
           "name": "Hose from the branch to the radiator",
+          "kind": "hoses-and-pipes",
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1047,6 +1097,7 @@
         {
           "id": "coolant-bleed-hose-radiator-clamp",
           "name": "Clamp of the bleed hose to the radiator",
+          "kind": "clips-and-clamps",
           "parent": "engine-coolant-system",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1058,6 +1109,7 @@
         {
           "id": "coolant-tee",
           "name": "Branch in the bleed hoses",
+          "kind": "castings-and-machined",
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1068,6 +1120,7 @@
         {
           "id": "coolant-clip",
           "name": "Clip that holds the bleed hoses",
+          "kind": "clips-and-clamps",
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1080,6 +1133,7 @@
         {
           "id": "coolant-clip-bolt",
           "name": "Bolt of the bleed hoses’ clip",
+          "kind": "fasteners",
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -1102,6 +1156,7 @@
         {
           "id": "coolant-hose-egr",
           "name": "Hose from the thermostat’s housing to the exhaust gas cooler",
+          "kind": "hoses-and-pipes",
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1122,6 +1177,7 @@
         {
           "id": "coolant-hose-egr-clamp",
           "name": "Clamp of the hose to the exhaust gas cooler",
+          "kind": "clips-and-clamps",
           "parent": "engine-coolant-system",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1133,6 +1189,7 @@
         {
           "id": "water-pump",
           "name": "Electric water pump of the engine",
+          "kind": "sealed-units",
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1151,6 +1208,7 @@
         {
           "id": "water-pump-impeller",
           "name": "Impeller in the engine’s water pump",
+          "kind": "castings-and-machined",
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "ws-autoteile", "why": "febi: a plastic impeller with 8 vanes"},
@@ -1170,6 +1228,7 @@
         {
           "id": "water-pump-gasket",
           "name": "Gasket of the engine’s water pump",
+          "kind": "seals-and-gaskets",
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1180,6 +1239,7 @@
         {
           "id": "water-pump-bolt",
           "name": "Short bolt of the engine’s water pump",
+          "kind": "fasteners",
           "parent": "engine-coolant-system",
           "quantity": {"value": 3, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -1201,6 +1261,7 @@
         {
           "id": "water-pump-long-bolt",
           "name": "Long bolt of the engine’s water pump",
+          "kind": "fasteners",
           "parent": "engine-coolant-system",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -1223,6 +1284,7 @@
         {
           "id": "water-inlet-with-thermostat",
           "name": "Thermostat housing, with the thermostat in it",
+          "kind": "castings-and-machined",
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1243,6 +1305,7 @@
         {
           "id": "thermostat-valve",
           "name": "Moving plate and capsule of the thermostat",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "engine-bay-photos", "why": "One looks into it in photos of a used housing"},
@@ -1270,6 +1333,7 @@
         {
           "id": "water-inlet-gasket",
           "name": "Seal of the thermostat housing",
+          "kind": "seals-and-gaskets",
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1281,6 +1345,7 @@
         {
           "id": "water-inlet-bolt",
           "name": "Bolt of the thermostat housing",
+          "kind": "fasteners",
           "parent": "engine-coolant-system",
           "quantity": {"value": 3, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -1311,6 +1376,7 @@
         {
           "id": "crankshaft",
           "name": "Crankshaft",
+          "kind": "castings-and-machined",
           "parent": "crank-train",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "There is one. The number differs by where the part was made, Japan or the UK, and nobody has looked at this one"},
@@ -1337,6 +1403,7 @@
         {
           "id": "main-bearing",
           "name": "Main bearing of the crankshaft, two half shells",
+          "kind": "bearings-pins-and-shims",
           "parent": "crank-train",
           "quantity": {"value": 5, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "There are five. The number says the thickness grade and where it was made"},
@@ -1353,6 +1420,7 @@
         {
           "id": "main-bearing-cap",
           "name": "Cap of a main bearing",
+          "kind": "castings-and-machined",
           "parent": "crank-train",
           "quantity": {"value": 5, "source": "engine-photos"},
           "applies": {"value": "yes", "source": "engine-photos", "why": "Five of them show in photos of a taken-apart 2ZR-FXE"},
@@ -1362,6 +1430,7 @@
         {
           "id": "main-bearing-cap-bolt",
           "name": "Bolt of a main bearing’s cap",
+          "kind": "fasteners",
           "parent": "crank-train",
           "quantity": {"value": 10, "source": "engine-photos"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1373,6 +1442,7 @@
         {
           "id": "piston",
           "name": "Piston",
+          "kind": "castings-and-machined",
           "parent": "crank-train",
           "quantity": {"value": 4, "source": "toyota-uk-2020", "why": "One per cylinder"},
           "applies": {
@@ -1453,6 +1523,7 @@
         {
           "id": "piston-ring-set",
           "name": "The three rings of a piston",
+          "kind": "seals-and-gaskets",
           "parent": "piston",
           "quantity": {"value": 4, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1464,6 +1535,7 @@
         {
           "id": "piston-pin",
           "name": "Piston pin",
+          "kind": "bearings-pins-and-shims",
           "parent": "piston",
           "quantity": {"value": 4, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1476,6 +1548,7 @@
         {
           "id": "connecting-rod",
           "name": "Connecting rod",
+          "kind": "castings-and-machined",
           "parent": "crank-train",
           "quantity": {"value": 4, "source": "reasoning", "why": "One per piston"},
           "applies": {
@@ -1537,6 +1610,7 @@
         {
           "id": "connecting-rod-cap",
           "name": "Cap of a connecting rod, with its two bolts",
+          "kind": "castings-and-machined",
           "parent": "connecting-rod",
           "quantity": {"value": 4, "source": "reasoning", "why": "One per rod"},
           "applies": {"value": "yes", "source": "catalog", "why": "Part of the rod"},
@@ -1547,6 +1621,7 @@
         {
           "id": "rod-bearing",
           "name": "Bearing on a crank pin, two half shells",
+          "kind": "bearings-pins-and-shims",
           "parent": "connecting-rod",
           "quantity": {"value": 4, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "There are four. The number says the thickness grade and where it was made"},
@@ -1558,6 +1633,7 @@
         {
           "id": "flywheel",
           "name": "Flywheel",
+          "kind": "castings-and-machined",
           "parent": "crankshaft",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1569,6 +1645,7 @@
         {
           "id": "flywheel-bolt",
           "name": "Bolt of the flywheel",
+          "kind": "fasteners",
           "parent": "flywheel",
           "quantity": {"value": 8, "source": "catalog-drawings", "why": "By the holes in the drawing"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1580,6 +1657,7 @@
         {
           "id": "crank-pulley",
           "name": "Pulley on the crankshaft’s nose",
+          "kind": "castings-and-machined",
           "parent": "crankshaft",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1592,6 +1670,7 @@
         {
           "id": "crank-pulley-bolt",
           "name": "Bolt of the crankshaft’s pulley",
+          "kind": "fasteners",
           "parent": "crank-pulley",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1602,6 +1681,7 @@
         {
           "id": "crank-sprocket",
           "name": "Sprocket for the timing chain on the crankshaft",
+          "kind": "castings-and-machined",
           "parent": "crankshaft",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "There is one, with a number for each place it was made"},
@@ -1613,6 +1693,7 @@
         {
           "id": "oil-pump-drive-gear",
           "name": "Sprocket for the oil pump’s chain on the crankshaft",
+          "kind": "castings-and-machined",
           "parent": "crankshaft",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1624,6 +1705,7 @@
         {
           "id": "crank-sensor-plate",
           "name": "Toothed plate for the crank position sensor",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "crankshaft",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1636,6 +1718,7 @@
         {
           "id": "timing-chain",
           "name": "Timing chain",
+          "kind": "castings-and-machined",
           "parent": "crank-train",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version. The number differs by where it was made"},
@@ -2265,6 +2348,7 @@
         {
           "id": "oil-pump-chain",
           "name": "Chain of the oil pump",
+          "kind": "castings-and-machined",
           "parent": "crank-train",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2511,6 +2595,7 @@
         {
           "id": "chain-slipper",
           "name": "Rail that the tensioner presses against the timing chain",
+          "kind": "castings-and-machined",
           "parent": "crank-train",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "There is one, with a number for each place it was made"},
@@ -2522,6 +2607,7 @@
         {
           "id": "chain-guide-front",
           "name": "Straight guide of the timing chain",
+          "kind": "castings-and-machined",
           "parent": "crank-train",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "There is one, with a number for each place it was made"},
@@ -2532,6 +2618,7 @@
         {
           "id": "chain-guide-top",
           "name": "Guide of the timing chain between the camshafts",
+          "kind": "castings-and-machined",
           "parent": "crank-train",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2542,6 +2629,7 @@
         {
           "id": "chain-tensioner",
           "name": "Tensioner of the timing chain",
+          "kind": "castings-and-machined",
           "parent": "crank-train",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "There is one, with a number for each place it was made"},
@@ -2553,6 +2641,7 @@
         {
           "id": "oil-pump-chain-guide",
           "name": "Arm that tightens the oil pump’s chain",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "crank-train",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2572,6 +2661,7 @@
         {
           "id": "camshaft-intake",
           "name": "Intake camshaft, with the timing gear’s rotor",
+          "kind": "castings-and-machined",
           "parent": "valve-train",
           "quantity": {"value": 1, "source": "toyota-uk-2020", "why": "Two overhead camshafts, one for each side"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2615,6 +2705,7 @@
         {
           "id": "camshaft-exhaust",
           "name": "Exhaust camshaft",
+          "kind": "castings-and-machined",
           "parent": "valve-train",
           "quantity": {"value": 1, "source": "toyota-uk-2020", "why": "Two overhead camshafts, one for each side"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2642,6 +2733,7 @@
         {
           "id": "camshaft-exhaust-sprocket",
           "name": "Sprocket on the exhaust camshaft",
+          "kind": "castings-and-machined",
           "parent": "camshaft-exhaust",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2653,6 +2745,7 @@
         {
           "id": "camshaft-timing-gear",
           "name": "Timing gear of the intake camshaft, which can shift it",
+          "kind": "castings-and-machined",
           "parent": "valve-train",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2675,6 +2768,7 @@
         {
           "id": "camshaft-cap",
           "name": "Upper half of the camshafts’ bearings",
+          "kind": "castings-and-machined",
           "parent": "valve-train",
           "quantity": {"value": 5, "source": "engine-photos"},
           "applies": {"value": "yes", "source": "engine-photos", "why": "Five of them show in a photo of an open 2ZR-FXE"},
@@ -2685,6 +2779,7 @@
         {
           "id": "valve-intake",
           "name": "Intake valve, with what holds its spring",
+          "kind": "castings-and-machined",
           "parent": "valve-train",
           "quantity": {"value": 8, "source": "toyota-uk-2020", "why": "16 valves"},
           "applies": {"value": "yes", "source": "catalog", "why": "There are eight. The number differs by where it was made"},
@@ -2769,6 +2864,7 @@
         {
           "id": "valve-spring-intake",
           "name": "Spring of an intake valve",
+          "kind": "springs",
           "parent": "valve-train",
           "quantity": {"value": 8, "source": "toyota-uk-2020", "why": "One per valve"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2852,6 +2948,7 @@
         {
           "id": "rocker-intake",
           "name": "Rocker with a roller, intake side",
+          "kind": "castings-and-machined",
           "parent": "valve-train",
           "quantity": {"value": 8, "source": "toyota-uk-2020", "why": "One per valve"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2897,6 +2994,7 @@
         {
           "id": "lash-adjuster-intake",
           "name": "Hydraulic lash adjuster, intake side",
+          "kind": "mechanisms",
           "parent": "valve-train",
           "quantity": {"value": 8, "source": "toyota-uk-2020", "why": "One per valve"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2917,6 +3015,7 @@
         {
           "id": "valve-exhaust",
           "name": "Exhaust valve, with what holds its spring",
+          "kind": "castings-and-machined",
           "parent": "valve-train",
           "quantity": {"value": 8, "source": "toyota-uk-2020", "why": "16 valves"},
           "applies": {"value": "yes", "source": "catalog", "why": "There are eight. The number differs by where it was made"},
@@ -3001,6 +3100,7 @@
         {
           "id": "valve-spring-exhaust",
           "name": "Spring of an exhaust valve",
+          "kind": "springs",
           "parent": "valve-train",
           "quantity": {"value": 8, "source": "toyota-uk-2020", "why": "One per valve"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -3084,6 +3184,7 @@
         {
           "id": "rocker-exhaust",
           "name": "Rocker with a roller, exhaust side",
+          "kind": "castings-and-machined",
           "parent": "valve-train",
           "quantity": {"value": 8, "source": "toyota-uk-2020", "why": "One per valve"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -3138,6 +3239,7 @@
         {
           "id": "lash-adjuster-exhaust",
           "name": "Hydraulic lash adjuster, exhaust side",
+          "kind": "mechanisms",
           "parent": "valve-train",
           "quantity": {"value": 8, "source": "toyota-uk-2020", "why": "One per valve"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -3166,6 +3268,7 @@
         {
           "id": "cylinder-head-casting",
           "name": "Cylinder head with the camshaft housing",
+          "kind": "castings-and-machined",
           "parent": "cylinder-head",
           "quantity": {"value": 1, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
@@ -3178,6 +3281,7 @@
         {
           "id": "head-gasket",
           "name": "Gasket between block and head",
+          "kind": "seals-and-gaskets",
           "parent": "cylinder-head",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -3189,6 +3293,7 @@
         {
           "id": "cylinder-head-bolt",
           "name": "Bolt of the cylinder head",
+          "kind": "fasteners",
           "parent": "cylinder-head",
           "quantity": {"value": 10, "source": "engine-photos"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -3200,6 +3305,7 @@
         {
           "id": "camshaft-housing",
           "name": "Frame that carries the camshafts, between head and head cover",
+          "kind": "castings-and-machined",
           "parent": "cylinder-head",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "toyota-club-zr", "why": "Every ZR engine has it, says Toyota-Club"},
@@ -3209,6 +3315,7 @@
         {
           "id": "head-cover",
           "name": "Head cover, with the plug wells",
+          "kind": "covers-and-trims",
           "parent": "cylinder-head",
           "quantity": {"value": 1, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
@@ -3238,6 +3345,7 @@
         {
           "id": "head-cover-bolt",
           "name": "Bolt of the head cover",
+          "kind": "fasteners",
           "parent": "cylinder-head",
           "quantity": {"value": 12, "source": "catalog-drawings"},
           "applies": {"value": "unknown", "why": "This one when the engine was made with Japanese parts. With local ones it has 90105-W0033, of the same size"},
@@ -3291,6 +3399,7 @@
         {
           "id": "head-cover-long-bolt",
           "name": "Long bolt in the middle of the head cover",
+          "kind": "fasteners",
           "parent": "cylinder-head",
           "quantity": {"value": 1, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
@@ -3319,6 +3428,7 @@
         {
           "id": "oil-filler-cap",
           "name": "Oil filler cap",
+          "kind": "castings-and-machined",
           "parent": "cylinder-head",
           "quantity": {"value": 1, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "toyotaepc catalog", "why": "The lookup by chassis number has it"},
@@ -3355,6 +3465,7 @@
         {
           "id": "cylinder-block-casting",
           "name": "Cylinder block",
+          "kind": "castings-and-machined",
           "parent": "cylinder-block",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "toyotaepc", "why": "By chassis number, for the time this car was built"},
@@ -3386,6 +3497,7 @@
         {
           "id": "crankcase-lower",
           "name": "Lower half of the crankcase, which carries the oil pan",
+          "kind": "castings-and-machined",
           "parent": "cylinder-block",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "unknown", "why": "The catalog has two numbers and doesn't say which"},
@@ -3400,6 +3512,7 @@
         {
           "id": "timing-cover",
           "name": "Cover of the timing chain",
+          "kind": "covers-and-trims",
           "parent": "cylinder-block",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "toyotaepc", "why": "By chassis number, for the time this car was built"},
@@ -3411,6 +3524,7 @@
         {
           "id": "timing-cover-bolt",
           "name": "Bolt of the timing cover",
+          "kind": "fasteners",
           "parent": "timing-cover",
           "quantity": {"value": null, "why": "The drawing shows several kinds, and photos about 20"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "Drawn for this version"},
@@ -3421,6 +3535,7 @@
         {
           "id": "crank-front-seal",
           "name": "Crankshaft’s seal in the timing cover",
+          "kind": "seals-and-gaskets",
           "parent": "timing-cover",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -3437,6 +3552,7 @@
         {
           "id": "crank-rear-seal",
           "name": "Crankshaft’s seal at the flywheel",
+          "kind": "seals-and-gaskets",
           "parent": "cylinder-block",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "reasoning", "why": "Every engine has one there"},
@@ -3455,6 +3571,7 @@
         {
           "id": "oil-pump-housing",
           "name": "Oil pump with the strainer’s pipe",
+          "kind": "castings-and-machined",
           "parent": "oil-pump",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has its parts for this version"},
@@ -3465,6 +3582,7 @@
         {
           "id": "oil-pump-gear",
           "name": "Oil pump’s sprocket and shaft",
+          "kind": "castings-and-machined",
           "parent": "oil-pump",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has the pump for this version"},
@@ -3493,6 +3611,7 @@
         {
           "id": "crankcase-hose",
           "name": "Hose from the engine’s cover to the air elbow",
+          "kind": "hoses-and-pipes",
           "parent": "engine-breathing",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -3506,6 +3625,7 @@
         {
           "id": "crankcase-hose-clamp",
           "name": "Clamp of the crankcase’s hose",
+          "kind": "clips-and-clamps",
           "parent": "engine-breathing",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -3526,6 +3646,7 @@
         {
           "id": "air-box-case",
           "name": "Air filter box, lower half",
+          "kind": "covers-and-trims",
           "parent": "intake",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -3548,6 +3669,7 @@
         {
           "id": "air-box-lid",
           "name": "Lid of the air filter box",
+          "kind": "covers-and-trims",
           "parent": "intake",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -3582,6 +3704,7 @@
         {
           "id": "air-box-clip",
           "name": "Spring clip of the air filter box",
+          "kind": "clips-and-clamps",
           "parent": "intake",
           "quantity": {"value": 2, "source": "engine-bay-photos"},
           "applies": {"value": "yes", "source": "engine-bay-photos", "why": "One on each side, near the front, in a photo of a Prius v and on used ones"},
@@ -3609,6 +3732,7 @@
         {
           "id": "air-filter",
           "name": "Engine air filter",
+          "kind": "sealed-units",
           "parent": "intake",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -3632,6 +3756,7 @@
         {
           "id": "air-box-bolt",
           "name": "Bolt of the air filter box",
+          "kind": "fasteners",
           "parent": "intake",
           "quantity": {"value": 3, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -3654,6 +3779,7 @@
         {
           "id": "air-flow-sensor",
           "name": "Air flow sensor",
+          "kind": "sealed-units",
           "parent": "intake",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -3671,6 +3797,7 @@
         {
           "id": "air-flow-sensor-bolt",
           "name": "Screw of the air flow sensor",
+          "kind": "fasteners",
           "parent": "intake",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -3693,6 +3820,7 @@
         {
           "id": "air-hose-elbow",
           "name": "Rubber elbow from the air box",
+          "kind": "hoses-and-pipes",
           "parent": "intake",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -3711,6 +3839,7 @@
         {
           "id": "air-silencer-small",
           "name": "Small silencer below the elbow",
+          "kind": "sealed-units",
           "parent": "intake",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -3727,6 +3856,7 @@
         {
           "id": "air-hose-lower",
           "name": "Rubber hose down to the throttle",
+          "kind": "hoses-and-pipes",
           "parent": "intake",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -3740,6 +3870,7 @@
         {
           "id": "air-hose-clamp-lid",
           "name": "Clamp of the elbow at the air box",
+          "kind": "clips-and-clamps",
           "parent": "intake",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -3752,6 +3883,7 @@
         {
           "id": "air-hose-clamp-elbow",
           "name": "Clamp between elbow and small silencer",
+          "kind": "clips-and-clamps",
           "parent": "intake",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -3764,6 +3896,7 @@
         {
           "id": "air-hose-clamp-upper",
           "name": "Clamp below the small silencer",
+          "kind": "sealed-units",
           "parent": "intake",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -3775,6 +3908,7 @@
         {
           "id": "air-hose-clamp-throttle",
           "name": "Clamp of the lower hose at the throttle",
+          "kind": "clips-and-clamps",
           "parent": "intake",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -3786,6 +3920,7 @@
         {
           "id": "air-inlet",
           "name": "Air inlet with its big silencer box",
+          "kind": "castings-and-machined",
           "parent": "intake",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -3804,6 +3939,7 @@
         {
           "id": "air-inlet-bolt",
           "name": "Bolt of the air inlet",
+          "kind": "fasteners",
           "parent": "intake",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -3826,6 +3962,7 @@
         {
           "id": "throttle-body",
           "name": "Throttle body",
+          "kind": "castings-and-machined",
           "parent": "intake",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {
@@ -3849,6 +3986,7 @@
         {
           "id": "throttle-plate",
           "name": "Throttle plate",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "intake",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "engine-bay-photos", "why": "One sees it in photos of a used throttle body"},
@@ -3875,6 +4013,7 @@
         {
           "id": "throttle-body-bolt",
           "name": "Bolt of the throttle body",
+          "kind": "fasteners",
           "parent": "intake",
           "quantity": {"value": 4, "source": "engine-bay-photos"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -3897,6 +4036,7 @@
         {
           "id": "intake-manifold",
           "name": "Intake manifold",
+          "kind": "castings-and-machined",
           "parent": "intake",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "toyotaepc", "why": "The lookup by chassis number gives the one from Japan"},
@@ -3916,6 +4056,7 @@
         {
           "id": "intake-manifold-seal",
           "name": "Seals between intake manifold and head",
+          "kind": "seals-and-gaskets",
           "parent": "intake",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "toyotaepc reasoning", "why": "It goes with the manifold from Japan"},
@@ -3928,6 +4069,7 @@
         {
           "id": "intake-manifold-bolt",
           "name": "Bolt of the intake manifold",
+          "kind": "fasteners",
           "parent": "intake",
           "quantity": {"value": 5, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -3958,6 +4100,7 @@
         {
           "id": "exhaust-manifold",
           "name": "Exhaust manifold",
+          "kind": "castings-and-machined",
           "parent": "exhaust",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -3983,6 +4126,7 @@
         {
           "id": "exhaust-manifold-gasket",
           "name": "Gasket of the exhaust manifold",
+          "kind": "seals-and-gaskets",
           "parent": "exhaust",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -3995,6 +4139,7 @@
         {
           "id": "exhaust-manifold-nut",
           "name": "Nut of the exhaust manifold",
+          "kind": "fasteners",
           "parent": "exhaust",
           "quantity": {"value": 5, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -4021,6 +4166,7 @@
         {
           "id": "exhaust-manifold-stud",
           "name": "Stud of the exhaust manifold",
+          "kind": "fasteners",
           "parent": "exhaust",
           "quantity": {"value": 5, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog lists it. Five nuts need five studs"},
@@ -4032,6 +4178,7 @@
         {
           "id": "exhaust-manifold-shield-upper",
           "name": "Upper heat shield of the manifold",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "exhaust",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -4044,6 +4191,7 @@
         {
           "id": "exhaust-manifold-shield-upper-bolt",
           "name": "Bolt of the upper heat shield",
+          "kind": "fasteners",
           "parent": "exhaust",
           "quantity": {"value": 3, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -4071,6 +4219,7 @@
         {
           "id": "exhaust-manifold-shield-lower",
           "name": "Lower heat shield of the manifold",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "exhaust",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -4083,6 +4232,7 @@
         {
           "id": "exhaust-manifold-shield-lower-bolt",
           "name": "Bolt of the lower heat shield",
+          "kind": "fasteners",
           "parent": "exhaust",
           "quantity": {"value": 3, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -4104,6 +4254,7 @@
         {
           "id": "exhaust-manifold-stay",
           "name": "Stay between manifold and block",
+          "kind": "mechanisms",
           "parent": "exhaust",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -4116,6 +4267,7 @@
         {
           "id": "exhaust-manifold-stay-bolt",
           "name": "Bolt of the stay",
+          "kind": "fasteners",
           "parent": "exhaust",
           "quantity": {"value": 3, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -4143,6 +4295,7 @@
         {
           "id": "front-pipe-gasket",
           "name": "Ring between manifold and front pipe",
+          "kind": "seals-and-gaskets",
           "parent": "exhaust",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -4155,6 +4308,7 @@
         {
           "id": "front-pipe",
           "name": "Front exhaust pipe, with catalysts and heat recovery",
+          "kind": "hoses-and-pipes",
           "parent": "exhaust",
           "quantity": {"value": 1, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "toyotaepc", "why": "The lookup by chassis number names this one. It’s the one for cold areas, with the heat recovery"},
@@ -4190,6 +4344,7 @@
         {
           "id": "front-pipe-bolt",
           "name": "Shouldered bolt of the front joint",
+          "kind": "fasteners",
           "parent": "exhaust",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -4211,6 +4366,7 @@
         {
           "id": "front-pipe-bolt-spring",
           "name": "Spring of the front joint",
+          "kind": "springs",
           "parent": "exhaust",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -4222,6 +4378,7 @@
         {
           "id": "front-pipe-shield",
           "name": "Heat shield under the second can",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "exhaust",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -4235,6 +4392,7 @@
         {
           "id": "front-pipe-shield-bolt",
           "name": "Bolt of the lower heat shield",
+          "kind": "fasteners",
           "parent": "exhaust",
           "quantity": {"value": 4, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -4262,6 +4420,7 @@
         {
           "id": "heat-recovery-actuator",
           "name": "Actuator of the heat recovery’s flap",
+          "kind": "sealed-units",
           "parent": "exhaust",
           "quantity": {"value": 1, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -4275,6 +4434,7 @@
         {
           "id": "heat-recovery-actuator-gasket",
           "name": "Gasket of the actuator",
+          "kind": "seals-and-gaskets",
           "parent": "exhaust",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -4287,6 +4447,7 @@
         {
           "id": "heat-recovery-actuator-bolt",
           "name": "Bolt of the actuator",
+          "kind": "fasteners",
           "parent": "exhaust",
           "quantity": {"value": 3, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -4308,6 +4469,7 @@
         {
           "id": "heat-recovery-pipe",
           "name": "Coolant pipe of the heat recovery",
+          "kind": "hoses-and-pipes",
           "parent": "exhaust",
           "quantity": {"value": 1, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -4321,6 +4483,7 @@
         {
           "id": "heat-recovery-pipe-gasket",
           "name": "Gasket of the coolant pipe",
+          "kind": "seals-and-gaskets",
           "parent": "exhaust",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -4333,6 +4496,7 @@
         {
           "id": "heat-recovery-shield",
           "name": "Heat shield over the actuator",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "exhaust",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -4345,6 +4509,7 @@
         {
           "id": "tail-pipe-gasket",
           "name": "Ring between front and tail pipe",
+          "kind": "seals-and-gaskets",
           "parent": "exhaust",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -4357,6 +4522,7 @@
         {
           "id": "tail-pipe",
           "name": "Tail pipe, with the silencer",
+          "kind": "hoses-and-pipes",
           "parent": "exhaust",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -4382,6 +4548,7 @@
         {
           "id": "tail-pipe-bolt",
           "name": "Shouldered bolt of the rear joint",
+          "kind": "fasteners",
           "parent": "exhaust",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -4403,6 +4570,7 @@
         {
           "id": "tail-pipe-bolt-spring",
           "name": "Spring of the rear joint",
+          "kind": "springs",
           "parent": "exhaust",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -4413,6 +4581,7 @@
         {
           "id": "exhaust-hanger-front",
           "name": "Front rubber hanger of the exhaust",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "exhaust",
           "quantity": {"value": 2, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -4426,6 +4595,7 @@
         {
           "id": "exhaust-hanger-middle",
           "name": "Middle rubber hanger of the exhaust",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "exhaust",
           "quantity": {"value": 1, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -4439,6 +4609,7 @@
         {
           "id": "exhaust-hanger-rear",
           "name": "Rear rubber hanger of the exhaust",
+          "kind": "brackets-and-pressed-sheets",
           "parent": "exhaust",
           "quantity": {"value": 2, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
@@ -4461,6 +4632,7 @@
         {
           "id": "egr-valve",
           "name": "Exhaust gas valve",
+          "kind": "castings-and-machined",
           "parent": "exhaust-gas-recirculation",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -4473,6 +4645,7 @@
         {
           "id": "egr-cooler",
           "name": "Exhaust gas cooler",
+          "kind": "sealed-units",
           "parent": "exhaust-gas-recirculation",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -4486,6 +4659,7 @@
         {
           "id": "egr-pipe",
           "name": "Steel pipe from the exhaust gas valve to the manifold",
+          "kind": "hoses-and-pipes",
           "parent": "exhaust-gas-recirculation",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -4498,6 +4672,7 @@
         {
           "id": "egr-pipe-bolt",
           "name": "Bolt of the exhaust gas pipe at the manifold",
+          "kind": "fasteners",
           "parent": "exhaust-gas-recirculation",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -4519,6 +4694,7 @@
         {
           "id": "egr-valve-bolt",
           "name": "Bolt of the exhaust gas pipe at the valve",
+          "kind": "fasteners",
           "parent": "exhaust-gas-recirculation",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},

@@ -1,0 +1,20 @@
+# The kind of a part by our own name for it, for parts that the catalog doesn't know by number. The first line that fits wins: kind | regular expression.
+labels-and-emblems | \b(label|emblem|badge|sticker)
+springs | \bsprings?$|spring \(|coil spring
+fasteners | \b(bolts?|nuts?|screws?|studs?|rivets?|washers?|plug bolt|pins? and clips?)\b
+clips-and-clamps | \b(turn signals?|leds|light guides?|lenses?|projectors?|saddles?|clips?|clamps?|retainers?|grommets?|ties?|snap ring)\b
+seals-and-gaskets | \b(gaskets?|seals?|o-rings?|piston rings?|boots?|dust cover|packing)\b
+bearings-pins-and-shims | \b(bearings?|bush(es|ings?)?|shims?|pins?|spacers?|collars?|sleeves?|keepers?|thrust|dowels?)\b
+hoses-and-pipes | \b(hoses?|pipes?|tubes?|lines?|filler neck)\b
+weatherstrips | \b(weatherstrips?|run channel|wiper rubber|blade rubber|belt moulding)\b
+glass | \b(glass|windshield|window pane|panes?)\b
+lamps | \b(turn signals?|leds|light guides?|lenses?|projectors?|lamps?|bulbs?|headlights?|reflectors?)\b
+wires-and-connectors | \b(wire|wires?|wiring|cables?|connectors?|harness|fuses?|terminals?|bus ?bars?|junction block)\b
+soft-trim | \b(belt|linings? \(door|seats?|seatbacks?|backs?|cushions?|pads? \(seat|seat pads?|carpets?|mats?|headrests?|headlining|seat belts?|seat covers?|armrests?|upholstery|foam|headliner)\b
+sealed-units | \b(reels?|cell|opener|computer|ecu|sensors?|relays?|switch(es)?|motors?|actuators?|airbags?|pumps?|fans?|blower|compressor|inverter|battery|cells?|coils?|spark plugs?|solenoids?|injectors?|valve assembly|condenser|radiators?|coolers?|filters?|elements?|thermostat|canister|converter|tuner|camera|horns?|booster|accumulator|service plug|catalyst|silencers?|mufflers?|resolver|stator|rotor \(motor)\b
+mechanisms | \b(hooks?|lifters? \(|recliner|levers?|hinges?|locks?|latch(es)?|handles?|pedals?|links?|linkage|ratchets?|pawls?|regulators?|dampers?|mounts?|mountings?|wiper arms?|adjusters?|struts?|absorbers?|recliners?|jack|buckles?|check|stays?)\b
+body-panels | \b(front door|rear door|side panel|tailgate panel|hood|fenders?|door skin|roof panel|quarter panel|tailgate|bumper covers?|fuel lid|bonnet)\b
+castings-and-machined | \b(casting|rotors?|equalizer|planets?|block|heads?|crankcase|housings?|case|knuckles?|calipers?|discs?|hubs?|shafts?|gears?|sprockets?|pistons?|rods?|camshafts?|crankshaft|flywheel|pulleys?|cams?|valves?|manifolds?|wheels?|rims?|tires?|rack|pinions?|chains?|tensioners?|carrier|sun|ring|rollers?|rocker|lifters?|cylinders?|drums?|cv joints?|ball joints?|throttle|deck|pan|oil pan|sump|cones?|differential|joints?|tie rods?|guides?|slippers?|cap|caps|outlets?|inlets?|strainer|turbine|counterweights?|tie-rod|yoke)\b
+covers-and-trims | \b(moldings?|linings?|guards?|covers?|trims?|tanks?|reservoirs?|ducts?|cowls?|grilles?|garnish|console|boxes|box|panels?|trays?|caps?|spoiler|mouldings?|bezels?|lid|fins?|liners?|under ?covers?|knobs?|air cleaner|resonator|shroud|dipstick|boards?|glove|mirrors?|visors?)\b
+body-structure | \b(pillars?|members?|floor|rails?|reinforcements?|crossmembers?|sills?|firewall|bulkhead|wheel house|shell|aprons?|subframe|frame)\b
+brackets-and-pressed-sheets | \b(protectors?|equalizers?|brackets?|shields?|plates?|supports?|braces?|bars?|bands?|beams?|holders?|stoppers?|arms?|insulators?|guards?|hangers?|base|deflectors?|straps?|legs?|shoes?|backing|channels?)\b
