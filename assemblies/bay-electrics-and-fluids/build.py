@@ -206,7 +206,7 @@ def brake_tank():
     necks = [neck(at, way, 13, 9, 34, 0.8, inward=9) for at, way in _spouts]
     necks.append(neck((432, 806.7, 72.5), (13, -25, 8), 10.2, 7, 25, 0.5, 16, inward=5))
     blind, _ = neck((330, 822, 20), (-0.6, -0.1, -0.8), 13, 9, 34, 0.8, inward=4)
-    vessel(g, m, [stack(Geo(), m, UP, brake_rows(0), 4), round_(25, -6, 14), blind], [stack(Geo(), m, UP, brake_rows(WALL), 4), round_(22, -12, 15)], necks)
+    vessel(g, m, [stack(Geo(), m, UP, brake_rows(0), 4), round_(25, -15, 14), blind], [stack(Geo(), m, UP, brake_rows(WALL), 4), round_(22, -12, 15)], necks)
     a0, a1, b0, b1 = FLUID['low']
     y1 = FLUID['y'][0] + 30
     ring = lambda by, y: [Vector((p.x, y, -p.y)) for p in rect(a0 - by, a1 + by, -(b1 + by), -(b0 - by), 11 + by, 4)]
