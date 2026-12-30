@@ -50,6 +50,14 @@ export function buckles(it, folder, pairs) {
 		const [tongue, box] = [it.box(`look-${name}-tongue`), it.box(`look-${buckle}-button`)];
 		const gap = Math.hypot(...[0, 1, 2].map((k) => Math.max(0, tongue.min[k] - box.max[k], box.min[k] - tongue.max[k])));
 		assert.ok(gap < 1, `${name} ends ${gap.toFixed(0)} mm from its buckle`);
+		// And wherever the seat stands: at both ends of each joint that moves it.
+		const limits = new Map(it.parts.flatMap((part) => part.motion ?? []).map(({ id, limits }) => [id, limits]));
+		for (const { inputs: [pull, seat] } of [...couplings.values()].filter(({ id }) => id.startsWith(`${name}-`) && id.endsWith('-by-seat'))) for (const end of ['min', 'max']) {
+			it.pose({ [pull]: belts[name.replace('right', 'left')].far, [seat]: limits.get(seat)[end] });
+			const [a, b] = [it.box(`look-${name}-tongue`), it.box(`look-${buckle}-button`)];
+			const far = Math.hypot(...[0, 1, 2].map((k) => Math.max(0, a.min[k] - b.max[k], b.min[k] - a.max[k])));
+			assert.ok(far < 2, `${name} ends ${far.toFixed(0)} mm from its buckle with ${seat} at ${limits.get(seat)[end]}`);
+		}
 	}
 	it.pose({});
 }

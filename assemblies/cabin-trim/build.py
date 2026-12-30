@@ -419,7 +419,7 @@ def rear_step(s, line):
             t = k / (count - 1)
             x = inner_ + (e[0] + 4 - inner_) * t
             out = e[0] - x
-            foot = 366 + 5 * ease((x - 676) / 26)
+            foot = 368 + 3 * ease((x - 676) / 26)
             up = ease((-377 - z) / 18) * ease((691 - x) / 10)
             y = foot + (466 - foot) * up
             # A round lip at the door, over the flange.

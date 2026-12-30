@@ -38,9 +38,9 @@ def cushion(geo):
     seat = Flat((HY, HZ))
     size(520, 'measured', 'front seat width, off the rescue sheet')
     # The middle panel widens to the front and runs over its edge. The sides stand up beside the thighs, and end before that edge.
-    top = Pad(geo, seat, [(40, -34), (90, -20), (150, -14), (260, 0), (380, 32), (460, 62), (510, 40)], [(40, -92), (180, -96), (330, -82), (440, -46), (510, -8)], [(40, 222), (200, 252), (400, 258), (470, 250), (510, 232)],
-              seams=[(40, 0.6), (200, 0.6), (330, 0.66), (430, 0.8), (510, 0.86)], crosses=[(238, 26, 0.6)], bolster=[(40, 6), (90, 22), (160, 30), (270, 42), (370, 34), (450, 12), (510, 2)], puff=5, x=X, power=4.6)
-    top.dress(50, 478, across=False)
+    top = Pad(geo, seat, [(-34, -34), (60, -18), (150, -6), (260, 8), (380, 36), (460, 58), (505, 52), (526, 26)], [(-34, -92), (180, -108), (330, -112), (440, -100), (526, -62)], [(-34, 226), (60, 240), (200, 254), (400, 258), (480, 250), (526, 226)],
+              seams=[(-34, 0.6), (200, 0.6), (330, 0.66), (430, 0.8), (526, 0.86)], crosses=[(238, 26, 0.6)], bolster=[(-34, 8), (90, 30), (160, 42), (270, 52), (370, 40), (450, 14), (526, 2)], puff=6, x=X, power=4.2, round_=46)
+    top.dress(20, 486, across=False)
     # The pan that carries it, on both sides down to the arms.
     for hand in (-1, 1):
         x = X + hand * (RAIL + 24)
@@ -55,7 +55,7 @@ def cushion(geo):
 
 def shield(geo, low=False):
     """The plastic cover on the seat's outer side: around the hinge, and along the cushion with a hollow for the switches."""
-    outline = fillet([(-105, -40), (-100, 40), (-60, 88), (-5, 85), (30, 20), (120, -20), (300, -28), (420, 0), (462, -20), (440, -78), (330, -112), (-40, -122), (-90, -100)], [18, 30, 30, 26, 40, 60, 60, 18, 18, 30, 40, 30, 20], 6)
+    outline = fillet([(-105, -40), (-100, 40), (-60, 88), (-5, 85), (30, 20), (120, -20), (300, -32), (430, -46), (496, -66), (478, -108), (330, -128), (190, -120), (-40, -122), (-90, -104)], [18, 30, 30, 26, 40, 60, 60, 18, 18, 30, 40, 40, 30, 20], 6)
     place = frame(C(X + 254.5, HY, HZ), C(0, 0, 1), C(0, 1, 0))
     side = more.facing(C(X + 254.5, HY, HZ), C(1, 0, 0), C(0, 0, 1))
     flip = 1 if (side.to_3x3() @ Vector((0, 1, 0))).z > 0 else -1
@@ -63,7 +63,7 @@ def shield(geo, low=False):
         outline = [Vector((p.x, -p.y)) for p in outline[::-1]]
     more.body(geo, PLASTIC, side, outline, 0, 15, 7, draft=3, steps=5)
     # A soft edge line, the hollow around the hinge, and the cap over its nut.
-    hollow = fillet([(60, -38), (300, -44), (396, -28), (404, -62), (320, -86), (60, -88)], [16, 40, 14, 14, 30, 16], 5)
+    hollow = fillet([(60, -38), (300, -48), (400, -60), (408, -90), (320, -110), (60, -110)], [16, 40, 14, 14, 30, 16], 5)
     more.body(geo, PLASTIC, side, [Vector((p.x, flip * p.y)) for p in (hollow if flip > 0 else hollow[::-1])], 14, 17.5, 2.5, steps=3)
     more.has(geo, 'molding', 'clips')
 
@@ -78,7 +78,7 @@ def back(geo):
         mouth = 300 + 34 * (s / 0.5) ** 2 * (1 if s < 0.56 else 0)
         if s < 0.54:
             inside = ease((0.54 - s) / 0.05)
-            z += inside * 7 * ease((up - 70) / 60) * (1 if up < mouth else 0) * max(0, min(1, (mouth - up + 3) / 3))
+            z += inside * 12 * ease((up - 70) / 60) * (1 if up < mouth else 0) * max(0, min(1, (mouth - up + 3) / 3))
             z -= 1.6 * math.exp(-(((up - 180) / 3) ** 2)) * inside
         return z
 
@@ -88,6 +88,16 @@ def back(geo):
     on.dress(-26, 598)
     for u in (464, 476):
         on.stitch([(u, s) for s in np.linspace(-0.9, 0.9, 24)], face=-1)
+    # The pocket's mouth stands open a little, and one sees its dark lining. Below it the guide to folding the seats is printed on the cover.
+    rows = []
+    for s in np.linspace(-0.5, 0.5, 25):
+        low = 303 + 34 * (s / 0.5) ** 2
+        lens = 26 * (1 - (abs(s) / 0.5) ** 2.4) + 0.5
+        rows.append([on.at(up, s, 0.9, -1)[0] for up in np.linspace(low, low + lens, 5)])
+    loft(geo, 'fabric-black', rows, caps=(False, False))
+    p, n = on.at(120, 0, 1.2, -1)
+    n = (n - place.way * n.dot(place.way)).normalized()
+    more.label(geo, frame(p + n * 1.5, place.way.cross(n), place.way), 'seat-fold-guide')
     # The hinges.
     for hand in (-1, 1):
         lathe(geo, STEEL, [(38, 0), (38, 9), (30, 12)], frame(C(X + hand * 247, HY, HZ), C(0, 1, 0), C(0, 0, hand * 1)) if hand > 0 else frame(C(X - 247, HY, HZ), C(0, 0, 1), C(0, 1, 0)), 24)
@@ -216,7 +226,7 @@ def seat(side='left'):
         track_cover(geo, X + hand * RAIL, z, 1)
         node(f'{name}-track-cover-{k}', f'{name}-group', C(X + hand * RAIL, 360, z), geo)
     headrest(f'front-headrest-{side}', f'{name}-back', Back((HY, HZ), LEAN), (592, -8), X,
-             [(28, 30), (110, 46), (190, 48), (250, 30)], [(28, -34), (110, -48), (200, -42), (250, -16)], [(28, 128), (110, 135), (180, 128), (250, 112)], round_=66)
+             [(26, 34), (90, 50), (180, 54), (250, 44), (288, 18)], [(26, -44), (110, -58), (200, -54), (256, -38), (288, -8)], [(26, 116), (80, 132), (160, 136), (220, 128), (262, 108), (288, 78)], round_=78, power=3.4, seam=0.72)
     # The buckle rides on the seat's inner side.
     buckle(f'front-buckle-{side}', f'{name}-cushion', (X - 258, HY - 85, HZ + 25), (X - 265, HY + 92, HZ + 62), stiff=True)
 
@@ -286,7 +296,13 @@ def belts():
     strip(geo, BELT, [(at[0] - 21, low, z), (at[0] - 20, low + 46, z), (inner(650), 650, z), (inner(900), 900, z), (inner(high, 5), high - 3, z), over])
     node('front-belt-left', 'front-seats', C(inner(900), 900, z), geo)
     foot, top = Vector((X - 258, HY - 85, HZ + 25)), Vector((X - 265, HY + 92, HZ + 62))
-    worn('front-belt-left', 'front-seats', over, (inner(840, 16), 840, z + 10), (top, top - foot), (X + 298, HY - 70, HZ + 74), bow=96, chest=26, twist=(55, 88), hump=(0, 40, 170), low='front-seat-left-cushion')
+    # The buckle goes along when the seat slides, and up and forward on its four arms.
+    turns, a0 = np.linspace(0, F['arm_turn'], 5), F['arm_from']
+    cos, sin = (lambda f: lambda t: f(math.radians(a0 + t)) - f(math.radians(a0)))(math.cos), (lambda f: lambda t: f(math.radians(a0 + t)) - f(math.radians(a0)))(math.sin)
+    rides = [('ride-slide', 'front-seat-left-slide', (0, 0, 1), [(v, v) for v in F['slide']]),
+             ('ride-up', 'front-seat-left-height', (0, 1, 0), [(round(float(t), 2), F['arm'] * sin(t)) for t in turns]),
+             ('ride-ahead', 'front-seat-left-height', (0, 0, 1), [(round(float(t), 2), -F['arm'] * cos(t)) for t in turns])]
+    worn('front-belt-left', 'front-seats', over, (inner(840, 16), 840, z + 10), (top, top - foot), (X + 298, HY - 70, HZ + 74), bow=96, chest=26, twist=(55, 88), hump=(0, 40, 170), low='front-seat-left-cushion', rides=rides)
 
 
 def build():
@@ -295,7 +311,7 @@ def build():
     belts()
     mirrored('front-seats-mirror', bpy.data.objects['front-seat-left-group'], ('left', 'right'), 'front-seats')
     controls()
-    pulled = [f'front-belt-left-{one}' for one in ('shoulder', 'low')] + ['mount-front-belt-left-pull', 'mount-front-belt-left-chest']
+    pulled = [f'front-belt-left-{one}' for one in ('shoulder', 'low')] + ['mount-front-belt-left-ride-slide', 'mount-front-belt-left-chest']
     for one in ('front-belt-left-reel', 'front-belt-left-guide', 'front-belt-left-adjuster', 'front-belt-left', *pulled):
         mirrored(f'mirror-{one}', bpy.data.objects[one], ('left', 'right'), 'front-seats')
 

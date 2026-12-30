@@ -144,7 +144,7 @@ def bin_():
     for s in (1, -1):
         more.clip(geo, BLACK, more.facing(C(X + s * 72, 640, 460), C(s, 0, 0)))
     # The open tray between the console and the stack, with a wall up to the stack's foot.
-    loft(geo, GRAIN, [[C(X + x, y, z) for y, z in ((700, 452), (652, 474), (623, 504), (621, 640), (622, 712), (628, 742), (634, 748), (634, 751), (626, 745), (619, 712), (618, 640), (620, 502), (650, 471), (700, 449))] for x in np.linspace(-84, 84, 6)])
+    loft(geo, GRAIN, [[C(X + x, y, z) for y, z in ((700, 452), (652, 474), (618, 506), (619, 640), (622, 712), (628, 742), (634, 748), (634, 751), (626, 745), (619, 712), (616, 640), (615, 504), (650, 471), (700, 449))] for x in np.linspace(-84, 84, 6)])
     node('console-support', ROOT, C(X, 640, 420), more.has(more.raised(geo, BLACK, more.facing(C(X, 612, 480), C(0, 0, 1)), '>PP<', 6), 'molding'), out=[0, -0.02, 0.25])
 
 

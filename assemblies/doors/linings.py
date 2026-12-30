@@ -43,7 +43,7 @@ FIELDS = {
         'insert': [(-583, 978), (-1010, 955), (-1290, 946), (-1290, 806), (-692, 806), (-655, 880)],
         'arch': None,
         'rest': [(-385, 826), (-392, 796), (-425, 762), (-480, 742), (-560, 736), (-690, 764), (-1050, 770), (-1050, 806), (-692, 806), (-662, 808), (-656, 784), (-536, 788), (-530, 816)],
-        'panel': [(-1290, 780), (-684, 780), (-655, 705), (-605, 625), (-530, 560), (-450, 515), (-385, 490), (-100, 440), (-100, 200), (-1290, 200)],
+        'panel': [(-930, 780), (-684, 780), (-655, 705), (-605, 625), (-530, 560), (-450, 515), (-385, 490), (-100, 440), (-100, 200), (-930, 200)],
         'pocket': [(-650, 712), (-600, 632), (-528, 566), (-450, 522), (-392, 500), (-392, 640), (-440, 760), (-560, 750), (-640, 760)],
         'bulge': [(-452, 420), (-452, 700), (-440, 758), (-272, 760), (-200, 710), (-100, 640), (-100, 415)],
         'grille': [(-376, 452), (-376, 590), (-350, 636), (-300, 656), (-256, 640), (-238, 600), (-240, 446)],
@@ -225,12 +225,9 @@ def armrest(d):
         half, wide = float(np.linalg.norm(p[i1] - p[i0])) / 2 - 3, 22 if four else 13
         geo = bar(Geo(), GRAIN, m, (-half, half), (-wide, wide), (-28, -1.8), 1.5)
         if four:
-            # The window lock and the door lock, then the mirrors' knob and what chooses the side.
+            # The window lock and the door lock, The mirrors' knob in front of them is in assemblies/sensors.
             for s in (14, 30):
                 bar(geo, BLACK, key(at(b0 + 100), s), (-8, 8), (-7, 7), (-6, 1.5), 1.5)
-            knob = key(at(b0 + 134), 24)
-            lathe(geo, BLACK, [(12, -5), (12, 1), (9, 3.5), (0, 3)], knob, 28)
-            bar(geo, BLACK, key(at(b0 + 158), 24), (-5, 5), (-13, 13), (-6, 0.5), 1.5)
         more.plug(geo, m @ Vector((half - 6, 0, -22)), m.to_3x3() @ Vector((1, 0, 0)), m.to_3x3() @ Vector((0, 0, -1)), 20, 10, 20, ways=8 if four else 4)
         pair(f'{name}-window-switch', m.translation, geo, f'{name}-lining', hands=(hand,))
         for k, (i, s) in enumerate(spots, 1):

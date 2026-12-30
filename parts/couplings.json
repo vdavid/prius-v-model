@@ -2178,18 +2178,18 @@
     "points": {
       "value": [
         [0, 0],
-        [53.94, 59.23],
+        [53.95, 59.23],
         [107.89, 100.31],
-        [161.83, 132.35],
-        [215.78, 155.66],
-        [269.72, 169.87],
-        [323.67, 174.64],
-        [377.61, 169.87],
-        [431.56, 155.66],
-        [485.5, 132.35],
-        [539.45, 100.31],
-        [593.39, 59.23],
-        [647.34, 0]
+        [161.84, 132.35],
+        [215.79, 155.66],
+        [269.73, 169.87],
+        [323.68, 174.64],
+        [377.63, 169.87],
+        [431.57, 155.66],
+        [485.52, 132.35],
+        [539.47, 100.31],
+        [593.41, 59.23],
+        [647.36, 0]
       ],
       "source": "reasoning",
       "basis": "estimated",
@@ -2205,18 +2205,18 @@
     "points": {
       "value": [
         [0, 0],
-        [53.94, 0.85],
+        [53.95, 0.85],
         [107.89, 3.2],
-        [161.83, 6.75],
-        [215.78, 11.19],
-        [269.72, 16.24],
-        [323.67, 21.59],
-        [377.61, 26.93],
-        [431.56, 31.98],
-        [485.5, 36.43],
-        [539.45, 39.97],
-        [593.39, 42.32],
-        [647.34, 43.17]
+        [161.84, 6.75],
+        [215.79, 11.19],
+        [269.73, 16.24],
+        [323.68, 21.59],
+        [377.63, 26.93],
+        [431.57, 31.98],
+        [485.52, 36.43],
+        [539.47, 39.97],
+        [593.41, 42.32],
+        [647.36, 43.17]
       ],
       "source": "reasoning",
       "basis": "estimated",
@@ -2229,7 +2229,7 @@
     "why": "Its upper end turns a bit, so that it lies in front of the backrest",
     "input": "front-belt-left-pull",
     "output": "front-belt-left-chest-turn",
-    "points": {"value": [[0, 0], [647.34, 26]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
+    "points": {"value": [[0, 0], [647.36, 26]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
   },
   {
     "id": "front-belt-left-upper-by-pull",
@@ -2237,7 +2237,7 @@
     "why": "The belt turns flat onto the chest",
     "input": "front-belt-left-pull",
     "output": "front-belt-left-upper-turn",
-    "points": {"value": [[0, 0], [647.34, 55]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
+    "points": {"value": [[0, 0], [647.36, 55]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
   },
   {
     "id": "front-belt-left-lower-by-pull",
@@ -2245,7 +2245,7 @@
     "why": "The belt turns flat onto the chest",
     "input": "front-belt-left-pull",
     "output": "front-belt-left-lower-turn",
-    "points": {"value": [[0, 0], [647.34, 88]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
+    "points": {"value": [[0, 0], [647.36, 88]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
   },
   {
     "id": "front-belt-left-lap-by-pull",
@@ -2253,7 +2253,7 @@
     "why": "One end of the lap belt turns, so that its middle rises over the thighs",
     "input": "front-belt-left-pull",
     "output": "front-belt-left-lap-turn",
-    "points": {"value": [[0, 0], [647.34, 96]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
+    "points": {"value": [[0, 0], [647.36, 96]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
   },
   {
     "id": "front-belt-left-spool-by-pull",
@@ -2264,18 +2264,18 @@
     "points": {
       "value": [
         [0, 0],
-        [53.94, -60.9],
-        [107.89, -26.2],
-        [161.83, 63],
-        [215.78, 184.7],
-        [269.72, 323.2],
-        [323.67, 468.4],
-        [377.61, 615.2],
-        [431.56, 762],
-        [485.5, 910.2],
-        [539.45, 1062.6],
-        [593.39, 1222.9],
-        [647.34, 1390]
+        [53.95, -60.9],
+        [107.89, -26.1],
+        [161.84, 63.1],
+        [215.79, 184.8],
+        [269.73, 323.3],
+        [323.68, 468.6],
+        [377.63, 615.4],
+        [431.57, 762.2],
+        [485.52, 910.4],
+        [539.47, 1062.9],
+        [593.41, 1223.1],
+        [647.36, 1390.2]
       ],
       "source": "reasoning",
       "basis": "estimated",
@@ -3218,6 +3218,110 @@
       "source": "reasoning",
       "basis": "estimated",
       "why": "From the drawn cone, 3.6 to 8.4 mm thick, and the arm’s edge 7 mm beside the rod"
+    }
+  },
+  {
+    "id": "front-belt-left-ride-slide-by-seat",
+    "type": "grid",
+    "why": "The buckle rides on the seat, so the tongue goes where the seat stands",
+    "inputs": ["front-belt-left-pull", "front-seat-left-slide"],
+    "output": "front-belt-left-ride-slide-slide",
+    "points": {
+      "value": {"a": [0, 647.36], "b": [-140, 120], "out": [[0, 0], [-140, 120]]},
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "Worked out by blender/seats.py: the seat’s own way, times how far the belt is pulled"
+    }
+  },
+  {
+    "id": "front-belt-left-ride-up-by-seat",
+    "type": "grid",
+    "why": "The buckle rides on the seat, so the tongue goes where the seat stands",
+    "inputs": ["front-belt-left-pull", "front-seat-left-height"],
+    "output": "front-belt-left-ride-up-slide",
+    "points": {
+      "value": {"a": [0, 647.36], "b": [0, 12.01, 24.02, 36.04, 48.05], "out": [[0, 0, 0, 0, 0], [0, 18.56, 35.23, 49.28, 60.1]]},
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "Worked out by blender/seats.py: the seat’s own way, times how far the belt is pulled"
+    }
+  },
+  {
+    "id": "front-belt-left-ride-ahead-by-seat",
+    "type": "grid",
+    "why": "The buckle rides on the seat, so the tongue goes where the seat stands",
+    "inputs": ["front-belt-left-pull", "front-seat-left-height"],
+    "output": "front-belt-left-ride-ahead-slide",
+    "points": {
+      "value": {"a": [0, 647.36], "b": [0, 12.01, 24.02, 36.04, 48.05], "out": [[0, 0, 0, 0, 0], [0, 7.13, 17.96, 32.03, 48.71]]},
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "Worked out by blender/seats.py: the seat’s own way, times how far the belt is pulled"
+    }
+  },
+  {
+    "id": "front-belt-right-ride-slide-by-seat",
+    "type": "grid",
+    "why": "The buckle rides on the seat, so the tongue goes where the seat stands",
+    "inputs": ["front-belt-right-pull", "front-seat-right-slide"],
+    "output": "front-belt-right-ride-slide-slide",
+    "points": {
+      "value": {"a": [0, 647.36], "b": [-140, 120], "out": [[0, 0], [-140, 120]]},
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "Worked out by blender/seats.py: the seat’s own way, times how far the belt is pulled"
+    }
+  },
+  {
+    "id": "middle-belt-left-ride-slide-by-seat",
+    "type": "grid",
+    "why": "The buckle rides on the seat, so the tongue goes where the seat stands",
+    "inputs": ["middle-belt-left-pull", "middle-seat-left-slide"],
+    "output": "middle-belt-left-ride-slide-slide",
+    "points": {
+      "value": {"a": [0, 531.96], "b": [-30, 150], "out": [[0, 0], [-30, 150]]},
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "Worked out by blender/seats.py: the seat’s own way, times how far the belt is pulled"
+    }
+  },
+  {
+    "id": "middle-belt-right-ride-slide-by-seat",
+    "type": "grid",
+    "why": "The buckle rides on the seat, so the tongue goes where the seat stands",
+    "inputs": ["middle-belt-right-pull", "middle-seat-right-slide"],
+    "output": "middle-belt-right-ride-slide-slide",
+    "points": {
+      "value": {"a": [0, 531.96], "b": [-30, 150], "out": [[0, 0], [-30, 150]]},
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "Worked out by blender/seats.py: the seat’s own way, times how far the belt is pulled"
+    }
+  },
+  {
+    "id": "middle-belt-center-ride-slide-by-seat",
+    "type": "grid",
+    "why": "The buckle rides on the seat, so the tongue goes where the seat stands",
+    "inputs": ["middle-belt-center-pull", "middle-seat-center-slide"],
+    "output": "middle-belt-center-ride-slide-slide",
+    "points": {
+      "value": {"a": [0, 912.33], "b": [-30, 135], "out": [[0, 0], [-30, 135]]},
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "Worked out by blender/seats.py: the seat’s own way, times how far the belt is pulled"
+    }
+  },
+  {
+    "id": "middle-belt-center-hook-ride-slide-by-seat",
+    "type": "grid",
+    "why": "The buckle rides on the seat, so the tongue goes where the seat stands",
+    "inputs": ["middle-belt-center-pull", "middle-seat-center-slide"],
+    "output": "middle-belt-center-hook-ride-slide-slide",
+    "points": {
+      "value": {"a": [0, 501.78, 912.33], "b": [-30, 135], "out": [[0, 0], [-30, 135], [-30, 135]]},
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "Worked out by blender/seats.py: the seat’s own way, times how far the belt is pulled"
     }
   }
 ]

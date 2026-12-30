@@ -5,6 +5,7 @@
  *
  * One pull moves all of a belt: the tongue's way around a body, its turn into the buckle, the lap part's bend, and what the reel gives out.
  */
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -14,7 +15,7 @@ const write = (file, value) => writeFileSync(join(root, file), `${JSON.stringify
 const list = read('parts/interior.json');
 const parts = new Map(list.assemblies.flatMap((a) => a.parts).map((p) => [p.id, p]));
 let couplings = read('parts/couplings.json');
-const mine = (id) => /-belt-(left|right|center)-(pull|round|tongue|lap|chest|upper|lower|hook|spool|pawl)|-(buckle|hook)(-left|-right|-center)?(-hook)?-button/.test(id);
+const mine = (id) => /-belt-(left|right|center)-(pull|ride|hook-ride|round|tongue|lap|chest|upper|lower|hook|spool|pawl)|-(buckle|hook)(-left|-right|-center)?(-hook)?-button/.test(id);
 const axis = { value: [1, 0, 0], source: 'reasoning', basis: 'estimated', why: 'By how it is built' };
 const joint = (id, node, kind, min, max, why) => ({ id, joint: kind, node, axis, limits: { min, max, unit: kind === 'slide' ? 'mm' : 'deg', source: 'reasoning', basis: 'estimated', why } });
 couplings = couplings.filter(({ id }) => !mine(id));
@@ -45,6 +46,16 @@ for (const row of ['front', 'middle', 'rear']) {
 			for (const end of ['upper', 'lower']) if (one[end]) follow(end, 'turn', one[end], 'The belt turns flat onto the chest');
 			follow('lap', 'turn', one.lap, 'One end of the lap belt turns, so that its middle rises over the thighs');
 			if (one.hook) follow('hook', 'slide', one.hook, 'The lower tongue goes into its own buckle first');
+			for (const [what, { input, grid }] of Object.entries(one.rides ?? {})) {
+				const from = input.replace('left', side);
+				// The passenger's seat doesn't rise.
+				if (!list.assemblies.some((a) => a.parts?.some((p) => p.motion?.some((m) => m.id === from)))) continue;
+				const why = 'The buckle rides on the seat, so the tongue goes where the seat stands';
+				const all = grid.out.flat();
+				belt.motion.push(joint(`${n}-${what}-slide`, `${n}-${what}`, 'slide', Math.min(...all), Math.max(...all), why));
+				couplings.push({ id: `${n}-${what}-by-seat`, type: 'grid', why, inputs: [`${n}-pull`, from], output: `${n}-${what}-slide`, points: { value: grid, source: 'reasoning', basis: 'estimated', why: 'Worked out by blender/seats.py: the seat’s own way, times how far the belt is pulled' } });
+				belt.nodes = [...new Set([...belt.nodes, `${n}-${what}`])];
+			}
 			follow('spool', 'turn', one.spool, `The reel gives out ${Math.round(one.pays_out)} mm`);
 			reel.motion.push(joint(`${reelNode}-pawl-turn`, `${reelNode}-pawl`, 'turn', 0, 14, 'It falls into the locking wheel’s teeth when the car or the belt jerks. By eye'));
 			belt.nodes = [...new Set([...belt.nodes, ...['pull', one.round && 'round', 'tongue', one.chest && 'chest', one.upper && 'upper', one.lower && 'lower', one.hook && 'hook', 'lap', 'shoulder', 'low', 'end'].filter(Boolean).map((x) => `${n}-${x}`)])];
@@ -61,3 +72,5 @@ for (const row of ['front', 'middle', 'rear']) {
 }
 write('parts/interior.json', list);
 write('parts/couplings.json', couplings);
+// In the lists' own layout.
+execFileSync('go', ['run', './cmd/parts', 'fmt', 'parts/interior.json', 'parts/couplings.json'], { cwd: root });

@@ -323,7 +323,7 @@ def door_switch(at, out):
 def mirror_switch():
     """The switch for the mirrors, in front of the window switches."""
     g = Geo()
-    here = facing((652, 748, 570), 'up')
+    here = facing((671, 774, 541), 'up')
     D.body(g, BLACK, here, rect(-14, 14, -16, 16, 2, 2), -8, 18, 1, 0.5, 1)
     lathe(g, 'plastic-soft-black', [(11, 17), (11, 20), (9.4, 21), (0.05, 20.4)], here, 28)
     for a in range(4):
@@ -437,7 +437,7 @@ def build():
         part('front-camera-lid', root, (-21, 1346, 640), camera_lid(), out=[0, -0.06, -0.03])
         twice('crash-sensor-front', root, (482, 559, 1994), crash_front(), out=[0.03, 0, 0.08])
         twice('crash-sensor-pillar', root, (745, 545, -147), crash_side((736, 545, -147), 'left'), out=[-0.08, 0, 0])
-        twice('crash-sensor-rear', root, (686, 718, -999), crash_side((677, 718, -999), 'left'), out=[-0.08, 0, 0])
+        twice('crash-sensor-rear', root, (685, 718, -999), crash_side((676, 718, -999), 'left'), out=[-0.08, 0, 0])
         part('air-fuel-sensor', root, (60, 540, 1280), probe((60, 527, 1297), (0, 0.42, -0.9), [(70, 588, 1232), (110, 610, 1236), (150, 612, 1262)], (1, 0, 0.6)), out=[0, 0.06, -0.12])
         part('oxygen-sensor', root, (-60, 300, 768), probe((-56, 283, 770), (-0.35, 0.94, 0), [(-96, 352, 770), (-130, 352, 762), (-160, 332, 730), (-172, 318, 690)], (-0.3, -0.35, -1)), out=[-0.05, 0.12, 0])
         part('knock-sensor', root, (-58, 526, 1404), knock(), out=[0, 0.02, -0.1])
@@ -457,7 +457,7 @@ def build():
         part('microphone-amplifier', root, (-58, 1447, 330), microphone(-62), out=[0, -0.05, 0])
         twice('front-door-switch', root, (772, 868, -121), door_switch((772, 868, -121), (0.1, 0, 1)), out=[0, 0, 0.06])  # On the pillar's face, above what David's photo shows of it
         twice('rear-door-switch', root, (771, 543, -1044), door_switch((768, 543, -1044), (0.9, 0, 0.44)), out=[0.06, 0, 0.02])
-        part('mirror-switch', on['front-door-left'], (655, 750, 570), mirror_switch(), out=[0, 0.05, 0])
+        part('mirror-switch', on['front-door-left'], (674, 776, 541), mirror_switch(), out=[0, 0.05, 0])
         part('seat-knob-slide', root, (672, 538, 192), seat_knob((669, 530, 192), 56, 13, 0), out=[0.04, 0, 0])
         part('seat-knob-back', root, (672, 552, 140), seat_knob((669, 552, 143), 40, 12, 80), out=[0.04, 0, 0])
         part('tire-pressure-switch', root, (623, 805, 690), tire_switch(), out=[0, 0, -0.08])

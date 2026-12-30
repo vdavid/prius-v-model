@@ -486,11 +486,30 @@ def reel(name, parent, at, up, axis, wide=62, tight=True):
 MOTION = {}
 
 
-def worn(name, parent, over, stow, into, anchor, swing=(0, 0, 1), bow=110, hump=(0, 0, 0), wide=47, across=(0, 0, 1), end=None, core=24, chest=0, ahead=(0, 0, 1), low=None, twist=(0, 0)):
+def riding(name, parent, spot, rides):
+    """
+    Nodes that carry a tongue along with a seat that was moved: one slide per (what, joint of the seat, way, [(joint's value, mm)]). How far
+    each goes depends on how far the belt is pulled, too: at rest the tongue hangs at the car's side. Returns the lowest one.
+    """
+    for what, _, way, _ in rides:
+        node(f'mount-{name}-{what}', parent, C(*spot), aim=C(*way))
+        node(f'{name}-{what}', f'mount-{name}-{what}', C(*spot))
+        parent = f'{name}-{what}'
+    return parent
+
+
+def ridden(rides, pulls):
+    """For MOTION: each ride as a grid, over the pull at `pulls` = [(mm, share of the way)] and the seat's joint."""
+    return {what: {'input': joint, 'grid': {'a': [a for a, _ in pulls], 'b': [b for b, _ in line], 'out': [[round(f * mm, 2) for _, mm in line] for _, f in pulls]}} for what, joint, _, line in rides}
+
+
+def worn(name, parent, over, stow, into, anchor, swing=(0, 0, 1), bow=110, hump=(0, 0, 0), wide=47, across=(0, 0, 1), end=None, core=24, chest=0, ahead=(0, 0, 1), low=None, twist=(0, 0), rides=()):
     """
     The part of a belt that a person pulls: from the guide at `over` to the tongue, which hangs at `stow` until it goes into the buckle, whose
     top and way out are `into`, and from there down to `anchor`. `<name>-chest` does
     the same for the part over the chest. `low` is the node that its lower end is bolted to, when that's a seat. Both lengths are skins between their ends, so they reach wherever the tongue goes.
+
+    `rides`: what the seat's own joints add, see `riding`.
 
     `<name>-pull` slides the tongue along [1, 0, 0]. What follows it, by tables in `MOTION`: `<name>-round` leads it around whoever sits there
     by `hump`, `<name>-tongue` turns it into the buckle, `<name>-lap` turns by `bow` degrees around `swing`, which bends the lap belt over the thighs
@@ -500,7 +519,7 @@ def worn(name, parent, over, stow, into, anchor, swing=(0, 0, 1), bow=110, hump=
     stow, over, anchor, hump = Vector(stow), Vector(over), Vector(anchor), Vector(hump)
     last = top + out * 13
     way = last - stow
-    node(f'mount-{name}-pull', parent, C(*stow), aim=C(*way))
+    node(f'mount-{name}-pull', riding(name, parent, stow, rides), C(*stow), aim=C(*way))
     node(f'{name}-pull', f'mount-{name}-pull', C(*stow))
     above = f'{name}-pull'
     if hump.length > 1:
@@ -566,6 +585,7 @@ def worn(name, parent, over, stow, into, anchor, swing=(0, 0, 1), bow=110, hump=
         'chest': [[0, 0], [round(far, 2), chest]] if chest else None,
         **{what: [[0, 0], [round(far, 2), by]] if by else None for by, what in zip(twist, ('upper', 'lower'))},
         'lap': [[0, 0], [round(far, 2), bow]],
+        'rides': ridden(rides, [(0, 0), (round(far, 2), 1)]),
         'spool': [[a, round(math.degrees((l - lengths[0]) / core), 1)] for a, l in zip(at, lengths)],
     }
 

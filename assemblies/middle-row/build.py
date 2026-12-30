@@ -30,11 +30,18 @@ MEANT = [('middle-belt-left-shoulder', 'middle-seat-left-lever-frame'), ('middle
 def cushion(geo, x, half):
     """Two seams that spread to the front, a crease across the thighs, and a strip of its own at the rear, where the back meets it."""
     seat = Flat((HY, HZ))
-    on = Pad(geo, seat, [(-16, -34), (20, -20), (70, -10), (150, -4), (300, 6), (400, 17), (458, -2)], [(-16, -70), (40, -88), (250, -96), (400, -98), (458, -62)], [(-16, half - 24), (200, half), (380, half), (430, half - 8), (458, half - 24)],
-             seams=[(-16, 0.5), (150, 0.5), (300, 0.56), (400, 0.66), (458, 0.74)], fade=[(-16, 0), (84, 0), (100, 1), (458, 1)], crosses=[(235, 30, 0.53), (92, 0, 0.93)], bolster=[(-16, 0), (120, 5), (300, 9), (400, 5), (458, 0)], puff=4, x=x, power=5)
-    on.dress(100, 444, across=False)
-    for u in (451,):
+    on = Pad(geo, seat, [(-16, -34), (20, -18), (70, -4), (150, 4), (300, 14), (400, 26), (450, 14), (470, -10)], [(-16, -70), (40, -88), (250, -98), (400, -104), (470, -74)], [(-16, half - 24), (200, half), (380, half), (430, half - 6), (470, half - 24)],
+             seams=[(-16, 0.5), (150, 0.5), (300, 0.56), (400, 0.66), (470, 0.74)], fade=[(-16, 0), (84, 0), (100, 1), (470, 1)], crosses=[(235, 30, 0.53), (92, 0, 0.93)], bolster=[(-16, 0), (120, 9), (300, 15), (400, 8), (470, 0)], puff=5, x=x, power=4.4, round_=42)
+    on.dress(100, 440, across=False)
+    for u in (446,):
         on.stitch([(u, s) for s in np.linspace(-0.85, 0.85, 24)])
+
+
+def lower_back(geo, x, half):
+    """The strip of upholstery between cushion and back, which hides the hinges. It tilts along, and stays when the back folds."""
+    on = Pad(geo, LOW, [(-26, 14), (20, 30), (60, 34), (96, 22)], [(-26, -14), (40, -22), (96, -18)], [(-26, half - 30), (96, half - 26)], seams=[(-26, 0.5), (96, 0.5)], fade=[(-26, 0), (96, 0)], puff=4, x=x, round_=20, power=5)
+    for u in (84,):
+        on.stitch([(u, s) for s in np.linspace(-0.88, 0.88, 24)])
 
 
 def frame_(geo, x, half):
@@ -65,7 +72,7 @@ def rails(geo, x, half, short=0):
 
 def covers(geo, x, half, outer):
     """Plastic along both sides. The outer one stands up around the hinges, with a hollow for its lever and one for the button."""
-    high = fillet([(-80, -100), (-84, 20), (-78, 108), (-48, 140), (-6, 138), (22, 96), (40, 30), (110, -52), (300, -66), (440, -64), (452, -84), (430, -117), (-60, -117)], [14, 40, 30, 22, 22, 40, 40, 80, 60, 10, 10, 20, 14], 6)
+    high = fillet([(-80, -100), (-84, 20), (-78, 108), (-48, 140), (-6, 138), (22, 96), (44, 34), (110, -28), (250, -46), (360, -74), (452, -70), (470, -90), (446, -117), (-60, -117)], [14, 40, 30, 22, 22, 40, 40, 70, 60, 50, 12, 12, 24, 14], 6)
     low = fillet([(-66, -98), (-72, 20), (-62, 90), (-34, 112), (0, 108), (18, 70), (30, 10), (80, -56), (360, -66), (372, -106), (-50, -106)], [12, 40, 26, 18, 18, 30, 30, 40, 10, 10, 10], 6)
     for hand in (-1, 1):
         tall = outer and hand > 0
@@ -117,6 +124,8 @@ def seat(name, x, half, outer):
     geo = Geo()
     cushion(geo, x, half)
     frame_(geo, x, half)
+    if not outer:
+        lower_back(geo, x, half)
     moving(name, f'{name}-group', (x, REAR_FLOOR + 30, HZ), geo)
     geo = Geo()
     covers(geo, x, half, outer)
@@ -135,6 +144,7 @@ def seat(name, x, half, outer):
         for hand in (-1, 1):
             at = x + hand * (half - 13)
             slab(geo, STEEL, [Vector((26 * math.cos(t), 26 * math.sin(t))) for t in np.linspace(math.pi, 2 * math.pi, 12)] + [Vector((20, 78)), Vector((14, 92)), Vector((-14, 92)), Vector((-20, 78))], 4, frame(LOW(at, 0, 0), C(0, LOW.s, LOW.c), LOW.way))
+        lower_back(geo, x, half)
         bar(geo, STEEL, [LOW(x - half + 15, 0, 0), LOW(x, 0, 0), LOW(x + half - 15, 0, 0)], 7)
         moving(f'{name}-tilt', name, (x, HY, HZ), geo)
         above = f'{name}-tilt'
@@ -210,8 +220,8 @@ def belts():
     more.has(geo, 'clips', 'ribs')
     node('middle-belt-left-hanger', 'middle-row', C(*spot), geo)
     foot, top = Vector((M['x'][0] - 223, HY - 70, HZ + 20)), Vector((M['x'][0] - 223, HY + 60, HZ + 64))
-    worn('middle-belt-left', 'middle-row', over, (inner(900, 14), 900, z + 18), (top, top - foot), (inner(low, 18), low, -1010), bow=96, chest=26, twist=(55, 88), hump=(0, 40, 170))
-    pulled = [f'middle-belt-left-{one}' for one in ('shoulder', 'low', 'end')] + ['mount-middle-belt-left-pull', 'mount-middle-belt-left-chest']
+    worn('middle-belt-left', 'middle-row', over, (inner(900, 14), 900, z + 18), (top, top - foot), (inner(low, 18), low, -1010), bow=96, chest=26, twist=(55, 88), hump=(0, 40, 170), rides=[('ride-slide', 'middle-seat-left-slide', (0, 0, 1), [(v, v) for v in M['slide']])])
+    pulled = [f'middle-belt-left-{one}' for one in ('shoulder', 'low', 'end')] + ['mount-middle-belt-left-ride-slide', 'mount-middle-belt-left-chest']
     for one in ('middle-belt-left-guide', 'middle-belt-left-reel', 'middle-belt-left', 'middle-belt-left-hanger', *pulled):
         mirrored(f'mirror-{one}', bpy.data.objects[one], ('left', 'right'), 'middle-row')
 
@@ -238,11 +248,14 @@ def belts():
     stow, end = Vector((-168, y, z)), Vector((-108, y, z))
     out = (hook_top - hook_foot).normalized()
     last = hook_top + out * 11
-    node('mount-middle-belt-center-hook', 'middle-row', C(*end), aim=C(*(last - end)))
+    along = [('ride-slide', 'middle-seat-center-slide', (0, 0, 1), [(v, v) for v in M['slide_middle']])]
+    hook_along = [('hook-ride-slide', *along[0][1:])]
+    node('mount-middle-belt-center-hook', riding('middle-belt-center', 'middle-row', end, hook_along), C(*end), aim=C(*(last - end)))
     node('middle-belt-center-hook', 'mount-middle-belt-center-hook', C(*end))
-    worn('middle-belt-center', 'middle-row', over, stow, (top, top - foot), end, bow=1, twist=(0, 60), hump=(0, 0, 150), low='middle-belt-center-hook')
+    worn('middle-belt-center', 'middle-row', over, stow, (top, top - foot), end, bow=1, twist=(0, 60), hump=(0, 0, 150), low='middle-belt-center-hook', rides=along)
     far, reach = MOTION['middle-belt-center']['far'], (last - end).length
     MOTION['middle-belt-center']['hook'] = [[0, 0], [round(far * 0.55, 2), round(reach, 2)], [far, round(reach, 2)]]
+    MOTION['middle-belt-center']['rides'].update(ridden(hook_along, [(0, 0), (round(far * 0.55, 2), 1), (far, 1)]))
 
 
 def build():

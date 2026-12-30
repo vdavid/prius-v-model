@@ -2006,6 +2006,14 @@
           "nodes": ["console-tunnel-cover-left", "console-tunnel-cover-right"],
           "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "seats/us-front-a.jpg",
+            "view": [240, 25, 0],
+            "triangles": 4580,
+            "why": "It closes the side of the tunnel up to the stack, but the real one is one piece with the console's side and sweeps out in a wave"
+          },
           "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "removal": {"out": [0.1, 0, 0], "how": "Pull it off sideways.", "source": "catalog-drawings reasoning"}
         },
@@ -2188,10 +2196,10 @@
             "grade": "plain",
             "by": "builder",
             "photo": "seats/us-five-12.jpg",
-            "view": [60, 42, 0],
+            "view": [215, 30, 0],
             "crop": [380, 380, 1300, 1060],
-            "triangles": 78620,
-            "why": "Seams and sides are there. The real one is thicker, and its sides stand higher beside the thighs"
+            "triangles": 89504,
+            "why": "High, soft sides and a thick front, as in the photo, with the shield below. The real seam between side and front runs around the corner, ours ends on top; the shield's edges are simpler"
           },
           "missing": ["Its height above the floor: the side view is good to 45 mm"],
           "motion": [
@@ -2220,13 +2228,13 @@
           "place": {"basis": "neighbor", "to": "front-seat-cushion"},
           "accuracy": "shaped",
           "look": {
-            "grade": "good",
+            "grade": "plain",
             "by": "builder",
-            "photo": "seats/us-front-a.jpg",
-            "view": [62, 18, 0],
-            "crop": [90, 0, 420, 640],
-            "triangles": 89016,
-            "why": "Outline, seams, yoke, and bolsters as in the photo. The bolsters are a bit flatter, and leather lies smoother than a used seat's"
+            "photo": "cabin/lhd-12.jpg",
+            "view": [160, 10, 0],
+            "crop": [540, 540, 660, 900],
+            "triangles": 89532,
+            "why": "Pocket with its open mouth and the printed guide are there. The real cover hangs over the cushion's rear with a soft flap"
           },
           "motion": [
             {
@@ -2274,11 +2282,11 @@
           "look": {
             "grade": "plain",
             "by": "builder",
-            "photo": "seats/us-five-11.jpg",
-            "view": [30, 12, 0],
-            "crop": [640, 0, 480, 480],
-            "triangles": 29736,
-            "why": "The real one is taller and rounder on top"
+            "photo": "cabin/lhd-12.jpg",
+            "view": [160, 10, 0],
+            "crop": [640, 120, 420, 520],
+            "triangles": 33864,
+            "why": "Tall and round on top, 262 high and 272 wide. The real one's lower end is flatter, and its side is a panel of its own"
           },
           "motion": [
             {
@@ -2545,6 +2553,15 @@
           "nodes": ["middle-seat-left", "middle-seat-right", "middle-seat-center"],
           "place": {"basis": "drawing", "why": "assemblies/middle-row/CLAUDE.md"},
           "accuracy": "shaped",
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "cabin/lhd-13.jpg",
+            "view": [290, 30, 0],
+            "crop": [200, 950, 850, 520],
+            "triangles": 111360,
+            "why": "Thicker, with raised sides, and the strip between cushion and back closes the gap. The real one's crease is deeper, and its side has a flap of leather at the hinge"
+          },
           "missing": ["Its height above the floor: the side view is good to 45 mm"],
           "motion": [
             {
@@ -3196,6 +3213,15 @@
           "nodes": ["middle-seat-left-hinge-cover", "middle-seat-right-hinge-cover", "middle-seat-center-hinge-cover"],
           "place": {"basis": "neighbor", "to": "middle-seat"},
           "accuracy": "rough",
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "cabin/lhd-13.jpg",
+            "view": [270, 20, 0],
+            "crop": [180, 1000, 920, 620],
+            "triangles": 7988,
+            "why": "The cover closes the seat's side from the hinge to the front. The real one reaches the rail, and its lever's hollow is deeper"
+          },
           "missing": ["The catalog has up to three pieces per side. We draw them as one"]
         },
         {
@@ -3269,7 +3295,7 @@
               "joint": "turn",
               "node": "front-belt-left-reel-spool",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": -60.9, "max": 1390, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 582 mm"}
+              "limits": {"min": -60.9, "max": 1390.2, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 582 mm"}
             },
             {
               "id": "front-belt-left-reel-pawl-turn",
@@ -3290,7 +3316,7 @@
               "joint": "turn",
               "node": "front-belt-right-reel-spool",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": -60.9, "max": 1390, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 582 mm"}
+              "limits": {"min": -60.9, "max": 1390.2, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 582 mm"}
             },
             {
               "id": "front-belt-right-reel-pawl-turn",
@@ -3339,7 +3365,11 @@
             "front-belt-left-upper",
             "front-belt-left-lower",
             "front-belt-right-upper",
-            "front-belt-right-lower"
+            "front-belt-right-lower",
+            "front-belt-left-ride-slide",
+            "front-belt-left-ride-up",
+            "front-belt-left-ride-ahead",
+            "front-belt-right-ride-slide"
           ],
           "place": {"basis": "unknown"},
           "accuracy": "rough",
@@ -3352,7 +3382,7 @@
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
               "limits": {
                 "min": 0,
-                "max": 647.34,
+                "max": 647.36,
                 "unit": "mm",
                 "source": "reasoning",
                 "basis": "estimated",
@@ -3416,13 +3446,55 @@
               }
             },
             {
+              "id": "front-belt-left-ride-slide-slide",
+              "joint": "slide",
+              "node": "front-belt-left-ride-slide",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": -140,
+                "max": 120,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "The buckle rides on the seat, so the tongue goes where the seat stands"
+              }
+            },
+            {
+              "id": "front-belt-left-ride-up-slide",
+              "joint": "slide",
+              "node": "front-belt-left-ride-up",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 60.1,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "The buckle rides on the seat, so the tongue goes where the seat stands"
+              }
+            },
+            {
+              "id": "front-belt-left-ride-ahead-slide",
+              "joint": "slide",
+              "node": "front-belt-left-ride-ahead",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 48.71,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "The buckle rides on the seat, so the tongue goes where the seat stands"
+              }
+            },
+            {
               "id": "front-belt-right-pull",
               "joint": "slide",
               "node": "front-belt-right-pull",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
               "limits": {
                 "min": 0,
-                "max": 647.34,
+                "max": 647.36,
                 "unit": "mm",
                 "source": "reasoning",
                 "basis": "estimated",
@@ -3483,6 +3555,20 @@
                 "source": "reasoning",
                 "basis": "estimated",
                 "why": "One end of the lap belt turns, so that its middle rises over the thighs"
+              }
+            },
+            {
+              "id": "front-belt-right-ride-slide-slide",
+              "joint": "slide",
+              "node": "front-belt-right-ride-slide",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": -140,
+                "max": 120,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "The buckle rides on the seat, so the tongue goes where the seat stands"
               }
             }
           ]
@@ -3615,7 +3701,9 @@
             "middle-belt-right-lap",
             "middle-belt-right-shoulder",
             "middle-belt-right-low",
-            "middle-belt-right-end"
+            "middle-belt-right-end",
+            "middle-belt-left-ride-slide",
+            "middle-belt-right-ride-slide"
           ],
           "place": {"basis": "unknown"},
           "accuracy": "rough",
@@ -3692,6 +3780,20 @@
               }
             },
             {
+              "id": "middle-belt-left-ride-slide-slide",
+              "joint": "slide",
+              "node": "middle-belt-left-ride-slide",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": -30,
+                "max": 150,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "The buckle rides on the seat, so the tongue goes where the seat stands"
+              }
+            },
+            {
               "id": "middle-belt-right-pull",
               "joint": "slide",
               "node": "middle-belt-right-pull",
@@ -3759,6 +3861,20 @@
                 "source": "reasoning",
                 "basis": "estimated",
                 "why": "One end of the lap belt turns, so that its middle rises over the thighs"
+              }
+            },
+            {
+              "id": "middle-belt-right-ride-slide-slide",
+              "joint": "slide",
+              "node": "middle-belt-right-ride-slide",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": -30,
+                "max": 150,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "The buckle rides on the seat, so the tongue goes where the seat stands"
               }
             }
           ]
@@ -3828,7 +3944,9 @@
             "middle-belt-center-lap",
             "middle-belt-center-shoulder",
             "middle-belt-center-low",
-            "middle-belt-center-end"
+            "middle-belt-center-end",
+            "middle-belt-center-ride-slide",
+            "middle-belt-center-hook-ride-slide"
           ],
           "place": {"basis": "unknown"},
           "accuracy": "rough",
@@ -3889,6 +4007,34 @@
               "node": "middle-belt-center-hook",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
               "limits": {"min": 0, "max": 965.24, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The lower tongue goes into its own buckle first"}
+            },
+            {
+              "id": "middle-belt-center-ride-slide-slide",
+              "joint": "slide",
+              "node": "middle-belt-center-ride-slide",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": -30,
+                "max": 135,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "The buckle rides on the seat, so the tongue goes where the seat stands"
+              }
+            },
+            {
+              "id": "middle-belt-center-hook-ride-slide-slide",
+              "joint": "slide",
+              "node": "middle-belt-center-hook-ride-slide",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": -30,
+                "max": 135,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "The buckle rides on the seat, so the tongue goes where the seat stands"
+              }
             }
           ]
         },
@@ -4330,7 +4476,20 @@
           "nodes": ["cabin-carpet"],
           "place": {"basis": "unknown"},
           "accuracy": "rough",
-          "missing": ["In front 312 mm high, ± 20: the published inside height gives 310 to 333, depending on where the lining is. Under the front seats and behind them ± 40", "Its folds around the seats’ feet", "The foot rest is by eye"],
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "cabin/lhd-2.jpg",
+            "view": [300, 45, 0],
+            "crop": [1150, 850, 650, 350],
+            "triangles": 39648,
+            "why": "Footwell, tunnel's side, and toe board are there. The real one's edge is bound and it has a pile that one sees"
+          },
+          "missing": [
+            "In front 312 mm high, ± 20: the published inside height gives 310 to 333, depending on where the lining is. Under the front seats and behind them ± 40",
+            "Its folds around the seats’ feet",
+            "The foot rest is by eye"
+          ],
           "catalog_groups": ["58510D"]
         },
         {
@@ -4879,6 +5038,15 @@
           "nodes": ["sill-plate-rear-left", "sill-plate-rear-right"],
           "place": {"basis": "neighbor", "to": "body-shell-frame", "why": "assemblies/cabin-trim/CLAUDE.md"},
           "accuracy": "rough",
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "cabin/lhd-13.jpg",
+            "view": [270, 40, 0],
+            "crop": [0, 1050, 1200, 750],
+            "triangles": 25912,
+            "why": "Two levels with ribs and a slope between, as in the photo. The real slope runs in a slanted wave from the seat's front to the door, ours goes along the door"
+          },
           "missing": ["The rear one’s step toward the wheel arch is drawn in the catalog, and not here"],
           "removal": {"out": [0, 0.08, 0], "how": "Pull it up out of its clips.", "source": "catalog-drawings reasoning"}
         },

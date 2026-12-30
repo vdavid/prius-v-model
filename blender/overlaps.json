@@ -1,6 +1,46 @@
 [
 	{
 		"pair": [
+			"sill-plate-rear-",
+			"cabin-carpet"
+		],
+		"most": 2,
+		"why": "The step presses the carpet’s edge down"
+	},
+	{
+		"pair": [
+			"console-support",
+			"dash-wire"
+		],
+		"most": 2.5,
+		"why": "The harness lies against the tray from below"
+	},
+	{
+		"pair": [
+			"middle-seat-",
+			"crash-sensor-rear-"
+		],
+		"most": 2,
+		"why": "They all but touch: places are good to 10 mm"
+	},
+	{
+		"pair": [
+			"front-door-lining-left",
+			"mirror-switch"
+		],
+		"most": 12.5,
+		"why": "The switch sits in an opening of the armrest that isn’t cut out"
+	},
+	{
+		"pair": [
+			"front-door-armrest-plate-left",
+			"mirror-switch"
+		],
+		"most": 9,
+		"why": "The switch sits in an opening of the armrest that isn’t cut out"
+	},
+	{
+		"pair": [
 			"hood-prop-rod$",
 			"hood-rod-holder"
 		],

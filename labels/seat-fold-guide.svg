@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 44">
+	<metadata>{"what": "Printed guide on the rear of both front seats' backs: how to fold the second row", "read": "partly", "source": "Toyota UK's photo of the cabin, private/photos/cabin/lhd-12.jpg", "size": "against the seat's back in that photo, 10 mm either way", "note": "The small hands and arrows in the circles are blurred in the photo, so they're simpler here", "clear": true, "round": 3}</metadata>
+	<g fill="none" stroke="#dfe3e4" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round">
+		<rect x="1" y="1" width="154" height="42" rx="3" stroke-width="1"/>
+		<path d="M72 1V43M116 1V43" stroke-width="1"/>
+		<!-- The circles with what the hand does. -->
+		<circle cx="13" cy="12" r="8.5"/><circle cx="13" cy="32" r="8.5"/>
+		<path d="M8 14l4-5 5 2-2 5zM9 33l3-4 6 1-3 5z"/>
+		<circle cx="83" cy="12" r="8.5"/><circle cx="83" cy="32" r="8.5"/>
+		<path d="M78 13l5-4 5 3-4 4zM79 33l4-4 5 2-3 4z"/>
+		<!-- A seat, upright: head, back, cushion. -->
+		<path d="M37 5l6-1 2 6-6 1zM39 12l7-1 8 17-7 4zM47 32l18-3 4 4-2 5-20 1-3-4z"/>
+		<path d="M30 9c-4 3-5 8-3 13M27 22l-2.500-3M27 22l2-3.500"/>
+		<path d="M97 9l5-3 3 5-5 3zM98 15l6-3 4 16-6 4zM102 32l8-3 4 4-2 5-12 1-2-4z"/>
+		<path d="M94 5c5-3 11-2 14 3M108 8l-.5-3.500M108 8l-3.500-.5"/>
+		<!-- Folded back again. -->
+		<path d="M122 5l6-2 3 6-6 2zM125 12l6-2 9 18-6 4zM134 32l14-2 4 4-2 4-17 1-2-4z"/>
+		<circle cx="137" cy="8" r="3.500"/><path d="M137 6v4M135.500 7l1.500-1"/>
+	</g>
+</svg>
