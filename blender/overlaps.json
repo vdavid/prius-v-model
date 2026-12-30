@@ -1,6 +1,14 @@
 [
 	{
 		"pair": [
+			"mirror-turn-signal-",
+			"mirror-housing-"
+		],
+		"most": 3,
+		"why": "It sits in an opening of the housing, which is one closed skin here"
+	},
+	{
+		"pair": [
 			"sill-plate-rear-",
 			"body-shell"
 		],

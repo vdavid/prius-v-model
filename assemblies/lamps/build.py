@@ -262,6 +262,28 @@ def tail_lamp():
     pair('rear-reflector', geo, [790, 543, -2190])
 
 
+def mirror_face():
+    """The mirror housing's skin as assemblies/body draws it: `(x)` gives its outline from below to the front, in a plane across the car."""
+    from mathutils.bvhtree import BVHTree
+    with np.load(os.path.join(FIT, 'pieces.npz')) as all_:
+        p, f = all_['mirror_p'], all_['mirror_f']
+        q, g = all_['mirror-rim_p'], all_['mirror-rim_f']
+    by = np.array([1076 - p[:, 0].max(), (1139 + 1006 - p[:, 1].max() - p[:, 1].min()) / 2, 934 - p[:, 2].max()])
+    tree = BVHTree.FromPolygons([Vector(v) for v in np.vstack([p, q]) + by], [tuple(int(i) for i in t) for t in np.vstack([f, g + len(p)])])
+
+    def at(x):
+        hits = []
+        for a in np.radians(np.linspace(-80, 0, 60)):
+            way = Vector((0, math.sin(a), math.cos(a)))
+            hit = tree.ray_cast(Vector((x, 1072, 830)) + way * 200, -way)[0]
+            if hit:
+                hits.append(np.array(hit))
+        low = min(range(len(hits)), key=lambda k: hits[k][1])
+        return hits[low:]
+
+    return at
+
+
 def rest(hinge):
     p = car(hinge['tailgate'])
     node('lamps-on-tailgate', 'lamps', p)
@@ -286,14 +308,22 @@ def rest(hinge):
     for hand in ('left', 'right'):
         node(f'lamps-on-mirror-{hand}', 'lamps' if hand == 'left' else 'lamps-right', p)
     geo = Geo()
-    rows = []
-    for t in np.linspace(0, 1, 16):
-        c = np.array([952 + 122 * t, 1016 + 18 * t + 6 * t * t, 936 - 14 * t - 30 * t**3])
-        h = 5 + 6 * math.sin(math.pi * min(1, 0.12 + t * 0.8))
-        rows.append([car(c + [0, h * math.sin(a), 8 * math.cos(a)]) for a in np.linspace(0, 2 * math.pi, 14, endpoint=False)])
-    loft(geo, 'lamp-clear', rows)
-    # Off, its lights are pale: only what they shine is orange.
-    loft(geo, 'lamp-frosted', [[car(np.array([965 + 100 * t, 1018 + 18 * t, 931 - 14 * t - 28 * t**3]) + [0, 2.5 * math.sin(a), 2.5 * math.cos(a)]) for a in np.linspace(0, 2 * math.pi, 8, endpoint=False)] for t in np.linspace(0, 1, 12)])
+    # In the housing's lower front edge, as this car's photo from the front has it: a point at its inner end, and an upper edge that rises to the tip.
+    face = mirror_face()
+    for mat, out_, in_, slim in (('lamp-clear', 2.6, -7, 0), ('lamp-frosted', 1.2, -5, 3)):
+        rows = []
+        for x in np.linspace(928 + 3 * slim, 1064 - slim, 26):
+            line = face(x)
+            high = min(line[0][1] + 1.5 * (x - 926), max(line[0][1] + 13, 1033 + 15 * (x - 945) / 129)) - slim
+            ups = np.maximum.accumulate([p[1] for p in line]) + np.arange(len(line)) * 1e-6
+            top = np.array([np.interp(max(high, ups[1]), ups, [p[k] for p in line]) for k in range(3)])
+            line = np.array([p for p in line if p[1] < top[1] - 0.3][: len(line) - 1] + [top])
+            along = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))])
+            line = np.stack([np.interp(np.linspace(slim / 2, max(along[-1], slim / 2 + 1), 9), along, line[:, k]) for k in range(3)], 1)
+            away = line - [x, 1072, 830]
+            away /= np.linalg.norm(away, axis=1)[:, None]
+            rows.append([car(p) for p in [*(line + away * out_), *(line + away * in_)[::-1]]])
+        loft(geo, mat, rows)
     pair('mirror-turn-signal', geo, [1010, 1025, 925], parent='lamps-on-mirror')
 
 

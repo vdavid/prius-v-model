@@ -597,7 +597,8 @@ def mirrors(on_):
     c = V((884, 1004, 862))
     g = lathe(Geo(), BLACK, [(16, -12), (17, -11), (17, 11), (15, 13), (8, 13), (8, 18), (0.05, 18)], facing(c, 'up'), 28)
     D.body(g, BLACK, facing(c + V((0, -2, -18)), 'up'), rect(-9, 9, -10, 10, 2, 3), -10, 8, 1.5)
-    D.plug(g, c + V((0, -13, -18)), V((0, -1, 0)), V((0, 0, 1)), 12, 8, 12, 'plastic-white', ways=2, tail=6)
+    # Its plug looks to the rear: downward it came out below the foot.
+    D.plug(g, c + V((0, -3, -28)), V((0, 0, -1)), V((0, 1, 0)), 12, 8, 12, 'plastic-white', ways=2, tail=6)
     put('mirror-fold-motor', D.has(g, 'molding', 'plug', 'bolt', 'label'), c, on_['front-door-left'], on_['front-door-right'], out=(0.08, 0, 0))
 
 
