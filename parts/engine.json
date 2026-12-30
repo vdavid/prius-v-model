@@ -328,200 +328,848 @@
       "id": "engine-coolant-system",
       "name": "Coolant and thermostat",
       "catalog_sections": ["1603", "1601"],
-      "status": "listed",
+      "status": "modeled",
       "parts": [
         {
-          "id": "water-inlet-with-thermostat",
-          "name": "Water inlet with the thermostat in it",
+          "id": "radiator",
+          "name": "Radiator",
           "parent": "engine-coolant-system",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "toyotaepc this-car", "why": "The lookup says so. This car’s own was replaced in 2023, by an unknown maker"},
+          "part_number": {"value": "16400-37290", "source": "catalog"},
+          "accuracy": "shaped",
+          "missing": ["Where it sits: ± 40 mm. Nobody shows it in the car", "Sizes of this very number: they’re the regular Prius’"],
+          "nodes": ["radiator"],
+          "sizes": {
+            "core_width": {
+              "value": 600,
+              "unit": "mm",
+              "source": "radiator-makers",
+              "basis": "published",
+              "why": "For 16400-37230, the regular Prius’ own: 599 by Valeo’s data in a search excerpt"
+            },
+            "core_height": {
+              "value": 370,
+              "unit": "mm",
+              "source": "radiator-makers",
+              "basis": "published",
+              "why": "Hella and Valeo say so for the regular Prius’ one. Another maker says 378"
+            },
+            "core_depth": {"value": 16, "unit": "mm", "source": "radiator-makers", "basis": "published"}
+          },
+          "removal": {
+            "after": ["radiator-top-bar", "radiator-hose-1", "radiator-hose-2"],
+            "undo": ["radiator-hanger-bolt"],
+            "out": [0, 0.5, 0],
+            "how": "With both fans, up and out, after the coolant is drained.",
+            "source": "reasoning catalog-drawings"
+          }
+        },
+        {
+          "id": "radiator-drain-cock",
+          "name": "Drain cock of the radiator",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "part_number": {"value": "16031-37010", "source": "catalog"},
-          "accuracy": "none",
-          "missing": ["Any size at all", "When it opens: 78 to 82 °C is published for its sister engines"],
+          "part_number": {"value": "16417-21280", "source": "catalog"},
+          "accuracy": "rough",
           "motion": [
             {
-              "id": "thermostat-valve-slide",
-              "joint": "slide",
-              "axis": {"value": null, "why": "Not looked up"},
-              "limits": {"min": 0, "max": null, "unit": "mm", "source": "reasoning", "basis": "standard", "why": "Closed is 0"}
+              "id": "radiator-drain-cock-screw",
+              "joint": "screw",
+              "to": "radiator",
+              "axis": {"value": [0, 0, -1], "source": "catalog-drawings", "basis": "estimated", "why": "It points to the rear in the drawing. So −z is out of the thread"},
+              "pitch_mm": {"value": 2.5, "source": "reasoning", "basis": "estimated", "why": "A coarse plastic thread. Right-hand"},
+              "limits": {"min": 0, "max": 1800, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 5 turns"},
+              "node": "radiator-drain-cock"
             }
           ],
-          "note": "The catalog sells the thermostat only with its housing."
+          "catalog_groups": ["16400B"],
+          "nodes": ["radiator-drain-cock"],
+          "removal": {"out": [0, 0, -0.05], "how": "Only when the engine is cold: it’s under pressure when warm. Coolant runs out.", "source": "rm-coolant"},
+          "missing": ["Its shape, by eye"]
+        },
+        {
+          "id": "radiator-fan-shroud",
+          "name": "Frame around both fans",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "toyotaepc", "why": "The lookup says one, and the catalog marks it for one kind of label on the old radiator"},
+          "part_number": {"value": "16711-37040", "source": "catalog"},
+          "accuracy": "shaped",
+          "nodes": ["radiator-fan-shroud"],
+          "sizes": {"fan_opening": {"value": 304, "unit": "mm", "source": "engine-bay-photos", "basis": "estimated", "why": "From one photo, scaled by the radiator’s width. ± 8"}},
+          "removal": {"after": ["radiator-top-bar"], "out": [0, 0.5, -0.02], "how": "Together with the radiator.", "source": "reasoning catalog-drawings"},
+          "missing": ["It’s measured in photos that nobody fitted: ± 10 mm"]
+        },
+        {
+          "id": "radiator-top-bar",
+          "name": "Upper bar of the fan frame",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16712-37050", "source": "catalog"},
+          "catalog_groups": ["16712"],
+          "accuracy": "rough",
+          "nodes": ["radiator-top-bar"],
+          "removal": {"undo": ["radiator-hanger-bolt"], "out": [0, 0.15, 0.05], "how": "After the cover over it.", "source": "reasoning catalog-drawings"}
+        },
+        {
+          "id": "radiator-fan-1",
+          "name": "Fan of the radiator, on the car’s left",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16361-37010", "source": "catalog"},
+          "accuracy": "shaped",
+          "missing": ["How many blades it has, and which way it turns"],
+          "motion": [
+            {
+              "id": "radiator-fan-1-turn",
+              "node": "radiator-fan-1",
+              "joint": "turn",
+              "to": "radiator-fan-motor-1",
+              "axis": {"value": [0, 0, 1], "source": "reasoning", "basis": "estimated", "why": "Along the car, as its shaft"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "estimated", "why": "It turns forever"}
+            }
+          ],
+          "nodes": ["radiator-fan-1"],
+          "sizes": {"diameter": {"value": 296, "unit": "mm", "source": "engine-bay-photos", "basis": "estimated", "why": "From one photo, scaled by the radiator’s width. ± 8"}},
+          "removal": {
+            "after": ["radiator-fan-shroud"],
+            "undo": ["radiator-fan-nut"],
+            "out": [0, 0, 0.1],
+            "how": "With the frame out of the car.",
+            "source": "reasoning catalog-drawings"
+          }
+        },
+        {
+          "id": "radiator-fan-motor-1",
+          "name": "Motor of the fan on the car’s left",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16363-37050", "source": "catalog"},
+          "accuracy": "rough",
+          "catalog_groups": ["16363"],
+          "nodes": ["radiator-fan-motor-1"],
+          "removal": {"after": ["radiator-fan-1"], "undo": ["radiator-fan-motor-screw"], "out": [0, 0, -0.1], "how": "Unplug it.", "source": "reasoning catalog-drawings"}
+        },
+        {
+          "id": "radiator-fan-2",
+          "name": "Fan of the radiator, on the car’s right",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16361-37020", "source": "catalog"},
+          "accuracy": "shaped",
+          "missing": ["How many blades it has, and which way it turns"],
+          "motion": [
+            {
+              "id": "radiator-fan-2-turn",
+              "node": "radiator-fan-2",
+              "joint": "turn",
+              "to": "radiator-fan-motor-2",
+              "axis": {"value": [0, 0, 1], "source": "reasoning", "basis": "estimated", "why": "Along the car, as its shaft"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "estimated", "why": "It turns forever"}
+            }
+          ],
+          "nodes": ["radiator-fan-2"],
+          "sizes": {"diameter": {"value": 296, "unit": "mm", "source": "engine-bay-photos", "basis": "estimated", "why": "From one photo, scaled by the radiator’s width. ± 8"}},
+          "removal": {
+            "after": ["radiator-fan-shroud"],
+            "undo": ["radiator-fan-nut"],
+            "out": [0, 0, 0.1],
+            "how": "With the frame out of the car.",
+            "source": "reasoning catalog-drawings"
+          }
+        },
+        {
+          "id": "radiator-fan-motor-2",
+          "name": "Motor of the fan on the car’s right",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16363-37020", "source": "catalog"},
+          "accuracy": "rough",
+          "catalog_groups": ["16363A"],
+          "nodes": ["radiator-fan-motor-2"],
+          "removal": {"after": ["radiator-fan-2"], "undo": ["radiator-fan-motor-screw"], "out": [0, 0, -0.1], "how": "Unplug it.", "source": "reasoning catalog-drawings"}
+        },
+        {
+          "id": "radiator-fan-motor-screw",
+          "name": "Screw of a fan’s motor",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 6, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "93560-14012", "source": "catalog-drawings"},
+          "accuracy": "rough",
+          "nodes": [
+            "radiator-fan-motor-screw-1",
+            "radiator-fan-motor-screw-2",
+            "radiator-fan-motor-screw-3",
+            "radiator-fan-motor-screw-4",
+            "radiator-fan-motor-screw-5",
+            "radiator-fan-motor-screw-6"
+          ],
+          "fastener": {"thread": "M4x1.0", "length_mm": 12, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "radiator-fan-motor-screw-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 3888, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 10.8 turns"},
+              "nodes": [
+                "radiator-fan-motor-screw-1",
+                "radiator-fan-motor-screw-2",
+                "radiator-fan-motor-screw-3",
+                "radiator-fan-motor-screw-4",
+                "radiator-fan-motor-screw-5",
+                "radiator-fan-motor-screw-6"
+              ]
+            }
+          ],
+          "missing": ["The drawing gives 90099-04119. This M4 stands in"]
+        },
+        {
+          "id": "radiator-fan-nut",
+          "name": "Nut that holds a fan on its motor",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "94151-80600", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": ["radiator-fan-nut-1", "radiator-fan-nut-2"],
+          "fastener": {"thread": "M6x1.0", "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "radiator-fan-nut-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 3888, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 10.8 turns"},
+              "nodes": ["radiator-fan-nut-1", "radiator-fan-nut-2"]
+            }
+          ],
+          "missing": ["The drawing gives 90099-05164, maybe with a left-hand thread on one of them. This M6 stands in"]
+        },
+        {
+          "id": "radiator-hanger",
+          "name": "Steel strap over the radiator’s upper corner",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["16533D", "16534A"],
+          "accuracy": "rough",
+          "nodes": ["radiator-hanger-right", "radiator-hanger-left"],
+          "missing": ["Numbers 16533-28051 and 16534-37010. Drawn by eye"]
+        },
+        {
+          "id": "radiator-hanger-bolt",
+          "name": "Bolt of the radiator’s strap",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "91673-A0820", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": ["radiator-hanger-bolt-1", "radiator-hanger-bolt-2"],
+          "fastener": {"thread": "M8x1.25", "length_mm": 20, "wrench_mm": 12, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "radiator-hanger-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.25, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 5184, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 14.4 turns"},
+              "nodes": ["radiator-hanger-bolt-1", "radiator-hanger-bolt-2"]
+            }
+          ]
+        },
+        {
+          "id": "radiator-cushion-upper",
+          "name": "Rubber cushion on top of the radiator",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16523-21050", "source": "catalog"},
+          "catalog_groups": ["16523A"],
+          "accuracy": "rough",
+          "nodes": ["radiator-cushion-upper-right", "radiator-cushion-upper-left"]
+        },
+        {
+          "id": "radiator-cushion-lower",
+          "name": "Rubber foot of the radiator",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16535-20030", "source": "catalog"},
+          "catalog_groups": ["16535"],
+          "accuracy": "rough",
+          "nodes": ["radiator-cushion-lower-right", "radiator-cushion-lower-left"]
+        },
+        {
+          "id": "coolant-tank",
+          "name": "Coolant tank of the engine",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16480-28080", "source": "catalog"},
+          "color": {"value": "pink coolant in a see-through white tank", "source": "this-car"},
+          "accuracy": "shaped",
+          "nodes": ["coolant-tank", "coolant-in-tank"],
+          "sizes": {
+            "width": {"value": 121, "unit": "mm", "source": "scan-prius-under-bonnet", "basis": "measured", "why": "± 5"},
+            "length": {"value": 203, "unit": "mm", "source": "engine-bay-photos", "basis": "estimated", "why": "From used ones beside a ruler. ± 10"}
+          },
+          "removal": {
+            "after": ["coolant-tank-hose-upper", "coolant-tank-hose-lower"],
+            "undo": ["coolant-tank-bolt"],
+            "out": [0, 0.2, 0],
+            "how": "Two bolts and two hoses, and a pin below that stands in rubber.",
+            "source": "reasoning catalog-drawings"
+          },
+          "missing": ["The marks for the level: by eye", "Its foot: ± 20 mm"]
+        },
+        {
+          "id": "coolant-tank-cap",
+          "name": "Cap of the engine’s coolant tank",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16475-28140", "source": "catalog"},
+          "accuracy": "shaped",
+          "nodes": ["coolant-tank-cap"],
+          "sizes": {"diameter": {"value": 46, "unit": "mm", "source": "scan-prius-under-bonnet", "basis": "measured", "why": "The hybrid tank has the same cap"}},
+          "motion": [
+            {
+              "id": "coolant-tank-cap-screw",
+              "joint": "screw",
+              "to": "coolant-tank",
+              "axis": {"value": [0, 1, 0], "source": "engine-bay-photos", "basis": "estimated", "why": "Its neck stands upright in the photo"},
+              "pitch_mm": {"value": 4, "source": "reasoning", "basis": "estimated", "why": "A coarse thread. Right-hand, by its look"},
+              "limits": {"min": 0, "max": 450, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 1.2 turns"},
+              "node": "coolant-tank-cap"
+            }
+          ],
+          "removal": {"out": [0, 0.08, 0], "how": "Only when the engine is cold: it’s under pressure when warm.", "source": "rm-coolant"}
+        },
+        {
+          "id": "coolant-tank-bolt",
+          "name": "Bolt of the engine’s coolant tank",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "91673-80616", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": ["coolant-tank-bolt-1", "coolant-tank-bolt-2"],
+          "fastener": {"thread": "M6x1.0", "length_mm": 16, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "coolant-tank-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 5184, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 14.4 turns"},
+              "nodes": ["coolant-tank-bolt-1", "coolant-tank-bolt-2"]
+            }
+          ]
+        },
+        {
+          "id": "radiator-hose-1",
+          "name": "Hose from the engine’s pipe to the radiator",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16571-37140", "source": "catalog"},
+          "accuracy": "rough",
+          "motion": [{"id": "radiator-hose-1-flex", "node": "radiator-hose-1", "joint": "flex", "to": "radiator", "also_to": "radiator-pipe"}],
+          "nodes": ["radiator-hose-1"],
+          "sizes": {"outer": {"value": 42, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp’s number, less the clamp"}},
+          "removal": {
+            "undo": ["radiator-hose-1-clamp"],
+            "out": [0, 0.1, 0.05],
+            "how": "Drain the coolant first. Squeeze the clamps, slide them back, and turn the hose a bit before you pull.",
+            "source": "reasoning catalog-drawings"
+          },
+          "missing": ["Its way: only its two ends are known, within 30 mm, and the way between is the shortest that clears the rest. By eye"]
+        },
+        {
+          "id": "radiator-hose-1-clamp",
+          "name": "Clamp of the radiator’s hose from the engine",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "96136-44301", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["radiator-hose-1-clamp-1", "radiator-hose-1-clamp-2"],
+          "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
+        },
+        {
+          "id": "radiator-hose-2",
+          "name": "Hose from the radiator to the thermostat",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16572-37120", "source": "catalog"},
+          "accuracy": "rough",
+          "motion": [{"id": "radiator-hose-2-flex", "node": "radiator-hose-2", "joint": "flex", "to": "radiator", "also_to": "water-inlet-with-thermostat"}],
+          "nodes": ["radiator-hose-2"],
+          "sizes": {"outer": {"value": 42, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp’s number, less the clamp"}},
+          "removal": {
+            "undo": ["radiator-hose-2-clamp"],
+            "out": [0, 0.1, 0.05],
+            "how": "Drain the coolant first. Squeeze the clamps, slide them back, and turn the hose a bit before you pull.",
+            "source": "reasoning catalog-drawings"
+          },
+          "missing": ["Its way: only its two ends are known, within 30 mm, and the way between is the shortest that clears the rest. By eye"]
+        },
+        {
+          "id": "radiator-hose-2-clamp",
+          "name": "Clamp of the radiator’s hose to the thermostat",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "96136-44301", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["radiator-hose-2-clamp-1", "radiator-hose-2-clamp-2"],
+          "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
+        },
+        {
+          "id": "radiator-hose-3",
+          "name": "Short hose between the head and the coolant pipe",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16573-37050", "source": "catalog"},
+          "accuracy": "rough",
+          "motion": [{"id": "radiator-hose-3-flex", "node": "radiator-hose-3", "joint": "flex", "to": "cylinder-head-casting", "also_to": "radiator-pipe"}],
+          "nodes": ["radiator-hose-3"],
+          "sizes": {"outer": {"value": 41, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp’s number, less the clamp"}},
+          "removal": {
+            "undo": ["radiator-hose-3-clamp"],
+            "out": [0, 0.1, 0.05],
+            "how": "Drain the coolant first. Squeeze the clamps, slide them back, and turn the hose a bit before you pull.",
+            "source": "reasoning catalog-drawings"
+          },
+          "missing": ["Its way: only its two ends are known, within 30 mm, and the way between is the shortest that clears the rest. By eye"]
+        },
+        {
+          "id": "radiator-hose-3-clamp",
+          "name": "Clamp of the short hose at the head",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "96136-43901", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["radiator-hose-3-clamp-1", "radiator-hose-3-clamp-2"],
+          "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
+        },
+        {
+          "id": "radiator-pipe",
+          "name": "Steel coolant pipe from the head to the radiator’s hose",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16577-37020", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["coolant-pipe"],
+          "missing": ["Its way: only its two ends and its shape in the drawing are known"],
+          "removal": {
+            "after": ["radiator-hose-1", "radiator-hose-3"],
+            "undo": ["radiator-pipe-bolt"],
+            "out": [0.05, 0.2, 0],
+            "how": "Two bolts.",
+            "source": "reasoning catalog-drawings"
+          }
+        },
+        {
+          "id": "radiator-pipe-bolt",
+          "name": "Bolt of the coolant pipe",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "91671-A0816", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": ["coolant-pipe-bolt-1", "coolant-pipe-bolt-2"],
+          "fastener": {"thread": "M8x1.25", "length_mm": 16, "wrench_mm": 12, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "radiator-pipe-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.25, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 4147, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 11.5 turns"},
+              "nodes": ["coolant-pipe-bolt-1", "coolant-pipe-bolt-2"]
+            }
+          ]
+        },
+        {
+          "id": "coolant-tank-hose-upper",
+          "name": "Hose from the engine’s coolant tank along the front",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16264-37170", "source": "catalog"},
+          "accuracy": "shaped",
+          "nodes": ["coolant-tank-hose-upper"],
+          "sizes": {"outer": {"value": 22, "unit": "mm", "source": "engine-bay-photos", "basis": "fitted"}},
+          "motion": [{"id": "coolant-tank-hose-upper-flex", "node": "coolant-tank-hose-upper", "joint": "flex", "to": "coolant-tank", "also_to": "coolant-tee"}],
+          "removal": {
+            "undo": ["coolant-tank-hose-upper-clamp"],
+            "out": [0, 0.1, 0.05],
+            "how": "Drain the coolant first. Squeeze the clamps, slide them back, and turn the hose a bit before you pull.",
+            "source": "reasoning catalog-drawings"
+          },
+          "missing": ["Its way: from a photo with a fitted camera, ± 8 mm. Its ends less sure"]
+        },
+        {
+          "id": "coolant-tank-hose-upper-clamp",
+          "name": "Clamp of the tank’s front hose",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "96136-42101", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["coolant-tank-hose-upper-clamp-1", "coolant-tank-hose-upper-clamp-2"],
+          "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
+        },
+        {
+          "id": "coolant-tank-hose-lower",
+          "name": "Hose from the engine’s coolant tank to the radiator",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16261-37170", "source": "catalog"},
+          "catalog_groups": ["16261G"],
+          "accuracy": "rough",
+          "nodes": ["coolant-tank-hose-lower"],
+          "sizes": {"outer": {"value": 24, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp’s number, less the clamp"}},
+          "motion": [{"id": "coolant-tank-hose-lower-flex", "node": "coolant-tank-hose-lower", "joint": "flex", "to": "coolant-tank", "also_to": "radiator"}],
+          "removal": {
+            "undo": ["coolant-tank-hose-lower-clamp"],
+            "out": [0, 0.1, 0.05],
+            "how": "Drain the coolant first. Squeeze the clamps, slide them back, and turn the hose a bit before you pull.",
+            "source": "reasoning catalog-drawings"
+          },
+          "missing": ["Its way: only its two ends are known, within 30 mm, and the way between is the shortest that clears the rest. By eye"]
+        },
+        {
+          "id": "coolant-tank-hose-lower-clamp",
+          "name": "Clamp of the tank’s hose to the radiator",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "96136-42501", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["coolant-tank-hose-lower-clamp-1", "coolant-tank-hose-lower-clamp-2"],
+          "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
+        },
+        {
+          "id": "coolant-bleed-hose-long",
+          "name": "Hose from the branch to the coolant pipe",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16281-37030", "source": "catalog"},
+          "accuracy": "shaped",
+          "nodes": ["coolant-bleed-hose-long"],
+          "sizes": {"outer": {"value": 19, "unit": "mm", "source": "engine-bay-photos", "basis": "fitted"}},
+          "motion": [{"id": "coolant-bleed-hose-long-flex", "node": "coolant-bleed-hose-long", "joint": "flex", "to": "coolant-tee", "also_to": "radiator-pipe"}],
+          "removal": {
+            "undo": ["coolant-bleed-hose-long-clamp"],
+            "out": [0, 0.1, 0.05],
+            "how": "Drain the coolant first. Squeeze the clamps, slide them back, and turn the hose a bit before you pull.",
+            "source": "reasoning catalog-drawings"
+          },
+          "missing": ["Its way: from a photo with a fitted camera, ± 8 mm. Its ends less sure"]
+        },
+        {
+          "id": "coolant-bleed-hose-long-clamp",
+          "name": "Clamp of the long bleed hose",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "96136-41901", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["coolant-bleed-hose-long-clamp-1", "coolant-bleed-hose-long-clamp-2"],
+          "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
+        },
+        {
+          "id": "coolant-bleed-hose-radiator",
+          "name": "Hose from the branch to the radiator",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16267-37110", "source": "catalog"},
+          "catalog_groups": ["16267K"],
+          "accuracy": "rough",
+          "nodes": ["coolant-bleed-hose-radiator"],
+          "sizes": {"outer": {"value": 16, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp’s number, less the clamp"}},
+          "motion": [{"id": "coolant-bleed-hose-radiator-flex", "node": "coolant-bleed-hose-radiator", "joint": "flex", "to": "coolant-tee", "also_to": "radiator"}],
+          "removal": {
+            "undo": ["coolant-bleed-hose-radiator-clamp"],
+            "out": [0, 0.1, 0.05],
+            "how": "Drain the coolant first. Squeeze the clamps, slide them back, and turn the hose a bit before you pull.",
+            "source": "reasoning catalog-drawings"
+          },
+          "missing": ["Its way: only its two ends are known, within 30 mm, and the way between is the shortest that clears the rest. By eye"]
+        },
+        {
+          "id": "coolant-bleed-hose-radiator-clamp",
+          "name": "Clamp of the bleed hose to the radiator",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "96136-41901", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["coolant-bleed-hose-radiator-clamp-1", "coolant-bleed-hose-radiator-clamp-2"],
+          "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
+        },
+        {
+          "id": "coolant-tee",
+          "name": "Branch in the bleed hoses",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "accuracy": "rough",
+          "nodes": ["coolant-tee"],
+          "missing": ["It’s part of the hose 16264-37170 in the drawing"]
+        },
+        {
+          "id": "coolant-clip",
+          "name": "Clip that holds the bleed hoses",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16581-37140", "source": "catalog"},
+          "catalog_groups": ["16581"],
+          "accuracy": "shaped",
+          "nodes": ["coolant-clip"],
+          "missing": ["Its foot, below what the photo shows"]
+        },
+        {
+          "id": "coolant-clip-bolt",
+          "name": "Bolt of the bleed hoses’ clip",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "91551-80616", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": ["coolant-clip-bolt"],
+          "fastener": {"thread": "M6x1.0", "length_mm": 16, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "coolant-clip-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 5184, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 14.4 turns"},
+              "node": "coolant-clip-bolt"
+            }
+          ],
+          "missing": ["The drawing gives 90119-06900. This M6 stands in"]
+        },
+        {
+          "id": "coolant-hose-egr",
+          "name": "Hose from the thermostat’s housing to the exhaust gas cooler",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16267-37050", "source": "catalog"},
+          "catalog_groups": ["16267"],
+          "accuracy": "rough",
+          "nodes": ["coolant-hose-egr"],
+          "sizes": {"outer": {"value": 27, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp’s number, less the clamp"}},
+          "motion": [{"id": "coolant-hose-egr-flex", "node": "coolant-hose-egr", "joint": "flex", "to": "water-inlet-with-thermostat"}],
+          "removal": {
+            "undo": ["coolant-hose-egr-clamp"],
+            "out": [0, 0.1, 0.05],
+            "how": "Drain the coolant first. Squeeze the clamps, slide them back, and turn the hose a bit before you pull.",
+            "source": "reasoning catalog-drawings"
+          },
+          "missing": ["Its way: only its two ends are known, within 30 mm, and the way between is the shortest that clears the rest. By eye"]
+        },
+        {
+          "id": "coolant-hose-egr-clamp",
+          "name": "Clamp of the hose to the exhaust gas cooler",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "96136-42501", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["coolant-hose-egr-clamp-1", "coolant-hose-egr-clamp-2"],
+          "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
         },
         {
           "id": "water-pump",
-          "name": "Electric coolant pump of the engine",
+          "name": "Electric water pump of the engine",
           "parent": "engine-coolant-system",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "161A0-29015", "source": "catalog"},
-          "accuracy": "none",
+          "accuracy": "shaped",
+          "catalog_groups": ["16100"],
+          "nodes": ["water-pump"],
+          "removal": {
+            "undo": ["water-pump-bolt", "water-pump-long-bolt"],
+            "out": [-0.15, 0, 0],
+            "how": "No belt drives it: unplug it, and take out its five bolts. Coolant runs out.",
+            "source": "reasoning catalog-drawings"
+          },
+          "missing": ["Sizes: no maker publishes any. From photos, ± 10 mm", "Where it sits: ± 25 mm"]
+        },
+        {
+          "id": "water-pump-impeller",
+          "name": "Impeller in the engine’s water pump",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "ws-autoteile", "why": "febi: a plastic impeller with 8 vanes"},
+          "accuracy": "show",
+          "nodes": ["water-pump-impeller"],
           "motion": [
             {
               "id": "water-pump-turn",
+              "node": "water-pump-impeller",
               "joint": "turn",
-              "axis": {"value": null, "why": "Not looked up"},
-              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
+              "to": "water-pump",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Along the engine, square to the cover that it’s bolted to"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "estimated", "why": "It turns forever"}
             }
           ]
         },
         {
           "id": "water-pump-gasket",
-          "name": "Gasket of the coolant pump",
+          "name": "Gasket of the engine’s water pump",
           "parent": "engine-coolant-system",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "16271-37020", "source": "catalog"},
-          "accuracy": "none"
+          "accuracy": "rough",
+          "nodes": ["water-pump-gasket"]
         },
         {
-          "id": "radiator",
-          "name": "Radiator",
+          "id": "water-pump-bolt",
+          "name": "Short bolt of the engine’s water pump",
           "parent": "engine-coolant-system",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
-          "applies": {"value": "yes", "source": "catalog", "why": "The only one for this car’s time"},
-          "part_number": {"value": "16400-37290", "source": "catalog"},
-          "accuracy": "none",
-          "missing": ["Core size"]
-        },
-        {
-          "id": "radiator-hose-1",
-          "name": "First radiator hose",
-          "parent": "engine-coolant-system",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
-          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "part_number": {"value": "16571-37140", "source": "catalog"},
-          "accuracy": "none",
-          "motion": [{"id": "radiator-hose-1-flex", "joint": "flex", "to": "radiator"}]
-        },
-        {
-          "id": "radiator-hose-2",
-          "name": "Second radiator hose",
-          "parent": "engine-coolant-system",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
-          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "part_number": {"value": "16572-37120", "source": "catalog"},
-          "accuracy": "none",
-          "motion": [{"id": "radiator-hose-2-flex", "joint": "flex", "to": "radiator"}]
-        },
-        {
-          "id": "radiator-hose-3",
-          "name": "Third radiator hose",
-          "parent": "engine-coolant-system",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
-          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "part_number": {"value": "16573-37050", "source": "catalog"},
-          "accuracy": "none",
-          "motion": [{"id": "radiator-hose-3-flex", "joint": "flex", "to": "radiator"}]
-        },
-        {
-          "id": "radiator-pipe",
-          "name": "Coolant pipe beside the radiator",
-          "parent": "engine-coolant-system",
-          "quantity": {"value": null, "why": "Not counted yet"},
-          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "part_number": {"value": "16577-37020", "source": "catalog"},
-          "accuracy": "none"
-        },
-        {
-          "id": "coolant-tank",
-          "name": "Coolant tank",
-          "parent": "engine-coolant-system",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
-          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "part_number": {"value": "16480-28080", "source": "catalog"},
-          "color": {"value": "pink coolant in a see-through white tank", "source": "this-car"},
-          "accuracy": "none"
-        },
-        {
-          "id": "coolant-tank-cap",
-          "name": "Coolant tank’s cap",
-          "parent": "engine-coolant-system",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
-          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "part_number": {"value": "16475-28140", "source": "catalog"},
-          "accuracy": "none"
-        },
-        {
-          "id": "radiator-drain-cock",
-          "name": "Radiator’s drain cock",
-          "parent": "engine-coolant-system",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
-          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "part_number": {"value": "16417-21280", "source": "catalog"},
-          "accuracy": "none",
+          "quantity": {"value": 3, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "91551-80830", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": ["water-pump-bolt-1", "water-pump-bolt-2", "water-pump-bolt-3"],
+          "fastener": {"thread": "M8x1.25", "length_mm": 30, "wrench_mm": 12, "source": "toyota-bolt-numbers catalog-drawings"},
           "motion": [
             {
-              "id": "radiator-drain-cock-turn",
-              "joint": "turn",
-              "axis": {"value": null, "why": "Not looked up"},
-              "limits": {"min": null, "max": null, "unit": "deg", "why": "Not looked up"}
+              "id": "water-pump-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.25, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 7776, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 21.6 turns"},
+              "nodes": ["water-pump-bolt-1", "water-pump-bolt-2", "water-pump-bolt-3"]
             }
           ]
         },
         {
-          "id": "radiator-fan-1",
-          "name": "First radiator fan",
+          "id": "water-pump-long-bolt",
+          "name": "Long bolt of the engine’s water pump",
           "parent": "engine-coolant-system",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
-          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "part_number": {"value": "16361-37010", "source": "catalog"},
-          "accuracy": "none",
-          "missing": ["Diameter and number of blades"],
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "91551-F0855", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": ["water-pump-long-bolt-1", "water-pump-long-bolt-2"],
+          "fastener": {"thread": "M8x1.25", "length_mm": 55, "wrench_mm": 12, "source": "toyota-bolt-numbers catalog-drawings"},
           "motion": [
             {
-              "id": "radiator-fan-1-turn",
-              "joint": "turn",
-              "axis": {"value": [0, 0, 1], "source": "reasoning", "basis": "estimated", "why": "It blows along the car"},
-              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
+              "id": "water-pump-long-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.25, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 14256, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 39.6 turns"},
+              "nodes": ["water-pump-long-bolt-1", "water-pump-long-bolt-2"]
+            }
+          ],
+          "missing": ["Which two of the five are the long ones"]
+        },
+        {
+          "id": "water-inlet-with-thermostat",
+          "name": "Thermostat housing, with the thermostat in it",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16031-37010", "source": "catalog"},
+          "accuracy": "shaped",
+          "missing": ["Where it sits: ± 25 mm"],
+          "note": "The catalog sells the thermostat only with its housing.",
+          "nodes": ["water-inlet-with-thermostat", "thermostat-frame"],
+          "facts": {"opens_at": {"value": 82, "unit": "°C", "source": "ws-autoteile", "basis": "published", "why": "Four makers agree"}},
+          "removal": {
+            "after": ["radiator-hose-2", "coolant-hose-egr"],
+            "undo": ["water-inlet-bolt"],
+            "out": [0.1, 0, 0.03],
+            "how": "Drain the coolant first.",
+            "source": "rm-coolant"
+          }
+        },
+        {
+          "id": "thermostat-valve",
+          "name": "Moving plate and capsule of the thermostat",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "engine-bay-photos", "why": "One looks into it in photos of a used housing"},
+          "accuracy": "rough",
+          "nodes": ["thermostat-valve"],
+          "sizes": {"diameter": {"value": 36, "unit": "mm", "source": "ws-autoteile", "basis": "published", "why": "By febi"}},
+          "motion": [
+            {
+              "id": "thermostat-valve-slide",
+              "node": "thermostat-valve",
+              "joint": "slide",
+              "to": "water-inlet-with-thermostat",
+              "axis": {"value": [-1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Into the engine, as the housing is bolted on"},
+              "limits": {
+                "min": 0,
+                "max": 9,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "0 is cold and closed. It starts at 82 °C. How far it opens is a guess from similar ones"
+              }
             }
           ]
         },
         {
-          "id": "radiator-fan-2",
-          "name": "Second radiator fan",
+          "id": "water-inlet-gasket",
+          "name": "Seal of the thermostat housing",
           "parent": "engine-coolant-system",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "part_number": {"value": "16361-37020", "source": "catalog"},
-          "accuracy": "none",
-          "missing": ["Diameter and number of blades"],
+          "part_number": {"value": "16326-37020", "source": "catalog"},
+          "catalog_groups": ["16326"],
+          "accuracy": "rough",
+          "nodes": ["water-inlet-gasket"]
+        },
+        {
+          "id": "water-inlet-bolt",
+          "name": "Bolt of the thermostat housing",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 3, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "91551-80620", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": ["water-inlet-bolt-1", "water-inlet-bolt-2", "water-inlet-bolt-3"],
+          "fastener": {"thread": "M6x1.0", "length_mm": 20, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
           "motion": [
             {
-              "id": "radiator-fan-2-turn",
-              "joint": "turn",
-              "axis": {"value": [0, 0, 1], "source": "reasoning", "basis": "estimated", "why": "It blows along the car"},
-              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
+              "id": "water-inlet-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 6480, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 18 turns"},
+              "nodes": ["water-inlet-bolt-1", "water-inlet-bolt-2", "water-inlet-bolt-3"]
             }
-          ]
-        },
-        {
-          "id": "radiator-fan-motor-1",
-          "name": "Motor of the first fan",
-          "parent": "engine-coolant-system",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
-          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "part_number": {"value": "16363-37050", "source": "catalog"},
-          "accuracy": "none"
-        },
-        {
-          "id": "radiator-fan-motor-2",
-          "name": "Motor of the second fan",
-          "parent": "engine-coolant-system",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
-          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "part_number": {"value": "16363-37020", "source": "catalog"},
-          "accuracy": "none"
-        },
-        {
-          "id": "radiator-fan-shroud",
-          "name": "Fan shroud",
-          "parent": "engine-coolant-system",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
-          "applies": {"value": "yes", "source": "catalog", "why": "The only one for this car’s time"},
-          "part_number": {"value": "16711-37040", "source": "catalog"},
-          "accuracy": "none"
+          ],
+          "missing": ["On this engine two of the three may be studs with nuts: 90126-06026 and 94151-80600"]
         }
       ]
     },

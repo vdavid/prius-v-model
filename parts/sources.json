@@ -154,6 +154,11 @@
     "url": "https://wildsau.ca/2012/06/2012-toyota-prius-v/",
     "note": "Two photos of the bay with fitted cameras (assemblies/spark-plug-area), so what shows in both has a place within 5 to 10 mm. Each part’s photos are listed in private/photos/<assembly>/sources.txt."
   },
+  "body-photos": {
+    "title": "Eleven photos of the car from outside: three of Toyota's press pictures of the 2015 facelift, three of owners' cars of 2016 and 2017 on Wikimedia Commons, a brochure's side view, and two of a US crash lab",
+    "url": "https://www.toyotanews.eu/sk/modely-sk/prius-p/fotografie-prius/7-prius-2015",
+    "note": "Cameras and lines fitted together in assemblies/body/fit. The crash lab's (NHTSA tests 8106 and 8108, public domain) show the car before the facelift, so they only count for doors, glass, and roof. Each photo's address is in private/photos/body/sources.txt."
+  },
   "axle-photos": {
     "title": "Photos of used parts with this car's numbers at autoparts-24.com: knuckle 43212-12410, strut 48520-80511, drive shafts 43420-12A60 and 43410-12B30, ball joint 43330-19275, tie rod ends, steering column 45250-47310, wheel, bar, links, damper, springs",
     "url": "https://autoparts-24.com/oem/43212-12410/",
@@ -167,5 +172,10 @@
   "linkage": {
     "title": "Solved from the pivots by assemblies/steering-and-suspension/linkage.mjs",
     "note": "Only as good as the pivots in frame/points.json."
+  },
+  "radiator-makers": {
+    "title": "Makers of replacement radiators: Hella 8MK 376 790-581 and others for the engine's, Denso 221-9349 for the hybrid system's",
+    "url": "https://partshawk.com/toyota-prius-v-radiator-denso-221-9349.html",
+    "note": "Read as search excerpts on 2026-12-30. The Denso is for G9010-47050, our number. The others are for the regular Prius’ 16400-37230."
   }
 }

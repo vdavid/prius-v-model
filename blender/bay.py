@@ -73,14 +73,23 @@ def bolts(name, parent, spots, out, shape, under=None, way=None):
     """Equal bolts from the shared library that all point the same way: `<name>-1`, …, below `mount-<name>`. `way`: how far they move in an exploded view."""
     on = mount(f'mount-{name}', parent, spots[0], out, under=under)
     lead = (BAY @ under if under else BAY)
-    extras = {'out': way} if way else {}
+    extras = {'out': turned_out(on, way)} if way else {}
     for k, spot in enumerate(spots, 1):
         node(name if len(spots) == 1 else f'{name}-{k}', on, lead @ Vector(spot), shape=shape, **extras)
 
 
-def out(x=0, y=0, z=0):
-    """`extras.out` of a node right below the root, in meters: where it goes in an exploded view."""
-    return [x, y, z]
+def turned_out(on, way):
+    """`extras.out` counts in the parent's axes, so below a slanted mount the car's way has to be turned."""
+    x, y, z = kit.aimed[on].transposed() @ Vector((way[0], -way[2], way[1]))
+    return [x, z, -y]
+
+
+def screwed(name, parent, at, way, geo, under=None, **extras):
+    """One thing that turns around a slanted axis, such as a drain plug: below `mount-<name>`, its joint's axis is [0, 1, 0]."""
+    on = mount(f'mount-{name}', parent, at, way, under=under)
+    if 'out' in extras:
+        extras['out'] = turned_out(on, extras['out'])
+    part(name, on, at, geo, moves=True, under=under, **extras)
 
 
 # ---------------------------------------------------------------- Shapes

@@ -1145,7 +1145,7 @@
       "id": "inverter-cooling",
       "name": "Inverter cooling",
       "catalog_sections": ["8432"],
-      "status": "listed",
+      "status": "modeled",
       "parts": [
         {
           "id": "inverter-coolant-tank",
@@ -1249,6 +1249,302 @@
           "nodes": ["inverter-hose-connector-right", "inverter-hose-connector-left"],
           "missing": ["Its catch, and which way it points"],
           "removal": {"out": [-0.05, 0, 0], "how": "Squeeze its white catch, and pull. Coolant runs out.", "source": "reasoning catalog-drawings"}
+        },
+        {
+          "id": "inverter-radiator",
+          "name": "Radiator of the hybrid system",
+          "parent": "inverter-cooling",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G9010-47050", "source": "catalog"},
+          "accuracy": "shaped",
+          "nodes": ["inverter-radiator"],
+          "sizes": {
+            "core_width": {"value": 600, "unit": "mm", "source": "radiator-makers", "basis": "published", "why": "Denso 221-9349: 23.62 inches"},
+            "core_height": {"value": 102, "unit": "mm", "source": "radiator-makers", "basis": "published", "why": "Denso 221-9349: 4.02 inches"},
+            "core_depth": {"value": 22, "unit": "mm", "source": "radiator-makers", "basis": "published", "why": "Denso 221-9349: 0.87 inches"}
+          },
+          "removal": {
+            "after": ["inverter-hose-1", "inverter-hose-5", "radiator-top-bar"],
+            "out": [0, 0.3, 0.05],
+            "how": "Drain the hybrid system’s coolant first. Air in it later can damage the inverter, so bleed it as the guide says.",
+            "source": "reasoning catalog-drawings"
+          },
+          "missing": ["Where it sits: ± 40 mm. The drawing has it in front of the engine’s radiator, at its top"]
+        },
+        {
+          "id": "inverter-radiator-cushion",
+          "name": "Rubber cushion of the hybrid system’s radiator",
+          "parent": "inverter-cooling",
+          "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16716-37010", "source": "catalog"},
+          "catalog_groups": ["G9010B"],
+          "accuracy": "rough",
+          "nodes": ["inverter-radiator-cushion-right", "inverter-radiator-cushion-left"]
+        },
+        {
+          "id": "inverter-pump",
+          "name": "Electric water pump of the hybrid system",
+          "parent": "inverter-cooling",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G9040-52010", "source": "catalog"},
+          "accuracy": "shaped",
+          "nodes": ["inverter-pump"],
+          "removal": {
+            "after": ["inverter-hose-2", "inverter-hose-3"],
+            "undo": ["inverter-pump-bolt"],
+            "out": [0.1, 0, 0.05],
+            "how": "Drain the hybrid system’s coolant first. Air in it later can damage the inverter, so bleed it as the guide says. Unplug it.",
+            "source": "reasoning catalog-drawings"
+          },
+          "missing": ["Its place: a guess, ± 60 mm", "Sizes: from photos without a scale"]
+        },
+        {
+          "id": "inverter-pump-impeller",
+          "name": "Impeller in the hybrid system’s pump",
+          "parent": "inverter-cooling",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "A pump has one"},
+          "accuracy": "show",
+          "nodes": ["inverter-pump-impeller"],
+          "motion": [
+            {
+              "id": "inverter-pump-impeller-turn",
+              "node": "inverter-pump-impeller",
+              "joint": "turn",
+              "to": "inverter-pump",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Along its upper pipe"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "estimated", "why": "It turns whenever the car is on READY"}
+            }
+          ]
+        },
+        {
+          "id": "inverter-pump-bracket",
+          "name": "Bracket of the hybrid system’s pump",
+          "parent": "inverter-cooling",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G9031-47010", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["inverter-pump-bracket"],
+          "missing": ["By eye, from the drawing"]
+        },
+        {
+          "id": "inverter-pump-strap",
+          "name": "Plate over two ears of the hybrid system’s pump",
+          "parent": "inverter-cooling",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G9142-47010", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["inverter-pump-strap"],
+          "missing": ["By eye, from the drawing"]
+        },
+        {
+          "id": "inverter-pump-bolt",
+          "name": "Bolt of the hybrid system’s pump",
+          "parent": "inverter-cooling",
+          "quantity": {"value": 3, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "91671-80635", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": ["inverter-pump-bolt-1", "inverter-pump-bolt-2", "inverter-pump-bolt-3"],
+          "fastener": {"thread": "M6x1.0", "length_mm": 35, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "inverter-pump-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 11340, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 31.5 turns"},
+              "nodes": ["inverter-pump-bolt-1", "inverter-pump-bolt-2", "inverter-pump-bolt-3"]
+            }
+          ]
+        },
+        {
+          "id": "inverter-hose-1",
+          "name": "Hose from the hybrid system’s radiator to the inverter",
+          "parent": "inverter-cooling",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G9225-47021", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["inverter-hose-1"],
+          "sizes": {"outer": {"value": 26, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp’s number, less the clamp"}},
+          "motion": [{"id": "inverter-hose-1-flex", "node": "inverter-hose-1", "joint": "flex", "to": "inverter-radiator", "also_to": "inverter-hose-connector"}],
+          "removal": {
+            "undo": ["inverter-hose-1-clamp"],
+            "out": [0, 0.1, 0.05],
+            "how": "Drain the hybrid system’s coolant first. Air in it later can damage the inverter, so bleed it as the guide says.",
+            "source": "reasoning catalog-drawings"
+          },
+          "missing": ["Its way: only its two ends are known, within 30 mm, and the way between is the shortest that clears the rest. By eye"]
+        },
+        {
+          "id": "inverter-hose-2",
+          "name": "Hose from the hybrid system’s tank to its pump",
+          "parent": "inverter-cooling",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G9226-47020", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["inverter-hose-2"],
+          "sizes": {"outer": {"value": 26, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp’s number, less the clamp"}},
+          "motion": [{"id": "inverter-hose-2-flex", "node": "inverter-hose-2", "joint": "flex", "to": "inverter-coolant-tank", "also_to": "inverter-pump"}],
+          "removal": {
+            "undo": ["inverter-hose-2-clamp"],
+            "out": [0, 0.1, 0.05],
+            "how": "Drain the hybrid system’s coolant first. Air in it later can damage the inverter, so bleed it as the guide says.",
+            "source": "reasoning catalog-drawings"
+          },
+          "missing": ["Its way: only its two ends are known, within 30 mm, and the way between is the shortest that clears the rest. By eye"]
+        },
+        {
+          "id": "inverter-hose-3",
+          "name": "Hose from the hybrid system’s pump to the transaxle",
+          "parent": "inverter-cooling",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G9227-47030", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["inverter-hose-3"],
+          "sizes": {"outer": {"value": 26, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp’s number, less the clamp"}},
+          "motion": [{"id": "inverter-hose-3-flex", "node": "inverter-hose-3", "joint": "flex", "to": "inverter-pump"}],
+          "removal": {
+            "undo": ["inverter-hose-3-clamp"],
+            "out": [0, 0.1, 0.05],
+            "how": "Drain the hybrid system’s coolant first. Air in it later can damage the inverter, so bleed it as the guide says.",
+            "source": "reasoning catalog-drawings"
+          },
+          "missing": ["Its way: only its two ends are known, within 30 mm, and the way between is the shortest that clears the rest. By eye"]
+        },
+        {
+          "id": "inverter-hose-5",
+          "name": "Hose from the transaxle to the hybrid system’s radiator",
+          "parent": "inverter-cooling",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G9229-47030", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["inverter-hose-5"],
+          "sizes": {"outer": {"value": 26, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp’s number, less the clamp"}},
+          "motion": [{"id": "inverter-hose-5-flex", "node": "inverter-hose-5", "joint": "flex", "to": "inverter-radiator"}],
+          "removal": {
+            "undo": ["inverter-hose-5-clamp"],
+            "out": [0, 0.1, 0.05],
+            "how": "Drain the hybrid system’s coolant first. Air in it later can damage the inverter, so bleed it as the guide says.",
+            "source": "reasoning catalog-drawings"
+          },
+          "missing": ["Its way: only its two ends are known, within 30 mm, and the way between is the shortest that clears the rest. By eye"]
+        },
+        {
+          "id": "inverter-hose-6",
+          "name": "Hose from the inverter to the hybrid system’s tank",
+          "parent": "inverter-cooling",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G9236-47031", "source": "catalog"},
+          "accuracy": "shaped",
+          "nodes": ["inverter-hose-6"],
+          "sizes": {"outer": {"value": 29, "unit": "mm", "source": "engine-bay-photos", "basis": "fitted"}},
+          "motion": [{"id": "inverter-hose-6-flex", "node": "inverter-hose-6", "joint": "flex", "to": "inverter-hose-connector", "also_to": "inverter-coolant-tank"}],
+          "removal": {
+            "undo": ["inverter-hose-6-clamp"],
+            "out": [0, 0.1, 0.05],
+            "how": "Drain the hybrid system’s coolant first. Air in it later can damage the inverter, so bleed it as the guide says.",
+            "source": "reasoning catalog-drawings"
+          },
+          "missing": ["Its way: from a photo with a fitted camera, ± 8 mm. Its ends less sure"]
+        },
+        {
+          "id": "inverter-hose-1-clamp",
+          "name": "Clamp of hose 1 of the hybrid system",
+          "parent": "inverter-cooling",
+          "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "96138-42501", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["inverter-hose-1-clamp-1", "inverter-hose-1-clamp-2"],
+          "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
+        },
+        {
+          "id": "inverter-hose-2-clamp",
+          "name": "Clamp of hose 2 of the hybrid system",
+          "parent": "inverter-cooling",
+          "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "96138-42501", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["inverter-hose-2-clamp-1", "inverter-hose-2-clamp-2"],
+          "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
+        },
+        {
+          "id": "inverter-hose-3-clamp",
+          "name": "Clamp of hose 3 of the hybrid system",
+          "parent": "inverter-cooling",
+          "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "96138-42501", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["inverter-hose-3-clamp-1", "inverter-hose-3-clamp-2"],
+          "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
+        },
+        {
+          "id": "inverter-hose-5-clamp",
+          "name": "Clamp of hose 5 of the hybrid system",
+          "parent": "inverter-cooling",
+          "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "96138-42501", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["inverter-hose-5-clamp-1", "inverter-hose-5-clamp-2"],
+          "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
+        },
+        {
+          "id": "inverter-hose-6-clamp",
+          "name": "Clamp of hose 6 of the hybrid system",
+          "parent": "inverter-cooling",
+          "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "96138-42501", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["inverter-hose-6-clamp-1", "inverter-hose-6-clamp-2"],
+          "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
+        },
+        {
+          "id": "inverter-coolant-drain-plug",
+          "name": "Drain plug of the hybrid system’s coolant, in the transaxle",
+          "parent": "inverter-cooling",
+          "quantity": {"value": 1, "source": "rm-inverter-coolant"},
+          "applies": {
+            "value": "yes",
+            "source": "catalog rm-inverter-coolant",
+            "why": "The manual drains the hybrid coolant there. Which of the transaxle’s two plugs it is, is worked out"
+          },
+          "part_number": {"value": "90341-18060", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["inverter-coolant-drain-plug"],
+          "fastener": {
+            "thread": "M18x1.5",
+            "torque_nm": 39,
+            "source": "toyota-bolt-numbers reasoning",
+            "torque_source": "rm-inverter-coolant",
+            "why": "18 mm from the number. The pitch is Toyota’s usual one for M18, and not confirmed"
+          },
+          "motion": [
+            {
+              "id": "inverter-coolant-drain-plug-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.5, "source": "reasoning", "basis": "estimated", "why": "The usual pitch for M18. Right-hand"},
+              "limits": {"min": 0, "max": 2880, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 8 turns"},
+              "node": "inverter-coolant-drain-plug"
+            }
+          ],
+          "removal": {"out": [0, -0.03, 0.06], "how": "With a hex key, with the system cold and the car off. Put on a new gasket.", "source": "rm-inverter-coolant"},
+          "missing": ["Its place: a guess, ± 40 mm. The transaxle’s model has no hole for it yet"]
         }
       ]
     }
