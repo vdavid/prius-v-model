@@ -1260,7 +1260,7 @@
           "nodes": ["cowl-louver"],
           "place": {"basis": "photo", "why": "assemblies/spark-plug-area/CLAUDE.md"},
           "accuracy": "shaped",
-          "missing": ["Its slots are 10 mm apart, and drawn every 24", "Ribs, hooks, and the drain on its underside"]
+          "missing": ["Ribs, hooks, and the drain on its underside"]
         },
         {
           "id": "hood-seal",

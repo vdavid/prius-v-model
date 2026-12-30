@@ -299,18 +299,16 @@ def pad(low, high, mat='foam'):
 
 
 def ecu_bracket():
-    """A small bent sheet that the engine's computer is bolted to."""
+    """A small bent sheet at the engine computer's rear end: its two bolts go through it."""
     g = Geo()
     x, y, z = ECU_AT
     m = 'steel-galvanized'
-    slab(g, m, fillet([Vector(p) for p in ((-26, -14), (26, -14), (26, 14), (12, 20), (-12, 20), (-26, 14))], 4, 2), 1.8, toward((x, y, z), (-1, 0, 0), (0, 0, 1)), [circle(-17, 0, 3.4, 14), circle(17, 0, 3.4, 14)], 0.4)
-    slab(g, m, fillet([Vector(p) for p in ((-26, 0), (26, 0), (20, 34), (-8, 34))], 4, 2), 1.8, toward((x, y - 13, z), (0, -1, 0), (0, 0, 1)), [circle(6, 24, 3.4, 14)], 0.4)
-    slab(g, m, rect(-10, 10, 0, 16, 2), 1.8, toward((x - 33, y - 14, z + 6), (-1, 0, 0), (0, 0, 1)), [circle(0, 9, 3.2, 14)], 0.4)
+    slab(g, m, fillet([Vector(p) for p in ((-20, -7), (20, -7), (22, 4), (22, 13), (-34, 13), (-34, 4))], 4, 2), 1.8, toward((x, y, z), (-1, 0.1, 0.09), (0, 1, 0)), [circle(-11, 2, 3.4, 14), circle(11, 2, 3.4, 14)], 0.4)
     g.details.update(['pressing'])
     return g
 
 
-ECU_AT = size(Vector((575, 668, 112)), 'guessed', 'in the bay\'s left rear corner, by the drawing 84F644A: ± 100')
+ECU_AT = size(Vector((491.6, 764, 64.5)), 'measured', 'both bolts at the computer\'s rear end, in three photos of this car, ± 6. Its foot is a guess')
 
 
 def build():

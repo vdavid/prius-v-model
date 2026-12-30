@@ -17,7 +17,7 @@ from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
 sys.path.insert(0, HERE)
-from bay import axes, bolts, hose, knurled, neck, part, pillow, spout, stack, tab, toward, vessel
+from bay import LAYOUT, axes, bolts, hose, knurled, neck, part, pillow, spout, stack, tab, toward, vessel
 import details as D
 import inverter_inside as inside
 from kit import Geo, Press, begin, box, carve, cast, circle, fillet, finish, frame, lathe, loft, node, rect, revolve, sheet, shrink, size, slab, spline, tube
@@ -208,8 +208,10 @@ def guard():
 
 def front_bracket():
     """The plate between the two front posts."""
-    outline = fillet([(-84, -92.5), (84, -92.5), (84, -110), (58, -112), (40, -121), (22, -121), (6, -110), (-84, -110)], [6, 6, 8, 10, 6, 6, 10, 6])
-    return slab(Geo(), 'steel-galvanized', outline, 2.6, I(0, 0, 115.2), [circle(-76, -100, 3.6, 12), circle(77, -100, 3.6, 12), circle(31, -114, 4.5, 14)], bevel=0.5)
+    outline = fillet([(-88, -91.5), (88, -91.5), (89, -112), (58, -115), (42, -124), (-6, -124), (-24, -113), (-88, -112)], [8, 8, 8, 10, 6, 6, 10, 8])
+    # Its rim is pressed up.
+    g = slab(Geo(), 'paint-black', outline, 5.2, I(0, 0, 115.2), [shrink([Vector(p) for p in outline], 2.4)], bevel=0.8)
+    return slab(g, 'paint-black', shrink([Vector(p) for p in outline], 1.8), 2.6, I(0, 0, 115.2), [circle(-76, -100, 3.6, 12), circle(77, -100, 3.6, 12), circle(31, -114, 4.5, 14)], bevel=0.5)
 
 
 # On the right side: x to the front, y up, z out of it. A mirror, so that numbers read as in the scan.
@@ -368,23 +370,52 @@ def motor_cable(points, socket):
     return g
 
 
+# Around the inverter, in the car's millimeters: its corners by three photos of this car with known cameras, ± 6. From the control plug along the right
+# side and the rear edge, and down between the engine computer and the fuse box. The two ends are guesses.
+HARNESS = size([(160, 750, 1846), (149, 748, 1826), (147, 757, 1795), (147, 768, 1765), (145, 788, 1738), (144, 814, 1713), (152, 837, 1695), (170, 850, 1685), (200, 856, 1682), (260, 857, 1684), (340, 857, 1685), (430, 857, 1687), (487, 857, 1688), (516, 852, 1682), (542, 850, 1668), (560, 858, 1640), (565, 866, 1602), (568, 867, 1573), (562, 861, 1556), (565, 846, 1546), (566, 826, 1546)], 'measured', 'see above')
+
+
 def harness():
-    """The black bundle of control wires along the inverter's rear edge, from the fuse box to the control plug, with its clips."""
+    """The black bundle of control wires, in tape: its two clips hold it on the inverter's rear edge. One branch goes to the engine computer's front plug."""
     g = Geo()
-    hose(g, [(135, 742, 438), (132, 760, 400), (138, 785, 355), (150, 806, 322), (175, 822, 311), (215, 831, 308), (250, 833, 308), (300, 831, 310), (400, 829, 313), (480, 825, 312), (508, 814, 304), (528, 794, 286), (538, 784, 262), (556, 782, 240)], 24, 4, step=8)
-    for at, way in (((188, 821.5, 310), (1, 0.12, 0)), ((492, 824.7, 311), (1, 0, 0))):
-        lathe(g, 'plastic-black', [(12.2, -6), (13.6, -5), (13.6, 5), (12.2, 6)], toward(at, way), 20)
-        box(g, 'plastic-black', at[0] - 8, at[0] + 8, at[1] - 22, at[1] - 11, at[2] + 4, at[2] + 18, 1.5)
+    shift = Vector((0, LAYOUT['lift'], -LAYOUT['axle'] - LAYOUT.get('back', 0)))
+    line = [Vector(p) - shift for p in HARNESS]
+    D.taped(g, spline(line, 6), 19, n=16)
+    D.taped(g, spline([Vector(p) - shift for p in ((564, 864, 1566), (557, 858, 1553), (550, 853, 1548))], 4), 13)
+    # The soft sleeve on the right side, and the smooth conduit on the rear edge.
+    D.skin(g, 'rubber', D.along(spline([line[3] + Vector((0, 8, -8)), line[3], line[2], line[2] + Vector((0, -3, 12))], 4), 4), 12, 16)
+    D.skin(g, 'plastic-black', D.along(spline(line[8:13], 6), 6), 10.4, 20)
+    for at, foot in ((Vector((195, 855.6, 1682)) - shift, 22), (Vector((487, 857, 1688)) - shift, 30)):
+        D.tie(g, at, (1, 0, 0), 21.4, wide=9)
+        box(g, 'plastic-black', at.x - 13, at.x + 13, at.y - foot, at.y - 10, at.z + 2, at.z + 20, 1.5)
+        box(g, 'plastic-black', at.x - 9, at.x + 9, at.y - 12, at.y - 8, at.z - 6, at.z + 14, 1)
     return g
 
 
+GUARD = size({'lattice': [(-174, 32), (-158, 31), (-141, 8), (-141, -19), (-167, -21), (-179, -5)], 'bolt': (-148, -18), 'top': 107}, 'measured', 'corners of its lattice in two photos of this car, on the inverter\'s own axes, ± 3')
+
+
 def harness_guard():
-    """The black plastic guard at the inverter's right side, which holds the control wires."""
-    g = Geo()
-    place = I(-172, 0, 96)
-    slab(g, 'plastic-black', fillet([(-12, 104), (24, 104), (24, 66), (18, 52), (17, -14), (-14, -26), (-26, 4)], 5), 3, place, [circle(9, 11, 3.4, 12), circle(13, 90, 3.4, 12), rect(-10, 2, 38, 54, 3)], bevel=0.6)
-    for k in range(6):
-        slab(g, 'plastic-black', rect(-18 + k, 8, -8 + 11 * k, -6 + 11 * k), 7, place @ I(0, 0, 3), bevel=0.3)
+    """The black plastic guard at the inverter's right side, which holds the control wires: a lattice around its bolt, and a post up to the harness's clip."""
+    g, m, top = Geo(), 'plastic-black', GUARD['top']
+    place = I(0, 0, top - 9)
+    corners = [Vector(p) for p in GUARD['lattice']]
+    slab(g, m, corners, 9, place, [shrink(corners, 2.2)], bevel=0.4)
+    bar = lambda a, b, wide=1.8: slab(g, m, [Vector(a) + n * wide / 2 * s for n in [(Vector(b) - Vector(a)).orthogonal().normalized()] for s in (1, -1)] + [Vector(b) + n * wide / 2 * s for n in [(Vector(b) - Vector(a)).orthogonal().normalized()] for s in (-1, 1)], 8, place, (), 0.3)
+    for a, b in (((-170, 18.5), (-172, -22)), ((-164.5, 18.5), (-166, -30)), ((-175, 7.5), (-150, 7.5)), ((-176, -4.5), (-142, -4.5)), ((-177, -16.5), (-158, -16.5)), ((-158, 17.5), (-159, -30)), ((-158, 7.5), (-144, -4.5)), ((-159, -4.5), (-152, -11.5))):
+        bar(a, b)
+    x, y = GUARD['bolt']
+    ring = lambda r0, r1, z0, z1: revolve(g, m, [(r0, z0), (r1, z0), (r1, z1), (r0, z1)], I(x, y, 0), 28)
+    ring(3.4, 7.6, top - 9, top - 1.5)
+    ring(10.6, 12.4, top - 9, top)
+    for k in range(8):
+        t = math.pi / 4 * k + 0.4
+        if y + 12 * math.sin(t) > -31 and x + 12 * math.cos(t) < -141.5:
+            bar((x + 7 * math.cos(t), y + 7 * math.sin(t)), (x + 11 * math.cos(t), y + 11 * math.sin(t)), 1.6)
+    lathe(g, 'steel-zinc-plated', [(8, top - 1.5), (8, top - 0.3), (5.8, top), (5.8, top + 4.4), (5, top + 5.4)], I(x, y, 0), 6)
+    # The post along the casting's edge, in two lengths, and its end that turns to the harness's clip.
+    slab(g, m, fillet([Vector(p) for p in ((-177, 17.5), (-163, 17.5), (-163, 63.5), (-176, 63.5))], 1.5, 2), 8, I(0, 0, top - 15), bevel=0.8)
+    slab(g, m, fillet([Vector(p) for p in ((-176, 64.5), (-163, 64.5), (-161, 83.5), (-134, 99.5), (-134, 111.5), (-160, 111.5), (-175, 87.5))], 3, 2), 8, I(0, 0, top - 17), bevel=0.8)
     return g
 
 
@@ -427,7 +458,7 @@ def tray():
         rows.append([p + side * a + top * b for a, b in ((-half - 9, -deep), (-half - 2, -deep), (-half, -2), (-half + 4, 0), (-half * 0.3, 0), (-half * 0.15, -5), (half * 0.15, -5), (half * 0.3, 0), (half - 4, 0), (half, -2), (half + 2, -deep), (half + 9, -deep))])
     skin(g, m, rows)
     # The arm to the rear foot, and on to the tank's front tab.
-    rear = [Vector((345, 529, 400)), Vector((366, 530, 330)), Vector((364, 590, 282)), foot[1], Vector((358, 700, 244)), Vector((351, 730, 226)), Vector((351, 752, 214.5))]
+    rear = [Vector((345, 529, 400)), Vector((366, 530, 330)), Vector((364, 590, 282)), foot[1], Vector((358, 700, 244)), Vector((359, 728, 220)), Vector((359, 752, 203.5))]
     line = spline(rear, 8)
     rows = []
     for i, p in enumerate(line):
@@ -439,7 +470,7 @@ def tray():
         rows.append([p + side * a + top * b for a, b in ((-w, -8), (-w, 0), (-w * 0.4, 0), (-w * 0.3, 3), (w * 0.3, 3), (w * 0.4, 0), (w, 0), (w, -8))])
     skin(g, m, rows)
     # The shelf under the tank, with its brace.
-    slab(g, m, fillet([(-50, -200), (48, -200), (70, -158), (88, -148), (90, -114), (60, -112), (30, -106), (-36, -96), (-50, -110)], 7), 2.2, toward((372, 646.6, 0), (0, 1, 0), (1, 0, 0)), [circle(-20, -150, 13), circle(75, -130, 4.6, 14)], bevel=0.5)
+    slab(g, m, fillet([(-50, -200), (48, -200), (70, -158), (88, -148), (90, -107), (60, -105), (30, -102), (-36, -96), (-50, -110)], 7), 2.2, toward((372, 646.6, 0), (0, 1, 0), (1, 0, 0)), [circle(-20, -150, 13), circle(75, -123, 4.6, 14)], bevel=0.5)
     for p in foot:
         lathe(g, 'steel-zinc-plated', [(7, -8), (7, -2)], toward(p, up), 6)
     return g
@@ -447,12 +478,13 @@ def tray():
 
 # ---------------------------------------------------------------- The tank, in the bay's frame
 
-CAP_AT = size((345, 862, 173), 'measured', 'the neck: two photos and the scan')
-TANK = size({'x': (317, 435), 'z': (118, 205), 'low': 692, 'seam': 778, 'high': 860}, 'measured', 'x with the seam\'s rim, front, and top by scan and photos. Its body is 104 wide and 1.6 times as high, by three photos of a used one. By those it\'s also 108 deep, and the brake fluid tank leaves 87')
+CAP_AT = size((347, 859, 171), 'measured', 'the neck: its label in two photos of this car with known cameras, ± 4')
+TANK = size({'x': (326, 431), 'z': (108, 200), 'low': 692, 'seam': 786, 'high': 854}, 'measured', 'the seam\'s rim and the roof\'s corners in two photos of this car with known cameras, which meet within 4 mm. So it\'s 92 deep: photos of loose ones said 108, and the room in front of the brake fluid tank 87')
 # Both nozzles are on its left side: where they leave the wall, and their way. The upper one is metal, and set into the wall.
-TANK_UP, TANK_LOW = size((Vector((422, 742, 160)), Vector((420, 706, 174))), 'measured', 'the same photos, ± 8')
+TANK_UP, TANK_LOW = size((Vector((418, 757, 176)), Vector((418, 706, 179))), 'measured', 'their hoses\' clamps in the same photos, ± 6')
 TANK_WAY = Vector((0.8, -0.2, 0.57)).normalized()
-ARM = size(Vector((447, 652, 130)), 'measured', 'the lower arm\'s hole, below the rear edge and outside of the left side: the same photos, ± 10')
+TANK_UP_WAY = Vector((0.56, -0.08, 0.82)).normalized()
+ARM = size(Vector((447, 652, 123)), 'measured', 'the lower arm\'s hole, below the rear edge and outside of the left side: photos of loose ones, ± 10')
 UP = toward((0, 0, 0), (0, 1, 0), (1, 0, 0))
 
 
@@ -460,7 +492,7 @@ def tank_shape(inset, top=None):
     """The rows of the tank's outline, `inset` in from its wall, up to `top`: for the tank, and for its fluid."""
     x0, x1 = TANK['x']
     z0, z1 = TANK['z']
-    rows = [(TANK['low'], 18, 16, 12), (TANK['low'] + 4, 12, 10, 14), (TANK['low'] + 14, 8, 7, 15), (TANK['seam'] - 3, 7, 5, 16), (TANK['seam'] + 3, 7, 5, 16), (TANK['high'] - 26, 8, 8, 16), (TANK['high'] - 9, 11, 12, 16), (TANK['high'] - 2, 17, 18, 14), (TANK['high'], 24, 26, 10)]
+    rows = [(TANK['low'], 18, 16, 12), (TANK['low'] + 4, 12, 10, 14), (TANK['low'] + 14, 8, 7, 15), (TANK['seam'] - 3, 7, 5, 16), (TANK['seam'] + 3, 7, 5, 16), (TANK['high'] - 26, 8, 8, 16), (TANK['high'] - 9, 10, 12, 16), (TANK['high'] - 2, 14, 18, 14), (TANK['high'], 20, 26, 10)]
     out = []
     for k, (y, a, b, r) in enumerate(rows):
         last = top and y >= top
@@ -484,17 +516,17 @@ def tank():
     z0, z1 = TANK['z']
     round_ = lambda r, low, high: revolve(Geo(), m, [(0, low), (r, low), (r, high), (0, high)], UP @ I(CAP_AT[0], -CAP_AT[2], CAP_AT[1]), 28)
     high = lambda rows: [(y - (WALL if k == len(rows) - 1 else 0), *rest) for k, (y, *rest) in enumerate(rows)]
-    pipe, way = TANK_UP, TANK_WAY
+    pipe, way = TANK_UP, TANK_UP_WAY
     # The metal pipe is set into its wall.
-    vessel(g, m, [stack(Geo(), m, UP, tank_shape(0), 5), round_(20, -16, 12)], [stack(Geo(), m, UP, high(tank_shape(WALL)), 5), round_(17, -20, 13)], [neck(TANK_LOW, way, 19.6, 15, 40)], [revolve(Geo(), m, [(0, -2), (9, -2), (9, 40), (0, 40)], toward(pipe, way), 24)])
+    vessel(g, m, [stack(Geo(), m, UP, tank_shape(0), 5), round_(20, -26, 12)], [stack(Geo(), m, UP, high(tank_shape(WALL)), 5), round_(17, -20, 13)], [neck(TANK_LOW, TANK_WAY, 19.6, 15, 40)], [revolve(Geo(), m, [(0, -2), (9, -2), (9, 40), (0, 40)], toward(pipe, way), 24)])
     ring = lambda by, y: [Vector((p.x, y, -p.y)) for p in rect(x0 + 5 - by, x1 - 5 + by, -(z1 - 5 + by), -(z0 + 5 - by), 16 + by, 5)]
     D.label(g, toward((x1 - 5.6, TANK['seam'] + 32, (z0 + z1) / 2), (1, 0, 0), (0, 1, 0)), 'inverter-coolant', 50)
     loft(g, m, [ring(-0.5, TANK['seam'] - 2.5), ring(5, TANK['seam'] - 2), ring(5, TANK['seam'] + 2), ring(-0.5, TANK['seam'] + 2.5), ring(-0.5, TANK['seam'] - 2.5)], (False, False))
     # The front tab on the tray's arm, and the foot at the rear.
-    tab(g, m, (351, 748, 215), (0, 0, 1), (0, 1, 0), 30, 24, 5, 7, 15)
-    box(g, m, 341, 361, 758, 782, 198, 219, 2)
+    tab(g, m, (359, 748, 204), (0, 0, 1), (0, 1, 0), 30, 24, 5, 7, 15)
+    box(g, m, 349, 369, 758, 784, 189, 208, 2)
     # The lower arm leaves the bottom's rear edge on the nozzles' side, goes down, and bends outward to a flat foot.
-    shape = [Vector((410, 700, 129)), Vector((410, 684, 128)), Vector((412, 668, 129)), Vector((419, 656.5, 130)), Vector((432, 653, 130)), ARM + Vector((-8, 0, 0))]
+    shape = [Vector((408, 700, 122)), Vector((408, 684, 121)), Vector((411, 668, 122)), Vector((419, 656.5, 123)), Vector((432, 653, 123)), ARM + Vector((-8, 0, 0))]
     line = spline(shape, 5)
     rows = []
     for i, p in enumerate(line):
@@ -525,7 +557,7 @@ def cap():
 
 # Meant: bolts sit in their threads, cables and pipes end in their sockets, and fluid and cap touch the tank.
 MEANT = [*inside.MEANT, *((f'{name}-bolt', '') for name in ('inverter-lid', 'inverter-seam', 'inverter-pan', 'inverter-control-plug', 'inverter-front-bracket', 'motor-cable', 'high-voltage-cable', 'inverter-tray', 'inverter-tank', 'inverter-tank-foot')), ('inverter-coolant$', 'inverter-coolant-tank$'), ('inverter-coolant-cap', 'inverter-coolant-tank$'), ('inverter-port-', 'inverter-housing$'), ('inverter-port-', 'inverter-cooler$'), ('inverter-port-', 'inverter-hose-connector-'), ('inverter-control-', 'inverter-control-'), ('inverter-blind-covers', 'inverter-housing'), ('inverter-cooler$', 'inverter-housing$'), ('inverter-pan$', 'inverter-cooler$'), ('inverter-tray$', 'inverter-cooler$'), ('inverter-tray$', 'inverter-coolant-tank$'),
-         ('inverter-harness$', 'inverter-harness-guard$'), ('inverter-harness$', 'fuse-box$'), ('inverter-harness-guard$', 'inverter-control-plug$'), ('generator-cable$', 'inverter-housing$'), ('motor-cable$', 'inverter-housing$'), ('high-voltage-cable$', 'inverter-housing$')]
+         ('inverter-harness$', 'inverter-harness-guard$'), ('inverter-harness$', 'inverter-control-connectors$'), ('inverter-harness$', 'engine-computer$'), ('inverter-harness-guard$', 'inverter-control-plug$'), ('generator-cable$', 'inverter-housing$'), ('motor-cable$', 'inverter-housing$'), ('high-voltage-cable$', 'inverter-housing$')]
 
 def build():
     begin((0, 0, 0))
@@ -553,7 +585,7 @@ def build():
     part('inverter-harness-guard', root, (-172, 30, 96), harness_guard(), under=INV, out=[-0.2, 0.28, -0.04])
     part('inverter-tray', root, (337, 520, 420), tray(), out=[0, -0.3, 0])
     part('inverter-coolant-tank', root, (376, 780, 150), tank(), out=[0.06, 0.12, -0.4])
-    part('inverter-coolant', 'inverter-coolant-tank', (376, TANK['low'], 150), stack(Geo(), 'fluid-coolant', UP, tank_shape(2.2, 800), 5))
+    part('inverter-coolant', 'inverter-coolant-tank', (376, TANK['low'], 150), stack(Geo(), 'fluid-coolant', UP, tank_shape(2.2, 815), 5))
     part('inverter-coolant-cap', 'inverter-coolant-tank', CAP_AT, cap(), moves=True, out=[0, 0.08, 0])
 
     z = (0, 0, 1)
@@ -565,7 +597,7 @@ def build():
     bolts('motor-cable-bolt', root, [(x, 85, 88.2) for x in (-46, 36, 52, 134)], z, 'bolt-9167380622', INV, [0.05, 0.18, -0.24])
     bolts('high-voltage-cable-bolt', root, [(-122, 85, 84), (-64, 85, 84)], z, 'bolt-9167380622', INV, [-0.1, 0.2, -0.24])
     bolts('inverter-tray-bolt', root, [(x, y, -46) for x, y in FEET], z, 'bolt-9167180820', INV, [0, 0.03, 0.0])
-    bolts('inverter-tank-bolt', root, [(351, 748, 220.3)], (0, 0, 1), 'bolt-9167380622', way=[0.06, 0.12, -0.33])
+    bolts('inverter-tank-bolt', root, [(359, 748, 209.3)], (0, 0, 1), 'bolt-9167380622', way=[0.06, 0.12, -0.33])
     bolts('inverter-tank-foot-bolt', root, [ARM + Vector((0, 3.4, 0))], (0, 1, 0), 'bolt-9167380622', way=[0.06, 0.18, -0.44])
 
 

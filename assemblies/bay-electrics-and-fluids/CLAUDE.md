@@ -9,7 +9,8 @@ What else one opens, tops up, or hears: fuse box with the jump terminal, engine 
 
 ## How sure it is
 
-- **Seen in two photos, one of this car**, ± 8: fuse box lid, brake fluid tank and its neck, the engine computer's top.
+- **Seen in three photos of this car with known cameras**, ± 6: fuse box lid, the engine computer's top edge with both plugs, brake fluid tank and its neck.
+- **The engine computer** stands on edge, its ribbed side toward the coolant tank, and both plugs go in from above. It was 77 mm too high and 45 too far to the front. **Guessed**: how far down it goes (84 mm), and where its rear plug's wires end.
 - **In the scan and one photo**: the washer's cap.
 - **Guessed places**, ± 50 or 60: brake booster on the firewall, washer tank behind the bumper, both horns. Their shapes follow photos of used ones with our numbers, or their older ones, without a scale.
 - **Fuses are only typical**: how many there are, and their colors, aren't read off the lid.

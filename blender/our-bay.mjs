@@ -10,7 +10,9 @@
  *
  * The cameras (our-bay.json) were fitted together: to the inverter's bolts, which a laser scan places, to 20 points that two or three photos share,
  * and to the car being the same on both sides at the hood's stops and the cover's rivets. They miss by 2 px on average, about 4 mm; toward the
- * car's right edge, far from the inverter, it may be 10. `hood` was taken with the hood open. Its angle is `HOOD`.
+ * car's right edge, far from the inverter, it may be 10. `hood` was taken with the hood open. Its angle is `HOOD`. `left` looks at the left half from
+ * close by, and was fitted later to seven bolts of the inverter's lid and three places on its tank: 4 px off on average. With `front` it gives depth.
+ * Mind the bay's shift when you draw: y less 25, and z less 1,370 (blender/bay.py).
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';

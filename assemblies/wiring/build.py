@@ -122,7 +122,7 @@ def sleeve_cover():
 
 def side_cover():
     g = Geo()
-    here = facing((707, 779, 1654), 'front')
+    here = facing((733, 773, 1667), 'front')
     D.molded(g, here, rect(-13, 13, -19, 19, 3, 3), 0, 13, BLACK, 2, 1.8, 2, 2, (1, 2), 1.2)
     return D.has(g, 'ribs')
 
@@ -197,7 +197,7 @@ def build():
         part('wire-joint-3', root, (-619, 700, 1200), joint((-619, 700, 1200), 'up'), out=[0, 0.04, 0])
         part('wire-joint-cold', root, (593, 880, 1440), joint((593, 880, 1440), 'up'), out=[0, 0.04, 0])
         part('computer-plug-cover', root, (503, 943, 1539), sleeve_cover(), out=[0, 0.06, 0])
-        part('fuse-box-side-cover', root, (707, 779, 1662), side_cover(), out=[0, 0, 0.05])
+        part('fuse-box-side-cover', root, (733, 773, 1675), side_cover(), out=[0, 0, 0.05])
         part('guard-kick-left', root, (713, 430, 900), kick_guard(), out=[-0.05, 0, 0])
         part('guard-quarter-left', root, (596, 1180, -1420), quarter_guard(), out=[0, 0, 0.05])
         part('ground-strap', root, (281, 661, 1497), bond(), out=[0, 0.05, 0])

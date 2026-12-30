@@ -1473,8 +1473,8 @@
           "accuracy": "shaped",
           "nodes": ["fuse-box"],
           "sizes": {
-            "width": {"value": 148, "unit": "mm", "source": "engine-bay-photos", "basis": "fitted", "why": "Across the car, with the bulge on the inverter’s side. ± 8"},
-            "length": {"value": 230, "unit": "mm", "source": "engine-bay-photos", "basis": "fitted", "why": "± 8"}
+            "width": {"value": 146, "unit": "mm", "source": "engine-bay-photos", "basis": "fitted", "why": "Across the car, with the step at its rear corner. ± 6"},
+            "length": {"value": 236, "unit": "mm", "source": "engine-bay-photos", "basis": "fitted", "why": "± 6"}
           },
           "missing": ["Its lower half, 82663-75010, is drawn as one with it, and by eye", "Where its three bolts are"]
         },
@@ -1490,7 +1490,7 @@
           "place": {"basis": "photo", "why": "assemblies/bay-electrics-and-fluids/CLAUDE.md"},
           "accuracy": "shaped",
           "nodes": ["fuse-box-lid"],
-          "sizes": {"length": {"value": 230, "unit": "mm", "source": "engine-bay-photos", "basis": "fitted", "why": "± 8"}},
+          "sizes": {"length": {"value": 236, "unit": "mm", "source": "engine-bay-photos", "basis": "fitted", "why": "± 6"}},
           "removal": {"out": [0, 0.12, 0.02], "how": "Press the catches in front and at the rear, and lift it off.", "source": "engine-bay-photos"}
         },
         {
@@ -1599,8 +1599,14 @@
           "accuracy": "shaped",
           "nodes": ["engine-computer"],
           "sizes": {
-            "length": {"value": 194, "unit": "mm", "source": "engine-bay-photos", "basis": "fitted", "why": "± 12"},
-            "height": {"value": 133, "unit": "mm", "source": "engine-bay-photos", "basis": "estimated", "why": "Only its top shows"}
+            "length": {"value": 228, "unit": "mm", "source": "engine-bay-photos", "basis": "fitted", "why": "Its top edge in three photos of this car, ± 6"},
+            "height": {
+              "value": 84,
+              "unit": "mm",
+              "source": "engine-bay-photos",
+              "basis": "estimated",
+              "why": "Without its plugs. Only its upper part shows, and the strut’s tower ends the room below"
+            }
           },
           "removal": {"out": [0, 0.2, 0], "how": "With the 12 V battery’s minus off. Unplug both connectors.", "source": "reasoning catalog-drawings"},
           "missing": ["Its lower half"]

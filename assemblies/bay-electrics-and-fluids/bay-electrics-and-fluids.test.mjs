@@ -15,8 +15,8 @@ test('what shows in two photos is where they have it', () => {
 	it.near('brake-fluid-cap', [384, 905, 70], 1);
 	it.near('washer-cap', [-456, 783, 480], 1);
 	const lid = it.box('fuse-box-lid');
-	// The lid's corners by both photos: x 538 to 712, z 87 to 316.
-	assert.ok(lid.min[0] > 524 && lid.max[0] < 712 && lid.min[2] > 76 && lid.max[2] < 346, JSON.stringify(lid));
+	// The lid's corners in three photos of this car: x 569 to 724, z 82 to 327. The scan of the other car had them 20 mm farther to the right.
+	for (const [found, wanted] of [[lid.min[0], 569], [lid.max[0], 724], [lid.min[2], 82], [lid.max[2], 327]]) assert.ok(Math.abs(found - wanted) < 12, `${found}, not ${wanted}`);
 });
 
 test('the fluids are inside their tanks', () => {

@@ -4,43 +4,43 @@ Made by `node blender/weigh.mjs`, never by hand. Volume times density for what i
 
 ## The car
 
-- As drawn: **1228 kg**. The real one: 1,495 to 1,565 kg.
-- Best guess of what's modeled: **1261 kg, 82% of the car**. For that, parts have their published weight if there is one, what's drawn solid gets the usual wall of its material, and fluids are in. The rest isn't modeled, or its walls are thicker in the real car.
-- 237 kg of what's drawn are open sheets, whose wall we chose: ± 30%.
+- As drawn: **1233 kg**. The real one: 1,495 to 1,565 kg.
+- Best guess of what's modeled: **1266 kg, 83% of the car**. For that, parts have their published weight if there is one, what's drawn solid gets the usual wall of its material, and fluids are in. The rest isn't modeled, or its walls are thicker in the real car.
+- 235 kg of what's drawn are open sheets, whose wall we chose: ± 30%.
 
 ## The budget
 
 By system: published, computed, and what it should weigh. What each system of a 2010 Toyota Venza weighs (1,711 kg, taken apart by FEV for the EPA; the table is in inl-14-33863, p71 to 73, the bare body in lotus-venza-slides, p49). `like` scales it to this car: 0.88, as both cars' weights without their drives, unless `expect` has something better, in kg.
 
-- Bare body: frame, floor, roof, and sides: **147 kg**, of which 0.00 published and 147 computed. Should be 296 to 377. **Missing: about 189 kg**. This car's own frame parts by number, where the dealer says a weight, are 200 kg or so in 136 numbers, and that's without its floor pans, rear rails, sills, and quarter panels: front rails with their reinforcements 35, rails under the floor 13, wall to the engine 13, radiator support 16, center pillars 7, front pillars 7, inner quarter panels 14, inner roof sides 9, wheel houses 5, and cross members and roof bows 19. **Ours lacks the inner sheets and reinforcements**: one skin where the real one has two or three
-- Linings, carpets, and load floor: **24 kg**, of which 0.00 published and 24 computed. Should be 54 to 69. **Missing: about 38 kg**. Trim 65.2, sound and heat 4.5. With pads, airbags at the roof aren't in it
-- 12 V battery, wires, lamps, wipers, and small things: **53 kg**, of which 14 published and 39 computed. Should be 55 to 75. **Missing: about 12 kg**. Battery 13, wires 24, lamps 10, wipers and washers 6 in a Venza, steering wheel 3, and the brake booster
+- Bare body: frame, floor, roof, and sides: **154 kg**, of which 0.00 published and 154 computed. Should be 296 to 377. **Missing: about 182 kg**. This car's own frame parts by number, where the dealer says a weight, are 200 kg or so in 136 numbers, and that's without its floor pans, rear rails, sills, and quarter panels: front rails with their reinforcements 35, rails under the floor 13, wall to the engine 13, radiator support 16, center pillars 7, front pillars 7, inner quarter panels 14, inner roof sides 9, wheel houses 5, and cross members and roof bows 19. **Ours lacks the inner sheets and reinforcements**: one skin where the real one has two or three
+- Linings, carpets, and load floor: **23 kg**, of which 0.00 published and 23 computed. Should be 54 to 69. **Missing: about 38 kg**. Trim 65.2, sound and heat 4.5. With pads, airbags at the roof aren't in it
+- 12 V battery, wires, lamps, wipers, and small things: **51 kg**, of which 14 published and 38 computed. Should be 55 to 75. **Missing: about 14 kg**. Battery 13, wires 24, lamps 10, wipers and washers 6 in a Venza, steering wheel 3, and the brake booster
 - Dashboard, console, and computers: **31 kg**, of which 6.2 published and 24 computed. Should be 34 to 43. **Missing: about 7.7 kg**
 - Exhaust: **17 kg**, of which 14 published and 2.7 computed. Should be 21 to 26. **Missing: about 6.3 kg**
 - Covers below: **5.4 kg**, of which 1.4 published and 4.1 computed. Should be 6.0 to 12. **Missing: about 3.6 kg**. By eye
 - Cooling: **15 kg**, of which 11 published and 4.6 computed. Should be 11 to 14. **Too much: about 2.8 kg**
 - Hood, fenders, doors, and tailgate, without glass and linings: **135 kg**, of which 16 published and 119 computed. Should be 121 to 154, fits. Venza: 143 with fenders and hinges, 8.2 for seals, and 4.9 for locks and handles. This hood is aluminum
-- Bumper beams, brackets, and seals outside: **25 kg**, of which 4.6 published and 21 computed. Should be 24 to 31, fits. Bumpers 17.9, trim outside 13.4
+- Bumper beams, brackets, and seals outside: **25 kg**, of which 4.6 published and 20 computed. Should be 24 to 31, fits. Bumpers 17.9, trim outside 13.4
 - Glass: **42 kg**, of which 2.4 published and 39 computed. Should be 37 to 47, fits
 - Seats: **99 kg**, of which 0.00 published and 99 computed. Should be 85 to 115, fits. Venza: 92.6 with five seats. This car has seven
 - Climate: **23 kg**, of which 11 published and 12 computed. Should be 20 to 28, fits. Venza: 15.7 without its compressor and condenser, which weigh 5.6 and 2.5 here
 - Suspension, steering, subframe, rear axle, and drive shafts: **156 kg**, of which 106 published and 50 computed. Should be 144 to 183, fits. Venza: 24.2 steering, 43.7 subframes, 32.9 front, 23.6 rear, 42.9 struts, and 18.7 half shafts
 - Wheels, tires, and brakes: **163 kg**, of which 127 published and 36 computed. Should be 155 to 190, fits. Wheels and tires are published for this car: 74. Venza's brakes: 86.7
-- Engine with what's on it: **126 kg**, of which 118 published and 7.8 computed. Should be 105 to 130, fits. 97 for the engine by one website, and its mounts, air filter, and covers
+- Engine with what's on it: **126 kg**, of which 118 published and 7.7 computed. Should be 105 to 130, fits. 97 for the engine by one website, and its mounts, air filter, and covers
 - Transaxle: **89 kg**, of which 89 published and 0.00 computed. Should be 83 to 91, fits. 88 to 92 with 3 of fluid by Toyota and Weber
-- Hybrid battery and inverter: **49 kg**, of which 46 published and 3.2 computed. Should be 48 to 58, fits. Both are published
+- Hybrid battery and inverter: **49 kg**, of which 46 published and 3.3 computed. Should be 48 to 58, fits. Both are published
 - Fuel tank and lines: **13 kg**, of which 0.00 published and 13 computed. Should be 10 to 18, fits. Venza: 24.3 with a tank of steel. This one is plastic
 - Fluids: **50 kg**, of which 50 published and 0.00 computed. Should be 49 to 52, fits. Fuel, coolants, and oils, by their volumes
 
-Together 1261 kg, where the systems should have 1357 to 1713, and the car 1,495 to 1,565.
+Together 1266 kg, where the systems should have 1357 to 1713, and the car 1,495 to 1,565.
 
 ## What to repair first
 
 By how much of the car it is. Never by tuning a wall or a density: find the room, the wall, the material, or the size that is wrong. Details on each are further below.
 
-1. **Bare body: frame, floor, roof, and sides**: **-189 kg**. The whole system has 147 kg, and should have 296 to 377
-1. **Linings, carpets, and load floor**: **-38 kg**. The whole system has 24 kg, and should have 54 to 69
-1. **12 V battery, wires, lamps, wipers, and small things**: **-12 kg**. The whole system has 53 kg, and should have 55 to 75
+1. **Bare body: frame, floor, roof, and sides**: **-182 kg**. The whole system has 154 kg, and should have 296 to 377
+1. **Linings, carpets, and load floor**: **-38 kg**. The whole system has 23 kg, and should have 54 to 69
+1. **12 V battery, wires, lamps, wipers, and small things**: **-14 kg**. The whole system has 51 kg, and should have 55 to 75
 1. `cylinder-block`: **+9.2 kg**. 22 kg, about 13 with a usual wall. Drawn solid (engine-core). No published weight
 1. **Dashboard, console, and computers**: **-7.7 kg**. The whole system has 31 kg, and should have 34 to 43
 1. **Exhaust**: **-6.3 kg**. The whole system has 17 kg, and should have 21 to 26
@@ -110,17 +110,17 @@ By assembly, as drawn and as our best guess, in kg:
 - `hybrid-battery`: 39, 33
 - `engine-mounts`: 7.9, 13
 - `body`: 77, 82
-- `exhaust`: 21, 17
-- `bay-electrics-and-fluids`: 16, 12
 - `inverter`: 19, 15
+- `exhaust`: 21, 17
+- `bay-electrics-and-fluids`: 15, 11
 - `doors`: 66, 62
 - `intake`: 7.3, 9.6
 - `spark-plug-area`: 17, 15
 - `climate-bay`: 9.5, 12
-- `outside-fittings`: 23, 24
+- `outside-fittings`: 22, 24
 - `glass`: 40, 42
 - `load-floor`: 17, 15
-- `cabin-trim`: 9.6, 8.6
+- `cabin-trim`: 9.4, 8.3
 - `cooling`: 16, 15
 - `climate-cabin`: 7.4, 8.2
 - `under-covers`: 4.8, 5.4
@@ -144,9 +144,9 @@ By assembly, as drawn and as our best guess, in kg:
 - `engine-outside`: 2.0, 2.0
 - `computers`: 6.2, 6.2
 - `washer-lines`: 0.37, 0.37
-- `oil`: 1.5, 1.5
+- `oil`: 1.5, 1.4
 - `battery-cooling`: 1.3, 1.3
-- `body-shell`: 122, 122
+- `body-shell`: 129, 129
 - `door-labels`: 0.00, 0.00
 - `license-plates`: 1.0, 1.0
 
@@ -157,7 +157,7 @@ By how much of the car it is. Shops may weigh the box too.
 **Too heavy: solid, or walls too thick**
 
 - `engine-core + oil + spark-plug-area + intake`: 118 kg, published 97 (motorreviewer.com). One website's number for the whole 2ZR family, without saying what's on it. Weak. **+21 kg**
-- `inverter`: 17 kg, published 13 (docs/measurements/inverter.md). The unit without its tray, tank, pump, and hoses. **+3.6 kg**
+- `inverter`: 17 kg, published 13 (docs/measurements/inverter.md). The unit without its tray, tank, pump, and hoses. **+4.2 kg**
 - `exhaust-manifold`: 5.6 kg, published 3.3 (toyotapartsdeal). **+2.3 kg**
 - `front-pipe`: 7.7 kg, published 5.5 to 5.7 (toyotapartsdeal). 17410-37550 and -37551, which this car's -37553 replaces. **+2.0 kg**
 - `crankcase-lower`: 8.1 kg, published 6.4 (toyotapartsdeal, 11420-37010). **+1.7 kg**
@@ -178,10 +178,10 @@ By how much of the car it is. Shops may weigh the box too.
 - `brake-pedal-bracket`: 1.1 kg, published 0.54 (toyotapartsdeal, 47110-47090). **+0.54 kg**
 - `front-wheel-liner`: 1.2 kg, published 0.95 (toyotapartsdeal, 53875-47061). Each of 2. **+0.53 kg**
 - `ignition-coil`: 0.36 kg, published 0.19 to 0.24 (motorad skv febest). Each of 4. **+0.50 kg**
-- `rear-wheel-liner`: 1.2 kg, published 0.95 (toyotapartsdeal, 65637-47040). Each of 2. **+0.41 kg**
 - `tailgate-hinge`: 0.48 kg, published 0.32 (toyotapartsdeal, 68810-21050). Each of 2. **+0.32 kg**
 - `motor-sun`: 0.71 kg, published 0.41 (toyotapartsdeal, 35715-47010). **+0.30 kg**
 - `dash-meter-hood`: 0.92 kg, published 0.64 (toyotapartsdeal, 55404-47040). **+0.28 kg**
+- `bumper-wire`: 0.78 kg, published 0.54 (toyotapartsdeal, 82113-47280). **+0.24 kg**
 - `front-dust-shield`: 0.39 kg, published 0.20 to 0.27 (febi nk skv). Each of 2. **+0.24 kg**
 - `radiator-fan-shroud`: 1.3 kg, published 1.1 (toyotapartsdeal). **+0.23 kg**
 - `exhaust-manifold-gasket`: 0.41 kg, published 0.23 (toyotapartsdeal, 17173-37010). **+0.18 kg**

@@ -7003,9 +7003,9 @@
           "part_number": {"value": "89669-47070", "source": "catalog"},
           "catalog_groups": ["89669"],
           "nodes": ["engine-computer-bracket"],
-          "place": {"basis": "guess", "why": "assemblies/engine-outside/CLAUDE.md"},
+          "place": {"basis": "photo", "why": "Its two bolts at the computer’s rear end, in photos of this car: assemblies/engine-outside/CLAUDE.md"},
           "accuracy": "rough",
-          "missing": ["Its place: ± 100 mm. The computer itself isn't modeled"]
+          "missing": ["Its foot on the body, which no photo shows"]
         }
       ]
     },

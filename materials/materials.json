@@ -45,8 +45,8 @@
 		},
 		"aluminum-cast": {
 			"for": "cast housings: transaxle, engine block, inverter, brackets",
-			"color": [0.6, 0.605, 0.605], "metalness": 1, "roughness": 0.52, "texture": "cast", "textureStrength": 0.09,
-			"sure": { "color": "guessed", "surface": "guessed" }, "source": "pb: aluminum, darkened by a third for oxide and the rough skin"
+			"color": [0.38, 0.383, 0.384], "metalness": 1, "roughness": 0.58, "texture": "cast", "textureStrength": 0.12,
+			"sure": { "color": "photos", "surface": "photos" }, "source": "pb: aluminum, darkened by oxide and road dust: this car’s inverter is 0.59 as bright as the white label on it (blender/our-bay.mjs, front), and used transaxles look the same"
 		},
 		"aluminum-machined": {
 			"for": "milled or turned faces, pulleys, pipe fittings, bare aluminum sheet and cans",

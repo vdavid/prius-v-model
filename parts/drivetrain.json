@@ -663,7 +663,14 @@
               "node": "parking-pawl",
               "joint": "turn",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "The shafts lie across the car"},
-              "limits": {"min": -10, "max": 0, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "0 is lifted, as drawn. At -10 its tooth sits between two of the gear's, as far as the rod's cone pushes it"}
+              "limits": {
+                "min": -10,
+                "max": 0,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "0 is lifted, as drawn. At -10 its tooth sits between two of the gear's, as far as the rod's cone pushes it"
+              }
             }
           ]
         },
@@ -1353,7 +1360,11 @@
           "nodes": ["parking-motor"],
           "place": {"basis": "photo", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "rough",
-          "sizes": {"can": {"value": 84, "unit": "mm", "source": "transaxle-photos", "basis": "fitted", "why": "Across its round part, ± 4"}, "from_engine": {"value": 252, "unit": "mm", "source": "transaxle-photos", "basis": "fitted", "why": "Its middle, to the left of the engine's face, ± 4"}, "below_input_shaft": {"value": 79, "unit": "mm", "source": "transaxle-photos", "basis": "fitted", "why": "Its middle, ± 5"}},
+          "sizes": {
+            "can": {"value": 84, "unit": "mm", "source": "transaxle-photos", "basis": "fitted", "why": "Across its round part, ± 4"},
+            "from_engine": {"value": 252, "unit": "mm", "source": "transaxle-photos", "basis": "fitted", "why": "Its middle, to the left of the engine's face, ± 4"},
+            "below_input_shaft": {"value": 79, "unit": "mm", "source": "transaxle-photos", "basis": "fitted", "why": "Its middle, ± 5"}
+          },
           "missing": ["What's inside", "The steel plate below it, with the holders for cables"]
         },
         {
@@ -2622,7 +2633,10 @@
             "how": "No work for an owner: 650 V can stay in it for minutes after the car is off, even with the service plug out.",
             "source": "reasoning catalog-drawings"
           },
-          "missing": ["Which of the two is the motor's: the outer one is a guess", "Its way between inverter and transaxle: around the rear of the case, as on used ones, and by eye in between"],
+          "missing": [
+            "Which of the two is the motor's: the outer one is a guess",
+            "Its way between inverter and transaxle: around the rear of the case, as on used ones, and by eye in between"
+          ],
           "catalog_groups": ["G1148"],
           "part_number": {"value": "G1148-47051", "source": "catalog"}
         },
@@ -2678,12 +2692,12 @@
           "applies": {"value": "yes", "source": "this-car catalog", "why": "Seen in a photo of this car. The number is the one for cold areas"},
           "part_number": {"value": "82111-47W40", "source": "catalog"},
           "catalog_groups": ["82111"],
-          "place": {"basis": "unknown"},
+          "place": {"basis": "photo", "why": "Three photos of this car with known cameras, ± 6: HARNESS in assemblies/inverter/build.py"},
           "accuracy": "shaped",
           "nodes": ["inverter-harness"],
-          "sizes": {"diameter": {"value": 24, "unit": "mm", "source": "engine-bay-photos scan-prius-under-bonnet", "basis": "fitted", "why": "± 2"}},
+          "sizes": {"diameter": {"value": 19, "unit": "mm", "source": "engine-bay-photos", "basis": "fitted", "why": "± 2"}},
           "motion": [{"id": "inverter-harness-flex", "node": "inverter-harness", "joint": "flex", "to": "inverter-unit"}],
-          "missing": ["Only the piece on the inverter. The rest of the engine room’s wiring isn’t modeled"]
+          "missing": ["Both its ends: at the control plug, and down between engine computer and fuse box"]
         },
         {
           "id": "inverter-harness-guard",
@@ -2692,10 +2706,10 @@
           "parent": "inverter",
           "quantity": {"value": 1, "source": "engine-bay-photos"},
           "applies": {"value": "yes", "source": "this-car engine-bay-photos", "why": "Seen in a photo of this car"},
-          "place": {"basis": "unknown"},
+          "place": {"basis": "photo", "why": "Its lattice’s corners in two photos of this car with known cameras, ± 3"},
           "accuracy": "rough",
           "nodes": ["inverter-harness-guard"],
-          "missing": ["Its part number"]
+          "missing": ["Its part number", "The side that faces the air box"]
         },
         {
           "id": "inverter-tray",
@@ -2830,8 +2844,15 @@
           "accuracy": "shaped",
           "nodes": ["inverter-coolant-tank", "inverter-coolant"],
           "sizes": {
-            "width": {"value": 118, "unit": "mm", "source": "engine-bay-photos scan-prius-under-bonnet", "basis": "fitted", "why": "With the rim of its seam, ± 5"},
-            "height": {"value": 168, "unit": "mm", "source": "photos", "basis": "fitted", "why": "Of its body, which is 104 wide: 1.6 times that, by photos of two used ones, ± 8"},
+            "width": {
+              "value": 105,
+              "unit": "mm",
+              "source": "engine-bay-photos",
+              "basis": "fitted",
+              "why": "With the rim of its seam: two photos of this car with known cameras, ± 4"
+            },
+            "depth": {"value": 92, "unit": "mm", "source": "engine-bay-photos", "basis": "fitted", "why": "The same. Photos of two used ones said 108, ± 8"},
+            "height": {"value": 162, "unit": "mm", "source": "photos", "basis": "fitted", "why": "Of its body, which is 104 wide: 1.6 times that, by photos of two used ones, ± 8"},
             "neck_to_car_middle": {"value": 345, "unit": "mm", "source": "engine-bay-photos scan-prius-under-bonnet", "basis": "fitted", "why": "± 5"}
           },
           "facts": {

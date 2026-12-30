@@ -16,7 +16,7 @@ Poured in through its filler, 1.9 l of its room keep air, since they have no way
 
 ## Hybrid coolant
 
-17 of 17 steps of its way are open. Its closed rooms hold 3.0 l, and 2.7 l with the tank filled to its mark. Published: 2.7 l (Toyota's American manual). Cubes of 2.5 mm, and 40 joints looked at with 0.5 mm.
+17 of 17 steps of its way are open. Its closed rooms hold 2.9 l, and 2.6 l with the tank filled to its mark. Published: 2.7 l (Toyota's American manual). Cubes of 2.5 mm, and 40 joints looked at with 0.5 mm.
 
 No leaks in the rooms that are closed.
 

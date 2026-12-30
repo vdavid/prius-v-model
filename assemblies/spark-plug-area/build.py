@@ -207,10 +207,13 @@ def mix(a, b, t):
 
 # ---------------------------------------------------------------- Cowl plastic
 
-SLOT = 24  # drawn every 24 mm. The real ones are 10 mm apart.
-LOUVER_XS = [-613, -590, -560, -520] + [x + d for x in range(-494, 590, SLOT) for d in (0, 13)] + [596, 613]
+SLOT, OPEN = size((10, 4.6), 'measured', 'how far apart the slots are, and how wide: this car\'s photo from the front, whose camera is known. 42 slots on 422 mm')
+LOUVER_XS = [-613, -590, -570] + [x + d for x in range(-550, 592, SLOT) for d in (0, OPEN)] + [598, 613]
 PANEL = [0, 0.14, 0.24, 0.30, 0.40, 0.46, 0.56, 0.66, 0.86, 1]
-WALL = [0.08, 0.28, 0.38, 0.58, 0.68, 0.88, 1]
+# Down the front: four rows of slots, each with a lip below. By the same photo, all along the car within 0.02.
+WALL = [0.12, 0.235, 0.27, 0.30, 0.365, 0.48, 0.505, 0.53, 0.57, 0.68, 0.71, 0.74, 0.79, 0.90, 1]
+LIPS = (0.27, 0.505, 0.71)
+ROWS = {0: ((-551, 370), (428, 591)), 4: ((-551, 258),), 8: ((-551, 248),), 12: ((-551, 240),)}
 
 
 def louver_rows(x):
@@ -225,7 +228,7 @@ def louver_rows(x):
         y = g[0] + (valley - g[0]) * min(1, f / 0.66) if f <= 0.66 else valley + 9
         out.append((y, g[1] + (r[1] - g[1]) * f))
     out.append(r)
-    out += [mix(r, low, f) for f in WALL]
+    out += [(y - 0.6, z + 2.4) if f in LIPS else (y, z) for f in WALL for y, z in (mix(r, low, f),)]
     out += [(s[0] - 13, s[1] - 10), (s[0] - 8, s[1] - 4), (s[0] - 8, s[1] + 4), (l[0] + 8, l[1] - 7), (l[0], l[1])]
     return [(x, *p) for p in out]
 
@@ -239,12 +242,12 @@ def louver():
         middle = [sum(p[k] for p in (louver_rows(LOUVER_XS[a])[b] for a in (i, i + 1) for b in (j, j + 1))) / 4 for k in range(3)]
         if j < first - 1 and any((Vector(middle) - spot).length < 24 or (LINK.inverted() @ Vector(middle) - LINK.inverted() @ spot).to_2d().length < 27 for _, spot in holes):  # round about each spindle's axis, however high the plastic is there
             return False
-        if LOUVER_XS[i + 1] - LOUVER_XS[i] != 13:
+        if abs(LOUVER_XS[i + 1] - LOUVER_XS[i] - OPEN) > 0.01:
             return True
-        if j in (1, 3, 5):
-            return not -480 < x < -60
-        wall = {first: 1, first + 2: 2, first + 4: 3}.get(j)
-        return not wall or x < -480 or x > (585, 280, 270)[wall - 1]
+        # One more row behind the ridge, where it falls to the panel.
+        if j == first - 2:
+            return not -551 < x < -60
+        return not any(a < x < b for a, b in ROWS.get(j - first, ()))
 
     geo = skin(Geo(), 'plastic-black-grained', LOUVER_XS, louver_rows, keep, 2.2)
     for _, spot in holes:

@@ -20,4 +20,5 @@ test('it is as big as the scanned one', () => {
 	assert.ok(Math.abs(size[1] - 249) < 12, `${size[1]} high`);
 });
 
-test('the tank’s cap is where two photos and the scan have it', () => it.near('inverter-coolant-cap', [345, 862, 173], 1));
+// Its label's middle, 904 above the ground in the car, less its own 20 mm and the bay's 25.
+test('the tank’s cap is where two photos of this car have it', () => it.near('inverter-coolant-cap', [348, 859, 171], 5));

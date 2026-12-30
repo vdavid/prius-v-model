@@ -577,7 +577,7 @@ _small = ENGINE @ (N @ Vector((-14, -18 * _up, 26)))
 _smallWay = (ENGINE.to_3x3() @ Vector((0.95, -0.3, 0))).normalized()
 _out = Vector(ELECTRIC) + Vector((Vector(PUMP_OUT).normalized().z, 0, -Vector(PUMP_OUT).normalized().x)) * 26 + Vector(PUMP_OUT).normalized() * 12
 # The metal pipe on the hybrid system's tank, as assemblies/inverter draws it.
-_tankWay = _tankLowWay = _inverter.TANK_WAY
+_tankWay, _tankLowWay = _inverter.TANK_UP_WAY, _inverter.TANK_WAY
 _tank, _tankLow = _inverter.TANK_UP, _inverter.TANK_LOW
 
 
@@ -605,10 +605,10 @@ ROUTES = {
     'coolant-hose-egr': (P(_small + _smallWay * 34, _small + _smallWay * 50, _small + _smallWay * 64, (-166, 406, 349), (-136, 420, 341), (-112, 453, 328), (-93, 490, 309), (-72, 523, 293), (-43, 553, 282), (-22, 570, 279), (10, 592, 267), (45, 616, 262), (72, 626, 240), (84, 630, 190), (92, 638, 160), (94, 648.5, 146.7), (94, 658, 134), (94, 667, 122)), 27, 3.5, 'spring-clamp-9613642501', 'ends'),
     'inverter-hose-1': (P(_right + _r * 14, _right + _r * 28, _right + _r * 46, (127, 570, 463), (163, 577, 448), (199, 567, 471), (237, 559, 491), (280, 553, 505), (322, 546, 519), (359, 552, 540), (386, 562, 570), (397, 573, 602), (394, 583, 628), *(Vector((330, 580, SMALL_AT[2] - 6)) + Vector((0.94, 0.1, -0.32)) * d for d in (38, 26, 14))), 26, 3.5, 'spring-clamp-9613842501', 'ends'),
     'inverter-hose-2': (P(_tankLow + _tankLowWay * 20, _tankLow + _tankLowWay * 32, _tankLow + _tankLowWay * 42, (484, 666, 225), (498, 635, 251), (512, 606, 283), (526, 577, 315), (533, 548, 348), (507, 536, 381), (482, 520, 416), (456, 500, 450), (424, 491, 474), (396, 485, 482), (390, 468, 482), (390, 450, 482)), 26, 3.5, 'spring-clamp-9613842501', 'ends'),
-    'inverter-hose-3': (P(_out + Vector(PUMP_OUT).normalized() * 42, _out + Vector(PUMP_OUT).normalized() * 56, _out + Vector(PUMP_OUT).normalized() * 68, (286, 386, 443), (253, 369, 441), (217, 367, 434), (186, 347, 420), _on('in', 28), _on('in', 12), _on('in')), 26, 3.5, 'spring-clamp-9613842501', 'ends'),
+    'inverter-hose-3': (P(_out + Vector(PUMP_OUT).normalized() * 42, _out + Vector(PUMP_OUT).normalized() * 56, _out + Vector(PUMP_OUT).normalized() * 68, (286, 386, 443), (253, 374, 440), (217, 374, 433), (186, 352, 422), _on('in', 28), _on('in', 12), _on('in')), 26, 3.5, 'spring-clamp-9613842501', 'ends'),
     'inverter-hose-4': (P(_on('to-motor'), _on('to-motor', 14), _on('to-motor', 28), (155, 280, 411), (181, 284, 427), (225, 290, 435), (263, 305, 442), (284, 342, 433), (300, 382, 419), (319, 412, 407), (343, 423, 398), _on('from-generator', 32), _on('from-generator', 14), _on('from-generator')), 26, 3.5, 'spring-clamp-9613642501', 'below'),
     'inverter-hose-5': (P(_on('out'), _on('out', 14), _on('out', 28), (303, 479, 408), (286, 469, 432), (262, 451, 462), (240, 424, 488), (224, 386, 505), (210, 342, 513), (194, 296, 520), (172, 252, 530), (146, 228, 545), (120, 219, 554), (50, 217, 554), (0, 219, 544), (-100, 222, 520), (-200, 222, 520), (-290, 221, 520), (-350, 221, 524), (-386, 232, 534), (-396, 262, 548), (-396, 306, 565), (-397, 350, 581), (-399, 393, 590), (-396, 437, 601), (-393, 481, 611), (-390, 525, 622), (-386, 562, 630), *(Vector((-330, 572, SMALL_AT[2] - 6)) + Vector((-0.94, 0, -0.32)) * d for d in (38, 26, 14))), 26, 3.5, 'spring-clamp-9613842501', 'ends'),
-    'inverter-hose-6': (P(_tank + _tankWay * 26, _tank + _tankWay * 40, (466, 722, 206), (477, 707, 234), (494, 691, 264), (526, 687, 284), (561, 689, 299), _left + _l * 42, _left + _l * 16), 29, 5, 'spring-clamp-9613842501', 'photo'),
+    'inverter-hose-6': (P(_tank + _tankWay * 26, _tank + _tankWay * 40, (446, 749, 230), (455, 730, 252), (470, 700, 266), (494, 681, 270), (530, 682, 282), (561, 687, 298), _left + _l * 42, _left + _l * 16), 29, 5, 'spring-clamp-9613842501', 'photo'),
 }
 PIPE = P((186, 700, 195), (212, 700, 197), (234, 686, 211), (230, 659, 231), (200, 632, 250), (166, 612, 272), (134, 595, 304), (112, 560, 372), (116, 512, 403), (128, 478, 416), (150, 456, 421), (178, 440, 422))
 

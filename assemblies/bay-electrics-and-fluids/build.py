@@ -14,7 +14,7 @@ from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
-from bay import LAYOUT, bolts, clamps, drum, hose, inside_out, knurled, neck, part, pillow, plug, spout, stack, tab, toward, vessel
+from bay import LAYOUT, axes, bolts, clamps, drum, hose, inside_out, knurled, neck, part, pillow, plug, spout, stack, tab, toward, vessel
 import details as D
 from kit import Geo, begin, box, carve, cast, circle, fillet, finish, frame, lathe, loft, node, rect, revolve, shrink, size, slab, spline, tube
 
@@ -28,10 +28,10 @@ def I(x=0, y=0, z=0):
 
 # ---------------------------------------------------------------- The fuse box
 
-FUSE_AT = size((618, 812, 210), 'measured', 'the lid\'s four corners in two photos, and the scan: ± 8')
+FUSE_AT = size((646, 806, 199), 'measured', 'the lid\'s rim and corners in three photos of this car with known cameras, ± 6')
 LEAN = size(11, 'measured', 'the lid is 44 mm lower in front than at the rear')
 FUSE = toward(FUSE_AT, (0, math.cos(math.radians(LEAN)), math.sin(math.radians(LEAN))), (1, 0, 0))
-LID = size([(-66, 108), (62, 108), (68, 84), (68, -112), (54, -122), (-54, -122), (-66, -108), (-66, -6), (-80, 12), (-80, 84)], 'measured', 'its outline from above')
+LID = size([(-78, 117), (58, 117), (68, 100), (64, -108), (52, -118), (-52, -118), (-62, -108), (-61, 82), (-70, 92), (-78, 94)], 'measured', 'its outline from above, in the same photos: it steps out at its rear corner beside the engine computer')
 
 
 def around(by=0):
@@ -46,10 +46,9 @@ def fuse_lid():
     pillow(g, GRAIN, FUSE, outline, 0, 42, edge=10, draft=2.5, caps=(False, True))
     g.put(inside_out(pillow(Geo(), BLACK, FUSE, around(2.5), 1, 39.5, edge=9, draft=2.5, caps=(False, True))), I())
     loft(g, BLACK, [[FUSE @ Vector((p.x, p.y, z)) for p in around(by)] for by, z in ((0.2, 5), (-3.5, 4), (-3.5, 0), (2.6, 0))], (False, False))
-    pillow(g, GRAIN, FUSE, fillet([(-46, 66), (46, 66), (46, -84), (-46, -84)], 9), 41, 43.2, edge=1.6)
     # Which fuse is what, on the lid's inside.
     D.label(g, FUSE @ I(0, -8, 39.4) @ Matrix.Rotation(math.pi, 4, 'X') @ Matrix.Rotation(math.pi / 2, 4, 'Z'), 'fuse-box', 150)
-    for x, y, way in ((-6, -125.5, (0, -1, 0)), (20, 111.5, (0, 1, 0))):
+    for x, y, way in ((-6, -121.5, (0, -1, 0)), (20, 120.5, (0, 1, 0))):
         box(catch := Geo(), BLACK, x - 13, x + 13, *sorted((y, y + way[1] * 5)), -12, 8, 1)
         g.put(catch, FUSE)
     return g
@@ -63,14 +62,14 @@ def fuse_case():
     pillow(g, BLACK, FUSE, around(10), -78, -55, edge=0, foot=8, caps=(True, False))
     for y0, y1, x in ((-116, 104, 30), (-116, 104, -36)):
         slab(g, BLACK, rect(x - 1, x + 1, y0, y1), 20, FUSE @ I(0, 0, -26), bevel=0.3, both=False)
-    for x0, x1, y in ((-36, 64, 62), (-64, 64, -44), (-36, 30, 20)):
+    for x0, x1, y in ((-36, 56, 62), (-56, 56, -44), (-36, 30, 20)):
         slab(g, BLACK, rect(x0, x1, y - 1, y + 1), 20, FUSE @ I(0, 0, -26), bevel=0.3, both=False)
-    for x, y, way in ((-70, 40, (-1, 0, 0)), (66, -20, (1, 0, 0)), (0, -121, (0, -1, 0))):
+    for x, y, way in ((-60, 40, (-1, 0, 0)), (62, -20, (1, 0, 0)), (0, -117, (0, -1, 0))):
         tab(g, BLACK, FUSE @ Vector((x + way[0] * 16, y + way[1] * 16, -44)), FUSE.to_3x3() @ Vector((0, 0, 1)), FUSE.to_3x3() @ -Vector(way), 20, 22, 6, 7, 14)
     return g
 
 
-RELAYS = [(48, 92, 'label-blue'), (48, 70, 'label-blue'), (26, 92, 'label-blue'), (26, 70, 'label-blue'), (-68, 66, 'label-blue')]
+RELAYS = [(48, 92, 'label-blue'), (48, 70, 'label-blue'), (26, 92, 'label-blue'), (26, 70, 'label-blue'), (-47, 68, 'label-blue')]
 BIG = [(40, -66, 30, 26, 'plastic-gray'), (40, -96, 30, 26, 'plastic-gray'), (8, -98, 24, 22, 'label-red')]
 
 
@@ -139,36 +138,76 @@ def jump_flap():
 
 # ---------------------------------------------------------------- The engine's computer
 
-COMPUTER = size({'x': (478, 503), 'y': (735, 868), 'z': (92, 286)}, 'measured', 'its rear top corner and front foot in two photos: ± 12')
+# In the car's millimeters less the bay's shift. x along its top edge to the front, y up its ribbed side, z out of that side, toward the coolant tank.
+def _computer_frame():
+    along = Vector((0.0917, -0.0367, 0.995)).normalized()
+    out = Vector((-1, 0.1, 0.09))
+    out = (out - along * out.dot(along)).normalized()
+    return axes(along, out.cross(along), out, Vector((505, 816, 1541)) - Vector((0, LAYOUT['lift'], -LAYOUT['axle'] - LAYOUT.get('back', 0))))
+
+
+COMPUTER = size({'long': (-114, 114), 'low': -84, 'thick': 34}, 'measured', 'its top edge, its label, and both plugs in three photos of this car with known cameras, ± 5. How far down it goes is a guess: the strut\'s tower is below')
+COMPUTER_AT = _computer_frame()
 
 
 def computer():
-    """An aluminum box that stands upright between the coolant tank and the fuse box, with both plugs on the fuse box's side."""
-    g = Geo()
-    x0, x1 = COMPUTER['x']
-    y0, y1 = COMPUTER['y']
-    z0, z1 = COMPUTER['z']
-    side = toward((x0, (y0 + y1) / 2, (z0 + z1) / 2), (-1, 0, 0), (0, 0, 1))
-    w, h = (z1 - z0) / 2, (y1 - y0) / 2
-    pillow(g, ALU, side, rect(-w, w, -h, h, 7), -14, 2, edge=3)
+    """
+    An aluminum box that stands upright between the coolant tank and the fuse box, its ribbed side to the tank. Both plugs go in from above: the
+    rear one under a black hood, the front one with its wires in the open. Each has a gray lever that pulls it in.
+    """
+    g, E = Geo(), COMPUTER_AT
+    (a, b), low = COMPUTER['long'], COMPUTER['low']
+    # Its lower rear corner is cut off where our strut tower's sheet is: a guess, like all of its lower edge.
+    side = lambda by, cut, long, first=0: fillet([Vector(p) for p in ((a + by + first, -by), (a + by + first, cut), (a + long, low + by), (b - by, low + by), (b - by, -by))], 4, 3)
+    pillow(g, ALU, E, side(0, low + 22, 30), -15, 0, edge=2)
+    slab(g, ALU, rect(a, b, -4.5, 0.5, 2), 2.4, E @ I(0, 0, -0.4), bevel=0.8, both=False)
+    slab(g, ALU, rect(a, a + 4, low + 24, 0, 1.5), 2.2, E @ I(0, 0, -0.4), bevel=0.6, both=False)
+    slab(g, ALU, rect(b - 4, b, low, 0, 1.5), 2.2, E @ I(0, 0, -0.4), bevel=0.6, both=False)
+    for y in (-32, -60):
+        slab(g, ALU, rect(a + 18, b - 3, y - 1.4, y + 1.4), 5, E @ I(0, 0, -0.4), bevel=1, both=False)
+    for x in (-72, -14, 36, 82):
+        slab(g, ALU, rect(x - 0.9, x + 0.9, low + 5, -4), 3, E @ I(0, 0, -0.4), bevel=0.7, both=False)
+    # The black half with the sockets, and the seal between both.
+    slab(g, 'rubber', side(1, -30, 34), 4, E @ I(0, 0, -18.6), bevel=0.4)
+    pillow(g, BLACK, E, side(0.8, -16, 40, 12), -COMPUTER['thick'], -18.4, edge=2)
+    slab(g, 'label-white', rect(36, 70, -29, -14, 1), 0.4, E @ I(0, 0, -0.3), bevel=0.05)
+    for k, x in enumerate((42, 47)):
+        slab(g, 'plastic-black', rect(x, x + (4 if k else 2), -26, -17), 0.1, E @ I(0, 0, 0.2), bevel=0)
+    # Two bolts at its rear end, with the bracket's ear between them.
+    for y in (-20, -42):
+        lathe(g, 'steel-zinc-plated', [(6.4, 0), (6.4, 1.2), (4.8, 1.4), (4.8, 5), (3.8, 6)], E @ I(a + 7, y, 2.2), 6)
+    # The rear plug: its housing, the lever, and the black hood that leads its wires to the rear.
+    housing = lambda x0, x1, high: pillow(g, BLACK, E @ Matrix.Rotation(-math.pi / 2, 4, 'X'), rect(x0, x1, 3, 33, 3), -2, high, edge=2)
+    housing(-79, 0, 34)
+    lever(g, E, -80, 2, 50)
+    pillow(g, BLACK, E @ Matrix.Rotation(-math.pi / 2, 4, 'X'), rect(-76, 42, 7, 36, 9), 30, 46, edge=4)
+    hood = [E @ Vector(p) for p in ((36, 50, -22), (24, 57, -22), (0, 60, -22), (-50, 61, -22), (-84, 64, -22))]
+    D.skin(g, BLACK, D.along(spline(hood, 6), 5), 14.5, 20)
+    way = [E @ Vector(p) for p in ((-80, 64, -22), (-94, 72, -29), (-102, 75, -31), (-108, 73, -31), (-113, 64, -30))]
+    D.taped(g, spline(way, 6), 25)
+    D.tie(g, E @ Vector((-83, 64, -22)), (E.to_3x3() @ Vector((1, 0, 0))), 29)
+    # The front plug, with a bow of its lever over the end, and its wires.
+    housing(37, 108, 22)
+    lever(g, E, 36, 112, 38)
+    bow = [rect(-3 - 10 * k - 8, -3 - 10 * k, 23, 34, 1) for k in range(3)]
+    slab(g, 'plastic-gray', fillet([Vector(p) for p in ((-36, 18), (0, 18), (0, 39), (-36, 39))], 4, 3), 4, E @ I(108, 0, 0) @ Matrix(((0, 0, 1, 0), (0, 1, 0, 0), (-1, 0, 0, 0), (0, 0, 0, 1))) @ Matrix.Rotation(math.pi, 4, 'Y'), bow, bevel=0.6)
     for k in range(9):
-        a = -w + 14 + k * (2 * w - 28) / 8
-        slab(g, ALU, rect(a - 1, a + 1, -h + 8, h - 8), 2.4, side @ I(0, 0, 2), bevel=0.4, both=False)
-    for k in range(5):
-        b = -h + 16 + k * (2 * h - 32) / 4
-        slab(g, ALU, rect(-w + 8, w - 8, b - 1, b + 1), 2.4, side @ I(0, 0, 2), bevel=0.4, both=False)
-    box(g, 'steel-galvanized', x0 + 13, x1 - 4, y0 + 2, y1 - 2, z0 + 2, z1 - 2, 2)
-    for a, b in ((w - 5, h - 5), (-w + 5, h - 5), (w - 5, -h + 5), (-w + 5, -h + 5)):
-        lathe(g, 'steel-zinc-plated', [(4, 2), (4, 4), (3, 5)], side @ I(a, b, 0), 8)
-    slab(g, 'label-white', rect(-w + 12, -w + 28, -h + 12, -h + 30), 0.4, side @ I(0, 0, 4.4), bevel=0.05)
-    for z, long in ((140, 78), (236, 74)):
-        box(g, 'plastic-gray', x1 - 6, x1 + 14, y0 + 40, y1 - 6, z - long / 2, z + long / 2, 3, 2)
-        for k in range(8):
-            box(g, 'plastic-gray', x1 + 12, x1 + 16, y0 + 44, y1 - 10, z - long / 2 + 5 + k * (long - 10) / 7 - 1, z - long / 2 + 5 + k * (long - 10) / 7 + 1, 0.4)
-    # The black hood over the rear plug, and the wires that leave it.
-    pillow(g, BLACK, toward((x1 + 13, 822, 140), (1, 0, 0), (0, 0, 1)), rect(-36, 36, -34, 34, 10), 0, 15, edge=8)
-    hose(g, [(x1 + 20, 846, 150), (x1 + 19, 872, 130), (x1 + 13, 890, 104), (x1 + 6, 890, 78), (x1 + 2, 876, 58)], 27, 3, 'rubber', ridge=1, pitch=6)
+        start = E @ Vector((44 + 6 * k, 20, -24 + 6 * (k % 3 - 1)))
+        D.skin(g, ('plastic-white', 'wire-blue', 'label-red', 'rubber', 'wire-brown', 'plastic-white')[k % 6], D.along(spline([start, start + Vector((2, 14, -4)), E @ Vector((30 - k, 38 + (k % 3) * 3, -34 - k)), WIRES_END + Vector((k % 3 - 1, (k % 2) * 3, 0))], 6), 4), 0.9, 6)
     return g
+
+
+# Where those wires come out of the harness that runs around the inverter (assemblies/inverter): the same photos, ± 5.
+WIRES_END = size(Vector((550, 852, 1548)), 'measured', 'the same') - Vector((0, LAYOUT['lift'], -LAYOUT['axle'] - LAYOUT.get('back', 0)))
+
+
+def lever(g, E, x0, x1, high):
+    """The gray lever beside a plug: a plate with a row of windows and a step at its end."""
+    outline = [(x0, high - 16), (x0 + 7, high), (x1 - 14, high), (x1, high - 5), (x1, high - 34), (x1 - 12, high - 38), (x1 - 22, high - 22), (x0 + 12, high - 26)]
+    windows = [rect(x0 + 18 + 5.4 * k, x0 + 21 + 5.4 * k, high - 12, high - 4) for k in range(7)]
+    slab(g, 'plastic-gray', fillet([Vector(p) for p in outline], 2, 2), 3.4, E @ I(0, 0, -2.6), windows, bevel=0.5)
+    # Folded over the plug: its y looks away from the tank.
+    slab(g, 'plastic-gray', rect(x0 + 8, x1 - 14, 0, 14, 2), 2.4, E @ I(0, high - 2.4, -2.4) @ Matrix.Rotation(-math.pi / 2, 4, 'X'), bevel=0.4)
 
 
 # ---------------------------------------------------------------- Brakes
@@ -493,8 +532,8 @@ def build():
     part('jump-terminal', 'fuse-box', FUSE @ Vector((*JUMP, 0)), jump_terminal())
     part('jump-terminal-flap', 'fuse-box', FUSE @ Vector((JUMP[0], JUMP[1] + 18, -3)), jump_flap(), moves=True)
     up = FUSE.to_3x3() @ Vector((0, 0, 1))
-    bolts('fuse-box-bolt', root, [FUSE @ Vector((x, y, -37.6)) for x, y in ((-86, 40), (82, -20), (0, -137))], up, 'bolt-9155180616', way=[0.12, 0.08, 0])
-    part('engine-computer', root, (490, 800, 190), computer(), out=[0.03, 0.16, 0])
+    bolts('fuse-box-bolt', root, [FUSE @ Vector((x, y, -37.6)) for x, y in ((-76, 40), (78, -20), (0, -133))], up, 'bolt-9155180616', way=[0.12, 0.08, 0])
+    part('engine-computer', root, COMPUTER_AT.translation, computer(), out=[0.03, 0.16, 0])
 
     part('brake-fluid-tank', root, (386, 850, 60), brake_tank(), out=[0, 0.12, 0])
     part('brake-fluid', 'brake-fluid-tank', (386, 810, 60), stack(Geo(), 'fluid-brake', UP, brake_rows(2, 885), 4))
