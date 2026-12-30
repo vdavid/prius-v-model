@@ -308,7 +308,7 @@ def motor_cable(points, socket):
 def harness():
     """The black bundle of control wires along the inverter's rear edge, from the fuse box to the control plug, with its clips."""
     g = Geo()
-    hose(g, [(135, 742, 438), (132, 760, 400), (138, 785, 355), (150, 806, 322), (175, 819, 311), (215, 825, 309), (300, 828, 311), (400, 828, 313), (480, 825, 312), (520, 824, 306), (543, 830, 290), (552, 842, 262), (548, 850, 235)], 24, 4, step=8)
+    hose(g, [(135, 742, 438), (132, 760, 400), (138, 785, 355), (150, 806, 322), (175, 819, 311), (215, 825, 309), (300, 828, 311), (400, 828, 313), (480, 825, 312), (508, 814, 304), (528, 794, 286), (538, 784, 262), (556, 782, 240)], 24, 4, step=8)
     for at, way in (((188, 821.5, 310), (1, 0.12, 0)), ((492, 824.7, 311), (1, 0, 0))):
         lathe(g, 'plastic-black', [(12.2, -6), (13.6, -5), (13.6, 5), (12.2, 6)], toward(at, way), 20)
         box(g, 'plastic-black', at[0] - 8, at[0] + 8, at[1] - 22, at[1] - 11, at[2] + 4, at[2] + 18, 1.5)
@@ -440,7 +440,8 @@ def cap():
 # ---------------------------------------------------------------- Together
 
 # Meant: bolts sit in their threads, cables and pipes end in their sockets, and fluid and cap touch the tank.
-MEANT = [*((f'{name}-bolt', '') for name in ('inverter-lid', 'inverter-seam', 'inverter-pan', 'inverter-control-plug', 'inverter-front-bracket', 'motor-cable', 'high-voltage-cable', 'inverter-tray', 'inverter-tank', 'inverter-tank-foot')), ('inverter-coolant', ''), ('inverter-port-', ''), ('inverter-control-', 'inverter-control-'), ('inverter-blind-covers', 'inverter-housing')]
+MEANT = [*((f'{name}-bolt', '') for name in ('inverter-lid', 'inverter-seam', 'inverter-pan', 'inverter-control-plug', 'inverter-front-bracket', 'motor-cable', 'high-voltage-cable', 'inverter-tray', 'inverter-tank', 'inverter-tank-foot')), ('inverter-coolant$', 'inverter-coolant-tank$'), ('inverter-coolant-cap', 'inverter-coolant-tank$'), ('inverter-port-', 'inverter-housing$'), ('inverter-port-', 'inverter-cooler$'), ('inverter-port-', 'inverter-hose-connector-'), ('inverter-control-', 'inverter-control-'), ('inverter-blind-covers', 'inverter-housing'), ('inverter-cooler$', 'inverter-housing$'), ('inverter-pan$', 'inverter-cooler$'), ('inverter-tray$', 'inverter-cooler$'), ('inverter-tray$', 'inverter-coolant-tank$'),
+         ('inverter-harness$', 'inverter-harness-guard$'), ('inverter-harness$', 'fuse-box$'), ('inverter-harness-guard$', 'inverter-control-plug$'), ('generator-cable$', 'inverter-housing$'), ('motor-cable$', 'inverter-housing$'), ('high-voltage-cable$', 'inverter-housing$')]
 
 def build():
     begin((0, 0, 0))
@@ -458,7 +459,7 @@ def build():
     part('inverter-port-right', 'inverter-cooler', (-172, *PORT['right']), port(-1), under=INV)
     part('inverter-port-left', 'inverter-cooler', (170, *PORT['left']), port(1), under=INV)
     part('inverter-hose-connector-right', root, (-212, *PORT['right']), elbow(-1, (0, -0.3, -0.95)), under=INV, out=[-0.09, 0, 0])
-    part('inverter-hose-connector-left', root, (204, *PORT['left']), elbow(1, (-0.25, 0.85, 0.45)), under=INV, out=[0.09, 0, 0])
+    part('inverter-hose-connector-left', root, (204, *PORT['left']), elbow(1, (0.6, 0.774, 0.117)), under=INV, out=[0.09, 0, 0])
     part('inverter-power-output', root, (106, 90, -45), power_out(), under=INV, out=[0.02, -0.02, -0.2])
     part('high-voltage-cable', root, DC[0], high_voltage(), out=[-0.1, 0.12, -0.28])
     part('generator-cable', root, GEN[0], motor_cable(GEN, OVAL[1]), out=[0, 0.05, -0.26])

@@ -57,7 +57,7 @@ def fuse_case():
     g = Geo()
     pillow(g, BLACK, FUSE, around(1), -58, 0, edge=0, foot=5, caps=(True, False))
     g.put(inside_out(pillow(Geo(), BLACK, FUSE, around(3.4), -26, 0, edge=0, caps=(True, False))), I())
-    pillow(g, BLACK, FUSE, around(10), -108, -55, edge=0, foot=8, caps=(True, False))
+    pillow(g, BLACK, FUSE, around(10), -78, -55, edge=0, foot=8, caps=(True, False))
     for y0, y1, x in ((-116, 104, 30), (-116, 104, -36)):
         slab(g, BLACK, rect(x - 1, x + 1, y0, y1), 20, FUSE @ I(0, 0, -26), bevel=0.3, both=False)
     for x0, x1, y in ((-36, 64, 62), (-64, 64, -44), (-36, 30, 20)):
@@ -390,7 +390,7 @@ def washer_pump(at, m='rubber'):
 
 # ---------------------------------------------------------------- Horns
 
-HORNS = size([(28, 560, 712), (290, 520, 716)], 'guessed', 'behind the grille, high tone in the middle and low tone on the car\'s left, as the drawing has them: ± 60')
+HORNS = size([(28, 560, 722), (290, 520, 726)], 'guessed', 'behind the grille, high tone in the middle and low tone on the car\'s left, as the drawing has them: ± 60')
 
 
 def horn(at, bracket, deep):
@@ -419,7 +419,12 @@ STRAPS = [((0, 1), 0), ((0.3, 1), 3)]
 # ---------------------------------------------------------------- Together
 
 # Meant: caps on necks, plugs in their sockets, hoses over nozzles, fluids in tanks, and fuses in their deck.
-MEANT = [*((name, '') for name in ('fuse-box-relays', 'fuse-box-fuses', 'jump-terminal', 'look-jump-terminal', 'look-brake-fluid-cap', 'look-washer', 'brake-fluid-hose', 'brake-booster-boot', 'look-brake-booster-rod', 'brake-fluid', 'washer-fluid', 'horn-', 'washer-tank-bolt', 'washer-filler', 'washer-pump', 'brake-tank-bolt', 'fuse-box-bolt', 'brake-booster-nut')), ('fuse-box-lid', 'fuse-box')]
+MEANT = [
+    *((name, '') for name in ('washer-tank-bolt', 'brake-tank-bolt', 'fuse-box-bolt', 'brake-booster-nut', 'horn-bolt', 'brake-fluid-hose-1-clamp', 'brake-fluid-hose-2-clamp')),
+    ('fuse-box-', 'fuse-box$'), ('jump-terminal', 'fuse-box$'), ('look-jump-terminal', 'jump-terminal'), ('look-jump-terminal', 'fuse-box'), ('look-brake-fluid-cap', 'brake-fluid-tank$'), ('brake-fluid$', 'brake-fluid-tank$'),
+    ('brake-fluid-hose', 'brake-fluid-tank$'), ('brake-fluid-hose', 'brake-booster$'), ('brake-booster-boot', 'brake-booster'), ('brake-booster-boot', 'look-brake-booster-rod'), ('look-brake-booster-rod', 'brake-booster$'),
+    ('washer-', 'washer-tank$'), ('washer-pump-', 'washer-fluid'), ('look-washer-cap', 'washer-filler'), ('horn-', 'horn-'),
+]
 
 
 def build():

@@ -216,7 +216,7 @@ def label():
 
 
 # Meant: clamps grip their posts, the tray's rod goes through the bracket, and the hose sits on its nozzle.
-MEANT = [*((name, '') for name in ('battery-12v-vent-hose', 'battery-12v-clamp-bolt', 'battery-12v-clamp-nut', 'battery-12v-tray-bolt', 'battery-12v-plate', 'look-battery-12v-negative-nut', 'battery-12v-positive')), ('battery-12v-negative-clamp', 'battery-12v'), ('battery-12v-clamp', 'battery-12v-tray')]
+MEANT = [*((name, '') for name in ('battery-12v-clamp-bolt', 'battery-12v-clamp-nut', 'battery-12v-tray-bolt', 'look-battery-12v-negative-nut', 'battery-12v-positive-nut')), ('battery-12v-vent-hose', 'battery-12v$'), ('battery-12v-plate', 'battery-12v$'), ('battery-12v-positive-', 'battery-12v$'), ('battery-12v-positive-', 'battery-12v-positive-'), ('battery-12v-negative-clamp', 'battery-12v$'), ('battery-12v-clamp', 'battery-12v-tray')]
 
 
 def build():

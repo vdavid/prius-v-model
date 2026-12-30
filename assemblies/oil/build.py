@@ -173,7 +173,7 @@ def stick_tube():
 
 
 # Meant: threads and rings sit in what they close, and the stick in its tube.
-MEANT = [('look-oil-filter', 'oil-filter'), ('oil-filter-union', ''), ('look-oil-drain-plug', ''), ('oil-filter-bracket-', ''), ('look-oil-dipstick', 'oil-dipstick-tube'), ('oil-dipstick-tube-bolt', ''), ('oil-filter-gasket', '')]
+MEANT = [('look-oil-filter', 'oil-filter'), ('oil-filter-union', 'oil-filter-bracket'), ('oil-filter-union', 'look-oil-filter'), ('look-oil-drain-plug', 'oil-pan'), ('look-oil-drain-plug', 'oil-drain-gasket'), ('oil-filter-bracket-', 'oil-filter-bracket$'), ('oil-filter-bracket-bolt', ''), ('oil-filter-bracket-rings', 'timing-cover$'), ('look-oil-dipstick', 'oil-dipstick-tube'), ('oil-dipstick-tube-bolt', ''), ('oil-filter-gasket', '')]
 
 
 def build():

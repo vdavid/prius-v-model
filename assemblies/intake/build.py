@@ -324,7 +324,8 @@ def inlet():
     loft(g, BLACK, rows, (False, True))
     for at in CAVE_FEET:
         tab(g, BLACK, at, (0, 1, 0), (0, 0, 1), 32, 26, 7, 7, 15)
-    box(g, BLACK, -330, -300, 742, 752, 470, 512, 2)
+    # What the coolant hoses' clip is bolted to, behind the clip.
+    box(g, BLACK, -336, -308, 730, 753, 452, 472, 2)
     return g
 
 
@@ -472,8 +473,9 @@ VENT = [Vector(p) for p in ((-180, 846, 306), (-180, 850, 286), (-181, 846, 262)
 # ---------------------------------------------------------------- Together
 
 # Meant: hoses over their pipes, bolts in their threads, the filter between both halves, and the sensor in its tube.
-MEANT = [('air-hose', ''), ('air-silencer', ''), ('air-inlet', 'air-box-case'), ('air-filter', ''), ('air-flow-sensor', ''), ('air-box-clip', ''), ('look-air-box-clip', ''), ('look-throttle-plate', 'throttle'), ('look-air-box-lid', 'air-box-case'), ('crankcase-hose', ''),
-         ('intake-manifold-seal', ''), ('egr-pipe', ''), ('egr-cooler', 'egr-valve'), *((f'{one}-bolt', '') for one in ('air-box', 'air-inlet', 'intake-manifold', 'throttle-body', 'air-flow-sensor', 'egr-pipe', 'egr-valve'))]
+MEANT = [('air-hose-elbow', 'look-air-box-lid'), ('air-hose-elbow', 'air-silencer-small$'), ('air-hose-elbow', 'crankcase-hose$'), ('air-hose-lower', 'air-silencer-small$'), ('air-hose-lower', 'throttle-body$'), ('air-hose-clamp-', 'air-hose-'), ('air-hose-clamp-', 'air-silencer-small$'), ('air-hose-clamp-throttle', 'throttle-body$'), ('air-hose-clamp-lid', 'look-air-box-lid'), ('air-hose-clamp-lid', 'air-flow-sensor$'),
+         ('air-inlet', 'air-box-case'), ('air-filter', 'air-box-case'), ('air-filter', 'look-air-box-lid'), ('air-flow-sensor$', 'look-air-box-lid'), ('air-flow-sensor$', 'air-hose-elbow'), ('air-flow-sensor-bolt', ''), ('air-box-clip', ''), ('look-air-box-clip', ''), ('look-throttle-plate', 'throttle'), ('look-air-box-lid', 'air-box-case'), ('crankcase-hose$', 'look-air-box-lid'), ('crankcase-hose$', 'head-cover$'), ('crankcase-hose-clamp', ''),
+         ('intake-manifold-seal', ''), ('egr-pipe', 'egr-valve'), ('egr-pipe', 'intake-manifold$'), ('egr-cooler', 'egr-valve'), *((f'{one}-bolt', '') for one in ('air-box', 'air-inlet', 'intake-manifold', 'throttle-body', 'air-flow-sensor', 'egr-pipe', 'egr-valve'))]
 
 
 def build():

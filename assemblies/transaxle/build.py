@@ -22,10 +22,13 @@ sys.path.insert(0, os.path.join(HERE, '../../blender'))
 import kit
 from kit import Geo, begin, box, cast, circle, drilled, fastener, finish, lathe, node, rect, revolve, size, slab, tube
 from engine import CRANK, REAR, in_car
+from bay import LAYOUT, bolts, part, spout, toward
 from gears import Gear, across, bevel, helical, helix_for, shifts
 
 with open(os.path.join(HERE, 'layout.json'), encoding='utf8') as file:
     L = json.load(file)
+# From the bay's millimeters to the car's.
+BAY_UP, BAY_BACK = LAYOUT['lift'], -LAYOUT['axle'] - LAYOUT.get('back', 0)
 TEETH, NORMAL = L['teeth'], L['normal']
 
 # ---------------------------------------------------------------- Frames
@@ -555,6 +558,56 @@ def pawl():
 # ---------------------------------------------------------------- Case
 
 
+# The hybrid system's coolant goes through two rooms in front of the motors. Three covers close them, in the bay's millimeters (blender/bay.py).
+# Which pipe is on which cover, and how they sit to each other: the drawings 390218H, 390521A, and 84B989D. Across and along, by a photo from below
+# (NHTSA's P024, frame/below.mjs): the lower cover's bolts and its plug, the lower pipe in front of the generator, and the lower one in front of the motor.
+_plug = L['coolant']['drain']
+LOWER = size({'at': _plug[1], 'plug': (_plug[0], _plug[2]), 'bolts': [(131, 295), (182, 295), (121, 230), (191, 230), (125, 170), (187, 170)]}, 'measured', 'a photo from below, ± 15. The two rear bolts are guesses')
+# Each pipe: x, y, and z of its cover's face. The height is worked out from how far apart they are drawn: ± 40.
+PIPES = size(L['coolant']['pipes'], 'measured', 'x and z ± 20, from below. Heights by the drawings, ± 40')
+PIPE_LONG = L['coolant']['pipeLong']
+FRONT = [(126, 208), (190, 208), (204, 222), (204, 318), (194, 328), (146, 328), (126, 306)]
+SIDE = [(334, 284), (396, 284), (396, 432), (384, 445), (290, 445), (280, 434), (280, 392), (334, 338)]
+FRONT_BOLTS = [(136, 218), (194, 224), (194, 271), (194, 318), (136, 290), (154, 317)]
+SIDE_BOLTS = [(344, 294), (386, 294), (386, 330), (386, 385), (384, 431), (347, 435), (291, 434), (290, 400), (328, 356), (344, 325)]
+
+
+def pads():
+    """What the case has behind those covers."""
+    own = lambda x, y, z: (y + BAY_UP - FACE[1], z + BAY_BACK - FACE[2], x - FACE[0])
+    out = []
+    for (x0, y0, z0), (x1, y1, z1) in (((126, 208, 230), (204, 328, 338)), ((334, 284, 280), (396, 445, 342)), ((280, 392, 280), (396, 445, 342)), ((113, 182, 160), (199, 206, 304))):
+        (a, c, e), (b, d, f) = own(x0, y0, z0), own(x1, y1, z1)
+        out.append(box(Geo(), 'aluminum-cast', a, b, c, d, e, f, 4))
+    return out
+
+
+def cover_front(outline, holes, face, pipes, raised=()):
+    """One of the covers that look to the front, with its two pipes."""
+    g, m = Geo(), 'aluminum-cast'
+    place = toward((0, 0, face - 7), (0, 0, 1), (1, 0, 0))
+    slab(g, m, outline, 7, place, [circle(x, y, 4.5, 14) for x, y in holes], bevel=0.8)
+    for x0, x1, y0, y1, high in raised:
+        box(g, m, x0, x1, y0, y1, face - 1, face + high, 4)
+    for name in pipes:
+        x, y, z = PIPES[name]
+        lathe(g, m, [(15, -1), (15, 4), (11, 8), (10, 9)], toward((x, y, z), (0, 0, 1)), 28)
+        spout(g, m, (x, y, z), (0, 0, 1), 20, 15, PIPE_LONG)
+    return g
+
+
+def cover_lower():
+    """The cover under the housing. The coolant's drain plug sits in it."""
+    g, m = Geo(), 'aluminum-cast'
+    y = LOWER['at']
+    place = toward((0, y, 0), (0, -1, 0), (1, 0, 0))
+    flat = lambda x, z: (x, z if (place.to_3x3() @ Vector((0, 1, 0))).z > 0 else -z)
+    x, z = LOWER['plug']
+    slab(g, m, [flat(*p) for p in ((112, 160), (198, 160), (202, 230), (194, 306), (120, 306), (110, 230))], 7, place, [circle(*flat(*p), 4.5, 14) for p in LOWER['bolts']] + [circle(*flat(x, z), 9.3, 28)], bevel=0.8)
+    revolve(g, m, [(9.3, 6), (17, 6), (17, 12), (9.3, 12)], toward((x, y, z), (0, -1, 0)), 28)
+    return g
+
+
 def bolt_circle(many, r, start=0.0):
     return [(r * math.cos(2 * math.pi * k / many + start), r * math.sin(2 * math.pi * k / many + start)) for k in range(many)]
 
@@ -583,6 +636,7 @@ def case():
     outside += ribs
     foot = box(Geo(), 'aluminum-cast', f.x - 131, f.x - 60, -95, 70, 60, 200, 4)
     outside.append(foot)
+    outside += pads()
     # The rooms inside. What's left between them are the walls that hold the bearings.
     rooms = [solid(138, -5, 52), solid(131, 57, 126), solid(23, 40, 150), solid(35.5, 128, 150), solid(90, 145.5, 236), solid(80, 143, 150, O),
              solid(93, 119.5, 236, c), solid(116, 139.5, 187.5, f), solid(89, 146, 164, f + (c - f) * 0.45), solid(58, 60, 150, f), solid(43.4, 44, 200, f), solid(30, 0, 230, f),
@@ -725,13 +779,20 @@ def build():
     node('differential-seal-right', top, shaft(FINAL, 16).translation, seal(FINAL, 12, 36, 60, 9), out=out(-0.6))
     node('differential-seal-left', top, shaft(FINAL, 210).translation, seal(FINAL, 206, 36, 60, 9), out=out(0.75))
 
+    part('transaxle-coolant-cover-lower', top, (LOWER['plug'][0], LOWER['at'], LOWER['plug'][1]), cover_lower(), out=[0, -0.12, 0])
+    part('transaxle-coolant-cover-generator', top, PIPES['in'], cover_front(FRONT, FRONT_BOLTS, 345, ('in', 'to-motor'), [(132, 170, 222, 262, 14)]), out=[0, 0, 0.12])
+    part('transaxle-coolant-cover-motor', top, PIPES['out'], cover_front(SIDE, SIDE_BOLTS, 349, ('from-generator', 'out')), out=[0, 0, 0.12])
+    bolts('transaxle-coolant-cover-lower-bolt', top, [(x, LOWER['at'] - 7, z) for x, z in LOWER['bolts']], (0, -1, 0), 'bolt-9155180820', way=[0, -0.16, 0])
+    bolts('transaxle-coolant-cover-generator-bolt', top, [(x, y, 345) for x, y in FRONT_BOLTS], (0, 0, 1), 'bolt-9155180820', way=[0, 0, 0.2])
+    bolts('transaxle-coolant-cover-motor-bolt', top, [(x, y, 349) for x, y in SIDE_BOLTS], (0, 0, 1), 'bolt-9155180820', way=[0, 0, 0.2])
+
 
 MEANT = [
     # Pressed or splined into each other, or bolts in their threads.
     ('look-power-split-carrier', 'look-power-split-planet-'), ('reduction-carrier', 'look-motor-planet-'), ('look-power-split-sun', 'generator-rotor'), ('look-motor-sun', 'motor-rotor'),
     ('bearing-', 'look-'), ('bearing-', 'transaxle-'), ('transaxle-', 'transaxle-'), ('-stator-bolts', ''), ('generator-stator', 'generator-stator-bolts'), ('motor-stator', 'motor-stator-bolts'),
     ('generator-stator-bolts', 'transaxle-'), ('motor-stator-bolts', 'transaxle-'), ('look-input-damper', 'input-damper-bolts'), ('look-input-damper', 'look-power-split-carrier'),
-    ('input-shaft-seal', ''), ('differential-seal-', ''), ('look-differential', 'look-differential-pinion-'), ('parking-pawl-shaft', ''), ('reduction-carrier', 'transaxle-'), ('oil-pump-cover', 'transaxle-'),
+    ('input-shaft-seal', ''), ('differential-seal-', ''), ('look-differential', 'look-differential-pinion-'), ('parking-pawl-shaft', 'transaxle-'), ('parking-pawl-shaft', 'look-parking-pawl'), ('reduction-carrier', 'transaxle-'), ('oil-pump-cover', 'transaxle-'),
     ('look-oil-pump-shaft', 'look-oil-pump-rotor-inner'), ('look-oil-pump-shaft', 'look-power-split-carrier'), ('bearing-', 'generator-rotor'), ('bearing-', 'motor-rotor'), ('bearing-', 'reduction-carrier'),
 ]
 
