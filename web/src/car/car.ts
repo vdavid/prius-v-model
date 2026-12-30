@@ -102,6 +102,8 @@ export class Car {
 	#alone: number | undefined;
 	#through = false;
 	#gone: ReadonlySet<string> = new Set();
+	/** Shapes that are off, by number. */
+	#off: ReadonlySet<number> = new Set();
 	#marked: number[] = [];
 	/** The marked part once more, over everything, so that it shows behind others too. */
 	readonly #glow = new Map<number, Mesh>();
@@ -397,18 +399,29 @@ export class Car {
 		this.#gone = nodes;
 		this.#show();
 	}
+	/** Takes these nodes off with all that hangs on them, for something else in their place. All others are on. */
+	setOff(nodes: string[]) {
+		this.#off = new Set(
+			nodes.flatMap((name) => {
+				const node = this.#nodes.get(name);
+				return node ? this.#under(node) : [];
+			})
+		);
+		this.#show();
+	}
 	setThrough(through: boolean) {
 		this.#through = through;
 		this.#batches.see(through);
 		this.#show();
 	}
 	#show() {
-		for (const { piece, nth, mesh, season } of this.#hung) {
+		for (const [k, { piece, nth, mesh, season }] of this.#hung.entries()) {
 			const { part, layer, node } = this.#pieces[piece];
 			const wanted =
 				(season ?? this.#season) === this.#season &&
 				(this.#alone === undefined ? !this.#hidden.has(layer) : part === this.#alone) &&
-				!this.#gone.has(node.name);
+				!this.#gone.has(node.name) &&
+				!this.#off.has(k);
 			if (nth !== undefined) this.#batches.want(nth, wanted);
 			else
 				mesh!.visible = wanted && !(this.#through && SKIN.has(layer) && this.#alone === undefined);
@@ -465,6 +478,13 @@ export class Car {
 	placeOf(name: string): Vector3 | undefined {
 		const node = this.#nodes.get(name);
 		return node && new Vector3().setFromMatrixPosition(node.matrixWorld);
+	}
+
+	/** How a node stands now, in the car. Tells whether there's one. */
+	matrixOf(name: string, to: Matrix4): boolean {
+		const node = this.#nodes.get(name);
+		if (node) to.copy(node.matrixWorld);
+		return !!node;
 	}
 
 	choose(...given: Parameters<Batches['choose']>) {

@@ -171,7 +171,7 @@ async function wheel(page, name) {
 		const on = await page.evaluate(() => {
 			const main = document.querySelector('main').getBoundingClientRect();
 			const over = [
-				...document.querySelectorAll('.dash, .display, .pedals button, .top p, .tools, .helps')
+				...document.querySelectorAll('.dash, .display, .pedals button, .top p, .tools, .helps, .tire, .glimpse')
 			]
 				.map((one) => [one.className || one.ariaLabel, one.getBoundingClientRect()])
 				.filter(([, { width }]) => width);
@@ -238,6 +238,36 @@ async function wheel(page, name) {
 	await page.waitForSelector('[aria-label="Low beams, switch"]');
 	await page.keyboard.press('t');
 	await page.waitForSelector('text=Stability control is off');
+	// A hedgehog punctures a tire: the lamp comes on, and goes out with the spare. All that the page says about it stays off the displays.
+	const flat = async () => {
+		await page.evaluate(() => {
+			window.drive.again(5);
+			window.drive.put(60, -1.9, 15);
+			window.drive.drop('hedgehog', 12);
+		});
+		return drive(4.5, { gas: 0, brake: 0, steer: 0 });
+	};
+	for (const size of [before, ...sizes]) {
+		await page.setViewportSize(size);
+		const { tire, lamp } = await flat();
+		if (tire?.by !== 'hedgehog' || !lamp)
+			problems.push(`A hedgehog met a wheel, and that made ${JSON.stringify(tire)}, lamp ${lamp}`);
+		await page.waitForSelector('.tire');
+		await settle(page);
+		if (!phone || size !== before) await clear(false);
+		await shot(page, `${name}-drive-flat-${size.width}`);
+	}
+	await page.setViewportSize(before);
+	await drive(8, { gas: 0, brake: 0.6, steer: 0 });
+	if (phone) await page.click('text=Put the spare on');
+	else await page.keyboard.press('f');
+	await page.waitForSelector('text=That’s the spare');
+	const { lamp, end } = await drive(0.1, { gas: 0, brake: 0, steer: 0 });
+	if (lamp || end) problems.push(`With the spare on, the lamp is ${lamp}, and the end ${end}`);
+	await page.click('[aria-label="Look from behind"]');
+	await settle(page, 2500);
+	await shot(page, `${name}-drive-spare`);
+	await page.click('[aria-label="Look from the driver’s seat"]');
 	// Thrown into the ditch sideways, it tips over, and the run ends.
 	await page.evaluate(() => (window.drive.again(3), window.drive.put(140, -2.5, 3, -18)));
 	let lowest = 1;

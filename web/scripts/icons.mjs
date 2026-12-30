@@ -65,7 +65,8 @@ const names = [
 	'sun-low',
 	'shield-check',
 	'shield-off',
-	'car-crash'
+	'car-crash',
+	'tool'
 ];
 
 async function get(url) {

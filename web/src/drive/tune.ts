@@ -111,6 +111,8 @@ export const TUNE = {
 		view: 50,
 		/** How much wider it sees at top speed. */
 		wider: 12,
+		/** Beside a flat tire once the car stands: how far out, how high, and how far along the car. */
+		visit: { out: 2.5, high: 0.75, along: 1.5 },
 		/** How much it looks where the car goes in a slide, and not where its nose points. */
 		slide: 0.45
 	},

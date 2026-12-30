@@ -95,7 +95,9 @@ const usual = {
 	kmh: 0,
 	backward: false,
 	lights: true,
-	burnt: 0
+	burnt: 0,
+	// It's on in his photos.
+	flat: true
 };
 /** What each photo shows, and the same from us. */
 const SHOWS = [

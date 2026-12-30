@@ -21,8 +21,10 @@ import {
 } from 'three';
 import type { ElkForm, Game, Sign, SignKind, Thing } from '../game';
 import { height } from '../land';
+import type { Spike } from '../punctures';
 import { Elk, elkShape, fur, shines } from './elk';
 import { AXLES, estatePicture, estateShape, WHEEL } from './estate';
+import { Hedgehog, hedgehogParts, nails, plank } from './hedgehog';
 import { box, faces, merge, paint, picture, spot } from './shapes';
 
 // ---------------------------------------------------------------- Cars
@@ -583,6 +585,48 @@ function elk(form: ElkForm, look: number): Shown {
 	};
 }
 
+// ---------------------------------------------------------------- What punctures a tire
+
+interface Pricks {
+	root: Group;
+	step?: (one: Spike, time: number, game: Game, lit: boolean) => void;
+}
+function spike({ kind, look }: Pick<Spike, 'kind' | 'look'>): Pricks {
+	const root = new Group();
+	if (kind !== 'hedgehog') {
+		const lies = new Mesh(
+			once(kind, kind === 'nails' ? nails : plank),
+			once('spikes', () => new MeshLambertMaterial({ vertexColors: true, side: DoubleSide }))
+		);
+		root.add(lies, shade(0.5, 1, 0.5));
+		return { root };
+	}
+	const one = new Hedgehog(once('hedgehog', hedgehogParts), look);
+	const eyes = [-1, 1].map((side) => {
+		const eye = glow('#ffd9b0', 0.05, [side * 0.021, 0.006, 0.042], 1);
+		one.head.add(eye);
+		return eye;
+	});
+	root.add(one.root, shade(0.42, 0.52, 0.7));
+	return {
+		root,
+		step(thing, time, game, lit) {
+			const { car } = game;
+			const to = Math.atan2(car.x - thing.x, car.z - thing.z) - thing.heading;
+			const yaw = Math.atan2(Math.sin(to), Math.cos(to));
+			const far = Math.hypot(car.x - thing.x, car.z - thing.z);
+			one.step(thing, time, yaw);
+			// Two sparks low above the ground: that's how one sees it in time.
+			const shine = shines(game, { box: thing }, lit) * (thing.curl < 0.5 ? 1 : 0);
+			eyes.forEach((eye, k) => {
+				const seen = Math.max(0, Math.cos(yaw) * 0.6 + Math.sin(yaw) * (k ? 0.6 : -0.6) + 0.25);
+				eye.visible = shine * seen > 0.02;
+				eye.scale.setScalar(shine * Math.min(seen, 1) * (0.05 + far * 0.0038));
+			});
+		}
+	};
+}
+
 // ---------------------------------------------------------------- Signs
 
 const YELLOW = '#f3c112';
@@ -825,6 +869,8 @@ export class Things {
 	readonly group = new Group();
 	readonly #game: Game;
 	readonly #shown = new Map<number, Shown>();
+	readonly #pricks = new Map<number, Pricks>();
+	#many = -1;
 	/** Blue light on snow, road, and trees. It's always there, since a light that comes and goes makes all paints anew. */
 	readonly #blue = new PointLight('#2456ff', 0, 70, 1.25);
 	#version = -1;
@@ -879,6 +925,7 @@ export class Things {
 					this.group.add(made.root);
 				}
 		}
+		this.#spikes(time, lit);
 		const { x: here, z: there } = this.#game.car;
 		const near = things
 			.filter(({ blue }) => blue)
@@ -902,6 +949,33 @@ export class Things {
 			if (one.wish < 0)
 				for (const light of root.children)
 					if (light.name === 'head') light.scale.setScalar(one.flashes ? HEAD * 2.6 : HEAD);
+		}
+	}
+	#spikes(time: number, lit: boolean) {
+		const { punctures, road, car } = this.#game;
+		const { all, version } = punctures;
+		if (version !== this.#many) {
+			this.#many = version;
+			const here = new Set(all.map(({ id }) => id));
+			for (const [id, { root }] of this.#pricks)
+				if (!here.has(id)) {
+					root.removeFromParent();
+					this.#pricks.delete(id);
+				}
+			for (const one of all)
+				if (!this.#pricks.has(one.id)) {
+					const made = spike(one);
+					this.#pricks.set(one.id, made);
+					this.group.add(made.root);
+				}
+		}
+		for (const one of all) {
+			const { root, step } = this.#pricks.get(one.id)!;
+			root.visible = Math.hypot(one.x - car.x, one.z - car.z) < 240;
+			if (!root.visible) continue;
+			root.position.set(one.x, height(road, one.x, one.z, one), one.z);
+			root.rotation.y = one.heading;
+			step?.(one, time, this.#game, lit);
 		}
 	}
 	#plant({ id, kind, s, d }: Sign) {
@@ -930,6 +1004,8 @@ export class Things {
 				all.add(this.#make({ kind, look, s: 0 } as Thing).root);
 		for (const form of ['bull', 'young', 'shed', 'cow', 'calf'] as const)
 			all.add(elk(form, 0).root);
+		for (const kind of ['hedgehog', 'nails', 'plank'] as const)
+			all.add(spike({ kind, look: 0 }).root);
 		for (const kind of Object.keys(PLATES) as SignKind[]) all.add(sign(kind));
 		return all;
 	}

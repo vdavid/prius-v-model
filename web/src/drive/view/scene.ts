@@ -27,8 +27,9 @@ import type { Hit } from '../hits';
 import { height } from '../land';
 import type { Word } from '../patrol';
 import type { Wheel } from '../driving';
+import type { SpikeKind, Tire } from '../punctures';
 import { Pilot } from '../pilot';
-import { clamp, mix } from '../random';
+import { clamp, mix, smooth, toward } from '../random';
 import { REAL } from '../real';
 import { TUNE } from '../tune';
 import { Controls, type Press } from './controls';
@@ -39,6 +40,7 @@ import { Screens } from './screens';
 import { picture } from './shapes';
 import { HAZE, Sky, Snowfall } from './sky';
 import { Sound } from './sound';
+import { Spare } from './spare';
 import { forget, glow, pool, shade, Things } from './things';
 import { Forest } from './trees';
 import { Spray, Tracks } from './trail';
@@ -79,6 +81,10 @@ export interface State {
 	stability: boolean;
 	works: 'abs' | 'stability' | undefined;
 	police?: Word;
+	/** The tire that got punctured, with whether its spare can go on now. */
+	tire?: Tire & { ready: boolean };
+	/** Whether there's a hedgehog that's worth a look: one that a wheel just met. */
+	offended: boolean;
 }
 export interface Told {
 	onload(loaded: number, all: number): void;
@@ -161,6 +167,7 @@ export class DriveScene {
 	#car?: Car;
 	#sound?: Sound;
 	#screens?: Screens;
+	#spare?: Spare;
 	#mirror?: HTMLCanvasElement;
 	readonly #odometer = new Odometer();
 	#energy = new Energy();
@@ -183,6 +190,11 @@ export class DriveScene {
 	#swing = 0;
 	#high = 0;
 	#wiper = 0;
+	/** 0 to 1: how far the camera has gone to a flat tire, to look at it. */
+	#visit = 0;
+	/** The hedgehog that met a wheel, close up, and where on the page. */
+	readonly #close = new PerspectiveCamera(30, 1.5, 0.05, 1400);
+	#frameOf?: HTMLElement;
 	/** 0 to 1: how far the camera has stepped back at a run's end. */
 	#away = 0;
 	#signal: { side: 'left' | 'right'; since: number } | undefined;
@@ -294,6 +306,7 @@ export class DriveScene {
 		);
 		signal.throwIfAborted();
 		this.#screens = new Screens(car);
+		this.#spare = new Spare(car);
 		this.#screens.mirror(this.#mirror);
 		// One of each thing goes to the graphics chip now, and not in the middle of a bend.
 		const warm = this.#things.warm();
@@ -390,7 +403,7 @@ export class DriveScene {
 			this.#told.onhit?.(hit);
 		};
 		this.#tracks.clear();
-		this.#away = 0;
+		this.#away = this.#visit = 0;
 		this.#signal = undefined;
 		this.#energy = new Energy();
 		this.#counted = { meters: 0, liters: 0 };
@@ -403,6 +416,7 @@ export class DriveScene {
 			this.#signal = this.#signal?.side === what ? undefined : { side: what, since: this.#time };
 		else if (what === 'lights') this.turnLights();
 		else if (what === 'stability') this.setStability(!this.#stability);
+		else if (what === 'spare') this.changeWheel();
 		else if (what === 'page') this.page();
 		else if (what === 'trip') this.trip();
 		else this.#told.onpress(what);
@@ -416,8 +430,17 @@ export class DriveScene {
 		this.#game.car.stability = this.#stability = on;
 		this.#tell();
 	}
+	/** Where on the page to show the hedgehog that a wheel met, or nowhere. */
+	setFrame(element?: HTMLElement) {
+		this.#frameOf = element;
+	}
+	/** Puts the spare on, if the car stands and needs it. */
+	changeWheel() {
+		if (this.#paused || !this.#game.punctures.change()) return;
+		this.#tell();
+	}
 	#tell() {
-		const { phase, car, distance, trip, end } = this.#game;
+		const { phase, car, distance, trip, end, punctures } = this.#game;
 		const { state, engine, battery } = this.#energy;
 		this.#phase = phase;
 		this.#toldAt = this.#time;
@@ -443,7 +466,9 @@ export class DriveScene {
 			lights: this.#lights,
 			stability: this.#stability,
 			works: phase === 'driving' ? car.works : undefined,
-			police: this.#game.patrol.word
+			police: this.#game.patrol.word,
+			tire: punctures.tire && { ...punctures.tire, ready: punctures.ready },
+			offended: !!punctures.offended
 		});
 	}
 
@@ -556,7 +581,8 @@ export class DriveScene {
 			range: (left / clamp(trip.average ?? 6, 3, 15)) * 100,
 			kmh: car.kmh,
 			backward: car.backward,
-			burnt: liters
+			burnt: liters,
+			flat: this.#game.punctures.lamp
 		};
 	};
 	#pose() {
@@ -583,6 +609,7 @@ export class DriveScene {
 			'rear-axle-arm-swing@right': swing(rr, 7.9),
 			...(this.#wiper && { 'wiper-crank-turn': this.#wiper % 360 })
 		});
+		this.#spare?.step(car);
 	}
 	/** Which lamps are on. It only touches them when that changes. */
 	#shine() {
@@ -646,7 +673,10 @@ export class DriveScene {
 		const fast = car.kmh / REAL.topKmh;
 		const narrow = this.#size.width < this.#size.height;
 		this.#high += (ground - this.#high) * 0.2;
-		const shakes = this.#still ? 0 : TUNE.shake * under.snow * Math.min(car.kmh / 25, 1);
+		const flat = Math.max(...car.corners.map(({ air }) => 1 - air)) ** 2;
+		const shakes = this.#still
+			? 0
+			: TUNE.shake * Math.max(under.snow, flat * 0.4) * Math.min(car.kmh / 25, 1);
 		const [shakeX, shakeY] = [
 			Math.sin(this.#time * 47) * shakes,
 			Math.sin(this.#time * 61 + 1) * shakes
@@ -686,10 +716,80 @@ export class DriveScene {
 			camera.lookAt(x + sin * ahead, this.#high + at.high + this.#away * 0.5, z + cos * ahead);
 			camera.fov = mix(view, view + wider, fast) + (narrow ? 14 : 0);
 			camera.near = 0.4;
+			this.#look(camera);
 		}
 		// Eyes get used to the dark in there.
 		this.#renderer.toneMappingExposure = this.#inside ? 1.7 : 1.15;
 		camera.updateProjectionMatrix();
+	}
+	/** Beside a car that stands with a flat tire, and with its new one, it goes to look at that. */
+	#look(camera: PerspectiveCamera) {
+		const { car, phase, punctures, road } = this.#game;
+		const { tire } = punctures;
+		const looks =
+			tire &&
+			phase === 'driving' &&
+			car.pace < 0.3 &&
+			(tire.doing === 'spare' || punctures.changing || car.corners[tire.wheel].air < 0.4);
+		this.#visit = toward(this.#visit, looks ? 1 : 0, looks ? 0.012 : 0.03);
+		if (!tire || !this.#visit) return;
+		const { out, high, along } = TUNE.camera.visit;
+		const { x, y, z } = car.corners[tire.wheel];
+		const side = tire.wheel % 2 ? -1 : 1;
+		// From the car's end, so that one sees its corner too.
+		const way = tire.wheel < 2 ? along : -along;
+		const [sin, cos] = [Math.sin(car.heading), Math.cos(car.heading)];
+		const [px, pz] = [x + cos * side * out + sin * way, z - sin * side * out + cos * way];
+		const near = smooth(0, 1, this.#visit);
+		to.set(px, Math.max(y + high, height(road, px, pz) + 0.45), pz);
+		const was = camera.quaternion.clone();
+		camera.position.lerp(to, near);
+		const { position } = camera;
+		position.y = Math.max(position.y, height(road, position.x, position.z) + 0.45);
+		camera.lookAt(x, y + 0.42, z);
+		camera.quaternion.copy(was.slerp(camera.quaternion, near));
+		camera.fov = mix(camera.fov, 46, near);
+	}
+	/** The offended hedgehog from close by, over a corner of the picture. */
+	#closeUp() {
+		const one = this.#game.punctures.offended;
+		const box = one && this.#frameOf?.getBoundingClientRect();
+		if (!one || !box?.width) return;
+		const { car, road } = this.#game;
+		const canvas = this.#renderer.domElement.getBoundingClientRect();
+		const camera = this.#close;
+		camera.aspect = box.width / box.height;
+		camera.updateProjectionMatrix();
+		// On the car's side of it, since that's where it looks.
+		const [dx, dz] = [car.x - one.x, car.z - one.z];
+		const far = Math.hypot(dx, dz) || 1;
+		const [x, z] = [one.x + (dx / far) * 0.9, one.z + (dz / far) * 0.9];
+		const high = height(road, one.x, one.z, one);
+		camera.position.set(x, Math.max(high + 0.3, height(road, x, z) + 0.16), z);
+		camera.lookAt(one.x, high + 0.1, one.z);
+		camera.updateMatrixWorld();
+		const renderer = this.#renderer;
+		const exposure = renderer.toneMappingExposure;
+		renderer.toneMappingExposure = 1.9;
+		// All that's behind it is snow and sky. Leaving the woods out makes it cheap.
+		const others = [this.#forest.group, this.#root, this.#snow.mesh];
+		const shown = others.map(({ visible }) => visible);
+		for (const one of others) one.visible = false;
+		this.#sky.mesh.position.copy(camera.position);
+		const place = [
+			box.left - canvas.left,
+			canvas.bottom - box.bottom,
+			box.width,
+			box.height
+		] as const;
+		renderer.setViewport(...place);
+		renderer.setScissor(...place);
+		renderer.setScissorTest(true);
+		renderer.render(this.#scene, camera);
+		renderer.setScissorTest(false);
+		renderer.setViewport(0, 0, this.#size.width, this.#size.height);
+		others.forEach((one, k) => (one.visible = shown[k]));
+		renderer.toneMappingExposure = exposure;
 	}
 	#draw() {
 		const camera = this.#camera;
@@ -714,10 +814,12 @@ export class DriveScene {
 		const { car, ground } = this.#game;
 		if (this.#sound && !this.#paused) {
 			this.#sound.step(car, this.#loud);
+			this.#sound.tires(car);
 			this.#sound.plow(ground.snow * Math.min(car.kmh / 40, 1));
 			this.#sound.siren(this.#game.patrol.siren, this.#time);
 		}
 		this.#renderer.render(this.#scene, camera);
+		this.#closeUp();
 	}
 	#drawn = 0;
 	/** A device that can't keep up gets fewer pixels. */
@@ -754,6 +856,15 @@ export class DriveScene {
 		this.#draw();
 		this.#tell();
 		return this.where();
+	}
+	/** Puts one of these on the road, that far ahead of the front axle and to the left of the car's middle. Without a place, a wheel meets it soon. */
+	drop(kind: SpikeKind = 'hedgehog', ahead = 25, left = -REAL.track / 2) {
+		const { s, d, punctures } = this.#game;
+		punctures.add(kind, s + REAL.wheelbase + ahead, d + left);
+	}
+	/** Punctures one: front left, front right, rear left, rear right. */
+	puncture(wheel: number, by: SpikeKind = 'nails') {
+		this.#game.punctures.puncture(wheel, by);
 	}
 	/** Puts the car on that spot of the road, turned by that much to its left, and moving, in m/s. For tests of slides and hits. */
 	put(s: number, d: number, forward = 0, sideways = 0, turned = 0) {
@@ -792,6 +903,14 @@ export class DriveScene {
 			upright: car.upright,
 			drift: car.drift,
 			works: car.works,
+			tire: this.#game.punctures.tire,
+			lamp: this.#game.punctures.lamp,
+			spikes: this.#game.punctures.all.map(({ kind, doing, s: at, d: off }) => ({
+				kind,
+				doing,
+				ahead: at - s,
+				d: off
+			})),
 			hits: this.#game.hits,
 			dip: car.dip,
 			hubs,
@@ -881,6 +1000,7 @@ export class DriveScene {
 		this.#world?.dispose();
 		this.#odometer.keep();
 		this.#screens?.dispose();
+		this.#spare?.dispose();
 		this.#car?.dispose();
 		this.#sky.dispose();
 		this.#forest.dispose();

@@ -37,6 +37,7 @@ import {
 } from '../land';
 import { hash, mix, noise, smooth } from '../random';
 import { HALF, hills, type Road } from '../road';
+import { OFFENDED } from '../punctures';
 import { cover } from '../surface';
 import { icePicture, PORTAL, portal, windowPicture, yard, yule, yuleLights } from './plants';
 import { box, merge, paint, picture } from './shapes';
@@ -244,7 +245,9 @@ export class World {
 	step(all = false) {
 		const { s, road } = this.#game;
 		const nth = Math.floor(s / STRETCH);
-		const [from, to] = [nth - Math.ceil(BACK / STRETCH), nth + Math.ceil(FAR / STRETCH)];
+		// Somebody back there may be in the picture's corner.
+		const back = this.#game.punctures.offended ? OFFENDED : BACK;
+		const [from, to] = [nth - Math.ceil(back / STRETCH), nth + Math.ceil(FAR / STRETCH)];
 		for (const [key, one] of this.#stretches)
 			if (key < from || key > to) this.#drop(this.#stretches, key, one);
 		let made = 0;

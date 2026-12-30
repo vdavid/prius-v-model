@@ -14,7 +14,7 @@ import {
 	type Bone as BoneType,
 	type BufferGeometry
 } from 'three';
-import type { ElkForm, Game, Thing } from '../game';
+import type { ElkForm, Game } from '../game';
 import { clamp, hash, mix, noise, random, smooth, toward } from '../random';
 import { Flesh, type Limb } from './solid';
 
@@ -605,7 +605,7 @@ export class Elk {
 export { make as elkShape };
 
 /** How bright an eye shines back into the headlights: 0 to 1. */
-export function shines(game: Game, thing: Thing, lit: boolean) {
+export function shines(game: Game, thing: { box: { x: number; z: number } }, lit: boolean) {
 	const { x, z, heading } = game.car;
 	const [dx, dz] = [thing.box.x - x, thing.box.z - z];
 	const far = Math.hypot(dx, dz);

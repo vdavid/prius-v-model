@@ -13,7 +13,8 @@ export type Press =
 	| 'stability'
 	| 'page'
 	| 'trip'
-	| 'large';
+	| 'large'
+	| 'spare';
 const KEYS: Record<string, 'gas' | 'brake' | 'left' | 'right'> = {
 	ArrowUp: 'gas',
 	KeyW: 'gas',
@@ -35,6 +36,7 @@ const PRESSES: Record<string, Press> = {
 	KeyI: 'page',
 	KeyO: 'trip',
 	KeyZ: 'large',
+	KeyF: 'spare',
 	KeyP: 'pause',
 	Escape: 'pause',
 	Enter: 'again'
@@ -122,6 +124,7 @@ export class Controls {
 				[3, 'view'],
 				[2, 'lights'],
 				[1, 'stability'],
+				[8, 'spare'],
 				[9, 'pause'],
 				[0, 'again']
 			];

@@ -258,6 +258,8 @@ export interface Looks extends Shown {
 	lights: boolean;
 	/** Liters that all drives so far took. */
 	burnt: number;
+	/** Whether a tire has too little air. */
+	flat: boolean;
 }
 /** Seconds between two pictures of the arrows, and between any two when nobody looks. */
 const [OFTEN, RARELY] = [1 / 20, 1];
@@ -329,11 +331,11 @@ export class Screens {
 		this.#copy();
 	}
 	/** The clock, as the car has it: of twelve hours, with a colon that blinks each second. And its lamps. */
-	#right({ lights }: Looks, colon: boolean) {
+	#right({ lights, flat }: Looks, colon: boolean) {
 		const at = new Date();
 		const hour = at.getHours() % 12 || 12;
 		const clock = `${hour}${String(at.getMinutes()).padStart(2, '0')}`.padStart(4);
-		this.#clock?.show(`${clock}|${colon}|${lights}`, (pen) => {
+		this.#clock?.show(`${clock}|${colon}|${lights}|${flat}`, (pen) => {
 			pen.fillStyle = GROUND;
 			pen.fillRect(0, 0, SIDE.wide, SIDE.high);
 			[368, 450, 548, 628].forEach((x, k) => {
@@ -347,7 +349,9 @@ export class Screens {
 				[533, 164]
 			])
 				pen.fillRect(x - 8, y - 8, 16, 16);
-			// Lane warning, eco mode, and tire pressure are on in David's photos, and here they always are. The lamps' sign follows the lamps.
+			// Lane warning and eco mode are on in David's photos, and here they always are. The lamps' sign follows the lamps. Tire pressure is on
+			// in his photos too, but here it waits for a puncture. Then it's on without blinking, since blinking means that the system itself is
+			// broken (owner's manual, toyota-us-prius-v-my18 p481).
 			pen.lineCap = pen.lineJoin = 'round';
 			pen.strokeStyle = pen.fillStyle = GREEN;
 			pen.lineWidth = 11;
@@ -370,7 +374,7 @@ export class Screens {
 			if (lights) pen.stroke(new Path2D(LAMPS));
 			pen.strokeStyle = ORANGE;
 			pen.lineWidth = 8;
-			pen.stroke(new Path2D(TIRE));
+			if (flat) pen.stroke(new Path2D(TIRE));
 			pen.scale(FINE, FINE);
 		});
 	}

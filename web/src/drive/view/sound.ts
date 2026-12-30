@@ -8,10 +8,13 @@ export class Sound {
 	readonly #low = this.#context.createOscillator();
 	readonly #motor = this.#context.createOscillator();
 	readonly #levels: Record<
-		'engine' | 'motor' | 'air' | 'snow' | 'skid' | 'hiss' | 'siren',
+		'engine' | 'motor' | 'air' | 'snow' | 'skid' | 'hiss' | 'siren' | 'flap' | 'leak',
 		GainNode
 	>;
 	readonly #siren = this.#context.createOscillator();
+	/** Goes with the turns of the wheels. */
+	readonly #beat = this.#context.createOscillator();
+	#leaks = false;
 	readonly #tone = this.#context.createBiquadFilter();
 	readonly #air = this.#context.createBiquadFilter();
 
@@ -30,7 +33,9 @@ export class Sound {
 			snow: level(),
 			skid: level(),
 			hiss: level(),
-			siren: level()
+			siren: level(),
+			flap: level(),
+			leak: level()
 		};
 		// Far off and through glass, a siren has only its low part left.
 		const muffled = context.createBiquadFilter();
@@ -68,7 +73,18 @@ export class Sound {
 		band('lowpass', 210, 0.8).connect(this.#levels.snow);
 		band('bandpass', 1250, 5).connect(this.#levels.skid);
 		band('bandpass', 620, 0.7).connect(this.#levels.hiss);
-		for (const one of [this.#engine, this.#low, this.#motor, this.#siren, source]) one.start();
+		band('highpass', 2600, 0.6).connect(this.#levels.leak);
+		// A flat tire: dull noise that swells with each piece of it that slaps the road.
+		const flap = context.createGain();
+		flap.gain.value = 0.25;
+		band('lowpass', 260, 2.2).connect(flap).connect(this.#levels.flap);
+		const deep = context.createGain();
+		deep.gain.value = 0.9;
+		this.#beat.type = 'sawtooth';
+		this.#beat.frequency.value = 0;
+		this.#beat.connect(deep).connect(flap.gain);
+		for (const one of [this.#engine, this.#low, this.#motor, this.#siren, this.#beat, source])
+			one.start();
 	}
 	step(car: Driving, on: boolean) {
 		const { currentTime } = this.#context;
@@ -100,6 +116,21 @@ export class Sound {
 		set(this.#levels.skid.gain, 0.13 * loud(false));
 		set(this.#levels.hiss.gain, 0.2 * loud(true));
 		set(this.#all.gain, on ? 0.8 : 0);
+	}
+	/** Air that gets out, and then a tire that flaps. */
+	tires({ corners, kmh }: Driving) {
+		const { currentTime } = this.#context;
+		const set = (param: AudioParam, value: number) =>
+			param.setTargetAtTime(value, currentTime, 0.06);
+		const flat = Math.max(...corners.map(({ air, load }) => (load ? 1 - air : 0)));
+		// It hisses less and less.
+		const leaks = corners.find((one) => one.leaks && one.air > 0);
+		set(this.#levels.leak.gain, leaks ? 0.01 + 0.09 * leaks.air : 0);
+		if (leaks && !this.#leaks) this.thud(0.15);
+		this.#leaks = !!leaks;
+		// The wheel goes around once in some 2 m, and it slaps twice.
+		set(this.#beat.frequency, kmh / 3.6);
+		set(this.#levels.flap.gain, 0.5 * flat ** 2 * Math.min(kmh / 18, 1));
 	}
 	/** A dull thud, from 0 to 1. */
 	thud(hard: number) {

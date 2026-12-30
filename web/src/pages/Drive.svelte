@@ -6,6 +6,8 @@
 	import type { Manifest } from '../facts';
 	import Icon from '../ui/Icon.svelte';
 	import Police from '../drive/Police.svelte';
+	import Tire from '../drive/Tire.svelte';
+	import { fade } from 'svelte/transition';
 
 	const BEST = 'drive-best';
 	/** Browsers may forbid keeping things, and then there's no best run. */
@@ -53,7 +55,8 @@
 		house: 'That was somebody’s house',
 		bales: 'That was hay, so at least it was soft',
 		roll: 'That was the wrong way up',
-		stuck: 'That was a lot of snow'
+		stuck: 'That was a lot of snow',
+		flat: 'That was one tire too many'
 	};
 	const LIGHTS: Record<State['lights'], string> = {
 		off: 'Lights off',
@@ -62,6 +65,11 @@
 		high: 'High beams'
 	};
 	const HELPS = { abs: 'ABS works', stability: 'Stability control works' };
+	/** Tells the scene where the hedgehog's picture goes. */
+	function glimpse(element: HTMLElement) {
+		scene?.setFrame(element);
+		return () => scene?.setFrame();
+	}
 	/** Lets the scene draw the car's display once more, on this canvas. */
 	function mirror(canvas: HTMLCanvasElement) {
 		scene?.mirror(canvas);
@@ -156,6 +164,11 @@
 			<progress max={load.all} value={load.loaded}></progress>
 		</div>
 	{:else}
+		{#if now?.tire?.doing === 'changing'}
+			<p class="dark" role="status" transition:fade={{ duration: 500 }}>
+				<Icon name="tool" size={30} />A quarter of an hour in the cold later
+			</p>
+		{/if}
 		<div class="top">
 			<p>
 				<b>{km(now?.distance ?? 0)}</b> km
@@ -271,13 +284,22 @@
 			</section>
 		{/if}
 
-		{#if phase === 'driving' && !paused && now?.police}<Police word={now.police} />{/if}
+		{#if now?.offended}
+			<div class="glimpse" {@attach glimpse} aria-hidden="true"></div>
+		{/if}
+		{#if phase === 'driving' && !paused}
+			{#if now?.police}
+				<Police word={now.police} />
+			{:else if now?.tire}
+				<Tire tire={now.tire} kmh={now.kmh} change={() => scene?.changeWheel()} />
+			{/if}
+		{/if}
 		{#if phase === 'ready'}
 			<div class="card">
 				<h2>Out into the evening</h2>
 				<p>
-					Stay on the road, and mind snow, ice, trucks, roadworks, and elk. Without stability
-					control the car slides more.
+					Stay on the road, and mind snow, ice, trucks, roadworks, elk, and hedgehogs. Without
+					stability control the car slides more.
 				</p>
 				<p class="tip">
 					Or play the game that Prius owners love: get the average down. Ease off early, brake
@@ -293,7 +315,7 @@
 				</p>
 				<p class="keys">
 					<kbd>L</kbd> for the lights, <kbd>T</kbd> for stability control, <kbd>M</kbd> for sound,
-					<kbd>P</kbd> to pause.
+					<kbd>F</kbd> to change a flat tire, <kbd>P</kbd> to pause.
 				</p>
 				<p class="touch">Slide a finger over the picture to steer. The pedals are on the right.</p>
 			</div>
@@ -301,7 +323,11 @@
 			<div class="card" role="status">
 				<h2>{ENDS[now.end ?? 'car']}</h2>
 				<p>
-					Everyone’s fine. You drove {km(now.distance)} km{now.average === undefined
+					Everyone’s fine{now.end === 'flat' && now.tire?.by === 'hedgehog'
+						? ', the hedgehog too'
+						: ''}.
+					{now.end === 'flat' ? 'There’s only one spare.' : ''} You drove {km(now.distance)} km{now.average ===
+					undefined
 						? ''
 						: ` on ${now.average.toFixed(1)} l/100 km, estimated`}.
 					{#if now.distance > before && before}That’s your longest so far.{/if}
@@ -339,6 +365,29 @@
 		width: 100%;
 		height: 100%;
 		touch-action: none;
+	}
+	/* While somebody changes a wheel. */
+	.dark {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 14px;
+		background: #06080b;
+		color: var(--quiet);
+		font-size: 22px;
+	}
+	/* The scene draws in it. */
+	.glimpse {
+		position: absolute;
+		top: calc(var(--head) + 58px);
+		left: clamp(16px, 2.4vw, 28px);
+		width: clamp(150px, 22vw, 330px);
+		aspect-ratio: 1.5;
+		box-shadow: 0 0 0 3px var(--glass);
+		pointer-events: none;
 	}
 	.unseen {
 		position: absolute;
@@ -675,6 +724,16 @@
 		}
 		.inside .card {
 			top: max(24%, calc(var(--head) + 168px));
+		}
+	}
+	/* The words about the tire need that room. */
+	@media (max-width: 1240px) {
+		.glimpse {
+			top: auto;
+			bottom: 214px;
+		}
+		.inside .glimpse {
+			display: none;
 		}
 	}
 	/* Held upright, the wheel is as wide as the picture, so the display takes the bar's place. */

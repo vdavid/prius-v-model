@@ -56,6 +56,10 @@ const REACH: Record<SpikeKind, [number, number]> = {
 };
 /** Seconds: until the new wheel is on, and until one drives again. The page is dark in between. */
 export const CHANGE = { on: 1.2, done: 2.3 };
+/** An offended hedgehog, and the land around it, stays until it's that far behind, in m. */
+export const OFFENDED = 230;
+/** How fast a rolling ball gets slower, in m/s². */
+export const SLOWS = 3.4;
 /** The pressure lamp comes on below that share of the air. Toyota gives no number, and US rules ask for 0.75. */
 const LOW = 0.75;
 
@@ -82,6 +86,14 @@ export class Punctures {
 	/** Whether the car's lamp for low pressure is on. It stays on without blinking: blinking means that the system itself is broken (owner's manual). */
 	get lamp() {
 		return this.#game.car.corners.some(({ air, spare }) => !spare && air < LOW);
+	}
+	/** A hedgehog that has something to say about a wheel, until it's on its way. */
+	get offended() {
+		if (this.#game.phase !== 'driving' || this.changing) return;
+		return this.all.find(
+			({ kind, pricked, doing, since }) =>
+				kind === 'hedgehog' && pricked && !(doing === 'leaves' && since > 4)
+		);
 	}
 	/** Whether somebody is changing the wheel right now. */
 	get changing() {
@@ -196,7 +208,10 @@ export class Punctures {
 		}
 		this.#were = car.corners.map(({ x, z }) => ({ x, z }));
 		const many = this.all.length;
-		this.all = this.all.filter((one) => one.s > s - 60 && Math.abs(one.d) < 24);
+		const { offended } = this;
+		this.all = this.all.filter(
+			(one) => one.s > s - (one === offended ? OFFENDED : 60) && Math.abs(one.d) < 24
+		);
 		if (many !== this.all.length) this.version++;
 	}
 	#meet(one: Spike) {
@@ -219,6 +234,7 @@ export class Punctures {
 				if (one.kind !== 'hedgehog') return;
 				// Out from under the car, and a bit along with it.
 				const side = k % 2 ? -1 : 1;
+				one.rolled = { s: 0, d: 0 };
 				one.shove = { s: car.speed * 0.12, d: side * 3.6 };
 				one.curl = 1;
 				this.#do(one, 'rolls');
@@ -260,11 +276,11 @@ export class Punctures {
 			case 'curls':
 				if (scared) one.since = 0;
 				// One that has met a wheel has something to say first.
-				if (one.since > 1.6) this.#do(one, one.pricked ? 'sulks' : 'sniffs');
+				if (one.since > (one.pricked ? 0.8 : 1.6)) this.#do(one, one.pricked ? 'sulks' : 'sniffs');
 				break;
 			case 'rolls': {
 				const quick = Math.hypot(one.shove.s, one.shove.d);
-				const less = Math.max(quick - 3.4 * dt, 0) / Math.max(quick, 1e-6);
+				const less = Math.max(quick - SLOWS * dt, 0) / Math.max(quick, 1e-6);
 				for (const to of ['s', 'd'] as const) {
 					one.shove[to] *= less;
 					one[to] += one.shove[to] * dt;

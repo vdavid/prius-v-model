@@ -10,6 +10,7 @@ import {
 } from 'three';
 import type { Driving } from '../driving';
 import { clamp, mix } from '../random';
+import { REAL } from '../real';
 import { TUNE } from '../tune';
 
 /** How many pieces of track stay, for all wheels together, and how long one is, in meters. */
@@ -66,7 +67,7 @@ export class Tracks {
 			const far = Math.hypot(dx, dz);
 			if (from && far < LONG) return;
 			// A wheel that goes sideways leaves a wider one.
-			const wide = WIDE * (1 + 0.5 * slid);
+			const wide = (wheel.spare ? REAL.spare.wide / 2 : WIDE) * (1 + 0.5 * slid);
 			const [ax, az] = [(dz / far) * wide, (-dx / far) * wide];
 			const high = (x: number, z: number) => wheel.y + under.dx * x + under.dz * z + 0.012;
 			const ends = [
