@@ -15,9 +15,9 @@ from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
 import bay  # noqa: E402
-from bay import bolts, drum, hose, mount, part, screwed, toward  # noqa: E402
+from bay import bolts, drum, hose, mount, part, rod, screwed, toward, vessel  # noqa: E402
 from engine import SPACING, in_car as engine_at  # noqa: E402
-from kit import Geo, begin, box, cast, circle, fastener, fillet, finish, frame, lathe, loft, node, rect, revolve, size, slab, spline, tube  # noqa: E402
+from kit import Geo, begin, box, carve, cast, circle, fastener, fillet, finish, frame, lathe, loft, node, rect, revolve, size, slab, spline, tube  # noqa: E402
 
 V = Vector
 UP, DOWN = V((0, 1, 0)), V((0, -1, 0))
@@ -33,11 +33,11 @@ PORTS = [P(SPACING * k, -138, FACE) for k in range(4)]
 size({'wide': 381, 'high': 333, 'deep': 183}, 'published', 'the manifold\'s box, from a dealer: an upper limit')
 JOINT = size(V((18, 462, 1258)), 'guessed', 'where manifold and front pipe meet: over the steering rack, ± 40')
 LEAN = V((-0.06, -0.62, -0.78)).normalized()
-RECIRC = V((124, 701, 1232))  # the exhaust gas cooler's end, from assemblies/intake
+RECIRC = V((124.2, 701.9, 1245))  # the exhaust gas cooler's end, from assemblies/intake
 
 # The front pipe's line. Across and along the car it's from two photos (± 12), its heights are a guess (± 35).
 FIRST = [JOINT + LEAN * 14, JOINT + LEAN * 158]
-ELBOW = [FIRST[1], V((0, 316, 1068)), V((-24, 268, 1010)), V((-48, 247, 958))]
+ELBOW = [FIRST[1], V((0, 316, 1068)), V((-22, 272, 1016)), V((-43, 251, 984)), V((-48, 247, 950))]
 SECOND = (V((-48, 247, 960)), V((-49, 245, 812)))
 UNIT = size({'front': 752, 'rear': 498, 'left': 62, 'right': -97, 'low': 180, 'high': 306}, 'measured', 'the heat recovery\'s length and width, ± 10. Its height is a guess')
 MUFF = size({'front': 490, 'rear': 272, 'x': -22, 'y': 246, 'r': 73}, 'measured', 'the big can: ± 8')
@@ -61,6 +61,17 @@ def can(geo, mat, a, b, rows, n=48):
     """Rings of (radius, share of the way from a to b)."""
     way = V(b) - V(a)
     return lathe(geo, mat, [(max(r, 0.01), way.length * t) for r, t in rows], toward(a, way, ALONG if abs(way.normalized().x) < 0.9 else UP), n)
+
+
+def closed_can(a, b, rows, by=0.0, over=0.0, n=48):
+    """The same as a closed shape, `by` mm thinner all around and `over` mm longer at both ends: a can's outside, or its room."""
+    way = V(b) - V(a)
+    long = way.length
+    line = [(max(r - by, 0.5), long * t) for r, t in rows]
+    return revolve(Geo(), STEEL, [(0, -over), (line[0][0], -over), *line, (line[-1][0], long + over), (0, long + over)], toward(a, way, ALONG if abs(way.normalized().x) < 0.9 else UP), n)
+
+
+SKIN = size(1.5, 'guessed', 'how thick pipes and cans are: 1.2 to 2 is usual')
 
 
 def ears(geo, mat, at, out, across, r, reach, thick, hole=5.5):
@@ -99,31 +110,41 @@ def around_ports(grow=0):
     return fillet([V((p.x, p.y * _s)) for p in top + low], 4, 2)
 
 
-def port_holes(r=16.5):
+def port_holes(r=15.2):
     return [[V((p.x * 1.18 + SPACING * k, p.y)) for p in map(V, circle(0, 0, r, 28))] for k in range(4)] + [circle(x, y * _s, 4.6, 14) for x, y in STUDS]
 
 
 CUP = JOINT - LEAN * 74  # where the four pipes have become one
 
 
+TO_COOLER = V((0.044, 0.288, 0.957)).normalized()
+
+
 def manifold():
     g = Geo()
-    slab(g, IRON, around_ports(), 11, FLAT @ Matrix.Translation((0, 0, 1.4)), port_holes(), 1.2)
-    shapes = []
+    slab(g, IRON, around_ports(), 11.2, FLAT @ Matrix.Translation((0, 0, 1.2)), port_holes(), 1.2)
+    shapes, cuts = [], []
     n = 24
     for k, port in enumerate(PORTS):
         start = port + AWAY * 8
         end = CUP + V((-20 + 13 * k, 6 - 3 * abs(k - 1.5), 8 - 4 * k)) - LEAN * 18
         line = [start, start + AWAY * 34 + UPWARD * -2, start.lerp(end, 0.5) + AWAY * (46 - 6 * abs(k - 1.5)) - UPWARD * 6, end, end + LEAN * 36]
-        shapes.append(tube(Geo(), IRON, line, 19, 7, n))
-    shapes.append(can(Geo(), IRON, CUP - LEAN * 26, JOINT - LEAN * 6, [(8, 0), (34, 0.05), (39, 0.3), (36, 0.6), (30, 0.85), (30, 1)], 32))
+        shapes.append(rod(line, 38, 7, n))
+        cuts.append(rod([start - AWAY * 12, *line], 30, 7, n, 1))
+    whole = [(8, 0), (34, 0.05), (39, 0.3), (36, 0.6), (30, 0.85), (30, 1)]
+    shapes.append(closed_can(CUP - LEAN * 26, JOINT - LEAN * 6, whole, n=32))
+    cuts.append(closed_can(CUP - LEAN * 20, JOINT - LEAN * 6, [(26, 0), (32, 0.1), (33.5, 0.3), (31, 0.6), (26, 0.85), (26, 1)], 0, 0, 32))
+    cuts.append(closed_can(JOINT - LEAN * 10, JOINT + LEAN * 8, [(26, 0), (26, 1)], 0, 0, 32))
     # The branch that leads exhaust gas back, and lugs for the shields and the stay.
-    branch = [CUP - LEAN * 2 + V((14, 0, 0)), CUP + V((66, 40, -8)), CUP + V((92, 104, -4)), RECIRC + V((-1, -22, -2)), RECIRC + V((0, -4, 2))]
-    shapes.append(tube(Geo(), IRON, branch, 12, 6, 20))
+    branch = [CUP - LEAN * 2 + V((14, 0, 0)), CUP + V((66, 40, -8)), CUP + V((92, 104, -4)), RECIRC - TO_COOLER * 24 + V((0, -8, 0)), RECIRC - TO_COOLER * 8, RECIRC - TO_COOLER * 1.6]
+    shapes.append(rod(branch, 24, 6, 20))
+    cuts.append(rod(branch, 17, 6, 20, 3))
     for spot, way in LUGS:
         shapes.append(drum(Geo(), IRON, V(spot) - V(way) * 30, way, 8.5, 29.5, 1, 14))
-    cast(g, IRON, shapes, 26000, (), 1.8, 4)
-    slab(g, IRON, fillet([(-30, -9), (-13, -17), (13, -17), (30, -9), (30, 9), (13, 17), (-13, 17), (-30, 9)], 6), 8, toward(RECIRC, (0, 0.12, 1), ALONG) @ Matrix.Translation((0, 0, -10)), [circle(0, 0, 10, 20), circle(20, 0, 4.4, 12), circle(-20, 0, 4.4, 12)], 0.8)
+    cast(g, IRON, shapes, 26000, cuts, 1.8, 3)
+    slab(g, IRON, fillet([(-30, -9), (-13, -17), (13, -17), (30, -9), (30, 9), (13, 17), (-13, 17), (-30, 9)], 6), 8, toward(RECIRC, TO_COOLER, ALONG) @ Matrix.Translation((0, 0, -8.4)), [circle(0, 0, 10, 20), circle(20, 0, 4.4, 12), circle(-20, 0, 4.4, 12)], 0.8)
+    # The gasket to the exhaust gas cooler.
+    revolve(g, 'steel-bare', [(9, -3), (18, -3), (18, 2.6), (9, 2.6)], toward(RECIRC, TO_COOLER, ALONG), 28)
     ears(g, IRON, JOINT - LEAN * 9, LEAN, ALONG, 27, 47, 9)
     # The seat that the ring presses on.
     revolve(g, 'iron-machined', [(27, -1), (32, -1), (30, 6), (27, 6)], toward(JOINT, LEAN, ALONG), 40)
@@ -139,7 +160,7 @@ LUGS = [(p, UPWARD) for p in TOPS] + [(p, DOWN) for p in BELOW]
 def gasket():
     g = Geo()
     m = 'steel-bare'
-    slab(g, m, around_ports(1.5), 1.2, FLAT, port_holes(17.5), 0.1)
+    slab(g, m, around_ports(1.5), 2, FLAT, port_holes(16), 0.1)
     for k in range(4):
         revolve(g, m, [(20.5, 1.1), (22, 1.1), (21.6, 1.5), (20.9, 1.5)], FLAT @ Matrix.Translation((SPACING * k, 0, 0)), 36)
     return g
@@ -209,38 +230,56 @@ def front_pipe():
     a, b = FIRST
     pins = ears(g, STEEL, a + LEAN * 2, LEAN, ALONG, 24, 47, 9)
     revolve(g, STEEL, [(23, -2), (24.5, -2), (31, 6), (24.5, 12), (23, 12)], toward(a, LEAN, ALONG), 40)
-    # The first can leans down from the engine. Bands of beads hold what's in it.
-    can(g, STEEL, a, b, [(24, 0), (24, 0.08), (34, 0.13), (51, 0.24), (52.5, 0.27), (52.5, 0.44), (50.8, 0.46), (52.5, 0.48), (52.5, 0.62), (50.8, 0.64), (52.5, 0.66), (52.5, 0.83), (50, 0.86), (40, 0.97), (38, 1)])
-    hose(g, [a.lerp(b, 0.96), *ELBOW[1:]], 74, 1.6, STEEL, 6, 36)
+    # The first can leans down from the engine. Bands of beads hold what's in it. All cans are empty here: the ceramics that clean the gas aren't drawn.
+    solids, rooms = [], []
+
+    def hollow(a, b, rows, over=0.0, n=48):
+        solids.append(closed_can(a, b, rows, n=n))
+        rooms.append(closed_can(a, b, rows, SKIN, over, n))
+
+    def pipe(points, outer, step, n, over=2.0):
+        solids.append(rod(points, outer, step, n))
+        rooms.append(rod(points, outer - 2 * SKIN, step, n, over))
+
+    hollow(a, b, [(24, 0), (24, 0.08), (34, 0.13), (51, 0.24), (52.5, 0.27), (52.5, 0.44), (50.8, 0.46), (52.5, 0.48), (52.5, 0.62), (50.8, 0.64), (52.5, 0.66), (52.5, 0.83), (50, 0.86), (40, 0.97), (38, 1)], 4)
+    pipe([a.lerp(b, 0.96), *ELBOW[1:]], 74, 6, 36)
     c, d = SECOND
-    can(g, STEEL, c + V((0, 0, 14)), d, [(37, 0), (38, 0.05), (50, 0.12), (51.5, 0.14), (51.5, 0.46), (50, 0.48), (51.5, 0.5), (51.5, 0.86), (50, 0.88), (37, 0.98), (36, 1)])
-    can(g, STEEL, d + V((0, 0, 3)), V((-46, 244, UNIT['front'] - 4)), [(37, 0), (37, 0.55), (40, 0.6), (40, 0.75), (37, 0.8), (38, 1)])
-    # Where the exhaust gas warms the coolant: a way straight through, and an exchanger beside it.
+    # The seam where the bend goes into the second can.
+    solids.append(closed_can((-48, 247, 996), (-48, 247, 946), [(38, 0), (39.8, 0.1), (39.8, 0.9), (38, 1)]))
+    hollow(c + V((0, 0, 14)), d, [(37, 0), (38, 0.05), (50, 0.12), (51.5, 0.14), (51.5, 0.46), (50, 0.48), (51.5, 0.5), (51.5, 0.86), (50, 0.88), (37, 0.98), (36, 1)], 3)
+    hollow(d + V((0, 0, 3)), V((-46, 244, UNIT['front'] - 4)), [(37, 0), (37, 0.55), (40, 0.6), (40, 0.75), (37, 0.8), (38, 1)], 3)
+    # Where the exhaust gas warms the coolant: a way straight through, and an exchanger beside it. How it's built inside is plausible, not known: one flat box of water in the gas.
     f = toward((0, 0, UNIT['front']), (0, 0, -1), ALONG)
     side = 1 if (f.to_3x3() @ UP).y > 0 else -1
     long = UNIT['front'] - UNIT['rear']
     mid, half = (UNIT['left'] + UNIT['right']) / 2, (UNIT['left'] - UNIT['right']) / 2
     height, tall = (UNIT['low'] + UNIT['high']) / 2, (UNIT['high'] - UNIT['low']) / 2
     at = lambda z, w, h, cx=mid, cy=height: [f @ V((cx + x, side * cy + y, z)) for x, y in oval(w, h, 56, 2.8)]
-    loft(g, STEEL, [at(-8, 34, 34, -46, 244), at(2, half - 6, tall - 6), at(6, half, tall), at(20, half, tall), at(24, half - 4, tall - 4), at(long - 34, half - 4, tall - 4), at(long - 30, half, tall), at(long - 8, half, tall), at(long, 66, 64, MUFF['x'], MUFF['y'])])
+    ends_ = lambda by: ([at(-8, 34, 34, -46, 244), at(2, half - 6, tall - 6)] if not by else [at(-14, 32, 32, -46, 244), at(-5, 32, 32, -46, 244), at(4.2, half - 9, tall - 9)])
+    unit = lambda by: loft(Geo(), STEEL, [*ends_(by), at(6, half - by, tall - by), at(20, half - by, tall - by), at(24, half - 4 - by, tall - 4 - by), at(long - 34, half - 4 - by, tall - 4 - by), at(long - 30, half - by, tall - by), at(long - 8 - by, half - by, tall - by), *([at(long, 66, 64, MUFF['x'], MUFF['y'])] if not by else [at(long - 2, 63, 61, MUFF['x'], MUFF['y']), at(long + 6, 63, 61, MUFF['x'], MUFF['y'])])])
+    core_ = lambda by: box(Geo(), STEEL, 16 + by, 47 - by, 205 + by, 281 - by, 536 + by, 712 - by, 0)
+    inlet = [(38, 230, 636), (50, 232, 640), (74, 238, 664), (88, 250, 720), (90, 258, 780), (90, 262, 842)]
+    post = lambda r, a_, b_: revolve(Geo(), STEEL, [(0, a_), (r, a_), (r, b_), (0, b_)], toward((40, 0, 640), UP), 20)
+    solids += [unit(0), rod(inlet, 17, 5, 18), post(12.5, 276, UNIT['high'] + 6)]
+    rooms.append(carve(Geo(), STEEL, [unit(SKIN)], [core_(0), rod(inlet, 17, 5, 18), post(12.5, 270, 320)]))
+    water = [core_(1.5), rod(inlet, 14, 5, 18, 2), post(7.5, 270, UNIT['high'] + 1.5), post(9.9, UNIT['high'] + 1, UNIT['high'] + 8)]
+    m = MUFF
+    hollow((m['x'], m['y'], m['front'] + 10), (MIDDLE[0][0], MIDDLE[0][1], MIDDLE[0][2] - 4), [(66, 0), (71, 0.01), (74.5, 0.02), (74.5, 0.06), (72, 0.08), (m['r'], 0.1), (m['r'], 0.66), (70, 0.69), (30, 0.965), (25, 0.98), (25, 1)], 0, 64)
+    pipe([*MIDDLE, MEET - BACK * 3], TUBE, 9, 32)
+    vessel(g, STEEL, solids, [*rooms, *water], sharp=35)
     box(g, STEEL, -4, 57, UNIT['low'] - 9, UNIT['low'] + 34, 554, 699, 5, 3)
     for z in (572, 681):
         box(g, STEEL, -6, 59, UNIT['low'] - 11, UNIT['low'] + 30, z - 4, z + 4, 2)
     for k in range(3):
         tube(g, STEEL, [(-30 - 20 * k, UNIT['low'] + 3 + 5 * k, 712), (-30 - 20 * k, UNIT['low'] + 1 + 5 * k, 640), (-24 - 20 * k, UNIT['low'] + 3 + 5 * k, 560)], 4, 8, 10)
-    # Water in, along its left side. Water out leaves on top, by a pipe of its own.
-    hose(g, [(50, 232, 640), (74, 238, 664), (88, 250, 720), (90, 258, 780), (90, 262, 842)], 15, 1.2, STEEL, 5, 18)
     seat = V((8, UNIT['high'] - 3, 566))
     drum(g, STEEL, seat, UP, 24, 10)
-    drum(g, STEEL, (40, UNIT['high'] - 14, 640), UP, 11, 20)
     # The plate that carries the front hangers' rods.
-    slab(g, STEEL, fillet([(-162, 18), (-128, 64), (-92, 78), (52, 78), (88, 60), (118, 14), (96, 8), (62, 44), (-106, 44), (-140, 10)], 5), 3, toward((0, 200, 496), (0, 0, 1), ALONG) if (toward((0, 0, 0), (0, 0, 1), ALONG).to_3x3() @ V((0, 1, 0))).y > 0 else toward((0, 200, 496), (0, 0, 1), ALONG), bevel=0.6)
+    plate = slab(Geo(), STEEL, fillet([(-162, 18), (-128, 64), (-92, 78), (52, 78), (88, 60), (118, 14), (96, 8), (62, 44), (-106, 44), (-140, 10)], 5), 3, toward((0, 200, 496), (0, 0, 1), ALONG), bevel=0.6)
+    carve(g, STEEL, [plate], [closed_can((MUFF['x'], MUFF['y'], 520), (MUFF['x'], MUFF['y'], 470), [(65.5, 0), (65.5, 1)])])
     for x in (1, -1):
         w = 110 if x > 0 else -152
         tube(g, STEEL, [(w, 220, 498), (w + 14 * x, 224, 520), (w + 22 * x, 236, 552), (w + 22 * x, 237, 594)], 5, 5, 14)
-    m = MUFF
-    can(g, STEEL, (m['x'], m['y'], m['front'] + 10), (MIDDLE[0][0], MIDDLE[0][1], MIDDLE[0][2] - 4), [(66, 0), (71, 0.01), (74.5, 0.02), (74.5, 0.06), (72, 0.08), (m['r'], 0.1), (m['r'], 0.66), (70, 0.69), (30, 0.965), (25, 0.98), (25, 1)], 64)
-    hose(g, MIDDLE, TUBE, 1.5, STEEL, 9, 32)
     for k, z in ((2, 0), (6, 0)):
         p, way = V(MIDDLE[k]), (V(MIDDLE[k + 1]) - V(MIDDLE[k - 1])).normalized()
         revolve(g, STEEL, [(TUBE / 2 - 0.2, -5), (TUBE / 2 + 1.6, -2.5), (TUBE / 2 + 1.6, 2.5), (TUBE / 2 - 0.2, 5)], toward(p, way), 32)
@@ -254,22 +293,24 @@ def front_pipe():
 
 
 def tail_ring():
-    return revolve(Geo(), 'paint-black', [(21, 0), (24.5, 0), (28.5, 5), (28, 10), (25, 13), (21, 13)], toward(MEET - BACK * 1, BACK, ALONG), 40)
+    return revolve(Geo(), 'paint-black', [(21, -1.5), (25.5, -1.5), (29.6, 5), (29.4, 10.5), (25.5, 13.5), (21, 13.5)], toward(MEET - BACK * 1, BACK, ALONG), 40)
 
 
 def tail_pipe():
     g = Geo()
     ears(g, STEEL, MEET + BACK * 11, BACK, ALONG, TUBE / 2, 44, 9)
     revolve(g, STEEL, [(TUBE / 2 - 1, 0), (28, 0), (29, 3), (TUBE / 2 + 0.8, 12), (TUBE / 2 - 1, 12)], toward(MEET + BACK * 9, BACK, ALONG), 36)
-    hose(g, [MEET + BACK * 12, *TAIL], TUBE, 1.5, STEEL, 7, 32)
+    way = [MEET + BACK * 12, *TAIL]
     s = SILENCER
     row = lambda z, by, dx=0: [V((s['x'] + dx + x, s['y'] + y, z)) for x, y in oval(s['half'] - by, s['tall'] - by, 72, 2.35)]
     a, b = s['front'], s['rear']
-    loft(g, STEEL, [row(a + 6, 56), row(a + 5, 26), row(a - 1, 12), row(a + 3, 5), row(a + 3, 0), row(a - 10, -1.2), row(a - 13, 0), row(b + 13, 0), row(b + 10, -1.2), row(b - 3, 0), row(b - 3, 5), row(b + 1, 12), row(b - 5, 26), row(b - 6, 56)])
+    can_ = lambda t: loft(Geo(), STEEL, [row(a + 6 - t, 56), row(a + 5 - t, 26), row(a - 1 - t, 12 + t), row(a + 3 - 2 * t, 5 + t), row(a + 3 - 3 * t, t), row(a - 10, t - 1.2), row(a - 13, t), row(b + 13, t), row(b + 10, t - 1.2), row(b - 3 + 3 * t, t), row(b - 3 + 2 * t, 5 + t), row(b + 1 + t, 12 + t), row(b - 5 + t, 26), row(b - 6 + t, 56)])
+    end = [V((END[0].x, END[0].y, END[0].z)), *END[1:]]
+    # Its chambers aren't drawn: it's one empty room.
+    vessel(g, STEEL, [rod(way, TUBE, 7, 32), can_(0), rod(end, TUBE + 1, 6, 32)], [rod(way, TUBE - 2 * SKIN, 7, 32, 14), can_(SKIN), rod(end, TUBE + 1 - 2 * SKIN, 6, 32, 8)], sharp=35)
     # The seam along its top.
     box(g, STEEL, s['x'] + 20, s['x'] + 34, s['y'] + s['tall'] - 3.5, s['y'] + s['tall'] - 0.2, b + 16, a - 16, 0.6)
     line = spline(END, 6)
-    hose(g, END, TUBE + 1, 1.5, STEEL, 6, 32)
     # Its end is cut at a slant and turns down.
     tip, n = line[-1], 36
     rows = []
@@ -325,7 +366,7 @@ def actuator():
 
 def bypass():
     y = UNIT['high'] + 9
-    return hose(Geo(), [(40, y - 2, 640), (42, y + 12, 652), (48, y + 14, 690), (62, y + 6, 750), (74, y - 2, 810), (76, y - 4, 860)], 15, 1.2, STEEL, 5, 18)
+    return hose(Geo(), [(40, y - 5, 640), (40, y + 3, 640), (41.5, y + 12, 647), (46, y + 17, 664), (54, y + 16, 710), (64, y + 11, 762), (72, y + 9, 808), (75, y + 10.5, 838), (76.5, y + 12.5, 866)], 19.6, 1.7, STEEL, 4, 20)
 
 
 def actuator_shield():
@@ -384,7 +425,7 @@ def draw():
     seats = toward((8, y + 7, 566), UP, ALONG)
     bolts('heat-recovery-actuator-bolt', root, [seats @ V(p) for p in ((-20, -10, 0), (20, -13, 0), (4, 20, 0))], UP, 'bolt-9155180616', way=[0, 0.12, 0])
     part('heat-recovery-pipe', root, (42, y, 652), bypass(), out=[0.05, 0.08, 0.05])
-    part('heat-recovery-pipe-gasket', root, (40, y, 640), revolve(Geo(), RUBBER, [(7.6, y - 2.5), (10, y - 2.5), (10, y), (7.6, y)], toward((40, 0, 640), UP), 24), out=[0.02, 0.03, 0])
+    part('heat-recovery-pipe-gasket', root, (40, y, 640), revolve(Geo(), RUBBER, [(9.4, y - 4), (11.6, y - 4), (11.6, y - 0.6), (9.4, y - 0.6)], toward((40, 0, 640), UP), 24), out=[0.02, 0.03, 0])
     part('heat-recovery-shield', root, (-8, y + 30, 566), actuator_shield(), out=[0, 0.17, 0])
     part('tail-pipe-gasket', root, MEET, tail_ring(), out=[0, -0.32, -0.05])
     part('tail-pipe', root, (SILENCER['x'], SILENCER['y'], -1700), tail_pipe(), out=[0, -0.12, -0.35])

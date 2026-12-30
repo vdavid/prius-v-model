@@ -180,7 +180,7 @@ function slits(grid, things, boxes, rooms, cubes, most = 60, but = new Set()) {
  * `line` to the other. When it's open and tight, a row of big cubes is opened along it, walled in, so that the rest of the test runs through it.
  * `liters`: what it holds.
  */
-function narrow(grid, things, boxes, { in: part, line, voxel, r = 8, inRoom = 0 }) {
+function narrow(grid, things, boxes, { in: part, line, voxel, r = 8, inRoom = 0, mouth = 2.5 * grid.h + r / 2 }) {
 	const wanted = things.filter(({ name }) => [part].flat().some((one) => (one.endsWith('*') ? name.startsWith(one.slice(0, -1)) : name === one)));
 	const spots = [], steps = Math.max(8, r * 1.5);
 	line.slice(1).forEach((b, k) => { const a = line[k], n = Math.max(1, Math.ceil(Math.hypot(...b.map((v, i) => v - a[i])) / steps)); for (let i = k ? 1 : 0; i <= n; i++) spots.push(a.map((v, j) => v + ((b[j] - v) * i) / n)); });
@@ -212,7 +212,7 @@ function narrow(grid, things, boxes, { in: part, line, voxel, r = 8, inRoom = 0 
 		while (c.some((v, i) => v !== goal[i])) { const i = c.map((v, j) => Math.abs(goal[j] - v) / (Math.abs(goal[j] - grid.cell(spots[k - 1])[j]) || 1)).reduce((best, v, j, all) => (v > all[best] ? j : best), 0); c[i] += Math.sign(goal[i] - c[i]); row.add(grid.index(...c)); }
 	}
 	const id = grid.name([part].flat()[0].replace('*', ''));
-	for (const i of row) { grid.kind[i] = 0; const m = grid.middle(i); if (ends.every((one) => Math.hypot(...one.map((v, j) => v - m[j])) > 2.5 * grid.h + r / 2)) for (const j of grid.next(i)) if (j >= 0 && !grid.kind[j] && !row.has(j)) (grid.kind[j] = KIND.WALL), (grid.part[j] = id); }
+	for (const i of row) { grid.kind[i] = 0; const m = grid.middle(i); if (ends.every((one) => Math.hypot(...one.map((v, j) => v - m[j])) > mouth)) for (const j of grid.next(i)) if (j >= 0 && !grid.kind[j] && !row.has(j)) (grid.kind[j] = KIND.WALL), (grid.part[j] = id); }
 	return { liters, row };
 }
 
@@ -280,8 +280,10 @@ export async function run(id, { voxel, fill, tilt, mesh = true } = {}) {
 		}
 	}
 	const holds = [...lists].map(([room, cubes]) => ({ room, places: Object.keys(places).filter((name) => places[name].room === room), liters: grid.liters(rows.size ? cubes.filter((i) => !rows.has(i)) : cubes, rooms, room) + thinWays.reduce((sum, { row, liters }) => sum + (row && rooms[row.values().next().value] === room ? liters : 0), 0) }));
+	// A tank is filled to its mark, and never to its brim: what's above `full.level` in it doesn't count for the published volume.
+	const above = system.full && lists.size ? [...lists.values()].flatMap((cubes) => { const [lo, hi] = boxes.get(system.full.in); return [...cubes.filter((i) => { const m = grid.middle(i); return m[1] > system.full.level && m.every((v, k) => v > lo[k] && v < hi[k]); })]; }).length * grid.h ** 3 / 1e6 : 0;
 	const narrowed = thinWays.map(({ row, liters, ...one }) => ({ ...one, open: !!row }));
-	const report = { id, narrow: narrowed, name: system.name, voxel: grid.h, cubes: grid.size, thin, turned, places, links, leaks: [...leaks, ...tight].map(({ spots, ...one }) => ({ ...one, at: one.at.map(Math.round), wide: mm(one.wide), spots: spots.map((at) => at.map(Math.round)) })), looked, rooms: holds, liters: holds.reduce((sum, one) => sum + one.liters, 0), published: system.published };
+	const report = { id, narrow: narrowed, name: system.name, voxel: grid.h, cubes: grid.size, thin, turned, places, links, leaks: [...leaks, ...tight].map(({ spots, ...one }) => ({ ...one, at: one.at.map(Math.round), wide: mm(one.wide), spots: spots.map((at) => at.map(Math.round)) })), looked, above, rooms: holds, liters: holds.reduce((sum, one) => sum + one.liters, 0), published: system.published };
 	const way = down(tilt);
 	const gravity = (report.gravity = []);
 	// When its filler is closed, it still shows how the fluid would stand in the room below.
@@ -379,7 +381,7 @@ function words(one) {
 	const lines = [`## ${one.name}`, ''];
 	const reached = one.links.filter(({ state }) => state === 'fine').length;
 	const pub = one.published ? ` Published: ${one.published.liters} l (${one.published.why}).` : ' No published volume in our documents.';
-	lines.push(`${reached} of ${one.links.length} steps of its way are open. Its closed rooms hold ${about(one.liters)}.${pub} Cubes of ${one.voxel} mm, and ${one.looked} joints looked at with ${Math.min(one.voxel / 5, 0.5)} mm.`, '');
+	lines.push(`${reached} of ${one.links.length} steps of its way are open. Its closed rooms hold ${about(one.liters)}${one.above ? `, and ${about(one.liters - one.above)} with the tank filled to its mark` : ''}.${pub} Cubes of ${one.voxel} mm, and ${one.looked} joints looked at with ${Math.min(one.voxel / 5, 0.5)} mm.`, '');
 	const blocked = one.links.filter(({ state }) => state !== 'fine');
 	if (blocked.length) lines.push('**Has to be hollow or connected**, in order of use:', '', ...blocked.map(({ from, to, state, by, what }, k) => `${k + 1}. ${from} > ${to}: ${state === 'missing' ? what : `${one.places[from].state === 'open' || one.places[to].state === 'open' ? 'both in the open, or ' : ''}blocked by ${blockers(by) || 'a thin wall'}${by[0] ? `, first at ${spot(by[0].at)}` : ''}`}`), '');
 	if (one.leaks.length) lines.push('**Leaks**, the widest first:', '', ...one.leaks.toSorted((a, b) => b.wide - a.wide).map(({ from, at, wide, between, spots, slit }) => `- ${slit ? 'A slit' : 'A hole'} ${wide} mm wide at ${spot(at)}, ${between.length === 1 ? 'in' : 'between'} ${between.map((name) => `\`${name}\``).join(' and ') || 'nothing'}${spots.length > 1 ? `, the widest of ${spots.length} spots up to ${far(spots)} mm apart` : ''}. It leaves from: ${from}.`), '');

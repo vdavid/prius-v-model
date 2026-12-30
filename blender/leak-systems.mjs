@@ -10,7 +10,8 @@
  * - `ends`: openings that are meant to be open, closed by a ball of radius `r` for the test.
  * - `skins`: parts drawn as one closed skin that are hollow in the car. See-through tanks (`plastic-tank`) count as such by themselves.
  * - `walled`: see-through tanks that have a real inner wall.
- * - `narrow`: ways that are narrower than the cubes: `{ name, in, line, voxel, r }`. `line` runs along the middle and ends in the rooms at both ends. They're looked at with smaller cubes, `r` mm around the line. `inRoom`: how far from its ends the line still runs in a wide room.
+ * - `full`: how high the fluid stands in its tank, by the drawn fluid's surface. The published volume goes to there.
+ * - `narrow`: ways that are narrower than the cubes: `{ name, in, line, voxel, r }`. `line` runs along the middle and ends in the rooms at both ends. They're looked at with smaller cubes, `r` mm around the line. `mouth`: how near its ends the opened row isn't walled in, when the rooms there are shallow. `inRoom`: how far from its ends the line still runs in a wide room.
  * - `without`: parts of `parts` that are the fluid itself.
  * - `ignore`: materials that let the fluid through, such as a filter's paper.
  */
@@ -51,12 +52,13 @@ const brakeWay = (names) => {
 export const SYSTEMS = {
 	'engine-coolant': {
 		name: 'Engine coolant',
-		assemblies: ['cooling', 'engine-core', 'intake'],
-		parts: ['coolant-*', 'radiator', 'radiator-hose-*', 'radiator-drain-cock', 'water-*', 'thermostat*', 'cylinder-block', 'cylinder-head', 'head-gasket', 'timing-cover', 'egr-cooler'],
+		assemblies: ['cooling', 'engine-core', 'intake', 'climate-bay', 'climate-cabin', 'exhaust'],
+		parts: ['heater-hose-*', 'heater-pipes', 'heater-joint', 'heater-joint-sensor', 'heater-core', 'heat-recovery-pipe*', 'front-pipe', 'coolant-*', 'radiator', 'radiator-hose-*', 'radiator-drain-cock', 'water-*', 'thermostat*', 'cylinder-block', 'cylinder-head', 'head-gasket', 'timing-cover', 'egr-cooler'],
 		published: { liters: 6.9, why: 'Toyota\'s European manual, with the exhaust heat recovery system, which this car has. It includes the heater' },
 		voxel: 2.5,
 		walled: ['coolant-tank'],
-		narrow: tubes('radiator', [0, 425, 617], 360, 10),
+		full: { in: 'coolant-tank', level: 748 + layout.lift },
+		narrow: [...tubes('radiator', [0, 425, 617], 360, 10), ...Array.from({ length: 24 }, (_, k) => ({ name: 'The core\'s tubes', in: 'heater-core', voxel: 0.4, r: 14, mouth: 6, line: [[-98.5 + (197 / 24) * (k + 0.5), 592, 908], [-98.5 + (197 / 24) * (k + 0.5), 726, 908]] }))],
 		joints: { 'thermostat-valve-slide': 9 },
 		pour: 'filler',
 		places: {
@@ -79,14 +81,33 @@ export const SYSTEMS = {
 			'upper tank hose': { at: bay(-466, 746, 420), in: 'coolant-tank-hose-upper' },
 			'branch of the bleed hoses': { at: bay(-322, 745, 488), in: 'coolant-tee' },
 			'long bleed hose': { at: bay(30, 690, 568), in: 'coolant-bleed-hose-long' },
-			'radiator\'s bleed hose': { at: bay(100, 686, 594), in: 'coolant-bleed-hose-radiator' }
+			'radiator\'s bleed hose': { at: bay(100, 686, 594), in: 'coolant-bleed-hose-radiator' },
+			'hose from the engine': { at: [80, 690, 1430], in: 'heater-hose-in' },
+			'heater core, lower tank': { at: [0, 590, 908], in: 'heater-core' },
+			'heater core\'s tubes': { at: [-94.4, 659, 908], in: 'heater-core' },
+			'heater core, upper tank': { at: [0, 728, 908], in: 'heater-core' },
+			'hose to the steel pipes': { at: [118, 796, 1170], in: 'heater-hose-out' },
+			'steel pipe down': { at: [80, 660, 1158], in: 'heater-pipes' },
+			'heater\'s hose to the exhaust gas cooler': { at: [116, 772, 1222], in: 'heater-hose-egr-rear' },
+			'hose to the heat recovery': { at: [182, 330, 960], in: 'heater-hose-warmer-in' },
+			'hose from the heat recovery': { at: [112, 356, 950], in: 'heater-hose-warmer-out' },
+			'steel pipe up': { at: [44, 660, 1158], in: 'heater-pipes' },
+			'hose to the joint': { at: [48, 804, 1214], in: 'heater-hose-joint' },
+			joint: { at: [81, 820, 1294], in: 'heater-joint' },
+			'hose from the joint': { at: [122, 828, 1352], in: 'heater-hose-egr-front' },
+			'heat recovery in the exhaust': { at: [36, 240, 620], in: 'front-pipe' }
 		},
 		links: [
 			['filler', 'tank'], ['tank', 'lower tank hose'], ['lower tank hose', 'radiator, right tank'], ['radiator, right tank', 'radiator, lower hose'], ['radiator, lower hose', 'thermostat housing'],
 			['thermostat housing', 'pump chamber'], ['pump chamber', 'water around the cylinders'], ['water around the cylinders', 'water room of the head'], ['water room of the head', 'hose at the head'],
 			['hose at the head', 'steel pipe'], ['steel pipe', 'radiator, upper hose'], ['radiator, upper hose', 'radiator, left tank'], ['radiator, left tank', 'radiator\'s tubes'], ['radiator\'s tubes', 'radiator, right tank'],
 			['thermostat housing', 'hose to the exhaust gas cooler'], ['hose to the exhaust gas cooler', 'exhaust gas cooler'], ['tank', 'upper tank hose'], ['upper tank hose', 'branch of the bleed hoses'],
-			['branch of the bleed hoses', 'long bleed hose'], ['long bleed hose', 'steel pipe'], ['branch of the bleed hoses', 'radiator\'s bleed hose'], ['radiator\'s bleed hose', 'radiator, left tank']
+			['branch of the bleed hoses', 'long bleed hose'], ['long bleed hose', 'steel pipe'], ['branch of the bleed hoses', 'radiator\'s bleed hose'], ['radiator\'s bleed hose', 'radiator, left tank'],
+			['water room of the head', 'hose from the engine'],
+			['hose from the engine', 'heater core, lower tank'], ['heater core, lower tank', 'heater core\'s tubes'], ['heater core\'s tubes', 'heater core, upper tank'], ['heater core, upper tank', 'hose to the steel pipes'],
+			['hose to the steel pipes', 'steel pipe down'], ['steel pipe down', 'heater\'s hose to the exhaust gas cooler'], ['steel pipe down', 'hose to the heat recovery'], ['hose from the heat recovery', 'steel pipe up'], ['steel pipe up', 'hose to the joint'],
+			['hose to the joint', 'joint'], ['joint', 'hose from the joint'],
+			['heater\'s hose to the exhaust gas cooler', 'exhaust gas cooler'], ['hose from the joint', 'exhaust gas cooler'], ['hose to the heat recovery', 'heat recovery in the exhaust'], ['heat recovery in the exhaust', 'hose from the heat recovery']
 		],
 		view: { from: [0.9, 1.75, 3.9], at: [-0.1, 0.56, 1.72], fov: 24 }
 	},
@@ -97,6 +118,7 @@ export const SYSTEMS = {
 		published: { liters: 2.7, why: 'Toyota\'s American manual' },
 		voxel: 2.5,
 		walled: ['inverter-coolant-tank'],
+		full: { in: 'inverter-coolant-tank', level: 800 + layout.lift },
 		narrow: tubes('inverter-radiator', [0, 566, 663], 94, 9.4),
 		pour: 'filler',
 		places: {
@@ -257,40 +279,37 @@ export const SYSTEMS = {
 		],
 		view: { from: [-1.2, 1.7, 3.6], at: [-0.2, 0.68, 1.75], fov: 22 }
 	},
-	'heater-coolant': {
-		name: 'Coolant in the heater',
-		color: '#e07ab0',
-		assemblies: ['climate-bay', 'climate-cabin'],
-		parts: ['heater-hose-*', 'heater-pipes', 'heater-joint', 'heater-joint-sensor', 'heater-core'],
+	exhaust: {
+		name: 'Exhaust, from the valves to the tailpipe',
+		color: '#9a8f86',
+		gas: true,
+		assemblies: ['engine-core', 'exhaust', 'intake'],
+		parts: ['cylinder-head', 'valve-exhaust-*', 'exhaust-manifold', 'exhaust-manifold-gasket', 'exhaust-manifold-stud', 'front-pipe', 'front-pipe-gasket', 'tail-pipe', 'tail-pipe-gasket', 'heat-recovery-pipe*', 'egr-cooler', 'egr-valve', 'egr-pipe'],
 		published: null,
-		voxel: 1.25,
-		narrow: Array.from({ length: 24 }, (_, k) => ({ name: 'The core\'s tubes', in: 'heater-core', voxel: 0.4, r: 14, line: [[-98.5 + (197 / 24) * (k + 0.5), 592, 908], [-98.5 + (197 / 24) * (k + 0.5), 726, 908]] })),
-		pour: 'hose from the engine',
-		ends: [
-			{ name: 'the head\'s port', at: [64, 690, 1430], r: 13 }, { name: 'the exhaust gas cooler\'s rear pipe', at: [126.7, 763, 1288], r: 13 }, { name: 'the exhaust gas cooler\'s front pipe', at: [131.5, 795, 1393], r: 13 },
-			{ name: 'the heat recovery\'s inlet', at: [90, 262, 830], r: 13 }, { name: 'the heat recovery\'s outlet', at: [75, 324, 848], r: 13 }
-		],
+		voxel: 3,
+		open: 45,
+		pour: 'where the four pipes meet',
+		first: 'where the four pipes meet',
+		ends: [{ name: 'the tailpipe\'s end', at: [-459, 338, -2146], r: 28 }, { name: 'the manifold of the intake', at: bay(56, 706, 306), r: 12 }],
 		places: {
-			'hose from the engine': { at: [80, 690, 1430], in: 'heater-hose-in' },
-			'heater core, lower tank': { at: [0, 590, 908], in: 'heater-core' },
-			'heater core\'s tubes': { at: [-94.4, 659, 908], in: 'heater-core' },
-			'heater core, upper tank': { at: [0, 728, 908], in: 'heater-core' },
-			'hose to the steel pipes': { at: [118, 796, 1170], in: 'heater-hose-out' },
-			'steel pipe down': { at: [80, 660, 1158], in: 'heater-pipes' },
-			'hose to the exhaust gas cooler': { at: [116, 772, 1222], in: 'heater-hose-egr-rear' },
-			'hose to the heat recovery': { at: [182, 330, 960], in: 'heater-hose-warmer-in' },
-			'hose from the heat recovery': { at: [112, 356, 950], in: 'heater-hose-warmer-out' },
-			'steel pipe up': { at: [44, 660, 1158], in: 'heater-pipes' },
-			'hose to the joint': { at: [48, 804, 1214], in: 'heater-hose-joint' },
-			joint: { at: [81, 820, 1294], in: 'heater-joint' },
-			'hose from the joint': { at: [122, 828, 1352], in: 'heater-hose-egr-front' }
+			...Object.fromEntries([1, 2, 3, 4].map((k) => [`exhaust port ${k}`, { at: engine(87.5 * (k - 1), -137, -76), in: 'cylinder-head' }])),
+			'where the four pipes meet': { at: [22, 508, 1316], in: 'exhaust-manifold' },
+			'first can': { at: [9, 385, 1164], in: 'front-pipe' },
+			'second can': { at: [-49, 246, 890], in: 'front-pipe' },
+			'heat recovery': { at: [-40, 243, 620], in: 'front-pipe' },
+			'middle silencer': { at: [-22, 246, 400], in: 'front-pipe' },
+			'middle pipe': { at: [-30, 222, -205], in: 'front-pipe' },
+			'pipe over the axle': { at: [-226, 376, -1122], in: 'tail-pipe' },
+			'rear silencer': { at: [-445, 345, -1700], in: 'tail-pipe' },
+			'tailpipe\'s end': { at: [-460, 343, -2060], in: 'tail-pipe' },
+			'exhaust gas cooler': { at: bay(124.8, 681, -111), in: 'egr-cooler' },
+			'pipe to the intake': { at: bay(106, 737, 252), in: 'egr-pipe' }
 		},
 		links: [
-			['hose from the engine', 'heater core, lower tank'], ['heater core, lower tank', 'heater core\'s tubes'], ['heater core\'s tubes', 'heater core, upper tank'], ['heater core, upper tank', 'hose to the steel pipes'],
-			['hose to the steel pipes', 'steel pipe down'], ['steel pipe down', 'hose to the exhaust gas cooler'], ['steel pipe down', 'hose to the heat recovery'], ['hose from the heat recovery', 'steel pipe up'], ['steel pipe up', 'hose to the joint'],
-			['hose to the joint', 'joint'], ['joint', 'hose from the joint']
+			...[1, 2, 3, 4].map((k) => [`exhaust port ${k}`, 'where the four pipes meet']), ['where the four pipes meet', 'first can'], ['first can', 'second can'], ['second can', 'heat recovery'], ['heat recovery', 'middle silencer'], ['middle silencer', 'middle pipe'],
+			['middle pipe', 'pipe over the axle'], ['pipe over the axle', 'rear silencer'], ['rear silencer', 'tailpipe\'s end'], ['where the four pipes meet', 'exhaust gas cooler'], ['exhaust gas cooler', 'pipe to the intake']
 		],
-		view: { from: [1.6, 1.3, 1.9], at: [0.05, 0.6, 1.1], fov: 26 }
+		view: { from: [2.6, 2.2, 2.6], at: [-0.1, 0.35, -0.3], fov: 40 }
 	},
 	refrigerant: {
 		name: 'Refrigerant',
@@ -382,4 +401,4 @@ export const CYLINDERS = {
 };
 
 /** What needs a part list instead of a test: rooms that lead out of the engine. */
-export const LATER = ['Exhaust, from the valves to the tailpipe: being built now. Then it gets a system of its own here', 'Transaxle fluid (3.4 l) and fuel (45 l): no system here yet'];
+export const LATER = ['Transaxle fluid (3.4 l) and fuel (45 l): no system here yet'];

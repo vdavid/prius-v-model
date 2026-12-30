@@ -506,6 +506,7 @@ def cylinder_head():
     body += [plate([(-60, -152), (-82, -152), (-82, -122), (-60, -122)], x - 36, x + 36, 2) for x in CYL]
     body += [plate([(100, -134), (122, -126), (110, -96), (96, -96)], x - 38, x + 38, 2) for x in CYL]
     # The intake's flange reaches as far out as the manifold's fit on used heads says.
+    body.append(plate([(-74, -162.6), (-101.8, -161), (-101.8, -112), (-78, -106)], -50, 312, 1.5))
     body.append(plate([(100, -138), (139.2, -133), (139.2, -86), (122, -84), (100, -90)], -58, 320, 1.5))
     body.append(plate([(-78, y0), (-90, -120), (-84, y1), (112, y1), (118, -120), (112, y0)], 316, REAR - 2, 1.5))
     # It closes the chest behind the timing cover's wide upper end.
@@ -543,7 +544,7 @@ def cylinder_head():
             # Seat, guide, and what the spring stands on.
             r = L[name]['head'] / 2
             revolve(posts, ST, [(r - 0.02, -0.5), (r + 1.6, -0.5), (r + 1.6, 7), (r - 2.45, 7), (r - 2.45, 3.42), (r - 0.02, 1.0)], m, 48)
-            revolve(posts, 'aluminum-machined', [(L['stem'] / 2 + 0.02, 34), (5, 34), (5, 60), (13.5, 60), (13.5, 62.6), (5.2, 62.6), (5.2, 74), (L['stem'] / 2 + 0.02, 74)], m, 32)
+            revolve(posts, 'aluminum-machined', [(L['stem'] / 2 - 0.04, 34), (5.7, 34), (5.7, 60), (13.5, 60), (13.5, 62.6), (5.2, 62.6), (5.2, 74), (L['stem'] / 2 - 0.04, 74)], m, 32)
             revolve(posts, 'rubber', [(L['stem'] / 2 + 0.03, 74.1), (5.9, 72), (6.4, 72), (6.4, 78), (4, 81), (L['stem'] / 2 + 0.03, 81)], m, 24)
             p = lash(name, x)
             revolve(posts, AL, [(6.1, -34), (9.6, -40), (9.6, -9), (6.1, -9)], p, 28)

@@ -358,5 +358,13 @@
 		],
 		"most": 4,
 		"why": "One cable in two files: the upper end belongs to the inverter"
+	},
+	{
+		"pair": [
+			"egr-cooler$",
+			"exhaust-manifold$"
+		],
+		"most": 2,
+		"why": "The gasket between both flanges, drawn as a part of the manifold, is pressed into the cooler's"
 	}
 ]

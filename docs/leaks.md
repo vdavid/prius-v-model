@@ -4,19 +4,21 @@ Made by `node blender/leaks.mjs`, never by hand. It fills each system with small
 
 ## Engine coolant
 
-22 of 22 steps of its way are open. Its closed rooms hold 6.9 l. Published: 6.9 l (Toyota's European manual, with the exhaust heat recovery system, which this car has. It includes the heater). Cubes of 2.5 mm, and 40 joints looked at with 0.5 mm.
+38 of 38 steps of its way are open. Its closed rooms hold 8.2 l. Published: 6.9 l (Toyota's European manual, with the exhaust heat recovery system, which this car has. It includes the heater). Cubes of 2.5 mm, and 40 joints looked at with 0.5 mm.
 
 **Leaks**, the widest first:
 
-- A hole 5.3 mm wide at (0.049, 0.674, 1.439), in `cylinder-head`. It leaves from: filler.
+- A slit 1 mm wide at (0.091, 0.706, 1.439), in `egr-cooler`. It leaves from: filler.
 
 **Its tubes**: 37 narrow ways, looked at with cubes of 0.4 mm. Open and tight, all of them.
 
-Poured in through its filler, 2.1 l of its room keep air, since they have no way up to it.
+**The core's tubes**: 24 narrow ways, looked at with cubes of 0.4 mm. Open and tight, all of them.
+
+Poured in through its filler, 2.8 l of its room keep air, since they have no way up to it.
 
 ## Hybrid coolant
 
-17 of 17 steps of its way are open. Its closed rooms hold 2.9 l. Published: 2.7 l (Toyota's American manual). Cubes of 2.5 mm, and 40 joints looked at with 0.5 mm.
+17 of 17 steps of its way are open. Its closed rooms hold 2.9 l, and 2.5 l with the tank filled to its mark. Published: 2.7 l (Toyota's American manual). Cubes of 2.5 mm, and 40 joints looked at with 0.5 mm.
 
 No leaks in the rooms that are closed.
 
@@ -80,24 +82,22 @@ Poured in through its filler, 0.3 l of its room keep air, since they have no way
 
 **Leaks**, the widest first:
 
-- A hole 5.7 mm wide at (-0.357, 0.793, 1.822), in `air-inlet`. It leaves from: mouth of the inlet.
+- A slit 1 mm wide at (-0.129, 0.660, 1.551), in `cylinder-head`. It leaves from: mouth of the inlet.
 
 Poured in through its filler, 8.3 l of its room keep air, since they have no way up to it.
 
 **Drawn inside out**, so apps show their far inner side: `air-hose-lower`.
 
-## Coolant in the heater
+## Exhaust, from the valves to the tailpipe
 
-11 of 11 steps of its way are open. Its closed rooms hold 0.8 l. No published volume in our documents. Cubes of 1.25 mm, and 68 joints looked at with 0.25 mm.
+14 of 14 steps of its way are open. Its closed rooms hold 23.8 l. No published volume in our documents. Cubes of 3 mm, and 40 joints looked at with 0.5 mm.
 
 **Leaks**, the widest first:
 
-- A hole 2.5 mm wide at (0.093, 0.600, 0.919), in `heater-core`, the widest of 16 spots up to 189 mm apart. It leaves from: hose from the engine.
-- A slit 0.5 mm wide at (0.122, 0.754, 1.201), in `heater-hose-egr-rear`. It leaves from: hose from the engine.
+- A slit 1.3 mm wide at (-0.164, 0.625, 1.391), in `exhaust-manifold`. It leaves from: exhaust port 1.
+- A slit 1 mm wide at (-0.026, 0.676, 1.503), in `cylinder-head`. It leaves from: exhaust port 1.
 
-**The core's tubes**: 24 narrow ways, looked at with cubes of 0.4 mm. Open and tight, all of them.
-
-Poured in through its filler, 0.3 l of its room keep air, since they have no way up to it.
+Poured in through its filler, 11.6 l of its room keep air, since they have no way up to it.
 
 ## Refrigerant
 
@@ -134,5 +134,4 @@ Poured in through its filler, 18.5 l of its room keep air, since they have no wa
 
 ## Not tested yet
 
-- Exhaust, from the valves to the tailpipe: being built now. Then it gets a system of its own here
 - Transaxle fluid (3.4 l) and fuel (45 l): no system here yet

@@ -334,7 +334,7 @@ def inlet():
     solids = [level(CAVE, [(0, 750), (0, 760), (2, high(-9)), (4, high(-4)), (8, high(-1)), (12, high(0))]), level(CAVE, [(12, 742), (9, 742.6), (4, 746.4), (1, 751.9), (-1, 752.4), (-1, 758), (0.5, 758.5)]), level(DEEP, [(12, 646), (4, 650), (1, 660), (0, 756)])]
     rooms = [level(CAVE, [(3, 756), (5, high(-12)), (11, high(-4))]), level(CAVE, [(13, 745), (7, 748.4), (4, 754), (3, 757)]), level(DEEP, [(12, 649.5), (4, 654), (3.5, 757)])]
     radii = [40, 35, 34, 34, 34, 34, 35, 36, 36]
-    up = lambda r, a, b: revolve(Geo(), BLACK, [(0, a), (r, a), (r, b), (0, b)], toward((-404, 687, 477), (0, 62, -58)), 24)
+    up = lambda r, a, b: revolve(Geo(), BLACK, [(0, a), (r, a), (r, b), (0, b)], toward((-380, 687, 485.5), (0, 58, -58)), 24)
     vessel(g, BLACK, [core(INLET, radii, 0, 32, 0), up(15, 26, 86), *solids], [core(INLET, radii, 2.5, 32), up(12, 0, 95), *rooms], sharp=35)
     for at in CAVE_FEET:
         tab(g, BLACK, at, (0, 1, 0), (0, 0, 1), 32, 26, 7, 7, 15)
@@ -461,7 +461,12 @@ def egr_valve():
     ]
     for at, way in ((c + Vector((-22, 16, 26)), (0, 1, 0)), (c + Vector((-22, 18, -16)), (0, 1, 0)), (c + Vector((14, -26, -20)), (0.3, -1, 0))):
         shapes.append(drum(Geo(), ALU, at, way, 9, 16))
-    g = cast(Geo(), ALU, shapes, 7000, [], voxel=1.4, soften=3)
+    # The gas's way from the cooler to the pipe. The valve's plunger isn't drawn: it closes this way at idle.
+    way = [Vector(COOLER[0]) - Vector((0, 0.28, 0.96)) * 6, Vector(COOLER[0]) + Vector((0, 0.28, 0.96)) * 10, c + Vector((-4, 2, 4)), EGR[-1] - Vector((0.25, 0, -1)) * -14, EGR[-1] + Vector((0.25, 0, -1)) * -4]
+    g = cast(Geo(), ALU, shapes, 7000, [rod(way, 17, 4, 20)], voxel=1.4, soften=3)
+    # Gaskets to the cooler and to the pipe.
+    revolve(g, 'steel-bare', [(9, -2.4), (16.5, -2.4), (16.5, 2.4), (9, 2.4)], toward(COOLER[0], (0, 0.28, 0.96), (1, 0, 0)), 28)
+    revolve(g, 'steel-bare', [(8.4, -2), (12.5, -2), (12.5, 2), (8.4, 2)], toward(EGR[-1], (0.25, 0, -1), (0, 1, 0)), 28)
     way = Vector((1, 0.25, 0)).normalized()
     place = toward(c + Vector((0, 4, 0)) + way * 25.5, way, (0, 0, 1))
     lathe(g, BLACK, [(27, 0), (27, 4), (23.5, 6), (23.5, 32), (20, 36), (9, 36), (9, 38), (0.01, 38)], place, 32)
@@ -497,7 +502,7 @@ def egr_cooler():
     ends = [neck(a + way * z + up * 20, up, 20, 17, 40, 0.8, inward=2) for z in PORTS_AT(long)]
     # The thermostat's hose comes to its side.
     side = a + way * 52 + Vector((-32, 0, 0))
-    pipe = [side + Vector((6, 0, 0)), side + Vector((-10, -2, 4)), (91, 690, 74), (93, 680, 104), (94, 668, 122), (94, 658, 134)]
+    pipe = [side + Vector((8, 1, 0)), side + Vector((-4, -2, 2)), (87, 714, 52), (86, 698, 68), (90, 684, 92), (94, 671, 116), (94, 658, 134)]
     vessel(g, m, [skin(ROWS), rod(pipe, 21, 4, 20)], [*gas, room, rod(pipe, 17.6, 4, 20, 2)], ends, [hole(x, y, z) for x, y in spots for z in (low, high)])
     for x, y in spots:
         revolve(g, m, [(4.4, low - 4), (5.2, low - 4), (5.2, high + 4), (4.4, high + 4)], place @ I(x, y, 0), 16)

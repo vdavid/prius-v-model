@@ -14,3 +14,4 @@ Manifold, front pipe with catalysts and heat recovery, tail pipe with silencer, 
 - **Unknown**: whether the big can holds a second catalyst.
 - **Left out**: the two oxygen sensors and the coolant hoses (catalog 8404 and 8716), and the shields on the floor.
 - **Checked** against axles over their travel, engine, transaxle, oil filter, and floor: nothing deeper than 3 mm.
+- **Gas and water run through it** (`--leaks`): from the head's ports to the tailpipe's end, back through the exhaust gas cooler, and the heater's water through the heat recovery. Outsides are by photos. **Plausible only**: wall thicknesses, and the heat recovery's inside (one flat box of water in the gas). **Not drawn**: the ceramics in both catalysts, the silencers' chambers, and the heat recovery's flap.

@@ -9,7 +9,7 @@ The inverter with everything bolted onto it: guard, lid, control socket, three o
 
 ## How sure it is
 
-- **The scanned inverter is G9200-47140, ours G9200-29015.** Photos of a used 29015 show the same casting, plus the plastic guard, which is here. No surface of the scan is in the model: bolts, ports, feet, and openings were read as places and diameters, good to 1 mm, and the shapes between them are drawn.
+- **The scanned inverter is G9200-47140, ours G9200-29015.** This car's number is 29015, by a lookup with its chassis number (one number for 2014-11 to 2021-09). The label on the used unit that a seller lists as 29015 reads G9200-28030, so that's what the photos in `private/photos/inverter` show: the label may name the unit inside the assembly. Photos of a used 29015 show the same casting, plus the plastic guard, which is here. No surface of the scan is in the model: bolts, ports, feet, and openings were read as places and diameters, good to 1 mm, and the shapes between them are drawn.
 - **Tank**: front, top, and cap from two photos with fitted cameras, ± 5. Depth and foot by proportions of used ones, ± 10.
 - **Orange cables**: the upper 20 cm from a photo of this car and the scan, ± 8. They end in the air, below what photos show. Which one goes to which motor is a guess.
 - **The tray is `rough`**: one photo of a used one, and its foot points. Its beam touches the feet's webs by up to 6 mm.
