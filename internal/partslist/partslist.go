@@ -30,6 +30,7 @@ type Fact struct {
 	Source string `json:"source,omitempty"`
 	Basis  string `json:"basis,omitempty"`
 	Why    string `json:"why,omitempty"`
+	Also   []Fact `json:"also,omitempty"` // what other sources say
 }
 
 // Bases says how we know a fact.
@@ -247,6 +248,15 @@ func (l *List) checkFact(where, field string, f *Fact, say sayer) {
 	}
 	if f.Basis == "estimated" && f.Why == "" {
 		say(where, "%s is estimated, so it needs a why", field)
+	}
+	for _, other := range f.Also {
+		if other.Value == nil || other.Unit != f.Unit || len(other.Also) > 0 {
+			say(where, "%s: each one in also needs a value and the same unit", field)
+		}
+		if f.Value != nil && f.Why == "" && fmt.Sprint(other.Value) != fmt.Sprint(f.Value) {
+			say(where, "%s: its sources disagree, so say why you took %v", field, f.Value)
+		}
+		l.checkFact(where, field+" also", &other, say)
 	}
 	if text := fmt.Sprint(f.Value, " ", f.Why); vinShape.MatchString(text) {
 		say(where, "%s looks like a VIN", field)

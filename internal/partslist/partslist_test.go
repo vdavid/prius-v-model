@@ -16,7 +16,7 @@ const good = `{"id": "widgets", "name": "Widgets", "assemblies": [
    "applies": {"value": "unknown", "why": "Depends on the roof"},
    "part_number": {"value": "90000-10830", "source": "book"},
    "fastener": {"thread": "M8x1.25", "length_mm": 30, "source": "book"},
-   "sizes": {"length": {"value": 30, "unit": "mm", "source": "book"}},
+   "sizes": {"length": {"value": 30, "unit": "mm", "source": "book", "basis": "published"}},
    "nodes": ["widget-bolt"], "accuracy": "exact"}]},
  {"id": "rear-widget", "name": "Rear widget", "status": "skeleton"}]}`
 
@@ -52,6 +52,7 @@ func TestFindsProblems(t *testing.T) {
 		{"a grade without a node", `"nodes": ["widget-bolt"], `, ``, "neither"},
 		{"a misspelled field", `"accuracy"`, `"acuracy"`, "unknown field"},
 		{"a skeleton with parts", `"status": "listed"`, `"status": "skeleton"`, "isn't a skeleton"},
+		{"sources that disagree without a word", `"value": 30, "unit": "mm", "source": "book"`, `"value": 30, "unit": "mm", "source": "book", "also": [{"value": 31, "unit": "mm", "source": "book"}]`, "disagree"},
 		{"a badly written thread", `M8x1.25`, `M8`, "thread"},
 	} {
 		changed := strings.Replace(good, c.old, c.new, 1)

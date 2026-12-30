@@ -10,7 +10,7 @@ type Car struct {
 	Built     string            `json:"built"`      // YYYY or YYYY-MM
 	Codes     []string          `json:"codes"`      // conditions the car meets, such as LHD
 	NotCodes  []string          `json:"not_codes"`  // conditions it doesn't, such as RHD
-	NoteRules map[string]string `json:"note_rules"` // a fitting note, word for word, to yes or no
+	NoteRules map[string]string `json:"note_rules"` // words in a fitting note, to yes or no
 }
 
 // DefaultCar is a 2019 Prius Plus with seven seats and the wheel on the left.
@@ -18,6 +18,9 @@ var DefaultCar = Car{
 	Built:    "2019",
 	Codes:    []string{"ZVW40", "ZVW40L", "LHD", "2ZRFXE", "CVT", "07S", "7S", "EUR", "WG", "ION", "AWXEBW"},
 	NotCodes: []string{"RHD", "ZVW40R"},
+	NoteRules: map[string]string{
+		"TAIWAN SPEC": "no", // built for another market
+	},
 }
 
 func (c Car) months() (first, last string) {
@@ -27,8 +30,8 @@ func (c Car) months() (first, last string) {
 	return c.Built, c.Built
 }
 
-// A note that only describes the part: a size, a color code, or a thickness. It says nothing about which car.
-var onlySize = regexp.MustCompile(`^(\*?[A-Z]{0,3}\d+(\.\d+)?([X\-]\d*(\.\d+)?P?X?\d*(\.\d+)?)*(-\d+(\.\d+)?)?|(T|L|D|ID|OD)=\s*[\d.]+( ?MM)?|.*\bMARK\b.*|\d+(\.\d+)?MM)$`)
+// A note that only describes the part: a size, a brand's mark, a thickness, or which of several in the drawing. It says nothing about which car.
+var onlySize = regexp.MustCompile(`^(\*?[A-Z]{0,3}\d+(\.\d+)?([X\-]\d*(\.\d+)?P?X?\d*(\.\d+)?)*(-\d+(\.\d+)?)?|(T|L|D|ID|OD)=\s*[\d.]+( ?MM)?|.*\bMARK\b.*|NO\.\d+|\d+(\.\d+)?MM)$`)
 
 // Applies says yes, no, or unknown, and why. It never guesses: a condition it can't read makes the answer unknown.
 func (c Car) Applies(l Line, detailRead bool, notes []string) (answer, why string) {
@@ -49,10 +52,16 @@ func (c Car) Applies(l Line, detailRead bool, notes []string) (answer, why strin
 		}
 	}
 	for _, note := range notes {
-		switch answer, known := c.NoteRules[note]; {
-		case known && answer == "no":
+		answer := ""
+		for words, rule := range c.NoteRules {
+			if strings.Contains(note, words) && answer != "no" {
+				answer = rule
+			}
+		}
+		switch {
+		case answer == "no":
 			return "no", "note: " + note
-		case known || onlySize.MatchString(note):
+		case answer == "yes" || onlySize.MatchString(note):
 		default:
 			open = append(open, "note: "+note)
 		}

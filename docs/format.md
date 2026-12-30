@@ -7,6 +7,7 @@
 - `{ "value": 296, "unit": "mm", "source": "brembo", "basis": "published" }`.
 - **`source`**: one or more ids from `parts/sources.json`, with spaces between. Every known value needs one.
 - **`basis`**: how we know. `standard` (follows from a standard, like a thread), `published`, `measured` (on this car), or `estimated` (by eye, from photos, or reasoned). Sizes and motion need it.
+- **`also`**: what other sources say, when there's more than one: `"also": [{ "value": 295, "unit": "mm", "source": "...", "basis": "published" }]`. `value` is the one to build with. When they disagree, `why` says why that one won. Never drop a source that disagrees.
 - **Unknown is `"value": null`**, with a `why` that helps the next agent. Never guess a value without `"basis": "estimated"` and a `why`.
 
 ## Assembly

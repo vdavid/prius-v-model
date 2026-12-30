@@ -111,7 +111,7 @@ func (q Query) Standards(db *sql.DB) ([]Standard, error) {
 	if q.Group != "" || q.Name != "" || (q.Section == "" && q.Figure == "" && q.Number == "") {
 		return nil, nil
 	}
-	rows, err := db.Query(`select figure, code, count(*) from callouts where listed = 0
+	rows, err := db.Query(`select figure, code, count(*) from callouts where listed = 0 and length(code) >= 10
 		and (? = '' or figure = ?) and (? = '' or figure in (select figure from section_figures where section = ?))
 		and (? = '' or code like ? || '%') group by figure, code order by figure, code`,
 		q.Figure, q.Figure, q.Section, q.Section, q.Number, strings.ToUpper(strings.ReplaceAll(q.Number, "-", "")))
@@ -219,7 +219,9 @@ func Summary(path string, w io.Writer) error {
 		{"lines with a note", `select count(*) from lines where has_note = 1`},
 		{"notes read", `select count(*) from lines where has_note = 1 and detail_read = 1`},
 		{"notes that matter and aren't read", `select count(*) from lines where has_note = 1 and detail_read = 0 and applies <> 'no'`},
-		{"standard fasteners only drawn", `select count(distinct code) from callouts where listed = 0`},
+		{"standard fasteners only drawn", `select count(*) from numbers where seen_as = 'drawing'`},
+		{"older, newer, and alternative numbers", `select count(*) from numbers where seen_as = 'link'`},
+		{"numbers in all", `select count(*) from numbers`},
 		{"pages missing", `select value from meta where key = 'pages_missing'`},
 	} {
 		var v string

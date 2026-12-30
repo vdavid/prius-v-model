@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"fmt"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -44,10 +45,11 @@ type Callout struct {
 // Detail is what only a line's own page tells.
 type Detail struct {
 	Notes        []string
-	ReplacedBy   []string
+	ReplacedBy   []string // the chain, oldest first
+	Replaces     []string
 	ModelPeriod  string
 	Destination  string
-	Interchanges []string
+	Interchanges [][2]string // number, alternative
 }
 
 func classes(n *html.Node) []string { return strings.Fields(attr(n, "class")) }
@@ -276,18 +278,26 @@ func ParseDetail(page []byte) (Detail, error) {
 	for _, card := range all(doc, class("card")) {
 		switch text(first(card, tag("h2"))) {
 		case "Replacement history":
-			chain := first(card, class("chips"))
-			if chain != nil {
-				for i, chip := range all(chain, class("chip")) {
-					if i > 0 {
-						d.ReplacedBy = append(d.ReplacedBy, text(chip))
-					}
+			// "Follow the number forward" and "Replaces" are two rows of chips. Only the second has a heading above it.
+			replaces := false
+			for _, n := range all(card, func(n *html.Node) bool { return n.Data == "h3" || hasClass(n, "chip") }) {
+				number := text(n)
+				switch {
+				case n.Data == "h3":
+					replaces = strings.HasPrefix(number, "Replaces")
+				case replaces && !slices.Contains(d.Replaces, number):
+					d.Replaces = append(d.Replaces, number)
+				case !replaces:
+					d.ReplacedBy = append(d.ReplacedBy, number)
 				}
+			}
+			if len(d.ReplacedBy) > 0 {
+				d.ReplacedBy = d.ReplacedBy[1:] // the chain starts with the number itself
 			}
 		case "Interchangeable numbers":
 			for _, tr := range all(card, tag("tr")) {
-				if td := first(tr, tag("td")); td != nil {
-					d.Interchanges = append(d.Interchanges, text(td))
+				if td := all(tr, tag("td")); len(td) >= 2 {
+					d.Interchanges = append(d.Interchanges, [2]string{text(td[0]), text(td[1])})
 				}
 			}
 		}

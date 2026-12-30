@@ -40,12 +40,13 @@ const (
 <td class="nowrap">2012-03 → 2021-09</td><td><span class="chip chip-warn">ended</span></td></tr></table>`
 	partPage = `<h1>Bolt</h1><div class="notice"><strong>Fitting notes</strong><p>*8-1.25PX30</p></div>
 <dl><dt>Model period</dt><dd>500X</dd><dt>Destination †</dt><dd>07</dd></dl>
-<div class="card"><h2>Replacement history</h2><div class="chips"><span class="chip">90000-10830</span> <a class="chip">90000-10831</a></div></div>`
+<div class="card"><h2>Replacement history</h2><div class="chips"><span class="chip">90000-10830</span> <a class="chip">90000-10831</a></div><h3>Replaces</h3><div class="chips"><a class="chip">90000-10829</a><a class="chip">90000-10829</a></div></div>`
 )
 
 func site(t *testing.T, robots string, block string) (*Importer, *[]string) {
 	t.Helper()
 	pages := map[string]string{
+		"/part/2":     `<h1>Widget</h1>`,
 		"/robots.txt": robots, "/vehicle/XX/1": indexPage, "/vehicle/XX/1/s/0101": sectionOne, "/vehicle/XX/1/s/0102": sectionTwo,
 		"/vehicle/XX/1/f/FIG1": figurePage, "/vehicle/XX/1/g/20001": groupPage, "/part/4": partPage,
 		"/vehicle/XX/1/info": `<table><tr><td>one</td><td>two</td></tr></table>`,
@@ -133,6 +134,19 @@ func TestImportAndQuery(t *testing.T) {
 		t.Errorf("a size in the note: got %q", got)
 	}
 
+	db, err = sql.Open("sqlite", path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	var numbers string
+	if err := db.QueryRow(`select group_concat(number || ' ' || seen_as, ', ') from (select * from numbers where plain like '90000%' order by number)`).Scan(&numbers); err != nil {
+		t.Fatal(err)
+	}
+	if want := "90000-10825 drawing, 90000-10829 link, 90000-10830 line, 90000-10831 link"; numbers != want {
+		t.Errorf("numbers: got %q, want %q", numbers, want)
+	}
+
 	before := len(*asked)
 	if err := im.Crawl(); err != nil {
 		t.Fatal(err)
@@ -184,7 +198,7 @@ func TestDetail(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(d.Notes) != 1 || d.Notes[0] != "*8-1.25PX30" || d.ModelPeriod != "500X" || d.Destination != "07" || strings.Join(d.ReplacedBy, "") != "90000-10831" {
+	if len(d.Notes) != 1 || d.Notes[0] != "*8-1.25PX30" || d.ModelPeriod != "500X" || d.Destination != "07" || strings.Join(d.ReplacedBy, "") != "90000-10831" || strings.Join(d.Replaces, " ") != "90000-10829" {
 		t.Errorf("got %+v", d)
 	}
 }

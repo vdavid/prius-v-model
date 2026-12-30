@@ -23,10 +23,13 @@ create table section_groups(section text, grp text, primary key(section, grp));
 create table callouts(figure text, code text, listed int, x real, y real, w real, h real);
 create table lines(
   id integer primary key, grp text not null, number text not null, name text, from_month text, to_month text,
-  ended int, has_note int, detail_read int not null default 0, notes text, replaced_by text, interchanges text,
+  ended int, has_note int, detail_read int not null default 0, notes text,
   model_period text, destination text, applies text, why text);
 create table line_codes(line int, code text, meaning text);
 create table figure_lines(figure text, line int, primary key(figure, line));
+create table number_links(number text, other text, kind text, primary key(number, other, kind));
+create table numbers(number text primary key, plain text not null, seen_as text not null, applies text);
+create index numbers_plain on numbers(plain);
 create table info(page text, row int, cells text);
 create index lines_grp on lines(grp);
 create index lines_number on lines(number);
@@ -106,11 +109,13 @@ func (im *Importer) Crawl() error {
 	return nil
 }
 
-// Details fetches the pages of lines with a note, for the given sections (all of them when none is given). Lines that
-// can't be on the car are left out.
+// Details fetches the pages of lines that may be on the car, for the given sections (all of them when none is given).
+// It takes each line with a note, and one line of every other number, for the numbers that it replaces.
 func (im *Importer) Details(db *sql.DB, sections []string) (left int, err error) {
 	query := `select distinct l.id from lines l join section_groups sg on sg.grp = l.grp
-		where l.has_note = 1 and l.detail_read = 0 and l.applies <> 'no'`
+		where l.detail_read = 0 and l.applies <> 'no' and (l.has_note = 1 or (
+			l.id = (select min(id) from lines where number = l.number and applies <> 'no')
+			and not exists (select 1 from lines where number = l.number and detail_read = 1)))`
 	var args []any
 	if len(sections) > 0 {
 		query += ` and sg.section in (?` + strings.Repeat(",?", len(sections)-1) + `)`
@@ -118,7 +123,7 @@ func (im *Importer) Details(db *sql.DB, sections []string) (left int, err error)
 			args = append(args, s)
 		}
 	}
-	rows, err := db.Query(query+` order by l.id`, args...)
+	rows, err := db.Query(query+` order by l.has_note desc, l.id`, args...)
 	if err != nil {
 		return 0, err
 	}
@@ -228,9 +233,25 @@ func (im *Importer) Build(path string) error {
 				}
 			}
 			answer, why := im.Match.Applies(l, read, d.Notes)
-			put(`insert into lines values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, l.ID, l.Group, l.Number, l.Name, l.From, l.To,
-				l.Ended, l.HasNote, read, strings.Join(d.Notes, "\n"), strings.Join(d.ReplacedBy, " "), strings.Join(d.Interchanges, " "),
+			put(`insert into lines values(?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, l.ID, l.Group, l.Number, l.Name, l.From, l.To,
+				l.Ended, l.HasNote, read, strings.Join(d.Notes, "\n"),
 				d.ModelPeriod, d.Destination, answer, why)
+			link := func(number, other, kind string) {
+				if number != other {
+					put(`insert or ignore into number_links values(?, ?, ?)`, number, other, kind)
+				}
+			}
+			from := l.Number
+			for _, next := range d.ReplacedBy {
+				link(from, next, "replaced_by")
+				from = next
+			}
+			for _, old := range d.Replaces {
+				link(old, l.Number, "replaced_by")
+			}
+			for _, pair := range d.Interchanges {
+				link(pair[0], pair[1], "alternative")
+			}
 			for _, c := range l.Codes {
 				put(`insert into line_codes values(?, ?, ?)`, l.ID, c.Code, c.Meaning)
 			}
@@ -288,6 +309,15 @@ func (im *Importer) Build(path string) error {
 		}
 	}
 	put(`insert into meta values('pages_missing', ?)`, missing)
+	// Every number once, with the best answer of its lines. The standard fasteners on the drawings have no line, and a
+	// drawing may be of another year, so whether they apply stays unknown.
+	put(`insert into numbers select number, replace(number, '-', ''), 'line',
+		case when sum(applies = 'yes') > 0 then 'yes' when sum(applies = 'unknown') > 0 then 'unknown' else 'no' end
+		from lines group by number`)
+	put(`insert or ignore into numbers select substr(code, 1, 5) || '-' || substr(code, 6), code, 'drawing', 'unknown'
+		from callouts where listed = 0 and length(code) = 10 group by code`)
+	put(`insert or ignore into numbers select n, replace(n, '-', ''), 'link', null from
+		(select number n from number_links union select other from number_links)`)
 	if failed != nil {
 		return failed
 	}
