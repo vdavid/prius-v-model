@@ -51,7 +51,7 @@ A cast or molded part whose free surface comes from a photo, by an image-to-3D m
 
 1. `uv venv --python 3.12 venv`, then torch, torchvision, transformers, diffusers, accelerate, trimesh, scikit-image, fast-simplification, einops, opencv-python-headless, jaxtyping, typeguard, peft, omegaconf, and scipy.
 2. TripoSG's code, `VAST-AI-Research/TripoSG` at a2fce33, in `triposg/`. In `triposg/inference_utils.py`, `cuda` becomes `mps` in three places.
-3. Its weights from `VAST-AI/TripoSG` on Hugging Face in `weights/triposg`, and empty folders `queue` and `out`. `generate.sh` brings `worker.py` along.
+3. Its weights from `VAST-AI/TripoSG` on Hugging Face in `weights/triposg`, and empty folders `queue` and `out`. `generate.sh` brings the scripts from `hybrid/m1/` along.
 4. **Pixal3D**: `raven38/pixal3d.cpp` at 1421050, built with cmake and Metal in `pixal3d.cpp/`. Weights from their makers' pages: `TencentARC/Pixal3D` (MIT, the `_mv` files and the decoders), NAF from `valeoai/NAF`'s release, and DINOv3 from `facebook/dinov3-vitl16-pretrain-lvd1689m`, whose license David accepted on 2026-12-30. `p3go.sh` there renames DINOv3's tensors for the port and converts all to `weights/pixal3d-gguf`.
 
 **The M1 is shared**: Cmdr's builds and the family's photo search run there. Both scripts wait until its load is under 25. Once it got so busy that nobody could log in for ten minutes.

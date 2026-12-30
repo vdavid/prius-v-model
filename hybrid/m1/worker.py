@@ -62,5 +62,6 @@ while todo := sorted(glob.glob(f'{here}/queue/*.png'), key=os.path.getmtime):
         print(f'DONE {name} in {time.time() - began:.0f} s', flush=True)
     except Exception as problem:
         print(f'FAILED {name}: {problem!r}', flush=True)
-    os.remove(todo[0])
+    if os.path.exists(todo[0]):
+        os.remove(todo[0])
     torch.mps.empty_cache()

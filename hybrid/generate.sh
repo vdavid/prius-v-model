@@ -28,7 +28,7 @@ if [ "$what" = add ]; then
 		grep -q "^$name	" "$home/photos.txt" 2>/dev/null || printf '%s\t%s\n' "$name" "$one" >>"$home/photos.txt"
 		scp -q "$home/cut/$name.png" "m1mbp:$far/queue/"
 	done
-	scp -q "$here/worker.py" "m1mbp:$far/"
+	scp -q "$here/m1/worker.py" "$here/m1/p3run.sh" "$here/m1/p3go.sh" "m1mbp:$far/"
 	ssh m1mbp "cd $far; pgrep -f '[a]i3d/worker.py' >/dev/null || (nohup nice -n 15 venv/bin/python ~/ai3d/worker.py >>worker.log 2>&1 </dev/null &) >/dev/null 2>&1"
 fi
 rsync -a "m1mbp:$far/out/" "$home/raw/"
