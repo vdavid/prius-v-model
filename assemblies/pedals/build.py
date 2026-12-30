@@ -16,6 +16,7 @@ from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
 import bay
+from details import has, raised, rib, sticker, weld
 from bay import bolts, drum, part, pillow, plug, screwed, stack, tab, toward
 from kit import Geo, begin, box, circle, fillet, finish, flex, frame, lathe, loft, node, rect, revolve, size, slab, spline, tube
 
@@ -72,6 +73,17 @@ def bracket():
     wall = fillet([(WALL - 2, 722), (WALL - 2, 832), (1150, 902), (1060, 912), (1052, 884), (1100, 838), (1112, 800), (1150, 738)], [6, 14, 16, 8, 10, 24, 20, 10], 4)
     for x in (328, 386.4):
         slab(g, SHEET, wall, 2.4, side(x), [circle(PIVOT.z, PIVOT.y, 6.2, 16), circle(1160, 800, 13, 18)], 0.5)
+    # Their rear edges are turned outward, and beads run down to the feet. On the left the stroke sensor needs the room.
+    for x, s, edges in ((328, -1, ([(1060, 912), (1052, 884), (1076, 861), (1100, 838), (1110, 812), (1128, 772), (1150, 738)],)), (386.4, 1, ([(1062, 912), (1052, 890)], [(1122, 784), (1150, 738)]))):
+        for edge in edges:
+            line = spline([Vector((x - (2.4 if s < 0 else 0), y, z)) for z, y in edge], 8)
+            loft(g, SHEET, [[p, p + LEFT * s * 8, p + LEFT * s * 8 + FRONT * 2, p + FRONT * 2] for p in line])
+    for x, s in ((325.6, -1), (386.4, 1)):
+        f = frame((x, 0, 0), (0, 0, 1), (0, 1, 0)) if s < 0 else frame((x, 0, 0), (0, 0, -1), (0, 1, 0))
+        g.put(rib(Geo(), SHEET, f, (-s * 1172, 742), (-s * 1172, 780), 2.2, 9), Matrix.Identity(4))
+    for y in (712, 822):
+        g.put(rib(Geo(), SHEET, toward((356, y, WALL - 2.6), (0, 0, -1), LEFT), (-26, 0), (26, 0), 2, 8), Matrix.Identity(4))
+    has(g, 'pressing', 'beads', 'flange', 'holes', 'weld')
     roof = [(1150, 902), (1105, 908), (1060, 912)]
     loft(g, SHEET, [[(x, y + dy, z) for x, dy in ((325, 0), (387, 0), (387, 2.4), (325, 2.4))] for z, y in roof])
     # The ear for the bolt into the cowl's reinforcement, and a rib across, below the pivot.
@@ -112,7 +124,7 @@ def brake_pedal():
     loft(g, DARK, [[Vector((x0, y, z)) + Vector((dx, dy, 0)) for dx, dy in ((-3, -9), (3, -9), (3, 9), (-3, 9))] for x0, y, z in ((356, 566, 962), (344, 552, 940), (337, 545, 934))])
     slab(g, DARK, fillet([(1092, 836), (1092, 802), (1112, 800), (1122, 836)], 4, 2), 3, side(357.5), (), 0.5)
     slab(g, DARK, fillet([(1098, 742), (1078, 740), (1076, 726), (1100, 722)], 4, 2), 3, side(350), [circle(1083, 733, 2.6, 10)], 0.4)
-    return g
+    return has(g, 'pressing', 'flange', 'holes', 'weld')
 
 
 def brake_pad():
@@ -125,7 +137,7 @@ def brake_pad():
             lift = 4 if k % 2 else -4
             y = row * 6.4
             loft(g, 'rubber', [[place @ Vector((x, yy + dy, zz)) for dy, zz in ((-1.4, 11), (1.4, 11), (0.9, 13.4), (-0.9, 13.4))] for x, yy in ((a, y - lift / 2), (b, y + lift / 2))])
-    return g
+    return has(g, 'ribs')
 
 
 def rod_pin():
@@ -134,7 +146,7 @@ def rod_pin():
 
 def rod_pin_clip():
     x, y, z = 343.4, EYE[1], EYE[2]
-    return tube(Geo(), 'steel-bare', [(x, y + 13, z - 2), (x, y + 4, z), (x, y - 7, z), (x - 1, y - 11, z + 3), (x - 1, y - 7, z + 6), (x - 5.4, y, z + 5), (x - 1, y + 8, z + 6)], 0.8, 2, 6)
+    return has(tube(Geo(), 'steel-bare', [(x, y + 13, z - 2), (x, y + 4, z), (x, y - 7, z), (x - 1, y - 11, z + 3), (x - 1, y - 7, z + 6), (x - 5.4, y, z + 5), (x - 1, y + 8, z + 6)], 0.8, 2, 6), 'clips')
 
 
 def stroke_sensor():
@@ -149,6 +161,11 @@ def stroke_sensor():
     pillow(g, BLACK, f, [(23 * math.cos(t), 23 * math.sin(t)) for t in (math.tau * k / 28 for k in range(28))], 7, 17, 1)
     pillow(g, 'plastic-white', f, [(24 * math.cos(t), 24 * math.sin(t)) for t in (math.tau * k / 28 for k in range(28))], 17, 23, 3)
     down = f.to_3x3() @ Vector((0, -1, 0))
+    raised(g, 'plastic-gray', f @ Matrix.Translation((0, 6, 22.9)), 'B', 12, 0.3)
+    raised(g, 'plastic-gray', f @ Matrix.Translation((0, -8, 22.9)), '89510', 5, 0.3)
+    for x in ((a - mid).dot(along), (b - mid).dot(along)):
+        revolve(g, 'steel-galvanized', [(3.7, 7), (8, 7), (8, 8), (3.7, 8)], f @ Matrix.Translation((x, 0, 0)), 20)
+    has(g, 'molding', 'letters', 'holes')
     return plug(g, mid + LEFT * 12 + down * 20, down, LEFT, 22, 16, 30, 4)
 
 
@@ -156,7 +173,7 @@ def stroke_lever():
     """The black lever that a pin on the pedal takes along. It turns within the body's rear."""
     g = drum(Geo(), BLACK, (381.4, PIVOT.y, PIVOT.z), LEFT, 7, 5)
     slab(g, BLACK, fillet([(1125, 852), (1137, 852), (1128, 814), (1118, 814)], 2, 2), 2, side(383.4), (), 0.3)
-    return g
+    return has(g, 'molding', 'shape')
 
 
 def stop_switch():
@@ -164,6 +181,10 @@ def stop_switch():
     way = Vector((0, -0.34, 0.94)).normalized()
     g = drum(Geo(), 'plastic-white', SWITCH - way * 22, way, 11, 20)
     lathe(g, 'plastic-white', [(6, 0), (6, 13)], toward(SWITCH - way * 3, way), 16)
+    for k in range(6):
+        revolve(g, 'plastic-white', [(5.8, 2 * k), (6.2, 0.6 + 2 * k), (5.8, 1.2 + 2 * k)], toward(SWITCH - way * 3, way), 16)
+    raised(g, 'plastic-white', toward(SWITCH - way * 12 + LEFT * 10.7, LEFT, way), '84340', 4, 0.5)
+    has(g, 'molding', 'letters', 'shape')
     lathe(g, 'steel-bare', [(2.4, 0), (2.4, 7), (1.6, 8)], toward(SWITCH + way * 9, way), 10)
     return plug(g, SWITCH - way * 21, -way, UP, 20, 14, 26, 4, mat='plastic-white')
 
@@ -187,6 +208,12 @@ def gas_body():
         a = Vector((249, GAS.y, GAS.z))
         slab(g, BLACK, rect(-1, 1, 3, 15), 2.4, side(251) @ Matrix.Translation((GAS.z, GAS.y, 0)) @ Matrix.Rotation(t, 4, 'Z'), (), 0.2)
     drum(g, BLACK, (249, GAS.y, GAS.z), LEFT, 4, 2.6)
+    # The lid's edge stands out over the box, with bosses for its screws, and its material is molded in.
+    slab(g, BLACK, [Vector((z, y)) * 1.03 - Vector((1056, 574)) * 0.03 for z, y in outline], 2.2, side(246.2), (), 0.6)
+    for z, y in ((1022, 556), (1034, 602), (1076, 616), (1082, 546)):
+        drum(g, BLACK, (248.2, y, z), LEFT, 7.5, 1.4)
+    raised(g, BLACK, toward((248.5, 592, 1062), LEFT, -FRONT), '>PBT<', 5, 0.5)
+    has(g, 'molding', 'letters', 'bosses')
     for z, y in ((1022, 556), (1034, 602), (1076, 616), (1082, 546)):
         lathe(g, ZINC, [(4.5, 0), (4.5, 2), (3.6, 3)], toward((248.8, y, z), LEFT), 12)
     plug(g, (224, 624, 1064), UP, LEFT, 24, 17, 24, 6, wire=1.4)
@@ -200,6 +227,8 @@ def gas_pedal():
     g = Geo()
     line = [(1056, 562), (1040, 512), (1000, 484), (964, 470), (944, 452)]
     slab(g, BLACK, ribbon(line, lambda t: 24 - 3 * t), 14, side(231), (), 1.5)
+    # It gets deep behind the pad, like a fin.
+    slab(g, BLACK, fillet([(976, 482), (936, 494), (884, 398), (900, 392), (934, 420), (984, 470)], 6, 3), 9, side(228.5), (), 1.2)
     drum(g, BLACK, (243, GAS.y, GAS.z), -LEFT, 11, 38)
     f = toward(GAS_PAD, Vector((0, 0.62, -0.78)), LEFT)
     outline = fillet([(-20, -66), (20, -66), (26, -52), (26, 54), (18, 66), (-18, 66), (-26, 54), (-26, -52)], 6, 3)
@@ -207,7 +236,7 @@ def gas_pedal():
     for k in range(6):
         x = -17.5 + 7 * k
         slab(g, 'rubber', rect(x - 1.6, x + 1.6, -56 + abs(x) * 0.4, 56 - abs(x) * 0.4, 1.4, 2), 1.8, f, (), 0.4)
-    return g
+    return has(g, 'molding', 'ribs', 'shape')
 
 
 # ---------------------------------------------------------------- Parking brake
@@ -245,7 +274,7 @@ def foot_bracket():
             arc.append((FOOT.z + r * math.cos(t + math.radians(dt)), FOOT.y + r * math.sin(t + math.radians(dt))))
     arc += [(FOOT.z + 44 * math.cos(math.radians(168 - 5 * k)), FOOT.y + 44 * math.sin(math.radians(168 - 5 * k))) for k in range(11)]
     slab(g, 'steel-bare', arc, 3, side(577), (), 0.2)
-    return g
+    return has(g, 'pressing', 'holes', 'flange', 'weld', 'teeth')
 
 
 def foot_pedal():
@@ -259,7 +288,7 @@ def foot_pedal():
     loft(g, DARK, [[Vector(c) + Vector((dx, dy, 0)) for dx, dy in ((-2.5, -8), (2.5, -8), (2.5, 8), (-2.5, 8))] for c in ((560, 522, 934), (555, 508, 921))])
     # The pawl.
     slab(g, 'steel-bare', fillet([(963, 652), (945, 664), (940, 660), (956, 640)], 2, 2), 3, side(572), (), 0.4)
-    return g
+    return has(g, 'pressing', 'holes', 'flange', 'weld')
 
 
 def foot_pad():
@@ -268,7 +297,7 @@ def foot_pad():
     for k in range(5):
         y = -13 + 6.5 * k
         slab(g, 'rubber', rect(-22, 22, y - 1.3, y + 1.3, 1, 2), 1.6, f @ Matrix.Translation((0, 0, 9)), (), 0.3)
-    return g
+    return has(g, 'ribs')
 
 
 def foot_switch():
@@ -276,13 +305,14 @@ def foot_switch():
     box(shape := Geo(), 'plastic-white', 546, 560, 678, 698, 1002, 1026, 1.5)
     g.put(shape, Matrix.Identity(4))
     lathe(g, 'steel-bare', [(2, 0), (2, 7), (1.2, 8)], toward((553, 678, 1012), -UP), 10)
-    return plug(g, (553, 688, 1003), (0, 0, -1), UP, 11, 12, 18, 1, mat='plastic-white')
+    raised(g, 'plastic-white', toward((560, 689, 1014), LEFT, -FRONT), '84550', 3.6, 0.4)
+    return has(plug(g, (553, 688, 1003), (0, 0, -1), UP, 11, 12, 18, 1, mat='plastic-white'), 'molding', 'shape', 'letters')
 
 
 def front_wire():
     """The cable's own end: a threaded rod through the pedal's lever, held by two nuts."""
     g = lathe(Geo(), ZINC, [(3, -74), (3, 15), (2.4, 16)], toward(HOOK, UP), 12)
-    return drum(g, ZINC, HOOK - LEFT * 7, LEFT, 4.1, 14)
+    return has(drum(g, ZINC, HOOK - LEFT * 7, LEFT, 4.1, 14), 'machined', 'shape', 'holes')
 
 
 def adjusting_nut(low, high, wrench):
@@ -296,7 +326,7 @@ def front_cable():
     tube(g, 'rubber', line[14:40:3], 6.6, 10, 12)
     lathe(g, ZINC, [(6.5, 0), (6.5, 14), (9, 14), (9, 17), (6.5, 17), (6.5, 24)], toward(CABLE[0] - UP * 12, UP), 14)
     lathe(g, ZINC, [(6, 0), (6, 30)], toward(CABLE[-1] + FRONT * 22, -FRONT), 14)
-    return g
+    return has(g, 'machined', 'shape')
 
 
 def saddle(at, way):
@@ -307,7 +337,7 @@ def saddle(at, way):
     g = revolve(Geo(), SHEET, [(6.7, -8), (8.2, -8), (8.2, 8), (6.7, 8)], toward(at, way), 20)
     end = Vector(at) + across * 24 - UP * 6.6
     tab(g, SHEET, end, UP, -across, 20, 18, 1.8, 8.6)
-    return g, end + UP * 1.8
+    return has(g, 'clamp'), end + UP * 1.8
 
 
 def equalizer():
@@ -324,7 +354,7 @@ def equalizer():
     for x in (-22, 22):
         drum(g, ZINC, EQUALIZER + Vector((x, -2, -2)), UP, 5, 5)
         tube(g, 'steel-bare', [EQUALIZER + Vector((x, 0, z)) for z in (-4, -60, -120, -192)], 1.6, 20, 8)
-    return g
+    return has(g, 'machined', 'holes', 'casting')
 
 
 def tunnel_bracket():
@@ -335,7 +365,7 @@ def tunnel_bracket():
         slab(g, SHEET, fillet([(-wide, 316), (wide, 316), (wide, 352), (-wide, 352)], 6, 3), 2.4, frame((0, 0, z), (1, 0, 0), (0, 1, 0)), [circle(x, 338, 6.2, 14) for x in xs], 0.5)
         box(shape := Geo(), SHEET, -wide, wide, 314, 316.4, z, z + 26, 0.5)
         g.put(shape, Matrix.Identity(4))
-    return g
+    return has(g, 'pressing', 'flange', 'holes')
 
 
 # ---------------------------------------------------------------- Together
@@ -408,7 +438,7 @@ def box_clamp(at, way):
     f = toward(at, way, Vector(way).cross(UP))
     g = Geo()
     slab(g, BLACK, fillet([(-10, -11), (10, -11), (10, 9), (-10, 9)], 2, 2), 16, f @ Matrix.Translation((0, 0, -8)), [circle(0, 0, 4.7, 16)], 0.6)
-    return g
+    return has(g, 'clamp')
 
 
 if __name__ == '__main__':

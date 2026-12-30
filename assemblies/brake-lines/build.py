@@ -18,6 +18,7 @@ from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
 import bay
+from details import boot, has, raised, rib, sticker, taped
 from bay import bolts, clamps, drum, hose, part, pillow, plug, spout, stack, tab, toward
 from kit import Geo, begin, box, cast, circle, fillet, finish, flex, frame, lathe, node, rect, revolve, size, slab, spline, tube
 
@@ -62,7 +63,7 @@ def line(points, radius=TUBE, mat=SHEET, nuts=(True, True), bend=22, name=None):
             wide = NUT / 2 / math.cos(math.pi / 6)
             revolve(g, ZINC, [(BORE + 0.2, -7), (5, -7), (5, 2), (BORE + 0.2, 2)], toward(at, way), 16)
             revolve(g, ZINC, [(TUBE, 2), (wide, 2), (wide, 12), (TUBE + 1, 15), (TUBE, 15)], toward(at, way), 6, sharp=30)
-    return g
+    return has(g, 'pipe', 'shape')
 
 
 def rubber(points, r=5.2, cuffs=(24, 24), mat='rubber', name=None):
@@ -74,7 +75,10 @@ def rubber(points, r=5.2, cuffs=(24, 24), mat='rubber', name=None):
     for at, to, long in ((points[0], points[1], cuffs[0]), (points[-1], points[-2], cuffs[1])):
         if long:
             revolve(g, ZINC, [(5, -1), (5.4, -1), (6.8, 0), (6.8, long), (5.6, long + 1), (5, long + 1)], toward(at, to - at), 16)
-    return g
+            # Where the sleeve is squeezed onto the rubber.
+            for k in (0.35, 0.65):
+                revolve(g, ZINC, [(6.6, long * k - 1.6), (7.3, long * k - 1), (7.3, long * k + 1), (6.6, long * k + 1.6)], toward(at, to - at), 8)
+    return has(g, 'pipe', 'shape')
 
 
 def bent(name, parent, geo, ends, start, stop, **extras):
@@ -99,7 +103,7 @@ def u_clip(at, way, across):
     """90468-08035: the fork that locks a hose's end into its bracket."""
     f = toward(at, way, across)
     outline = [(-13, -11), (13, -11), (13, 13), (7, 13), (6.6, 0), (4.6, -4.6), (0, -6.6), (-4.6, -4.6), (-6.6, 0), (-7, 13), (-13, 13)]
-    return slab(Geo(), ZINC, outline, 1.4, f, (), 0.3)
+    return has(slab(Geo(), ZINC, outline, 1.4, f, (), 0.3), 'clips')
 
 
 def push_clip(at, way, out=UP, twin=0):
@@ -110,7 +114,7 @@ def push_clip(at, way, out=UP, twin=0):
     wide = 8 + twin
     g = slab(Geo(), BLACK, fillet([(-wide, -7), (wide, -7), (wide, 7), (-wide, 7)], 2, 2), 14, f @ Matrix.Translation((0, 0, -7)), [circle(x, 0, TUBE + 0.1, 14) for x in ((-twin / 2, twin / 2) if twin else (0,))], 0.5)
     lathe(g, BLACK, [(9, 7), (10, 8.4), (3.4, 8.6), (3.4, 14), (4.4, 15), (2, 21)], toward(at, out), 14)
-    return g
+    return has(g, 'clips', 'molding')
 
 
 def band(at, way, r, reach=26, wide=16, mat=SHEET, ear=None):
@@ -124,7 +128,7 @@ def band(at, way, r, reach=26, wide=16, mat=SHEET, ear=None):
     g = revolve(Geo(), mat, [(r, -wide / 2), (r + 1.6, -wide / 2), (r + 1.6, wide / 2), (r, wide / 2)], toward(at, way), 20)
     end = Vector(at) + ear * reach - normal * r
     tab(g, mat, end, normal, -ear, reach - 2, wide, 1.8, 7)
-    return g, end + normal * 1.8, normal
+    return has(g, 'clamp', 'pressing', 'flange', 'holes'), end + normal * 1.8, normal
 
 
 # ---------------------------------------------------------------- From the booster to the front
@@ -153,7 +157,7 @@ def joint_block():
     slab(g, SHEET, fillet([(-12, 18), (12, 18), (12, 46), (0, 54), (-12, 46)], 4, 3), 2, frame((185, 560, 1194), (1, 0, 0), (0, 1, 0)), [circle(0, 38, 3.4, 12)], 0.4)
     for x in (176, 194):
         revolve(g, ZINC, [(4.9, -24), (7.5, -24), (7.5, 24), (4.9, 24)], toward((x, 560, 1206), UP), 6, sharp=30)
-    return g
+    return has(g, 'machined', 'pressing', 'holes')
 
 
 def hold_bracket(x):
@@ -161,7 +165,7 @@ def hold_bracket(x):
     s = 1 if x > 0 else -1
     g = slab(Geo(), SHEET, fillet([(-15, -14), (15, -14), (15, 16), (-15, 16)], 4, 3), 2.4, toward((x, 576, 1330), UP, LEFT), [circle(0, 0, 7.4, 16)], 0.4)
     slab(g, SHEET, fillet([(-16, 0), (16, 0), (16, 34), (-16, 34)], 5, 3), 2.4, frame((x - s * 15, 576, 1330), (0, 0, s), (0, 1, 0)), [circle(0, 22, 3.4, 12)], 0.4)
-    return g
+    return has(g, 'pressing', 'flange', 'holes')
 
 
 # ---------------------------------------------------------------- The pump that feeds the booster
@@ -184,6 +188,14 @@ def pump():
     lathe(g, 'aluminum-machined', [(37, -34), (37, 42), (33, 50), (30, 51), (12, 52), (0.01, 52)], toward(MOTOR, FRONT), 36)
     lathe(g, DARK, [(26, -40), (36, -36), (38.5, -28), (38.5, 40), (35, 50), (26, 56), (12, 57), (0.01, 57)], toward(TANK, FRONT), 36)
     revolve(g, 'label-yellow', [(38.4, -14), (38.8, -14), (38.8, 26), (38.4, 26)], toward(TANK, FRONT), 24, 20, 150)
+    # The warning on the tank, in black bars on yellow, the seam around the motor's can, and the two screws and plugs in the block.
+    for z in range(-10, 24, 4):
+        revolve(g, 'label-gray', [(38.7, z), (38.95, z), (38.95, z + 1.6), (38.7, z + 1.6)], toward(TANK, FRONT), 20, 30, 78 + 40 * (z % 3 > 0))
+    revolve(g, 'aluminum-machined', [(36.8, -30), (38.4, -29.4), (38.4, -26.6), (36.8, -26)], toward(MOTOR, FRONT), 36)
+    for x, y in ((-60, 18), (-60, -18), (22, 28), (60, -18)):
+        lathe(g, ZINC, [(6, 0), (6, 4), (5, 5)], toward((PUMP.x + x, PUMP.y + y, z0 + 0.4), -FRONT), 6)
+    raised(g, ALU, toward((PUMP.x - 20, PUMP.y - 26, z0 + 18), -UP, LEFT), '1M-4', 8, 0.8)
+    has(g, 'sticker', 'bolt', 'letters')
     for at, z in ((MOTOR, 50), (TANK, 55)):
         lathe(g, ZINC, [(4, z), (4, z + 30), (3, z + 31)], toward(at, FRONT), 12)
     # Two plugs on the motor's side, a pipe for the tank's hose, and the port of the pressure tube.
@@ -207,11 +219,14 @@ def pump_bracket():
     slab(g, DARK, fillet(ears, [6, 6, 14, 14, 14, 10, 10, 14, 14, 14], 4), 2.6, frame((0, 0, z), LEFT, UP), [circle(p.x, p.y, 13, 20) for p in (MOTOR, TANK)], 0.5)
     slab(g, DARK, fillet([(PUMP.x - 68, -z), (PUMP.x + 70, -z), (PUMP.x + 60, -WALLS[1]), (PUMP.x - 58, -WALLS[1])], [2, 2, 14, 14], 3), 2.6, frame((0, 452, 0), LEFT, -FRONT), [circle(PUMP.x, -PUMP.z, 22, 20), circle(PUMP.x - 38, -(WALLS[1] + 26), 6.4, 14), circle(PUMP.x + 38, -(WALLS[1] + 26), 6.4, 14)], 0.5)
     # Up beside the block, toward the second bracket.
-    slab(g, DARK, fillet([(-(WALLS[1] + 4), 450), (-(WALLS[1] + 40), 450), (-(WALLS[1] + 34), 548), (-(WALLS[1] + 10), 548)], 6, 3), 2.6, frame((PUMP.x + 88, 0, 0), -FRONT, UP), [circle(-(WALLS[1] + 22), 536, 3.6, 12)], 0.5)
-    box(shape := Geo(), DARK, PUMP.x + 60, PUMP.x + 90.6, 450, 453, WALLS[1] + 6, WALLS[1] + 40, 0.8)
+    slab(g, DARK, fillet([(-(WALLS[1] + 4), 450), (-(WALLS[1] + 40), 450), (-(WALLS[1] + 34), 548), (-(WALLS[1] + 10), 548)], 6, 3), 2.6, frame((PUMP.x + 84, 0, 0), -FRONT, UP), [circle(-(WALLS[1] + 22), 536, 3.6, 12)], 0.5)
+    box(shape := Geo(), DARK, PUMP.x + 60, PUMP.x + 86.6, 450, 453, WALLS[1] + 6, WALLS[1] + 40, 0.8)
     g.put(shape, Matrix.Identity(4))
     for x, y, zz, way in FEET:
         slab(g, DARK, fillet([(-16, -18), (16, -18), (16, 18), (-16, 18)], 8, 3), 2.6, toward((x, y, zz), way, FRONT), [circle(0, 0, 4.6, 14)], 0.5)
+    for x in (PUMP.x - 36, PUMP.x + 40):
+        g.put(rib(Geo(), DARK, frame((x, 454.4, 0), -FRONT, LEFT), (-(WALLS[1] + 44), 0), (-(WALLS[0] - 16), 0), 3, 8), Matrix.Identity(4))
+    has(g, 'pressing', 'beads', 'flange', 'holes')
     for (x, y, zz, _), up in zip(FEET, (14, 14)):
         box(shape := Geo(), DARK, x - 2, x + 2, y + up, 453, zz - 14, zz + 14, 0.8)
         g.put(shape, Matrix.Identity(4))
@@ -223,9 +238,9 @@ FEET = [(PUMP.x + 62, 424, PUMP.z + 24, LEFT), (PUMP.x + 62, 424, PUMP.z - 40, L
 
 def pump_strap():
     """44595: the second bracket, from the first one up to the body."""
-    x = PUMP.x + 91
+    x = PUMP.x + 87
     g = slab(Geo(), DARK, fillet([(-(WALLS[1] + 8), 520), (-(WALLS[1] + 36), 520), (-(WALLS[1] + 30), 600), (-(WALLS[1] + 14), 600)], 5, 3), 2.4, frame((x, 0, 0), -FRONT, UP), [circle(-(WALLS[1] + 22), 536, 3.6, 12)], 0.5)
-    return slab(g, DARK, fillet([(0, -(WALLS[1] + 12)), (0, -(WALLS[1] + 32)), (36, -(WALLS[1] + 32)), (36, -(WALLS[1] + 12))], 5, 3), 2.4, frame((x, 597.6, 0), LEFT, -FRONT), [circle(24, -(WALLS[1] + 22), 3.6, 12)], 0.5)
+    return has(slab(g, DARK, fillet([(0, -(WALLS[1] + 12)), (0, -(WALLS[1] + 32)), (36, -(WALLS[1] + 32)), (36, -(WALLS[1] + 12))], 5, 3), 2.4, frame((x, 597.6, 0), LEFT, -FRONT), [circle(24, -(WALLS[1] + 22), 3.6, 12)], 0.5), 'pressing', 'holes', 'flange')
 
 
 def bush(at, way, r=17, hole=6.4, thick=12):
@@ -255,10 +270,11 @@ def strut_ear():
     side = UP.cross(out)
     g = slab(Geo(), ZINC, fillet([(-13, 24), (13, 24), (13, far + 12), (-13, far + 12)], [2, 2, 9, 9], 3), 2.6, frame((STRUT.x, 596, STRUT.z), side, out), [circle(0, far, 6.6, 16)], 0.4)
     slab(g, ZINC, fillet([(-13, -26), (13, -26), (13, 6), (-13, 6)], 5, 3), 2.6, frame(STRUT + out * 24.4 + UP * -1, side, UP), [circle(0, -14, 4.6, 14)], 0.4)
+    has(g, 'clips', 'pressing', 'holes', 'flange')
     return g, STRUT + out * 27 + UP * -15, out
 
 
-HOSE_FRONT = [HOLD['front'] + Vector((-0.1, -4, -1)), HOLD['front'] + Vector((-0.7, -30, -7)), (592, 538, 1420), (570, 496, 1424), (528, 472, 1404), (480, 492, 1354), (458, 540, 1332), (462, 587, 1330)]
+HOSE_FRONT = [HOLD['front'] + Vector((-0.1, -4, -1)), HOLD['front'] + Vector((-0.7, -30, -7)), (592, 538, 1420), (570, 496, 1424), (524, 463, 1402), (481, 492, 1357), (462, 546, 1336), (462, 587, 1330)]
 SENSOR = size(Vector((712, 414, 1385)), 'guessed', 'on the knuckle, above the hub, between its bolts: no photo shows it in place')
 SENSOR_WAY = (Vector((752, 344, 1386)) - SENSOR).normalized()
 WIRE_LOW = [SENSOR - SENSOR_WAY * 16, (692, 452, 1372), (668, 484, 1332), (642, 520, 1318), (618, 566, 1352), (612, 606, 1378)]
@@ -271,11 +287,11 @@ def speed_sensor():
     f = toward(SENSOR, SENSOR_WAY, LEFT)
     g = lathe(Geo(), BLACK, [(0.01, -14), (6, -14), (8.5, -12), (8.5, 0), (8.9, 2), (8.9, 25), (8, 27), (0.01, 27)], f, 20)
     slab(g, BLACK, fillet([(-11, -11), (11, -11), (11, 26), (-11, 26)], [9, 9, 10, 10], 3), 5, f @ Matrix.Translation((0, 0, -2)), [circle(0, 17, 3.4, 12)], 0.6)
-    return g, f @ Vector((0, 17, -2)), -SENSOR_WAY
+    return has(g, 'molding', 'holes', 'letters', 'bosses'), f @ Vector((0, 17, -2)), -SENSOR_WAY
 
 
 def wire(points, r=2.5):
-    return tube(Geo(), 'rubber', [Vector(p) for p in points], r, 8, 8)
+    return has(tube(Geo(), 'rubber', [Vector(p) for p in points], r, 8, 8), 'wires', 'tape')
 
 
 def grommet(at, way, r=14):
@@ -297,7 +313,7 @@ def arm_strap():
     """The end of the first hose, bolted to the axle by its ear."""
     g = slab(Geo(), ZINC, fillet([(-14, -13), (14, -13), (14, 13), (-14, 13)], 4, 3), 2.4, frame(ARM_HOLD, LEFT, UP), [circle(0, 0, 6.6, 16)], 0.4)
     slab(g, ZINC, fillet([(10, -9), (60, 1), (60, 19), (10, 9)], 4, 2), 2.4, frame(ARM_HOLD, LEFT, UP), [circle(48, 8, 4.4, 12)], 0.4)
-    return g
+    return has(g, 'clamp', 'pressing', 'holes', 'flange')
 
 
 TUBE_END = LINES['cableArm'][-1]
@@ -314,7 +330,7 @@ def rear_wire():
     for k in range(9 * 8 + 1):
         t = k / (9 * 8)
         turns.append(a.lerp(b, t) + LEFT * 4.6 * math.cos(math.pi * k / 4) + UP * 4.6 * math.sin(math.pi * k / 4))
-    return g, turns
+    return has(g, 'machined', 'shape', 'holes'), turns
 
 
 def cable(points, r=5.0, thick=()):
@@ -324,7 +340,7 @@ def cable(points, r=5.0, thick=()):
         whole = spline(points, 8)
         n = len(whole) - 1
         tube(g, 'rubber', whole[round(a * n):round(b * n) + 1:2], r + 1.8, 8, 12)
-    return g
+    return has(g, 'machined', 'shape')
 
 
 # ---------------------------------------------------------------- Together
@@ -350,7 +366,7 @@ def front_corner(root):
     part('front-hose-ear', n, HOLD['front'], g, out=[0.08, 0, 0.05])
     bolts('front-hose-ear-bolt', n, [at], out, 'bolt-9155180818', way=[0.1, 0, 0.12])
     bent('front-brake-hose-upper', s, rubber(HOSE_FRONT, name='front-brake-hose-upper'), (n, s), HOSE_FRONT[0], HOSE_FRONT[-1], out=[-0.02, -0.08, 0.1])
-    part('front-brake-union', s, UNION, revolve(Geo(), ZINC, [(5, -16), (7.2, -16), (7.2, -24), (6.6, -24), (6.6, -16), (6.6, -16)][:3] + [(9, -14), (9, 0), (5, 0)], toward(UNION, UP), 6, sharp=30))
+    part('front-brake-union', s, UNION, revolve(Geo(), ZINC, [(5, -16), (7.2, -16), (7.2, -24), (6.6, -24), (6.6, -16), (6.6, -16)][:3] + [(9, -14), (9, 0), (5, 0)], toward(UNION, UP), 6, sharp=30).put(has(revolve(Geo(), 'iron-machined', [(5, -15), (8, -15), (8, -14), (5, -14)], toward(UNION, UP), 20), 'machined'), Matrix.Identity(4)))
     part('brake-hose-clip-front', s, (462, 582, 1330), u_clip((462, 578.6, 1330), UP, FRONT), out=[0, 0, 0.06])
     g, at, out = speed_sensor()
     part('front-speed-sensor', n, SENSOR, g, out=[0.02, 0.08, -0.04])
@@ -384,6 +400,7 @@ def rear_corner(root):
     part('brake-hose-clip-arm', n, ARM_HOLD, u_clip(ARM_HOLD + FRONT * 4, FRONT, LEFT), out=[0, -0.05, 0.02])
     g = slab(Geo(), SHEET, fillet([(-14, -14), (14, -14), (14, 14), (-14, 14)], 4, 3), 2.4, toward(REAR_UNION + FRONT * -6, FRONT, LEFT), [circle(0, 0, 7.4, 16)], 0.4)
     slab(g, SHEET, fillet([(-14, 12), (14, 12), (14, 40), (-14, 40)], 4, 3), 2.4, toward(REAR_UNION + FRONT * -6, FRONT, LEFT), (), 0.4)
+    has(g, 'pressing', 'flange', 'holes')
     part('rear-hose-bracket', s, REAR_UNION, g)
     part('brake-tube-arm', n, ARM_TUBE[4], line(ARM_TUBE, bend=30, name='brake-tube-arm'), out=[-0.02, 0.1, 0])
     at, way = along(ARM_TUBE, 0.66)
@@ -398,6 +415,8 @@ def rear_corner(root):
         name = f'parking-brake-cable-rear-{side}'
         g = cable(whole, 5, ((0.62, 0.72),))
         lathe(g, ZINC, [(6.4, -4), (6.4, 26), (5.2, 28)], toward(whole[0], whole[1] - whole[0]), 14)
+        for k in range(3):
+            revolve(g, ZINC, [(6.2, 6 + 6 * k), (7, 6.8 + 6 * k), (7, 9.2 + 6 * k), (6.2, 10 + 6 * k)], toward(whole[0], whole[1] - whole[0]), 8)
         part(name, s, whole[4], g, side=side, out=[0, -0.12, 0])
         for k, z in enumerate((-262, -470, -755, -925), 1):
             at, way = nearest(whole, z)
@@ -453,9 +472,13 @@ def tubes(root):
         f = toward(mid, way, across)
         half = across.length / 2
         g = slab(Geo(), BLACK, fillet([(-half - 6, -7), (half + 6, -7), (half + 6, 7), (-half - 6, 7)], 2, 2), 14, f @ Matrix.Translation((0, 0, -7)), [circle(x, 0, TUBE + 0.1, 14) for x in (-half, half)], 0.5)
-        part(f'brake-tube-clip-{name}', root, mid, g, out=[0, 0.05, 0.04])
+        # It snaps shut: a tongue over the seam, with grips on both ends.
+        for x in (-half - 6, half + 6):
+            slab(g, BLACK, rect(x - 1, x + 1, -4, 4), 10, f @ Matrix.Translation((0, 0, -5)), (), 0.3)
+        slab(g, BLACK, rect(-3, 3, 6.6, 9), 8, f @ Matrix.Translation((0, 0, -4)), (), 0.4)
+        part(f'brake-tube-clip-{name}', root, mid, has(g, 'clips', 'molding'), out=[0, 0.05, 0.04])
     at, way = along(FRONT_RIGHT, 0.885)
-    part('brake-tube-clip-3', root, at, grommet(at, way, 19), out=[0.04, 0.12, 0])
+    part('brake-tube-clip-3', root, at, has(grommet(at, way, 19), 'clips'), out=[0.04, 0.12, 0])
     for name, x in (('4', -240), ('5', 60)):
         part(f'brake-tube-clip-{name}', root, (x, 690, 1212), push_clip((x, 690, 1212), LEFT, -FRONT), out=[0, 0.12, 0.05])
     at, way = along(FRONT_LEFT, 0.55)
@@ -492,7 +515,7 @@ def pump_parts(root):
         part(f'brake-pump-cushion-{k}', root, cushion, g, out=[0, 0.03, 0])
     bolts('brake-pump-nut', root, [(at.x, at.y, z + 9.6) for at in (MOTOR, TANK)], FRONT, 'nut-9415180800', way=[0, 0, 0.12])
     bolts('brake-pump-bracket-nut', root, [Vector((x + 2.6, y, zz)) for x, y, zz, _ in FEET], LEFT, 'nut-9415180800', way=[0.08, -0.06, 0])
-    x = PUMP.x + 93.4
+    x = PUMP.x + 89.4
     bolts('brake-pump-strap-nut', root, [(x, 536, WALLS[1] + 22)], LEFT, 'nut-9415180600', way=[0.12, 0, 0])
     part('brake-pump-hose', root, Vector(FEED[2]), hose(Geo(), FEED, 13.5, 2.4), out=[0.05, 0.08, 0])
     clamps('brake-pump-hose-clamp', root, [Vector(p) for p in FEED], 'spring-clamp-9613741501', 8)

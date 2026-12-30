@@ -274,7 +274,8 @@ def subframe():
         low.field(m(s, [(296, 1138), (330, 1150), (374, 1124), (500, 1120), (500, 985), (372, 996), (330, 1020), (300, 1060)]), -29, 8, 12)
         low.cup(s * x, z, 27, -26, 4)
         low.field(m(s, [(300, 1372), (500, 1372), (500, 1500), (355, 1500), (340, 1428), (300, 1414)]), -10, 6, 6)
-        low.field(m(s, [(296, 1352), (500, 1352), (500, 1374), (296, 1374)]), -20, 4, 0)
+        low.field(m(s, [(300, 1424), (500, 1424), (500, 1500), (300, 1500)]), -5, 5, 0)
+        low.field(m(s, [(296, 1352), (500, 1352), (500, 1374), (296, 1374)]), -13, 4, 0)
         low.band(m(s, [(270, 1080), (238, 1010)]), 9, -15, 6)
         low.band(m(s, [(205, 1090), (222, 1118)]), 5, -14, 5)
         low.cup(s * P_REAR[0], P_REAR[2], 23, -26, 6)
@@ -446,16 +447,16 @@ def arm_bushings():
 def ball_joint():
     """The forged plate on the arm, with the cup for the ball. Its three holes are fitted, the rest is from four photos."""
     b, y = pt('ball'), A[1] + 13
-    shapes = [rod(b + V(0, 0, -21), b + V(0, 0, 15), 24, 26)]
+    shapes = [rod(b + V(0, 0, -21), b + V(0, 0, 13), 24, 25)]
     for rear, out in LUGS:
         p = arm_at(rear, out)
         p.z = y
         shapes += [rod(p, p + V(0, 0, 10), 15), bar(p + V(0, 0, 5), V(b.x, b.y + 22, y + 2), 10, 24, 8, 34)]
-    geo = cast(Geo(), IRON, shapes, 5000, [rod(arm_at(r, o, -40), arm_at(r, o, 60), 6.05) for r, o in LUGS], voxel=1.1, soften=4)
+    geo = cast(Geo(), IRON, shapes, 5000, [*(rod(arm_at(r, o, -40), arm_at(r, o, 60), 6.05) for r, o in LUGS), rod(b + V(0, 0, 13.4), b + V(0, 0, 50), 31, 34, 28)], voxel=1.1, soften=4)
     for r, o in LUGS:
         p = arm_at(r, o)
         revolve(geo, 'iron-machined', [(6.2, y + 9.4 - p.z), (12, y + 9.4 - p.z), (12, y + 10.3 - p.z), (6.2, y + 10.3 - p.z)], Matrix.Translation(p), 24)
-    revolve(geo, 'iron-machined', [(12, 14.4), (23, 14.4), (23, 15.4), (12, 15.4)], Matrix.Translation(b), 28)
+    revolve(geo, 'iron-machined', [(12, 12.2), (22, 12.2), (22, 13.2), (12, 13.2)], Matrix.Translation(b), 28)
     has(geo, 'machined')
     return revolve(geo, ZINC, [(0, -23), (17, -23), (19, -20.5), (0, -20.5)], Matrix.Translation(b), 28)
 
@@ -1178,7 +1179,7 @@ def steering_side(s):
     node(f'{n}-end-boot', n, ROD_END, small_boot(ROD_END, UP, 16.5, 8, 10, 21), out=[0.14, 0.12, -0.3])
     nut(f'{n}-lock-nut', n, ROD_AT + ROD_WAY * (ROD_OUT - 0.6), -ROD_WAY, 15, 22, 11, flange=24, out=[-0.09, 0.08, 0.3])
     start, r0, r1 = C(HOUSE - 14, RACK_Y, RACK_Z), RACK_BOOT['big'] / 2, RACK_BOOT['small'] / 2
-    boot = bellows(0, BOOT_LONG, r0 - 0.4, 18, 13, 4.2, upright(start, BOOT_END - start), neck=10, end=r1 - 0.4)
+    boot = bellows(0, BOOT_LONG, r0 - 0.4, 21.5, 13, 4.2, upright(start, BOOT_END - start), neck=10, end=r1 - 0.4)
     way = (BOOT_END - start).normalized()
     flex('steering-rack-boot', s, boot, (s, n), start + way * 12, BOOT_END - way * 12, out=[0.02, 0.24, -0.4])
     node('steering-rack-boot-clamp', s, start, band(r0 + 1.3, 8, across(HOUSE - 13)), out=[-0.02, 0.24, -0.4])

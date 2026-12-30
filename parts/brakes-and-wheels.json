@@ -48,6 +48,7 @@
           "color": {"value": "silver", "source": "this-car"},
           "nodes": ["wheel-cover-front", "wheel-cover-rear"],
           "accuracy": "shaped",
+          "look": {"photo": "brakes-and-wheels/wheel-cover-toyota.webp", "view": [90, 0, 0]},
           "missing": ["Its depth, and the clips on its back"],
           "removal": {"out": [0.2, 0, 0], "how": "It clips on. Pull it off evenly, by its edge.", "source": "reasoning"},
           "note": "Ten pointed blades in five V-shaped pairs, and a Toyota emblem in the middle."
@@ -122,6 +123,7 @@
           },
           "nodes": ["tire-winter-front", "tire-winter-rear"],
           "accuracy": "shaped",
+          "look": {"without": {"casting": "rubber: its tread and lettering are its details", "machined": "rubber"}},
           "missing": ["The maker’s sizes", "Whether it rolls one way only, as its V-shaped tread suggests"]
         },
         {
@@ -362,7 +364,7 @@
         {
           "id": "tire-valve-cap",
           "name": "Tire valve cap",
-          "kind": "castings-and-machined",
+          "kind": "seals-and-gaskets",
           "parent": "wheels-and-hubs",
           "quantity": {"value": 4, "source": "reasoning", "why": "One per wheel"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -614,6 +616,7 @@
           },
           "nodes": ["front-caliper", "look-front-caliper", "front-caliper-press"],
           "accuracy": "shaped",
+          "look": {"grade": "plain", "by": "builder", "photo": "by-number/47750-42091/c-1.jpg", "view": [30, 12, 90], "triangles": 16776, "why": "Bridge, ridges, and window are there, but the real ones have sharper folds, a longer window, and a step beside the cylinder"},
           "missing": ["Its casting’s details, and its angle around the axle: drawn level"],
           "motion": [
             {
@@ -795,7 +798,7 @@
         {
           "id": "front-caliper-bracket",
           "name": "Bracket that holds the front caliper",
-          "kind": "brackets-and-pressed-sheets",
+          "kind": "castings-and-machined",
           "parent": "front-brakes",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -905,7 +908,7 @@
         {
           "id": "front-bleeder-cap",
           "name": "Cap of the front bleeder screw",
-          "kind": "castings-and-machined",
+          "kind": "seals-and-gaskets",
           "parent": "front-brakes",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -965,6 +968,7 @@
           },
           "nodes": ["front-dust-shield"],
           "accuracy": "rough",
+          "look": {"grade": "plain", "by": "builder", "photo": "steering-and-suspension/knuckle-l1.jpg", "view": [90, 5, 0], "triangles": 14696, "why": "Step, rim, beads, and windows are there; where its ends and windows are is by eye, and the real outline has corners"},
           "missing": ["Its pressed shape and its opening"],
           "removal": {"after": ["front-brake-disc", "front-hub"], "out": [0.2, 0, 0], "how": "The hub’s four bolts hold it.", "source": "catalog-drawings"},
           "catalog_groups": ["47781", "47782"]
@@ -1255,6 +1259,7 @@
           },
           "nodes": ["rear-caliper", "look-rear-caliper", "rear-caliper-press"],
           "accuracy": "shaped",
+          "look": {"grade": "plain", "by": "builder", "photo": "by-number/47850-47170/c-1.jpg", "view": [150, 12, -90], "triangles": 15910, "why": "The real bridge is one smooth arch with a slope to the wheel, and its cylinder has a big boss for the hose"},
           "missing": ["Its casting’s details", "Its angle around the axle: drawn 25 degrees above level, by the backing plate’s drawing"],
           "motion": [
             {
@@ -1347,7 +1352,7 @@
         {
           "id": "rear-piston-boot",
           "name": "Rubber boot around the rear piston",
-          "kind": "castings-and-machined",
+          "kind": "seals-and-gaskets",
           "parent": "rear-caliper",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "Part of a kit that the catalog fits to this version"},
@@ -1417,7 +1422,7 @@
         {
           "id": "rear-caliper-bracket",
           "name": "Bracket that holds the rear caliper",
-          "kind": "brackets-and-pressed-sheets",
+          "kind": "castings-and-machined",
           "parent": "rear-brakes",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1493,7 +1498,7 @@
         {
           "id": "rear-bleeder-cap",
           "name": "Cap of the rear bleeder screw",
-          "kind": "castings-and-machined",
+          "kind": "seals-and-gaskets",
           "parent": "rear-brakes",
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1794,7 +1799,7 @@
         {
           "id": "parking-brake-cable-rear-right",
           "name": "Rear parking brake cable, right side",
-          "kind": "wires-and-connectors",
+          "kind": "mechanisms",
           "parent": "parking-brake",
           "quantity": {"value": 1, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1811,7 +1816,7 @@
         {
           "id": "parking-brake-cable-rear-left",
           "name": "Rear parking brake cable, left side",
-          "kind": "wires-and-connectors",
+          "kind": "mechanisms",
           "parent": "parking-brake",
           "quantity": {"value": 1, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -1828,7 +1833,7 @@
         {
           "id": "parking-brake-rear-wire",
           "name": "Rear cable’s wire, with the end that hooks into the lever",
-          "kind": "wires-and-connectors",
+          "kind": "mechanisms",
           "parent": "parking-brake",
           "quantity": {"value": 2, "source": "reasoning"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -1964,6 +1969,7 @@
           "part_number": {"value": "47110-47090", "source": "catalog"},
           "note": "The catalog sells it with the pedal and its pad.",
           "accuracy": "rough",
+          "look": {"grade": "plain", "by": "builder", "photo": "pedals/prius-3.jpg", "view": [90, 20, 0], "triangles": 3440, "why": "The real one is a deep channel with two flared feet; ours is two flat walls"},
           "nodes": ["brake-pedal-bracket"],
           "missing": ["Its place hangs on the booster’s: ± 50 mm", "Its sheets: by eye, from the catalog’s drawing and photos of the Auris hybrid’s and the Prius’s"],
           "removal": {
@@ -2067,6 +2073,7 @@
           "catalog_groups": ["89510D"],
           "note": "The brakes work by wire: the computer reads this, and the booster’s valves make the pressure.",
           "accuracy": "rough",
+          "look": {"grade": "plain", "by": "builder", "photo": "pedals/stroke-1.jpg", "view": [90, 10, 0], "triangles": 2192, "why": "The real body is an oval with ears at one end; ours is round between two ears"},
           "nodes": ["brake-stroke-sensor"],
           "missing": ["Its size: four photos of used ones with this number show its shape, without a scale"],
           "removal": {"undo": ["brake-stroke-sensor-nut"], "out": [0.06, 0, 0], "source": "catalog-drawings"}
@@ -2167,6 +2174,7 @@
           "part_number": {"value": "78110-47100", "source": "catalog"},
           "catalog_groups": ["78110K"],
           "accuracy": "rough",
+          "look": {"grade": "plain", "by": "builder", "photo": "pedals/gas-2.jpg", "view": [90, 5, 0], "triangles": 3642, "why": "Outline has too few lobes, and its star of ribs is flatter"},
           "nodes": ["accelerator-body"],
           "missing": ["Its size and place: four photos of used ones with this number show its shape, without a scale"],
           "removal": {"undo": ["accelerator-bolt"], "out": [0, 0, -0.1], "source": "catalog-drawings"}
@@ -2174,7 +2182,7 @@
         {
           "id": "accelerator-pedal",
           "name": "Accelerator",
-          "kind": "castings-and-machined",
+          "kind": "covers-and-trims",
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -2335,7 +2343,7 @@
         {
           "id": "parking-brake-cable-front",
           "name": "Front parking brake cable",
-          "kind": "wires-and-connectors",
+          "kind": "mechanisms",
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -2348,7 +2356,7 @@
         {
           "id": "parking-brake-front-wire",
           "name": "Front cable’s threaded end, in the pedal’s lever",
-          "kind": "wires-and-connectors",
+          "kind": "mechanisms",
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -2819,7 +2827,7 @@
         {
           "id": "brake-tube-arm",
           "name": "Tube along the rear axle’s arm, between its two hoses",
-          "kind": "brackets-and-pressed-sheets",
+          "kind": "hoses-and-pipes",
           "parent": "brake-lines",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -3235,6 +3243,7 @@
           "catalog_groups": ["47070"],
           "note": "It fills the black tank with fluid under pressure, which the booster’s valves take from.",
           "accuracy": "rough",
+          "look": {"grade": "plain", "by": "builder", "photo": "pedals/pump-3.jpg", "view": [180, 10, 180], "triangles": 9028, "why": "The real block is a casting with many bosses and ports; ours is boxes"},
           "nodes": ["brake-pump"],
           "missing": ["Its place in the engine bay: no photo shows it, ± 150 mm", "Its size: four photos of used ones with this number show its shape, without a scale"]
         },
@@ -3293,7 +3302,7 @@
         {
           "id": "brake-pump-cushion",
           "name": "Rubber foot below the pump",
-          "kind": "sealed-units",
+          "kind": "seals-and-gaskets",
           "parent": "brake-lines",
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
@@ -3362,7 +3371,7 @@
         {
           "id": "brake-pump-strap-nut",
           "name": "Nut of the pump’s second bracket",
-          "kind": "mechanisms",
+          "kind": "fasteners",
           "parent": "brake-lines",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
@@ -3397,6 +3406,7 @@
           "part_number": {"value": "44571-47050", "source": "catalog"},
           "catalog_groups": ["44571"],
           "accuracy": "rough",
+          "look": {"without": {"clamp": "its two spring clamps are parts of their own"}},
           "nodes": ["brake-pump-hose"],
           "missing": ["Its way and its thickness"]
         },
@@ -3431,6 +3441,7 @@
           "catalog_groups": ["89542", "89543"],
           "note": "89542-12080 on the right.",
           "accuracy": "rough",
+          "look": {"without": {"plug": "its plug is at the far end of its wire, a part of its own"}},
           "nodes": ["front-speed-sensor"],
           "missing": ["Its place on the knuckle, and the cable’s way: by eye from the drawing"],
           "removal": {"undo": ["front-speed-sensor-bolt"], "out": [0.02, 0.06, -0.03], "source": "catalog-drawings"}
