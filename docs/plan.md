@@ -65,3 +65,12 @@ In [questions-for-toyota-tech.md](questions-for-toyota-tech.md), ranked by what 
 - **Parts that nobody can check.** `rough` at a guessed place looks as real as the rest. Apps have to show the grade.
 - **`applies` is worked out**, and it changes: from 1,761 to 1,883 named parts in one day. So compare counts, never only percentages.
 - **Estimates from two assemblies.** After the first six runs, correct this page.
+
+## Moving the models into the tree of `why/`
+
+`assemblies/<assembly>/` shall become `assemblies/<system>/<assembly>/`, with the same systems as in `parts/` and `why/`. `details` and `hardware` go to `assemblies/shared/`.
+
+- **The script is ready, and waits until nobody builds**: `node cmd/move-assemblies.mjs` says what it would do, and `--run` does it. It refuses when something isn't committed, and commits nothing itself.
+- It changes about 160 files: paths from the root, steps such as `../../blender`, links in the docs, and code that finds a folder by name, which then asks `blender/homes.mjs` or `blender/homes.py`.
+- **Tried on a copy on 2026-12-30**: the checks and tests end as before, no link in the docs breaks, and builds give the same files. It lists what it doesn't understand and then does nothing, so new code can't break without a word.
+- **After it**: run the checks named on top of the script, change the two files in `private/` that it names, commit all at once, and tell every agent. Node names, part ids, and the names given to `make.sh` stay.
