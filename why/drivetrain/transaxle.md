@@ -1,0 +1,36 @@
+# The transaxle
+
+Both motors, both planet gears, the final gear, and the differential in one aluminum case, beside the engine. Toyota's paper on it explains the main choice: **a motor's size follows its torque and not its speed**. So they took a small motor that spins fast, and gear it down (`known: toyota-evs24-p410`).
+
+## The parts
+
+- `input-damper`: springs between engine and gears. They swallow the engine's four pushes per two turns, and it slips when the torque gets too high. (known: toyota-evs24-p410)
+- `input-damper-bolt`: holds the damper to the flywheel. (likely)
+- `power-split-carrier`: brings the engine's power in, and shares it between generator and wheels. (known: toyota-evs24-p410)
+- `power-split-sun`: the generator's share. (known: toyota-evs24-p410)
+- `power-split-planet`: rolls between sun and ring, and always gives both the same push. (likely)
+- `ring-gear`: four gears in one part: both ring gears, the drive to the counter shaft, and the parking gear. It replaced the chain of the older Prius. (known: toyota-evs24-p410)
+- `motor-sun`: the fast motor's small gear. (known: toyota-evs24-p410)
+- `reduction-carrier`: stands still, so the planets on it only turn the motor's speed down. (likely)
+- `motor-planet`: hands the motor's torque on, several times bigger. (known: toyota-evs24-p410)
+- `counter-gear`: brings the turn over to the wheels' axis, and slows it. (known: toyota-evs24-p410)
+- `differential`: lets the outer wheel turn faster in a bend, while both pull. (likely)
+- `differential-pinion`, `side-gear`: small bevel gears that share the torque between left and right. (likely)
+- `generator-rotor`, `generator-stator`: MG1. It makes electricity, starts the engine, and sets its speed. Its coils are wound around single teeth, which makes it short. (known: toyota-evs24-p410)
+- `motor-rotor`: MG2's turning part. Its magnets lie in a V, which saves losses at the light loads of a city. (known: toyota-evs24-p410)
+- `motor-stator`: MG2's coils, pressed into shape so that their ends are short. Oil drips on them. (known: toyota-evs24-p410)
+- `stator-bolt`: holds a stator, which is pushed back as hard as the motor pushes the car. (likely)
+- `counter-bearing-right`, `counter-bearing-left`, `bearing-differential-right`, `bearing-differential-left`: slanted teeth push sideways, too, and these bearings hold against it. (likely)
+- `bearing-generator-right`, `bearing-generator-left`, `bearing-motor-right`, `bearing-motor-left`: carry the rotors, whose gap to the stator is less than a millimeter. (likely)
+- `bearing-ring-right`, `bearing-ring-left`: carry the compound gear. They're wide, since all sits inside of them. (likely)
+- `oil-pump-shaft`: the engine turns the oil pump through the hollow shafts. (likely)
+- `oil-pump-rotor-inner`, `oil-pump-rotor-outer`, `oil-pump-cover`: the pump. While the engine stands, gears that splash through oil do its job. (likely)
+- `parking-pawl`: a tooth that drops into the parking gear. It holds the car in P. (likely)
+- `parking-pawl-shaft`: what that arm swings on. (likely)
+- `transaxle-housing`: the half at the engine. It holds the generator, and carries heat to the coolant. (likely)
+- `transaxle-case`: the half around the drive motor. Its ribs stiffen it, and parts were tuned so that they don't hum at the same note. (known: toyota-evs24-p410)
+- `transaxle-case-bolt`: holds both halves together, in a close ring, so that the liquid gasket stays tight. (likely)
+- `transaxle-coolant-cover-lower`, `transaxle-coolant-cover-generator`, `transaxle-coolant-cover-motor`: close the rooms where coolant passes the motors. (likely)
+- `transaxle-coolant-cover-lower-bolt`, `transaxle-coolant-cover-generator-bolt`, `transaxle-coolant-cover-motor-bolt`: hold these covers. (likely)
+- `input-shaft-seal`: keeps the transaxle's oil off the damper, which has to stay dry to grip. (likely)
+- `differential-seal`: keeps the oil in where a drive shaft goes in. (likely)

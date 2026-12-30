@@ -3,13 +3,14 @@
 A parts list and a 3D model of a 2019 Toyota Prius Plus (ZVW40, seven seats, lithium hybrid battery, 2ZR-FXE, left-hand drive, Europe). The goal: a working model, where everything looks, comes apart, and moves as in the real car, and that says how sure it is of each thing. Two apps read from it: [car-logger](https://github.com/vdavid/car-logger) and David's private CRM.
 
 - `parts/`: our list. System > assembly > part, with sources, sizes, motion, and how each comes off. [docs/format.md](docs/format.md)
+- `why/`: what each part is for, and why it's shaped that way, by system. **Read an assembly's page before you change it.** [why/README.md](why/README.md)
 - `assemblies/`, `blender/`: the 3D models and the tools that build them. [docs/modeling.md](docs/modeling.md)
 - `assemblies/body/shape.py`: the car's outer skins and all gaps as lines. **Start from it for whatever touches the outside.** [assemblies/body/CLAUDE.md](assemblies/body/CLAUDE.md)
 - `materials/`: every material by name, and the light to show them in. Pick from [the board](renders/materials.webp). [materials/CLAUDE.md](materials/CLAUDE.md)
 - `frame/`, `cmd/frame`: where the big things sit in the car, each with its error. **Place assemblies by it.** [frame/CLAUDE.md](frame/CLAUDE.md)
 - `assemblies/load-floor/space.mjs`: what fits in the car, with the seats up, folded, or any way between. [assemblies/load-floor/CLAUDE.md](assemblies/load-floor/CLAUDE.md)
 - `factory/`, `cmd/factory`: shapes from part numbers, and places from what parts touch. [docs/factory.md](docs/factory.md)
-- `cmd/parts`: `import`, `query`, `check`, `fmt`, `status`, `sizes`. `cmd/source`: technical documents. `cmd/epc`: a question about this very car's parts. `cmd/scan`: measures in phone scans, whose picked points are in `scans/`. Go, no framework.
+- `cmd/parts`: `import`, `query`, `check`, `fmt`, `status`, `sizes`, and `why <part>`, which prints all that we know about one part. `cmd/source`: technical documents. `cmd/epc`: a question about this very car's parts. `cmd/scan`: measures in phone scans, whose picked points are in `scans/`. Go, no framework.
 - `private/`: everything from others. Never in git.
 
 **Read [docs/workflow.md](docs/workflow.md) before you build an assembly.** Then what you need of:
@@ -39,6 +40,7 @@ A parts list and a 3D model of a 2019 Toyota Prius Plus (ZVW40, seven seats, lit
 - **Every fact has a source** from `parts/sources.json`.
 - **Any source that lets you in is fine, without asking David**: shops, makers, papers, forums, CAD sites. He said to get data from anywhere. Ask him only when it needs money, a new account, or his own hands.
 - **Fetch gently**: one request at a time, two seconds apart, each page once. When a site says no (robots.txt, 403, 429), stop there and use another source.
+- **Each notch and bend has a reason. Write it into `why/` when you find it**, with how sure you are, and whether our model has it. "Unknown" is a fine reason to write down. Knowing it also gives a better shape.
 - **Motion is data in `parts/`.** No animation and no code in the models.
 - **Before you finish, leave it better**: update the docs with what worked, what wasted time, and which sources were good, and turn what you did twice into a tool. Rewrite and prune.
 - Run `go run ./cmd/parts check` and `go test ./...` before each commit. Commit messages say what got better and why. No AI attribution.

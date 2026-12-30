@@ -16,18 +16,20 @@ Bolts, nuts, clips, and seals may already have a shape: `go run ./cmd/factory sh
 
 1. **Note the numbers**: `go run ./cmd/parts status`. You report them again at the end.
 2. **Pick the assembly** in `parts/`. `skeleton` means that nobody wrote its parts down yet.
-3. **Get its catalog pages**: `go run ./cmd/parts import -details-for 4705 -drawings-for 4705`. The first reads the notes (options and sizes), the second puts the drawings into `private/drawings/`. Pages on disk aren't fetched again.
-4. **Look at the drawings before writing anything.** They show what goes where, how many (`(4)` after a number), what's new each time (a black dot), and what changed in which month. The lists have none of that.
-5. **List the parts**: `go run ./cmd/parts query -section 4705`, then write them into `parts/<system>.json` by [format.md](format.md). One entry for a left and a right part, with both `catalog_groups`. Our own names, and only parts that get modeled: no kits, no labels.
-6. **Collect sizes**: by part number in [part-sizes.md](part-sizes.md), from documents in [measurements/](measurements/) and [sources.md](sources.md), and for bolts in [fasteners.md](fasteners.md). When sources disagree, keep both, and say which one you build with.
-7. **Write down motion and removal**: what moves against what, around which axis, how far, and what drives it. Then what comes off first, and which bolts hold it.
-8. **`go run ./cmd/parts check`**, then commit, before you model. Changed the list by script? `go run ./cmd/parts fmt parts/<system>.json` lays it out as before.
-9. **Place it by [the frame](../frame/CLAUDE.md)**: `go run ./cmd/frame list <region>`. Add the points you need, and better ones that you find. Then **model it** by [modeling.md](modeling.md). Set `nodes` and an honest `accuracy`.
-10. **How real does it look?** `go run ./cmd/parts looks <assembly>` lists what your parts lack, and `node blender/look.mjs <assembly>` puts photos beside them. [looks.md](looks.md).
-11. **`node blender/cross.mjs`** has to end with 0. Then **`check` and `status` again**, commit, push, and report the numbers before and after.
+3. **Read why it's built the way it is**: `why/<system>/<assembly>.md`, and `go run ./cmd/parts why -missing <assembly>` for the features that our model still lacks. A new assembly gets its page now: the idea behind it, and a line per part. `check` asks for it.
+4. **Get its catalog pages**: `go run ./cmd/parts import -details-for 4705 -drawings-for 4705`. The first reads the notes (options and sizes), the second puts the drawings into `private/drawings/`. Pages on disk aren't fetched again.
+5. **Look at the drawings before writing anything.** They show what goes where, how many (`(4)` after a number), what's new each time (a black dot), and what changed in which month. The lists have none of that.
+6. **List the parts**: `go run ./cmd/parts query -section 4705`, then write them into `parts/<system>.json` by [format.md](format.md). One entry for a left and a right part, with both `catalog_groups`. Our own names, and only parts that get modeled: no kits, no labels.
+7. **Collect sizes**: by part number in [part-sizes.md](part-sizes.md), from documents in [measurements/](measurements/) and [sources.md](sources.md), and for bolts in [fasteners.md](fasteners.md). When sources disagree, keep both, and say which one you build with.
+8. **Write down motion and removal**: what moves against what, around which axis, how far, and what drives it. Then what comes off first, and which bolts hold it.
+9. **`go run ./cmd/parts check`**, then commit, before you model. Changed the list by script? `go run ./cmd/parts fmt parts/<system>.json` lays it out as before.
+10. **Place it by [the frame](../frame/CLAUDE.md)**: `go run ./cmd/frame list <region>`. Add the points you need, and better ones that you find. Then **model it** by [modeling.md](modeling.md). Set `nodes` and an honest `accuracy`.
+11. **How real does it look?** `go run ./cmd/parts looks <assembly>` lists what your parts lack, and `node blender/look.mjs <assembly>` puts photos beside them. [looks.md](looks.md).
+12. **`node blender/cross.mjs`** has to end with 0. Then **`check` and `status` again**, commit, push, and report the numbers before and after.
 
 ## What to watch for
 
+- **Ask of each notch, bend, and hole in a photo what it's for, and write the answer down in `why/` while you build**, also when it's a guess or unknown. The answer often gives the shape: a glue track has to be flat and unbroken, a drain is at the lowest point, a bead ends before a bolt's seat. A part whose features you can explain rarely looks wrong.
 - **What does a drawing's front arrow say?** Find it before you read left and right off a drawing. For the oil filter it settled that the can points to the car's left, and a photo from below agreed.
 - **Look at the underbody photos first** for anything below the engine (`frame/underbody.mjs`): they corrected a radiator by 5 cm, and the oil filter by its whole side.
 - **Used parts by number**: `docs/sources.md`, "Photos of parts". Of 37 numbers tried for the engine bay, 27 had photos. None had: the battery with its tray and bracket, the oil filter's bracket, and the radiator by this car's own number.

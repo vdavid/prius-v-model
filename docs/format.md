@@ -2,6 +2,16 @@
 
 `parts/<system>.json` holds a tree of system > assembly > part. `parts/couplings.json` holds what makes parts move together. `parts/sources.json` holds where facts come from. `go run ./cmd/parts check` enforces everything here, and refuses fields it doesn't know.
 
+## What belongs where
+
+One fact has one home. The others link to it, or name the part's id.
+
+- **`parts/`: what a part is.** Sizes, numbers, material, motion, order of removal, sources, and what's missing.
+- **[`why/`](../why/README.md): what it's for, and why it's shaped that way.** No sizes there. Its own format is on its first page.
+- **An assembly's `CLAUDE.md`: how our model of it is built**, in which frame, how sure each measurement is, and what isn't drawn. A reason that you find there goes into `why/`.
+- **`docs/measurements/`**: numbers read out of documents, before they belong to a part.
+- `go run ./cmd/parts why <part>` prints all of these for one part.
+
 ## Facts
 
 - `{ "value": 296, "unit": "mm", "source": "brembo", "basis": "published" }`.

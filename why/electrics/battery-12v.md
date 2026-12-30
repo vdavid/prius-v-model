@@ -1,0 +1,17 @@
+# The 12 V battery
+
+It's small, since it never has to turn an engine. It only wakes up the computers, and holds the voltage while the car sleeps.
+
+## The parts
+
+- `battery-12v`: starts the computers. It's a sealed kind with the acid held in felt. (likely)
+- `battery-12v-tray`: carries it, and catches acid before it eats the steel. (likely)
+- `battery-12v-clamp`, `battery-12v-clamp-bolt`, `battery-12v-clamp-nut`: hold it down. Loose, it would fly in a crash and make a short. (likely)
+- `battery-12v-tray-bolt`: holds the tray. (likely)
+- `battery-12v-vent-hose`: leads gas outside, since hydrogen can burn. (likely)
+- `battery-12v-plate`: warns, and says which kind to buy. (likely)
+- `battery-12v-negative-clamp`, `battery-12v-negative-nut`: the first to come off in a repair. Then a wrench that touches steel does no harm. (likely)
+- `battery-12v-positive-block`: big fuses right at the post, so that no thick wire is without one. (likely)
+- `battery-12v-positive-cable`: brings power in from the inverter, and out to the rest. (likely)
+- `battery-12v-positive-cover`: keeps tools off the post. (likely)
+- `battery-12v-positive-nut`: holds the cable. (likely)

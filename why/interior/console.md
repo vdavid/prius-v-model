@@ -1,0 +1,22 @@
+# The center console
+
+In this car it's the roof of the hybrid battery. It has to carry an elbow, hide a high-voltage box, and let air get to it.
+
+## The parts
+
+- `console-top`: closes the front, and holds a cup. (likely)
+- `console-cup-ring-front`, `console-cup-ring-rear`: a bright edge, so that one finds the hole. (guess)
+- `console-mode-panel`: shows the driving modes in one place. (likely)
+- `console-mode-switch`: one switch for three keys. (likely)
+- `console-key-ev`: asks for battery only, for a quiet street. (likely)
+- `console-key-eco`: makes the accelerator gentler, and saves on the climate. (likely)
+- `console-key-pwr`: makes the accelerator sharper. The car doesn't get stronger. (likely)
+- `console-lid`: an armrest and a lid. (likely)
+- `console-bin`: room for things. (likely)
+- `console-bin-mat`: they don't rattle, and it can be washed. (likely)
+- `console-frame`: stiffens the bin's mouth, where people lean on it. (likely)
+- `console-support`, `console-bracket`, `console-bolt`: carry it on the tunnel, and not on the battery. (guess)
+- `console-side`: hides the battery. (likely)
+- `console-push-clip`: lets that side off without a mark. (likely)
+- `console-rear`: a cup holder for those behind. (likely)
+- `console-tunnel-cover`: closes the gap to the dashboard. (likely)

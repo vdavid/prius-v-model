@@ -1,0 +1,10 @@
+# Electrics
+
+The 12 V side: lamps, computers, locks, and pumps. **It's small, and still nothing goes without it.** The 12 V battery wakes the computers, and they switch on the hybrid battery. When it's empty, a car with a full hybrid battery is dead. That's why a jump start needs so little.
+
+There's no alternator and no starter motor. The inverter feeds the 12 V side, and the generator starts the engine.
+
+One wire goes to each lamp or motor, and the body's steel is the way back.
+
+- [battery-12v.md](battery-12v.md), [bay-electrics-and-fluids.md](bay-electrics-and-fluids.md)
+- Not modeled yet: wiring, airbags' sensors, the locks' radio, cameras

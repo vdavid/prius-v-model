@@ -1,0 +1,24 @@
+# The outside
+
+Panels that a crash or rust may ruin are screwed on, and those that carry load are welded. That's why a fender comes off with bolts, and the rear quarter doesn't. Gaps between panels are as narrow as doors and hot summers allow.
+
+## The parts
+
+- `side-panel`: one pressing from the front pillar to the tail, so that the door openings are exact, and no weld shows. It carries load. (likely)
+- `roof-panel`: shuts the box from above. Its slow slope lets the air follow it to the rear. (likely)
+- `front-bumper-cover`: a soft plastic skin over the real beam. It springs back after a small bump, and gives a walker's leg a softer hit. (likely)
+- `front-lower-panel`: the big lower opening, where most of the cooling air comes in. (known: toyota-eu-prius-plus-interior)
+- `front-side-slot`: a dark hollow for the daytime lamps, and a sharp edge that guides the air past the front wheel. (guess)
+- `radiator-grille`: kept as small as it can be, since air that goes through the bay costs more than air that goes over it. (known: toyota-eu-prius-plus-interior)
+- `rear-bumper-cover`: soft, too. Its sharp corners make the air let go cleanly. (known: toyota-eu-prius-plus-interior)
+- `rear-lower-panel`: dark, so the tail looks thinner, and it can be scratched. (guess)
+- `hood`: aluminum, to save weight in front. It bends easily in the middle, for a head that hits it, and has folds so that it doesn't come into the cabin. (known: toyota-eu-prius-plus-chassis)
+- `front-fender`: bolted on, thin, and cheap to replace. It carries nothing. (likely)
+- `fuel-lid`: closes the filler's hole flush with the side. (likely)
+- `front-side-pane-frame`: covers the edge and the glue of the small pane. (likely)
+- `roof-molding`: covers the welded ditch where roof and side meet. (likely)
+- `front-door-belt-molding`, `rear-door-belt-molding`: the outer lip that wipes the window as it goes down. (likely)
+- `front-emblem`, `rear-emblem`, `hybrid-badge`, `tailgate-badge`: names. The hybrid badge also tells rescuers that there's high voltage. (likely)
+- `license-plate`: tells who's who. (likely)
+- `roof-spoiler`: makes the roof a bit longer, so the wake behind the car gets smaller. Toyota tuned its length and angle for that. (known: toyota-eu-prius-plus-interior)
+- `roof-antenna`: high up and free, where radio waves reach it best. It leans or folds, for low garages. (likely)

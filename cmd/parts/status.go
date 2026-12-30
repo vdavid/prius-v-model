@@ -10,6 +10,7 @@ import (
 	"github.com/vdavid/prius-v-model/internal/factory"
 	"github.com/vdavid/prius-v-model/internal/imports"
 	"github.com/vdavid/prius-v-model/internal/partslist"
+	"github.com/vdavid/prius-v-model/internal/why"
 )
 
 func runStatus(args []string) error {
@@ -17,6 +18,7 @@ func runStatus(args []string) error {
 	dir := fs.String("dir", "parts", "where the list is")
 	path := fs.String("db", "private/catalog.sqlite", "the catalog's database")
 	shapesDir := fs.String("factory", "factory", "where shapes.json is")
+	whyDir := fs.String("why", "why", "where the reasons are")
 	importsDir := fs.String("imports", "imports", "where the records of borrowed shapes are")
 	asJSON := fs.Bool("json", false, "print JSON")
 	if err := fs.Parse(args); err != nil {
@@ -45,7 +47,11 @@ func runStatus(args []string) error {
 	if made.Drawn, err = catalog.Drawn(*path); err != nil {
 		return err
 	}
-	status := list.Status(groups, made)
+	book, wrong := why.Load(*whyDir)
+	if len(wrong) > 0 {
+		return fmt.Errorf("why/ can't be read: %v", wrong)
+	}
+	status, reasons := list.Status(groups, made), book.Count(list)
 	borrowed, err := imports.Read(*importsDir)
 	if err != nil {
 		return err
@@ -59,9 +65,11 @@ func runStatus(args []string) error {
 		return enc.Encode(struct {
 			partslist.Status
 			Borrowed imports.Count `json:"borrowed_shapes"`
-		}{status, count})
+			Why      why.Count     `json:"why"`
+		}{status, count, reasons})
 	}
 	status.Print(os.Stdout)
 	count.Print(os.Stdout)
+	fmt.Println(reasons)
 	return nil
 }

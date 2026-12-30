@@ -1,0 +1,18 @@
+# On the steering wheel
+
+What's used most is where the thumbs are.
+
+## The parts
+
+- `wheel-airbag`: the cushion for the driver's chest and head. The horn's switch is under it. (likely)
+- `wheel-spoke-switches`: carries the keys. (likely)
+- `wheel-key-round`, `wheel-key-upper`, `wheel-key-lower`: sound, phone, and display, without letting go. Different shapes, so the thumb knows them. (likely)
+- `wheel-rear-cover`: hides the spokes' back. (likely)
+- `wheel-hole-cover`: hides the screw that holds the airbag. (likely)
+- `steering-wheel-nut`: holds the wheel on fine teeth, so it can be set straight. (likely)
+- `wheel-damper`: a weight on rubber that shakes against the wheel's own shaking. (likely)
+- `column-cover`: keeps knees and dust off the column. (likely)
+- `column-switches`: holds the stalks, and a flat coiled cable that keeps the airbag connected while the wheel turns. (likely)
+- `stalk-lights`: lights and turn signals, for the left hand's fingers. (likely)
+- `stalk-wipers`: wipers and washers, for the right one's. (likely)
+- `stalk-cruise`: keeps the speed. It turns along with the wheel. (likely)

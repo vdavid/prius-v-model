@@ -1,0 +1,42 @@
+{
+  "toyota-eu-prius-plus-chassis": {
+    "title": "Toyota Europe on the Prius+' body, suspension, steering, and quietness, 2012",
+    "url": "https://newsroom.toyota.eu/2019-prius-2012-dpl-a-flat-ride-combined-with-smooth-handling",
+    "note": "This very car. Says what each measure is for"
+  },
+  "sae-2009-01-1061": {
+    "title": "Toyota's paper on the 2ZR-FXE: Development of New 1.8-Liter Engine for Hybrid Vehicles, SAE 2009-01-1061",
+    "url": "https://doi.org/10.4271/2009-01-1061",
+    "note": "Only its abstract and the excerpts that search engines show were read. The paper itself costs money"
+  },
+  "toyota-vienna-2017": {
+    "title": "Toyota's paper on the next engine family (2.5 liters), Vienna Motor Symposium 2017, in a US docket",
+    "url": "https://downloads.regulations.gov/EPA-HQ-OAR-2022-0829-0230/attachment_15.pdf",
+    "note": "Another engine. It says why it keeps some of the older ones' ideas. Search excerpt only"
+  },
+  "patent-hem-flange": {
+    "title": "US 7,115,322: the folded edge of a car door, its glue, and its drain holes",
+    "url": "https://patents.justia.com/patent/7115322",
+    "note": "How such edges work in general, not this car. Search excerpt only"
+  },
+  "patent-impact-beam": {
+    "title": "US 10,343,501: door impact beam",
+    "url": "https://patents.justia.com/patent/10343501",
+    "note": "How such beams work in general, not this car. Search excerpt only"
+  },
+  "patent-door-check": {
+    "title": "US 11,131,129: door check with recesses along its bar",
+    "url": "https://patents.justia.com/patent/11131129",
+    "note": "How such straps work in general, not this car. Search excerpt only"
+  },
+  "patent-caliper-seal": {
+    "title": "US 5,076,593: disc brake caliper seal",
+    "url": "https://patents.justia.com/patent/5076593",
+    "note": "How the piston is pulled back, in general, not this car. Search excerpt only"
+  },
+  "xinzhong-pad-slots": {
+    "title": "Xinzhong, a maker of brake pads: slots and chamfers explained",
+    "url": "https://xinzhongbrakes.com/posts/brake-pad-chamfers-and-slots-explained",
+    "note": "In general, not this car. Search excerpt only"
+  }
+}

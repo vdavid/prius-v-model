@@ -1,0 +1,16 @@
+# Fuses, horns, and the engine's computer
+
+What's switched and protected in the engine bay. The brake booster and the washers' tank, which are drawn in the same model, have pages of their own: [brake-hydraulics](../brakes-and-wheels/brake-hydraulics.md) and [washers](../wipers-and-washers/washers.md).
+
+## The parts
+
+- `fuse-box`: all fuses in one dry place that a hand can reach. (likely)
+- `fuse-box-lid`: keeps water out, and has the map of the fuses inside. (likely)
+- `fuse-box-relay`: a small current switches a big one, so the switches in the cabin can be small. (likely)
+- `fuse-box-fuse`: a thin wire that burns through first, before the harness does. (likely)
+- `jump-terminal`: a place for a jump start, since the battery itself is in the rear. (likely)
+- `jump-terminal-flap`: red means plus. It keeps tools off. (likely)
+- `fuse-box-bolt`: holds the box. (likely)
+- `engine-computer`: decides fuel, spark, and air, many times per turn. It sits in the bay, close to what it steers, in a finned box that keeps cool. (likely)
+- `horn-high`, `horn-low`: two notes together are heard better than one. (likely)
+- `horn-bolt`: holds a horn by a springy strip, so that it can sound. (likely)
