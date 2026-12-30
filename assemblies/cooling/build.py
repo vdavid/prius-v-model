@@ -36,10 +36,10 @@ def I(x=0, y=0, z=0):
 
 CORE = size({'wide': 600, 'high': 370, 'deep': 16}, 'published', 'NRF 53926, for our number')
 SMALL = size({'wide': 600, 'high': 102, 'deep': 22}, 'published', 'Denso, Koyorad')
-MID = size((0, 425, 566), 'guessed', 'the radiator hangs between the front member and the hood latch')
-SHROUD = size({'x': (-365, 365), 'y': (212, 648), 'z': 500}, 'measured', 'from two photos of a used one, by the radiator\'s width')
+MID = size((0, 425, 617), 'measured', 'x and z by its frame\'s two lower bolts in a photo from below. The height is a guess')
+SHROUD = size({'x': (-365, 365), 'y': (212, 648), 'z': 551}, 'measured', 'from two photos of a used one, by the radiator\'s width')
 FANS = size([(165, 489, 152), (-162, 415, 152)], 'measured', 'middle and radius of both openings, from the same photos')
-SMALL_AT = size((0, 566, 602), 'guessed', 'in front of the big one, at its top, as the drawing has it')
+SMALL_AT = size((0, 566, 653), 'guessed', 'in front of the big one, at its top, as the drawing has it')
 TANK = size({'x': (-660, -541), 'z': (128, 331), 'top': 802}, 'measured', 'the scan, and the photo of a Prius v')
 TANK_CAP = size((-583, 822, 156), 'measured', 'one photo and the scan')
 
@@ -175,13 +175,13 @@ def top_bar():
     """The upper half of the frame (16712): a bar over the radiator with two posts for its rubber cushions."""
     g = Geo()
     y = SHROUD['y'][1]
-    box(g, BLACK, -350, 350, y + 6.5, y + 10, 500, 616, 1)
-    box(g, BLACK, -350, 350, y - 4, y + 9, 613, 616, 0.8)
+    box(g, BLACK, -350, 350, y + 6.5, y + 10, 551, 667, 1)
+    box(g, BLACK, -350, 350, y - 4, y + 9, 664, 667, 0.8)
     for k in range(9):
         x = -320 + k * 80
-        box(g, BLACK, x - 1.2, x + 1.2, y + 9, y + 20, 510, 606, 0.4)
+        box(g, BLACK, x - 1.2, x + 1.2, y + 9, y + 20, 561, 657, 0.4)
     for x in (-330, 330):
-        drum(g, BLACK, (x, y + 8, 566), (0, 1, 0), 9, 30)
+        drum(g, BLACK, (x, y + 8, 617), (0, 1, 0), 9, 30)
     return g
 
 
@@ -415,9 +415,9 @@ def thermostat_frame():
 
 # ---------------------------------------------------------------- The hybrid system's pump
 
-ELECTRIC = size((452, 432, 470), 'guessed', 'below the inverter, in front of the transaxle\'s left end: no photo shows it in place')
+ELECTRIC = size((386, 408, 468), 'measured', 'x and z by a photo from below, ± 15. The height is a guess')
 E = toward(ELECTRIC, (0, 1, 0), (0, 0, 1))
-PUMP_OUT = (0.92, 0, -0.4)
+PUMP_OUT = (-0.8, 0, -0.6)
 
 
 def electric_pump():
@@ -482,8 +482,8 @@ def pump_strap():
     return slab(Geo(), 'steel-galvanized', fillet([(-9, -9), (n + 9, -9), (n + 9, 9), (n - 12, 9), (n - 20, 4), (20, 4), (12, 9), (-9, 9)], 4), 2, place, [circle(0, 0, 3.6, 12), circle(n, 0, 3.6, 12)], bevel=0.4)
 
 
-DRAIN = size((292, 262, 322), 'guessed', 'low on the transaxle\'s front: the manual shows it there, without a size')
-DRAIN_WAY = (0, -0.5, 0.87)
+DRAIN = size((292, 275, 257), 'guessed', 'low on the transaxle\'s front, on its case: no source says where')
+DRAIN_WAY = (0, -0.9, 0.43)
 
 
 def drain_plug():
@@ -518,21 +518,22 @@ def P(*points):
     return [Vector(p) for p in points]
 
 
-# Each hose: its way, outer width, wall, clamp, and how the way is known. `photo`: ± 8 where it shows. `ends`: only where it starts and stops
+# Each hose: its way, outer width, wall, clamp, and how the way is known. `photo`: ± 8 where it shows. `below`:
+# seen in a photo from below, so x and z are good to 20, and its height is a guess. `ends`: only where it starts and stops
 # is known, and the way between is the shortest that clears the rest.
 ROUTES = {
-    'radiator-hose-1': (P((_w + 30, 359, 526), (_w + 28, 361, 500), (300, 372, 462), (248, 398, 436), (196, 430, 424), (160, 452, 420)), 42, 4.5, 'spring-clamp-9613644301', 'ends'),
-    'radiator-hose-2': (P(_big + _bigWay * 46, _big + _bigWay * 78, (-312, 396, 470), (-326, 330, 486), (-331, 282, 490), (-330, 264, 503), (-330, 263, 526)), 42, 4.5, 'spring-clamp-9613644301', 'ends'),
+    'radiator-hose-1': (P((_w + 30, 359, 577), (_w + 28, 361, 548), (318, 372, 506), (268, 392, 474), (206, 424, 446), (176, 442, 430), (158, 453, 423)), 42, 4.5, 'spring-clamp-9613644301', 'below'),
+    'radiator-hose-2': (P(_big + _bigWay * 46, _big + _bigWay * 76, (-240, 392, 466), (-282, 338, 472), (-322, 292, 496), (-331, 268, 530), (-330, 263, 577)), 42, 4.5, 'spring-clamp-9613644301', 'below'),
     'radiator-hose-3': (P((84, 699, 193), (140, 700, 194), (200, 700, 195)), 41, 4.5, 'spring-clamp-9613643901', 'photo'),
-    'coolant-tank-hose-lower': (P((-572, 661, 340), (-568, 654, 370), (-542, 630, 418), (-484, 606, 466), (-412, 594, 492), (-352, 586, 494), (-328, 584, 506), (-326, 584, 528)), 24, 3.5, 'spring-clamp-9613642501', 'ends'),
+    'coolant-tank-hose-lower': (P((-572, 661, 340), (-568, 654, 370), (-545, 632, 424), (-490, 608, 490), (-420, 594, 530), (-356, 586, 540), (-328, 584, 554), (-326, 584, 579)), 24, 3.5, 'spring-clamp-9613642501', 'ends'),
     'coolant-tank-hose-upper': (P((-541, 768, 340), (-536, 763, 362), (-524, 756, 390), (-500, 748, 412), (-466, 746, 420), (-434, 745, 434), (-414, 745, 462), (-398, 745, 482), (-372, 745, 488), (-344, 745, 488)), 22, 3.2, 'spring-clamp-9613642101', 'photo'),
     'coolant-bleed-hose-long': (P((-300, 745, 488), (-262, 742, 491), (-210, 742, 484), (-170, 741, 476), (-130, 736, 488), (-82, 725, 530), (-30, 700, 548), (40, 660, 548), (96, 622, 512), (116, 580, 446), (117, 562, 408)), 19, 3, 'spring-clamp-9613641901', 'photo'),
-    'coolant-bleed-hose-radiator': (P((-322, 734, 494), (-318, 716, 500), (-250, 690, 496), (-100, 676, 486), (100, 672, 484), (250, 660, 488), (318, 628, 500), (326, 592, 508), (326, 587, 528)), 16, 2.8, 'spring-clamp-9613641901', 'ends'),
+    'coolant-bleed-hose-radiator': (P((-322, 734, 494), (-318, 712, 502), (-250, 688, 494), (-100, 676, 488), (100, 676, 510), (250, 664, 526), (318, 630, 540), (326, 594, 556), (326, 587, 579)), 16, 2.8, 'spring-clamp-9613641901', 'ends'),
     'coolant-hose-egr': (P(_small + _smallWay * 34, _small + _smallWay * 66, (-210, 486, 330), (-120, 498, 330), (-20, 520, 326), (42, 566, 300), (70, 606, 240), (88, 640, 176), (94, 660, 132)), 27, 3.5, 'spring-clamp-9613642501', 'ends'),
-    'inverter-hose-1': (P(_right + _r * 14, _right + _r * 44, (112, 560, 505), (140, 520, 520), (230, 505, 512), (330, 520, 508), (400, 545, 516), (412, 578, 542), Vector((330, 580, 596)) + Vector((0.94, 0.1, -0.32)) * 14), 26, 3.5, 'spring-clamp-9613842501', 'ends'),
-    'inverter-hose-2': (P(_tankLow + _tankLowWay * 20, _tankLow + _tankLowWay * 48, (474, 700, 250), (512, 660, 270), (556, 610, 330), (566, 560, 400), (520, 530, 446), (468, 516, 466), (452, 496, 470), (452, 474, 470)), 26, 3.5, 'spring-clamp-9613842501', 'ends'),
-    'inverter-hose-3': (P(_out + Vector(PUMP_OUT).normalized() * 42, _out + Vector(PUMP_OUT).normalized() * 76, (536, 420, 400), (498, 400, 378), (430, 388, 388), (360, 384, 396), (330, 382, 386), (326, 381, 366)), 26, 3.5, 'spring-clamp-9613842501', 'ends'),
-    'inverter-hose-5': (P((250, 322, 366), (250, 318, 394), (222, 300, 424), (120, 240, 440), (-60, 226, 446), (-250, 234, 446), (-380, 270, 462), (-402, 360, 480), (-400, 470, 500), (-412, 540, 526), (-410, 570, 556), Vector((-330, 572, 596)) + Vector((-0.94, 0, -0.32)) * 14), 26, 3.5, 'spring-clamp-9613842501', 'ends'),
+    'inverter-hose-1': (P(_right + _r * 14, _right + _r * 44, (112, 560, 512), (150, 526, 528), (240, 512, 530), (340, 526, 540), (404, 552, 560), (414, 580, 592), Vector((330, 580, 647)) + Vector((0.94, 0.1, -0.32)) * 14), 26, 3.5, 'spring-clamp-9613842501', 'ends'),
+    'inverter-hose-2': (P(_tankLow + _tankLowWay * 20, _tankLow + _tankLowWay * 48, (474, 700, 250), (512, 660, 270), (548, 610, 330), (536, 552, 396), (470, 516, 440), (402, 500, 464), (386, 476, 468), (386, 450, 468)), 26, 3.5, 'spring-clamp-9613842501', 'ends'),
+    'inverter-hose-3': (P(_out + Vector(PUMP_OUT).normalized() * 42, _out + Vector(PUMP_OUT).normalized() * 70, (268, 366, 424), (226, 332, 416), (188, 306, 412), (168, 296, 394), (163, 293, 366)), 26, 3.5, 'spring-clamp-9613842501', 'below'),
+    'inverter-hose-5': (P((393, 340, 372), (394, 338, 400), (420, 320, 426), (440, 270, 470), (380, 216, 556), (200, 196, 590), (-60, 194, 590), (-300, 200, 588), (-396, 260, 584), (-412, 380, 584), (-414, 500, 590), (-410, 556, 612), Vector((-330, 572, 647)) + Vector((-0.94, 0, -0.32)) * 14), 26, 3.5, 'spring-clamp-9613842501', 'ends'),
     'inverter-hose-6': (P(_tank + _tankWay * 26, _tank + _tankWay * 54, (494, 744, 226), (528, 722, 254), (560, 700, 292), _left + _l * 74, _left + _l * 46, _left + _l * 16), 29, 4, 'spring-clamp-9613842501', 'photo'),
 }
 PIPE = P((186, 700, 195), (212, 699, 197), (227, 688, 212), (216, 650, 238), (176, 618, 258), (134, 597, 300), (112, 560, 372), (120, 502, 412), (140, 466, 420), (178, 440, 422))
@@ -575,11 +576,11 @@ def hanger(side):
     g = Geo()
     m = 'steel-galvanized'
     x = 330 * side
-    slab(g, m, circle(0, 0, 23, 28), 2.4, toward((x, 676, 566), (0, 1, 0), (1, 0, 0)), [circle(0, 0, 13, 24)], bevel=0.4)
-    rows = [[Vector((x + u, y, z)) for u in (-11, 11)] for y, z in ((677, 588), (677, 596), (684, 604), (704, 610), (716, 616), (718, 640))]
+    slab(g, m, circle(0, 0, 23, 28), 2.4, toward((x, 676, 617), (0, 1, 0), (1, 0, 0)), [circle(0, 0, 13, 24)], bevel=0.4)
+    rows = [[Vector((x + u, y, z)) for u in (-11, 11)] for y, z in ((677, 639), (677, 647), (684, 655), (704, 661), (716, 667), (718, 691))]
     verts = [p for row in rows for p in row]
     g.add(verts, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(len(rows) - 1)], m, sharp=30)
-    slab(g, m, rect(-16, 16, -46, 2, 3), 2.4, toward((x, 716, 640), (0, 1, 0), (1, 0, 0)), [circle(0, -26, 4.4, 14)], bevel=0.4)
+    slab(g, m, rect(-16, 16, -46, 2, 3), 2.4, toward((x, 716, 691), (0, 1, 0), (1, 0, 0)), [circle(0, -26, 4.4, 14)], bevel=0.4)
     return g
 
 
@@ -602,8 +603,8 @@ def build():
     node(root)
     part('radiator', root, MID, radiator(), out=[0, 0, 0.16])
     part('radiator-drain-cock', 'radiator', (_w + 26, MID[1] - CORE['high'] / 2 + 8, MID[2] - 31), drain(), moves=True, out=[0, 0, -0.1])
-    part('radiator-fan-shroud', root, (0, 430, 520), shroud(), out=[0, 0, -0.02])
-    part('radiator-top-bar', root, (0, 656, 560), top_bar(), out=[0, 0.12, 0.06])
+    part('radiator-fan-shroud', root, (0, 430, 571), shroud(), out=[0, 0, -0.02])
+    part('radiator-top-bar', root, (0, 656, 611), top_bar(), out=[0, 0.12, 0.06])
     for k, (at, blades, hand, side) in enumerate(((FANS[0], 9, 1, 1), (FANS[1], 11, 1, 1)), 1):
         spot = (at[0], at[1], SHROUD['z'])
         part(f'radiator-fan-{k}', root, spot, fan(at, blades, hand), moves=True, out=[0, 0, 0.07])
@@ -612,11 +613,11 @@ def build():
     bolts('radiator-fan-motor-screw', root, [*motor_screws(FANS[0]), *motor_screws(FANS[1])], z, 'screw-9356014012', way=[0, 0, -0.19])
     bolts('radiator-fan-nut', root, [(x, y, SHROUD['z'] + 24.2) for x, y, _ in FANS], (0, 0, 1), 'nut-9415180600', way=[0, 0, 0.1])
     for name, side in (('right', -1), ('left', 1)):
-        part(f'radiator-hanger-{name}', root, (330 * side, 680, 600), hanger(side), out=[0, 0.24, 0.08])
-        part(f'radiator-cushion-upper-{name}', root, (330 * side, 670, 566), cushion((330 * side, 664, 566)), out=[0, 0.18, 0.07])
-        part(f'radiator-cushion-lower-{name}', root, (330 * side, 200, 566), cushion((330 * side, 200, 566), 22, 9.5, 12), out=[0, -0.05, 0.1])
-        part(f'inverter-radiator-cushion-{name}', root, (321 * side, 630, 602), cushion((321 * side, 624, 602), 13, 7.2, 16), out=[0, 0.12, 0.3])
-    bolts('radiator-hanger-bolt', root, [(-330, 718.6, 666), (330, 718.6, 666)], (0, 1, 0), 'bolt-91673a0820', way=[0, 0.3, 0.08])
+        part(f'radiator-hanger-{name}', root, (330 * side, 680, 651), hanger(side), out=[0, 0.24, 0.08])
+        part(f'radiator-cushion-upper-{name}', root, (330 * side, 670, 617), cushion((330 * side, 664, 617)), out=[0, 0.18, 0.07])
+        part(f'radiator-cushion-lower-{name}', root, (330 * side, 200, 617), cushion((330 * side, 200, 617), 22, 9.5, 12), out=[0, -0.05, 0.1])
+        part(f'inverter-radiator-cushion-{name}', root, (321 * side, 630, 653), cushion((321 * side, 624, 653), 13, 7.2, 16), out=[0, 0.12, 0.3])
+    bolts('radiator-hanger-bolt', root, [(-330, 718.6, 717), (330, 718.6, 717)], (0, 1, 0), 'bolt-91673a0820', way=[0, 0.3, 0.08])
     part('inverter-radiator', root, SMALL_AT, small_radiator(), out=[0, 0.05, 0.3])
 
     part('coolant-tank', root, (-600, 720, 240), tank(), out=[-0.1, 0.12, 0])

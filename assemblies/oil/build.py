@@ -1,0 +1,200 @@
+"""
+What one touches for the oil of a Prius Plus (ZVW40) from 2017 on: the filter that screws on, its bracket, the drain plug, and the dipstick with
+its tube. The pan and the engine are in assemblies/engine-core, the filler cap in assemblies/spark-plug-area.
+
+    blender/make.sh oil
+
+In the bay's millimeters (blender/bay.py). `FILTER` is the filter's own frame, z out of the engine, 0 where its gasket presses.
+"""
+import math
+import os
+import sys
+
+from mathutils import Matrix, Vector
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '../../blender'))
+from bay import bolts, drum, hose, part, pillow, screwed, tab, toward
+from kit import Geo, begin, box, cast, circle, fillet, finish, lathe, loft, node, rect, revolve, size, slab, spline, tube
+
+ALU = 'aluminum-cast'
+
+
+def I(x=0, y=0, z=0):
+    return Matrix.Translation((x, y, z))
+
+
+CAN = size({'wide': 65.5, 'high': 71, 'edges': 14}, 'published', 'Biltema 50-2077, the one on this car')
+THREAD = size(19.05, 'published', '3/4 inch, 16 turns to the inch')
+SEAT = size((-326, 262, 95), 'measured', 'behind the pan, on the car\'s right: a photo from below, ± 15. Its height is a guess, ± 20')
+WAY = size((0.9, -0.42, 0), 'measured', 'to the car\'s left and down: one sees its end from below, about 25 degrees')
+FILTER = toward(SEAT, WAY, (0, 0, 1))
+DRAIN = size((-184, 200.5, 191), 'measured', 'the photo from below, laid on the pan: ± 10')
+STICK = size([(-365, 716, 309), (-363, 690, 305), (-354, 655, 300), (-330, 598, 294), (-292, 540, 291), (-222, 498, 290), (-170, 440, 300), (-160, 384, 316), (-163, 344, 310)], 'measured', 'its handle is in the scan. The way below is a guess')
+
+
+def can():
+    """A steel can with 14 flutes at its end, and the plate with holes around the thread."""
+    g = Geo()
+    m = 'paint-black'
+    r, h = CAN['wide'] / 2, CAN['high']
+    n = CAN['edges'] * 6
+    flute = lambda by, z: [FILTER @ Vector(((r - by - 1.5 * abs(math.sin(CAN['edges'] * math.pi * k / n)) ** 3) * math.cos(2 * math.pi * k / n), (r - by - 1.5 * abs(math.sin(CAN['edges'] * math.pi * k / n)) ** 3) * math.sin(2 * math.pi * k / n), z)) for k in range(n)]
+    ring = lambda by, z: [FILTER @ Vector(((r - by) * math.cos(2 * math.pi * k / n), (r - by) * math.sin(2 * math.pi * k / n), z)) for k in range(n)]
+    loft(g, m, [ring(2.2, 2.2), ring(0, 3), ring(0, 7), ring(1.4, 8.5), ring(1.4, h - 22), flute(1.2, h - 19), flute(1.6, h - 7), flute(4, h - 2.5), ring(9, h - 0.4), ring(13, h)], (False, True))
+    lathe(g, m, [(0.01, h), (12, h), (10, h - 1.8), (0.01, h - 1.8)], FILTER, 24)
+    under = FILTER @ Matrix.Rotation(math.pi, 4, 'X')
+    slab(g, 'steel-galvanized', circle(0, 0, r - 2.4, 48), 1.4, under @ I(0, 0, -3.4), [circle(0, 0, THREAD / 2 + 0.4, 24), *[circle(18.5 * math.cos(t), 18.5 * math.sin(t), 3.2, 12) for t in (2 * math.pi * k / 8 for k in range(8))]], bevel=0.3)
+    revolve(g, 'steel-galvanized', [(THREAD / 2 + 0.3, 3.4), (THREAD / 2 + 2, 3.4), (THREAD / 2 + 2, 14), (THREAD / 2 + 0.3, 14)], FILTER, 24)
+    revolve(g, 'label-white', [(r - 1.35, 24), (r - 1.25, 24), (r - 1.25, 42), (r - 1.35, 42)], FILTER, 48, start=20, end=200)
+    return g
+
+
+def gasket():
+    return revolve(Geo(), 'rubber', [(27.2, 0), (31.2, 0), (31.2, 3.6), (27.2, 3.6)], FILTER, 48)
+
+
+def union():
+    """The threaded pipe, with a hexagon inside to turn it."""
+    g = Geo()
+    r = THREAD / 2
+    rows = []
+    for k in range(64):
+        z = -14 + 27 * k / 63
+        rows.append((r - (0.9 if k % 4 in (0, 3) and z > 1 else 0), z))
+    lathe(g, 'steel-zinc-plated', [(r - 1, -14.6), *rows], FILTER, 24)
+    slab(g, 'steel-zinc-plated', circle(0, 0, r - 0.8, 24), 1.4, FILTER @ I(0, 0, 13), [circle(0, 0, 6.6, 6)], bevel=0.3)
+    slab(g, 'paint-black', circle(0, 0, 6.8, 12), 0.4, FILTER @ I(0, 0, 9), bevel=0.05)
+    return g
+
+
+PLATE = toward((-352, 262, 95), (1, 0, 0), (0, 0, 1))  # its x is the front, its y down or up: see `at`
+_up = 1 if (PLATE.to_3x3() @ Vector((0, 1, 0))).y > 0 else -1
+HOLES = [(14, 128), (-22, 66), (40, 44), (-34, 14)]
+
+
+def bracket():
+    """An aluminum casting: a triangle that's bolted to the engine, and the round head that the filter presses on."""
+    at = lambda x, y: (x, y * _up)
+    flange = fillet([at(*p) for p in ((-48, 0), (-42, 24), (-34, 78), (2, 142), (28, 142), (56, 46), (52, 0), (30, -34), (-26, -34))], [10, 14, 14, 12, 12, 14, 14, 14, 14])
+    shapes = [pillow(Geo(), ALU, PLATE, flange, -11, 0, edge=0)]
+    back = FILTER @ Matrix.Rotation(math.pi, 4, 'X')
+    shapes += [lathe(Geo(), ALU, [(0.01, 0.4), (34, 0.4), (34, 9), (31, 13), (30, 26), (24, 36), (12, 42), (0.01, 42)], back, 40)]
+    # Two oil ways rise from the head to the holes with rings.
+    for a, b, r in (((-352, 270, 95), (-356, 356, 112), 14), ((-352, 262, 112), (-356, 312, 74), 12)):
+        shapes.append(drum(Geo(), ALU, (Vector(a) - Vector((10, 0, 0))), Vector(b) - Vector(a), r, (Vector(b) - Vector(a)).length + 6, 3))
+    for x, y in HOLES:
+        shapes.append(lathe(Geo(), ALU, [(0.01, -20), (9, -20), (9, 0), (0.01, 0)], PLATE @ I(*at(x, y), 0), 16))
+    for a, way in (((-376, 238, 104), (-0.4, -1, 0.2)), ((-384, 262, 78), (-1, -0.3, -0.2))):
+        shapes.append(drum(Geo(), ALU, Vector(a) - Vector(way).normalized() * 10, way, 15, 20, 1))
+    cuts = [lathe(Geo(), ALU, [(0.01, -30), (4.4, -30), (4.4, 10), (0.01, 10)], PLATE @ I(*at(x, y), 0), 14) for x, y in HOLES]
+    cuts += [lathe(Geo(), ALU, [(0.01, -6), (THREAD / 2 + 1, -6), (THREAD / 2 + 1, 16), (0.01, 16)], back, 20)]
+    cuts += [revolve(Geo(), ALU, [(14, -4), (24, -4), (24, 5), (14, 5)], back, 30)]
+    g = cast(Geo(), ALU, shapes, 11000, cuts, voxel=1.4, soften=4)
+    revolve(g, 'aluminum-machined', [(24.6, 0), (33.4, 0), (33.4, 0.6), (24.6, 0.6)], FILTER @ I(0, 0, -0.62), 48)
+    return g
+
+
+def rings():
+    """Two rings of rubber between bracket and engine."""
+    g = Geo()
+    for y, z in ((346, 111), (306, 77)):
+        revolve(g, 'rubber', [(12, -1), (14.4, -1), (14.4, 1), (12, 1)], toward((-352, y, z), (1, 0, 0)), 24)
+    return g
+
+
+def blind_plug(at, way):
+    """A plug with a hexagon inside that closes a drilled oil way (90341-20002), and its ring."""
+    g = Geo()
+    place = toward(at, way)
+    lathe(g, 'steel-zinc-plated', [(10, -10), (10, 0), (13.5, 0), (13.5, 3), (12.5, 4)], place, 24)
+    slab(g, 'steel-zinc-plated', circle(0, 0, 12.4, 24), 1.6, place @ I(0, 0, 3.6), [circle(0, 0, 5.8, 6)], bevel=0.4)
+    slab(g, 'paint-black', circle(0, 0, 6, 12), 0.3, place @ I(0, 0, 1.6 + 2.2), bevel=0.05)
+    return g
+
+
+def drain():
+    """The drain plug: M12, a 14 mm head with a flange."""
+    g = Geo()
+    place = toward(DRAIN, (0, -1, 0))
+    m = 'steel-zinc-plated'
+    lathe(g, m, [(5, -14), (6, -13), (6, 2), (11, 2), (11, 3.4), (9, 4.4)], place, 28)
+    lathe(g, m, [(8.08, 3.4), (8.08, 11), (7, 12)], place, 6)
+    return g
+
+
+def drain_gasket():
+    return revolve(Geo(), 'aluminum-machined', [(6.3, 0), (10.6, 0), (10.6, 2), (6.3, 2)], toward(DRAIN, (0, -1, 0)), 32)
+
+
+TOP = (Vector(STICK[0]) - Vector(STICK[1])).normalized()
+
+
+def stick():
+    """The dipstick: a yellow ring, a rubber stop, and a thin steel band in its tube, with two marks at its end."""
+    g = Geo()
+    m = 'plastic-yellow'
+    top = Vector(STICK[0])
+    place = toward(top, TOP, (1, 0, 0))
+    lathe(g, m, [(3.4, -1), (6.4, 0), (6.4, 9), (5, 15), (4, 17)], place, 16)
+    loop = [place @ Vector((17 * math.sin(t), 0, 33 - 17 * math.cos(t))) for t in (2 * math.pi * k / 28 for k in range(29))]
+    rows = []
+    for i, p in enumerate(loop):
+        way = (loop[(i + 1) % 28] - loop[i - 1 if i else 27]).normalized()
+        side = place.to_3x3() @ Vector((0, 1, 0))
+        out = way.cross(side)
+        rows.append([p + out * 4 * math.cos(q) + side * 3 * math.sin(q) for q in (2 * math.pi * k / 10 for k in range(10))])
+    loft(g, m, rows, (False, False))
+    revolve(g, 'rubber', [(3, -6), (6, -6), (6, -3), (4.6, -1), (3, -1)], place, 18)
+    line = spline([top - TOP * 3, *STICK[1:], (-168, 300, 296), (-176, 262, 276), (-184, 226, 254)], 6)
+    side = Vector((1, 0, 0))
+    for i in range(len(line) - 1):
+        way = (line[i + 1] - line[i]).normalized()
+    tube(g, 'steel-bare', line, 1.4, 6, 6)
+    for k in (-3, -6):
+        drum(g, 'steel-bare', line[k], line[k + 1] - line[k], 2.5, 3, 0.4, 10)
+    return g
+
+
+def stick_tube():
+    """The steel tube with its bead, its two feet, and the rubber ring that seals it in the engine."""
+    g = Geo()
+    line = [Vector(STICK[0]) - TOP * 6.4, *STICK[1:]]
+    hose(g, line, 10.5, 1.2, 'steel-galvanized', 5, 18)
+    smooth = spline(line, 5)
+    for k in (5, -6):
+        revolve(g, 'steel-galvanized', [(5, -1.4), (6.6, 0), (5, 1.4)], toward(smooth[k], smooth[k + 1] - smooth[k]), 18)
+    revolve(g, 'rubber', [(5, -2), (7.4, -1.6), (7.4, 1.6), (5, 2)], toward(smooth[-3], smooth[-2] - smooth[-3]), 20)
+    m = 'steel-galvanized'
+    tab(g, m, (-316, 556, 270), (0, 0, 1), (-0.1, 0.2, 0), 14, 20, 2.4, 7)
+    slab(g, m, rect(-10, 10, 0, 24, 2), 2.4, toward((-318, 566, 270), (0.4, 1, 0), (1, 0, 0)), bevel=0.4)
+    tab(g, m, (-140, 420, 293), (0, 0, 1), (-1, 0, 0), 26, 20, 2.4, 7)
+    return g
+
+
+# Meant: threads and rings sit in what they close, and the stick in its tube.
+MEANT = [('look-oil-filter', 'oil-filter'), ('oil-filter-union', ''), ('look-oil-drain-plug', ''), ('oil-filter-bracket-', ''), ('look-oil-dipstick', 'oil-dipstick-tube'), ('oil-dipstick-tube-bolt', ''), ('oil-filter-gasket', '')]
+
+
+def build():
+    begin((0, 0, 0))
+    root = 'oil'
+    node(root)
+    part('oil-filter-bracket', root, (-352, 290, 95), bracket())
+    part('oil-filter-bracket-rings', root, (-352, 326, 95), rings(), out=[0.06, 0, 0])
+    for k, (at, way) in enumerate((((-380, 228, 106), (-0.4, -1, 0.2)), ((-394, 259, 76), (-1, -0.3, -0.2))), 1):
+        part(f'oil-filter-bracket-plug-{k}', root, at, blind_plug(at, way), out=[v * 0.05 for v in way])
+    bolts('oil-filter-bracket-bolt', root, [PLATE @ Vector((x, y * _up, -20)) for x, y in HOLES], (-1, 0, 0), 'bolt-91551f0835', way=[-0.09, 0, 0])
+    part('oil-filter-union', root, SEAT, union(), out=[0.045, -0.021, 0])
+    screwed('oil-filter', root, SEAT, WAY, can(), out=[0.13, -0.06, 0])
+    part('oil-filter-gasket', 'oil-filter', SEAT, gasket())
+    screwed('oil-drain-plug', root, DRAIN, (0, -1, 0), drain(), out=[0, -0.08, 0])
+    part('oil-drain-gasket', root, DRAIN, drain_gasket(), out=[0, -0.04, 0])
+    screwed('oil-dipstick', root, STICK[0], TOP, stick(), out=[0, 0.3, 0.02])
+    part('oil-dipstick-tube', root, STICK[4], stick_tube())
+    bolts('oil-dipstick-tube-bolt', root, [(-316, 556, 272.4), (-140, 420, 295.4)], (0, 0, 1), 'bolt-9155180616', way=[0, 0, 0.05])
+
+
+if __name__ == '__main__':
+    build()
+    finish(os.path.join(HERE, 'oil.glb'))

@@ -181,69 +181,133 @@
       "id": "oil-and-filter",
       "name": "Oil and filter",
       "catalog_sections": ["1502"],
-      "status": "listed",
+      "status": "modeled",
       "parts": [
         {
           "id": "oil-filter",
           "name": "Oil filter, a can that screws on",
           "parent": "oil-and-filter",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {
             "value": "yes",
             "source": "catalog this-car biltema-oil-filter",
             "why": "From 2017-09 the catalog has a screw-on filter in place of the insert (04152-37010) and its cap. The one this owner buys for the car is a screw-on one too"
           },
-          "part_number": {"value": "90915-10003", "source": "catalog"},
+          "part_number": {"value": "90915-10009", "source": "toyotaepc"},
           "sizes": {
             "diameter": {"value": 65.5, "unit": "mm", "source": "biltema-oil-filter", "basis": "published", "why": "Of Biltema’s"},
             "height": {"value": 71, "unit": "mm", "source": "biltema-oil-filter", "basis": "published", "why": "Of Biltema’s"}
           },
           "facts": {
             "thread": {"value": "3/4\"-16 UNF", "source": "biltema-oil-filter", "basis": "published"},
-            "new_each_time": {"value": true, "source": "catalog-drawings", "basis": "published"}
+            "new_each_time": {"value": true, "source": "catalog-drawings", "basis": "published"},
+            "place": {
+              "value": "Behind the oil pan, on the car’s right. It points to the car’s left and down",
+              "source": "nhtsa-underbody",
+              "why": "In NHTSA’s photo of a 2013 Prius v from below, which has the older filter in the same place"
+            }
           },
-          "accuracy": "none",
+          "accuracy": "sized",
           "motion": [
             {
               "id": "oil-filter-screw",
               "joint": "screw",
-              "axis": {"value": null, "why": "It hangs slanted. Not looked up"},
-              "pitch_mm": {"value": 1.5875, "source": "biltema-oil-filter", "basis": "standard", "why": "16 turns per inch. The sign waits for the axis"},
-              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard"}
+              "to": "oil-filter-union",
+              "axis": {
+                "value": [0, 1, 0],
+                "source": "nhtsa-underbody",
+                "basis": "fitted",
+                "why": "Out of the bracket: to the car’s left and about 25 degrees down. One sees its end in a photo from below. The mount above it holds the slant"
+              },
+              "pitch_mm": {"value": 1.5875, "source": "biltema-oil-filter", "basis": "standard", "why": "16 turns to the inch. Right-hand"},
+              "limits": {"min": 0, "max": 2948, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 8.2 turns"},
+              "node": "oil-filter"
             }
           ],
-          "removal": {"after": ["oil-drain-plug"], "out": [0, -0.12, 0.05], "how": "With a cap wrench with 14 edges. Oil runs out.", "source": "this-car"},
-          "note": "Read about the 2012 car, and you find the insert in a plastic cap. That one isn’t on this car."
+          "removal": {
+            "after": ["oil-drain-plug"],
+            "out": [0.12, -0.056, 0],
+            "how": "With a cap wrench with 14 edges, from below. Oil runs out.",
+            "source": "this-car nhtsa-underbody"
+          },
+          "note": "Read about the 2012 car, and you find the insert in a plastic cap. That one isn’t on this car.",
+          "nodes": ["oil-filter", "oil-filter-gasket"],
+          "missing": ["Its height in the car: ± 20 mm", "That the screw-on filter hangs exactly as the older one"]
         },
         {
           "id": "oil-filter-union",
           "name": "Threaded pipe that the filter screws onto",
           "parent": "oil-and-filter",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "It comes with the screw-on filter, from 2017-09"},
           "part_number": {"value": "90904-04006", "source": "catalog"},
           "facts": {"thread": {"value": "3/4\"-16 UNF", "source": "biltema-oil-filter", "basis": "published", "why": "The filter’s"}},
-          "accuracy": "none"
+          "accuracy": "shaped",
+          "nodes": ["oil-filter-union"],
+          "missing": ["Its length"]
         },
         {
           "id": "oil-filter-bracket",
           "name": "Bracket that holds the filter to the engine",
           "parent": "oil-and-filter",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
-          "applies": {
-            "value": "yes",
-            "source": "catalog",
-            "why": "There is one. The number differs by where the engine was made, Japan or the UK, and nobody has looked at this one"
-          },
-          "accuracy": "none",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "toyotaepc", "why": "The lookup by chassis number names it"},
+          "accuracy": "rough",
           "catalog_groups": ["15609"],
-          "note": "Four bolts hold it."
+          "note": "Four bolts hold it.",
+          "part_number": {"value": "15609-37060", "source": "toyotaepc"},
+          "nodes": ["oil-filter-bracket"],
+          "missing": ["Its shape: only the drawing shows it, and no used one was for sale", "Where its four bolts are"]
+        },
+        {
+          "id": "oil-filter-bracket-bolt",
+          "name": "Bolt of the oil filter’s bracket",
+          "parent": "oil-and-filter",
+          "quantity": {"value": 4, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "91551-F0835", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": ["oil-filter-bracket-bolt-1", "oil-filter-bracket-bolt-2", "oil-filter-bracket-bolt-3", "oil-filter-bracket-bolt-4"],
+          "fastener": {"thread": "M8x1.25", "length_mm": 35, "wrench_mm": 12, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "oil-filter-bracket-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.25, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 9072, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 25.2 turns"},
+              "nodes": ["oil-filter-bracket-bolt-1", "oil-filter-bracket-bolt-2", "oil-filter-bracket-bolt-3", "oil-filter-bracket-bolt-4"]
+            }
+          ]
+        },
+        {
+          "id": "oil-filter-bracket-ring",
+          "name": "Ring between bracket and engine",
+          "parent": "oil-and-filter",
+          "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "96723-24020", "source": "catalog"},
+          "catalog_groups": ["15609H"],
+          "accuracy": "rough",
+          "nodes": ["oil-filter-bracket-rings"],
+          "missing": ["Both are one node"]
+        },
+        {
+          "id": "oil-filter-bracket-plug",
+          "name": "Plug in the bracket",
+          "parent": "oil-and-filter",
+          "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90341-20002", "source": "catalog"},
+          "catalog_groups": ["15609D"],
+          "accuracy": "rough",
+          "nodes": ["oil-filter-bracket-plug-1", "oil-filter-bracket-plug-2"]
         },
         {
           "id": "oil-drain-plug",
           "name": "Oil drain plug",
           "parent": "oil-and-filter",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90341-12012", "source": "catalog"},
           "fastener": {
@@ -254,26 +318,98 @@
             "torque_source": "rm-oil",
             "why": "M12 from the number. 1.25 is Toyota’s usual pitch for M12, and not confirmed for this plug"
           },
-          "accuracy": "none",
+          "accuracy": "shaped",
           "motion": [
             {
               "id": "oil-drain-plug-screw",
               "joint": "screw",
-              "axis": {"value": null, "why": "It points down and forward. Not looked up"},
-              "pitch_mm": {"value": null, "why": "See the fastener"},
-              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard"}
+              "to": "oil-pan",
+              "axis": {"value": [0, 1, 0], "source": "nhtsa-underbody", "basis": "fitted", "why": "Straight down, by the photo from below: its head shows as an even hexagon"},
+              "pitch_mm": {"value": 1.25, "source": "toyota-bolt-numbers", "basis": "estimated", "why": "Toyota’s usual pitch for M12. Right-hand"},
+              "limits": {"min": 0, "max": 3960, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 11 turns"},
+              "node": "oil-drain-plug"
             }
           ],
-          "removal": {"out": [0, -0.1, 0.03], "how": "Through the flap in the cover under the engine. It takes a new gasket each time.", "source": "rm-oil"}
+          "removal": {"out": [0, -0.08, 0], "how": "Through the flap in the cover under the engine. It takes a new gasket each time.", "source": "rm-oil"},
+          "nodes": ["oil-drain-plug"],
+          "facts": {"place": {"value": "Behind the middle of the pan, 98 mm from its left edge", "source": "nhtsa-underbody"}},
+          "missing": ["Its length", "The pan’s model has no hole for it yet"]
         },
         {
           "id": "oil-drain-gasket",
           "name": "Gasket of the drain plug",
           "parent": "oil-and-filter",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90430-12031", "source": "catalog"},
-          "accuracy": "none"
+          "accuracy": "sized",
+          "nodes": ["oil-drain-gasket"],
+          "sizes": {
+            "outer": {"value": 21, "unit": "mm", "source": "febest", "basis": "published"},
+            "thickness": {"value": 2, "unit": "mm", "source": "febest", "basis": "published"}
+          },
+          "removal": {"after": ["oil-drain-plug"], "out": [0, -0.05, 0], "how": "It comes off with the plug. Use a new one.", "source": "reasoning catalog-drawings"}
+        },
+        {
+          "id": "oil-dipstick",
+          "name": "Oil dipstick",
+          "parent": "oil-and-filter",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "15301-37010", "source": "catalog"},
+          "accuracy": "shaped",
+          "motion": [
+            {
+              "id": "oil-dipstick-slide",
+              "node": "oil-dipstick",
+              "joint": "slide",
+              "to": "oil-dipstick-tube",
+              "axis": {
+                "value": [0, 1, 0],
+                "source": "engine-bay-photos",
+                "basis": "estimated",
+                "why": "Along the upper end of its tube, which leans to the front. The mount above it holds the slant"
+              },
+              "limits": {"min": 0, "max": 640, "unit": "mm", "source": "engine-bay-photos", "basis": "estimated", "why": "By its length in a photo of a used one, ± 50"}
+            }
+          ],
+          "nodes": ["oil-dipstick"],
+          "removal": {"out": [0, 0.3, 0.03], "how": "Pull it straight out.", "source": "reasoning catalog-drawings"},
+          "missing": ["Its marks", "Its lower end, in the pan"]
+        },
+        {
+          "id": "oil-dipstick-tube",
+          "name": "Tube of the dipstick",
+          "parent": "oil-and-filter",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "11409-37010", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["oil-dipstick-tube"],
+          "missing": ["Its way: only the handle’s place is measured. The bends are by photos of used ones, and where it enters the engine is a guess"],
+          "removal": {"after": ["oil-dipstick"], "undo": ["oil-dipstick-tube-bolt"], "out": [0, 0.2, 0.05], "how": "Two bolts.", "source": "reasoning catalog-drawings"}
+        },
+        {
+          "id": "oil-dipstick-tube-bolt",
+          "name": "Bolt of the dipstick’s tube",
+          "parent": "oil-and-filter",
+          "quantity": {"value": 2, "source": "engine-bay-photos"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "91551-80616", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": ["oil-dipstick-tube-bolt-1", "oil-dipstick-tube-bolt-2"],
+          "fastener": {"thread": "M6x1.0", "length_mm": 16, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "oil-dipstick-tube-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 5184, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 14.4 turns"},
+              "nodes": ["oil-dipstick-tube-bolt-1", "oil-dipstick-tube-bolt-2"]
+            }
+          ],
+          "missing": ["Its part number"]
         },
         {
           "id": "oil-pan",
@@ -297,32 +433,6 @@
           "accuracy": "shaped",
           "nodes": ["oil-pan"],
           "missing": ["Bolt holes, the drain plug’s seat, and the small pressed fields"]
-        },
-        {
-          "id": "oil-dipstick",
-          "name": "Oil dipstick",
-          "parent": "oil-and-filter",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
-          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "part_number": {"value": "15301-37010", "source": "catalog"},
-          "accuracy": "none",
-          "motion": [
-            {
-              "id": "oil-dipstick-slide",
-              "joint": "slide",
-              "axis": {"value": null, "why": "Along its tube, which is slanted"},
-              "limits": {"min": 0, "max": null, "unit": "mm", "source": "reasoning", "basis": "standard"}
-            }
-          ]
-        },
-        {
-          "id": "oil-dipstick-tube",
-          "name": "Tube of the dipstick",
-          "parent": "oil-and-filter",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
-          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "part_number": {"value": "11409-37010", "source": "catalog"},
-          "accuracy": "none"
         }
       ]
     },
@@ -340,7 +450,7 @@
           "applies": {"value": "yes", "source": "toyotaepc this-car", "why": "The lookup says so. This car’s own was replaced in 2023, by an unknown maker"},
           "part_number": {"value": "16400-37290", "source": "catalog"},
           "accuracy": "shaped",
-          "missing": ["Where it sits: ± 40 mm. Nobody shows it in the car"],
+          "missing": ["Its height: ± 50 mm. Along and across the car it’s ± 12, by a photo from below"],
           "nodes": ["radiator"],
           "sizes": {
             "core_width": {"value": 600, "unit": "mm", "source": "radiator-makers", "basis": "published", "why": "NRF and Abakus, for this number"},
@@ -679,7 +789,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "16571-37140", "source": "catalog"},
-          "accuracy": "rough",
+          "accuracy": "shaped",
           "motion": [{"id": "radiator-hose-1-flex", "node": "radiator-hose-1", "joint": "flex", "to": "radiator", "also_to": "radiator-pipe"}],
           "nodes": ["radiator-hose-1"],
           "sizes": {"outer": {"value": 42, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp’s number, less the clamp"}},
@@ -689,7 +799,7 @@
             "how": "Drain the coolant first. Squeeze the clamps, slide them back, and turn the hose a bit before you pull.",
             "source": "reasoning catalog-drawings"
           },
-          "missing": ["Its way: only its two ends are known, within 30 mm, and the way between is the shortest that clears the rest. By eye"]
+          "missing": ["Its height: a photo from below shows its way across, ± 20 mm, and not how high it runs"]
         },
         {
           "id": "radiator-hose-1-clamp",
@@ -709,7 +819,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "16572-37120", "source": "catalog"},
-          "accuracy": "rough",
+          "accuracy": "shaped",
           "motion": [{"id": "radiator-hose-2-flex", "node": "radiator-hose-2", "joint": "flex", "to": "radiator", "also_to": "water-inlet-with-thermostat"}],
           "nodes": ["radiator-hose-2"],
           "sizes": {"outer": {"value": 42, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp’s number, less the clamp"}},
@@ -719,7 +829,7 @@
             "how": "Drain the coolant first. Squeeze the clamps, slide them back, and turn the hose a bit before you pull.",
             "source": "reasoning catalog-drawings"
           },
-          "missing": ["Its way: only its two ends are known, within 30 mm, and the way between is the shortest that clears the rest. By eye"]
+          "missing": ["Its height: a photo from below shows its way across, ± 20 mm, and not how high it runs"]
         },
         {
           "id": "radiator-hose-2-clamp",

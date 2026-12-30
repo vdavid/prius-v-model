@@ -1691,7 +1691,7 @@
             "how": "Drain the hybrid system’s coolant first. Air in it later can damage the inverter, so bleed it as the guide says. Unplug it.",
             "source": "reasoning catalog-drawings"
           },
-          "missing": ["Its place: a guess, ± 60 mm", "Sizes: from photos without a scale"]
+          "missing": ["Its height: ± 50 mm. Along and across the car it’s ± 15, by a photo from below", "Sizes: from photos without a scale"]
         },
         {
           "id": "inverter-pump-impeller",
@@ -1800,7 +1800,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G9227-47030", "source": "catalog"},
-          "accuracy": "rough",
+          "accuracy": "shaped",
           "nodes": ["inverter-hose-3"],
           "sizes": {"outer": {"value": 26, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp’s number, less the clamp"}},
           "motion": [{"id": "inverter-hose-3-flex", "node": "inverter-hose-3", "joint": "flex", "to": "inverter-pump"}],
@@ -1810,7 +1810,7 @@
             "how": "Drain the hybrid system’s coolant first. Air in it later can damage the inverter, so bleed it as the guide says.",
             "source": "reasoning catalog-drawings"
           },
-          "missing": ["Its way: only its two ends are known, within 30 mm, and the way between is the shortest that clears the rest. By eye"]
+          "missing": ["Its height: a photo from below shows its way across, ± 20 mm, and not how high it runs"]
         },
         {
           "id": "inverter-hose-5",
@@ -1936,7 +1936,7 @@
             }
           ],
           "removal": {"out": [0, -0.03, 0.06], "how": "With a hex key, with the system cold and the car off. Put on a new gasket.", "source": "rm-inverter-coolant"},
-          "missing": ["Its place: a guess, ± 40 mm. The transaxle’s model has no hole for it yet"]
+          "missing": ["Its place: a guess, ± 80 mm. The transaxle’s model has no hole for it yet"]
         }
       ]
     }

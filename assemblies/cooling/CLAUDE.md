@@ -18,6 +18,7 @@ From the drawings for this car. Read them again before you change it: the dashed
 
 - **Sizes**: both cores are published. Frame and fans are scaled from that in two photos, ± 10 mm. Nothing is published for the pumps.
 - **Places seen in photos**, ± 8: the engine's tank and cap, the hose along the front with its branch, and the hose from the inverter's left to its tank.
-- **Places by reasoning**: radiator and all that hangs on it ± 40, pump and thermostat ± 25, hybrid pump ± 60, drain plug ± 40.
-- **Hoses whose way is only a guess between two ends** are marked `ends` in `ROUTES`, and `rough` in the parts list. That's nine of thirteen.
+- **Seen from below**, in NHTSA's photo (`frame/underbody.mjs`), so across and along the car ± 15, and in height a guess, ± 50: the radiator by its frame's two bolts, the hybrid pump, and three hoses: both of the radiator's, and pump to transaxle.
+- **By reasoning only**: engine pump and thermostat ± 25, drain plug ± 80. A photo from below shows the lower hose arriving where the thermostat is here.
+- **Hoses whose way is only a guess between two ends** are marked `ends` in `ROUTES`, and `rough` in the parts list: six of thirteen.
 - **Left out**: the condenser of the air conditioning in front, the seals of foam, the two hoses that warm the throttle, and the heater's hoses.
