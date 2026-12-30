@@ -102,8 +102,9 @@
             "offset": {"value": null, "why": "Not known. Drawn like the summer wheel’s"}
           },
           "nodes": ["wheel-winter-front", "wheel-winter-rear", "rim-winter-front", "rim-winter-rear"],
-          "accuracy": "rough",
-          "missing": ["A photo from straight ahead, and the numbers cast into its back"],
+          "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "this-car/outside-4.jpg", "view": [88, 22, 0], "crop": [230, 150, 640, 590], "triangles": 62912, "why": "The depth of its field and the dish at the middle are a bit softer than on the photo; dirt is left out"},
+          "missing": ["The numbers cast into its back: maker, width, and offset", "How deep its barrel is"],
           "removal": {"undo": ["wheel-nut"], "out": [0.3, 0, 0], "source": "om-eu"},
           "note": "Show either this or `wheel-summer`."
         },
@@ -358,7 +359,7 @@
           "quantity": {"value": 4, "source": "reasoning", "why": "One per wheel"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "42607-42021", "source": "catalog"},
-          "nodes": ["tire-valve-front", "tire-valve-rear"],
+          "nodes": ["tire-valve-front", "tire-valve-rear", "tire-valve-winter-front", "tire-valve-winter-rear"],
           "accuracy": "rough"
         },
         {
@@ -369,7 +370,7 @@
           "quantity": {"value": 4, "source": "reasoning", "why": "One per wheel"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90942-05039", "source": "catalog"},
-          "nodes": ["tire-valve-cap-front", "tire-valve-cap-rear"],
+          "nodes": ["tire-valve-cap-front", "tire-valve-cap-rear", "tire-valve-cap-winter-front", "tire-valve-cap-winter-rear"],
           "accuracy": "rough"
         }
       ]

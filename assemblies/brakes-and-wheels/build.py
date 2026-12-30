@@ -113,11 +113,11 @@ def rim(geo, mat):
     return revolve(geo, mat, outer + inner, I, 60, sharp=30)
 
 
-def pockets(geo):
+def pockets(geo, mat='wheel-gray'):
     """The dark holes that the nuts sit in, and their flat seats."""
     for k in range(5):
         p = polar(BOLTS_R, -90 + 72 * k)
-        revolve(geo, 'wheel-gray', [(8.2, 0.4), (15.8, 0.4), (17.4, 40), (16, 40), (15.6, 12), (8.2, 12)], at(p.x, p.y, 0), 14)
+        revolve(geo, mat, [(8.2, 0.4), (15.8, 0.4), (17.4, 40), (16, 40), (15.6, 12), (8.2, 12)], at(p.x, p.y, 0), 14)
         # The nut's cone sits on bare metal.
         revolve(geo, 'aluminum-machined', [(8.2, 11.9), (13, 11.9), (13, 12.5), (8.2, 12.5)], at(p.x, p.y, 0), 20)
     revolve(geo, 'aluminum-machined', [(WHEEL_BORE / 2 + 1.5, 0), (WHEEL_BORE / 2 + 9, 0), (WHEEL_BORE / 2 + 9, 0.3), (WHEEL_BORE / 2 + 1.5, 0.3)], I, 48)
@@ -149,41 +149,66 @@ def summer_wheel():
     return pockets(rim(geo, 'wheel-gray'))
 
 
+# Off this car's own photo, by fit/winter.py: distance along the spoke, and what's there. `ccw` and `cw` are the sides as seen from outside.
+SPOKE = size({
+    'way': 2.3, 'ccw': [(40, 36), (62, 32), (80, 27.5), (105, 23), (150, 20), (216, 17.5)], 'cw': [(40, 38), (62, 34), (85, 31), (105, 30), (150, 28.5), (216, 27.8)],
+    'high': [(40, 41), (62, 44.5), (85, 50), (110, 54.5), (145, 56), (185, 54), (216, 50.5)], 'step': ((105.6, 16.4), (143.6, -18))}, 'measured', 'the winter wheel\'s spokes: +- 2 mm across, +- 7 in height')
+
+
+def star_spoke():
+    """One wide spoke, along +x: a ridge along each edge, and a shallow field that starts at a slanted, curved step."""
+    ease = lambda t: (lambda c: c * c * (3 - 2 * c))(min(1.0, max(0.0, t)))
+    near = lambda table, s: float(np.interp(s, *zip(*table)))
+    (s0, w0), (s1, w1) = SPOKE['step']
+    rows = []
+    for s in [40, 50, 60, 70, 80, 88, *np.arange(94, 160, 2.0), *np.arange(162, 214, 5.0), 213.5]:
+        a, b, high = near(SPOKE['ccw'], s), near(SPOKE['cw'], s), near(SPOKE['high'], s)
+        # Deeper and wider behind: walls that lean out, as a mold needs.
+        back = high - float(np.interp(s, [40, 90, 150, 214], [32, 27, 22, 15]))
+        row = []
+        for w in np.linspace(-b, a, 34):
+            w = float(w)
+            across = (w0 - w) / (w0 - w1)
+            edge = s0 + (s1 - s0) * across + 9 * math.sin(math.pi * min(1, max(0, across)))
+            sunk = ease((s - edge) / 5) * ease((a - 3.2 - w) / 3) * ease((w + b - 5) / 3) * (1 - 0.75 * ease((s - 165) / 45))
+            row.append((s, w, high - 3 * sunk - 1.8 * ease(1 - min(a - w, w + b) / 2.2)))
+        lean = float(np.interp(s, [40, 90, 214], [2, 7, 5]))
+        rows.append([*row, (s, a + lean, back + 4), (s, a + lean - 5, back), (s, -b - lean + 5, back), (s, -b - lean, back + 4)])
+    return loft(Geo(), 'wheel-silver', rows)
+
+
 def winter_wheel():
-    """Five wide spokes. What this car really wears in winter has no number yet: only its look is known."""
-    shapes = [revolve(Geo(), 'wheel-silver', [(WHEEL_BORE / 2 + 1, 0), (78, 0), (82, 10), (74, 26), (WHEEL_BORE / 2 + 1, 26)], I, 48)]
-    for k in range(5):
-        a = 90 + 72 * k
-        turn = Matrix.Rotation(math.radians(a), 4, 'Z')
-        spoke = [Vector(p) for p in ((60, -30), (110, -24), (190, -36), (190, 36), (110, 24), (60, 30))]
-        shapes.append(moved(slab(Geo(), 'wheel-silver', spoke, 15, Matrix.Rotation(math.radians(-4), 4, 'Y') @ at(0, 0, 11), bevel=4), turn))
-    cuts = [rod(*polar(BOLTS_R, -90 + 72 * k), 16.8, 6, 60) for k in range(5)] + [rod(0, 0, WHEEL_BORE / 2 + 0.5, -10, 60, 32)]
-    geo = cast(Geo(), 'wheel-silver', shapes, 3500, cuts, voxel=2.5, soften=4)
+    """Five wide spokes, one at each nut, as in the photo of this car's own. Who made it isn't known."""
+    # A dish around the cap that rises into the spokes.
+    shapes = [revolve(Geo(), 'wheel-silver', [(WHEEL_BORE / 2 + 1, 0), (78, 0), (84, 8), (80, 30), (72, 40), (58, 42), (45, 41.5), (WHEEL_BORE / 2 + 1, 41)], I, 60)]
+    shapes += [moved(star_spoke(), Matrix.Rotation(math.radians(-90 + 72 * k - SPOKE['way']), 4, 'Z')) for k in range(5)]
+    cuts = [rod(*polar(BOLTS_R, -90 + 72 * k), 16.8, 6, 80, 32) for k in range(5)] + [rod(0, 0, WHEEL_BORE / 2 + 0.5, -10, 60, 40)]
+    geo = cast(Geo(), 'wheel-silver', shapes, 26000, cuts, voxel=1.3, soften=3)
     rim(geo, 'wheel-silver')
-    revolve(geo, 'aluminum-machined', [(WHEEL_BORE / 2 + 1.5, -0.1), (WHEEL_BORE / 2 + 12, -0.1), (WHEEL_BORE / 2 + 12, 0.2), (WHEEL_BORE / 2 + 1.5, 0.2)], I, 48)
-    has(geo, 'machined')
-    return revolve(geo, 'wheel-silver', [(0.1, 20), (30.5, 20), (30.5, 27), (26, 30), (0.1, 31)], I, 24)
+    pockets(geo, 'wheel-silver')
+    # The cap: a shallow dome without a mark.
+    return revolve(geo, 'wheel-silver', [(0.1, 32), (33, 32), (33, 42), (31.5, 43.5), (22, 45.6), (10, 46.8), (0.1, 47)], I, 48, sharp=30)
 
 
 def wheel_cover():
     """Silver plastic over the gray wheel. Its blades cover the wheel's, the five long ones run on past the middle."""
     mat = 'wheel-silver'
-    shapes = [revolve(Geo(), mat, [(168, 46), (171, 49), (184, 53), (198, 50.5), (200, 47), (197, 45), (184, 49), (172, 45)], I, 60)]
-    shapes.append(revolve(Geo(), mat, [(0.1, 48), (62, 47), (78, 46), (78, 49.5), (62, 51), (30, 53), (0.1, 53)], I, 40))
+    shapes = [revolve(Geo(), mat, [(150, 44), (150, 47), (152, 49.5), (188, 54), (205, 55), (211.5, 54), (213, 52.4), (200, 51.8), (188, 50), (160, 45.5)], I, 72)]
+    shapes.append(revolve(Geo(), mat, [(0.1, 48), (62, 47), (84, 46), (84, 49.5), (62, 51), (30, 53), (0.1, 53)], I, 40))
     for k in range(5):
-        for rim_at, r_hub, hub_at, wide_rim, wide_hub in ((75, 30, 112, 13, 20), (105, 64, 116, 12, 15)):
-            start, end = polar(r_hub, hub_at + 72 * k), polar(196, rim_at + 72 * k)
+        for rim_at, r_hub, hub_at, wide_rim, wide_hub in ((75, 30, 112, 14, 22), (105, 64, 116, 14, 16)):
+            start, end = polar(r_hub, hub_at + 72 * k), polar(208, rim_at + 72 * k)
             way = (end - start).normalized()
             side = Vector((-way.y, way.x))
             verts = []
-            for t, w, z in ((0, wide_hub, 53), (0.5, (wide_hub + wide_rim) / 2, 54), (0.85, wide_rim, 55), (1.0, wide_rim, 52)):
+            for t, w, z in ((0, wide_hub, 53), (0.5, (wide_hub + wide_rim) / 2, 54), (0.85, wide_rim, 54.5), (1.0, wide_rim, 53.4)):
                 p = start.lerp(end, t)
-                verts += [(*(p + side * u), z + dz) for u, dz in ((-w, 0), (-w * 0.55, 3), (w * 0.8, 3), (w, 0), (w, -5), (-w, -5))]
+                verts += [(*(p + side * u), z + dz) for u, dz in ((-w, 0), (-w * 0.86, 3), (w * 0.9, 3), (w, 0), (w, -5), (-w, -5))]
             faces = [tuple(range(5, -1, -1)), tuple(range(18, 24))]
             faces += [(i * 6 + a, i * 6 + (a + 1) % 6, i * 6 + 6 + (a + 1) % 6, i * 6 + 6 + a) for i in range(3) for a in range(6)]
             shapes.append(Geo().add(verts, faces, mat))
     cuts = [rod(*polar(BOLTS_R, -90 + 72 * k), 14, 20, 80) for k in range(5)]
-    cuts.append(plate([polar(166, -99), polar(205, -99), polar(205, -90), polar(166, -90)], 30, 70))
+    cuts.append(plate([polar(140, -96), polar(196, -96), polar(196, -85), polar(140, -85)], 30, 70))
     geo = carve(Geo(), mat, shapes, cuts, 30)
     # Hooks behind its rim snap into the wheel, each with a rib that keeps it stiff.
     for k in range(10):
@@ -245,6 +270,22 @@ def tire(winter):
         # Smooth across a block's crown, sharp at its cuts.
         geo.add(verts, [f[::-1] for f in faces], mat, sharp=35)
     return geo
+
+
+def sidewall(geo, words):
+    """Raised letters around the tire, their tops outward: (text, height, radius, angle of its middle, how wide one letter is)."""
+    for text, tall, r, middle, wide in words:
+        for k, letter in enumerate(text):
+            if letter == ' ':
+                continue
+            t = middle - math.degrees((k - (len(text) - 1) / 2) * wide / r)
+            raised(geo, 'rubber-tire', Matrix.Rotation(math.radians(t - 90), 4, 'Z') @ at(0, r, TIRE_W / 2 - OFFSET - 0.75) @ Matrix.Rotation(math.radians(-3), 4, 'X'), letter, tall, 1.1)
+    return geo
+
+
+SIZE = '205/60R16 92H'
+WINTER_WORDS = [('Continental', 21, 262, 90, 19), ('Continental', 21, 262, -90, 19), ('WinterContact', 12, 264, 0, 11), ('TS 870 P', 12, 264, 180, 11), (SIZE, 8, 262, 135, 7), (SIZE, 8, 262, -45, 7)]
+SUMMER_WORDS = [('BRIDGESTONE', 21, 262, 90, 20), ('BRIDGESTONE', 21, 262, -90, 20), ('TURANZA', 13, 264, 0, 14), ('T005', 13, 264, 180, 13), (SIZE, 8, 262, 135, 7), (SIZE, 8, 262, -45, 7)]
 
 
 def valve():
@@ -836,15 +877,22 @@ def wheel_side(corner):
         node(f'rim-{season}-{corner}', wheel, middle, mesh=shared(f'rim-{season}', summer_wheel if cover else winter_wheel, m))
         # The winter tire rolls one way only, so on the right side it is mirrored again.
         if cover:
-            node(f'tire-{season}-{corner}', wheel, middle, mesh=shared('tire-summer', lambda: tire(False), m))
+            node(f'tire-{season}-{corner}', wheel, middle, mesh=shared('tire-summer', lambda: sidewall(tire(False), SUMMER_WORDS), m))
         else:
             node(f'tire-{season}-{corner}', wheel, middle, same=True)
             node(f'look-tire-{season}-{corner}', f'tire-{season}-{corner}', middle, mesh=shared('tire-winter', lambda: tire(True), m))
+            # Its letters are turned back once more, so that they read right on both sides.
+            node(f'look-tire-letters-{season}-{corner}', f'tire-{season}-{corner}', middle, mesh=shared('tire-letters', lambda: sidewall(Geo(), WINTER_WORDS), m), same=True)
         if cover:
             node(f'tire-valve-{corner}', wheel, middle, mesh=shared('valve', valve, m))
             spot = place(m, 0, 0, 0)
             node(f'tire-valve-cap-{corner}', wheel, spot, mesh=shared('valve-cap', valve_cap, m), out=[0.05, 0, 0])
             node(f'wheel-cover-{corner}', wheel, middle, mesh=shared('wheel-cover', wheel_cover, m), out=[0.42, 0, 0])
+        else:
+            # Its valve is across from the summer wheel's: between two spokes, as in the photo.
+            across = Matrix.Rotation(math.pi, 4, 'Z')
+            node(f'tire-valve-winter-{corner}', wheel, middle, mesh=shared('valve-winter', lambda: moved(valve(), across), m))
+            node(f'tire-valve-cap-winter-{corner}', wheel, middle, mesh=shared('valve-cap-winter', lambda: moved(valve_cap(), across), m), out=[0.05, 0, 0])
     if corner == 'front':
         nut = Geo()
         revolve(nut, 'steel-zinc-plated', [(11.2, -8), (20.5, -8), (20.5, -5), (17, -3.5), (17, 9), (15, 10), (15, 13), (11.2, 13)], I, 24)

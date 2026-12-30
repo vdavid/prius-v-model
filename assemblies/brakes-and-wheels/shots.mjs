@@ -13,6 +13,8 @@ export const SHOTS = [
 	{ name: 'closed', from: from(F, 1.7, 0.45, 1.5), at: F, fov: 18, hide: front, place: 'outdoor' },
 	{ name: 'cover off', from: from(F, 2.2, 0.1, 0.5), at: F, fov: 18, hide: [...front, 'wheel-cover-front'] },
 	{ name: 'winter wheel', from: from(F, 1.7, 0.45, 1.5), at: F, fov: 18, hide: ['rear-left', 'wheel-summer-front'], place: 'outdoor' },
+	// From where this car's own was photographed: private/photos/this-car/outside-4.jpg, by fit/winter.py.
+	{ name: 'winter wheel, as photographed', from: [1.436, 0.613, 1.379], at: [0.511, 0.233, 1.416], fov: 55.2, width: 1100, height: 828, hide: ['rear-left', 'wheel-summer-front'], place: 'outdoor' },
 	{ name: 'front, wheel off', from: from(F, 1, 0.35, 0.75), at: from(F, 0, 0, 0.03), fov: 17, hide: ['rear-left'], alsoOff: wheels, ...still },
 	{ name: 'front, from the car', from: from(F, -1, 0.35, 0.8), at: from(F, 0, 0, 0.03), fov: 17, hide: ['rear-left'], alsoOff: wheels, ...still },
 	{ name: 'front, apart', from: from(F, 1.3, 0.75, 2.1), at: from(F, 0.24, 0, 0.12), fov: 25, hide: front, apart: 1, ...still },

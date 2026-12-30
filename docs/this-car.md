@@ -36,6 +36,7 @@ Which Prius Plus we're building: what its papers, photos, and orders say. Privat
 ## Wheels
 
 - **Summer: Toyota's 16 x 6.5J alloy with ten spokes**, under silver covers, offset 39 mm (`parts/brakes-and-wheels.json`). Bridgestone Turanza T005, 205/60R16 92H, since 2025. Their pressure sensors are copies of the PMV-C010 for 315 MHz, which this car can't hear.
+- **Which set is on in a photo**: winter wheels in the four of 2023-06-21 (as bought), in the close one of a wheel (`outside-4`), and since 2026-11-20. Summer wheels in July 2025, July 2026, `outside-1`, and `outside-2`. `outside-5` was taken during a change: winter in front, bare summer rim behind. The swaps are in the CRM's car log.
 - **Winter: silver alloy with five wide spokes, 16 inches.** Width, offset, and maker are **open**. It resembles Toyota's accessory wheel "Herena" (same brochure, p9), but the edges of the spokes differ. Continental WinterContact TS 870 P, 205/60R16 92H, since 2024. The car's original pressure sensors are in these.
 
 - **Settled: 250 kPa (2.5 bar) in front and behind, cold, for 205/60R16 92V**, with up to seven people, says this car's own label (42661-47810). A spare wheel, T145/70D17 106M, would take 420 kPa. The owner's manual has other numbers, for other versions.
