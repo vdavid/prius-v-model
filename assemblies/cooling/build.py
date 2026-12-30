@@ -350,7 +350,7 @@ def tank_cap():
 
 # ---------------------------------------------------------------- Pump and thermostat, on the engine's right front corner, in ENGINE's axes
 
-PUMP = size((-92, -372, 178), 'guessed', 'where the timing cover\'s housing is in the drawing, and where the sibling engine has its inlet')
+PUMP = size((-92, -372, 188), 'guessed', 'where the timing cover\'s housing is in the drawing, and where the sibling engine has its inlet')
 W = toward(PUMP, (-1, 0, 0), (0, 0, 1))  # z out to the car's right, x to the front
 SHAPE = [(-14, 78), (12, 80), (44, 62), (64, 34), (66, 4), (52, -30), (40, -66), (-6, -70), (-22, -46), (-56, -40), (-62, -8), (-58, 26), (-44, 56)]
 PUMP_BOLTS = size([(-26, 78), (-64, 40), (-62, -34), (62, 52), (54, -52)], 'measured', 'two photos of a used pump: ± 8')
@@ -386,8 +386,8 @@ def pump():
         g.put(rib, W)
     # The gray lid of its electronics, with the plug that points to the rear.
     k = flat([(-60, -20)])[0]
-    pillow(g, BLACK, W, fillet(flat([(-78, -44), (-40, -60), (-24, -30), (-40, 6), (-72, 2)]), 8), -12, -0.5, edge=2)
-    plug(g, W @ Vector((k.x - 14, k.y, -10)), W.to_3x3() @ Vector((-0.4, 0, -1)), (0, 1, 0), 26, 16, 30, 4)
+    pillow(g, BLACK, W, fillet(flat([(-78, -44), (-40, -60), (-24, -30), (-40, 6), (-72, 2)]), 8), 16, 46, edge=2)
+    plug(g, W @ Vector((k.x - 14, k.y, 31)), W.to_3x3() @ flat([(-0.5, -0.85)])[0].to_3d(), (0, 1, 0), 26, 16, 30, 4)
     return g
 
 
@@ -409,7 +409,7 @@ def pump_gasket():
     return tube(g, RUB, [W @ Vector((p.x, p.y, -0.8)) for p in [*line, line[0]]], 1.6, 6, 6)
 
 
-INLET = size((38, -372, 178), 'guessed', 'on the other side of the pump\'s housing')
+INLET = size((38, -372, 188), 'guessed', 'on the other side of the pump\'s housing')
 N = toward(INLET, (1, 0, 0), (0, 0, 1))  # z out to the car's left, x to the front
 _up = 1 if (N.to_3x3() @ Vector((0, 1, 0))).y > 0 else -1
 EARS = [(0, 43 * _up), (38, -24 * _up), (-38, -24 * _up)]

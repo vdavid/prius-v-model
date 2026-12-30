@@ -68,24 +68,26 @@ def union():
     return g
 
 
-PLATE = toward((-352, 262, 95), (1, 0, 0), (0, 0, 1))  # its x is the front, its y down or up: see `at`
+# Its face lies on the timing cover's, whose outside is 104 in front of the first cylinder. How far out the bracket reaches isn't in any photo.
+FACE = -373
+PLATE = toward((FACE, 262, 95), (1, 0, 0), (0, 0, 1))  # its x is the front, its y down or up: see `at`
 _up = 1 if (PLATE.to_3x3() @ Vector((0, 1, 0))).y > 0 else -1
-HOLES = [(14, 128), (-22, 66), (40, 44), (-34, 14)]
+HOLES = [(12, 129), (-20, 74), (39, 46), (-38, 42)]
 
 
 def bracket():
     """An aluminum casting: a triangle that's bolted to the engine, and the round head that the filter presses on."""
     at = lambda x, y: (x, y * _up)
-    flange = fillet([at(*p) for p in ((-48, 0), (-42, 24), (-34, 78), (2, 142), (28, 142), (56, 46), (52, 0), (30, -34), (-26, -34))], [10, 14, 14, 12, 12, 14, 14, 14, 14])
+    flange = fillet([at(*p) for p in ((-50, 6), (-50, 46), (-30, 80), (2, 142), (22, 142), (52, 40), (52, 0), (30, -34), (-26, -34))], [10, 14, 14, 12, 12, 14, 14, 14, 14])
     shapes = [pillow(Geo(), ALU, PLATE, flange, -11, 0, edge=0)]
     back = FILTER @ Matrix.Rotation(math.pi, 4, 'X')
     shapes += [lathe(Geo(), ALU, [(0.01, 0.4), (34, 0.4), (34, 9), (31, 13), (30, 26), (24, 36), (12, 42), (0.01, 42)], back, 40)]
     # Two oil ways rise from the head to the holes with rings.
-    for a, b, r in (((-352, 270, 95), (-356, 356, 112), 14), ((-352, 262, 112), (-356, 312, 74), 12)):
-        shapes.append(drum(Geo(), ALU, (Vector(a) - Vector((10, 0, 0))), Vector(b) - Vector(a), r, (Vector(b) - Vector(a)).length + 6, 3))
+    for a, b, r in (((-381, 272, 95), (FACE - 13, 356, 112), 10), ((-381, 264, 106), (FACE - 15, 312, 74), 8)):
+        shapes.append(drum(Geo(), ALU, Vector(a), Vector(b) - Vector(a), r, (Vector(b) - Vector(a)).length + 6, 3))
     for x, y in HOLES:
         shapes.append(lathe(Geo(), ALU, [(0.01, -20), (9, -20), (9, 0), (0.01, 0)], PLATE @ I(*at(x, y), 0), 16))
-    for a, way in (((-376, 238, 104), (-0.4, -1, 0.2)), ((-384, 262, 78), (-1, -0.3, -0.2))):
+    for a, way in (((-374, 238, 104), (-0.4, -1, 0.2)), ((-386, 264, 78), (-1, -0.3, -0.2))):
         shapes.append(drum(Geo(), ALU, Vector(a) - Vector(way).normalized() * 10, way, 15, 20, 1))
     cuts = [lathe(Geo(), ALU, [(0.01, -30), (4.4, -30), (4.4, 10), (0.01, 10)], PLATE @ I(*at(x, y), 0), 14) for x, y in HOLES]
     cuts += [lathe(Geo(), ALU, [(0.01, -6), (THREAD / 2 + 1, -6), (THREAD / 2 + 1, 16), (0.01, 16)], back, 20)]
@@ -99,7 +101,7 @@ def rings():
     """Two rings of rubber between bracket and engine."""
     g = Geo()
     for y, z in ((346, 111), (306, 77)):
-        revolve(g, 'rubber', [(12, -1), (14.4, -1), (14.4, 1), (12, 1)], toward((-352, y, z), (1, 0, 0)), 24)
+        revolve(g, 'rubber', [(12, -1), (14.4, -1), (14.4, 1), (12, 1)], toward((FACE, y, z), (1, 0, 0)), 24)
     return g
 
 
@@ -173,16 +175,16 @@ def stick_tube():
 
 
 # Meant: threads and rings sit in what they close, and the stick in its tube.
-MEANT = [('look-oil-filter', 'oil-filter'), ('oil-filter-union', 'oil-filter-bracket'), ('oil-filter-union', 'look-oil-filter'), ('look-oil-drain-plug', 'oil-pan'), ('look-oil-drain-plug', 'oil-drain-gasket'), ('oil-filter-bracket-', 'oil-filter-bracket$'), ('oil-filter-bracket-bolt', ''), ('oil-filter-bracket-rings', 'timing-cover$'), ('look-oil-dipstick', 'oil-dipstick-tube'), ('oil-dipstick-tube-bolt', ''), ('oil-filter-gasket', '')]
+MEANT = [('look-oil-filter', 'oil-filter'), ('oil-filter-union', 'oil-filter-bracket'), ('oil-filter-union', 'look-oil-filter'), ('look-oil-drain-plug', 'oil-pan'), ('look-oil-drain-plug', 'oil-drain-gasket'), ('oil-filter-bracket-', 'oil-filter-bracket$'), ('oil-filter-bracket-bolt', ''), ('oil-filter-bracket-bolt', 'timing-cover$'), ('oil-filter-bracket-rings', 'timing-cover$'), ('look-oil-dipstick', 'oil-dipstick-tube'), ('oil-dipstick-tube-bolt', ''), ('oil-dipstick-tube-bolt', 'cylinder-block$'), ('look-oil-dipstick', 'crankcase-lower$'), ('oil-filter-gasket', '')]
 
 
 def build():
     begin((0, 0, 0))
     root = 'oil'
     node(root)
-    part('oil-filter-bracket', root, (-352, 290, 95), bracket())
-    part('oil-filter-bracket-rings', root, (-352, 326, 95), rings(), out=[0.06, 0, 0])
-    for k, (at, way) in enumerate((((-380, 228, 106), (-0.4, -1, 0.2)), ((-394, 259, 76), (-1, -0.3, -0.2))), 1):
+    part('oil-filter-bracket', root, (FACE, 290, 95), bracket())
+    part('oil-filter-bracket-rings', root, (FACE, 326, 95), rings(), out=[0.06, 0, 0])
+    for k, (at, way) in enumerate((((-378, 228, 106), (-0.4, -1, 0.2)), ((-396, 261, 76), (-1, -0.3, -0.2))), 1):
         part(f'oil-filter-bracket-plug-{k}', root, at, blind_plug(at, way), out=[v * 0.05 for v in way])
     bolts('oil-filter-bracket-bolt', root, [PLATE @ Vector((x, y * _up, -20)) for x, y in HOLES], (-1, 0, 0), 'bolt-91551f0835', way=[-0.09, 0, 0])
     part('oil-filter-union', root, SEAT, union(), out=[0.045, -0.021, 0])

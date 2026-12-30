@@ -9,6 +9,30 @@
 	},
 	{
 		"pair": [
+			"cowl-side-cover-left$",
+			"wiper-arm-left"
+		],
+		"most": 4.5,
+		"why": "Open: the plastic’s corners are by eye, ± 10, and so is the arm’s hinge. No source says which"
+	},
+	{
+		"pair": [
+			"cowl-louver$",
+			"wiper-arm-"
+		],
+		"most": 2.1,
+		"why": "Open: parked arms lie on the plastic, whose edges are ± 5 to 10 mm"
+	},
+	{
+		"pair": [
+			"look-camshaft-",
+			"look-rocker-"
+		],
+		"most": 2.2,
+		"why": "Only in the file: cylinders 2 and 3 have open valves at rest, and the file has all closed. follow({ 'crankshaft-turn': 0 }) puts them right"
+	},
+	{
+		"pair": [
 			"egr-valve$",
 			"heater-hose-egr-front$"
 		],

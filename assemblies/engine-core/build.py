@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.join(HERE, '../../blender'))
 sys.path.insert(0, HERE)
 import kit
 import train
+from bay import ENGINE as ENGINE_BAY
 from engine import ENGINE, REAR, mounted
 from kit import Geo, begin, box, cast, circle, drilled, fastener, fillet, finish, lathe, loft, node, revolve, size, slab, tube
 
@@ -418,6 +419,9 @@ def port(name, x):
 SPLIT_Y = size(DECK + 105, 'measured', 'section: where the camshafts\' housing sits on the head')
 
 
+OUTLET = size((-90, 75.6), 'measured', 'the short hose in a photo of the bay, ± 8')
+
+
 def cylinder_head():
     """From the block to the camshafts' housing: chambers, ports, wells for the plugs, guides, and pockets for the lash adjusters."""
     y0, y1 = DECK + L['gasket'] + 0.1, SPLIT_Y
@@ -456,6 +460,12 @@ def cylinder_head():
             revolve(posts, AL, [(6.1, -34), (9.6, -40), (9.6, -9), (6.1, -9)], p, 28)
     for x in CYL:
         revolve(posts, ST, [(16.2, -112), (17.4, -112), (17.4, 4), (16.2, 4)], up(x, 0, 0) @ turn(-WELLS, 'X'), 40)
+    # The heater's outlet beside it. Its place is where the heater's hose ends (assemblies/climate-bay), by the drawing 87B775D: a guess.
+    revolve(posts, 'steel-galvanized', [(7.5, 322), (9.5, 322), (9.5, 346), (10.2, 348), (9.5, 351), (7.5, 352)], S(-91.6, -61.6), 24)
+    # The coolant's outlet at the transaxle's end: a flange with an open pipe, for the short hose to the steel pipe. Its place is the hose's, from a photo of the bay.
+    y, z = OUTLET
+    slab(posts, AL, fillet([Vector((y + a, z + b)) for a, b in ((-24, -8), (-24, 8), (-8, 34), (8, 34), (24, 8), (24, -8), (8, -34), (-8, -34))], 8, 3), 18, S(0, 0, 325), [circle(y, z, 13, 28)], 1)
+    revolve(posts, AL, [(13, 342.8), (17, 342.8), (17, 372), (18, 374), (17, 378), (16, 380), (13, 380)], S(y, z), 32)
     return local.put(posts, Matrix.Identity(4))
 
 
@@ -828,6 +838,9 @@ COVER = [(-118, -0.4), (-104, -30), (-96, -62), (-92, DECK), (-90, -250), (-96, 
 CHEST_ROOM = [(-104, 8), (-93, -34), (-85, -64), (-81, -164), (-79, -250), (-85, -330), (-85, -402), (-73, -448), (-38, -495), (68, -495), (87, -462), (93, -398), (87, -320), (84, -250), (94, -200), (108, -128), (120, -92), (134, -56), (137, 8)]
 
 
+PUMP_HOUSE = size((-372, 188), 'guessed', 'y and z of the pump\'s shaft, ± 25: the drawing 165705C shows the housing at the cover\'s front, and the block\'s front wall leaves no room behind 188')
+
+
 def timing_cover():
     """Closes the chains' chest from cover rim to pan. Its edge carries the bolts, and a round window holds the crank's seal."""
     body = [plate(COVER, -76, FRONT - 0.2, 1), plate([(p.x, p.y) for p in kit.shrink([Vector((z, y)) for z, y in COVER], 3)], -104, -72, 3)]
@@ -842,9 +855,16 @@ def timing_cover():
         body.append(Geo().put(box(Geo(), AL, 34, 78, -2, 2, -106.5, -98, 1), S(CY, CZ) @ turn(40 + 56 * k)))
     # The electric water pump sits at the front of it.
     body += [solid(34, -118, -96, S(-292, 74), 30), solid(15, -122, -100, S(-246, 92))]
+    # The pad for the oil filter's bracket, behind the chest: its outline in the bay's millimeters, as assemblies/oil has it.
+    back = (ENGINE_BAY.inverted() @ Vector((0, y, z)) for y, z in ((299, 46), (326, 48), (346, 64), (402, 97), (402, 118), (310, 146), (299, 134)))
+    body.append(plate([(p.z, p.y) for p in back], -104, FRONT - 0.2, 3))
+    # The water pump's housing, in front of the block: the pump closes its right end, and the thermostat's housing its left one (assemblies/cooling).
+    y, z = PUMP_HOUSE
+    body += [solid(47, -91.5, 37.5, S(y, z)), solid(66, -91.5, -80, S(y, z)), block_of(-91, FRONT - 0.2, y - 44, y + 44, 96, z, 4)]
     cuts = [plate(CHEST_ROOM, -100, FRONT + 5, 2), plate(upper(5), -125, -90, 3), solid(25, -120, -60, S(CY, CZ)), solid(24, -112, -90, S(-292, 74))]
     cuts += [solid(3.4, -90, FRONT + 5, S(y, z), None, 14) for z, y in edge]
     cuts.append(solid(41, -98.5, -60, S(CY, CZ)))
+    cuts.append(solid(29, -95, 41, S(y, z)))
     return cast(Geo(), AL, body, 45000, cuts, 1.8, 2)
 
 
@@ -856,7 +876,10 @@ def bolt_line():
     for p, q in zip(mid, mid[1:]):
         far = (q - p).length
         while gone < far:
-            out.append(tuple(p.lerp(q, gone / far)))
+            spot = p.lerp(q, gone / far)
+            # At the very top, the head cover's flange needs the room.
+            if spot.y < -14:
+                out.append(tuple(spot))
             gone += 58
         gone -= far
     return out
@@ -1088,6 +1111,8 @@ def gear_vanes():
 
 
 MEANT = [
+    *(('timing-cover$', one) for one in ('water-pump-bolt', 'water-pump-long-bolt', 'water-pump-gasket', 'water-inlet-bolt', 'water-inlet-gasket')),
+    ('flywheel$', 'input-damper-bolts'), ('flywheel$', 'look-input-damper'),
     # Bolts in their threads, and what's pressed, splined, or clamped onto each other.
     ('main-bearing-', ''), ('cylinder-head-bolts', ''), ('timing-cover-bolts', ''), ('flywheel-bolts', ''), ('camshaft-cap-', 'camshaft-housing'), ('camshaft-cap-', 'cylinder-head'), ('crank-pulley-bolt', ''),
     ('connecting-rod-cap-', 'look-connecting-rod-'), ('rod-bearing-', ''), ('piston-rings-', 'look-piston-'), ('piston-pin-', 'look-piston-'), ('crank-front-seal', ''), ('crank-rear-seal', ''),

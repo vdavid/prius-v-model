@@ -120,6 +120,9 @@ def main():
     found, used = [], set()
     by_name = {one.name: one for one in solids}
     for hose, port in [(hose, port) for name, (_, ports) in said.items() if not only or name in only for hose, all_of in ports.items() for port in all_of]:
+        # A port of an assembly that isn't here can't be looked at.
+        if port not in by_name and name in neighbors:
+            continue
         if hose not in by_name or port not in by_name or not by_name[hose].tree.overlap(by_name[port].tree):
             found.append((99, f'{hose} / {port}', "nowhere: the hose doesn't reach its port", False))
     for name, pairs in allowed.items():

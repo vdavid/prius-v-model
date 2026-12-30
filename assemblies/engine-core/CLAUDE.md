@@ -34,6 +34,7 @@ Turn `crankshaft-turn`, and `blender/couplings.mjs` moves the rest. 0 is cylinde
 - **Read off Toyota's section of the head, ± 1.5 mm**: everything in the valve train.
 - **Outside of block, crankcase, cover, and pan**: numbers from the sibling's CAD, ± 5 mm where it matters. Ribs, bosses, and brackets are by eye.
 - **By eye, from photos of open engines**: crank webs, guides, sprocket wheels, caps, pulley, flywheel, cooling water's moat, wells, and ports.
+- **Guessed, ± 25**: the water pump's housing on the timing cover (drawing 165705C has it in front of the block), and the pad for the oil filter's bracket.
 - **Guessed**: when the valves open and close, spring wire, ring thickness, teeth of the oil pump's sprockets, and where the cover's bolts are.
 - **Left out**: oil and water ways, the pump's inside, the tensioner's housing, sensors, oil nozzles, thrust washers, and the pan's bolt holes and drain plug.
 - Our model beside photos of open engines: `private/compare/engine-core/compare.mjs`.

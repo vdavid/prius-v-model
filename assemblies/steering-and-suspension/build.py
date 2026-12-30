@@ -53,7 +53,7 @@ STOP = size((59, 84), 'published', 'the front bump stop\'s box')
 BEAM_BUSH = size((69, 79), 'published', 'its box')
 TUBE = size(52, 'measured', 'the strut\'s tube, beside a ruler')
 FRONT_LONG = size(167, 'measured', 'the front spring under load: 225 beside a ruler at full droop, less 58')
-WHEEL_R = size(185, 'guessed', 'the steering wheel, to the outside of its rim')
+WHEEL_R = size(192.5, 'measured', 'the steering wheel, to the outside of its rim: 385 wide and 347 high, off a fitted cabin photo, ± 12')
 # The subframe's holes, fitted: frame/points.json.
 P_FRONT, P_REAR, P_RAIL, P_RACK = (447, 400, 1279), (331, 205, 973), (388, 170, 1441), (257, 225, 1156)
 # The knuckle, as frame/knuckle.mjs fitted it: X to the rear, Y inward from the hub's face, Z up, with the caliper's holes above each other.
@@ -394,7 +394,7 @@ def strut_mount():
     revolve(geo, STEEL, [(7.2, -8), (11, -8), (11, 17), (7.2, 17)], S, 24)
     for a in (90, 210, 330):
         p = polar(62, a)
-        lathe(geo, ZINC, [(8, 5), (8, 8.2), (5, 8.2), (5, 33), (4, 35)], S @ T(p.x, p.y, 0), 14)
+        lathe(geo, ZINC, [(8, 5), (8, 8.2), (5, 8.2), (5, 25), (4, 26.5)], S @ T(p.x, p.y, 0), 14)
     b = BEARING
     bearing = revolve(Geo(), 'plastic-black', [(b['inner'] / 2 + 2, -7.4), (50, -7.4), (b['outer'] / 2, -10), (b['outer'] / 2, -17), (46, -7.4 - b['high']), (b['inner'] / 2 + 2, -7.4 - b['high'])], S, 48)
     return geo, bearing
@@ -620,26 +620,34 @@ def column_lever():
 
 
 def steering_wheel():
-    """Its outside only: rim, four spokes, and a cover, from one photo seen square on. The size across is a guess."""
-    place, r, n = upright(WHEEL, COL, -OUT), WHEEL_R - 15, 16
+    """The leather rim on its cast frame. Spokes, keys, and the airbag hang on it: assemblies/steering-wheel. Its outline is off a photo seen square on."""
+    place, n = upright(WHEEL, COL, -OUT), 16
+    wide, high = WHEEL_R - 15, WHEEL_R - 34  # lower than wide, and flat below
+    line = [polar(1, 90 - 5 * k) for k in range(72)]
+    line = [V(p.x * wide, max(p.y, -0.965) * high, 0) for p in line]
+    soft = 'leather-black'
     verts = []
-    for k in range(72):
-        p = polar(r, 90 - 5 * k)
-        p.y = max(p.y, -r * 0.93)  # flat below
-        out = V(p.x, p.y, 0).normalized()
-        verts += [place @ (V(p.x, p.y, 0) + out * (15 * math.cos(2 * math.pi * j / n)) + V(0, 0, 16.5 * math.sin(2 * math.pi * j / n))) for j in range(n)]
+    for p in line:
+        out = V(p.x / wide ** 2, p.y / high ** 2, 0).normalized()
+        verts += [place @ (p + out * (15 * math.cos(2 * math.pi * j / n)) + V(0, 0, 16.5 * math.sin(2 * math.pi * j / n))) for j in range(n)]
     faces = [(i * n + j, ((i + 1) % 72) * n + j, ((i + 1) % 72) * n + (j + 1) % n, i * n + (j + 1) % n) for i in range(72) for j in range(n)]
-    soft = 'plastic-black-grained'
     geo = Geo().add(verts, faces, soft, sharp=80)
+    # The seam on its inner side, a stitch every 5 mm.
+    for i in range(72):
+        p, q = line[i], line[(i + 1) % 72]
+        for t in (0, 1 / 3, 2 / 3):
+            at = p.lerp(q, t)
+            out = V(at.x / wide ** 2, at.y / high ** 2, 0).normalized()
+            stitch = frame(V(0, 0, 0), V(0, 0, 1), out)
+            stitch.translation = at - out * 14.6
+            geo.put(box(Geo(), 'rubber', -2.6, 2.6, -0.9, 0.9, -0.5, 0.5, 0.3), place @ stitch)
     for s in (1, -1):
-        shapes = [bar(place @ V(s * 78, 14, -12), place @ V(s * (r - 2), 8, -2), 24, 44, 20, 40, COL), bar(place @ V(s * 70, -40, -12), place @ V(s * 58, -r * 0.93, -3), 24, 44, 18, 44, COL)]
-        cast(geo, soft, shapes, 2400, voxel=2, soften=6)
-        silver = [(92, 58), (110, 30), (104, -20), (84, -80), (66, -132), (44, -128), (52, -70), (60, 0), (66, 48)]
-        slab(geo, 'wheel-silver', fillet([(s * a, b) for a, b in silver], 9, 4), 9, place @ T(0, 0, -1), (), 3)
-        revolve(geo, 'plastic-black', [(0, 7), (19, 7), (19, 11), (17, 12), (0, 12)], place @ T(s * 86, 22, 0), 28)
-    cover = fillet([(-60, 52), (0, 64), (60, 52), (62, 10), (46, -60), (0, -70), (-46, -60), (-62, 10)], 12, 5)
-    cast(geo, soft, [slab(Geo(), soft, [p * k for p in cover], 8, place @ T(0, 0, z), (), 2) for k, z in ((1.0, 2), (0.93, 8), (0.8, 13))], 5000, voxel=1.8, soften=12)
-    return revolve(geo, 'plastic-black', [(0, -44), (34, -44), (58, -12), (58, 4), (0, 4)], place, 36)
+        # The spokes to the sides are covered in leather, those below are metal under silver covers.
+        cast(geo, soft, [bar(place @ V(s * 92, 10, -14), place @ V(s * (wide - 2), 12, -2), 22, 40, 20, 46, COL)], 1400, voxel=2, soften=6)
+        cast(geo, 'aluminum-cast', [bar(place @ V(s * 26, -10, -22), place @ V(s * 100, 14, -14), 14, 40, 14, 34, COL), bar(place @ V(s * 40, -20, -20), place @ V(s * 66, -high * 0.95, -4), 12, 26, 12, 22, COL)], 1200, voxel=2, soften=4)
+    revolve(geo, 'aluminum-cast', [(9, -44), (24, -44), (34, -30), (34, -16), (9, -16)], place, 36)
+    geo.details |= {'stitches', 'casting', 'machined'}
+    return geo
 
 
 # ---------------------------------------------------------------- Drive shafts
@@ -841,7 +849,7 @@ def strut_side(s):
     node('front-strut-rake', s, top)
     node('front-strut-lean', 'front-strut-rake', top)
     nut('front-strut-rod-nut', 'front-strut-lean', at(0, 0, 17.2), STRUT, 14, 19, 11, out=[0.44, 0, 0])
-    node('front-strut-rod', 'front-strut-lean', top, lathe(Geo(), 'chrome', [(10, -330), (11, -328), (11, -9), (7, -8.4), (7, 32), (6, 34)], S, 24))
+    node('front-strut-rod', 'front-strut-lean', top, lathe(Geo(), 'chrome', [(10, -330), (11, -328), (11, -9), (7, -8.4), (7, 29), (6, 30.5)], S, 24))
     node('mount-front-strut', 'front-strut-lean', top, aim=STRUT)
     node('front-strut-turn', 'mount-front-strut', top)
     node('front-spring-seat', 'front-strut-turn', top, spring_seat(), out=[0.2, 0, 0])

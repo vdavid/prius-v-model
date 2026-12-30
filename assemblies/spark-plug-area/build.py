@@ -277,7 +277,7 @@ def push_clip():
 def tray_front(x):
     """Its front edge: under the plastic's, with a deep bay around the brake fluid tank."""
     y, z = lip(x)
-    k = bump(x, 322, 566, 105)
+    k = bump(x, 285, 566, 105)
     return y - 9 - 12 * k, z - 6 - k * (z + 28)
 
 
@@ -285,11 +285,13 @@ def tray_rows(x):
     t = x / 600
     y1, z1 = tray_front(x)
     y0, z0 = 856 + 35 * t**2, -194 - 12 * t**2
-    floor = 851 + 30 * smooth(abs(x), 540, 640)
+    # Both ends are shallow in the photos: they lie over the strut towers, whose nuts reach 897. Over the brake booster it's a little higher too.
+    floor = 851 + 50 * smooth(abs(x), 425, 482) - 14 * smooth(abs(x), 625, 655) + 6 * bump(x, 280, 345, 28)
     front = min(z1 - 84, 34)
     front = max(front, -120)
     inner = (floor, z0 + 34)
-    return [(x, *p) for p in ((y0 + 14, z0 - 4), (y0, z0), (y0, z0 + 16), inner, mix(inner, (floor + 5, front), 0.33), mix(inner, (floor + 5, front), 0.66), (floor + 3, front), (y1 - 26, z1 - 52), (y1 - 5, z1 - 24), (y1, z1 - 14), (y1, z1))]
+    ends = smooth(abs(x), 440, 490)
+    return [(x, *p) for p in ((y0 + 14, z0 - 4), (y0, z0), (y0, z0 + 16), inner, mix(inner, (floor + 5, front), 0.33), mix(inner, (floor + 5, front), 0.66), (floor + 3, front), (y1 - 26 + 32 * ends, z1 - 52), (y1 - 5 + 14 * ends, z1 - 24), (y1 + 8 * ends, z1 - 14), (y1 + 8 * ends, z1))]
 
 
 TRAY_XS = [-659, -640, -615, -585, -550, -500, -430, -360, -290, -220, -150, -80, -10, 60, 130, 200, 260, 300, 325, 345, 362, 380, 400, 422, 445, 468, 490, 508, 526, 545, 566, 590, 615, 640, 655]
@@ -333,7 +335,7 @@ def small_bolt():
 
 # ---------------------------------------------------------------- Wiper link
 
-LEVER_W, CRANK_W, ROD_W, TIE_W, TUBE_W = -62, -84, -73, -48, -107
+LEVER_W, CRANK_W, ROD_W, TIE_W, TUBE_W = -62, -84, -73, -48, -98
 D = SPAN
 
 
@@ -363,7 +365,7 @@ def rod(p, q, w):
 
 def link_frame():
     geo = Geo()
-    tube(geo, 'steel-galvanized', [(6, -4, -42), (30, -10, -60), (62, -11, TUBE_W + 4), (100, -11, TUBE_W), (200, -11, TUBE_W), (300, -11, TUBE_W), (D - 62, -11, TUBE_W + 4), (D - 30, -10, -60), (D - 6, -4, -42)], 12, 22, 10)
+    tube(geo, 'steel-galvanized', [(6, -4, -42), (30, -10, -60), (62, -11, TUBE_W + 4), (100, -11, TUBE_W), (200, -11, TUBE_W), (270, -11, TUBE_W), (D - 128, -11, TUBE_W + 6), (D - 80, -10, -72), (D - 36, -8, -50), (D - 6, -4, -42)], 12, 22, 10)
     for u, end in ((0, L['mountRight']), (D, L['mountLeft'])):
         revolve(geo, 'steel-galvanized', [(8.2, -56), (13, -56), (13, -8), (8.2, -8)], at(u, 0, 0), 16)
         bar(geo, 'steel-galvanized', [(u, 0), end[:2]], -58, -46, 10)
@@ -377,17 +379,17 @@ def link_frame():
 def motor():
     geo = Geo()
     mat = 'aluminum-cast'
-    (u, v), low = L['shaft'], -142
+    (u, v), low = L['shaft'], -120
     gear = [Vector(p) for p in ((94, 12), (112, 2), (140, 4), (170, -4), (200, 6), (216, 30), (206, 70), (190, 88), (120, 88), (98, 74))]
-    slab(geo, mat, fillet(gear, 8, 3), 22, at(0, 0, -118), (), 1.5)
-    slab(geo, 'plastic-black', fillet([p + (Vector((155, 44)) - p) * 0.08 for p in gear], 12, 3), 25, at(0, 0, low), (), 3)
+    slab(geo, mat, fillet(gear, 8, 3), 20, at(0, 0, -109), (), 1.5)
+    slab(geo, 'plastic-black', fillet([p + (Vector((155, 44)) - p) * 0.08 for p in gear], 12, 3), 12, at(0, 0, low), (), 3)
     lathe(geo, mat, [(15, -98), (13, -90), (9, -88)], at(u, v, 0), 16)
     # The motor's can lies along the tube.
-    lie = at(94, 44, -119) @ turn(-90, 'Y')
+    lie = at(94, 44, -103) @ turn(-90, 'Y')
     lathe(geo, 'paint-black', [(29, 0), (29, 4), (25, 8), (25, 58), (22, 62), (7, 63), (6, 72)], lie, 22)
     lathe(geo, mat, [(27, -9), (30, -3), (30, 0)], lie, 22)
     # The saddle that holds the tube.
-    box(geo, mat, 138, 196, -26, 4, TUBE_W - 18, TUBE_W + 8, 3)
+    box(geo, mat, 138, 196, -26, 4, TUBE_W - 13, TUBE_W + 8, 3)
     box(geo, 'plastic-black', 206, 240, 48, 76, low + 6, low + 26, 2)
     # The bracket with the rubber pin, which slides into the body behind it.
     ru, rv, rw = L['rubber']
@@ -497,6 +499,7 @@ def arm_nut():
 # ---------------------------------------------------------------- Engine cover
 
 RIB = 17.0
+SLOPE = math.tan(math.radians(E['lean']))
 RECESS = (-306, -198, 108, 222)
 
 
@@ -549,11 +552,13 @@ def engine_cover():
     # The well around the oil cap: walls, and a floor with a round hole.
     x0, x1, z0, z1 = RECESS
     outer = [(x, cover_height(z) - 1, z) for x, z in ((x0, z0), (x0, 135), (x0, z1), (x1, z1), (x1, 135), (x1, z0))]
-    inner = [(x, 808 + (z - 155) * 0.12, z) for x, z in ((-300, 114), (-300, 140), (-300, 200), (-208, 200), (-208, 140), (-208, 114))]
+    inner = [(x, 812 + (z - 155) * SLOPE, z) for x, z in ((-300, 114), (-300, 140), (-300, 200), (-208, 200), (-208, 140), (-208, 114))]
     loft(geo, mat, [outer, inner], (False, False))
     geo.add([Vector(p) for p in outer + inner], [(k, (k + 1) % 6, 6 + (k + 1) % 6, 6 + k) for k in range(6)], mat, sharp=50)
     geo.add([Vector(p) for p in outer + inner], [(k, (k + 1) % 6, 6 + (k + 1) % 6, 6 + k)[::-1] for k in range(6)], mat, sharp=50)
-    slab(geo, mat, [(-300, -200), (-208, -200), (-208, -114), (-300, -114)], 2.5, at(0, 806 - 155 * 0.12, 0) @ turn(-7, 'X') @ UP, [circle(-254, -155, 37, 24)], 0.5)
+    # Its floor lies along the head cover's top, which leans with the engine.
+    far = lambda z: -z * math.hypot(1, SLOPE)
+    slab(geo, mat, [(-300, far(200)), (-208, far(200)), (-208, far(114)), (-300, far(114))], 2.5, at(0, 810 - 155 * SLOPE, 0) @ turn(-math.degrees(math.atan(SLOPE)), 'X') @ UP, [circle(-254, far(159), 39, 24)], 0.5)
     return geo
 
 
@@ -592,6 +597,8 @@ def head_cover():
     plate = lambda outline, y0, y1, bevel=0.01: slab(Geo(), mat, outline, y1 - y0, up(0, y0, 0), (), bevel)
     dome = lambda x0, x1, z0, z1, y1, r=12, bevel=6: plate(fillet(flat([(x0, z0), (x1, z0), (x1, z1), (x0, z1)]), r, 3), 2, y1, bevel)
     shapes = [plate(fillet(flat(OUTLINE), 8, 2), 0, 9), dome(-118, 340, -96, 130, 24, 14, 8), dome(-112, 335, -90, -24, 28, 12, 10)]
+    # Over the chain it's higher: both sprockets reach 23 above the rim, by the camshafts' places in Toyota's section.
+    shapes.append(dome(-127, -42, -98, 132, 37, 12, 7))
     shapes += [dome(80, 238, 28, 102, 62, 14, 10), moved(solid(mat, [(42, 0), (35.5, 18), (34, 36)], 28), up(CAP[0], 0, CAP[2]))]
     shapes += [moved(solid(mat, [(12, 0), (12, 9)], 14), up(x, 0, z)) for x, z in COVER_BOLTS]
     shapes += [moved(solid(mat, [(WELL['outer'] + 3, 0), (WELL['outer'], 27)], 24), well(k)) for k in range(4)]
@@ -600,12 +607,19 @@ def head_cover():
     # The housing of the valve timing's oil valve, at the chain end.
     shapes.append(moved(solid(mat, [(17, -40), (17, 44)], 16), up(-66, 26, 68) @ turn(90, 'X')))
     shapes.append(moved(solid(mat, [(11, 0), (10.5, 18)], 14), up(236, 44, 84) @ turn(90, 'X')))
+    # The breather's pipe looks to the front, below the notch that the engine cover has for its hose.
+    shapes.append(moved(solid(mat, [(12, 0), (12, 14)], 16), up(85, 14, 118) @ turn(90, 'X')))
     cuts = [moved(solid(mat, [(18.5, -10), (18.5, 60)], 24), well(k)) for k in range(4)]
+    # It's a shell: camshafts, sprockets, and the timing gear turn inside. The wells stay, and so does what the filler and the bolts sit in.
+    wells = [circle(BORE * k, 0, WELL['outer'] + 4.5, 28) for k in range(4)]
+    room = lambda x0, x1, z0, z1, y0, y1, holes=(): slab(Geo(), mat, fillet(flat([(x0, z0), (x1, z0), (x1, z1), (x0, z1)]), 8, 3), y1 - y0, up(0, y0, 0), holes, 0.01)
+    cuts += [room(-113, 335, -90, 124, -6, 18.5, wells), room(-122.5, -48, -92, 127, -6, 32), room(85, 233, 34, 97, 10, 57), moved(solid(mat, [(28, -4), (28, 60)], 28), up(CAP[0], 0, CAP[2]))]
     geo = cast(Geo(), mat, shapes, 7000, cuts, voxel=2.4, soften=3)
     for k in range(4):
         revolve(geo, 'aluminum-machined', [(WELL['inner'], WELL['top'] - 14), (WELL['inner'], WELL['top']), (WELL['outer'], WELL['top']), (WELL['outer'], WELL['top'] - 6), (19, WELL['top'] - 14)], well(k), 28)
     for k, (a, b) in enumerate(COIL_BOLT):
         revolve(geo, 'aluminum-machined', [(3, 28), (6.6, 28), (6.6, 31), (3, 31)], well(k) @ at(a, -b, 0), 12)
+    revolve(geo, 'steel-galvanized', [(6.5, -10), (8.4, -10), (8.4, 30), (9.2, 32), (8.4, 36), (6.5, 38)], up(85, 14, 128) @ turn(90, 'X'), 20)
     lathe(geo, 'steel-zinc-plated', [(8, 0), (8, 12), (9, 14), (8, 16)], up(236, 44, 100) @ turn(90, 'X') @ turn(180, 'X'), 14)
     lathe(geo, 'steel-bare', [(14, 0), (14, 20), (12, 22)], up(-64, 28, 30) @ turn(-90, 'X') @ turn(35, 'X'), 16)
     box(geo, 'plastic-black', -72, -52, 42, 60, 2, 22, 2)
@@ -745,8 +759,11 @@ def engine(top):
 
 # What touches or goes into each other on purpose, by the start of their names: for blender/clash.py.
 MEANT = [
+    ('look-spark-plug', 'cylinder-head$'),
+    ('wiper-link-frame', 'cowl-tray$'),
+    ('head-cover-bolt', 'camshaft-housing'), ('head-cover-bolt', 'timing-cover'), ('head-cover-long-bolt', 'camshaft-cap-'),
     ('head-cover', 'ignition-coil-bolt'), ('head-cover', 'head-cover-'), ('head-cover', 'look-engine-cover-stud'), ('head-cover', 'look-oil-filler-cap'), ('cylinder-head', 'head-cover-'),
-    ('look-ignition-coil', 'look-spark-plug'), ('ignition-coil-connector', 'look-ignition-coil'), ('wiper-link-frame', ''), ('wiper-arm-cap', 'wiper-arm'), ('look-wiper-arm', 'wiper-'), ('look-wiper-crank', 'look-wiper-crank-rod'),
+    ('look-ignition-coil', 'look-spark-plug'), ('ignition-coil-connector', 'look-ignition-coil'), ('wiper-link-frame', 'wiper-motor'), ('wiper-link-frame', 'look-wiper-'), ('wiper-arm-cap', 'wiper-arm'), ('look-wiper-arm', 'wiper-'), ('look-wiper-crank', 'look-wiper-crank-rod'),
     ('look-cowl-', 'cowl-'), ('cowl-tray', 'cowl-tray-insulator'), ('look-wiper-arm-nut', 'look-wiper-spindle')
 ]
 
