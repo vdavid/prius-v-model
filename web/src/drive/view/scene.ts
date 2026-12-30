@@ -428,8 +428,17 @@ export class DriveScene {
 		this.#tracks.step(car);
 		// Behind the car, but never as fast as it turns. In a slide it also looks where the car goes.
 		const slides = car.speed > 3 ? Math.atan2(car.drift, car.speed) * TUNE.camera.slide : 0;
-		const off = car.heading + slides - this.#swing;
-		this.#swing += Math.atan2(Math.sin(off), Math.cos(off)) * (1 - Math.exp(-dt / TUNE.camera.lag));
+		let behind = car.heading + slides;
+		let { lag } = TUNE.camera;
+		const { phase, s, d, road } = game;
+		// Off the road at a run's end, it looks from the road, since trees stand everywhere else.
+		if ((phase === 'ending' || phase === 'over') && Math.abs(d) > 5) {
+			const { x, z } = road.place(s - 2, 0);
+			behind = Math.atan2(car.x - x, car.z - z);
+			lag = 0.45;
+		}
+		const off = behind - this.#swing;
+		this.#swing += Math.atan2(Math.sin(off), Math.cos(off)) * (1 - Math.exp(-dt / lag));
 		// Wipers go as long as it snows, and then on to where they park.
 		if (game.snowing > 0.05 || this.#wiper % 360 > 1) this.#wiper += dt * 270;
 		else this.#wiper = 0;
@@ -584,7 +593,7 @@ export class DriveScene {
 		} else {
 			// After a hit it goes up and back a bit, to see where the car lies.
 			const ends = this.#game.phase === 'ending' || this.#game.phase === 'over';
-			this.#away += (Number(ends) - this.#away) * 0.03;
+			this.#away += (Number(ends) - this.#away) * 0.05;
 			const back = far * (narrow ? 1.25 : 1) + fast * 0.8 + this.#away * 1.8;
 			const [sin, cos] = [Math.sin(this.#swing), Math.cos(this.#swing)];
 			// Around the car's middle, not its rear axle.
@@ -597,7 +606,8 @@ export class DriveScene {
 			);
 			const { x: cx, z: cz } = camera.position;
 			camera.position.y = Math.max(camera.position.y, height(this.#game.road, cx, cz) + 0.9);
-			camera.lookAt(x + sin * at.ahead, this.#high + at.high, z + cos * at.ahead);
+			const ahead = at.ahead * (1 - this.#away);
+			camera.lookAt(x + sin * ahead, this.#high + at.high + this.#away * 0.5, z + cos * ahead);
 			camera.fov = mix(view, view + wider, fast) + (narrow ? 14 : 0);
 			camera.near = 0.4;
 		}

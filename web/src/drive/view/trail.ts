@@ -56,7 +56,7 @@ export class Tracks {
 		corners.forEach((wheel, k) => {
 			const { under, slides, load } = wheel;
 			const slid = clamp(slides / 3, 0, 1);
-			const dark = under.white > 0.4 ? mix(0.34, 0.62, slid) : slid > 0.15 ? 0.6 * slid : 0;
+			const dark = under.white > 0.4 ? mix(0.27, 0.6, slid) : slid > 0.15 ? 0.6 * slid : 0;
 			if (!load || upright < 0.5 || !dark) {
 				this.#last[k] = undefined;
 				return;
