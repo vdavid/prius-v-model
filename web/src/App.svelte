@@ -1,5 +1,6 @@
 <script lang="ts">
 	import CarPage from './pages/Car.svelte';
+	import { known } from './gallery.svelte';
 	import { follow, route } from './route.svelte';
 	import { HOME, isIn, sectionAt, SECTIONS } from './sections';
 	import Icon from './ui/Icon.svelte';
@@ -8,10 +9,12 @@
 	let opened = $state(false);
 	const path = $derived(route.path.replace(/(.)\/$/, '$1'));
 	const section = $derived(sectionAt(path));
-	const menu = [
+	const menu = $derived([
 		HOME,
-		...SECTIONS.flatMap(({ path, name, icon }) => (icon ? [{ path, name, icon }] : []))
-	];
+		...SECTIONS.flatMap(({ path, name, icon, locked }) =>
+			icon && (!locked || known.yes) ? [{ path, name, icon }] : []
+		)
+	]);
 	$effect(() => {
 		if (path === '/') opened = true;
 		document.title = section ? `${section.name} · Prius Plus` : 'Prius Plus';

@@ -10,6 +10,8 @@ export interface Section {
 	name: string;
 	/** Only those with one are in the menu. */
 	icon?: keyof typeof icons;
+	/** Behind a login. The menu has it only in a browser that got in once. */
+	locked?: true;
 	load: () => Promise<{ default: Component }>;
 }
 /** The car itself. `App.svelte` keeps it open behind the others, since it takes the longest to load. */
@@ -28,6 +30,13 @@ export const SECTIONS: Section[] = [
 		name: 'Progress',
 		icon: 'chart-bar',
 		load: () => import('./pages/Progress.svelte')
+	},
+	{
+		path: '/gallery',
+		name: 'Gallery',
+		icon: 'photo',
+		locked: true,
+		load: () => import('./pages/Gallery.svelte')
 	},
 	{ path: '/credits', name: 'Credits', load: () => import('./pages/Credits.svelte') }
 ];

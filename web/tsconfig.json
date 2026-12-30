@@ -15,5 +15,5 @@
 		"noEmit": true
 	},
 	"contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
-	"include": ["src", "prepare"]
+	"include": ["src", "prepare", "worker"]
 }

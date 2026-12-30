@@ -9,6 +9,7 @@ const names = [
 	'school',
 	'movie',
 	'chart-bar',
+	'photo',
 	'heart-handshake',
 	'road',
 	// Layers
@@ -43,6 +44,9 @@ const names = [
 	'chevron-right',
 	'chevron-down',
 	'check',
+	'copy',
+	'zoom-in',
+	'zoom-out',
 	'help-circle',
 	'ruler-2',
 	'map-pin',

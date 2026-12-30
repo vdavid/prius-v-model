@@ -27,6 +27,7 @@ Bolts, nuts, clips, and seals may already have a shape: `go run ./cmd/factory sh
 11. **How real does it look?** `go run ./cmd/parts looks <assembly>` lists what your parts lack, and `node blender/look.mjs <assembly>` puts photos beside them. [looks.md](looks.md). What to redo first on the whole car: [redo.md](redo.md).
 12. **`node blender/cross.mjs`** has to end with 0. Then **`check` and `status` again**, `pnpm -C web progress` when they changed (the site shows them, and can't count by itself), commit, push, and report the numbers before and after, the honest one first.
 13. **After every two or three assemblies, a second agent reviews their looks**, one that built none of them: [looks.md](looks.md), "For the one who reviews". It writes its grades with `-by review`, and until then nothing counts as finished. Builders' own `good` was too high for three of 25 parts. Then run `node blender/seen.mjs`, so that the next one starts from what people see.
+14. **Pictures or films made?** `pnpm -C web gallery` puts them into David's private gallery (https://prius.veszelovszki.com/gallery), with their time and versions: whatever is in `renders/` on `main`, and in `private/videos/`, `private/compare/`, and `private/posts/`. It takes seconds when little is new. A new folder in `private/compare/` gets a line in `private/gallery/texts.mjs`, or its files go by their names.
 
 ## What to watch for
 

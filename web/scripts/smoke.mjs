@@ -150,6 +150,21 @@ for (const [name, viewport, more] of [
 		if (wide > 0) problems.push(`/${path} is ${wide} px too wide on a ${name}`);
 		await shot(page, `${name}-${path}`);
 	}
+	// Only where `pnpm gallery` has run: on other machines the page says that it's private.
+	await page.goto(`${site}/gallery`);
+	await page.waitForSelector('main li, .login');
+	if (await page.locator('main li').count()) {
+		await settle(page, 1200);
+		await shot(page, `${name}-gallery`);
+		await page.locator('main li button').first().click();
+		await page.waitForSelector('dialog img, dialog video');
+		await page.keyboard.press('ArrowRight');
+		await settle(page, 600);
+		await shot(page, `${name}-gallery-one`);
+		await page.keyboard.press('Escape');
+		await settle(page);
+		if (await page.locator('dialog').count()) problems.push('The gallery’s full view stays open');
+	} else console.log('  no gallery on this machine');
 	await page.goto(`${site}/course/generator`);
 	await page.click('text=It turns backward, fast');
 	await page.waitForFunction(() => !document.querySelector('.stage .wait'));

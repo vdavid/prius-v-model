@@ -11,9 +11,11 @@
 		"check": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
 		"test": "vitest run",
 		"smoke": "node scripts/smoke.mjs",
-		"format": "prettier --write src prepare scripts index.html vite.config.ts",
+		"format": "prettier --write src prepare worker scripts index.html vite.config.ts",
 		"progress": "node prepare/progress.ts",
 		"films": "node scripts/films.mjs",
+		"gallery": "node --no-warnings scripts/gallery.mjs",
+		"locked": "node scripts/locked.mjs",
 		"icons": "node scripts/icons.mjs",
 		"deploy": "wrangler deploy"
 	},

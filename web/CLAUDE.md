@@ -8,6 +8,7 @@ pnpm dev                    # http://127.0.0.1:23417, after making the data
 pnpm build && pnpm smoke    # the whole site in headless Chromium, both sizes: errors, requests to elsewhere, frame times, pictures in .shots/
 pnpm check && pnpm test     # types, and the data that the build made
 pnpm progress               # counts against the private catalog, into progress.json. After `parts status` changed
+pnpm gallery                # fills the private gallery. After pictures were made: docs/workflow.md
 pnpm films [id]             # web copies of private/videos/. Git keeps each version, so not for every small change
 pnpm icons                  # after adding a name in scripts/icons.mjs
 ```
@@ -64,7 +65,18 @@ How it hangs together, as in `blender/seen.mjs`: joins.json, then `right.mjs` fo
 3. Heavy code goes behind an `import()` in the page, as in `Lesson.svelte`. Free the WebGL context on leaving (`dispose`), or the browser runs out of them.
 4. Add it to `scripts/smoke.mjs`.
 
-**Files that can't be in git** (pictures with others' photos in them): the build can't have them. They'd go into a private R2 bucket. For that, `wrangler.jsonc` gets a `main` script with the bucket's binding, `assets.binding`, and `assets.run_worker_first: ["/media/*"]`, so that the script answers only there. It's on the same host, so the same login guards it. Never make the bucket public, and don't give it a domain.
+**Files that can't be in git** (pictures with others' photos in them) can't be in the build either. The gallery below shows how they get to the site.
+
+## The gallery: `/gallery`, for David only
+
+All pictures and films that we made, for him to go through. Its page is static like all others and has nothing private in it. The rest (index, names, captions, files) comes from `/gallery/files/`, out of the private R2 bucket `prius-gallery`.
+
+- **Two locks, and each has to hold alone.** Cloudflare Access has an app of its own for `/gallery` (infra repo, `cloudflare/access-apps.tf`, app `prius_gallery`). And `worker/index.ts`, which answers everything below `/gallery/`, checks the token's signature, audience, issuer, time, and email before it does anything. A new Access app means a new `ACCESS_AUD` in `wrangler.jsonc`.
+- The email is the Worker secret `GALLERY_EMAIL` (`wrangler secret put`), since addresses don't go into git. Without it, nobody gets in.
+- **Never make the bucket public, and give it no domain.** `pnpm gallery` refuses to upload if it has one, or if the site answers without a login.
+- **What we say about private pictures is private too**: `private/gallery/texts.mjs` in the main clone. `scripts/gallery-texts.mjs` is for our own renders.
+- The menu has it only in a browser that got in once (`known` in `src/gallery.svelte.ts`). What David saw and noted stays there too.
+- `pnpm dev` and `pnpm smoke` show what the last `pnpm gallery` made, from `web/.cache-gallery/` in the main clone. After a change to the Worker: `pnpm test`, and then `pnpm locked`, which asks the site in all the ways that must stay shut.
 
 ## Rules
 
