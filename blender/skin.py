@@ -102,6 +102,21 @@ class Skin:
         return uv
 
 
+class Both:
+    """A skin over the car's middle, for a sheet that differs on its two sides: u below 0 is the mirror picture."""
+
+    def __init__(self, skin):
+        self.skin = skin
+
+    def __call__(self, uv, lift=0):
+        uv = np.asarray(uv, float).reshape(-1, 2)
+        hand = np.where(uv[:, :1] < 0, -1.0, 1.0)
+        place, normal, a, b = self.skin(np.abs(uv) * [1, 0] + uv * [0, 1], lift)
+        flip = np.concatenate([hand, np.ones((len(uv), 2))], 1)
+        # A step along u goes the other way over there.
+        return place * flip, normal * flip, a * flip * hand, b * flip
+
+
 def load(path):
     data = np.load(path)
     kinds = {'ring': 'wall', 'gate': 'rear', 'mask': 'front'}

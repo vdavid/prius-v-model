@@ -23,7 +23,7 @@ from kit import *  # noqa: E402, F403
 from kit import aimed, frame as frame_  # noqa: E402
 from shape import *  # noqa: E402, F403
 from relief import Relief, Step, calm, clean, relief  # noqa: E402
-from skin import car, even, moved, rounded  # noqa: E402
+from skin import Both, car, even, moved, rounded  # noqa: E402
 
 SEEN, PAINT, ZINC, BLACK, GRAIN, STEEL, V = doors.SEEN, doors.PAINT, doors.ZINC, doors.BLACK, doors.GRAIN, doors.STEEL, doors.V
 bar, shift, turn = doors.bar, doors.shift, doors.turn
@@ -81,6 +81,10 @@ def whole(half):
     return clean(np.vstack([half, (half * [-1, 1])[::-1][1:-1]]))
 
 
+WIPER = size([[-190, 1005], [65, 1005], [65, 1122], [-190, 1122]], 'measured', 'opening in the inner frame for the rear wiper’s motor')
+WIPER = np.array(WIPER, float)
+
+
 def inner_frame():
     middle = np.array([[0, 806], [60, 804], [98, 830], [112, 905], [90, 948], [0, 955]], float)
     steps = [
@@ -93,8 +97,15 @@ def inner_frame():
     before, around_ = Relief(8, *steps[:2]), Step(whole(grown(WINDOW, 14)), 0, 1, 0)
     steps.insert(2, doors.Along(lambda uv: np.minimum(0, 28 + 1.6 * np.clip(-around_.far(uv), 0, None) - before(uv))))
     slot = np.array([[0, 690], [66, 690], [66, 792], [0, 792]], float)
-    holes = [grown(WINDOW, 2), SEEN['tailgate hole-left'][:, :2], middle, slot]
-    geo = relief(Geo(), gate, PAINT, inset(5), Relief(8, *steps), 1.0, holes=holes, grid=18, corner=10, mirror=True, hem=5)
+    side_hole = SEEN['tailgate hole-left'][:, :2]
+    # The opening on the right of the middle is for the wiper's motor (assemblies/rear-wiper).
+    # It joins the window's: in a photo of a bare tailgate one sees through the glass's hole for the shaft.
+    window = whole(grown(WINDOW, 2))
+    low, right = WIPER.min(0), WIPER.max(0)[0]
+    near = (window[:, 0] > low[0] - 6) & (window[:, 0] < right + 6) & (window[:, 1] < 1200)
+    window = np.vstack([window[~near], [[low[0], 1138], low, [right, low[1]], [right, 1138]]])
+    holes = [window, side_hole, side_hole * [-1, 1], whole(middle), whole(slot)]
+    geo = relief(Geo(), Both(gate), PAINT, whole(inset(5)), Relief(8, *steps), 1.0, holes=holes, grid=18, corner=10, hem=5)
     hem = inset(15)
     hem = even(hem[hem[:, 0] > 1], 42)
     q, n, *_ = gate(hem, -9.2)
@@ -248,11 +259,12 @@ def lining():
     steps = [
         Step(whole(edge), LINING - 58, 34, 40),
         Step(np.array([[150, 960], [330, 955], [340, 1050], [160, 1058]], float), -3, 3, 8),
-        # Over the weight's iron block.
+        # Over the wiper's motor, and over the weight's iron block.
+        Step(np.array([[-208, 1027], [83, 1027], [83, 1160], [-208, 1160]], float), 36, 15, 10),
         Step(np.array([[-150, 780], [200, 780], [200, 975], [-150, 975]], float), 40, 14, 12),
         Step(whole(np.array([[0, 830], [420, 850], [470, 910], [0, 900]], float)), -8, 24, 30),
     ]
-    geo = relief(Geo(), gate, GRAIN, edge, Relief(58, *steps), 2.5, holes=[grip], grid=16, corner=30, mirror=True, hem=6)
+    geo = relief(Geo(), Both(gate), GRAIN, whole(edge), Relief(58, *steps), 2.5, holes=[whole(grip)], grid=16, corner=30, hem=6)
     clips = [q for q in SEEN['tailgate clips'] if q[1] < 1118 and abs(q[0]) < 540]
     for u, v, _ in clips:
         n = gate(np.array([[abs(u), v]]))[1][0] * [1 if u >= 0 else -1, 1, 1]

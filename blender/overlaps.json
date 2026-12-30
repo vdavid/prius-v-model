@@ -1,38 +1,6 @@
 [
 	{
 		"pair": [
-			"rear-wiper-grommet$",
-			"rear-window"
-		],
-		"most": 4.6,
-		"why": "The shaft goes through a hole in the glass, which isn’t drawn. The rubber sits in it"
-	},
-	{
-		"pair": [
-			"rear-wiper-shaft$",
-			"rear-window$"
-		],
-		"most": 3.6,
-		"why": "The shaft goes through a hole in the glass, which isn’t drawn"
-	},
-	{
-		"pair": [
-			"rear-wiper-motor",
-			"tailgate-inner-frame$"
-		],
-		"most": 13.5,
-		"why": "Open: the frame has an opening for the motor in the car, which isn’t drawn"
-	},
-	{
-		"pair": [
-			"rear-wiper-motor",
-			"tailgate-lining$"
-		],
-		"most": 13.5,
-		"why": "Open: the lining bulges over the motor in the car, by the space it needs"
-	},
-	{
-		"pair": [
 			"radiator$",
 			"radiator-fan-shroud$"
 		],

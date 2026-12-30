@@ -18,11 +18,12 @@ sys.path.insert(0, os.path.join(FOLDER, '../../blender'))
 from kit import *  # noqa: E402, F403
 from kit import aimed  # noqa: E402
 from shape import *  # noqa: E402, F403
-from skin import car, even, inside, moved, panel, rounded  # noqa: E402
+from skin import Both, car, even, inside, moved, panel, rounded  # noqa: E402
 
+WIPER = size((-12, 1118, 13.0), 'measured', 'hole for the rear wiper’s shaft: its place on the glass, and its radius')
 THICK = size(4.0, 'guessed', 'side panes: 3.5 to 4 mm is usual')
 # Glue and rubber around the glass.
-MEANT = [('rear-window', 'rear-window-glue'), ('rear-window-glue', 'tailgate-'), ('windshield', 'windshield-molding'), ('windshield-molding', 'roof'), ('windshield-molding', 'side-panel'), ('windshield-molding', 'body-shell'), ('windshield-molding', 'front-fender'), ('windshield-molding', 'cowl-'), ('windshield-molding', 'dash-pad'), ('windshield-molding', 'pillar-front'), ('windshield-molding', 'headlining')]
+MEANT = [('rear-window', 'rear-wiper-grommet'), ('rear-window', 'rear-window-glue'), ('rear-window-glue', 'tailgate-'), ('windshield', 'windshield-molding'), ('windshield-molding', 'roof'), ('windshield-molding', 'side-panel'), ('windshield-molding', 'body-shell'), ('windshield-molding', 'front-fender'), ('windshield-molding', 'cowl-'), ('windshield-molding', 'dash-pad'), ('windshield-molding', 'pillar-front'), ('windshield-molding', 'headlining')]
 
 
 class Drum:
@@ -138,17 +139,27 @@ def build():
     node('glass-on-tailgate', 'glass', p)
     geo = Geo()
     line = rear_glass()
-    sheet_of(geo, gate, 'glass-tinted', line, 3.5, 0, gap=9, mirror=True, corner=20)
-    hole = np.array([[0, 1398], [380, 1394], [470, 1330], [520, 1230], [470, 1150], [330, 1118], [0, 1112]], float)
-    panel(geo, gate, 'plastic-black', print_band(line, hole), gap=8, edge=0.3, flange=0.2, lift=-4.6, mirror=True, grid=30, corner=40)
+    both = lambda half: np.vstack([half, half[::-1][1:-1] * [-1, 1]])
+    # In order from the middle to the middle, so that both halves join.
+    line = even(rounded(line, 20, axis=0.0), 9)
+    line[[0, -1], 0] = 0
+    # A round hole for the wiper's shaft, square to the glass.
+    t = np.linspace(0, 2 * np.pi, 28, endpoint=False)
+    p, _, a, b = Both(gate)(np.array([WIPER[:2]]))
+    hole_of = lambda r: np.array(WIPER[:2]) + np.stack([r / np.linalg.norm(a[0]) * np.cos(t), r / np.linalg.norm(b[0]) * np.sin(t)], 1)
+    sheet_of(geo, Both(gate), 'glass-tinted', both(line), 3.5, 0, holes=[hole_of(WIPER[2] + 6.4)], gap=9, corner=0, step=3)
+    hole = np.array([[0, 1398], [380, 1394], [470, 1330], [520, 1230], [470, 1150], [330, 1118], [114, 1113], [62, 1150], [0, 1157]], float)
+    panel(geo, Both(gate), 'plastic-black', both(line), holes=[both(hole), hole_of(WIPER[2] + 6)], gap=8, edge=0.3, flange=0.2, lift=-4.6, grid=30, corner=0)
     node('rear-window', 'glass-on-tailgate', car([0, 1260, -2080]), geo)
     # The glue that holds it on the tailgate's frame, and keeps rain out.
-    line = even(rounded(line, 24, axis=0.0), 14)
+    line = even(rounded(rear_glass(), 24, axis=0.0), 14)
     line[[0, -1], 0] = 0
     rows = []
     for by, deep in ((29, 4.6), (17, 4.6), (17, 34), (29, 34)):
         new = moved(gate, np.vstack([line, line[::-1][1:-1] * [-1, 1]]), by)[: len(line)]
         new[[0, -1], 0] = 0
+        # Below the shaft it makes way.
+        new[:, 1] -= 9 * np.exp(-((new[:, 0] / 34) ** 2)) * (new[:, 1] < 1200)
         half = gate(new, -deep)[0]
         rows.append(np.vstack([half, half[::-1][1:-1] * [-1, 1, 1]]))
     n = len(rows[0])
