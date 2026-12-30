@@ -2,29 +2,11 @@
  * Opens the built site in headless Chromium, loads the whole car, and uses it: `pnpm build && pnpm smoke`. Fails on any error in the console and on
  * any request to elsewhere. `pnpm smoke lab` or `drive`: only that. Pictures go to .shots/. It also says how long a frame takes, on this machine.
  */
-import { mkdirSync, readdirSync } from 'node:fs';
-import { homedir } from 'node:os';
+import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from 'playwright-core';
 import { preview } from 'vite';
-
-function browserPath() {
-	if (process.env.CHROME) return process.env.CHROME;
-	const cache = join(homedir(), 'Library/Caches/ms-playwright');
-	const newest = readdirSync(cache)
-		.filter((name) => name.startsWith('chromium_headless_shell-'))
-		.sort((a, b) => a.split('-')[1] - b.split('-')[1])
-		.at(-1);
-	const inner = readdirSync(join(cache, newest)).find((name) => name.startsWith('chrome'));
-	return join(
-		cache,
-		newest,
-		inner,
-		readdirSync(join(cache, newest, inner)).find((name) =>
-			/^(chrome-)?headless[-_]shell$/.test(name)
-		)
-	);
-}
+import { browserPath } from './browser.mjs';
 
 const out = join(import.meta.dirname, '../.shots');
 mkdirSync(out, { recursive: true });
