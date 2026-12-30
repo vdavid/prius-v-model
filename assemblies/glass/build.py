@@ -28,10 +28,10 @@ class Drum:
     """
     A door's window as a piece of a wide drum, so that it slides down in its own curve without leaving its slot. Its axis runs nearly
     along the car. (u, v) are the side skin's, and the nearest drum to the skin within the pane is found here,
-    of those that stay `CLEAR` mm inside the door's skin on the way down, `deep` mm below the pane's lower edge.
+    of those that stay `CLEAR` to `DEEP` mm inside the door's skin on the way down, `deep` mm below the pane's lower edge.
     """
 
-    CLEAR = 18
+    CLEAR, DEEP = 14, 60
 
     def __init__(self, outline, lift, deep):
         low, high = outline.min(0), outline.max(0)
@@ -43,7 +43,7 @@ class Drum:
         foot = outline[:, 1] < sum(p[:, 1][[p[:, 1].argmin(), p[:, 1].argmax()]]) / 2
         foot = outline[foot][np.argsort(outline[foot][:, 0])]
         below = np.array([(u, np.interp(u, *foot.T) - d) for u in np.linspace(low[0], high[0], 9) for d in np.arange(60, deep + 1, 30)])
-        q = ring(below, -self.CLEAR)[0]
+        q, outside = ring(below, -self.CLEAR)[0], ring(below)[0]
         best = None
         for r in np.arange(700, 4200, 25.0):
             # x = cx + kx·z + r·cos, with cos from the height over the axis: linear once r and cy are known.
@@ -58,7 +58,10 @@ class Drum:
                     if best is not None and miss >= best[0]:
                         continue
                     dq = (q[:, 1] - cy - ky * q[:, 2]) / r
-                    if np.abs(dq).max() < 0.95 and (np.polyval(k, q[:, 2]) + r * np.sqrt(1 - dq**2) <= q[:, 0]).all():
+                    if np.abs(dq).max() > 0.95:
+                        continue
+                    down = np.polyval(k, q[:, 2]) + r * np.sqrt(1 - dq**2)
+                    if (down <= q[:, 0]).all() and (outside[:, 0] - down).max() <= self.DEEP:
                         best = miss, r, cy, ky, k
         self.miss, self.r, self.cy, self.ky, (self.kx, self.cx) = best
         self.kind = 'plane'
