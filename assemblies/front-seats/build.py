@@ -154,7 +154,8 @@ def seat(side='left'):
     geo = Geo()
     for hand in (-1, 1):
         x = X + hand * RAIL
-        rail = [(-24, 352), (24, 352), (24, 378), (15, 378), (15, 356), (-15, 356), (-15, 378), (-24, 378)]
+        # Bent sheet of 2 mm, as seat rails are.
+        rail = [(-24, 352), (24, 352), (24, 378), (22, 378), (22, 354), (-22, 354), (-22, 378), (-24, 378)]
         loft(geo, 'steel-galvanized', [[C(x + a, b, z) for a, b in rail] for z in (410, -235)])
         # Its lips curl inward around the upper rail, so that the two can't be pulled apart.
         for side_ in (-1, 1):
@@ -176,7 +177,9 @@ def seat(side='left'):
     geo = Geo()
     for hand in (-1, 1):
         x = X + hand * RAIL
-        box(geo, STEEL, -340, 210, -(x + 11), -(x - 11), 368, 399, 2)
+        # A channel, open below, where the balls run and the lock sits.
+        shape_ = [(-11, 368), (-11, 397), (-9, 399), (9, 399), (11, 397), (11, 368), (8.8, 368), (8.8, 396.8), (-8.8, 396.8), (-8.8, 368)]
+        loft(geo, STEEL, [[C(x + a, b, z) for a, b in shape_] for z in (340, -210)])
     moving(name, f'{name}-group', (X, 360, 0), geo)
     # The arms lift the cushion and keep it level: four of the same length, two axles.
     a0, L_ = math.radians(F['arm_from']), F['arm']

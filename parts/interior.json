@@ -4130,7 +4130,7 @@
               "joint": "turn",
               "node": "third-belt-left-reel-spool",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": 0, "max": 1321.3, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 553 mm"}
+              "limits": {"min": 0, "max": 1320.7, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 553 mm"}
             },
             {
               "id": "third-belt-left-reel-pawl-turn",
@@ -4151,7 +4151,7 @@
               "joint": "turn",
               "node": "third-belt-right-reel-spool",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": 0, "max": 1321.3, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 553 mm"}
+              "limits": {"min": 0, "max": 1320.7, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 553 mm"}
             },
             {
               "id": "third-belt-right-reel-pawl-turn",

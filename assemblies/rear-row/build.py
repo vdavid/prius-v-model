@@ -65,7 +65,7 @@ def cushion(geo):
 def base(geo):
     """The frame on the floor that carries both seats."""
     for x in (-X - ARM, -X + ARM - 10, X - ARM + 10, X + ARM):
-        loft(geo, STEEL, [[C(x + a, b, z) for a, b in ((-20, 0 + BASE), (20, BASE), (20, BASE + 14), (-20, BASE + 14))] for z in (HZ - 60, FOOT[1] + 46)])
+        loft(geo, STEEL, [[C(x + a, b, z) for a, b in ((-20, BASE), (-20, BASE + 14), (20, BASE + 14), (20, BASE), (18, BASE), (18, BASE + 12), (-18, BASE + 12), (-18, BASE))] for z in (HZ - 60, FOOT[1] + 46)])
     for z in (HZ + 20, FOOT[1] - 30):
         bar(geo, STEEL, [C(-X - ARM, BASE + 8, z), C(0, BASE + 8, z), C(X + ARM, BASE + 8, z)], 7)
     for side in (-1, 1):

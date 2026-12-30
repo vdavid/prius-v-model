@@ -78,7 +78,7 @@ function holesOf(body, points, faces, same) {
 
 /**
  * Turns skins that look inward around, so that rays can count them. Each body of a piece is judged by its volume. One that looks inward
- * and lies within another is an inner wall, and stays. `solid` in the result: the faces of bodies that are closed, but for ends of
+ * and lies within another (give or take 2 mm: a room's sharp corner reaches further than the round one around it) is an inner wall, and stays. `solid` in the result: the faces of bodies that are closed, but for ends of
  * less than a twelfth of them, such as a bolt's. An open sheet or frame has no inside.
  */
 function outward(piece) {
@@ -111,7 +111,7 @@ function outward(piece) {
 		}
 	}
 	const all = [...bodies.values()];
-	for (const one of all) if (one.volume < 0 && !all.some((other) => other !== one && Math.abs(other.volume) > -one.volume && [0, 1, 2].every((j) => other.low[j] <= one.low[j] && other.high[j] >= one.high[j]))) for (const k of one.faces) [faces[k + 1], faces[k + 2]] = [faces[k + 2], faces[k + 1]];
+	for (const one of all) if (one.volume < 0 && !all.some((other) => other !== one && Math.abs(other.volume) > -one.volume && [0, 1, 2].every((j) => other.low[j] - 2 <= one.low[j] && other.high[j] + 2 >= one.high[j]))) for (const k of one.faces) [faces[k + 1], faces[k + 2]] = [faces[k + 2], faces[k + 1]];
 	piece.solid = [];
 	for (const one of all) if (holesOf(one.faces, points, faces, same_) < 0.08 * one.area) for (const k of one.faces) piece.solid.push(faces[k], faces[k + 1], faces[k + 2]);
 	return piece;

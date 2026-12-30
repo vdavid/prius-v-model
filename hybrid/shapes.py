@@ -119,6 +119,8 @@ def place(model, node):
     at = json.loads(subprocess.run(['node', '--input-type=module', '-e', code, drawn if recipes else model, node], capture_output=True, text=True, check=True).stdout)
     at = np.array(at).reshape(4, 4).T
     at[:3, :3] /= np.linalg.norm(at[:3, :3], axis=0)
+    if recipes and recipes[0].get('axes') == 'car':
+        at[:3, :3] = np.eye(3)
     at[:3, 3] += at[:3, :3] @ np.array(recipes[0].get('from', [0, 0, 0]) if recipes else [0, 0, 0]) / 1000
     return at
 

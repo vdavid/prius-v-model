@@ -65,7 +65,9 @@ export async function swapHybrids(document, assembly, io, material) {
 			scene.addChild(drawn.createNode(name).setMatrix(at).setMesh(mesh));
 		});
 		if (!existsSync(recipe.made)) continue;
-		const about = Matrix4.multiply(rigid(nodes.get(recipe.about ?? recipe.nodes[0])), [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, ...(recipe.from ?? [0, 0, 0]).map((v) => v / 1000), 1]);
+		// `axes: "car"`: its shape was made along the car's axes, though its node leans, as the knuckle's does with the strut.
+		const base = rigid(nodes.get(recipe.about ?? recipe.nodes[0]));
+		const about = Matrix4.multiply(recipe.axes === 'car' ? [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, ...base.slice(12)] : base, [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, ...(recipe.from ?? [0, 0, 0]).map((v) => v / 1000), 1]);
 		const place = Matrix4.multiply(Matrix4.invert(holders[0].getWorldMatrix()), about);
 		const mesh = document.createMesh(part);
 		for (const one of holders[0].getMesh().listPrimitives()) if (recipe.exact?.includes(one.getMaterial().getName())) mesh.addPrimitive(one.clone());

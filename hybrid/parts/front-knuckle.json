@@ -3,6 +3,7 @@
  "nodes": [
   "front-knuckle"
  ],
+ "axes": "car",
  "exact": [
   "iron-machined"
  ],
