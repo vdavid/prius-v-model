@@ -4,18 +4,15 @@ Made by `node blender/leaks.mjs`, never by hand. It fills each system with small
 
 ## Engine coolant
 
-41 of 41 steps of its way are open. Its closed rooms hold 8.0 l, and 7.0 l with the tank filled to its mark. Published: 6.9 l (Toyota's European manual, with the exhaust heat recovery system, which this car has. It includes the heater). Cubes of 2.4 mm, and 40 joints looked at with 0.48 mm.
+41 of 41 steps of its way are open. Its closed rooms hold 8.0 l, and 7.1 l with the tank filled to its mark. Published: 6.9 l (Toyota's European manual, with the exhaust heat recovery system, which this car has. It includes the heater). Cubes of 2.5 mm, and 40 joints looked at with 0.5 mm.
 
-**Leaks**, the widest first:
-
-- A slit 1 mm wide at (-0.327, 0.594, 1.640), in `cylinder-block`. It leaves from: filler.
-- A slit 1 mm wide at (0.099, 0.675, 1.551), in `throttle-water-hose-1`. It leaves from: filler.
+No leaks in the rooms that are closed.
 
 **Its tubes**: 37 narrow ways, looked at with cubes of 0.4 mm. Open and tight, all of them.
 
 **The core's tubes**: 24 narrow ways, looked at with cubes of 0.4 mm. Open and tight, all of them.
 
-Poured in through its filler, 1.8 l of its room keep air, since they have no way up to it.
+Poured in through its filler, 1.9 l of its room keep air, since they have no way up to it.
 
 ## Hybrid coolant
 
@@ -91,9 +88,7 @@ Poured in through its filler, 17.6 l of its room keep air, since they have no wa
 
 7 of 7 steps of its way are open. Its closed rooms hold 1.0 l. No published volume in our documents. Cubes of 1.25 mm, and 37 joints looked at with 0.25 mm.
 
-**Leaks**, the widest first:
-
-- A hole 5 mm wide at (0.384, 0.921, 1.463), in `brake-fluid-tank`, the widest of 5 spots up to 0 mm apart. It leaves from: filler.
+No leaks in the rooms that are closed.
 
 Poured in through its filler, 13 ml of its room keep air, since they have no way up to it.
 

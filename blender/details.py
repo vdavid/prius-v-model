@@ -481,16 +481,20 @@ def pins(geo, mat, place, spots, z, size=PIN):
     return has(geo, 'pin-marks')
 
 
+def within(room):
+    """A closed shape seen from within: the inner wall of whatever it's put into. `loft` turns each shape outward by itself, so reversing its rows does nothing."""
+    room.faces = [face[::-1] for face in room.faces]
+    room.normals = [[-n for n in normals][::-1] for normals in room.normals]
+    room.uvs = [uvs and uvs[::-1] for uvs in room.uvs]
+    return room
+
+
 def insides(geo, mat, place, outline, low, high, wall=2.0, boards=1):
     """
     The room in a block of `body`: without it, a computer weighs like a brick. `outline`, `low`, and `high` are the block's own. In it are `boards`: circuit boards
     with what's soldered on them, drawn as one plate of 4 mm each, which weighs as much (0.4 g/cm²).
     """
-    room = body(Geo(), mat, place, grown(outline, -wall), low + wall, high - wall, 0.5, 0, 0)
-    room.faces = [face[::-1] for face in room.faces]
-    room.normals = [[-n for n in normals][::-1] for normals in room.normals]
-    room.uvs = [uvs and uvs[::-1] for uvs in room.uvs]
-    geo.put(room, Matrix())
+    geo.put(within(body(Geo(), mat, place, grown(outline, -wall), low + wall, high - wall, 0.5, 0, 0)), Matrix())
     for k in range(boards):
         z = low + (high - low) * (k + 1) / (boards + 1)
         body(geo, 'plastic-gray', place, grown(outline, -wall - 1.5), z - 2, z + 2, 0.3, 0, 0)

@@ -520,7 +520,7 @@ def mirror():
         inner.append([C(x, yy, min(738, max(610, z))) for x, yy in ((-u, t), (u, t), (u * 0.94, t - d * 0.7), (u * 0.6, t - d), (-u * 0.6, t - d), (-u * 0.94, t - d * 0.7))])
         rows.append([C(x, yy, z) for x, yy in ((-w, t), (w, t), (w * 0.94, t - h * 0.7), (w * 0.6, t - h), (-w * 0.6, t - h), (-w * 0.94, t - h * 0.7))])
     loft(geo, BLACK, rows)
-    loft(geo, BLACK, [row[::-1] for row in inner])
+    geo.put(more.within(loft(Geo(), BLACK, inner)), Matrix())
     lathe(geo, GLOSS, [(9, -2), (9, 1), (7, 2.5), (0.1, 2.5)], more.facing(C(0, y(724) - 36, 727), C(0, 0.1, 1)), 24)
     more.plug(geo, C(20, y(606) - 24, 603), C(0, 0.4, -1), C(0, 1, 0), 18, 9, 14, 'plastic-white', 10)
     more.raised(geo, BLACK, more.facing(C(0, y(650) - 70, 650), C(0, -1, -0.1)), '>PC<', 6)

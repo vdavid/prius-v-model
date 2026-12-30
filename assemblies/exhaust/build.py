@@ -15,7 +15,7 @@ from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
 import bay  # noqa: E402
-from bay import bolts, drum, hose, mount, part, rod, screwed, toward, vessel  # noqa: E402
+from bay import inside_out, bolts, drum, hose, mount, part, rod, screwed, toward, vessel  # noqa: E402
 from engine import SPACING, in_car as engine_at  # noqa: E402
 from kit import Geo, begin, box, carve, cast, circle, fastener, fillet, finish, frame, lathe, loft, node, rect, revolve, size, slab, spline, tube  # noqa: E402
 
@@ -269,7 +269,10 @@ def front_pipe():
     hollow((m['x'], m['y'], m['front'] + 10), (MIDDLE[0][0], MIDDLE[0][1], MIDDLE[0][2] - 4), [(66, 0), (71, 0.01), (74.5, 0.02), (74.5, 0.06), (72, 0.08), (m['r'], 0.1), (m['r'], 0.66), (70, 0.69), (30, 0.965), (25, 0.98), (25, 1)], 0, 64)
     pipe([*MIDDLE, MEET - BACK * 3], TUBE, 9, 32)
     vessel(g, STEEL, solids, [*rooms, *water], sharp=35)
+    # Folded from sheet of 1 mm.
     box(g, STEEL, -4, 57, UNIT['low'] - 9, UNIT['low'] + 34, 554, 699, 5, 3)
+    box(room := Geo(), STEEL, -3, 56, UNIT['low'] - 8, UNIT['low'] + 33, 555, 698, 4, 3)
+    g.put(inside_out(room), Matrix())
     for z in (572, 681):
         box(g, STEEL, -6, 59, UNIT['low'] - 11, UNIT['low'] + 30, z - 4, z + 4, 2)
     for k in range(3):

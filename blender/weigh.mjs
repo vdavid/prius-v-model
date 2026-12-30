@@ -184,13 +184,24 @@ export function weigh(piece, rule = {}, data = DATA) {
 	return { kg, at: middle, spread, sheet, wall: area ? (2 * volume) / area : null, material: biggest ? [...biggest.by].sort((a, b) => b[1] - a[1])[0][0] : '', bodies: all };
 }
 
+/**
+ * Whether a hybrid's skin runs over things of different weight, such as a steel frame and its rubber block. Then nobody can say what's inside, and what the build drew
+ * for it says more.
+ */
+function fused(piece, data = DATA) {
+	const [skin] = bodies(piece).toSorted((a, b) => b.volume - a.volume);
+	const share = (heavy) => [...skin.by].reduce((sum, [name, area]) => sum + (data.materials[name] && data.materials[name].density > 2 === heavy ? area : 0), 0) / skin.area;
+	return share(true) > 0.1 && share(false) > 0.1;
+}
+
 /** The whole car: `[{ name, assembly, bolt, kg, at, … }]`. */
 export async function car(joints) {
 	const names = readdirSync(join(root, 'assemblies'), { withFileTypes: true }).filter((one) => one.isDirectory() && !['details', 'hardware'].includes(one.name) && readdirSync(join(root, 'assemblies', one.name)).some((file) => file.endsWith('.glb'))).map((one) => one.name);
-	return (await solids(names, joints)).map((piece) => {
+	const pieces = await solids(names, joints, { drawn: true }), drawn = new Map(pieces.filter((one) => one.drawn).map((one) => [one.name, one]));
+	return pieces.filter((one) => !one.drawn).map((piece) => {
 		const name = piece.name.replace(/^look-/, '');
 		const rule = DATA.parts?.find(({ match }) => [match].flat().some((one) => like(one)(name.replace(/@right$/, ''))));
-		return { name, assembly: piece.assembly, bolt: piece.bolt, place: piece.place, places: piece.places, above: piece.above, rule, ...weigh(piece, rule) };
+		return { name, assembly: piece.assembly, bolt: piece.bolt, place: piece.place, places: piece.places, above: piece.above, rule, ...(drawn.has(piece.name) && fused(piece) ? weigh(drawn.get(piece.name), rule) : weigh(piece, rule)) };
 	});
 }
 
