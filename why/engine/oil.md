@@ -2,6 +2,8 @@
 
 Oil keeps metal from touching metal, carries heat away, and collects dirt. The filter sits outside, where one can reach it from below, and everything here is about changing it cleanly, once a year.
 
+- **Compared, standard**: Any mechanic knows this. Some newer engines have a paper insert in a housing where this one has a can. (likely)
+
 ## The parts
 
 - `oil-filter`: catches soot and tiny chips. A valve in it opens when it's clogged, since dirty oil is better than none. (likely)

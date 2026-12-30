@@ -4,6 +4,8 @@ The engine has to be hot, and never too hot. So coolant runs in a small circle u
 
 The hybrid system's own, colder circle is in [inverter-cooling](../drivetrain/inverter-cooling.md).
 
+- **Compared, usual for hybrids**: Radiator, thermostat, tank, and hoses are like in most cars. But an ordinary pump is turned by a belt, too fast on the highway and not at all when the engine stands. (likely)
+
 ## The parts
 
 - `radiator`: many flat tubes with thin fins. They hand the coolant's heat to the air. (likely)
@@ -28,6 +30,7 @@ The hybrid system's own, colder circle is in [inverter-cooling](../drivetrain/in
 - `coolant-hose-egr`: brings coolant to the exhaust gas cooler. (likely)
 - `radiator-hose-1-clamp`, `radiator-hose-2-clamp`, `radiator-hose-3-clamp`, `coolant-tank-hose-upper-clamp`, `coolant-tank-hose-lower-clamp`, `coolant-bleed-hose-long-clamp`, `coolant-bleed-hose-radiator-clamp`, `coolant-hose-egr-clamp`: springs that keep pressing while the rubber ages and shrinks. (likely)
 - `water-pump`: moves the coolant, as much as the computer wants, also when the engine stands. (known: sae-2009-01-1061)
+  - **Compared, usual for hybrids**: An ordinary one hangs on the belt, and turns with the engine whether it's needed or not. (known: sae-2009-01-1061)
 - `water-pump-impeller`: its bent blades throw the water outward. (likely)
 - `water-pump-gasket`, `water-inlet-gasket`: seal the joint. (likely)
 - `water-pump-bolt`, `water-pump-long-bolt`, `water-inlet-bolt`: hold pump and thermostat housing. (likely)

@@ -2,6 +2,8 @@
 
 A door that hangs from the roof's edge. So it needs what a side door doesn't: something that carries its weight while it's up. The opening it closes is the body's biggest hole, which is why Toyota ties the body together all around it (`known: toyota-eu-prius-plus-chassis`). Low and wide, the opening lets one slide heavy things in.
 
+- **Compared, standard**: Like on any hatchback or estate. Dearer cars open it with a motor. (likely)
+
 ## `tailgate-inner-frame`
 
 The stiff inside: a ring around the window, and a box below it, for lock, wiper motor, and struts. (likely)
@@ -27,6 +29,7 @@ A gas spring that carries the lid's weight, and holds it up. Oil in it slows the
 - `tailgate-striker`: the loop on the body that the claw grabs. (likely)
 - `tailgate-opener`: only a rubber switch under the garnish: dry, and hidden from dirt. (likely)
 - `tailgate-weight`: a lump of iron that changes how the lid shakes, so that it doesn't hum along with the road or the engine. (likely)
+  - **Compared, standard**: One wouldn't expect a lump of iron in a car that saves every gram. Many cars have such weights, since a humming lid would cost more to stiffen. (guess)
 - `tailgate-seal`: the ring on the body's edge that keeps out water, dust, and exhaust gas, which the car's wake sucks forward. (likely)
 - `tailgate-stop`: rubber that the lid rests on at its corners, so that it can't shake against the body. (likely)
 - `tailgate-lining`: covers the frame's holes and wires, and takes the scratches from cargo. (likely)

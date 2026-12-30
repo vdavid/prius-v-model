@@ -4,6 +4,8 @@ A car's bottom is rough, and air that tumbles there costs fuel. These covers mak
 
 **Everything here has to come off for an oil change**, so clips are made to be turned with a coin or a screwdriver.
 
+- **Compared, usual for hybrids**: Most cars of its age have a cover below the engine, and a bare floor behind it. Fast and thrifty cars cover more. (likely)
+
 ## The parts
 
 - `engine-under-cover`: smooths the air, and keeps splash and noise in. Its ribs and steps stop it from fluttering at speed. (likely)
@@ -14,5 +16,6 @@ A car's bottom is rough, and air that tumbles there costs fuel. These covers mak
 - `engine-side-cover-left`, `engine-side-cover-right`: keep the front wheels' water and salt off the engine and its plugs. (likely)
 - `engine-side-cover-left-clip`, `engine-side-cover-right-clip`: hold them. (likely)
 - `floor-cover-front-left`, `floor-cover-front-right`, `floor-cover-rear-left`, `floor-cover-rear-right`: make the floor flat for the air, and shield tubes and cables. The exhaust's tunnel stays open, for the heat. (likely)
+  - **Compared, usual for hybrids**: Many ordinary cars of its age show bare, painted steel here. (likely)
 - `floor-cover-grommet`, `floor-cover-pin`: a clip in two halves: the pin spreads the other one. It holds in a plain hole. (likely)
 - `floor-cover-long-clip`, `floor-cover-clip`, `floor-cover-bolt`, `floor-cover-nut`: hold the covers, each where there's a hole, a rail, or a stud. (likely)

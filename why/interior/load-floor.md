@@ -2,6 +2,8 @@
 
 One flat floor, with or without the third row, and boxes in the hollow below it.
 
+- **Compared, standard**: Like in most estates. The hollow below the floor is where older cars have a spare wheel. (likely)
+
 ## The parts
 
 - `cabin-carpet`: soft over a thick mat. It hides wires and air ducts, and swallows the road's noise. (likely)

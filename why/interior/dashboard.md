@@ -2,6 +2,8 @@
 
 A steel beam goes from pillar to pillar, hidden behind the plastic. It carries the steering column, the airbag, and all the rest, so the wheel doesn't tremble. In front of it is a soft shell with vents, boxes, and screens. What one needs while driving is high and near the wheel (`known: toyota-eu-prius-plus-interior`).
 
+- **Compared, unusual**: One expects the instruments behind the steering wheel, a gear lever between the seats, and a key that turns. Here the numbers are in the middle, the lever is a small stick in the dashboard, and the key stays in the pocket. (likely)
+
 ## What carries
 
 - `dash-beam`: carries the column and the airbags, and keeps the pillars apart in a side crash. (likely)
@@ -18,6 +20,7 @@ A steel beam goes from pillar to pillar, hidden behind the plastic. It carries t
 - `dash-meter-hood`: shades the instruments from the sun. (likely)
 - `dash-meter-shelf`: closes the gap below them. (likely)
 - `dash-meter`: far away and in the middle, so eyes need less time from road to numbers and back. (known: toyota-eu-prius-plus-interior)
+  - **Compared, unusual**: In most cars it's right behind the wheel. Toyota tried the middle in several of its cars, and has gone back since. (likely)
 - `dash-sun-sensor`: tells the climate computer how strongly the sun shines, and from which side. (likely)
 - `dash-hole-cover`, `dash-driver-blank`: close a hole that better equipped cars use. (likely)
 - `dash-end-cover`: closes the end, and hides screws. (likely)
@@ -35,16 +38,21 @@ A steel beam goes from pillar to pillar, hidden behind the plastic. It carries t
 - `hazard-switch`: big, red, and reachable from both seats. (likely)
 - `trip-switch`: changes what the trip meter counts. (likely)
 - `power-switch`: wakes the car up. There's no key to turn, since there's no starter. (likely)
+  - **Compared, usual for hybrids**: Many cars have a button. But one expects the engine to start with it, and here only a lamp says READY, without a sound. (likely)
 - `park-switch`: P is a key, since the lever always springs back to the middle. (likely)
+  - **Compared, usual for hybrids**: In most automatics, P is one end of the lever's way. (likely)
 - `hazard-switch-case`, `trip-switch-case`, `power-switch-case`, `park-switch-case`: the switch itself, behind its key. (likely)
 - `shift-unit`: only sensors. The lever has no link to the gears, so it can be small and sit here. (likely)
+  - **Compared, usual for hybrids**: In an ordinary automatic, a cable goes from the lever to the gearbox. (likely)
 - `shift-lever`: goes back to the middle by itself, so it can't show a wrong gear. (likely)
+  - **Compared, usual for hybrids**: One expects a lever to stay where it's put, so that one sees the gear. This one always springs back. (likely)
 - `shift-knob`: fits a palm, and shows the way it moves. (likely)
 - `dash-radio`: radio, map, and the picture from behind. (likely)
 - `dash-radio-knob`: round, so that it's found without looking. (likely)
 - `dash-radio-bracket`: carries it on the frame. (likely)
 - `dash-climate-panel`: shiny black, apart from the driving keys. (known: toyota-eu-prius-plus-interior)
 - `dash-climate-dial`: one knob for warmth, wind, and direction. (known: toyota-eu-prius-plus-interior)
+  - **Compared, unusual**: Most cars have a knob or key for each: warmth, wind, and direction. (known: toyota-eu-prius-plus-interior)
 - `dash-climate-dial-ring`: a frame for the finger to find. (guess)
 - `dash-low-center`: closes the front below it. (likely)
 - `seat-heater-switch`: warms people directly, which takes far less power than warming the air. (likely)
@@ -58,11 +66,13 @@ A steel beam goes from pillar to pillar, hidden behind the plastic. It carries t
 - `dash-cup-holder-case`, `dash-cup-holder`: hold a cup in front of a vent, which also cools it. (guess)
 - `dash-speaker`, `dash-speaker-lid`: sound from in front. The windshield throws it back to the ears. (likely)
 - `glove-box-upper`, `glove-lid-upper`: a second box where most cars have the airbag. (guess)
+  - **Compared, unusual**: Most cars have one glove box. (guess)
 - `glove-cushion-upper`, `glove-stopper`: rubber against rattling. (likely)
 - `glove-door-lower`: the big box. It swings down far enough to reach the cabin filter. (likely)
 - `glove-filter-lid`: the way to that filter. (likely)
 - `glove-damper`: lets the box open slowly. (likely)
 - `dash-driver-panel`, `dash-driver-spacer`, `dash-driver-low-panel`: cover the column's surroundings, in pieces, so that each repair takes off only one. (likely)
 - `knee-airbag`: stops the knees, so the body doesn't slide under the belt. (likely)
+  - **Compared, standard**: One might not know that it's there. Many cars of its age have one. (likely)
 - `passenger-airbag`: opens upward, against the windshield, and then toward the passenger. (likely)
 - `dash-under-cover-driver`, `dash-under-cover-passenger`: hide wires and swallow noise above the feet. (likely)

@@ -2,6 +2,8 @@
 
 It takes hot, poisonous, loud gas from the engine, and lets out cool, clean, quiet gas behind the car. Hot parts grow, and the engine rocks, so nothing here may be fixed hard: springs at two joints let the pipe bend, and rubber carries it. This car also takes something back: a heat exchanger warms the coolant with exhaust while the engine is cold (`known: sae-2009-01-1061`).
 
+- **Compared, standard**: Catalysts, silencer, springs, and rubber hangers are like in most cars. What's special is the heat exchanger in the middle. (likely)
+
 ## The parts
 
 - `exhaust-manifold`: collects the gas of four cylinders. Its pipes are bent so that one cylinder's push doesn't disturb the next. (likely)
@@ -18,9 +20,12 @@ It takes hot, poisonous, loud gas from the engine, and lets out cool, clean, qui
 - `front-pipe-shield`: keeps the hot can from lighting dry grass, and from cooking the floor. (likely)
 - `front-pipe-shield-bolt`: holds that shield. (likely)
 - `heat-recovery-actuator`: moves a flap that sends the gas past the coolant while it's cold, and around it when it's warm. (likely)
+  - **Compared, unusual**: An ordinary exhaust only gets rid of heat, and has no moving part. A few other cars, mostly hybrids, have such a flap. (likely)
 - `heat-recovery-actuator-gasket`, `heat-recovery-actuator-bolt`: hold the actuator, and seal it. (likely)
 - `heat-recovery-pipe`: brings the coolant in and out, so the engine and the cabin get warm sooner. (known: sae-2009-01-1061)
+  - **Compared, unusual**: One would never expect coolant in an exhaust pipe. An ordinary engine warms up by its own waste heat, which this one has too little of. (likely)
 - `heat-recovery-pipe-gasket`: seals coolant beside hot gas. (likely)
 - `heat-recovery-shield`: protects the actuator from the heat around it. (likely)
+  - **Compared, unusual**: Other cars have nothing there to protect. (likely)
 - `tail-pipe`: carries the gas out behind the car, and its silencer cancels the sound in rooms of different size. (likely)
 - `exhaust-hanger-front`, `exhaust-hanger-middle`, `exhaust-hanger-rear`: rubber that carries the pipe, lets it grow, and keeps its hum out of the floor. (likely)

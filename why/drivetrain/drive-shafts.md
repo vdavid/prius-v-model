@@ -2,6 +2,8 @@
 
 They bring the turn from the transaxle to wheels that steer and bounce. Each has a joint at both ends. The outer one bends far, for steering. The inner one can also slide, since the way gets longer and shorter as the wheel moves. The right shaft is longer, because the transaxle sits to the left.
 
+- **Compared, standard**: Every car with front-wheel drive has these, and they wear in the same way. (likely)
+
 ## The parts
 
 - `drive-shaft-left`, `drive-shaft-right`: carry the torque. They're steel that may twist a little, which softens jerks. (likely)

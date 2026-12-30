@@ -9,3 +9,9 @@ The outside is shaped by air: small upper grille, corners that let the air go cl
 - [body.md](body.md): the painted outside
 - [body-shell.md](body-shell.md): the welded inside
 - [glass.md](glass.md), [cowl.md](cowl.md), [under-covers.md](under-covers.md)
+
+## Compared with an ordinary car
+
+- **The same**: a welded shell, bolted fenders, plastic bumpers, two kinds of glass.
+- **Different**: more is given to the wind: a small grille, a covered floor, a long flat roof. An ordinary car of its age hides its engine from below, and leaves the rest bare.
+- **Usual only in thrifty or dear cars**: the hood is aluminum.

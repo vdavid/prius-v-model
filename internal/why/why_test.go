@@ -9,15 +9,21 @@ import (
 	"github.com/vdavid/prius-v-model/internal/partslist"
 )
 
-const page = "# Doors\n\nAn idea.\n\n- a plain list is fine up here\n\n## `door`, `gate`\n\nIt closes a hole. (likely)\n\n" +
-	"- **Bead**: it stiffens the sheet. (known: book; in the model)\n- **Dent**: nobody told us. (unknown; missing)\n\n## Small things\n\n- `bolt`: it holds the door. (guess)\n"
+const page = "# Doors\n\nAn idea.\n\n- **Compared, standard**: most cars have them. (likely)\n- a plain list is fine up here\n\n## `door`, `gate`\n\nIt closes a hole. (likely)\n\n" +
+	"- **Bead**: it stiffens the sheet. (known: book; in the model)\n  - **Compared, unusual**: others leave it flat. (guess)\n- **Dent**: nobody told us. (unknown; missing)\n\n## Small things\n\n- `bolt`: it holds the door. (guess)\n  - **Compared, usual for hybrids**: others have none. (likely)\n"
 
 func TestParse(t *testing.T) {
-	got, problems := Parse(page, "x.md")
+	got, whole, problems := Parse(page, "x.md")
 	if len(problems) > 0 || len(got) != 2 {
 		t.Fatal(got, problems)
 	}
+	if whole == nil || whole.Kind != Standard || got[0].Kind() != Standard || got[1].Kind() != "usual for hybrids" {
+		t.Error(whole, got[1])
+	}
 	door := got[0]
+	if c := door.Features[0].Compared; c == nil || c.Kind != "unusual" || c.Text != "others leave it flat." || c.Sure != "guess" {
+		t.Errorf("%+v", c)
+	}
 	if len(door.Parts) != 2 || door.Purpose != "It closes a hole." || door.Sure != "likely" || len(door.Features) != 2 {
 		t.Errorf("%+v", door)
 	}
@@ -37,8 +43,11 @@ func TestParseFindsMistakes(t *testing.T) {
 		"## `a`\n\nFor doors. (sure)":                "use one of",
 		"## `a`\n\nX. (likely)\n- **B**: c. (guess)": "if our model has it",
 		"## `a`\n\nX. (likely)\n- a bead":            "write a feature",
+		"- **Compared, odd**: x. (likely)":           "use one of",
+		"- **Compared, unusual** (likely)":           "ordinary car does it",
+		"# A\n  - **Compared, standard** (likely)":   "nothing here to compare",
 	} {
-		if _, problems := Parse(text, "x.md"); len(problems) != 1 || !strings.Contains(problems[0], want) {
+		if _, _, problems := Parse(text, "x.md"); len(problems) != 1 || !strings.Contains(problems[0], want) {
 			t.Errorf("%q: %v", text, problems)
 		}
 	}

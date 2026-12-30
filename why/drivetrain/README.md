@@ -13,3 +13,10 @@ How it works together:
 Reverse is MG2 turning backward. There's no reverse gear. Without this system nothing moves at all, not even with the engine running.
 
 - [transaxle.md](transaxle.md), [inverter.md](inverter.md), [inverter-cooling.md](inverter-cooling.md), [drive-shafts.md](drive-shafts.md)
+
+## Compared with an ordinary car
+
+- **The same**: the differential and both drive shafts.
+- **Missing**: gearbox steps, clutch or converter, starter, alternator, and reverse gear.
+- **Extra**: two electric motors, the gears that tie them to the engine, an inverter, and a cooling circle of its own.
+- **What one would expect**: that the engine's sound follows the car's speed, as with a gearbox. It doesn't. The engine's speed follows the power that's asked for, which first sounds like a slipping clutch. It's right that way.

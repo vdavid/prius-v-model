@@ -14,6 +14,7 @@ A plan for learning this car on the model: from what makes it a Prius down to wh
 
 - **One learner**: the owner, an engineer and no mechanic. Real numbers, and no points, streaks, badges, or mascots.
 - **The same eight steps, in 10 to 20 minutes**: two questions from memory, predict, turn it in the model, name the rule, break it, check it on the real car or in logged drives, say how sure each fact is, keep it.
+- **Say what's usual, each time.** The learner may know nothing about cars, so a lesson says what one would expect here, or how an ordinary car does it, before it shows how this one does. And it says plainly when something is standard: "this is in every car". `go run ./cmd/parts why <part>` has it for each part, `why -unusual` for all that's special, and each `why/<system>/README.md` for the whole.
 - **A prediction comes before each reveal**, and can't be skipped.
 - **Never teach a guess.** Shapes graded `rough` or `show`, and sizes whose basis is a guess, may be seen with a label. No question and no card is about them.
 - **At most three Anki cards a lesson**, in a deck of their own. They ask to produce the answer, with a render as the picture.

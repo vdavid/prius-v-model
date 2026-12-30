@@ -4,6 +4,8 @@ Three jobs for the feet: go, stop, and stay. **The brake pedal is also a measuri
 
 The parking brake is a pedal too, so there's no lever between the seats, where the battery is.
 
+- **Compared, usual for hybrids**: They look like any automatic's pedals. But the brake pedal mostly sends a wish to a computer, where in an ordinary car the foot itself pushes the fluid. (likely)
+
 ## The brake
 
 - `brake-pedal-bracket`: holds the pedal, stiff in the direction of the foot, since any bend feels like a weak brake. (likely)
@@ -12,7 +14,9 @@ The parking brake is a pedal too, so there's no lever between the seats, where t
 - `brake-pedal-pin`, `brake-pedal-pin-clip`: tie the pedal to the booster's rod, and stay in by a clip. (likely)
 - `brake-pedal-spring`: brings the pedal back up. (likely)
 - `brake-stroke-sensor`: tells how far the pedal is pressed. Two signals in one, so that they check each other. (likely)
+  - **Compared, usual for hybrids**: An ordinary car needs only a switch for the stop lamps. Here a computer has to know how hard, so that it can share the work with the motor. (likely)
 - `brake-stroke-lever`: hands the pedal's movement to the sensor. (likely)
+  - **Compared, usual for hybrids**: Ordinary cars have none. (likely)
 - `brake-stroke-sensor-nut`: holds it. It was set with the pedal at rest, so it shouldn't be loosened. (guess)
 - `stop-lamp-switch`: lights the rear when the pedal leaves it. (likely)
 - `brake-pedal-top-bolt`: ties the bracket to the cowl as well, so that it can't tilt. (likely)
@@ -20,12 +24,14 @@ The parking brake is a pedal too, so there's no lever between the seats, where t
 ## The accelerator
 
 - `accelerator-pedal`: only a wish. No cable goes from it, and the computer decides what engine and motor do. (likely)
+  - **Compared, standard**: One would expect a cable to the engine. Hardly any car has had one since about 2005. (likely)
 - `accelerator-body`: two sensors read the pedal, so that one broken one can't make the car run off. (likely)
 - `accelerator-bolt`: holds it to the wall. (likely)
 
 ## The parking brake
 
 - `parking-brake-pedal`: a long lever, so that a leg can hold the car on a hill. (likely)
+  - **Compared, usual for Toyota**: Most cars of its age in Europe have a lever between the seats, and newer ones a small switch. A foot pedal is common in America and Japan. (likely)
 - `parking-brake-pedal-bracket`: has the teeth that keep the pedal down, and lets go at the next push. (likely)
 - `parking-brake-pedal-pad`: rubber against slipping. (likely)
 - `parking-brake-pedal-spring`: lifts the pedal, and the cable with it. (likely)

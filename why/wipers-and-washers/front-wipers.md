@@ -2,6 +2,8 @@
 
 A motor that only turns one way, and arms that go to and fro. Rods between them do that: a crank pushes and pulls, like a train's wheel backward. It all hides in the cowl, below the air.
 
+- **Compared, standard**: Like in most cars. (likely)
+
 ## The parts
 
 - `wiper-link`: a tube that keeps both spindles at a fixed distance, and goes in as one piece. (likely)

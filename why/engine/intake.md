@@ -2,6 +2,8 @@
 
 The engine needs clean, cool, measured air, and shouldn't be heard while it breathes. So the way in is long and has odd boxes on it: they aren't storage, they're silencers. The same page has the cooled exhaust gas that goes back in, one of this engine's four main ideas (`known: sae-2009-01-1061`).
 
+- **Compared, standard**: Filter, silencers, throttle, and manifold are like in most cars. Only the loop for cooled exhaust gas is special. (likely)
+
 ## The parts
 
 - `crankcase-hose`: brings fresh air into the engine's inside, where gas leaks past the pistons and would spoil the oil. (likely)
@@ -17,12 +19,16 @@ The engine needs clean, cool, measured air, and shouldn't be heard while it brea
 - `air-inlet`: takes cool air from the front, high enough to stay out of puddles. Its big box silences the low notes. (likely)
 - `air-inlet-bolt`: holds the inlet. (likely)
 - `throttle-body`: the tap for the air. A small motor turns it, since the computer decides how much the engine works, and not the foot alone. (likely)
+  - **Compared, standard**: One would expect a cable from the pedal. Hardly any car has had one since about 2005. (likely)
 - `throttle-plate`: the round flap in it. When its motor has no power, a spring leaves it a bit open, so the engine can limp on. (likely)
 - `throttle-body-bolt`: holds the throttle to the manifold. (likely)
 - `intake-manifold`: splits the air into four equal ways. It's plastic: light, smooth, and it doesn't warm the air. (likely)
 - `intake-manifold-seal`: rubber in a groove, since plastic and aluminum grow differently. (likely)
 - `intake-manifold-bolt`: presses the manifold onto its seals. (likely)
 - `egr-valve`: lets some exhaust back in, as much as the computer wants. The burn gets cooler, and the engine has less suction to fight. (known: sae-2009-01-1061)
+  - **Compared, usual for hybrids**: It sounds odd to feed an engine its own exhaust. Diesels do it, and most petrol engines of its age had no such loop. (likely)
 - `egr-cooler`: cools that gas with coolant first. Cold gas takes less room and lets the spark come earlier. It clogs with soot over the years. (known: sae-2009-01-1061)
+  - **Compared, usual for hybrids**: Most petrol engines of its age had none. In diesels it's common. (likely)
 - `egr-pipe`: the way from the valve to the manifold. (likely)
+  - **Compared, usual for hybrids**: Ordinary petrol engines have no pipe from the exhaust to the intake. (likely)
 - `egr-pipe-bolt`, `egr-valve-bolt`: hold that pipe at its two ends. (likely)

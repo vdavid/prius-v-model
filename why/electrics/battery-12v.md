@@ -2,9 +2,12 @@
 
 It's small, since it never has to turn an engine. It only wakes up the computers, and holds the voltage while the car sleeps.
 
+- **Compared, usual for hybrids**: One expects it under the hood, big and heavy. Here it's small and sits in the trunk. (likely)
+
 ## The parts
 
 - `battery-12v`: starts the computers. It's a sealed kind with the acid held in felt. (likely)
+  - **Compared, usual for hybrids**: An ordinary one has to turn the engine, which takes hundreds of amperes. This one only switches on computers, so it can be weak for months before anyone notices. (likely)
 - `battery-12v-tray`: carries it, and catches acid before it eats the steel. (likely)
 - `battery-12v-clamp`, `battery-12v-clamp-bolt`, `battery-12v-clamp-nut`: hold it down. Loose, it would fly in a crash and make a short. (likely)
 - `battery-12v-tray-bolt`: holds the tray. (likely)

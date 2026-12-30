@@ -5,3 +5,9 @@ What the car tells whoever opens it, and what it brings along for a bad day. Lab
 Without them, nothing breaks, and somebody may get hurt.
 
 No part of this is modeled yet, so there are no pages below.
+
+## Compared with an ordinary car
+
+- **The same**: tire pressures, airbag warnings, and a few tools.
+- **Extra**: warnings of high voltage, and orange as a sign to keep off. Ordinary cars have neither.
+- **Missing**: probably a spare wheel, as in many new cars (`docs/this-car.md`).

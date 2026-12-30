@@ -2,6 +2,8 @@
 
 One tank with two pumps, for both windows. It sits low, where a heavy thing should be, and its neck comes up to where a hand can reach.
 
+- **Compared, standard**: Like in most cars. (likely)
+
 ## The parts
 
 - `washer-tank`: fills the odd space that's left behind the bumper. (likely)

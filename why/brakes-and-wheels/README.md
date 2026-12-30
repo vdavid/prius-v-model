@@ -14,3 +14,10 @@ If all power fails, the pedal still reaches the wheels through fluid. If the flu
 - [brake-lines.md](brake-lines.md): how the pressure gets there, and what listens to the wheels
 - [pedals.md](pedals.md): where the foot comes in
 - [brake-hydraulics.md](brake-hydraulics.md): the booster and its fluid
+
+## Compared with an ordinary car
+
+- **The same**: discs, pads, calipers, hoses, wheels, ABS sensors.
+- **Missing**: the big round vacuum can behind the brake pedal, and the hand lever between the seats.
+- **Extra**: an electric pump that stores pressure, a sensor that measures the foot, and the drive motor as the first brake.
+- **What one would expect**: that brakes wear out. Here they rust sooner than they wear.

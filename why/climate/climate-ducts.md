@@ -2,6 +2,8 @@
 
 They bring air to faces, glass, and feet. Wide ducts are quiet, so they take any room that's left between beam, meter, and airbag. That's where their odd shapes come from.
 
+- **Compared, standard**: Like in most cars. (likely)
+
 ## The parts
 
 - `air-duct-center`, `air-duct-center-vents`: the short way to the faces. (likely)

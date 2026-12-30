@@ -2,6 +2,8 @@
 
 It covers steel, wires, and airbags. It's also what makes the cabin quiet: soft layers swallow sound that hard ones would throw back. Every cover beside a head is ribbed behind, so that it gives way.
 
+- **Compared, standard**: Like in most cars. (likely)
+
 ## The parts
 
 - `headlining`: a molded, soft ceiling. It hides wires and airbags, and swallows noise. (likely)
@@ -30,3 +32,4 @@ It covers steel, wires, and airbags. It's also what makes the cabin quiet: soft 
 - `inner-mirror`: dims by itself when lamps shine from behind. (likely)
 - `inner-mirror-foot`: glued to the glass, and lets go when a head hits it. (likely)
 - `windshield-camera`: sees lanes, lamps, and cars. It looks through the part that the wipers clean. (likely)
+  - **Compared, standard**: It was rare when this model came out. Every new car in Europe has one by now. (likely)

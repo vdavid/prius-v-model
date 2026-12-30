@@ -6,6 +6,8 @@ A thin painted skin outside, a pressed frame inside, folded together at the edge
 
 The rear door's features below were read off two photos of this very door without its lining. The front one was seen only in a drawing. `likely: door-photos` means that the photos show it, and the reason is ours.
 
+- **Compared, standard**: One would expect a car's door to be watertight. None is. Rain runs through the inside of nearly every car's doors, and out at the bottom. (likely)
+
 ## `front-door`, `rear-door`
 
 The painted skin: it closes the side, and spreads a push from outside into the frame. (likely)
@@ -38,6 +40,7 @@ The door's skeleton. The hinges, the lock, the lifter, the speaker, and the lini
 - **Bigger holes with a rubber plug**: the way for a tool on the line, or for the paint to run out after the dip bath. Then closed against water and noise. (guess; missing)
 - **Two yellow square nuts in the middle**: the lining's armrest is screwed to them, so that a pull on the grip goes into steel. Which screw exactly isn't known. (guess; partly in the model)
 - **Drain slots in the lowest edge**: the door never stays dry inside, so the water needs a way out. When they clog, one hears it slosh, and the door rusts from inside. In our [rain test](../../docs/rain.md), the rear door without them holds several liters and then spills over the inner frame toward the cabin, and one hole empties it. The front door only drains because its fold is drawn as a long open seam. (known: patent-hem-flange; missing)
+  - **Compared, standard**: It looks like a fault that a door has holes at the bottom. Every car's has. (likely)
 - **Thicker second sheet at the hinges and the lock**: an open door is a long lever, and the thin sheet would tear at the bolts. (likely; missing)
 - **Slot in the rear edge**: the striker enters the lock through it. (likely; in the model)
 - **Window frame of one piece with the door**: it presses the seal against the roof at speed, when the air outside sucks at the door. (likely; partly in the model)
@@ -46,6 +49,7 @@ The door's skeleton. The hinges, the lock, the lifter, the speaker, and the lini
 
 A thin plastic sheet, glued over the frame's big holes. It's the real border between rain and cabin: in our [rain test](../../docs/rain.md), the room between it and the lining stays dry. (likely)
 
+- **Compared, standard**: One would expect the inner sheet of steel to be the wall. In most cars it's this bit of plastic. When it comes loose, the carpet gets wet. (likely)
 - **Unbroken line of black, sticky butyl around it**: a gap of a finger's width is enough for a wet carpet. Butyl never dries, so it can be opened and pressed on again. (likely: door-photos; missing)
 - **Its lower edge**: it ends above the drain slot, so that drops fall back into the door. (likely; in the model)
 - **Loose folds**: room for handle cables and wires behind it. (guess; missing)
@@ -55,6 +59,7 @@ A thin plastic sheet, glued over the frame's big holes. It's the real border bet
 
 The steel plate that the window's scissors turn on. It hands the glass's weight, and the motor's push, to the inner frame. (likely)
 
+- **Compared, usual for Toyota**: Two crossing arms are the older way. In many newer cars, cables pull the glass along one or two rails, which is lighter. (likely)
 - **Arms that reach out to its bolts**: bolts far apart keep it from twisting when the glass jams. The metal between them isn't needed. (likely; partly in the model)
 - **Same plate in front and rear doors**: one part number, so one tool. (known: catalog; in the model)
 
@@ -62,6 +67,7 @@ The steel plate that the window's scissors turn on. It hands the glass's weight,
 
 The long arm that lifts the glass. (likely)
 
+- **Compared, usual for Toyota**: Lifters with cables have none. (likely)
 - **Toothed sector at its short end**: the motor's small wheel pushes far from the pivot, so a small motor can lift heavy glass, slowly. (likely; in the model)
 - **Only a piece of a gear wheel**: the arm turns less than half a turn, so the rest of the wheel would be dead weight. (likely; in the model)
 - **Long hole and raised edges in the arm**: less weight in the middle, and stiffness at the edges, where the bending is. (likely: door-photos; partly in the model)
@@ -70,6 +76,7 @@ The long arm that lifts the glass. (likely)
 
 The second half of the scissors. One arm alone would tilt the glass. Two that cross keep it level all the way. (likely)
 
+- **Compared, usual for Toyota**: Lifters with cables have none. (likely)
 - **Pivot in the middle of the main arm**: both arms' ends then always stay at the same height. (likely; in the model)
 - **Two halves riveted on both sides of the main arm**: it has to pass through it, and each half stays in one piece of flat steel. (likely; in the model)
 - **Row of holes**: the photo shows them, and nobody says why. Less weight, or places for other cars' windows. (unknown; missing)
@@ -85,6 +92,7 @@ The rail that the glass stands on. The arms' rollers run along it while the scis
 
 It stays on the door, and guides the crossing arm's lower end. Without it, the scissors would fold sideways. (likely)
 
+- **Compared, usual for Toyota**: Lifters with cables have none. (likely)
 - **Bolted at a slight slant that can be changed**: that's how the window's tilt is adjusted. (guess; missing)
 
 ## `front-door-window-motor`, `rear-door-window-motor`
@@ -264,4 +272,5 @@ The door is its box: a cone needs a closed room behind it, or front and back can
 - `front-door-window-key`, `rear-door-window-key`: one pulls it up to close. A knee or a child that leans on it can then only open the window, and never shut it on somebody. (likely)
 - `front-door-courtesy-lamp`: lights the ground where one steps out, and warns those who come from behind. (likely)
 - `rear-door-sunshade`: a net against the sun, for the children behind. (likely)
+  - **Compared, unusual**: One usually buys it as an extra, or finds it in dearer cars. (likely)
 - `front-door-window`, `rear-door-window`: view, air, and a way out. It breaks into small blunt crumbs, since it's hardened. (likely)

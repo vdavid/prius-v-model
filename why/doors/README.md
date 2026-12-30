@@ -9,3 +9,8 @@ Without it: no way in, a body that folds in a side crash, and a cabin full of wi
 - [doors.md](doors.md): the side doors. Read this one to see how the others could be
 - [tailgate.md](tailgate.md): the same ideas, but hanging from the top, so it needs struts
 - [mirrors.md](mirrors.md)
+
+## Compared with an ordinary car
+
+- **The same**: nearly all of it. Even what seems strangest, that rain runs through the doors, is standard.
+- **Usual for Toyota**: the window goes up and down on crossing arms. Many others use cables.

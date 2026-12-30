@@ -12,3 +12,10 @@ Four ideas shape nearly every part here, all of them from Toyota's own paper on 
 How the assemblies work together: air comes in through the filter ([intake](intake.md)), meets fuel, and is lit by the plugs ([spark-plug-area](spark-plug-area.md)). It pushes the pistons ([engine-core](engine-core.md)), and leaves by the [exhaust](exhaust.md). [Oil](oil.md) keeps metal off metal, and [cooling](cooling.md) carries away what would melt it.
 
 Without it, the car drives a few kilometers on its battery, and stops.
+
+## Compared with an ordinary car
+
+- **The same**: four cylinders, pistons, valves, chain, plugs, oil. Any engine mechanic feels at home.
+- **Missing**: the belt with all that hangs on it (alternator, belt-driven water pump and compressor), the starter, and the teeth for it. Electric machines elsewhere do these jobs.
+- **Extra**: cooled exhaust gas goes back in, and an exchanger takes heat out of the exhaust. A thrifty engine warms up too slowly by itself.
+- **Different**: it's weaker than the ordinary engine of the same size, on purpose. One would expect that to be a flaw. The motor fills the gap.

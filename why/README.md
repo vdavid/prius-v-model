@@ -25,9 +25,11 @@ The car's own order, from what drives it to what makes it nice to sit in:
 
 ## An assembly's file
 
-First, in a few sentences, the idea behind it. Then the parts, in either form:
+First, in a few sentences, the idea behind it, and how the whole compares with other cars. Then the parts, in either form:
 
 ```md
+- **Compared, standard**: one would expect a car's door to be watertight. None is. (likely)
+
 ## `front-door-check-strap`, `rear-door-check-strap`
 
 It holds the door at half open and full open, so that wind or a slope doesn't slam it. (likely)
@@ -49,6 +51,15 @@ It holds the door at half open and full open, so that wind or a slope doesn't sl
     - `guess`: it makes sense, and nobody said so.
     - `unknown`: it's there, on a photo, and we don't know why. **Write these down too.** They're questions for a mechanic.
 - **A feature also says if our model has it**: `in the model`, `partly in the model`, or `missing`. So `go run ./cmd/parts why -missing doors` is a list of what to build next, with the reason for each.
+- **`Compared, …` says how other cars do it**, since nobody finds a thing interesting who doesn't know what's usual. Above all parts it's about the assembly, right below a part's purpose about that part, and indented below a feature or a small part about just that one. It ends with how sure it is, too.
+    - `standard`: like in most cars. **Say so where one might wonder**, and what one would expect: that rain runs through a door sounds special, and isn't.
+    - `usual for hybrids`: most hybrids have it, and ordinary cars don't.
+    - `usual for Toyota`: Toyota does it so, or did, and many others don't. The power split is one.
+    - `unusual`: few cars have it, hybrids or not.
+    - All but `standard` need a sentence on how an ordinary car does it, and what one would expect here. Write it for somebody who knows nothing about cars. "Ordinary" is a petrol car of the same size and age.
+    - **A part without a comparison counts as standard**, so look at each once before you leave it out. Bolts, clips, clamps, and hoses are standard, on a special part too.
+    - `go run ./cmd/parts why -unusual` lists all that isn't standard.
+- **Each system's `README.md` has "Compared with an ordinary car"**: what's the same, what's missing, what's extra, and why.
 - **No sizes, numbers, torques, joints, or orders of removal.** They're in `parts/`. If a size matters, say what it does ("thinner in the middle"), and refer to the part.
 
 **A reason that surprises you also goes into [docs/oddities.md](../docs/oddities.md)**, with what one would expect instead, and whether it's standard in other cars.

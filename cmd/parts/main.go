@@ -28,7 +28,7 @@ const usage = `Usage, from the repo's root:
   go run ./cmd/parts check
   go run ./cmd/parts status [-json]
   go run ./cmd/parts looks [assembly or part …]   (-set part -grade good -photo … -why …)
-  go run ./cmd/parts why front-door-inner-frame   (-missing or -open, for all or for the assemblies named)
+  go run ./cmd/parts why front-door-inner-frame   (-missing, -open, or -unusual, for all or for the assemblies named)
   go run ./cmd/parts sizes find 43512-42050     (more: sizes -help, and docs/part-sizes.md)
 
 import   fetches the catalog's pages into private/, one every 2.5 seconds, and builds private/catalog.sqlite.
@@ -39,7 +39,7 @@ fmt      lays out the files of parts/, or only those named, the same way each ti
 check    validates parts/, why/, and imports/. Run it before each commit.
 looks    which parts lack a detail that every part of their kind has (docs/looks.md), and writes grades for looks.
 why      all that we know about a part, from all places at once, and first of all what it's for. -missing lists the
-         features with a reason that our model lacks, and -open what nobody knows for sure. why/README.md
+         features with a reason that our model lacks, and -open what nobody knows for sure, and -unusual what other cars don't have. why/README.md
 status   how many named parts are found, listed, and modeled, how true they are, and what moves.
 `
 

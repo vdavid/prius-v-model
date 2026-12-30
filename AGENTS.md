@@ -47,7 +47,7 @@ A parts list and a 3D model of a 2019 Toyota Prius Plus (ZVW40, seven seats, lit
 - **Every fact has a source** from `parts/sources.json`.
 - **Any source that lets you in is fine, without asking David**: shops, makers, papers, forums, CAD sites. He said to get data from anywhere. Ask him only when it needs money, a new account, or his own hands.
 - **Fetch gently**: one request at a time, two seconds apart, each page once. When a site says no (robots.txt, 403, 429), stop there and use another source.
-- **Each notch and bend has a reason. Write it into `why/` when you find it**, with how sure you are, and whether our model has it. "Unknown" is a fine reason to write down. Knowing it also gives a better shape.
+- **Each notch and bend has a reason. Write it into `why/` when you find it**, with how sure you are, whether our model has it, and how an ordinary car does it (or that it's standard). "Unknown" is a fine reason to write down. Knowing it also gives a better shape.
 - **Motion is data in `parts/`.** No animation and no code in the models.
 - **Before you finish, leave it better**: update the docs with what worked, what wasted time, and which sources were good, and turn what you did twice into a tool. Rewrite and prune.
 - Run `go run ./cmd/parts check` and `go test ./...` before each commit. Commit messages say what got better and why. No AI attribution.

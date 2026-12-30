@@ -2,6 +2,8 @@
 
 About a dozen boxes decide what the car does, and talk over a few pairs of wires. They sit where it stays dry and cool, and where the big harnesses pass anyway: behind the driver's knees, behind the glove box, and on the tunnel.
 
+- **Compared, standard**: One might expect one computer. Every car of its age has dozens. Only two or three of these exist because it's a hybrid. (likely)
+
 ## `junction-block`
 
 All 12 V circuits of the cabin start here, each through its own fuse. (likely)
@@ -19,6 +21,7 @@ It runs what makes the car comfortable: locks, windows, lamps, and the warning w
 
 It turns the driver's push on the wheel into current for the motor on the column. (likely)
 
+- **Compared, standard**: Every car with electric steering has one. (likely)
 - **Metal on both sides**: the current for that motor makes heat, and has to get out. (likely; in the model)
 
 ## `airbag-computer`
@@ -35,8 +38,10 @@ One cage holds four boxes, so they go into the car as one, and air can pass betw
 ## The small parts
 
 - `hybrid-computer`: shares out work between engine, motors, and battery. (likely)
+  - **Compared, usual for hybrids**: In an ordinary car, nobody has to decide between two sources of power. (likely)
 - `driving-support-computer`: keeps the distance to the car in front, and brakes when nobody does. (likely)
 - `transmission-computer`: moves the parking lock, since the lever is only a switch. (likely)
+  - **Compared, usual for hybrids**: In an ordinary automatic, the lever's cable pushes the parking lock in. (likely)
 - `gateway-computer`: passes messages between data networks that run at different speeds. (likely)
 - `headlamp-level-computer`: lowers the light when the trunk is full, so that it doesn't blind others. (likely)
 - `wiper-relay`: switches the wipers' motor, which draws more than a small switch can take. (likely)

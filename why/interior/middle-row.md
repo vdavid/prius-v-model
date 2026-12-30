@@ -2,6 +2,8 @@
 
 Three seats that move alone, so that each can give its knees' room to the third row, or lie flat for cargo (`known: toyota-eu-prius-plus-interior`).
 
+- **Compared, standard**: A five-seat car has a bench here. Three single seats that slide are common in cars with seven. (likely)
+
 ## The parts
 
 - `middle-seat-rails`, `middle-seat-slide-bar`: let the seat slide, for the third row's knees and for getting in. (likely)
@@ -15,5 +17,6 @@ Three seats that move alone, so that each can give its knees' room to the third 
 - `middle-headrest`: goes down, so the driver sees past it. (likely)
 - `middle-belt-reel`, `middle-belt`, `middle-belt-guide`: the belt for the outer seats. (likely)
 - `middle-belt-center-reel`, `middle-belt-center`: it comes from the roof, since the middle seat has no pillar beside it. (likely)
+  - **Compared, standard**: One expects it to come out of the seat. From the roof is common where the seats fold one by one. (likely)
 - `middle-buckle`: holds the belt's tongue. (likely)
 - `middle-buckle-hook`: the roof belt's lower end hooks in here, and comes off when the seat is folded. (likely)

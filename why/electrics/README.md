@@ -8,3 +8,10 @@ One wire goes to each lamp or motor, and the body's steel is the way back.
 
 - [battery-12v.md](battery-12v.md), [bay-electrics-and-fluids.md](bay-electrics-and-fluids.md), [floor-cable.md](floor-cable.md), [computers.md](computers.md)
 - Not modeled yet: wiring, airbags' sensors, the locks' radio, cameras
+
+## Compared with an ordinary car
+
+- **The same**: 12 V, fuses, relays, horns, and dozens of computers.
+- **Missing**: alternator and starter. That's what one would look for first.
+- **Different**: the battery is small, and in the trunk.
+- **Extra**: thick cables under the floor, and a computer that decides who drives the car.

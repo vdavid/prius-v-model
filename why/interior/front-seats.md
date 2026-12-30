@@ -2,6 +2,8 @@
 
 A seat holds a person in place for hours, and for a tenth of a second in a crash. The belt's lower ends are tied to it, so its rails have to carry tons.
 
+- **Compared, standard**: Like in most cars. (likely)
+
 ## The parts
 
 - `front-seat-rails`: let the seat slide, and hook into each other so that they can't be pulled apart. (likely)

@@ -2,6 +2,8 @@
 
 The tank's strange shape is what's left between floor, exhaust, axle, and seats. It hangs in two bands, a sheet of metal shields it from the exhaust, and the pump sits inside, where petrol cools and quiets it.
 
+- **Compared, standard**: A petrol car like any other. One might expect something special in a hybrid, and there's nothing. (likely)
+
 ## The parts
 
 - `fuel-tank`: holds the petrol. Its dents and steps stiffen it, slow the sloshing, and make room for its neighbors. (likely)
@@ -47,6 +49,8 @@ The tank's strange shape is what's left between floor, exhaust, axle, and seats.
 - `fuel-vapor-line`: vapor to the engine, which burns it. (likely)
 - `fuel-line-holder`, `fuel-line-holder-front`, `fuel-line-holder-rear`, `fuel-line-holder-bay`: keep the lines apart and off the floor, so they don't chafe. (likely)
 - `fuel-lid-lever`: opens the lid from inside, so nobody else can. (likely)
+  - **Compared, usual for Toyota**: In many European cars one pushes on the lid itself, and the central lock guards it. A lever at the driver's feet is common in Japanese cars. (likely)
 - `fuel-lid-pin`: holds the lid shut until the cable pulls it back. (likely)
 - `fuel-lid-retainer`: holds the pin in the body's sheet. (likely)
 - `fuel-lid-cable`: brings the lever's pull to the pin. (likely)
+  - **Compared, usual for Toyota**: Elsewhere a small electric pin does this. (likely)

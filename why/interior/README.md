@@ -9,3 +9,10 @@ In a crash, all of it is one machine. The belt tightens, holds, and then gives w
 - In front: [dashboard.md](dashboard.md), [steering-wheel.md](steering-wheel.md), [console.md](console.md)
 - Seats and belts: [front-seats.md](front-seats.md), [middle-row.md](middle-row.md), [rear-row.md](rear-row.md)
 - Around: [cabin-trim.md](cabin-trim.md), [load-floor.md](load-floor.md)
+
+## Compared with an ordinary car
+
+- **The same**: seats, belts, airbags, and trim.
+- **Missing**: a gear lever and a parking brake between the seats, and a key to turn.
+- **Different**: the instruments are in the middle, the shift lever springs back, and P is a button.
+- **Compared with other seven-seaters**: standard seats, in a car that's lower and shorter than most of them.

@@ -2,6 +2,8 @@
 
 The lid over the camshafts, and what lights the fire. Each cylinder has its own coil right on its plug. So there's no long high-voltage cable, which would lose energy and disturb the radio.
 
+- **Compared, standard**: One coil on each plug is what most cars have had since about 2000. Before that, one coil fed all plugs through long cables. (likely)
+
 ## The parts
 
 - `spark-plug`: a spark across a gap lights the fuel. Its long thread leaves room for cooling water around it, and its thin iridium tip needs less voltage. (likely)

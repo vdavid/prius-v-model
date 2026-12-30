@@ -4,11 +4,14 @@
 
 **The steering** has an electric motor on the column, inside the car, where it's dry. It uses power only when somebody steers.
 
+- **Compared, standard**: Struts in front and a twisting beam behind are what most cars of this size have. Any workshop knows it. (likely)
+
 ## Steering
 
 - `steering-wheel`: big enough that hands can turn it even without the motor's help. (likely)
 - `steering-column-housing`: holds the shaft. It folds together in a crash, so it doesn't hit the driver. (likely)
 - `steering-column-motor`: helps to steer, more when parking, and less at speed. (known: toyota-eu-prius-plus-chassis)
+  - **Compared, standard**: One might expect a pump and oil, as in older cars. Nearly all new cars have a motor. A hybrid can't do without, since its engine stands still so often. (likely)
 - `steering-column-lever`: sets the wheel's height and distance, and locks it. (likely)
 - `steering-column-shaft`: carries the turn, and twists a tiny bit inside, which tells the motor how much to help. (likely)
 - `steering-intermediate-shaft`: two universal joints lead the turn around the pedals and the engine. It's made stiff, for a direct feel. (known: toyota-eu-prius-plus-chassis)
@@ -39,6 +42,7 @@
 - `front-strut-rod`: polished, since a seal slides on it. It's thick, because it also carries the wheel's sideways push. (likely)
 - `front-strut-rod-nut`, `front-strut-mount-nut`: hold the strut's top. (likely)
 - `front-strut-mount`: rubber between strut and body. The spring's push goes past it, so the rubber could be tuned for the shock absorber alone. (known: toyota-eu-prius-plus-chassis)
+  - **Compared, standard**: Simpler cars lead spring and shock absorber through the same rubber. Two ways are common in better ones. (likely)
 - `front-strut-bearing`: the whole strut turns with the steering, and this lets it. (likely)
 - `front-spring-seat`: hands the spring's push to the body, and holds the boot that keeps the rod clean. (likely)
 - `front-spring`: carries the car's weight. A steel wire that's twisted along its length. (likely)
@@ -55,6 +59,7 @@
 ## Behind
 
 - `rear-axle-beam`: two arms and a beam that's open on one side. It's stiff for bending and soft for twisting, so each wheel can move a bit alone. (likely)
+  - **Compared, standard**: One might expect each wheel to hang by itself. Dearer cars do that. The beam is cheap, light, and flat, and most cars of this size have it. (likely)
 - `rear-axle-bushing`: rubber set at an angle, so that the axle doesn't steer by itself when it's pushed in a curve. (known: toyota-eu-prius-plus-chassis)
 - `rear-axle-bolt`: the hinge that the whole rear axle swings on. (likely)
 - `rear-spring`: carries the rear, and up to seven people. It stands inside of the beam, low, so the load floor stays free. (known: toyota-eu-prius-plus-chassis)

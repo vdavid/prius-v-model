@@ -2,6 +2,8 @@
 
 A maze of plastic behind the dashboard. **All air is cooled first and warmed after**, since cooling takes the water out. That's why dry windows need the air conditioning in winter, too.
 
+- **Compared, standard**: Cool first, warm after: every car with air conditioning does it so. (likely)
+
 ## `heater-box`
 
 It holds both radiators and the flaps, and guides the air past them. (likely)
@@ -17,6 +19,7 @@ It holds both radiators and the flaps, and guides the air past them. (likely)
 - `heater-core`: a small radiator with the engine's hot coolant. (likely)
 - `heater-core-grommet`: seals the pipes' holes in the wall to the engine. (likely)
 - `electric-heater`: warms at once, while the engine is still cold. (likely)
+  - **Compared, usual for hybrids**: An ordinary petrol engine wastes enough heat to do without. Many diesels have one too, for the same reason: they waste too little. (likely)
 - `temperature-flap`: mixes cold and warm air. That's quicker than changing the water. (likely)
 - `face-flap`, `foot-flap`, `windshield-flap`: decide where the air goes. (likely)
 - `temperature-servo`, `temperature-servo-gear`: move the mixing flap, slowly and exactly. (likely)

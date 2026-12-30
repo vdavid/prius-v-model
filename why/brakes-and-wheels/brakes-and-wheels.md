@@ -4,10 +4,13 @@ A brake is a heater. It turns the car's motion into heat, within seconds, and th
 
 **The front brakes are bigger**, since a braking car leans on its front wheels. The rear discs are thin and solid, and have room for a second, separate brake inside: a small drum for parking.
 
+- **Compared, standard**: At the wheels, it's a car like any other. The difference is how little it's used: the motor does most of the braking, so pads last very long, and rust is the bigger worry. (likely)
+
 ## `front-brake-disc`
 
 It turns with the wheel. The pads squeeze it, and it takes up the heat. (likely)
 
+- **Compared, standard**: Nearly every car has such discs in front. (likely)
 - **Two plates with fins between them**: the turning disc sucks air in at the middle and throws it out at the rim. It has twice the surface, and wind of its own. (likely; in the model)
 - **Hat in the middle**: it brings the disc out beside the caliper, and its thin wall slows the heat on its way to the wheel bearing. (likely; in the model)
 - **Groove where the hat meets the plates**: hot plates grow, and the hat holds them only on one side. A thin neck bends in place of the whole disc, so the plates stay flat. (likely; in the model)
@@ -21,6 +24,7 @@ It turns with the wheel. The pads squeeze it, and it takes up the heat. (likely)
 
 Two brakes in one part: a flat disc for the pedal, and a drum inside its hat for parking. (likely)
 
+- **Compared, standard**: There are two common ways: a small drum inside the disc, as here, or a rear caliper that the cable pulls. (likely)
 - **One solid plate**: the rear wheels brake less, so there's less heat. It saves weight and money. (likely; in the model)
 - **Deep hat with a turned inner wall**: that wall is the parking brake's drum. (likely; in the model)
 - **Hole with a rubber plug**: a screwdriver goes in to turn the parking brake's star wheel. (likely; in the model)
@@ -50,6 +54,7 @@ Thin plates between piston and pad. A pad on a disc is like a bow on a string, a
 
 A steel tongue that touches the disc when the lining is nearly gone. It screams, so nobody can overlook it. (likely)
 
+- **Compared, standard**: One would expect a lamp in the dashboard. Many European cars have a wire in the pad for that. A squealing tongue is the cheap way, and just as common. (likely)
 - **Bent toward the disc, a bit less than the lining is thick**: its length is the wear limit. (likely; in the model)
 - **It drags behind its foot, as the wheel turns forward**: so the pad with it belongs to one side of the car. (guess; missing)
 
@@ -169,6 +174,7 @@ The only part that touches the road. It carries the car on air, and its rubber h
 - **Small bridges in the grooves**: when they're level with the tread, the tire is done. (likely; missing)
 - **Tall sidewall**: it's a spring, and saves the rim from curbs. (likely; in the model)
 - **Low resistance to rolling**: Toyota chose tires for this car that lose less than the ones on the ordinary Prius. (known: toyota-eu-prius-plus-interior; missing)
+  - **Compared, usual for hybrids**: An ordinary car's tires are chosen more for grip and comfort. (likely)
 
 ## `wheel-summer`, `wheel-winter`
 
@@ -184,6 +190,7 @@ It holds the tire, and is one of the heaviest parts that the springs have to fol
 
 It makes a wheel for cooling into a wheel for low drag: flatter outside, with smaller holes. (known: toyota-eu-prius-plus-interior)
 
+- **Compared, unusual**: One expects plastic covers on cheap steel wheels, and here one sits on an alloy wheel. Alloy wheels are usually there to be seen, and this cover is there for the air. (likely)
 - **Smaller openings than the wheel behind it**: turning spokes stir the air. (likely; in the model)
 
 ## `parking-brake-shoe-front`, `parking-brake-shoe-rear`

@@ -2,6 +2,8 @@
 
 In this car it's the roof of the hybrid battery. It has to carry an elbow, hide a high-voltage box, and let air get to it.
 
+- **Compared, unusual**: In most cars, it holds the gear lever and the parking brake. Neither is here. It's the lid over the hybrid battery. (likely)
+
 ## The parts
 
 - `console-top`: closes the front, and holds a cup. (likely)
@@ -9,6 +11,7 @@ In this car it's the roof of the hybrid battery. It has to carry an elbow, hide 
 - `console-mode-panel`: shows the driving modes in one place. (likely)
 - `console-mode-switch`: one switch for three keys. (likely)
 - `console-key-ev`: asks for battery only, for a quiet street. (likely)
+  - **Compared, usual for hybrids**: An ordinary car can't switch its engine off and drive on. (likely)
 - `console-key-eco`: makes the accelerator gentler, and saves on the climate. (likely)
 - `console-key-pwr`: makes the accelerator sharper. The car doesn't get stronger. (likely)
 - `console-lid`: an armrest and a lid. (likely)

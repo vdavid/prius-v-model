@@ -23,6 +23,7 @@ func runWhy(args []string) error {
 	root := fs.String("root", ".", "the repo's root")
 	missing := fs.Bool("missing", false, "list the features with a reason that our model lacks, of all assemblies or of those named")
 	open := fs.Bool("open", false, "list what nobody knows for sure: purposes and features marked guess or unknown")
+	unusual := fs.Bool("unusual", false, "list all that isn't standard, and how an ordinary car does it")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -31,11 +32,15 @@ func runWhy(args []string) error {
 	if problems = append(problems, more...); len(problems) > 0 {
 		return fmt.Errorf("run check first: %s", problems[0])
 	}
+	if *unusual {
+		listUnusual(book, fs.Args())
+		return nil
+	}
 	if *missing || *open {
 		return listReasons(book, fs.Args(), *missing, *open)
 	}
 	if fs.NArg() == 0 {
-		return fmt.Errorf("name a part, such as `why front-door-inner-frame`, or use -missing or -open")
+		return fmt.Errorf("name a part, such as `why front-door-inner-frame`, or use -missing, -open, or -unusual")
 	}
 	for i, id := range fs.Args() {
 		if i > 0 {
@@ -57,6 +62,45 @@ func markOf(m why.Mark) string {
 		text += "; " + m.Model
 	}
 	return "(" + text + ")"
+}
+
+// comparedOf says it in one line. Without a comparison it's standard.
+func comparedOf(c *why.Compared) string {
+	if c == nil {
+		return "standard: like in most cars"
+	}
+	return strings.TrimSpace(strings.TrimSuffix(c.Kind+": "+c.Text, ": ")) + " " + markOf(c.Mark)
+}
+
+// listUnusual starts with the most special.
+func listUnusual(book *why.Book, names []string) {
+	in := func(file string) bool {
+		return len(names) == 0 || slices.Contains(names, strings.TrimSuffix(filepath.Base(file), ".md"))
+	}
+	for _, kind := range []string{"unusual", "usual for hybrids", "usual for Toyota"} {
+		var out []string
+		add := func(what string, c *why.Compared) {
+			if c != nil && c.Kind == kind {
+				out = append(out, fmt.Sprintf("  %s: %s %s", what, c.Text, markOf(c.Mark)))
+			}
+		}
+		for _, file := range slices.Sorted(maps.Keys(book.Whole)) {
+			if !in(file) {
+				continue
+			}
+			add(file, book.Whole[file])
+			for _, r := range book.Reasons {
+				if r.File != file {
+					continue
+				}
+				add(strings.Join(r.Parts, ", "), r.Compared)
+				for _, f := range r.Features {
+					add(strings.Join(r.Parts, ", ")+", "+f.Name, f.Compared)
+				}
+			}
+		}
+		fmt.Printf("%s (%d)\n%s\n", kind, len(out), strings.Join(out, "\n"))
+	}
 }
 
 func listReasons(book *why.Book, names []string, missing, open bool) error {
@@ -156,8 +200,15 @@ func tell(root string, list *partslist.List, book *why.Book, id string) error {
 		for _, s := range r.Sources {
 			used[s] = true
 		}
+		fmt.Printf("  Compared with other cars, %s\n", comparedOf(r.Compared))
+		if whole := book.Whole[r.File]; whole != nil {
+			fmt.Printf("  Its assembly, %s\n", comparedOf(whole))
+		}
 		for _, f := range r.Features {
 			fmt.Printf("  - %s: %s %s\n", f.Name, f.Text, markOf(f.Mark))
+			if f.Compared != nil {
+				fmt.Printf("    compared with other cars, %s\n", comparedOf(f.Compared))
+			}
 			for _, s := range f.Sources {
 				used[s] = true
 			}

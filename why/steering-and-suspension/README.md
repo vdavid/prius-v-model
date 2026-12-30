@@ -7,3 +7,9 @@ Its job is to keep four patches of rubber pressed on the road, and to point the 
 Without it the car would jump off the road at each bump, and nobody could steer or brake it.
 
 - [steering-and-suspension.md](steering-and-suspension.md). The drive shafts are in [the drivetrain](../drivetrain/drive-shafts.md)
+
+## Compared with an ordinary car
+
+- **The same**: nearly all of it. Struts, a rear beam, a rack, and rubber joints are standard for cars of this size.
+- **Missing**: the steering's oil pump. That's standard by now, too.
+- **Extra**: at speed, the drive motor pushes a bit more or less to calm the nodding of the body (`known: toyota-eu-prius-plus-chassis`). An ordinary engine is too slow for that. Nothing to see: it's only software.

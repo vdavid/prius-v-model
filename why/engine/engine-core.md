@@ -6,6 +6,8 @@ A fire pushes a piston down, a rod and a crank turn that into rotation, and a ch
 
 **How to read a casting.** Thick where a bolt pulls or a bearing sits, thin elsewhere, with ribs between the two. A flat machined face is always a joint. A round bump is a hole's or a bolt's wall. Whatever is rough was never touched after casting, since nothing meets it.
 
+- **Compared, usual for hybrids**: The metal is that of an ordinary engine, and most of it is standard. But an ordinary one is built to be strong by itself. This one gives up strength for thrift, has no belt, and no teeth for a starter. (likely)
+
 ## `cylinder-block-casting`
 
 The engine's backbone. It holds the bores in line with the crank, and carries water and oil through its walls. (likely)
@@ -15,6 +17,7 @@ The engine's backbone. It holds the bores in line with the crank, and carries wa
 - **Only a thin wall between two bores**: the engine gets short, and fits across the car. The price: it can't be bored out for a second life. (likely: toyota-club-zr; in the model)
 - **Water room open at the top**: the mold is a steel tool that has to be pulled out upward. That makes the casting quick and cheap. (likely: toyota-club-zr; in the model)
 - **Crank a bit beside the bores' middle**: when the fire pushes hardest, the rod stands nearly upright. So the piston leans less on the wall, and there's less friction and wear. (known: toyota-club-zr; in the model)
+  - **Compared, standard**: One would expect the crank right below the bores. That was the rule for a century, and many new engines have this shift. (likely)
 - **Ribs and a diamond net outside**: a flat wall would sound like a drum. They also stiffen it toward the transaxle. (likely; partly in the model)
 - **Wide flange at the flywheel's end**: engine and transaxle become one stiff beam, which hangs in its mounts and doesn't hum. (likely; in the model)
 - **Walls that reach below the crank's middle**: they stiffen the block where the crank tries to bend it. (likely; in the model)
@@ -74,6 +77,7 @@ Three springy rings between piston and bore. (likely)
 - **A gap in each**: a ring has to open to get into its groove, and to grow when it's hot. (likely; in the model)
 - **Gaps that look in different directions**: gas would find a straight way otherwise. (likely; in the model)
 - **Weak springs**: a hybrid's engine turns slowly at full power, so its bores stay cooler and rounder. Less tension is enough, and that saves friction. (known: sae-2009-01-1061; missing)
+  - **Compared, usual for hybrids**: An ordinary engine turns faster and gets hotter, so its rings have to press harder. (known: sae-2009-01-1061)
 - **Oil ring of two thin steel bands and a spring**: they follow a bore that isn't quite round. (likely: toyota-club-zr; missing)
 
 ## `piston-pin`
@@ -118,6 +122,7 @@ It seals three things at once, a few millimeters apart: fire, water, and oil. It
 A frame that carries both camshafts. (likely)
 
 - **A part of its own, and not cast with the head**: the head is then easier to cast and machine. The price is one more joint that has to be sealed. (known: toyota-club-zr; in the model)
+  - **Compared, usual for Toyota**: Many makers cast these bearings into the head itself. (likely)
 
 ## `camshaft-intake`, `camshaft-exhaust`
 
@@ -127,6 +132,7 @@ Shafts with egg-shaped bumps. They turn once for two turns of the crank, since e
 - **Gentle ramps on each lobe**: the valve is set down softly. (likely; in the model)
 - **Hollows in the lobes' sides**: for a roller, the valve can be opened faster that way. If they're here isn't known. (unknown; missing)
 - **Lower lobes than in the ordinary engine**: it needs less air, and a smaller lift costs less friction. An owner measured the difference, and the reason is ours. (guess; in the model)
+  - **Compared, usual for hybrids**: The ordinary version of this engine opens its valves further, to get more air. (guess)
 - **Toothed wheel at the far end**: a sensor sees where the camshaft stands. Its teeth are of different length, so the computer knows at once which cylinder is next. (likely; in the model)
 - **Hexagon between two lobes**: a wrench holds the shaft for the sprocket's bolt. (likely: toyota-club-zr; missing)
 
@@ -135,9 +141,11 @@ Shafts with egg-shaped bumps. They turn once for two turns of the crank, since e
 It turns the intake camshaft ahead of the chain or back, with oil pressure. (likely)
 
 - **It can close the intake very late**: that's the Atkinson cycle. For full power it closes earlier. (known: sae-2009-01-1061; in the model)
+  - **Compared, usual for hybrids**: An ordinary engine shuts the intake soon after the piston's lowest point, to catch all the air it can. One would call it a mistake to push air back out. (known: sae-2009-01-1061)
 - **Four wings in four chambers**: oil on one side or the other pushes them. (likely; in the model)
 - **Pin that locks it when there's no pressure**: at a start it would rattle. (likely; missing)
 - **Only on the intake side**: the ordinary engine has a second one on the exhaust side. (known: toyota-club-zr; in the model)
+  - **Compared, usual for hybrids**: The ordinary version of this engine shifts both camshafts. (known: toyota-club-zr)
 
 ## `camshaft-exhaust-sprocket`
 
@@ -180,6 +188,7 @@ They shut the valve and keep the rocker on its cam. (likely)
 
 It ties the camshafts to the crank. If it breaks, pistons meet valves. (likely)
 
+- **Compared, standard**: Many cars have a toothed belt here that has to be changed. A chain is just as common, and stays. (likely)
 - **Small links**: they enter the teeth softly, which is quieter. (likely; in the model)
 - **Runs in oil, for the engine's life**: that's why the cover seals it in. (likely; in the model)
 - **Colored links**: they mark which tooth goes where when it's put on. (likely; missing)
@@ -238,6 +247,7 @@ It presses oil to all bearings. (likely)
 
 It drives no belt here, since there's none. (likely)
 
+- **Compared, usual for hybrids**: In an ordinary car a belt runs around it, and drives the water pump, the alternator, and the air conditioning. One would expect a belt here, or no pulley. (likely)
 - **Ring on rubber**: the crank is twisted by each shot, and springs back. The heavy ring calms that, or the crank would break one day. That's why it's still there. (likely; in the model)
 - **Grooves for a belt**: they come from the ordinary engine. Why they stayed isn't known. Probably it's the same part, and costs less than a new one. (guess; in the model)
 
@@ -245,8 +255,10 @@ It drives no belt here, since there's none. (likely)
 
 It evens out the four pushes, and carries the damper toward the transaxle. (likely)
 
+- **Compared, usual for hybrids**: An ordinary one is heavy, carries the clutch, and is what the engine lives on between two shots. Here the electric motors do much of that. (likely)
 - **Light, with the weight at the rim**: the generator is on the same line and helps to even out the turning. (guess; in the model)
 - **No ring of teeth**: a usual engine has one for the starter's pinion. Here the generator starts it, through the gears. (likely; in the model)
+  - **Compared, usual for hybrids**: In nearly every other car, a small starter motor bites into such a ring, with the well-known whine. (likely)
 
 ## `crank-sensor-plate`
 

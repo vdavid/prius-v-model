@@ -2,9 +2,12 @@
 
 It takes the foot's push, and turns it into as much pressure as the computer thinks right. Valves inside it can hold, raise, or drop the pressure at each wheel alone. That's one box for the booster, the ABS, and the stability control.
 
+- **Compared, usual for hybrids**: An ordinary car has two things here: a vacuum can that helps the foot, and a separate box of valves for the ABS. (likely)
+
 ## The parts
 
 - `brake-booster`: makes the brake strong, and shares the work with the motor. Without power, the foot still pushes fluid through it to the wheels. (likely)
+  - **Compared, usual for hybrids**: An ordinary one only makes the foot stronger. This one may brake less than the foot asks, since the motor does the rest, and nobody should feel it. (likely)
 - `brake-booster-rod`: the foot's push goes in here. (likely)
 - `brake-booster-boot`: keeps dust off the rod. (likely)
 - `brake-booster-nut`: holds the booster to the wall, from the cabin's side. (likely)

@@ -1,5 +1,7 @@
 # The lamps
 
+- **Compared, standard**: Like on most cars. The LED headlamps were an extra on most cars of its age. (likely)
+
 ## In front
 
 - `headlamp`: a hard, clear cover that's shaped by the wind and not by the light. (likely)
@@ -18,6 +20,7 @@
 - `tail-lamp-clear-field`: the turn signal's window. (likely)
 - `tail-lamp-inside`: bowls and lamps for each job. (likely)
 - `rear-fog-lamp`: only one, beside the traffic, so that nobody takes it for a stop lamp. (guess)
+  - **Compared, standard**: It looks broken when only one side is lit. Many cars in Europe have just one. (likely)
 - `reversing-lamp`: white: it lights the way back, and warns. One is enough. (likely)
 - `high-stop-lamp`: seen through the windows of the car behind, by the one after it. (likely)
 - `rear-reflector`: works without power, on a parked car. (likely)

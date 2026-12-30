@@ -2,6 +2,8 @@
 
 The ditch between hood and windshield. All the rain from the glass ends here. It has to run off to both sides, and must not get into the cabin's air intake, which is in the same place, or onto the engine.
 
+- **Compared, standard**: Every car has this ditch, and in every car it clogs with leaves. (likely)
+
 ## `cowl-tray`
 
 It catches the water, leads it to the sides, and carries the wipers. (likely)

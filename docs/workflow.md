@@ -16,7 +16,7 @@ Bolts, nuts, clips, and seals may already have a shape: `go run ./cmd/factory sh
 
 1. **Note the numbers**: `go run ./cmd/parts status`. You report them again at the end.
 2. **Pick the assembly** in `parts/`. `skeleton` means that nobody wrote its parts down yet.
-3. **Read why it's built the way it is**: `why/<system>/<assembly>.md`, and `go run ./cmd/parts why -missing <assembly>` for the features that our model still lacks. A new assembly gets its page now: the idea behind it, and a line per part. `check` asks for it.
+3. **Read why it's built the way it is**: `why/<system>/<assembly>.md`, and `go run ./cmd/parts why -missing <assembly>` for the features that our model still lacks. A new assembly gets its page now: the idea behind it, how it compares with an ordinary car, and a line per part. `check` asks for it.
 4. **Get its catalog pages**: `go run ./cmd/parts import -details-for 4705 -drawings-for 4705`. The first reads the notes (options and sizes), the second puts the drawings into `private/drawings/`. Pages on disk aren't fetched again.
 5. **Look at the drawings before writing anything.** They show what goes where, how many (`(4)` after a number), what's new each time (a black dot), and what changed in which month. The lists have none of that.
 6. **List the parts**: `go run ./cmd/parts query -section 4705`, then write them into `parts/<system>.json` by [format.md](format.md). One entry for a left and a right part, with both `catalog_groups`. Our own names, and only parts that get modeled: no kits, no labels.

@@ -2,6 +2,8 @@
 
 What's used most is where the thumbs are.
 
+- **Compared, standard**: Airbag, keys, and stalks are like in most cars. (likely)
+
 ## The parts
 
 - `wheel-airbag`: the cushion for the driver's chest and head. The horn's switch is under it. (likely)
@@ -16,3 +18,4 @@ What's used most is where the thumbs are.
 - `stalk-lights`: lights and turn signals, for the left hand's fingers. (likely)
 - `stalk-wipers`: wipers and washers, for the right one's. (likely)
 - `stalk-cruise`: keeps the speed. It turns along with the wheel. (likely)
+  - **Compared, usual for Toyota**: Most makers have keys on the wheel for this. Toyota had a small stick of its own for decades. (likely)

@@ -2,6 +2,8 @@
 
 Fluid can't be squeezed, so a push at one end is a push at the other, around any corner. **Steel tube wherever nothing moves, hose only where it has to.** Each wheel has a way of its own from the booster, since the computer brakes each one alone. The tubes run high along the firewall and close under the floor, where stones don't reach.
 
+- **Compared, usual for hybrids**: Tubes, hoses, and sensors are like in most cars. The electric pump isn't. (likely)
+
 ## The parking brake's cables
 
 - `parking-brake-cable-rear-right`, `parking-brake-cable-rear-left`: bring the pull to each rear wheel. A wire in a sleeve can go around the tank and follow the axle. (likely)
@@ -32,6 +34,7 @@ Fluid can't be squeezed, so a push at one end is a push at the other, around any
 ## The pump
 
 - `brake-pump`: makes the pressure and stores it. The engine often stands still, so there's no vacuum to help the foot. (likely)
+  - **Compared, usual for hybrids**: In an ordinary car, the engine sucks air out of a big round can behind the pedal, and that helps the foot. This engine is too often off for that. One hears the pump when the driver's door opens. (likely)
 - `brake-pump-bracket`, `brake-pump-strap`: hold it to the body. (likely)
 - `brake-pump-bush`, `brake-pump-collar`, `brake-pump-cushion`: rubber, since one would hear it buzz when a door opens. The collar keeps the rubber from being crushed. (likely)
 - `brake-pump-nut`, `brake-pump-bracket-nut`, `brake-pump-strap-nut`: hold pump and brackets. (likely)

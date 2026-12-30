@@ -2,6 +2,8 @@
 
 Two small seats that vanish into the floor. That's why this car is longer than the ordinary Prius, and has its battery in front.
 
+- **Compared, standard**: Like in other seven-seat cars: small seats that fold into the floor. Most of those cars are bigger. (likely)
+
 ## The parts
 
 - `third-seat-base`, `third-seat-bolt`: a frame that ties seats and belts to the floor. (likely)

@@ -2,6 +2,8 @@
 
 Hundreds of pressed sheets, joined by thousands of small welds. **A closed box is stiff, and an open one isn't**, so sheets come in pairs, with flanges for the welds. The body was made stiffer to twist than the ordinary Prius', by ties between the front springs, across the rear wheel houses, and around the tailgate's opening (`known: toyota-eu-prius-plus-chassis`).
 
+- **Compared, standard**: Nearly every car is built like this. Only off-road cars and trucks still have a separate frame below. (likely)
+
 ## `body-shell-frame`
 
 It ties axles, engine, seats, and people together, and it's what a crash is about. (likely)

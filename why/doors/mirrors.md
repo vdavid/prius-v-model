@@ -2,6 +2,8 @@
 
 They show what the windows can't, and they stand in the wind, so their shape is about noise and drag, too.
 
+- **Compared, standard**: Like on most cars. (likely)
+
 ## The parts
 
 - `door-mirror`: the case that shields the glass from wind and rain. It folds when something hits it, so that neither it nor a passer-by gets the full blow. (likely)
