@@ -184,6 +184,17 @@ This should end up as a working car. So:
 - **A hole's width** is good to half a cube. The place is where the way out is narrowest, so for a crack between two rooms it's in the wall, and not where one would see it drip.
 - **It fills, and doesn't flow**: no pressure, no speed, no air bubbles that move. With `--fill 0.3 --tilt 10,0` it shows where the surface stands when the car's nose is up by 10 degrees. `--video` films it for people, into `private/videos/`, about half a minute each.
 
+## Where does rain go?
+
+`node blender/rain.mjs` rains on the closed car, pours water into the doors' window slots, and lets the evaporator drip, all in 75 seconds. [rain.md](rain.md) says where water stands, gets in, and runs out. **Look there when you build a door, lid, trim around a window, or tray**: one test alone (`rain.mjs front-door-slot`) takes 7 seconds.
+
+- **How it counts**: the leak test's cubes, with water that falls, spreads on what it lands on, fills a hollow to its rim, and spills there. It never climbs, and it never runs dry. So it says where water can get, and not how much of it.
+- **Where it stands is where a drain belongs.** The test then opens a hole of 10 mm in the lowest place, and says what's left.
+- **Gaps under one cube are closed** (2 to 8 mm by test). The front door's lower seam is 2 to 4 mm wide: with cubes of 2 mm it's open, and with 4 mm the door fills up.
+- **What it can't see**: water that clings to an overhang, wind that blows it upward, and seals that press harder than drawn.
+- **It spreads sideways on a slope** within one row of cubes, so a wet place may be a hand's width from the real one.
+- **A new place**: add it to `blender/rain-systems.mjs`, with a box, what to pour onto, and boxes that have to stay dry. Moved the glass or the skin? It says when there's nothing to pour onto.
+
 ## Does it weigh what it should?
 
 `node blender/weigh.mjs` weighs the whole car in 12 seconds and writes [weights.md](weights.md): what's off from a published weight, and what's drawn solid. `--part front-hub` shows one part, body by body. **Look for your parts there after a build**: a muffler of 35 kg is a solid one.
