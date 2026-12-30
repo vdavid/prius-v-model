@@ -1,0 +1,382 @@
+/**
+ * Pours a fluid into the model, and sees where it gets: leaks, what blocks it, and how much fits in.
+ *
+ *   node blender/leaks.mjs                          # every system, four at a time, and docs/leaks.md with all that's wrong
+ *   node blender/leaks.mjs engine-coolant           # one. Names are in leak-systems.mjs, and `cylinders` is the valves' and pistons' test
+ *   node blender/leaks.mjs intake-air --pictures    # also draws them: renders/leaks.webp, and single ones in .out/leaks/
+ *   node blender/leaks.mjs engine-oil --fill 0.3 --tilt 10,0    # how high it stands when 30% full, nose up by 10 degrees and leaning left by 0
+ *   node blender/leaks.mjs --with cooling         # every system that runs through this assembly
+ *   node blender/leaks.mjs --voxel 2                # smaller cubes than each system's own
+ *
+ * How it works, and what it can't see: docs/modeling.md, "Does it hold water?".
+ */
+import { spawn } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { parseArgs } from 'node:util';
+import { CYLINDERS, LATER, SYSTEMS } from './leak-systems.mjs';
+import { follow } from './couplings.mjs';
+import { scene, whole } from './scene.mjs';
+import { Grid, KIND, skin } from './voxels.mjs';
+
+const root = join(import.meta.dirname, '..');
+export const out = join(import.meta.dirname, '.out/leaks');
+const mm = (v) => Math.round(v * 10) / 10;
+export const wanted = (list) => { const tests = list.map((one) => (one.endsWith('*') ? (name) => name.startsWith(one.slice(0, -1)) : (name) => name === one)); return (name) => tests.some((test) => test(name)); };
+const bounds = (points) => { const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let i = 0; i < points.length; i++) { const k = i % 3; if (points[i] < lo[k]) lo[k] = points[i]; if (points[i] > hi[k]) hi[k] = points[i]; } return [lo, hi]; };
+/** Which way is down, in the car's axes, with its nose up by `pitch` and leaning to its left by `roll` degrees. */
+export const down = ([pitch = 0, roll = 0] = []) => { const [p, r] = [pitch, roll].map((v) => (v * Math.PI) / 180); return [Math.sin(r) * Math.cos(p), -Math.cos(p) * Math.cos(r), -Math.sin(p)]; };
+
+/** The grid of a system, with all that holds its fluid in it. */
+export async function gridOf(system, voxel = system.voxel) {
+	const { parts } = await scene(system.assemblies, { wants: wanted(system.parts) });
+	const things = whole(parts(system.joints).filter(({ name, material }) => !material.startsWith('fluid-') && !system.without?.includes(name) && !system.ignore?.includes(material)));
+	const boxes = new Map(things.map((one) => [one.name, bounds(one.points)]));
+	const margin = (system.open ?? 20) + 3 * voxel;
+	const low = [0, 1, 2].map((k) => Math.min(...[...boxes.values()].map(([lo]) => lo[k])) - margin), high = [0, 1, 2].map((k) => Math.max(...[...boxes.values()].map(([, hi]) => hi[k])) + margin);
+	const grid = new Grid(low, high, voxel);
+	const thin = [], turned = [];
+	for (const { name, materials, points, index } of things) {
+		const hollow = system.skins?.includes(name) || materials.has('plastic-tank');
+		if (hollow) thin.push(name);
+		if (insideOut(points, index)) turned.push(name);
+		grid.add(name, points, index, { skin: hollow });
+	}
+	return { grid, things, boxes, thin, turned };
+}
+
+/** Whether a closed skin looks inward: its volume, summed up over its faces, is below 0. A skin with open edges can't tell. */
+function insideOut(points, index) {
+	const edges = new Map();
+	const ids = new Map();
+	const id = (i) => { const key = [0, 1, 2].map((k) => Math.round(points[i * 3 + k] * 20)).join(); if (!ids.has(key)) ids.set(key, ids.size); return ids.get(key); };
+	let six = 0;
+	for (let t = 0; t < index.length; t += 3) {
+		const [a, b, c] = [index[t] * 3, index[t + 1] * 3, index[t + 2] * 3];
+		six += points[a] * (points[b + 1] * points[c + 2] - points[b + 2] * points[c + 1]) - points[a + 1] * (points[b] * points[c + 2] - points[b + 2] * points[c]) + points[a + 2] * (points[b] * points[c + 1] - points[b + 1] * points[c]);
+	}
+	if (six >= 0) return false;
+	for (let t = 0; t < index.length; t++) {
+		const [a, b] = [id(index[t]), id(index[t % 3 === 2 ? t - 2 : t + 1])];
+		if (a !== b) { const key = Math.min(a, b) * 4e6 + Math.max(a, b); edges.set(key, (edges.get(key) ?? 0) + (a < b ? 1 : -1)); }
+	}
+	return edges.values().every((sum) => sum === 0);
+}
+
+/** A finer grid around one place, with skins only: a solid's inside takes more than what's nearby. */
+function zoom(things, boxes, at, half, h) {
+	const small = new Grid(at.map((v) => v - half), at.map((v) => v + half), h);
+	for (const { name, points, index } of things) {
+		const [lo, hi] = boxes.get(name);
+		if (at.some((v, k) => v + half < lo[k] || v - half > hi[k])) continue;
+		const near = [];
+		for (let t = 0; t < index.length; t += 3) {
+			let ok = true;
+			for (let k = 0; k < 3 && ok; k++) { const a = points[index[t] * 3 + k], b = points[index[t + 1] * 3 + k], c = points[index[t + 2] * 3 + k]; ok = Math.min(a, b, c) <= at[k] + half && Math.max(a, b, c) >= at[k] - half; }
+			if (ok) near.push(index[t], index[t + 1], index[t + 2]);
+		}
+		small.add(name, points, near, { skin: true });
+	}
+	return small;
+}
+
+/** The same hole in cubes a fifth as big: how wide it really is, and between what. */
+function measured(grid, things, boxes, hole) {
+	const half = Math.min(45, Math.max(12, hole.wide / 2 + 4 * grid.h));
+	const small = zoom(things, boxes, hole.at, half, Math.max(grid.h / 5, half / 60));
+	const within = (i) => grid.middle(i).every((v, k) => Math.abs(v - hole.at[k]) < half - 2 * small.h);
+	const last = (way) => { let end = way[0]; for (const i of way) if (within(i)) end = i; else break; return small.free(grid.middle(end), grid.h); };
+	const [a, b] = [last(hole.inside), last(hole.outside)];
+	if (a < 0 || b < 0 || a === b) return hole;
+	const goal = new Uint8Array(small.size);
+	goal[b] = 1;
+	const fine = small.escape(a, small.clearance(80), goal);
+	return fine ? { ...hole, at: fine.at, wide: fine.wide, between: small.around(fine.at, fine.wide / 2 + 3 * small.h).slice(0, 3) } : hole;
+}
+
+/** Closes each way out of `seed`, one after the other, and lists them. Those between the same parts are one. */
+function leaksFrom(grid, things, boxes, seed, far, open, most = 150) {
+	const found = [];
+	for (let k = 0; k < most; k++) {
+		const hole = grid.escape(seed, far, open);
+		if (!hole) return { found, closed: true };
+		// As wide as the air around: that's no hole, it stands in the open.
+		if (hole.wide >= ((2 * far[0]) / 3 - 1) * grid.h) return { found: [], closed: false };
+		const { at, wide, between = grid.around(hole.at, hole.wide / 2 + 2 * grid.h).slice(0, 3) } = measured(grid, things, boxes, hole);
+		const same = found.find((one) => one.between.toSorted().join() === between.toSorted().join());
+		if (same) (same.spots.push(at), wide > same.wide && Object.assign(same, { at, wide }));
+		else found.push({ at, wide, between, spots: [at] });
+		const id = grid.name('stopper');
+		for (const i of grid.ball(hole.at, hole.wide / 2 + 1.3 * grid.h)) if (!grid.kind[i]) (grid.kind[i] = KIND.PLUG), (grid.part[i] = id), (far[i] = 0);
+	}
+	return { found, closed: false };
+}
+
+/** Looks through a finer grid at the places where two parts meet and only a thin wall is between a room and the outside. */
+function slits(grid, things, boxes, rooms, cubes, most = 60) {
+	const { h, step: [, sy, sz] } = grid;
+	const deep = Math.ceil(12 / h);
+	const spots = [];
+	for (const i of cubes) for (const s of [1, -1, sy, -sy, sz, -sz]) {
+		if (rooms[i + s]) continue;
+		const met = new Set();
+		let j = i + s, k = 1;
+		while (k <= deep && j > 0 && j < grid.size && grid.kind[j] && grid.kind[j] !== KIND.PLUG) (met.add(grid.part[j]), (j += s), k++);
+		if (rooms[j] !== 1) continue;
+		for (const d of [1, -1, sy, -sy, sz, -sz]) for (let t = 1; t < k; t++) for (const b of [1, 2]) { const id = grid.part[i + s * t + d * b]; if (id && grid.kind[i + s * t + d * b] !== KIND.PLUG) met.add(id); }
+		if (met.size < 2) continue;
+		const at = grid.middle(i + s * (k >> 1));
+		if (!spots.some((one) => Math.hypot(...one.map((v, a) => v - at[a])) < 14)) spots.push(at);
+		if (spots.length >= 400) break;
+	}
+	const found = [];
+	const every = Math.max(1, spots.length / most);
+	for (let n = 0; n < spots.length; n += every) {
+		const at = spots[Math.floor(n)], half = 15, fine = h / 5;
+		const small = zoom(things, boxes, at, half, fine);
+		// Only a big cube's middle is surely on the side that the big cube is on.
+		const marks = new Uint8Array(small.size), inside = [], outside = new Uint8Array(small.size);
+		const [from, to] = [grid.cell(at.map((v) => v - half + fine)), grid.cell(at.map((v) => v + half - fine))];
+		for (let z = from[2]; z <= to[2]; z++) for (let y = from[1]; y <= to[1]; y++) for (let x = from[0]; x <= to[0]; x++) {
+			const big = grid.has([x, y, z]) ? grid.index(x, y, z) : -1;
+			const c = big < 0 || !rooms[big] ? null : small.cell(grid.middle(big));
+			if (!c || !small.has(c) || small.kind[small.index(...c)]) continue;
+			if (rooms[big] === 1) outside[small.index(...c)] = 1;
+			else inside.push(small.index(...c));
+		}
+		if (!inside.length) continue;
+		const wet = small.flood(inside, marks, 1);
+		const gone = wet.find((i) => outside[i]);
+		if (gone === undefined) continue;
+		const hole = small.escape(inside[0], small.clearance(20), outside) ?? small.escape(inside.at(-1), small.clearance(20), outside);
+		if (hole) found.push({ at: hole.at, wide: hole.wide, between: small.around(hole.at, hole.wide / 2 + 3 * fine).slice(0, 3), spots: [hole.at], slit: true });
+	}
+	return { looked: Math.ceil(spots.length / every), of: spots.length, found };
+}
+
+export async function run(id, { voxel, fill, tilt, mesh = true } = {}) {
+	const system = SYSTEMS[id];
+	const began = performance.now();
+	const { grid, things, boxes, thin, turned } = await gridOf(system, voxel);
+	const loaded = performance.now();
+	for (const { at, r, name } of system.ends ?? []) grid.plug(at, r, name);
+	const far = grid.clearance((system.open ?? 20) / grid.h);
+	const open = grid.air(far);
+	const rooms = new Uint8Array(grid.size);
+	const places = {}, leaks = [], lists = new Map();
+	let next = 2;
+	const metal = (at) => { const c = grid.cell(at); return grid.has(c) ? grid.index(...c) : -1; };
+	for (const [name, { at, in: part, what }] of Object.entries(system.places)) {
+		const place = (places[name] = { at: at?.map(mm), what });
+		if (!at) { place.state = 'missing'; continue; }
+		const box = boxes.get(part);
+		if (!box || at.some((v, k) => v < box[0][k] - 12 || v > box[1][k] + 12)) { Object.assign(place, { state: 'missing', what: box ? `${part} isn't at this place any more: correct it in leak-systems.mjs` : `${part} isn't in the model` }); place.stale = !!box; continue; }
+		place.in = part;
+		place.cube = grid.free(at, 5);
+		if (place.cube < 0) { place.state = 'solid'; place.cube = metal(at); place.part = grid.names[grid.part[place.cube]]; continue; }
+		if (rooms[place.cube] > 1) { place.state = 'room'; place.room = rooms[place.cube]; continue; }
+		const { found, closed } = leaksFrom(grid, things, boxes, place.cube, far, open);
+		if (!closed) { place.state = 'open'; place.leaks = found.length; continue; }
+		leaks.push(...found.map((one) => ({ ...one, from: name })));
+		place.state = 'room';
+		place.room = next;
+		lists.set(next, grid.flood([place.cube], rooms, next));
+		next++;
+	}
+	grid.flood([0], rooms, 1);
+	const links = system.links.map(([a, b]) => {
+		const [p, q] = [places[a], places[b]];
+		if (p.state === 'missing' || q.state === 'missing') return { from: a, to: b, state: 'missing', by: [], what: (p.state === 'missing' ? p : q).what };
+		if (p.room && p.room === q.room) return { from: a, to: b, state: 'fine', by: [] };
+		return { from: a, to: b, state: 'blocked', by: grid.between(p.cube, q.cube, rooms).map((one) => ({ ...one, mm: Math.round(one.mm) })) };
+	});
+	const tight = [];
+	let looked = 0;
+	const known = new Set(leaks.map(({ between }) => between.toSorted().join()));
+	for (const [room, cubes] of lists) {
+		const seam = slits(grid, things, boxes, rooms, cubes, 40);
+		looked += seam.looked;
+		// One slit all around a joint is found at many places.
+		for (const one of seam.found) {
+			// A slit beside a hole that's in the list already.
+			if (known.has(one.between.toSorted().join())) continue;
+			const same = tight.find((other) => other.between.toSorted().join() === one.between.toSorted().join());
+			if (same) (same.spots.push(...one.spots), one.wide > same.wide && Object.assign(same, { wide: one.wide, at: one.at }));
+			else tight.push({ ...one, from: Object.keys(places).find((name) => places[name].room === room) });
+		}
+	}
+	const holds = [...lists].map(([room, cubes]) => ({ room, places: Object.keys(places).filter((name) => places[name].room === room), liters: grid.liters(cubes, rooms, room) }));
+	const report = { id, name: system.name, voxel: grid.h, cubes: grid.size, thin, turned, places, links, leaks: [...leaks, ...tight].map(({ spots, ...one }) => ({ ...one, at: one.at.map(Math.round), wide: mm(one.wide), spots: spots.map((at) => at.map(Math.round)) })), looked, rooms: holds, liters: holds.reduce((sum, one) => sum + one.liters, 0), published: system.published };
+	const way = down(tilt);
+	const gravity = (report.gravity = []);
+	// When its filler is closed, it still shows how the fluid would stand in the room below.
+	const pour = places[system.pour].room ? places[system.pour] : places[system.first ?? 'tank'];
+	report.filler = pour === places[system.pour] ? 'open' : 'closed';
+	for (const [room, cubes] of lists) {
+		if (pour?.room !== room) continue;
+		const share = fill ?? (system.partly ? Math.min(1, system.published.liters / holds.find((one) => one.room === room).liters) : 1);
+		const one = { room, tilt: tilt ?? [0, 0], share, liters: share * holds.find((h) => h.room === room).liters, air: (grid.trapped(cubes, pour.cube, way, true).length * grid.h ** 3) / 1e6 };
+		if (share < 1) { const { surface, wet } = grid.level(cubes, share, way); one.surface = Math.round(surface); lists.set(room, wet); }
+		gravity.push(one);
+	}
+	report.seconds = [loaded - began, performance.now() - loaded].map((v) => mm(v / 1000));
+	mkdirSync(out, { recursive: true });
+	writeFileSync(join(out, `${id}.json`), JSON.stringify(report, null, '\t'));
+	if (mesh) for (const [room, cubes] of lists) { const { points, index } = skin(grid, cubes); writeFileSync(join(out, `${id}-${room}.mesh`), Buffer.concat([new Uint8Array(Uint32Array.of(points.length, index.length).buffer), new Uint8Array(points.buffer), new Uint8Array(index.buffer)])); }
+	return report;
+}
+
+/** Points in the car's millimeters, in the engine's. */
+export function toEngine(points) {
+	const { matrix, zero } = CYLINDERS.engine;
+	const done = new Float64Array(points.length);
+	for (let i = 0; i < points.length; i += 3) for (let k = 0; k < 3; k++) done[i + k] = matrix[k][0] * (points[i] - zero[0]) + matrix[k][1] * (points[i + 1] - zero[1]) + matrix[k][2] * (points[i + 2] - zero[2]);
+	return done;
+}
+
+const MOVES = /^(valve-(intake|exhaust)|piston)/;
+/** What of the engine touches cylinder `k`'s box, in its axes. */
+export const cylinderParts = (pieces, k, moving) => {
+	const [lo, hi] = CYLINDERS.box(k);
+	return whole(pieces.filter(({ name }) => MOVES.test(name) === moving && !name.startsWith('valve-spring'))).map((one) => ({ ...one, points: toEngine(one.points) })).filter(({ points }) => { const [a, b] = bounds(points); return a.every((v, i) => v < hi[i] && b[i] > lo[i]); });
+};
+
+/** Over two turns: what each cylinder's room is open to, beside what the camshafts say. */
+export async function cylinders({ voxel = CYLINDERS.voxel, only = [1, 2, 3, 4], every = CYLINDERS.every } = {}) {
+	const car = await scene(CYLINDERS.assemblies, { wants: wanted(CYLINDERS.parts) });
+	const still = car.parts();
+	const rows = [];
+	for (const k of only) {
+		const [lo, hi] = CYLINDERS.box(k);
+		const base = new Grid(lo, hi, voxel);
+		for (const { name, points, index } of cylinderParts(still, k, false)) base.add(name, points, index, { skin: true });
+		const [kind, part, names] = [base.kind.slice(), base.part.slice(), [...base.names]];
+		const spots = CYLINDERS.at(k);
+		for (let turn = 0; turn < 720; turn += every) {
+			base.kind.set(kind);
+			base.part.set(part);
+			base.names = [...names];
+			const joints = { 'crankshaft-turn': turn };
+			for (const { name, points, index } of cylinderParts(car.parts(joints, (name) => MOVES.test(name) && wanted(CYLINDERS.parts)(name)), k, true)) base.add(name, points, index, { skin: true });
+			const seed = base.free(spots.chamber, 8);
+			const row = { cylinder: k, turn, lift: ['intake', 'exhaust'].map((side) => mm(follow(joints)[`valve-${side}-${k}-slide`] ?? 0)) };
+			rows.push(row);
+			if (seed < 0) { row.full = true; continue; }
+			const marks = new Uint8Array(base.size);
+			const cubes = base.flood([seed], marks, 2);
+			const port = (name) => { const i = base.free(spots[name], 4); return i >= 0 && marks[i] === 2; };
+			Object.assign(row, { intake: port('intake'), exhaust: port('exhaust'), liters: base.liters(cubes, marks, 2) });
+			// The box's lower side is the crankcase, below the piston.
+			const [nx, ny] = base.n;
+			row.below = cubes.some((i) => ((i / nx) | 0) % ny === 0 && Math.hypot(base.middle(i)[0] - 87.5 * (k - 1), base.middle(i)[2] - 18) < 38);
+			row.shut = !row.intake && !row.exhaust && !row.below && !cubes.some((i) => i % nx === 0 || i % nx === nx - 1 || ((i / nx) | 0) % ny === ny - 1);
+		}
+	}
+	return rows;
+}
+
+function judged(rows) {
+	const least = 2.6; // mm of lift that a gap of two cubes takes, since the seat lies askew
+	const wrong = [];
+	for (const row of rows) for (const [n, side] of ['intake', 'exhaust'].entries()) {
+		if (row.full) continue;
+		if (row[side] && row.lift[n] === 0) wrong.push({ ...row, side, why: 'open though its valves are shut' });
+		if (!row[side] && row.lift[n] > least) wrong.push({ ...row, side, why: 'closed though its valves are open' });
+	}
+	for (const row of rows) {
+		if (row.below) wrong.push({ ...row, side: 'crankcase', why: 'open past the piston' });
+		if (!row.shut && !row.full && !row.intake && !row.exhaust && !row.below) wrong.push({ ...row, side: 'outside', why: 'open to somewhere else' });
+	}
+	return wrong;
+}
+
+// ---------------------------------------------------------------- What it says
+
+const spot = (at) => `(${at.map((v) => (v / 1000).toFixed(3)).join(', ')})`;
+const blockers = (by) => by.filter(({ mm }) => mm >= 1).map(({ part, mm }) => (part === 'open' ? `${mm} mm of open air` : `\`${part}\` (${mm} mm)`)).join(', ');
+const about = (liters) => (liters < 0.1 ? `${Math.round(liters * 1000)} ml` : `${liters.toFixed(1)} l`);
+
+const far = (spots) => Math.round(Math.max(...spots.flatMap((a) => spots.map((b) => Math.hypot(...a.map((v, k) => v - b[k]))))));
+
+function words(one) {
+	const lines = [`## ${one.name}`, ''];
+	const reached = one.links.filter(({ state }) => state === 'fine').length;
+	const pub = one.published ? ` Published: ${one.published.liters} l (${one.published.why}).` : ' No published volume in our documents.';
+	lines.push(`${reached} of ${one.links.length} steps of its way are open. Its closed rooms hold ${about(one.liters)}.${pub} Cubes of ${one.voxel} mm, and ${one.looked} joints looked at with ${one.voxel / 5} mm.`, '');
+	const blocked = one.links.filter(({ state }) => state !== 'fine');
+	if (blocked.length) lines.push('**Has to be hollow or connected**, in order of use:', '', ...blocked.map(({ from, to, state, by, what }, k) => `${k + 1}. ${from} > ${to}: ${state === 'missing' ? what : `${one.places[from].state === 'open' || one.places[to].state === 'open' ? 'both in the open, or ' : ''}blocked by ${blockers(by) || 'a thin wall'}${by[0] ? `, first at ${spot(by[0].at)}` : ''}`}`), '');
+	if (one.leaks.length) lines.push('**Leaks**, the widest first:', '', ...one.leaks.toSorted((a, b) => b.wide - a.wide).map(({ from, at, wide, between, spots, slit }) => `- ${slit ? 'A slit' : 'A hole'} ${wide} mm wide at ${spot(at)}, ${between.length === 1 ? 'in' : 'between'} ${between.map((name) => `\`${name}\``).join(' and ') || 'nothing'}${spots.length > 1 ? `, the widest of ${spots.length} spots up to ${far(spots)} mm apart` : ''}. It leaves from: ${from}.`), '');
+	else lines.push('No leaks in the rooms that are closed.', '');
+	const open = Object.entries(one.places).filter(([, { state }]) => state === 'open').map(([name]) => name);
+	if (open.length) lines.push(`Not closed at all, so not measured: ${open.join(', ')}.`, '');
+	for (const { share, liters, surface, air, tilt } of one.gravity) {
+		if (one.filler === 'open') lines.push(`Poured in through its filler, ${about(air)} of its room keep air, since they have no way up to it.`, '');
+		if (share < 1) lines.push(`${about(liters)} stand ${surface} mm above the ground${tilt.some(Boolean) ? `, measured along gravity, with its nose up by ${tilt[0]} and leaning to its left by ${tilt[1]} degrees` : ''}.`, '');
+	}
+	if (one.turned.length) lines.push(`**Drawn inside out**, so apps show their far inner side: ${one.turned.map((name) => `\`${name}\``).join(', ')}.`, '');
+	return lines;
+}
+
+function book(reports, rows) {
+	const lines = ['# Does it hold water?', '', 'Made by `node blender/leaks.mjs`, never by hand. It fills each system with small cubes of fluid and sees where they get. Places are in the car\'s meters. What it can\'t see: [modeling.md](modeling.md), "Does it hold water?".', ''];
+	for (const one of reports) lines.push(...words(one));
+	if (rows) {
+		const wrong = judged(rows);
+		lines.push('## Cylinders over two turns of the crank', '', `${rows.length} poses. ${wrong.length ? 'Wrong:' : 'Each is closed when both its valves are, opens to the right port when they lift, and never to the crankcase.'}`, '');
+		const by = Map.groupBy(wrong, ({ cylinder, side, why }) => `Cylinder ${cylinder}, ${side}: ${why}`);
+		for (const [title, some] of by) lines.push(`- ${title}, at ${some.map(({ turn }) => turn).join(', ')} degrees`);
+		if (by.size) lines.push('');
+		for (const k of new Set(rows.map(({ cylinder }) => cylinder))) {
+			const mine = rows.filter(({ cylinder }) => cylinder === k);
+			const range = (side) => { const open = mine.filter((row) => row[side]).map(({ turn }) => turn); return open.length ? `${runs(open)}` : 'never'; };
+			const shut = mine.filter(({ shut }) => shut);
+			const sizes = shut.map(({ liters }) => liters);
+			lines.push(`- Cylinder ${k}: intake open at ${range('intake')}, exhaust at ${range('exhaust')}, closed for ${shut.length} of ${mine.length} poses${sizes.length ? `, holding ${Math.round(Math.max(...sizes) * 1000)} to ${Math.round(Math.min(...sizes) * 1000)} cm³` : ''}`);
+		}
+		lines.push('');
+	}
+	lines.push('## Not tested yet', '', ...LATER.map((one) => `- ${one}`), '');
+	return lines.join('\n');
+}
+const runs = (turns) => { const gap = CYLINDERS.every; const out = []; for (const t of turns) (out.at(-1)?.[1] === t - gap ? (out.at(-1)[1] = t) : out.push([t, t])); return out.map(([a, b]) => `${a} to ${b}`).join(' and '); };
+
+const child = (args) => new Promise((done, fail) => {
+	const one = spawn(process.execPath, ['--max-old-space-size=8000', import.meta.filename, ...args], { stdio: ['ignore', 'inherit', 'inherit'] });
+	one.on('exit', (code) => (code ? fail(new Error(`${args[0]} failed`)) : done()));
+});
+
+async function main() {
+	const { values, positionals } = parseArgs({ allowPositionals: true, options: { child: { type: 'boolean' }, pictures: { type: 'boolean' }, video: { type: 'boolean' }, with: { type: 'string' }, voxel: { type: 'string' }, fill: { type: 'string' }, tilt: { type: 'string' } } });
+	const all = [...Object.keys(SYSTEMS), 'cylinders'];
+	const through = values.with && all.filter((name) => (SYSTEMS[name] ?? CYLINDERS).assemblies.includes(values.with));
+	if (through && !through.length) return console.log(`No fluid that leaks.mjs knows runs through ${values.with}`);
+	const names = through ?? (positionals.length ? positionals : all);
+	const unknown = names.filter((name) => !all.includes(name) && !/^cylinders-\d$/.test(name));
+	if (unknown.length) throw new Error(`No system ${unknown}: there's ${all.join(', ')}`);
+	const options = { voxel: values.voxel && +values.voxel, fill: values.fill && +values.fill, tilt: values.tilt?.split(',').map(Number) };
+	mkdirSync(out, { recursive: true });
+	if (values.child) {
+		const [, k] = names[0].split('cylinders-');
+		if (k) writeFileSync(join(out, `cylinders-${k}.json`), JSON.stringify(await cylinders({ voxel: options.voxel, only: [+k] })));
+		else await run(names[0], options);
+	} else if (values.video) {
+		const { film } = await import('./leak-films.mjs');
+		for (const name of names) await film(name);
+	} else {
+		const began = performance.now();
+		// The big ones first, and never more than four at once: others work here too.
+		const jobs = names.flatMap((name) => (name === 'cylinders' ? [1, 2, 3, 4].map((k) => `cylinders-${k}`) : [name]));
+		const given = ['voxel', 'fill', 'tilt'].flatMap((key) => (values[key] ? [`--${key}=${values[key]}`] : []));
+		await Promise.all([0, 1, 2, 3].map(async () => { while (jobs.length) await child([jobs.shift(), '--child', ...given]); }));
+		const read = (name) => { const file = join(out, `${name}.json`); return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null; };
+		const reports = Object.keys(SYSTEMS).map(read), rows = [1, 2, 3, 4].map((k) => read(`cylinders-${k}`));
+		for (const name of names) console.log(name === 'cylinders' ? book([], rows.flat()) : words(read(name)).join('\n'));
+		// The list has everything at its own settings, or it isn't written.
+		if (!given.length && [...reports, ...rows].every(Boolean)) writeFileSync(join(root, 'docs/leaks.md'), book(reports, rows.flat()));
+		console.log(`${mm((performance.now() - began) / 1000)} seconds${given.length ? '. docs/leaks.md is left alone, since these aren\'t the usual settings' : ''}`);
+		if (values.pictures) { const { pictures } = await import('./leak-pictures.mjs'); await pictures(names); }
+	}
+}
+
+// Not awaited here: the pictures and films import this file themselves.
+if (import.meta.filename === process.argv[1]) main();
