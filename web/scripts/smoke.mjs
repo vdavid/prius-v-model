@@ -302,6 +302,29 @@ for (const [name, viewport, more] of [
 	await page.click('[aria-label="Pause"]');
 	await page.click('text=Drive on');
 	await page.evaluate(() => window.drive.auto(false));
+	// Its lights by button and key, all the way around, and a slide without stability control.
+	await page.click('[aria-label="Low beams, switch"]');
+	await page.keyboard.press('l');
+	await page.waitForSelector('[aria-label="Lights off, switch"]');
+	await page.keyboard.press('l');
+	await page.keyboard.press('l');
+	await page.waitForSelector('[aria-label="Low beams, switch"]');
+	await page.keyboard.press('t');
+	await page.waitForSelector('text=Stability control is off');
+	// Thrown into the ditch sideways, it tips over, and the run ends.
+	await page.evaluate(() => (window.drive.again(3), window.drive.put(140, -2.5, 3, -18)));
+	let lowest = 1;
+	for (let k = 0; k < 60 && far.phase !== 'over'; k++) {
+		far = await drive(0.25, { gas: 0, brake: 0, steer: 0 });
+		lowest = Math.min(lowest, far.upright);
+		if (k === 2) await shot(page, `${name}-drive-tips`);
+	}
+	if (lowest > 0.2) problems.push(`The car didn’t tip in the ditch: ${lowest}`);
+	if (far.end !== 'roll' || !far.hits.length)
+		problems.push(`Tipping over told ${far.end} and ${far.hits.length} hits`);
+	await page.keyboard.press('t');
+	await page.click('text=Drive again');
+	await page.waitForSelector('text=Out into the evening');
 	await drive(30, { gas: 0.6, brake: 0, steer: -0.5 });
 	await page.click('text=Drive again');
 	await page.waitForSelector('text=Out into the evening');

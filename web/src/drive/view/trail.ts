@@ -56,7 +56,7 @@ export class Tracks {
 		corners.forEach((wheel, k) => {
 			const { under, slides, load } = wheel;
 			const slid = clamp(slides / 3, 0, 1);
-			const dark = under.white > 0.4 ? mix(0.3, 0.55, slid) : slid > 0.15 ? 0.6 * slid : 0;
+			const dark = under.white > 0.4 ? mix(0.34, 0.62, slid) : slid > 0.15 ? 0.6 * slid : 0;
 			if (!load || upright < 0.5 || !dark) {
 				this.#last[k] = undefined;
 				return;
@@ -82,7 +82,7 @@ export class Tracks {
 				const n = this.#next;
 				this.#next = (n + 1) % PIECES;
 				this.#at.set([...from.ends, ...ends], n * 12);
-				const tint = under.white > 0.4 ? [0.09, 0.125, 0.175] : [0.004, 0.004, 0.005];
+				const tint = under.white > 0.4 ? [0.028, 0.042, 0.066] : [0.004, 0.004, 0.005];
 				const [a, b] = [from.dark, dark].map((one) => [...tint, one]);
 				this.#color.set([...a, ...a, ...b, ...b], n * 16);
 				this.#changed.push(n);
@@ -146,7 +146,7 @@ export class Spray {
 				fragmentShader: `varying float thick;
 					void main() {
 						float far = length(gl_PointCoord - 0.5) * 2.0;
-						gl_FragColor = vec4(0.42, 0.5, 0.6, (1.0 - far) * (1.0 - far) * thick * 0.6);
+						gl_FragColor = vec4(0.42, 0.5, 0.6, (1.0 - far) * (1.0 - far) * thick * 0.75);
 						if (gl_FragColor.a < 0.01) discard;
 						#include <colorspace_fragment>
 					}`

@@ -166,6 +166,8 @@ export class DriveScene {
 	#swing = 0;
 	#high = 0;
 	#wiper = 0;
+	/** 0 to 1: how far the camera has stepped back at a run's end. */
+	#away = 0;
 	#signal: { side: 'left' | 'right'; since: number } | undefined;
 	#lit = '';
 	#toldAt = 0;
@@ -354,6 +356,7 @@ export class DriveScene {
 			this.#told.onhit?.(hit);
 		};
 		this.#tracks.clear();
+		this.#away = 0;
 		this.#signal = undefined;
 		this.#swing = this.#game.car.heading;
 		this.#high = this.#game.road.at(this.#game.s).y;
@@ -579,12 +582,19 @@ export class DriveScene {
 			camera.fov = narrow ? 80 : 62;
 			camera.near = 0.08;
 		} else {
-			const back = far * (narrow ? 1.25 : 1) + fast * 0.8;
+			// After a hit it goes up and back a bit, to see where the car lies.
+			const ends = this.#game.phase === 'ending' || this.#game.phase === 'over';
+			this.#away += (Number(ends) - this.#away) * 0.03;
+			const back = far * (narrow ? 1.25 : 1) + fast * 0.8 + this.#away * 1.8;
 			const [sin, cos] = [Math.sin(this.#swing), Math.cos(this.#swing)];
 			// Around the car's middle, not its rear axle.
 			const [x, z] = [this.#root.position.x, this.#root.position.z];
 			camera.up.set(0, 1, 0);
-			camera.position.set(x - sin * back + shakeX, this.#high + high + shakeY, z - cos * back);
+			camera.position.set(
+				x - sin * back + shakeX,
+				this.#high + high + this.#away * 1.3 + shakeY,
+				z - cos * back
+			);
 			const { x: cx, z: cz } = camera.position;
 			camera.position.y = Math.max(camera.position.y, height(this.#game.road, cx, cz) + 0.9);
 			camera.lookAt(x + sin * at.ahead, this.#high + at.high, z + cos * at.ahead);
@@ -658,6 +668,20 @@ export class DriveScene {
 		this.#draw();
 		this.#tell();
 		return this.where();
+	}
+	/** Puts the car on that spot of the road, turned by that much to its left, and moving, in m/s. For tests of slides and hits. */
+	put(s: number, d: number, forward = 0, sideways = 0, turned = 0) {
+		const game = this.#game;
+		const { x, z, heading } = game.road.place(s, d);
+		game.phase = 'driving';
+		game.s = s;
+		game.d = d;
+		game.car.place(x, game.under(x, z).y, z, heading + turned, forward, sideways);
+		game.step(1 / 120, { gas: 0, brake: 0, steer: 0 });
+		this.#swing = game.car.heading;
+		this.#high = game.car.y;
+		this.#world!.step(true);
+		this.#tracks.clear();
 	}
 	where() {
 		/** How high the wheels' middles are above the road, in mm: they stay there while the body leans. */

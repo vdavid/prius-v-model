@@ -62,8 +62,12 @@ How it hangs together, as in `blender/seen.mjs`: joins.json, then `right.mjs` fo
 - **Elk** (`view/elk.ts`) are limbs that melt into one skin (`view/solid.ts`), on 19 bones. Feet are placed on the ground, and the legs follow. `BUILDS` has bulls, cows, and calves.
 - **The police** (`patrol.ts`) come toward you, measure speed in a lay-by, pass with blue lights, or stop who's more than 15 km/h too fast. `patrol.word` is what the page says, in `Police.svelte`. No points or penalties. **Their lights stay below three flashes a second**, both halves together, and steady with reduced motion (`pulses` in `things.ts`).
 - **Every way through has to stay fair**: `pilot.ts` drives by itself, and the tests fail when it hits something. In the console, `drive.auto(true)` lets it drive, `drive.run(60)` skips a minute, and `drive.again(5)` starts road number 5.
-- The wheels stay on the road while the body leans, by the suspension's own joints. `pnpm smoke` checks their height.
-- Simplified: two wheels instead of four, no sliding around, two real lights (the headlights, and blue ones), and no shadows from them.
+- **`driving.ts` is a body in space on four springs and four tires**, in fixed steps of 1/240 s (`space.ts` has its math). Nothing in it says "slide" or "tip over": both follow from the weight's height, the track, and the grip. So change numbers in `tune.ts` or `real.ts`, and never add a rule for one situation. Tests hold what has to stay true: no speed from nothing, stopping distances, and upright on flat snow.
+- **`surface.ts` says where tarmac, packed snow, and ice are**, and both the tires and the road's shader (`world.ts`) ask it. `land.ts` has the bank and the ditch, whose far side trips the car.
+- **`Game.onhit` tells each hit once**, at the first touch: with what, how fast, how much speed it costs, from which side, and how hard from 0 to 1 (`Hit` in `hits.ts`). The page gets it as `onhit` in `Told`. Airbags belong there. A new kind of thing on the road needs its weight in `MASS` (`game.ts`).
+- `drive.put(140, -2.5, 3, -18)` in the console puts the car at 140 m, 2.5 m right of the middle, with 3 m/s forward and 18 to the right: into the ditch. Then `drive.run(3, { gas: 0, brake: 0, steer: 0 })`.
+- The wheels stay on the ground while the body leans, by the suspension's own joints. `pnpm smoke` checks their height.
+- Simplified: wheels have no weight of their own, ABS holds a tire at its best instead of pulsing, cars that get hit slide on without tipping, nothing dents, tree trunks never break, two real lights (the headlights, and blue ones), and no shadows from them.
 
 ## The lab: `src/lab/`, `src/pages/lab/`
 

@@ -523,6 +523,8 @@ export class Game {
 		this.onhit?.(hit);
 	}
 	#end(why: End) {
+		// Tipping over is what one remembers, whatever came first.
+		if (this.phase === 'ending' && why === 'roll') this.end = why;
 		if (this.phase !== 'driving') return;
 		this.end = why;
 		this.phase = 'ending';

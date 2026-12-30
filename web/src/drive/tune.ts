@@ -102,7 +102,7 @@ export const TUNE = {
 		dusk: 1
 	},
 	/** What flies up behind the wheels, in flakes per second and wheel at most. */
-	spray: 70,
+	spray: 95,
 	/** Someone who comes toward high beams flashes after that many seconds. */
 	dazzled: 1.1,
 	/** A hit stops the car over some 1/`soft` of a second. More is harder. */
