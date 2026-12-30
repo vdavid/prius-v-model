@@ -1,5 +1,5 @@
 {
-	"ac-refrigerant": "9df6aaa2728020095dc00a835c61dd08",
+	"ac-refrigerant": "abba6f9995f2751b09e43c9f63c29c6d",
 	"airbag-computer": "b5ee2af8bfec2c2f68d38cbfe7290061",
 	"brake-danger": "e97d98b23f02015ff7edfec0c58c1147",
 	"brake-fluid-cap": "bbf6361430cd141482a86c4d2795776d",
@@ -23,8 +23,9 @@
 	"hybrid-synergy-drive": "b924220aed3fd2684b12fecb5d5b7af9",
 	"inverter-coolant": "125ff040663c3a3f5cfb30c97c194d04",
 	"inverter-warning": "3afe704bfbcbbec1437a7812b86180cd",
-	"license-plate": "029e98fa8b1e7052e668407b1982c2bf",
+	"license-plate": "77ad0e105d00f5dd4b7c3ce4641fa819",
 	"maker-plate": "d85f43aaf950701a8617c01230ae4eb2",
+	"plate-holder-cabonline": "e1c957351ba4d8d6013d145f5737d2ef",
 	"radar": "f8eb41b4ee74a79b43332275b2f1aefe",
 	"service-plug-caution": "c8dc1754a53ecc94e4c3d32ab431d1d6",
 	"shock-absorber": "5c1d01c0221d42e3871bc5fb838240bd",

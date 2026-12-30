@@ -11,7 +11,7 @@ Which Prius Plus we're building: what its papers, photos, and orders say. Privat
 - **Settled: built in Japan in spring 2019**, model code ZVW40L-AWXEBW (`toyotaepc`). Likely in Toyota's Takaoka plant: the US vehicle agency's decoder names it for the same plant letter on the American Prius v.
 - **Settled: the engine is a 2ZR-FXE made in the UK** (`toyotaepc`). Its number should lie between U000001 and W999999.
 - **Settled: mid-high grade for Europe, with cold area equipment** (`toyotaepc`). The lookup prints the grade as "EU MID: HIGH GRADE", which is the catalog's `EU MID-HIGH GRADE`, and not its `EU HIGH GRADE`. In Sweden it was sold as "Active", the only grade there.
-- **Sold new in Sweden**, and a taxi for its first four years.
+- **Sold new in Sweden**, and a taxi for its first four years. The flap below the rear license plate still says CABONLINE.COM, a group of taxi companies.
 - **Open: which engine parts were made locally, and which in Japan.** The catalog has (L) and (J) for that, also for British engines. For the head, the block, and the crankshaft it makes no difference: today's numbers are the same (`toyotaepc`).
 
 ## Outside
@@ -64,4 +64,4 @@ The options above are rules in `internal/catalog/applies.go`, so `query` and `st
 
 ## A question for the owner's camera
 
-- **Open: which refrigerant it has.** The compressor of this type in a shop's photo says HFC134a. But EU rules have asked for another one (HFO1234yf in most cars) in all new cars since 2017, and this one is from 2019. The label under the hood settles it. `parts/climate.json` says HFC134a everywhere, from the shop's photo alone.
+- **Settled: the air conditioning runs on R-1234yf, 470 ± 30 g, with ND-OIL 11.** The label under the hood says so in David's photo of 2023-06-08. Shops' photos of this type of compressor say HFC134a, but those come from older cars. The two don't mix: other fittings, another machine, and this one can burn.

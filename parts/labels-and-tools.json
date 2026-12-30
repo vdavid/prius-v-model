@@ -31,7 +31,7 @@
           "part_number": {"value": "88723-47120", "source": "catalog"},
           "catalog_groups": ["88723E"],
           "accuracy": "none",
-          "facts": {"drawing": {"value": "labels/ac-refrigerant.svg", "source": "photos", "why": "Only partly read: from the American twin and this type of compressor"}},
+          "facts": {"drawing": {"value": "labels/ac-refrigerant.svg", "source": "this-car", "why": "Read off a photo of this car's own label"}},
           "missing": ["A photo of this label: it settles which refrigerant this car has, and how much", "Its place under the hood"]
         },
         {

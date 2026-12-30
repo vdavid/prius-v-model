@@ -19,8 +19,12 @@ Every sticker, plate, and lasered mark of the car, redrawn as vectors with its r
 5. `node blender/labels.mjs` draws what changed, puts it into the .glb files that have it already, without Blender, and draws the board. A new character may be missing in our cut fonts: then it comes from the system, so cut them again (`pyftsubset`, from Google Fonts' Arimo, Noto Sans JP and SC, Noto Naskh Arabic, and Michroma).
 6. `node --test blender/labels.test.mjs`.
 
+## Letters off a photo
+
+The license plate's letters are traced: `assemblies/license-plates/trace.py` lays two photos flat and follows the edges. David's Immich has photos of the car by the day, and finds text in them.
+
 ## Not drawn yet
 
-No photo or text found: child lock label (69339-33040), fuel label (74559-11030), the outlets' notes (85539-60020), the tires' and brake discs' lettering, glass stamps, belt tags, and the 12 V battery's label. **The owner can settle the A/C, radiator fan, fuse box, tire pressure, and maker's plate labels with one photo each.**
+No photo or text found: child lock label (69339-33040), fuel label (74559-11030), the outlets' notes (85539-60020), the tires' and brake discs' lettering, glass stamps, belt tags, and the 12 V battery's label. **This car's own fan label, battery location label (missing here), and the warning on the radiator's cover show in `private/photos/labels/this-car-*.png`**: redraw them from there. The fuse box, tire pressure, and maker's plate labels still need a photo by the owner.
 
 The marks and texts belong to Toyota and the parts' makers: [CREDITS.md](../CREDITS.md).

@@ -940,12 +940,17 @@
               "why": "Denso makes it. Airstal says 7"
             },
             "oil_type": {"value": "ND-OIL 11", "source": "climate-photos"},
-            "refrigerant": {"value": "HFC-134a", "source": "climate-photos"}
+            "refrigerant": {
+              "value": "R-1234yf",
+              "source": "this-car",
+              "also": [{"value": "HFC-134a", "source": "climate-photos"}],
+              "why": "This car's own label under the hood says R-1234yf, 470 ± 30 g, with ND-OIL 11 (photo of 2023-06-08). Shops' photos of this type of compressor, from older cars, say HFC-134a"
+            }
           },
           "removal": {
             "after": ["engine-under-cover", "discharge-hose", "suction-hose", "compressor-plug"],
             "out": [0, -0.2, 0.1],
-            "how": "Only a workshop with a machine for HFC-134a may open the refrigerant's lines. Its orange plug comes off only with the service plug of the hybrid battery out, and after ten minutes.",
+            "how": "Only a workshop with a machine for R-1234yf may open the refrigerant's lines. Its orange plug comes off only with the service plug of the hybrid battery out, and after ten minutes.",
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["compressor"],
@@ -1047,7 +1052,7 @@
           "removal": {
             "after": ["front-bumper-cover", "discharge-hose", "liquid-pipe"],
             "out": [0, 0, 0.25],
-            "how": "Only a workshop with a machine for HFC-134a may open the refrigerant's lines. Two bolts on each side hold its brackets to the inverter's radiator.",
+            "how": "Only a workshop with a machine for R-1234yf may open the refrigerant's lines. Two bolts on each side hold its brackets to the inverter's radiator.",
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["condenser"],
@@ -1066,7 +1071,7 @@
           "removal": {
             "after": ["condenser"],
             "out": [0, -0.25, 0],
-            "how": "Only a workshop with a machine for HFC-134a may open the refrigerant's lines. The plug sits under the receiver.",
+            "how": "Only a workshop with a machine for R-1234yf may open the refrigerant's lines. The plug sits under the receiver.",
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["condenser-dryer"],
@@ -1102,7 +1107,7 @@
           "removal": {
             "after": ["engine-under-cover"],
             "out": [-0.1, -0.1, 0.1],
-            "how": "Only a workshop with a machine for HFC-134a may open the refrigerant's lines.",
+            "how": "Only a workshop with a machine for R-1234yf may open the refrigerant's lines.",
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["discharge-hose"],
@@ -1125,7 +1130,7 @@
           "removal": {
             "after": ["engine-under-cover"],
             "out": [-0.15, 0.1, 0],
-            "how": "Only a workshop with a machine for HFC-134a may open the refrigerant's lines.",
+            "how": "Only a workshop with a machine for R-1234yf may open the refrigerant's lines.",
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["suction-hose"],
@@ -1148,7 +1153,7 @@
           "removal": {
             "after": ["suction-hose"],
             "out": [-0.05, 0.15, 0.05],
-            "how": "Only a workshop with a machine for HFC-134a may open the refrigerant's lines.",
+            "how": "Only a workshop with a machine for R-1234yf may open the refrigerant's lines.",
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["suction-pipe"],
@@ -1171,7 +1176,7 @@
           "removal": {
             "after": ["front-bumper-cover"],
             "out": [-0.1, 0.15, 0.05],
-            "how": "Only a workshop with a machine for HFC-134a may open the refrigerant's lines.",
+            "how": "Only a workshop with a machine for R-1234yf may open the refrigerant's lines.",
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["liquid-pipe"],
@@ -1192,7 +1197,7 @@
           "removal": {
             "after": ["pressure-sensor-plug"],
             "out": [0, 0.06, 0],
-            "how": "Only a workshop with a machine for HFC-134a may open the refrigerant's lines.",
+            "how": "Only a workshop with a machine for R-1234yf may open the refrigerant's lines.",
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["pressure-sensor"],

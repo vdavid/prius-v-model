@@ -7,7 +7,8 @@
  * `--through 'go run ./cmd/parts looks -fill-kinds -filter=parts/fuel.json,parts/doors.json'`: these files go in as they're in HEAD, after a command
  * that reads one from stdin and writes it to stdout. For a script's change to files in which others have changes too.
  *
- * A shared file goes in as it's in HEAD, plus the named entries as they are on disk: an `id` in a list, or a key in an object. What others have
+ * A shared file goes in as it's in HEAD, plus the named entries as they are on disk: an `id` in a list, a part's `id` in a system's file (a new one goes after
+ * the one named before it), or a key in an object. What others have
  * changed there stays uncommitted, and so does whatever they have staged. It works in an index of its own, and starts over when someone else
  * commits in between. Never pushes.
  */
@@ -46,7 +47,11 @@ function textOf(text, start) {
 function merged(file, ids, before) {
 	const disk = readFileSync(file, 'utf8');
 	const list = Array.isArray(JSON.parse(disk));
+	// A system's file has its parts deeper: `assemblies` > `parts`, each with its id on the line after its bracket.
+	const deep = !list && Array.isArray(JSON.parse(disk).assemblies);
+	let last = null;
 	const find = (text, id) => {
+		if (deep) { const at = text.search(new RegExp(`^        \\{\\n          "id": ${JSON.stringify(id)},`, 'm')); return at < 0 ? null : [at + 8, textOf(text, at + 8)]; }
 		if (!list) { const at = text.search(new RegExp(`^  ${JSON.stringify(id)}: `, 'm')); return at < 0 ? null : [at + 2, `${JSON.stringify(id)}: ${textOf(text, text.indexOf('{', at))}`]; }
 		for (const found of text.matchAll(/^  \{/gm)) { const one = textOf(text, found.index + 2); if (JSON.parse(one).id === id) return [found.index + 2, one]; }
 		return null;
@@ -55,6 +60,15 @@ function merged(file, ids, before) {
 		const ours = find(disk, id);
 		if (!ours) throw new Error(`${file} has no ${id}`);
 		const older = find(before, id);
+		if (deep && !older) {
+			const above = last && find(before, last);
+			if (!above) throw new Error(`${file}: ${id} is new, so name the part right before it first`);
+			const end = above[0] + above[1].length;
+			before = `${before.slice(0, end)},\n        ${ours[1]}${before.slice(end)}`;
+			last = id;
+			continue;
+		}
+		last = id;
 		before = older ? before.slice(0, older[0]) + ours[1] + before.slice(older[0] + older[1].length) : before.trimEnd().replace(/\s*[\]}]$/, (end) => `,\n  ${ours[1]}${end}`) + '\n';
 	}
 	JSON.parse(before);

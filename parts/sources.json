@@ -312,5 +312,14 @@
     "title": "Photos of used computers, sensors, switches, and cables of this car, by Toyota number",
     "url": "https://www.autoparts-24.com/oem/82164-47161/",
     "note": "Kept in private/photos/by-number, each number with its pages in sources.txt. Shapes and details follow them. Sizes only where a plug or a known part sets the scale."
+  },
+  "own-plate-photos": {
+    "title": "Seven photos of this car's own license plates, front and rear, 2023-06-08 to 2026-11-21",
+    "note": "David's own, in private/photos/labels/license-plate. Laid flat and traced by assemblies/license-plates/trace.py."
+  },
+  "tsfs-2015-63": {
+    "title": "Transportstyrelsen's rules on vehicle registration, TSFS 2015:63, chapter 6: sizes and colors of Swedish license plates",
+    "url": "https://transportstyrelsen.se/TSFS/TSFS%202015_63k.pdf",
+    "note": "Its page on plates adds the tolerance, 1.3 mm along and 3.1 mm across, and that VIN and maker's code are on each plate. Neither names the font or the letters' height."
   }
 }

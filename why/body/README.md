@@ -7,6 +7,7 @@ It has soft ends and a hard middle. The front and the rear fold up and use up th
 The outside is shaped by air: small upper grille, corners that let the air go cleanly, a roof that falls slowly, a flat bottom, and small lips in front of each wheel (`known: toyota-eu-prius-plus-interior`).
 
 - [body.md](body.md): the painted outside
+- [license-plates.md](license-plates.md): both plates and their holders
 - [body-shell.md](body-shell.md): the welded inside
 - [glass.md](glass.md), [cowl.md](cowl.md), [under-covers.md](under-covers.md)
 

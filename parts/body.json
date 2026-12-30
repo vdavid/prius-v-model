@@ -558,17 +558,45 @@
         },
         {
           "id": "license-plate",
-          "name": "License plate, blank",
+          "name": "License plate",
           "kind": "covers-and-trims",
           "parent": "mouldings",
-          "quantity": {"value": 2, "source": "body-photos"},
-          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "quantity": {"value": 2, "source": "own-plate-photos"},
+          "applies": {"value": "yes", "source": "own-plate-photos", "why": "Both are in photos of this very car"},
+          "material": {"value": "aluminum with a white reflective film", "source": "reasoning", "why": "How embossed plates in Europe are made. No source for this maker"},
           "sizes": {
-            "width": {"value": 520, "unit": "mm", "source": "reasoning", "basis": "standard", "why": "The European size"},
-            "height": {"value": 110, "unit": "mm", "source": "reasoning", "basis": "standard", "why": "The European size"}
+            "width": {"value": 520, "unit": "mm", "source": "tsfs-2015-63", "basis": "published"},
+            "height": {"value": 110, "unit": "mm", "source": "tsfs-2015-63", "basis": "published"},
+            "letters_high": {
+              "value": 75.7,
+              "unit": "mm",
+              "source": "own-plate-photos",
+              "basis": "measured",
+              "why": "Two photos laid flat, scaled by the plate's 520 mm. The six letters agree within 0.4, and the scale is good to 1"
+            },
+            "sheet": {"value": 1, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "Usual for European plates by DIN 74069"},
+            "raised": {
+              "value": 1.3,
+              "unit": "mm",
+              "source": "own-plate-photos",
+              "basis": "estimated",
+              "why": "The slope around each letter is about 1.1 mm wide in the photos. No photo shows a plate from its edge"
+            }
           },
-          "nodes": ["front-plate", "rear-plate"],
-          "accuracy": "sized"
+          "nodes": ["license-plate-front", "license-plate-rear"],
+          "accuracy": "sized",
+          "missing": ["How far letters and rim stand out: a ruler or a photo along the plate would say", "The pale security marks in the film"]
+        },
+        {
+          "id": "license-plate-holder",
+          "name": "License plate holder",
+          "kind": "covers-and-trims",
+          "parent": "license-plate",
+          "quantity": {"value": 2, "source": "own-plate-photos"},
+          "applies": {"value": "yes", "source": "own-plate-photos", "why": "Both are in photos of this very car. The rear one is from its time as a taxi"},
+          "nodes": ["plate-holder-front", "plate-holder-rear"],
+          "accuracy": "shaped",
+          "missing": ["Its depth, back, and screws: no photo without the plate"]
         }
       ]
     },
