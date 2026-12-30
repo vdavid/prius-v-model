@@ -31,7 +31,7 @@ SEAT = size(Vector((-326, 262, 95)), 'measured', 'behind the pan, on the car\'s 
 WAY = size((0.9, -0.42, 0), 'measured', 'to the car\'s left and down: one sees its end from below, about 25 degrees')
 FILTER = toward(SEAT, WAY, (0, 0, 1))
 DRAIN = size((-184, 200.5, 191), 'measured', 'the photo from below, laid on the pan: ± 10')
-STICK = size([(-365, 716, 309), (-363, 690, 305), (-354, 655, 300), (-334, 600, 297), (-306, 545, 288), (-270, 494, 287), (-226, 444, 300), (-181, 411, 322), (-162, 380, 330), (-163, 344, 322)], 'measured', 'its handle is in the scan. The way below is a guess')
+STICK = size([(-326, 729, 303), (-315, 718, 305), (-311, 699, 306), (-320, 655, 303), (-327, 604, 298), (-306, 545, 288), (-270, 494, 287), (-226, 444, 300), (-181, 411, 322), (-162, 380, 330), (-163, 344, 322)], 'measured', 'its handle in two photos of this car with fitted cameras (blender/our-bay.mjs), ± 5. The way below is a guess')
 
 
 def can():
@@ -159,9 +159,11 @@ def stick():
     g = Geo()
     m = 'plastic-yellow'
     top = Vector(STICK[0])
-    place = toward(top, TOP, (1, 0, 0))
-    lathe(g, m, [(3.4, -1), (6.4, 0), (6.4, 9), (5, 15), (4, 17)], place, 16)
-    loop = [place @ Vector((17 * math.sin(t), 0, 33 - 17 * math.cos(t))) for t in (2 * math.pi * k / 28 for k in range(29))]
+    # It leans to the car's right, and its ring lies nearly flat.
+    place = toward(top, TOP, (0, 0, 1))
+    lathe(g, 'plastic-black', [(3.4, -1), (6.4, 0), (6.4, 9), (5, 14), (5, 32)], place, 16)
+    lathe(g, m, [(5, 30), (6.2, 31), (5.6, 38), (4, 39)], place, 16)
+    loop = [place @ Vector((17 * math.sin(t), 0, 54 - 17 * math.cos(t))) for t in (2 * math.pi * k / 28 for k in range(29))]
     rows = []
     for i, p in enumerate(loop):
         way = (loop[(i + 1) % 28] - loop[i - 1 if i else 27]).normalized()

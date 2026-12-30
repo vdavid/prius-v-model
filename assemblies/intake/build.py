@@ -30,7 +30,7 @@ AIR = toward((24, 773.5, 415), (0, math.cos(math.radians(SLOPE)), math.sin(math.
 FLANGE = size({'x': 100, 'y': 113}, 'measured', 'half the seam, in the scan')
 LID = size({'x': (-81, 71), 'rear': 76, 'front': -100, 'high': 61, 'low': 40}, 'measured', 'the lid\'s raised part, in the scan')
 FILTER = size({'wide': 187, 'long': 221, 'high': 39}, 'published', 'febi 183995 and Herth+Buss J1322113')
-DUCT = size({'y': 45, 'z': 30, 'r': 33}, 'measured', 'the lid\'s outlet: 63 across inside, in the scan')
+DUCT = size({'y': 51, 'z': 30, 'r': 33}, 'measured', 'the lid\'s outlet: 63 across inside, in the scan; how far back, in two photos of this car')
 
 
 def sheared(low, high, y0, y1):
@@ -60,11 +60,13 @@ def lid():
     room = [[AIR @ Vector((p.x, p.y, 0)) for p in shrink(outline, 2.6)]] + [[top @ Vector((p.x, p.y, z - 2.6)) for p in shrink(outline, by + 2.6)] for by, z in ((0, -9), (8, 0))]
     # The tube that runs along its rear and out to the right.
     y, z, r = DUCT['y'], DUCT['z'], DUCT['r']
-    line = lambda x, by, sink=0: [AIR @ Vector((x, y + (r - by) * math.cos(t), z - sink + (r - by) * math.sin(t))) for t in (2 * math.pi * k / 28 for k in range(28))]
-    tube_ = loft(Geo(), GRAIN, [line(66, 14), line(60, 4), line(52, 0), line(-104, 0), line(-106, 1), line(-137, 1), line(-138, 2)])
+    # Over the filter it widens to the front until it's one with the raised part: from above one sees a broad back, and no pipe.
+    wide = lambda x: 34 * min(1, max(0, (x + 84) / 34)) ** 0.7
+    line = lambda x, by, sink=0: [AIR @ Vector((x, y + (r - by) * math.cos(t) - (wide(x) if math.cos(t) < -1e-6 else 0), z - sink + (r - by) * math.sin(t) - (0.31 * wide(x) if math.cos(t) < -1e-6 and math.sin(t) > 0 else 0))) for t in (2 * math.pi * k / 28 for k in range(28))]
+    tube_ = loft(Geo(), GRAIN, [line(68, 9), line(65, 3), line(58, 0), *(line(x, 0) for x in (-50, -56, -62, -68, -74, -80, -84)), line(-104, 0), line(-106, 1), line(-137, 1), line(-138, 2)])
     probe = revolve(Geo(), GRAIN, [(0, -12), (10.9, -12), (10.9, 14), (0, 14)], SENSOR, 24)
     seat = slab(Geo(), BLACK, fillet([(-118, -16), (-76, -16), (-76, 16), (-118, 16)], 5), 8, AIR @ toward((0, y + r - 5, z), (0, 1, 0), (1, 0, 0)), bevel=0.8)
-    vessel(g, GRAIN, [loft(Geo(), GRAIN, rows), tube_, seat], [loft(Geo(), GRAIN, room), loft(Geo(), GRAIN, [line(56, 17), line(50, 4), line(-140, 3.5)]), probe])
+    vessel(g, GRAIN, [loft(Geo(), GRAIN, rows), tube_, seat], [loft(Geo(), GRAIN, room), loft(Geo(), GRAIN, [line(60, 12), line(55, 4), *(line(x, 3) for x in (-50, -56, -62, -68, -74, -80, -84)), line(-140, 3.5)]), probe])
     loft(g, BLACK, [line(-124, 1), line(-125, -1.2), line(-128, -1.2), line(-129, 1), line(-124, 1)], (False, False))
     # The rim, with stiffening webs all around it.
     slab(g, BLACK, rect(-fx, fx, -fy, fy, 7), 6, AIR @ I(0, 0, 1.5), [rect(x0 + 3, x1 - 3, LID['front'] + 3, LID['rear'] - 3, 10)], bevel=0.8)
@@ -218,7 +220,7 @@ def duct(points, radii, mat, wall=3.5, n=28, extra=0):
 
 _exit = AIR @ Vector((-112, DUCT['y'], DUCT['z']))
 _way = (AIR.to_3x3() @ Vector((-1, 0, 0))).normalized()
-ELBOW = [_exit, _exit + _way * 24, Vector((-150, 822, 374)), Vector((-165, 804, 386)), Vector((-166, 782, 404)), Vector((-164, 750, 421.5))]
+ELBOW = [_exit, _exit + _way * 24, Vector((-150, 822, 374)), Vector((-164, 811, 385)), Vector((-166, 796, 396)), Vector((-164.5, 774, 408))]  # its lower clamp is where two photos of this car have its screw: blender/our-bay.mjs
 
 
 def elbow():
@@ -238,7 +240,7 @@ def union():
 
 def silencer():
     """The small black box in the way down (17894)."""
-    g, way, radii = Geo(), [(-164, 768, 415), (-164, 744, 424), (-163, 720, 430), (-163, 700, 434)], [33.6, 34, 34, 33.4]
+    g, way, radii = Geo(), [(-165, 791, 398.6), (-164.4, 768, 411), (-164, 744, 424), (-163, 720, 430), (-163, 700, 434)], [33.6, 33.8, 34, 34, 33.4]
     up, side = toward((0, 0, 0), (0, 1, 0), (1, 0, 0)), lambda by: fillet([(-150 + by, -486 + by), (-92 - by, -486 + by), (-92 - by, -432 - by), (-150 + by, -432 - by)], 10 - by)
     # The box beside the way is empty, and open to it.
     vessel(g, GRAIN, [core(way, radii, 0, over=0), pillow(Geo(), GRAIN, up, side(0), 734, 814, edge=8, foot=6)], [core(way, radii, 3), pillow(Geo(), GRAIN, up, side(3), 737, 811, edge=6, foot=4)])
@@ -353,8 +355,9 @@ def inlet():
     level = lambda points, rows: loft(Geo(), GRAIN, [[Vector((p.x, y(p) if callable(y) else y, -p.y)) for p in around_(points, by)] for by, y in rows])
     high = lambda d: lambda p: slope(p) + d
     # Its room is one with the inlet, through a short neck: how it's joined shows in no photo. It has a deep corner on the car's right.
-    solids = [level(CAVE, [(0, 750), (0, 760), (2, high(-9)), (4, high(-4)), (8, high(-1)), (12, high(0))]), level(CAVE, [(12, 742), (9, 742.6), (4, 746.4), (1, 751.9), (-1, 752.4), (-1, 758), (0.5, 758.5)]), level(DEEP, [(12, 646), (4, 650), (1, 660), (0, 756)])]
-    rooms = [level(CAVE, [(3, 756), (5, high(-12)), (11, high(-4))]), level(CAVE, [(13, 745), (7, 748.4), (4, 754), (3, 757)]), level(DEEP, [(12, 649.5), (4, 654), (3.5, 757)])]
+    solids = [# A rim runs around it, 26 below its back, as wide as a finger.
+              level(CAVE, [(0, 750), (0, high(-30)), (1.5, high(-28)), (3, high(-27)), (15, high(-26)), (17.5, high(-24)), (20, high(-9)), (22, high(-4)), (26, high(-1)), (30, high(0))]), level(CAVE, [(12, 742), (9, 742.6), (4, 746.4), (1, 751.9), (-1, 752.4), (-1, 758), (0.5, 758.5)]), level(DEEP, [(12, 646), (4, 650), (1, 660), (0, 756)])]
+    rooms = [level(CAVE, [(3, 756), (3.5, high(-33)), (19, high(-30)), (21, high(-26)), (23.5, high(-11)), (29, high(-4))]), level(CAVE, [(13, 745), (7, 748.4), (4, 754), (3, 757)]), level(DEEP, [(12, 649.5), (4, 654), (3.5, 757)])]
     radii = [40, 35, 34, 34, 34, 34, 35, 36, 36]
     up = lambda r, a, b: revolve(Geo(), BLACK, [(0, a), (r, a), (r, b), (0, b)], toward((-380, 687, 485.5), (0, 58, -58)), 24)
     vessel(g, BLACK, [core(INLET, radii, 0, 32, 0), up(15, 26, 86), *solids], [core(INLET, radii, 2.5, 32), up(12, 0, 95), *rooms], sharp=35)
@@ -594,8 +597,8 @@ def build():
 
     part('air-hose-elbow', root, ELBOW[2], elbow(), out=[-0.05, 0.3, 0])
     part('air-hose-union', root, Vector((-176, 818, 366)), union(), out=[-0.05, 0.34, -0.05])
-    part('air-hose-clamp-lid', root, ELBOW[1], band(ELBOW[1] - _way * 11, _way, 37.6, (0, 0.2, 1)), out=[0.02, 0.36, 0])
-    part('air-hose-clamp-elbow', root, ELBOW[-1], band(ELBOW[-1] + Vector((0, 9, -4)), ELBOW[-2] - ELBOW[-1], 37.4, (0.6, 0.2, 0.8)), out=[-0.05, 0.23, 0.03])
+    part('air-hose-clamp-lid', root, ELBOW[1], band(ELBOW[1] - _way * 2, _way, 40, (0, 0.2, 1)), out=[0.02, 0.36, 0])
+    part('air-hose-clamp-elbow', root, ELBOW[-1], band(ELBOW[-1] + Vector((0, 13, -8)), ELBOW[-2] - ELBOW[-1], 39.4, (0.6, 0.2, 0.8)), out=[-0.05, 0.23, 0.03])
     part('air-silencer-small', root, (-163, 740, 434), silencer(), out=[-0.05, 0.17, 0.05])
     part('air-hose-lower', root, (-163, 680, 434), lower_hose(), out=[-0.05, 0.1, 0.05])
     part('air-hose-clamp-upper', root, (-163, 698, 434), band((-163, 701, 432.5), (0, 1, 0), 36, (0.3, 0, 1)), out=[-0.05, 0.13, 0.07])
