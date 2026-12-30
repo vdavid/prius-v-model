@@ -88,11 +88,10 @@ Poured in through its filler, 8.3 l of its room keep air, since they have no way
 
 ## Exhaust, from the valves to the tailpipe
 
-14 of 14 steps of its way are open. Its closed rooms hold 23.8 l. No published volume in our documents. Cubes of 3 mm, and 40 joints looked at with 0.5 mm.
+14 of 14 steps of its way are open. Its closed rooms hold 24.0 l. No published volume in our documents. Cubes of 3 mm, and 40 joints looked at with 0.5 mm.
 
 **Leaks**, the widest first:
 
-- A slit 1.3 mm wide at (-0.164, 0.625, 1.391), in `exhaust-manifold`. It leaves from: exhaust port 1.
 - A slit 1 mm wide at (-0.026, 0.676, 1.503), in `cylinder-head`. It leaves from: exhaust port 1.
 
 Poured in through its filler, 11.6 l of its room keep air, since they have no way up to it.
@@ -103,7 +102,6 @@ Poured in through its filler, 11.6 l of its room keep air, since they have no wa
 
 **Leaks**, the widest first:
 
-- A hole 1.9 mm wide at (0.086, 0.732, 1.052), in `evaporator`, the widest of 24 spots up to 210 mm apart. It leaves from: compressor.
 - A slit 0.6 mm wide at (-0.513, 0.798, 1.572), in `suction-hose`. It leaves from: compressor.
 - A slit 0.6 mm wide at (-0.497, 0.812, 1.552), between `suction-pipe` and `suction-hose`, the widest of 2 spots up to 27 mm apart. It leaves from: compressor.
 
@@ -117,7 +115,9 @@ Poured in through its filler, 1.2 l of its room keep air, since they have no way
 
 13 of 13 steps of its way are open. Its closed rooms hold 47.2 l. No published volume in our documents. Cubes of 2.5 mm, and 40 joints looked at with 0.5 mm.
 
-No leaks in the rooms that are closed.
+**Leaks**, the widest first:
+
+- A slit 2 mm wide at (-0.151, 0.891, 0.872), between `heater-box` and `face-flap`, the widest of 2 spots up to 117 mm apart. It leaves from: intake.
 
 Poured in through its filler, 18.5 l of its room keep air, since they have no way up to it.
 

@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.join(HERE, '../../blender'))
 import bay  # noqa: E402
 import details as D  # noqa: E402
 from bay import neck, part, rod, toward, vessel  # noqa: E402
-from kit import Geo, begin, box, circle, fillet, finish, lathe, loft, node, rect, revolve, size, slab  # noqa: E402
+from kit import Geo, begin, box, carve, circle, fillet, finish, lathe, loft, node, rect, revolve, size, slab  # noqa: E402
 from plan import CHANNEL, DEFROST, DRUM, FACE, FAN, FILTER, FOOT, X  # noqa: E402
 
 V = Vector
@@ -90,7 +90,9 @@ HIDE = [(z, y) for z, y in ((1084, 896), (1095, 889), (1097, 760), (1097, 538), 
 def heater_case():
     """The box's shell and its inner walls."""
     g = Geo()
-    wall(g, OUTLINE)
+    # Its floor has a hole over the drain's nipple.
+    wall(shell := Geo(), OUTLINE)
+    carve(g, CASE, [shell], [revolve(Geo(), CASE, [(0, -24), (5.5, -24), (5.5, 24), (0, 24)], toward((-70, 500, 1012), (0, 1, 0)), 20)])
     wall(g, [(867, 814), (867, 884), (870, 893)])  # between the openings for the feet and the face
     wall(g, [(934, 894), (1008, 894)])  # between face and windshield
     wall(g, [(1095, 766), (1016, 763)])  # above the evaporator

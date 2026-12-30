@@ -71,7 +71,8 @@ def closed_can(a, b, rows, by=0.0, over=0.0, n=48):
     return revolve(Geo(), STEEL, [(0, -over), (line[0][0], -over), *line, (line[-1][0], long + over), (0, long + over)], toward(a, way, ALONG if abs(way.normalized().x) < 0.9 else UP), n)
 
 
-SKIN = size(1.5, 'guessed', 'how thick pipes and cans are: 1.2 to 2 is usual')
+SKIN = size(1.5, 'guessed', 'how thick the rear pipe and its silencer are: with it, they weigh what the shop says')
+THIN = size(1.1, 'guessed', 'the front pipe and its cans: by its published weight of 5.6 kg, which would take even less')
 
 
 def ears(geo, mat, at, out, across, r, reach, thick, hole=5.5):
@@ -126,7 +127,7 @@ def manifold():
     shapes, cuts = [], []
     n = 24
     for k, port in enumerate(PORTS):
-        start = port + AWAY * 8
+        start = port + AWAY * 3.5
         end = CUP + V((-20 + 13 * k, 6 - 3 * abs(k - 1.5), 8 - 4 * k)) - LEAN * 18
         line = [start, start + AWAY * 34 + UPWARD * -2, start.lerp(end, 0.5) + AWAY * (46 - 6 * abs(k - 1.5)) - UPWARD * 6, end, end + LEAN * 36]
         shapes.append(rod(line, 38, 7, n))
@@ -160,7 +161,7 @@ LUGS = [(p, UPWARD) for p in TOPS] + [(p, DOWN) for p in BELOW]
 def gasket():
     g = Geo()
     m = 'steel-bare'
-    slab(g, m, around_ports(1.5), 2, FLAT, port_holes(16), 0.1)
+    slab(g, m, around_ports(1.5), 3.2, FLAT @ Matrix.Translation((0, 0, -1)), port_holes(16), 0.1)
     for k in range(4):
         revolve(g, m, [(20.5, 1.1), (22, 1.1), (21.6, 1.5), (20.9, 1.5)], FLAT @ Matrix.Translation((SPACING * k, 0, 0)), 36)
     return g
@@ -235,16 +236,17 @@ def front_pipe():
 
     def hollow(a, b, rows, over=0.0, n=48):
         solids.append(closed_can(a, b, rows, n=n))
-        rooms.append(closed_can(a, b, rows, SKIN, over, n))
+        rooms.append(closed_can(a, b, rows, THIN, over, n))
 
     def pipe(points, outer, step, n, over=2.0):
         solids.append(rod(points, outer, step, n))
-        rooms.append(rod(points, outer - 2 * SKIN, step, n, over))
+        rooms.append(rod(points, outer - 2 * THIN, step, n, over))
 
     hollow(a, b, [(24, 0), (24, 0.08), (34, 0.13), (51, 0.24), (52.5, 0.27), (52.5, 0.44), (50.8, 0.46), (52.5, 0.48), (52.5, 0.62), (50.8, 0.64), (52.5, 0.66), (52.5, 0.83), (50, 0.86), (40, 0.97), (38, 1)], 4)
     pipe([a.lerp(b, 0.96), *ELBOW[1:]], 74, 6, 36)
     c, d = SECOND
-    # The seam where the bend goes into the second can.
+    # The seams where the bend comes out of the first can and goes into the second one.
+    solids.append(closed_can(a.lerp(b, 0.93), b + LEAN * 5, [(40.5, 0), (40.5, 1)]))
     solids.append(closed_can((-48, 247, 996), (-48, 247, 946), [(38, 0), (39.8, 0.1), (39.8, 0.9), (38, 1)]))
     hollow(c + V((0, 0, 14)), d, [(37, 0), (38, 0.05), (50, 0.12), (51.5, 0.14), (51.5, 0.46), (50, 0.48), (51.5, 0.5), (51.5, 0.86), (50, 0.88), (37, 0.98), (36, 1)], 3)
     hollow(d + V((0, 0, 3)), V((-46, 244, UNIT['front'] - 4)), [(37, 0), (37, 0.55), (40, 0.6), (40, 0.75), (37, 0.8), (38, 1)], 3)
@@ -261,7 +263,7 @@ def front_pipe():
     inlet = [(38, 230, 636), (50, 232, 640), (74, 238, 664), (88, 250, 720), (90, 258, 780), (90, 262, 842)]
     post = lambda r, a_, b_: revolve(Geo(), STEEL, [(0, a_), (r, a_), (r, b_), (0, b_)], toward((40, 0, 640), UP), 20)
     solids += [unit(0), rod(inlet, 17, 5, 18), post(12.5, 276, UNIT['high'] + 6)]
-    rooms.append(carve(Geo(), STEEL, [unit(SKIN)], [core_(0), rod(inlet, 17, 5, 18), post(12.5, 270, 320)]))
+    rooms.append(carve(Geo(), STEEL, [unit(THIN)], [core_(0), rod(inlet, 17, 5, 18), post(12.5, 270, 320)]))
     water = [core_(1.5), rod(inlet, 14, 5, 18, 2), post(7.5, 270, UNIT['high'] + 1.5), post(9.9, UNIT['high'] + 1, UNIT['high'] + 8)]
     m = MUFF
     hollow((m['x'], m['y'], m['front'] + 10), (MIDDLE[0][0], MIDDLE[0][1], MIDDLE[0][2] - 4), [(66, 0), (71, 0.01), (74.5, 0.02), (74.5, 0.06), (72, 0.08), (m['r'], 0.1), (m['r'], 0.66), (70, 0.69), (30, 0.965), (25, 0.98), (25, 1)], 0, 64)

@@ -7,6 +7,7 @@
  *   node blender/leaks.mjs engine-oil --fill 0.3 --tilt 10,0    # how high it stands when 30% full, nose up by 10 degrees and leaning left by 0
  *   node blender/leaks.mjs --with cooling         # every system that runs through this assembly
  *   node blender/leaks.mjs engine-coolant cylinders --video     # films them into private/videos/, about a minute each
+ *   node blender/leaks.mjs engine-coolant --video --public      # the same with captions in Hungarian, for posts, into private/videos/hu/. `--again`: from the last test, without running it
  *   node blender/leaks.mjs --voxel 2                # smaller cubes than each system's own
  *
  * How it works, and what it can't see: docs/modeling.md, "Does it hold water?".
@@ -464,7 +465,7 @@ const child = (args) => new Promise((done, fail) => {
 });
 
 async function main() {
-	const { values, positionals } = parseArgs({ allowPositionals: true, options: { child: { type: 'boolean' }, pictures: { type: 'boolean' }, video: { type: 'boolean' }, with: { type: 'string' }, voxel: { type: 'string' }, fill: { type: 'string' }, tilt: { type: 'string' } } });
+	const { values, positionals } = parseArgs({ allowPositionals: true, options: { child: { type: 'boolean' }, pictures: { type: 'boolean' }, video: { type: 'boolean' }, public: { type: 'boolean' }, again: { type: 'boolean' }, with: { type: 'string' }, voxel: { type: 'string' }, fill: { type: 'string' }, tilt: { type: 'string' } } });
 	const all = [...Object.keys(SYSTEMS), 'cylinders'];
 	const through = values.with && all.filter((name) => (SYSTEMS[name] ?? CYLINDERS).assemblies.includes(values.with));
 	if (through && !through.length) return console.log(`No fluid that leaks.mjs knows runs through ${values.with}`);
@@ -478,9 +479,10 @@ async function main() {
 		if (k) writeFileSync(join(out, `cylinders-${k}.json`), JSON.stringify(await cylinders({ voxel: options.voxel, only: [+k] })));
 		else await run(names[0], options);
 	} else if (values.video) {
-		const { film } = await import('./leak-films.mjs');
+		const { film, speak } = await import('./leak-films.mjs');
+		if (values.public) speak('hu');
 		for (const name of names) {
-			if (name !== 'cylinders') await run(name, options);
+			if (name !== 'cylinders' && !values.again) await run(name, options);
 			await film(name);
 		}
 	} else {

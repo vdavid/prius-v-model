@@ -111,7 +111,7 @@ export const SYSTEMS = {
 			['hose to the joint', 'joint'], ['joint', 'hose from the joint'],
 			['heater\'s hose to the exhaust gas cooler', 'exhaust gas cooler'], ['hose from the joint', 'exhaust gas cooler'], ['hose to the heat recovery', 'heat recovery in the exhaust'], ['heat recovery in the exhaust', 'hose from the heat recovery']
 		],
-		view: { from: [0.9, 1.75, 3.9], at: [-0.1, 0.56, 1.72], fov: 24 }
+		view: { from: [1.5, 1.9, 3.7], at: [-0.02, 0.5, 1.5], fov: 27 }
 	},
 	'hybrid-coolant': {
 		name: 'Hybrid coolant',
@@ -224,7 +224,7 @@ export const SYSTEMS = {
 			'rear left caliper': { at: WAYS['rear-brake-hose-rubber'][0], in: 'rear-caliper' }
 		},
 		links: [...['front left', 'front right', 'rear left', 'rear right', 'pump'].map((name) => ['front block of the booster', `tube to the ${name}`]), ['tube to the front left', 'front left caliper'], ['tube to the rear left', 'rear left caliper']],
-		view: { from: [3.4, 3.0, 3.2], at: [0, 0.4, 0.1], fov: 34 }
+		view: { from: [2.9, 2.5, 2.9], at: [0.05, 0.45, 0.1], fov: 33, aside: [120, 60] }
 	},
 	'washer-fluid': {
 		name: 'Washer fluid',
@@ -287,7 +287,7 @@ export const SYSTEMS = {
 	},
 	exhaust: {
 		name: 'Exhaust, from the valves to the tailpipe',
-		color: '#9a8f86',
+		color: '#d8b25a',
 		gas: true,
 		assemblies: ['engine-core', 'exhaust', 'intake'],
 		parts: ['cylinder-head', 'valve-exhaust-*', 'exhaust-manifold', 'exhaust-manifold-gasket', 'exhaust-manifold-stud', 'front-pipe', 'front-pipe-gasket', 'tail-pipe', 'tail-pipe-gasket', 'heat-recovery-pipe*', 'egr-cooler', 'egr-valve', 'egr-pipe'],
@@ -316,7 +316,7 @@ export const SYSTEMS = {
 			...[1, 2, 3, 4].map((k) => [`exhaust port ${k}`, 'where the four pipes meet']), ['where the four pipes meet', 'first can'], ['first can', 'second can'], ['second can', 'heat recovery'], ['heat recovery', 'middle silencer'], ['middle silencer', 'middle pipe'],
 			['middle pipe', 'pipe over the axle'], ['pipe over the axle', 'rear silencer'], ['rear silencer', 'tailpipe\'s end'], ['where the four pipes meet', 'exhaust gas cooler'], ['exhaust gas cooler', 'pipe to the intake']
 		],
-		view: { from: [2.6, 2.2, 2.6], at: [-0.1, 0.35, -0.3], fov: 40 }
+		view: { from: [3.6, 2.0, 1.3], at: [-0.15, 0.4, -0.35], fov: 32, aside: [60, 40] }
 	},
 	refrigerant: {
 		name: 'Refrigerant',

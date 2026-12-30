@@ -187,7 +187,7 @@ This should end up as a working car. So:
 - **It lists what's drawn inside out.** `loft` picks its direction by the first ring, so a hose that starts at the inside of its end looks inward all over, and apps show its far side.
 - **What it can't see**: a gap narrower than one of its cubes (1.25 to 2.5 mm by system). At joints of two parts it looks again with cubes a fifth as big, but only at up to 40 spots per room, so a slit under 0.5 mm stays hidden. A fluid counts as able to pass anything wider, though a real one would be held back by a seal that isn't drawn.
 - **A hole's width** is good to half a cube. The place is where the way out is narrowest, so for a crack between two rooms it's in the wall, and not where one would see it drip.
-- **It fills, and doesn't flow**: no pressure, no speed, no air bubbles that move. With `--fill 0.3 --tilt 10,0` it shows where the surface stands when the car's nose is up by 10 degrees. `--video` films it for people, into `private/videos/`, about half a minute each.
+- **It fills, and doesn't flow**: no pressure, no speed, no air bubbles that move. With `--fill 0.3 --tilt 10,0` it shows where the surface stands when the car's nose is up by 10 degrees. `--video` films it for people, into `private/videos/`, about ten seconds of work each, and `--public` does it with captions in Hungarian, for posts. The films of a system with a `flow` follow the fluid from its pump on.
 
 ## Where does rain go?
 

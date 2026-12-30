@@ -60,7 +60,7 @@
 		{ "match": [ "headlamp-reflector-*", "front-fog-lamp-*", "front-emblem", "rear-emblem", "hybrid-badge*", "tailgate-badge*", "tail-lamp-inside-*", "front-turn-signal-*", "mirror-turn-signal-*", "console-cup-ring-*", "front-door-inner-handle-*", "rear-door-inner-handle-*" ], "density": 1.15, "wall": 2.5, "most": 6, "why": "Plastic with a metal skin" },
 		{ "match": [ "mirror-glass-*", "inner-mirror" ], "density": 2.5, "wall": 2, "why": "Glass" },
 		{ "match": ["front-caliper*", "rear-caliper*", "front-stabilizer-bar", "drive-shaft-*", "front-strut-rod", "engine-computer"], "most": 60, "why": "Solid by nature" },
-		{ "match": ["radiator", "condenser", "evaporator", "heater-core", "inverter-radiator"], "wall": 0.25, "why": "Fins are foil of about 0.1 mm, and tubes 0.2 to 0.3" },
+		{ "match": ["radiator", "condenser", "evaporator", "heater-core", "inverter-radiator"], "density": 2.7, "wall": 0.25, "why": "Fins are foil of about 0.1 mm, and tubes 0.2 to 0.3" },
 		{ "match": "cell-*", "density": 2.1, "why": "A lithium cell with its inside, not solid aluminum" },
 		{ "match": "oil-filter", "density": 3, "wall": 0.5, "why": "A can with paper in it" },
 		{ "match": "brake-tank-cap", "material": "plastic-black" }

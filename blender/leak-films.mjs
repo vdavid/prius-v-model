@@ -1,7 +1,10 @@
 /**
  * Films of what leaks.mjs found, for people: `node blender/leaks.mjs engine-coolant cylinders --video`. They go to private/videos/.
  *
- * A system's film fills its rooms one after the other in order of use, each from its lowest place up with a level surface. A cylinder's
+* `--public` makes them for people outside: captions in Hungarian, in private/videos/hu/.
+ *
+ * A system with a `flow` fills from its pump on, in the order in which the fluid gets everywhere, and then stripes run along the same way.
+ * Any other system's film fills its rooms one after the other in order of use, each from its lowest place up with a level surface. A cylinder's
  * film turns the crank twice, and colors what the fluid reaches from the middle of the cylinder in each pose. Both show what's
  * connected, and no speed of a real flow.
  */
@@ -20,6 +23,10 @@ import { assembly } from './stills.mjs';
 import { Grid, KIND, skin } from './voxels.mjs';
 
 const videos = join(import.meta.dirname, '../private/videos');
+let hu = false;
+export const speak = (lang) => (hu = lang === 'hu');
+const say = (en, magyar) => (hu ? magyar : en);
+const number = (v, digits) => (hu ? v.toFixed(digits).replace('.', ',') : v.toFixed(digits));
 const FPS = 30, WIDE = 1920, HIGH = 1080;
 
 const page = `<!doctype html><script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
@@ -47,13 +54,13 @@ const pen = flat.getContext('2d');
 /** See-through, brighter where one looks along the surface, as on an x-ray. */
 const ghost = (color, strength) => new T.ShaderMaterial({
 	uniforms: { color: { value: new T.Color(color) }, strength: { value: strength } }, transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, clipping: true,
-	vertexShader: '#include <clipping_planes_pars_vertex>\\nvarying vec3 n; varying vec3 v; void main() { n = normalMatrix * normal; vec4 mvPosition = modelViewMatrix * vec4(position, 1.0); v = -mvPosition.xyz; gl_Position = projectionMatrix * mvPosition;\\n#include <clipping_planes_vertex>\\n}',
+	vertexShader: '#include <common>\\n#include <skinning_pars_vertex>\\n#include <clipping_planes_pars_vertex>\\nvarying vec3 n; varying vec3 v; void main() { vec3 transformed = position; vec3 objectNormal = normal;\\n#include <skinbase_vertex>\\n#include <skinnormal_vertex>\\n#include <skinning_vertex>\\nn = normalMatrix * objectNormal; vec4 mvPosition = modelViewMatrix * vec4(transformed, 1.0); v = -mvPosition.xyz; gl_Position = projectionMatrix * mvPosition;\\n#include <clipping_planes_vertex>\\n}',
 	fragmentShader: '#include <clipping_planes_pars_fragment>\\nuniform vec3 color; uniform float strength; varying vec3 n; varying vec3 v; void main() {\\n#include <clipping_planes_fragment>\\nfloat edge = 1.0 - abs(dot(normalize(n), normalize(v))); gl_FragColor = vec4(color, strength * (0.12 + pow(edge, 2.5))); }'
 });
 const each = (name, change) => { const all = []; pack.getObjectByName(name)?.traverse((one) => one.isMesh && all.push(one)); all.forEach(change); };
 const wide = (text, size, weight = 500) => { pen.font = weight + ' ' + size + 'px system-ui'; return pen.measureText(text).width; };
 const print = (text, x, y, size, color = '#ffffff', weight = 500) => { pen.font = weight + ' ' + size + 'px system-ui'; pen.fillStyle = color; pen.fillText(text, x, y); };
-const words = ({ title, step, side, big, small, keys }) => {
+const words = ({ title, step, side, big, small, keys, foot }) => {
 	pen.drawImage(c, 0, 0);
 	print(title, 64, 100, 54, '#ffffff', 700);
 	print(step, 64, 160, 36, side ?? '#c4ced6');
@@ -68,7 +75,7 @@ const words = ({ title, step, side, big, small, keys }) => {
 		print(text, x + 36, ${HIGH} - 96, 30);
 		x += 76 + wide(text, 30);
 	}
-	print('Shows what is connected, and in which order it fills. No real flow speed.', 64, ${HIGH} - 44, 28, '#93a1ac');
+	print(foot, 64, ${HIGH} - 44, 28, '#93a1ac');
 	return flat.toDataURL('image/jpeg', 0.95).slice(23);
 };
 /** aside: how far right and down of the middle it's drawn, in pixels, so that it stays clear of the words. */
@@ -83,12 +90,21 @@ const look = ({ from, at, fov, aside = [150, 70] }, turn) => {
 
 // ---- A system: rooms with a level that rises.
 const planes = {}, drops = [];
-window.system = ({ rooms, spots, hide, ours, others, blocks, color, size, drips }) => {
+const run = { value: 0 }, clock = { value: 0 }, going = { value: 0 };
+/** Shows its cubes up to a share of the way, bright at the front, and stripes that go along it. uv: that share, and how far it has come in m. */
+const running = (color, wave) => new T.ShaderMaterial({
+	uniforms: { run, clock, going, color: { value: new T.Color(color) }, wave: { value: wave } }, side: T.DoubleSide,
+	vertexShader: 'varying vec2 at; varying vec3 n; void main() { at = uv; n = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+	fragmentShader: 'uniform float run, clock, going, wave; uniform vec3 color; varying vec2 at; varying vec3 n; void main() { if (at.x > run) discard; float front = smoothstep(run - 0.018, run, at.x) * step(run, 0.9999); float stripe = going * pow(0.5 + 0.5 * sin(6.2832 * (at.y / wave - clock * 0.9)), 5.0); float light = 0.45 + 0.6 * abs(n.y * 0.55 + n.z * 0.75); gl_FragColor = vec4(mix(color * light, vec3(1.0), clamp(0.85 * front + 0.6 * stripe, 0.0, 0.9)), 1.0);\\n#include <colorspace_fragment>\\n}'
+});
+window.system = ({ rooms, spots, hide, ours, others, blocks, color, size, drips, flow, wave, level }) => {
 	glowSize = size;
 	pack.traverse((one) => { if (one.isMesh) one.material = ghost('#5f7f96', 0.05); });
 	for (const name of ours) each(name, (one) => (one.material = ghost('#8fc3e6', 0.28)));
 	for (const name of blocks) { const material = ghost('#9fb4c2', 0.3); each(name, (one) => (one.material = material)); pack.getObjectByName(name).userData.block = material; }
 	for (const name of hide) each(name, (one) => (one.visible = false));
+	if (flow) each('leak-flow', (one) => (one.material = running(color, wave)));
+	if (flow && !level) { for (const room of rooms) each('leak-room-' + room, (one) => (one.visible = false)); rooms = []; }
 	for (const room of rooms) {
 		planes[room] = new T.Plane(new T.Vector3(0, -1, 0), -10);
 		const clippingPlanes = [planes[room]];
@@ -117,8 +133,10 @@ const glow = () => {
 	p.fillStyle = g; p.fillRect(0, 0, 128, 128);
 	return (glowing = new T.CanvasTexture(one));
 };
-window.systemFrame = ({ levels, leaking, blocked, now, view, turn, time, text }) => {
-	for (const [room, y] of Object.entries(levels)) planes[room].constant = y;
+window.systemFrame = ({ levels, leaking, blocked, now, view, turn, time, text, flowed = [0, 0] }) => {
+	[run.value, going.value] = flowed;
+	clock.value = time;
+	for (const [room, y] of Object.entries(levels)) if (planes[room]) planes[room].constant = y;
 	for (const [name, state] of Object.entries(blocked)) {
 		const material = pack.getObjectByName(name)?.userData.block;
 		if (material) (material.uniforms.color.value.set('#ff8a1f'), (material.uniforms.strength.value = now.includes(name) ? 0.75 + 0.35 * Math.sin(time * 9) : 0.2 * state));
@@ -199,8 +217,9 @@ window.ready = true;
 
 /** Hands frames to ffmpeg as they come, so none lie on the disk. A few of them also go to `.out/leaks/` to look at. */
 async function filmed(name, files, setup, frames) {
-	mkdirSync(videos, { recursive: true });
-	const file = join(videos, `${name}.mp4`);
+	const folder = hu ? join(videos, 'hu') : videos;
+	mkdirSync(folder, { recursive: true });
+	const file = join(folder, `${name}.mp4`);
 	const maker = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-threads', '4', '-preset', 'medium', '-crf', '19', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', file], { stdio: ['pipe', 'inherit', 'inherit'] });
 	const done = once(maker, 'exit');
 	await withPage(page, files, async (tab) => {
@@ -219,7 +238,47 @@ async function filmed(name, files, setup, frames) {
 	console.log(`${file}: ${(frames.length / FPS).toFixed(1)} seconds`);
 }
 
-const amount = (liters) => (liters < 0.95 ? `${Math.round(liters * 1000)} ml` : `${liters.toFixed(1)} l`);
+const amount = (liters) => (liters < 0.95 ? `${Math.round(liters * 1000)} ml` : `${number(liters, 1)} l`);
+const FOOT = () => say('Shows what is connected, and in which order it fills. No real flow speed.', 'Azt mutatja, hogy mi mivel van összekötve, és milyen sorrendben telik meg. Az áramlás sebessége nem valós.');
+/** What's said about each system in Hungarian: its title, what flows, and its places. */
+const MAGYAR = {
+	'engine-coolant': ['A motor hűtőköre', 'hűtőfolyadék', {
+		'pump chamber': 'vízpumpa', 'water around the cylinders': 'a hengerek körül', 'water room of the head': 'hengerfej', 'hose at the head': 'kilépés a hengerfejből', 'steel pipe': 'fémcső a hűtő felé', 'radiator, upper hose': 'felső hűtőcső', 'radiator, left tank': 'hűtő, bal oldal',
+		'radiator\'s tubes': 'a hűtő csövei', 'radiator, right tank': 'hűtő, jobb oldal', 'radiator, lower hose': 'alsó hűtőcső', tank: 'kiegyenlítőtartály', 'heater core, lower tank': 'fűtőradiátor', 'heater core\'s tubes': 'fűtőradiátor', 'hose from the engine': 'cső a fűtéshez', 'steel pipe down': 'fűtéscsövek',
+		'hose to the heat recovery': 'cső a kipufogóhoz', 'heat recovery in the exhaust': 'hővisszanyerő a kipufogóban', 'thermostat housing': 'termosztát', 'exhaust gas cooler': 'EGR-hűtő' }],
+	'hybrid-coolant': ['A hibrid rendszer hűtőköre', 'hűtőfolyadék', {
+		pump: 'elektromos vízpumpa', 'water room at the generator': 'hajtómű, az MG1-nél', 'water room at the motor': 'hajtómű, az MG2-nél', 'hose from the transaxle to the radiator': 'cső a hűtőhöz', 'radiator\'s tubes': 'a hibrid rendszer hűtője', 'hose from the radiator to the inverter': 'cső az inverterhez',
+		'water plate of the inverter': 'inverter', tank: 'kiegyenlítőtartály', 'hose from the tank to the pump': 'vissza a pumpához' }],
+	'engine-oil': ['A motor olajozása', 'motorolaj', { 'strainer\'s pipe': 'szívókosár az olajteknőben', 'oil pump': 'olajpumpa', filter: 'olajszűrő', 'way up to the filter': 'olajszűrő', 'main oil way in the block': 'fő olajcsatorna', 'first main bearing': 'főtengelycsapágyak', 'oil way in the head': 'fel a hengerfejbe' }],
+	'intake-air': ['A levegő útja a hengerekig', 'levegő', { 'mouth of the inlet': 'levegőbeömlő', 'inlet pipe': 'szívócső', 'silencer beside the inlet': 'zajcsillapító', 'air box below the filter': 'légszűrőház, a szűrő alatt', 'air box above the filter': 'légszűrőház, a szűrő után', 'outlet with the flow sensor': 'légtömegmérő', elbow: 'könyökcső', 'small silencer': 'kis zajcsillapító', throttle: 'fojtószelep', 'manifold\'s big room': 'szívósor', 'intake port 1': 'szívószelepek' }],
+	exhaust: ['A kipufogógáz útja', 'kipufogógáz', { 'exhaust port 1': 'kipufogószelepek', 'where the four pipes meet': 'leömlő', 'first can': 'első katalizátor', 'exhaust gas cooler': 'EGR-hűtő', 'pipe to the intake': 'vissza a szívósorba (EGR)', 'second can': 'második katalizátor', 'heat recovery': 'hővisszanyerő', 'middle silencer': 'középső dob', 'middle pipe': 'középső cső', 'pipe over the axle': 'a hátsó híd fölött', 'rear silencer': 'hátsó dob', 'tailpipe\'s end': 'kipufogóvég' }],
+	'brake-lines': ['A fékrendszer csövei', 'fékfolyadék', { 'front block of the booster': 'fékrásegítő', 'tube to the front left': 'csövek az első kerekekhez', 'tube to the rear left': 'csövek a hátsó kerekekhez', 'front left caliper': 'első féknyereg', 'rear left caliper': 'hátsó féknyereg' }],
+	'brake-fluid': ['Fékfolyadék: tartály és fékrásegítő', 'fékfolyadék', {}], 'washer-fluid': ['Ablakmosó', 'ablakmosó folyadék', {}]
+};
+
+/** From the pump on, in the order in which it gets everywhere, and then around. */
+async function flowFilm(id) {
+	const { file, system, report, rooms, hide, ours, others } = await drawn(id);
+	const [title, what, spots] = hu ? MAGYAR[id] : [system.name, system.gas ? 'gas' : 'fluid', {}];
+	const color = system.color ?? '#ff3f9a', { liters, reached } = report.flow;
+	const view = { ...system.view, fov: system.view.fov * 1.1 }, level = !!system.partly;
+	// Oil stands in the pan first, by what's published.
+	const [pan, fill, around] = [level ? 3.5 : 0, 13, 6], total = pan + fill + around;
+	const room = report.rooms.find((one) => one.filled < one.liters) ?? report.rooms[0];
+	const small = report.published ? say(`of ${report.published.liters} l by Toyota`, `a Toyota szerint ${number(report.published.liters, 1)} l`) : say('in all these parts', 'ennyi fér bele');
+	const keys = [[color, what], ['#ffffff', say('where it is now, and where it goes', 'itt jár, és erre halad')]];
+	const frames = [], levels = Object.fromEntries(rooms.map((one) => [one, -10]));
+	const names = reached.filter(({ name }) => !hu || spots[name]);
+	for (let k = 0; k < total * FPS; k++) {
+		const time = k / FPS, t = Math.min(1, Math.max(0, (time - pan) / fill));
+		if (level) { const at = Math.min(1, time / (pan - 0.5)) * 20, low = Math.min(19, Math.floor(at)); levels[room.room] = (room.rise[low] + (room.rise[low + 1] - room.rise[low]) * (at - low)) / 1000; }
+		const here = names.findLast(({ at }) => at <= t + 1e-6)?.name ?? names[0].name;
+		const step = time < pan ? say('Stands in the pan', 'Az olajteknőben áll') : t < 1 ? (hu ? spots[here][0].toUpperCase() + spots[here].slice(1) : `Now at: ${here}`) : id === 'brake-lines' ? say('It gets to the left wheels. The right side mirrors them', 'Eljut a bal oldali kerekekig, a jobb oldal a tükörképük') : report.leaks.length ? say('It gets everywhere', 'Mindenhová eljut') : system.gas ? say('It gets everywhere, and nowhere out', 'Mindenhová eljut, és sehol nem szökik ki') : say('It gets everywhere, and nothing leaks out', 'Mindenhová eljut, és sehol nem folyik ki');
+		const big = level ? report.published.liters * Math.min(1, time / (pan - 0.5)) : liters * t;
+		frames.push(['systemFrame', { levels: { ...levels }, leaking: {}, blocked: {}, now: [], view, turn: (time / total - 0.5) * 0.8, time, flowed: [t, t < 1 ? 0.35 : 1], text: { title, step, big: amount(big), small, keys, foot: FOOT() } }]);
+	}
+	await filmed(id, { '/model.glb': file }, (tab) => tab.evaluate((all) => window.system(all), { rooms, spots: [], hide, ours, others, blocks: [], color, size: 0.1, drips: false, flow: true, wave: id === 'exhaust' || id === 'brake-lines' ? 0.6 : id === 'intake-air' ? 0.4 : 0.28, level }), frames);
+}
 
 async function systemFilm(id) {
 	const { file, system, report, rooms, hide, blocks, ours, others } = await drawn(id);
@@ -241,7 +300,7 @@ async function systemFilm(id) {
 	const color = system.color ?? '#ff3f9a';
 	const fine = links.filter(({ state }) => state === 'fine').length;
 	const draw = (now, step, side, more = 0) => {
-		frames.push(['systemFrame', { levels: { ...levels }, leaking: { ...leaking }, blocked: { ...blocked }, now, view: { ...system.view, fov: system.view.fov * 1.1 }, turn: (time / total - 0.5) * 0.7, time, text: { title: system.name, step, side, big: amount(filled + more), small: report.published ? `of ${report.published.liters} l by Toyota` : 'no published volume', keys } }]);
+		frames.push(['systemFrame', { levels: { ...levels }, leaking: { ...leaking }, blocked: { ...blocked }, now, view: { ...system.view, fov: system.view.fov * 1.1 }, turn: (time / total - 0.5) * 0.7, time, text: { foot: FOOT(), title: system.name, step, side, big: amount(filled + more), small: report.published ? `of ${report.published.liters} l by Toyota` : 'no published volume', keys } }]);
 		time += 1 / FPS;
 	};
 	for (const step of steps) {
@@ -263,7 +322,7 @@ async function systemFilm(id) {
 
 const [FRESH, PRESSED, HOT, BURNT] = ['#3fa7ff', '#a06bff', '#ff7a1f', '#d8b25a'];
 /** By the camshafts in assemblies/engine-core/layout.json, whose timing is a guess. */
-const STROKES = [[360, 540, 'Intake: air comes in', FRESH], [540, 642, 'Going up, intake still open: some air goes back', FRESH], [642, 720, 'Compression', PRESSED], [0, 130, 'Power: it burns and pushes', HOT], [130, 360, 'Exhaust: burnt gas goes out', BURNT]];
+const STROKES = [[360, 540, 'Intake: air comes in', FRESH, 'Szívás: jön a levegő'], [540, 642, 'Going up, intake still open: some air goes back', FRESH, 'Felfelé, nyitott szívószeleppel: a levegő egy része visszamegy'], [642, 720, 'Compression', PRESSED, 'Sűrítés'], [0, 130, 'Power: it burns and pushes', HOT, 'Munka: az égés lefelé nyomja a dugattyút'], [130, 360, 'Exhaust: burnt gas goes out', BURNT, 'Kipufogás: kimegy az égett gáz']];
 
 async function cylinderFilm(number = 1) {
 	const car = await scene(CYLINDERS.assemblies, { wants: wanted(CYLINDERS.parts) });
@@ -321,7 +380,7 @@ async function cylinderFilm(number = 1) {
 		}
 		const values = follow({ 'crankshaft-turn': turn });
 		const known = Object.fromEntries(Object.entries(values).filter(([id]) => nodesOf(all.get(readId(id).name) ?? {}).length));
-		const [, , text, color] = STROKES.find(([from, to]) => turn >= from && turn < to);
+		const [, , english, color, magyar] = STROKES.find(([from, to]) => turn >= from && turn < to), text = say(english, magyar);
 		const [air, share] = turn >= 372 && turn < 642 ? [inward, (turn - 372) / 200] : turn >= 130 && turn < 364 ? [outward.map((way) => way.toReversed()), (turn - 130) / 200] : [[], 0];
 		const crown = -(values[`piston-${number}-slide`] ?? 0);
 		const points = [];
@@ -334,10 +393,10 @@ async function cylinderFilm(number = 1) {
 			points.push(...p.map((v) => v / 1000));
 		});
 		const open = ['intake', 'exhaust'].map((side) => values[`valve-${side}-${number}-slide`] ?? 0);
-		const lifted = open.map((v, i) => (Math.abs(v) > 0.05 ? `${['intake', 'exhaust'][i]} valves ${Math.abs(v).toFixed(1)} mm open` : null)).filter(Boolean);
+		const lifted = open.map((v, i) => (Math.abs(v) > 0.05 ? say(`${['intake', 'exhaust'][i]} valves ${v.toFixed(1).replace('-', '')} mm open`, `${['szívó', 'kipufogó'][i]}szelepek nyitva: ${v.toFixed(1).replace('-', '').replace('.', ',')} mm`) : null)).filter(Boolean);
 		frames.push(['cylinderFrame', {
-			pose: poseOf(known, all), mesh: gas, color, points, view: { from: [-0.62, 0.02, 0.2], at: [middle / 1000, -0.205, 0.02], fov: 41, aside: [200, 0] }, turn: (k / count - 0.5) * 0.7,
-			text: { title: `Cylinder ${number}, two turns of the crank`, step: text, side: color, big: `${Math.round((lifted.length ? least + area * Math.abs(crown) : liters) * 1000)} cm³`, small: `${Math.floor(turn)}°, ${lifted.length ? lifted.join(', ') : tight ? 'all valves shut, no leak' : 'all valves shut, but it leaks'}`, keys: [[FRESH, 'fresh air'], [PRESSED, 'compressed'], [HOT, 'burning'], [BURNT, 'exhaust gas']] }
+			pose: poseOf(known, all), mesh: gas, color, points, view: { from: [-0.62, 0.02, 0.2], at: [middle / 1000, -0.205, 0.02], fov: 48, aside: [330, 85] }, turn: (k / count - 0.5) * 0.7,
+			text: { foot: say('Shows what is connected, by the shapes of all parts. The timing of the valves is a guess.', 'A modell alkatrészei alapján. A szelepek időzítése becslés.'), title: say(`Cylinder ${number}, two turns of the crank`, 'Egy henger, két fordulat'), step: text, side: color, big: `${Math.round((lifted.length ? least + area * Math.abs(crown) : liters) * 1000)} cm³`, small: `${Math.floor(turn)}°, ${lifted.length ? lifted.join(', ') : tight ? say('all valves shut, no leak', 'minden szelep zárva') : 'all valves shut, but it leaks'}`, keys: [[FRESH, say('fresh air', 'friss levegő')], [PRESSED, say('compressed', 'összenyomva')], [HOT, say('burning', 'égés')], [BURNT, say('exhaust gas', 'kipufogógáz')]] }
 		}]);
 	}
 	const metal = '#aeb6bd';
@@ -349,4 +408,4 @@ async function cylinderFilm(number = 1) {
 	for (const [name, file] of Object.entries(files)) if (name.startsWith('/gas-')) rmSync(file);
 }
 
-export const film = (name) => (SYSTEMS[name] ? systemFilm(name) : cylinderFilm(+name.split('-')[1] || 1));
+export const film = (name) => (SYSTEMS[name]?.flow ? flowFilm(name) : SYSTEMS[name] ? systemFilm(name) : cylinderFilm(+name.split('-')[1] || 1));

@@ -125,6 +125,9 @@ def upper():
     cuts.append(block(fillet([(-97, -22), (-17, -22), (-17, 14), (-97, 14)], 17, 6), 0.5, 20, place=FRONT))
     cuts.append(block(fillet([(1, -21), (61, -21), (61, 17), (1, 17)], [2, 2, 20, 20], 6), 4, 30, place=LEFT))
     cuts += water()
+    # The room for its boards and capacitors, which aren't drawn: a real one weighs 13 kg with all that, so it's a shell of about 6 mm.
+    cuts.append(block([(-146, 70), (-146, -92), (-130, -108), (68, -108), (106, -98), (142, -82), (157, -56), (157, 70)], -1, 84))
+    cuts.append(block([(-80, 14), (154, 14), (154, -52), (128, -56), (126, -90), (-80, -92)], 60, TOP - 7))
     cuts.append(block([(-160, 85), (175, 85), (175, 22.8), (-90, 22.8), (-90, -84), (-160, -84)], LID_AT - 0.2, 140))
     cuts.append(block(fillet([(2, 80), (64, 80), (64, 130), (2, 130)], 5), 5, 40, place=FRONT))
     return cast(Geo(), A, shapes, 26000, cuts, voxel=1.5, soften=3)
@@ -158,6 +161,8 @@ def lower():
     for x in (-100, -62):
         shapes += [ball((x, 111, -28), 8, 17), block(rect(x - 8, x + 8, 85, 111), -28, -16)]
     cuts = [ball((190 if way > 0 else -190, *PORT[side]), 22, 60, (-way, 0, 0)) for side, way in (('right', -1), ('left', 1))]
+    # Below the water, it's a frame around the converter's coils, open to the pan.
+    cuts.append(block([(-140, 78), (-146, -88), (-136, -108), (74, -108), (96, -100), (140, -82), (156, -56), (160, 40), (158, 78)], PAN_AT - 5, SEAM_AT - 6))
     cuts += [ball((x, y, -70), 4.6, 40) for x, y in FEET] + [ball((x, 111, -40), 3.4, 40) for x in (-100, -62)]
     return cast(Geo(), A, shapes, 16000, cuts, voxel=1.4, soften=3)
 
@@ -432,7 +437,7 @@ def tank():
     high = lambda rows: [(y - (WALL if k == len(rows) - 1 else 0), *rest) for k, (y, *rest) in enumerate(rows)]
     pipe, way = Vector((x1 - 12, 772, 174)), Vector((0.5, -0.4, 0.77)).normalized()
     # The metal pipe is set into its wall.
-    vessel(g, m, [stack(Geo(), m, UP, tank_shape(0), 5), round_(20, -8, 12)], [stack(Geo(), m, UP, high(tank_shape(WALL)), 5), round_(17, -20, 13)], [neck((x1 - 30, 728, z1 - 12), (0.55, -0.35, 0.75), 19.6, 15, 40)], [revolve(Geo(), m, [(0, -2), (9, -2), (9, 40), (0, 40)], toward(pipe, way), 24)])
+    vessel(g, m, [stack(Geo(), m, UP, tank_shape(0), 5), round_(20, -16, 12)], [stack(Geo(), m, UP, high(tank_shape(WALL)), 5), round_(17, -20, 13)], [neck((x1 - 30, 728, z1 - 12), (0.55, -0.35, 0.75), 19.6, 15, 40)], [revolve(Geo(), m, [(0, -2), (9, -2), (9, 40), (0, 40)], toward(pipe, way), 24)])
     ring = lambda by, y: [Vector((p.x, y, -p.y)) for p in rect(x0 + 5 - by, x1 - 5 + by, -(z1 - 5 + by), -(z0 + 5 - by), 16 + by, 5)]
     D.label(g, toward((x1 - 5.6, TANK['seam'] + 32, (z0 + z1) / 2), (1, 0, 0), (0, 1, 0)), 'inverter-coolant', 50)
     loft(g, m, [ring(-0.5, TANK['seam'] - 2.5), ring(5, TANK['seam'] - 2), ring(5, TANK['seam'] + 2), ring(-0.5, TANK['seam'] + 2.5), ring(-0.5, TANK['seam'] - 2.5)], (False, False))
