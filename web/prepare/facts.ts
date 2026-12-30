@@ -153,16 +153,14 @@ export function course(text = read('docs/course.md')): Course {
 		const gaps = line.match(/^ {4}- \*Gaps\*: (.+)$/);
 		if (group) groups.push({ name: group[1], intro: '', units: [] });
 		else if (unit)
-			groups
-				.at(-1)!
-				.units.push({
-					id: unit[3],
-					number: +unit[1],
-					name: unit[2],
-					question: unit[4],
-					lessons: [],
-					gaps: ''
-				});
+			groups.at(-1)!.units.push({
+				id: unit[3],
+				number: +unit[1],
+				name: unit[2],
+				question: unit[4],
+				lessons: [],
+				gaps: ''
+			});
 		else if (lesson)
 			groups
 				.at(-1)!

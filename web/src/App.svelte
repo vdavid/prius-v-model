@@ -61,6 +61,7 @@
 
 <style>
 	header {
+		container-type: inline-size;
 		position: fixed;
 		z-index: 5;
 		inset: 0 0 auto;
@@ -73,16 +74,16 @@
 		background: rgb(11 13 16 / 0.86);
 		backdrop-filter: blur(14px);
 	}
+	/* Over the car, it ends where the car's panel begins. */
+	@media (min-width: 861px) {
+		header.over {
+			right: 300px;
+		}
+	}
 	header.over {
 		background: linear-gradient(rgb(11 13 16 / 0.85), transparent);
 		backdrop-filter: none;
 		pointer-events: none;
-	}
-	@media (min-width: 861px) {
-		header.over {
-			background-size: calc(100% - 300px) 100%;
-			background-repeat: no-repeat;
-		}
 	}
 	header.over > * {
 		pointer-events: auto;
@@ -117,13 +118,26 @@
 	nav a[aria-current] {
 		color: var(--ink);
 	}
-	@media (max-width: 640px) {
+	@container (max-width: 860px) {
 		nav a {
 			flex-direction: column;
 			gap: 2px;
 			justify-content: center;
 			padding: 0 9px;
 			font-size: 11.5px;
+		}
+	}
+	/* A phone has room for all entries once the name is gone. The car is the first of them. */
+	@container (max-width: 520px) {
+		.name {
+			display: none;
+		}
+		nav {
+			flex: 1;
+			justify-content: space-between;
+		}
+		nav a {
+			padding: 0 5px;
 		}
 	}
 </style>

@@ -29,7 +29,7 @@ pnpm icons                  # after adding a name in scripts/icons.mjs
 
 `pnpm build` and `pnpm dev` begin with it. It writes `public/car/` and `src/generated/`, neither in git, and takes seconds. What didn't change comes from `.cache/`.
 
-- **`shapes.ts`**: each assembly's .glb, with up to three versions of every shape, off by at most 0.1, 1, and 4 mm. Paint and glass get 0.02 mm and no coarser ones, since a dent shows in a reflection first. Names, pivots, and extras stay. `.pack` is that file gzipped, which the page unpacks itself: so its bytes can be counted, and Cloudflare needn't know the type.
+- **`shapes.ts`**: each assembly's .glb, with up to three versions of every shape, off by at most 0.1, 1, and 4 mm. Paint and glass stay as they are, since thinning frays their reflections. Names, pivots, and extras stay. `.pack` is that file gzipped, which the page unpacks itself: so its bytes can be counted, and Cloudflare needn't know the type.
 - **`facts.ts`**: parts, reasons (through `cmd/site`, the same reader as `parts why`), published weights, the course from `docs/course.md`, and progress. **Never type a fact or a number into a page.** The film texts and the lesson are the only words about the car that live here.
 - **`progress.json`** is a snapshot with its date, since the catalog isn't in git. The rest of that page is counted at build time.
 - A new system or assembly in `parts/` needs a layer: `src/car/layers.ts`. The build stops at a system without one.
@@ -41,6 +41,7 @@ Modules that know nothing of the pages, for any section to use:
 
 - `scene.ts`: camera, light, loading, doors, driving. `CarScene` is what the car page talks to.
 - `car.ts`: the whole car, without a camera, on summer or winter wheels: `add` files, `setJoints`, `shine` (lamps), `placeOf`, `setApart`, `setHidden`, `partAt`. **For another scene with the car in it, use `Car` and add its `group`**, call `choose(camera, height in pixels)` before each frame, and load with `loadPack` and `parse`.
+- `season.ts`: which wheels the car wears: winter ones from November to March. `Car.setSeason` changes them.
 - `batches.ts`: draws all of it, material by material.
 - `motion.ts`: joints and what follows. The rules are `blender/couplings.mjs` and `motions.mjs` themselves, never a second set. `vite.config.ts` gives them a stand-in for files (`no-files.ts`).
 - `layers.ts`, `apart.ts`, `materials.ts`, `studio.ts` (light and floor), `pack.ts`, and `gears.ts` (the lesson's power split).

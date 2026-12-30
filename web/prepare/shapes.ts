@@ -21,8 +21,7 @@ import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer
 
 /** How far each version may be off, in meters. The site knows them too: `LEVELS` in src/car/batches.ts. */
 export const LEVELS = [0.0001, 0.001, 0.004];
-/** What mirrors shows a dent long before one sees that its outline moved. */
-const MIRROR = 0.00002;
+/** What mirrors stays as it is: any thinning frays the edges of its reflections, and makes them glitter. That costs 0.1 MB for the whole car. */
 const MIRRORS = new Set(['paint-car', 'glass-clear', 'glass-tinted']);
 
 await Promise.all([MeshoptDecoder.ready, MeshoptEncoder.ready, MeshoptSimplifier.ready]);
@@ -121,7 +120,7 @@ export async function thin(file: string): Promise<Made> {
 					error > 0.002 ? ['ErrorAbsolute', 'Prune', 'Permissive'] : ['ErrorAbsolute']
 				)[0];
 			triangles.ours += (places * index.length) / 3;
-			// What bends, and labels with their pictures, are drawn one by one, always in full. What mirrors shows every dent.
+			// What bends, and labels with their pictures, are drawn one by one, always in full.
 			const { name, picture } = {
 				name: primitive.getMaterial()?.getName() ?? '',
 				picture: primitive.getMaterial()?.getBaseColorTexture()
@@ -129,7 +128,7 @@ export async function thin(file: string): Promise<Made> {
 			const alone = primitive.getAttribute('JOINTS_0') || picture || MIRRORS.has(name);
 			let last = Infinity;
 			LEVELS.forEach((error, level) => {
-				const thinned = level && alone ? new Uint32Array() : at(MIRRORS.has(name) ? MIRROR : error);
+				const thinned = level && alone ? new Uint32Array() : MIRRORS.has(name) ? index : at(error);
 				// Thin letters and stickers have nothing left of them at 1 mm, and still show from afar.
 				if (thinned.length && thinned.length < 0.8 * last) {
 					last = thinned.length;

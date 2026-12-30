@@ -2,6 +2,7 @@
 	import manifest from '../generated/manifest.json';
 	import { LAYERS, type LayerId } from '../car/layers';
 	import { RESTING, type CarScene, type Moves } from '../car/scene';
+	import { seasonOn } from '../car/season';
 	import type { Manifest, PartFacts } from '../facts';
 	import Icon from '../ui/Icon.svelte';
 	import Switch from '../ui/Switch.svelte';
@@ -18,6 +19,9 @@
 
 	let hidden = $state.raw<ReadonlySet<LayerId>>(new Set());
 	let through = $state(false);
+	/** The wheels that this car wears now, until somebody changes them. */
+	const now = seasonOn(new Date()) === 'winter';
+	let winter = $state(now);
 	let apart = $state(0);
 	let picked = $state.raw<PartFacts>();
 	let alone = $state(false);
@@ -90,6 +94,7 @@
 		)
 	);
 	$effect(() => scene?.setThrough(through));
+	$effect(() => scene?.setSeason(winter ? 'winter' : 'summer'));
 	$effect(() => scene?.setApart(apart));
 	$effect(() => scene?.setMoves($state.snapshot(moves)));
 	$effect(() => scene?.setTurning(turning && visible));
@@ -108,6 +113,8 @@
 		turning = false;
 		if (hidden.has(part.layer)) hidden = new Set([...hidden].filter((id) => id !== part.layer));
 		if (!['body', 'doors', 'glass'].includes(part.layer)) through = true;
+		const season = scene?.seasonOf(part.id);
+		if (season) winter = season === 'winter';
 		scene?.goTo(part.id);
 	}
 	function toggle(id: LayerId) {
@@ -127,7 +134,7 @@
 	}
 	function everything() {
 		pick(undefined);
-		[through, apart, moves] = [false, 0, structuredClone(RESTING)];
+		[through, apart, winter, moves] = [false, 0, now, structuredClone(RESTING)];
 		reset();
 	}
 	function key(event: KeyboardEvent) {
@@ -337,6 +344,7 @@
 					<Switch on={moves.hood} onchange={(on) => (moves.hood = on)}>Hood</Switch>
 					<Switch on={moves.tailgate} onchange={(on) => (moves.tailgate = on)}>Tailgate</Switch>
 					<Switch on={moves.wipers} onchange={(on) => (moves.wipers = on)}>Wipers</Switch>
+					<Switch on={winter} onchange={(on) => (winter = on)}>Winter wheels</Switch>
 					<label class="steer" for="steer">
 						Steering wheel <output>
 							{moves.steering
@@ -476,7 +484,7 @@
 		flex-direction: column;
 		gap: 14px;
 		width: 300px;
-		padding: calc(var(--head) + 12px) 20px 14px;
+		padding: 20px 20px 14px;
 		overflow-y: auto;
 		background: var(--raised);
 	}

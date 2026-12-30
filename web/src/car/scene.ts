@@ -20,6 +20,7 @@ import { ORDER, type LayerId } from './layers';
 import { Motion, type Joint, type Joints } from './motion';
 import { loadJson, loadPack } from './pack';
 import { WHEEL_RPM } from './rpm';
+import type { Season } from './season';
 import { floor, studio } from './studio';
 
 export interface Told {
@@ -224,6 +225,7 @@ export class CarScene {
 		const car = new Car(this.#manifest, parts, this.#motion);
 		car.setLibrary(library.scene);
 		this.#car = car;
+		if (this.#season) car.setSeason(this.#season);
 		this.#scene.add(car.group);
 		this.#told.onparts(parts);
 
@@ -328,6 +330,16 @@ export class CarScene {
 		this.#whole.body = !layers.has('body');
 		this.#shade();
 		this.invalidate();
+	}
+	#season?: Season;
+	setSeason(season: Season) {
+		this.#season = season;
+		this.#car?.setSeason(season);
+		this.invalidate();
+	}
+	/** Which wheels a part belongs to, if only one set has it. */
+	seasonOf(part: string) {
+		return this.#car?.seasonOf(part);
 	}
 	setThrough(through: boolean) {
 		this.#car?.setThrough(through);

@@ -27,6 +27,7 @@ import { Batches, type Shape } from './batches';
 import { layerOfFile, SKIN, type LayerId } from './layers';
 import { Materials } from './materials';
 import type { Joints, Motion } from './motion';
+import { seasonOn, type Season } from './season';
 
 /** What moves as one when the car comes apart. */
 interface Piece {
@@ -44,6 +45,8 @@ interface Hung {
 	piece: number;
 	nth?: number;
 	mesh?: Mesh;
+	/** Of the two sets of wheels, the one it belongs to. */
+	season?: Season;
 	/** A bolt of the library stays right-handed on the right side. */
 	bolt: boolean;
 }
@@ -89,7 +92,7 @@ export class Car {
 	/** The shapes below a node, for as long as no file is added. */
 	readonly #below = new Map<Object3D, number[]>();
 	/** Which wheels are on. */
-	readonly #season: 'summer' | 'winter';
+	#season: Season;
 	#library?: Object3D;
 	#motion: Motion;
 	#joints: Joints = {};
@@ -112,7 +115,7 @@ export class Car {
 		{ joins, battery }: Manifest,
 		parts: PartFacts[],
 		motion: Motion,
-		season: 'summer' | 'winter' = 'summer'
+		season: Season = seasonOn(new Date())
 	) {
 		this.#season = season;
 		this.#joins = new Map(joins);
@@ -138,7 +141,6 @@ export class Car {
 			this.#tree.add(scene);
 			scene.traverse((node) => {
 				if (node.name && !this.#nodes.has(node.name)) this.#nodes.set(node.name, node);
-				if (node.userData.season && node.userData.season !== this.#season) node.visible = false;
 				node.userData.file = name;
 			});
 		}
@@ -198,7 +200,7 @@ export class Car {
 		const piece = this.#pieceFor(node);
 		const mirrored = !bolt && node.matrixWorld.determinant() < 0;
 		const nth = this.#batches.add(shape, SKIN.has(this.#pieces[piece].layer), mirrored);
-		this.#hung.push({ node, own, piece, nth, bolt });
+		this.#hung.push({ node, own, piece, nth, bolt, season: seasonOf(node) });
 	}
 	#single(node: Mesh) {
 		const material = isLabel(node)
@@ -216,7 +218,13 @@ export class Car {
 		} else mesh = new Mesh(node.geometry, material);
 		mesh.matrixAutoUpdate = false;
 		this.group.add(mesh);
-		this.#hung.push({ node, piece: this.#pieceFor(node), mesh, bolt: false });
+		this.#hung.push({
+			node,
+			piece: this.#pieceFor(node),
+			mesh,
+			bolt: false,
+			season: seasonOf(node)
+		});
 	}
 
 	#pieceFor(node: Object3D): number {
@@ -368,15 +376,31 @@ export class Car {
 		this.#alone = part === undefined ? undefined : this.#parts.findIndex(({ id }) => id === part);
 		this.#show();
 	}
+	/** Changes the wheels. */
+	setSeason(season: Season) {
+		this.#season = season;
+		this.#show();
+	}
+	/** The season of a part that only one set of wheels has. */
+	seasonOf(id: string): Season | undefined {
+		const all = new Set(
+			this.#hung
+				.filter(({ piece }) => this.#parts[this.#pieces[piece].part]?.id === id)
+				.map(({ season }) => season)
+		);
+		return all.size === 1 ? [...all][0] : undefined;
+	}
 	setThrough(through: boolean) {
 		this.#through = through;
 		this.#batches.see(through);
 		this.#show();
 	}
 	#show() {
-		for (const { piece, nth, mesh } of this.#hung) {
+		for (const { piece, nth, mesh, season } of this.#hung) {
 			const { part, layer } = this.#pieces[piece];
-			const wanted = this.#alone === undefined ? !this.#hidden.has(layer) : part === this.#alone;
+			const wanted =
+				(season ?? this.#season) === this.#season &&
+				(this.#alone === undefined ? !this.#hidden.has(layer) : part === this.#alone);
 			if (nth !== undefined) this.#batches.want(nth, wanted);
 			else
 				mesh!.visible = wanted && !(this.#through && SKIN.has(layer) && this.#alone === undefined);
@@ -392,8 +416,9 @@ export class Car {
 		for (const one of this.#glow.values()) one.removeFromParent();
 		this.#glow.clear();
 		if (id === undefined) return;
-		for (const { piece, nth } of this.#hung) {
+		for (const { piece, nth, season } of this.#hung) {
 			const { part } = this.#pieces[piece];
+			if ((season ?? this.#season) !== this.#season) continue;
 			if (nth === undefined || part < 0 || this.#parts[part].id !== id) continue;
 			this.#batches.color(nth, lit);
 			this.#marked.push(nth);
@@ -484,6 +509,11 @@ export class Car {
 	}
 }
 
+const seasonOf = (node: Object3D): Season | undefined => {
+	for (let one: Object3D | null = node; one; one = one.parent)
+		if (one.userData.season) return one.userData.season;
+	return undefined;
+};
 const shown = (node: Object3D) => {
 	for (let one: Object3D | null = node; one; one = one.parent) if (!one.visible) return false;
 	return true;
