@@ -53,7 +53,14 @@
           "nodes": ["wiper-motor"],
           "accuracy": "rough",
           "missing": ["Its outline was read off one photo with a ruler: about 5 mm"],
-          "catalog_groups": ["85110"]
+          "catalog_groups": ["85110"],
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "spark-plug-area/motor-b-1.jpg",
+            "view": [0, -60, 0],
+            "why": "The gear housing is a flat slab without the real one's cooling ribs and screws"
+          }
         },
         {
           "id": "wiper-motor-clamp",
@@ -312,7 +319,14 @@
           },
           "nodes": ["wiper-arm-left", "wiper-arm-left-press", "wiper-arm-left-outer"],
           "accuracy": "shaped",
-          "catalog_groups": ["85221B"]
+          "catalog_groups": ["85221B"],
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "spark-plug-area/arml-a-1.jpg",
+            "view": [10, 25, 0],
+            "why": "The same parts in the same order, with bends that are more angular than the real ones"
+          }
         },
         {
           "id": "wiper-blade-left",

@@ -32,8 +32,8 @@ That's about 61 runs, and 15 for reviews and repairs.
 - **drivetrain**: 113, 4 runs
 - **climate**: 58, 3 runs
 - **brakes-and-wheels**: 145, 73 placed. 2 runs for lines, pedal, and the skid control
-- **fuel** 51, **lights** 54, **wipers-and-washers** 45: 2 runs each
-- **hybrid-battery**: 17 (8 placed), and **labels-and-tools**: 1 run each
+- **fuel** 51, **lights** 54: 2 runs each
+- **labels-and-tools**: 1 run. **hybrid-battery** and **wipers-and-washers** have all their named parts placed; what's guessed in them is in their folders' `CLAUDE.md`
 
 With the frame (1) and the tools (5), that's 61.
 

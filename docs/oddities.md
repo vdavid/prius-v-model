@@ -94,7 +94,7 @@ Source ids are those of [sources.json](../parts/sources.json) and [why/sources.j
 - **Really**: in the seven-seater it's between the front seats, and cabin air cools it. The air goes in under the right front seat.
 - **Why**: the cells like what people like. In front, it left the place for the third row.
 - **Sure**: `checked` (toyota-eu-om47821e p44; an owner of a right-hand-drive one found it in the same place, vent-reddit). The five-seat cars have it at the rear seat.
-- **Model**: the battery is ready. Its fan and the mouth of the duct aren't.
+- **Model**: ready, all of it: grille, fan, duct, and the air's way between the 56 cells (`assemblies/battery-cooling`).
 - **See it**: look under the seat with a flashlight. No bags, no water. Dust off the grille with a vacuum cleaner.
 
 ### 9. The engine breathes in, and pushes a part back out
@@ -239,6 +239,8 @@ Source ids are those of [sources.json](../parts/sources.json) and [why/sources.j
 - **35. The armrest is the lid of a battery.** *Expect*: a deep box below the armrest. *Really*: the box is as shallow as a hand, since it stands on the hybrid battery. A Japanese photo of a cut-open console shows it, for the seven-seat car. *Why*: with the battery between the front seats, the third row fits. `only hybrids like this`. *See it*: open the lid, and compare how deep the box is with how high the console stands. Model: ready.
 - **36. The middle seat's belt has two tongues.** *Expect*: one belt, one tongue. *Really*: it comes out of the ceiling, and its lower end has a small tongue of its own, which clicks into a second buckle first. *Why*: a belt from the ceiling couldn't stay tied to a seat that folds. `standard in most cars` with three single seats in the second row, not checked. *See it*: pull it down. Model: ready, and it moves.
 - **37. The tools lie in a half moon.** *Expect*: a spare wheel in the round hollow below the boot. *Really*: this car has a repair kit. A box fills one half of the hollow, and a holder of foam, a half moon, the other. That the hollow is there for a wheel is ours; other versions have one there, by the owner's manual (toyota-eu-om47821e p482, p494). `standard in most cars` by now, not checked. *See it*: lift the boards and the center box. Model: ready.
+- **38. The rear window's washer fluid travels through the whole car.** *Expect*: a small tank in the rear. *Really*: there's one tank, at the right front wheel, and a thin hose of about 6 m brings the fluid along the right door sills and up to the spoiler. Its nine pieces and their lengths are in Toyota's catalog. *Why*: one tank to fill. `standard in most cars` with a rear wiper, not checked. *See it*: count how long it takes to come. Model: ready.
+- **39. A wiper blade changes its shape on every sweep.** *Expect*: a stiff ruler. *Really*: a windshield curves more across the car than upward. In our model each half of the driver's blade bends by up to 6 degrees, and its arm nods by 2. *Why it works*: two strips of spring steel in the blade. `standard in most cars`, not checked. Model: ready, and it moves.
 
 ## Busted myths
 
