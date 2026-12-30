@@ -154,11 +154,7 @@ func (c *Collector) carparts(oe string) error {
 // Model reads the shop's parts of one kind for the Prius Plus, whatever Toyota number they name. A maker may list a part
 // for the car under an older number than our catalog has, or under none.
 func (c *Collector) Model(kind string) ([]Item, error) {
-	page, err := c.Web.Get(carparts + "/spare-parts/toyota/" + url.PathEscape(kind) + "/prius-plus-w4.html")
-	if err != nil {
-		return nil, err
-	}
-	urls, err := parseCarpartsKind(page.Body)
+	urls, err := c.ModelList(kind)
 	if err != nil {
 		return nil, err
 	}
@@ -181,6 +177,52 @@ func (c *Collector) Model(kind string) ([]Item, error) {
 		out = append(out, it)
 	}
 	return out, nil
+}
+
+// ModelList returns the addresses of all parts of one kind that the shop has for the Prius Plus. It shows 24 at a time.
+func (c *Collector) ModelList(kind string) ([]string, error) {
+	address := carparts + "/spare-parts/toyota/" + url.PathEscape(kind) + "/prius-plus-w4.html"
+	var out []string
+	for n, next := 1, address; ; n++ {
+		page, err := c.Web.Get(next)
+		if n > 1 && errors.Is(err, ErrMissing) {
+			return out, nil
+		}
+		if err != nil {
+			return nil, err
+		}
+		urls, err := parseCarpartsKind(page.Body)
+		if err != nil {
+			return nil, err
+		}
+		for _, u := range urls {
+			if !slices.Contains(out, u) {
+				out = append(out, u)
+			}
+		}
+		if len(urls) == 0 || !strings.Contains(string(page.Body), fmt.Sprintf("data-s3-page=\"%d\"", n+1)) {
+			return out, nil
+		}
+		next = fmt.Sprintf("%s?page=%d", address, n+1)
+	}
+}
+
+var carpartsKind = regexp.MustCompile(`/prius-plus-w4/10538/([a-z0-9-]+)\.html`)
+
+// Kinds returns the shop's names for the kinds of parts that it has for the Prius Plus.
+func (c *Collector) Kinds() ([]string, error) {
+	page, err := c.Web.Get(carparts + "/car-brands/spare-parts-toyota/prius-plus-w4/10538.html")
+	if err != nil {
+		return nil, err
+	}
+	kinds := map[string]bool{}
+	for _, m := range carpartsKind.FindAllStringSubmatch(string(page.Body), -1) {
+		kinds[m[1]] = true
+	}
+	if len(kinds) == 0 {
+		return nil, errors.New("carparts247: no kinds of parts on the car's page, so its layout changed")
+	}
+	return slices.Sorted(maps.Keys(kinds)), nil
 }
 
 // brembo reads Brembo's page for one of its numbers, when Brembo lists it for this car. Its pages don't name Toyota's

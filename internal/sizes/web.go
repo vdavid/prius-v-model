@@ -22,7 +22,7 @@ const userAgent = "prius-v-model/1.0 (private hobby use, one slow request at a t
 // ErrRefused means that a site doesn't want us. Skip the site: never try another way in.
 var ErrRefused = errors.New("the site refuses automated reading")
 
-// ErrBudget means that this run made as many requests as it may. Run it again to go on.
+// ErrBudget means that this run made as many requests as it may, or that its time is up. Run it again to go on.
 var ErrBudget = errors.New("this run's requests are used up")
 
 // ErrTrouble means that the site failed on this page. Others may work, and a later run asks again.
@@ -35,7 +35,8 @@ var ErrMissing = errors.New("no such page")
 type Web struct {
 	Dir     string // the cache
 	Pause   time.Duration
-	Budget  int // requests left in this run; below zero means no limit
+	Budget  int       // requests left in this run; below zero means no limit
+	Until   time.Time // no new request after this; zero means no limit
 	Offline bool
 	Client  *http.Client
 	Log     func(string)
@@ -95,7 +96,7 @@ func (w *Web) Get(address string) (Page, error) {
 	if !allowed(s.rules, u.RequestURI()) {
 		return Page{}, fmt.Errorf("%w: robots.txt closes %s", ErrRefused, address)
 	}
-	if w.Budget == 0 {
+	if w.Budget == 0 || !w.Until.IsZero() && time.Now().After(w.Until) {
 		return Page{}, ErrBudget
 	}
 	w.Budget--

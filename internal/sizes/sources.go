@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net/url"
 	"regexp"
+	"slices"
 	"strings"
 
 	"golang.org/x/net/html"
@@ -305,7 +306,10 @@ func parseCarpartsList(data []byte) ([]string, error) {
 
 var carpartsProduct = regexp.MustCompile(`"url":"(https://carparts247\.co\.uk/[a-z0-9-]+-\d+\.html)"`)
 
-// parseCarpartsKind reads the shop's list of one kind of part for one model.
+var carpartsCard = regexp.MustCompile(`<a href="(/[a-z0-9-]+-\d+\.html)">`)
+
+// parseCarpartsKind reads the shop's list of one kind of part for one model. Only the first page has it as data. On the
+// later ones, the parts' links are the ones without a class.
 func parseCarpartsKind(data []byte) ([]string, error) {
 	blocks, err := linkedData(data)
 	if err != nil {
@@ -320,6 +324,20 @@ func parseCarpartsKind(data []byte) ([]string, error) {
 			out = append(out, m[1])
 		}
 		return out, nil
+	}
+	if strings.Contains(string(data), `class="s3l-kempty"`) {
+		return nil, nil // the kind is there, with no part in it
+	}
+	if strings.Contains(string(data), "data-s3-page=") {
+		var out []string
+		for _, m := range carpartsCard.FindAllStringSubmatch(string(data), -1) {
+			if u := carparts + m[1]; !slices.Contains(out, u) {
+				out = append(out, u)
+			}
+		}
+		if len(out) > 0 {
+			return out, nil
+		}
 	}
 	return nil, fmt.Errorf("carparts247: no list on the page for a kind of part, so its layout changed")
 }

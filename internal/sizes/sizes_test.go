@@ -145,6 +145,13 @@ func TestCarparts(t *testing.T) {
 	if _, err := parseCarpartsKind([]byte(list)); err == nil {
 		t.Error("a page without a list of its kind has to be an error")
 	}
+	later := `<a data-s3-page="1">1</a><a class="menu" href="/menu-9.html">x</a><a href="/acme-2.html"><img></a><a href="/acme-2.html">Acme</a>`
+	if urls, err := parseCarpartsKind([]byte(later)); err != nil || len(urls) != 1 || urls[0] != carparts+"/acme-2.html" {
+		t.Errorf("a later page of a list: %v %v", urls, err)
+	}
+	if urls, err := parseCarpartsKind([]byte(`<div class="s3l-kempty">None</div>`)); err != nil || len(urls) != 0 {
+		t.Errorf("an empty list: %v %v", urls, err)
+	}
 	part := ld(`{"@type":"Product","name":"Coil Spring ACME A1","mpn":"A1","brand":{"name":"Acme"},
 		"additionalProperty":[{"name":"Brand","value":"Acme"},{"name":"Length [mm]","value":"362.5 mm"},{"name":"Thickness [mm]","value":"13.2 mm"},{"name":"Fitting Position","value":"Front Axle"}],
 		"identifier":[{"name":"TOYOTA OEM","value":"1111122222"}],

@@ -21,11 +21,12 @@ const sizesUsage = `Published sizes from replacement parts. Run from the repo's 
   sizes report -sections 4705     which numbers have sizes, and where the sources disagree
   sizes drawings                  Brembo's dimensioned drawings of its parts for this car, into private/sizes/drawings
   sizes model shock-absorber-00854,radiator   what carparts247.co.uk lists for the Prius Plus, by its names for kinds of parts
+  sizes kinds                     its names for kinds of parts, and how many it has of each. -offline: only what's been read
   sizes index                     read the shop's list of pages. Once, and again after some months
   sizes harvest 'regex'           read the shop's pages whose address matches, to find numbers nothing else leads to
 
-Flags go before the number or words: -offline, -json, -max 50 (requests), -dir private, and
--direct: only ask by Toyota's number, without following other makers' numbers. Much faster for many parts.
+Flags go before the number or words: -offline, -json, -max 50 (requests), -for 100s (then run it again to go on),
+-brief (model: only count), -dir private, and -direct: only ask by Toyota's number, without following other makers' numbers. Much faster for many parts.
 `
 
 func runSizes(args []string) error {
@@ -40,6 +41,8 @@ func runSizes(args []string) error {
 	offline := fs.Bool("offline", false, "only what's on disk")
 	asJSON := fs.Bool("json", false, "print JSON")
 	budget := fs.Int("max", -1, "stop after this many requests")
+	limit := fs.Duration("for", 0, "stop asking after this time")
+	brief := fs.Bool("brief", false, "for model: count the parts, don't list them")
 	direct := fs.Bool("direct", false, "only the sources that can be asked by Toyota's number")
 	sections := fs.String("sections", "", "catalog sections, with commas between")
 	if strings.HasPrefix(command, "-") {
@@ -56,6 +59,9 @@ func runSizes(args []string) error {
 	defer store.Close()
 	web := &sizes.Web{Dir: filepath.Join(*dir, "sizes", "pages"), Pause: 2 * time.Second, Budget: *budget, Offline: *offline,
 		Client: &http.Client{Timeout: 2 * time.Minute}, Log: func(s string) { fmt.Fprintln(os.Stderr, s) }}
+	if *limit > 0 {
+		web.Until = time.Now().Add(*limit)
+	}
 	c := sizes.NewCollector(web, store)
 	c.Direct = *direct
 	catalog := filepath.Join(*dir, "catalog.sqlite")
@@ -72,6 +78,25 @@ func runSizes(args []string) error {
 			fmt.Println(line)
 		}
 		return err
+	case "kinds":
+		kinds, err := c.Kinds()
+		if err != nil {
+			return err
+		}
+		for _, kind := range kinds {
+			urls, err := c.ModelList(kind)
+			switch {
+			case errors.Is(err, sizes.ErrMissing):
+				fmt.Println("   0", kind)
+			case errors.Is(err, sizes.ErrBudget) && *offline:
+				fmt.Println("   ?", kind)
+			case err != nil:
+				return err
+			default:
+				fmt.Printf("%4d %s\n", len(urls), kind)
+			}
+		}
+		return nil
 	case "model":
 		for _, kind := range strings.Split(asked, ",") {
 			items, err := c.Model(kind)
@@ -79,7 +104,13 @@ func runSizes(args []string) error {
 				fmt.Println(kind + ": no such kind for this car")
 				continue
 			}
+			if *brief {
+				fmt.Printf("%4d %s\n", len(items), kind)
+			}
 			for _, it := range items {
+				if *brief {
+					break
+				}
 				if err := printModel(catalog, it); err != nil {
 					return err
 				}
