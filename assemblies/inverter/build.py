@@ -133,7 +133,9 @@ def upper():
     cuts.append(block([(-80, 14), (154, 14), (154, -52), (128, -56), (126, -90), (-80, -92)], 60, TOP - 7))
     cuts.append(block([(-160, 85), (175, 85), (175, 22.8), (-90, 22.8), (-90, -84), (-160, -84)], LID_AT - 0.2, 140))
     cuts.append(block(fillet([(2, 80), (64, 80), (64, 130), (2, 130)], 5), 5, 40, place=FRONT))
-    return cast(Geo(), A, shapes, 26000, cuts, voxel=1.5, soften=3)
+    g = cast(Geo(), A, shapes, 26000, cuts, voxel=1.5, soften=3)
+    D.label(g, I(-124, -82, LID_AT), 'inverter-type')
+    return g
 
 
 def blind_covers():
@@ -200,7 +202,7 @@ def guard():
     pillow(g, m, I(), fillet([(-86, 23), (168, 23), (170, -58), (158, -78), (140, -84), (138, -92), (122, -91), (-84, -89)], [5, 10, 14, 8, 8, 6, 8, 5]), TOP + 0.5, TOP + 6, edge=3)
     pillow(g, m, I(), fillet([(164.5, 18), (171, 18), (171, -56), (164.5, -56)], 3), 72, TOP + 4, edge=2)
     pillow(g, m, I(), fillet([(138, -64), (166, -62), (160, -90), (138, -102)], 3), 104, TOP + 3, edge=2)
-    D.label(g, I(-38, 0, TOP + 6), 'inverter-warning')
+    D.label(g, I(-34.5, -9, TOP + 6), 'inverter-warning')
     return g
 
 

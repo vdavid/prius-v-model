@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 24">
+	<metadata>{"what": "Type label on the inverter’s casting, in front", "read": "real", "source": "This car: engine-bay/this-car-engine-bay-from-above-2026-12-30.jpg", "size": "its corners in two photos with fitted cameras, ± 2 mm", "number": "G9200-28030", "round": 1.5, "note": "The last row is this unit’s own serial, so it’s blurred here. The letters of the number are blurred in the photo: read with the part’s known number."}</metadata>
+	<rect x="0" y="0" width="41" height="24" fill="#efefeb"/>
+	<text x="3" y="6.2" font-size="3" textLength="21" lengthAdjust="spacingAndGlyphs">INVERTER ASSY</text>
+	<text x="3" y="10" font-size="3" textLength="19" lengthAdjust="spacingAndGlyphs">W/CONVERTER</text>
+	<text x="3" y="14" font-size="3.2" class="b" textLength="16.5" lengthAdjust="spacingAndGlyphs">TOYOTA</text>
+	<text x="3" y="18" font-size="3.2" textLength="23" lengthAdjust="spacingAndGlyphs">G9200-28030</text>
+	<unread x="3" y="19.8" width="34" size="2.2" lines="1"/>
+	<rect x="27" y="2.6" width="11" height="5.4" fill="#1a1a1a"/>
+	<text x="32.5" y="7.2" font-size="5.6" class="b w m">M</text>
+	<code x="28.5" y="9.4" size="8.4"/>
+</svg>

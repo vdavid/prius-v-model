@@ -98,7 +98,7 @@ def seal(b):
     g = tube(Geo(), b.RUBBER, line, 5.2, step=14, n=10)
     b.ribbon(b.RUBBER, [[p + V(d) for d in ((0, -4, -2), (0, -4, 3), (0, -9, 3), (0, -9, -2))] for p in line], g)
     b.put('hood-front-seal', D.has(g, 'lip'), (0, FOOT + 3, fore(0) + 6), out=(0, 0.1, 0))
-    b.many('hood-front-seal-clip', b.snap, [((x, FOOT - 6.2, fore(x) + 6), (0, 1, 0)) for x in (-330, 0, 330)])
+    b.many('hood-front-seal-clip', b.snap, [((x, FOOT - 7.4, fore(x) + 6), (0, 1, 0)) for x in (-330, 0, 330)])
 
 
 def rivet(at, way):
