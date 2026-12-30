@@ -4,7 +4,7 @@ Both loops of coolant: the engine's (radiator, two fans, tank, electric pump, th
 
 - **Its frame** is the car's, like all bay assemblies. Pump and thermostat are drawn in the engine's axes, so they follow its lean.
 - **What moves**: both fans, both impellers, the thermostat's plate, both caps, the drain cock, and the drain plug.
-- **`ROUTES` in `build.py` has every hose** with its way, width, clamp, and how sure it is. Change a way there, and its clamps follow.
+- **`ROUTES` in `build.py` has every hose** with its way, width, clamp, and how sure it is. Change a way there, and its clamps follow. `PORTS` names what each one is pushed onto. **`node blender/route.mjs` finds a way** around everything else, and `node blender/cross.mjs --only cooling` tells what a hose runs through, and whether it reaches both its ports.
 
 ## Which hose goes where
 
@@ -12,13 +12,13 @@ From the drawings for this car. Read them again before you change it: the dashed
 
 - Engine: head > short hose > steel pipe > upper hose > radiator's left tank. Radiator's right tank, low > lower hose > thermostat > pump > block. Thermostat's small pipe > exhaust gas cooler.
 - Its tank: from low in front to the top of the radiator's right tank. From high in front, along the front, to a branch: one hose to the radiator's left tank, one to the steel pipe. They let the air out.
-- Hybrid: tank > pump > transaxle > small radiator's right end. Its left end > inverter's right port. Inverter's left port > tank.
+- Hybrid: tank > pump > the generator's room in the transaxle > hose 4 > the motor's room > small radiator's right end. Its left end > inverter's right port. Inverter's left port > tank. Which of the transaxle's four pipes takes which hose: [transaxle](../transaxle/CLAUDE.md).
 
 ## How sure it is
 
 - **Sizes**: both cores are published. Frame and fans are scaled from that in two photos, ± 10 mm. Nothing is published for the pumps.
 - **Places seen in photos**, ± 8: the engine's tank and cap, the hose along the front with its branch, and the hose from the inverter's left to its tank.
-- **Seen from below**, in NHTSA's photo (`frame/underbody.mjs`), so across and along the car ± 15, and in height a guess, ± 50: the radiator by its frame's two bolts, the hybrid pump, and three hoses: both of the radiator's, and pump to transaxle.
-- **By reasoning only**: engine pump and thermostat ± 25, drain plug ± 80. A photo from below shows the lower hose arriving where the thermostat is here.
-- **Hoses whose way is only a guess between two ends** are marked `ends` in `ROUTES`, and `rough` in the parts list: six of thirteen.
+- **Seen from below**, in NHTSA's photo (`frame/underbody.mjs`), so across and along the car ± 15, and in height a guess, ± 50: the radiator by its frame's two bolts, the hybrid pump, the drain plug, and three hoses: both of the radiator's, and hose 4 between the transaxle's two rooms.
+- **By reasoning only**: engine pump and thermostat ± 25. A photo from below shows the lower hose arriving where the thermostat is here.
+- **Hoses whose way is only a guess between two ends** are marked `ends` in `ROUTES`, and `rough` in the parts list: seven of fourteen. They keep 3 mm from all else, which says that such a way exists, and not that it's the real one.
 - **Left out**: the condenser of the air conditioning in front, the seals of foam, the two hoses that warm the throttle, and the heater's hoses.

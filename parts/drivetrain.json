@@ -678,6 +678,179 @@
           "missing": ["How many, and where"]
         },
         {
+          "id": "transaxle-coolant-cover-lower",
+          "name": "Lower cover of the transaxle’s coolant room",
+          "kind": "covers-and-trims",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G1020-47010", "source": "catalog"},
+          "nodes": ["transaxle-coolant-cover-lower"],
+          "accuracy": "rough",
+          "facts": {"place": {"value": "Under the housing. The drain plug of the hybrid system’s coolant sits in it", "source": "catalog-drawings"}},
+          "missing": ["Outline, and its two rear bolts"],
+          "removal": {
+            "undo": ["transaxle-coolant-cover-lower-bolt"],
+            "out": [0, -0.12, 0],
+            "how": "Drain the hybrid system’s coolant first.",
+            "source": "reasoning catalog-drawings"
+          }
+        },
+        {
+          "id": "transaxle-coolant-cover-lower-bolt",
+          "name": "Bolt of the lower cover, lower",
+          "kind": "fasteners",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 6, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "91551-80820", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": [
+            "transaxle-coolant-cover-lower-bolt-1",
+            "transaxle-coolant-cover-lower-bolt-2",
+            "transaxle-coolant-cover-lower-bolt-3",
+            "transaxle-coolant-cover-lower-bolt-4",
+            "transaxle-coolant-cover-lower-bolt-5",
+            "transaxle-coolant-cover-lower-bolt-6"
+          ],
+          "fastener": {"thread": "M8x1.25", "length_mm": 20, "wrench_mm": 12, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "transaxle-coolant-cover-lower-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.25, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 4320, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 12 turns"},
+              "nodes": [
+                "transaxle-coolant-cover-lower-bolt-1",
+                "transaxle-coolant-cover-lower-bolt-2",
+                "transaxle-coolant-cover-lower-bolt-3",
+                "transaxle-coolant-cover-lower-bolt-4",
+                "transaxle-coolant-cover-lower-bolt-5",
+                "transaxle-coolant-cover-lower-bolt-6"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "transaxle-coolant-cover-generator",
+          "name": "Front cover of the coolant room beside the generator, with two pipes",
+          "kind": "covers-and-trims",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G1020-47020", "source": "catalog"},
+          "nodes": ["transaxle-coolant-cover-generator"],
+          "accuracy": "rough",
+          "facts": {"place": {"value": "Coolant from the pump comes in at its upper pipe, and leaves at the lower one for the motor’s side", "source": "catalog-drawings"}},
+          "missing": ["Height of both pipes, ± 40 mm. Across and along they’re ± 20, from a photo from below"],
+          "removal": {
+            "undo": ["transaxle-coolant-cover-generator-bolt"],
+            "out": [0, 0, 0.12],
+            "how": "Drain the hybrid system’s coolant first.",
+            "source": "reasoning catalog-drawings"
+          }
+        },
+        {
+          "id": "transaxle-coolant-cover-generator-bolt",
+          "name": "Bolt of the front cover, generator",
+          "kind": "fasteners",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 6, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "91551-80820", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": [
+            "transaxle-coolant-cover-generator-bolt-1",
+            "transaxle-coolant-cover-generator-bolt-2",
+            "transaxle-coolant-cover-generator-bolt-3",
+            "transaxle-coolant-cover-generator-bolt-4",
+            "transaxle-coolant-cover-generator-bolt-5",
+            "transaxle-coolant-cover-generator-bolt-6"
+          ],
+          "fastener": {"thread": "M8x1.25", "length_mm": 20, "wrench_mm": 12, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "transaxle-coolant-cover-generator-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.25, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 4320, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 12 turns"},
+              "nodes": [
+                "transaxle-coolant-cover-generator-bolt-1",
+                "transaxle-coolant-cover-generator-bolt-2",
+                "transaxle-coolant-cover-generator-bolt-3",
+                "transaxle-coolant-cover-generator-bolt-4",
+                "transaxle-coolant-cover-generator-bolt-5",
+                "transaxle-coolant-cover-generator-bolt-6"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "transaxle-coolant-cover-motor",
+          "name": "Front cover of the coolant room beside the motor, with two pipes",
+          "kind": "covers-and-trims",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G1020-47040", "source": "catalog"},
+          "nodes": ["transaxle-coolant-cover-motor"],
+          "accuracy": "rough",
+          "facts": {"place": {"value": "Coolant comes in at its lower pipe, and leaves at the upper one for the small radiator", "source": "catalog-drawings"}},
+          "missing": ["Height of both pipes, ± 40 mm, and the upper pipe’s place across, ± 30"],
+          "removal": {
+            "undo": ["transaxle-coolant-cover-motor-bolt"],
+            "out": [0, 0, 0.12],
+            "how": "Drain the hybrid system’s coolant first.",
+            "source": "reasoning catalog-drawings"
+          }
+        },
+        {
+          "id": "transaxle-coolant-cover-motor-bolt",
+          "name": "Bolt of the front cover, motor",
+          "kind": "fasteners",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 10, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "91551-80820", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": [
+            "transaxle-coolant-cover-motor-bolt-1",
+            "transaxle-coolant-cover-motor-bolt-2",
+            "transaxle-coolant-cover-motor-bolt-3",
+            "transaxle-coolant-cover-motor-bolt-4",
+            "transaxle-coolant-cover-motor-bolt-5",
+            "transaxle-coolant-cover-motor-bolt-6",
+            "transaxle-coolant-cover-motor-bolt-7",
+            "transaxle-coolant-cover-motor-bolt-8",
+            "transaxle-coolant-cover-motor-bolt-9",
+            "transaxle-coolant-cover-motor-bolt-10"
+          ],
+          "fastener": {"thread": "M8x1.25", "length_mm": 20, "wrench_mm": 12, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "transaxle-coolant-cover-motor-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.25, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 4320, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 12 turns"},
+              "nodes": [
+                "transaxle-coolant-cover-motor-bolt-1",
+                "transaxle-coolant-cover-motor-bolt-2",
+                "transaxle-coolant-cover-motor-bolt-3",
+                "transaxle-coolant-cover-motor-bolt-4",
+                "transaxle-coolant-cover-motor-bolt-5",
+                "transaxle-coolant-cover-motor-bolt-6",
+                "transaxle-coolant-cover-motor-bolt-7",
+                "transaxle-coolant-cover-motor-bolt-8",
+                "transaxle-coolant-cover-motor-bolt-9",
+                "transaxle-coolant-cover-motor-bolt-10"
+              ]
+            }
+          ]
+        },
+        {
           "id": "input-shaft-seal",
           "name": "Seal of the input shaft",
           "kind": "seals-and-gaskets",
@@ -1891,12 +2064,34 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G9227-47030", "source": "catalog"},
-          "accuracy": "shaped",
+          "accuracy": "rough",
           "nodes": ["inverter-hose-3"],
           "sizes": {"outer": {"value": 26, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp’s number, less the clamp"}},
-          "motion": [{"id": "inverter-hose-3-flex", "node": "inverter-hose-3", "joint": "flex", "to": "inverter-pump"}],
+          "motion": [{"id": "inverter-hose-3-flex", "node": "inverter-hose-3", "joint": "flex", "to": "inverter-pump", "also_to": "transaxle-coolant-cover-generator"}],
           "removal": {
             "undo": ["inverter-hose-3-clamp"],
+            "out": [0, 0.1, 0.05],
+            "how": "Drain the hybrid system’s coolant first. Air in it later can damage the inverter, so bleed it as the guide says.",
+            "source": "reasoning catalog-drawings"
+          },
+          "missing": ["Its way: only its two ends are known, within 40 mm. The hose that a photo from below shows in front of the transaxle is hose 4"]
+        },
+        {
+          "id": "inverter-hose-4",
+          "name": "Hose between the transaxle’s two coolant covers",
+          "kind": "hoses-and-pipes",
+          "parent": "inverter-cooling",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings nhtsa-underbody", "why": "The drawing for this car shows it, and so does a photo of a Prius v from below"},
+          "part_number": {"value": null, "why": "The drawing calls it G9228B, and the catalog’s list has no line for that"},
+          "accuracy": "shaped",
+          "nodes": ["inverter-hose-4"],
+          "sizes": {"outer": {"value": 26, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp’s number, less the clamp"}},
+          "motion": [
+            {"id": "inverter-hose-4-flex", "node": "inverter-hose-4", "joint": "flex", "to": "transaxle-coolant-cover-generator", "also_to": "transaxle-coolant-cover-motor"}
+          ],
+          "removal": {
+            "undo": ["inverter-hose-4-clamp"],
             "out": [0, 0.1, 0.05],
             "how": "Drain the hybrid system’s coolant first. Air in it later can damage the inverter, so bleed it as the guide says.",
             "source": "reasoning catalog-drawings"
@@ -1914,7 +2109,7 @@
           "accuracy": "rough",
           "nodes": ["inverter-hose-5"],
           "sizes": {"outer": {"value": 26, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp’s number, less the clamp"}},
-          "motion": [{"id": "inverter-hose-5-flex", "node": "inverter-hose-5", "joint": "flex", "to": "inverter-radiator"}],
+          "motion": [{"id": "inverter-hose-5-flex", "node": "inverter-hose-5", "joint": "flex", "to": "inverter-radiator", "also_to": "transaxle-coolant-cover-motor"}],
           "removal": {
             "undo": ["inverter-hose-5-clamp"],
             "out": [0, 0.1, 0.05],
@@ -1980,6 +2175,18 @@
           "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
         },
         {
+          "id": "inverter-hose-4-clamp",
+          "name": "Clamp of hose 4 of the hybrid system",
+          "kind": "clips-and-clamps",
+          "parent": "inverter-cooling",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "96136-42501", "source": "catalog-drawings"},
+          "accuracy": "rough",
+          "nodes": ["inverter-hose-4-clamp-1", "inverter-hose-4-clamp-2"],
+          "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
+        },
+        {
           "id": "inverter-hose-5-clamp",
           "name": "Clamp of hose 5 of the hybrid system",
           "kind": "clips-and-clamps",
@@ -2012,9 +2219,14 @@
           "applies": {
             "value": "yes",
             "source": "catalog rm-inverter-coolant",
-            "why": "The manual drains the hybrid coolant there. Which of the transaxle’s two plugs it is, is worked out"
+            "why": "The manual drains the hybrid coolant there, and the drawing shows it in the lower cover of the coolant room"
           },
-          "part_number": {"value": "90341-18060", "source": "catalog"},
+          "part_number": {
+            "value": "90341-18016",
+            "source": "catalog",
+            "also": [{"value": "90341-18060", "source": "catalog"}],
+            "why": "The drawing has 90341-18016 in the lower cover of the coolant room. 90341-18060 is the plug on top of the case"
+          },
           "accuracy": "rough",
           "nodes": ["inverter-coolant-drain-plug"],
           "fastener": {
@@ -2034,8 +2246,8 @@
               "node": "inverter-coolant-drain-plug"
             }
           ],
-          "removal": {"out": [0, -0.03, 0.06], "how": "With a hex key, with the system cold and the car off. Put on a new gasket.", "source": "rm-inverter-coolant"},
-          "missing": ["Its place: a guess, ± 80 mm. The transaxle’s model has no hole for it yet"]
+          "removal": {"out": [0, -0.06, 0], "how": "With a hex key, with the system cold and the car off. Put on a new gasket.", "source": "rm-inverter-coolant"},
+          "missing": ["Its height, ± 25 mm. Across and along it’s ± 15, from a photo from below"]
         }
       ]
     }

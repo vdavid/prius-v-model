@@ -1,7 +1,9 @@
 /** What blender/stills.mjs draws: the transaxle closed, cut open, the gears from the front, and taken apart. Places are the car's, in meters. */
 const A = [0.24, 0.385, 1.500];
-const housing = ['transaxle-housing', 'transaxle-case', 'transaxle-rear-cover'];
-const bolts = ['transaxle-case-bolts', 'transaxle-cover-bolts'];
+const numbered = (name, many) => Array.from({ length: many }, (_, k) => `${name}-${k + 1}`);
+const covers = ['lower', 'generator', 'motor'].map((one) => `transaxle-coolant-cover-${one}`);
+const housing = ['transaxle-housing', 'transaxle-case', 'transaxle-rear-cover', ...covers];
+const bolts = ['transaxle-case-bolts', 'transaxle-cover-bolts', ...numbered(`${covers[0]}-bolt`, 6), ...numbered(`${covers[1]}-bolt`, 6), ...numbered(`${covers[2]}-bolt`, 10)];
 const motors = ['generator-stator', 'motor-stator', 'generator-rotor', 'motor-rotor'];
 const engine = ['input-damper', 'input-damper-bolts'];
 const bearings = ['generator-right', 'generator-left', 'ring-right', 'ring-left', 'motor-right', 'motor-left', 'counter-right', 'counter-left', 'differential-right', 'differential-left'].map((one) => `bearing-${one}`);

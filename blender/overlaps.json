@@ -1,0 +1,10 @@
+[
+	{
+		"pair": [
+			"radiator$",
+			"radiator-fan-shroud$"
+		],
+		"most": 5.5,
+		"why": "The radiator’s two lower pins stand in rubber, through holes in the frame’s shelf that aren’t drawn"
+	}
+]

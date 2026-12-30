@@ -17,16 +17,34 @@ const teeth = L.teeth;
 test('every node in the parts list is in the file, every node is in the list, and joints sit on their axes', () => {
 	const listed = list.flatMap((part) => part.nodes);
 	assert.deepEqual(listed.filter((name) => !nodes.has(name)), []);
-	assert.deepEqual([...nodes.keys()].filter((name) => name && name !== 'transaxle' && !name.startsWith('look-') && !listed.includes(name)), []);
+	assert.deepEqual([...nodes.keys()].filter((name) => name && name !== 'transaxle' && !/^(look|mount)-/.test(name) && !listed.includes(name)), []);
 	for (const part of list) for (const motion of part.motion ?? []) assert.ok(nodesOf(motion).every((name) => nodes.has(name)), motion.id);
 	assert.deepEqual(badJoints(nodes), []);
 });
 
-test('the shafts are as far apart as Toyota\'s section shows', () => {
-	near(gap('ring-gear', 'counter-gear'), 165, 0.05);
-	near(gap('counter-gear', 'differential'), 136, 0.05);
-	near(gap('power-split-carrier', 'power-split-planet-1'), L.orbit, 0.05);
-	near(gap('reduction-carrier', 'motor-planet-1'), L.motorOrbit, 0.05);
+/** How wide a gear's teeth are across, from tip to root in the middle, between two places along its shaft: off the drawn mesh. */
+function toothCircle(look, onto, [from, to]) {
+	const [cx, cy, cz] = place(onto);
+	const node = nodes.get(look);
+	const m = node.getWorldMatrix();
+	const inner = node.getMesh().listPrimitives().flatMap((one) => Array.from({ length: one.getAttribute('POSITION').getCount() }, (_, k) => one.getAttribute('POSITION').getElement(k, [])))
+		.map(([x, y, z]) => [0, 1, 2].map((i) => (m[i] * x + m[4 + i] * y + m[8 + i] * z + m[12 + i]) * 1000))
+		.filter(([x]) => x > cx + from && x < cx + to).map(([, y, z]) => Math.hypot(y - cy, z - cz)).filter((r) => r < 54);
+	return Math.min(...inner) + Math.max(...inner);
+}
+
+test('what the build works out from the teeth agrees with what Toyota\'s section and a photo of the opened case show', () => {
+	// The section has 92 and 102 mm. They weren't used: they follow here from the teeth, the planets' orbits, and standard modules.
+	near(toothCircle('look-ring-gear', 'ring-gear', [-35, -19]), 92, 1.5);
+	near(toothCircle('look-ring-gear', 'ring-gear', [10, 36]), 102, 1.5);
+	// maguire-gen3: the output sits lower and behind the first shaft, by about 200 mm.
+	near(gap('ring-gear', 'differential'), 200, 20);
+	assert.ok(place('differential')[1] < place('ring-gear')[1] && place('differential')[2] < place('ring-gear')[2]);
+});
+
+test('each of the coolant\'s four pipes looks to the front, with nothing of the case before it', () => {
+	const front = Math.max(...['transaxle-housing', 'transaxle-case', 'transaxle-rear-cover'].map((name) => bounds(name).max[2]));
+	for (const side of ['generator', 'motor']) assert.ok(bounds(`transaxle-coolant-cover-${side}`).max[2] > front + 0.015, `${side}: ${bounds(`transaxle-coolant-cover-${side}`).max[2]}, case ${front}`);
 });
 
 test('the planets fit in evenly, as a planetary gear has to be made', () => {

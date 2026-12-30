@@ -32,8 +32,9 @@ Turn any shaft, and `blender/couplings.mjs` turns the rest: `node blender/coupli
 - **From the catalog's drawing of the case, seen from the engine**: the differential lies 23 degrees below the horizontal behind the input shaft, and the counter shaft above both. The 205 mm between first and third shaft were ± 10 there. **It's drawn with 216**: NHTSA's photo from below has the drive shaft that much farther behind the oil pan.
 - **Inferred**: 22 and 80 teeth of the final drive, from Toyota's 3.703.
 - **Guessed**: teeth of the differential (14 and 10), of the parking gear (18), and lobes of the oil pump, the parking arm's place, the case's outline from the side with its ribs and bolts, and all windings, which only look like wire.
-- **Left out**: water jackets, resolvers and their wires, power cables, the shift actuator, strainer, magnet, mounts, and splines for the drive shafts.
+- **The coolant's rooms**: three covers and the four pipes on them. The drawings 390218H, 390521A, and 84B989D say which pipe takes which hose, how the pipes sit to each other, and that the drain plug is in the lower cover. NHTSA's photo from below gives the place of the lower cover, its plug, and the pipes across and along, ± 20. Their heights are ± 40. `layout.json` has the pipes, for `assemblies/cooling` too.
+- **Left out**: the coolant's rooms behind the covers, resolvers and their wires, power cables, the shift actuator, strainer, magnet, mounts, and splines for the drive shafts.
 
 ## Tests
 
-`transaxle.test.mjs` holds the drawn teeth to the list's ratios, and those to known states: engine off at 50 km/h, 1,500 rpm standing still, and the motor just below its limit at the car's top speed. `make.sh transaxle --cycles 0.05` turns each pair through a whole tooth (one minute).
+`transaxle.test.mjs` holds the drawn ring gears to Toyota's section, the differential's place to a photo of an opened case, the drawn teeth to the list's ratios, and those to known states: engine off at 50 km/h, 1,500 rpm standing still, and the motor just below its limit at the car's top speed. `make.sh transaxle --cycles 0.05` turns each pair through a whole tooth (one minute).

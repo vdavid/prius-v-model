@@ -1,61 +1,166 @@
 """
-Which parts of different assemblies run through each other. node blender/bay.mjs --cross calls it:
+The geometry behind cross.mjs, which calls it: which pieces run through each other. It gets them in the car's millimeters.
 
-    blender -b --factory-startup -P blender/cross.py -- inverter cooling …
+What may touch is said in two places. Within an assembly it's `MEANT` in its build.py, where a bolt of the shared library needs no entry. All else is
+in overlaps.json, with a reason and the most that's fine, in mm: a hose over its port, or an overlap that nobody could settle yet.
+Whatever is deeper, or not in there, is listed, and then it ends with 1. `--only` lists pairs with a part of these assemblies, and
+`--all` also what overlaps.json explains.
 
-It reads the finished .glb files, without the shared library's bolts. A depth is how far a corner of one lies inside the other, in mm, with the
-place where it's deepest, in the bay's millimeters. **A shape with a gap in its skin can give a false alarm**: look at the place first.
+A depth is how far a point of one lies inside the other, in mm, with the place where that's deepest, as (left, up, front). It looks at
+corners, and all over the triangles that cross, every 2 mm, so a thin sheet through a hose counts too. A ray counts skins by which way they look,
+so bodies of several overlapping pieces are solid, and a box with an inner wall is hollow.
 """
+import importlib.util
 import json
 import os
 import sys
 
-import bpy
+import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-LAYOUT = json.load(open(os.path.join(ROOT, 'assemblies/spark-plug-area/layout.json'), encoding='utf8'))
-BACK = LAYOUT['axle'] + LAYOUT.get('back', 0)
-bpy.ops.wm.read_factory_settings(use_empty=True)
-items = []
-for name in sys.argv[sys.argv.index('--') + 1:]:
-    before = set(bpy.data.objects)
-    folder = os.path.join(ROOT, 'assemblies', name)
-    bpy.ops.import_scene.gltf(filepath=os.path.join(folder, next(f for f in os.listdir(folder) if f.endswith('.glb'))))
-    bpy.context.view_layer.update()
-    for thing in set(bpy.data.objects) - before:
-        if thing.type != 'MESH':
-            continue
-        verts = [thing.matrix_world @ v.co * 1000 for v in thing.data.vertices]
-        tree = BVHTree.FromPolygons(verts, [tuple(p.vertices) for p in thing.data.polygons])
-        items.append((name, thing.name.split('.')[0], verts, tree, [min(v[k] for v in verts) for k in range(3)], [max(v[k] for v in verts) for k in range(3)]))
+
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, '..')
+sys.path.insert(0, HERE)
+from meant import fits, too_wide
+
+file, *args = sys.argv[sys.argv.index('--') + 1:]
+only, neighbors = (args[args.index(flag) + 1].split(',') if flag in args else [] for flag in ('--only', '--neighbors'))
+LEAST = 1.0
+RAYS = [Vector(way).normalized() for way in ((0.31, 0.52, 0.79), (-0.83, 0.21, 0.47), (0.17, -0.88, -0.41), (0.62, 0.11, -0.77), (-0.41, -0.35, 0.84))]
 
 
-def inside(tree, place):
-    """Whether a ray out of it meets the skin an odd number of times."""
-    hits, at, way = 0, place.copy(), Vector((0.31, 0.52, 0.79)).normalized()
-    for _ in range(60):
-        hit = tree.ray_cast(at, way)[0]
-        if hit is None:
-            break
-        hits, at = hits + 1, hit + way * 0.01
-    return hits % 2 == 1
+def meant(name):
+    """The build's own `MEANT`, and what its hoses have to reach, `PORTS`. Loading a build draws nothing."""
+    spec = importlib.util.spec_from_file_location(name.replace('-', '_') + '_build', os.path.join(ROOT, 'assemblies', name, 'build.py'))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return getattr(module, 'MEANT', []), getattr(module, 'PORTS', {})
 
 
-found = []
-for i, a in enumerate(items):
-    for b in items[i + 1:]:
-        if a[0] == b[0] or any(a[4][k] > b[5][k] or b[4][k] > a[5][k] for k in range(3)) or not a[3].overlap(b[3]):
-            continue
-        deep, where = 0, None
-        for x, y in ((a, b), (b, a)):
-            for p in x[2][::max(1, len(x[2]) // 1500)]:
-                if all(y[4][k] <= p[k] <= y[5][k] for k in range(3)):
-                    away = y[3].find_nearest(p)[3]
-                    if away > deep and inside(y[3], p):
-                        deep, where = away, p
-        if where:
-            found.append((deep, f'{a[1]} / {b[1]}', f'x {where.x:.0f} y {where.z - LAYOUT["lift"]:.0f} z {-where.y + BACK:.0f}'))
-for deep, pair, where in sorted(found, reverse=True):
-    if deep >= 1:
+class Solid:
+    def __init__(self, said, points, faces, solid):
+        self.name, self.assembly, self.bolt = said['name'], said['assembly'], said['bolt']
+        self.points = [Vector(p) for p in points.tolist()]
+        self.faces = faces.tolist()
+        self.tree = BVHTree.FromPolygons(self.points, self.faces)
+        self.solid = BVHTree.FromPolygons(self.points, solid.tolist()) if len(solid) else None
+        self.low, self.high = points.min(0).tolist(), points.max(0).tolist()
+
+    def holds(self, p):
+        return all(self.low[k] <= p[k] <= self.high[k] for k in range(3))
+
+    def inside(self, p):
+        if not self.solid:
+            return False
+        votes = 0
+        for way in RAYS:
+            at, skins = p, 0
+            for _ in range(80):
+                spot, normal, _, _ = self.solid.ray_cast(at, way)
+                if spot is None:
+                    break
+                skins, at = skins + (1 if normal.dot(way) > 0 else -1), spot + way * 0.002
+            votes += skins > 0
+        # One stray skin may fool one ray.
+        return votes >= 4
+
+
+def spots(a, b, ids):
+    """Points of `a` to try: corners within the other's box, and those that come up when each triangle that crosses it is cut into four, down to 2 mm."""
+    near = [p for p in a.points if b.holds(p)]
+    yield from near[::max(1, len(near) // 1500)]
+    ids = sorted(ids)
+    todo = [tuple(a.points[k] for k in a.faces[i]) for i in ids[::max(1, len(ids) // 3000)]]
+    left = 20000
+    while todo and left:
+        p, q, r = todo.pop()
+        middle = (p + q + r) / 3
+        yield middle
+        left -= 1
+        size = max((p - middle).length, (q - middle).length, (r - middle).length)
+        # What's far from the other's skin is all in or all out.
+        if size > 1.2 and b.tree.find_nearest(middle, size + 0.1)[0]:
+            x, y, z = (p + q) / 2, (q + r) / 2, (r + p) / 2
+            todo[:0] = [(p, x, z), (x, q, y), (z, y, r), (x, y, z)]
+
+
+def depth(a, b):
+    hits = a.tree.overlap(b.tree)
+    if not hits:
+        return 0, None
+    deep, where = 0, None
+    for x, y, ids in ((a, b, {i for i, _ in hits}), (b, a, {j for _, j in hits})):
+        for p in spots(x, y, ids):
+            away = y.tree.find_nearest(p)[3] if y.holds(p) else 0
+            if away > max(deep, LEAST / 2) and y.inside(p):
+                deep, where = away, p
+    return deep, where
+
+
+def load():
+    with open(file + '.json', encoding='utf8') as said, open(file + '.bin', 'rb') as data:
+        solids = []
+        for one in json.load(said):
+            points = np.frombuffer(data.read(4 * one['points']), np.float32).reshape(-1, 3)
+            faces = np.frombuffer(data.read(4 * one['faces']), np.uint32).reshape(-1, 3)
+            solid = np.frombuffer(data.read(4 * one['solid']), np.uint32).reshape(-1, 3)
+            solids.append(Solid(one, points, faces, solid))
+    os.remove(file + '.json')
+    os.remove(file + '.bin')
+    return solids, {name: meant(name) for name in {one.assembly for one in solids}}
+
+
+def main():
+    solids, said = load()
+    allowed = {name: pairs for name, (pairs, _) in said.items()}
+    with open(os.path.join(HERE, 'overlaps.json'), encoding='utf8') as file:
+        known = json.load(file)
+    found, used = [], set()
+    by_name = {one.name: one for one in solids}
+    for hose, port in [(hose, port) for name, (_, ports) in said.items() if not only or name in only for hose, all_of in ports.items() for port in all_of]:
+        if hose not in by_name or port not in by_name or not by_name[hose].tree.overlap(by_name[port].tree):
+            found.append((99, f'{hose} / {port}', "nowhere: the hose doesn't reach its port", False))
+    for name, pairs in allowed.items():
+        for one, other in pairs:
+            if name not in neighbors and too_wide((one, other)):
+                allowed[name] = [pair for pair in allowed[name] if pair != (one, other)]
+                found.append((99, f"{name}'s MEANT has ('{one}', '{other}')", 'the whole assembly: name what it touches instead', False))
+    for i, a in enumerate(solids):
+        for b in solids[i + 1:]:
+            if only and a.assembly not in only and b.assembly not in only:
+                continue
+            if a.assembly in neighbors and b.assembly in neighbors:
+                continue
+            if any(a.low[k] > b.high[k] or b.low[k] > a.high[k] for k in range(3)):
+                continue
+            same = a.assembly == b.assembly
+            if same and (a.bolt or b.bolt or any(fits(pair, a.name, b.name) for pair in allowed[a.assembly])):
+                continue
+            # Names are the same nowhere else in the car, so a pair with two names holds between assemblies too.
+            if not same and any(fits(pair, a.name, b.name) for name in (a.assembly, b.assembly) for pair in allowed[name] if all(pair)):
+                continue
+            deep, where = depth(a, b)
+            if deep < LEAST:
+                continue
+            entry = next((one for one in known if fits(one['pair'], a.name, b.name)), None)
+            if entry:
+                used.add(id(entry))
+            fine = entry and deep <= entry['most'] + 0.5
+            if fine and '--all' not in args:
+                continue
+            said = '' if not entry else f' ({entry["why"]})' if fine else f', known up to {entry["most"]}'
+            found.append((deep, f'{a.name} / {b.name}', f'({where.x:.0f}, {where.y:.0f}, {where.z:.0f}){said}', fine))
+    for deep, pair, where, _ in sorted(found, reverse=True):
         print(f'{deep:7.1f} mm  {pair}, at {where}')
+    if not only:
+        for one in known:
+            if id(one) not in used and all(any(fits((name, ''), s.name, 'x') for s in solids) for name in one['pair']):
+                print(f'    0.0 mm  {one["pair"][0]} / {one["pair"][1]} is in overlaps.json, and they no longer touch')
+    print(f'{len(solids)} pieces, {sum(not one[3] for one in found)} overlaps that nobody explained')
+    sys.stdout.flush()
+    os._exit(1 if any(not one[3] for one in found) else 0)
+
+
+main()

@@ -4,7 +4,7 @@ Finds parts that poke through each other, at rest and at both ends of every join
     /opt/homebrew/bin/blender -b --factory-startup -P blender/clash.py -- brakes-and-wheels [least mm, 0.5]
 
 It builds the assembly, but writes nothing. A depth is how far a corner of one mesh lies inside the other, in mm. At rest it
-lists every pair that isn't in the build's `MEANT`: pairs of how two names start. For a joint it lists what gets worse by moving, with
+lists every pair that isn't in the build's `MEANT` (meant.py). For a joint it lists what gets worse by moving, with
 everything that's coupled to it (couplings.mjs has the rules).
 
     … -- engine-core 0.3 cycles
@@ -64,6 +64,9 @@ bpy.context.view_layer.update()
 
 with open(os.path.join(ROOT, 'parts/couplings.json'), encoding='utf8') as source:
     couplings = json.load(source)
+sys.path.insert(0, os.path.join(ROOT, 'blender'))
+from meant import fits
+
 meant = getattr(module, 'MEANT', [])
 joints = []
 for file in sorted(os.listdir(os.path.join(ROOT, 'parts'))):
@@ -167,7 +170,7 @@ def pairs(some, solids):
             # Alternatives, such as two sets of wheels, or the left and the right drive shaft, are never there at once.
             if season(a) and season(b) and season(a) != season(b) or side(a) and side(b) and side(a) != side(b):
                 continue
-            if any(one.name.startswith(x) and two.name.startswith(y) for x, y in meant for one, two in ((a, b), (b, a))):
+            if any(fits(pair, a.name, b.name) for pair in meant):
                 continue
             d = depth(solids[a.name], solids[b.name])
             if d >= least:

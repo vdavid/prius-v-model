@@ -5,7 +5,7 @@ import { getBounds } from '@gltf-transform/functions';
 import { MeshoptDecoder } from 'meshoptimizer';
 import { motions, nodesOf } from './motions.mjs';
 
-/** `nodes` by name, `size(name)` in millimeters (across, up, along), `bounds(name)` in meters, and `cost`: triangles and draws. */
+/** `nodes` by name, `every` one of them (packing leaves some without a name), `size(name)` in millimeters (across, up, along), `bounds(name)` in meters, and `cost`: triangles and draws. */
 export async function open(file) {
 	await MeshoptDecoder.ready;
 	const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
@@ -17,7 +17,7 @@ export async function open(file) {
 		return min.map((low, k) => (max[k] - low) * 1000);
 	};
 	const drawn = root.listNodes().flatMap((node) => node.getMesh()?.listPrimitives() ?? []);
-	return { nodes, bounds, size, cost: { triangles: drawn.reduce((sum, one) => sum + one.getIndices().getCount() / 3, 0), draws: drawn.length } };
+	return { nodes, every: root.listNodes(), bounds, size, cost: { triangles: drawn.reduce((sum, one) => sum + one.getIndices().getCount() / 3, 0), draws: drawn.length } };
 }
 
 /** What's wrong with the nodes that the parts list moves, in one file: a mesh of their own, a rotation at rest, or a slanted axis. */

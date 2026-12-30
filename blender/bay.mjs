@@ -3,11 +3,10 @@
  *
  *   node blender/bay.mjs                 # renders/engine-bay.webp, and renders/engine-bay-maintenance.webp with each maintenance part lit up
  *   node blender/bay.mjs --photos        # over the two photos of real bays, from their own cameras, in private/compare/engine-bay/
- *   node blender/bay.mjs --cross         # which parts of different assemblies run through each other, by cross.py
+ *   node blender/bay.mjs --cross         # what runs through what, by cross.mjs
  *
  * The files are merged into blender/.out/engine-bay/engine-bay.glb first. Each keeps its nodes' names, so shots work as in any assembly.
  */
-import { spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { NodeIO } from '@gltf-transform/core';
@@ -15,6 +14,7 @@ import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { mergeDocuments, unpartition } from '@gltf-transform/functions';
 import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
 import { withPage } from './browser.mjs';
+import { ALL as CHECKED, cross } from './cross.mjs';
 import { fit } from './photos.mjs';
 import { car } from './rays.mjs';
 import { assembly, stills } from './stills.mjs';
@@ -74,7 +74,7 @@ const MAINTENANCE = [
 	['fuse box', ['fuse-box-lid', 'fuse-box'], TOP],
 	['oil filter', ['look-oil-filter'], BELOW],
 	['oil drain plug', ['look-oil-drain-plug'], BELOW],
-	['hybrid coolant drain plug (a guess)', ['look-inverter-coolant-drain-plug'], BELOW],
+	['hybrid coolant drain plug', ['look-inverter-coolant-drain-plug'], BELOW],
 	['radiator drain cock', ['look-radiator-drain-cock'], { from: [1.3, 0.3, 0.9], at: [0.2, 0.4, 1.85], fov: 30 }]
 ];
 
@@ -96,9 +96,10 @@ window.ready = true;
 
 if (import.meta.filename === process.argv[1]) {
 	if (process.argv.includes('--cross')) {
-		const { stdout } = spawnSync(process.env.BLENDER ?? '/opt/homebrew/bin/blender', ['-b', '--factory-startup', '-P', join(import.meta.dirname, 'cross.py'), '--', ...ALL], { encoding: 'utf8', maxBuffer: 1e8 });
-		console.log(stdout.split('\n').filter((line) => / mm  |Error/.test(line)).join('\n'));
-		process.exit();
+		// Kept as a shortcut. cross.mjs has more to say: --only, --with, --pose, --all.
+		const { said, status } = await cross(CHECKED);
+		console.log(said);
+		process.exit(status);
 	}
 	const { file, root: whole } = await merged(ALL, join(out, 'engine-bay.glb'));
 	const nodes = whole.listNodes();
