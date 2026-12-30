@@ -4,7 +4,9 @@
  *
  * - `parts`: the names that hold the fluid, with `*` at the end for all that start so. Only these are looked at, so a hose's neighbor never counts as its wall.
  * - `places`: `{ id: { at, in, what } }`. `in` names the part that the place belongs to: when it isn't there any more, the test says so.
+ *   In a hose, the place is taken to the hose's middle nearby, so it follows a new way. `at: 'middle'` is the middle of the part.
  * - `links`: which places have to be one room. `pour`: where one fills it. `first`: where the fluid stands for as long as that's closed, `tank` when left out. `partly`: the published volume doesn't fill the room.
+ * - `gas`: it doesn't drip.
  * - `ends`: openings that are meant to be open, closed by a ball of radius `r` for the test.
  * - `skins`: parts drawn as one closed skin that are hollow in the car. See-through tanks (`plastic-tank`) count as such by themselves.
  * - `without`: parts of `parts` that are the fluid itself.
@@ -69,7 +71,7 @@ export const SYSTEMS = {
 	'hybrid-coolant': {
 		name: 'Hybrid coolant',
 		assemblies: ['cooling', 'inverter', 'transaxle'],
-		parts: ['inverter-coolant-*', 'inverter-hose-*', 'inverter-pump', 'inverter-pump-impeller', 'inverter-radiator', 'inverter-port-*', 'inverter-cooler', 'inverter-housing', 'inverter-pan', 'transaxle-housing', 'transaxle-case', 'transaxle-rear-cover'],
+		parts: ['inverter-coolant-*', 'inverter-hose-*', 'inverter-pump', 'inverter-pump-impeller', 'inverter-radiator', 'inverter-port-*', 'inverter-cooler', 'inverter-housing', 'inverter-pan', 'transaxle-housing', 'transaxle-case', 'transaxle-rear-cover', 'transaxle-coolant-*'],
 		published: { liters: 2.7, why: 'Toyota\'s American manual' },
 		voxel: 2.5,
 		pour: 'filler',
@@ -79,7 +81,9 @@ export const SYSTEMS = {
 			'hose from the tank to the pump': { at: bay(572, 556, 330), in: 'inverter-hose-2' },
 			pump: { at: bay(386, 416, 468), in: 'inverter-pump' },
 			'hose from the pump to the transaxle': { at: bay(226, 332, 416), in: 'inverter-hose-3' },
-			'water room of the transaxle': { at: null, what: 'not built: the case has no water room and no ports yet' },
+			'water room at the generator': { at: 'middle', in: 'transaxle-coolant-cover-generator' },
+			'hose from the generator to the motor': { at: bay(246, 272, 421), in: 'inverter-hose-4' },
+			'water room at the motor': { at: 'middle', in: 'transaxle-coolant-cover-motor' },
 			'hose from the transaxle to the radiator': { at: bay(-60, 194, 590), in: 'inverter-hose-5' },
 			'radiator, right tank': { at: bay(-321, 566, 653), in: 'inverter-radiator' },
 			'radiator\'s tubes': { at: bay(0, 566, 653), in: 'inverter-radiator' },
@@ -91,8 +95,8 @@ export const SYSTEMS = {
 			'hose from the inverter to the tank': { at: bay(490, 704, 298), in: 'inverter-hose-6' }
 		},
 		links: [
-			['filler', 'tank'], ['tank', 'hose from the tank to the pump'], ['hose from the tank to the pump', 'pump'], ['pump', 'hose from the pump to the transaxle'], ['hose from the pump to the transaxle', 'water room of the transaxle'],
-			['water room of the transaxle', 'hose from the transaxle to the radiator'], ['hose from the transaxle to the radiator', 'radiator, right tank'], ['radiator, right tank', 'radiator\'s tubes'], ['radiator\'s tubes', 'radiator, left tank'],
+			['filler', 'tank'], ['tank', 'hose from the tank to the pump'], ['hose from the tank to the pump', 'pump'], ['pump', 'hose from the pump to the transaxle'], ['hose from the pump to the transaxle', 'water room at the generator'],
+			['water room at the generator', 'hose from the generator to the motor'], ['hose from the generator to the motor', 'water room at the motor'], ['water room at the motor', 'hose from the transaxle to the radiator'], ['hose from the transaxle to the radiator', 'radiator, right tank'], ['radiator, right tank', 'radiator\'s tubes'], ['radiator\'s tubes', 'radiator, left tank'],
 			['radiator, left tank', 'hose from the radiator to the inverter'], ['hose from the radiator to the inverter', 'inverter, right port'], ['inverter, right port', 'water plate of the inverter'], ['water plate of the inverter', 'inverter, left port'],
 			['inverter, left port', 'hose from the inverter to the tank'], ['hose from the inverter to the tank', 'tank']
 		],
@@ -124,7 +128,7 @@ export const SYSTEMS = {
 			dipstick: { at: bay(-292, 540, 291), in: 'oil-dipstick-tube' }
 		},
 		links: [['filler', 'room of the camshafts'], ['room of the camshafts', 'return way beside the cylinders'], ['return way beside the cylinders', 'crankcase'], ['crankcase', 'oil pan'], ['oil pan', 'strainer\'s pipe'], ['strainer\'s pipe', 'oil pump'], ['oil pump', 'way up to the filter'], ['way up to the filter', 'filter'], ['filter', 'main oil way in the block'], ['main oil way in the block', 'first main bearing'], ['main oil way in the block', 'oil way in the head'], ['oil way in the head', 'room of the camshafts'], ['dipstick', 'oil pan']],
-		view: { from: [-1.5, 0.95, 3.4], at: [-0.17, 0.56, 1.52], fov: 20 }
+		view: { from: [-1.5, 0.95, 3.4], at: [-0.17, 0.53, 1.52], fov: 21 }
 	},
 	'brake-fluid': {
 		name: 'Brake fluid',
@@ -169,6 +173,7 @@ export const SYSTEMS = {
 	'intake-air': {
 		name: 'Air, from the inlet to the valves',
 		color: '#4fb4e8',
+		gas: true,
 		assemblies: ['intake', 'engine-core', 'spark-plug-area'],
 		parts: ['air-*', 'throttle-*', 'intake-manifold*', 'cylinder-head', 'valve-intake-*', 'crankcase-hose', 'egr-pipe'],
 		joints: { 'throttle-plate-turn': 80 },

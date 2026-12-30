@@ -6,6 +6,7 @@
  *   node blender/leaks.mjs intake-air --pictures    # also draws them: renders/leaks.webp, and single ones in .out/leaks/
  *   node blender/leaks.mjs engine-oil --fill 0.3 --tilt 10,0    # how high it stands when 30% full, nose up by 10 degrees and leaning left by 0
  *   node blender/leaks.mjs --with cooling         # every system that runs through this assembly
+ *   node blender/leaks.mjs engine-coolant cylinders --video     # films them into private/videos/, about a minute each
  *   node blender/leaks.mjs --voxel 2                # smaller cubes than each system's own
  *
  * How it works, and what it can't see: docs/modeling.md, "Does it hold water?".
@@ -43,6 +44,19 @@ export async function gridOf(system, voxel = system.voxel) {
 		grid.add(name, points, index, { skin: hollow });
 	}
 	return { grid, things, boxes, thin, turned };
+}
+
+/** The middle of a hose near a place: the mean of all its points around, over and over. */
+function axisOf(points, near) {
+	let best = Infinity, at = near;
+	for (let i = 0; i < points.length; i += 3) { const d = Math.hypot(points[i] - near[0], points[i + 1] - near[1], points[i + 2] - near[2]); if (d < best) [best, at] = [d, [points[i], points[i + 1], points[i + 2]]]; }
+	for (let round = 0; round < 12; round++) {
+		const sum = [0, 0, 0];
+		let n = 0;
+		for (let i = 0; i < points.length; i += 3) if (Math.hypot(points[i] - at[0], points[i + 1] - at[1], points[i + 2] - at[2]) < 28) { n++; for (let k = 0; k < 3; k++) sum[k] += points[i + k]; }
+		at = sum.map((v) => v / n);
+	}
+	return at;
 }
 
 /** Whether a closed skin looks inward: its volume, summed up over its faces, is below 0. A skin with open edges can't tell. */
@@ -166,10 +180,12 @@ export async function run(id, { voxel, fill, tilt, mesh = true } = {}) {
 	const places = {}, leaks = [], lists = new Map();
 	let next = 2;
 	const metal = (at) => { const c = grid.cell(at); return grid.has(c) ? grid.index(...c) : -1; };
-	for (const [name, { at, in: part, what }] of Object.entries(system.places)) {
-		const place = (places[name] = { at: at?.map(mm), what });
-		if (!at) { place.state = 'missing'; continue; }
+	for (const [name, { at: given, in: part, what }] of Object.entries(system.places)) {
 		const box = boxes.get(part);
+		// Hoses get new ways often, so a place in one is looked up near the old spot.
+		const at = given === 'middle' ? box?.[0].map((v, k) => (v + box[1][k]) / 2) : given && box && /hose|coolant-pipe/.test(part) ? axisOf(things.find((one) => one.name === part).points, given) : given;
+		const place = (places[name] = { at: at?.map(mm), what });
+		if (!at) { Object.assign(place, { state: 'missing', what: what ?? `\`${part}\` isn't built` }); continue; }
 		if (!box || at.some((v, k) => v < box[0][k] - 12 || v > box[1][k] + 12)) { Object.assign(place, { state: 'missing', what: box ? `${part} isn't at this place any more: correct it in leak-systems.mjs` : `${part} isn't in the model` }); place.stale = !!box; continue; }
 		place.in = part;
 		place.cube = grid.free(at, 5);
@@ -177,10 +193,17 @@ export async function run(id, { voxel, fill, tilt, mesh = true } = {}) {
 		if (rooms[place.cube] > 1) { place.state = 'room'; place.room = rooms[place.cube]; continue; }
 		const { found, closed } = leaksFrom(grid, things, boxes, place.cube, far, open);
 		if (!closed) { place.state = 'open'; place.leaks = found.length; continue; }
+		const cubes = grid.flood([place.cube], rooms, next);
+		if (cubes.length < 60) {
+			// Only a crack between surfaces, or a cube that both ways to look through a solid missed.
+			for (const i of cubes) (rooms[i] = 0), (grid.kind[i] = KIND.SOLID), (grid.part[i] = grid.name(part));
+			Object.assign(place, { state: 'solid', part });
+			continue;
+		}
 		leaks.push(...found.map((one) => ({ ...one, from: name })));
 		place.state = 'room';
 		place.room = next;
-		lists.set(next, grid.flood([place.cube], rooms, next));
+		lists.set(next, cubes);
 		next++;
 	}
 	grid.flood([0], rooms, 1);
@@ -219,6 +242,8 @@ export async function run(id, { voxel, fill, tilt, mesh = true } = {}) {
 		if (share < 1) { const { surface, wet } = grid.level(cubes, share, way); one.surface = Math.round(surface); lists.set(room, wet); }
 		gravity.push(one);
 	}
+	// How high it stands after each twentieth of its volume, for the films.
+	for (const one of report.rooms) { const high = grid.heights(lists.get(one.room), down()).sort(); one.rise = Array.from({ length: 21 }, (_, k) => Math.round(high[Math.min(high.length - 1, Math.floor((k / 20) * high.length))])); one.filled = one.liters * Math.min(1, gravity.find(({ room }) => room === one.room)?.share ?? 1); }
 	report.seconds = [loaded - began, performance.now() - loaded].map((v) => mm(v / 1000));
 	mkdirSync(out, { recursive: true });
 	writeFileSync(join(out, `${id}.json`), JSON.stringify(report, null, '\t'));
@@ -361,7 +386,10 @@ async function main() {
 		else await run(names[0], options);
 	} else if (values.video) {
 		const { film } = await import('./leak-films.mjs');
-		for (const name of names) await film(name);
+		for (const name of names) {
+			if (name !== 'cylinders') await run(name, options);
+			await film(name);
+		}
 	} else {
 		const began = performance.now();
 		// The big ones first, and never more than four at once: others work here too.
