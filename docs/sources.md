@@ -16,7 +16,10 @@ Each id is a folder in `private/sources/`. "This car" is the seven-seat ZVW40 fo
 - **`toyota-uk-prius-plus-2020`**: Toyota GB's specification sheet for the Prius+, 2020. This car, closest in date. The best single page. <https://media.toyota.co.uk/wp-content/uploads/sites/5/2021/03/1599224534200312MPriustechspecWLTP.pdf>
 - **`toyota-uk-prius-plus-release-2020`**: the press text that goes with it. This car. <https://media.toyota.co.uk/wp-content/uploads/sites/5/2021/03/1599224530200312MPriusfullreleaseWLTP.pdf>
 - **`toyota-it-prius-plus-my18`**: Toyota Italy's sheet, model year 2018. This car. <https://newsroom.toyota.it/download/495603/schedatecnicapriusmy18.pdf>
-- **`toyota-eu-om47821e`**: the European owner's manual of the Prius+, OM47821E, from before the 2015 facelift (4,615 mm long). **Read once, from a Toyota Europe server that we no longer fetch from**: it refuses robots.txt. No other official place turned up, only copies on other people's sites. Our copy in `private/` stays, and David can check a number in his own printed manual.
+- **`toyota-se-prius-plus-2018-09`**: Toyota Sweden's brochure, September 2018. **The best one for equipment, paint, trim, and wheels**: this car's market, half a year before it was built. Also the only one with the overhangs from after the facelift. <https://toyotasverigebroschyr.com/webbroschyr/produktblad/prp_pf_web.pdf>
+- **`toyota-uk-prius-plus-2013`**: Toyota GB's brochure, November 2013, so before the facelift: grades, paints, and sizes of the old car. David's own copy, no link.
+- **`toyota-us-prius-v-my17`** (OM47B23U) and **`toyota-us-prius-v-my18`** (OM47B78U): the American owner's manuals of the Prius v. David's own copies, no link. After the facelift, but five seats and a nickel battery. Page numbers are the printed ones too. Everything we took from the European manual says the same here, except what's marked in `measurements/`. The 2018 one has the sizes on p536 to p543.
+- **`toyota-eu-om47821e`**: the European owner's manual of the Prius+, OM47821E, from before the 2015 facelift (4,615 mm long). **Read once, from a Toyota Europe server that we no longer fetch from**: it refuses robots.txt. David has no European manual, so it's still the only source for two things: the load per axle, and the coolant without exhaust heat recovery. Cite another source for the rest.
 - **`toyota-jp-prius-alpha-2016`**: Toyota Japan's specification table for the Prius α, May 2016, with the seven-seat ZVW40W beside the five-seat ZVW41W. <https://toyota.jp/pages/contents/priusalpha/001_p_008/pdf/spec/priusalpha_spec_201605.pdf>
 - **`toyota-eu-prius-plus-chassis`**: Toyota Europe on the suspension and steering, 2012. This car. <https://newsroom.toyota.eu/2019-prius-2012-dpl-a-flat-ride-combined-with-smooth-handling>
 - **`toyota-eu-prius-plus-interior`**: the same for body, seats, and luggage. This car. <https://newsroom.toyota.eu/2019-prius-2012-dpl-iconic-styling-and-new-design-approach-to-spacious-interior>
@@ -53,6 +56,7 @@ Never take a size from one.
 
 - **Copies of Toyota's repair manual** turn up in nearly every search for a clearance, an alignment angle, or a valve length: on forums' attachment servers and on "service manual" sites. We don't open, quote, or link them.
 - **`assets.sia.toyota.com`** (US owner's manuals) answers 403.
+- **David's folder of car papers has no European owner's manual**, only the two American ones.
 - **`myportalcontent.toyota-europe.com`** (European owner's manuals) refuses robots.txt, and **`australiancar.reviews`** (engine descriptions) refuses our fetcher. Leave both alone.
 - **Toyota's emergency response guide** for Australia (ERG300E, with a Prius V page) answers 301 to nowhere. It shows places, no sizes.
 - **SAE papers** cost money. These would help most: 2009-01-1061 (the 2ZR-FXE) and 2009-01-0726 (the P410). A library may have them.

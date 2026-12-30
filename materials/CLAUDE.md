@@ -63,10 +63,10 @@ What's missing without it: gaps between parts look a bit too bright.
 
 - **Lamps**: a real one is a reflector, a lens, and a bulb behind the cover. The cover alone looks like colored glass. Nothing glows yet.
 - **Metallic paint**: no flakes, so no sparkle, and no change of color with the angle. Flakes are 0.1 to 0.4 mm: smaller than a pixel from 1 m away. Only close up they'd show.
-- **Car paint's color is a placeholder**: silver, until someone notes this car's paint code.
+- **Car paint is plain black**, as the owner sees it. Toyota Sweden's black was 218, which it calls metallic, so close up in the sun fine flakes may show that we don't draw. More in [this-car.md](../docs/this-car.md).
 - **Glass** doesn't bend what's behind it, and full glass doesn't show other glass behind it.
 - **Parts don't reflect each other**, only the place around them. Chrome shows it most.
-- **All is new**: no rust, dust, scratches, or grease. Real ones have them, so a photo always looks rougher.
+- **All is new**: no rust, dust, scratches, or grease. Real ones have them, so a photo always looks rougher. A layer for that is an [idea for later](../docs/ideas.md).
 - **From afar grain disappears** and the surface looks smoother than it is.
 - **Screens**: a phone's setting (vivid colors, night light) changes more than what we can tune here. Orange suffers most.
 

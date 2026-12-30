@@ -4,10 +4,10 @@ From `toyota-uk-prius-plus-2020` p2 (Prius+, 2020, Europe) unless it says otherw
 
 ## Outside
 
-- Length: 4,645 mm. `toyota-eu-om47821e` p540 says 4,615 mm: that's the car before the 2015 facelift. Japan's 2016 car is 4,630 mm, or 4,645 mm with the touring package (`toyota-jp-prius-alpha-2016` p1).
-- Width: 1,775 mm. Height: 1,575 mm, or 1,600 mm with the panoramic roof (`toyota-eu-om47821e` p540).
+- Length: 4,645 mm, and Toyota Sweden says the same (`toyota-se-prius-plus-2018-09` p4). `toyota-uk-prius-plus-2013` p13 has 4,615 mm: that's the car before the 2015 facelift. Japan's 2016 car is 4,630 mm, or 4,645 mm with the touring package (`toyota-jp-prius-alpha-2016` p1).
+- Width: 1,775 mm. Height: 1,575 mm, or 1,600 mm with the panoramic roof (`toyota-uk-prius-plus-2013` p13, `toyota-us-prius-v-my17` p554).
 - Wheelbase: 2,780 mm
-- Overhang: front 930 mm, rear 905 mm. They leave 30 mm of the 4,645 over: 930 + 2,780 + 905 is 4,615, so one of them is probably still the old car's. The facelift changed the bumpers. **Unknown** which.
+- Overhang: **front 920 mm, rear 945 mm** (`toyota-se-prius-plus-2018-09` p5). With the wheelbase that's exactly 4,645. The British sheet still has 930 and 905, which add up to the old car's 4,615 (`toyota-uk-prius-plus-2013` p13).
 - Track with 16-inch wheels: front 1,540 mm, rear 1,545 mm. With 17-inch: 1,530 and 1,535 mm.
 - Ground clearance: 145 mm
 
@@ -23,9 +23,10 @@ From `toyota-uk-prius-plus-2020` p2 (Prius+, 2020, Europe) unless it says otherw
 
 ## Weights and fluids
 
-- Curb weight 1,495 to 1,565 kg, 2,115 kg at most. Each axle carries up to 1,110 kg (`toyota-eu-om47821e` p540).
-- Fuel tank 45 l. Engine oil 4.2 l with the filter, 3.9 l without (`toyota-eu-om47821e` p543).
-- Coolant: engine 6.5 l, or 6.9 l with the exhaust heat recovery system. Power control unit 2.7 l (p547). Transaxle fluid 3.4 l (p548).
+- Curb weight 1,495 to 1,565 kg, 2,115 kg at most (`toyota-uk-prius-plus-2013` p13). Toyota Sweden counts 1,605 kg, by the Swedish rule that adds a driver (`toyota-se-prius-plus-2018-09` p4). Each axle carries up to 1,110 kg (`toyota-eu-om47821e` p540, the only source).
+- Fuel tank 45 l. Engine oil 4.2 l with the filter, 3.9 l without (`toyota-us-prius-v-my17` p556, p557).
+- Coolant: engine 6.9 l with the exhaust heat recovery system, power control unit 2.7 l (`toyota-us-prius-v-my17` p559). Without that system the engine has 6.5 l (`toyota-eu-om47821e` p547, the only source). Which one this car has is **unknown**.
+- Transaxle fluid 3.4 l (`toyota-us-prius-v-my17` p560).
 
 ## Missing
 

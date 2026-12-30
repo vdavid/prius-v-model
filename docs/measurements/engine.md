@@ -12,7 +12,7 @@ The same engine type is in the 2010 to 2015 Prius (ZVW30) and in this car, so nu
 - Timing chain: roller chain with 8 mm pitch (`toyota-club-zr`): **likely**
 - Intake camshaft timing can move, exhaust timing is fixed (`toyota-club-zr`): **likely**
 - How far the intake timing moves: 62 degrees of the crank (`toyota-club-zr`), or 41 degrees in the excerpt of Toyota's paper SAE 2009-01-1061 that search engines show. **Unknown** which. Maybe the 41 is only the range in use.
-- Spark plug DENSO SC20HR11, gap 1.1 mm (`toyota-eu-om47821e` p547, Prius+): **yes**. The valve clearance adjusts itself (p542).
+- Spark plug DENSO SC16HR11, gap 1.1 mm (`toyota-us-prius-v-my17` p559, which also allows the older SC20HR11): **yes**, the catalog has the SC16HR11 for the time this car was built. The valve clearance adjusts itself (p556).
 
 ## Derived
 

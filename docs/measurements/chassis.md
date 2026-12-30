@@ -8,7 +8,7 @@
 - Steering ratio: 16.5 with 16-inch, 16.8 with 17-inch (UK sheet p2). A US road test has 17.6 for the 2014 Prius v (Edmunds): **no**, another market's setup.
 - Turning radius: 5.5 m with 16-inch, 5.8 m with 17-inch. Measured at the body 5.9 and 6.2 m (UK sheet p2). The radii of the tires match `toyota-jp-prius-alpha-2016` p1.
 - Rack and pinion with electric assist, and the rack is bolted straight to the front subframe (`toyota-eu-prius-plus-chassis`): **yes**
-- Free play at the steering wheel's rim: under 30 mm (`toyota-eu-om47821e` p549): **yes**
+- Free play at the steering wheel's rim: under 30 mm (`toyota-us-prius-v-my17` p560): **yes**
 
 **Derived: wheel angles at full lock**
 
@@ -24,12 +24,12 @@
 ## Brakes
 
 - Front discs 296 × 28 mm, ventilated. Rear 291 × 12 mm, solid (UK sheet p1): **yes**
-- Parking brake: a pedal, 8 to 11 clicks at 300 N (`toyota-eu-om47821e` p549): **yes**
+- Parking brake: a pedal, 8 to 11 clicks at 300 N (`toyota-us-prius-v-my17` p560): **yes**
 - Brake pedal: at least 75 mm from the floor when pressed with 196 N, on left-hand-drive cars. Free play 1 to 6 mm (same page): **yes**
 
 ## Wheels
 
-- 205/60R16 on 6.5J × 16, or 215/50R17 on 7J × 17 (`toyota-eu-om47821e` p550): **yes**, whichever is on the car
+- 205/60R16 on 6.5J × 16 (`toyota-se-prius-plus-2018-09` p3): **yes**, on this car. The other choice was 215/50R17 on 7J × 17 (`toyota-us-prius-v-my17` p561)
 - Wheel nuts 103 Nm (same page): **yes**
 - Derived from the tire sizes: 652 mm across for the 16-inch, 647 mm for the 17-inch, before the car's weight presses them flat
 
