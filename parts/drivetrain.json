@@ -1343,6 +1343,10 @@
             "out": [0, 0.12, 0.04],
             "how": "No work for an owner: 650 V can stay in it for minutes after the car is off, even with the service plug out.",
             "source": "reasoning catalog-drawings"
+          },
+          "sizes": {
+            "bolts_across": {"value": 299, "unit": "mm", "source": "inverter-scan", "basis": "measured", "why": "Between the outermost of its nine bolts"},
+            "bolts_along": {"value": 140.5, "unit": "mm", "source": "inverter-scan", "basis": "measured", "why": "Between the outermost of its nine bolts"}
           }
         },
         {
@@ -1444,7 +1448,11 @@
           "applies": {"value": "yes", "source": "inverter-photos", "why": "On the used inverter with our number"},
           "accuracy": "sized",
           "nodes": ["inverter-pan"],
-          "missing": ["It has no part number of its own"]
+          "missing": ["It has no part number of its own"],
+          "sizes": {
+            "bolts_across": {"value": 339, "unit": "mm", "source": "inverter-scan", "basis": "measured", "why": "Between the outermost of its ten bolts"},
+            "bolts_along": {"value": 217, "unit": "mm", "source": "inverter-scan", "basis": "measured", "why": "Between the outermost of its ten bolts"}
+          }
         },
         {
           "id": "inverter-pan-bolt",
@@ -1534,7 +1542,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G922L-47010", "source": "catalog"},
-          "accuracy": "sized",
+          "accuracy": "shaped",
           "nodes": ["inverter-control-plug"],
           "missing": ["Its pins: their number is made up"],
           "removal": {
@@ -1543,6 +1551,10 @@
             "out": [-0.08, 0, 0],
             "how": "No work for an owner: 650 V can stay in it for minutes after the car is off, even with the service plug out.",
             "source": "reasoning catalog-drawings"
+          },
+          "sizes": {
+            "bolts_across": {"value": 97, "unit": "mm", "source": "inverter-scan", "basis": "measured", "why": "Between its four bolts"},
+            "bolts_high": {"value": 105, "unit": "mm", "source": "inverter-scan", "basis": "measured", "why": "Between its four bolts"}
           }
         },
         {
@@ -1939,7 +1951,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G9040-52010", "source": "catalog"},
-          "accuracy": "shaped",
+          "accuracy": "rough",
           "nodes": ["inverter-pump"],
           "removal": {
             "after": ["inverter-hose-2", "inverter-hose-3"],

@@ -474,7 +474,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "86510-48070", "source": "catalog"},
           "catalog_groups": ["86510"],
-          "accuracy": "shaped",
+          "accuracy": "rough",
           "nodes": ["horn-high"],
           "removal": {"undo": ["horn-bolt"], "out": [0, 0, 0.08], "how": "Behind the front bumper. One bolt and a plug.", "source": "reasoning catalog-drawings"},
           "missing": ["Its place: from the drawing, ± 60 mm", "Its size, 91 mm across: by eye against its plug"]
@@ -488,7 +488,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "86520-47010", "source": "catalog"},
           "catalog_groups": ["86520"],
-          "accuracy": "shaped",
+          "accuracy": "rough",
           "nodes": ["horn-low"],
           "removal": {"undo": ["horn-bolt"], "out": [0, 0, 0.08], "how": "Behind the front bumper. One bolt and a plug.", "source": "reasoning catalog-drawings"},
           "missing": ["Its place: from the drawing, ± 60 mm", "Its size, 91 mm across: by eye against its plug"]

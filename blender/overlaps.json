@@ -102,5 +102,13 @@
 		],
 		"most": 1.7,
 		"why": "The tank stands on it"
+	},
+	{
+		"pair": [
+			"air-hose-clamp-upper$",
+			"air-inlet$"
+		],
+		"most": 1.3,
+		"why": "The clamp’s wires touch the inlet. Both are by eye there"
 	}
 ]

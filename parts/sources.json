@@ -170,6 +170,11 @@
     "note": "Public domain. The American five-seater. Fitted by frame/underbody.mjs."
   },
   "linkage": {"title": "Solved from the pivots by assemblies/steering-and-suspension/linkage.mjs", "note": "Only as good as the pivots in frame/points.json."},
+  "nissens-throttle": {
+    "title": "Nissens 955229: throttle body for 22030-37060, at carparts247.co.uk",
+    "url": "https://carparts247.co.uk/nissens-183573.html",
+    "note": "One maker only. Read by parts sizes: go run ./cmd/parts sizes find -offline 22030-37060."
+  },
   "radiator-makers": {
     "title": "Makers of replacement radiators for our numbers: NRF 53926 and Abakus 051-017-0045-B, Denso DRM50135, Koyorad PL012867, and Nissens 646882",
     "url": "https://carparts247.co.uk/nrf-122045434.html",

@@ -22,7 +22,7 @@
             "hex": {"value": 14, "unit": "mm", "source": "denso-plug", "basis": "published"}
           },
           "facts": {"gap": {"value": 1.1, "unit": "mm", "source": "denso-plug rm-spark-plugs", "basis": "published"}},
-          "accuracy": "sized",
+          "accuracy": "shaped",
           "missing": [
             "Overall length and the insulator’s diameter: measured off a picture of the NGK plug with the same thread",
             "How deep it sits: worked out from the coil, ± 8 mm"
@@ -1194,7 +1194,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "161A0-29015", "source": "catalog"},
-          "accuracy": "shaped",
+          "accuracy": "rough",
           "catalog_groups": ["16100"],
           "nodes": ["water-pump"],
           "removal": {
@@ -1541,7 +1541,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "sizes": {"diameter": {"value": 20, "unit": "mm", "source": "maxpeedingrods-2zr", "basis": "published", "why": "The rod’s small hole"}},
           "nodes": ["piston-pin-1", "piston-pin-2", "piston-pin-3", "piston-pin-4"],
-          "accuracy": "sized",
+          "accuracy": "shaped",
           "missing": ["Its length: drawn with 50", "How wide its hole is"],
           "note": "It comes with the piston."
         },
@@ -3972,7 +3972,7 @@
           },
           "part_number": {"value": "22030-37060", "source": "catalog"},
           "catalog_groups": ["22030"],
-          "accuracy": "shaped",
+          "accuracy": "rough",
           "nodes": ["throttle-body"],
           "removal": {
             "after": ["air-hose-lower"],
@@ -3981,7 +3981,14 @@
             "how": "Four bolts, two small coolant hoses, and a plug.",
             "source": "reasoning catalog-drawings"
           },
-          "missing": ["Its bore: 55 mm by eye", "Where it sits: ± 30 mm"]
+          "missing": ["Its body doesn’t follow the published width, length, and height yet, which one maker (Nissens 955229) gives", "Where it sits: ± 30 mm"],
+          "sizes": {
+            "outlet": {"value": 55, "unit": "mm", "source": "nissens-throttle", "basis": "published"},
+            "inlet_outside": {"value": 65, "unit": "mm", "source": "nissens-throttle", "basis": "published"},
+            "width": {"value": 82, "unit": "mm", "source": "nissens-throttle", "basis": "published"},
+            "length": {"value": 125, "unit": "mm", "source": "nissens-throttle", "basis": "published"},
+            "height": {"value": 149, "unit": "mm", "source": "nissens-throttle", "basis": "published"}
+          }
         },
         {
           "id": "throttle-plate",
@@ -4637,7 +4644,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "25620-37120", "source": "catalog"},
-          "accuracy": "shaped",
+          "accuracy": "rough",
           "nodes": ["egr-valve"],
           "removal": {"after": ["egr-pipe"], "out": [0.1, 0.1, 0], "how": "Unplug it. Three nuts and two bolts.", "source": "reasoning catalog-drawings"},
           "missing": ["Its body: from four photos that nobody fitted. Its place: ± 15 mm", "The moving valve inside isn’t modeled"]
@@ -4651,7 +4658,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "25601-37010", "source": "catalog"},
           "catalog_groups": ["25601L"],
-          "accuracy": "shaped",
+          "accuracy": "rough",
           "nodes": ["egr-cooler"],
           "removal": {"after": ["egr-valve", "coolant-hose-egr"], "out": [0.1, 0.1, -0.1], "how": "Coolant runs out: drain it first.", "source": "reasoning catalog-drawings"},
           "missing": ["Its place and lean: only its front end is known, by the valve. ± 40 mm at the rear", "Its length, 230 mm: from photos without a scale"]

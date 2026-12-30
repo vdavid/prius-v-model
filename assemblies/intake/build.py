@@ -143,11 +143,11 @@ def element():
     slab(g, 'foam', rect(-w, w, -l, l, 5), 7.5, AIR @ I(0, 0, -5.5), [rect(-w + 11, w - 11, -l + 11, l - 11, 3)], bevel=1.5)
     folds = 68
     long = l - 11.5
-    verts = [AIR @ Vector((x, -long + 2 * long * k / folds, 1 if k % 2 else 1 - h + 3)) for k in range(folds + 1) for x in (-w + 11.5, w - 11.5)]
+    verts = [AIR @ Vector((x, -long + 2 * long * k / folds, 1 if k % 2 else 2 - h)) for k in range(folds + 1) for x in (-w + 11.5, w - 11.5)]
     g.add(verts, [(2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2) for k in range(folds)], 'paper-filter', sharp=10)
     g.add(verts, [(2 * k + 2, 2 * k + 3, 2 * k + 1, 2 * k) for k in range(folds)], 'paper-filter', sharp=10)
     for x in (-w + 11.5, w - 11.5):
-        box(edge := Geo(), 'foam', x - 1, x + 1, -long, long, 1 - h + 3, 1, 0.4)
+        box(edge := Geo(), 'foam', x - 1, x + 1, -long, long, 2 - h, 1, 0.4)
         g.put(edge, AIR)
     return g
 

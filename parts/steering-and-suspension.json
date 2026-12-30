@@ -389,9 +389,10 @@
             }
           },
           "nodes": ["steering-rack-boot"],
-          "accuracy": "sized",
+          "accuracy": "shaped",
           "motion": [{"id": "steering-rack-boot-bend", "node": "steering-rack-boot", "joint": "flex", "to": "steering-gear-housing", "also_to": "front-tie-rod"}],
-          "catalog_groups": ["45535", "45536"]
+          "catalog_groups": ["45535", "45536"],
+          "missing": ["Its folds, and its length when built in: drawn with 155 mm, free it’s 182"]
         },
         {
           "id": "steering-rack-boot-clamp",
@@ -956,7 +957,7 @@
             }
           },
           "nodes": ["front-spring"],
-          "accuracy": "sized",
+          "accuracy": "shaped",
           "missing": ["Its number of turns: 4.4 is counted on photos"],
           "motion": [{"id": "front-spring-squeeze", "node": "front-spring", "joint": "flex", "to": "front-spring-seat", "also_to": "front-strut"}],
           "removal": {"after": ["front-strut"], "undo": ["front-strut-rod-nut"], "out": [0, 0.3, 0], "how": "Only with a spring compressor.", "source": "reasoning"},
@@ -988,8 +989,9 @@
             "box_diameter": {"value": 59, "unit": "mm", "source": "febest", "basis": "published"}
           },
           "nodes": ["front-bump-stop"],
-          "accuracy": "sized",
-          "catalog_groups": ["48331B", "48331C"]
+          "accuracy": "shaped",
+          "catalog_groups": ["48331B", "48331C"],
+          "missing": ["Its real size: the published one is of its box"]
         },
         {
           "id": "front-stabilizer-bar",
@@ -1232,10 +1234,11 @@
           },
           "facts": {"turns": {"value": 6.8, "source": "ws-autoteile", "basis": "published"}},
           "nodes": ["rear-spring"],
-          "accuracy": "sized",
+          "accuracy": "shaped",
           "motion": [{"id": "rear-spring-squeeze", "node": "rear-spring", "joint": "flex", "to": "rear-axle-beam", "also_to": "rear-spring-upper-pad"}],
           "removal": {"after": ["rear-damper"], "out": [0.05, -0.25, 0], "how": "Hold the beam up with a jack, and let it down slowly.", "source": "reasoning"},
-          "catalog_groups": ["48231A", "48231B"]
+          "catalog_groups": ["48231A", "48231B"],
+          "missing": ["How long it is in the standing car: ± 25 mm"]
         },
         {
           "id": "rear-spring-lower-pad",
@@ -1250,8 +1253,9 @@
             "box_height": {"value": 15, "unit": "mm", "source": "febest", "basis": "published"}
           },
           "nodes": ["rear-spring-lower-pad"],
-          "accuracy": "sized",
-          "catalog_groups": ["48258B", "48258C"]
+          "accuracy": "shaped",
+          "catalog_groups": ["48258B", "48258C"],
+          "missing": ["Its real size: the published one is of its box"]
         },
         {
           "id": "rear-spring-upper-pad",
@@ -1267,8 +1271,9 @@
             "inner_diameter": {"value": 53, "unit": "mm", "source": "febest", "basis": "published"}
           },
           "nodes": ["rear-spring-upper-pad"],
-          "accuracy": "sized",
-          "catalog_groups": ["48257C", "48259A"]
+          "accuracy": "shaped",
+          "catalog_groups": ["48257C", "48259A"],
+          "missing": ["Its real height: the published one is of its box"]
         },
         {
           "id": "rear-damper",
