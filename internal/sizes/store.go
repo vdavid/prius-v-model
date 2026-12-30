@@ -239,5 +239,5 @@ func decimals(f float64) int {
 
 func skip(name string) bool {
 	return strings.HasPrefix(name, "packag") || strings.HasPrefix(name, "ean") || name == "gross_weight" || name == "required_quantity" ||
-		strings.Contains(name, "article_number") || strings.Contains(name, "wva")
+		strings.Contains(name, "article_number") || name == "for_oe_number" || strings.Contains(name, "wva")
 }

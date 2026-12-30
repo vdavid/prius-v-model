@@ -19,6 +19,7 @@ const sizesUsage = `Published sizes from replacement parts. Run from the repo's 
   sizes find "disc front"         the same for parts with these words in their name, from what's on disk only
   sizes run -sections 4705,4707   ask the sources about every number in these catalog sections
   sizes report -sections 4705     which numbers have sizes, and where the sources disagree
+  sizes drawings                  Brembo's dimensioned drawings of its parts for this car, into private/sizes/drawings
   sizes index                     read the shop's list of pages. Once, and again after some months
   sizes harvest 'regex'           read the shop's pages whose address matches, to find numbers nothing else leads to
 
@@ -60,6 +61,12 @@ func runSizes(args []string) error {
 	case "index":
 		n, err := c.Index()
 		fmt.Printf("%d new pages known\n", n)
+		return err
+	case "drawings":
+		lines, err := c.Drawings(filepath.Join(*dir, "sizes", "drawings"))
+		for _, line := range lines {
+			fmt.Println(line)
+		}
 		return err
 	case "harvest":
 		n, err := c.Harvest(asked)

@@ -5,9 +5,12 @@ import (
 	_ "embed"
 	"errors"
 	"fmt"
+	"maps"
 	"net/url"
 	"os"
+	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 )
 
@@ -113,15 +116,8 @@ func (c *Collector) brembo(number string, oe []string) error {
 	if c.Skipped["brembo"] != nil {
 		return nil
 	}
-	if c.car == nil {
-		page, err := c.Web.Get(bremboCar)
-		if err != nil {
-			c.car = map[string]string{} // once a run is enough
-			return c.skip("brembo", err)
-		}
-		if c.car = parseBremboCar(page.Body); len(c.car) == 0 {
-			return errors.New("brembo: no parts on the car's page, so its layout changed")
-		}
+	if err := c.bremboParts(); err != nil {
+		return c.skip("brembo", err)
 	}
 	address := c.car[Plain(number)]
 	if address == "" {
@@ -146,6 +142,66 @@ func (c *Collector) brembo(number string, oe []string) error {
 		it.Refs = append(it.Refs, Ref{"TOYOTA", n})
 	}
 	return c.Store.Save(it)
+}
+
+// bremboParts reads the list of Brembo's parts for this car, once a run.
+func (c *Collector) bremboParts() error {
+	if c.car != nil {
+		return nil
+	}
+	page, err := c.Web.Get(bremboCar)
+	if err != nil {
+		return err
+	}
+	if c.car = parseBremboCar(page.Body); len(c.car) == 0 {
+		return errors.New("brembo: no parts on the car's page, so its layout changed")
+	}
+	return nil
+}
+
+var bremboDrawing = regexp.MustCompile(`\[Drawing_\d+\]\((https://www\.bremboparts\.com/[^)]+)\)`)
+
+// Drawings saves Brembo's dimensioned drawings of its parts for this car, and returns what it has of each part.
+func (c *Collector) Drawings(dir string) ([]string, error) {
+	if err := c.bremboParts(); err != nil {
+		return nil, err
+	}
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return nil, err
+	}
+	var out []string
+	for _, code := range slices.Sorted(maps.Keys(c.car)) {
+		page, err := c.Web.Get(c.car[code])
+		if errors.Is(err, ErrMissing) {
+			continue
+		}
+		if err != nil {
+			return out, err
+		}
+		it, err := parseBrembo(page.Body, c.car[code], page.Date)
+		if err != nil {
+			return out, err
+		}
+		line := it.Title
+		for _, p := range it.Props {
+			if len(p.Nums) > 0 && p.Unit == "mm" || p.Name == "axle" || p.Name == "assembly_side" {
+				line += "; " + p.Name + " " + p.Value
+			}
+		}
+		for i, m := range bremboDrawing.FindAllStringSubmatch(string(page.Body), -1) {
+			picture, err := c.Web.Get(m[1])
+			if err != nil {
+				return out, err
+			}
+			name := filepath.Join(dir, fmt.Sprintf("brembo-%s-%d.webp", code, i+1))
+			if err := os.WriteFile(name, picture.Body, 0o644); err != nil {
+				return out, err
+			}
+			line += " | " + name
+		}
+		out = append(out, line)
+	}
+	return out, nil
 }
 
 // follow reads the shop's pages for every other number that a known page gives, until nothing new turns up.

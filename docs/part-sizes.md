@@ -1,0 +1,69 @@
+# Sizes by part number
+
+Makers of replacement parts publish sizes, because a part has to fit. `go run ./cmd/parts sizes` collects them by Toyota's number and shows who said what. What's read stays in `private/sizes/`.
+
+## The shortest path
+
+1. **Brakes first look at Brembo's drawings**: `sizes drawings` puts them into `private/sizes/drawings/`. They're real technical drawings for this car, with every diameter, step, and thickness of the discs, and the outlines of the pads. Look things up in them, and never trace or commit them.
+2. **`sizes find 43512-42050`** for one number, or `sizes find "disc front"` for names. `sizes run -sections 4705` asks about a whole section: about ten seconds for each new shop page. Stop it any time and run it again. `sizes report -sections 4705` lists what's there and what disagrees.
+3. **"Nothing published"? Try a seed** (below) before you give up.
+4. **Put a size into `parts/`** with the maker in `source`, `"basis": "published"`, and every other value in `also`. See [format.md](format.md).
+
+## Reading an answer
+
+- `AGREE`: two or more makers say the same. `ROUNDING`: the same, written with fewer digits (114 and 114.3). `ONE SOURCE`: one maker only. `DISAGREE`: look at each. The tool never picks or averages.
+- **Agreement isn't always independent.** The shop passes on what makers enter into one shared trade database (TecDoc), and makers copy from each other. Brembo, FEBEST, and Quaro come from their own sites.
+- **Length, width, and height trade places** between makers: febi calls a pad 146.7 long and 57 wide, Textar 146.5 wide and 57 high. Match the numbers before you call it a disagreement.
+- **`BOX` is FEBEST's `width`, `height`, and `depth`**: the box around the part, or sometimes its packaging (205 × 95 × 115 turns up for several small parts). A last resort.
+- **A page can be about a piece of the part.** FEBEST lists a piston and a seal kit under the whole caliper's number. Read the title under the sizes.
+- **`outer_diameter` of a hub** is the flange at some makers and the bearing at others.
+- **Filters really differ by maker.** Oil filters for one number are 65 to 69.5 mm wide and 72 to 77 high. Only Toyota's own size is the car's. Where they agree (thread, gasket), it's safe.
+- **Does it fit this car?** Trust the number, never the car's name in a title. The number has to be one that our catalog gives for this car. Its older and newer numbers are asked too, and the answer says through which one a page came (`by`).
+
+## Sources
+
+- **Brembo** (bremboparts.com): the best there is. Has a page for the ZVW40/41, a text version of each part for AI assistants, open robots.txt, and drawings to 0.1 mm. Discs, pads, parking brake shoes (outline only), hoses (length), calipers (only the piston). It doesn't name Toyota's numbers, so `find` shows it through other makers' cross-references, and `sizes drawings` lists all 18 parts. It also offers a 275 mm front disc: this car has 296 mm by the catalog's number.
+- **FEBEST** (catalog.febest.eu): the only one that can be asked by Toyota's number. JSON, own data, no robots.txt. Good for rubber, bushings, joints, boots, and seals, where it gives inner and outer diameters. For the rest only the box. A few numbers answer with an error 500. The run goes on without them.
+- **ws-autoteile.com**: a shop with 193,000 pages, each with the maker's own values and the numbers it replaces. febi, Herth+Buss, Meyle, Zimmermann, Textar, Delphi, NGK, Denso, Mahle, Elring, NRF, and others. The broadest one. robots.txt wants ten seconds between requests and closes the search. So we find pages through its public list of addresses, by other makers' numbers.
+- **Quaro** (quaro.eu): own pages with sizes and Toyota's numbers. Discs, pads, links, and ball joints. Needs a seed.
+- **For bolts, nuts, and clips**: [fasteners.md](fasteners.md). Makers rarely list them.
+
+## Seeds
+
+The shop can't be asked by Toyota's number. One other maker's number opens the door, since its page names the rest, and the tool follows them.
+
+- **Find one with a web search** for `"43512-42050" Toyota brake disc`, limited to `ws-autoteile.com`. With Firecrawl, `firecrawl_batch_create` takes 50 at once, and `firecrawl_batch_export` as `csv` with the columns `tag,url` keeps the answer short.
+- Add the end of the address (`j3302178`) to `internal/sizes/seeds.txt`, and run `find`. A wrong seed does no harm: only pages that name the Toyota number count. Take it out again.
+- `sizes harvest 'herth-buss-jakoparts-querlenker-j...2'` reads a whole kind of part. Herth+Buss marks Toyota with a 2 as the fourth digit. Ten seconds a page, so choose narrowly.
+
+## Coverage
+
+On 2026-12-30, for numbers that are or may be on this car:
+
+- **Brakes, hubs, wheels, spark plug, oil, coolant, 12 V battery**: 23 of 104 numbers have a size. Most of the others are bolts, clips, pins, and brackets.
+- **26 sections together**: 48 of 546. Of 146 sizes, 27 are the same or rounded at several makers, 85 come from one, 34 differ, mostly through swapped names and by 1 mm or less.
+- **Good**: discs, pads, front and rear hub, air and cabin filter, spark plug, stabilizer link, steering boot, parking brake shoes, flexible hoses, dust shield.
+- **Thin**: calipers (piston only), thermostat (36 mm and 82 °C), ball joint, control arm (bushings only), drive shaft (joint and splines), strut bearing, head gasket (thickness).
+- **Pages, but no sizes**: engine water pump, coils.
+
+## What can't be found this way
+
+- **Shapes.** Except for Brembo's drawings, this gives the outer sizes, never the form of a casting. Take that from photos and scans.
+- **Coil springs and shock absorbers** with this car's numbers: the shop only has the regular Prius' ones, which differ. **Radiator**: none with our number.
+- **The 12 V battery** by number 28800-21171: none of these sources. Its type S46B24R is a standard size, 238 × 129 × 227 mm with terminals.
+- **Rear caliper**, engine mounts, parking brake cables, driveshaft oil seals, rear axle bushing: nothing with our numbers.
+- Everything only Toyota makes: brackets, covers, body, interior, hoses of the engine bay, the transaxle, hybrid parts.
+
+## Sites that are closed to us
+
+Don't try them again with a tool, and don't get their data through a search service either.
+
+- **Refuse automated readers** (403 or a bot check): Autodoc and its other names (onlinecarparts.co.uk, buycarparts.co.uk, autoteiledirekt.de), Spareto's search, Trodo, Skruvat, Schaeffler, Gates, Dayco, PartSouq, iparts.pl, ucando.pl, FCP Euro, ShowMeTheParts.
+- **robots.txt says no to Claude**: RockAuto, Textar, Pagid, Brakebook, K&N, aateile.com. RockAuto's data in Firecrawl's library is the same data, so that's out too.
+- **robots.txt closes the part we need**: febi, SWAG, and Blue Print's own site (sizes come through a closed address), Unix (the whole shop, signed in or not), Mekonomen's search.
+- **TecDoc**, the trade database behind most shops: from €10.99 a month in its app. Its terms forbid copying it systematically and any use with AI, so it's only for looking something up by hand.
+- **Not useful**: Sketchfab has no scan of our parts. Mann, NGK, Denso, KYB, and TRW have catalogs that need JavaScript and weren't tested to the end. The shop has most of their data.
+
+## The code
+
+`internal/sizes`: `web.go` (one request at a time per site, also across runs, a cache, robots.txt), `sources.go` (a parser per site), `names.go` (their names to ours), `collect.go` (what to ask), `store.go` (the database, and the comparison). A new source needs a parser, a line in `collect.go`, and a made-up page in the test. A page without a part number is an error, so a changed layout gets noticed. When two makers use different names for one size, add it to `same` in `names.go`: it also applies to what's stored.
