@@ -100,6 +100,30 @@ export function budget(real, data = DATA, list = parts()) {
 	return [...rows.values()].map((row) => { const has = row.published + row.computed; return { ...row, has, missing: has < row.low || has > row.high ? (row.low + row.high) / 2 - has : 0 }; });
 }
 
+/** Why a part is likely off, by how it's drawn. A hint for whoever repairs it, no more. */
+function cause({ off, found, guess, is }) {
+	const sheet = found.reduce((sum, one) => sum + one.sheet, 0) / (found.reduce((sum, one) => sum + one.kg, 0) || 1);
+	if (off > 0) return guess < 0.85 * is ? 'drawn solid' : sheet > 0.5 ? 'its wall, or its size' : 'its size, its material, or a room inside that we fill';
+	return sheet > 0.5 ? "its wall, or sheets behind it that aren't drawn" : "something inside isn't drawn, or its size";
+}
+
+/** Everything that's wrong by how many kg, the worst first: `[{ name, off, text }]`. What a published weight says wins over what a wall says. */
+export function repairs(all, list, plan) {
+	const out = [], seen = new Set();
+	for (const one of list.filter(({ wrong, doubt }) => wrong && !doubt)) {
+		for (const id of one.part ?? []) seen.add(id);
+		for (const { name } of one.found) if (!one.assembly) seen.add(bare(name));
+		if (!one.assembly) out.push({ name: one.name, off: one.off * one.count, text: `${kg(one.is)} kg${one.count > 1 ? ` (each of ${one.count})` : ''}, should be ${kg(one.low === one.high ? one.low : (one.low + one.high) / 2)}. Likely ${cause(one)}` });
+	}
+	// What fits a published weight is right, however thick.
+	for (const one of list.filter(({ wrong, doubt, most, assembly }) => !wrong && !doubt && !most && !assembly)) for (const { name } of one.found) seen.add(bare(name));
+	const solid = new Map();
+	for (const one of all) { const less = one.kg - hollow(one), name = bare(one.name).replace(/-(left|right)$/, ''); if (less > 0.3 && !one.bolt && !seen.has(bare(one.name))) { const has = solid.get(name) ?? { less: 0, is: 0, count: 0, assembly: one.assembly }; has.less += less; has.is += one.kg; has.count++; solid.set(name, has); } }
+	for (const [name, { less, is, count, assembly }] of solid) out.push({ name, off: less, text: `${kg(is / count)} kg${count > 1 ? ` (each of ${count})` : ''}, about ${kg((is - less) / count)} with a usual wall. Drawn solid (${assembly}). No published weight` });
+	for (const one of plan) if (Math.abs(one.missing) > 5) out.push({ name: one.name, off: -one.missing, text: `the whole system has ${kg(one.has)} kg, and should have ${kg(one.low)} to ${kg(one.high)}`, system: true });
+	return out.sort((a, b) => Math.abs(b.off) - Math.abs(a.off));
+}
+
 export function report(all) {
 	const lines = [], say = (...text) => lines.push(...text);
 	const list = compared(all), real = believed(all), { car } = DATA;
@@ -108,6 +132,8 @@ export function report(all) {
 	say('## The car', '', `- As drawn: **${kg(drawn.kg)} kg**. The real one: ${low.toLocaleString('en')} to ${high.toLocaleString('en')} kg.`, `- Best guess of what's modeled: **${kg(guess.kg)} kg, ${Math.round((guess.kg / ((low + high) / 2)) * 100)}% of the car**. For that, parts have their published weight if there is one, what's drawn solid gets the usual wall of its material, and fluids are in. The rest isn't modeled, or its walls are thicker in the real car.`, `- ${kg(all.reduce((s, one) => s + one.sheet, 0))} kg of what's drawn are open sheets, whose wall we chose: ± 30%.`, '');
 	const plan = budget(real);
 	say('## The budget', '', `By system: published, computed, and what it should weigh. ${DATA.budget.why}.`, '', ...plan.toSorted((a, b) => Math.abs(b.missing) - Math.abs(a.missing)).map((one) => `- ${one.name}: **${kg(one.has)} kg**, of which ${kg(one.published)} published and ${kg(one.computed)} computed. Should be ${kg(one.low)} to ${kg(one.high)}${one.missing ? `. **${one.missing > 0 ? 'Missing' : 'Too much'}: about ${kg(Math.abs(one.missing))} kg**` : ', fits'}${one.why ? `. ${one.why}` : ''}`), '', `Together ${kg(guess.kg)} kg, where the systems should have ${kg(plan.reduce((s, one) => s + one.low, 0))} to ${kg(plan.reduce((s, one) => s + one.high, 0))}, and the car ${low.toLocaleString('en')} to ${high.toLocaleString('en')}.`, '');
+	const order = repairs(all, list, plan);
+	say(`## What to repair first`, '', 'By how much of the car it is. Never by tuning a wall or a density: find the room, the wall, the material, or the size that is wrong. Details on each are further below.', '', ...order.slice(0, 60).map(({ name, off, text, system }) => `1. ${system ? `**${name}**` : `\`${name}\``}: **${off > 0 ? '+' : ''}${kg(off)} kg**. ${system ? text[0].toUpperCase() + text.slice(1) : text}`), '');
 	const by = new Map();
 	for (const one of all) { const sum = by.get(one.assembly) ?? [0, 0]; sum[0] += one.kg; by.set(one.assembly, sum); }
 	for (const one of real) { const sum = by.get(one.assembly) ?? [0, 0]; sum[1] += one.kg; by.set(one.assembly, sum); }

@@ -71,6 +71,7 @@
 		{ "match": "hood", "density": 2.7, "wall": 1, "most": 3, "why": "Aluminum, as docs/oddities.md says: a magnet doesn't hold. Outer sheets of it are about 1 mm" },
 		{ "match": [ "wheel-airbag-bag", "passenger-airbag-bag", "knee-airbag-bag", "front-seat-left-airbag-bag", "front-seat-right-airbag-bag" ], "density": 0.6, "most": 60, "why": "Nylon cloth (1.14), folded tight. About half is air" },
 		{ "match": "curtain-airbag-bag-*", "density": 0.8, "most": 60, "why": "Coated cloth, rolled" },
+		{ "match": "battery-12v-cells", "density": 3.3, "most": 200, "why": "Lead plates of 1.5 mm, grid and paste together about 5 g/cm³, and between them 1.2 mm of glass wool full of acid, 1.25" },
 		{ "match": "brake-tank-cap", "material": "plastic-black" }
 	],
 	"published": [
@@ -117,7 +118,7 @@
 		{ "part": [ "egr-valve" ], "kg": [ 0.59, 0.73 ], "source": "elstock febi toyotapartsdeal" },
 		{ "part": [ "ignition-coil" ], "kg": [ 0.19, 0.24 ], "source": "motorad skv febest" },
 		{ "part": [ "spark-plug" ], "kg": 0.042, "source": "denso-plug" },
-		{ "part": [ "battery-12v" ], "kg": 12.7, "source": "ws-autoteile yuasa-s46b24r" },
+		{ "part": [ "battery-12v", "battery-12v-cells" ], "kg": 12.7, "source": "ws-autoteile yuasa-s46b24r" },
 		{ "part": [], "kg": [ 31.5, 34 ], "source": "toyota-ersg-2012 toyota-uk-prius-plus-release-2020", "assembly": "hybrid-battery" },
 		{ "part": [], "kg": [ 13, 13.2 ], "source": "docs/measurements/inverter.md", "assembly": "inverter", "but": [ "inverter-tray*", "inverter-coolant*", "inverter-pump*", "inverter-hose*", "inverter-cap*", "inverter-tank*", "inverter-guard*" ], "why": "The unit without its tray, tank, pump, and hoses" },
 		{ "part": [], "kg": [ 85, 89 ], "source": "toyota-evs24-p410 weber-p410", "assembly": "transaxle", "but": [ "drive-shaft*" ], "why": "88 and 92 kg with 3 kg of fluid" },

@@ -34,10 +34,34 @@ def I(x=0, y=0, z=0):
     return Matrix.Translation((x, y, z))
 
 
+WALL = size(2.5, 'guessed', 'walls of the case: molded ones are 2 to 3 mm')
+PLATES = size(140, 'guessed', 'height of the plates: they stand on the floor of the case, and leave room above for the bars that join them')
+_step = (2 * L - 6 - WALL) / 6
+ROOMS = [(-L + 3 + WALL + k * _step, -L + 3 + (k + 1) * _step) for k in range(6)]
+
+
+def cells():
+    """Six packs of lead plates, with mats of glass wool between them that hold the acid, and the lead bars on top that join plates of a kind."""
+    g = Geo()
+    for x0, x1 in ROOMS:
+        for k in range(11):
+            a, b = x0 + 0.4 + (x1 - x0 - 0.8) * k / 11, x0 + 0.4 + (x1 - x0 - 0.8) * (k + 1) / 11
+            box(one := Geo(), 'steel-bare' if k % 2 else 'plastic-white', a, b, -W + 4 + WALL, W - 4 - WALL, WALL + 1, WALL + 1 + PLATES - (0 if k % 2 else 3), 0)
+            g.put(one, BAT)
+        for y in (-22, 22):
+            box(bar := Geo(), 'steel-bare', x0 + 3, x1 - 3, y - 7, y + 7, WALL + PLATES + 1, WALL + PLATES + 9, 1)
+            g.put(bar, BAT)
+    return g
+
+
 def battery():
     """A gray case with a black lid, six caps under one strip, two thin posts, and a grip."""
     g = Geo()
     pillow(g, 'plastic-gray', BAT, rect(-L + 3, L - 3, -W + 3, W - 3, 5), 0, H - 26, edge=0, foot=3)
+    # Six rooms in one row, between walls of the case.
+    for x0, x1 in ROOMS:
+        pillow(room := Geo(), 'plastic-gray', BAT, rect(x0, x1, -W + 3 + WALL, W - 3 - WALL, 2), WALL, H - 29, edge=0)
+        g.put(inside_out(room), I())
     for s in (1, -1):
         for x in (-L + 16, L - 16):
             box(rib := Geo(), 'plastic-gray', x - 7, x + 7, *sorted((s * (W - 4), s * (W - 1.4))), 6, H - 32, 1)
@@ -224,6 +248,7 @@ def build():
     root = 'battery-12v-area'
     node(root)
     part('battery-12v', root, BAT @ Vector((0, 0, 100)), battery(), out=[0, 0.12, 0])
+    part('battery-12v-cells', 'battery-12v', BAT @ Vector((0, 0, 72)), cells())
     part('battery-12v-plate', 'battery-12v', BAT @ Vector((-L + 34, -W, 96)), label())
     part('battery-12v-tray', root, BAT @ Vector((0, 0, 0)), tray())
     part('battery-12v-clamp', root, BAT @ Vector((0, 0, H + 13)), bracket(), out=[0, 0.3, 0])

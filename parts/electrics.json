@@ -51,6 +51,18 @@
           "nodes": ["battery-12v"]
         },
         {
+          "id": "battery-12v-cells",
+          "name": "Lead plates and glass mats in the 12 V battery",
+          "kind": "sealed-units",
+          "parent": "battery-12v",
+          "quantity": {"value": 1, "source": "reasoning", "why": "Six cells, drawn as one"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Every lead battery has them"},
+          "nodes": ["battery-12v-cells"],
+          "place": {"basis": "neighbor", "to": "battery-12v", "why": "Inside it"},
+          "accuracy": "show",
+          "missing": ["How many plates there are, and how high they stand: guessed"]
+        },
+        {
           "id": "battery-12v-tray",
           "name": "Tray under the 12 V battery",
           "kind": "covers-and-trims",
