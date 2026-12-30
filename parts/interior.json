@@ -284,7 +284,406 @@
         }
       ]
     },
-    {"id": "rear-seats", "name": "Second and third row", "catalog_sections": ["7102"], "status": "skeleton"},
+    {
+      "id": "rear-seats",
+      "name": "Second and third row",
+      "catalog_sections": ["7102"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "middle-seat-rails",
+          "name": "Rails and feet of a second-row seat",
+          "parent": "rear-seats",
+          "quantity": {"value": 3, "source": "catalog-drawings", "why": "One set per seat. Part of the cushion’s frame in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["middle-seat-left-rails", "middle-seat-right-rails", "middle-seat-center-rails"],
+          "accuracy": "rough",
+          "missing": ["Where the feet are bolted down"]
+        },
+        {
+          "id": "middle-seat-bolt",
+          "name": "Bolt that holds a second-row seat to the floor",
+          "parent": "rear-seats",
+          "quantity": {"value": 12, "source": "catalog-drawings", "why": "Four per seat on the drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90119-10409", "source": "catalog"},
+          "fastener": {"thread": "M10x1.25", "source": "catalog reasoning", "why": "The diameter follows from the number. Pitch, length, and head are guesses"},
+          "nodes": [
+            "middle-seat-left-bolt-1",
+            "middle-seat-left-bolt-2",
+            "middle-seat-left-bolt-3",
+            "middle-seat-left-bolt-4",
+            "middle-seat-right-bolt-1",
+            "middle-seat-right-bolt-2",
+            "middle-seat-right-bolt-3",
+            "middle-seat-right-bolt-4",
+            "middle-seat-center-bolt-1",
+            "middle-seat-center-bolt-2",
+            "middle-seat-center-bolt-3",
+            "middle-seat-center-bolt-4"
+          ],
+          "accuracy": "rough",
+          "missing": ["Its length, and its head"]
+        },
+        {
+          "id": "middle-seat",
+          "name": "Second-row seat: cushion, frame, and side covers, on its slides",
+          "parent": "rear-seats",
+          "quantity": {"value": 3, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": [
+            "79101B",
+            "79102",
+            "71301S",
+            "79011",
+            "79012",
+            "71031S",
+            "71611A",
+            "71612A",
+            "79148",
+            "71825B",
+            "71826B",
+            "71828B",
+            "71829B",
+            "71551E",
+            "72551E",
+            "72552E",
+            "71629A",
+            "71639",
+            "71395C",
+            "71396G"
+          ],
+          "sizes": {
+            "width_outside": {
+              "value": 445,
+              "unit": "mm",
+              "source": "toyota-de-prius-plus-rescue seat-photos",
+              "basis": "estimated",
+              "why": "The top view of the rescue sheet, ± 15"
+            },
+            "width_middle": {"value": 410, "unit": "mm", "source": "toyota-de-prius-plus-rescue seat-photos", "basis": "estimated", "why": "The top view of the rescue sheet, ± 15"}
+          },
+          "nodes": ["middle-seat-left", "middle-seat-right", "middle-seat-center"],
+          "accuracy": "shaped",
+          "missing": ["Its height above the floor: the side view is good to 45 mm"],
+          "motion": [
+            {
+              "id": "middle-seat-left-slide",
+              "joint": "slide",
+              "node": "middle-seat-left",
+              "axis": {"value": [0, 0, 1], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": -40,
+                "max": 140,
+                "unit": "mm",
+                "source": "toyota-eu-prius-plus-interior reasoning",
+                "basis": "estimated",
+                "why": "180 mm in all is published. Where 0 lies in it is chosen, so that the load space is 985 long and the folded third row just clears the back"
+              }
+            },
+            {
+              "id": "middle-seat-right-slide",
+              "joint": "slide",
+              "node": "middle-seat-right",
+              "axis": {"value": [0, 0, 1], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": -40,
+                "max": 140,
+                "unit": "mm",
+                "source": "toyota-eu-prius-plus-interior reasoning",
+                "basis": "estimated",
+                "why": "180 mm in all is published. Where 0 lies in it is chosen, so that the load space is 985 long and the folded third row just clears the back"
+              }
+            },
+            {
+              "id": "middle-seat-center-slide",
+              "joint": "slide",
+              "node": "middle-seat-center",
+              "axis": {"value": [0, 0, 1], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": -40,
+                "max": 125,
+                "unit": "mm",
+                "source": "toyota-eu-prius-plus-interior reasoning",
+                "basis": "estimated",
+                "why": "165 mm in all is published. Where 0 lies in it is chosen, so that the load space is 985 long and the folded third row just clears the back"
+              }
+            }
+          ],
+          "removal": {"undo": ["middle-seat-bolt"], "out": [0, 0.4, 0], "how": "Fold it first. The manual has no removal for owners.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "middle-seat-slide-bar",
+          "name": "Bar that unlocks a second-row seat’s rails",
+          "parent": "middle-seat",
+          "quantity": {"value": 3, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["72173", "72173A", "72173B"],
+          "nodes": ["middle-seat-left-slide-bar", "middle-seat-right-slide-bar", "middle-seat-center-slide-bar"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "middle-seat-left-slide-bar-turn",
+              "joint": "turn",
+              "node": "middle-seat-left-slide-bar",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -6, "max": 0, "unit": "deg", "source": "seat-photos toyota-eu-om47821e", "basis": "estimated", "why": "By eye: it is pulled up in front"}
+            },
+            {
+              "id": "middle-seat-right-slide-bar-turn",
+              "joint": "turn",
+              "node": "middle-seat-right-slide-bar",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -6, "max": 0, "unit": "deg", "source": "seat-photos toyota-eu-om47821e", "basis": "estimated", "why": "By eye: it is pulled up in front"}
+            },
+            {
+              "id": "middle-seat-center-slide-bar-turn",
+              "joint": "turn",
+              "node": "middle-seat-center-slide-bar",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -6, "max": 0, "unit": "deg", "source": "seat-photos toyota-eu-om47821e", "basis": "estimated", "why": "By eye: it is pulled up in front"}
+            }
+          ]
+        },
+        {
+          "id": "middle-seat-recliner",
+          "name": "Lower hinge of an outer second-row back",
+          "parent": "middle-seat",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One per outer seat. Part of the back’s frame in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["middle-seat-left-tilt", "middle-seat-right-tilt"],
+          "accuracy": "rough",
+          "missing": ["Whether the back really has two hinges. The manual’s two steps say so"],
+          "motion": [
+            {
+              "id": "middle-seat-left-tilt",
+              "joint": "turn",
+              "node": "middle-seat-left-tilt",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": -15,
+                "max": 40,
+                "unit": "deg",
+                "source": "toyota-uk-prius-plus-release-2020 reasoning toyota-eu-om47821e",
+                "basis": "estimated",
+                "why": "−15 is the published 35 degrees from upright, since the back leans by 20 at 0. Forward it stops halfway, as the manual shows. How far is by eye"
+              }
+            },
+            {
+              "id": "middle-seat-right-tilt",
+              "joint": "turn",
+              "node": "middle-seat-right-tilt",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": -15,
+                "max": 40,
+                "unit": "deg",
+                "source": "toyota-uk-prius-plus-release-2020 reasoning toyota-eu-om47821e",
+                "basis": "estimated",
+                "why": "−15 is the published 35 degrees from upright, since the back leans by 20 at 0. Forward it stops halfway, as the manual shows. How far is by eye"
+              }
+            }
+          ]
+        },
+        {
+          "id": "middle-seat-back",
+          "name": "Second-row seatback",
+          "parent": "middle-seat",
+          "quantity": {"value": 3, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["71017", "71018", "79109D", "79013", "79014", "71095S", "71651S", "71652S", "71667C", "71881", "71882A", "71703B"],
+          "nodes": ["middle-seat-left-back", "middle-seat-right-back", "middle-seat-center-back"],
+          "accuracy": "shaped",
+          "motion": [
+            {
+              "id": "middle-seat-left-fold",
+              "joint": "turn",
+              "node": "middle-seat-left-back",
+              "to": "middle-seat-recliner",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 70,
+                "unit": "deg",
+                "source": "toyota-uk-prius-plus-release-2020 reasoning toyota-eu-om47821e",
+                "basis": "estimated",
+                "why": "From halfway to flat. Flat is published"
+              }
+            },
+            {
+              "id": "middle-seat-right-fold",
+              "joint": "turn",
+              "node": "middle-seat-right-back",
+              "to": "middle-seat-recliner",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 70,
+                "unit": "deg",
+                "source": "toyota-uk-prius-plus-release-2020 reasoning toyota-eu-om47821e",
+                "basis": "estimated",
+                "why": "From halfway to flat. Flat is published"
+              }
+            },
+            {
+              "id": "middle-seat-center-fold",
+              "joint": "turn",
+              "node": "middle-seat-center-back",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": -15,
+                "max": 110,
+                "unit": "deg",
+                "source": "toyota-uk-prius-plus-release-2020 reasoning toyota-eu-om47821e",
+                "basis": "estimated",
+                "why": "−15 is the published 35 degrees from upright. Flat is published. It folds in one go"
+              }
+            }
+          ],
+          "removal": {"after": ["middle-headrest"], "out": [0, 0.4, 0], "how": "Four bolts at the lower hinges, below the side covers.", "source": "catalog-drawings"}
+        },
+        {
+          "id": "middle-seat-lever",
+          "name": "Lever on a second-row back’s shoulder",
+          "parent": "middle-seat-back",
+          "quantity": {"value": 3, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["72663"],
+          "nodes": ["middle-seat-left-lever", "middle-seat-right-lever", "middle-seat-center-lever"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "middle-seat-left-lever-turn",
+              "joint": "turn",
+              "node": "middle-seat-left-lever",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 30, "unit": "deg", "source": "seat-photos toyota-eu-om47821e", "basis": "estimated", "why": "By eye: its rear edge is pulled up"}
+            },
+            {
+              "id": "middle-seat-right-lever-turn",
+              "joint": "turn",
+              "node": "middle-seat-right-lever",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 30, "unit": "deg", "source": "seat-photos toyota-eu-om47821e", "basis": "estimated", "why": "By eye: its rear edge is pulled up"}
+            },
+            {
+              "id": "middle-seat-center-lever-turn",
+              "joint": "turn",
+              "node": "middle-seat-center-lever",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 30, "unit": "deg", "source": "seat-photos toyota-eu-om47821e", "basis": "estimated", "why": "By eye: its rear edge is pulled up"}
+            }
+          ]
+        },
+        {
+          "id": "middle-seat-side-lever",
+          "name": "Lever on the side of an outer second-row seat",
+          "parent": "middle-seat",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["72573B", "72574A"],
+          "nodes": ["middle-seat-left-side-lever", "middle-seat-right-side-lever"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "middle-seat-left-side-lever-turn",
+              "joint": "turn",
+              "node": "middle-seat-left-side-lever",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -25, "max": 0, "unit": "deg", "source": "seat-photos toyota-eu-om47821e", "basis": "estimated", "why": "By eye: it is pulled up in front"}
+            },
+            {
+              "id": "middle-seat-right-side-lever-turn",
+              "joint": "turn",
+              "node": "middle-seat-right-side-lever",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -25, "max": 0, "unit": "deg", "source": "seat-photos toyota-eu-om47821e", "basis": "estimated", "why": "By eye: it is pulled up in front"}
+            }
+          ]
+        },
+        {
+          "id": "middle-seat-fold-button",
+          "name": "Button that lets an outer second-row back fold flat",
+          "parent": "middle-seat",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["72525C", "72526B"],
+          "nodes": ["middle-seat-left-fold-button", "middle-seat-right-fold-button"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "middle-seat-left-fold-button-press",
+              "joint": "slide",
+              "node": "middle-seat-left-fold-button",
+              "axis": {"value": [0, 1, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -8, "max": 0, "unit": "mm", "source": "seat-photos toyota-eu-om47821e", "basis": "estimated", "why": "By eye: it is pressed down"}
+            },
+            {
+              "id": "middle-seat-right-fold-button-press",
+              "joint": "slide",
+              "node": "middle-seat-right-fold-button",
+              "axis": {"value": [0, 1, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -8, "max": 0, "unit": "mm", "source": "seat-photos toyota-eu-om47821e", "basis": "estimated", "why": "By eye: it is pressed down"}
+            }
+          ]
+        },
+        {
+          "id": "middle-headrest",
+          "name": "Second-row headrest",
+          "parent": "middle-seat-back",
+          "quantity": {"value": 3, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "71940-47451-C4", "source": "catalog"},
+          "nodes": ["middle-headrest-left", "middle-headrest-right", "middle-headrest-center"],
+          "accuracy": "shaped",
+          "motion": [
+            {
+              "id": "middle-headrest-left-slide",
+              "joint": "slide",
+              "node": "middle-headrest-left",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 85,
+                "unit": "mm",
+                "source": "seat-photos toyota-eu-om47821e",
+                "basis": "estimated",
+                "why": "By eye. 0 is stowed, as it has to be before the back folds"
+              }
+            },
+            {
+              "id": "middle-headrest-right-slide",
+              "joint": "slide",
+              "node": "middle-headrest-right",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 85,
+                "unit": "mm",
+                "source": "seat-photos toyota-eu-om47821e",
+                "basis": "estimated",
+                "why": "By eye. 0 is stowed, as it has to be before the back folds"
+              }
+            },
+            {
+              "id": "middle-headrest-center-slide",
+              "joint": "slide",
+              "node": "middle-headrest-center",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 85,
+                "unit": "mm",
+                "source": "seat-photos toyota-eu-om47821e",
+                "basis": "estimated",
+                "why": "By eye. 0 is stowed, as it has to be before the back folds"
+              }
+            }
+          ],
+          "removal": {"out": [0, 0.3, -0.1], "how": "Press the button at the foot of the post, and pull.", "source": "toyota-eu-om47821e"}
+        }
+      ]
+    },
     {
       "id": "seat-belts",
       "name": "Seat belts",
@@ -332,6 +731,76 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["73230", "73240"],
           "nodes": ["front-buckle-left", "front-buckle-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "middle-belt-reel",
+          "name": "Reel of an outer second-row belt",
+          "parent": "seat-belts",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One on each side. In the catalog it is one part with the belt"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["middle-belt-left-reel", "middle-belt-right-reel"],
+          "accuracy": "rough",
+          "missing": ["Its place"]
+        },
+        {
+          "id": "middle-belt",
+          "name": "Outer second-row belt, stowed",
+          "parent": "seat-belts",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["73360C", "73370C"],
+          "nodes": ["middle-belt-left", "middle-belt-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "middle-belt-guide",
+          "name": "Upper guide of an outer second-row belt",
+          "parent": "seat-belts",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One on each side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["middle-belt-left-guide", "middle-belt-right-guide"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "middle-belt-center-reel",
+          "name": "Reel of the middle belt, in the roof",
+          "parent": "seat-belts",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "One. In the catalog it is one part with the belt"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["middle-belt-roof-reel"],
+          "accuracy": "rough",
+          "missing": ["Its place in the roof"]
+        },
+        {
+          "id": "middle-belt-center",
+          "name": "Belt of the seat between, stowed in the roof",
+          "parent": "seat-belts",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["73350"],
+          "nodes": ["middle-belt-center"],
+          "accuracy": "rough",
+          "missing": ["Its place in the roof. Unhook it before that seat folds"]
+        },
+        {
+          "id": "middle-buckle",
+          "name": "Second-row belt buckle",
+          "parent": "middle-seat",
+          "quantity": {"value": 3, "source": "catalog-drawings", "why": "One on each seat"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["73380", "73390", "73380D"],
+          "nodes": ["middle-buckle-left", "middle-buckle-right", "middle-buckle-center"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "middle-buckle-hook",
+          "name": "Buckle that the middle belt’s lower end hooks into",
+          "parent": "middle-seat",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "One, on the seat between"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["73350C"],
+          "nodes": ["middle-buckle-center-hook"],
           "accuracy": "rough"
         }
       ]

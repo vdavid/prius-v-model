@@ -13,7 +13,23 @@ export async function seats(file, assemblies) {
 	const { nodes, bounds } = await open(file);
 	const parts = JSON.parse(readFileSync(join(root, 'parts/interior.json'), 'utf8')).assemblies.filter(({ id }) => assemblies.includes(id)).flatMap((one) => one.parts ?? []);
 	const mine = parts.filter((part) => (part.nodes ?? []).some((name) => nodes.has(name)));
-	return { nodes, bounds, parts: mine,
+	const rest = new Map([...nodes].map(([name, node]) => [name, [node.getRotation(), node.getTranslation()]]));
+	/** Puts the nodes where these joints, and all that follow them, put them. `{}` is at rest again. */
+	const pose = (joints) => {
+		for (const [name, [turn, at]] of rest) nodes.get(name).setRotation(turn).setTranslation(at);
+		for (const [name, { turn = 0, about = [1, 0, 0], slide }] of Object.entries(poseOf(follow(joints)))) {
+			const node = nodes.get(name);
+			if (!node) continue;
+			const [half, at] = [(turn * Math.PI) / 360, rest.get(name)[1]];
+			node.setRotation([...about.map((one) => one * Math.sin(half)), Math.cos(half)]).setTranslation(at.map((value, k) => value + slide[k]));
+		}
+	};
+	/** All of some nodes' box in the car's mm. */
+	const box = (...names) => {
+		const all = names.map((name) => bounds(name));
+		return { min: [0, 1, 2].map((k) => 1000 * Math.min(...all.map(({ min }) => min[k]))), max: [0, 1, 2].map((k) => 1000 * Math.max(...all.map(({ max }) => max[k]))) };
+	};
+	return { nodes, bounds, parts: mine, pose, box,
 		agrees() {
 			assert.deepEqual(badJoints(nodes), []);
 			for (const part of mine) {

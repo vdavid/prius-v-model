@@ -202,7 +202,7 @@ def buckle(name, parent, foot, top, side=(0, 0, 1), turn=False):
     way = (b - a).normalized()
     neck = b - way * 62
     strip(geo, BELT, [tuple(a), tuple((a + neck) / 2), tuple(neck)], 26, 5, side)
-    block(geo, 'plastic-black', tuple(b - way * 31), tuple(way), side, (40, 22, 62), 5)
+    block(geo, 'plastic-black', tuple(b - way * 31), tuple(way), side, (40, 18, 62), 5)
     block(geo, 'lamp-red', tuple(b - way * 3), tuple(way), side, (26, 12, 10), 2)
     (moving if turn else car_node)(name, parent, foot, geo)
 
