@@ -16,6 +16,7 @@ from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
 from bay import axes, bolts, hose, knurled, neck, part, pillow, spout, stack, tab, toward, vessel
+import details as D
 from kit import Geo, Press, begin, box, carve, cast, circle, fillet, finish, frame, lathe, loft, node, rect, revolve, sheet, shrink, size, slab, spline, tube
 
 TILT = size(18, 'measured', 'the scan of the inverter, laid onto the scan of a bay')
@@ -184,16 +185,6 @@ def lid():
     return g
 
 
-def label(g, place, wide, high):
-    """A sign without words: a frame, a warning triangle, and gray lines."""
-    slab(g, 'label-white', rect(-wide / 2, wide / 2, -high / 2, high / 2, 1), 0.25, place, bevel=0.05)
-    slab(g, 'label-yellow', rect(-wide / 2 + 1, wide / 2 - 1, high / 2 - high * 0.3, high / 2 - 1), 0.15, place @ I(0, 0, 0.25), bevel=0.03)
-    slab(g, 'paint-black', [(-wide / 2 + 4, high * 0.24), (-wide / 2 + 14, high * 0.24), (-wide / 2 + 9, high * 0.44)], 0.12, place @ I(0, 0, 0.4), bevel=0.02)
-    for k in range(5):
-        y = high * (0.08 - 0.11 * k)
-        slab(g, 'plastic-gray', rect(-wide / 2 + 3, wide / 2 - 3 - 7 * (k % 3), y - 0.5, y + 0.5), 0.1, place @ I(0, 0, 0.25), bevel=0.02)
-
-
 def guard():
     """The black plastic guard over the raised front, which this car's inverter has and the scanned one hasn't."""
     g = Geo()
@@ -201,7 +192,7 @@ def guard():
     pillow(g, m, I(), fillet([(-86, 23), (168, 23), (170, -58), (158, -78), (140, -84), (138, -92), (122, -91), (-84, -89)], [5, 10, 14, 8, 8, 6, 8, 5]), TOP + 0.5, TOP + 6, edge=3)
     pillow(g, m, I(), fillet([(164.5, 18), (171, 18), (171, -56), (164.5, -56)], 3), 72, TOP + 4, edge=2)
     pillow(g, m, I(), fillet([(138, -64), (166, -62), (160, -90), (138, -102)], 3), 104, TOP + 3, edge=2)
-    label(g, I(-38, 0, TOP + 6), 62, 34)
+    D.label(g, I(-38, 0, TOP + 6), 'inverter-warning')
     return g
 
 
@@ -443,6 +434,7 @@ def tank():
     # The metal pipe is set into its wall.
     vessel(g, m, [stack(Geo(), m, UP, tank_shape(0), 5), round_(20, -8, 12)], [stack(Geo(), m, UP, high(tank_shape(WALL)), 5), round_(17, -20, 13)], [neck((x1 - 30, 728, z1 - 12), (0.55, -0.35, 0.75), 19.6, 15, 40)], [revolve(Geo(), m, [(0, -2), (9, -2), (9, 40), (0, 40)], toward(pipe, way), 24)])
     ring = lambda by, y: [Vector((p.x, y, -p.y)) for p in rect(x0 + 5 - by, x1 - 5 + by, -(z1 - 5 + by), -(z0 + 5 - by), 16 + by, 5)]
+    D.label(g, toward((x1 - 5.6, TANK['seam'] + 32, (z0 + z1) / 2), (1, 0, 0), (0, 1, 0)), 'inverter-coolant', 50)
     loft(g, m, [ring(-0.5, TANK['seam'] - 2.5), ring(5, TANK['seam'] - 2), ring(5, TANK['seam'] + 2), ring(-0.5, TANK['seam'] + 2.5), ring(-0.5, TANK['seam'] - 2.5)], (False, False))
     # The front tab on the tray's arm, and the foot at the rear.
     tab(g, m, (351, 748, 215), (0, 0, 1), (0, 1, 0), 30, 24, 5, 7, 15)
@@ -460,9 +452,7 @@ def cap():
     carve(g, 'plastic-black', [knurled(Geo(), 'plastic-black', place, 23, 0, 20)], [revolve(Geo(), 'plastic-black', [(0, -1), (20.4, -1), (20.4, 13), (0, 13)], place, 28)])
     # The rubber that sits on the neck's edge.
     revolve(g, 'rubber', [(0, 11.9), (20.2, 11.9), (20.2, 13.2), (0, 13.2)], place, 28)
-    slab(g, 'label-yellow', circle(0, 0, 18.5, 36), 0.4, place @ I(0, 0, 20), bevel=0.1)
-    revolve(g, 'paint-black', [(9, 20.3), (10.5, 20.3), (10.5, 20.8), (9, 20.8)], place, 28)
-    slab(g, 'paint-black', rect(-9.6, 9.6, -0.8, 0.8), 0.4, place @ I(0, 0, 20.4) @ Matrix.Rotation(-0.8, 4, 'Z'), bevel=0.05)
+    D.label(g, place @ I(0, 0, 20), 'coolant-cap', 37)
     return g
 
 

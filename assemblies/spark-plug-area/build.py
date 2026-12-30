@@ -23,6 +23,7 @@ from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
 import kit
+from details import label
 from kit import Geo, begin, box, carve, cast, circle, fastener, fillet, finish, lathe, loft, node, rect, revolve, size, slab, tube
 
 with open(os.path.join(HERE, 'layout.json'), encoding='utf8') as file:
@@ -563,11 +564,12 @@ def engine_cover():
 
 
 def cover_plate():
-    """The bright plate in front, without its words."""
+    """The bright plate in front, with its words, and Toyota's rings beside it."""
     a, b = Vector((0, cover_height(231) + 1, 231)), Vector((0, cover_height(273) + 1, 273))
     way = (b - a).normalized()
     m = axes((1, 0, 0), -way, Vector((1, 0, 0)).cross(-way), (17, *(a.lerp(b, 0.5) + Vector((0, 5.2, 3.4))).yz))
-    geo = slab(Geo(), 'aluminum-machined', rect(-57, 57, -23, 23, 1.5, 2), 1.4, m, (), 0.3)
+    geo = slab(Geo(), 'aluminum-machined', rect(-57, 57, -31, 31, 1.5, 2), 1.4, m, (), 0.3)
+    label(geo, m @ Matrix.Translation((0, 0, 1.4)), 'hybrid-synergy-drive', 105)
     m = axes((1, 0, 0), -way, Vector((1, 0, 0)).cross(-way), (-86, *(a.lerp(b, 0.5) + Vector((0, 5.2, 3.4))).yz))
     for x, y, rx, ry in ((0, 0, 37, 24), (0, 0, 11, 23), (0, 11, 24, 10)):
         ring = [(x + rx * math.cos(math.radians(d)), y + ry * math.sin(math.radians(d)), 2.4) for d in range(0, 361, 30)]

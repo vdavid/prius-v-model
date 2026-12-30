@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 20">
-	<metadata>{"what": "Type label on the air conditioning compressor", "read": "partly", "source": "climate/compressor-a-1.jpg", "size": "scaled by the housing, ± 3 mm", "round": 0.6}</metadata>
+	<metadata>{"what": "Type label on the air conditioning compressor", "read": "partly", "source": "climate/compressor-a-1.jpg", "size": "scaled by the housing, ± 3 mm", "round": 0.6, "note": "The type and pressures are too blurred to read."}</metadata>
 	<rect x="0" y="0" width="42" height="20" fill="#dcdcda"/>
 	<rect x="0" y="0" width="42" height="6.5" fill="#1a1a1a"/>
 	<text x="21" y="5" font-size="4.6" class="b m w" textLength="16" lengthAdjust="spacingAndGlyphs">DENSO</text>

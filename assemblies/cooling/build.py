@@ -18,6 +18,7 @@ from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
 from bay import ENGINE, bolts, clamps, drum, hose, knurled, neck, part, pillow, plug, rod, screwed, stack, tab, toward, vessel
+import details as D
 from kit import Geo, begin, box, carve, cast, circle, fillet, finish, lathe, loft, node, rect, revolve, shrink, size, slab, spline
 
 _spec = importlib.util.spec_from_file_location('inverter_build', os.path.join(HERE, '../inverter/build.py'))
@@ -342,9 +343,7 @@ def tank_cap():
     carve(g, BLACK, [knurled(Geo(), BLACK, place, 23, 0, 20)], [revolve(Geo(), BLACK, [(0, -1), (20.4, -1), (20.4, 13), (0, 13)], place, 28)])
     # The rubber that sits on the neck's edge.
     revolve(g, RUB, [(0, 11.9), (20.2, 11.9), (20.2, 13.2), (0, 13.2)], place, 28)
-    slab(g, 'label-yellow', circle(0, 0, 18.5, 36), 0.4, place @ I(0, 0, 20), bevel=0.1)
-    revolve(g, 'paint-black', [(9, 20.3), (10.5, 20.3), (10.5, 20.8), (9, 20.8)], place, 28)
-    slab(g, 'paint-black', rect(-9.6, 9.6, -0.8, 0.8), 0.4, place @ I(0, 0, 20.4) @ Matrix.Rotation(-0.8, 4, 'Z'), bevel=0.05)
+    D.label(g, place @ I(0, 0, 20), 'coolant-cap', 37)
     return g
 
 

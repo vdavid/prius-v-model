@@ -15,6 +15,7 @@ from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
 from bay import LAYOUT, bolts, clamps, drum, hose, inside_out, knurled, neck, part, pillow, plug, spout, stack, tab, toward, vessel
+import details as D
 from kit import Geo, begin, box, carve, cast, circle, fillet, finish, frame, lathe, loft, node, rect, revolve, shrink, size, slab, spline, tube
 
 BLACK, GRAIN, ALU = 'plastic-black', 'plastic-black-grained', 'aluminum-cast'
@@ -46,6 +47,8 @@ def fuse_lid():
     g.put(inside_out(pillow(Geo(), BLACK, FUSE, around(2.5), 1, 39.5, edge=9, draft=2.5, caps=(False, True))), I())
     loft(g, BLACK, [[FUSE @ Vector((p.x, p.y, z)) for p in around(by)] for by, z in ((0.2, 5), (-3.5, 4), (-3.5, 0), (2.6, 0))], (False, False))
     pillow(g, GRAIN, FUSE, fillet([(-46, 66), (46, 66), (46, -84), (-46, -84)], 9), 41, 43.2, edge=1.6)
+    # Which fuse is what, on the lid's inside.
+    D.label(g, FUSE @ I(0, -8, 39.4) @ Matrix.Rotation(math.pi, 4, 'X') @ Matrix.Rotation(math.pi / 2, 4, 'Z'), 'fuse-box', 150)
     for x, y, way in ((-6, -125.5, (0, -1, 0)), (20, 111.5, (0, 1, 0))):
         box(catch := Geo(), BLACK, x - 13, x + 13, *sorted((y, y + way[1] * 5)), -12, 8, 1)
         g.put(catch, FUSE)
@@ -210,7 +213,7 @@ def brake_tank():
     loft(g, m, [ring(-0.5, y1 - 2.4), ring(4, y1 - 2), ring(4, y1 + 2), ring(-0.5, y1 + 2.4), ring(-0.5, y1 - 2.4)], (False, False))
     tab(g, m, (292, 850, 92), (0, 1, 0), (1, -0.1, 0), 40, 24, 5, 7, 14)
     tab(g, m, (474, 858, 40), (0, 1, 0), (-1, 0, 0), 32, 24, 5, 7, 14)
-    pillow(g, 'label-yellow', toward((402, 864, 109.3), (0, 0, 1), (1, 0, 0)), rect(-25, 25, -11, 11, 1), 0, 0.5, edge=0)
+    D.label(g, toward((402, 860, 109.4), (0, 0, 1), (1, 0, 0)), 'brake-danger')
     for h in (889, 868):
         box(g, m, 434, 447, h - 0.7, h + 0.7, 106, 109, 0.3)
     # The wire of its level switch.
