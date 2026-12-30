@@ -74,10 +74,10 @@ def tub(geo, mat, x0, x1, z0, z1, low, high, lean=18, wall_=3, rim=14, hole=None
 
 def trays():
     geo = Geo()
-    # 345 deep from the load floor's upper face, less the body's floor, which is a guess. Wide on top, narrow where it goes deep.
+    # 345 deep from the load floor's upper face. Wide on top, narrow where it goes deep.
     size(345, 'published', 'tray under the load floor')
     tub(geo, PLASTIC, -400, 400, TAIL + 42, FRONT - 22, 454, TOP - 95, hole=(-262, 262, TAIL + 74, FRONT - 52))
-    tub(geo, PLASTIC, -262, 262, TAIL + 74, FRONT - 52, TOP - G['tray'] + 9, 457, 8, rim=0)
+    tub(geo, PLASTIC, -262, 262, TAIL + 74, FRONT - 52, TOP - G['tray'], 457, 8, rim=0)
     node('deck-tray', 'load-floor', C(0, TOP - 95, -1940), geo)
     geo = Geo()
     tub(geo, PLASTIC, -640, -470, -2042, -1978, 600, TOP - 24, 12)

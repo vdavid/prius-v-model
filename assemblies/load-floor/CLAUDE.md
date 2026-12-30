@@ -12,6 +12,6 @@ Free space, ours against Toyota's: length 340, 960, and 1,790 mm with seven, fiv
 
 - **Height is the weakest**: no headlining is modeled. The tool takes the roof's bars less 12 mm.
 - **By eye**: the trim's height over the arches, its shape beside the battery, boards' outlines, side box, hooks, and the cover's size. How the cover hangs when it's in use isn't modeled.
-- **The tray is 345 deep by Toyota.** Ours is 9 mm shallower, since the body's floor under it is a guess.
+- **The tray is 345 deep, by Toyota**, counted from the load floor's upper face. That's our reading. Its deep part is 524 wide by eye, since the silencer and the filler pipe hang beside it.
 - **Between the folded third row and the board is a gap of about 5 cm.** The real seat has a flap there, or a longer carpet. No photo shows it.
 - **The carpet is one plain sheet** without the footwells' slopes. Its height follows from 1,220 mm between floor and lining.
