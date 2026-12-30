@@ -1,0 +1,171 @@
+"""
+Builds all glass with Blender: windshield, rear window, and the left side's panes, whose mirror picture hangs below `right`. Skins,
+outlines, and places come from assemblies/body/shape.py. Run by blender/make.sh.
+
+Places are [left, up, front] in mm from the ground midway between the axles. What moves with a door or the tailgate hangs on an empty
+node here, which joins.json puts on the body's.
+"""
+import math
+import os
+import sys
+
+import numpy as np
+
+sys.dont_write_bytecode = True
+FOLDER = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(FOLDER, '../body'))
+sys.path.insert(0, os.path.join(FOLDER, '../../blender'))
+from kit import *  # noqa: E402, F403
+from kit import aimed  # noqa: E402
+from shape import *  # noqa: E402, F403
+from skin import car, even, inside, moved, panel, rounded  # noqa: E402
+
+THICK = size(4.0, 'guessed', 'side panes: 3.5 to 4 mm is usual')
+MEANT = []
+
+
+class Drum:
+    """
+    A door's window as a piece of a wide drum, so that it slides down in its own curve without leaving its slot. Its axis runs nearly
+    along the car. (u, v) are the side skin's, and the nearest drum to the skin within the pane is found here.
+    """
+
+    def __init__(self, outline, lift):
+        low, high = outline.min(0), outline.max(0)
+        uv = np.array([(u, v) for u in np.linspace(low[0], high[0], 14) for v in np.linspace(low[1], high[1], 14)])
+        uv = uv[inside(outline, uv)]
+        p = ring(uv, lift)[0]
+        # x² + y² + a·x + b·y + c + (d·x + e·y + f)·z = 0 for a slightly slanted axis: solved for a drum at each end, then joined.
+        self.z = p[:, 2].min(), p[:, 2].max()
+        best = None
+        for r in np.arange(900, 4200, 25.0):
+            # x = cx + kx·z + r·cos, with cos from the height over the axis: linear once r and cy are known.
+            for cy in np.arange(300, 1100, 25.0):
+                for ky in (-0.12, -0.08, -0.04, 0.0, 0.04):
+                    dy = (p[:, 1] - cy - ky * p[:, 2]) / r
+                    if np.abs(dy).max() > 0.95:
+                        continue
+                    x = p[:, 0] - r * np.sqrt(1 - dy**2)
+                    k = np.polyfit(p[:, 2], x, 1)
+                    miss = np.abs(x - np.polyval(k, p[:, 2])).max()
+                    if best is None or miss < best[0]:
+                        best = miss, r, cy, ky, k
+        self.miss, self.r, self.cy, self.ky, (self.kx, self.cx) = best
+        self.kind = 'plane'
+        self.zero = ring.path[int(np.argmin(np.abs(ring.along - low[0])))][1] + low[0]
+
+    def __call__(self, uv, lift=0):
+        uv = np.asarray(uv, float).reshape(-1, 2)
+        z = self.zero - uv[:, 0]
+        dy = uv[:, 1] - self.cy - self.ky * z
+        root = np.sqrt(self.r**2 - dy**2)
+        x = self.cx + self.kx * z + root
+        n = len(uv)
+        a = np.stack([-(self.kx + self.ky * dy / root), np.zeros(n), -np.ones(n)], 1)
+        b = np.stack([-dy / root, np.ones(n), np.zeros(n)], 1)
+        normal = np.cross(a, b)
+        normal /= np.linalg.norm(normal, axis=1, keepdims=True)
+        normal *= np.sign(normal[:, :1])
+        return np.stack([x, uv[:, 1], z], 1) + normal * np.reshape(lift, (-1, 1)), normal, a, b
+
+    def axis(self):
+        z = sum(self.z) / 2
+        # To the rear, so that a positive turn lowers the pane.
+        way = -np.array([self.kx, self.ky, 1])
+        return np.array([self.cx + self.kx * z, self.cy + self.ky * z, z]), way / np.linalg.norm(way)
+
+
+def sheet_of(geo, skin_, mat, outline, thick, lift, **more):
+    panel(geo, skin_, mat, outline, gap=more.pop('gap', 0), edge=0.8, flange=max(0.4, thick - 0.8), thick=thick, lift=lift, grid=more.pop('grid', 30), corner=more.pop('corner', 6), **more)
+
+
+def carriers():
+    """The empty nodes that a door or the tailgate carries."""
+    from importlib import util
+
+    spec = util.spec_from_file_location('body_build', os.path.join(FOLDER, '../body/build.py'))
+    body = util.module_from_spec(spec)
+    spec.loader.exec_module(body)
+    return body.HINGE
+
+
+def build():
+    begin((0, 0, 0))
+    hinge = carriers()
+    node('glass')
+    node('glass-right').scale = (-1, 1, 1)
+    root = {'left': 'glass', 'right': 'glass-right'}
+    geo = Geo()
+    sheet_of(geo, glass, 'glass-clear', windshield(), 4.8, -1, gap=6, mirror=True, corner=30)
+    # Its black print, on the inside: a band all around, deeper around the camera.
+    line = windshield()
+    hole = np.array([[0, 640], [170, 640], [215, 560], [560, 545], [600, 590], [688, 1130], [660, 1205], [0, 1288]], float)
+    panel(geo, glass, 'plastic-black', print_band(line, hole), gap=8, edge=0.3, flange=0.2, lift=-6.2, mirror=True, grid=30, corner=20)
+    node('windshield', 'glass', car([0, 1240, 940]), geo)
+
+    p = car(hinge['tailgate'])
+    node('glass-on-tailgate', 'glass', p)
+    geo = Geo()
+    line = rear_glass()
+    sheet_of(geo, gate, 'glass-tinted', line, 3.5, 0, gap=9, mirror=True, corner=20)
+    hole = np.array([[0, 1398], [380, 1394], [470, 1330], [520, 1230], [470, 1150], [330, 1118], [0, 1112]], float)
+    panel(geo, gate, 'plastic-black', print_band(line, hole), gap=8, edge=0.3, flange=0.2, lift=-4.6, mirror=True, grid=30, corner=40)
+    node('rear-window', 'glass-on-tailgate', car([0, 1260, -2080]), geo)
+
+    for hand in ('left', 'right'):
+        for name in ('front-door', 'rear-door'):
+            node(f'glass-on-{name}-{hand}', root[hand], car(hinge[name]))
+    for name, which, mat in (('front-door', 'front', 'glass-clear'), ('rear-door', 'rear', 'glass-tinted')):
+        see = pane(which)
+        # The pane reaches 12 mm under its frame, and 60 mm down into the door.
+        center = see.mean(0)
+        grown = center + (see - center) * (1 + 24 / (see.max(0) - see.min(0)))
+        bottom = see[:, 1] < level(lower, (sum(DOOR_Z[which]) / 2))[1] + 60
+        grown[bottom, 1] -= 60
+        drum = Drum(see, -16)
+        print(f'{name} window: {drum.miss:.1f} mm from the skin at worst, drum of {drum.r:.0f} mm')
+        spot, way = drum.axis()
+        geo = Geo()
+        sheet_of(geo, drum, mat, grown, THICK, 0)
+        data = None
+        for hand in ('left', 'right'):
+            node(f'mount-{name}-window-{hand}', f'glass-on-{name}-{hand}', car(spot), aim=car(way))
+            node(f'{name}-window-{hand}', f'mount-{name}-window-{hand}', car(spot))
+            if data is None:
+                data = mesh_of(f'{name}-window', geo, car(spot), aimed[f'{name}-window-{hand}'])
+            node(f'look-{name}-window-{hand}', f'{name}-window-{hand}', car(spot), mesh=data)
+    for name, line, mat in (('front-pane', grow(pane('tip'), 10), 'glass-clear'), ('quarter-window', pane('quarter'), 'glass-tinted')):
+        geo = Geo()
+        sheet_of(geo, ring, mat, line, THICK, -2 if name == 'quarter-window' else -4, gap=4 if name == 'quarter-window' else 0)
+        if name == 'quarter-window':
+            panel(geo, ring, 'plastic-black', line, holes=[grow(line, -58)], gap=8, edge=0.3, flange=0.2, lift=-7, grid=30, corner=10)
+        mesh = mesh_of(name, geo, car([760, 1200, 0]))
+        for hand in ('left', 'right'):
+            node(f'{name}-{hand}', root[hand], car([760, 1200, 0]), mesh=mesh)
+
+
+DOOR_Z = {'front': (775, -66), 'rear': (-232, -1092)}
+
+
+def grow(line, by):
+    return moved(ring, even(rounded(line, 25 if by < 0 else 4), 14, True), -by)
+
+
+def print_band(line, hole):
+    """A band across the car's middle with a hole in it, as one outline of the left half: out along the edge, back along the hole."""
+    axis = np.abs(line[:, 0]) < 1
+    k = np.flatnonzero(axis)
+    # The outline starts and ends on the middle. Go from its lower end to its upper one the long way.
+    n = len(line)
+    first = next(i for i in k if not axis[(i + 1) % n])
+    order = [(first + i) % n for i in range(n)]
+    out = line[order]
+    last = max(i for i in range(n) if abs(out[i][0]) < 1)
+    out = out[: last + 1]
+    back = hole if abs(hole[0][1] - out[-1][1]) < abs(hole[-1][1] - out[-1][1]) else hole[::-1]
+    return np.vstack([out, back])
+
+
+if __name__ == '__main__':
+    build()
+    finish(os.path.join(FOLDER, 'glass.glb'))
