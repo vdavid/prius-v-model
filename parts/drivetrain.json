@@ -155,7 +155,30 @@
       ]
     },
     {"id": "drive-shafts", "name": "Drive shafts", "catalog_sections": ["4302"], "status": "skeleton"},
-    {"id": "inverter", "name": "Inverter", "catalog_sections": ["8431"], "status": "skeleton"},
+    {
+      "id": "inverter",
+      "name": "Inverter",
+      "catalog_sections": ["8431"],
+      "status": "listed",
+      "parts": [
+        {
+          "id": "inverter-unit",
+          "name": "Inverter with converter",
+          "parent": "inverter",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G9200-29015", "source": "catalog"},
+          "sizes": {
+            "width": {"value": 416, "unit": "mm", "source": "inverter-scan", "basis": "measured", "why": "Across the car, with both hose ends, as it sits"},
+            "height": {"value": 249, "unit": "mm", "source": "inverter-scan", "basis": "measured", "why": "As it sits, tilted forward"},
+            "depth": {"value": 297.5, "unit": "mm", "source": "inverter-scan", "basis": "measured", "why": "Along the car, with the plug at its rear, as it sits"}
+          },
+          "facts": {"label": {"value": "G9200-28030", "source": "inverter-photos", "why": "On the unit of a 2020 Prius Plus, which the seller also lists as G9200-29015"}},
+          "accuracy": "none",
+          "missing": ["The plastic guard on its lid, which the scanned one lacks", "Its tray and feet in the car"]
+        }
+      ]
+    },
     {"id": "inverter-cooling", "name": "Inverter cooling", "catalog_sections": ["8432"], "status": "skeleton"}
   ]
 }

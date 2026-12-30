@@ -125,7 +125,18 @@
   },
   "corolla-engine-cad": {
     "title": "GrabCAD user TOYAR’s teardown model of a 2009 to 2013 Corolla’s engine and transmission",
-    "note": "The sibling ZR engine in another car. Plain numbers only, never its shapes."
+    "note": "The sibling ZR engine in another car. Its shapes stay in private/: see imports/files.json."
   },
-  "skruvat-blades": {"title": "Skruvat 1731189 and 1035781, the wiper blades on this car", "note": "Their lengths, from the order."}
+  "skruvat-blades": {"title": "Skruvat 1731189 and 1035781, the wiper blades on this car", "note": "Their lengths, from the order."},
+  "inverter-scan": {
+    "title": "Laser scan of a third-generation Prius inverter, G9200-47140, by Anders on the openinverter forum",
+    "url": "https://openinverter.org/forum/viewtopic.php?p=89252#p89252",
+    "note": "The same casting as ours: see imports/files.json and docs/imports.md."
+  },
+  "inverter-photos": {"title": "Six photos of a used inverter from a 2020 Prius Plus", "url": "https://autoparts24.at/item/D_0036_1156640"},
+  "oil-pan-shops": {
+    "title": "Shops’ sizes for oil pan 12102-37010",
+    "url": "https://mustangdyne.com/products/toyota-genuine-parts-pan-sub-assy-oil-n-12102-37010/227779975",
+    "note": "The package, 11.22 x 8.19 x 1.57 inches. Another shop says 8.10 wide and 1.60 deep. Read through search excerpts."
+  }
 }

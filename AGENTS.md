@@ -20,6 +20,7 @@ A parts list and a 3D model of a 2019 Toyota Prius Plus (ZVW40, seven seats, lit
 - [docs/sources.md](docs/sources.md), [docs/measurements/](docs/measurements/): technical documents and the numbers from them
 - [docs/scans.md](docs/scans.md): measuring in a 3D scan of a car
 - [docs/part-sizes.md](docs/part-sizes.md): sizes by part number
+- [docs/imports.md](docs/imports.md): CAD files and scans by others: what we have, their licenses, and how they get into the model
 - [docs/fasteners.md](docs/fasteners.md): what a bolt's number says
 - [docs/catalog-db.md](docs/catalog-db.md): the private database
 - [docs/ideas.md](docs/ideas.md): what we might do later
@@ -27,6 +28,7 @@ A parts list and a 3D model of a 2019 Toyota Prius Plus (ZVW40, seven seats, lit
 ## Rules
 
 - **Two layers, strictly apart.** `private/` has the catalog, drawings, photos, and manuals. Git has our own list, words, and models. We may look things up in a catalog, but not republish it, or Toyota's drawings. So: no bulk copies of the catalog's rows, no drawing traced or committed, our own names and ids.
+- **Shapes by others may be used, whatever their license, and never committed.** Their files and what's made from them stay in `private/`, and `imports/` has a record of each. Our own full version is the goal: [docs/imports.md](docs/imports.md).
 - **Before each push**: `git ls-files private` prints nothing. Never `git add -f`, and `git add` by path.
 - **No license plate, VIN, exact dates of the car, or anything else personal** in tracked files. What only the import needs to know about the car is in `private/car.json`.
 - **Never invent** a size, a number, an axis, or that a part applies. Unknown is a fine value. An estimate says so, and why.

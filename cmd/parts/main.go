@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/vdavid/prius-v-model/internal/catalog"
+	"github.com/vdavid/prius-v-model/internal/imports"
 	"github.com/vdavid/prius-v-model/internal/partslist"
 )
 
@@ -32,7 +33,7 @@ import   fetches the catalog's pages into private/, one every 2.5 seconds, and b
          for their notes (sizes and options) and the numbers they replace. -offline only rebuilds the database.
 query    searches that database. Without -applies it leaves out what can't be on this car.
 fmt      lays out the files of parts/, or only those named, the same way each time. Run it after changing one by script.
-check    validates parts/. Run it before each commit.
+check    validates parts/ and imports/. Run it before each commit.
 status   how many named parts are found, listed, and modeled, how true they are, and what moves.
 `
 
@@ -164,6 +165,7 @@ func runCheck(args []string) error {
 	fs := flag.NewFlagSet("check", flag.ExitOnError)
 	dir := fs.String("dir", "parts", "where the list is")
 	path := fs.String("db", "private/catalog.sqlite", "the catalog's database, to compare part numbers with when it's there")
+	importsDir := fs.String("imports", "imports", "where the records of borrowed shapes are")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -178,6 +180,12 @@ func runCheck(args []string) error {
 	} else {
 		fmt.Println("No private catalog here, so the part numbers aren't compared with it.")
 	}
+	borrowed, err := imports.Read(*importsDir)
+	if err != nil {
+		return err
+	}
+	models, _ := filepath.Glob(filepath.Join(*importsDir, "../assemblies/*/*.glb"))
+	problems = append(problems, borrowed.Check(list, models)...)
 	for _, p := range problems {
 		fmt.Fprintln(os.Stderr, p)
 	}

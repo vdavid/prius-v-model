@@ -2,7 +2,7 @@
 
 A phone scan of a car, even of a sibling, gives dozens of positions at ±5 mm in an hour. `cmd/scan` draws it with a ruler, puts it into our axes, and picks points. The first one: [engine-bay.md](measurements/engine-bay.md).
 
-**Someone else's scan is for measuring only**, whatever its license: no shape from it goes into our models, neither copied nor traced. The scan and every picture of it stay in `private/`. The tool draws only there. `scans/<id>.json` has numbers that we picked, and those are fine in git.
+**Someone else's scan stays in `private/`, with every picture of it and every shape made from it.** What may be used, and how its license is recorded: [imports.md](imports.md). This page is about measuring. For a scan that's sharp enough to be the shape itself, use `imports/fit.py`. The tool draws only there. `scans/<id>.json` has numbers that we picked, and those are fine in git.
 
 ## Steps
 

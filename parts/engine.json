@@ -282,6 +282,18 @@
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "12102-37010", "source": "catalog"},
+          "sizes": {
+            "length": {"value": 285, "unit": "mm", "source": "oil-pan-shops", "basis": "published", "why": "The shops' package is as big as the pan. The CAD has 284.8"},
+            "width": {"value": 208, "unit": "mm", "source": "oil-pan-shops", "basis": "published", "why": "The CAD has 208.2"},
+            "depth": {
+              "value": 43,
+              "unit": "mm",
+              "source": "corolla-engine-cad",
+              "basis": "measured",
+              "also": [{"value": 40, "unit": "mm", "source": "oil-pan-shops", "basis": "published"}],
+              "why": "The CAD counts the rim's bent edge. 12102-37010 is the same number in both cars"
+            }
+          },
           "accuracy": "none"
         },
         {
@@ -851,7 +863,67 @@
         }
       ]
     },
-    {"id": "cylinder-block", "name": "Cylinder block and oil pan", "catalog_sections": ["1101", "1102", "1103", "1105", "1106"], "status": "skeleton"},
+    {
+      "id": "cylinder-block",
+      "name": "Cylinder block and oil pan",
+      "catalog_sections": ["1101", "1102", "1103", "1105", "1106"],
+      "status": "listed",
+      "note": "Only the big castings so far. Seals, pins, plugs, and bolts are missing.",
+      "parts": [
+        {
+          "id": "cylinder-block-casting",
+          "name": "Cylinder block",
+          "parent": "cylinder-block",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "toyotaepc", "why": "By chassis number, for the time this car was built"},
+          "part_number": {
+            "value": "11410-39246",
+            "source": "toyotaepc",
+            "why": "Our copy of the catalog has only its forerunner 11410-39245, and 11410-09456 for engines with another letter"
+          },
+          "sizes": {
+            "deck_height": {
+              "value": 221.1,
+              "unit": "mm",
+              "source": "corolla-engine-cad",
+              "basis": "estimated",
+              "why": "Measured in the sibling engine's CAD. Same family, so likely. From the crank's axis to the top face"
+            },
+            "skirt": {
+              "value": 8,
+              "unit": "mm",
+              "source": "corolla-engine-cad",
+              "basis": "estimated",
+              "why": "Measured in the sibling engine's CAD. Same family, so likely. From the crank's axis down to the lower face"
+            }
+          },
+          "missing": ["Whether its outside is the same as the sibling's"],
+          "accuracy": "none"
+        },
+        {
+          "id": "crankcase-lower",
+          "name": "Lower half of the crankcase, which carries the oil pan",
+          "parent": "cylinder-block",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "unknown", "why": "The catalog has two numbers and doesn't say which"},
+          "part_number": {"value": "11420-37010", "source": "catalog", "why": "One of two: 11420-0T030 is for engines with another letter"},
+          "sizes": {
+            "height": {"value": 159.3, "unit": "mm", "source": "corolla-engine-cad", "basis": "estimated", "why": "Measured in the sibling engine's CAD. Same family, so likely"}
+          },
+          "accuracy": "none"
+        },
+        {
+          "id": "timing-cover",
+          "name": "Cover of the timing chain",
+          "parent": "cylinder-block",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "toyotaepc", "why": "By chassis number, for the time this car was built"},
+          "part_number": {"value": "11310-37062", "source": "toyotaepc"},
+          "missing": ["Where it differs from the Corolla's, which has a belt to drive"],
+          "accuracy": "none"
+        }
+      ]
+    },
     {"id": "oil-pump", "name": "Oil pump", "catalog_sections": ["1501"], "status": "skeleton"},
     {"id": "engine-mounts", "name": "Engine mounts", "catalog_sections": ["1107"], "status": "skeleton"},
     {"id": "engine-breathing", "name": "Crankcase ventilation and vacuum lines", "catalog_sections": ["1201", "1708"], "status": "skeleton"},

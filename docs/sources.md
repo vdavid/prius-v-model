@@ -28,7 +28,7 @@ Each id is a folder in `private/sources/`. "This car" is the seven-seat ZVW40 fo
 - **`nhtsa-8106`**: 20 distances measured on a 2013 Prius v before a crash test, as JSON. Public domain. <https://nrd.api.nhtsa.dot.gov/nhtsa/vehicle/api/v1/vehicle-database-test-results/get-vehicle-detail-info/1/8106>. Tests 8108 and 8110 are the same model from the side.
 - **`ornl-2010-prius`**: Oak Ridge National Laboratory's teardown of the 2010 Prius, ORNL/TM-2010/253. Measured motors, gears, and inverter. <https://info.ornl.gov/sites/publications/files/Pub26762.pdf>
 - **`toyota-evs24-p410`**: Toyota's own paper on the P410 transaxle, EVS24, 2009. Main sizes, and a cross section. <https://citelec.vub.ac.be/EVS24/files/proceedings/EVS-24-740055.pdf>
-- **`maguire-gen3`**: Damien Maguire's CAD of the face where the third-generation Prius transaxle meets its engine, with a photo of the plate bolted on. GPL-3.0. <https://github.com/damienmaguire/Prius-Gen3-Inverter> (`Transaxle/CAD/`) **Our models must not be made from its geometry** until David picks a license for them: GPL's terms could then cover them. The file stays in `private/`. Even the single hole positions in [transaxle.md](measurements/transaxle.md) need their own look at the license before a published model uses them.
+- **`maguire-gen3`**: Damien Maguire's CAD of the face where the third-generation Prius transaxle meets its engine, with a photo of the plate bolted on. GPL-3.0. <https://github.com/damienmaguire/Prius-Gen3-Inverter> (`Transaxle/CAD/`) How its license matters: `imports/files.json`.
 - **`maguire-gen3-3dparts`**: jamiejones85's covers and connector shrouds for the same generation's inverter, as STL. MIT. <https://github.com/jamiejones85/Gen3PriusInverter3DParts>
 - **`toyota-club-zr`** and **`toyota-club-hybrid-trans`**: an enthusiast site's careful write-ups of the engine family and the transaxles. Second hand. <https://toyota-club.net/files/faq/19-09-30_faq_zr-engine_eng.htm>, <https://toyota-club.net/files/faq/21-12-01_faq_hybrid_tr_en.htm>
 - **`openinverter-p410`**: a wiki page on the transaxle, for pin-outs. Its counter gears are swapped (see [transaxle.md](measurements/transaxle.md)). <https://openinverter.org/wiki/Toyota_P410_CVT>
@@ -50,10 +50,12 @@ Read online, with nothing kept:
 
 ## 3D models
 
-- **"2012 Toyota Prius V" by Nieve5677**, CC BY 4.0, 1.46 million triangles, 17 materials: the only one of this body. <https://sketchfab.com/3d-models/5fe40140c80a44c2a14a2c7d2028cc22>. The uploader has many detailed cars and gives no origin, so the license may not be theirs to give. Use it to look at, and don't build on it before that's clear.
-- **`prius-under-bonnet`**: "Prius under bonnet" by TheHybridFix.Co.uk, CC BY-NC-SA 4.0, a phone scan (Scaniverse): <https://sketchfab.com/3d-models/prius-under-bonnet-5e6a2be323f343528b86700c66681cd4>. **A right-hand-drive ZVW30 from 2009 to 2011**, 1.2% too big, sharp to a few millimeters. Measured in [engine-bay.md](measurements/engine-bay.md), with [cmd/scan](scans.md). Non-commercial and share-alike: measurements only, no geometry.
+What we use, what we left, and the rule for licenses: [imports.md](imports.md).
+
+- **"2012 Toyota Prius V" by Nieve5677**, CC BY 4.0, 1.46 million triangles, 17 materials: the only one of this body. <https://sketchfab.com/3d-models/5fe40140c80a44c2a14a2c7d2028cc22>. The uploader has many detailed cars and gives no origin, so the license may not be theirs to give. Before anyone uses it, it needs a record as in [imports.md](imports.md).
+- **`prius-under-bonnet`**: "Prius under bonnet" by TheHybridFix.Co.uk, CC BY-NC-SA 4.0, a phone scan (Scaniverse): <https://sketchfab.com/3d-models/prius-under-bonnet-5e6a2be323f343528b86700c66681cd4>. **A right-hand-drive ZVW30 from 2009 to 2011**, 1.2% too big, sharp to a few millimeters. Measured in [engine-bay.md](measurements/engine-bay.md), with [cmd/scan](scans.md). Non-commercial and share-alike: its record is in `imports/files.json`.
 - **Photo of a 2012 US Prius v's engine bay**, left-hand drive, 1,600 pixels wide, everything in view: <https://wildsau.ca/2012/06/2012-toyota-prius-v/>. The best picture of our bay so far. In `private/photos/engine-bay/`.
-- **Prius gen 3 inverter on GrabCAD**: <https://grabcad.com/library/prius-gen-3-inverter-1>. License not checked.
+- **Prius gen 3 inverter on GrabCAD**: <https://grabcad.com/library/prius-gen-3-inverter-1>. Coarse. We use a laser scan of the same one: [imports.md](imports.md).
 - **"Toyota 1ZZ-FE, complete engine block, 3D scan" by SYBA garage**, CC BY: <https://sketchfab.com/3d-models/0746cac279b24dea90e3bc952e8d0614>. The previous engine family. Take no sizes from it.
 - All of these need an account to download, and agents don't make accounts. David's own Chrome is signed in to Sketchfab.
 

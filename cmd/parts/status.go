@@ -8,6 +8,7 @@ import (
 
 	"github.com/vdavid/prius-v-model/internal/catalog"
 	"github.com/vdavid/prius-v-model/internal/factory"
+	"github.com/vdavid/prius-v-model/internal/imports"
 	"github.com/vdavid/prius-v-model/internal/partslist"
 )
 
@@ -16,6 +17,7 @@ func runStatus(args []string) error {
 	dir := fs.String("dir", "parts", "where the list is")
 	path := fs.String("db", "private/catalog.sqlite", "the catalog's database")
 	shapesDir := fs.String("factory", "factory", "where shapes.json is")
+	importsDir := fs.String("imports", "imports", "where the records of borrowed shapes are")
 	asJSON := fs.Bool("json", false, "print JSON")
 	if err := fs.Parse(args); err != nil {
 		return err
@@ -44,11 +46,22 @@ func runStatus(args []string) error {
 		return err
 	}
 	status := list.Status(groups, made)
+	borrowed, err := imports.Read(*importsDir)
+	if err != nil {
+		return err
+	}
+	borrowed.Lend(list)
+	count := borrowed.Count()
+	count.Placed = list.Status(groups, made).Modeled.Count - status.Modeled.Count
 	if *asJSON {
 		enc := json.NewEncoder(os.Stdout)
 		enc.SetIndent("", "  ")
-		return enc.Encode(status)
+		return enc.Encode(struct {
+			partslist.Status
+			Borrowed imports.Count `json:"borrowed_shapes"`
+		}{status, count})
 	}
 	status.Print(os.Stdout)
+	count.Print(os.Stdout)
 	return nil
 }

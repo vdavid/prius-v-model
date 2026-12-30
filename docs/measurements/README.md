@@ -5,7 +5,7 @@ Facts for the modelers, in our own words. Sources are ids from [sources.md](../s
 - [car.md](car.md): outside sizes, axles, seats, weights, fluids
 - [engine.md](engine.md): 2ZR-FXE
 - [transaxle.md](transaxle.md): P410, its gears, motors, shaft positions, and bolt pattern
-- [inverter.md](inverter.md): power control unit
+- [inverter.md](inverter.md): power control unit, its outside and its place
 - [engine-bay.md](engine-bay.md): where things sit under the hood, measured in a scan
 - [chassis.md](chassis.md): steering, suspension, brakes, wheels
 

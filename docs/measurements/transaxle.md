@@ -62,7 +62,7 @@ Read off the cross section in Toyota's paper (`toyota-evs24-p410` p2, 2009 Prius
 
 ## The face that meets the engine
 
-**Not for a published model yet**: see `maguire-gen3` in [sources.md](../sources.md) about its license.
+Its license is GPL-3.0, which matters if we publish: `maguire-gen3` in `imports/files.json`.
 
 From CAD of a plate that was made and bolted on (`maguire-gen3`, a third-generation Prius transaxle): **likely**. In mm from the input shaft, x to the car's front, y up as the transaxle sat on the bench. The angle in the car is unknown.
 
