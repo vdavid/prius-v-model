@@ -5,7 +5,8 @@
  *   node frame/below.mjs '{"clip": {"26": [269, 636], "69": [1084.4, 674.3]}}'      # two or more photos: also the height
  *   node frame/below.mjs '{"pipe": {"up": 240, "101": [1194, 621]}}'                 # one photo: say the height
  *
- * Photos: 24 (front, near) and 26 (rear, near) of test 8106, 101 of 8108 (all, far), 69 of 8110 (all, far; its front half is bent, so use it only
+ * Photos: 24 (front, near) and 26 (rear, near) of test 8106, both from before the crash. After theirs: 101 of 8108 (all, far; hit from the left, and its floor
+ * agrees with 24 and 26 within 20 mm wherever they show it), and 69 of 8110 (all, far; a pole bent its floor by up to 56 mm, so use it only
  * behind the seats). Read pixels off `blender/grid.sh`. "off" is the miss in pixels: above 6, it isn't the same point in both.
  * A list of points under one name goes through them in turn, for lines: {"pipe": {"up": 240, "101": [[1194, 621], [1200, 630]]}}.
  */

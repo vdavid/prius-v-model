@@ -90,6 +90,10 @@ Never take a size from one.
 - **SAE papers** cost money. These would help most: 2009-01-1061 (the 2ZR-FXE) and 2009-01-0726 (the P410). A library may have them.
 - **`gazoo.com`** (Toyota's own magazine, with a test of the Prius α's seats and load space) answers 403.
 - **`enginetechspecs.com`, `tractortechspecs.com`, `cartimeline.com`**: written by a machine, or mixed from several engines. They contradict Toyota on valves, brakes, and steering.
-- **`nhtsa-underbody-far`**: tests 8108 (P101) and 8110 (P069), the whole underbody of the American Prius v in one picture each. Public domain. The best source for exhaust, tank, lines, and shields: [frame/CLAUDE.md](../frame/CLAUDE.md), 7.
+- **`nhtsa-underbody-far`**: tests 8108 (P101) and 8110 (P069), the whole underbody of the American Prius v in one picture each. Public domain. **Both are from after the crash**: the lab turned the wrecks over to look for leaks ("static rollover" in `media.json`). P024 and P026 of test 8106 say "pre-test". What that does to places:
+    - **8108 (P101)**, hit from the left by a barrier: 28 points that P024 and P026 show too lie 3 mm from them on average along the car and 7 across, 20 at most, front and rear. Between the axles (z 750 to -750) no photo from before a crash shows the floor, but its lines and rails are straight there. Good to use.
+    - **8110 (P069)**, driven into a pole with its left side: behind z -770 it agrees just as well (17 at most). In front of that its floor is bent: holders of the fuel lines sit 10 to 25 mm off across and 17 to 44 along, the floor beside them 56. **Never use it there.**
+    - **What rests on 8108 alone**: the big can of the exhaust and the heat recovery, the straight middle of fuel lines and brake tubes, and their holders. Read again in both photos: they follow 8108, and not the bent car. Nothing rests on 8110 alone.
+    - The best source for exhaust, tank, lines, and shields: [frame/CLAUDE.md](../frame/CLAUDE.md), 7.
 - **`fuel-tank-photos`**: used Prius Plus tanks at autoparts24, from above and below. **speedysusedparts.com answered 429**, so stay out.
 - **`toyotapartsdeal`**: an American dealer's sizes per number, maybe of the box, and which cars a number fits.
