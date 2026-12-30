@@ -33,13 +33,12 @@ export const ARMS = {
 
 /** How high the glass's outer face stands over the plane of the spindles' ends, or null beside it. `axes` leads into another wiper's own. */
 export async function surface(pane = 'windshield', axes = own) {
-	const [glass] = (await scene(['glass'])).parts({}, (name) => name === pane).sort((a, b) => b.points.length - a.points.length);
-	const corners = [];
-	for (let i = 0; i < glass.points.length; i += 3) corners.push(axes([glass.points[i], glass.points[i + 1], glass.points[i + 2]]));
+	// The pane and its black print count together: the highest is what the lip touches.
+	const pieces = (await scene(['glass'])).parts({}, (name) => name === pane).map(({ points, index }) => ({ index, corners: Array.from({ length: points.length / 3 }, (_, i) => axes([points[i * 3], points[i * 3 + 1], points[i * 3 + 2]])) }));
 	return (a, b) => {
 		let best = null;
-		for (let i = 0; i < glass.index.length; i += 3) {
-			const [p, q, r] = [0, 1, 2].map((k) => corners[glass.index[i + k]]);
+		for (const { index, corners } of pieces) for (let i = 0; i < index.length; i += 3) {
+			const [p, q, r] = [0, 1, 2].map((k) => corners[index[i + k]]);
 			const size = (q[1] - r[1]) * (p[0] - r[0]) + (r[0] - q[0]) * (p[1] - r[1]);
 			if (Math.abs(size) < 1e-9) continue;
 			const l = ((q[1] - r[1]) * (a - r[0]) + (r[0] - q[0]) * (b - r[1])) / size, m = ((r[1] - p[1]) * (a - r[0]) + (p[0] - r[0]) * (b - r[1])) / size;
@@ -55,7 +54,7 @@ export async function surface(pane = 'windshield', axes = own) {
 export const own = (p) => { const d = minus(p, ORIGIN); return [dot(d, U), dot(d, V), dot(d, W)]; };
 
 /** Least squares by Gauss, for the few numbers below. */
-function solve(rows, values) {
+export function solve(rows, values) {
 	const n = rows[0].length, m = Array.from({ length: n }, (_, i) => [...Array.from({ length: n }, (_, j) => rows.reduce((sum, row) => sum + row[i] * row[j], 0)), rows.reduce((sum, row, k) => sum + row[i] * values[k], 0)]);
 	for (let i = 0; i < n; i++) { const pivot = m.slice(i).reduce((best, row, k) => (Math.abs(row[i]) > Math.abs(m[best][i]) ? i + k : best), i); [m[i], m[pivot]] = [m[pivot], m[i]]; for (let k = 0; k < n; k++) if (k !== i) { const by = m[k][i] / m[i][i]; for (let j = i; j <= n; j++) m[k][j] -= by * m[i][j]; } }
 	return m.map((row, i) => row[n] / row[i]);

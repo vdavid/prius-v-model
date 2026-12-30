@@ -24,7 +24,8 @@ V = Vector
 with open(os.path.join(HERE, 'glass.json')) as file:
     ONE = json.load(file)
 _out = V(ONE['out']).normalized()
-OWN = bay.axes(V((-1, 0, 0)), _out.cross(V((-1, 0, 0))), _out, V(ONE['hole']))
+_right = _out.cross(V((-1, 0, 0))).cross(_out).normalized()
+OWN = bay.axes(_right, _out.cross(_right), _out, V(ONE['hole']))
 I = Matrix.Identity(4)
 
 FEET = size(((-52, -37), (46, -80), (152, 23)), 'measured', "the motor's three rubber feet, from the shaft: u and v. Off three sellers' photos by eye, with the rubbers as 20 mm: ± 10")
@@ -228,7 +229,7 @@ def build():
     turned = lambda way: whole.to_3x3() @ V(way)
     root = 'rear-wiper'
     node(root)
-    node('rear-wiper-on-tailgate', root, whole @ V((0, 0, 0)))
+    node('rear-wiper-on-tailgate', root, bay.BAY @ V((0, 1476, -1785)))  # the body's hinge: what hangs on the tailgate has to turn around that
     top = 'rear-wiper-on-tailgate'
     part('rear-wiper-motor', top, (26, -20, -60), gears(), under=OWN, out=[0, 0.02, 0.18])
     part('rear-wiper-motor-bracket', 'rear-wiper-motor', (40, -20, -78), carrier(), under=OWN, out=[0, 0, 0.05])

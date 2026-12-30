@@ -16,8 +16,8 @@ const near = (value, wanted, off) => assert.ok(Math.abs(value - wanted) <= off, 
 const place = (name) => nodes.get(name).getWorldTranslation().map((value) => value * 1000);
 const gap = (p, q) => Math.hypot(...p.map((value, k) => value - q[k]));
 const LISTS = { 'engine.json': ['spark-plug-area', 'cylinder-head'], 'body.json': ['cowl'], 'wipers-and-washers.json': ['front-wipers'] };
-/** In the same lists, but drawn in engine-core and glass. */
-const ELSEWHERE = ['cylinder-head-casting', 'head-gasket', 'cylinder-head-bolt', 'camshaft-housing', 'windshield', 'windshield-molding', 'rear-window-glue'];
+/** In the same lists, but drawn in engine-core, glass, and washer-lines. */
+const ELSEWHERE = ['cylinder-head-casting', 'head-gasket', 'cylinder-head-bolt', 'camshaft-housing', 'windshield', 'windshield-molding', 'rear-window-glue', 'rain-sensor', 'rain-sensor-cover', 'rain-sensor-tape'];
 const ours = Object.entries(LISTS).flatMap(([name, ids]) => read(name).assemblies.filter(({ id }) => ids.includes(id)).flatMap((one) => one.parts));
 
 test('the cylinders are 87.5 mm apart, and their plugs lean to the rear at the top, more than the engine', () => {

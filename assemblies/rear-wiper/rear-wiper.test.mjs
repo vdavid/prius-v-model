@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { badJoints, open } from '../../blender/gltf.mjs';
+import { solids } from '../../blender/cross.mjs';
 import { scene } from '../../blender/scene.mjs';
 import { surface } from '../spark-plug-area/blades.mjs';
 import { own, SWEEP } from './glass.mjs';
@@ -27,4 +28,16 @@ test('the lip stays on the rear window all the way', async () => {
 		const all = [...low.values()];
 		assert.ok(all.length >= 8 && Math.min(...all) > -1.5 && Math.max(...all) < 1.5, `at ${turn}: ${Math.min(...all).toFixed(1)} to ${Math.max(...all).toFixed(1)} mm over the glass, in ${all.length} pieces`);
 	}
+});
+
+test('it goes along when the tailgate opens', async () => {
+	const far = async (joints) => {
+		const pieces = await solids(['body', 'rear-wiper'], joints);
+		const middle = (name) => { const { points } = pieces.find((one) => one.name === name); return [0, 1, 2].map((k) => points.reduce((sum, v, i) => (i % 3 === k ? sum + v : sum), 0) / (points.length / 3)); };
+		const [gate, motor] = [middle('look-tailgate'), middle('rear-wiper-motor')];
+		return [Math.hypot(...gate.map((v, k) => v - motor[k])), motor[1]];
+	};
+	const [shut, open_] = [await far({}), await far({ 'tailgate-turn': 65 })];
+	assert.ok(Math.abs(shut[0] - open_[0]) < 0.5, `${shut[0]} and ${open_[0]} mm from the tailgate's middle`);
+	assert.ok(open_[1] > shut[1] + 300);
 });

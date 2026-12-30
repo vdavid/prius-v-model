@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { bay, listed } from '../../blender/bay.test.mjs';
 
 const it = await bay(join(import.meta.dirname, 'bay-electrics-and-fluids.glb'));
-const PARTS = [...listed('electrics', ['switches-and-computers', 'horn']), ...listed('wipers-and-washers', ['washers']), ...listed('brakes-and-wheels', ['brake-hydraulics'])];
+const PARTS = [...listed('electrics', ['switches-and-computers', 'horn']), ...listed('wipers-and-washers', ['washers']).filter(({ id }) => !/^washer-(hose|joint|elbow|valve|nozzle|clip|rubber)/.test(id)), ...listed('brakes-and-wheels', ['brake-hydraulics'])];
 
 test('nodes and joints agree with the parts list', () => it.agrees(PARTS));
 

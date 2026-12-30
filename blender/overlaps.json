@@ -1,6 +1,22 @@
 [
 	{
 		"pair": [
+			"washer-pump-",
+			"washer-hose-"
+		],
+		"most": 3.6,
+		"why": "The hose is pushed onto the pump’s pipe"
+	},
+	{
+		"pair": [
+			"washer-nozzle-rear$",
+			"spoiler$"
+		],
+		"most": 2.5,
+		"why": "The nozzle comes through a hole in the spoiler, which isn’t drawn"
+	},
+	{
+		"pair": [
 			"radiator$",
 			"radiator-fan-shroud$"
 		],

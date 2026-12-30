@@ -8,13 +8,19 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { below, surface } from '../spark-plug-area/blades.mjs';
+import { below, solve, surface } from '../spark-plug-area/blades.mjs';
 
 const deg = 180 / Math.PI;
 const dot = (a, b) => a.reduce((sum, v, i) => sum + v * b[i], 0);
-/** Where the shaft comes through, and which way it looks: square to the glass there, by assemblies/body. */
-export const HOLE = [-12, 1118, -2230.56], W = [0, 0.58865, -0.80839];
-const U = [-1, 0, 0], V = [0, 0.80839, 0.58865];
+const unit = (a) => a.map((v) => v / Math.hypot(...a)), cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+
+/** Where the shaft comes through, by photos of the tailgate: left of the middle, and how high. Its depth and slant come from the glass around that. */
+const SPOT = [-12, 1118];
+const rear = await surface('rear-window', ([x, y, z]) => [x, y, -z]);
+const around = Array.from({ length: 16 }, (_, k) => [24 * Math.cos((Math.PI * k) / 8), 24 * Math.sin((Math.PI * k) / 8)]).map(([x, y]) => [x, y, rear(SPOT[0] + x, SPOT[1] + y)]).filter(([, , z]) => z !== null);
+const [deep, byX, byY] = solve(around.map(([x, y]) => [1, x, y]), around.map(([, , z]) => z));
+export const HOLE = [...SPOT, -deep], W = unit([-byX, -byY, -1]);
+const U = unit(cross(cross(W, [-1, 0, 0]), W)), V = cross(W, U);
 export const own = (p) => { const d = p.map((v, i) => v - HOLE[i]); return [dot(d, U), dot(d, V), dot(d, W)]; };
 export const ARM = { u: 0, hinge: [-52, 2], hook: [-250, 12], slope: [-1, 0.03], turn: 0, halves: [165, 140] };
 export const SWEEP = 140;

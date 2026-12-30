@@ -64,11 +64,7 @@ Poured in through its filler, 0.1 l of its room keep air, since they have no way
 
 ## Washer fluid
 
-5 of 6 steps of its way are open. Its closed rooms hold 3.9 l. No published volume in our documents. Cubes of 1.25 mm, and 40 joints looked at with 0.25 mm.
-
-**Has to be hollow or connected**, in order of use:
-
-1. front window's pump > hoses and nozzles: not built yet
+5 of 5 steps of its way are open. Its closed rooms hold 3.9 l. No published volume in our documents. Cubes of 1.25 mm, and 40 joints looked at with 0.25 mm.
 
 No leaks in the rooms that are closed.
 

@@ -57,7 +57,7 @@ export const SYSTEMS = {
 	'engine-coolant': {
 		name: 'Engine coolant',
 		assemblies: ['cooling', 'engine-core', 'intake', 'climate-bay', 'climate-cabin', 'exhaust'],
-		parts: ['heater-hose-*', 'heater-pipes', 'heater-joint', 'heater-joint-sensor', 'heater-core', 'heat-recovery-pipe*', 'front-pipe', 'coolant-*', 'radiator', 'radiator-hose-*', 'radiator-drain-cock', 'water-*', 'thermostat*', 'cylinder-block', 'cylinder-head', 'head-gasket', 'timing-cover', 'egr-cooler'],
+		parts: ['heater-hose-*', 'heater-pipes', 'heater-joint', 'heater-joint-sensor', 'heater-core', 'heat-recovery-pipe*', 'front-pipe', 'coolant-*', 'radiator', 'radiator-hose-*', 'radiator-drain-cock', 'water-*', 'thermostat*', 'cylinder-block', 'cylinder-head', 'head-gasket', 'timing-cover', 'egr-cooler', 'throttle-water-hose-*', 'coolant-temperature-sensor*', 'head-water-plug*'],
 		published: { liters: 6.9, why: 'Toyota\'s European manual, with the exhaust heat recovery system, which this car has. It includes the heater' },
 		voxel: 2.5,
 		walled: ['coolant-tank'],
@@ -239,6 +239,7 @@ export const SYSTEMS = {
 		voxel: 1.25,
 		walled: ['washer-tank'],
 		pour: 'filler',
+		// The hoses are too long and too thin for this grid: assemblies/washer-lines tests them along their middle.
 		ends: [{ name: 'the front pump\'s pipe', at: [-589.6, 366, 1873], r: 5 }, { name: 'the rear pump\'s pipe', at: [-633.6, 361, 1878], r: 5 }],
 		places: {
 			filler: { at: bay(-456, 770, 514), in: 'washer-filler', what: 'below the cap' },
@@ -246,10 +247,9 @@ export const SYSTEMS = {
 			tank: { at: bay(-616, 480, 560), in: 'washer-tank' },
 			'foot of the tank': { at: bay(-626, 350, 560), in: 'washer-tank' },
 			'front window\'s pump': { at: bay(-592, 366, 505), in: 'washer-pump-front' },
-			'rear window\'s pump': { at: bay(-636, 360, 509), in: 'washer-pump-rear' },
-			'hoses and nozzles': { at: null, what: 'not built yet' }
+			'rear window\'s pump': { at: bay(-636, 360, 509), in: 'washer-pump-rear' }
 		},
-		links: [['filler', 'filler pipe'], ['filler pipe', 'tank'], ['tank', 'foot of the tank'], ['foot of the tank', 'front window\'s pump'], ['foot of the tank', 'rear window\'s pump'], ['front window\'s pump', 'hoses and nozzles']],
+		links: [['filler', 'filler pipe'], ['filler pipe', 'tank'], ['tank', 'foot of the tank'], ['foot of the tank', 'front window\'s pump'], ['foot of the tank', 'rear window\'s pump']],
 		view: { from: [-2.0, 1.1, 3.1], at: [-0.58, 0.58, 1.93], fov: 18 }
 	},
 	'intake-air': {
@@ -257,7 +257,7 @@ export const SYSTEMS = {
 		color: '#4fb4e8',
 		gas: true,
 		assemblies: ['intake', 'engine-core', 'spark-plug-area'],
-		parts: ['air-*', 'throttle-*', 'intake-manifold*', 'cylinder-head', 'valve-intake-*', 'crankcase-hose', 'egr-pipe'],
+		parts: ['air-*', 'throttle-*', 'intake-manifold*', 'cylinder-head', 'valve-intake-*', 'crankcase-hose', 'egr-pipe', 'fuel-injector-*', 'egr-pipe-gasket', 'egr-inlet-gasket'],
 		joints: { 'throttle-plate-turn': 80 },
 		ignore: ['paper-filter'],
 		published: null,
@@ -293,7 +293,7 @@ export const SYSTEMS = {
 		color: '#d8b25a',
 		gas: true,
 		assemblies: ['engine-core', 'exhaust', 'intake'],
-		parts: ['cylinder-head', 'valve-exhaust-*', 'exhaust-manifold', 'exhaust-manifold-gasket', 'exhaust-manifold-stud', 'front-pipe', 'front-pipe-gasket', 'tail-pipe', 'tail-pipe-gasket', 'heat-recovery-pipe*', 'egr-cooler', 'egr-valve', 'egr-pipe'],
+		parts: ['cylinder-head', 'valve-exhaust-*', 'exhaust-manifold', 'exhaust-manifold-gasket', 'exhaust-manifold-stud', 'front-pipe', 'front-pipe-gasket', 'tail-pipe', 'tail-pipe-gasket', 'heat-recovery-pipe*', 'egr-cooler', 'egr-valve', 'egr-pipe', 'egr-valve-gasket', 'egr-pipe-gasket', 'egr-cooler-gasket'],
 		published: null,
 		voxel: 3,
 		open: 45,

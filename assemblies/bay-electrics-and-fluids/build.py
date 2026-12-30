@@ -371,12 +371,27 @@ def washer_tank():
     vessel(g, m, [loft(Geo(), m, washer_shape()), *bosses], [loft(Geo(), m, washer_shape(WALL))], (), holes)
     seam = lambda by, h: [Vector((x + p.x, y + h, z - p.y)) for p in fillet([(-78 - by, -74 - by), (30 + by * 0.4, -96 - by), (92 + by, -40), (84 + by, 62 + by * 0.6), (-62 - by, 84 + by)], 23, 5)]
     loft(g, m, [seam(-0.5, 101), seam(4, 101.5), seam(4, 105.5), seam(-0.5, 106), seam(-0.5, 101)], (False, False))
-    revolve(g, 'rubber', [(18.4, 0), (26, 0), (26, 4), (23, 5), (23, 9), (18.4, 9)], toward((x + 40, y + 223, z + 26), (0, 1, 0)), 32)
     for at, along, long in (((x + 128, y + 250, z - 60), (-0.75, -0.5, 0.2), 74), ((x - 98, y + 140, z + 30), (1, 0, -0.2), 34), ((x + 84, y + 30, z + 24), (-1, 0.2, 0), 40)):
         tab(g, m, at, (0, 0.1, 1), along, long, 26, 6, 7.5, 15)
-    for at in PUMPS:
-        revolve(g, 'rubber', [(12.2, -3), (20, -3), (20, 5), (12.2, 5)], toward(Vector(at) + PUMP_WAY * -1, PUMP_WAY), 24)
     return g
+
+
+def washer_seal():
+    """The rubber that the filler's pipe is pushed into."""
+    x, y, z = WASHER
+    return D.has(revolve(Geo(), 'rubber', [(18.4, 0), (26, 0), (26, 4), (23, 5), (23, 9), (18.4, 9)], toward((x + 40, y + 223, z + 26), (0, 1, 0)), 32), 'molding')
+
+
+def washer_bush(at):
+    """The rubber that each pump is pushed into: it seals the tank, and holds the pump without a screw."""
+    return D.has(revolve(Geo(), 'rubber', [(12.2, -3), (20, -3), (20, 5), (12.2, 5)], toward(Vector(at) + PUMP_WAY * -1, PUMP_WAY), 24), 'molding')
+
+
+def washer_stick():
+    """The stick below the cap that shows how much is left."""
+    a = Vector(WASHER_CAP)
+    g = tube(Geo(), 'plastic-white', [a + Vector((10, -2, 6)), a + Vector((8, -60, 6)), a + Vector((-14, -100, 14)), a + Vector((-62, -152, 38))], 2, 8, 8)
+    return D.has(g, 'molding')
 
 
 def washer_filler():
@@ -390,8 +405,6 @@ def washer_filler():
     revolve(g, m, [(18, -37), (26, -34), (30, -30), (33, -6), (33, 0), (30.5, 0), (30.5, -6), (27.5, -29), (23, -32), (18, -34)], toward(a, (0, 1, 0)), 40)
     revolve(g, m, [(19, 0), (23, 0), (23, 26), (19, 26)], toward(a + Vector((0, -50, 3)), (-0.1, -1, 0.1)), 28)
     tab(g, m, a + Vector((-56, -16, -8)), (0, 1, 0), (1, 0, 0), 28, 20, 4, 7)
-    # The stick that shows the level.
-    tube(g, 'plastic-white', [a + Vector((10, -2, 6)), a + Vector((8, -60, 6)), a + Vector((-14, -100, 14)), a + Vector((-62, -152, 38))], 2, 8, 8)
     return g
 
 
@@ -464,7 +477,7 @@ MEANT = [
     *((name, '') for name in ('washer-tank-bolt', 'brake-tank-bolt', 'fuse-box-bolt', 'brake-booster-nut', 'horn-bolt', 'brake-fluid-hose-1-clamp', 'brake-fluid-hose-2-clamp')),
     ('fuse-box-', 'fuse-box$'), ('jump-terminal', 'fuse-box$'), ('look-jump-terminal', 'jump-terminal'), ('look-jump-terminal', 'fuse-box'), ('look-brake-fluid-cap', 'brake-fluid-tank$'), ('brake-fluid$', 'brake-fluid-tank$'),
     ('brake-fluid-hose', 'brake-fluid-tank$'), ('brake-fluid-hose', 'brake-booster$'), ('brake-booster-boot', 'brake-booster'), ('brake-booster-boot', 'look-brake-booster-rod'), ('look-brake-booster-rod', 'brake-booster$'),
-    ('washer-', 'washer-tank$'), ('washer-pump-', 'washer-fluid'), ('look-washer-cap', 'washer-filler'), ('horn-', 'horn-'),
+    ('washer-', 'washer-tank$'), ('washer-pump-', 'washer-fluid'), ('washer-pump-front$', 'washer-pump-rubber-front$'), ('washer-pump-rear$', 'washer-pump-rubber-rear$'), ('washer-level-stick$', 'washer-filler'), ('washer-level-stick$', 'look-washer-cap'), ('washer-filler-seal$', 'washer-filler$'), ('look-washer-cap', 'washer-filler'), ('horn-', 'horn-'),
 ]
 
 
@@ -499,9 +512,12 @@ def build():
     part('washer-fluid', 'washer-tank', WASHER, loft(Geo(), 'label-blue', washer_shape(4, 165)))
     part('washer-filler', root, Vector(WASHER_CAP) + Vector((0, -60, 0)), washer_filler(), out=[-0.02, 0.06, 0])
     hinge = Vector(WASHER_CAP) + Vector((0, 0, 34))
+    part('washer-filler-seal', root, Vector(WASHER) + Vector((40, 225, 26)), washer_seal(), out=[0, 0.02, 0])
+    part('washer-level-stick', root, Vector(WASHER_CAP) + Vector((8, -60, 6)), washer_stick(), out=[-0.02, 0.1, 0])
     part('washer-cap', root, Vector((WASHER_CAP[0], WASHER_CAP[1], WASHER_CAP[2] - 34)), washer_cap(), moves=True, out=[-0.02, 0.14, 0])
     for name, at in zip(('front', 'rear'), PUMPS):
         part(f'washer-pump-{name}', root, at, washer_pump(at), out=[-0.08, -0.05, -0.08])
+        part(f'washer-pump-rubber-{name}', root, at, washer_bush(at), out=[-0.05, -0.03, -0.05])
     x, y, z = WASHER
     bolts('washer-tank-bolt', root, [(x + 128, y + 250.6, z - 53.9), (x - 98, y + 140.6, z + 36.1), (x + 84, y + 30.6, z + 30.1)], (0, 0.1, 1), 'bolt-9155180616', way=[-0.1, -0.05, 0.08])
 
