@@ -14,6 +14,7 @@ import math
 from mathutils import Matrix, Vector
 
 import details as D
+from bay import stack as bay_stack  # noqa: F401  (builds draw with it)
 from kit import Geo, box, circle, fillet, frame, lathe, loft, rect, slab
 
 V = Vector
@@ -60,10 +61,10 @@ def socket(geo, place, x, y, z, wide, high, mat='plastic-white', ways=8, plugged
     return D.has(geo, 'plug')
 
 
-def unit(geo, place, wide, long, high, plugs=(), mat='plastic-black', tabs=2, label=(46, 26), seed=3, socket_mat='plastic-white', ends=2, field=True, plugged=True, edge=1.8, draft=1.0):
+def unit(geo, place, wide, long, high, plugs=(), mat='plastic-black', tabs=2, label='unread-code', socket_mat='plastic-white', ends=2, field=True, plugged=True, edge=1.8, draft=1.0):
     """
     A computer's case: two halves with the seam between them, a raised field on the lid, snap tabs along its sides, sockets in its lower edge
-    (`plugs`: x, width, height, and optionally the number of wires to draw), ridges that a holder grips (`ends`), and a sticker.
+    (`plugs`: x, width, height, and optionally the number of wires to draw), ridges that a holder grips (`ends`), and its `label`: one of labels/, or a list of (name, x, y, and optionally how wide).
     """
     outline = rect(-wide / 2, wide / 2, -long / 2, long / 2, 3, 3)
     D.body(geo, mat, place, outline, 0, high, edge, 0.8, draft)
@@ -83,9 +84,9 @@ def unit(geo, place, wide, long, high, plugs=(), mat='plastic-black', tabs=2, la
         geo.put(lug, place)
     for x, w, h, *ways in plugs:
         socket(geo, place, x, -long / 2, high * 0.45, w, min(h, high - 3), socket_mat, ways[0] if ways else max(4, min(20, int(w / 6))), plugged)
-    if label:
-        w, h = min(label[0], wide - 18), min(label[1], long - 20)
-        D.sticker(geo, shifted(place, 0, -long * 0.08, high + (0.75 if field else 0)), w, h, 'code', seed=seed)
+    top = high + (0.75 if field else 0)
+    for name, x, y, *w in [(label, 0, -long * 0.08)] if isinstance(label, str) else label or ():
+        D.label(geo, shifted(place, x, y, top), name, wide=w[0] if w else None)
     return D.has(geo, 'molding', 'clips')
 
 
@@ -97,7 +98,7 @@ def relay(geo, place, wide=15, long=13, high=26, mat='plastic-black', name=True)
         box(pin := Geo(), 'copper', x - 0.4, x + 0.4, y - 2, y + 2, -7, 0.2, 0.1)
         geo.put(pin, place)
     if name:
-        D.sticker(geo, shifted(place, 0, 0, high), wide * 0.7, long * 0.5, 'number', seed=int(wide * 7))
+        D.label(geo, shifted(place, 0, 0, high), 'unread-tag', wide=wide * 0.7)
     return D.has(geo, 'molding')
 
 

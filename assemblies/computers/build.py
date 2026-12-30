@@ -57,7 +57,7 @@ def junction():
         box(frame_, GRAY, -w / 2 - 3, -w / 2 + 1, y - 8, y + 8, 6, 26, 0.6)
         box(frame_, GRAY, w / 2 - 1, w / 2 + 3, y - 8, y + 8, 6, 26, 0.6)
     g.put(frame_, JUNCTION)
-    D.sticker(g, shifted(JUNCTION, 50, -80, h + 0.05), 34, 14, 'code', seed=5)
+    D.label(g, shifted(JUNCTION, 50, -80, h + 0.05), 'unread-code', wide=34)
     bolted(g, JUNCTION, (-40, l / 2 - 2, 90, 12, 16, 6.6, 3, GRAY), (40, -l / 2 + 2, -90, 12, 16, 6.6, 3, GRAY))
     return D.has(g, 'molding', 'plug', 'bosses')
 
@@ -105,7 +105,7 @@ def junction_cover():
     for s in (-1, 1):
         D.clip(g, 'plastic-tank', here @ Matrix.Translation((0, s * 90, -5)) @ Matrix(((-s, 0, 0, 0), (0, 0, s, 0), (0, 1, 0, 0), (0, 0, 0, 1))), long=8)
     D.raised(g, 'plastic-tank', shifted(here, 0, -70, 1.4), '>PP<', 6, 0.4)
-    D.sticker(g, shifted(here, 0, 20, 1.45), 56, 90, 'text', seed=8)
+    D.label(g, shifted(here, 0, 20, 1.45), 'unread-code', wide=56)
     return D.has(g, 'molding', 'clips')
 
 
@@ -114,7 +114,7 @@ def body_computer():
     w, l, h = SIZES['body']
     g = Geo()
     here = facing((598, 754, 890.5), 'front')
-    E.unit(g, here, w, l, h, plugs=(), tabs=3, label=(66, 36), seed=11, ends=1)
+    E.unit(g, here, w, l, h, plugs=(), tabs=3, label='computer-body', ends=1)
     for x in (-w / 2 + 9, w / 2 - 9):
         box(foot := Geo(), BLACK, x - 8, x + 8, -l / 2 - 13, -l / 2 + 2, 2, h - 4, 1.5)
         box(foot, 'rubber', x - 4, x + 4, -l / 2 - 13.4, -l / 2 - 8, 6, h - 8, 0.4)
@@ -134,7 +134,7 @@ def steering_computer():
     D.body(g, 'steel-galvanized', here, outline, 7, h, 4, 0.4, 0.5)
     E.socket(g, here, -38, -l / 2, 24, 44, 22, WHITE, 8, True, 9, 14)
     E.socket(g, here, 26, -l / 2, 24, 62, 22, WHITE, 14, True, 9, 14)
-    D.sticker(g, shifted(here, 0, 8, h + 0.05), 48, 26, 'code', seed=21)
+    D.label(g, shifted(here, 0, 8, h + 0.05), 'computer-steering')
     bolted(g, here, (w / 2 - 2, 34, 0, 18, 26, 7, 2), (-w / 2 + 2, 0, 180, 14, 22, 7, 2), (-w / 2 + 2, -52, 180, 14, 18, 7, 2))
     return D.has(g, 'casting', 'pressing')
 
@@ -175,7 +175,7 @@ def boxed(name, face, at, plugs, **more):
 def leveling():
     w, l, h = SIZES['leveling']
     here = facing((-596, 921, 950), 'rear')
-    g = E.unit(Geo(), here, w, l, h, [(4, 46, 14, 8)], label=(54, 30), seed=33)
+    g = E.unit(Geo(), here, w, l, h, [(4, 46, 14, 8)], label=[('computer-headlights', 0, -4)])
     E.bracket(g, 'steel-galvanized', [here @ V((-22, 10, -0.2)), here @ V((-22, 40, -0.2)), here @ V((-22, 62, -0.2))], 20, here.to_3x3() @ V((1, 0, 0)), 1.6, [(1, 0.5)])
     return D.has(g, 'bosses')
 
@@ -183,9 +183,9 @@ def leveling():
 def wiper_relay():
     w, l, h = SIZES['wiper']
     here = facing((-184, 858, 903), 'right')
-    g = E.unit(Geo(), here, w, l, h, [(0, 50, 17, 10)], label=None, seed=40)
+    g = E.unit(Geo(), here, w, l, h, [(0, 50, 17, 10)], label=None)
     D.raised(g, BLACK, shifted(here, 0, 14, h + 0.7), 'W1', 14, 0.4)
-    D.sticker(g, shifted(here, 0, -14, h + 0.75), 30, 9, 'number', seed=41)
+    D.label(g, shifted(here, 0, -14, h + 0.75), 'unread-tag', wide=30)
     E.bracket(g, 'steel-galvanized', [here @ V((-26, -8, -0.3)), here @ V((20, -8, -0.3)), here @ V((46, -8, -0.3))], 26, here.to_3x3() @ V((0, 1, 0)), 1.6, [(1, 0.55)])
     return D.has(g, 'bosses')
 
@@ -193,8 +193,8 @@ def wiper_relay():
 def receiver():
     """The radio receiver for the key and the tires, behind the left rear trim."""
     w, l, h = SIZES['receiver']
-    here = facing((572, 1216, -1554), 'left')
-    g = E.unit(Geo(), here, w, l, h, [(-14, 26, 15, 5)], label=(48, 52), seed=51, edge=3, field=False)
+    here = facing((568, 1206, -1546), 'left')
+    g = E.unit(Geo(), here, w, l, h, [(-14, 26, 15, 5)], label='unread-code', edge=3, field=False)
     E.bracket(g, 'steel-galvanized', [here @ V((0, l / 2 - 18, -0.3)), here @ V((0, l / 2 + 8, -0.3)), here @ V((0, l / 2 + 16, 7)), here @ V((0, l / 2 + 34, 7))], 16, here.to_3x3() @ V((-1, 0, 0)), 1.6, [(2, 0.5)])
     return D.has(g, 'bosses')
 
@@ -210,7 +210,7 @@ def airbag_computer():
         E.ear(g, here, x, y, way, 17, 22, 8.4, 5, 'aluminum-cast', foot=3)
         D.rib(g, 'aluminum-cast', here, (x - 6 * (1 if x > 0 else -1), y), (x + 9 * (1 if x > 0 else -1), y), 12, 3, 4)
     E.socket(g, here, 0, -l / 2, 18, 66, 26, 'plastic-yellow', 14, True, 10, 26)
-    D.sticker(g, shifted(here, 0, 6, h + 0.05), 60, 34, 'warning', 'label-yellow', seed=61)
+    D.label(g, shifted(here, 0, 6, h + 0.05), 'airbag-computer')
     D.pins(g, 'aluminum-cast', here, [(-30, 40), (30, 40)], h)
     return D.has(g, 'casting', 'bosses')
 
@@ -287,14 +287,14 @@ def build():
         part('body-computer', root, (598, 754, 900), body_computer(), out=[0, 0, 0.06])
         part('steering-computer', root, (344, 1004, 999), steering_computer(), out=[0, 0.1, 0])
         part('computer-holder', root, BOX, computer_holder(), out=[0, -0.05, 0])
-        part('hybrid-computer', root, (x - 38, y, z), boxed('hybrid', 'right', (x - 27, y + 8, z), [(-32, 66, 20, 12), (34, 58, 20, 11)], label=(58, 40), seed=71), out=[-0.05, -0.05, -0.2])
-        part('driving-support-computer', root, (x, y, z), boxed('driving', 'right', (x + 12, y, z), [(0, 108, 18, 16)], label=(58, 36), seed=72), out=[0, -0.05, -0.24])
-        part('transmission-computer', root, (x + 45, y - 60, z), boxed('transmission', 'right', (x + 53, y - 74, z), [(0, 78, 17, 12)], label=(48, 30), seed=73), out=[0.05, -0.05, -0.2])
-        part('gateway-computer', root, (x + 45, y + 60, z), boxed('gateway', 'right', (x + 52, y + 74, z + 14), [(0, 42, 15, 8)], label=None, seed=74), out=[0.05, 0.02, -0.2])
+        part('hybrid-computer', root, (x - 38, y, z), boxed('hybrid', 'right', (x - 27, y + 8, z), [(-32, 66, 20, 12), (34, 58, 20, 11)], label=[('computer-hybrid', 0, -32), ('computer-hybrid-notice', 0, 26)]), out=[-0.05, -0.05, -0.2])
+        part('driving-support-computer', root, (x, y, z), boxed('driving', 'right', (x + 12, y, z), [(0, 108, 18, 16)], label='unread-code'), out=[0, -0.05, -0.24])
+        part('transmission-computer', root, (x + 45, y - 60, z), boxed('transmission', 'right', (x + 53, y - 74, z), [(0, 78, 17, 12)], label='unread-code'), out=[0.05, -0.05, -0.2])
+        part('gateway-computer', root, (x + 45, y + 60, z), boxed('gateway', 'right', (x + 52, y + 74, z + 14), [(0, 42, 15, 8)], label=[('computer-gateway', 0, -14)]), out=[0.05, 0.02, -0.2])
         part('headlamp-level-computer', root, (-596, 921, 950), leveling(), out=[0, 0, -0.1])
         part('wiper-relay', root, (-184, 858, 903), wiper_relay(), out=[0, 0, -0.1])
-        part('smart-key-computer', root, (-658, 762, 861), boxed('smart', 'right', (-648, 766, 861), [(0, 82, 16, 14)], label=(50, 34), seed=81), out=[0.05, 0, -0.1])
-        part('immobilizer-computer', root, (248, 880, 1002), boxed('immobilizer', 'rear', (248, 866, 1006), [(0, 36, 14, 6)], label=(36, 24), seed=82), out=[0, 0, -0.1])
+        part('smart-key-computer', root, (-658, 762, 861), boxed('smart', 'right', (-648, 766, 861), [(0, 82, 16, 14)], label=[('computer-key', 0, -4)]), out=[0.05, 0, -0.1])
+        part('immobilizer-computer', root, (248, 880, 1002), boxed('immobilizer', 'rear', (248, 866, 1006), [(0, 36, 14, 6)], label=[('unread-code', 0, 0, 40)]), out=[0, 0, -0.1])
         part('key-receiver', root, (581, 1216, -1554), receiver(), out=[-0.1, 0, 0])
         part('airbag-computer', root, (8, 445, 742), airbag_computer(), out=[0, 0.1, 0])
         part('airbag-cutoff-switch', root, (-649, 844, 699), cutoff_switch(), out=[-0.06, 0, 0])

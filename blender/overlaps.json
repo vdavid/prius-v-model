@@ -366,5 +366,29 @@
 		],
 		"most": 2,
 		"why": "The gasket between both flanges, drawn as a part of the manifold, is pressed into the cooler's"
+	},
+	{
+		"pair": [
+			"front-camera",
+			"windshield-camera$"
+		],
+		"most": 17,
+		"why": "The camera is under that cover, which is drawn as a solid block"
+	},
+	{
+		"pair": [
+			"air-fuel-sensor$",
+			"exhaust-manifold$"
+		],
+		"most": 6,
+		"why": "Its nose is screwed into a port that isn't drawn"
+	},
+	{
+		"pair": [
+			"oxygen-sensor$",
+			"front-pipe$"
+		],
+		"most": 6,
+		"why": "Its nose is screwed into a port that isn't drawn"
 	}
 ]
