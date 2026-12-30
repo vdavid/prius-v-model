@@ -119,7 +119,7 @@ def main():
         known = json.load(file)
     found, used = [], set()
     by_name = {one.name: one for one in solids}
-    for hose, port in [(hose, port) for name, (_, ports) in said.items() if not only or name in only for hose, all_of in ports.items() for port in all_of]:
+    for name, hose, port in [(name, hose, port) for name, (_, ports) in said.items() if not only or name in only for hose, all_of in ports.items() for port in all_of]:
         # A port of an assembly that isn't here can't be looked at.
         if port not in by_name and name in neighbors:
             continue

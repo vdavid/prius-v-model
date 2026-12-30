@@ -103,7 +103,7 @@ def case():
         slab(g, BLACK, [(0, 0), (11, 0), (0, -22)], 1.8, AIR @ frame((x, -fy + 6, -7), (0, -1, 0), (0, 0, 1)), bevel=0.2)
     way = INLET[-1] - INLET[-2]
     start = Vector(INLET[-1])
-    revolve(g, BLACK, [(38.5, -26), (41, -26), (41, 60), (38.5, 60)], toward(start, way), 36)
+    revolve(g, BLACK, [(38.5, -13), (41, -13), (41, 60), (38.5, 60)], toward(start, way), 36)
     # Catches for the two clips, the rear hooks, three ears, and the long arm to the rear left.
     for side in (1, -1):
         box(catch := Geo(), BLACK, *sorted((side * fx, side * (fx + 6))), CLIP_Y - 11, CLIP_Y + 11, -14, -5, 1)
@@ -173,7 +173,7 @@ SENSOR = AIR @ toward((-97, DUCT['y'] + DUCT['r'] + 3, DUCT['z']), (0, 1, 0), (1
 
 # ---------------------------------------------------------------- From the air box to the throttle
 
-THROTTLE = size((-168, 582, 440), 'guessed', 'below the small silencer, where the manifold\'s arm ends: no photo shows it in place')
+THROTTLE = size((-163, 576, 434), 'guessed', 'below the small silencer, where the manifold\'s arm ends: no photo shows it in place')
 
 
 def duct(points, radii, mat, wall=3.5, n=28, extra=0):
@@ -198,7 +198,7 @@ def duct(points, radii, mat, wall=3.5, n=28, extra=0):
 
 _exit = AIR @ Vector((-112, DUCT['y'], DUCT['z']))
 _way = (AIR.to_3x3() @ Vector((-1, 0, 0))).normalized()
-ELBOW = [_exit, _exit + _way * 24, Vector((-150, 822, 374)), Vector((-170, 804, 386)), Vector((-172, 782, 404)), Vector((-170, 764, 418))]
+ELBOW = [_exit, _exit + _way * 24, Vector((-150, 822, 374)), Vector((-165, 804, 386)), Vector((-166, 782, 404)), Vector((-164, 764, 416))]
 
 
 def elbow():
@@ -213,17 +213,17 @@ def elbow():
 
 def silencer():
     """The small black box in the way down (17894)."""
-    g = duct([(-170, 768, 415), (-169, 744, 428), (-168, 720, 436), (-168, 700, 440)], [33, 34, 34, 33], BLACK, 3)
-    pillow(g, GRAIN, toward((0, 0, 0), (0, 1, 0), (1, 0, 0)), fillet([(-150, -486), (-92, -486), (-92, -432), (-150, -432)], 10), 716, 814, edge=8, foot=6)
+    g = duct([(-164, 768, 415), (-164, 744, 424), (-163, 720, 430), (-163, 700, 434)], [33, 34, 34, 33], BLACK, 3)
+    pillow(g, GRAIN, toward((0, 0, 0), (0, 1, 0), (1, 0, 0)), fillet([(-150, -486), (-92, -486), (-92, -432), (-150, -432)], 10), 734, 814, edge=8, foot=6)
     box(g, BLACK, -152, -120, 726, 772, 424, 462, 3, 2)
     return g
 
 
 def lower_hose():
     """The rubber hose down to the throttle (17882), with one fold so that engine and air box can move."""
-    g = duct([(-168, 706, 439), (-168, 690, 440), (-168, 678, 440), (-168, 660, 440), (-168, 632, 440)], [37, 37, 38, 36, 36], 'rubber')
-    for y, r in ((681, 43), (672, 41)):
-        revolve(g, 'rubber', [(35, -5), (r - 1, -3), (r, 0), (r - 1, 3), (35, 5)], toward((-168, y, 440), (0, 1, 0)), 36)
+    g = duct([(-163, 706, 433), (-163, 690, 434), (-163, 678, 434), (-163, 660, 434), (-163, 626, 434)], [36, 36, 36, 36, 36], 'rubber')
+    for y, r in ((664, 40.5), (655, 40.5)):
+        revolve(g, 'rubber', [(35, -5), (r - 1, -3), (r, 0), (r - 1, 3), (35, 5)], toward((-163, y, 434), (0, 1, 0)), 36)
     return g
 
 
@@ -406,8 +406,8 @@ def port_seals():
 
 # ---------------------------------------------------------------- Exhaust gas, back into the intake
 
-EGR = [Vector(p) for p in ((62, 706, 306), (78, 710, 303), (92, 730, 278), (106, 747, 248), (120, 752, 222), (130, 752, 196))]
-VALVE = size((140, 748, 138), 'measured', 'its body and screw in a photo of this car: ± 12')
+EGR = [Vector(p) for p in ((62, 706, 306), (78, 710, 303), (92, 728, 280), (106, 737, 252), (120, 749, 222), (130, 755, 196))]
+VALVE = size((144, 748, 140.5), 'measured', 'its body and screw in a photo of this car: ± 12')
 COOLER = size([(134, 742, 92), (124, 676, -128)], 'guessed', 'behind the valve, toward the exhaust. Its length is by photos, its lean isn\'t known')
 
 
@@ -468,13 +468,13 @@ def egr_cooler():
     return g
 
 
-VENT = [Vector(p) for p in ((-180, 846, 306), (-180, 850, 286), (-181, 846, 262), (-182, 838, 240), (-183, 826, 222))]
+VENT = [Vector(p) for p in ((-180, 846, 306), (-180, 847, 292), (-180, 836, 274), (-181, 822, 256), (-182, 815, 231))]
 
 # ---------------------------------------------------------------- Together
 
 # Meant: hoses over their pipes, bolts in their threads, the filter between both halves, and the sensor in its tube.
 MEANT = [('air-hose-elbow', 'look-air-box-lid'), ('air-hose-elbow', 'air-silencer-small$'), ('air-hose-elbow', 'crankcase-hose$'), ('air-hose-lower', 'air-silencer-small$'), ('air-hose-lower', 'throttle-body$'), ('air-hose-clamp-', 'air-hose-'), ('air-hose-clamp-', 'air-silencer-small$'), ('air-hose-clamp-throttle', 'throttle-body$'), ('air-hose-clamp-lid', 'look-air-box-lid'), ('air-hose-clamp-lid', 'air-flow-sensor$'),
-         ('air-inlet', 'air-box-case'), ('air-filter', 'air-box-case'), ('air-filter', 'look-air-box-lid'), ('air-flow-sensor$', 'look-air-box-lid'), ('air-flow-sensor$', 'air-hose-elbow'), ('air-flow-sensor-bolt', ''), ('air-box-clip', ''), ('look-air-box-clip', ''), ('look-throttle-plate', 'throttle'), ('look-air-box-lid', 'air-box-case'), ('crankcase-hose$', 'look-air-box-lid'), ('crankcase-hose$', 'head-cover$'), ('crankcase-hose-clamp', ''),
+         ('air-inlet', 'air-box-case'), ('intake-manifold$', 'throttle-body$'), ('air-filter', 'air-box-case'), ('air-filter', 'look-air-box-lid'), ('air-flow-sensor$', 'look-air-box-lid'), ('air-flow-sensor$', 'air-hose-elbow'), ('air-flow-sensor-bolt', ''), ('air-box-clip', ''), ('look-air-box-clip', ''), ('look-throttle-plate', 'throttle'), ('look-air-box-lid', 'air-box-case'), ('crankcase-hose$', 'look-air-box-lid'), ('crankcase-hose$', 'head-cover$'), ('crankcase-hose-clamp', ''), ('crankcase-hose-clamp', 'head-cover$'),
          ('intake-manifold-seal', ''), ('egr-pipe', 'egr-valve'), ('egr-pipe', 'intake-manifold$'), ('egr-cooler', 'egr-valve'), *((f'{one}-bolt', '') for one in ('air-box', 'air-inlet', 'intake-manifold', 'throttle-body', 'air-flow-sensor', 'egr-pipe', 'egr-valve'))]
 
 
@@ -497,10 +497,10 @@ def build():
     part('air-hose-elbow', root, ELBOW[2], elbow(), out=[-0.05, 0.3, 0])
     part('air-hose-clamp-lid', root, ELBOW[1], band(ELBOW[1] - _way * 11, _way, 37.6, (0, 0.2, 1)), out=[0.02, 0.36, 0])
     part('air-hose-clamp-elbow', root, ELBOW[-1], band(ELBOW[-1] + Vector((0, 11, -7)), ELBOW[-2] - ELBOW[-1], 37.4, (0.6, 0.2, 0.8)), out=[-0.05, 0.23, 0.03])
-    part('air-silencer-small', root, (-168, 740, 440), silencer(), out=[-0.05, 0.17, 0.05])
-    part('air-hose-lower', root, (-168, 680, 440), lower_hose(), out=[-0.05, 0.1, 0.05])
-    part('air-hose-clamp-upper', root, (-168, 698, 440), band((-168, 698, 440), (0, 1, 0), 37.2, (0.3, 0, 1)), out=[-0.05, 0.13, 0.07])
-    part('air-hose-clamp-throttle', root, (-168, 640, 440), band((-168, 639, 440), (0, 1, 0), 36.4, (0.3, 0, 1)), out=[-0.05, 0.07, 0.07])
+    part('air-silencer-small', root, (-163, 740, 434), silencer(), out=[-0.05, 0.17, 0.05])
+    part('air-hose-lower', root, (-163, 680, 434), lower_hose(), out=[-0.05, 0.1, 0.05])
+    part('air-hose-clamp-upper', root, (-163, 698, 434), band((-163, 701, 432.5), (0, 1, 0), 36, (0.3, 0, 1)), out=[-0.05, 0.13, 0.07])
+    part('air-hose-clamp-throttle', root, (-163, 640, 434), band((-163, 639, 434), (0, 1, 0), 36.4, (0.3, 0, 1)), out=[-0.05, 0.07, 0.07])
     part('air-inlet', root, (-300, 740, 460), inlet(), out=[-0.14, 0.14, 0.1])
     part('crankcase-hose', root, VENT[2], hose(Geo(), VENT, 24, 3.5), out=[-0.05, 0.36, -0.08])
     clamps('crankcase-hose-clamp', root, VENT, 'spring-clamp-9613641901', 8)

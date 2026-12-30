@@ -658,11 +658,12 @@ def shaft_parts(side):
     a, b = C(*P['shaftInner'][side]), pt('shaftOuter')
     way, whole = (b - a).normalized(), (b - a).length
     line, inner, can = upright(a, way), upright(a, OUT), CAN / 2
-    # The can with three tracks, and its stub into the transaxle.
+    # The can with three tracks, and its stub into the transaxle: where the seal runs (50 and 40 mm by its maker), then thinner, then its splines.
+    seal, neck, end = (25, -62.5, 118) if side == 'left' else (20, -68, 128)
     outline = [polar(can if abs(d) < 34 else can - 5.5, 120 * k + d) for k in range(3) for d in (-60, -40, -30, -15, 0, 15, 30, 40)]
     geo = slab(Geo(), STEEL, outline, 70, inner @ T(0, 0, -36), [[p * 0.88 for p in outline]], 1)
-    revolve(geo, STEEL, [(0, -32), (can - 6, -32), (can - 6, -40), (34, -40), (24, -45), (20, -48), (20, -84), (13.6, -86), (13.6, -116), (12, -118), (0, -118)], inner, 40)
-    ring = revolve(Geo(), BLACK, [(can - 8, -41.6), (can + 3, -41.6), (can + 4, -37), (can + 1, -37), (can + 1, -40), (can - 8, -40)], inner, 40)
+    revolve(geo, STEEL, [(0, -32), (can - 6, -32), (can - 6, -40), (34, -40), (28, -44), (seal, -48), (seal, neck), (17.6, neck - 2), (17.6, -84), (13.6, -86), (13.6, 2 - end), (12, -end), (0, -end)], inner, 40)
+    ring = revolve(Geo(), BLACK, [(can - 8, -41.6), (can - 1, -41.6), (can + 1, -39.6), (can + 1, -36.4), (can + 0.2, -36.4), (can - 1, -40), (can - 8, -40)], inner, 40)
     start, end = 118 if side == 'left' else 130, whole - 116
     body = [(12.5, start), (13, start + 6), (12, end - 60), (12.5, end)] if side == 'left' else [(12.5, start), (21, start + 20), (21, end - 24), (12.5, end)]
     shaft = lathe(Geo(), BLACK, [(11, -14), (12, -12), (12, start - 6), *body, (12.5, whole - 14), (11, whole - 12)], line, 28)
@@ -967,6 +968,7 @@ def rear_side(root):
 
 # What touches or goes into each other on purpose, by the start of their names: for blender/clash.py.
 MEANT = [
+    ('look-steering-rack-bolt', 'look-steering-rack-nut'), ('look-rear-axle-arm', 'rear-caliper-bracket'),
     # Threads, pins, and presses.
     ('front-subframe', 'look-subframe'), ('front-subframe', 'look-steering-rack-'), ('front-subframe', 'look-front-lower-arm-'), ('steering-rack-housing', 'look-steering-rack-bolt'), ('front-subframe', 'front-stabilizer-clamp'),
     ('look-steering-rack', 'look-steering-rack-end'), ('look-steering-rack', 'look-steering-pinion'), ('look-steering-rack', 'steering-rack-housing'), ('look-steering-pinion', 'steering-'), ('steering-lower-shaft', 'look-'),

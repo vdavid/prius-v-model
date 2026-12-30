@@ -33,14 +33,6 @@
 	},
 	{
 		"pair": [
-			"egr-valve$",
-			"heater-hose-egr-front$"
-		],
-		"most": 1.5,
-		"why": "Open: the valve's place is ± 12, and the hose sits on the cooler's pipe right beside it"
-	},
-	{
-		"pair": [
 			"inverter-radiator$",
 			"condenser$"
 		],
@@ -62,5 +54,53 @@
 		],
 		"most": 1.5,
 		"why": "The pipe's bead presses into the rubber"
+	},
+	{
+		"pair": [
+			"heater-core$",
+			"heater-hose-in$"
+		],
+		"most": 2,
+		"why": "The heater core's pipes have a bead that presses into the rubber"
+	},
+	{
+		"pair": [
+			"heater-core$",
+			"heater-hose-out$"
+		],
+		"most": 2,
+		"why": "The heater core's pipes have a bead that presses into the rubber"
+	},
+	{
+		"pair": [
+			"brake-fluid-tank$",
+			"front-spring-seat"
+		],
+		"most": 3.8,
+		"why": "Open: the tank’s lower left corner is ± 8 by photos of the bay, and the strut’s top ± 10 by the wheel’s geometry. No source says which one is off"
+	},
+	{
+		"pair": [
+			"brake-fluid-tank$",
+			"front-strut-bearing"
+		],
+		"most": 2.0,
+		"why": "Open: the same corner"
+	},
+	{
+		"pair": [
+			"transaxle-case$",
+			"drive-shaft-left-dust-ring"
+		],
+		"most": 2.2,
+		"why": "Open: the inner joint’s place along the shaft is ± 20, and the case’s bulge around the counter shaft ± 5"
+	},
+	{
+		"pair": [
+			"brake-tank-bracket$",
+			"brake-fluid-tank$"
+		],
+		"most": 1.7,
+		"why": "The tank stands on it"
 	}
 ]

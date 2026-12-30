@@ -70,6 +70,9 @@ DRIVE = size((184, 210.4), 'measured', 'section: counter gears')
 PINION = size((147, 180.4), 'measured', 'section: final gears')
 MIDDLE = size(116.6, 'measured', 'section: the differential\'s pin')
 BEARINGS = size({'generator': (77.5, 140), 'motor': (256.5, 370), 'ring': (159, 220), 'counter': (132.7, 226), 'final': (52.5, 180)}, 'measured', 'section')
+# Where each begins, its bore, and its outside. The bores are in Toyota's numbers (90311-40037, 90311-50045), and are what the joints' maker says.
+# Places and outsides are guesses: right outside the bearings, so that the joints have room before the case.
+SEALS, SEAL = size({'right': (26, 40, 58), 'left': (191, 50, 70)}, 'guessed', 'see above'), 8
 DAMPER = size(36.4, 'measured', 'section')
 JOINT = size(169, 'measured', 'section: where the case parts')
 COVER = size(341, 'measured', 'section: the rear cover')
@@ -446,7 +449,7 @@ def final_gear():
     # The case: necks for the bearings, a flange, and a ball around the small gears, open on two sides.
     m, wall = MIDDLE, 51
     flange = [(57, web - 11.2), (82, web - 11.2), (82, web - 25), (62, web - 27)]
-    left = [(18.2, web + 22), (25, web + 22), (25, web - 1), (34, web - 2), (40, web - 11.2)]
+    left = [(18.2, web + 18.5), (25, web + 18.5), (25, web - 1), (34, web - 2), (40, web - 11.2)]
     right = [(25, m - 77), (18.2, m - 77)]
     shell = [(wall * math.cos(t), m + wall * math.sin(t)) for t in [math.radians(d) for d in (38, 25, 10, 0, -10, -25, -40, -52)]]
     inside = [(43 * math.cos(t), m + 43 * math.sin(t)) for t in [math.radians(d) for d in (-62, -45, -25, 0, 25, 45, 62)]]
@@ -569,7 +572,7 @@ PIPE_LONG = L['coolant']['pipeLong']
 FRONT = [(126, 208), (190, 208), (204, 222), (204, 318), (194, 328), (146, 328), (126, 306)]
 SIDE = [(334, 284), (396, 284), (396, 432), (384, 445), (290, 445), (280, 434), (280, 392), (334, 338)]
 FRONT_BOLTS = [(136, 218), (194, 224), (194, 271), (194, 318), (136, 290), (154, 317)]
-SIDE_BOLTS = [(344, 294), (386, 294), (386, 330), (386, 385), (384, 431), (347, 435), (291, 434), (290, 400), (328, 356), (344, 325)]
+SIDE_BOLTS = [(344, 294), (386, 294), (386, 326), (386, 358), (384, 431), (347, 435), (291, 434), (290, 400), (328, 356), (344, 325)]
 
 
 # Where the coolant runs in the castings, in the bay's millimeters: x, y, and z from and to. Nobody shows them open, so they're a guess that fits:
@@ -654,7 +657,7 @@ def case():
     c, f = COUNTER, FINAL
     wide = 150
     outside = [solid(156, 0.5, 24), solid(143, 10, 130, O, 138), solid(138, 125, 250), solid(142, 245, COVER),
-               solid(104, 116, 242, c), solid(122, 134, 193, f), solid(100, 105, 140, f, 118), solid(66, 24, 110, f, 92), solid(58, 8, 60, f), solid(100, 188, 200, f, 60), solid(57, 190, 214, f)]
+               solid(100, 116, 213, c), solid(100, 212.5, 225, c, 54), solid(50, 224, 242, c), solid(122, 134, 193, f), solid(100, 105, 140, f, 118), solid(66, 24, 110, f, 92), solid(58, SEALS['right'][0] - 2, 60, f), solid(100, 188, 197, f, 60), solid(57, 190, SEALS['left'][0] + SEAL + 1, f)]
     # A round bell outside, with ears for the engine's bolts, and the tank above that catches the oil.
     outside += [solid(13, 0.5, 34, (x, y), 9, 20) for x, y in bolt_circle(12, 160, 0.2)]
     tank = Geo()
@@ -673,7 +676,7 @@ def case():
     outside += pads()
     # The rooms inside. What's left between them are the walls that hold the bearings.
     rooms = [solid(138, -5, 52), solid(131, 57, 126), solid(23, 40, 150), solid(35.5, 128, 150), solid(90, 145.5, 236), solid(80, 143, 150, O),
-             solid(93, 119.5, 236, c), solid(116, 139.5, 187.5, f), solid(89, 146, 164, f + (c - f) * 0.45), solid(58, 60, 150, f), solid(43.4, 44, 200, f), solid(30, 0, 230, f),
+             solid(91, 119.5, 211.2, c), solid(91, 211, 221, c, 44), solid(42, 221, 236, c), solid(116, 139.5, 187.5, f), solid(89, 146, 164, f + (c - f) * 0.45), solid(58, 60, 150, f), solid(43.4, 44, 200, f), solid(30, 0, 230, f), solid(SEALS['left'][2] / 2, 190, 230, f), solid(SEALS['right'][2] / 2, 0, SEALS['right'][0] + SEAL + 1, f),
              solid(137, 241.5, 350), solid(60.4, 230, 246), solid(26.4, 226, 262), solid(48, 246, 250), solid(38, 122.6, 141, c), solid(38, 217, 237, c)]
     inner = Geo()
     slab(inner, 'aluminum-cast', [(80, -70), (172, -56), (176, 36), (146, 72), (80, 64)], 82, Matrix.Translation((0, 0, 135)), (), 2)
@@ -700,7 +703,7 @@ def case():
 # Around the edge where the two castings meet: outside both rooms, all along their outline.
 def _parting():
     spots = []
-    hull = [(O, 150), (COUNTER, 112), (FINAL, 131)]
+    hull = [(O, 150), (COUNTER, 112), (FINAL, 126)]
     for k in range(48):
         a = 2 * math.pi * k / 48
         way = Vector((math.cos(a), math.sin(a), 0))
@@ -811,8 +814,9 @@ def build():
     node('transaxle-case-bolts', top, at(0, 0, 192).translation, case_bolts(), out=out(0.8))
     node('transaxle-cover-bolts', top, at(0, 0, 354).translation, cover_bolts(), out=out(1.02))
     node('input-shaft-seal', top, at(0, 0, 53).translation, seal(O, 50, 26.4, 45, 7), out=out(-0.4))
-    node('differential-seal-right', top, shaft(FINAL, 16).translation, seal(FINAL, 12, 36, 60, 9), out=out(-0.6))
-    node('differential-seal-left', top, shaft(FINAL, 210).translation, seal(FINAL, 206, 36, 60, 9), out=out(0.75))
+    for side, way in (('right', -0.6), ('left', 0.75)):
+        z, bore, outer = SEALS[side]
+        node(f'differential-seal-{side}', top, shaft(FINAL, z + SEAL / 2).translation, seal(FINAL, z, bore, outer, SEAL), out=out(way))
 
     part('transaxle-coolant-cover-lower', top, (LOWER['plug'][0], LOWER['at'], LOWER['plug'][1]), cover_lower(), out=[0, -0.12, 0])
     part('transaxle-coolant-cover-generator', top, PIPES['in'], cover_front(FRONT, FRONT_ROOM, FRONT_BOLTS, 345, ('in', 'to-motor')), out=[0, 0, 0.12])
