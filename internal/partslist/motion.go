@@ -164,7 +164,8 @@ func (l *List) checkMotion(seen map[string]string, say sayer) {
 			say(where, "no why")
 		}
 		joint := func(field, id string, kinds ...string) {
-			j, ok := joints[id]
+			// The list has the left side's joints only. An `@right` is the same one on the other side.
+			j, ok := joints[strings.TrimSuffix(id, "@right")]
 			if !ok {
 				say(where, "%s: joint %q doesn't exist", field, id)
 			} else if len(kinds) > 0 && !slices.Contains(kinds, j.Kind) {
@@ -291,7 +292,7 @@ func (l *List) checkMotion(seen map[string]string, say sayer) {
 			}
 		case "mean":
 			for _, id := range c.Inputs {
-				joint("inputs", strings.TrimSuffix(id, "@right"))
+				joint("inputs", id)
 			}
 			joint("output", c.Output)
 			sets(c.Output)

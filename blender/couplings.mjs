@@ -115,6 +115,9 @@ const RULES = {
 
 /** What to take for granted when nobody says, in this order: straight ahead, then a car that stands, then an engine that's off. */
 const GIVEN = [
+	// One wheel alone says how fast the car goes, so the other one keeps up.
+	(one, know) => one.type === 'differential' && know.get(one.carrier) === undefined && know.get(one.left) !== undefined && know.set(one.right, know.get(one.left)),
+	(one, know) => one.type === 'differential' && know.get(one.carrier) === undefined && know.get(one.right) !== undefined && know.set(one.left, know.get(one.right)),
 	(one, know) => one.type === 'differential' && know.get(one.carrier) !== undefined && know.get(one.left) === undefined && know.get(one.right) === undefined && know.set(one.left, know.get(one.carrier)),
 	(one, know) => one.type === 'planetary' && [one.sun, one.carrier].some((id) => know.get(id) !== undefined) && know.get(one.ring) === undefined && know.set(one.ring, 0),
 	(one, know) => one.type === 'planetary' && know.get(one.ring) !== undefined && know.get(one.carrier) === undefined && know.set(one.carrier, 0)

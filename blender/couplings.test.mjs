@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { broken, crankSlider, follow, lookUp } from './couplings.mjs';
+import { broken, couplings, crankSlider, follow, lookUp } from './couplings.mjs';
 import { onPath, place } from './motions.mjs';
 
 const near = (value, wanted, off = 1e-6) => assert.ok(Math.abs(value - wanted) <= off, `${value} is not ${wanted} +- ${off}`);
@@ -30,6 +30,22 @@ test('what nobody says: straight ahead, a car that stands, an engine that is off
 	const pushed = follow({ ring: 40 }, { all: gears });
 	assert.deepEqual([pushed.carrier, pushed.left, pushed.right], [0, 10, 10]);
 	assert.equal(follow({ carrier: 108 }, { all: gears }).ring, 0);
+	for (const one of ['left', 'right']) near(follow({ [one]: 10 }, { all: gears }).ring, 40);
+});
+
+test("in the car's own list, either front wheel drives everything up to both motors, and in a bend each has its own speed", () => {
+	const speeds = true;
+	for (const wheel of ['front-hub-turn', 'front-hub-turn@right']) {
+		const now = follow({ [wheel]: 420 }, { speeds });
+		for (const id of ['front-hub-turn', 'front-hub-turn@right', 'side-gear-right-turn', 'drive-shaft-right-spin', 'differential-turn']) near(now[id], 420);
+		// Toyota's 3.703 from the ring gear, and 2.636 more to the motor, backward.
+		near(now['ring-gear-turn'], 420 * 3.703, 2);
+		near(now['motor-sun-turn'], -420 * 3.703 * 2.636, 5);
+	}
+	const bend = follow({ 'front-hub-turn': 400, 'front-hub-turn@right': 440 }, { speeds });
+	near(bend['differential-turn'], 420);
+	near(bend['drive-shaft-right-spin'], 440);
+	assert.deepEqual(broken(bend, { speeds, all: couplings() }), []);
 });
 
 test('a piston beside the crank keeps its rod as long as it is', () => {
