@@ -21,6 +21,9 @@ const usage = `Usage, from the repo's root:
   go run ./cmd/source find <regexp> [id]     every matching line, with the source and the PDF page (not the printed number)
   go run ./cmd/source text <id> <page>       one page's text
   go run ./cmd/source look <id> <page>       draws one page, for tables and figures that the text garbles
+  go run ./cmd/source photo <assembly> <name> <image-url> [page-url]
+                                             fetches a photo once into private/photos/<assembly>/, and notes where it's from
+  go run ./cmd/source images <page-url>      lists a page's pictures, for photo
 Needs pdftotext and pdftoppm (Homebrew's poppler).
 `
 
@@ -42,6 +45,10 @@ func run(args []string) error {
 	switch {
 	case args[0] == "fetch" && len(args) == 3:
 		return fetch(args[1], args[2])
+	case args[0] == "photo" && (len(args) == 4 || len(args) == 5):
+		return photo(args[1], args[2], args[3], strings.Join(args[4:], ""))
+	case args[0] == "images" && len(args) == 2:
+		return images(args[1])
 	case args[0] == "find":
 		id := "*"
 		if len(args) > 2 {
@@ -84,29 +91,9 @@ func fetch(id, address string) error {
 		fmt.Println(id, "is here already")
 		return nil
 	}
-	robots, status, err := get(u.Scheme + "://" + u.Host + "/robots.txt")
+	data, err := permitted(u)
 	if err != nil {
 		return err
-	}
-	switch {
-	case status == http.StatusOK:
-	case status == http.StatusNotFound || status == http.StatusGone:
-		robots = nil // no rules
-	case status == http.StatusUnauthorized || status == http.StatusForbidden:
-		return fmt.Errorf("robots.txt answered %d, so stay out. RFC 9309 would allow it, and we don't: never try another way", status)
-	default:
-		return fmt.Errorf("robots.txt answered %d, so try later", status)
-	}
-	if !allowed(string(robots), u.RequestURI()) {
-		return errors.New("robots.txt closes this address, so leave it")
-	}
-	time.Sleep(2 * time.Second)
-	data, status, err := get(address)
-	if err != nil {
-		return err
-	}
-	if status != http.StatusOK {
-		return fmt.Errorf("the site answered %d. If it's 401, 403, or 429, it doesn't want us: never try another way", status)
 	}
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
@@ -136,6 +123,35 @@ func fetch(id, address string) error {
 	}
 	fmt.Printf("%s: %s, %d bytes, %d pages\n", id, name, len(data), len(pages))
 	return nil
+}
+
+// permitted fetches one address if robots.txt allows it, and never tries another way when a site says no.
+func permitted(u *url.URL) ([]byte, error) {
+	robots, status, err := get(u.Scheme + "://" + u.Host + "/robots.txt")
+	if err != nil {
+		return nil, err
+	}
+	switch {
+	case status == http.StatusOK:
+	case status == http.StatusNotFound || status == http.StatusGone:
+		robots = nil // no rules
+	case status == http.StatusUnauthorized || status == http.StatusForbidden:
+		return nil, fmt.Errorf("robots.txt answered %d, so stay out. RFC 9309 would allow it, and we don't: never try another way", status)
+	default:
+		return nil, fmt.Errorf("robots.txt answered %d, so try later", status)
+	}
+	if !allowed(string(robots), u.RequestURI()) {
+		return nil, errors.New("robots.txt closes this address, so leave it")
+	}
+	time.Sleep(2 * time.Second)
+	data, status, err := get(u.String())
+	if err != nil {
+		return nil, err
+	}
+	if status != http.StatusOK {
+		return nil, fmt.Errorf("the site answered %d. If it's 401, 403, or 429, it doesn't want us: never try another way", status)
+	}
+	return data, nil
 }
 
 func get(address string) ([]byte, int, error) {

@@ -36,6 +36,15 @@ Read online, with nothing kept:
 - **`weber-p410`**: WeberAuto's 83-minute teardown of a P410, with subtitles. The best way to see how it goes together. <https://www.youtube.com/watch?v=5lg6yC5_-Bs>
 - **`epa-2016`**: the US EPA's draft technical assessment, EPA-420-D-16-900, on engine technology. Only a search excerpt was read, so the page is missing. <https://downloads.regulations.gov/EPA-HQ-OAR-2015-0827-9579/attachment_12.pdf>
 
+## Photos of parts
+
+`go run ./cmd/source images <page>` lists a page's pictures, and `photo <assembly> <name> <picture> [page]` fetches one, if robots.txt allows it.
+
+- **`autoparts-24.com`**: used parts of European cars, by Toyota number (`/oem/47730-42091/`), often with four sides. The best for castings.
+- **`ws-autoteile.com`**: makers' photos. `parts sizes` has already read the pages, so search `private/sizes/pages/` for `/img/`.
+- **`priuschat.com`**: owners' repairs, American cars.
+- **Refuse us, so leave them**: pictures of Toyota dealers on `s3.amazonaws.com`, `customwheeloffset.com`. `factorywheelreplacement.com` allows it, and answers 429 after two.
+
 ## 3D models
 
 - **"2012 Toyota Prius V" by Nieve5677**, CC BY 4.0, 1.46 million triangles, 17 materials: the only one of this body. <https://sketchfab.com/3d-models/5fe40140c80a44c2a14a2c7d2028cc22>. The uploader has many detailed cars and gives no origin, so the license may not be theirs to give. Use it to look at, and don't build on it before that's clear.
