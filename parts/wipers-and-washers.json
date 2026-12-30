@@ -544,11 +544,44 @@
       "id": "rear-wiper",
       "name": "Rear wiper",
       "catalog_sections": ["8502"],
-      "status": "listed",
+      "status": "modeled",
       "parts": [
         {
+          "id": "rear-wiper-motor",
+          "name": "Rear wiper motor, with its gears and plate",
+          "kind": "sealed-units",
+          "parent": "rear-wiper",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "85130-47080", "source": "catalog"},
+          "catalog_groups": ["85110R"],
+          "nodes": ["rear-wiper-motor", "rear-wiper-motor-bracket"],
+          "accuracy": "shaped",
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "by-number/85130-47080/c-1.jpg",
+            "view": [188, 8, 0],
+            "why": "The plate is flatter than the real one, whose three arms are narrow troughs with ridged edges. Housing, can, and black box have the right shape and order"
+          },
+          "missing": ["Its exact place: the shaft's is read off photos, how deep it sits isn't", "How far it turns"]
+        },
+        {
+          "id": "rear-wiper-grommet",
+          "name": "Rubber around the rear wiper’s shaft",
+          "kind": "seals-and-gaskets",
+          "parent": "rear-wiper",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "85143-72010", "source": "catalog"},
+          "catalog_groups": ["85143R"],
+          "nodes": ["rear-wiper-grommet"],
+          "accuracy": "rough",
+          "missing": ["A photo of it"]
+        },
+        {
           "id": "rear-wiper-arm",
-          "name": "Rear wiper arm with its blade",
+          "name": "Rear wiper arm",
           "kind": "mechanisms",
           "parent": "rear-wiper",
           "quantity": {"value": 1, "source": "body-photos"},
@@ -560,14 +593,142 @@
               "id": "rear-wiper-turn",
               "node": "rear-wiper-arm",
               "joint": "turn",
-              "to": "tailgate-panel",
+              "to": "rear-wiper-motor",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Square to the glass"},
-              "limits": {"min": 0, "max": 140, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye, from how such parts open"}
+              "limits": {
+                "min": 0,
+                "max": 140,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "By eye. No source says how far it sweeps; at 140 the whole blade is still on the glass"
+              }
+            },
+            {
+              "id": "rear-wiper-arm-press",
+              "node": "rear-wiper-arm-press",
+              "joint": "turn",
+              "to": "rear-wiper-motor",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Its hinge pin. The mount above it holds the slant"},
+              "limits": {
+                "min": -5,
+                "max": 1,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "The arm’s spring keeps the blade on the glass. Worked out on the model’s rear window"
+              }
+            },
+            {
+              "id": "rear-wiper-arm-lift",
+              "node": "rear-wiper-arm-outer",
+              "joint": "turn",
+              "to": "rear-wiper-motor",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Its hinge pin. The mount above it holds the slant"},
+              "limits": {"min": 0, "max": 60, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Up from the glass, by hand, until it stands by itself"}
             }
           ],
-          "nodes": ["rear-wiper-arm"],
+          "nodes": ["rear-wiper-arm", "rear-wiper-shaft", "rear-wiper-arm-press", "rear-wiper-arm-outer"],
+          "accuracy": "shaped",
+          "missing": ["How far it sweeps"],
+          "look": {"grade": "good", "by": "builder", "photo": "by-number/85241-42060/a-1.jpg", "view": [184, 8, 0], "why": "The curve of its back is flatter than the real one's"}
+        },
+        {
+          "id": "rear-wiper-nut",
+          "name": "Nut of the rear wiper’s arm",
+          "kind": "fasteners",
+          "parent": "rear-wiper",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90179-06158", "source": "catalog"},
+          "nodes": ["rear-wiper-nut"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "rear-wiper-cap",
+          "name": "Cap over the rear wiper’s nut",
+          "kind": "covers-and-trims",
+          "parent": "rear-wiper-arm",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "85292-42010", "source": "catalog"},
+          "catalog_groups": ["85292A"],
+          "nodes": ["rear-wiper-cap"],
+          "accuracy": "shaped",
+          "removal": {"out": [0, 0.05, -0.08], "how": "Pry it up with a small flat screwdriver.", "source": "reasoning"}
+        },
+        {
+          "id": "rear-wiper-blade",
+          "name": "Rear wiper blade",
+          "kind": "covers-and-trims",
+          "parent": "rear-wiper-arm",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "85242-12090", "source": "catalog"},
+          "catalog_groups": ["85220R"],
+          "nodes": ["rear-wiper-blade", "rear-wiper-heel", "rear-wiper-tip"],
           "accuracy": "rough",
-          "missing": ["How far it sweeps"]
+          "missing": ["A photo of this number. Its shape follows the drawing"],
+          "motion": [
+            {
+              "id": "rear-wiper-blade-rock",
+              "node": "rear-wiper-blade",
+              "joint": "turn",
+              "to": "rear-wiper-arm",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Across the blade, through its pin"},
+              "limits": {
+                "min": -2,
+                "max": 2,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "The arm’s spring keeps the blade on the glass. Worked out on the model’s rear window"
+              }
+            },
+            {
+              "id": "rear-wiper-heel-bend",
+              "node": "rear-wiper-heel",
+              "joint": "turn",
+              "to": "rear-wiper-arm",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Across the blade. The rubber’s half toward the shaft bends evenly by this much"},
+              "limits": {
+                "min": -1,
+                "max": 1,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "The arm’s spring keeps the blade on the glass. Worked out on the model’s rear window"
+              }
+            },
+            {
+              "id": "rear-wiper-tip-bend",
+              "node": "rear-wiper-tip",
+              "joint": "turn",
+              "to": "rear-wiper-arm",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Across the blade. The rubber’s outer half bends evenly by this much"},
+              "limits": {
+                "min": -1,
+                "max": 4,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "The arm’s spring keeps the blade on the glass. Worked out on the model’s rear window"
+              }
+            }
+          ]
+        },
+        {
+          "id": "rear-wiper-rubber",
+          "name": "Rubber of the rear wiper blade, with its two steel strips",
+          "kind": "seals-and-gaskets",
+          "parent": "rear-wiper-blade",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "85214-12310", "source": "catalog"},
+          "catalog_groups": ["85214R"],
+          "nodes": ["rear-wiper-rubber-heel", "rear-wiper-rubber-tip"],
+          "accuracy": "rough",
+          "missing": ["Its profile, by eye"]
         }
       ]
     },
