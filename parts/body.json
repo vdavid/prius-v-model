@@ -557,6 +557,26 @@
           "missing": ["Its shape between its edges is by eye"]
         }
       ]
+    },
+    {
+      "id": "mudguards-and-spoiler",
+      "name": "Mudguards and spoiler",
+      "catalog_sections": ["7601"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "roof-spoiler",
+          "name": "Spoiler over the rear window",
+          "parent": "mudguards-and-spoiler",
+          "quantity": {"value": 1, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "76085-47911-C1", "source": "catalog"},
+          "catalog_groups": ["76085"],
+          "nodes": ["spoiler"],
+          "accuracy": "rough",
+          "missing": ["Its shape between its edges is by eye"]
+        }
+      ]
     }
   ]
 }
