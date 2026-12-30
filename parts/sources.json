@@ -11,10 +11,6 @@
     "title": "Toyota Europe press kit, Prius+ 2012: hybrid powertrain with a lithium-ion battery",
     "url": "https://newsroom.toyota.eu/2019-prius-2012-dpl-optimised-full-hybrid-powertrain-featuring-a-new-lithium-ion-battery/"
   },
-  "priuschat-gen4": {
-    "title": "PriusChat: notes from Toyota’s Japanese staff manual, with the seven-seat Prius α’s battery",
-    "url": "https://priuschat.com/threads/gen-4-staff-manual-in-japanese-specs-design-other-info.158155/page-15"
-  },
   "wards-primearth": {"title": "WardsAuto on Primearth, who made the battery", "url": "https://wardsauto.com/news/archive-wards-primearth-aesc-power-players-in-ev-phev-production/788414"},
   "brembo": {
     "title": "Brembo parts catalog, Prius Plus (ZVW40W, ZVW41W)",
@@ -26,7 +22,7 @@
   "denso-plug": {"title": "Shop data for the Denso SC16HR11", "url": "https://spareto.com/products/denso-spark-plug/sc16hr11"},
   "biltema-oil-filter": {"title": "Biltema oil filter 50-2077", "url": "https://www.biltema.se/bil---mc/bilreservdelar/filter/oljefilter/oljefilter-2000029568"},
   "mann-hu6006z": {"title": "Mann HU 6006 z, an oil filter insert", "url": "https://inlinefilters.co.uk/FilterCrossReference/Toyota/04152YZZA6"},
-  "yuasa-s46b24r": {"title": "Yuasa HJ-S46B24R, 12 V battery", "url": "https://autodoc24.nl/yuasa/11410278"},
+  "yuasa-s46b24r": {"title": "Yuasa HJ-S46B24R, 12 V battery", "url": "https://yuasa.com/uk/hj-s46b24r"},
   "om-eu": {"title": "Toyota owner’s manual, Prius+ for Europe 2017 (OM47B79E)"},
   "rm-rear-brake": {
     "title": "Toyota repair manual, Prius v 2012 (US): rear brake",
@@ -73,10 +69,14 @@
   },
   "toyota-club-zr": {"title": "Toyota-Club: the ZR engines", "url": "https://toyota-club.net/files/faq/19-09-30_faq_zr-engine_eng.htm"},
   "tire-code": {"title": "What a tire’s code means (width, sidewall in percent, rim in inches)", "note": "205/60R16: 205 wide, sidewalls of 123, on 406.4 mm."},
-  "rm-hub-2016": {"title": "Toyota repair manual, Prius 2016: front axle hub bolt", "note": "A later Prius, read through a forum’s attachment."},
   "catalog-drawings": {
     "title": "The same catalog’s exploded drawings",
     "url": "https://toyota-epc.aftermarketcatalog.com/vehicle/EU/225510",
     "note": "They count: a number in brackets after a fastener is how many. A black dot means a new one each time. The drawings are Toyota’s and stay in private/."
+  },
+  "ankusi-wheels": {
+    "title": "Ankusi, a wheel maker: fitment data for the Prius Plus, CC BY 4.0",
+    "url": "https://ankusiwheels.com/fitment-guide/toyota-prius-plus",
+    "note": "Read through a search excerpt. Two other fitment sites say the same."
   }
 }

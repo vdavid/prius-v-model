@@ -20,11 +20,12 @@
           "sizes": {
             "rim_diameter": {"value": 406.4, "unit": "mm", "source": "catalog tire-code", "basis": "standard", "why": "16 inches between the bead seats"},
             "rim_width": {"value": 165.1, "unit": "mm", "source": "catalog tire-code", "basis": "standard", "why": "6.5 inches between the flanges"},
-            "bolt_circle": {"value": 114.3, "unit": "mm", "source": "master-sport", "basis": "published", "why": "Written as 114 on the disc; 114.3 is the standard one"},
-            "offset": {"value": null, "why": "Not in the catalog. It’s cast inside the rim"}
+            "bolt_circle": {"value": 114.3, "unit": "mm", "source": "ankusi-wheels", "basis": "published"},
+            "offset": {"value": 39, "unit": "mm", "source": "ankusi-wheels", "basis": "published", "why": "ET39: the mounting face is 39 mm outward of the rim’s middle"},
+            "center_hole": {"value": 60.1, "unit": "mm", "source": "ankusi-wheels", "basis": "published"}
           },
           "accuracy": "none",
-          "missing": ["Offset", "The spokes’ shape: fit photos"],
+          "missing": ["The spokes’ shape: fit photos"],
           "removal": {
             "undo": ["wheel-nut"],
             "out": [0.3, 0, 0],
@@ -67,14 +68,7 @@
           "quantity": {"value": 20, "source": "brembo reasoning", "why": "Five holes in each disc, four wheels"},
           "applies": {"value": "yes", "source": "catalog", "why": "For the alloy wheels: the catalog’s type A, which goes with the 16-inch wheel"},
           "part_number": {"value": "90942-01033", "source": "catalog"},
-          "fastener": {
-            "thread": "M12x1.5",
-            "wrench_mm": 21,
-            "torque_nm": 103,
-            "source": "rm-hub-2016 this-car",
-            "torque_source": "om-eu",
-            "why": "The thread is from a later Prius with the same kind of hub bolt"
-          },
+          "fastener": {"thread": "M12x1.5", "wrench_mm": 21, "torque_nm": 103, "source": "ankusi-wheels this-car", "torque_source": "om-eu"},
           "accuracy": "none",
           "motion": [
             {
@@ -82,7 +76,7 @@
               "joint": "screw",
               "to": "hub-bolt",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Out along the axle, on the car’s left side"},
-              "pitch_mm": {"value": -1.5, "source": "rm-hub-2016", "basis": "published", "why": "Right-hand thread, so it comes out turning backward"},
+              "pitch_mm": {"value": -1.5, "source": "ankusi-wheels", "basis": "published", "why": "Right-hand thread, so it comes out turning backward"},
               "limits": {"min": null, "max": 0, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest. How many turns it takes isn’t counted"}
             }
           ]
@@ -94,7 +88,7 @@
           "quantity": {"value": 20, "source": "brembo reasoning", "why": "Five per wheel"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90942-02049", "source": "catalog"},
-          "fastener": {"thread": "M12x1.5", "source": "rm-hub-2016", "why": "From a later Prius"},
+          "fastener": {"thread": "M12x1.5", "source": "ankusi-wheels"},
           "accuracy": "none",
           "missing": ["Length"],
           "facts": {"new_each_time": {"value": true, "source": "catalog-drawings", "basis": "published"}}
@@ -106,7 +100,10 @@
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "43550-42010", "source": "catalog"},
-          "sizes": {"pilot_diameter": {"value": 62, "unit": "mm", "source": "brembo master-sport", "basis": "published", "why": "What centers the disc"}},
+          "sizes": {
+            "disc_pilot_diameter": {"value": 62, "unit": "mm", "source": "brembo master-sport", "basis": "published", "why": "What centers the disc"},
+            "wheel_pilot_diameter": {"value": 60.1, "unit": "mm", "source": "ankusi-wheels", "basis": "published", "why": "What centers the wheel, further out"}
+          },
           "accuracy": "none",
           "missing": ["Depth and flange"],
           "motion": [
@@ -126,7 +123,10 @@
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "42450-47050", "source": "catalog"},
-          "sizes": {"pilot_diameter": {"value": 62, "unit": "mm", "source": "brembo master-sport", "basis": "published", "why": "What centers the disc"}},
+          "sizes": {
+            "disc_pilot_diameter": {"value": 62, "unit": "mm", "source": "brembo master-sport", "basis": "published", "why": "What centers the disc"},
+            "wheel_pilot_diameter": {"value": 60.1, "unit": "mm", "source": "ankusi-wheels", "basis": "published", "why": "What centers the wheel, further out"}
+          },
           "accuracy": "none",
           "missing": ["Depth and flange"],
           "motion": [
