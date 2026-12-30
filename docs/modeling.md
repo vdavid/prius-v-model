@@ -1,0 +1,74 @@
+# Modeling an assembly
+
+How to get from an empty folder to a checked 3D assembly, and what the first one (`assemblies/hybrid-battery`) taught us. The tools are in `blender/`, with [their own page](../blender/CLAUDE.md). What a part is, and how it moves, is in the parts list: see [format.md](format.md).
+
+**Learned something that saves the next agent time? Change this page, and put a helper that a second assembly needs into `blender/kit.py`.** Remove what turns out wrong.
+
+## The shortest path
+
+1. **Read the parts list** for the assembly: its parts, node names, published sizes, and motions.
+2. **Collect photos** into the gitignored `private/photos/<assembly>/`. Look at each once, at full size, and write down what it shows. See "Photos" below.
+3. **Copy the battery's five files** as a pattern: `build.py`, `shots.mjs`, `photos.mjs`, `<name>.test.mjs`, `CLAUDE.md`. Start `photos.mjs` with the points you can read off at least two photos, and run `node blender/photos.mjs <assembly>`. That gives sizes with an error each, before anything is drawn.
+4. **Write all of `build.py` in one go**, rough where you don't know: first the sizes with their grades, then a function per part, then the tree of nodes. The battery's first full draft was right in most places, and the rest took one look to see.
+5. **`blender/make.sh <assembly>`** builds, tests, and draws in about four seconds. Look at `renders/<assembly>.webp`: one picture with every view.
+6. **`node blender/photos.mjs <assembly> --draw`** lays the model over each photo, from the photo's own camera. Fix what doesn't line up. Repeat 5 and 6; three or four rounds are enough.
+7. **Write the assembly's `CLAUDE.md`** (nodes, what's guessed), set its parts' accuracy in the parts list, and commit.
+
+## What cost time
+
+- **Shapes that poke through each other** were most of the first round: air channels as deep as the pressed field in front of them. Before drawing, write the layers from the middle outward with their numbers (cell 55.5, channel 59 to 82, pressed field 85, wall 92).
+- **A cover and the sheet under it with the same outline** leave a slit that shows the inside. Overlap them, as the real ones do.
+- **Shading facets on flat steel**: a normal that's off by a third of a degree shows on metal. Take normals from the formula, never from differences between points: Blender's vectors have single precision. `kit.sheet` does it right.
+- **Triangles go into what's repeated.** The first draft had 102,000: 20,000 in 56 cells and 30,000 in the bus bars. Half of what they had was too small to see. Look at `make.sh`'s list, and count triangles times copies.
+- **Measuring one photo as if it were flat** gave sizes that looked exact and weren't. Two sides that agreed within 5 mm still shared the same mistake: the box came out 8 mm too low. Fitting several photos together, with the errors, is what to trust.
+- **Lens and distance trade against each other** when all points lie on one plane. The first fit found an impossible wide-angle lens, with a small miss. `photos.mjs` now pulls toward a phone's lens, and its error is honest.
+- **Looking at pictures one by one.** Use the contact sheet, then `stills.mjs <assembly> <shot>` for the one that needs a closer look.
+
+## Photos
+
+- **Use at least three**: one from each side, and one from a corner above. The corner one gives the width and the height. How sure the battery's sizes got, in mm: one side photo: height ±15, width ±9. Two opposite sides: ±11 and ±7. All three: ±10 and ±5. (A corner photo alone: height ±37.)
+- Then add ones for looks: open, from the rear, a detail. They need no points.
+- **8 to 11 points per photo**, spread out, and on **different planes**: flange holes beside the wall, both edges of the lid. Hole centers and sharp corners are good; the edge of a bend is good to 10 mm at best.
+- **One published size sets the scale.** Without one, all sizes are only proportions.
+- Points read by eye miss by about 10 pixels of 1,600. More photos help more than more careful reading. **Look at the worst points that it prints**: a big miss is a misread point, or a shape that you understood wrong.
+- Draw the size you believe, not the fitted one, when they agree within the error. Published beats measured, and measured beats guessed.
+- **Only our numbers go in git.** No photo of others, no drawing of Toyota's, no tracing as a texture, no text copied from a label. Pictures that `--draw` makes contain the photos: they stay in `private/`.
+
+## Blender, or our own math?
+
+- **Let Blender do**: beveled boxes, triangulating any outline with holes, normals per corner, the tree of nodes with shared meshes, and the glTF export.
+- **Our own math is better for**: pressed sheets (`sheet`: points only where the metal bends), cables, hoses, and turned parts (`tube`, `loft`, `lathe`). A subdivided mesh from Blender would spend triangles on flat steel too.
+- **Never tried yet**: cutting solids from each other, smoothing curved panels, and baked shadows. Painted body panels, which must meet in smooth reflections, are different work from this. Try one panel before planning on it.
+- **Never save a .blend by hand.** The script is the model, and it must give the same bytes every time.
+
+## Budgets
+
+Per assembly, as drawn (copies count):
+
+- **Under 60,000 triangles, 150 draws, and 400 KB** for one shown alone on a phone. The battery: 59,438, 135, and 302 KB. The test holds them.
+- **In a whole car**, that's too much for everything at once: about 100 assemblies would be 6 million triangles. An app has to load and show only some, or we need lighter versions. Undecided.
+- **Draws**: each node costs one per material. Merge what never comes apart and never moves, and use few materials.
+- **Rough costs per piece**: bolt 56 triangles, beveled box 44, plain box 12, a cable 1,000, a pressed side with 20 fields 3,000.
+- **Bolts are merged into their part** in the battery. A guide that has someone undo a bolt needs it as a node of its own, with one shared mesh.
+
+## Moving parts
+
+This should end up as a working car. So:
+
+- **Every component that moves by itself is its own node**, and never merged into its neighbor, however small. What moves along with it is its child. What moves two ways is two nodes, one inside the other: the plug's lever turns within the plug, which pulls out.
+- **The node's origin lies on the real pivot**: the hinge line, the shaft's axis, or for something that slides, a place on its guide. Not the middle of the mesh.
+- **At rest it isn't rotated**, and its axis is one of its own x, y, or z. When the real axis is slanted, put a turned parent node above it, `mount-<name>`, which never moves.
+- **A moving node holds no mesh.** Its shape is in the child `look-<name>`. Packing moves and scales nodes that have a mesh, which would take the origin off the pivot.
+- **How it's drawn in the file is position 0.** Right hand rule: turning around +x lifts what points to the rear, and lowers what points to the front.
+- **The motion itself (kind, axis, limits) is only in the parts list**, linked by the node's name. So are couplings, as entries of their own: linear (gears, belts, linkages), crank-slider (pistons), or planetary (the transaxle). Not in the .glb's extras, and not in `build.py`: two places would drift apart.
+- **`extras.out` is no motion.** It's the way a part goes for an exploded view.
+- **Test each one**: no mesh, no rotation, the origin on its pin, and the right parent (see the battery's test). **Draw each at both ends of its travel**, with `pose` in `shots.mjs`, and look for parts that cut through each other.
+
+## What to check in the renders
+
+- Closed, from three corners: slits, things that poke through, edges that float.
+- Straight from the side and from above: proportions, and shading that isn't even on flat metal.
+- Open: is each part held by something? What's never seen can go.
+- Exploded: is each part whole from all sides, and named right?
+- One at a phone's size: what can't be recognized there is too small to be worth triangles.
+- Over the photos: outline first, then the bolts, then the pressed fields.
