@@ -17,12 +17,14 @@ import numpy as np
 
 sys.dont_write_bytecode = True
 FOLDER = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, FOLDER)
 sys.path.insert(0, os.path.join(FOLDER, '../body'))
 sys.path.insert(0, os.path.join(FOLDER, '../../blender'))
 from kit import *  # noqa: E402, F403
 from kit import aimed, frame as frame_  # noqa: E402
 from shape import *  # noqa: E402, F403
 import details as more  # noqa: E402
+import linings  # noqa: E402
 import skin as sk  # noqa: E402
 from gears import Gear  # noqa: E402
 from relief import Along, Relief, Step, calm, clean, relief  # noqa: E402
@@ -44,7 +46,7 @@ with open(os.path.join(FOLDER, 'fit/places.json'), encoding='utf8') as file:
 STEEL, PAINT, ZINC, BLACK, GRAIN, LEATHER = 'steel-bare', 'paint-car', 'steel-zinc-plated', 'plastic-black', 'plastic-black-grained', 'leather-black'
 HANDS = ('left', 'right')
 # What sits in another part's recess on purpose, and rubber that's pressed.
-MEANT = [('front-door-lock', 'look-front-door-lock-'), ('rear-door-lock', 'look-rear-door-lock-')] + [(f'{one}-door-{a}', f'{one}-door-{b}') for one in ('front', 'rear') for a, b in (('lining-', 'window-switch'), ('armrest-plate', 'window-switch'), ('lining-', 'lining-clip'), ('inner-frame', 'lining-clip'), ('window-switch', 'window-key'), ('belt-seal', 'lining-'), ('lifter-base', 'window-motor'), ('hinge-', 'hinge-'), ('hinge-', 'inner-frame'), ('check-strap', 'inner-frame'), ('check-strap', 'check-strap'), ('sunshade', 'sunshade'), ('lock', 'lock-rod'), ('lining-', 'courtesy'))] + [(f'look-{one}-door-hinge', f'{one}-door-hinge') for one in ('front', 'rear')] + [(f'look-{one}-door-window-key', f'{one}-door-{b}') for one in ('front', 'rear') for b in ('window-switch', 'armrest-plate', 'lining-')] + [(f'look-{one}-door-check-strap', f'{one}-door-{b}') for one in ('front', 'rear') for b in ('inner-frame',)] + [(f'look-{one}-door-check-strap', f'look-{one}-door-check-strap') for one in ('front', 'rear')] + [(f'look-{one}-door-hinge', f'{one}-door-inner-frame') for one in ('front', 'rear')] + [(f'look-{one}-door-window', f'{one}-door-{b}') for one in ('front', 'rear') for b in ('glass-run', 'belt-seal')] + [(f'look-{one}-door-window', f'look-{one}-door-lifter-rail') for one in ('front', 'rear')]
+MEANT = [('front-door-lock', 'look-front-door-lock-'), ('rear-door-lock', 'look-rear-door-lock-')] + [(f'{one}-door-{a}', f'{one}-door-{b}') for one in ('front', 'rear') for a, b in (('lining-', 'window-switch'), ('armrest-plate', 'window-switch'), ('lining-', 'lining-clip'), ('lining-', 'armrest-plate'), ('inner-frame', 'lining-clip'), ('window-switch', 'window-key'), ('belt-seal', 'lining-'), ('lifter-base', 'window-motor'), ('hinge-', 'hinge-'), ('hinge-', 'inner-frame'), ('check-strap', 'inner-frame'), ('check-strap', 'check-strap'), ('sunshade', 'sunshade'), ('lock', 'lock-rod'), ('lock-cable', 'lining-'), ('lining-', 'courtesy'))] + [(f'look-{one}-door-hinge', f'{one}-door-hinge') for one in ('front', 'rear')] + [(f'look-{one}-door-window-key', f'{one}-door-{b}') for one in ('front', 'rear') for b in ('window-switch', 'armrest-plate', 'lining-')] + [(f'look-{one}-door-check-strap', f'{one}-door-{b}') for one in ('front', 'rear') for b in ('inner-frame',)] + [(f'look-{one}-door-check-strap', f'look-{one}-door-check-strap') for one in ('front', 'rear')] + [(f'look-{one}-door-hinge', f'{one}-door-inner-frame') for one in ('front', 'rear')] + [(f'look-{one}-door-window', f'{one}-door-{b}') for one in ('front', 'rear') for b in ('glass-run', 'belt-seal')] + [(f'look-{one}-door-window', f'look-{one}-door-lifter-rail') for one in ('front', 'rear')]
 MOTION = {}
 
 # ---------------------------------------------------------------- Sizes
@@ -234,17 +236,34 @@ class Within(Step):
 
     def __init__(self, step, main):
         self.__dict__.update(step.__dict__)
-        self.main = main
+        self.step, self.main = step, main
 
     def __call__(self, uv):
-        return Step.__call__(self, uv) * np.clip(self.main(uv) / self.main.by, 0, 1)
+        return self.step(uv) * np.clip(self.main(uv) / self.main.by, 0, 1)
+
+
+class Upright(Step):
+    """
+    Less depth above the door's shoulder. There the skin leans 60 to 80 mm into the car, and a sheet at a fixed depth behind it would stand out as far as the
+    armrest. A real lining is nearly upright there, as photos of the cabin show, so the frame behind it has to be, too.
+    """
+
+    def __init__(self, low, share, most):
+        super().__init__(poly([(1000, low), (1000, 1200), (-1400, 1200), (-1400, low)]), -most, 20, 4)
+        self.low, self.share, self.most = low, share, most
+
+    def __call__(self, uv):
+        at = ring(uv)[0][:, 0]
+        foot_ = ring(np.stack([uv[:, 0], np.full(len(uv), self.low)], 1))[0][:, 0]
+        way = np.where(uv[:, 1] > self.low, np.maximum(foot_ - at, 0), 0) * self.share
+        return -self.most * np.tanh(way / self.most)
 
 
 def slim(d):
     """In front, frame and lining are only that deep around the lifter: above it lie its arms alone, and beside the dashboard's end nothing, so that its vents stay free."""
     if not d.front:
-        return []
-    return [Step(poly([(1000, 808), (1000, 1100), (-250, 1100), (-250, 778)]), max(DEEP, 126) - d.deep, 26, 20), Step(poly([(1000, 812), (1000, 1100), (612, 1100), (612, 812)]), min(0, DEEP - 132), 30, 20),
+        return [Upright(850, 0.8, 44)]
+    return [Upright(850, 0.8, 52), Step(poly([(1000, 808), (1000, 1100), (-250, 1100), (-250, 778)]), max(DEEP, 126) - d.deep, 26, 20), Step(poly([(1000, 812), (1000, 1100), (612, 1100), (612, 812)]), min(0, DEEP - 132), 30, 20),
             # At its foot the skin curves in, and a sheet that deep would fold over itself.
             Step(poly([(1000, 440), (620, 440), (540, 520), (420, 590), (-250, 590), (-250, 150), (1000, 150)]), DEEP - d.deep, 62, 20)]
 
@@ -698,7 +717,9 @@ def handles(d):
         pair(f'{d.name}-lock-rod', top, tube(Geo(), ZINC, path, 2, step=4, n=8), d.on, look=True)
     # The inner handle, in the lining.
     z, y = INNER[d.which]
-    f = F(z, y, under_skin(d, z, y, True) + (5 if d.front else 0))
+    # As upright as the lining there, which doesn't lean with the skin.
+    f = F(z, 800, 0).to_3x3().to_4x4()
+    f.translation = F(z, y, under_skin(d, z, y, True) + 5).translation
     corners = V([(-66, -30), (52, -38), (64, 34), (-50, 38)])
     geo = slab(Geo(), GRAIN, fillet(corners, 9), 3, shift(f, 0, 0, 8), bevel=0.6)
     for a, b in zip(corners, corners[1:] + corners[:1]):
@@ -716,7 +737,7 @@ def handles(d):
     for k, name in enumerate(('cable', 'lock-cable')):
         start, end = f @ Vector((-40 + 6 * k, -12 + 30 * k, 12)), d.cable_end[k]
         a, b = car(S(z - 95, y + 28 - 20 * k, 79)), car(S(z - 215, y + 12 - 20 * k, 77))
-        path = [start, f @ Vector((26, -4 + 18 * k, 28)), a, b, end + Vector((-55, 0, 0)), end]
+        path = [start, f @ Vector((26, -4 + 18 * k, 34)), a, b, end + Vector((-55, 0, 0)), end]
         geo = tube(Geo(), 'rubber', path, 2.6, step=9, n=8)
         line = spline(path, 9)
         i = min(range(len(line)), key=lambda j: (line[j] - (a + b) / 2).length)
@@ -727,184 +748,12 @@ def handles(d):
 # ---------------------------------------------------------------- Lining
 
 
-def photo(x, y):
-    """The front lining's own photo, in pixels, to z and y: it's straight on, and its edges are the door's."""
-    return -88 + (x - 68) * 1.083, 337 + (715 - y) * 1.083
-
-
-# The armrest's upper edge: rear, middle, front. The rear lining is only in a drawing: the same style, set by the frame's holes.
-SHELF = {'front': [photo(115, 315), photo(365, 305), photo(735, 285)], 'rear': [(-1015, 812), (-720, 800), (-262, 836)]}
-FIELDS = {
-    'front': {
-        'grille': [photo(*p) for p in ((716, 440), (745, 402), (800, 388), (850, 392), (880, 440), (897, 610), (716, 590))],
-        'pocket': [photo(*p) for p in ((372, 372), (450, 498), (560, 560), (690, 588), (700, 470), (690, 400))],
-        'insert': [photo(*p) for p in ((100, 150), (500, 123), (365, 303), (112, 312))],
-    },
-    'rear': {
-        'grille': [(-228, 660), (-250, 695), (-330, 705), (-372, 680), (-385, 470), (-228, 440)],
-        'pocket': [(-800, 730), (-690, 590), (-560, 510), (-400, 470), (-392, 640), (-430, 740)],
-        'insert': [(-1055, 1040), (-560, 1010), (-700, 812), (-1040, 818)],
-    },
-}
-LAMP = [photo(*p) for p in ((318, 644), (318, 676), (388, 676), (388, 644))]
-
-
-CLIPS = {'front': [(842, 800), (835, 640), (842, 470), (790, 372), (560, 352), (380, 352), (110, 372), (-48, 560), (-52, 800)], 'rear': [(p[2], p[1]) for p in SEEN['rear-door clips']]}
-
-
-def lining(d):
-    name, top = d.name, SHELF[d.which]
-    (za, ya), (zm, ym), (zb, yb) = top
-    shelf = poly([*top, (zb - 12, yb - 40), (zb - 90, yb - 84), (zm, ym - 66), (za, ya - 58)])
-    line = poly(top)
-    line = line[np.argsort(line[:, 0])]
-    z, y = INNER[d.which]
-    grille, pocket, insert = (even(rounded(poly(FIELDS[d.which][k]), r), 9, True) for k, r in (('grille', 26), ('pocket', 40), ('insert', 14)))
-    edge = 100 if d.front else 82
-    rest = Step(shelf, 50, 5, 22)
-
-    def under(uv):
-        """The armrest falls back to the field: its lower side is slanted."""
-        t = np.clip((np.interp(uv[:, 0], *line.T) - uv[:, 1]) / 62, 0, 1)
-        return -44 * t * t * (3 - 2 * t) * np.clip(rest.far(uv) / 5, 0, 1)
-
-    main = Step(d.inset(43, edge + 4, -6), d.lining - 58, 34 if d.front else 16, 40)
-    field = Relief(
-        58,
-        # From under the belt's lip out to the field.
-        main,
-        *(Within(one, main) for one in slim(d)),
-        rest,
-        Along(under),
-        Step(pocket, -9, 14, 0),
-        Step(grille, 7, 7, 0),
-        Step(insert, 2.5, 5, 0),
-        # Over the lifter's motor it's thicker.
-        Step(poly(MOTOR[d.which]), MOTOR_ROOM[d.which] - 2, 26, 20),
-        Along(lambda uv: 8 * np.exp(-(((uv[:, 1] - 440) / 110) ** 2))),
-    )
-
-    us = np.linspace(u_of(max(zb, za) + 260), u_of(min(za, zb) - 200), 40)
-    cap = np.vstack([np.stack([us, belt(np.stack([us, us], 1)) - 58 - 0.04 * np.abs(us - u_of(d.middle))], 1), [[us[-1], 1400], [us[0], 1400]]])
-    field.steps = (*field.steps, Step(cap, 1.5, 4, 0))
-
-    def cover(uv):
-        soft = inside(insert, uv) | inside(cap, uv)
-        return [LEATHER if s else GRAIN for s in soft]
-
-    holes = [poly([(z + 69, y - 34), (z + 54, y + 42), (z - 67, y + 37), (z - 55, y - 42)]), moved(ring, grille, 9)] + ([poly(LAMP)] if d.front else [])
-    geo = relief(Geo(), ring, cover, d.inset(39, edge, -5), field, 2.5, holes=holes, grid=15, corner=30, hem=3)
-    # What isn't seen: posts for the clips, and ribs behind the armrest.
-    for z_, y_ in CLIPS[d.which]:
-        q = F(z_, y_, under_skin(d, z_, y_, True) - 2)
-        lathe(geo, GRAIN, [(9, 0), (6, 1), (6, 7), (4, 8)], q, 16)
-    for t in np.linspace(0.12, 0.88, 12):
-        z_ = za + (zb - za) * t
-        y_ = np.interp(z_, [za, zm, zb], [ya, ym, yb]) - 30
-        bar(geo, GRAIN, F(z_, y_, d.lining), (-0.7, 0.7), (-6, 22), (-2, 5), 0.2)
-    more.has(geo, 'molding', 'bosses', 'ribs')
-    pair(f'{name}-lining', car(d.hinge), geo, d.on)
-    # The speaker's grille: a net of thin bars.
-    inner = moved(ring, grille, 7)
-    low, high = inner.min(0), inner.max(0)
-    geo = Geo()
-    for tilt in (0.6, -0.6):
-        for c in np.arange(low[0] - 300, high[0] + 300, 6.0):
-            v = np.arange(low[1], high[1], 5.0)
-            net = np.stack([c + tilt * (v - low[1]), v], 1)
-            ends = np.flatnonzero(np.diff(np.r_[False, inside(inner, net), False].astype(int)))
-            for i0, i1 in zip(ends[::2], ends[1::2]):
-                if i1 - i0 > 3:
-                    some = net[[*range(i0, i1 - 1, 5), i1 - 1]]
-                    p, n, *_ = ring(some, -(d.lining + 11))
-                    loft(geo, GRAIN, [[car(a + b * k + np.array([0, 0, s])) for s, k in ((-0.9, 0), (0.9, 0), (0.9, 1.4), (-0.9, 1.4))] for a, b in zip(p, n)])
-    pair(f'{name}-speaker-grille', car(ring(np.array([inner.mean(0)]), -d.lining)[0][0]), geo, f'{name}-lining')
-    armrest(d)
-    if d.front:
-        zc, yc = np.mean(LAMP, 0)
-        f = F(zc, yc, float(field(np.array([U(zc, yc)]))[0]) + 2.5)
-        geo = bar(Geo(), 'lamp-clear', f, (-37, 37), (-16.5, 16.5), (-1, 2), 0.6)
-        bar(geo, BLACK, f, (-34, 34), (-14, 14), (2, 16), 2)
-        more.plug(geo, f @ Vector((30, 0, 9)), f.to_3x3() @ Vector((1, 0, 0)), f.to_3x3() @ Vector((0, 0, 1)), 12, 8, 16, ways=2)
-        pair(f'{name}-courtesy-lamp', f.translation, geo, f'{name}-lining')
-
-
-def armrest(d):
-    """The plate on the armrest with its switches, and the rear doors' sunshade."""
-    name = d.name
-    (za, ya), (zm, ym), (zb, yb) = SHELF[d.which]
-    # In front the lifter's arms pass right behind.
-    IN = 13 if d.front else 0
-    zs = np.linspace(zb - 26, zm + (10 if d.front else 60), 26)
-    p, n, *_ = ring(np.array([U(z, np.interp(z, [za, zm, zb], [ya, ym, yb])) for z in zs]), -(d.lining + 3))
-    up_ = np.array([0, 1.0, 0])
-    rows = []
-    for i in range(len(p)):
-        t = i / (len(p) - 1)
-        reach = 45 * min(1, 0.45 + 2.2 * t) * min(1, 1 - 2 * (t - 0.9))
-        rows.append([car(p[i] - n[i] * (s + IN) + up_ * h) for s, h in ((0, 1), (0, 7), (reach - 3, 7), (reach, 4), (reach, 1))])
-    pair(f'{name}-armrest-plate', car(p.mean(0)), loft(Geo(), BLACK, rows), f'{name}-lining')
-
-    def key(i, s):
-        """x to the front, z up."""
-        way = car(p[i - 1] - p[i + 1]).normalized()
-        across = Vector((0, 0, 1)).cross(way)
-        return frame_(car(p[i] - n[i] * (s + IN) + up_ * 9.5), way, across)
-
-    # Four window switches for the driver, one for everybody else.
-    sets = {'left': [(8, 12), (8, 32), (12, 12), (12, 32)] if d.front else [(9, 22)], 'right': [(9, 22)]}
-    for hand in HANDS:
-        spots = sets[hand]
-        four = len(spots) > 1
-        i0, i1 = min(i for i, _ in spots) - 1, max(i for i, _ in spots) + 1
-        m = key((i0 + i1) // 2, 22)
-        half, wide = float(np.linalg.norm(p[i1] - p[i0])) / 2 - 3, 21 if four else 13
-        geo = bar(Geo(), GRAIN, m, (-half, half), (-wide, wide), (-28, -1.8), 1.5)
-        if four:
-            # The window lock and the door lock, behind the four.
-            for s in (12, 32):
-                bar(geo, BLACK, key(16, s), (-8, 8), (-7.5, 7.5), (-6, 1.5), 1)
-        more.plug(geo, m @ Vector((half - 6, 0, -22)), m.to_3x3() @ Vector((1, 0, 0)), m.to_3x3() @ Vector((0, 0, -1)), 20, 10, 20, ways=8 if four else 4)
-        pair(f'{name}-window-switch', m.translation, geo, f'{name}-lining', hands=(hand,))
-        for k, (i, s) in enumerate(spots, 1):
-            m = key(i, s)
-            geo = loft(Geo(), BLACK, [[m @ Vector((x, a, c)) for a, c in ((-9, -3), (9, -3), (9, h), (7.6, h + 1), (-7.6, h + 1), (-9, h))] for x, h in ((-13, 3.4), (-8, 2.6), (2, 2.2), (9, 3), (13, 4.5))])
-            pair(f'{name}-window-key', m.translation, geo, f'{name}-window-switch', look=True, hands=(hand,), tail=f'-{k}' if four else '')
-    if d.front:
-        return
-    rows = []
-    for z in np.linspace(-300, -1040, 24):
-        q, n, *_ = ring(np.array([U(z, d.belt_y(z) + 1)]))
-        rows.append([car(q[0] - n[0] * s + up_ * h) for s, h in ((52, -4), (52, 5), (56, 8), (70, 6), (72, 0), (70, -4))])
-    pair(f'{name}-sunshade-case', car(S(-670, d.belt_y(-670), 60)), loft(Geo(), GRAIN, rows), f'{name}-lining')
-    m = upright(S(-670, d.belt_y(-670) + 9, 62))
-    pair(f'{name}-sunshade-pull', m.translation, bar(Geo(), GRAIN, m, (-22, 22), (-1, 11), (-3, 3), 1.5), f'{name}-lining')
-
-
-def speaker(d):
-    z, y, a, b = SPEAKER[d.which]
-    f = F(z, y, under_skin(d, z, y) + (4 if d.front else 1))
-    wide = f @ Matrix.Diagonal((a / 88, b / 88, 1, 1))
-    back = turn(f, 180, 'X') @ Matrix.Diagonal((a / 88, b / 88, 1, 1))
-    geo = Geo()
-    # Its ring on the frame, the cone, and basket and magnet toward the outside of the car.
-    revolve(geo, GRAIN, [(74, 1), (95, 1), (95, 4), (90, 6), (76, 6)], back, 56)
-    lathe(geo, 'rubber', [(77, 5), (71, 9), (66, 6)], back, 48)
-    lathe(geo, BLACK, [(66, 6), (24, -12), (22, -8), (8, -4)], back, 48)
-    lathe(geo, GRAIN, [(82, 1), (76, 8), (40, 30), (33, 32)], wide, 48)
-    lathe(geo, STEEL, [(33, 28), (33, 42), (30, 44)], f, 36)
-    for t in np.linspace(math.pi / 4, 2.25 * math.pi, 4, endpoint=False):
-        lathe(geo, ZINC, [(3, 4), (3, 6.4), (2, 7)], shift(back, *polar(t, 91)), 12)
-    more.plug(geo, f @ Vector((26 * a / 88, 40 * b / 88, 26)), f.to_3x3() @ Vector((1, 0.4, 0)), f.to_3x3() @ Vector((0, 0, 1)), 14, 9, 18, ways=2)
-    pair(f'{d.name}-speaker', f.translation, geo, d.on)
-
-
 def film(d):
     """The sheet that keeps rain and drafts behind the lining."""
     front = [(790, 690), (810, 905), (640, 940), (330, 960), (30, 985), (-10, 850), (5, 560), (40, 400), (190, 350), (330, 360), (520, 470), (625, 640)]
     loop = poly(front) if d.front else ring.onto(SEEN['rear-door film'])
     # In front it lies on the frame everywhere, so that its butyl touches.
-    field = Relief(8 + 1.6, *d.frame_steps) if d.front else Relief(d.deep + 3.5, Step(poly(MOTOR[d.which]), MOTOR_ROOM[d.which], 22, 20))
+    field = Relief(8 + 1.6, *d.frame_steps) if d.front else Relief(d.deep + 3.5, *slim(d), Step(poly(MOTOR[d.which]), MOTOR_ROOM[d.which], 22, 20))
     geo = relief(Geo(), ring, 'plastic-tank', loop, field, 0.4, grid=18 if d.front else 50, corner=30, step=10 if d.front else 20)
     # The line of black butyl that holds it, without a break.
     line = even(rounded(moved(ring, loop, 5), 26), 12, True)
@@ -914,23 +763,9 @@ def film(d):
     pair(f'{d.name}-film', car(ring(np.array([loop.mean(0)]), -d.deep)[0][0]), geo, d.on)
 
 
-def lining_fasteners(d):
-    """What holds the lining: clips along its edge, a screw behind the handle, and one below the grip."""
-    for k, (z, y) in enumerate(CLIPS[d.which], 1):
-        p, n, *_ = ring(np.array([U(z, y)]), -(under_skin(d, z, y) + 1))
-        for hand in HANDS:
-            standard(f'{d.name}-lining-clip-{hand}-{k}', f'{d.on}-{hand}', car(p[0]), 'panel-clip-9046709206', car(-n[0]))
-    z, y = INNER[d.which]
-    _, (zm, ym), _ = SHELF[d.which]
-    for k, (a, b, deep) in enumerate(((z - 30, y + 2, under_skin(d, z - 30, y + 2, True) - 8), (zm + 20, ym - 24, d.lining + 20)), 1):
-        p, n, *_ = ring(np.array([U(a, b)]), -deep)
-        for hand in HANDS:
-            full = f'{d.name}-lining-screw-{hand}-{k}'
-            node(full, f'{d.on}-{hand}', car(p[0]))
-            standard(f'look-{full}', full, car(p[0]), 'screw-9356855016', car(-n[0]))
-
-
-MAKERS = (inner_frame, impact_beam, lifter, channels, seals, hinges, strap, lock, handles, lining, speaker, film, lining_fasteners)
+# The lining with its armrest, switches, and speaker is in linings.py.
+linings.use(globals())
+MAKERS = (inner_frame, impact_beam, lifter, channels, seals, hinges, strap, lock, handles, linings.lining, linings.speaker, film, linings.lining_fasteners)
 
 
 def build():

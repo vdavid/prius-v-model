@@ -18,7 +18,10 @@ What's behind the outer panels of all four side doors: inner frame, window lifte
 
 - **Rear door: off two photos of this very door from inside** (67004-47180), through a camera fitted to the body's lines (`fit/places.py`, corners miss by 4 to 35 px of 2,048). Holes, speaker, lock, handle, clips, and how low the window goes: ± 15 mm.
 - **Lifter**: its arm's length and where it stands come from the same photo. Front and rear have the same number, so the front one is a copy, carried along with the glass. ± 50 mm there.
-- **Front lining: off two straight photos**, ± 10 mm. The rear one follows a drawing and the frame's holes.
+- **Linings are in `linings.py`**, which `build.py` hands its names to. **Front: outline and fields off a straight photo of this part** (`doors/lining-f2.jpg`), ± 10 mm. `lining-f1` is another car's. **Rear: off the photo across the cabin** (`cabin/lhd-13.jpg`), ± 25 mm, and its outline follows the door's. How far fields stand out is by eye in both.
+- **Above the shoulder (y 850) frame, film, and lining are nearly upright** (`Upright` in `slim`), since the skin leans 60 to 80 mm into the car there. Without it the lining's top stood out as far as its armrest.
+- **The lining never lies behind the frame** (`Over`): at the front door's rear lower corner its rim lies on the frame's field.
+- To judge its shape, draw it gray (`color` in a shot): black on black hides every edge.
 - **The front inner frame's holes are off a drawing only.** Used doors that shops list as 67002-47040 are the second Prius', so don't take them.
 - **The frame is as deep as glass and lifter need** (`Door.room`): 143 mm in front, 102 behind, and 16 more for the lining. Above, below, and at the dashboard the front one is thinner (`slim`). A test looks from the cabin, since the front lifter once stood 40 mm in front of its lining.
 - **Guessed**: all depths, front lock's height, the front lifter's height, hinges' heights, check strap's ends (its stroke comes out at 18 mm, real ones have more), teeth, seals' sections.
