@@ -594,26 +594,6 @@
       ]
     },
     {
-      "id": "mudguards-and-spoiler",
-      "name": "Mudguards and spoiler",
-      "catalog_sections": ["7601"],
-      "status": "modeled",
-      "parts": [
-        {
-          "id": "roof-spoiler",
-          "name": "Spoiler over the rear window",
-          "parent": "mudguards-and-spoiler",
-          "quantity": {"value": 1, "source": "body-photos"},
-          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
-          "part_number": {"value": "76085-47911-C1", "source": "catalog"},
-          "catalog_groups": ["76085"],
-          "nodes": ["spoiler"],
-          "accuracy": "rough",
-          "missing": ["Its shape between its edges is by eye"]
-        }
-      ]
-    },
-    {
       "id": "under-covers",
       "name": "Covers under the car",
       "catalog_sections": ["5102"],
@@ -636,7 +616,14 @@
           },
           "nodes": ["engine-under-cover"],
           "accuracy": "rough",
-          "look": {"grade": "good", "by": "builder", "photo": "under-covers/engine-12105.jpg", "view": [180, -89, 180], "triangles": 69054, "why": "Fields, beads, seats, and openings are where the photo has them; walls are straighter and corners sharper than the real, softer ones"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "under-covers/engine-12105.jpg",
+            "view": [180, -89, 180],
+            "triangles": 69054,
+            "why": "Fields, beads, seats, and openings are where the photo has them; walls are straighter and corners sharper than the real, softer ones"
+          },
           "missing": ["How deep its fields are: photos from below don’t say"]
         },
         {
@@ -717,7 +704,15 @@
           "removal": {"undo": ["engine-under-cover-flap-clip"], "out": [0, -0.12, 0], "how": "Three clips, then unhook it.", "source": "reasoning catalog-drawings"},
           "nodes": ["engine-under-cover-flap"],
           "accuracy": "rough",
-          "look": {"grade": "plain", "by": "builder", "photo": "under-covers/engine-12105.jpg", "view": [180, -89, 180], "crop": [760, 160, 260, 210], "triangles": 6252, "why": "No photo of the loose panel, so its louvers are drawn after Toyota's drawing"},
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "under-covers/engine-12105.jpg",
+            "view": [180, -89, 180],
+            "crop": [760, 160, 260, 210],
+            "triangles": 6252,
+            "why": "No photo of the loose panel, so its louvers are drawn after Toyota's drawing"
+          },
           "missing": ["Its louvers: only Toyota’s drawing shows them. Its outline and place follow from the holes and slots in the engine cover"]
         },
         {
@@ -756,7 +751,14 @@
           },
           "nodes": ["subframe-under-cover"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "by-number/51442-12270/a-1.jpg", "view": [180, -89, 180], "triangles": 10394, "why": "Outline, steps, and holes agree; the raised strip in its middle is flatter"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "by-number/51442-12270/a-1.jpg",
+            "view": [180, -89, 180],
+            "triangles": 10394,
+            "why": "Outline, steps, and holes agree; the raised strip in its middle is flatter"
+          },
           "missing": ["How many of its other clips (90467-09227): the drawing says X"]
         },
         {
@@ -800,10 +802,17 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
           "part_number": {"value": "51444-12050", "source": "catalog"},
           "catalog_groups": ["51444A"],
-          "removal": { "undo": ["engine-side-cover-left-clip"], "out": [0.15, 0, 0], "source": "reasoning catalog-drawings"},
+          "removal": {"undo": ["engine-side-cover-left-clip"], "out": [0.15, 0, 0], "source": "reasoning catalog-drawings"},
           "nodes": ["engine-side-cover-left"],
           "accuracy": "rough",
-          "look": {"grade": "plain", "by": "builder", "photo": "by-number/51444-12050/b-2.jpg", "view": [90, 35, 0], "triangles": 11314, "why": "The bulge for the wheel is smoother than the real one, with its slanted dents"},
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "by-number/51444-12050/b-2.jpg",
+            "view": [90, 35, 0],
+            "triangles": 11314,
+            "why": "The bulge for the wheel is smoother than the real one, with its slanted dents"
+          },
           "missing": ["Its size: photos of used ones give the shape, and the drawing roughly how long it is"]
         },
         {
@@ -847,10 +856,17 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
           "part_number": {"value": "51443-12080", "source": "catalog"},
           "catalog_groups": ["51443C"],
-          "removal": { "undo": ["engine-side-cover-right-clip"], "out": [-0.15, 0, 0], "source": "reasoning catalog-drawings"},
+          "removal": {"undo": ["engine-side-cover-right-clip"], "out": [-0.15, 0, 0], "source": "reasoning catalog-drawings"},
           "nodes": ["engine-side-cover-right"],
           "accuracy": "rough",
-          "look": {"grade": "plain", "by": "builder", "photo": "by-number/51443-12080/c-1.jpg", "view": [270, 35, 0], "triangles": 11358, "why": "Mirrored from the left one: the real one's rear edge is rounder, without the notch"},
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "by-number/51443-12080/c-1.jpg",
+            "view": [270, 35, 0],
+            "triangles": 11358,
+            "why": "Mirrored from the left one: the real one's rear edge is rounder, without the notch"
+          },
           "missing": ["Its size: photos of used ones give the shape, and the drawing roughly how long it is"]
         },
         {
@@ -897,7 +913,14 @@
           "removal": {"undo": ["floor-cover-pin", "floor-cover-long-clip", "floor-cover-bolt", "floor-cover-clip"], "out": [0, -0.15, 0], "source": "reasoning catalog-drawings"},
           "nodes": ["floor-cover-front-left"],
           "accuracy": "rough",
-          "look": {"grade": "good", "by": "builder", "photo": "under-covers/floor-fl-2.jpg", "view": [180, -89, 180], "triangles": 30300, "why": "Outline and beads agree with a small photo; the text and the finest ribs differ"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "under-covers/floor-fl-2.jpg",
+            "view": [180, -89, 180],
+            "triangles": 30300,
+            "why": "Outline and beads agree with a small photo; the text and the finest ribs differ"
+          },
           "missing": ["Its place: ± 30 mm, by the rails and the sill. American cars don’t have it"]
         },
         {
