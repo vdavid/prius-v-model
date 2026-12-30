@@ -308,6 +308,7 @@
           "part_number": {"value": "82164-47161", "source": "catalog"},
           "catalog_groups": ["82164"],
           "accuracy": "rough",
+          "look": {"grade": "plain", "by": "builder", "photo": "by-number/82164-47161/a-1.jpg", "triangles": 23216, "why": "Right parts in the right order, but the real one has more tape and brackets along the way"},
           "nodes": ["high-voltage-cable-floor"],
           "sizes": {
             "sleeve": {"value": 23, "unit": "mm", "source": "electrics-photos", "basis": "estimated", "why": "By its length in a photo. The upper end on the inverter has the same"}
@@ -1487,6 +1488,7 @@
           "part_number": {"value": "82730-47550", "source": "catalog"},
           "catalog_groups": ["82730"],
           "accuracy": "rough",
+          "look": {"grade": "plain", "by": "builder", "photo": "by-number/82730-47550/b-1.jpg", "triangles": 4098, "why": "Only its back shows in photos. The fuses’ side is by the drawing"},
           "nodes": ["junction-block"],
           "missing": [
             "Its place: beside what the catalog’s drawing shows it on, where the model has room. ± 60 mm",
@@ -1563,6 +1565,7 @@
           "part_number": {"value": "89650-47620", "source": "catalog"},
           "catalog_groups": ["89650"],
           "accuracy": "rough",
+          "look": {"grade": "plain", "by": "builder", "photo": "by-number/89650-47620/a-1.jpg", "triangles": 5350, "why": "Right lid, but the real bracket is wider, with a fold"},
           "nodes": ["steering-computer"],
           "missing": ["Its place: beside what the catalog’s drawing shows it on, where the model has room. ± 60 mm", "Its size: by eye, from its sockets in photos"]
         },
@@ -1589,7 +1592,7 @@
           "part_number": {"value": "89981-47340", "source": "catalog"},
           "catalog_groups": ["89981C"],
           "accuracy": "rough",
-          "look": {"without": {"bolt|bosses|holes|shape": "slides into a holder, no screw in the drawing"}},
+          "look": {"grade": "plain", "by": "builder", "photo": "by-number/89981-47340/a-2.jpg", "without": {"bolt|bosses|holes|shape": "slides into a holder, no screw in the drawing"}, "triangles": 4130, "why": "Right case and labels, but the snap tabs sit elsewhere, and the real one has a single long socket"},
           "nodes": ["hybrid-computer"],
           "missing": ["Its place: beside what the catalog’s drawing shows it on, where the model has room. ± 60 mm", "Its size: by eye, from its sockets in photos"]
         },
@@ -1788,6 +1791,7 @@
           "part_number": {"value": "88210-48070", "source": "catalog"},
           "catalog_groups": ["88211B"],
           "accuracy": "rough",
+          "look": {"grade": "plain", "by": "builder", "photo": "by-number/88210-48070/a-1.jpg", "triangles": 4590, "why": "Its arms are straight straps here. The real ones are bent, with two holes at each end"},
           "nodes": ["radar"],
           "missing": ["Its place: behind the emblem by the drawing. How far behind: a guess", "Its size: by eye and by its plug"]
         },
@@ -2348,6 +2352,7 @@
           "part_number": {"value": "86790-47060", "source": "catalog"},
           "catalog_groups": ["86790D"],
           "accuracy": "rough",
+          "look": {"grade": "plain", "by": "builder", "photo": "by-number/86790-47060/a-1.jpg", "triangles": 2532, "why": "Right plate and hood, but the real hood is longer and slants"},
           "nodes": ["rear-camera"],
           "missing": [
             "Its place: above the license plate, 10 cm to the left of the middle, by the drawing. ± 40",
@@ -2365,6 +2370,7 @@
           "part_number": {"value": "8646C-47050", "source": "catalog"},
           "catalog_groups": ["8646C"],
           "accuracy": "rough",
+          "look": {"grade": "plain", "by": "builder", "photo": "by-number/8646C-47050/a-1.jpg", "triangles": 1146, "why": "Right kind of case, but the funnel and side hooks are simpler"},
           "nodes": ["front-camera"],
           "missing": ["Its cover is drawn as a solid block, so it can’t be seen inside", "Its size: by eye"]
         },
