@@ -27,6 +27,8 @@ const usage = `Usage, from the repo's root:
                                              fetches all big pictures of one thing for sale, as <name>-1, <name>-2, …
   go run ./cmd/source number <number or part id> …
                                              finds photos of used parts by Toyota number, into private/photos/by-number/<number>/
+  go run ./cmd/source weights [-for 9m] [number or part id] …
+                                             a dealer's weight for each number of this car, into private/sizes/weights/found.tsv
   go run ./cmd/source images <page-url>      lists a page's pictures, for photo
 Needs pdftotext and pdftoppm (Homebrew's poppler).
 `
@@ -43,6 +45,9 @@ func main() {
 }
 
 func run(args []string) error {
+	if len(args) > 0 && args[0] == "weights" {
+		return weights(args[1:])
+	}
 	if len(args) < 2 {
 		return errors.New("\n" + usage)
 	}
