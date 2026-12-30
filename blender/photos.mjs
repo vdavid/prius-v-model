@@ -28,7 +28,7 @@ function axes([, , , yaw, pitch]) {
 	return { ahead, right, up };
 }
 
-function project(camera, [w, h], place) {
+export function project(camera, [w, h], place) {
 	const { ahead, right, up } = axes(camera);
 	const d = place.map((value, k) => value - camera[k] * 1000);
 	const f = (camera[6] * 1000) / dot(d, ahead);
@@ -36,7 +36,7 @@ function project(camera, [w, h], place) {
 	return [w / 2 + c * x - s * y, h / 2 - (s * x + c * y)];
 }
 
-function start({ size: [w], eye, at, lens }) {
+export function start({ size: [w], eye, at, lens }) {
 	const d = at.map((value, k) => value - eye[k]);
 	// A phone's main camera sees about 70 degrees across.
 	return [...eye.map((v) => v / 1000), Math.atan2(d[1], d[0]), Math.atan2(d[2], Math.hypot(d[0], d[1])), 0, (lens ?? w * 0.72) / 1000];
@@ -107,6 +107,27 @@ export function fit({ SIZES, PHOTOS }) {
 	let i = 0;
 	const points = photos.flatMap(([photo, one]) => Object.keys(one.points).map((name) => ({ photo, name, miss: Math.hypot(now[i++], now[i++]) })));
 	return { sizes, points, cameras: photos.map(([photo], k) => ({ photo, camera: v.slice(k * 7, k * 7 + 7) })) };
+}
+
+/**
+ * Points on docs/marker-sheet.pdf, for a photo's `points`: `...sheet('sheet', { a0: [x, y], d2: [x, y] })`.
+ * a, b, c, d are its squares (top left, top right, bottom left, bottom right); 0 to 3 a square's corners, clockwise from the
+ * top left, as one reads the page. Where the sheet is comes from SIZES: `<name>X`, `Y`, `Z` for the page's top left corner in mm,
+ * and in degrees `<name>Turn` (counterclockwise from above; at 0 the page's right is the car's rear) and `<name>Lean` (0 is
+ * flat, 90 stands upright). What's left out of SIZES is 0, or what `fixed` says, as in `{ Z: 120 }`.
+ */
+export function sheet(name, seen, fixed = {}) {
+	const squares = { a: [15, 15], b: [153, 15], c: [15, 240], d: [153, 240] };
+	const corners = [[0, 0], [42, 0], [42, 42], [0, 42]];
+	return Object.fromEntries(Object.entries(seen).map(([key, [x, y]]) => {
+		const [left, top] = squares[key[0]].map((value, k) => value + corners[key[1]][k]);
+		return [`${name}-${key}`, [x, y, (sizes) => {
+			const of = (what) => sizes[name + what] ?? fixed[what] ?? 0;
+			const [turn, lean] = [of('Turn'), of('Lean')].map((degrees) => (degrees * Math.PI) / 180);
+			const [across, back, up] = [left, -top * Math.cos(lean), -top * Math.sin(lean)];
+			return [of('X') + across * Math.cos(turn) - back * Math.sin(turn), of('Y') + across * Math.sin(turn) + back * Math.cos(turn), of('Z') + up];
+		}]];
+	}));
 }
 
 /** A fitted camera as a shot of stills.mjs. */

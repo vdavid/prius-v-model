@@ -90,8 +90,10 @@ func fetch(id, address string) error {
 	}
 	switch {
 	case status == http.StatusOK:
-	case status >= 400 && status < 500:
-		robots = nil // RFC 9309: there are no rules. S3 says 403 for a file that isn't there.
+	case status == http.StatusNotFound || status == http.StatusGone:
+		robots = nil // no rules
+	case status == http.StatusUnauthorized || status == http.StatusForbidden:
+		return fmt.Errorf("robots.txt answered %d, so stay out. RFC 9309 would allow it, and we don't: never try another way", status)
 	default:
 		return fmt.Errorf("robots.txt answered %d, so try later", status)
 	}

@@ -30,6 +30,6 @@ If a plate is in the picture, that's fine: photos stay in the private folder.
 
 ## For agents: using the sheet
 
-- `blender/photos.mjs` takes it as it is. Add the sheet's place to `SIZES` (for one lying on a known level: `sheetX`, `sheetY`, and `sheetTurn` in degrees), and give its corners as points that are computed from those. Tried on made-up photos: three cameras found the sizes of a 640 × 410 × 260 mm box within 4 to 20 mm, and one of six missed by 2.6 times its stated error.
+- `blender/photos.mjs` knows it. Its `sheet()` makes the points: spread `...sheet('sheet', { a0: [x, y], … })` into a photo's `points`, and put `sheetX`, `sheetY`, `sheetZ`, and `sheetTurn` (degrees) in `SIZES`, plus `sheetLean` for one that isn't flat. Tried on made-up photos: three cameras found the sizes of a 640 × 410 × 260 mm box within 4 to 20 mm, and one of six missed by 2.6 times its stated error.
 - In `marker-sheet.svg`, a unit is 1 mm. The squares' outer corners are at x 15 and 195, y 15 and 282.
-- **Two changes would make it better**, neither of them made yet: a `sheet()` helper for those points, also for a sheet that stands or leans, and finding the corners by software (they're ArUco markers, 4x4_50, ids 0 to 3). In the trial, exact corners halved the errors.
+- **Not made yet**: finding the corners by software. They're ArUco markers, 4x4_50, ids 0 to 3. In the trial, exact corners halved the errors.

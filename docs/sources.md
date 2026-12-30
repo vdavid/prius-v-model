@@ -6,7 +6,7 @@ Free documents with real numbers, and how to get and search them. The numbers ar
 
 - `go run ./cmd/source fetch <id> <url>` gets one PDF or page into the gitignored `private/sources/<id>/`, once, if robots.txt allows it.
 - `go run ./cmd/source find '<regexp>' [id]` searches all of them and gives the page. `text <id> <page>` prints a page, `look <id> <page>` draws it. **Page numbers here and in `measurements/` are the PDF's own (1 is the first sheet)**, never the printed ones.
-- **A 401, 403, or 429 for the document means no.** Leave the site alone, also through Firecrawl. A 403 for robots.txt alone only means that there is none (S3 answers that way; RFC 9309 agrees).
+- **A 401, 403, or 429 for the document means no.** Leave the site alone, also through Firecrawl. A 401 or 403 for robots.txt means no as well, even where the standard would allow it.
 - Run a fetch in the foreground, one at a time: `techinfo.toyota.com` sends about 10 KB a second.
 
 ## What we have
@@ -16,14 +16,14 @@ Each id is a folder in `private/sources/`. "This car" is the seven-seat ZVW40 fo
 - **`toyota-uk-prius-plus-2020`**: Toyota GB's specification sheet for the Prius+, 2020. This car, closest in date. The best single page. <https://media.toyota.co.uk/wp-content/uploads/sites/5/2021/03/1599224534200312MPriustechspecWLTP.pdf>
 - **`toyota-uk-prius-plus-release-2020`**: the press text that goes with it. This car. <https://media.toyota.co.uk/wp-content/uploads/sites/5/2021/03/1599224530200312MPriusfullreleaseWLTP.pdf>
 - **`toyota-it-prius-plus-my18`**: Toyota Italy's sheet, model year 2018. This car. <https://newsroom.toyota.it/download/495603/schedatecnicapriusmy18.pdf>
-- **`toyota-eu-om47821e`**: the European owner's manual of the Prius+, from before the 2015 facelift (4,615 mm long). Free on Toyota Europe's server. No newer English one turned up. <https://myportalcontent.toyota-europe.com/Manuals/Toyota/PRIUS+%2B_OM_OM47821E_(EE).pdf>
+- **`toyota-eu-om47821e`**: the European owner's manual of the Prius+, OM47821E, from before the 2015 facelift (4,615 mm long). **Read once, from a Toyota Europe server that we no longer fetch from**: it refuses robots.txt. No other official place turned up, only copies on other people's sites. Our copy in `private/` stays, and David can check a number in his own printed manual.
 - **`toyota-jp-prius-alpha-2016`**: Toyota Japan's specification table for the Prius α, May 2016, with the seven-seat ZVW40W beside the five-seat ZVW41W. <https://toyota.jp/pages/contents/priusalpha/001_p_008/pdf/spec/priusalpha_spec_201605.pdf>
 - **`toyota-eu-prius-plus-chassis`**: Toyota Europe on the suspension and steering, 2012. This car. <https://newsroom.toyota.eu/2019-prius-2012-dpl-a-flat-ride-combined-with-smooth-handling>
 - **`toyota-eu-prius-plus-interior`**: the same for body, seats, and luggage. This car. <https://newsroom.toyota.eu/2019-prius-2012-dpl-iconic-styling-and-new-design-approach-to-spacious-interior>
 - **`toyota-prius-v-dismantling`**: Toyota's dismantling guide for the US Prius v, 2011. Five seats and a nickel battery in the trunk, so its battery pages don't apply. Good for where things are. <https://techinfo.toyota.com/techInfoPortal/staticcontent/en/techinfo/html/prelogin/docs/priusvdisman.pdf>
 - **`ornl-2010-prius`**: Oak Ridge National Laboratory's teardown of the 2010 Prius, ORNL/TM-2010/253. Measured motors, gears, and inverter. <https://info.ornl.gov/sites/publications/files/Pub26762.pdf>
 - **`toyota-evs24-p410`**: Toyota's own paper on the P410 transaxle, EVS24, 2009. Main sizes, and a cross section. <https://citelec.vub.ac.be/EVS24/files/proceedings/EVS-24-740055.pdf>
-- **`maguire-gen3`**: Damien Maguire's CAD of the face where the third-generation Prius transaxle meets its engine, with a photo of the plate bolted on. GPL-3.0. <https://github.com/damienmaguire/Prius-Gen3-Inverter> (`Transaxle/CAD/`)
+- **`maguire-gen3`**: Damien Maguire's CAD of the face where the third-generation Prius transaxle meets its engine, with a photo of the plate bolted on. GPL-3.0. <https://github.com/damienmaguire/Prius-Gen3-Inverter> (`Transaxle/CAD/`) **Our models must not be made from its geometry** until David picks a license for them: GPL's terms could then cover them. The file stays in `private/`. Even the single hole positions in [transaxle.md](measurements/transaxle.md) need their own look at the license before a published model uses them.
 - **`maguire-gen3-3dparts`**: jamiejones85's covers and connector shrouds for the same generation's inverter, as STL. MIT. <https://github.com/jamiejones85/Gen3PriusInverter3DParts>
 - **`toyota-club-zr`** and **`toyota-club-hybrid-trans`**: an enthusiast site's careful write-ups of the engine family and the transaxles. Second hand. <https://toyota-club.net/files/faq/19-09-30_faq_zr-engine_eng.htm>, <https://toyota-club.net/files/faq/21-12-01_faq_hybrid_tr_en.htm>
 - **`openinverter-p410`**: a wiki page on the transaxle, for pin-outs. Its counter gears are swapped (see [transaxle.md](measurements/transaxle.md)). <https://openinverter.org/wiki/Toyota_P410_CVT>
@@ -31,8 +31,7 @@ Each id is a folder in `private/sources/`. "This car" is the seven-seat ZVW40 fo
 Read online, with nothing kept:
 
 - **`weber-p410`**: WeberAuto's 83-minute teardown of a P410, with subtitles. The best way to see how it goes together. <https://www.youtube.com/watch?v=5lg6yC5_-Bs>
-- **`acr-2zr-fxe`**: AustralianCar.Reviews on the 2ZR-FXE. Second hand. The site refuses our fetcher, so don't go back to it.
-- **`2zr-fe-excerpt`**: a search result's excerpt about the related 2ZR-FE. Weak: the page itself was never read.
+- **`epa-2016`**: the US EPA's draft technical assessment, EPA-420-D-16-900, on engine technology. Only a search excerpt was read, so the page is missing. <https://downloads.regulations.gov/EPA-HQ-OAR-2015-0827-9579/attachment_12.pdf>
 
 ## 3D models
 
@@ -53,6 +52,7 @@ Never take a size from one.
 
 - **Copies of Toyota's repair manual** turn up in nearly every search for a clearance, an alignment angle, or a valve length: on forums' attachment servers and on "service manual" sites. We don't open, quote, or link them.
 - **`assets.sia.toyota.com`** (US owner's manuals) answers 403.
+- **`myportalcontent.toyota-europe.com`** (European owner's manuals) refuses robots.txt, and **`australiancar.reviews`** (engine descriptions) refuses our fetcher. Leave both alone.
 - **Toyota's emergency response guide** for Australia (ERG300E, with a Prius V page) answers 301 to nowhere. It shows places, no sizes.
 - **SAE papers** cost money. These would help most: 2009-01-1061 (the 2ZR-FXE) and 2009-01-0726 (the P410). A library may have them.
 - **`enginetechspecs.com`, `tractortechspecs.com`, `cartimeline.com`**: written by a machine, or mixed from several engines. They contradict Toyota on valves, brakes, and steering.
