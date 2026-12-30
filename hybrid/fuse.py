@@ -169,6 +169,10 @@ for zone in recipe.get('ours_in', []):
     k = inside(zone)
     mixed = mixed * (1 - k) + own * k
     from_photos *= 1 - k
+for zone in recipe.get('ours_too', []):
+    # Ours joined onto what's there, as the root of an arm.
+    k = inside(zone)
+    mixed = np.minimum(mixed, own + (1 - k) * 2 * far)
 near = np.abs(mixed) < h
 print(f'{100 * from_photos[near].mean():.0f}% of the surface comes from the photos')
 if recipe.get('room'):
