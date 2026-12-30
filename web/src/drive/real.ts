@@ -39,17 +39,30 @@ export const REAL = {
 	/** Turns of the wheels per minute at 1 km/h. */
 	wheelRpm: WHEEL_RPM,
 
-	// Guesses from here on. They were set so that steady driving takes what it takes in the brochure, about 4 to 5 l per 100 km.
+	// Guesses from here on. They were set so that driving takes what owners of this model log (`trip.test.ts` has the numbers).
 	/** Air: drag times front area, in m². */
 	air: 0.72,
-	rolling: 0.0105,
-	/** What's left of the power on its way to the wheels, and of petrol in the engine at its best. */
+	rolling: 0.0115,
+	/** What's left of the power on its way to the wheels. */
 	gears: 0.88,
-	burn: 0.37,
+	/** Petrol for turning the engine at all, in kW, and what's left of each further kW. Together 0.38 at best, as published. */
+	idle: 4,
+	burn: 0.405,
+	/** How much more a stone-cold engine takes, and how much warmer a kWs of petrol makes it: some minutes for all of it. */
+	colder: 0.8,
+	warms: 1 / 16000,
+	/** It starts half warm: this car has an engine block heater. */
+	starts: 0.5,
+	/** Degrees outside. A winter evening. */
+	outside: -3,
+	/** Liters. docs/measurements/car.md */
+	tank: 45,
 	/** The most push at the wheels from standing, in N. */
 	launch: 4700,
 	/** Lights, fans, and computers, in kW. */
-	aside: 0.4,
+	aside: 0.6,
+	/** What's left of electricity on its way into the battery, or out of it. */
+	battery: 0.93,
 	/** Above that speed the car runs straighter than its wheels point, in m/s. */
 	understeer: 30,
 	/** How hard it is to turn, in kg m²: nose up or down, around, and onto its side. Usual for a car of this weight and size. */

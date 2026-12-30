@@ -1,5 +1,7 @@
 <script lang="ts">
 	import manifest from '../generated/manifest.json';
+	import { WORDS } from '../drive/energy';
+	import PowerFlow from '../drive/PowerFlow.svelte';
 	import type { DriveScene, State } from '../drive/view/scene';
 	import type { Manifest } from '../facts';
 	import Icon from '../ui/Icon.svelte';
@@ -22,6 +24,8 @@
 	let paused = $state(false);
 	let loud = $state(false);
 	let inside = $state(false);
+	/** The car's color display, large in a corner. */
+	let large = $state(false);
 	let best = $state(kept());
 	/** The best one before this run. */
 	let before = $state(kept());
@@ -30,15 +34,11 @@
 	const phase = $derived(now?.phase ?? 'ready');
 	const km = (meters: number) =>
 		meters < 9950 ? (meters / 1000).toFixed(1) : String(Math.round(meters / 1000));
-	const DOES: Record<State['mode'], string> = {
-		rest: 'Standing, all is quiet',
-		electric: 'Electric, the engine is off',
-		engine: 'The engine drives',
-		both: 'Engine and battery together',
-		charging: 'The engine charges the battery',
-		braking: 'Braking charges the battery',
-		rolling: 'Rolling'
-	};
+	const per100 = (liters: number | undefined) =>
+		liters === undefined ? '–' : liters > 30 ? '30+' : liters.toFixed(1);
+	const words = $derived(WORDS[now?.state ?? 'standing']);
+	const battery = $derived(now?.battery ?? 0);
+	const kilowatts = $derived(Math.abs(battery).toFixed(Math.abs(battery) < 9.95 ? 1 : 0));
 	const ENDS: Record<NonNullable<State['end']>, string> = {
 		car: 'That was another car',
 		lorry: 'That was a truck',
@@ -62,10 +62,11 @@
 		high: 'High beams'
 	};
 	const HELPS = { abs: 'ABS works', stability: 'Stability control works' };
-	// The bar goes to 100 kW on the right, and to 25 on the left.
-	const battery = $derived(Math.max(now?.battery ?? 0, 0));
-	const engine = $derived(Math.max(now?.engine ?? 0, 0));
-	const back = $derived(Math.max(-(now?.battery ?? 0), 0));
+	/** Lets the scene draw the car's display once more, on this canvas. */
+	function mirror(canvas: HTMLCanvasElement) {
+		scene?.mirror(canvas);
+		return () => scene?.mirror();
+	}
 
 	function stage(canvas: HTMLCanvasElement) {
 		let gone = false;
@@ -89,6 +90,7 @@
 					onpress(what) {
 						if (what === 'sound') sound();
 						else if (what === 'view') look();
+						else if (what === 'large') large = !large;
 						else if (what === 'pause') paused = phase === 'driving' && !paused;
 						else if (what === 'again') again();
 					},
@@ -138,7 +140,7 @@
 	onvisibilitychange={() => document.hidden && phase === 'driving' && (paused = true)}
 />
 
-<main class={{ inside }} bind:clientWidth={box.width} bind:clientHeight={box.height}>
+<main class={{ inside, large }} bind:clientWidth={box.width} bind:clientHeight={box.height}>
 	<h1 class="unseen">Drive</h1>
 	<canvas {@attach stage} aria-label="The car on a winding road at dusk"></canvas>
 
@@ -157,7 +159,7 @@
 		<div class="top">
 			<p>
 				<b>{km(now?.distance ?? 0)}</b> km
-				{#if now?.uses !== undefined}<span>{now.uses.toFixed(1)} l per 100 km</span>{/if}
+				<span>Odometer {Math.floor(now?.odometer ?? 0).toLocaleString('en')} km</span>
 				{#if best}<span>Best {km(best)} km</span>{/if}
 			</p>
 		</div>
@@ -195,6 +197,14 @@
 			>
 				<Icon name={now?.stability ? 'shield-check' : 'shield-off'} />
 			</button>
+			<button
+				aria-label={large ? 'Put the car’s display back' : 'Show the car’s display large'}
+				title="The car’s display (Z)"
+				aria-pressed={large}
+				onclick={() => (large = !large)}
+			>
+				<Icon name={large ? 'zoom-out' : 'zoom-in'} />
+			</button>
 			{#if phase === 'driving'}
 				<button
 					aria-label={paused ? 'Go on' : 'Pause'}
@@ -213,22 +223,53 @@
 			</p>
 		{/if}
 
-		<section class="dash" aria-label="Speed and power">
+		<section class="dash" aria-label="Speed, power, and consumption">
 			<p class="speed">
 				{Math.round(now?.kmh ?? 0)}<small>km/h{now?.backward ? ', backward' : ''}</small>
 			</p>
 			<div class="flow">
-				<div class="bar" aria-hidden="true">
-					<i class="back" style:width="{back}%"></i>
-					<i class="battery" style:width="{battery * 0.75}%"></i>
-					<i class="engine" style:width="{engine * 0.75}%" style:left="{25 + battery * 0.75}%"></i>
+				<p>
+					<b class={words.tone}>{words.title}</b>
+					{#if battery}
+						<span class={battery > 0 ? 'out' : 'in'}>{kilowatts} kW</span>
+					{/if}
+					<span class="charge">
+						<Icon name="battery-3" size={18} />{Math.round((now?.charge ?? 0) * 100)}%
+					</span>
+				</p>
+				<div class="light">
+					<PowerFlow
+						{battery}
+						engine={now?.engine ?? false}
+						moving={battery !== 0 && phase === 'driving'}
+						time={now?.time ?? 0}
+						still={paused || phase !== 'driving'}
+					/>
 				</div>
-				<p>{DOES[now?.mode ?? 'rest']}</p>
 			</div>
-			<p class="charge">
-				<Icon name="battery-3" size={20} />{Math.round((now?.charge ?? 0) * 100)}%
-			</p>
+			<dl
+				title="Estimates: worked out from a simplified engine, and checked against what owners log"
+			>
+				<div>
+					<dt>Average since start</dt>
+					<dd>{per100(now?.average)}<small>l/100 km</small></dd>
+				</div>
+				<div class="now">
+					<dt>Now</dt>
+					<dd>{per100(now?.now)}</dd>
+				</div>
+			</dl>
 		</section>
+
+		{#if large}
+			<section class="display" aria-label="The car’s own display">
+				<canvas {@attach mirror} aria-hidden="true"></canvas>
+				<p>
+					<button onclick={() => scene?.page()}>Next page <kbd>I</kbd></button>
+					<button onclick={() => scene?.trip()}>Total or trip <kbd>O</kbd></button>
+				</p>
+			</section>
+		{/if}
 
 		{#if phase === 'driving' && !paused && now?.police}<Police word={now.police} />{/if}
 		{#if phase === 'ready'}
@@ -238,10 +279,16 @@
 					Stay on the road, and mind snow, ice, trucks, roadworks, and elk. Without stability
 					control the car slides more.
 				</p>
+				<p class="tip">
+					Or play the game that Prius owners love: get the average down. Ease off early, brake
+					softly, and let the battery do the slow parts. The l/100 km are estimates, close to what
+					owners of this car log.
+				</p>
 				<p class="keys">
 					<kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> or <kbd>W</kbd> <kbd>A</kbd>
-					<kbd>S</kbd> <kbd>D</kbd> to drive, <kbd>Q</kbd> and <kbd>E</kbd> to signal, <kbd>C</kbd> to
-					change seats.
+					<kbd>S</kbd> <kbd>D</kbd> to drive, <kbd>Q</kbd> and <kbd>E</kbd> to signal, <kbd>C</kbd>
+					to change seats. For the car’s display: <kbd>Z</kbd> makes it large, <kbd>I</kbd> turns
+					its pages, and <kbd>O</kbd> is for the trip.
 				</p>
 				<p class="keys">
 					<kbd>L</kbd> for the lights, <kbd>T</kbd> for stability control, <kbd>M</kbd> for sound,
@@ -253,9 +300,9 @@
 			<div class="card" role="status">
 				<h2>{ENDS[now.end ?? 'car']}</h2>
 				<p>
-					Everyone’s fine. You drove {km(now.distance)} km{now.uses === undefined
+					Everyone’s fine. You drove {km(now.distance)} km{now.average === undefined
 						? ''
-						: ` on ${now.uses.toFixed(1)} l per 100 km`}.
+						: ` on ${now.average.toFixed(1)} l/100 km, estimated`}.
 					{#if now.distance > before && before}That’s your longest so far.{/if}
 				</p>
 				<button class="pill main" onclick={again}>Drive again <kbd>Enter</kbd></button>
@@ -393,7 +440,7 @@
 	/* What the car's own warning lamp would say. */
 	.helps {
 		position: absolute;
-		bottom: calc(clamp(14px, 3vh, 28px) + 98px);
+		bottom: calc(clamp(14px, 3vh, 28px) + 140px);
 		left: 50%;
 		display: flex;
 		align-items: center;
@@ -407,85 +454,144 @@
 		white-space: nowrap;
 		pointer-events: none;
 	}
+	/* Below the bar, off the wheel. */
 	.inside .helps {
-		bottom: 24px;
+		top: calc(var(--head) + 146px);
+		bottom: auto;
 	}
 	.dash {
 		position: absolute;
 		bottom: clamp(14px, 3vh, 28px);
 		left: 50%;
 		display: grid;
-		grid-template-columns: 150px minmax(0, 1fr) 74px;
+		grid-template-columns: 128px minmax(0, 1fr) auto;
 		align-items: center;
-		gap: 20px;
-		width: min(620px, calc(100% - 32px));
-		padding: 12px 22px;
+		gap: 26px;
+		width: min(1000px, calc(100% - 32px));
+		padding: 14px 24px 10px;
 		transform: translateX(-50%);
 		border-radius: 18px;
 		background: var(--glass);
 		pointer-events: none;
+		--light: 74px;
 	}
-	.speed {
-		font-size: 46px;
-		font-weight: 600;
-		letter-spacing: -0.03em;
-		line-height: 1;
-		white-space: nowrap;
-	}
-	.speed small {
+	.dash small {
 		margin-left: 6px;
 		color: var(--quiet);
 		font-size: 14px;
 		font-weight: 400;
 		letter-spacing: 0;
 	}
-	.bar {
-		position: relative;
-		height: 8px;
-		overflow: hidden;
-		border-radius: 4px;
-		background: var(--lifted);
-	}
-	.bar::after {
-		content: '';
-		position: absolute;
-		inset: 0 auto 0 calc(25% - 1px);
-		width: 2px;
-		background: var(--quiet);
-	}
-	.bar i {
-		position: absolute;
-		top: 0;
-		bottom: 0;
-		left: 25%;
-		transition:
-			width 0.12s linear,
-			left 0.12s linear;
-	}
-	.bar .back {
-		right: 75%;
-		left: auto;
-		background: var(--charge);
-	}
-	.bar .battery {
-		background: var(--use);
-	}
-	.bar .engine {
-		background: var(--fuel);
+	.speed {
+		font-size: 56px;
+		font-weight: 600;
+		letter-spacing: -0.03em;
+		line-height: 1;
+		white-space: nowrap;
 	}
 	.flow p {
-		margin-top: 7px;
-		color: var(--quiet);
-		font-size: 14px;
+		display: flex;
+		align-items: baseline;
+		gap: 14px;
+		margin-bottom: 6px;
+		font-size: 18px;
 		line-height: 1.2;
+		white-space: nowrap;
+	}
+	.flow b {
+		overflow: hidden;
+		font-weight: 600;
+		text-overflow: ellipsis;
+	}
+	.light {
+		height: var(--light);
+	}
+	.fuel {
+		color: var(--fuel);
+	}
+	.out {
+		color: var(--use);
+	}
+	.in {
+		color: var(--charge);
+	}
+	.quiet {
+		color: var(--quiet);
 	}
 	.charge {
 		display: flex;
 		align-items: center;
-		gap: 6px;
+		gap: 5px;
+		align-self: center;
+		margin-left: auto;
+		color: #c6ced5;
+		font-size: 16px;
+	}
+	.dash dl {
+		display: grid;
+		grid-template-columns: 158px 62px;
+		gap: 14px;
+		margin: 0;
+		white-space: nowrap;
+	}
+	.dash dt {
+		color: var(--quiet);
+		font-size: 15px;
+	}
+	.dash dd {
+		margin: 0;
+		font-size: 44px;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		line-height: 1.15;
+	}
+	/* On the same line as the large one. */
+	.dash .now dd {
+		font-size: 28px;
+		line-height: calc(44px * 1.15);
+	}
+	.display {
+		position: absolute;
+		right: clamp(12px, 1.8vw, 28px);
+		bottom: clamp(14px, 3vh, 28px);
+		width: min(430px, 40vw);
+		padding: 10px;
+		border-radius: 18px;
+		background: #050607;
+		box-shadow: 0 6px 30px rgb(0 0 0 / 0.5);
+	}
+	.display canvas {
+		height: auto;
+		border-radius: 6px;
+	}
+	.display p {
+		display: flex;
+		justify-content: space-between;
+		margin-top: 6px;
+	}
+	.display kbd {
+		margin-left: 4px;
+	}
+	.display button {
+		min-height: 36px;
+		padding: 0 8px;
+		color: var(--quiet);
+		font-size: 15px;
+	}
+	/* From behind the car, the bar has the corner's place. */
+	main:not(.inside) .display {
+		top: calc(var(--head) + 56px);
+		bottom: auto;
+	}
+	/* In the driver's seat, only the door to the left of the wheel has nothing on it to see. */
+	.inside .display {
+		right: auto;
+		left: clamp(12px, 1.8vw, 28px);
+		width: min(430px, calc(50vw - 27vh - 40px));
 	}
 	@media (pointer: coarse) {
 		.keys,
+		.display kbd,
 		.main kbd {
 			display: none;
 		}
@@ -516,30 +622,53 @@
 			background: var(--lifted);
 		}
 	}
-	@media (max-width: 640px) {
+	@media (max-width: 760px) and (min-height: 521px) {
 		.dash {
+			--light: 56px;
 			grid-template-columns: 1fr auto;
 			gap: 8px 16px;
-			padding: 12px 18px;
+			padding: 12px 18px 8px;
 		}
 		.flow {
 			grid-row: 2;
 			grid-column: 1 / -1;
 		}
 		.speed {
-			font-size: 38px;
+			font-size: 46px;
+		}
+		.dash dl {
+			grid-template-columns: auto 52px;
+		}
+		.dash dd {
+			font-size: 36px;
+		}
+		.display {
+			width: min(300px, 72vw);
+		}
+		.top span {
+			display: block;
+			margin: 0;
+			font-size: 15px;
+		}
+		.inside .top span {
+			display: none;
 		}
 	}
-	/* From the driver's seat, the bar is up at the sun visor, off the wheel and the road. */
+	/* From the driver's seat, the bar is up at the sun visor, off the wheel, the road, and the car's displays. */
 	.inside .dash {
+		--light: 40px;
 		top: calc(var(--head) + 8px);
 		bottom: auto;
+		padding: 8px 22px 6px;
+	}
+	.inside .flow p {
+		margin-bottom: 2px;
 	}
 	.inside .pedals {
 		bottom: 24px;
 	}
 	/* Below the distance and the buttons, where there's no room between them. */
-	@media (max-width: 1340px) {
+	@media (max-width: 1700px) {
 		.inside .dash {
 			top: calc(var(--head) + 52px);
 		}
@@ -547,18 +676,84 @@
 			top: max(24%, calc(var(--head) + 168px));
 		}
 	}
-	@media (max-height: 520px) and (min-width: 641px) {
-		.inside .dash {
-			top: calc(var(--head) + 4px);
-			grid-template-columns: auto minmax(0, 1fr) auto;
-			right: 164px;
-			left: auto;
-			gap: 14px;
-			width: min(440px, calc(100% - 412px));
-			padding: 5px 16px;
+	/* Held upright, the wheel is as wide as the picture, so the display takes the bar's place. */
+	@media (max-aspect-ratio: 1) {
+		.helps {
+			bottom: 214px;
+			left: 16px;
 			transform: none;
 		}
-		.inside .top span + span {
+		.inside .helps {
+			top: calc(var(--head) + 222px);
+		}
+		.pedals {
+			bottom: 212px;
+		}
+		.inside .display {
+			top: calc(var(--head) + 52px);
+			right: 0;
+			bottom: auto;
+			left: 0;
+			width: min(276px, 76vw);
+			margin: 0 auto;
+		}
+		.inside.large .dash {
+			display: none;
+		}
+	}
+	/* A phone on its side. */
+	@media (max-height: 520px) {
+		.dash {
+			--light: 34px;
+			grid-template-columns: auto minmax(0, 1fr) auto;
+			gap: 16px;
+			width: min(620px, calc(100% - 230px));
+			padding: 8px 18px 4px;
+			left: 16px;
+			transform: none;
+		}
+		.speed {
+			font-size: 36px;
+		}
+		.dash dl {
+			grid-template-columns: auto 40px;
+			gap: 10px;
+		}
+		.dash dd,
+		.dash .now dd {
+			line-height: 34px;
+		}
+		.dash dd {
+			font-size: 30px;
+		}
+		.dash .now dd {
+			font-size: 21px;
+		}
+		.dash dt {
+			font-size: 13px;
+		}
+		.flow p {
+			font-size: 15px;
+		}
+		.flow p span:not(.charge) {
+			display: none;
+		}
+		.inside .dash {
+			--light: 24px;
+			top: calc(var(--head) + 4px);
+			right: 276px;
+			left: auto;
+			gap: 14px;
+			width: calc(100% - 366px);
+			padding: 3px 16px;
+		}
+		.helps {
+			bottom: 92px;
+		}
+		.inside .helps {
+			top: calc(var(--head) + 72px);
+		}
+		.inside .top span {
 			display: none;
 		}
 		.inside .speed {
@@ -569,6 +764,28 @@
 		}
 		.inside .card {
 			top: calc(var(--head) + 56px);
+		}
+		.display {
+			width: 236px;
+			padding: 6px;
+		}
+		.display p {
+			margin-top: 0;
+		}
+		/* Off the climate panel. */
+		.inside .pedals {
+			right: 10px;
+			gap: 6px;
+		}
+		.inside .pedals button {
+			width: 60px;
+		}
+		.card {
+			top: calc(var(--head) + 8px);
+			padding: 16px 24px;
+		}
+		.tip {
+			display: none;
 		}
 	}
 </style>

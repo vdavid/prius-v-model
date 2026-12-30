@@ -21,21 +21,23 @@ import { Car, parse } from '../../car/car';
 import { Motion, type Joint } from '../../car/motion';
 import { loadJson, loadPack } from '../../car/pack';
 import type { Manifest, PartFacts } from '../../facts';
+import { Energy, type EnergyState } from '../energy';
 import { Game, type End, type Lights, type Phase } from '../game';
 import type { Hit } from '../hits';
 import { height } from '../land';
 import type { Word } from '../patrol';
 import type { Wheel } from '../driving';
 import { Pilot } from '../pilot';
-import type { Mode } from '../power';
 import { clamp, mix } from '../random';
 import { REAL } from '../real';
 import { TUNE } from '../tune';
 import { Controls, type Press } from './controls';
+import { PAGES } from './display';
+import { Odometer } from './odometer';
+import { Screens } from './screens';
 import { picture } from './shapes';
 import { HAZE, Sky, Snowfall } from './sky';
 import { Sound } from './sound';
-import { SpeedScreen } from './speed';
 import { forget, glow, pool, shade, Things } from './things';
 import { Forest } from './trees';
 import { Spray, Tracks } from './trail';
@@ -54,14 +56,21 @@ export interface State {
 	phase: Phase;
 	kmh: number;
 	backward: boolean;
-	mode: Mode;
+	state: EnergyState;
+	/** Whether petrol burns. */
+	engine: boolean;
 	/** kW. Out of the battery is positive. */
-	engine: number;
 	battery: number;
 	charge: number;
 	/** Meters. */
 	distance: number;
-	uses?: number;
+	/** l/100 km since the start, and right now. */
+	average?: number;
+	now?: number;
+	/** km on the car's clock. */
+	odometer: number;
+	/** Seconds of driving. */
+	time: number;
 	end?: End;
 	signal: 'left' | 'right' | undefined;
 	lights: Lights;
@@ -75,7 +84,7 @@ export interface Told {
 	onready(): void;
 	/** Ten times a second, and whenever the phase changes. */
 	onstate(state: State): void;
-	/** `sound`, `pause`, and `again` are the page's to decide. */
+	/** `sound`, `pause`, `again`, and `large` are the page's to decide. */
 	onpress(what: Press): void;
 	/** The first touch of each hit: with what, from where, and how hard. */
 	onhit?(hit: Hit): void;
@@ -150,7 +159,13 @@ export class DriveScene {
 	#stability = true;
 	#car?: Car;
 	#sound?: Sound;
-	#speed?: SpeedScreen;
+	#screens?: Screens;
+	#mirror?: HTMLCanvasElement;
+	readonly #odometer = new Odometer();
+	#energy = new Energy();
+	#counted = { meters: 0, liters: 0 };
+	#page = 0;
+	#line: 'odo' | 'trip' = 'odo';
 	#game!: Game;
 	#world?: World;
 	#things!: Things;
@@ -271,9 +286,13 @@ export class DriveScene {
 		this.#root.add(car.group);
 		this.#car = car;
 		this.#wire(car);
-		const screen = car.labelOf('screen-speed');
-		// Without it, the car just has no speed on its dashboard.
-		if (screen?.map) this.#speed = new SpeedScreen(screen);
+		// The displays' letters are drawn with it.
+		await Promise.all(
+			[600, 800].map((bold) => document.fonts.load(`${bold} 20px 'Hanken Grotesk'`))
+		);
+		signal.throwIfAborted();
+		this.#screens = new Screens(car);
+		this.#screens.mirror(this.#mirror);
 		// One of each thing goes to the graphics chip now, and not in the middle of a bend.
 		const warm = this.#things.warm();
 		this.#scene.add(warm);
@@ -340,6 +359,19 @@ export class DriveScene {
 		this.#inside = !this.#inside;
 		return this.#inside;
 	}
+	/** The car's color display once more, on a canvas of the page, or none. */
+	mirror(canvas?: HTMLCanvasElement) {
+		this.#mirror = canvas;
+		this.#screens?.mirror(canvas);
+	}
+	/** The next page of the car's color display, or a certain one, as the keys on the steering wheel do. */
+	page(to = this.#page + 1) {
+		this.#page = to % PAGES.length;
+	}
+	/** Between all km and this drive's, as the TRIP key does. */
+	trip() {
+		this.#line = this.#line === 'odo' ? 'trip' : 'odo';
+	}
 	/** A new road from its start. */
 	again(seed = Math.floor(Math.random() * 1e9)) {
 		this.#world?.group.removeFromParent();
@@ -358,6 +390,8 @@ export class DriveScene {
 		this.#tracks.clear();
 		this.#away = 0;
 		this.#signal = undefined;
+		this.#energy = new Energy();
+		this.#counted = { meters: 0, liters: 0 };
 		this.#swing = this.#game.car.heading;
 		this.#high = this.#game.road.at(this.#game.s).y;
 		this.#tell();
@@ -367,6 +401,8 @@ export class DriveScene {
 			this.#signal = this.#signal?.side === what ? undefined : { side: what, since: this.#time };
 		else if (what === 'lights') this.turnLights();
 		else if (what === 'stability') this.setStability(!this.#stability);
+		else if (what === 'page') this.page();
+		else if (what === 'trip') this.trip();
 		else this.#told.onpress(what);
 	}
 	/** To the next: low, high, off, and position lights. */
@@ -379,21 +415,27 @@ export class DriveScene {
 		this.#tell();
 	}
 	#tell() {
-		const { phase, car, distance, uses, end } = this.#game;
-		const { mode, engine, battery } = car.hybrid.flow;
+		const { phase, car, distance, trip, end } = this.#game;
+		const { state, engine, battery } = this.#energy;
 		this.#phase = phase;
 		this.#toldAt = this.#time;
-		this.#speed?.show(car.kmh, car.backward);
+		const { meters, liters } = trip;
+		this.#odometer.add(meters - this.#counted.meters, liters - this.#counted.liters);
+		this.#counted = { meters, liters };
+		if (phase === 'over') this.#odometer.keep();
 		this.#told.onstate({
 			phase,
 			kmh: car.kmh,
 			backward: car.backward,
-			mode,
+			state,
 			engine,
 			battery,
 			charge: car.hybrid.charge,
 			distance,
-			uses,
+			average: trip.average,
+			now: trip.now,
+			odometer: this.#odometer.km,
+			time: this.#time,
 			end,
 			signal: this.#signal?.side,
 			lights: this.#lights,
@@ -425,6 +467,7 @@ export class DriveScene {
 		this.#time += dt;
 		game.step(dt, input);
 		const { car } = game;
+		this.#energy.step(dt, car.kmh, car.hybrid.flow);
 		this.#tracks.step(car);
 		// Behind the car, but never as fast as it turns. In a slide it also looks where the car goes.
 		const slides = car.speed > 3 ? Math.atan2(car.drift, car.speed) * TUNE.camera.slide : 0;
@@ -478,11 +521,38 @@ export class DriveScene {
 		this.#tracks.send();
 		this.#pose();
 		this.#shine();
+		this.#screens?.show(this.#looks, this.#time, this.#inside, this.#still);
 		this.#world!.step();
 		this.#things.step(this.#time, this.#lights === 'low' || this.#lights === 'high');
 		this.#aim(middle);
 		this.#forest.step(this.#root.position, this.#camera.getWorldDirection(to));
 	}
+	/** What the car's own displays have to say. */
+	readonly #looks = () => {
+		const { car, trip, distance } = this.#game;
+		const { flow, charge } = car.hybrid;
+		const { liters } = this.#odometer;
+		const left = REAL.tank - (liters % (REAL.tank - 5));
+		return {
+			page: this.#page,
+			state: this.#energy.state,
+			engine: this.#energy.engine,
+			power: this.#energy.state === 'braking' ? this.#energy.battery : flow.wheels / REAL.gears,
+			charge,
+			average: trip.average,
+			now: trip.now,
+			line: this.#line,
+			odometer: this.#odometer.km,
+			trip: distance / 1000,
+			minutes: trip.minutes,
+			speed: trip.seconds ? (trip.meters / trip.seconds) * 3.6 : 0,
+			// From a usual number, until the drive has one of its own.
+			range: (left / clamp(trip.average ?? 6, 3, 15)) * 100,
+			kmh: car.kmh,
+			backward: car.backward,
+			burnt: liters
+		};
+	};
 	#pose() {
 		const shown = this.#car;
 		if (!shown) return;
@@ -702,14 +772,14 @@ export class DriveScene {
 			at.applyMatrix4(this.#car!.group.matrixWorld);
 			return Math.round((at.y - this.#game.under(at.x, at.z).y) * 1000);
 		});
-		const { s, d, phase, end, distance, uses, car, things } = this.#game;
+		const { s, d, phase, end, distance, trip, car, things } = this.#game;
 		return {
 			s,
 			d,
 			phase,
 			end,
 			distance,
-			uses,
+			uses: trip.average,
 			kmh: car.kmh,
 			charge: car.hybrid.charge,
 			lean: car.lean,
@@ -723,6 +793,41 @@ export class DriveScene {
 			police: this.#game.patrol.word,
 			things: things.map(({ kind, s: at }) => [kind, Math.round(at - s)])
 		};
+	}
+	/** Where the car's displays and the steering wheel are in the picture, for `pnpm smoke`: nothing of the page may lie on them. */
+	spots() {
+		const car = this.#car!;
+		const { width, height } = this.#size;
+		car.group.updateWorldMatrix(true, true);
+		// Half as wide and as high as they are, in meters. The wheel's rim is 0.19 around its middle, and leans.
+		const all = {
+			'dash-meter': [0.222, 0.036],
+			'dash-climate-panel': [0.1, 0.03],
+			'steering-wheel': [0.13, 0.12]
+		};
+		return Object.entries(all).map(([name, [wide, high]]) => {
+			const at = car.placeOf(name)?.applyMatrix4(car.group.matrixWorld);
+			if (!at) return { name };
+			const side = new Vector3(wide, 0, 0)
+				.transformDirection(car.group.matrixWorld)
+				.multiplyScalar(wide);
+			const corners = [-1, 1].flatMap((u) =>
+				[-1, 1].map((v) => {
+					const one = at.clone().addScaledVector(side, u);
+					one.y += v * high;
+					return one.project(this.#camera);
+				})
+			);
+			const xs = corners.map(({ x }) => ((x + 1) / 2) * width);
+			const ys = corners.map(({ y }) => ((1 - y) / 2) * height);
+			return {
+				name,
+				left: Math.min(...xs),
+				right: Math.max(...xs),
+				top: Math.min(...ys),
+				bottom: Math.max(...ys)
+			};
+		});
 	}
 	/** How long a frame takes with the graphics chip's work in it, while driving. */
 	measure(frames = 24) {
@@ -768,7 +873,8 @@ export class DriveScene {
 		this.#controls.dispose();
 		this.#sound?.dispose();
 		this.#world?.dispose();
-		this.#speed?.dispose();
+		this.#odometer.keep();
+		this.#screens?.dispose();
 		this.#car?.dispose();
 		this.#sky.dispose();
 		this.#forest.dispose();

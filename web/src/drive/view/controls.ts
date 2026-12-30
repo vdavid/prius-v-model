@@ -3,7 +3,17 @@ import type { Input } from '../driving';
 import { clamp } from '../random';
 
 export type Press =
-	'left' | 'right' | 'view' | 'sound' | 'pause' | 'again' | 'lights' | 'stability';
+	| 'left'
+	| 'right'
+	| 'view'
+	| 'sound'
+	| 'pause'
+	| 'again'
+	| 'lights'
+	| 'stability'
+	| 'page'
+	| 'trip'
+	| 'large';
 const KEYS: Record<string, 'gas' | 'brake' | 'left' | 'right'> = {
 	ArrowUp: 'gas',
 	KeyW: 'gas',
@@ -22,6 +32,9 @@ const PRESSES: Record<string, Press> = {
 	KeyL: 'lights',
 	KeyT: 'stability',
 	KeyM: 'sound',
+	KeyI: 'page',
+	KeyO: 'trip',
+	KeyZ: 'large',
 	KeyP: 'pause',
 	Escape: 'pause',
 	Enter: 'again'

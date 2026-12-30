@@ -9,6 +9,7 @@ import { clamp, mix, noise, random, smooth, toward } from './random';
 import { hardness, HALF, LANE, Road } from './road';
 import { REAL } from './real';
 import { cover, gripOf } from './surface';
+import { Trip } from './trip';
 import { TUNE } from './tune';
 
 export type Kind = 'car' | 'lorry' | 'tractor' | 'truck' | 'board' | 'digger' | 'elk' | 'police';
@@ -109,6 +110,7 @@ export class Game {
 	readonly hits: Hit[] = [];
 	/** Called at the first touch of each hit, while the car still has its speed: this is what airbags wait for. */
 	onhit?: (hit: Hit) => void;
+	readonly trip = new Trip();
 	things: Thing[] = [];
 	signs: Sign[] = [];
 	phase: Phase = 'ready';
@@ -150,6 +152,7 @@ export class Game {
 		const { x, y, z, heading } = this.road.place(8, -LANE);
 		this.car.place(x, y, z, heading);
 		this.s = 8;
+		this.car.hybrid.warm = REAL.starts;
 		this.#plan();
 	}
 
@@ -571,6 +574,7 @@ export class Game {
 		}
 		this.time += dt;
 		const ending = this.phase === 'ending';
+		const burnt = car.hybrid.fuel;
 		// After a hit the driver brakes, and all comes to rest.
 		car.step(
 			dt,
@@ -581,6 +585,12 @@ export class Game {
 		const { x, z, heading } = car;
 		const { s, d } = road.find(x, z);
 		if (s > this.s && !ending) this.distance += s - this.s;
+		// The trip ends with a hit.
+		if (!ending) {
+			const { mode, battery } = car.hybrid.flow;
+			const braked = mode === 'braking' ? Math.max(-battery, 0) : 0;
+			this.trip.step(dt, Math.abs(car.speed) * dt, car.hybrid.fuel - burnt, braked);
+		}
 		this.s = s;
 		this.d = d;
 		const snow =
@@ -610,9 +620,5 @@ export class Game {
 		const tries = input.gas > 0 || input.brake > 0;
 		this.#stands = car.pace < 0.35 && snow > 0.2 && tries ? this.#stands + dt : 0;
 		if (this.#stands > STUCK) this.#end('stuck');
-	}
-	/** Liters per 100 km, once there's enough road to say so. */
-	get uses() {
-		return this.distance > 300 ? (this.car.hybrid.fuel / this.distance) * 1e5 : undefined;
 	}
 }

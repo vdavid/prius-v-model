@@ -1,6 +1,6 @@
 /**
  * The hybrid drive, simplified: it drives on electricity as long as that's enough, the engine joins for more, and braking charges the battery.
- * All in kW. What goes in comes out: `power.test.ts` adds it up.
+ * All in kW. What goes in comes out: `drive.test.ts` adds it up, and `trip.test.ts` holds what it burns against real cars' logs.
  */
 import { clamp, smooth, toward } from './random';
 import { REAL } from './real';
@@ -19,6 +19,8 @@ export interface Flow {
 	/** Whether the engine turns, with or without fuel. */
 	turns: boolean;
 	rpm: number;
+	/** What the petrol going in is worth. About a third of it gets out as `engine`. */
+	petrol: number;
 }
 /** The battery gives what the engine lacks for the whole car's 100 kW. What it takes is a guess. */
 const GIVES = REAL.system - REAL.engine;
@@ -27,7 +29,12 @@ const TAKES = 25;
 const AIM = 0.6;
 const [LOW, HIGH] = [0.4, 0.8];
 
+/** Below that, a cold engine stays on, however gentle the foot: it heats itself, its catalyst, and the cabin. A guess. */
+const WARM = 0.75;
+
 export class Hybrid {
+	/** The engine: 0 is as cold as outside, 1 is as warm as it gets. */
+	warm = 1;
 	/** 0 to 1. */
 	charge = AIM;
 	/** Liters. */
@@ -39,7 +46,8 @@ export class Hybrid {
 		wheels: 0,
 		discs: 0,
 		turns: false,
-		rpm: 0
+		rpm: 0,
+		petrol: 0
 	};
 	#on = false;
 	#ran = 0;
@@ -51,15 +59,17 @@ export class Hybrid {
 		/** More than about 20 kW isn't for the battery alone, and less when it's low. */
 		const alone = 20 * smooth(LOW, 0.55, this.charge);
 		const fast = kmh > REAL.engineTurnsKmh;
+		const cold = this.warm < WARM;
 		this.#ran += dt;
 		if (
 			!this.#on &&
-			(asked > Math.max(alone, 1) || (fast && asked > 1) || this.charge < LOW + 0.02)
+			(cold || asked > Math.max(alone, 1) || (fast && asked > 1) || this.charge < LOW + 0.02)
 		) {
 			this.#on = true;
 			this.#ran = 0;
 		} else if (
 			this.#on &&
+			!cold &&
 			this.#ran > 3 &&
 			asked < alone * 0.6 &&
 			kmh < REAL.engineTurnsKmh - 5 &&
@@ -67,9 +77,12 @@ export class Hybrid {
 		)
 			this.#on = false;
 
-		// It also brings the battery back to where it should be. Without a foot on the pedal at speed, it turns without fuel.
-		const burns = this.#on && !(slow > 0 || (fast && asked < 0.5));
-		const goal = burns ? clamp(asked + (AIM - this.charge) * 90, 5, REAL.engine) : 0;
+		// It also brings the battery back to where it should be. Without a foot on the pedal, it turns without fuel.
+		const rolls = asked < 0.5 && kmh > 15 && !cold;
+		const burns = this.#on && !(slow > 0 || rolls || (fast && asked < 0.5));
+		const goal = burns
+			? clamp(asked + (AIM - this.charge) * 90, cold && asked < 1 ? 1.5 : 5, REAL.engine)
+			: 0;
 		this.#engine = toward(this.#engine, goal, dt * (goal > this.#engine ? 55 : 160));
 		const most = GIVES * smooth(LOW - 0.08, LOW + 0.02, this.charge);
 		const least = -TAKES * (1 - smooth(HIGH - 0.03, HIGH, this.charge));
@@ -86,8 +99,16 @@ export class Hybrid {
 			discs = slow - back / REAL.gears;
 		}
 		const drawn = battery + REAL.aside;
-		this.charge = clamp(this.charge - (drawn * dt) / 3600 / REAL.batteryKwh, 0, 1);
-		this.fuel += (this.#engine * dt) / 3600 / REAL.burn / REAL.petrolKwh;
+		// A little is lost on the way in, and again on the way out: so rolling beats braking, and braking beats the discs.
+		const lost = drawn > 0 ? 1 / REAL.battery : REAL.battery;
+		this.charge = clamp(this.charge - (drawn * lost * dt) / 3600 / REAL.batteryKwh, 0, 1);
+		// Turning the engine costs the same however little it gives, so little at a time is dear. Cold oil makes it dearer.
+		const lit = this.#engine > 0.5 || (this.#on && !fast && !rolls && (cold || !slow));
+		const petrol = lit
+			? (REAL.idle + this.#engine / REAL.burn) * (1 + REAL.colder * (1 - this.warm))
+			: 0;
+		this.fuel += (petrol * dt) / 3600 / REAL.petrolKwh;
+		this.warm = Math.min(this.warm + petrol * dt * REAL.warms, 1);
 
 		const turns = this.#on || fast;
 		const mode: Mode =
@@ -115,7 +136,8 @@ export class Hybrid {
 			wheels,
 			discs,
 			turns,
-			rpm: turns ? 1000 + (4200 * this.#engine) / REAL.engine : 0
+			rpm: turns ? 1000 + (4200 * this.#engine) / REAL.engine : 0,
+			petrol
 		});
 	}
 }

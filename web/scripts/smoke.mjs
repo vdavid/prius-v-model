@@ -28,7 +28,7 @@ function browserPath() {
 
 const out = join(import.meta.dirname, '../.shots');
 mkdirSync(out, { recursive: true });
-const server = await preview({ logLevel: 'error' });
+const server = await preview({ logLevel: 'error', preview: { strictPort: false } });
 const site = server.resolvedUrls.local[0].replace(/\/$/, '');
 const browser = await chromium.launch({
 	executablePath: browserPath(),
@@ -298,6 +298,65 @@ for (const [name, viewport, more] of [
 	await page.click('[aria-label="Look from the driver’s seat"]');
 	await settle(page);
 	await shot(page, `${name}-drive-seat`);
+	// Nothing of the page lies on the wheel or the car's displays. Upright, a phone's pedals have to.
+	const clear = async (large) => {
+		const on = await page.evaluate(() => {
+			const main = document.querySelector('main').getBoundingClientRect();
+			const over = [
+				...document.querySelectorAll('.dash, .display, .pedals button, .top p, .tools, .helps')
+			]
+				.map((one) => [one.className || one.ariaLabel, one.getBoundingClientRect()])
+				.filter(([, { width }]) => width);
+			const [bar, tools] = ['.dash', '.tools'].map((one) =>
+				document.querySelector(one).getBoundingClientRect()
+			);
+			if (bar.right > tools.left && bar.top < tools.bottom && tools.top < bar.bottom)
+				return ['the bar lies on the buttons'];
+			return window.drive
+				.spots()
+				.flatMap((spot) =>
+					spot.left === undefined
+						? [`${spot.name} is gone`]
+						: over
+								.filter(
+									([, { left, right, top, bottom }]) =>
+										left < main.left + spot.right &&
+										right > main.left + spot.left &&
+										top < main.top + spot.bottom &&
+										bottom > main.top + spot.top
+								)
+								.map(([what]) => `${what} lies on ${spot.name}`)
+				);
+		});
+		const { width, height } = page.viewportSize();
+		for (const one of on)
+			problems.push(`${width} x ${height}, driver’s seat${large ? ', large display' : ''}: ${one}`);
+	};
+	const before = page.viewportSize();
+	const sizes = phone
+		? [
+				{ width: 844, height: 390 },
+				{ width: 740, height: 360 }
+			]
+		: [before, { width: 1728, height: 1000 }, { width: 1180, height: 760 }];
+	for (const size of sizes) {
+		await page.setViewportSize(size);
+		await settle(page);
+		await clear(false);
+		await page.click('[aria-label="Show the car’s display large"]');
+		await settle(page);
+		await clear(true);
+		await page.click('text=Next page');
+		await settle(page);
+		await shot(page, `${name}-drive-display-${size.width}`);
+		await page.click('[aria-label="Put the car’s display back"]');
+	}
+	await page.setViewportSize(before);
+	await settle(page);
+	const uses = await page.locator('.dash dd').first().textContent();
+	if (!/^\d+\.\d/.test(uses)) problems.push(`The average says ${uses}`);
+	const km = await page.evaluate(() => JSON.parse(localStorage.getItem('drive-odometer'))?.meters);
+	if (!(km > 1500)) problems.push(`The odometer kept ${km} m`);
 	await page.click('[aria-label="Sound on"]');
 	await page.click('[aria-label="Pause"]');
 	await page.click('text=Drive on');

@@ -43,4 +43,19 @@
 			top: calc(var(--head) + 150px);
 		}
 	}
+	/* Below the bar, which is up there in the driver's seat, and above the car's displays. */
+	:global(.inside) div {
+		top: calc(var(--head) + 186px);
+	}
+	@media (max-width: 760px) and (min-height: 521px) {
+		:global(.inside) div {
+			top: calc(var(--head) + 260px);
+		}
+	}
+	@media (max-height: 520px) {
+		:global(.inside) div {
+			top: calc(var(--head) + 106px);
+			padding: 8px 16px;
+		}
+	}
 </style>

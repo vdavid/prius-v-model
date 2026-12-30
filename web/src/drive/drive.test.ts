@@ -363,7 +363,7 @@ describe('the game', { timeout: 90000 }, () => {
 				seed,
 				km: +(game.distance / 1000).toFixed(1),
 				end: game.end,
-				uses: game.uses?.toFixed(1)
+				uses: game.trip.average?.toFixed(1)
 			};
 		});
 		expect(ends.filter(({ end }) => end)).toEqual([]);
