@@ -681,6 +681,237 @@
             }
           ],
           "removal": {"out": [0, 0.3, -0.1], "how": "Press the button at the foot of the post, and pull.", "source": "toyota-eu-om47821e"}
+        },
+        {
+          "id": "third-seat-base",
+          "name": "Frame on the floor that carries the third row",
+          "parent": "rear-seats",
+          "quantity": {"value": 1, "source": "toyotaepc", "why": "One for both seats"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "79205-47020", "source": "catalog"},
+          "catalog_groups": ["79205"],
+          "nodes": ["third-seat-base"],
+          "accuracy": "rough",
+          "missing": ["Where it is bolted down"]
+        },
+        {
+          "id": "third-seat-bolt",
+          "name": "Bolt that holds the third row’s frame",
+          "parent": "rear-seats",
+          "quantity": {"value": 6, "source": "catalog-drawings", "why": "The drawing has two notes, of three and two, so five or six"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90119-10409", "source": "catalog"},
+          "fastener": {"thread": "M10x1.25", "source": "catalog reasoning", "why": "The diameter follows from the number. Pitch, length, and head are guesses"},
+          "nodes": ["third-seat-bolt-1", "third-seat-bolt-2", "third-seat-bolt-3", "third-seat-bolt-4", "third-seat-bolt-5", "third-seat-bolt-6"],
+          "accuracy": "rough",
+          "missing": ["Its length, and its head"]
+        },
+        {
+          "id": "third-seat-back",
+          "name": "Third-row seatback, carpeted behind",
+          "parent": "third-seat-base",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["79203A", "79204A", "79023", "79024", "79275C", "79285", "71701B", "71702B", "72921"],
+          "sizes": {
+            "width": {
+              "value": 472,
+              "unit": "mm",
+              "source": "toyota-de-prius-plus-rescue seat-photos",
+              "basis": "estimated",
+              "why": "The top view of the rescue sheet has 490, ± 15. The photos show less than the space between the arches"
+            }
+          },
+          "nodes": ["third-seat-left-back", "third-seat-right-back"],
+          "accuracy": "shaped",
+          "motion": [
+            {
+              "id": "third-seat-left-fold",
+              "joint": "turn",
+              "node": "third-seat-left-back",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": -12,
+                "max": 111,
+                "unit": "deg",
+                "source": "toyota-uk-prius-plus-release-2020 toyota-eu-prius-plus-interior toyota-eu-om47821e",
+                "basis": "estimated",
+                "why": "−12 is the published 33 degrees from upright, since it leans by 21 at 0. 111 is flat, level with the load floor, as published"
+              }
+            },
+            {
+              "id": "third-seat-right-fold",
+              "joint": "turn",
+              "node": "third-seat-right-back",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": -12,
+                "max": 111,
+                "unit": "deg",
+                "source": "toyota-uk-prius-plus-release-2020 toyota-eu-prius-plus-interior toyota-eu-om47821e",
+                "basis": "estimated",
+                "why": "−12 is the published 33 degrees from upright, since it leans by 21 at 0. 111 is flat, level with the load floor, as published"
+              }
+            }
+          ],
+          "removal": {"after": ["third-headrest"], "out": [0, 0.4, 0], "how": "From the hinge brackets, with the covers off.", "source": "catalog-drawings"}
+        },
+        {
+          "id": "third-seat-cushion",
+          "name": "Third-row cushion",
+          "parent": "third-seat-back",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["79201B", "79202", "79021", "79022", "79235D", "79245C"],
+          "nodes": ["third-seat-left-cushion", "third-seat-right-cushion"],
+          "accuracy": "shaped",
+          "missing": ["The real pins. A photo of a used frame (79201-47010) from the side would give them"],
+          "motion": [
+            {
+              "id": "third-seat-left-cushion-sink",
+              "joint": "turn",
+              "node": "third-seat-left-cushion",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": -109.1,
+                "max": 12.0,
+                "unit": "deg",
+                "source": "linkage",
+                "basis": "estimated",
+                "why": "Follows the back: it hangs on it, and stays level. The pins of the four bars are guesses, set so that the cushion clears the folded back"
+              }
+            },
+            {
+              "id": "third-seat-right-cushion-sink",
+              "joint": "turn",
+              "node": "third-seat-right-cushion",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": -109.1,
+                "max": 12.0,
+                "unit": "deg",
+                "source": "linkage",
+                "basis": "estimated",
+                "why": "Follows the back: it hangs on it, and stays level. The pins of the four bars are guesses, set so that the cushion clears the folded back"
+              }
+            }
+          ]
+        },
+        {
+          "id": "third-seat-arm",
+          "name": "Arm in front, which lets the third row’s cushion down",
+          "parent": "third-seat-base",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "A pair on each seat, drawn as one. Part of the cushion’s frame in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["third-seat-left-arm", "third-seat-right-arm"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "third-seat-left-arm-turn",
+              "joint": "turn",
+              "node": "third-seat-left-arm",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": -90,
+                "max": 10,
+                "unit": "deg",
+                "source": "linkage",
+                "basis": "estimated",
+                "why": "Follows the back. The pins of the four bars are guesses, set so that the cushion clears the folded back"
+              }
+            },
+            {
+              "id": "third-seat-right-arm-turn",
+              "joint": "turn",
+              "node": "third-seat-right-arm",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": -90,
+                "max": 10,
+                "unit": "deg",
+                "source": "linkage",
+                "basis": "estimated",
+                "why": "Follows the back. The pins of the four bars are guesses, set so that the cushion clears the folded back"
+              }
+            }
+          ]
+        },
+        {
+          "id": "third-seat-lever",
+          "name": "Lever on a third-row back’s shoulder",
+          "parent": "third-seat-back",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["72690"],
+          "nodes": ["third-seat-left-lever", "third-seat-right-lever"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "third-seat-left-lever-turn",
+              "joint": "turn",
+              "node": "third-seat-left-lever",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -30, "max": 0, "unit": "deg", "source": "seat-photos toyota-eu-om47821e", "basis": "estimated", "why": "By eye: its front edge is pulled up"}
+            },
+            {
+              "id": "third-seat-right-lever-turn",
+              "joint": "turn",
+              "node": "third-seat-right-lever",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -30, "max": 0, "unit": "deg", "source": "seat-photos toyota-eu-om47821e", "basis": "estimated", "why": "By eye: its front edge is pulled up"}
+            }
+          ]
+        },
+        {
+          "id": "third-seat-hinge-cover",
+          "name": "Cover of a third-row seat’s outer hinge",
+          "parent": "third-seat-base",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["71811J", "71812E", "71833E", "71834C"],
+          "nodes": ["third-seat-left-hinge-cover", "third-seat-right-hinge-cover"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "third-headrest",
+          "name": "Third-row headrest",
+          "parent": "third-seat-back",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "71940-47481-C4", "source": "catalog"},
+          "nodes": ["third-headrest-left", "third-headrest-right"],
+          "accuracy": "shaped",
+          "motion": [
+            {
+              "id": "third-headrest-left-slide",
+              "joint": "slide",
+              "node": "third-headrest-left",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 100,
+                "unit": "mm",
+                "source": "seat-photos toyota-eu-om47821e",
+                "basis": "estimated",
+                "why": "By eye, from the rescue sheet, which draws it up. 0 is stowed, as it has to be before the back folds"
+              }
+            },
+            {
+              "id": "third-headrest-right-slide",
+              "joint": "slide",
+              "node": "third-headrest-right",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 100,
+                "unit": "mm",
+                "source": "seat-photos toyota-eu-om47821e",
+                "basis": "estimated",
+                "why": "By eye, from the rescue sheet, which draws it up. 0 is stowed, as it has to be before the back folds"
+              }
+            }
+          ],
+          "removal": {"out": [0, 0.3, -0.1], "how": "Press the button at the foot of the post, and pull.", "source": "toyota-eu-om47821e"}
         }
       ]
     },
@@ -802,6 +1033,76 @@
           "catalog_groups": ["73350C"],
           "nodes": ["middle-buckle-center-hook"],
           "accuracy": "rough"
+        },
+        {
+          "id": "third-belt-reel",
+          "name": "Third-row belt’s reel",
+          "parent": "seat-belts",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One on each side. In the catalog it is one part with the belt"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["third-belt-left-reel", "third-belt-right-reel"],
+          "accuracy": "rough",
+          "missing": ["Its place"]
+        },
+        {
+          "id": "third-belt",
+          "name": "Third-row belt, in its hanger",
+          "parent": "seat-belts",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["73560", "73570"],
+          "nodes": ["third-belt-left", "third-belt-right"],
+          "accuracy": "rough",
+          "missing": ["Its path over the wheel arch, which photos show only from the front"]
+        },
+        {
+          "id": "third-belt-guide",
+          "name": "Upper guide of a third-row belt",
+          "parent": "seat-belts",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One on each side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["third-belt-left-guide", "third-belt-right-guide"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "third-buckle",
+          "name": "Third-row belt buckle",
+          "parent": "third-seat-base",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["73580", "73590"],
+          "nodes": ["third-buckle-left", "third-buckle-right"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "third-buckle-left-stow",
+              "joint": "turn",
+              "node": "third-buckle-left",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 90,
+                "unit": "deg",
+                "source": "seat-photos toyota-eu-om47821e",
+                "basis": "estimated",
+                "why": "By eye. The manual has it stowed before the back folds"
+              }
+            },
+            {
+              "id": "third-buckle-right-stow",
+              "joint": "turn",
+              "node": "third-buckle-right",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 90,
+                "unit": "deg",
+                "source": "seat-photos toyota-eu-om47821e",
+                "basis": "estimated",
+                "why": "By eye. The manual has it stowed before the back folds"
+              }
+            }
+          ]
         }
       ]
     },

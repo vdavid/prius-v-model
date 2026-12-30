@@ -150,10 +150,10 @@ def bar(geo, mat, points, radius=11, n=10):
     tube(geo, mat, points, radius, step=24, n=n)
 
 
-def headrest(name, parent, back, base, x, front, rear, half, posts=65, long_=150, wing=0, **more):
+def headrest(name, parent, back, base, x, front, rear, half, posts=65, long_=150, wing=0, flap=None, **more):
     """
     A headrest on its two posts. `mount-<name>` points along the back, so the joint of `name` slides along [1, 0, 0]. `base` is where its
-    posts enter the back, as (up, out). `front`, `rear`, and `half` count from there.
+    posts enter the back, as (up, out). `front`, `rear`, and `half` count from there. `flap`: a second pad like it, which hangs over the back's front.
     """
     up, out = base
     at = back(x, up, out)
@@ -162,6 +162,8 @@ def headrest(name, parent, back, base, x, front, rear, half, posts=65, long_=150
     geo = Geo()
     lift = lambda points: [(up + a, out + b) for a, b in points]
     on = pad(geo, SKIN, back, lift(front), lift(rear), [(up + a, b) for a, b in half], x, wing, rows=26, around=48, **more)
+    if flap:
+        pad(geo, SKIN, back, lift(flap[0]), lift(flap[1]), [(up + a, b) for a, b in flap[2]], x, rows=20, around=48, round_=16)
     for hand in (-1, 1):
         tube(geo, 'chrome', [back(x + hand * posts, up + a, out) for a in (-long_, -long_ / 2, front[0][0] + 22)], 5, step=40, n=10)
         seam(geo, on, [(up + front[0][0] + (front[-1][0] - front[0][0]) * k / 8, hand * 0.72) for k in range(1, 8)])
