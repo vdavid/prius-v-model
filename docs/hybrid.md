@@ -38,7 +38,15 @@ A cast or molded part whose free surface comes from a photo, by an image-to-3D m
 - `flat`: faces to make flat: `at`, `way`, `radius`. `then`: exact solids to `add` and `cut`, in order: `[[from], [to], radius]` is a rod, with a second radius a ring, and `[[low], [high]]` a box.
 - `paint`: where another material starts. `voxel`, `triangles`, `seam` (mm over which zones blend), `look` (photos and their `view`, for the comparison).
 
+## What there is
+
+- **Done**: `front-caliper`, `front-caliper-bracket`, `front-knuckle`, `throttle-body` (TripoSG), `rear-caliper`, `rear-caliper-bracket` (Pixal3D, the bracket's flange only). They clear their neighbors at rest, and all nodes keep their places.
+- **Stays ours**: the inverter (4.7 mm from the scan, and sharper) and the engine cover (its ribs are counted, and a made shape softens them).
+- **Next**: shapes of the air box lid, inverter coolant tank, and both pumps wait on the M1. Then coolant tank, EGR valve and cooler, washer tank, engine mounts, and transaxle case, which has no photos yet. `private/photos/engine-bay/this-car-engine-bay-from-above-2026-12-30.jpg` is this very car, straight from above: outline parts in it by hand with `poly:`.
+
 ## What we learned
+
+- **Which model**: TripoSG for a part with one straight, sharp photo of its main side: crisper. Pixal3D when it takes several sides, and the cameras are within about 10 of 640 pixels. The front caliper's were off by up to 30, and its window and ridges came out wrong. The rear one's were off by up to 20, and it still beat ours.
 
 - **Take one shape as the main one, and ours in zones.** Patching ours with pieces of a slanted view left scars on the first caliper.
 - **Zones end where the part ends, or in a plane face.** A zone's edge along an outline leaves slivers of the other shape.
