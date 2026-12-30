@@ -474,6 +474,20 @@ export class Car {
 			({ mesh }) => mesh && (mesh.material as Material).name === `label:${name}`
 		)?.mesh;
 	}
+	/** All that's drawn of one part, in its finest version and as it stands now, without the parts that hang on it. */
+	drawnOf(name: string) {
+		const home = this.#nodes.get(name);
+		const out: { geometry: Mesh['geometry']; matrix: Matrix4; material: Material }[] = [];
+		home?.traverse((node) => {
+			if (!(node instanceof Mesh) || node.geometry.userData.level) return;
+			let up: Object3D | null = node;
+			while (up && !this.#pieceOf.has(up)) up = up.parent;
+			if (up !== home) return;
+			const material = this.#materials.get(node.material as Material);
+			out.push({ geometry: node.geometry, matrix: node.matrixWorld.clone(), material });
+		});
+		return out;
+	}
 	/** Where a node's own middle is now, in the car. */
 	placeOf(name: string): Vector3 | undefined {
 		const node = this.#nodes.get(name);

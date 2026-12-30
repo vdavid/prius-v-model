@@ -80,6 +80,8 @@ export interface Manifest {
 	files: CarFile[];
 	facts: string;
 	motion: string;
+	/** How the airbags open: assemblies/airbags/open.bin. */
+	airbags: { url: string; bytes: number };
 	joins: [string, string][];
 	/** Where the hybrid battery's file has its origin, in the car's meters. All others share the car's. */
 	battery: [number, number, number];

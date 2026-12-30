@@ -4,6 +4,12 @@
  */
 export const TUNE = {
 	/**
+	 * How the picture shows airbags that open. For as long as that takes, in seconds of the drive, time passes only that fast: else a bag would be full
+	 * from one picture to the next. Then it's back to normal within `back` real seconds. `around`: how far the view from outside goes around the car, to
+	 * its front windows, in radians, and `closer` how much nearer it gets, in meters.
+	 */
+	airbags: { lasts: 0.075, speed: 0.07, back: 0.6, around: 2.2, closer: 2.8 },
+	/**
 	 * How much the tires hold, as a share of the weight on them. Less is more sliding.
 	 */
 	grip: {

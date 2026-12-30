@@ -132,6 +132,35 @@ export class Sound {
 		set(this.#beat.frequency, kmh / 3.6);
 		set(this.#levels.flap.gain, 0.5 * flat ** 2 * Math.min(kmh / 18, 1));
 	}
+	/** Airbags: a crack, and then gas that rushes out. Real ones are far louder. */
+	bang() {
+		const context = this.#context;
+		const { currentTime: now } = context;
+		const noise = context.createBuffer(1, context.sampleRate * 0.9, context.sampleRate);
+		const data = noise.getChannelData(0);
+		for (let k = 0; k < data.length; k++) {
+			const t = k / context.sampleRate;
+			data[k] = (Math.random() * 2 - 1) * (Math.exp(-t * 60) + 0.12 * Math.exp(-t * 5));
+		}
+		const [source, tone, gain] = [
+			context.createBufferSource(),
+			context.createBiquadFilter(),
+			context.createGain()
+		];
+		source.buffer = noise;
+		tone.type = 'lowpass';
+		tone.frequency.setValueAtTime(5200, now);
+		tone.frequency.exponentialRampToValueAtTime(700, now + 0.5);
+		gain.gain.value = 0.7;
+		source.connect(tone).connect(gain).connect(this.#all);
+		source.start(now);
+		this.thud(0.8);
+	}
+	/** All doors unlock. */
+	unlock() {
+		this.tick(false);
+		this.thud(0.05);
+	}
 	/** A dull thud, from 0 to 1. */
 	thud(hard: number) {
 		const { currentTime: now } = this.#context;

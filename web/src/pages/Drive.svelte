@@ -320,7 +320,7 @@
 				<p class="touch">Slide a finger over the picture to steer. The pedals are on the right.</p>
 			</div>
 		{:else if phase === 'over' && now}
-			<div class="card" role="status">
+			<div class={['card', { aside: now.airbags?.opened }]} role="status">
 				<h2>{ENDS[now.end ?? 'car']}</h2>
 				<p>
 					Everyone’s fine{now.end === 'flat' && now.tire?.by === 'hedgehog'
@@ -332,6 +332,13 @@
 						: ` on ${now.average.toFixed(1)} l/100 km, estimated`}.
 					{#if now.distance > before && before}That’s your longest so far.{/if}
 				</p>
+				{#if now.airbags}
+					<p>
+						{now.airbags.text}
+						{#if now.airbags.opened}The doors are unlocked, and the hazard lights are on.{/if}
+					</p>
+					<p>{now.airbags.fact}</p>
+				{/if}
 				<button class="pill main" onclick={again}>Drive again <kbd>Enter</kbd></button>
 			</div>
 		{:else if paused}
@@ -407,6 +414,12 @@
 		background: var(--glass);
 		backdrop-filter: blur(14px);
 		text-align: center;
+	}
+	/* Off the car, so that one sees its airbags. */
+	@media (min-width: 1100px) {
+		main:not(.inside) .aside {
+			left: calc(100% - 270px);
+		}
 	}
 	.card h2 {
 		margin-bottom: 8px;

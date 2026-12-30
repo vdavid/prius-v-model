@@ -5,6 +5,7 @@ import { Driving, type Input, type Under } from './driving';
 import { bump, meet, touch, type Box, type Hit, type Shove } from './hits';
 import { height, plot, POCKETS, pocketAt, pocket, TILE, type Plot, EDGE, shore } from './land';
 import { Patrol } from './patrol';
+import { Airbags } from './airbags';
 import { Punctures } from './punctures';
 import { clamp, mix, noise, random, smooth, toward } from './random';
 import { hardness, HALF, LANE, Road } from './road';
@@ -131,6 +132,7 @@ export class Game {
 	version = 0;
 	readonly patrol: Patrol;
 	readonly punctures: Punctures;
+	readonly airbags = new Airbags();
 	readonly #next: () => number;
 	readonly #plots = new Map<string, Plot>();
 	#ids = 0;
@@ -536,6 +538,7 @@ export class Game {
 	}
 	#happened(hit: Hit) {
 		this.hits.push(hit);
+		this.airbags.feel(hit);
 		this.onhit?.(hit);
 	}
 	#end(why: End) {

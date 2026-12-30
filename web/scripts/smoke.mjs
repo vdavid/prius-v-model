@@ -171,7 +171,9 @@ async function wheel(page, name) {
 		const on = await page.evaluate(() => {
 			const main = document.querySelector('main').getBoundingClientRect();
 			const over = [
-				...document.querySelectorAll('.dash, .display, .pedals button, .top p, .tools, .helps, .tire, .glimpse')
+				...document.querySelectorAll(
+					'.dash, .display, .pedals button, .top p, .tools, .helps, .tire, .glimpse'
+				)
 			]
 				.map((one) => [one.className || one.ariaLabel, one.getBoundingClientRect()])
 				.filter(([, { width }]) => width);
@@ -282,6 +284,31 @@ async function wheel(page, name) {
 	await page.keyboard.press('t');
 	await page.click('text=Drive again');
 	await page.waitForSelector('text=Out into the evening');
+	// Airbags: in front, on the left only, and none for a light hit. The next drive has them folded.
+	const still = { gas: 0, brake: 0, steer: 0 };
+	for (const [side, kmh, opens] of [
+		['front', 50, 'driver,passenger,knee'],
+		['left', 50, 'side,curtain'],
+		['front', 15, ''],
+		['rear', 60, '']
+	]) {
+		await page.evaluate(([one, fast]) => window.drive.crash(one, fast), [side, kmh]);
+		let now = await drive(0.1, still);
+		for (let k = 0; k < 80 && !now.hits.length; k++) now = await drive(0.05, still);
+		now = await drive(0.2, still);
+		if (now.airbags.join() !== opens)
+			problems.push(`${side} at ${kmh} km/h opened ${now.airbags}, and not ${opens}`);
+		if (opens) await shot(page, `${name}-drive-airbags-${side}`);
+		for (let k = 0; k < 40 && now.phase !== 'over'; k++) now = await drive(0.25, still);
+		await page.waitForSelector(opens ? 'text=doors are unlocked' : 'text=The airbags stayed in');
+		if (opens) await shot(page, `${name}-drive-airbags-${side}-over`);
+	}
+	console.log(
+		`  with airbags: ${JSON.stringify(await page.evaluate(() => window.drive.measure()))}`
+	);
+	await page.evaluate(() => window.drive.again(7));
+	const { airbags } = await drive(0.1, still);
+	if (airbags.length) problems.push(`A new drive begins with ${airbags} open`);
 	await drive(30, { gas: 0.6, brake: 0, steer: -0.5 });
 	await page.click('text=Drive again');
 	await page.waitForSelector('text=Out into the evening');

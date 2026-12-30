@@ -104,7 +104,7 @@ export function weave(T, draw) {
 	pen.fillStyle = '#f1f0ea';
 	pen.fillRect(0, 0, 64, 64);
 	for (let x = 0; x < 64; x += 4) for (let y = 0; y < 64; y += 4) {
-		pen.fillStyle = (x + y) % 8 ? 'rgba(120,122,118,.08)' : 'rgba(255,255,255,.25)';
+		pen.fillStyle = (x + y) % 8 ? 'rgba(120,122,118,.05)' : 'rgba(255,255,255,.15)';
 		pen.fillRect(x, y, 3, 3);
 	}
 	const texture = new T.CanvasTexture(canvas);

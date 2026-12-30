@@ -29,6 +29,7 @@ const UNLIT = '#121316';
 const GROUND = '#08080a';
 const GREEN = '#7fe011';
 const ORANGE = '#ff8414';
+const RED = '#ff2a1c';
 /** The bars of the clock's and the climate panel's digits, by their 8, clockwise from the top, then the middle. In mm. */
 const BARS = [
 	'M6.67 26L18.83 26L15.71 29.25L9.21 29.25Z',
@@ -209,6 +210,9 @@ const LAMPS =
 	'M833 142C815 142 813 195 833 195ZM845 142C863 142 865 195 845 195ZM812 150L795 142M808 163H792M808 176H792M812 188L795 196M866 150L883 142M870 163H886M870 176H886M866 188L883 196';
 const TIRE =
 	'M1072 370C1050 392 1052 422 1074 438H1118C1140 422 1142 392 1120 370M1070 446H1122M1096 376V410M1096 420V427';
+/** Someone in a seat behind a bag, as ISO 2575 has it. That it's a red lamp is known, its place among the others is a guess. */
+const AIRBAG = 'M944 398L958 436H984L996 456M944 398L936 412M1020 408A17 17 0 1 1 1019.9 407.9';
+const HEAD = 'M958 378A11 11 0 1 1 957.9 377.9';
 /** What the right side covers of the instruments, in the clock label's own mm from its top left, and how large that label is. */
 const SIDE = { left: -28, top: -18, wide: 110, high: 62, label: [46, 26] };
 /** Makes the clock's label larger, in its own plane: the real clock stands higher, with lamps beside it. */
@@ -260,6 +264,8 @@ export interface Looks extends Shown {
 	burnt: number;
 	/** Whether a tire has too little air. */
 	flat: boolean;
+	/** Whether an airbag has opened: its lamp stays on until all is replaced (owner's manual, p128). */
+	airbags: boolean;
 }
 /** Seconds between two pictures of the arrows, and between any two when nobody looks. */
 const [OFTEN, RARELY] = [1 / 20, 1];
@@ -331,11 +337,11 @@ export class Screens {
 		this.#copy();
 	}
 	/** The clock, as the car has it: of twelve hours, with a colon that blinks each second. And its lamps. */
-	#right({ lights, flat }: Looks, colon: boolean) {
+	#right({ lights, flat, airbags }: Looks, colon: boolean) {
 		const at = new Date();
 		const hour = at.getHours() % 12 || 12;
 		const clock = `${hour}${String(at.getMinutes()).padStart(2, '0')}`.padStart(4);
-		this.#clock?.show(`${clock}|${colon}|${lights}|${flat}`, (pen) => {
+		this.#clock?.show(`${clock}|${colon}|${lights}|${flat}|${airbags}`, (pen) => {
 			pen.fillStyle = GROUND;
 			pen.fillRect(0, 0, SIDE.wide, SIDE.high);
 			[368, 450, 548, 628].forEach((x, k) => {
@@ -375,6 +381,11 @@ export class Screens {
 			pen.strokeStyle = ORANGE;
 			pen.lineWidth = 8;
 			if (flat) pen.stroke(new Path2D(TIRE));
+			pen.strokeStyle = pen.fillStyle = RED;
+			if (airbags) {
+				pen.stroke(new Path2D(AIRBAG));
+				pen.fill(new Path2D(HEAD));
+			}
 			pen.scale(FINE, FINE);
 		});
 	}

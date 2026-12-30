@@ -23,6 +23,7 @@ import { loadJson, loadPack } from '../../car/pack';
 import type { Manifest, PartFacts } from '../../facts';
 import { Energy, type EnergyState } from '../energy';
 import { Game, type End, type Lights, type Phase } from '../game';
+import type { AirbagWords } from '../airbags';
 import type { Hit } from '../hits';
 import { height } from '../land';
 import type { Word } from '../patrol';
@@ -32,6 +33,7 @@ import { Pilot } from '../pilot';
 import { clamp, mix, smooth, toward } from '../random';
 import { REAL } from '../real';
 import { TUNE } from '../tune';
+import { AirbagsView } from './airbags';
 import { Controls, type Press } from './controls';
 import { PARTS } from '../eco';
 import { PAGES } from './display';
@@ -83,6 +85,8 @@ export interface State {
 	police?: Word;
 	/** The tire that got punctured, with whether its spare can go on now. */
 	tire?: Tire & { ready: boolean };
+	/** What the airbags did, once the drive is over because of a hit. */
+	airbags?: AirbagWords;
 	/** Whether there's a hedgehog that's worth a look: one that a wheel just met. */
 	offended: boolean;
 }
@@ -168,6 +172,12 @@ export class DriveScene {
 	#sound?: Sound;
 	#screens?: Screens;
 	#spare?: Spare;
+	#airbags?: AirbagsView;
+	/** 0 to 1: how fast time passes, since airbags open too fast to see. */
+	#speed = 1;
+	#rate = 1;
+	/** Seconds since the start when the doors unlock, after airbags. */
+	#unlocks = Infinity;
 	#mirror?: HTMLCanvasElement;
 	readonly #odometer = new Odometer();
 	#energy = new Energy();
@@ -262,18 +272,19 @@ export class DriveScene {
 		const files = this.#manifest.files.filter(
 			({ name }) => name === 'hardware' || FILES.flat().includes(name)
 		);
-		const all = files.reduce((sum, { bytes }) => sum + bytes, 0);
+		const { airbags } = this.#manifest;
+		const all = files.reduce((sum, { bytes }) => sum + bytes, airbags.bytes);
 		let loaded = 0;
+		const count = (bytes: number) => {
+			loaded += bytes;
+			this.#told.onload(loaded, all);
+		};
+		const bags = loadPack(airbags.url, count, signal).then((one) => one.arrayBuffer());
+		// It's awaited at the end, and may fail before.
+		bags.catch(() => {});
 		const get = async (name: string) => {
 			const { url } = files.find((one) => one.name === name)!;
-			const response = await loadPack(
-				url,
-				(bytes) => {
-					loaded += bytes;
-					this.#told.onload(loaded, all);
-				},
-				signal
-			);
+			const response = await loadPack(url, count, signal);
 			return { name, data: await response.arrayBuffer() };
 		};
 		const steps = FILES.map((names) => {
@@ -307,6 +318,8 @@ export class DriveScene {
 		signal.throwIfAborted();
 		this.#screens = new Screens(car);
 		this.#spare = new Spare(car);
+		this.#airbags = new AirbagsView(car, await bags);
+		signal.throwIfAborted();
 		this.#screens.mirror(this.#mirror);
 		// One of each thing goes to the graphics chip now, and not in the middle of a bend.
 		const warm = this.#things.warm();
@@ -400,9 +413,18 @@ export class DriveScene {
 		this.#game.car.stability = this.#stability;
 		this.#game.onhit = (hit) => {
 			if (this.#loud) this.#sound?.thud(hit.hard);
+			// The game has asked its airbags right before.
+			const opens = [...this.#game.airbags.open.values()].includes(hit.time);
+			if (opens) {
+				if (this.#loud) this.#sound?.bang();
+				this.#speed = this.#still ? 1 : 0;
+				this.#unlocks = hit.time + 0.9;
+			}
 			this.#told.onhit?.(hit);
 		};
 		this.#tracks.clear();
+		this.#speed = this.#rate = 1;
+		this.#unlocks = Infinity;
 		this.#away = this.#visit = 0;
 		this.#signal = undefined;
 		this.#energy = new Energy();
@@ -440,7 +462,7 @@ export class DriveScene {
 		this.#tell();
 	}
 	#tell() {
-		const { phase, car, distance, trip, end, punctures } = this.#game;
+		const { phase, car, distance, trip, end, punctures, airbags } = this.#game;
 		const { state, engine, battery } = this.#energy;
 		this.#phase = phase;
 		this.#toldAt = this.#time;
@@ -468,6 +490,7 @@ export class DriveScene {
 			works: phase === 'driving' ? car.works : undefined,
 			police: this.#game.patrol.word,
 			tire: punctures.tire && { ...punctures.tire, ready: punctures.ready },
+			airbags: phase === 'over' ? airbags.words : undefined,
 			offended: !!punctures.offended
 		});
 	}
@@ -480,10 +503,19 @@ export class DriveScene {
 		this.#last = now;
 		if (this.#paused || !this.#size.width) return;
 		this.#pace(ms);
-		this.#play(ms / 1000);
+		this.#play((ms / 1000) * this.#slows(ms / 1000));
 		this.#show();
 		this.#draw();
 	};
+	/** How fast time passes now: while airbags fill, almost not at all. */
+	#slows(seconds: number) {
+		const { lasts, speed, back } = TUNE.airbags;
+		const { airbags, time } = this.#game;
+		const last = Math.max(-Infinity, ...airbags.open.values());
+		if (this.#speed < 1 && time - last > lasts)
+			this.#speed = Math.min(this.#speed + seconds / back, 1);
+		return (this.#rate = mix(speed, 1, this.#speed ** 2));
+	}
 	#play(seconds: number) {
 		const input = this.#controls.read();
 		const steps = Math.max(1, Math.ceil(seconds * 120));
@@ -506,14 +538,25 @@ export class DriveScene {
 			const { x, z } = road.place(s - 2, 0);
 			behind = Math.atan2(car.x - x, car.z - z);
 			lag = 0.45;
+		} else if (game.airbags.open.size && !this.#still) {
+			// To where one sees in through the front windows: away from what hit its side, or else from the road.
+			const { open } = game.airbags;
+			const right = open.has('driver') ? d > 0 : open.has('side');
+			behind = car.heading + TUNE.airbags.around * (right ? 1 : -1);
+			lag = 0.55;
 		}
 		const off = behind - this.#swing;
-		this.#swing += Math.atan2(Math.sin(off), Math.cos(off)) * (1 - Math.exp(-dt / lag));
+		this.#swing +=
+			Math.atan2(Math.sin(off), Math.cos(off)) * (1 - Math.exp(-dt / this.#rate / lag));
 		// Wipers go as long as it snows, and then on to where they park.
 		if (game.snowing > 0.05 || this.#wiper % 360 > 1) this.#wiper += dt * 270;
 		else this.#wiper = 0;
 		// Three blinks, as for changing lanes.
 		if (this.#signal && this.#time - this.#signal.since > 3.4) this.#signal = undefined;
+		if (game.time > this.#unlocks) {
+			this.#unlocks = Infinity;
+			if (this.#loud) this.#sound?.unlock();
+		}
 		if (this.#phase !== game.phase || this.#time - this.#toldAt > 0.1) this.#tell();
 	}
 
@@ -582,7 +625,8 @@ export class DriveScene {
 			kmh: car.kmh,
 			backward: car.backward,
 			burnt: liters,
-			flat: this.#game.punctures.lamp
+			flat: this.#game.punctures.lamp,
+			airbags: this.#game.airbags.open.size > 0
 		};
 	};
 	#pose() {
@@ -610,6 +654,7 @@ export class DriveScene {
 			...(this.#wiper && { 'wiper-crank-turn': this.#wiper % 360 })
 		});
 		this.#spare?.step(car);
+		this.#airbags?.step(this.#game.airbags.open, this.#game.time, this.#inside);
 	}
 	/** Which lamps are on. It only touches them when that changes. */
 	#shine() {
@@ -700,14 +745,17 @@ export class DriveScene {
 			// After a hit it goes up and back a bit, to see where the car lies.
 			const ends = this.#game.phase === 'ending' || this.#game.phase === 'over';
 			this.#away += (Number(ends) - this.#away) * 0.05;
-			const back = far * (narrow ? 1.25 : 1) + fast * 0.8 + this.#away * 1.8;
+			// With airbags open it stays close, to look in.
+			const closer = this.#game.airbags.open.size && !this.#still ? this.#away : 0;
+			const back =
+				far * (narrow ? 1.25 : 1) + fast * 0.8 + this.#away * 1.8 - closer * TUNE.airbags.closer;
 			const [sin, cos] = [Math.sin(this.#swing), Math.cos(this.#swing)];
 			// Around the car's middle, not its rear axle.
 			const [x, z] = [this.#root.position.x, this.#root.position.z];
 			camera.up.set(0, 1, 0);
 			camera.position.set(
 				x - sin * back + shakeX,
-				this.#high + high + this.#away * 1.3 + shakeY,
+				this.#high + high + this.#away * 1.3 - closer * 2.1 + shakeY,
 				z - cos * back
 			);
 			const { x: cx, z: cz } = camera.position;
@@ -880,6 +928,25 @@ export class DriveScene {
 		this.#world!.step(true);
 		this.#tracks.clear();
 	}
+	/** Starts anew, and hits a parked truck with that side first, or tips over in the ditch. To see the airbags open, or stay in. */
+	crash(side: 'front' | 'left' | 'right' | 'rear' | 'roll' = 'front', kmh = 50) {
+		if (side === 'roll') {
+			this.again(3);
+			this.put(140, -2.5, 3, -18);
+			return;
+		}
+		this.again(5);
+		const turned = { front: 0, left: -Math.PI / 2, right: Math.PI / 2, rear: Math.PI }[side];
+		const [s, d, speed] = [80, -1.9, kmh / 3.6];
+		this.#game.add('truck', s + 14, d);
+		this.put(
+			s,
+			d - Math.sin(turned) * 1.2,
+			speed * Math.cos(turned),
+			-speed * Math.sin(turned),
+			turned
+		);
+	}
 	where() {
 		/** How high the wheels' middles are above the road, in mm: they stay there while the body leans. */
 		const hubs = ['front-hub', 'front-hub@right', 'rear-hub', 'rear-hub@right'].map((name) => {
@@ -912,6 +979,7 @@ export class DriveScene {
 				d: off
 			})),
 			hits: this.#game.hits,
+			airbags: [...this.#game.airbags.open.keys()],
 			dip: car.dip,
 			hubs,
 			snow: this.#game.snowing,
@@ -1001,6 +1069,7 @@ export class DriveScene {
 		this.#odometer.keep();
 		this.#screens?.dispose();
 		this.#spare?.dispose();
+		this.#airbags?.dispose();
 		this.#car?.dispose();
 		this.#sky.dispose();
 		this.#forest.dispose();

@@ -66,5 +66,12 @@ export const FILMS: Film[] = [
 		name: 'Exhaust on its way out',
 		text: 'From the valves through the catalysts and both silencers to the tailpipe.',
 		still: 13
+	},
+	{
+		id: 'airbags',
+		from: 'airbags.mp4',
+		name: 'Seven airbags',
+		text: 'Belts first, then the bags, up to 570 times slower than real. An illustration: the times are those of ordinary cars, and the shapes partly guessed.',
+		still: 19
 	}
 ];

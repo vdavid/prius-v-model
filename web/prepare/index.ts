@@ -11,7 +11,7 @@ import { LAYERS, layerOfFile, type LayerId } from '../src/car/layers.ts';
 import type { CarFile, Manifest } from '../src/facts.ts';
 import { course, motionData, partFacts, progress } from './facts.ts';
 import { lab } from './lab.ts';
-import { assemblies, joins, json, parts, web } from './repo.ts';
+import { assemblies, joins, json, parts, root, web } from './repo.ts';
 import type { Made } from './shapes.ts';
 
 const hash = (...data: (string | Buffer)[]) => {
@@ -115,6 +115,7 @@ async function main() {
 			layers: LAYERS.map(({ id }) => id).filter((id) => found.has(id))
 		};
 	});
+	const bags = readFileSync(join(root, 'assemblies/airbags/open.bin'));
 	const battery = json<{ points: { id: string; at: number[] }[] }>('frame/points.json').points.find(
 		({ id }) => id === 'hybrid-battery-floor'
 	)!;
@@ -122,6 +123,7 @@ async function main() {
 		files: carFiles,
 		facts: pack('facts', facts),
 		motion: pack('motion', motionData(list)),
+		airbags: { url: put('airbags', bags), bytes: bags.length },
 		joins: joins(),
 		battery: battery.at.map((v) => v / 1000) as Manifest['battery']
 	};

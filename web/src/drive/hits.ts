@@ -44,6 +44,8 @@ export interface Hit {
 	side: 'front' | 'left' | 'right' | 'rear';
 	/** 0 to 1. Real airbags open in front from a change of some 5 to 7 m/s on, which is 0.3 to 0.4 here. */
 	hard: number;
+	/** Where it touches, in meters ahead of the rear axle. */
+	along?: number;
 }
 /** How something that was hit moves over the map: m/s, and radians per second to the left. */
 export interface Shove {
@@ -153,6 +155,7 @@ export function bump(
 		change,
 		from,
 		side: turn < 0.8 ? 'front' : turn > 2.35 ? 'rear' : from > 0 ? 'left' : 'right',
-		hard: Math.min(change / 17, 1)
+		hard: Math.min(change / 17, 1),
+		along: (at.x - car.x) * Math.sin(car.heading) + (at.z - car.z) * Math.cos(car.heading)
 	};
 }
