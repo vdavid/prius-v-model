@@ -18,10 +18,11 @@ import sys
 from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, '../../blender'))
+sys.path[:0] = [HERE, os.path.join(HERE, '../../blender')]
 import numpy as np
 
 import field
+import wheels_tread as tread
 from bay import hose as hollow
 from bay import knurled
 from details import has, raised, rib
@@ -236,44 +237,27 @@ def tire(winter):
     inside = [(RIM_W / 2 - 14, RIM_R + 0.3), (RIM_W / 2 - 1, RIM_R + 26), (w - 11, base - 66), (w - 22, base - 24), (55, base - 11), (0, base - 9)]
     profile = [(r, x - OFFSET) for x, r in half] + [(r, x - OFFSET) for x, r in inside] + [(r, -x - OFFSET) for x, r in reversed(inside[:-1])] + [(r, -x - OFFSET) for x, r in reversed(half[1:])]
     revolve(geo, mat, profile, I, 64, sharp=50)
-    top = lambda x: TIRE_R - (0 if abs(x) < 40 else (abs(x) - 40) ** 2 * 0.0011)
-    edge = [(76, top(76)), (88, TIRE_R - 11), (95, TIRE_R - 25)]
-    if winter:
-        # A V in the middle rows, and a narrow gap everywhere.
-        count, gap = 68, 0.16
-        rows = [[(-15, 0.5), (0, 0.62), (15, 0.5)], [(20, 0.42), (46, -0.6)], [(-46, -0.6), (-20, 0.42)], [(51, -0.72), (62, -0.95), *[(x, -1.05, r) for x, r in edge]], [*[(-x, -1.05, r) for x, r in reversed(edge)], (-62, -0.95), (-51, -0.72)]]
-        gaps = [0.05, gap, gap, gap, gap]
-    else:
-        # Four grooves. The ribs between them have thin slanted cuts, and the shoulders wide ones. The outer shoulder is wider.
-        count = 64
-        rows = [[(-16, 0.1), (14, 0.3)], [(22, 0.35), (47, 0.6)], [(-49, -0.2), (-25, 0.05)], [(55, 0.6), *[(x, 0.7, r) for x, r in edge]], [*[(-x, -0.35, r) for x, r in reversed(edge)], (-58, -0.25)]]
-        gaps = [0.035, 0.05, 0.05, 0.1, 0.13]
-    for row, gap in zip(rows, gaps):
-        points = [(p[0], p[1], p[2] if len(p) > 2 else top(p[0])) for p in row]
-        n = len(points)
-        verts, faces = [], []
-        for k in range(count):
-            b = len(verts)
-            for down in (0, 1):
-                for x, skew, r in points:
-                    for end in (gap / 2, 1 - gap / 2):
-                        t = 2 * math.pi * (k + skew + end) / count
-                        low = r - (TREAD + 1.5 if abs(x) < 80 else 4) * down
-                        z = x - OFFSET
-                        verts.append((low * math.cos(t), low * math.sin(t), z))
-            for i in range(n - 1):
-                a = b + i * 2
-                faces.append((a, a + 1, a + 3, a + 2))
-                for e, flip in ((0, 1), (1, 0)):
-                    q = (a + e, a + 2 + e, a + 2 + e + n * 2, a + e + n * 2)
-                    faces.append(q if flip else q[::-1])
-            for i, flip in ((0, 0), (n - 1, 1)):
-                a = b + i * 2
-                q = (a, a + 1, a + 1 + n * 2, a + n * 2)
-                faces.append(q[::-1] if flip else q)
-        # Smooth across a block's crown, sharp at its cuts.
-        geo.add(verts, [f[::-1] for f in faces], mat, sharp=35)
+    around = tread.Around(TIRE_R, OFFSET, 1)
+    count, shapes = (tread.winter if winter else tread.turanza)(around)
+    tread.blocks(geo, mat, around, count, shapes, TREAD + 1.2)
+    # A line that guards the rim, and one where the sidewall starts.
+    for r, high in ((RIM_R + 17, 1.6), (TIRE_R - 47, 0.6)):
+        x = side(r)
+        revolve(geo, mat, [(r - 2.2, x - 1), (r - 1.2, x + high), (r + 1.2, x + high), (r + 2.2, x - 1)], I, 96, sharp=40)
     return geo
+
+
+def side(r):
+    """How far out the sidewall is at a radius, from the wheel's face."""
+    base = TIRE_R - TREAD
+    rows = [(RIM_R, RIM_W / 2), (RIM_R + 14, RIM_W / 2 + 1), (base - 98, TIRE_W / 2 - 9), (base - 82, TIRE_W / 2 - 2), (base - 62, TIRE_W / 2), (base - 46, 102), (base - 26, 95), (base - 13, 87)]
+    return float(np.interp(r, *zip(*rows))) - OFFSET
+
+
+def on_side(r, degrees, lift=0.0):
+    """A place on the sidewall: x to its right as one reads, y outward."""
+    lean = math.degrees(math.atan2(side(r + 6) - side(r - 6), 12))
+    return Matrix.Rotation(math.radians(degrees - 90), 4, 'Z') @ at(0, r, side(r) + lift) @ Matrix.Rotation(math.radians(lean), 4, 'X')
 
 
 def sidewall(geo, words):
@@ -283,13 +267,60 @@ def sidewall(geo, words):
             if letter == ' ':
                 continue
             t = middle - math.degrees((k - (len(text) - 1) / 2) * wide / r)
-            raised(geo, 'rubber-tire', Matrix.Rotation(math.radians(t - 90), 4, 'Z') @ at(0, r, TIRE_W / 2 - OFFSET - 0.75) @ Matrix.Rotation(math.radians(-3), 4, 'X'), letter, tall, 1.1)
+            raised(geo, 'rubber-tire', on_side(r, t, 0.1), letter, tall, 1.6)
     return geo
 
 
-SIZE = '205/60R16 92H'
-WINTER_WORDS = [('Continental', 21, 262, 90, 19), ('Continental', 21, 262, -90, 19), ('WinterContact', 12, 264, 0, 11), ('TS 870 P', 12, 264, 180, 11), (SIZE, 8, 262, 135, 7), (SIZE, 8, 262, -45, 7)]
-SUMMER_WORDS = [('BRIDGESTONE', 21, 262, 90, 20), ('BRIDGESTONE', 21, 262, -90, 20), ('TURANZA', 13, 264, 0, 14), ('T005', 13, 264, 180, 13), (SIZE, 8, 262, 135, 7), (SIZE, 8, 262, -45, 7)]
+def patch(geo, r0, r1, a0, a1, high=1.0, skew=0.0):
+    """A small raised field on the sidewall, between two radii and two angles."""
+    def ring(lift, inset):
+        out = []
+        for r, t in ((r0, a0), (r0, a1), (r1, a1 + skew), (r1, a0 + skew)):
+            w = math.radians(t)
+            out.append(Vector((r * math.cos(w), r * math.sin(w), side(r) + lift)))
+        mid = sum(out, Vector()) / 4
+        return [p + (mid - p).normalized() * inset for p in out]
+    return geo.add(ring(-0.4, 0) + ring(high, 0.3), [(4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], 'rubber-tire')
+
+
+def flags(geo, middle, reach, r0, r1, rows, step):
+    """The checkered fields beside a tire's name, on both sides of it: every second square is raised, and they thin out."""
+    tall = (r1 - r0) / rows
+    for s in (-1, 1):
+        for i in range(8):
+            for j in range(rows):
+                if (i + j) % 2 or i > 7 - j:
+                    continue
+                a = middle + s * (reach + i * step)
+                patch(geo, r0 + tall * j + 0.3, r0 + tall * (j + 1) - 0.3, *sorted((a, a + s * step * 0.92)))
+    return geo
+
+
+def summer_side():
+    """What the Turanza has on its outer side: a band of slanted teeth below the tread, its names, and the checkered flags beside the upper one."""
+    g = sidewall(Geo(), SUMMER_WORDS)
+    for k in range(120):
+        patch(g, TIRE_R - 45, TIRE_R - 34, 3 * k, 3 * k + 0.9, 0.7, 1.6)
+        patch(g, TIRE_R - 45, TIRE_R - 41.5, 3 * k + 1.1, 3 * k + 2.8, 0.7, 0.4)
+    return flags(g, 0, 21, 250, 270, 4, 1.15)
+
+
+def winter_side():
+    """The WinterContact's: names, checkered fields between them, and the sign for snow: a flake in a mountain with three peaks."""
+    g = sidewall(Geo(), WINTER_WORDS)
+    for middle in (0, 180):
+        flags(g, middle, 24, 246, 276, 6, 1.1)
+    here = on_side(238, 212, 0.1)
+    tube(g, 'rubber-tire', [here @ Vector(p) for p in ((-7, -5, 0.3), (-7, 0, 0.3), (-4, 4, 0.3), (-2.5, 2, 0.3), (0, 6.5, 0.3), (2.5, 2, 0.3), (4, 4, 0.3), (7, 0, 0.3), (7, -5, 0.3), (-7, -5, 0.3))], 0.45, step=20, n=5)
+    for k in range(3):
+        c, s_ = 2.8 * math.cos(math.radians(60 * k + 30)), 2.8 * math.sin(math.radians(60 * k + 30))
+        tube(g, 'rubber-tire', [here @ Vector((-c, -1 - s_, 0.3)), here @ Vector((c, -1 + s_, 0.3))], 0.35, step=20, n=5)
+    return g
+
+
+SIZE = '205/60 R 16 92H'
+WINTER_WORDS = [('Continental', 22, 262, 90, 18), ('Continental', 22, 262, -90, 18), ('WinterContact', 14, 262, 0, 11), ('TS 870 P', 14, 262, 180, 13), (SIZE, 8, 240, 135, 6.6), (SIZE, 8, 240, -45, 6.6), ('M+S', 7, 238, 200, 7), ('DOT', 5, 234, 45, 4.6), ('2415', 5, 234, 36, 4.2)]
+SUMMER_WORDS = [('BRIDGESTONE', 21, 262, 90, 23), ('BRIDGESTONE', 21, 262, -90, 23), ('TURANZA', 14, 264, 0, 16), ('T005', 9, 247, 0, 9), ('TURANZA', 14, 264, 180, 16), ('T005', 9, 247, 180, 9), (SIZE, 8, 238, 135, 6.6), (SIZE, 8, 238, -45, 6.6)]
 
 
 def valve():
@@ -881,12 +912,12 @@ def wheel_side(corner):
         node(f'rim-{season}-{corner}', wheel, middle, mesh=shared(f'rim-{season}', summer_wheel if cover else winter_wheel, m))
         # The winter tire rolls one way only, so on the right side it is mirrored again.
         if cover:
-            node(f'tire-{season}-{corner}', wheel, middle, mesh=shared('tire-summer', lambda: sidewall(tire(False), SUMMER_WORDS), m))
+            node(f'tire-{season}-{corner}', wheel, middle, mesh=shared('tire-summer', lambda: tire(False).put(summer_side(), I), m))
         else:
             node(f'tire-{season}-{corner}', wheel, middle, same=True)
             node(f'look-tire-{season}-{corner}', f'tire-{season}-{corner}', middle, mesh=shared('tire-winter', lambda: tire(True), m))
             # Its letters are turned back once more, so that they read right on both sides.
-            node(f'look-tire-letters-{season}-{corner}', f'tire-{season}-{corner}', middle, mesh=shared('tire-letters', lambda: sidewall(Geo(), WINTER_WORDS), m), same=True)
+            node(f'look-tire-letters-{season}-{corner}', f'tire-{season}-{corner}', middle, mesh=shared('tire-letters', winter_side, m), same=True)
         if cover:
             node(f'tire-valve-{corner}', wheel, middle, mesh=shared('valve', valve, m))
             spot = place(m, 0, 0, 0)

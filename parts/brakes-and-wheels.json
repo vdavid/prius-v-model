@@ -86,8 +86,8 @@
           "nodes": ["tire-summer-front", "tire-summer-rear"],
           "place": {"basis": "neighbor", "to": "wheel-summer"},
           "accuracy": "shaped",
-          "look": {"without": {"casting": "rubber: its tread and lettering are its details", "machined": "rubber"}},
-          "missing": ["The tread: its rows and cuts follow a photo of another size, and their number around the tire is a guess"]
+          "look": {"grade": "good", "by": "builder", "photo": "brakes-and-wheels/tire-t005-2.jpg", "view": [40, 8, 0], "without": {"casting": "rubber: its tread and lettering are its details", "machined": "rubber"}, "triangles": 104368, "why": "Grooves, slits, shoulders, teeth, and names as in the photo. Its small print is missing, and letters are a plain typeface"},
+          "missing": ["The photo is of another size: pitches counted there, ± 4"]
         },
         {
           "id": "wheel-winter",
@@ -129,8 +129,8 @@
           "nodes": ["tire-winter-front", "tire-winter-rear"],
           "place": {"basis": "neighbor", "to": "wheel-winter"},
           "accuracy": "shaped",
-          "look": {"without": {"casting": "rubber: its tread and lettering are its details", "machined": "rubber"}},
-          "missing": ["The maker’s sizes", "Whether it rolls one way only, as its V-shaped tread suggests"]
+          "look": {"grade": "good", "by": "builder", "photo": "brakes-and-wheels/tire-ts870p-2.png", "view": [0, 0, 0], "without": {"casting": "rubber: its tread and lettering are its details", "machined": "rubber"}, "triangles": 308212, "why": "Rib, slanted blocks, shoulders, and sipes as in the photo, fewer sipes per block. Its small print is missing"},
+          "missing": ["The maker’s sizes"]
         },
         {
           "id": "wheel-nut",
