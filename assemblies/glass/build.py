@@ -119,7 +119,7 @@ def build():
     sheet_of(geo, glass, 'glass-clear', windshield(), 4.8, -1, gap=6, mirror=True, corner=30)
     # Its black print, on the inside: a band all around, deeper around the camera.
     line = windshield()
-    hole = np.array([[0, 640], [170, 640], [215, 560], [560, 545], [600, 590], [688, 1130], [660, 1205], [0, 1288]], float)
+    hole = np.array([[0, 640], [170, 640], [215, 560], [500, 548], [556, 590], [580, 660], [628, 1090], [622, 1150], [584, 1186], [0, 1262]], float)
     panel(geo, glass, 'plastic-black', print_band(line, hole), gap=8, edge=0.3, flange=0.2, lift=-6.2, mirror=True, grid=30, corner=20)
     node('windshield', 'glass', car([0, 1240, 940]), geo)
 

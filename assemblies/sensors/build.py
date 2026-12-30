@@ -75,7 +75,7 @@ def radar_bracket():
 def rear_camera():
     """The reversing camera: a small eye in a hood, on a plate with two square holes for clips."""
     g = Geo()
-    here = toward((98, 978, -2200), (0, -0.55, -0.84), (1, 0, 0))
+    here = toward((98, 974, -2149), (0, -0.55, -0.84), (1, 0, 0))
     slab(g, BLACK, rect(-19, 19, -21, 21, 5, 4), 2.4, here, (), 0.6)
     for x, y in ((-25, 14), (25, -12)):
         slab(g, BLACK, rect(x - 11, x + 11, y - 10, y + 10, 3, 3), 2.4, here, [[V(p) for p in rect(x - 5, x + 5, y - 5, y + 5, 1, 2)]], 0.4)
@@ -323,7 +323,7 @@ def door_switch(at, out):
 def mirror_switch():
     """The switch for the mirrors, in front of the window switches."""
     g = Geo()
-    here = facing((704, 742, 570), 'up')
+    here = facing((652, 748, 570), 'up')
     D.body(g, BLACK, here, rect(-14, 14, -16, 16, 2, 2), -8, 18, 1, 0.5, 1)
     lathe(g, 'plastic-soft-black', [(11, 17), (11, 20), (9.4, 21), (0.05, 20.4)], here, 28)
     for a in range(4):
@@ -430,7 +430,7 @@ def build():
     with bay.in_car():
         part('radar', root, (0, 702, 2140), radar(), out=[0, 0, 0.12])
         part('radar-bracket', root, (0, 690, 2110), radar_bracket(), out=[0, 0, 0.06])
-        part('rear-camera', on['tailgate'], (98, 978, -2208), rear_camera(), out=[0, -0.02, -0.1])
+        part('rear-camera', on['tailgate'], (98, 978, -2157), rear_camera(), out=[0, -0.02, -0.1])
         part('front-camera', root, (0, 1378, 662), front_camera(), out=[0, -0.1, -0.05])
         part('front-camera-latch', root, (0, 1370, 656), camera_latch(), out=[0, -0.14, -0.07])
         part('front-camera-heater', root, (0, 1387, 667), camera_heater(), out=[0, -0.04, -0.02])
@@ -443,8 +443,8 @@ def build():
         part('knock-sensor', root, (-58, 526, 1404), knock(), out=[0, 0.02, -0.1])
         part('oil-pressure-switch', root, (-298, 592, 1422), oil_switch(), out=[0, 0.03, -0.1])
         part('height-sensor', root, (-430, 370, -1260), height_sensor(), out=[-0.08, -0.04, 0])
-        part('antenna-amplifier-right', root, (-322, 1393, -2036), antenna_amplifier((-322, 1396, -2032), 56, [[(-350, 1352, -2036)]]), out=[0, 0, -0.1])
-        part('antenna-amplifier-middle', root, (-190, 1402, -2024), antenna_amplifier((-196, 1404, -2018), 50, []), out=[0, 0, -0.1])
+        part('antenna-amplifier-right', on['tailgate'], (-322, 1410, -1958), antenna_amplifier((-322, 1413, -1954), 56, [[(-350, 1376, -1954)]]), out=[0, 0, -0.1])
+        part('antenna-amplifier-middle', on['tailgate'], (-190, 1413, -1960), antenna_amplifier((-196, 1415, -1954), 50, []), out=[0, 0, -0.1])
         part('antenna-nut', root, (0, 1538, -1666), antenna_nut(), out=[0, -0.06, 0])
         part('radio-filter', root, (599, 1129, -1656), condenser(), out=[-0.08, 0, 0])
         part('key-buzzer', root, (701, 781, 1329), buzzer(), out=[0, 0.06, 0.06])
@@ -455,9 +455,9 @@ def build():
         part('light-sensor', root, (-97, 1060, 1131), light_sensor(), out=[0, 0.05, 0])
         part('microphone', root, (62, 1447, 330), microphone(56), out=[0, -0.05, 0])
         part('microphone-amplifier', root, (-58, 1447, 330), microphone(-62), out=[0, -0.05, 0])
-        twice('front-door-switch', root, (803, 562, -150), door_switch((802.5, 562, -150), (0.97, 0, 0.24)), out=[0.06, 0, 0])
+        twice('front-door-switch', root, (772, 868, -121), door_switch((772, 868, -121), (0.1, 0, 1)), out=[0, 0, 0.06])  # On the pillar's face, above what David's photo shows of it
         twice('rear-door-switch', root, (771, 543, -1044), door_switch((768, 543, -1044), (0.9, 0, 0.44)), out=[0.06, 0, 0.02])
-        part('mirror-switch', on['front-door-left'], (707, 750, 570), mirror_switch(), out=[0, 0.05, 0])
+        part('mirror-switch', on['front-door-left'], (655, 750, 570), mirror_switch(), out=[0, 0.05, 0])
         part('seat-knob-slide', root, (672, 538, 192), seat_knob((669, 530, 192), 56, 13, 0), out=[0.04, 0, 0])
         part('seat-knob-back', root, (672, 552, 140), seat_knob((669, 552, 143), 40, 12, 80), out=[0.04, 0, 0])
         part('tire-pressure-switch', root, (623, 805, 690), tire_switch(), out=[0, 0, -0.08])

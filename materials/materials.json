@@ -214,6 +214,11 @@
 			"light": { "color": [0.5, 0.5, 0.5], "opacity": 0.14 },
 			"sure": { "color": "guessed", "surface": "published" }, "source": "pb: polycarbonate"
 		},
+		"lamp-frosted": {
+			"for": "light guides and diffusers of running lights, while they're off",
+			"color": [0.4, 0.42, 0.41], "metalness": 0, "roughness": 0.34,
+			"sure": { "color": "photos", "surface": "guessed" }, "source": "this-car: the lights in the bumper and headlamps, in the sun, 2023-06-21"
+		},
 		"lamp-red": {
 			"for": "tail lamp covers and reflectors",
 			"color": [0.62, 0.008, 0.006], "metalness": 0, "roughness": 0.04, "ior": 1.49, "transmission": 0.85, "twoSided": true,

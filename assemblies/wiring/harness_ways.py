@@ -176,12 +176,12 @@ WIRES = {
         R('rdl-window', 7, [('rdl-trunk', 0.6), (740, 545, -350)], small(G)),
     ],
     'tailgate-wire': [
-        R('gate-hinge', 12, [(-470, 1490, -1800), (-560, 1440, -1900), (-600, 1300, -1960), (-610, 1130, -2060)], mid()),
-        R('gate-down', 12, [('gate-hinge', 1.0), (-570, 960, -2130), (-200, 850, -2190)]),
-        R('gate-lock', 8, [('gate-down', 1.0), (-90, 800, -2170)], mid(G)),
-        R('gate-camera', 6, [('gate-down', 1.0), (0, 900, -2180), (98, 1000, -2170)], ()),
-        R('gate-plate', 6, [('gate-down', 1.0), (-165, 940, -2190)], small()),
-        R('gate-stop', 6, [('gate-hinge', 0.15), (-300, 1470, -2010), (-120, 1465, -2060)], small()),
+        R('gate-hinge', 12, [(-450, 1482, -1812), (-520, 1425, -1862), (-572, 1300, -1930), (-582, 1130, -2018)], mid()),
+        R('gate-down', 12, [('gate-hinge', 1.0), (-545, 960, -2100), (-200, 850, -2142)]),
+        R('gate-lock', 8, [('gate-down', 1.0), (-90, 800, -2140)], mid(G)),
+        R('gate-camera', 6, [('gate-down', 1.0), (0, 900, -2140), (98, 1000, -2130)], ()),
+        R('gate-plate', 6, [('gate-down', 1.0), (-165, 940, -2150)], small()),
+        R('gate-stop', 6, [('gate-hinge', 0.15), (-300, 1455, -1980), (-120, 1450, -2040)], small()),
     ],
     # ------------------------------------------------ small ones, and the antenna's
     'cruise-switch-wire': [R('cruise-lead', 5, [(300, 912, 470), (330, 900, 455), (380, 902, 460)], small())],
@@ -190,7 +190,7 @@ WIRES = {
         R('cord-dash', 6, [(-110, 920, 800), (-200, 930, 1060), (-420, 915, 1080), (-600, 960, 1040), (-655, 1060, 1040)], small(G)),
         R('cord-dash-usb', 5, [('cord-dash', 0.2), (-215, 860, 840)], small(B)),
     ],
-    'antenna-cord-roof': [R('cord-roof', 6, [(-658, 1110, 1030), (-650, 1200, 870), (-605, 1330, 610), (-560, 1412, 430), (-500, 1490, 100), (-470, 1520, -580), (-460, 1500, -1220), (-520, 1450, -1760), (-370, 1370, -2000)], small(G))],
+    'antenna-cord-roof': [R('cord-roof', 6, [(-658, 1110, 1030), (-650, 1200, 870), (-605, 1330, 610), (-560, 1412, 430), (-500, 1490, 100), (-470, 1520, -580), (-460, 1500, -1220), (-470, 1470, -1720), (-452, 1405, -1790), (-370, 1350, -1930)], small(G))],
 }
 for wire, short in (('front-door-wire', 'fd'), ('rear-door-wire', 'rd')):
     WIRES[f'{wire}-right'] = [Run(run.name.replace(f'{short}l', f'{short}r'), run.thick, [(run.via[0][0].replace(f'{short}l', f'{short}r'), run.via[0][1])] + flip(run.via[1:]) if isinstance(run.via[0][0], str) else flip(run.via), run.end) for run in WIRES[f'{wire}-left']]

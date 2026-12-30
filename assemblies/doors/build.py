@@ -61,7 +61,7 @@ PIVOT_Z = {'front': size(510, 'guessed', 'front lifter’s pivot: as far from th
 RAIL_LOW = {'front': size(140, 'guessed', 'front rail under the belt when closed: low enough that its arms pass below the switches on the armrest'), 'rear': size(158, 'measured', 'rear rail under the belt when closed: from where it hangs in the photo, and how far the glass came down')}
 TRAVEL = {'front': size(385, 'measured', 'front window: all of it goes into the door'), 'rear': size(340, 'measured', 'rear window: its top edge stays 100 mm above the belt')}
 LATCH_Y = {'front': size(770, 'guessed', 'front lock: a rod’s length below the handle'), 'rear': size(909, 'measured', 'rear lock: its slot in the photo')}
-HINGE_Y = {'front': size((790, 440), 'guessed', 'front hinges: by the drawing, ± 40'), 'rear': size((820, 465), 'guessed', 'rear hinges: by the drawing, ± 40')}
+HINGE_Y = {'front': size((790, 440), 'guessed', 'front hinges: by the drawing, ± 40'), 'rear': size((820, 500), 'measured', 'rear hinges: by the drawing, ± 40. The lower one 35 higher than there, by David’s photo of the pillar')}
 CHECK_Y = size({'front': 670, 'rear': 680}, 'guessed', 'check straps, by the drawing, ± 40')
 SPEAKER = {'front': size((735, 520, 88, 112), 'guessed', 'front speaker: an oval, by the drawing and the lining’s grille'), 'rear': size((-288, 531, 76, 76), 'measured', 'rear speaker: its hole')}
 OPEN = {'front': 58, 'rear': 68}
@@ -244,7 +244,7 @@ def slim(d):
     """In front, frame and lining are only that deep around the lifter: above it lie its arms alone, and beside the dashboard's end nothing, so that its vents stay free."""
     if not d.front:
         return []
-    return [Step(poly([(1000, 808), (1000, 1100), (-250, 1100), (-250, 778)]), max(DEEP, 126) - d.deep, 26, 20), Step(poly([(1000, 812), (1000, 1100), (650, 1100), (650, 812)]), min(0, DEEP - 126), 30, 20),
+    return [Step(poly([(1000, 808), (1000, 1100), (-250, 1100), (-250, 778)]), max(DEEP, 126) - d.deep, 26, 20), Step(poly([(1000, 812), (1000, 1100), (612, 1100), (612, 812)]), min(0, DEEP - 132), 30, 20),
             # At its foot the skin curves in, and a sheet that deep would fold over itself.
             Step(poly([(1000, 440), (620, 440), (540, 520), (420, 590), (-250, 590), (-250, 150), (1000, 150)]), DEEP - d.deep, 62, 20)]
 
@@ -490,7 +490,7 @@ def channels(d):
 def seals(d):
     """One around the door, and one on the edge of the body's opening."""
 
-    def around(by, deep, radius, front):
+    def around(by, deep, radius, front, on_body=False):
         frame = calm(moved(ring, even(rounded(d.seal, 70, 9), 14, True), by))
         loop = even(rounded(frame, 40), 13, True)
         # At the hinges it runs behind them, and it comes back to the edge above and below.
@@ -499,12 +499,13 @@ def seals(d):
         loop[:, 0] = np.maximum(loop[:, 0], edge + by + (front - by) * soft * (soft > 0))
         above = loop[:, 1] > belt(loop) - 30
         loop[above] = even(rounded(frame, 40), 13, True)[above]
-        q, *_ = ring(even(loop, 13, True), -deep)
+        loop = even(loop, 13, True)
+        q, *_ = ring(loop, -(deep + (pillar_face(loop) if on_body and d.front else 0)))
         pts = [car(one) for one in q]
         return tube(Geo(), 'rubber', [*pts, pts[0]], radius, step=13, n=10)
 
     pair(f'{d.name}-seal', car(d.hinge), around(26, RIM + 7, 5.5, 112), d.on)
-    pair(f'{d.name}-opening-seal', car(d.hinge), around(27, 83, 6, 52))
+    pair(f'{d.name}-opening-seal', car(d.hinge), around(27, 83, 6, 52, True))
 
 
 # ---------------------------------------------------------------- Hinges, check strap
@@ -618,10 +619,18 @@ def lock(d):
     m = upright(s0)
     # The body's striker: a loop of 8 mm wire on a plate.
     geo = Geo()
-    tube(geo, ZINC, [m @ Vector(p) for p in ((-6, 0, -44), (-6, 0, -8), (-5, 0, -1), (0, 0, 0), (7, 0, 0), (12, 0, -1), (13, 0, -8), (13, 0, -44))], 4, step=3, n=10)
-    bar(geo, ZINC, m, (-22, 28), (-20, 20), (-47, -43), 1)
-    for x, v in ((-14, 10), (20, -10)):
-        lathe(geo, ZINC, [(8, -43), (7, -40.5), (3, -40)], shift(m, x, v), 16)
+    if d.front:
+        # It stands on the pillar's face, which looks forward, and its loop lies in the lock's slot.
+        far = 36
+        tube(geo, ZINC, [m @ Vector(p) for p in ((far, 0, 0), (3, 0, 0), (-4, 0, -1), (-8.5, 0, -6), (-8.5, 0, -15), (-4, 0, -20), (3, 0, -21), (far, 0, -21))], 4, step=3, n=10)
+        bar(geo, ZINC, m, (far - 3, far + 1), (-17, 12), (-42, 9), 1)
+        for v, w in ((4, -34), (-10, 1)):
+            lathe(geo, ZINC, [(7, 0), (6, 2.5), (3, 3)], shift(m, far - 3, v, w) @ Matrix.Rotation(-math.pi / 2, 4, 'Y'), 16)
+    else:
+        tube(geo, ZINC, [m @ Vector(p) for p in ((-6, 0, -44), (-6, 0, -8), (-5, 0, -1), (0, 0, 0), (7, 0, 0), (12, 0, -1), (13, 0, -8), (13, 0, -44))], 4, step=3, n=10)
+        bar(geo, ZINC, m, (-22, 28), (-20, 20), (-47, -43), 1)
+        for x, v in ((-14, 10), (20, -10)):
+            lathe(geo, ZINC, [(8, -43), (7, -40.5), (3, -40)], shift(m, x, v), 16)
     pair(f'{d.name}-striker', car(s0), geo)
     # The lock: a steel face with the slot, and the plastic case with motor and levers in front of it. `face`: x into the car, y up, z to the rear.
     face = turn(m, 90, 'Y')

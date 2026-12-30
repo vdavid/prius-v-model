@@ -243,6 +243,8 @@ def with_nose(u, v, whole, ring):
     w = soft((back + 60 - U) / 60) * soft((960 - V) / 80)
     out = whole.copy()
     vee = sf.ridge(np.stack([U[part], V[part]], 1), skin.seen('press-front', sf.VEE_LOW), (3.0, 13.0))
+    # The fold from the lamp's inner corner to the top of the slot, off a photo of this car.
+    vee += sf.ridge(np.stack([U[part], V[part]], 1), [[500, 697], [532, 696], [604, 695], [670, 687], [722, 673], [769, 653]], (2.0, 8.0), 55, 1.5)
     # Above the gap the hood has its own.
     out[part] += w[part] * (skin(U[part], V[part]) + vee - whole[part])
     return out

@@ -390,7 +390,7 @@ def make(forms, finer):
     flat = np.stack(np.meshgrid(u, v, indexing='ij'), -1).reshape(-1, 2)
     line = hood.seen('press-front', VEE)
     line = np.vstack([line[0] + (line[0] - line[1]) * 0.5, line])
-    skins['hood'] = Fine(hood, u, v, (hood(*flat.T) + ridge(flat, line, (6.5, 0), soft=3) + ridge(flat, LINES['hood-fold'][::-1][:, [0, 2]], (3.5, 0.5), 60, 2)).reshape(len(u), -1))
+    skins['hood'] = Fine(hood, u, v, (hood(*flat.T) + ridge(flat, line, (10, 3), 90, 1.5) + ridge(flat, LINES['hood-fold'][::-1][:, [0, 2]], (8, 4), 55, 1.5)).reshape(len(u), -1))
     glass = Skin((0, 800), (380, 1460), mirror=(0,))
     for line, how in ((LINES['windshield-upper'], 6), (LINES['pillar-a'][:34], 2)):
         glass.add(*plane(line), how)
@@ -442,6 +442,11 @@ def write(skins, laid_to, skins_to):
     homes = HOMES
     moved = {k: laid(k, skins[homes.get(k, 'ring')]) if k in told['curves'] else v for k, v in LINES.items()}
     moved = tie(moved, homes)
+    # The front pillar's edge is one slow curve. Moved point by point it had waves of 2 to 6 mm, which show against the sky.
+    edge = moved['pillar-a']
+    last = int(np.argmax(edge[:, 2] > 1230))
+    z = (edge[:last, 2] - 850) / 400
+    edge[:last, :2] = np.stack([np.polyval(np.polyfit(z, edge[:last, k], 3), z) for k in (0, 1)], 1)
     moved['seam'] = seam(ring)
     print('Moved onto their skins by at most:', ', '.join(f'{k} {np.linalg.norm(moved[k] - LINES[k], axis=1).max():.0f}' for k in LINES))
     # The check that counts: how far the panels' edges lie from what the photos show, at the car's distance.

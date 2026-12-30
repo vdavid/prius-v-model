@@ -5,6 +5,7 @@
  *
  * Run it after each rebuild on a changed outside. `--check` only says what's out of date.
  */
+import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -46,4 +47,5 @@ if (process.argv[2] === '--check') process.exitCode = stale.length ? 1 : 0;
 else if (stale.length) {
 	writeFileSync(join(root, 'parts/doors.json'), JSON.stringify(list, null, 1));
 	writeFileSync(join(root, 'parts/couplings.json'), JSON.stringify(couplings, null, 1));
+	for (const file of ['parts/doors.json', 'parts/couplings.json']) execFileSync('go', ['run', './cmd/parts', 'fmt', file], { cwd: root });
 }

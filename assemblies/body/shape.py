@@ -165,10 +165,15 @@ def grille():
     return sk.join(on('grille-upper', back=True), on('grille-lower'))
 
 
+# The slot in the front bumper and the running light in its foot, off a photo of this car: a cut-out from (1500, 1700), drawn 900 wide.
+_seen = lambda points: pixels('this-car-front', ring, points, ring.onto([[800, 450, 2000]])[0], (1500, 1700), 1100 / 900)
+SLOT_IN = _seen([(214, 243), (232, 268), (252, 302), (268, 342), (280, 385), (289, 430), (293, 464)])
+SLOT_OUT = _seen([(214, 243), (246, 262), (277, 290), (300, 324), (318, 362), (330, 402), (338, 446)])
+RUNNING = _seen([(293, 464), (338, 446), (347, 490), (356, 545), (357, 563), (345, 573), (322, 572), (307, 565), (301, 540), (296, 500)])
+
+
 def slot():
-    out, low, inn = on('slot-outer'), on('drl-outer'), on('drl-inner', back=True)
-    foot = [low[-1] - [4, 9], inn[0] + [4, -9]]
-    return sk.join(out, low[low[:, 1] < out[-1][1] - 4], foot, inn[inn[:, 1] < on('slot-inner')[-1][1] - 4], on('slot-inner', back=True))
+    return sk.join(SLOT_OUT, RUNNING[2:], SLOT_IN[::-1])
 
 
 END = ring.along[-1]
@@ -192,6 +197,17 @@ def hood_line():
     # Its corner is where the wipers' cover begins. From there on the fender runs along that and the windshield.
     side_ = L['hood-side'][L['hood-side'][:, 2] > L['hood-rear'][0][2] + 5]
     return sk.join(on('hood-front', hood, True), lamp[:k][::-1], hood.onto(side_)[::-1], on('hood-rear', hood))
+
+
+def pillar_face(uv):
+    """
+    How much deeper the pillar's face in the rear edge of the front door's opening is than the rest of the frame: 80 to 85 mm from its outer edge to the step,
+    about 60 at the lower end of the labels, by David's photo (docs/this-car.md).
+    """
+    line = on('door-mid')
+    line = line[np.argsort(line[:, 1])]
+    rear = np.clip((uv[:, 0] - np.interp(uv[:, 1], *line[:, ::-1].T) + 60) / 40, 0, 1)
+    return rear * np.interp(uv[:, 1], [330, 410, 520, 960, 1060], [0, 32, 53, 53, 0])
 
 
 def tailgate():

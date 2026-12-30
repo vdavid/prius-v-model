@@ -223,7 +223,7 @@ def lamp_guide(at, long):
 
 def plate_socket():
     g = Geo()
-    here = toward((167, 964, -2221), (0, -1, 0))
+    here = toward((167, 960, -2171), (0, -1, 0))
     lathe(g, GRAY, [(5, 4), (7, 4), (7, -4), (9, -4), (9, -6), (6, -7), (6, -12), (0.05, -12)], here, 20)
     rot = here.to_3x3()
     D.wires(g, [here @ V((0, 0, -11)), here @ V((3, 0, -17))], 2, 1.6)
@@ -289,9 +289,9 @@ def build():
         part('tail-bulb-reverse', root, (-BOARD_X - 8, 904, -2004), Geo().put(board_bulb(-32, 'glass-clear'), FLIP), out=[0.06, 0, 0])
         twice('tail-lamp-stud-seal', root, (612, 1102, -1950), stud_seal(), out=[0.03, 0, 0])
         twice('tail-lamp-guide-upper', root, (617, 1177, -1890), lamp_guide((617, 1177, -1890), 22), out=[0, 0, -0.04])
-        twice('tail-lamp-guide-lower', root, (635, 865, -2148), lamp_guide((635, 865, -2146), 20), out=[0, 0, -0.04])
-        twice('plate-lamp-socket', root, (167, 958, -2222), plate_socket(), out=[0, 0.04, 0])
-        twice('plate-lamp-bulb', root, (167, 950, -2222), wedge((167, 959, -2221), (0, -1, 0), (9, 12, 8), socket=False), out=[0, -0.04, 0])
+        twice('tail-lamp-guide-lower', root, (618, 865, -2106), lamp_guide((618, 865, -2104), 20), out=[0, 0, -0.04])
+        twice('plate-lamp-socket', root, (167, 954, -2172), plate_socket(), out=[0, 0.04, 0])
+        twice('plate-lamp-bulb', root, (167, 946, -2172), wedge((167, 955, -2171), (0, -1, 0), (9, 12, 8), socket=False), out=[0, -0.04, 0])
         part('shift-lever-bush', root, (65, 895, 663), lever_bush((65, 895, 663), 7), out=[0, 0.04, 0])
         part('shift-lever-insert', root, (131, 883, 681), lever_bush((131, 883, 681), 6.4), out=[0, 0.04, 0])
         part('shift-lamp-bulb', root, (62, 814, 656), lever_bulb(), out=[0, 0.03, 0])

@@ -281,7 +281,7 @@ def tools():
 
 def inner(z):
     """How far from the middle the side trim is at the load floor's height."""
-    line = [(TAIL, 554), (-2086, 562), (-2074, 700), (-2050, WIDEST + 3), (-1990, WIDEST + 3), (-1955, 600), (-1800, 588), (-1760, ARCH + 1), (-1310, ARCH + 1), (-1292, 560), (-1282, 632)]
+    line = [(TAIL, 554), (-2078, 562), (-2066, 700), (-2042, WIDEST + 3), (-1990, WIDEST + 3), (-1955, 600), (-1800, 588), (-1760, ARCH + 1), (-1310, ARCH + 1), (-1292, 560), (-1282, 632)]
     return min(float(np.interp(z, *zip(*line))), wall(TOP, z, 26))
 
 
@@ -290,7 +290,7 @@ CUP = (ARCH + 88, -1345)  # the hole for a cup in the shelf over the wheel arch
 
 def trims():
     geo = Geo()
-    zs = [*sorted({*np.linspace(TAIL, -1755, 56).tolist(), -2086, -2074, -2050, -1990, -1955}), *np.linspace(-1740, -1310, 40), -1301, -1294, -1289, -1285, -1282]
+    zs = [*sorted({*np.linspace(TAIL, -1755, 56).tolist(), -2078, -2066, -2042, -1990, -1955}), *np.linspace(-1740, -1310, 40), -1301, -1294, -1289, -1285, -1282]
     rows = []
     for z in zs:
         x, out = inner(z), wall(1000, z, 62)
@@ -386,7 +386,7 @@ def small():
 
 
 # The luggage cover: stowed below the boards, or behind the second row with its bar hooked in at the tailgate. [up, front] in the car's mm.
-STOWED, HUNG, PULLED = (TOP - 56, TAIL + 74), (893, -1330), 724
+STOWED, HUNG, PULLED = (TOP - 56, TAIL + 74), (893, -1330), 696
 
 
 def luggage_cover():
