@@ -1,5 +1,6 @@
 /** Gives Blender's raw export its materials, by name and in their light version, and makes it small: `node pack.mjs <raw.glb> <battery.glb>`. */
-import { statSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
 import { NodeIO, PropertyType } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { dedup, meshopt, weld } from '@gltf-transform/functions';
@@ -41,7 +42,7 @@ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies(
 const document = await io.read(input);
 document.getRoot().getAsset().generator = 'prius-v-model';
 for (const material of document.getRoot().listMaterials()) fill(document, material, material.getName());
-// Only what a texture lies on keeps its coordinates, since they cost bytes.
+// Coordinates cost a third of a file, and dress.mjs can lay most textures by itself. Only turned metal keeps its own.
 for (const mesh of document.getRoot().listMeshes()) for (const one of mesh.listPrimitives()) if (!needsUv(one.getMaterial().getName())) one.setAttribute('TEXCOORD_0', null);
 // Materials that happen to look the same in their light version stay apart: their names pick the full one.
 const same = dedup({ propertyTypes: [PropertyType.ACCESSOR, PropertyType.MESH] });
@@ -50,4 +51,5 @@ await document.transform(same, weld());
 for (const mesh of document.getRoot().listMeshes()) for (const one of mesh.listPrimitives()) if (DATA.materials[one.getMaterial().getName()].anisotropy) one.setAttribute('TANGENT', tangents(document, one));
 await document.transform(meshopt({ encoder: MeshoptEncoder, level: 'high', quantizePosition: 14, quantizeNormal: 8, quantizeTexcoord: 12 }));
 await io.write(output, document);
-console.log(`${output}: ${(statSync(output).size / 1024).toFixed(0)} KB`);
+const bytes = readFileSync(output);
+console.log(`${output}: ${(bytes.length / 1024).toFixed(0)} KB, ${(gzipSync(bytes).length / 1024).toFixed(0)} zipped`);

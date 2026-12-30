@@ -1,6 +1,6 @@
 # The hybrid battery
 
-The lithium-ion pack between the front seats: 56 cells, 201.6 V. `blender/make.sh hybrid-battery` builds `battery.glb` (337 KB, 59,438 triangles, 129 draws) from `build.py`.
+The lithium-ion pack between the front seats: 56 cells, 201.6 V. `blender/make.sh hybrid-battery` builds `battery.glb` (302 KB, 59,438 triangles, 129 draws) from `build.py`.
 
 - **Its frame** is the car's: meters, y up, front toward `+z`, the car's left `+x`. The origin is on the floor, in the middle of the 830 mm long case. In `build.py`, X counts from the case's front.
 - **`block-1`** … `block-8` hold `cell-<block>-1` … `-7` and `spacers-<block>`. **All 56 cells share one mesh and one material**: clone the material before coloring one, and lower its `metalness` (0.2), or the color looks dull. The material's name is `aluminum-machined`, which other parts of the car have too.

@@ -18,7 +18,7 @@ Nobody will scan or measure a part, so no plan may count on that.
 4. **Shape**: `go run ./cmd/factory shapes`, then `blender/make.sh hardware`. By itself for the kinds it knows. For the rest, an agent writes `build.py`.
 5. **Drawing**: what it touches, in which order, how many. An agent has to look at it.
 6. **Place**: from what it touches (`factory/place.mjs`), see below. An agent writes the contacts, the tool adds them up.
-7. **Check**: `make.sh` holds sizes and budgets, `--clash` finds parts that poke through each other, `photos.mjs --draw` lays the model over photos. By itself, but an agent has to look at the pictures.
+7. **Check**: `make.sh` holds sizes, `--clash` finds parts that poke through each other, `photos.mjs --draw` lays the model over photos. By itself, but an agent has to look at the pictures.
 8. **Grade**: the factory sets it by rule and can't claim more than its sources. For an agent's parts, [format.md](format.md) has the grades.
 
 **Where a wrong guess spreads**, so look twice: a rule in `facts.json` (`threads`, `prefixes`) reaches up to 76 bolts at once, a family rule can move dozens of parts, a wrong `root` moves a whole corner, and a wrong `applies` puts a part into the car that isn't there.
@@ -76,10 +76,24 @@ So: **photos or documents place the big parts, drawings say which hole, contacts
 
 Contacts are in `factory/contacts/<name>.json`, explained on top of `place.mjs`. Lengths off drawings are in `factory/drawings.json`: numbers only, never the picture.
 
-## Size: how thousands of parts stay loadable
+## Size
 
-- **One file per assembly**, loaded when someone opens it. Budgets as in [modeling.md](modeling.md): 60,000 triangles, 150 draws, 400 KB. At most three of them open at once on a phone.
-- **Every standard part exists once, in the library**: `hardware.glb`, under 600 KB, 300 triangles a piece on average. An assembly has an empty node at the bolt's seat, with `extras.shape` set to the shape's id. `factory/attach.mjs` hangs the shapes on, draws equal ones in one go, and follows nodes that move or hide. A thousand bolts of 40 kinds are then under 100 draws. New assemblies should do this. The battery and brakes still have their own bolts.
-- **Whole car: car-logger's shell** (2.2 MB), and no fasteners. An assembly shows up in it as a light version: under 3,000 triangles, 4 draws, and 30 KB, so 70 of them stay under 210,000 triangles and 2 MB.
-- **Light versions don't exist yet.** We tried to thin out the finished files: with 1% error, the brakes kept 28,000 of their triangles and 285 KB, and the battery about the same. Thinning isn't enough: they need a script that drops what can't be seen from outside first.
-- Nothing here was measured on a phone.
+**One full-detail model, built once** (David, 2026-12-30). No second versions, and no triangle limits. If it turns out to be slow on the phone, a generator will simplify it on demand: [ideas.md](ideas.md).
+
+What keeps it loadable without costing detail or work:
+
+- **One file per assembly**, loaded when someone opens it. The whole car from outside is car-logger's shell (2.2 MB).
+- **Every standard part exists once, in the library**: `hardware.glb`. An assembly has an empty node at the bolt's seat (`kit.standard`), with `extras.shape` set to the shape's id. `factory/attach.mjs` hangs the shapes on, draws equal ones in one go, and follows nodes that move or hide. The brakes do it for 10 bolts. The battery still has its own.
+- **Packed in the build** (`blender/pack.mjs`): meshopt, which three.js unpacks with its own decoder: 29 KB, in WebAssembly, which Android's WebView can run. Places are rounded to 14 bits: 0.04 mm on a wheel.
+- **Texture coordinates are laid when a file is loaded** (`lay` in `materials/dress.mjs`), and only turned metal stores its own. They were a third of the brakes.
+
+**What it weighs on 2026-12-30**, as a file, zipped as an app package or a server would, and drawn:
+
+- brakes-and-wheels, two corners with both sets of wheels: 759 KB, 377 zipped, 144,000 triangles and 131 draws. One corner with one set of wheels: about 55,000. Before the packing got better, it was 1,133 KB (628 zipped) for 136,000.
+- hybrid-battery: 302 KB, 122 zipped, 59,438 triangles, 129 draws. Before: 337 KB.
+- hardware, 148 shapes: 407 KB, 141 zipped, 44,000 triangles.
+- At this rate, 70 assemblies are about 35 MB, 17 zipped, and 7 million triangles, if all were open at once.
+
+**How fast**: `node blender/load.mjs` loads and draws each, at a phone's size. In headless Chrome on David's laptop, the brakes unpack in 4 ms and draw in 1 to 2, and the battery in 2 and 1 to 2. That says nothing about a phone.
+
+**Not tested on a phone yet.** To do it: plug it in with USB debugging on, run `node blender/load.mjs --serve`, forward the port with `adb reverse tcp:<port> tcp:<port>`, and open the address in its Chrome, which has the same engine as the WebView. The page shows the same numbers. Then try it in car-logger itself, with all assemblies that one would open together. It's slow if a frame takes more than 33 ms, or opening one takes over a second.

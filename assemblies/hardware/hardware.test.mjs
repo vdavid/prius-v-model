@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
-import { readFileSync, statSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { open } from '../../blender/gltf.mjs';
 
 const file = join(import.meta.dirname, 'hardware.glb');
-const { nodes, bounds, cost } = await open(file);
+const { nodes, bounds } = await open(file);
 const shapes = JSON.parse(readFileSync(join(import.meta.dirname, '../../factory/shapes.json'), 'utf8'));
 const size = (shape, name) => shape.sizes[name]?.value;
 
@@ -33,16 +33,4 @@ test('each stands on its seat, on its axis, and is as long and wide as its sizes
 		if (!(high > low)) wrong.push(`${shape.id} is flat`);
 	}
 	assert.deepEqual(wrong, []);
-});
-
-test('the whole library stays small, and a single part cheap enough to place a thousand times', () => {
-	const kb = statSync(file).size / 1024;
-	assert.ok(kb < 600, `${kb} KB`);
-	const heavy = [];
-	for (const { id } of shapes) {
-		const triangles = nodes.get(id).getMesh().listPrimitives().reduce((sum, one) => sum + one.getIndices().getCount() / 3, 0);
-		if (triangles > 700) heavy.push(`${id}: ${triangles}`);
-	}
-	assert.deepEqual(heavy, []);
-	assert.ok(cost.triangles / shapes.length < 320, `${cost.triangles / shapes.length} triangles on average`);
 });

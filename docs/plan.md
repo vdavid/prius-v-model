@@ -13,7 +13,7 @@ Written on 2026-12-30, with 81 of 1,883 named parts placed and 62 with only a sh
 ## The order
 
 1. **The frame (1 run, before all else).** One page with the hard points, in the car's axes, each with its error: hubs, strut tops, subframe, engine, transaxle, inverter, tank, seat rails, hinges. Every assembly starts from it, or else parallel agents build things that don't meet. The brakes and [engine-bay.md](measurements/engine-bay.md) give about half of it today.
-2. **Tools that serve many parts (5 runs, in parallel)**: light versions and an app that loads by assembly; a generator for boxes with plugs and feet (about 100 sealed units); connectors and springs; brackets from a short description; more clip and special bolt sizes from makers' lists.
+2. **Tools that serve many parts (5 runs, in parallel)**: an app that loads by assembly, and a first test on the phone; a generator for boxes with plugs and feet (about 100 sealed units); connectors and springs; brackets from a short description; more clip and special bolt sizes from makers' lists.
 3. **Maintenance (about 14 runs)**: coolant, oil and filter, intake, spark plugs, 12 V battery, inverter cooling, cabin filter, wipers and washers, lamps, under covers, brake lines and pedal.
 4. **What moves (about 12)**: suspension, steering, drive shafts, engine inside, transaxle, doors, hood, tailgate, seats.
 5. **What one sees (about 17)**: body panels and glass first, as one trial panel. Then bumpers, dashboard, console, trim, seats.

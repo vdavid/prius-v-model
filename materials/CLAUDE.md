@@ -32,7 +32,7 @@ Raw casting and machined face on one part are two materials: a brake disc is `ir
 
 - **A .glb holds the light materials**: only color, metalness, and roughness, so any viewer shows it well. An app that wants more loads `full.glb` once and calls `dress(model, full)`. All parts then share one copy of the textures.
 - **Budgets**, held by the test: `full.glb` under 100 KB, `light.glb` under 15 KB. Four textures of 256 x 256: about 1.4 MB of graphics memory in all, however many parts use them.
-- **Texture coordinates** cost the battery 35 KB (302 to 337). Only materials with a texture or anisotropy get them.
+- **Texture coordinates aren't in the files**, except for turned metal, whose grooves run around an axis. `dress` lays the others from the side that each triangle faces, once per shape. In the files they were a third of the size.
 - **Full against light, in drawing time per pixel** (`node blender/cost.mjs`, on a Mac; not measured on a phone):
     - glass and lamps: 4.4 times, and all else is drawn a second time for them. **Use light ones on a phone.** They reflect weakly, since fading the glass fades its reflections.
     - turned metal: 1.6. Its light version loses the light streaks around the axis.

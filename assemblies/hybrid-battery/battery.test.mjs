@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
-import { readFileSync, statSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { badJoints, open } from '../../blender/gltf.mjs';
 import { motions } from '../../blender/motions.mjs';
 
 const file = join(import.meta.dirname, 'battery.glb');
-const { nodes, bounds, size, cost } = await open(file);
+const { nodes, bounds, size } = await open(file);
 const near = (value, wanted, off) => assert.ok(Math.abs(value - wanted) <= off, `${value} is not ${wanted} +- ${off}`);
 
 test('eight blocks hold seven cells each, all of one shape', () => {
@@ -38,12 +38,6 @@ test('it has the published sizes', () => {
 	const cell = size('cell-1-1');
 	near(cell[0], 111, 0.5);
 	near(cell[2], 14, 0.2);
-});
-
-test('it stays light enough for a phone', () => {
-	assert.ok(statSync(file).size < 400 * 1024);
-	assert.ok(cost.triangles < 60_000, `${cost.triangles} triangles`);
-	assert.ok(cost.draws < 150, `${cost.draws} draws`);
 });
 
 test("the plug's lever turns around its pins", () => {

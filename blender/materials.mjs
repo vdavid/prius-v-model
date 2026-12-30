@@ -17,8 +17,8 @@ export const named = (name) => {
 	return found;
 };
 
-/** Whether the full version needs the mesh's texture coordinates. */
-export const needsUv = (name) => !!(named(name).texture || named(name).anisotropy);
+/** Whether the mesh has to bring its texture coordinates: only where grooves run a certain way. dress.mjs lays all other textures. */
+export const needsUv = (name) => !!named(name).anisotropy;
 
 /** Writes the entry `name` into a glTF material. The light version is plain metal and roughness, which costs least. */
 export function fill(document, material, name, pictures) {
