@@ -50,7 +50,7 @@
               "nodes": ["front-door-window-left", "front-door-window-right"],
               "joint": "turn",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "It slides in its own curve, a drum of about 1.6 m"},
-              "limits": {"min": 0, "max": 14.01, "unit": "deg", "source": "door-photos", "basis": "estimated", "why": "Until its upper edge is at the belt"}
+              "limits": {"min": 0, "max": 14.23, "unit": "deg", "source": "door-photos", "basis": "estimated", "why": "Until its upper edge is at the belt"}
             }
           ],
           "nodes": ["front-door-window-left", "front-door-window-right"],
@@ -140,7 +140,7 @@
               "nodes": ["front-door-lifter-arm-left", "front-door-lifter-arm-right"],
               "joint": "turn",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Worked out from the window’s way and the arm’s length"},
-              "limits": {"min": -85.568, "max": 0, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Worked out from the window’s way and the arm’s length"}
+              "limits": {"min": -85.584, "max": 0, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Worked out from the window’s way and the arm’s length"}
             }
           ],
           "nodes": ["front-door-lifter-arm-left", "front-door-lifter-arm-right"],
@@ -159,7 +159,7 @@
               "nodes": ["front-door-lifter-cross-arm-left", "front-door-lifter-cross-arm-right"],
               "joint": "turn",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "It mirrors the main arm"},
-              "limits": {"min": 0, "max": 171.14, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "It mirrors the main arm"}
+              "limits": {"min": 0, "max": 171.17, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "It mirrors the main arm"}
             }
           ],
           "nodes": ["front-door-lifter-cross-arm-left", "front-door-lifter-cross-arm-right"],
@@ -199,7 +199,7 @@
               "nodes": ["front-door-lifter-pinion-left", "front-door-lifter-pinion-right"],
               "joint": "turn",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By its teeth, which are a guess"},
-              "limits": {"min": 0, "max": 579.2, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By its teeth, which are a guess"}
+              "limits": {"min": 0, "max": 579.3, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By its teeth, which are a guess"}
             }
           ],
           "nodes": ["front-door-lifter-pinion-left", "front-door-lifter-pinion-right"],
@@ -852,7 +852,7 @@
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "It slides in its own curve, a drum of about 2.7 m"},
               "limits": {
                 "min": 0,
-                "max": 8.29,
+                "max": 5.82,
                 "unit": "deg",
                 "source": "door-photos",
                 "basis": "estimated",
@@ -947,7 +947,7 @@
               "nodes": ["rear-door-lifter-arm-left", "rear-door-lifter-arm-right"],
               "joint": "turn",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Worked out from the window’s way and the arm’s length"},
-              "limits": {"min": -77.941, "max": 0, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Worked out from the window’s way and the arm’s length"}
+              "limits": {"min": -77.527, "max": 0, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Worked out from the window’s way and the arm’s length"}
             }
           ],
           "nodes": ["rear-door-lifter-arm-left", "rear-door-lifter-arm-right"],
@@ -966,7 +966,7 @@
               "nodes": ["rear-door-lifter-cross-arm-left", "rear-door-lifter-cross-arm-right"],
               "joint": "turn",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "It mirrors the main arm"},
-              "limits": {"min": 0, "max": 155.88, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "It mirrors the main arm"}
+              "limits": {"min": 0, "max": 155.05, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "It mirrors the main arm"}
             }
           ],
           "nodes": ["rear-door-lifter-cross-arm-left", "rear-door-lifter-cross-arm-right"],
@@ -1006,7 +1006,7 @@
               "nodes": ["rear-door-lifter-pinion-left", "rear-door-lifter-pinion-right"],
               "joint": "turn",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By its teeth, which are a guess"},
-              "limits": {"min": 0, "max": 527.6, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By its teeth, which are a guess"}
+              "limits": {"min": 0, "max": 524.8, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By its teeth, which are a guess"}
             }
           ],
           "nodes": ["rear-door-lifter-pinion-left", "rear-door-lifter-pinion-right"],
@@ -1594,7 +1594,7 @@
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Nobody publishes where the hinge is. Set back so that the edge clears its neighbor"},
               "limits": {
                 "min": 0,
-                "max": 83.9,
+                "max": 91.7,
                 "unit": "deg",
                 "source": "strut-makers open-tailgate-photo",
                 "basis": "estimated",
@@ -1663,7 +1663,7 @@
               "nodes": ["tailgate-strut-left", "tailgate-strut-right"],
               "joint": "turn",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Worked out from where its ends are"},
-              "limits": {"min": 0, "max": 10.04, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Worked out from where its ends are"}
+              "limits": {"min": 0, "max": 7.15, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Worked out from where its ends are"}
             }
           ],
           "nodes": ["tailgate-strut-left", "tailgate-strut-right"],

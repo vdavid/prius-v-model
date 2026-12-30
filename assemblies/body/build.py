@@ -19,6 +19,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
 HERE_ = HERE
 from kit import *  # noqa: E402, F403
+from details import raised  # noqa: E402
 from kit import aimed  # noqa: E402
 from shape import *  # noqa: E402, F403
 from skin import car, even, inside, moved, panel, rounded  # noqa: E402
@@ -40,10 +41,27 @@ HINGE = {
     'front-door': size([838, 640, 893], 'guessed', 'front door hinges: behind the shut line, so that its edge clears the fender'),
     'rear-door': size([843, 640, -178], 'guessed', 'rear door hinges'),
     'hood': size([0, 1008, 1276], 'guessed', 'hood hinges'),
-    'tailgate': size([0, 1500, -1712], 'guessed', 'tailgate hinges'),
+    'tailgate': size([0, round(float(roof(np.array([[340, -1785]]))[0][0][1])) - 14, -1785], 'measured', 'tailgate hinges: 14 mm under the roof at its rear edge, where the struts fit at their published lengths'),
     'fuel-lid': size([828, 886, -1540], 'measured', 'fuel lid: its front edge'),
     'mirror': size([905, 960, 900], 'measured', 'mirror: its foot'),
 }
+
+
+def borrowed(geo, mat, *names, by=(0, 0, 0)):
+    """With OUTSIDE=form: small shapes of the borrowed car, moved along with its skin by fit/form.py. Otherwise False, and we draw our own."""
+    if not FORM:
+        return False
+    with np.load(os.path.join(FIT, 'pieces.npz')) as all_:
+        for name in names:
+            p, n, f = (all_[f'{name}_{k}'] for k in 'pnf')
+            geo.add([car(q) for q in p + np.array(by)], [tuple(int(i) for i in t) for t in f], mat, [car(q) for q in n])
+    return geo
+
+
+def boxed(name):
+    """The borrowed piece's lowest and highest places."""
+    with np.load(os.path.join(FIT, 'pieces.npz')) as all_:
+        return all_[f'{name}_p'].min(0), all_[f'{name}_p'].max(0)
 
 
 def side_pair(name, at, geo=None, parent=None, look=False, mesh=None, both=True, **extras):
@@ -90,10 +108,13 @@ def doors():
         pivot = car(HINGE[name])
         geo = Geo()
         cup = HANDLES[name]
-        # The bowl behind the handle.
-        pressed = sk.press(ring, lambda uv, c=cup: CUP[2] * np.clip(1 - (((uv - c) / CUP[:2]) ** 2).sum(1), 0, 1) ** 2 * (1 + 0.6 * (((uv - c) / CUP[:2]) ** 2).sum(1)))
+        # The bowl behind the handle: an oval with a clear rim, deepest in its middle.
+        def bowl(uv, c=cup):
+            r = ((np.abs(uv - c) / CUP[:2]) ** 2.3).sum(1) ** (1 / 2.3)
+            return CUP[2] * smooth((1 - r) / 0.42) * (1 - 0.25 * np.clip(r, 0, 1) ** 2)
+
+        pressed = sk.press(ring, bowl)
         panel(geo, ring, PAINT, door(front), gap=GAP, bump=pressed, grid=13)
-        tray(geo, ring, door(front), 46, 26)
         panel(geo, ring, GLOSS, frame(front), holes=[pane('front' if front else 'rear')], gap=GAP, lift=-1.0, edge=1.2, flange=14)
         side_pair(name, pivot, geo, look=True)
         geo = Geo()
@@ -131,7 +152,13 @@ def handle(name, pivot):
             c, d = math.cos(s), math.sin(s)
             ring_.append(car(middle + b * wide * math.copysign(abs(c) ** 0.75, c) + n * (high - low) / 2 * math.copysign(abs(d) ** 0.75, d)))
         rows.append(ring_)
-    geo = loft(Geo(), PAINT, rows)
+    if FORM:
+        piece = 'handle-front' if name == 'front-door' else 'handle-rear'
+        low, high = boxed(piece)
+        p, n, *_ = ring(center[None])
+        geo = borrowed(Geo(), PAINT, piece, by=p[0] + n[0] * 4 - (low + high) / 2)
+    else:
+        geo = loft(Geo(), PAINT, rows)
     side_pair(f'{name}-handle', car(ring(np.array([center - [100, 0]]))[0][0]), geo, parent=name, look=True)
 
 
@@ -285,7 +312,6 @@ def tail():
     line = tailgate()
     recess = lambda uv: 24 * smooth((335 - np.abs(uv[:, 0])) / 45) * smooth((uv[:, 1] - 742) / 60) * smooth((965 - uv[:, 1]) / 30)
     panel(geo, gate, PAINT, line, gap=GAP, mirror=True, grid=12, bump=sk.press(gate, recess))
-    tray(geo, gate, line, 34, 30, mirror=True)
     node('look-tailgate', 'tailgate', p, geo)
     geo = Geo()
     kink, low = gate.onto(L['rear-glass-low'])[14], [402, 953]
@@ -294,8 +320,12 @@ def tail():
     bar = sk.join(top[::-1] + [0, -2], [low, [330, 941], [90, 938], [55, 934], [0, 932]])
     panel(geo, gate, PAINT, bar, gap=0, mirror=True, lift=11, edge=5, flange=9, grid=14, corner=10)
     node('tailgate-garnish', 'tailgate', car([0, 1000, -2250]), geo)
-    x, n, *_ = gate(np.array([[0, 868]]))
-    plate('rear-plate', 'tailgate', x[0] + [0, 0, 17], math.radians(9))
+    # Flat on the recess, whose upper edge stands out most.
+    spots = np.array([[x, y] for x in (0, 130, 262) for y in (812, 868, 924)], float)
+    x, n = sk.press(gate, recess)(*gate(spots)[:2], spots)
+    lean = math.atan2(-(x[2, 2] - x[0, 2]), 112)
+    out = np.array([0, math.sin(lean), -math.cos(lean)])
+    plate('rear-plate', 'tailgate', x[1] + out * (max((x - x[1]) @ out) + 4), lean)
     spoiler()
 
 
@@ -331,7 +361,8 @@ def spoiler():
         edge = [np.array([y1 - 3, z1 - 4]), np.array([y1 - thick + 4, z1 - 3])]
         close = [np.array([glass_y + 10, z2 + 14]), np.array([y0 - 12, z0 - 2])]
         rows.append([car([w, y, z]) for y, z in [*top, *edge, *under, *close]])
-    loft(geo, PAINT, rows[::-1])
+    if not borrowed(geo, PAINT, 'spoiler'):
+        loft(geo, PAINT, rows[::-1])
     node('spoiler', 'tailgate', car([0, 1490, -1900]), geo)
 
 
@@ -342,6 +373,11 @@ MIRROR = size({'in': 856, 'tip': 1076, 'top': 1139, 'low': 1006}, 'measured', 'd
 
 
 def mirrors():
+    by = (0, 0, 0)
+    if FORM:
+        # To where the photos have it.
+        low, high = boxed('mirror')
+        by = np.array([MIRROR['tip'] - high[0], (MIRROR['top'] + MIRROR['low'] - high[1] - low[1]) / 2, 940 - high[2]])
     at_ = car(HINGE['mirror'])
     side_pair('mirror', at_, parent='front-door', look=False)
     paint, black, face = Geo(), Geo(), Geo()
@@ -362,7 +398,10 @@ def mirrors():
             z = back + (front - back) * (max(0, c) ** 0.6 if c > 0 else 0) - (8 * abs(c) ** 0.5 if c < 0 else 0)
             zone.append(car([x, y, z]))
         upper_.append(zone)
-    loft(paint, PAINT, upper_)
+    if borrowed(paint, PAINT, 'mirror', by=by):
+        borrowed(paint, BLACK, 'mirror-rim', by=by)
+    else:
+        loft(paint, PAINT, upper_)
     side_pair('mirror-housing', at_, paint, parent='mirror')
     # The dark foot, from the door up to the housing.
     rows = []
@@ -374,13 +413,15 @@ def mirrors():
         side_ = np.cross(axis, [0, 0, 1.0])
         side_ /= np.linalg.norm(side_)
         rows.append([car(c + side_ * h * math.cos(a) + np.array([0, 0, 1.0]) * w * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 18, endpoint=False)])
-    loft(black, BLACK, rows)
+    if not borrowed(black, BLACK, 'mirror-foot', by=by):
+        loft(black, BLACK, rows)
     side_pair('mirror-foot', car(HINGE['mirror']), black, parent='front-door')
     # The mirror itself tilts in the housing.
     middle = car([962, 1070, 833])
     out = [car([962 + 93 * math.copysign(abs(math.cos(a)) ** 0.62, math.cos(a)) - 5 * math.sin(a), 1068 + 56 * math.copysign(abs(math.sin(a)) ** 0.72, math.sin(a)) * (1 - 0.12 * math.cos(a)), 832]) for a in np.linspace(0, 2 * math.pi, 48, endpoint=False)]
     back = [p + Vector((-4, 0, 0)) for p in out]
-    loft(face, 'chrome', [back, out])
+    if not borrowed(face, 'chrome', 'mirror-face', by=by):
+        loft(face, 'chrome', [back, out])
     side_pair('mirror-glass', middle, face, parent='mirror', look=True)
 
 
@@ -400,10 +441,9 @@ def small():
     emblem('front-emblem', 'body', ring, [0, 723], 80, 55, 12)
     emblem('rear-emblem', 'tailgate', gate, [0, 1020], 66, 45, 11)
     rear_wiper()
-    # Names are plain chrome bars: no letters of Toyota's.
-    badge('hybrid-badge', ring, at(1010, 842), 105, 17, pair=True)
-    for name, x, wide, y, h in (('name-badge-left', 540, 100, 975, 16), ('name-badge-right', -520, 125, 985, 17), ('hybrid-synergy-badge', -522, 66, 870, 24)):
-        badge(name, gate, [x, y], wide, h)
+    letters('hybrid-badge', ring, at(1010, 842), 105, 15, 'HYBRID', pair=True)
+    for name, x, wide, y, h, text in (('name-badge-left', 540, 100, 975, 15, 'TOYOTA'), ('name-badge-right', -520, 125, 985, 17, 'PRIUS+'), ('hybrid-synergy-badge', -522, 66, 870, 13, 'HYBRID')):
+        letters(name, gate, [x, y], wide, h, text)
 
 
 def rear_wiper():
@@ -454,27 +494,36 @@ def emblem(name, parent, skin_, uv, a, b, lift=0):
     for ra, rb, y, r in ovals:
         pts = [spot(ra * math.cos(t), y + rb * math.sin(t), 2) for t in np.linspace(0, 2 * math.pi, 57)]
         tube(geo, 'chrome', pts, r, step=6, n=10)
-    field = [[spot((a - 4) * k * math.cos(t), (b - 4) * k * math.sin(t), -1) for t in np.linspace(0, 2 * math.pi, 40, endpoint=False)] for k in (1, 0.66, 0.33, 0.02)]
-    loft(geo, 'label-blue', field, caps=(False, False))
+    # Black with a blue rim, as hybrids have it.
+    for mat, steps in (('label-blue', (1, 0.86)), ('plastic-black-gloss', (0.86, 0.6, 0.3, 0.02))):
+        field = [[spot((a - 4) * k * math.cos(t), (b - 4) * k * math.sin(t), -1) for t in np.linspace(0, 2 * math.pi, 40, endpoint=False)] for k in steps]
+        loft(geo, mat, field, caps=(False, False))
     loft(geo, GLOSS, [[spot(a * math.cos(t), b * math.sin(t), z) for t in np.linspace(0, 2 * math.pi, 40, endpoint=False)] for z in (-16, -1)], caps=(True, False))
     node(name, parent, car(c), geo)
 
 
-def badge(name, skin_, uv, wide, high, pair=False):
-    geo = Geo()
-    # A skin knows only the left half: what's on the right is drawn there and mirrored.
-    flip = uv[0] < 0
-    uv = [abs(uv[0]), uv[1]]
-    line = np.array([[uv[0] - wide / 2, uv[1]], [uv[0] + wide / 2, uv[1]]], float)
-    strip(geo, 'chrome', skin_, line, high, 2.6, 3)
-    p = car(skin_(np.array([uv]))[0][0])
-    if flip:
-        turn = Matrix.Scale(-1, 4, (0, 1, 0))
-        geo, p = Geo().put(geo, turn), turn @ p
-    if pair:
-        side_pair(name, p, geo)
-    else:
-        node(name, 'tailgate', p, geo)
+def letters(name, skin_, uv, wide, high, text, pair=False):
+    """Raised chrome letters, `wide` and `high` mm, that read right on both sides of the car. The font is Blender's own, a bit slanted."""
+    hand = -1 if uv[0] < 0 else 1
+    p, n, a, b = skin_(np.array([[abs(uv[0]), uv[1]]], float))
+    p, n, up = p[0], n[0], b[0] / np.linalg.norm(b[0])
+    side_ = np.cross(up, n)
+    plain = raised(Geo(), 'chrome', Matrix.Identity(4), text, 20, 1)
+    xs, ys = [v.x for v in plain.verts], [v.y for v in plain.verts]
+    slant = Matrix(((wide / (max(xs) - min(xs)), 0.18 * high / (max(ys) - min(ys)), 0, 0), (0, high / (max(ys) - min(ys)), 0, 0), (0, 0, 2.6, 0), (0, 0, 0, 1)))
+    flip = np.array([hand, 1, 1])
+
+    def frame(read):
+        """`read`: 1 when the letters run to one's right, seen from outside; -1 for those that a mirror turns round."""
+        m = Matrix((car(side_ * flip) * hand * read, car(up * flip), car(n * flip))).transposed().to_4x4()
+        m.translation = car((p + n * 0.3) * flip)
+        return m
+
+    at_ = car(p * flip)
+    if not pair:
+        return node(name, 'tailgate', at_, Geo().put(plain, frame(1) @ slant))
+    node(f'{name}-left', 'body', at_, Geo().put(plain, frame(1) @ slant))
+    node(f'{name}-right', 'right', at_, Geo().put(plain, frame(-1) @ slant))
 
 
 def build():
@@ -491,4 +540,4 @@ def build():
 
 if __name__ == '__main__':
     build()
-    finish(os.path.join(HERE, 'body.glb'))
+    finish(glb('body'))

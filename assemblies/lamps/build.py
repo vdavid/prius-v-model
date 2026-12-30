@@ -97,9 +97,9 @@ def headlamp():
     way_in = np.array([[0.35, -1.0]]) / np.hypot(0.35, 1)
     guide = np.vstack([line[3:-6] + way_in * 21])
     guide = guide[inside(np.asarray(outline), guide)]
-    along(guide, -17, 9, 9, geo, 'label-white')
+    along(guide, -17, 7, 7, geo, 'plastic-trim-gray')
     tail_ = seen_front([[1075, 745], [1100, 765], [1130, 800], [1165, 822]])
-    along(even(tail_, 8), -17, 7, 7, geo, 'label-white')
+    along(even(tail_, 8), -17, 6, 6, geo, 'plastic-trim-gray')
     pair('headlamp-light-guide', geo, [600, 790, 2000])
     # The bright shell under the lens, and the turn signal's ribbed reflector with its bulb.
     geo = Geo()
@@ -181,13 +181,13 @@ def tail_lamp():
 
     red, clear = part(above), part(~above)
     geo = Geo()
-    panel(geo, ring, 'lamp-red', red, gap=4.4, edge=1.6, flange=14, grid=13, step=7, corner=2)
+    panel(geo, ring, 'lamp-red', red, gap=4.4, edge=1.6, flange=6, grid=13, step=7, corner=2)
     pair('tail-lamp-red-cover', geo, [770, 1100, -1990])
     patch = seen_rear([[165, 805], [225, 803], [262, 815], [275, 845], [282, 910], [215, 910]])
     last = seen_rear([[365, 918], [505, 912], [519, 1040], [508, 1060], [390, 1052], [368, 1035]])
     geo = Geo()
     # The red fields are red themselves, and not red things behind a clear cover.
-    panel(geo, ring, 'lamp-clear', clear, holes=[patch, last], gap=0.6, edge=1.2, flange=10, grid=13, step=7, corner=2)
+    panel(geo, ring, 'lamp-clear', clear, holes=[patch, last], gap=0.6, edge=1.2, flange=6, grid=13, step=7, corner=2)
     panel(geo, ring, 'lamp-red', patch, gap=0.6, edge=1.2, flange=10, grid=12, step=6, corner=3)
     pair('tail-lamp-clear-cover', geo, [770, 940, -2030])
     geo = Geo()
@@ -269,4 +269,4 @@ def build():
 
 if __name__ == '__main__':
     build()
-    finish(os.path.join(FOLDER, 'lamps.glb'))
+    finish(glb('lamps'))

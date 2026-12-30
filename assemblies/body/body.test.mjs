@@ -7,7 +7,7 @@ import { badJoints, open } from '../../blender/gltf.mjs';
 import { nodesOf, parts } from '../../blender/motions.mjs';
 
 const root = join(import.meta.dirname, '../..');
-const files = Object.fromEntries(await Promise.all(['body', 'glass', 'lamps', 'body-shell', 'doors', 'tailgate'].map((name) => [name, join(root, `assemblies/${name}/${name}.glb`)]).filter(([, path]) => existsSync(path)).map(async ([name, path]) => [name, await open(path)])));
+const files = Object.fromEntries(await Promise.all(['body', 'glass', 'lamps', 'body-shell', 'doors', 'tailgate', 'under-covers'].map((name) => [name, join(root, `assemblies/${name}/${name}.glb`)]).filter(([, path]) => existsSync(path)).map(async ([name, path]) => [name, await open(path)])));
 const { body } = files;
 const near = (value, wanted, off, what) => assert.ok(Math.abs(value - wanted) <= off, `${what}: ${value.toFixed(0)} is not ${wanted} +- ${off}`);
 const reach = (names) => names.map((name) => body.bounds(name)).reduce((all, { min, max }) => ({ min: all.min.map((v, k) => Math.min(v, min[k])), max: all.max.map((v, k) => Math.max(v, max[k])) }));

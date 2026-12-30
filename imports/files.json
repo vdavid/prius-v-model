@@ -75,5 +75,21 @@
     "used": false,
     "why": "Too coarse for shapes. We measure in it: docs/measurements/engine-bay.md",
     "sha256": "0dd39c1eacc49d0df2b059ee77b4a71424b67d5e9ab1587b803b5d470894332c"
+  },
+  "sketchfab-prius-v": {
+    "title": "2012 Toyota Prius V, the whole car",
+    "link": "https://sketchfab.com/3d-models/2012-toyota-prius-v-5fe40140c80a44c2a14a2c7d2028cc22",
+    "author": "Nieve5677 on Sketchfab, also credited as iori308408, who may not have made it: see license",
+    "license": "Its page says CC BY 4.0. But its OBJ was exported in 2011, over ten years before the upload, and its pieces have Russian names. That looks like a commercial model that someone else uploaded, so the license may not be theirs to give",
+    "may_share": "unclear",
+    "ask": "The uploader, where the model comes from. Comments are off on its page",
+    "posted": "about 2024",
+    "fetched": "2026-12-28",
+    "file": "2012_toyota_prius_v.glb",
+    "kind": "a drawn car by a professional, 1.5 million triangles, each panel a piece of its own with smooth normals",
+    "shows": "The car before the facelift, all of its outside, and a plain cabin. 8 cm too long between the wheels",
+    "used": false,
+    "why": "Not as a piece in shapes.json. The outside's shape between our photos' lines: assemblies/body/fit/form.py. What's made from it is in private/models only. Our own skins took depths at a few hundred places from it, in fit/sections.json",
+    "sha256": "9aa875e4724f3a25f86643d99128fc39898fdfb03e9ca470cc756eb0dbdbc3d7"
   }
 }

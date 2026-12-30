@@ -214,7 +214,7 @@ def moved(skin, loop, by, lift=0.0, round_=0):
     return loop + np.linalg.solve(g, r[..., None])[..., 0]
 
 
-def panel(geo, skin, mat, outline, holes=(), gap=3.6, edge=1.6, flange=11, grid=17, thick=0, lift=0.0, corner=3, step=9, mirror=False, back=None, bump=None):
+def panel(geo, skin, mat, outline, holes=(), gap=3.6, edge=1.6, flange=11, grid=17, thick=0, lift=0.0, corner=3, step=9, mirror=False, back=None, bump=None, folds=2.5):
     """
     A pressed panel: the skin within `outline`, half a `gap` smaller, with its edge rolled in by the radius `edge` and folded in by
     `flange` mm, as the hem of a door. `thick` draws its back too, that far behind. `holes` have the same edge. `mirror`: also the other
@@ -242,9 +242,26 @@ def panel(geo, skin, mat, outline, holes=(), gap=3.6, edge=1.6, flange=11, grid=
     inner = [shrink(l, rows[0][0], f) for l, f in zip(loops, middle)]
     # The field: a grid within, away from the edge.
     low, high = inner[0].min(0), inner[0].max(0)
-    us = np.arange(low[0] + grid * 0.37, high[0], grid)
-    vs = np.arange(low[1] + grid * 0.41, high[1], grid * 0.87)
-    field = np.array([(u + (grid / 2 if k % 2 else 0), v) for k, v in enumerate(vs) for u in us]).reshape(-1, 2)
+
+    def lattice(grid):
+        us = np.arange(low[0] + grid * 0.37, high[0], grid)
+        vs = np.arange(low[1] + grid * 0.41, high[1], grid * 0.87)
+        return np.array([(u + (grid / 2 if k % 2 else 0), v) for k, v in enumerate(vs) for u in us]).reshape(-1, 2)
+
+    field = lattice(grid)
+    if len(field) and folds:
+        # Three times as many where the skin turns by more than `folds` degrees within a triangle: at folds and bowls.
+        tight = lattice(grid / 3)
+
+        def way(uv):
+            p, n, *_ = skin(uv)
+            return bump(p, n, uv)[1] if bump else n
+
+        here = way(tight)
+        turn = np.min([(way(tight + d) * here).sum(1) for d in np.array([[1, 0], [-1, 0], [0, 1], [0, -1]]) * grid / 2], 0)
+        field = np.vstack([field, tight[turn < math.cos(math.radians(folds))]])
+        _, one = np.unique(np.round(field / (grid / 5)).astype(int), axis=0, return_index=True)
+        field = field[np.sort(one)]
     if len(field):
         good = inside(inner[0], field)
         for hole in inner[1:]:

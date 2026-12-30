@@ -172,11 +172,20 @@ def soft(points, n=41):
     return PchipInterpolator(s, points)(np.linspace(0, s[-1], n))
 
 
-# What no line says, by the published height, the crash test's side view, and the view from behind. See CLAUDE.md.
-DITCH = soft([[637, 1427, 485], [612, 1500, 150], [597, 1540, -250], [588, 1553, -650], [578, 1548, -1100], [562, 1527, -1500], [548, 1503, -1790]])
-ROOF = soft([[0, 1447, 560], [0, 1499, 300], [0, 1531, 100], [0, 1558, -80], [0, 1577, -280], [0, 1588, -550], [0, 1589, -750], [0, 1584, -1050], [0, 1572, -1300], [0, 1549, -1650], [0, 1538, -1790]])
-HOOD = soft([[0, 1057, 1409], [0, 1017, 1629], [0, 976, 1780], [0, 921, 1957], [0, 868, 2090], [0, 831, 2172]])
-GLASS = soft([[0, 1447, 560], [0, 1360, 760], [0, 1262, 960], [0, 1150, 1160], [0, 1032, 1345]])
+# The seam between roof and sides, as [left, up, front]: from the windshield's upper corner to the tailgate. The roof is highest in the middle,
+# 25 to 40 mm above it, as the photo from straight ahead shows.
+SEAM = np.array([[600, 1424, 470], [572, 1468, 300], [545, 1528, 0], [530, 1556, -400], [520, 1555, -800], [515, 1540, -1200], [511, 1514, -1500], [510, 1478, -1790]], float)
+
+
+def seam(ring):
+    """The roof's seam in space: where the side's skin is as far out as `SEAM` says."""
+    z = np.linspace(SEAM[0, 2], SEAM[-1, 2], 41)
+    x = np.interp(-z, -SEAM[:, 2], SEAM[:, 0])
+    x = np.convolve(np.pad(x, 4, mode='reflect', reflect_type='odd'), np.hanning(11)[1:-1] / np.hanning(11)[1:-1].sum(), 'valid')
+    u = np.arange(ALONG[np.argmin(np.abs(PATH[:, 1] - 700) + 1e6 * (PATH[:, 0] < 700))], ALONG[-1] - 500, 6.0)
+    uv = np.stack(np.meshgrid(u, np.arange(1330, 1600, 2.0), indexing='ij'), -1).reshape(-1, 2)
+    places = ring.place(uv)
+    return places[[np.argmin((places[:, 0] - a) ** 2 + (places[:, 2] - b) ** 2) for a, b in zip(x, z)]]
 
 
 def depth_error(name, pixel=2.5):
@@ -215,13 +224,51 @@ def pixels(points, at=(3350, 2150), scale=0.78947):
 
 
 VEE = pixels([[440, 590], [560, 470], [690, 340], [830, 215]])
-FOLDS = [
-    ('press-front', pixels([[1290, 868], [1400, 893], [1540, 930]]), 5, 0.05),
-    ('press-front', pixels([[1540, 930], [1350, 1012], [1225, 1120]]), 5, 0.05),
-    ('press-front', pixels([[1570, 1710], [1660, 1655], [1755, 1610]]), 7, 0.05),
-    # The fold along the side, above the handles, which gives all shut lines their kink.
-    ('press-f34', pixels([[-250, 655], [0, 630], [300, 598], [700, 555], [1135, 513], [1500, 478], [1785, 452], [1900, 446]], (3750, 2150), 0.6842), 3, 0.05),
-]
+NOSE = (0, 1320), (150, 1100)
+NOSE_LINES = ('hood-front', 'lamp-upper', 'lamp-lower', 'lamp-back', 'fender-bumper', 'grille-upper', 'grille-lower', 'mask-edge', 'bumper-bottom', 'arch-front-a', 'slot-outer', 'slot-inner', 'drl-outer', 'drl-inner')
+# Read off a cut-out of the photo from straight ahead: 1,700 pixels wide from (3350, 2300), drawn 760 wide.
+front = lambda points: pixels(points, (3350, 2300), 1700 / 760)
+HIP = front([[566, 252], [520, 284], [470, 314], [420, 342]])
+CHIN = front([[528, 550], [562, 523], [600, 499], [626, 482]])
+
+
+def nose(ring, forms=None):
+    """
+    The front bumper, with a knot every 7 mm and its folds: from the slot's top to the black panel's corner (the hip, which is
+    round), and at the foot (the chin). `ring` is too stiff for it: it runs through the lines' average, like a balloon.
+    """
+    skin = Skin(*NOSE, step=7, mirror=(0,))
+    line = {}
+    for name in NOSE_LINES:
+        line[name] = u, v, h = onto(LINES[name])
+        skin.add(u, v, h, np.clip(depth_error(name) * 0.5, 2.0, 9.0))
+    # Behind the wheel's edge and above the lamps the big skin rules.
+    us, vs = (a.ravel() for a in np.meshgrid(np.arange(20, 1320, 24.0), np.arange(160, 1100, 24.0), indexing='ij'))
+    back = us > np.interp(vs, [220, 370, 652, 736, 1100], [1100, 1100, 1225, 1020, 1210])
+    skin.add(us[back], vs[back], ring(us[back], vs[back]), 0.7)
+    top = (vs > 960) & ~back
+    skin.add(us[top], vs[top], ring(us[top], vs[top]), 25)
+    slot = {k: np.stack(line[k][:2], 1) for k in ('slot-outer', 'slot-inner', 'drl-outer', 'drl-inner')}
+    for one in slot.values():
+        skin.crease(one, 10, 0.004)
+    # Between the slot's edges is a hole, so the paint may step there.
+    middle = (slot['slot-outer'][::4] + slot['slot-inner'][::4]) / 2
+    skin.crease(np.vstack([middle, (slot['drl-outer'][::4] + slot['drl-inner'][::4]) / 2]), 14, 0.004)
+    skin.crease(np.stack(line['mask-edge'][:2], 1), 8, 0.05)
+    skin.solve(0.35)
+    ends = lambda uv, a, b: np.linspace(a, b, len(uv))
+    for name, fold, rise in (('hip', HIP, 13.0), ('chin', CHIN, 9.0)):
+        uv = skin.seen('press-front', fold)
+        flat = skin(*uv.T)
+        height = ends(uv, flat[0], flat[-1]) if name == 'hip' else flat
+        skin.add(*uv.T, np.maximum(height, flat) + rise * np.sin(np.linspace(0.15, 0.85, len(uv)) * np.pi), 1.5)
+        skin.crease(uv, *((22, 0.05) if name == 'hip' else (7, 0.006)))
+        print(f'{name}: {np.round(uv).astype(int).tolist()}')
+    skin.solve(0.35)
+    for name in NOSE_LINES:
+        u, v, h = line[name]
+        print(f'  nose, {name:14} {np.sqrt(((skin(u, v) - h) ** 2).mean()):5.1f} mm off, depth +- {np.median(depth_error(name)):.0f}')
+    return skin
 
 
 def laid(name, skin):
@@ -281,8 +328,12 @@ def tie(moved, homes):
     return moved
 
 
-def make():
+def make(forms=None, finer=lambda name, skin: skin):
+    """`forms`: more places per skin, as (u, v, height), that count more than lines whose depth is vague: our measured sections, or form.py's.
+    `finer(name, skin)` may add detail to one before its neighbors are laid beside it."""
+    forms = forms or {k: np.array(v).T for k, v in json.loads((HERE / 'sections.json').read_text()).items()}
     skins = {}
+    more = lambda name, skin: skin.add(*forms[name], 0.8 if len(forms[name][0]) > 500 else 1.5) if name in forms else None
     ring = Skin((0, ALONG[-1]), (150, 1620), mirror=(0, ALONG[-1] - 1e-6))
     on = ['hood-front', 'lamp-upper', 'lamp-lower', 'lamp-back', 'fender-bumper', 'grille-upper', 'grille-lower', 'mask-edge', 'bumper-bottom', 'arch-front-a', 'arch-front-b',
           'slot-outer', 'slot-inner', 'hood-side', 'pillar-a', 'dlo-upper', 'dlo-lower', 'door-front', 'door-mid', 'door-sill', 'door-rear', 'arch-rear-a', 'arch-rear-b', 'sill-low',
@@ -290,48 +341,52 @@ def make():
     sure = {'arch-rear-a': 6, 'arch-rear-b': 3, 'sill-low': 4, 'bumper-bottom': 4, 'arch-front-a': 3, 'slot-inner': 6, 'grille-upper': 4, 'grille-lower': 5, 'tailgate-side': 4, 'pillar-a': 4, 'ledge': 25, 'valance': 25}
     for name in on:
         ring.add(*onto(LINES[name]), np.clip(depth_error(name), max(5, sure.get(name, 2)), max(14, sure.get(name, 2))))
-    ring.add(*onto(DITCH), 8)
     # Both photos from behind look from the same angle, so how far back the bumper reaches is vague. Its overhang is published: 920 mm
     # behind the wheels' middle at -1390 is -2310 for its rearmost part. And nothing is wider than 1,775 mm.
     ring.add(*onto([[x, y, -2306 + x * x * 1.1e-4 + abs(y - 500) * 0.06] for x in (0, 120, 240, 360) for y in (430, 500, 570)]), 2)
     ring.add(*onto([[887, y, z] for z in (1680, 1760) for y in (420, 500, 580)]), 2)
     ring.crease(np.stack(onto(LINES['dlo-lower'][:38])[:2], 1), 14)
-    top = np.concatenate([np.stack(onto(LINES['hood-front'][::-1])[:2], 1), np.stack(onto(LINES['lamp-upper'][:14][::-1])[:2], 1), np.stack(onto(LINES['hood-side'][::-1])[:2], 1), np.stack(onto(LINES['pillar-a'][::-1])[:2], 1), np.stack(onto(DITCH)[:2], 1), [[ALONG[-1], 1500]]])
+    top = np.concatenate([np.stack(onto(LINES['hood-front'][::-1])[:2], 1), np.stack(onto(LINES['lamp-upper'][:14][::-1])[:2], 1), np.stack(onto(LINES['hood-side'][::-1])[:2], 1), np.stack(onto(LINES['pillar-a'][::-1])[:2], 1), np.array([[1810, 1420], [2300, 1530], [3300, 1580], [4300, 1520]]), [[ALONG[-1], 1500]]])
     order = np.argsort(top[:, 0])
     inside = lambda u, v: v < np.interp(u, top[order, 0], top[order, 1]) + 25
-    ring.solve(1.5, where=inside)
-    # Folds that only show as an edge of light, read off the photo from straight ahead: the light falls to both sides of them.
-    for photo, fold, rise, sharp in FOLDS:
-        uv = ring.seen(photo, fold)
-        ring.add(*uv.T, ring(*uv.T) + rise, 2)
-        ring.crease(uv, 12, sharp)
-    ring.solve(1.5, where=inside)
-    skins['ring'] = ring
+    more('ring', ring)
+    ring.solve(0.8 if 'shoulder' in forms else 1.5, where=inside)
+    # The two long folds of the side: above the handles, and above the sill.
+    for name, sharp in (('shoulder', 0.02), ('foot', 0.02)):
+        if name in forms:
+            ring.add(*forms[name], 1.5)
+            ring.crease(np.stack(forms[name][:2], 1), 10, sharp)
+    ring.solve(0.8 if 'shoulder' in forms else 1.5, where=inside)
+    skins['ring'] = ring = finer('ring', ring)
 
     def plane(line):
         line = np.asarray(line)
         return line[:, 0], line[:, 2], line[:, 1]
 
     hood = Skin((0, 800), (1180, 2300), mirror=(0,))
-    for line, how in ((LINES['hood-front'], 1.5), (LINES['hood-side'], 1.5), (LINES['lamp-upper'][:14], 1.5), (LINES['hood-rear'], 4), (HOOD, 6)):
+    for line, how in ((LINES['hood-front'], 1.5), (LINES['hood-side'], 1.5), (LINES['lamp-upper'][:14], 1.5), (LINES['hood-rear'], 4)):
         hood.add(*plane(line), how)
+    more('hood', hood)
     hood.solve()
     uv = hood.seen('press-front', VEE)
     hood.add(*uv.T, hood(*uv.T) + 4, 2)
     hood.crease(uv, 20, 0.08)
     skins['hood'] = hood.solve()
     glass = Skin((0, 800), (380, 1460), mirror=(0,))
-    for line, how in ((LINES['windshield-upper'], 6), (LINES['pillar-a'][:34], 2), (GLASS, 5)):
+    for line, how in ((LINES['windshield-upper'], 6), (LINES['pillar-a'][:34], 2)):
         glass.add(*plane(line), how)
+    more('glass', glass)
     skins['glass'] = glass.solve()
     roof = Skin((0, 680), (-1900, 640), mirror=(0,))
-    for line, how in ((LINES['windshield-upper'], 6), (DITCH, 6), (ROOF, 6)):
+    for line, how in ((LINES['windshield-upper'], 6), (seam(ring), 1)):
         roof.add(*plane(line), how)
+    more('roof', roof)
     skins['roof'] = roof.solve(1.5)
     gate = Skin((0, 780), (600, 1500), mirror=(0,), front=-1)
     for name, how in (('tailgate-side', 2), ('tailgate-bottom', 2), ('rear-glass-side', 2), ('rear-glass-low', 2), ('taillamp-inner', 6), ('tail-crease', 2)):
         line = LINES[name]
         gate.add(line[:, 0], line[:, 1], -line[:, 2], how)
+    more('gate', gate)
     gate.crease(LINES['rear-glass-low'][:, :2], 14)
     gate.crease(LINES['tail-crease'][:, :2], 14)
     skins['gate'] = gate.solve(0.6)
@@ -346,8 +401,12 @@ def make():
     return skins
 
 
-if __name__ == '__main__':
-    skins = make()
+HOMES = {'hood-front': 'hood', 'hood-side': 'hood', 'hood-rear': 'hood', 'windshield-upper': 'glass', 'pillar-a': 'glass', 'tailgate-side': 'gate', 'tailgate-bottom': 'gate',
+         'rear-glass-side': 'gate', 'rear-glass-low': 'gate', 'taillamp-inner': 'gate', 'tail-crease': 'gate', 'mask-foot': 'mask', 'lip': 'mask'}
+
+
+def write(skins, laid_to, skins_to):
+    """Moves the lines onto the skins, says how far their edges are from the photos, and stores both."""
     ring = skins['ring']
     for name, line in LINES.items():
         u, v, h = onto(line)
@@ -358,10 +417,10 @@ if __name__ == '__main__':
         best = min(near, key=lambda k: np.abs(near[k]).mean())
         vague = f', depth +- {np.median(depth_error(name)):.0f}' if best == 'ring' else ''
         print(f'{name:18} {best:6} {np.sqrt((near[best]**2).mean()):6.1f} mm, at worst {np.abs(near[best]).max():6.1f}{vague}')
-    homes = {'hood-front': 'hood', 'hood-side': 'hood', 'hood-rear': 'hood', 'windshield-upper': 'glass', 'pillar-a': 'glass', 'tailgate-side': 'gate', 'tailgate-bottom': 'gate',
-             'rear-glass-side': 'gate', 'rear-glass-low': 'gate', 'taillamp-inner': 'gate', 'tail-crease': 'gate', 'mask-foot': 'mask', 'lip': 'mask'}
+    homes = HOMES
     moved = {k: laid(k, skins[homes.get(k, 'ring')]) for k in LINES}
     moved = tie(moved, homes)
+    moved['seam'] = seam(ring)
     print('Moved onto their skins by at most:', ', '.join(f'{k} {np.linalg.norm(moved[k] - LINES[k], axis=1).max():.0f}' for k in LINES))
     # The check that counts: how far the panels' edges lie from what the photos show, at the car's distance.
     from cameras import project
@@ -371,6 +430,8 @@ if __name__ == '__main__':
     sides = {k: v.get('side', 1) for k, v in json.loads((HERE / 'points.json').read_text())['photos'].items()}
     every = {}
     for name, line in moved.items():
+        if name not in told['curves']:
+            continue
         for crop, seen in told['curves'][name]['views'].items():
             c = told['crops'][crop]
             one = photos[c['photo']]
@@ -381,5 +442,11 @@ if __name__ == '__main__':
             every.setdefault(c['photo'], []).extend(np.array(miss) * far / one['camera'][6] / one['size'][0])
     for photo, miss in [*every.items(), ('all', np.concatenate(list(every.values())))]:
         print(f'Edges in {photo:14} off by {np.median(miss):4.1f} mm in half of {len(miss)} places, under {np.percentile(miss, 90):5.1f} in nine of ten')
-    (HERE / 'laid.json').write_text('{\n' + ',\n'.join(f'"{k}": {json.dumps(np.round(v, 1).tolist())}' for k, v in moved.items()) + '\n}\n')
-    np.savez_compressed(HERE / 'skins.npz', path=PATH, **{f'{k}_{part}': value for k, one in skins.items() for part, value in zip(('at', 'c'), one.store())})
+    laid_to.write_text('{\n' + ',\n'.join(f'"{k}": {json.dumps(np.round(v, 1).tolist())}' for k, v in moved.items()) + '\n}\n')
+    np.savez_compressed(skins_to, path=PATH, **{f'{k}_{part}': value for k, one in skins.items() for part, value in zip(('at', 'c'), one.store())})
+
+
+if __name__ == '__main__':
+    from form import with_own_nose
+
+    write(make(finer=with_own_nose), HERE / 'laid.json', HERE / 'skins.npz')

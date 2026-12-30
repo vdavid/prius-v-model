@@ -28,7 +28,7 @@ class Drum:
     """
     A door's window as a piece of a wide drum, so that it slides down in its own curve without leaving its slot. Its axis runs nearly
     along the car. (u, v) are the side skin's, and the nearest drum to the skin within the pane is found here,
-    of those that stay `CLEAR` to `DEEP` mm inside the door's skin on the way down, `deep` mm below the pane's lower edge.
+    of those that stay at least `CLEAR` and, where one exists, at most `DEEP` mm inside the door's skin on the way down, `deep` mm below the pane's lower edge.
     """
 
     CLEAR, DEEP = 14, 60
@@ -45,24 +45,29 @@ class Drum:
         below = np.array([(u, np.interp(u, *foot.T) - d) for u in np.linspace(low[0], high[0], 9) for d in np.arange(60, deep + 1, 30)])
         q, outside = ring(below, -self.CLEAR)[0], ring(below)[0]
         best = None
-        for r in np.arange(700, 4200, 25.0):
-            # x = cx + kx·z + r·cos, with cos from the height over the axis: linear once r and cy are known.
-            for cy in np.arange(100, 1101, 25.0):
-                for ky in (-0.12, -0.08, -0.04, 0.0, 0.04):
-                    dy = (p[:, 1] - cy - ky * p[:, 2]) / r
-                    if np.abs(dy).max() > 0.95:
-                        continue
-                    x = p[:, 0] - r * np.sqrt(1 - dy**2)
-                    k = np.polyfit(p[:, 2], x, 1)
-                    miss = np.abs(x - np.polyval(k, p[:, 2])).max()
-                    if best is not None and miss >= best[0]:
-                        continue
-                    dq = (q[:, 1] - cy - ky * q[:, 2]) / r
-                    if np.abs(dq).max() > 0.95:
-                        continue
-                    down = np.polyval(k, q[:, 2]) + r * np.sqrt(1 - dq**2)
-                    if (down <= q[:, 0]).all() and (outside[:, 0] - down).max() <= self.DEEP:
-                        best = miss, r, cy, ky, k
+        # The body bulges out below its windows, so how far inside is allowed grows until some drum fits.
+        for deep in range(self.DEEP, 300, 20):
+            for r in np.arange(700, 4200, 25.0):
+                # x = cx + kx·z + r·cos, with cos from the height over the axis: linear once r and cy are known.
+                for cy in np.arange(100, 1101, 25.0):
+                    for ky in (-0.12, -0.08, -0.04, 0.0, 0.04):
+                        dy = (p[:, 1] - cy - ky * p[:, 2]) / r
+                        if np.abs(dy).max() > 0.95:
+                            continue
+                        x = p[:, 0] - r * np.sqrt(1 - dy**2)
+                        k = np.polyfit(p[:, 2], x, 1)
+                        miss = np.abs(x - np.polyval(k, p[:, 2])).max()
+                        if best is not None and miss >= best[0]:
+                            continue
+                        dq = (q[:, 1] - cy - ky * q[:, 2]) / r
+                        if np.abs(dq).max() > 0.95:
+                            continue
+                        down = np.polyval(k, q[:, 2]) + r * np.sqrt(1 - dq**2)
+                        if (down <= q[:, 0]).all() and (outside[:, 0] - down).max() <= deep:
+                            best = miss, r, cy, ky, k
+            if best:
+                break
+        self.deep = deep
         self.miss, self.r, self.cy, self.ky, (self.kx, self.cx) = best
         self.kind = 'plane'
         self.zero = ring.path[int(np.argmin(np.abs(ring.along - low[0])))][1] + low[0]
@@ -136,7 +141,7 @@ def build():
         bottom = see[:, 1] < level(lower, (sum(DOOR_Z[which]) / 2))[1] + 60
         grown[bottom, 1] -= 60 if which == 'front' else 120
         drum = Drum(see, -16, 450 if which == 'front' else 400)
-        print(f'{name} window: {drum.miss:.1f} mm from the skin at worst, drum of {drum.r:.0f} mm around {drum.cy:.0f}')
+        print(f'{name} window: {drum.miss:.1f} mm from the skin at worst, drum of {drum.r:.0f} mm around {drum.cy:.0f}, lowered up to {drum.deep} mm inside the door\'s skin')
         spot, way = drum.axis()
         geo = Geo()
         sheet_of(geo, drum, mat, grown, THICK, 0)
@@ -181,4 +186,4 @@ def print_band(line, hole):
 
 if __name__ == '__main__':
     build()
-    finish(os.path.join(FOLDER, 'glass.glb'))
+    finish(glb('glass'))

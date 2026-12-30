@@ -275,7 +275,7 @@ def lifter(d):
     k = Lifter(d)
     m, up, down, long_ = k.place, math.radians(k.up), math.radians(k.down), 2 * HALF_ARM
     out = m.to_3x3() @ Vector((0, 0, 1))
-    MOTION[d.which] = {'travel': round(k.travel, 2), 'arm': [[round(t, 3), round(k.angle(t) - k.up, 3)] for t in np.linspace(0, k.travel, 13)], 'arms': [round(k.up, 1), round(k.down, 1)], 'gear': round(TEETH / PINION, 4)}
+    MOTION[d.which] = {'travel': round(k.travel, 2), 'arm': [[round(t, 3), round(k.angle(t) - k.up, 3)] for t in np.linspace(0, k.travel, 25)], 'arms': [round(k.up, 1), round(k.down, 1)], 'gear': round(TEETH / PINION, 4)}
     mount = f'mount-{d.name}-lifter'
     pair(mount, car(k.zero), None, d.on, aim=car(k.n))
     # The main arm with its toothed sector.

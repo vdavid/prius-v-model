@@ -14,12 +14,21 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
 import skin as sk  # noqa: E402
 
-S = sk.load(os.path.join(HERE, 'fit/skins.npz'))
-with open(os.path.join(HERE, 'fit/laid.json'), encoding='utf8') as file:
+# Our own skins, or with OUTSIDE=form the ones that carry a borrowed car's shape. Whatever is built from those stays in private/.
+FORM = os.environ.get('OUTSIDE') == 'form'
+ROOT = os.path.join(HERE, '../..')
+FIT = os.path.join(ROOT, 'private/models/body-form') if FORM else os.path.join(HERE, 'fit')
+S = sk.load(os.path.join(FIT, 'skins.npz'))
+with open(os.path.join(FIT, 'laid.json'), encoding='utf8') as file:
     L = {k: np.array(v) for k, v in json.load(file).items()}
 with open(os.path.join(HERE, 'fit/cameras.json'), encoding='utf8') as file:
     CAMERAS = json.load(file)['photos']
 ring, hood, glass, roof, gate, mask = (S[k] for k in ('ring', 'hood', 'glass', 'roof', 'gate', 'mask'))
+
+
+def glb(name):
+    """Where a build's file goes."""
+    return os.path.join(ROOT, 'private/models' if FORM else f'assemblies/{name}', f'{name}.glb')
 
 
 def on(name, skin=ring, back=False):
@@ -126,15 +135,14 @@ def side():
     top_u = on('taillamp-front')[0]
     rear = np.array([ring.onto([p])[0] for p in L['rear-glass-side'][3:]])
     ditch = ring.onto(DITCH_LINE)
-    spoil = ring.onto([[592, 1441, -1952], [566, 1492, -1868], [549, 1507, -1792]])
     front, low, back = cut(on('arch-front-b'), 1, FOOT, True), on('sill-low'), on('arch-rear-b')[::-1]
     low = low[(low[:, 0] > front[-1][0] + 5) & (low[:, 0] < back[0][0] - 5)]
     return sk.join(front, low, back, on('quarter-bumper', back=True), on('taillamp-front', back=True),
-                   rear, spoil, ditch[::-1], between(on('pillar-a'), on('pillar-a')[0], SEAM[1]), [SEAM[0]],
+                   rear, ditch[::-1], between(on('pillar-a'), on('pillar-a')[0], SEAM[1]), [SEAM[0]],
                    between(upper, SEAM[0], upper[-1]), between(lower, lower[-1], BELT_R), on('door-rear', back=True), on('door-sill', back=True), cut(on('door-front'), 1, FOOT, True)[::-1])
 
 
-DITCH_LINE = np.array([[637, 1427, 485], [612, 1500, 150], [597, 1540, -250], [588, 1553, -650], [578, 1548, -1100], [562, 1527, -1500], [549, 1505, -1785]])
+DITCH_LINE = L['seam']
 
 
 def front_bumper():

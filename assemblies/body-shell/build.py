@@ -54,6 +54,11 @@ def openings(geo):
     rear = sk.join(on('door-mid'), on('door-rear'), [level(upper, -1010)], between(upper, C_TOP, B_TOP))
     for loop in (front, rear):
         band(geo, ring, loop, rows)
+    # Behind the front hinges: the post that carries them, with an edge for the door's seal.
+    line = even(on('door-front'), 24)
+    line = line[(line[:, 1] > 330) & (line[:, 1] < 930)]
+    rows_ = [ring(line + [d, 0])[0] - ring(line + [d, 0])[1] * deep for d, deep in ((31, 84), (100, 84), (104, 96))]
+    wall(geo, PAINT, [row.tolist() for row in rows_])
     # The pillar between the doors, behind both.
     line = np.vstack([on('door-mid', back=True), [B_TOP]])
     line = even(line, 24)
@@ -111,14 +116,22 @@ def floor(geo):
 
 
 def wheel_houses(geo):
-    r = size(368, 'guessed', 'wheel houses: 42 mm around the tire')
-    for z, inner in ((1390, 545), (-1390, 590)):
-        turn = np.linspace(-0.12, math.pi + 0.12, 28)
-        cross = lambda x, r_: [[x, 326 + r_ * math.sin(t), z + r_ * math.cos(t)] for t in turn]
-        out = 852
-        # The liner, then the flat inner wall down to the hub's hole.
-        wall(geo, LINER, [cross(out, r), cross(inner + 40, r), cross(inner, r - 40), cross(inner, 150)])
-        wall(geo, PAINT, [cross(out - 1, r + 5), cross(inner - 2, r + 5)])
+    """The liners: from the rolled edge of each arch into a tunnel around the wheel, so that nobody looks past it into the body."""
+    r = size(372, 'guessed', 'wheel houses: 46 mm around the tire')
+    # At full lock the front tire's edge comes in to 488 mm from the middle.
+    for z, inner, arch in ((1390, 470, sk.join(on('arch-front-a'), on('arch-front-b'))), (-1390, 590, sk.join(on('arch-rear-a'), on('arch-rear-b')))):
+        edge = ring(even(arch, 12), -13)[0]
+        turn = np.unwrap(np.arctan2(edge[:, 1] - 326, edge[:, 2] - z))
+        order = np.argsort(turn)
+        edge, turn = edge[order], turn[order]
+        t = np.linspace(turn[0], turn[-1], 60)
+        lip = np.stack([np.interp(t, turn, edge[:, k]) for k in range(3)], 1)
+        far = np.hypot(lip[:, 1] - 326, lip[:, 2] - z)
+        cross = lambda x, r_: [[x, 326 + q * math.sin(a), z + q * math.cos(a)] for q, a in zip(np.broadcast_to(r_, len(t)), t)]
+        tunnel = np.maximum(r, far + 4)
+        # Down to the sill and the bumper, flat walls close what the round part leaves open.
+        wall(geo, LINER, [lip.tolist(), (lip - [9, 0, 0]).tolist(), cross(lip[:, 0].min() - 30, tunnel), cross(inner + 40, tunnel), cross(inner, tunnel - 40), cross(inner, 150)])
+        wall(geo, PAINT, [cross(lip[:, 0].min() - 32, tunnel + 5), cross(inner - 2, tunnel + 5)])
 
 
 def bay(geo):
@@ -165,4 +178,4 @@ def build():
 
 if __name__ == '__main__':
     build()
-    finish(os.path.join(FOLDER, 'body-shell.glb'))
+    finish(glb('body-shell'))
