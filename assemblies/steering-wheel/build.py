@@ -66,13 +66,13 @@ def spokes():
         prism(geo, BLACK, flat(0, s * -98, -4), -16, 16, -46, 34, -16, 18, 2)
         for y in (30, -40):
             more.boss(geo, BLACK, flat(-16, s * -98, y) @ Matrix.Rotation(math.pi, 4, 'Y'), 0, 0, 6, 3)
-        node(f'wheel-spoke-switches-{side}', ROOT, flat(18, s * -100, 0).translation, more.has(more.clip(geo, BLACK, flat(0, s * -70, -30)), 'molding', 'letters'), out=[s * 0.12, 0.04, -0.12])
+        node(f'wheel-spoke-switches-{side}', ROOT, flat(18, s * -100, 0).translation, more.has(more.clip(geo, BLACK, flat(0, s * -70, -30)), 'molding'), out=[s * 0.12, 0.04, -0.12])
 
         def key(name, at, geo):
             z = at.to_3x3() @ Vector((0, 0, 1))
             node('mount-' + name, ROOT, at.translation, aim=z, out=[s * 0.12, 0.05, -0.17])
             node(name, 'mount-' + name, at.translation)
-            node('look-' + name, name, at.translation, more.has(geo, 'molding', 'clips', 'letters'))
+            node('look-' + name, name, at.translation, more.has(geo, 'molding'))
         at = flat(23, s * -111, 21)
         geo = Geo()
         lathe(geo, 'chrome', [(24, -2), (24, 1.6), (22.8, 2.4), (22, 1.4)], at, 40)
@@ -115,7 +115,7 @@ def airbag():
     more.housing(geo, here, fillet([(-48, -48), (48, -48), (52, 40), (-52, 40)], 10), 0, 15, 'steel-galvanized', 4, 6, 2, [(-52, 0), (52, 0)], 6, (0, 0), 3, '', 'steel-galvanized')
     more.plug(geo, here @ Vector((30, 20, 15)), here.to_3x3() @ Vector((0, 0, 1)), here.to_3x3() @ Vector((0, 1, 0)), 16, 10, 9, 'plastic-yellow', 2, tail=8)
     more.sticker(geo, here @ Matrix.Translation((-22, 10, 15.2)), 36, 20, 'warning')
-    node('wheel-airbag', ROOT, flat(20).translation, more.has(geo, 'molding', 'letters', 'bolt'), out=[0, 0.1, -0.3])
+    node('wheel-airbag', ROOT, flat(20).translation, more.has(geo, 'molding'), out=[0, 0.1, -0.3])
 
 
 def rear():
@@ -130,12 +130,12 @@ def rear():
     for x in (-86, 86):
         more.clip(geo, BLACK, flat(-4, x, 20))
     more.raised(geo, BLACK, flat(-30, 0, -44) @ Matrix.Rotation(math.pi, 4, 'Y'), '>PP<', 6)
-    node('wheel-rear-cover', ROOT, flat(-20).translation, more.has(geo, 'molding', 'ribs'), out=[0, -0.05, 0.12])
+    node('wheel-rear-cover', ROOT, flat(-20).translation, more.has(geo, 'molding'), out=[0, -0.05, 0.12])
     for k, x in enumerate((-101, 101)):
         geo = Geo()
         more.body(geo, GRAIN, flat(-14, x * 0.8, 22) @ Matrix.Rotation(math.pi, 4, 'Y'), fillet([(-9, -13), (9, -13), (9, 13), (-9, 13)], 4), 8, 16.5, 2, wall=1.6)
         more.clip(geo, BLACK, flat(-20, x * 0.8, 22) @ Matrix.Translation((0, 12, 0)), wide=5)
-        node(f'wheel-hole-cover-{k + 1}', ROOT, flat(-14, x * 0.8, 22).translation, more.has(geo, 'molding', 'ribs'), out=[(-1 if x > 0 else 1) * 0.1, 0, 0.1])
+        node(f'wheel-hole-cover-{k + 1}', ROOT, flat(-14, x * 0.8, 22).translation, more.has(geo, 'molding'), out=[(-1 if x > 0 else 1) * 0.1, 0, 0.1])
     geo = Geo()
     fastener(geo, flat(-20), 19, 11, 0, 0, 26)
     lathe(geo, 'steel-zinc-plated', [(6, 0), (6, 16), (5, 17), (0.1, 17)], flat(-20), 20)
@@ -149,7 +149,7 @@ def rear():
     for x in (-36, 36):
         slab(geo, 'steel-galvanized', fillet([(x - 8, -8), (x + 8, -8), (x + 8, 8), (x - 8, 8)], 3), 1.6, here @ Matrix.Translation((0, 0, -8)), [circle(x, 0, 2.7, 12)])
         prism(geo, 'rubber', here, min(x * 0.72, x * 0.86), max(x * 0.72, x * 0.86), -7, 7, -8, 5, 1)
-    node('wheel-damper', ROOT, here.translation, more.has(geo, 'casting', 'machined', 'bosses', 'bolt'), out=[0, 0.16, -0.16])
+    node('wheel-damper', ROOT, here.translation, more.has(geo, 'casting', 'machined'), out=[0, 0.16, -0.16])
 
 
 def column():
@@ -173,7 +173,7 @@ def column():
     slab(geo, BLACK, rect(-47, 47, -42, 38, 14), 40, at(118, 0, 0), [circle(0, 0, 33, 32)], bevel=2)
     more.plug(geo, at(116, 0, 36).translation, at(0).to_3x3() @ Vector((0, 0, -1)), at(0).to_3x3() @ Vector((0, 1, 0)), 28, 8, 14, 'plastic-white', 12)
     more.sticker(geo, at(92, 0, 38.2) @ Matrix.Rotation(-math.pi / 2, 4, 'X'), 40, 16, 'code')
-    node('column-switches', root, at(92).translation, more.has(geo, 'molding', 'bosses', 'clips'), out=[0, 0.02, -0.16])
+    node('column-switches', root, at(92).translation, more.has(geo, 'molding'), out=[0, 0.02, -0.16])
     # Lights on the left, wipers on the right, and the short one for the cruise control below that.
     for name, s, y, long, words in (('lights', -1, 16, 128, 'AUTO'), ('wipers', 1, 16, 128, 'AUTO'), ('cruise', 1, -44, 92, 'RES')):
         root_at = at(78, s * 40, y)
@@ -196,7 +196,7 @@ def column():
             lathe(geo, GRAIN, [(10.2, -3), (10.6, -2), (10.6, 2), (10.2, 3), (9, 3)], more.facing(ring, way), 24)
         sees = more.facing(path[0] + way * long * 0.71 + front * 9.9, front, way if way.y < 0 else -way)
         text(geo, sees, words, 5)
-        node(f'look-stalk-{name}', f'stalk-{name}', root_at.translation, more.has(geo, 'molding', 'clips', 'bosses', 'letters', 'holes'))
+        node(f'look-stalk-{name}', f'stalk-{name}', root_at.translation, more.has(geo, 'molding'))
 
 
 def build():

@@ -80,7 +80,7 @@ def pad():
     fore = lambda x: FACE.find(x, 1262 - 60 * (abs(x) / 700) ** 2, 2)
     seam = lambda x: v(x, 1056 if abs(x) < 640 else 1052, (0.12, 0.6))
     xs = np.linspace(-722, 722, 60)
-    rear = [(x, seam(x)) for x in np.linspace(706, 212, 20)] + [(s * x, FACE.find(s * x, z, 2)) for s, x, z in ((1, 212, 800), (1, 246, 835), (1, 246, 985), (1, 190, 1090), (-1, 190, 1090), (-1, 246, 985), (-1, 246, 835), (-1, 214, 800))] + [(x, seam(x)) for x in np.linspace(-216, -706, 20)]
+    rear = [(x, seam(x)) for x in np.linspace(688, 212, 20)] + [(s * x, FACE.find(s * x, z, 2)) for s, x, z in ((1, 212, 800), (1, 246, 835), (1, 246, 985), (1, 190, 1090), (-1, 190, 1090), (-1, 246, 985), (-1, 246, 835), (-1, 214, 800))] + [(x, seam(x)) for x in np.linspace(-216, -688, 20)]
     outline = [(x, max(2, fore(x))) for x in xs * 0.905] + rear
     slots = []
     for a, b in ((-272, -98), (-90, 82), (90, 264)):
@@ -95,7 +95,7 @@ def pad():
     # The strips of foam that close the gap to the glass.
     line = [C(x, 1064 - 4 * abs(x) / 700, 1268 - 62 * (abs(x) / 700) ** 2) for x in np.linspace(-660, 660, 24)]
     tube(geo, 'foam', line, 7, 30, 8)
-    node('dash-pad', ROOT, C(0, 1070, 950), more.has(geo, 'ribs'), out=[0, 0.3, 0.05])
+    node('dash-pad', ROOT, C(0, 1070, 950), more.has(geo), out=[0, 0.3, 0.05])
     # The sunlight sensor beside the nozzle.
     geo = lathe(Geo(), GLOSS, [(9, 0), (8.6, 2.5), (6, 5), (0.1, 6)], FACE.spot(-300, FACE.find(-300, 1172, 2), -0.5), 24)
     node('dash-sun-sensor', ROOT, C(-300, 1085, 1172), geo, out=[0, 0.33, 0])
@@ -118,7 +118,7 @@ def pad():
         lathe(geo, 'steel-zinc-plated', [(21, -48), (21, -30), (21, -29)], spot, 24)
         more.plug(geo, C(s * 640, 1008, 1080), C(0, -0.2, 1), C(0, 1, 0), 18, 11, 20, 'plastic-white', 2)
         more.raised(geo, BLACK, spot @ Matrix.Translation((0, -26, -5)), '86160', 4, 0.4)
-        node(f'dash-speaker-{side}', ROOT, C(s * 640, 1020, 1045), more.has(geo, 'molding', 'bosses'), out=[0, 0.24, 0])
+        node(f'dash-speaker-{side}', ROOT, C(s * 640, 1020, 1045), more.has(geo, 'molding'), out=[0, 0.24, 0])
 
 
 def rim_of(s, grow=0.0):
@@ -197,7 +197,7 @@ def meter():
     pressed(geo, BLACK, fillet([(-215, -60), (215, -60), (240, 30), (120, 52), (-120, 52), (-240, 30)], 14), frame(C(0, 1026, 1075), C(-1, 0, 0), C(0, 0, 1)), beads=[pick((-150, -20), (150, -20)), pick((-120, 25), (120, 25))], holes=[], thick=2.5)
     for x in (-205, -80, 80, 205):
         more.boss(geo, BLACK, more.facing(C(x, 1028, 1050), C(0, 1, 0)), 0, 0, 10)
-    node('dash-pad-retainer', ROOT, C(0, 1040, 1075), more.has(more.raised(geo, BLACK, more.facing(C(0, 1030, 1096), C(0, 1, 0)), '>PP-T20<', 6), 'molding', 'ribs'), out=[0, 0.12, 0.05])
+    node('dash-pad-retainer', ROOT, C(0, 1040, 1075), more.has(more.raised(geo, BLACK, more.facing(C(0, 1030, 1096), C(0, 1, 0)), '>PP-T20<', 6), 'molding'), out=[0, 0.12, 0.05])
 
 
 def vane(geo, at, wide, deep, thick=1.6, mat=BLACK):
@@ -235,7 +235,7 @@ def center_vents():
         p = here.translation
         name = f'dash-vent-blades-{side}'
         node(name, 'dash-vent-center', p)
-        node(f'look-{name}', name, p, more.has(geo, 'molding', 'clips', 'ribs'))
+        node(f'look-{name}', name, p, more.has(geo, 'molding'))
 
 
 def side_vent(s, side):
@@ -263,14 +263,14 @@ def side_vent(s, side):
     prism(geo, 'chrome', here, -4 * s - 2.2, -4 * s + 2.2, -18, 18, -2, 5, 1.6)
     p = here @ Vector((0, 0, -12))
     node(f'dash-vent-blades-side-{side}', f'dash-side-vent-{side}', p)
-    node(f'look-dash-vent-blades-side-{side}', f'dash-vent-blades-side-{side}', p, more.has(geo, 'molding', 'clips', 'ribs'))
+    node(f'look-dash-vent-blades-side-{side}', f'dash-vent-blades-side-{side}', p, more.has(geo, 'molding'))
     geo = Geo()
     here = FACE.on(s * 637, 1036, -3, part=SEAM)
     prism(geo, BLACK, here, -40, 40, -6, 8, -26, -10, 1)
     for k in range(15):
         prism(geo, BLACK, here, -35 + 5 * k - 0.6, -35 + 5 * k + 0.6, -6, 6, -12, 0, 0.3)
     more.clip(geo, BLACK, here @ Matrix.Translation((0, 9, -18)) @ Matrix.Rotation(-math.pi / 2, 4, 'X'))
-    node(f'dash-demister-{side}', ROOT, C(s * 637, 1036, 690), more.has(geo, 'molding', 'ribs'), out=[0, 0.08, -0.14])
+    node(f'dash-demister-{side}', ROOT, C(s * 637, 1036, 690), more.has(geo, 'molding'), out=[0, 0.08, -0.14])
 
 
 def cup_holder():
@@ -283,7 +283,7 @@ def cup_holder():
     prism(geo, BLACK, here, -49, 49, -17, 17, -114, -112, 0.6)
     more.clip(geo, BLACK, here @ Matrix.Translation((0, 17, -50)) @ Matrix.Rotation(-math.pi / 2, 4, 'X'))
     more.raised(geo, BLACK, here @ Matrix.Translation((0, -17.1, -60)) @ Matrix.Rotation(math.pi / 2, 4, 'X'), '>POM<', 6)
-    node('dash-cup-holder-case', ROOT, here.translation, more.has(geo, 'molding', 'bosses'), out=[0, 0, -0.1])
+    node('dash-cup-holder-case', ROOT, here.translation, more.has(geo, 'molding'), out=[0, 0, -0.1])
     p = here.translation
     geo = Geo()
     face = [(-617, 923), (-704, 923), (-709, 897), (-621, 893)]
@@ -292,7 +292,7 @@ def cup_holder():
     ring = [Vector(q) for q in circle(0, -46, 36, 28)]
     slab(geo, BLACK, rect(-44, 44, -92, -6, 10), 5, more.facing(here @ Vector((0, 4, 0)), here.to_3x3() @ Vector((0, 1, 0)), here.to_3x3() @ Vector((1, 0, 0))) @ Matrix.Rotation(math.pi, 4, 'Z') @ Matrix.Scale(-1, 4, (1, 0, 0)), [ring])
     node('dash-cup-holder', ROOT, p, out=[0, 0, -0.3])
-    node('look-dash-cup-holder', 'dash-cup-holder', p, more.has(geo, 'molding', 'clips', 'ribs'))
+    node('look-dash-cup-holder', 'dash-cup-holder', p, more.has(geo, 'molding'))
 
 
 def switch_panel():
@@ -328,16 +328,16 @@ def switch_panel():
         tri = [at @ Vector((grow * 1.0 * math.sin(t), grow * 1.0 * math.cos(t) - 1, 1.75)) for t in np.linspace(0, 2 * math.pi, 4)]
         for a, b in zip(tri, tri[1:]):
             tube(geo, 'label-red', [a, a.lerp(b, 0.5), b], 0.5, 20, 6)
-    key('hazard-switch', more.has(geo, 'molding', 'clips', 'letters'), at, case(at, 24, 28))
+    key('hazard-switch', more.has(geo, 'molding'), at, case(at, 24, 28))
     at = ST.on(183, 1049, 0)
-    key('trip-switch', more.has(button(Geo(), at, 22, 30, 1.6, label='TRIP', tall=5), 'molding', 'clips'), at, case(at, 20, 28))
+    key('trip-switch', more.has(button(Geo(), at, 22, 30, 1.6, label='TRIP', tall=5), 'molding'), at, case(at, 20, 28))
     at = ST.on(143, 986, 0)
     geo = lathe(Geo(), 'chrome', [(20.6, -4), (20.6, 2), (19.6, 3.4), (18.2, 3.2), (17.8, 0)], at, 40)
     lathe(geo, 'wire-blue', [(17.6, -4), (17.6, 1.8), (16.8, 2.8), (10, 1.9), (0.1, 1.7)], at, 40)
     text(geo, at @ Matrix.Translation((0, 5, 2.0)), 'POWER', 4.6)
     tube(geo, INK, [at @ Vector((3.6 * math.sin(t), 3.6 * math.cos(t) - 6, 2.0)) for t in np.linspace(0.6, 2 * math.pi - 0.6, 14)], 0.35, 2, 6)
     tube(geo, INK, [at @ Vector((0, y - 6, 2.0)) for y in (1, 3, 5)], 0.35, 2, 6)
-    key('power-switch', more.has(geo, 'molding', 'clips'), at, case(at, 32, 32, 38))
+    key('power-switch', more.has(geo, 'molding'), at, case(at, 32, 32, 38))
     at = ST.on(124, 948, 0)
     geo = Geo()
     slope = [(-22.5, 9.5), (23, 11), (26, -11), (-19.5, -9)]
@@ -346,7 +346,7 @@ def switch_panel():
     prism(geo, BLACK, at, 7, 16, -5, 5, 2.4, 2.9, 0.3)
     text(geo, at @ Matrix.Translation((11.5, 0, 2.9)), 'P', 6)
     prism(geo, 'label-yellow', at, -8, -2, -1.2, 1.2, 2.5, 2.8, 0.1)
-    key('park-switch', more.has(geo, 'molding', 'clips', 'letters'), at, case(at, 38, 18, 26))
+    key('park-switch', more.has(geo, 'molding'), at, case(at, 38, 18, 26))
 
 
 def shifter():
@@ -381,7 +381,7 @@ def shifter():
     loft(geo, 'wire-blue', rows, (False, True))
     for word, x, y in (('R', -2, 11), ('N', -5, 2), ('D', -4, -8), ('B', 5, -8)):
         text(geo, axis @ Matrix.Translation((x, y, 34 - 0.045 * (x * x + y * y))), word, 5)
-    node('shift-knob', 'shift-lever', top, more.has(geo, 'molding', 'clips', 'letters'))
+    node('shift-knob', 'shift-lever', top, more.has(geo, 'molding'))
 
 
 def radio():
@@ -411,7 +411,7 @@ def radio():
             a = ST.on((x0 + x1) / 2 + shift, y, 0)
             button(geo, a, 31, 12.5, 1.1, GLOSS, 0.7, word, 4.2, radius=1.2)
             prism(geo, 'aluminum-machined', a, -15, 15, -6.9, -6.2, 0, 1.1, 0.2)
-    more.has(geo, 'molding', 'bosses')
+    more.has(geo, 'molding')
     node('dash-radio', ROOT, C(-37, 960, 620), geo, out=[0, 0.04, -0.36])
     for name, x in (('left', 82), ('right', -156)):
         at = ST.on(x, 1000, 0.2)
@@ -420,13 +420,13 @@ def radio():
         node(f'dash-radio-knob-{name}', f'mount-dash-radio-knob-{name}', at.translation)
         geo = knob(Geo(), at, 10.6, 13, GLOSS, None, 0.6, 40, 24)
         prism(geo, INK, at, -0.5, 0.5, 5, 9, 12.9, 13.1, 0.05)
-        node(f'look-dash-radio-knob-{name}', f'dash-radio-knob-{name}', at.translation, more.has(geo, 'molding', 'clips'))
+        node(f'look-dash-radio-knob-{name}', f'dash-radio-knob-{name}', at.translation, more.has(geo, 'molding'))
     for s in (1, -1):
         geo = Geo()
         x = -37 + s * 95
         here = frame(C(x, 960, 700), C(0, 0, 1), C(0, 1, 0))
         pressed(geo, STEEL, fillet([(-60, -42), (60, -30), (60, 30), (-60, 42)], 8), here, beads=[pick((-38, 0), (38, 0))], seats=[pick(-48, 28, 5), pick(-48, -28, 5), pick(48, 0, 6)], flange=0)
-        node(f'dash-radio-bracket-{"left" if s > 0 else "right"}', ROOT, C(x, 960, 700), more.has(geo, 'bolt'), out=[s * 0.06, 0.02, -0.2])
+        node(f'dash-radio-bracket-{"left" if s > 0 else "right"}', ROOT, C(x, 960, 700), more.has(geo), out=[s * 0.06, 0.02, -0.2])
 
 
 def climate_panel():
@@ -448,11 +448,11 @@ def climate_panel():
     more.plug(geo, ST.on(20, 868, -40).translation, ST.on(20, 868).to_3x3() @ Vector((0, 0, -1)), Vector((0, 0, 1)), 40, 12, 20, 'plastic-white', 16)
     more.sticker(geo, ST.on(-60, 868, -40.3) @ Matrix.Rotation(math.pi, 4, 'Y'), 50, 24, 'code')
     text(geo, ST.on(-112, 881, 0.1), 'AIR BAG', 3.4, 'label-yellow')
-    node('dash-climate-panel', ROOT, C(-37, 865, 540), more.has(geo, 'molding', 'clips'), out=[0, 0, -0.32])
+    node('dash-climate-panel', ROOT, C(-37, 865, 540), more.has(geo, 'molding'), out=[0, 0, -0.32])
     at = ST.on(-36, 855, 0)
     geo = Geo()
     lathe(geo, 'aluminum-machined', [(39, -6), (39, 6), (37.5, 10), (34, 12.5), (31.6, 12), (31, 8)], at, 64)
-    node('dash-climate-dial-ring', 'dash-climate-panel', at.translation, more.has(geo, 'molding', 'clips', 'ribs'))
+    node('dash-climate-dial-ring', 'dash-climate-panel', at.translation, more.has(geo, 'molding'))
     out = at.to_3x3() @ Vector((0, 0, 1))
     node('mount-dash-climate-dial', 'dash-climate-panel', at.translation, aim=out)
     node('dash-climate-dial', 'mount-dash-climate-dial', at.translation)
@@ -460,7 +460,7 @@ def climate_panel():
     lathe(geo, GLOSS, [(24, 20), (24, 22), (22.8, 22.8), (0.1, 21.8)], at, 48)
     text(geo, at @ Matrix.Translation((0, 0, 22.2)), 'AUTO', 7)
     prism(geo, INK, at, -2.5, 2.5, 12, 13.2, 22.2, 22.6, 0.1)
-    node('look-dash-climate-dial', 'dash-climate-dial', at.translation, more.has(geo, 'molding', 'clips'))
+    node('look-dash-climate-dial', 'dash-climate-dial', at.translation, more.has(geo, 'molding'))
 
 
 def low_center():
@@ -483,18 +483,18 @@ def low_center():
         button(geo, a, 18.6, 26, 2.2, label=word, tall=6)
     prism(geo, BLACK, here, -91, -51, -13, 13, -30, 1, 1)
     more.plug(geo, here @ Vector((-71, 0, -30)), here.to_3x3() @ Vector((0, 0, -1)), Vector((0, 0, 1)), 20, 11, 16, 'plastic-white', 8)
-    node('seat-heater-switch', ROOT, here @ Vector((-71, 0, 0)), more.has(geo, 'molding', 'bosses'), out=[0.03, -0.06, -0.28])
+    node('seat-heater-switch', ROOT, here @ Vector((-71, 0, 0)), more.has(geo, 'molding'), out=[0.03, -0.06, -0.28])
     geo = Geo()
     lathe(geo, BLACK, [(10.5, -44), (14.6, -40), (14.6, 1), (17, 1.5), (17, 4), (15, 4.4), (12.6, 4.2), (12.4, -36), (0.1, -36)], here @ Matrix.Translation((-8, 0, 1)), 36)
     lathe(geo, 'steel-zinc-plated', [(12.2, -35), (12.2, -5), (11.4, -5), (11.4, -35)], here @ Matrix.Translation((-8, 0, 1)), 36)
     more.plug(geo, here @ Vector((-8, 0, -43)), here.to_3x3() @ Vector((0, 0, -1)), Vector((0, 0, 1)), 16, 10, 16, 'plastic-white', 2)
-    node('dash-socket', ROOT, here @ Vector((-8, 0, 0)), more.has(geo, 'molding', 'bosses', 'letters'), out=[0, -0.06, -0.3])
+    node('dash-socket', ROOT, here @ Vector((-8, 0, 0)), more.has(geo, 'molding'), out=[0, -0.06, -0.3])
     a = here @ Matrix.Translation((-8, 0, 5.2))
     hinge = a @ Vector((0, 15.5, 0))
     geo = lathe(Geo(), BLACK, [(16.6, 0), (16.6, 1.6), (15.4, 2.8), (0.1, 3.2)], a, 36)
     text(geo, a @ Matrix.Translation((0, 0, 3.1)), '12V', 6)
     node('dash-socket-lid', ROOT, hinge, out=[0, -0.05, -0.34])
-    node('look-dash-socket-lid', 'dash-socket-lid', hinge, more.has(geo, 'molding', 'clips'))
+    node('look-dash-socket-lid', 'dash-socket-lid', hinge, more.has(geo, 'molding'))
     geo = Geo()
     slab(geo, BLACK, rect(48.4, 81.6, -12.6, 12.6, 3), 4, here, [rect(66, 78, -2.8, 2.8, 0.5), [Vector(p) for p in circle(56, 0, 2.6, 14)]])
     prism(geo, BLACK, here, 49, 81, -12, 12, -26, 0.5, 1)
@@ -502,7 +502,7 @@ def low_center():
     text(geo, here @ Matrix.Translation((72, 7, 4)), 'USB', 4)
     text(geo, here @ Matrix.Translation((56, 7, 4)), 'AUX', 4)
     more.plug(geo, here @ Vector((65, 0, -26)), here.to_3x3() @ Vector((0, 0, -1)), Vector((0, 0, 1)), 18, 10, 16, 'plastic-white', 5)
-    node('dash-usb-socket', ROOT, here @ Vector((65, 0, 0)), more.has(geo, 'molding', 'clips'), out=[-0.03, -0.06, -0.28])
+    node('dash-usb-socket', ROOT, here @ Vector((65, 0, 0)), more.has(geo, 'molding'), out=[-0.03, -0.06, -0.28])
 
 
 def handle(geo, place, wide, high, mat=BLACK):
@@ -531,7 +531,7 @@ def upper_box():
         loft(geo, BLACK, [[p + s * u + w * t for u, t in ((-3, -8), (3, -8), (3, 8), (-3, 8))] for p, s, w, *_ in path])
         lathe(geo, BLACK, [(9, -5), (9, 5), (0.1, 5)], more.facing(C(x, *pivot[1:]), C(1, 0, 0)), 20)
     node('glove-lid-upper', ROOT, C(-400, *pivot[1:]), out=[-0.05, 0.12, -0.36])
-    node('look-glove-lid-upper', 'glove-lid-upper', C(-400, *pivot[1:]), more.has(geo, 'ribs'))
+    node('look-glove-lid-upper', 'glove-lid-upper', C(-400, *pivot[1:]), more.has(geo))
     # The bucket, with a floor that slopes to the front, and the frame that screws it into the dashboard.
     geo = Geo()
     ring = lambda z, y0, y1, x0, x1, tilt=0, r=16: [(p.x, p.y, z + tilt * (p.y - y0)) for p in rect(x0, x1, y0, y1, r, 4)]
@@ -576,7 +576,7 @@ def lower_box():
         for d in (-14, 14):
             loft(geo, BLACK, [[C(x + d + q, y, z) for y, z in ((672, 706), (672, 728), (646, 724), (646, 708))] for q in (-4, 4)])
             lathe(geo, BLACK, [(10, -4), (10, 4), (0.1, 4)], more.facing(C(x + d, *pivot[1:]), C(1, 0, 0)), 20)
-    more.has(geo, 'bosses')
+    more.has(geo)
     node('glove-door-lower', ROOT, C(*pivot), out=[-0.05, -0.12, -0.3])
     node('look-glove-door-lower', 'glove-door-lower', C(*pivot), geo)
     geo = Geo()
@@ -584,20 +584,20 @@ def lower_box():
     more.molded(geo, more.facing(C(-347, 775, front - 3), C(0, 0, -1)), rect(-113, 113, -35, 35, 5), 0, 7, BLACK, 2, 2, 2.5, 4, (0, 0), 1, '>PP<', 2)
     # The bowed grip along its lower edge.
     tube(geo, BLACK, [C(-347 + x, 742 - 9 * (1 - (x / 55) ** 2), front - 12) for x in np.linspace(-55, 55, 13)], 3.5, 6, 10)
-    node('glove-filter-lid', 'glove-door-lower', C(-347, 740, front - 3), more.has(geo, 'ribs'), out=[0, 0.02, -0.2])
+    node('glove-filter-lid', 'glove-door-lower', C(-347, 740, front - 3), more.has(geo), out=[0, 0.02, -0.2])
     for k, x in enumerate((-212, -563)):
         geo = Geo()
         lathe(geo, 'rubber', [(8, 0), (8, 6), (6, 9), (3, 9), (3, 14), (4.4, 16), (0.1, 18)], more.facing(C(x, 826, 700), C(1 if k == 0 else -1, 0, 0)), 20)
         node(f'glove-stopper-{k + 1}', 'glove-door-lower', C(x, 826, 700), geo, out=[0.05 * (1 if k == 0 else -1), 0.02, 0])
     # The damper on its right: a small cylinder with a string.
     geo = Geo()
-    here = more.facing(C(-583, 742, 745), C(0, 0.25, 1), C(1, 0, 0))
+    here = more.facing(C(-572, 742, 745), C(0, 0.25, 1), C(1, 0, 0))
     lathe(geo, BLACK, [(8.5, 0), (9, 2), (9, 60), (8, 62), (0.1, 62)], here, 24)
     lathe(geo, 'steel-zinc-plated', [(2, -26), (2, 0), (0.1, 0)], here, 12)
     more.tab_ = None
     prism(geo, BLACK, here, -12, 12, -10, -8, 6, 56, 1)
     more.clip(geo, BLACK, here @ Matrix.Translation((0, -10, 30)) @ Matrix.Rotation(math.pi / 2, 4, 'X'))
-    node('glove-damper', ROOT, C(-583, 742, 745), more.has(geo, 'molding', 'bosses', 'machined'), out=[-0.12, 0, -0.05])
+    node('glove-damper', ROOT, C(-572, 742, 745), more.has(geo, 'molding', 'machined'), out=[-0.12, 0, -0.05])
 
 
 def driver_side():
@@ -605,15 +605,15 @@ def driver_side():
     column = lambda grow=0: [(448 + grow, 846), (448 + grow, 930), (430 + grow * 0.7, 960 + grow), (300 - grow * 0.7, 960 + grow), (282 - grow, 930), (282 - grow, 846)]
     outline = [(585, 1053), (218, 1053), (203, 1026), (187, 990), (157, 905), (140, 852), *column()[::-1], (596, 846), (594, 960)]
     geo = panel(Geo(), FACE, SOFT, outline, (), (), 3, 5, part=SEAM, corner=12, clips=8, letters='>PP<', grid=12)
-    node('dash-driver-panel', ROOT, C(400, 1000, 700), more.has(geo, 'ribs'), out=[0.05, 0.05, -0.22])
+    node('dash-driver-panel', ROOT, C(400, 1000, 700), more.has(geo), out=[0.05, 0.05, -0.22])
     geo = Geo()
     arch = [(470, 1010), (440, 1032), (366, 1038), (290, 1032), (262, 1010), (268, 1002), (300, 1020), (366, 1026), (432, 1020), (464, 1002)]
     panel(geo, FACE, BLACK, arch, (), (), 3, 1, sunk=5.5, part=SEAM, corner=5, clips=3, letters='>PP<')
-    node('dash-driver-spacer', ROOT, C(366, 1020, 705), more.has(geo, 'ribs'), out=[0.05, 0.06, -0.14])
+    node('dash-driver-spacer', ROOT, C(366, 1020, 705), more.has(geo), out=[0.05, 0.06, -0.14])
     outline = [(618, 842), (452, 842), (456, 780), (470, 706), (600, 690), (612, 760)]
     holes = [loop_rect(476 + 28 * k, 500 + 28 * k, 796, 824, 3) for k in range(4)]
     geo = panel(Geo(), FACE, GRAIN, outline, [(loop_rect(470, 590, 790, 830, 5), 2.5, 3)], holes, 3, 3, part=SEAM, corner=9, clips=6, letters='>PP<')
-    node('dash-driver-low-panel', ROOT, C(535, 770, 700), more.has(geo, 'ribs'), out=[0.08, -0.05, -0.22])
+    node('dash-driver-low-panel', ROOT, C(535, 770, 700), more.has(geo), out=[0.08, -0.05, -0.22])
     for k, label in enumerate(('AUTO', 'LKA', None, None)):
         at = FACE.on(488 + 28 * k, 810, -2.5, part=SEAM)
         geo = button(Geo(), at, 23, 27, 2, label=label, tall=5)
@@ -621,14 +621,14 @@ def driver_side():
         if label:
             more.plug(geo, at @ Vector((0, 0, -26)), at.to_3x3() @ Vector((0, 0, -1)), at.to_3x3() @ Vector((0, 1, 0)), 12, 9, 14, 'plastic-white', 4)
         more.raised(geo, 'plastic-gray', at @ Matrix.Translation((0, 12.1, -14)) @ Matrix.Rotation(-math.pi / 2, 4, 'X'), '>PBT<', 3)
-        node(f'dash-driver-{"switch" if label else "blank"}-{k % 2 + 1}', ROOT, at.translation, more.has(geo, 'molding', 'clips', 'bosses'), out=[0.08, -0.05, -0.28])
+        node(f'dash-driver-{"switch" if label else "blank"}-{k % 2 + 1}', ROOT, at.translation, more.has(geo, 'molding'), out=[0.08, -0.05, -0.28])
     outline = [(446, 840), (140, 840), (136, 780), (134, 690), (464, 690), (450, 780)]
-    geo = panel(Geo(), FACE, GRAIN, outline, [([(420, 822), (172, 822), (164, 712), (440, 712)], -3, 10, 14)], (), 3.5, 4, part=SEAM, corner=14, clips=4, letters='>TPO<')
+    geo = panel(Geo(), FACE, GRAIN, outline, [([(420, 796), (172, 796), (164, 712), (440, 712)], -3, 10, 14)], [[(x, 824), (x - 2.4, 824), (x - 2.4, 806), (x, 806)] for x in range(162, 186, 5)], 3.5, 4, part=SEAM, corner=14, clips=4, letters='>TPO<')
     here = more.facing(C(296, 752, 734), C(0, 0.1, 1), C(1, 0, 0))
     more.housing(geo, here, fillet([(-120, -40), (120, -40), (120, 40), (-120, 40)], 6), -14, 16, STEEL, 5, 10, 2, [(-126, 0), (126, 0)], 6, (0, 0), 3, '', STEEL)
     more.plug(geo, here @ Vector((90, 0, 16)), here.to_3x3() @ Vector((0, 0, 1)), here.to_3x3() @ Vector((0, 1, 0)), 20, 12, 18, 'plastic-yellow', 2)
     more.sticker(geo, here @ Matrix.Translation((-40, 0, 16.2)), 60, 30, 'warning')
-    node('knee-airbag', ROOT, C(306, 766, 710), more.has(geo, 'ribs'), out=[0, -0.05, -0.26])
+    node('knee-airbag', ROOT, C(306, 766, 710), more.has(geo), out=[0, -0.05, -0.26])
     # What closes the driver's end strip below the vent, where cars with a head-up display have its switches.
     face = [(617, 923), (704, 923), (709, 897), (621, 893)]
     geo = panel(Geo(), FACE, GRAIN, face, (), (), 2.5, 1.5, part=SEAM, corner=3, clips=2, letters='>ABS<')
@@ -638,18 +638,18 @@ def driver_side():
 
 def ends():
     for s, side in ((1, 'left'), (-1, 'right')):
-        line = [(1040, 770), (1046, 806), (1020, 826), (940, 842), (820, 866), (740, 846), (640, 830), (614, 800), (660, 752), (740, 716), (846, 688), (946, 700), (1012, 724)]
+        line = [(1044, 750), (1022, 776), (940, 826), (820, 866), (740, 846), (640, 830), (614, 800), (660, 752), (740, 716), (846, 688), (946, 700), (1012, 724)]
         geo = Geo()
         outline = fillet([(z, y) for y, z in line], 10)
-        place = frame(C(s * 719, 0, 0), C(0, 0, 1), C(0, 1, 0)) if s < 0 else frame(C(s * 719, 0, 0), C(0, 0, 1), C(0, 1, 0))
+        place = frame(C(s * 692, 0, 0), C(0, 0, 1), C(0, 1, 0)) if s < 0 else frame(C(s * 692, 0, 0), C(0, 0, 1), C(0, 1, 0))
         place = place @ Matrix.Translation((0, 0, -1.3))
         slab(geo, GRAIN, outline, 2.6, place, bevel=1)
-        flip = frame(C(s * 718, 0, 0), C(0, 0, 1), C(0, 1, 0))
-        inward = more.facing(C(s * 718, 900, 850), C(-s, 0, 0))
-        for y, z in ((1015, 790), (900, 780), (700, 780), (930, 820)):
-            more.clip(geo, BLACK, more.facing(C(s * 718, y, z), C(-s, 0, 0)))
-        more.raised(geo, BLACK, more.facing(C(s * 718, 900, 860), C(-s, 0, 0)), '>PP<', 8)
-        node(f'dash-end-cover-{side}', ROOT, C(s * 719, 900, 850), more.has(geo, 'molding'), out=[s * 0.2, 0, 0])
+        flip = frame(C(s * 691, 0, 0), C(0, 0, 1), C(0, 1, 0))
+        inward = more.facing(C(s * 691, 900, 850), C(-s, 0, 0))
+        for y, z in ((1010, 738), (900, 780), (700, 780), (930, 800)):
+            more.clip(geo, BLACK, more.facing(C(s * 691, y, z), C(-s, 0, 0)))
+        more.raised(geo, BLACK, more.facing(C(s * 691, 900, 860), C(-s, 0, 0)), '>PP<', 8)
+        node(f'dash-end-cover-{side}', ROOT, C(s * 692, 900, 850), more.has(geo, 'molding'), out=[s * 0.2, 0, 0])
     # The covers above the feet: felt on a molded frame, with vents for the feet.
     for name, x0, x1, drop in (('driver', 176, 640, 0.0), ('passenger', -610, -176, 0.52)):  # the fan's motor hangs above the passenger's, so that slopes down to the front
         geo = Geo()
@@ -707,17 +707,17 @@ def beam():
         loft(geo, STEEL, [[C(x + a, yy, zz + b) for a, b in ((-1, -20), (12 * s, -20), (12 * s, -17.8), (1.2, -17.8), (1.2, 17.8), (12 * s, 17.8), (12 * s, 20), (-1, 20))] for yy, zz in line])
         slab(geo, STEEL, rect(-26, 26, -26, 26, 6), 2.2, frame(C(x + 14 * s, 440, z - 14), C(1, 0, 0), C(0, 0, 1)), [circle(6 * s, 0, 5, 16)])
         more.spot_welds(geo, [C(x + 1.5, yy, z + 2) for yy in (600, 700, 800)], C(1, 0, 0))
-        node(f'dash-leg-{name}', ROOT, C(x, 680, z), more.has(geo, 'pressing', 'flange', 'beads', 'bolt'), out=[s * 0.15, -0.1, -0.05])
+        node(f'dash-leg-{name}', ROOT, C(x, 680, z), more.has(geo, 'pressing', 'flange'), out=[s * 0.15, -0.1, -0.05])
     geo = Geo()
     pressed(geo, STEEL, fillet([(-168, -18), (168, -18), (168, 18), (-168, 18)], 6), more.facing(C(0, 610, 794), C(0, 0, -1), C(1, 0, 0)), beads=[pick((-130, 0), (130, 0), 14, 4)], seats=[pick(-152, 0, 6), pick(152, 0, 6)], flange=5)
-    node('dash-leg-strut', ROOT, C(0, 610, 794), more.has(geo, 'bolt'), out=[0, -0.12, -0.16])
+    node('dash-leg-strut', ROOT, C(0, 610, 794), more.has(geo), out=[0, -0.12, -0.16])
     for s, side in ((1, 'left'), (-1, 'right')):
         geo = pressed(Geo(), STEEL, fillet([(-22, -44), (22, -44), (30, 40), (-14, 46)], 7), more.facing(C(s * 676, 1022, 1000), C(-s, 0, 0), C(0, 0, 1)), beads=[pick((-2, -24), (4, 20), 9)], seats=[pick(0, -34, 6), pick(10, 34, 6)], flange=0)
-        node(f'dash-stay-{side}', ROOT, C(s * 676, 1022, 1000), more.has(geo, 'bolt'), out=[s * 0.1, 0.12, 0])
+        node(f'dash-stay-{side}', ROOT, C(s * 676, 1022, 1000), more.has(geo), out=[s * 0.1, 0.12, 0])
     geo = Geo()
     loft(geo, STEEL, [[C(60 + a, yy, zz + b) for a, b in ((-18, -1), (18, -1), (18, 9), (15.8, 9), (15.8, 1.2), (-15.8, 1.2), (-15.8, 9), (-18, 9))] for yy, zz in ((y + 20, z + 14), (980, 900), (1000, 1010), (1006, 1100))])
     more.spot_welds(geo, [C(60, 1001, 1010)], C(0, 1, 0))
-    node('dash-brace-cowl', ROOT, C(60, 990, 950), more.has(geo, 'pressing', 'beads', 'bolt'), out=[0, 0.16, 0.12])
+    node('dash-brace-cowl', ROOT, C(60, 990, 950), more.has(geo, 'pressing'), out=[0, 0.16, 0.12])
 
 
 def passenger_airbag():
@@ -729,7 +729,7 @@ def passenger_airbag():
     more.plug(geo, here @ Vector((0, 0, 60)), here.to_3x3() @ Vector((0, 0, 1)), here.to_3x3() @ Vector((0, 1, 0)), 20, 14, 16, 'plastic-yellow', 2)
     more.body(geo, 'plastic-white', here @ Matrix.Rotation(math.pi, 4, 'Y'), rect(-130, 130, -52, 52, 14), 26, 46, 8)
     more.sticker(geo, here @ Matrix.Translation((90, 0, 44.2)), 66, 40, 'warning')
-    node('passenger-airbag', ROOT, C(-400, 1000, 905), more.has(geo, 'bolt'), out=[-0.05, 0.2, 0.1])
+    node('passenger-airbag', ROOT, C(-400, 1000, 905), more.has(geo), out=[-0.05, 0.2, 0.1])
 
 
 def lower_frame():
@@ -738,14 +738,15 @@ def lower_frame():
     def rail(points, wide, high):
         path = more.along([C(*p) for p in points], 30)
         loft(geo, BLACK, [[p + s * a + w * b for a, b in ((-wide, -high), (wide, -high), (wide, high), (-wide, high))] for p, s, w, *_ in path])
-    for a, b in ((-222, -606), (222, 606)):
+    # The ducts to the vents pass between its posts: center x -178 to 106, sides |x| 600 to 690.
+    for a, b in ((-222, -590), (222, 590)):
         rail([(a, 1041, 796), ((a + b) / 2, 1041, 796), (b, 1041, 796)], 7, 8)
-    for x, z in ((-160, 742), (-606, 760), (460, 768), (606, 760)):
+    for x, z in ((-196, 762), (-590, 760), (460, 768), (590, 760)):
         rail([(x, 1034, 790), (x, 900, z), (x, 760, z + 8), (x, 640, z + 30)], 7, 6)
-    rail([(178, 1034, 790), (172, 900, 774), (166, 760, 770), (166, 646, 776)], 6, 7)
+    rail([(188, 1034, 790), (194, 900, 774), (194, 800, 770), (170, 700, 772), (166, 646, 776)], 6, 7)
     for a, b in ((-168, -640), (150, 640)):
         rail([(a, 642, 774), ((a + b) / 2, 638, 772), (b, 642, 784)], 9, 7)
-    for x, y, z in ((-606, 880, 755), (-606, 720, 768), (606, 880, 760), (606, 720, 768), (166, 700, 770), (-160, 700, 750)):
+    for x, y, z in ((-590, 880, 755), (-590, 720, 768), (590, 880, 760), (590, 720, 768), (170, 700, 770), (-196, 700, 768)):
         more.boss(geo, BLACK, more.facing(C(x, y, z - 6), C(0, 0, -1)), 0, 0, 10, 5, gussets=4)
     # The stack's cheeks.
     for x_high, x_low, s in ((214, 134, 1), (-212, -130, -1)):
@@ -759,7 +760,7 @@ def lower_frame():
     loft(geo, GRAIN, [[C(x, y, z) for y, z in ((826, 514), (800, 520), (794, 536), (794, 742), (797, 742), (797, 540), (803, 526), (828, 520))] for x in np.linspace(130, -127, 8)])
     panel(geo, FACE, GRAIN, [(-138, 862), (-182, 862), (-176, 760), (-168, 655), (-128, 655), (-131, 760)], (), (), 3, 3, part=SEAM, corner=5)
     more.raised(geo, BLACK, more.facing(C(-400, 646, 772), C(0, 1, 0)), '>PP-GF20<', 9)
-    node('dash-lower-frame', ROOT, C(0, 800, 760), more.has(geo, 'molding', 'ribs'), out=[0, -0.02, 0.12])
+    node('dash-lower-frame', ROOT, C(0, 800, 760), more.has(geo, 'molding'), out=[0, -0.02, 0.12])
 
 
 def build():

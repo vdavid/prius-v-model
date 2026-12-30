@@ -19,6 +19,7 @@
           "catalog_groups": ["55302A", "55301"],
           "nodes": ["dash-pad"],
           "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "triangles": 21990, "why": "Outline and gaps lie on the photo. The skin has no fine lines, and bends are a bit sharper"},
           "missing": ["Its edges are read off photos with fitted cameras. How it curves in between, and all behind it, is by eye"],
           "removal": {
             "after": ["dash-end-bezel", "dash-meter", "dash-vent-center", "glove-box-upper", "dash-driver-panel"],
@@ -152,6 +153,7 @@
           "catalog_groups": ["55404D"],
           "nodes": ["dash-meter-hood"],
           "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "triangles": 3772, "why": "Outline and gaps lie on the photo. The skin has no fine lines, and bends are a bit sharper"},
           "missing": ["Its edges are read off photos with fitted cameras. How it curves in between, and all behind it, is by eye"],
           "removal": {"after": ["dash-vent-center"], "out": [0, 0.05, -0.15], "how": "Pull it to the rear, out of its clips.", "source": "catalog-drawings reasoning"}
         },
@@ -178,6 +180,7 @@
           "catalog_groups": ["83800"],
           "nodes": ["dash-meter"],
           "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "triangles": 6434, "why": "Layout as in the photo, but words where the real keys have signs, and a made-up picture"},
           "missing": ["What it shows is laid out as in a British car of 2015"],
           "removal": {"after": ["dash-meter-hood"], "out": [0, 0.02, -0.2], "how": "Two screws, then its plug.", "source": "catalog-drawings reasoning"}
         },
@@ -191,6 +194,7 @@
           "catalog_groups": ["55670A", "55660"],
           "nodes": ["dash-vent-center"],
           "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "triangles": 5432, "why": "Outline and gaps lie on the photo. The skin has no fine lines, and bends are a bit sharper"},
           "missing": ["Their depth behind the frame"],
           "removal": {"out": [0, 0.03, -0.15], "how": "Pull it out of six clips.", "source": "catalog-drawings reasoning"}
         },
@@ -232,6 +236,7 @@
           "catalog_groups": ["55661A", "55662A"],
           "nodes": ["dash-end-bezel-left", "dash-end-bezel-right"],
           "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-1.jpg", "triangles": 5736, "why": "Outline lies on the photo. The skin has no fine lines"},
           "missing": ["Its edges are read off photos with fitted cameras. How it curves in between, and all behind it, is by eye"],
           "removal": {
             "after": ["dash-end-cover"],
@@ -249,7 +254,8 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["55061", "55652", "55062"],
           "nodes": ["dash-side-vent-left", "dash-side-vent-right"],
-          "accuracy": "shaped"
+          "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-1.jpg", "triangles": 1552, "why": "Outline lies on the photo. The skin has no fine lines"}
         },
         {
           "id": "dash-side-vent-blades",
@@ -391,6 +397,7 @@
           "catalog_groups": ["55446A"],
           "nodes": ["dash-switch-panel"],
           "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "triangles": 4470, "why": "Outline and gaps lie on the photo. The skin has no fine lines, and bends are a bit sharper"},
           "missing": ["Its hollows are by eye"],
           "removal": {"out": [0.03, 0.03, -0.15], "how": "Pull it out of its clips. The switches come along.", "source": "catalog-drawings reasoning"}
         },
@@ -405,6 +412,7 @@
           "catalog_groups": ["84330"],
           "nodes": ["hazard-switch"],
           "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "without": {"sticker": "its sign is printed on it"}, "triangles": 348, "why": "As in the photo, a bit plainer"},
           "motion": [
             {
               "id": "hazard-switch-press",
@@ -434,6 +442,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["trip-switch"],
           "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "without": {"sticker": "its sign is printed on it"}, "triangles": 356, "why": "As in the photo, a bit plainer"},
           "motion": [
             {
               "id": "trip-switch-press",
@@ -465,6 +474,7 @@
           "catalog_groups": ["89611"],
           "nodes": ["power-switch"],
           "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "without": {"sticker": "its sign is printed on it"}, "triangles": 1180, "why": "As in the photo, a bit plainer"},
           "motion": [
             {
               "id": "power-switch-press",
@@ -496,6 +506,7 @@
           "catalog_groups": ["84718"],
           "nodes": ["park-switch"],
           "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "without": {"sticker": "its sign is printed on it"}, "triangles": 544, "why": "As in the photo, a bit plainer"},
           "motion": [
             {
               "id": "park-switch-press",
@@ -574,7 +585,8 @@
           "part_number": {"value": "33504-49055-B0", "source": "catalog"},
           "catalog_groups": ["33504F"],
           "nodes": ["shift-knob"],
-          "accuracy": "shaped"
+          "accuracy": "shaped",
+          "look": {"grade": "plain", "by": "builder", "photo": "cabin/lhd-4.jpg", "without": {"clips": "screwed onto the lever: the drawing shows its thread", "ribs": "nothing is molded into the side that one sees, and nobody sees the other"}, "triangles": 932, "why": "The real one is a clear cap over a printed pattern. Ours is plain blue"}
         },
         {
           "id": "dash-radio",
@@ -595,6 +607,7 @@
           },
           "nodes": ["dash-radio"],
           "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "without": {"bolt": "two brackets of their own hold it"}, "triangles": 9854, "why": "Layout as in the photo, but words where some keys have signs, and a made-up picture"},
           "missing": ["Two numbers fit this car. What the keys say on it"],
           "removal": {"after": ["dash-vent-center", "dash-climate-panel"], "out": [0, 0.03, -0.25], "how": "Four bolts and its plugs.", "source": "catalog-drawings reasoning"}
         },
@@ -609,6 +622,7 @@
           "catalog_groups": ["86140B"],
           "nodes": ["dash-radio-knob-left", "dash-radio-knob-right"],
           "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "without": {"ribs": "nothing is molded into the side that one sees, and nobody sees the other"}, "triangles": 3076, "why": "As in the photo, a bit plainer"},
           "motion": [
             {
               "id": "dash-radio-knob-left-turn",
@@ -648,6 +662,7 @@
           "catalog_groups": ["55900"],
           "nodes": ["dash-climate-panel"],
           "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "triangles": 7798, "why": "Layout as in the photo, but words where the real keys have signs, and a made-up picture"},
           "removal": {"after": ["dash-switch-panel"], "out": [0, 0, -0.2], "how": "Pull it out of its clips, then its plug.", "source": "catalog-drawings reasoning"}
         },
         {
@@ -658,7 +673,8 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["dash-climate-dial-ring"],
-          "accuracy": "shaped"
+          "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "without": {"ribs": "nothing is molded into the side that one sees, and nobody sees the other"}, "triangles": 702, "why": "As in the photo, a bit plainer"}
         },
         {
           "id": "dash-climate-dial",
@@ -669,6 +685,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["dash-climate-dial"],
           "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "without": {"ribs": "nothing is molded into the side that one sees, and nobody sees the other"}, "triangles": 3396, "why": "As in the photo, a bit plainer"},
           "motion": [
             {
               "id": "dash-climate-dial-turn",
@@ -760,6 +777,7 @@
           "catalog_groups": ["55440D"],
           "nodes": ["glove-box-upper"],
           "accuracy": "rough",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "triangles": 2332, "why": "Outline and gaps lie on the photo. The skin has no fine lines, and bends are a bit sharper"},
           "missing": ["Its depth: what beam and airbag leave"],
           "removal": {"out": [0, 0.02, -0.25], "how": "Open it, take out its screws, and pull it to the rear.", "source": "catalog-drawings reasoning"}
         },
@@ -772,6 +790,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["glove-lid-upper"],
           "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "triangles": 8444, "why": "Outline and gaps lie on the photo. The skin has no fine lines, and bends are a bit sharper"},
           "missing": ["Where its arms turn"],
           "motion": [
             {
@@ -813,6 +832,7 @@
           "catalog_groups": ["55550"],
           "nodes": ["glove-door-lower"],
           "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-1.jpg", "triangles": 5436, "why": "Outline lies on the photo. The skin has no fine lines"},
           "missing": ["Its depth, and where it turns"],
           "motion": [
             {
@@ -1018,6 +1038,7 @@
           "catalog_groups": ["45130"],
           "nodes": ["wheel-airbag"],
           "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-1.jpg", "triangles": 8137, "why": "Outline lies on the photo. The skin has no fine lines"},
           "missing": ["Its crown, and what is behind it"],
           "removal": {
             "after": ["wheel-hole-cover"],
@@ -1036,6 +1057,7 @@
           "catalog_groups": ["84244B", "84247A"],
           "nodes": ["wheel-spoke-switches-left", "wheel-spoke-switches-right"],
           "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-1.jpg", "triangles": 7000, "why": "Outline lies on the photo. The skin has no fine lines"},
           "missing": ["Which signs are on this car’s keys: read off a British car of 2015"],
           "removal": {"after": ["wheel-airbag"], "out": [0, 0.03, -0.12], "how": "Two screws from the front.", "source": "catalog-drawings reasoning"}
         },
@@ -1048,6 +1070,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["wheel-key-round-left", "wheel-key-round-right"],
           "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-1.jpg", "without": {"sticker": "its sign is printed on it"}, "triangles": 2628, "why": "Words where the real ones have signs"},
           "motion": [
             {
               "id": "wheel-key-round-left-press",
@@ -1074,6 +1097,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["wheel-key-upper-left", "wheel-key-upper-right"],
           "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-1.jpg", "without": {"sticker": "its sign is printed on it"}, "triangles": 864, "why": "Words where the real ones have signs"},
           "motion": [
             {
               "id": "wheel-key-upper-left-press",
@@ -1100,6 +1124,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["wheel-key-lower-left", "wheel-key-lower-right"],
           "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-1.jpg", "without": {"sticker": "its sign is printed on it"}, "triangles": 1148, "why": "Words where the real ones have signs"},
           "motion": [
             {
               "id": "wheel-key-lower-left-press",
@@ -1214,6 +1239,7 @@
           "catalog_groups": ["84140"],
           "nodes": ["stalk-lights"],
           "accuracy": "rough",
+          "look": {"grade": "plain", "by": "builder", "photo": "cabin/lhd-2.jpg", "without": {"sticker": "its words are printed on it"}, "triangles": 1268, "why": "Only their ends show in the photo"},
           "motion": [
             {
               "id": "stalk-lights-tip",
@@ -1235,6 +1261,7 @@
           "catalog_groups": ["84650"],
           "nodes": ["stalk-wipers"],
           "accuracy": "rough",
+          "look": {"grade": "plain", "by": "builder", "photo": "cabin/lhd-2.jpg", "without": {"sticker": "its words are printed on it"}, "triangles": 1268, "why": "Only their ends show in the photo"},
           "motion": [
             {
               "id": "stalk-wipers-tip",
@@ -1256,6 +1283,7 @@
           "catalog_groups": ["84632"],
           "nodes": ["stalk-cruise"],
           "accuracy": "rough",
+          "look": {"grade": "plain", "by": "builder", "photo": "cabin/lhd-2.jpg", "without": {"sticker": "its words are printed on it"}, "triangles": 1288, "why": "Only their ends show in the photo"},
           "motion": [
             {
               "id": "stalk-cruise-tip",
@@ -1285,6 +1313,7 @@
           "catalog_groups": ["58804A"],
           "nodes": ["console-top"],
           "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "triangles": 4464, "why": "Outline and gaps lie on the photo. The skin has no fine lines, and bends are a bit sharper"},
           "missing": ["Read off photos with fitted cameras on top. The rest is by eye"],
           "removal": {"out": [0, 0.12, 0], "how": "Pull it up out of six clips. The keys come along.", "source": "catalog-drawings reasoning"}
         },
@@ -1296,7 +1325,8 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["console-cup-ring-front"],
-          "accuracy": "shaped"
+          "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "without": {"ribs": "nothing is molded into the side that one sees, and nobody sees the other"}, "triangles": 1376, "why": "As in the photo, a bit plainer"}
         },
         {
           "id": "console-mode-panel",
@@ -1306,7 +1336,8 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["console-mode-panel"],
-          "accuracy": "shaped"
+          "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "triangles": 1962, "why": "Outline and gaps lie on the photo. The skin has no fine lines, and bends are a bit sharper"}
         },
         {
           "id": "console-mode-switch",
@@ -1328,6 +1359,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["console-key-ev"],
           "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "without": {"ribs": "nothing is molded into the side that one sees, and nobody sees the other"}, "triangles": 224, "why": "As in the photo, a bit plainer"},
           "motion": [
             {
               "id": "console-key-ev-press",
@@ -1347,6 +1379,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["console-key-eco"],
           "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "without": {"ribs": "nothing is molded into the side that one sees, and nobody sees the other"}, "triangles": 332, "why": "As in the photo, a bit plainer"},
           "motion": [
             {
               "id": "console-key-eco-press",
@@ -1366,6 +1399,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["console-key-pwr"],
           "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "without": {"ribs": "nothing is molded into the side that one sees, and nobody sees the other"}, "triangles": 364, "why": "As in the photo, a bit plainer"},
           "motion": [
             {
               "id": "console-key-pwr-press",
@@ -2692,7 +2726,7 @@
     {
       "id": "cabin-trim",
       "name": "Trim, headlining, visors, and carpets",
-      "catalog_sections": ["5802", "5804", "6401", "6402", "7401"],
+      "catalog_sections": ["5802", "5804", "6401", "6402", "7401", "8121", "8701"],
       "status": "modeled",
       "parts": [
         {
@@ -2708,6 +2742,586 @@
           "nodes": ["cabin-carpet"],
           "accuracy": "rough",
           "missing": ["The tunnel, the slope under the pedals, and its real height"]
+        },
+        {
+          "id": "headlining",
+          "name": "Headlining",
+          "kind": "soft-trim",
+          "parent": "cabin-trim",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "63311-47021-B0", "source": "catalog"},
+          "catalog_groups": ["63311C"],
+          "sizes": {
+            "below_roof": {
+              "value": 56,
+              "unit": "mm",
+              "source": "cabin-photos",
+              "basis": "fitted",
+              "why": "From the roof’s outer skin to its lower face, in the middle: 55 at the map lamp (two photos, ± 16), 58 at the room lamp (one photo, ± 20). The published load space, 775 above a floor at 713, gives 50",
+              "also": [{"value": 50, "unit": "mm", "source": "toyota-uk-prius-plus-2020", "basis": "published"}]
+            }
+          },
+          "nodes": ["headlining"],
+          "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "seats/uk-13.jpg", "triangles": 21912, "why": "The curve toward the door and the handle look alike. The real cloth is darker in the shade"},
+          "missing": ["Its shape toward the sides, and the wells for the visors"],
+          "removal": {
+            "after": ["visor", "grip", "map-lamp", "room-lamp", "pillar-front", "pillar-center-upper", "quarter-rail", "headlining-clip", "inner-mirror-foot"],
+            "out": [0, -0.3, -0.5],
+            "how": "With all that hangs on it and the pillars’ covers off, take out five clips in the rear, lower it, and bring it out through the tailgate.",
+            "source": "catalog-drawings reasoning"
+          }
+        },
+        {
+          "id": "headlining-clip",
+          "name": "Clip at the headlining’s rear edge",
+          "kind": "clips-and-clamps",
+          "parent": "cabin-trim",
+          "quantity": {"value": 5, "source": "toyotaepc", "why": "Listed for this chassis number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90467-05164-B0", "source": "catalog"},
+          "catalog_groups": ["63311F"],
+          "nodes": ["headlining-clip-1", "headlining-clip-2", "headlining-clip-3", "headlining-clip-4", "headlining-clip-5"],
+          "accuracy": "rough",
+          "removal": {"out": [0, -0.05, 0], "how": "Pry out its middle, then pull.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "roof-pad-front",
+          "name": "Felt under the roof, front",
+          "kind": "soft-trim",
+          "parent": "cabin-trim",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "63342-47090", "source": "catalog"},
+          "catalog_groups": ["63341D"],
+          "nodes": ["roof-pad-front"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "roof-pad-center",
+          "name": "Felt under the roof, middle",
+          "kind": "soft-trim",
+          "parent": "cabin-trim",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "63343-47070", "source": "catalog"},
+          "catalog_groups": ["63345D"],
+          "nodes": ["roof-pad-center"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "roof-pad-rear",
+          "name": "Felt under the roof, rear",
+          "kind": "soft-trim",
+          "parent": "cabin-trim",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "63344-47020", "source": "catalog"},
+          "catalog_groups": ["63343B"],
+          "nodes": ["roof-pad-rear"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "visor-arm",
+          "name": "Arm of a sun visor",
+          "kind": "mechanisms",
+          "parent": "cabin-trim",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["visor-arm-left", "visor-arm-right"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "visor-left-swing",
+              "node": "visor-arm-left",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "Down: its node is turned so"},
+              "limits": {"min": 0, "max": 85, "unit": "deg", "source": "cabin-photos", "basis": "estimated", "why": "By eye: to the side window. Flip the visor down first"}
+            },
+            {
+              "id": "visor-right-swing",
+              "node": "visor-arm-right",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "Down: its node is turned so"},
+              "limits": {"min": -85, "max": 0, "unit": "deg", "source": "cabin-photos", "basis": "estimated", "why": "By eye: to the side window. Flip the visor down first"}
+            }
+          ]
+        },
+        {
+          "id": "visor",
+          "name": "Sun visor with mirror",
+          "kind": "soft-trim",
+          "parent": "visor-arm",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["74310", "74320"],
+          "nodes": ["visor-left", "visor-right"],
+          "accuracy": "rough",
+          "missing": ["Its outline: only an edge of it shows in the photos"],
+          "motion": [
+            {
+              "id": "visor-left-flip",
+              "node": "visor-left",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "Along its rod: its node is turned so"},
+              "limits": {"min": 0, "max": 115, "unit": "deg", "source": "cabin-photos", "basis": "estimated", "why": "By eye"}
+            },
+            {
+              "id": "visor-right-flip",
+              "node": "visor-right",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "Along its rod: its node is turned so"},
+              "limits": {"min": 0, "max": 115, "unit": "deg", "source": "cabin-photos", "basis": "estimated", "why": "By eye"}
+            }
+          ],
+          "removal": {"out": [0, -0.15, -0.05], "how": "Two screws at its arm.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "visor-mirror-lid",
+          "name": "Lid over a visor’s mirror",
+          "kind": "covers-and-trims",
+          "parent": "visor",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["visor-mirror-lid-left", "visor-mirror-lid-right"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "visor-left-mirror-lid-slide",
+              "node": "visor-mirror-lid-left",
+              "joint": "slide",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": null, "unit": "mm", "source": "cabin-photos", "basis": "estimated", "why": "Not known"}
+            },
+            {
+              "id": "visor-right-mirror-lid-slide",
+              "node": "visor-mirror-lid-right",
+              "joint": "slide",
+              "axis": {"value": [-1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": null, "unit": "mm", "source": "cabin-photos", "basis": "estimated", "why": "Not known"}
+            }
+          ]
+        },
+        {
+          "id": "visor-holder",
+          "name": "Clip that holds a visor’s inner end",
+          "kind": "covers-and-trims",
+          "parent": "cabin-trim",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "74348-33040-B1", "source": "catalog"},
+          "catalog_groups": ["74348"],
+          "nodes": ["visor-holder-left", "visor-holder-right"],
+          "accuracy": "rough",
+          "removal": {"out": [0, -0.05, 0], "how": "One screw.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "vanity-lamp",
+          "name": "Lamp above a visor’s mirror",
+          "kind": "lamps",
+          "parent": "cabin-trim",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "81340-30110", "source": "catalog"},
+          "catalog_groups": ["81340"],
+          "nodes": ["vanity-lamp-left", "vanity-lamp-right"],
+          "accuracy": "rough",
+          "missing": ["Its place"]
+        },
+        {
+          "id": "map-lamp",
+          "name": "Lamp unit behind the mirror",
+          "kind": "lamps",
+          "parent": "cabin-trim",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "81260-47230-B0", "source": "catalog"},
+          "catalog_groups": ["81260A"],
+          "nodes": ["map-lamp"],
+          "accuracy": "shaped",
+          "missing": ["Laid out by the catalog’s drawing. Its front edge is measured in two photos"],
+          "removal": {"out": [0, -0.1, 0], "how": "Pull it out of four clips, then its plug.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "map-lamp-lens",
+          "name": "Lens of a map lamp, which is its key too",
+          "kind": "lamps",
+          "parent": "map-lamp",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["81265C", "81266D"],
+          "nodes": ["map-lamp-lens-left", "map-lamp-lens-right"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "map-lamp-lens-left-press",
+              "node": "map-lamp-lens-left",
+              "joint": "slide",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "Down: its node is turned so"},
+              "limits": {"min": -2, "max": 0, "unit": "mm", "source": "cabin-photos", "basis": "estimated", "why": "By eye"}
+            },
+            {
+              "id": "map-lamp-lens-right-press",
+              "node": "map-lamp-lens-right",
+              "joint": "slide",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "Down: its node is turned so"},
+              "limits": {"min": -2, "max": 0, "unit": "mm", "source": "cabin-photos", "basis": "estimated", "why": "By eye"}
+            }
+          ]
+        },
+        {
+          "id": "map-lamp-glasses-box",
+          "name": "Box for glasses in the lamp unit",
+          "kind": "covers-and-trims",
+          "parent": "map-lamp",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["map-lamp-glasses-box"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "map-lamp-glasses-box-open",
+              "node": "map-lamp-glasses-box",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 60, "unit": "deg", "source": "cabin-photos", "basis": "estimated", "why": "By eye: its front edge comes down"}
+            }
+          ]
+        },
+        {
+          "id": "room-lamp",
+          "name": "Room lamp in the headlining",
+          "kind": "lamps",
+          "parent": "cabin-trim",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "81240-60060-B0", "source": "catalog"},
+          "catalog_groups": ["81240"],
+          "nodes": ["room-lamp"],
+          "accuracy": "rough",
+          "missing": ["Its shape. Its place is measured in one photo"],
+          "removal": {"out": [0, -0.1, 0], "how": "Pry off its lens, then two screws.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "room-lamp-switch",
+          "name": "Switch of the room lamp",
+          "kind": "sealed-units",
+          "parent": "room-lamp",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["room-lamp-switch"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "room-lamp-switch-slide",
+              "node": "room-lamp-switch",
+              "joint": "slide",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "Along the car: its node is turned so"},
+              "limits": {"min": -6, "max": 6, "unit": "mm", "source": "cabin-photos", "basis": "estimated", "why": "By eye"}
+            }
+          ]
+        },
+        {
+          "id": "grip",
+          "name": "Grab handle above a door",
+          "kind": "covers-and-trims",
+          "parent": "cabin-trim",
+          "quantity": {"value": 4, "source": "toyotaepc", "why": "Two in front and two in the rear, listed for this chassis number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["74610S", "74620B"],
+          "nodes": ["grip-front-left", "grip-front-right", "grip-rear-left", "grip-rear-right"],
+          "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "seats/uk-13.jpg", "triangles": 4328, "why": "The curve toward the door and the handle look alike. The real cloth is darker in the shade"},
+          "missing": ["One photo shows a rear one well"],
+          "motion": [
+            {
+              "id": "grip-front-left-pull",
+              "node": "grip-front-left",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "Along the car: its node is turned so"},
+              "limits": {"min": 0, "max": 95, "unit": "deg", "source": "cabin-photos", "basis": "estimated", "why": "By eye. A spring brings it back"}
+            },
+            {
+              "id": "grip-front-right-pull",
+              "node": "grip-front-right",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "Along the car: its node is turned so"},
+              "limits": {"min": -95, "max": 0, "unit": "deg", "source": "cabin-photos", "basis": "estimated", "why": "By eye. A spring brings it back"}
+            },
+            {
+              "id": "grip-rear-left-pull",
+              "node": "grip-rear-left",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "Along the car: its node is turned so"},
+              "limits": {"min": 0, "max": 95, "unit": "deg", "source": "cabin-photos", "basis": "estimated", "why": "By eye. A spring brings it back"}
+            },
+            {
+              "id": "grip-rear-right-pull",
+              "node": "grip-rear-right",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "Along the car: its node is turned so"},
+              "limits": {"min": -95, "max": 0, "unit": "deg", "source": "cabin-photos", "basis": "estimated", "why": "By eye. A spring brings it back"}
+            }
+          ],
+          "removal": {"out": [-0.03, -0.1, 0], "how": "Open the caps on both feet, then two screws.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "grip-foot",
+          "name": "Foot of a grab handle, with its cap",
+          "kind": "covers-and-trims",
+          "parent": "grip",
+          "quantity": {"value": 8, "source": "toyotaepc", "why": "Listed for this chassis number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "74612-52030-B1", "source": "catalog"},
+          "catalog_groups": ["74612"],
+          "nodes": [
+            "grip-foot-front-left-a",
+            "grip-foot-front-left-b",
+            "grip-foot-front-right-a",
+            "grip-foot-front-right-b",
+            "grip-foot-rear-left-a",
+            "grip-foot-rear-left-b",
+            "grip-foot-rear-right-a",
+            "grip-foot-rear-right-b"
+          ],
+          "accuracy": "rough"
+        },
+        {
+          "id": "coat-hook",
+          "name": "Coat hook at a rear grab handle",
+          "kind": "covers-and-trims",
+          "parent": "grip",
+          "quantity": {"value": 2, "source": "cabin-photos", "why": "One shows in a photo, on the right. On the left it’s assumed"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["coat-hook-left", "coat-hook-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "pillar-front",
+          "name": "Cover of the pillar beside the windshield",
+          "kind": "covers-and-trims",
+          "parent": "cabin-trim",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["62211", "62212"],
+          "nodes": ["pillar-front-left", "pillar-front-right"],
+          "accuracy": "rough",
+          "look": {"grade": "plain", "by": "builder", "photo": "seats/uk-13.jpg", "triangles": 4952, "why": "The right kind of shape, without the folds of the real ones"},
+          "missing": ["Its edges follow the door openings’ flanges. How it bulges is by eye"],
+          "removal": {
+            "out": [-0.1, 0, -0.06],
+            "how": "Pull its upper end off first. A strap holds it, since the curtain airbag opens behind it.",
+            "source": "catalog-drawings reasoning"
+          }
+        },
+        {
+          "id": "pillar-front-leg",
+          "name": "Its leg behind the small window",
+          "kind": "covers-and-trims",
+          "parent": "pillar-front",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "note": "One piece with the cover on the real car. Two here",
+          "nodes": ["pillar-front-leg-left", "pillar-front-leg-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "pillar-front-ledge",
+          "name": "Ledge below the small window",
+          "kind": "covers-and-trims",
+          "parent": "cabin-trim",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["62225A", "62226"],
+          "nodes": ["pillar-front-ledge-left", "pillar-front-ledge-right"],
+          "accuracy": "rough",
+          "removal": {"after": ["pillar-front"], "out": [-0.05, 0.05, 0], "how": "Pull it up.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "pillar-center-upper",
+          "name": "Upper cover of the pillar between the doors, with the belt’s slot",
+          "kind": "covers-and-trims",
+          "parent": "cabin-trim",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["62411", "62412"],
+          "nodes": ["pillar-center-upper-left", "pillar-center-upper-right"],
+          "accuracy": "rough",
+          "look": {"grade": "plain", "by": "builder", "photo": "seats/uk-13.jpg", "triangles": 4368, "why": "The right kind of shape, without the folds of the real ones"},
+          "missing": ["Its edges follow the door openings’ flanges. How it bulges is by eye"],
+          "removal": {
+            "after": ["pillar-center-lower"],
+            "out": [-0.12, 0, 0],
+            "how": "Take the belt’s end off the seat, then two bolts behind it.",
+            "source": "catalog-drawings reasoning"
+          }
+        },
+        {
+          "id": "pillar-center-lower",
+          "name": "Lower cover of the pillar between the doors",
+          "kind": "covers-and-trims",
+          "parent": "cabin-trim",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["62413A", "62414A"],
+          "nodes": ["pillar-center-lower-left", "pillar-center-lower-right"],
+          "accuracy": "rough",
+          "look": {"grade": "plain", "by": "builder", "photo": "seats/uk-13.jpg", "triangles": 7560, "why": "The right kind of shape, without the folds of the real ones"},
+          "missing": ["Its edges follow the door openings’ flanges. How it bulges is by eye"],
+          "removal": {"after": ["sill-plate-front", "sill-plate-rear"], "out": [-0.12, 0, 0], "how": "Pull it out of its clips.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "quarter-trim",
+          "name": "Cover around the window beside the third row",
+          "kind": "covers-and-trims",
+          "parent": "cabin-trim",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["62471A", "62480A"],
+          "nodes": ["quarter-trim-left", "quarter-trim-right"],
+          "accuracy": "rough",
+          "look": {"grade": "plain", "by": "builder", "photo": "seats/uk-13.jpg", "triangles": 11884, "why": "The right kind of shape, without the folds of the real ones"},
+          "missing": ["The third belt’s guide, and how it meets the tailgate"],
+          "removal": {"after": ["quarter-rail"], "out": [-0.12, 0, 0], "how": "Pull it out of its clips.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "quarter-rail",
+          "name": "Rail between that window and the headlining",
+          "kind": "covers-and-trims",
+          "parent": "cabin-trim",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["62451C", "62452C"],
+          "nodes": ["quarter-rail-left", "quarter-rail-right"],
+          "accuracy": "rough",
+          "look": {"grade": "plain", "by": "builder", "photo": "seats/uk-13.jpg", "triangles": 5808, "why": "The right kind of shape, without the folds of the real ones"},
+          "removal": {"out": [-0.05, -0.08, 0], "how": "Pull it down.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "sill-plate-front",
+          "name": "Plate on the front door’s sill",
+          "kind": "covers-and-trims",
+          "parent": "cabin-trim",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["67913", "67914"],
+          "nodes": ["sill-plate-front-left", "sill-plate-front-right"],
+          "accuracy": "rough",
+          "missing": ["Its height above the sill"],
+          "removal": {"out": [0, 0.08, 0], "how": "Pull it up out of its clips.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "sill-plate-outside-front",
+          "name": "Film on the sill, outside of the front door’s plate",
+          "kind": "labels-and-emblems",
+          "parent": "cabin-trim",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "67911-47050", "source": "catalog"},
+          "catalog_groups": ["67911B", "67912A"],
+          "nodes": ["sill-plate-outside-front-left", "sill-plate-outside-front-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "sill-plate-rear",
+          "name": "Plate on the rear door’s sill",
+          "kind": "covers-and-trims",
+          "parent": "cabin-trim",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["67917A", "67918A"],
+          "nodes": ["sill-plate-rear-left", "sill-plate-rear-right"],
+          "accuracy": "rough",
+          "missing": ["The rear one’s step toward the wheel arch is drawn in the catalog, and not here"],
+          "removal": {"out": [0, 0.08, 0], "how": "Pull it up out of its clips.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "sill-plate-outside-rear",
+          "name": "Film on the sill, outside of the rear door’s plate",
+          "kind": "labels-and-emblems",
+          "parent": "cabin-trim",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "67915-47050", "source": "catalog"},
+          "catalog_groups": ["67915", "67916"],
+          "nodes": ["sill-plate-outside-rear-left", "sill-plate-outside-rear-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "kick-panel",
+          "name": "Cover beside the feet, in front of the door",
+          "kind": "covers-and-trims",
+          "parent": "cabin-trim",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["62111C", "62112A"],
+          "nodes": ["kick-panel-left", "kick-panel-right"],
+          "accuracy": "rough",
+          "removal": {"after": ["sill-plate-front"], "out": [-0.08, 0, -0.05], "how": "One nut, then pull it off its clips.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "curtain-airbag",
+          "name": "Curtain airbag above the doors",
+          "kind": "sealed-units",
+          "parent": "cabin-trim",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["62170A", "62180A"],
+          "nodes": ["curtain-airbag-left", "curtain-airbag-right"],
+          "accuracy": "rough",
+          "missing": ["How it runs behind the lining: by the drawing"],
+          "removal": {
+            "after": ["headlining"],
+            "out": [-0.08, -0.1, 0],
+            "how": "Battery off, and wait 90 seconds. Then its bolts from the rear to the front, and its yellow plug.",
+            "source": "catalog-drawings reasoning"
+          }
+        },
+        {
+          "id": "inner-mirror-foot",
+          "name": "Foot of the mirror on the windshield",
+          "kind": "mechanisms",
+          "parent": "cabin-trim",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["inner-mirror-foot"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "inner-mirror",
+          "name": "Mirror that dims by itself",
+          "kind": "sealed-units",
+          "parent": "inner-mirror-foot",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "87810-0WW30", "source": "catalog"},
+          "catalog_groups": ["87810"],
+          "sizes": {"width": {"value": 276, "unit": "mm", "source": "cabin-photos", "basis": "fitted", "why": "Two photos agree within 3 mm. ± 8 for their scale"}},
+          "nodes": ["inner-mirror"],
+          "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "without": {"sticker": "no photo from its rear"}, "triangles": 1639, "why": "Same outline. It mirrors only gray surroundings"},
+          "missing": ["Its depth"],
+          "motion": [
+            {
+              "id": "inner-mirror-tilt",
+              "node": "inner-mirror",
+              "joint": "ball",
+              "limits": {"min": 0, "max": 15, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye"}
+            }
+          ],
+          "removal": {"out": [0, -0.05, -0.1], "how": "Slide its foot off the plate on the glass, and take out its plug.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "windshield-camera",
+          "name": "Camera behind the windshield, with its cover",
+          "kind": "sealed-units",
+          "parent": "cabin-trim",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["windshield-camera"],
+          "accuracy": "rough",
+          "missing": ["Its part number, and its shape: a photo of this car shows only that it’s there"]
         }
       ]
     },

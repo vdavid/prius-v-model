@@ -19,8 +19,14 @@ test('the load space has the published sizes', () => {
 	near(sizes(five).widest, 1580, 20, 'behind the arches');
 });
 
-test('and the published volumes, within an eighth', () => {
-	for (const [free, liters] of [[seven, 232], [five, 784], [two, 1750]]) near(sizes(free).volume, liters, liters / 8, 'liters');
+test('the headlining leaves the published heights', () => {
+	near(sizes(seven).height, 730, 15, 'height with all seats');
+	near(sizes(five).height, 775, 25, 'height with five');
+});
+
+test('and the published volumes, within a sixth', () => {
+	// Toyota counts blocks of one liter, which leave corners empty. Ours is poured in, so the small space comes out bigger.
+	for (const [free, liters] of [[seven, 232], [five, 784], [two, 1750]]) near(sizes(free).volume, liters, liters / 6, 'liters');
 });
 
 test('a box fits only when the seats are down', () => {

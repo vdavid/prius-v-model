@@ -77,6 +77,13 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 - Draw the size you believe, not the fitted one, when they agree within the error. Published beats measured, and measured beats guessed.
 - **Only our numbers go in git.** No photo of others, no drawing of Toyota's, no tracing as a texture, no text copied from a label. Pictures that `--draw` makes contain the photos: they stay in `private/`.
 
+- **The cabin has fitted cameras**: `uv run assemblies/dashboard/fit/place.py` turns pixels of Toyota UK's photos into places, and places into pixels. **Its trick for a car with the wheel on the other side: mirror the photo.** Press photos often keep their lens in the file, which is worth more than ten points.
+- **A face with a known profile needs only one photo**: put the ray through it (`place.py '… stack'`). That gave the center stack's 40 outlines in one go.
+
+## Molded trim
+
+`blender/cabin.py`, on top of `relief.py`: **draw one surface through profiles (`Surf`), and cut all panels out of it as outlines** (`panel`). They're flush, their gaps are even, and wells, holes, clips, and letters are one argument each. A better profile moves everything that lies in it. `button`, `knob`, `text`, and `stitches` sit on `face.on(x, height)`.
+
 ## Blender, or our own math?
 
 - **Let Blender do**: beveled boxes, triangulating any outline with holes, normals per corner, the tree of nodes with shared meshes, and the glTF export.

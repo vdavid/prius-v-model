@@ -27,6 +27,7 @@ Which Prius Plus we're building: what its papers, photos, and orders say. Privat
 - **Settled** (`toyotaepc`): trim LB22, seats in synthetic leather, power driver's seat. Photos show them black with light stitching. The brochure calls the color dark gray, and the ad's "full leather" is this one.
 - **Settled** (`toyotaepc`): cruise control with radar, and the pre-collision system, so the camera behind the windshield too. A photo shows its housing.
 - **Settled** (photos, ad, and owner): leather steering wheel with four spokes, 6.1-inch radio without navigation, reversing camera, seat heating, and an engine block heater with a socket inside.
+- **Settled: no head-up display.** The catalog draws the cover over its switches (55549B) only for cars without one, and the lookup lists it for this car. Toyota's lookup and the Swedish brochure name no display either.
 - **Likely**: a repair kit instead of a spare wheel.
 - Four small screw holes in the dashboard, right of the radio, from the taxi's card reader.
 

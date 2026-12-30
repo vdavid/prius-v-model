@@ -15,8 +15,6 @@ const root = join(import.meta.dirname, '..');
 const { top: FLOOR, tail: TAIL, opening: OPENING } = ROWS.floor;
 const { tilt, fold } = ROWS.middle;
 const STEP = 10;
-/** The lining under the roof's bars. A guess: no source. */
-export const LINING = 12;
 const [X0, Z0, ACROSS, ALONG] = [-850, TAIL, 170, 260];
 const cell = (x, z) => z * ACROSS + x;
 
@@ -74,7 +72,7 @@ function rasterize([a, b, c], mark) {
 
 const file = (name) => join(root, name, `${name}.glb`);
 const all = ['front-seats', 'seat-belts', 'rear-seats', 'boot-trim', 'cabin-trim'];
-const [front, middle, rear, load, shell] = await Promise.all(['front-seats', 'middle-row', 'rear-row', 'load-floor', 'body-shell'].map((name) => seats(file(name), all)));
+const [front, middle, rear, load, trim] = await Promise.all(['front-seats', 'middle-row', 'rear-row', 'load-floor', 'cabin-trim'].map((name) => seats(file(name), all)));
 
 /** Per cell: `low` and `high`, the floor and the roof in mm, and `wall`, whether something stands on the floor. */
 export function space(joints) {
@@ -91,8 +89,9 @@ export function space(joints) {
 		});
 		one.pose({});
 	}
-	for (const t of triangles(shell)) if (Math.min(...t.map(([, y]) => y)) > 1250) rasterize(t, (k, y) => (high[k] = Math.min(high[k], y - LINING)));
-	// Between the bars the lining hangs at their height: each cell takes the nearest bar's before and behind it.
+	// The headlining, and the covers around the rear side windows, which lean in above the load space. Not the handles, lamps, and visors.
+	for (const t of triangles(trim, /^(?!headlining$|quarter-)/)) if (Math.min(...t.map(([, y]) => y)) > 1100) rasterize(t, (k, y) => (high[k] = Math.min(high[k], y)));
+	// Its openings, and the last bit to the tailgate, take the nearest height before and behind them.
 	for (let x = 0; x < ACROSS; x++) {
 		const known = [];
 		for (let z = 0; z < ALONG; z++) if (high[cell(x, z)] < Infinity) known.push(z);

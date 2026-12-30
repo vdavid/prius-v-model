@@ -42,7 +42,7 @@ def side(s, name):
     sweep = [(-150, L * 0.86), (20, L * 0.80), (200, L * 0.62), (380, L * 0.46), (560, L * 0.4), (660, L * 0.4), (660, L * 0.92), (300, L * 0.95), (-150, L * 0.95)]
     geo = panel(Geo(), face, GRAIN, dense, [(sweep, -2.5, 9, 25)], (), 3, 3, uv=True, corner=7, clips=8, letters='>PP<', grid=18)
     more.ribs(geo, BLACK, face.spot(150, L * 0.6, -3) @ Matrix.Rotation(math.pi, 4, 'Y'), -180, 180, -60, 60, 6, 8, 3)
-    node(f'console-side-{name}', ROOT, C(X + s * 84, 600, 150), more.has(geo, 'bosses'), out=[s * 0.22, 0, 0])
+    node(f'console-side-{name}', ROOT, C(X + s * 84, 600, 150), more.has(geo), out=[s * 0.22, 0, 0])
     # Round push clips through its side.
     for k, (z, v) in enumerate(((60, 0.52), (330, 0.6))):
         at = face.spot(z, L * v, 0.2)
@@ -67,28 +67,28 @@ def deck():
     inner = [[p + (C(ring[0], p.z, ring[1]) - p).normalized() * 2 + Vector((0, 0, 2)) for p in row] for row in cup[::-1]]
     loft(geo, BLACK, inner + cup[::-1][:0] + cup[:0], (True, False))
     loft(geo, BLACK, cup, (False, True))
-    node('console-top', ROOT, C(X, TOP, 290), more.has(geo, 'ribs'), out=[0, 0.16, 0.05])
+    node('console-top', ROOT, C(X, TOP, 290), more.has(geo), out=[0, 0.16, 0.05])
     circle_ = [C(ring[0] + 43 * math.cos(t), face(np.array([[ring[1] + 43 * math.sin(t), face.find(ring[1] + 43 * math.sin(t), ring[0] + 43 * math.cos(t), 0)]]))[0][0][1] + 1.6, ring[1] + 43 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 49)]
     path = more.along(circle_, 4)
     geo = loft(Geo(), 'chrome', [[p + a * 4 * math.cos(q) + b * 2.6 * math.sin(q) for q in np.linspace(0, 2 * math.pi, 10, endpoint=False)] for p, a, b, *_ in path])
-    node('console-cup-ring-front', ROOT, C(ring[0], TOP, ring[1]), more.has(geo, 'molding', 'clips', 'ribs'), out=[0, 0.24, 0.05])
+    node('console-cup-ring-front', ROOT, C(ring[0], TOP, ring[1]), more.has(geo, 'molding'), out=[0, 0.24, 0.05])
     keys = [(48, 303), (48, 220)]
     slot = [(X + 45 - 0, 304), (X + 65, 304), (X + 65, 217), (X + 45, 217)]
     geo = panel(Geo(), face, SILVER, x_(dense(strip)), (), [x_(dense(slot))], 2.2, 2, uv=True, corner=4, clips=2, letters='>ABS<', grid=9, step=6)
     text(geo, face.spot(209, face.find(209, X + 55, 0), 0.1, up=(0, 0, 1)), 'MODE', 5, BLACK)
-    node('console-mode-panel', ROOT, C(X + 54, TOP, 280), more.has(geo, 'ribs'), out=[0.06, 0.24, 0.05])
+    node('console-mode-panel', ROOT, C(X + 54, TOP, 280), more.has(geo), out=[0.06, 0.24, 0.05])
     geo = Geo()
     prism(geo, BLACK, face.spot(261, face.find(261, X + 55, 0), -4, up=(0, 0, 1)), -9.6, 9.6, -43, 43, -26, -2, 1)
     at = face.spot(261, face.find(261, X + 55, 0), -30, up=(0, 0, 1))
     more.plug(geo, at.translation, C(0, -1, 0), C(1, 0, 0), 14, 10, 16, 'plastic-white', 6)
     more.clip(geo, BLACK, at @ Matrix.Translation((0, 43, 14)) @ Matrix.Rotation(-math.pi / 2, 4, 'X'), wide=6)
-    node('console-mode-switch', ROOT, C(X + 55, TOP - 10, 261), more.has(geo, 'molding', 'letters'), out=[0.06, 0.2, 0.05])
+    node('console-mode-switch', ROOT, C(X + 55, TOP - 10, 261), more.has(geo, 'molding'), out=[0.06, 0.2, 0.05])
     for word, z in (('EV', 289), ('ECO', 263), ('PWR', 237)):
         at = face.spot(z, face.find(z, X + 55, 0), -5, up=(0, 0, 1))
         name = f'console-key-{word.lower()}'
         node('mount-' + name, 'console-mode-switch', at.translation, aim=at.to_3x3() @ Vector((0, 0, 1)))
         node(name, 'mount-' + name, at.translation)
-        node('look-' + name, name, at.translation, more.has(button(Geo(), at, 18.4, 24.4, 3.4, 'plastic-gray', 1, word, 5.4), 'molding', 'clips'))
+        node('look-' + name, name, at.translation, more.has(button(Geo(), at, 18.4, 24.4, 3.4, 'plastic-gray', 1, word, 5.4), 'molding'))
 
 
 def lid():
@@ -115,7 +115,7 @@ def lid():
         stitches(geo, line, (0, 0, 1))
     at = C(X, 786, END + 3)
     node('console-lid', ROOT, at, out=[0, 0.24, -0.05])
-    node('look-console-lid', 'console-lid', at, more.has(geo, 'molding', 'clips'))
+    node('look-console-lid', 'console-lid', at, more.has(geo, 'molding'))
 
 
 def bin_():
@@ -136,7 +136,7 @@ def bin_():
     more.raised(geo, BLACK, more.facing(C(X, 640, SPLIT - 9), C(0, 0, 1)), '>PP<', 8)
     node('console-bin', ROOT, C(X, 670, 60), more.has(geo, 'molding'), out=[0, 0.08, 0])
     geo = slab(Geo(), 'rubber', rect(X - 56, X + 56, END + 26, SPLIT - 22, 10), 2.5, frame(C(0, 565.6, 0), C(1, 0, 0), C(0, 0, 1)))
-    node('console-bin-mat', ROOT, C(X, 567, 60), more.has(geo, 'molding', 'clips', 'ribs'), out=[0, 0.16, 0])
+    node('console-bin-mat', ROOT, C(X, 567, 60), more.has(geo, 'molding'), out=[0, 0.16, 0])
     # The frame between bin and top, and the support below the front.
     geo = Geo()
     loft(geo, BLACK, [[C(X + x, y, z) for y, z in ((786, SPLIT - 6), (790, SPLIT + 2), (786, SPLIT + 40), (780, SPLIT + 40), (778, SPLIT))] for x in np.linspace(-74, 74, 6)])
@@ -165,23 +165,23 @@ def rear():
     geo = panel(Geo(), face, SOFT, dense, (), [hole], 3, 4, uv=True, corner=10, clips=8, letters='>ABS<', grid=14)
     at = face.spot(0, v0, 0, up=(0, 0, 1))
     revolve(geo, BLACK, [(0, -73), (36, -73), (38, -70), (39, -1), (37.4, -1), (36.4, -68), (34.5, -71), (0, -71)], at, 40)
-    node('console-rear', ROOT, C(X, 650, REAR), more.has(geo, 'ribs'), out=[0, 0.02, -0.26])
+    node('console-rear', ROOT, C(X, 650, REAR), more.has(geo), out=[0, 0.02, -0.26])
     geo = revolve(Geo(), 'chrome', [(37.4, -4), (37.4, 1.4), (39.5, 3.4), (43, 3.2), (45, 0.8), (45, 0.1), (39.4, 0.1), (39.4, -4)], at, 48)
-    node('console-cup-ring-rear', ROOT, at.translation, more.has(geo, 'molding', 'clips', 'ribs'), out=[0, 0.1, -0.28])
+    node('console-cup-ring-rear', ROOT, at.translation, more.has(geo, 'molding'), out=[0, 0.1, -0.28])
 
 
 def around():
     """The covers beside the tunnel below the dashboard, brackets, and bolts."""
     for s, name in ((1, 'left'), (-1, 'right')):
         rows = []
-        face = Surf([(z, [(s * a, y, z) for a, y in ((128, 632), (132, 580), (140, 520), (158, 460), (196, 428))]) for z in (694, 720, 756)], (s, 0.2, 0), 80)
+        face = Surf([(z, [(s * a, y, z) for a, y in ((130, 630), (164, 585), (198, 520), (212, 465), (221, 432))]) for z in (694, 760, 838)], (s, 0.2, 0), 80)
         L = face.long
-        geo = panel(Geo(), face, GRAIN, [(696, 2), (752, 2), (753, L - 2), (696, L - 2)], (), (), 2.6, 2.5, uv=True, corner=8, clips=3, letters='>PP<', grid=12)
-        node(f'console-tunnel-cover-{name}', ROOT, C(s * 140, 530, 725), more.has(geo, 'ribs'), out=[s * 0.16, 0, -0.06])
+        geo = panel(Geo(), face, GRAIN, [(696, 2), (766, 2), (836, 2), (836, L - 2), (766, L - 2), (696, L - 2)], (), (), 2.6, 2.5, uv=True, corner=8, clips=3, letters='>PP<', grid=12)
+        node(f'console-tunnel-cover-{name}', ROOT, C(s * 190, 530, 765), more.has(geo), out=[s * 0.16, 0, -0.06])
         geo = Geo()
         slab(geo, 'steel-galvanized', fillet([(-20, -14), (20, -14), (20, 14), (-20, 14)], 4), 2, frame(C(s * 100, 427, 660), C(1, 0, 0), C(0, 0, 1)), [circle(0, 0, 4, 14)])
         slab(geo, 'steel-galvanized', fillet([(-14, 0), (14, 0), (14, 42), (-14, 42)], 4), 2, frame(C(s * 119, 427, 660), C(0, 0, 1), C(0, 1, 0)), [circle(0, 28, 4, 14)])
-        node(f'console-bracket-{name}', ROOT, C(s * 104, 425, 660), more.has(geo, 'pressing', 'flange', 'holes', 'bolt'), out=[s * 0.1, 0.06, 0.1])
+        node(f'console-bracket-{name}', ROOT, C(s * 104, 425, 660), more.has(geo, 'pressing', 'flange', 'holes'), out=[s * 0.1, 0.06, 0.1])
     from seats import bolts
     bolts('console-bolt', ROOT, [(X + s * 52, FLOOR + 12, z) for s in (1, -1) for z in (END + 30, 150)], (0, 1, 0), (10, 5, 6, 16, 15))
 
