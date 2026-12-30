@@ -206,6 +206,26 @@ This should end up as a working car. So:
 - **Never thin a wall to hit a weight.** A wrong weight says to look for a room, a wall, or a material that you got wrong.
 - **A block that nobody opens** (a motor, a computer) may stay solid. Then its weight here means nothing.
 
+## Does it balance?
+
+`node blender/balance.mjs` (35 seconds) puts the weights where the parts are, and writes [balance.md](balance.md): the share on the front wheels, springs at rest, and whether the tailgate stays up.
+
+- **How sure**: the wheels' share is good to 2 or 3 points, since a fifth of the car isn't modeled. The springs' lengths are good to 15 to 25 mm, since nobody says how many of their turns work. The tailgate's weight is ± 25%, and its struts' ends are ± 20 to 30 mm.
+- **The struts' 555 N is what they push when stretched out.** We let them push 30% more when closed, which is usual and not published.
+- **A lid's weight has to include what hangs on it**: glass, lining, and lock are in files of their own.
+
+`node blender/small-tests.mjs` (5 seconds) writes [small-tests.md](small-tests.md): what stands in front of the radiators, and chains against their links.
+
+**More tests worth having**, by what they'd find for the work:
+
+1. Way of each seat belt, from its reel over the guide to the buckle, against a usual length of 3 to 3.5 m: a morning. Finds guides and reels in the wrong place.
+2. Sight: what the driver sees through glass and mirrors, against the lines in the owner's manual: half a day. Finds seats, pillars, and mirrors that are off.
+3. Hands and tools: is there room for a socket on each bolt, in the order of `removal`? A day. Finds bolts that nobody could reach, and explains many holes.
+4. Heat: what's near the exhaust without a shield, by distance and sight: half a day. Explains shields. Real temperatures need a source each.
+5. Air through the ducts: the narrowest place of each: half a day, on top of the leak test. Real flow is weeks of work.
+6. Stiffness of a bead in a sheet: a day for one flat plate with a small solver. Explains beads well, and finds few mistakes.
+7. Crash or noise: no. We don't know the steel.
+
 ## What to check in the renders
 
 - Closed, from three corners: slits, things that poke through, edges that float.

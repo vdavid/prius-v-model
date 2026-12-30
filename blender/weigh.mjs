@@ -39,7 +39,8 @@ export function bodies({ points, faces, materials = [{ name: '', from: 0 }] }) {
 		if (a === b || b === c || a === c) continue;
 		const home = find(a);
 		let one = found.get(home);
-		if (!one) found.set(home, (one = { o: [0, 1, 2].map((j) => points[home * 3 + j]), volume: 0, area: 0, moment: [0, 0, 0], flat: [0, 0, 0], low: [1e9, 1e9, 1e9], high: [-1e9, -1e9, -1e9], by: new Map(), edges: new Map() }));
+		if (!one) found.set(home, (one = { o: [0, 1, 2].map((j) => points[home * 3 + j]), volume: 0, area: 0, moment: [0, 0, 0], flat: [0, 0, 0], low: [1e9, 1e9, 1e9], high: [-1e9, -1e9, -1e9], by: new Map(), edges: new Map(), list: [] }));
+		one.list.push(k);
 		add(one, a, b, c, materials[which].name);
 		for (const [s, t] of [[a, b], [b, c], [c, a]]) { const key = Math.min(s, t) * n + Math.max(s, t); const sum = (one.edges.get(key) ?? 0) + (s < t ? 1 : -1); sum ? one.edges.set(key, sum) : one.edges.delete(key); }
 	}
@@ -72,7 +73,7 @@ export function bodies({ points, faces, materials = [{ name: '', from: 0 }] }) {
 		// A few triangles that are missing make many tiny loops, and no opening.
 		const closed = !loops || lids < 0.004 * one.area || (loops === 1 && lids < 0.15 * one.area);
 		const at = closed && Math.abs(one.volume) > 1e-6 ? one.moment.map((v, j) => one.o[j] + v / one.volume) : one.flat.map((v, j) => one.o[j] + v / one.area);
-		return { closed, volume: one.volume, area: one.area, at, low: one.low, high: one.high, by: one.by, loops };
+		return { closed, volume: one.volume, area: one.area, at, low: one.low, high: one.high, by: one.by, loops, list: one.list };
 	});
 	// An inner wall belongs to what it lies in, so that a shell counts as one body with two skins.
 	for (const one of all.filter(({ closed, volume }) => closed && volume < 0)) {
@@ -88,6 +89,49 @@ export function bodies({ points, faces, materials = [{ name: '', from: 0 }] }) {
 	return all.filter(({ gone }) => !gone);
 }
 
+/**
+ * Whether an open body has a second skin right behind the first, as a sheet with drawn thickness and an open edge does: `{ share (of its area), wall (mm) }`.
+ * Looks backward from up to `most` of its faces, spread over its area, for one that faces the other way within `deep` mm.
+ */
+export function backed({ points, faces }, body, { most = 90, deep = 6 } = {}) {
+	const tri = body.list, n = tri.length, p = (k, j) => points[faces[k] * 3 + j];
+	const at = new Float64Array(n * 9), sums = new Float64Array(n);
+	let sum = 0;
+	const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+	for (let t = 0; t < n; t++) {
+		for (let i = 0; i < 9; i++) at[t * 9 + i] = p(tri[t] + ((i / 3) | 0), i % 3);
+		const o = t * 9;
+		sums[t] = sum += Math.hypot(...cross([3, 4, 5].map((j) => at[o + j] - at[o + j - 3]), [6, 7, 8].map((j) => at[o + j] - at[o + j - 6]))) / 2;
+	}
+	const found = [], every = Math.max(1, sum / most);
+	let looked = 0;
+	for (let k = 0, t = 0; (k + 0.5) * every < sum; k++) {
+		while (sums[t] < (k + 0.5) * every) t++;
+		const o = t * 9, w = cross([0, 1, 2].map((j) => at[o + 3 + j] - at[o + j]), [0, 1, 2].map((j) => at[o + 6 + j] - at[o + j])), size = Math.hypot(...w);
+		// Not from the very middle, where rows of points would meet.
+		const from = [0, 1, 2].map((j) => at[o + j] * 0.36 + at[o + 3 + j] * 0.31 + at[o + 6 + j] * 0.33), way = w.map((v) => -v / size);
+		looked++;
+		let near = Infinity;
+		for (let q = 0; q < n; q++) {
+			const b = q * 9;
+			if (q === t || Math.min(at[b], at[b + 3], at[b + 6]) > from[0] + deep || Math.max(at[b], at[b + 3], at[b + 6]) < from[0] - deep || Math.min(at[b + 1], at[b + 4], at[b + 7]) > from[1] + deep || Math.max(at[b + 1], at[b + 4], at[b + 7]) < from[1] - deep || Math.min(at[b + 2], at[b + 5], at[b + 8]) > from[2] + deep || Math.max(at[b + 2], at[b + 5], at[b + 8]) < from[2] - deep) continue;
+			const e = [at[b + 3] - at[b], at[b + 4] - at[b + 1], at[b + 5] - at[b + 2]], f = [at[b + 6] - at[b], at[b + 7] - at[b + 1], at[b + 8] - at[b + 2]];
+			const h = cross(way, f), a = e[0] * h[0] + e[1] * h[1] + e[2] * h[2];
+			// Only what faces the other way: seen from inside the sheet, its back.
+			if (a > -1e-9) continue;
+			const s = [from[0] - at[b], from[1] - at[b + 1], from[2] - at[b + 2]], u = (s[0] * h[0] + s[1] * h[1] + s[2] * h[2]) / a;
+			if (u < 0 || u > 1) continue;
+			const g = cross(s, e), v = (way[0] * g[0] + way[1] * g[1] + way[2] * g[2]) / a;
+			if (v < 0 || u + v > 1) continue;
+			const far = (f[0] * g[0] + f[1] * g[1] + f[2] * g[2]) / a;
+			if (far > 0.05 && far < near) near = far;
+		}
+		if (near < deep) found.push(near);
+	}
+	found.sort((a, b) => a - b);
+	return { share: looked ? found.length / looked : 0, wall: found.length ? found[found.length >> 1] : 0 };
+}
+
 /** What a piece weighs: `{ kg, at, sheet (kg of it that comes from open sheets), wall (mean, mm), bodies }`. `rule`: an entry of `parts` in weights.json. */
 export function weigh(piece, rule = {}, data = DATA) {
 	const all = bodies(piece);
@@ -97,7 +141,10 @@ export function weigh(piece, rule = {}, data = DATA) {
 		const share = [...one.by].map(([name, part]) => [data.materials[rule.material ?? name] ?? (() => { throw new Error(`weights.json has no material ${name}`); })(), part / one.area]);
 		// A label or a coat of another color on a closed body is no part of its inside.
 		const main = share.toSorted((a, b) => b[1] - a[1])[0][0];
-		one.kg = one.closed ? (one.volume * (rule.density ?? main.density)) / 1e6 : share.reduce((sum, [m, part]) => sum + (one.area * part * (rule.wall ?? m.wall) * (rule.density ?? m.density)) / 1e6, 0);
+		const twice = !one.closed && one.area > 5000 ? backed(piece, one) : { share: 0, wall: 0 };
+		one.back = twice.share;
+		one.kg = one.closed ? (one.volume * (rule.density ?? main.density)) / 1e6 : share.reduce((sum, [m, part]) => sum + (one.area * part * ((1 - twice.share) * (rule.wall ?? m.wall) + (twice.share / 2) * twice.wall) * (rule.density ?? m.density)) / 1e6, 0);
+		if (twice.share > 0.5) one.wall = twice.wall;
 		kg += one.kg;
 		if (!one.closed) sheet += one.kg;
 		else (volume += one.volume), (area += one.area);
@@ -124,7 +171,7 @@ if (import.meta.filename === process.argv[1]) {
 	if (values.part) {
 		for (const one of show) {
 			console.log(`${one.name}  ${one.kg.toFixed(3)} kg, wall ${one.wall?.toFixed(1)} mm, sheet ${one.sheet.toFixed(2)} kg`);
-			for (const b of one.bodies.toSorted((a, c) => c.kg - a.kg).slice(0, 8)) console.log(`   ${b.closed ? 'closed' : `open(${b.loops})`} ${b.kg.toFixed(3)} kg  ${(b.volume / 1000).toFixed(1)} cm³  ${(b.area / 100).toFixed(0)} cm²  ${b.high.map((v, j) => Math.round(v - b.low[j])).join('×')} mm  ${[...b.by.keys()].join(' ')}`);
+			for (const b of one.bodies.toSorted((a, c) => c.kg - a.kg).slice(0, 8)) console.log(`   ${b.closed ? 'closed' : `open(${b.loops})${b.wall ? `, two skins ${b.wall.toFixed(1)} mm apart` : ''}`} ${b.kg.toFixed(3)} kg  ${(b.volume / 1000).toFixed(1)} cm³  ${(b.area / 100).toFixed(0)} cm²  ${b.high.map((v, j) => Math.round(v - b.low[j])).join('×')} mm  ${[...b.by.keys()].join(' ')}`);
 		}
 	} else report(all);
 	mkdirSync(join(import.meta.dirname, '.out'), { recursive: true });

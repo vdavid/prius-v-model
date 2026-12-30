@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { balance, believed, compared, hollow } from './weigh-report.mjs';
-import { bodies, weigh } from './weigh.mjs';
+import { backed, bodies, weigh } from './weigh.mjs';
 
 const DATA = { materials: { steel: { density: 7.85, wall: 1, most: 8 }, paper: { density: 1, wall: 0.1 } }, published: [], car: { fluids: [] } };
 /** A box's skin. `inward`: seen from within. `without`: leaves out these of its six sides. */
@@ -57,4 +57,16 @@ test('published weights are per piece, and set the best guess', () => {
 	near(one.off, 0.0628 - 0.1);
 	assert.equal(one.found.length, 2);
 	near(balance(believed(all, { ...data, published: [{ pieces: ['disc'], count: 2, kg: 0.5 }] })).at[0], 60, 1e-3);
+});
+test('a sheet with two skins and open edges weighs its drawn thickness, once', () => {
+	const sheet = join(box([0, 0, 0], [300, 300, 2], { without: [0, 1, 2, 3] }));
+	const [front, back] = bodies(sheet);
+	assert.equal(front.closed || back.closed, false);
+	// One body only when an edge joins them.
+	const folded = box([0, 0, 0], [300, 300, 2], { without: [1, 2, 3] });
+	const { share, wall } = backed(folded, bodies(folded)[0]);
+	assert.ok(share > 0.95);
+	near(wall, 2, 1e-6);
+	near(weigh(folded, {}, DATA).kg, 0.3 * 0.3 * 2 * 7.85, 0.05);
+	assert.equal(backed(box([0, 0, 0], [300, 300, 200], { without: [1, 2, 3] }), bodies(box([0, 0, 0], [300, 300, 200], { without: [1, 2, 3] }))[0]).share, 0);
 });
