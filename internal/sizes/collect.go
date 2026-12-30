@@ -34,6 +34,8 @@ type Collector struct {
 	Web   *Web
 	Store *Store
 	Seeds map[string][]string
+	// Direct asks only the sources that know Toyota's numbers, and doesn't follow other makers' numbers.
+	Direct bool
 	// Skipped holds the sites that refused us in this run, and why.
 	Skipped map[string]error
 	// Trouble holds the pages that failed.
@@ -66,6 +68,9 @@ func (c *Collector) Lookup(numbers ...string) error {
 		if err := c.febest(oe); err != nil {
 			return err
 		}
+		if err := c.carparts(oe); err != nil {
+			return err
+		}
 		for _, seed := range c.Seeds[Plain(oe)] {
 			if !strings.HasPrefix(seed, "https://") {
 				if err := c.shopNumber(seed, ""); err != nil {
@@ -77,6 +82,9 @@ func (c *Collector) Lookup(numbers ...string) error {
 				return err
 			}
 		}
+	}
+	if c.Direct {
+		return nil
 	}
 	return c.follow(numbers)
 }
@@ -108,6 +116,71 @@ func (c *Collector) febest(oe string) error {
 		}
 	}
 	return nil
+}
+
+// carpartsMost is how many makers' pages we read for one number there. Beyond that they repeat each other.
+const carpartsMost = 8
+
+// carparts asks carparts247.co.uk by Toyota's number. Its llms.txt says how, and that crawlers like us are welcome.
+func (c *Collector) carparts(oe string) error {
+	if c.Skipped["carparts247"] != nil {
+		return nil
+	}
+	page, err := c.Web.Get(carparts + "/oe-part-number/" + strings.ToLower(Plain(oe)) + ".html")
+	if errors.Is(err, ErrMissing) {
+		return nil
+	}
+	if err != nil {
+		return c.skip("carparts247", err)
+	}
+	urls, err := parseCarpartsList(page.Body)
+	if err != nil {
+		return err
+	}
+	if len(urls) > carpartsMost {
+		if c.Web.Log != nil {
+			c.Web.Log(fmt.Sprintf("%s: reading %d of %d makers' pages", oe, carpartsMost, len(urls)))
+		}
+		urls = urls[:carpartsMost]
+	}
+	for _, u := range urls {
+		if err := c.page(u); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// Model reads the shop's parts of one kind for the Prius Plus, whatever Toyota number they name. A maker may list a part
+// for the car under an older number than our catalog has, or under none.
+func (c *Collector) Model(kind string) ([]Item, error) {
+	page, err := c.Web.Get(carparts + "/spare-parts/toyota/" + url.PathEscape(kind) + "/prius-plus-w4.html")
+	if err != nil {
+		return nil, err
+	}
+	urls, err := parseCarpartsKind(page.Body)
+	if err != nil {
+		return nil, err
+	}
+	var out []Item
+	for _, u := range urls {
+		page, err := c.Web.Get(u)
+		if errors.Is(err, ErrMissing) {
+			continue
+		}
+		if err != nil {
+			return out, err
+		}
+		it, err := parseCarparts(page.Body, u, page.Date)
+		if err != nil {
+			return out, err
+		}
+		if err := c.Store.Save(it); err != nil {
+			return out, err
+		}
+		out = append(out, it)
+	}
+	return out, nil
 }
 
 // brembo reads Brembo's page for one of its numbers, when Brembo lists it for this car. Its pages don't name Toyota's
@@ -271,8 +344,10 @@ func (c *Collector) page(address string) error {
 	switch {
 	case strings.HasPrefix(address, quaro+"/"):
 		source, parse = "quaro", parseQuaro
+	case strings.HasPrefix(address, carparts+"/"):
+		source, parse = "carparts247", parseCarparts
 	case !strings.HasPrefix(address, shop+"/"):
-		return fmt.Errorf("no way to read %s: sources.go knows febest, quaro.eu, and ws-autoteile.com", address)
+		return fmt.Errorf("no way to read %s: sources.go knows febest, quaro.eu, carparts247.co.uk, and ws-autoteile.com", address)
 	}
 	if c.Skipped[source] != nil {
 		return nil

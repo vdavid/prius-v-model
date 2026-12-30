@@ -29,6 +29,7 @@ const (
 	febestAPI = "https://catalog.febest.eu/api/v3/articles/strict-search?value="
 	shop      = "https://www.ws-autoteile.com"
 	quaro     = "https://quaro.eu"
+	carparts  = "https://carparts247.co.uk"
 	brembo    = "https://www.bremboparts.com"
 	// What Brembo lists for this very car.
 	bremboCar = brembo + "/europe/en/catalogue/toyota-prius-plus-w4-1-8-hybrid-zvw40w-zvw41w/000010538-1"
@@ -62,7 +63,7 @@ func parseFebest(data []byte, date string) ([]Item, error) {
 
 // settle renames sizes whose meaning depends on the source or the kind of part.
 func (it *Item) settle() {
-	disc := false
+	disc, spring := false, strings.Contains(strings.ToLower(it.Title), "coil spring")
 	for _, p := range it.Props {
 		disc = disc || p.Name == "disc_thickness" || p.Name == "brake_disc_type"
 	}
@@ -71,6 +72,8 @@ func (it *Item) settle() {
 		case it.Source == "febest" && (p.Name == "width" || p.Name == "height" || p.Name == "depth"):
 			// The box around the part, or around its packaging, so it can't be compared with others' sizes.
 			it.Props[i].Name = "box_" + p.Name
+		case spring && (strings.HasPrefix(p.Name, "thickness") || strings.HasPrefix(p.Name, "outer_diameter")) && len(p.Nums) == 1 && p.Nums[0] < 30:
+			it.Props[i].Name = "wire_diameter" // some call it the thickness, some the second diameter
 		case disc && it.Source == "brembo" && p.Name == "thickness":
 			it.Props[i].Name = "disc_thickness"
 		case disc && p.Name == "thickness":
@@ -244,6 +247,156 @@ func parseBrembo(data []byte, address, date string) (Item, error) {
 	}
 	if it.Number == "" {
 		return it, fmt.Errorf("%s: no part number on the page, so its layout changed", address)
+	}
+	it.settle()
+	return it, nil
+}
+
+// linkedData returns the page's schema.org blocks, which shops publish for machines.
+func linkedData(data []byte) ([]json.RawMessage, error) {
+	doc, err := html.Parse(strings.NewReader(string(data)))
+	if err != nil {
+		return nil, err
+	}
+	var out []json.RawMessage
+	for n := range doc.Descendants() {
+		if n.Type == html.ElementNode && n.Data == "script" && attr(n, "type") == "application/ld+json" && n.FirstChild != nil {
+			out = append(out, json.RawMessage(n.FirstChild.Data))
+		}
+	}
+	return out, nil
+}
+
+// parseCarpartsList reads carparts247.co.uk's page for a Toyota number: the addresses of the parts that replace it.
+func parseCarpartsList(data []byte) ([]string, error) {
+	blocks, err := linkedData(data)
+	if err != nil {
+		return nil, err
+	}
+	var out []string
+	known := false
+	for _, b := range blocks {
+		var page struct {
+			Graph []struct {
+				Type            any `json:"@type"`
+				ItemListElement []struct{ Item struct{ URL string } }
+			} `json:"@graph"`
+		}
+		if json.Unmarshal(b, &page) != nil {
+			continue // a block about something else, in another shape
+		}
+		for _, g := range page.Graph {
+			known = true
+			if g.Type != "ItemList" {
+				continue
+			}
+			for _, e := range g.ItemListElement {
+				if strings.HasPrefix(e.Item.URL, carparts+"/") {
+					out = append(out, e.Item.URL)
+				}
+			}
+		}
+	}
+	if !known {
+		return nil, fmt.Errorf("carparts247: no list on the page for a number, so its layout changed")
+	}
+	return out, nil
+}
+
+var carpartsProduct = regexp.MustCompile(`"url":"(https://carparts247\.co\.uk/[a-z0-9-]+-\d+\.html)"`)
+
+// parseCarpartsKind reads the shop's list of one kind of part for one model.
+func parseCarpartsKind(data []byte) ([]string, error) {
+	blocks, err := linkedData(data)
+	if err != nil {
+		return nil, err
+	}
+	for _, b := range blocks {
+		if !strings.Contains(string(b), `"CollectionPage"`) {
+			continue
+		}
+		var out []string
+		for _, m := range carpartsProduct.FindAllStringSubmatch(string(b), -1) {
+			out = append(out, m[1])
+		}
+		return out, nil
+	}
+	return nil, fmt.Errorf("carparts247: no list on the page for a kind of part, so its layout changed")
+}
+
+// parseCarparts reads a part's page of carparts247.co.uk, which passes on what the makers publish. It also says if the
+// maker lists the part for this model.
+func parseCarparts(data []byte, address, date string) (Item, error) {
+	blocks, err := linkedData(data)
+	if err != nil {
+		return Item{}, err
+	}
+	it := Item{Source: "carparts247", URL: address, Date: date}
+	for _, b := range blocks {
+		var part struct {
+			Type               any `json:"@type"`
+			Name, MPN          string
+			Brand              struct{ Name string }
+			AdditionalProperty []struct{ Name, Value string }
+			Identifier         []struct{ Name, Value string }
+			Fits               []struct {
+				Type any `json:"@type"`
+				Name string
+			} `json:"isAccessoryOrSparePartFor"`
+		}
+		if json.Unmarshal(b, &part) != nil || part.Type != "Product" || part.MPN == "" {
+			continue
+		}
+		it.Number, it.Maker, it.Title = part.MPN, strings.ToUpper(part.Brand.Name), part.Name
+		for _, r := range part.Identifier {
+			if maker, ok := strings.CutSuffix(r.Name, " OEM"); ok {
+				it.Refs = append(it.Refs, Ref{strings.ToUpper(maker), r.Value})
+			}
+		}
+		for _, p := range part.AdditionalProperty {
+			if p.Name == "Brand" || p.Name == "Category" {
+				continue
+			}
+			value := p.Value
+			if m := unitAtEnd.FindStringSubmatch(p.Name); m != nil {
+				value = strings.TrimSuffix(value, " "+m[1]) // the unit is there twice
+			}
+			it.Props = append(it.Props, Normalize(p.Name, value))
+		}
+		fits := "not listed"
+		for _, f := range part.Fits {
+			if f.Type == "Vehicle" && strings.Contains(strings.ToUpper(f.Name), "PRIUS PLUS") {
+				fits = "yes"
+			}
+		}
+		it.Props = append(it.Props, Normalize("Fits Prius Plus", fits))
+	}
+	if it.Number == "" {
+		return it, fmt.Errorf("%s: no part number on the page, so its layout changed", address)
+	}
+	// Other makers' numbers for the same part, which lead to more pages elsewhere.
+	doc, err := html.Parse(strings.NewReader(string(data)))
+	if err != nil {
+		return it, err
+	}
+	for n := range doc.Descendants() {
+		if n.Data != "ul" || !has(n, "class", "s3p-eql") {
+			continue
+		}
+		for li := range n.ChildNodes() {
+			var maker, number string
+			for d := range li.Descendants() {
+				switch {
+				case d.Data == "b" && d.Type == html.ElementNode:
+					maker = strings.ToUpper(text(d))
+				case has(d, "class", "s3p-mono"):
+					number = text(d)
+				}
+			}
+			if maker != "" && number != "" {
+				it.Refs = append(it.Refs, Ref{maker, number})
+			}
+		}
 	}
 	it.settle()
 	return it, nil

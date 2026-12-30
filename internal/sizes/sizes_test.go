@@ -127,6 +127,47 @@ func TestParsers(t *testing.T) {
 	}
 }
 
+func TestCarparts(t *testing.T) {
+	ld := func(s string) string { return `<script type="application/ld+json">` + s + `</script>` }
+	list := ld(`{"@type":"WebSite","name":"x"}`) + ld(`{"@graph":[{"@type":["Product","ProductModel"],"name":"OEM 1"},{"@type":"ItemList","itemListElement":[
+		{"item":{"url":"https://carparts247.co.uk/acme-1.html"}},{"item":{"url":"https://elsewhere.test/2"}}]}]}`)
+	urls, err := parseCarpartsList([]byte(list))
+	if err != nil || len(urls) != 1 || urls[0] != carparts+"/acme-1.html" {
+		t.Errorf("%v %v", urls, err)
+	}
+	if _, err := parseCarpartsList([]byte("<h1>New layout</h1>")); err == nil {
+		t.Error("a page without a list has to be an error")
+	}
+	kind := ld(`{"@type":"CollectionPage","url":"https://carparts247.co.uk/spare-parts/x/y.html","mainEntity":{"itemListElement":[{"url":"https://carparts247.co.uk/acme-1.html"}]}}`)
+	if urls, err := parseCarpartsKind([]byte(kind)); err != nil || len(urls) != 1 || urls[0] != carparts+"/acme-1.html" {
+		t.Errorf("%v %v", urls, err)
+	}
+	if _, err := parseCarpartsKind([]byte(list)); err == nil {
+		t.Error("a page without a list of its kind has to be an error")
+	}
+	part := ld(`{"@type":"Product","name":"Coil Spring ACME A1","mpn":"A1","brand":{"name":"Acme"},
+		"additionalProperty":[{"name":"Brand","value":"Acme"},{"name":"Length [mm]","value":"362.5 mm"},{"name":"Thickness [mm]","value":"13.2 mm"},{"name":"Fitting Position","value":"Front Axle"}],
+		"identifier":[{"name":"TOYOTA OEM","value":"1111122222"}],
+		"isAccessoryOrSparePartFor":[{"@type":"Vehicle","name":"TOYOTA PRIUS PLUS (W4)"},{"@type":"Product","name":"OEM 1"}]}`) +
+		`<ul class="s3p-eql"><li><span><b>Other</b> <span class="s3p-mono">X 99 88</span></span></li></ul>`
+	it, err := parseCarparts([]byte(part), carparts+"/acme-1.html", "")
+	if err != nil || it.Maker != "ACME" || it.Number != "A1" || len(it.Refs) != 2 || it.Refs[0] != (Ref{"TOYOTA", "1111122222"}) || it.Refs[1] != (Ref{"OTHER", "X 99 88"}) {
+		t.Fatalf("%+v %v", it, err)
+	}
+	if p := it.Props[0]; p.Name != "length" || p.Unit != "mm" || len(p.Nums) != 1 || p.Nums[0] != 362.5 {
+		t.Errorf("%+v", p)
+	}
+	if p := it.Props[1]; p.Name != "wire_diameter" {
+		t.Errorf("a spring's thickness is its wire's: %+v", p)
+	}
+	if p := it.Props[len(it.Props)-1]; p.Name != "fits_prius_plus" || p.Value != "yes" {
+		t.Errorf("%+v", p)
+	}
+	if _, err := parseCarparts([]byte("<h1>New layout</h1>"), "x", ""); err == nil {
+		t.Error("a page without a part number has to be an error")
+	}
+}
+
 func TestBrembo(t *testing.T) {
 	car := parseBremboCar([]byte(`<a href="/europe/en/catalogue/disc/01-A234-56">x</a>`))
 	if car["01A23456"] != brembo+"/europe/en/markdown/catalogue/disc/01-A234-56" {
@@ -213,8 +254,8 @@ func TestLookupFollowsNumbers(t *testing.T) {
 	if err := c.Lookup("11111-22222"); err != nil {
 		t.Fatal(err)
 	}
-	if got := c.Web.Budget; got != -4 {
-		t.Errorf("budget %d: want three pages read", got)
+	if got := c.Web.Budget; got != -5 {
+		t.Errorf("budget %d: want two questions and two pages", got)
 	}
 	items, err := s.Items("1111122222")
 	if err != nil || len(items) != 2 {

@@ -20,10 +20,12 @@ const sizesUsage = `Published sizes from replacement parts. Run from the repo's 
   sizes run -sections 4705,4707   ask the sources about every number in these catalog sections
   sizes report -sections 4705     which numbers have sizes, and where the sources disagree
   sizes drawings                  Brembo's dimensioned drawings of its parts for this car, into private/sizes/drawings
+  sizes model shock-absorber-00854,radiator   what carparts247.co.uk lists for the Prius Plus, by its names for kinds of parts
   sizes index                     read the shop's list of pages. Once, and again after some months
   sizes harvest 'regex'           read the shop's pages whose address matches, to find numbers nothing else leads to
 
-Flags go before the number or words: -offline, -json, -max 50 (requests), -dir private.
+Flags go before the number or words: -offline, -json, -max 50 (requests), -dir private, and
+-direct: only ask by Toyota's number, without following other makers' numbers. Much faster for many parts.
 `
 
 func runSizes(args []string) error {
@@ -38,6 +40,7 @@ func runSizes(args []string) error {
 	offline := fs.Bool("offline", false, "only what's on disk")
 	asJSON := fs.Bool("json", false, "print JSON")
 	budget := fs.Int("max", -1, "stop after this many requests")
+	direct := fs.Bool("direct", false, "only the sources that can be asked by Toyota's number")
 	sections := fs.String("sections", "", "catalog sections, with commas between")
 	if strings.HasPrefix(command, "-") {
 		fs.Usage()
@@ -54,6 +57,7 @@ func runSizes(args []string) error {
 	web := &sizes.Web{Dir: filepath.Join(*dir, "sizes", "pages"), Pause: 2 * time.Second, Budget: *budget, Offline: *offline,
 		Client: &http.Client{Timeout: 2 * time.Minute}, Log: func(s string) { fmt.Fprintln(os.Stderr, s) }}
 	c := sizes.NewCollector(web, store)
+	c.Direct = *direct
 	catalog := filepath.Join(*dir, "catalog.sqlite")
 	asked := strings.Join(fs.Args(), " ")
 
@@ -68,6 +72,23 @@ func runSizes(args []string) error {
 			fmt.Println(line)
 		}
 		return err
+	case "model":
+		for _, kind := range strings.Split(asked, ",") {
+			items, err := c.Model(kind)
+			if errors.Is(err, sizes.ErrMissing) {
+				fmt.Println(kind + ": no such kind for this car")
+				continue
+			}
+			for _, it := range items {
+				if err := printModel(catalog, it); err != nil {
+					return err
+				}
+			}
+			if err != nil {
+				return err
+			}
+		}
+		return nil
 	case "harvest":
 		n, err := c.Harvest(asked)
 		fmt.Printf("%d pages read\n", n)
@@ -119,6 +140,32 @@ func runSizes(args []string) error {
 		return report(store, wanted)
 	}
 	return fmt.Errorf("no such command as sizes %s", command)
+}
+
+// printModel shows a part listed for the model on one line, and which of its Toyota numbers our catalog gives for this car.
+func printModel(catalog string, it sizes.Item) error {
+	line := it.Title
+	for _, p := range it.Props {
+		if p.Name != "fits_prius_plus" && !strings.HasPrefix(p.Name, "ean") {
+			line += "; " + p.Raw + " " + p.Value
+		}
+	}
+	for _, r := range it.Refs {
+		if !strings.HasPrefix(r.Maker, "TOYOTA") {
+			continue
+		}
+		ours, err := sizes.FromCatalog(catalog, "", r.Number, "")
+		if err != nil {
+			return err
+		}
+		mark := ""
+		if len(ours) > 0 {
+			mark = " (" + ours[0].Applies + ": " + ours[0].Name + ")"
+		}
+		line += " | " + r.Number + mark
+	}
+	fmt.Println(line)
+	return nil
 }
 
 func printSkipped(c *sizes.Collector) {
