@@ -513,9 +513,9 @@
           "part_number": {"value": "53395-47030", "source": "catalog"},
           "catalog_groups": ["53395E"],
           "nodes": ["hood-front-seal"],
-          "place": {"basis": "room"},
+          "place": {"basis": "photo", "why": "This car’s bay in three photos with fitted cameras: blender/our-bay.mjs"},
           "accuracy": "rough",
-          "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
+          "missing": ["Its cross section"]
         },
         {
           "id": "hood-front-seal-clip",
@@ -758,9 +758,9 @@
           "part_number": {"value": "53341-47030", "source": "catalog"},
           "catalog_groups": ["53341B"],
           "nodes": ["hood-insulator"],
-          "place": {"basis": "room"},
-          "accuracy": "rough",
-          "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
+          "place": {"basis": "photo", "why": "This car’s bay in three photos with fitted cameras: blender/our-bay.mjs"},
+          "accuracy": "shaped",
+          "missing": ["Its thickness and how deep it is pressed around its clips: by eye"]
         },
         {
           "id": "hood-insulator-clip",
@@ -780,9 +780,9 @@
             "hood-insulator-clip-6",
             "hood-insulator-clip-7"
           ],
-          "place": {"basis": "room"},
+          "place": {"basis": "photo", "why": "This car’s bay in three photos with fitted cameras: blender/our-bay.mjs"},
           "accuracy": "rough",
-          "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
+          "missing": ["Four of the seven show in the photo. The rear ones are where the mat is pressed flat"]
         },
         {
           "id": "hood-hinge",
@@ -822,9 +822,9 @@
           "part_number": {"value": "53510-47111", "source": "catalog"},
           "catalog_groups": ["53510"],
           "nodes": ["hood-lock"],
-          "place": {"basis": "room"},
+          "place": {"basis": "photo", "why": "This car’s bay in three photos with fitted cameras: blender/our-bay.mjs"},
           "accuracy": "rough",
-          "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
+          "missing": ["The claw inside: rust and shadow hide it", "Its bolts"]
         },
         {
           "id": "hood-lock-cable",
@@ -1110,9 +1110,9 @@
           "part_number": {"value": "53289-47041", "source": "catalog"},
           "catalog_groups": ["53289A"],
           "nodes": ["front-top-cover"],
-          "place": {"basis": "room"},
-          "accuracy": "rough",
-          "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
+          "place": {"basis": "photo", "why": "This car’s bay in three photos with fitted cameras: blender/our-bay.mjs"},
+          "accuracy": "shaped",
+          "missing": ["Its front edge and outer ends are good to 12 mm only: one photo sees them", "What’s below it"]
         },
         {
           "id": "front-top-cover-rivet",
@@ -1131,9 +1131,9 @@
             "front-top-cover-rivet-5",
             "front-top-cover-rivet-6"
           ],
-          "place": {"basis": "room"},
-          "accuracy": "rough",
-          "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
+          "place": {"basis": "photo", "why": "This car’s bay in three photos with fitted cameras: blender/our-bay.mjs"},
+          "accuracy": "shaped",
+          "missing": ["The outer two show only as dim rings"]
         },
         {
           "id": "hood-stop",
@@ -1145,9 +1145,9 @@
           "part_number": {"value": "90541-15039", "source": "catalog"},
           "catalog_groups": ["53301G"],
           "nodes": ["hood-stop-left", "hood-stop-right"],
-          "place": {"basis": "room"},
-          "accuracy": "rough",
-          "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
+          "place": {"basis": "photo", "why": "This car’s bay in three photos with fitted cameras: blender/our-bay.mjs"},
+          "accuracy": "shaped",
+          "missing": ["How it’s screwed into the beam"]
         },
         {
           "id": "radiator-support-cushion",

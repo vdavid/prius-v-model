@@ -1,5 +1,5 @@
 """
-Puts plan.py into the parts list and into why/: every part that isn't there yet. What's there stays as it is, so later edits are safe.
+Puts fittings_plan.py into the parts list and into why/: every part that isn't there yet. What's there stays as it is, so later edits are safe.
 
     python3 assemblies/outside-fittings/write.py
 """
@@ -7,7 +7,7 @@ import json
 import os
 import subprocess
 
-from plan import PARTS
+from fittings_plan import PARTS
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..')
 LISTS = {name: json.load(open(f'{ROOT}/parts/{name}.json', encoding='utf8')) for name in ('body', 'doors')}
@@ -45,7 +45,7 @@ for name, data in LISTS.items():
 with open(f'{ROOT}/why/body/outside-fittings.md', 'w', encoding='utf8') as file:
     file.write(f"""# What holds, seals, and finishes the outside
 
-Written by `python3 assemblies/outside-fittings/write.py`, from `plan.py` beside it.
+Written by `python3 assemblies/outside-fittings/write.py`, from `fittings_plan.py` beside it.
 
 Behind the soft skin of a bumper is a beam, and between both is foam: three steps from soft to hard. Around that, most parts are there for the air: it should go through the radiators, or smoothly past, and nowhere else. A door is a wet place with a dry side, and most of its small parts keep water, wind, or noise from crossing over. The black ones make steel look like glass.
 

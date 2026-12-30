@@ -5,7 +5,7 @@ of the hood, wheel liners, trims on doors and sill, and all their clips.
     blender/make.sh outside-fittings
 
 In the car's millimeters: x to its left, y up, z to the front. What lies on or under a panel follows the body's skins (assemblies/body/shape.py), so it
-moves with them. What it is, how many, and what for: plan.py. The shapes are the catalog's drawings, by eye; how deep things sit is where there's room.
+moves with them. What it is, how many, and what for: fittings_plan.py. The shapes are the catalog's drawings, by eye; how deep things sit is where there's room.
 """
 import importlib.util
 import math
@@ -21,7 +21,8 @@ sys.path[:0] = [HERE, os.path.join(HERE, '../body'), os.path.join(HERE, '../../b
 import bay  # noqa: E402
 import details as D  # noqa: E402
 import electrics as E  # noqa: E402
-import plan  # noqa: E402
+import fittings_front as front  # noqa: E402
+import fittings_plan as plan  # noqa: E402
 from electrics import facing, shifted  # noqa: E402
 from hangs import hang  # noqa: E402
 from kit import Geo, begin, box, circle, finish, lathe, loft, node, rect, slab, tube  # noqa: E402
@@ -52,7 +53,7 @@ def other(name):
 
 
 def put(name, geo, spot, on=None, right=None, out=None):
-    """A part that `plan.py` has: one, or the left one and its mirror picture. `on`, `right`: the nodes that carry them."""
+    """A part that `fittings_plan.py` has: one, or the left one and its mirror picture. `on`, `right`: the nodes that carry them."""
     MADE.add(name)
     extras = {'out': list(out)} if out else {}
     if WHAT[name][7] == 1:
@@ -210,9 +211,9 @@ def front_bumper():
     put('front-beam-foam', block(FOAM, (330, 556, 2140), (42, 26, 40)), (330, 556, 2140), out=(0, 0.1, 0.2))
     # Under the bumper's edge along the fender.
     edge = on('fender-bumper')
-    g, p, n = on_skin(BLACK, edge, [(-26, -13), (-26, -10), (4, -9), (4, -12), (-8, -14), (-10, -24), (-14, -24), (-15, -14)])
+    g, p, n = on_skin(BLACK, edge, [(-26, -20.5), (-26, -17.5), (0.5, -16.5), (0.5, -19.5), (-8, -21.5), (-10, -30), (-14, -30), (-15, -21.5)])
     for k in (2, len(p) // 2, len(p) - 3):
-        D.clip(g, BLACK, bay.toward(p[k] - n[k] * 11, n[k]), 0, 0, 8, 10)
+        D.clip(g, BLACK, bay.toward(p[k] - n[k] * 15, n[k]), 0, 0, 8, 10)
     put('front-bumper-side-support', D.has(g, 'molding', 'ribs', 'clips'), p[len(p) // 2], out=(0.1, 0, 0))
     g, p, n = on_skin(BLACK, SLOT_IN[1:-1], [(2, -6), (2, -3.4), (9, -4.4), (12, -14), (10, -14), (7, -6)], step=9)
     put('front-bumper-corner-trim', D.has(g, 'molding', 'clips'), p[len(p) // 2], out=(0.08, 0, 0.1))
@@ -250,9 +251,7 @@ def front_bumper():
     spots = [ring(np.array([[us[i], vs[j]]]))[0][0] - ring(np.array([[us[i], vs[j]]]))[1][0] * 50 for i, j in ((9, 1), (9, 14))]
     put('front-air-duct', D.has(g, 'molding', 'ribs', 'clips'), spots[0], out=(0.15, 0, 0.1))
     many('front-air-duct-clip', rivet, both([(p, (0.8, 0, -0.6)) for p in spots]))
-    g = tube(Geo(), RUBBER, [V((s * abs(x), line(abs(x))[1] - 1.5, line(abs(x))[2] - 26)) for x in np.linspace(-560, 560, 41) for s in [1 if x >= 0 else -1]], 5.2, step=14, n=10)
-    put('hood-front-seal', D.has(g, 'lip'), (0, line(0)[1], line(0)[2] - 26), out=(0, 0.1, 0))
-    many('hood-front-seal-clip', snap, [((x, line(abs(x))[1] - 7, line(abs(x))[2] - 26), (0, 1, 0)) for x in (-330, 0, 330)])
+    front.seal(sys.modules[__name__])
 
 
 def rear_bumper_():
@@ -274,13 +273,13 @@ def rear_bumper_():
         D.bolt(g, V((x, y, -2059.4)), V((0, 0, 1)), 8)
     put('rear-beam-arm', D.has(g, 'pressing', 'beads', 'holes', 'bolt'), (478, 526, -2060), out=(0, 0, -0.15))
     line = on('quarter-bumper')
-    g, p, n = on_skin(BLACK, line[3:-3], [(-4, -11), (-4, -8), (24, -9), (24, -12), (12, -13), (10, -23), (6, -23), (5, -13)])
+    g, p, n = on_skin(BLACK, line[3:-3], [(-4, -11), (-4, -8), (24, -9), (24, -12), (12, -13), (10, -18), (6, -18), (5, -13)])
     for k in range(2, len(p) - 1, 5):
-        D.clip(g, BLACK, bay.toward(p[k] - n[k] * 11, n[k]), 0, 0, 8, 10)
+        D.clip(g, BLACK, bay.toward(p[k] - n[k] * 11, n[k]), 0, 0, 8, 5)
     put('rear-bumper-side-support', D.has(g, 'molding', 'ribs', 'clips'), p[len(p) // 2], out=(0.1, 0, 0))
     q, m, *_ = ring(on('taillamp-bottom')[[14]] - [0, 22])
-    c = q[0] - m[0] * 11
-    put('rear-bumper-lamp-clip', D.has(block(BLACK, c, (40, 26, 8), 2, 'left'), 'molding', 'clips', 'ribs'), c, out=(0.08, 0, -0.05))
+    c = q[0] - m[0] * 12
+    put('rear-bumper-lamp-clip', D.has(D.body(Geo(), BLACK, bay.toward(c, m[0]), rect(-12, 12, -10, 10, 2.8, 4), -2.5, 2.5, 1.4), 'molding', 'clips', 'ribs'), c, out=(0.08, 0, -0.05))
     us, vs = np.linspace(u_at(-1900, 480), u_at(-2070, 480), 12), np.linspace(330, 610, 15)
     g = patch(BLACK, us, vs, lambda uv: -40 - 16 * np.sin((uv[:, 1] - 330) / 280 * math.pi), rib_every=3)
     p = ring(np.array([[us[6], 470]]))[0][0]
@@ -332,29 +331,7 @@ def aprons(tailgate):
 
 def hood_things(lid):
     top = lambda x, z: hood(np.array([[abs(x), z]], float))
-    # A thick quilted mat with a rolled edge, 6 mm below the hood's inner sheet.
-    g = Geo()
-    rows = []
-    xs = np.linspace(-500, 500, 41)
-    zs = np.linspace(1512, 1950, 22)
-    half = lambda z: 520 - 0.0013 * max(0, z - 1640) ** 2 - 0.0006 * max(0, 1500 - z) ** 2
-    verts, n = [], len(xs)
-    for low in (0, 1):
-        for z in zs:
-            for t in np.linspace(-1, 1, n):
-                x = t * half(z)
-                p, m, *_ = top(x, z)
-                rim = min(1, (1 - abs(t)) * half(z) / 14, (z - zs[0]) / 14 + 0.15, (zs[-1] - z) / 14 + 0.15)
-                quilt = 2.6 * abs(math.sin(x / 42)) * abs(math.sin(z / 42))
-                verts.append(V(p[0] * [1 if x >= 0 else -1, 1, 1]) - V((0, 1, 0)) * (38 + (low * (3 + (8 + quilt) * rim))))
-    k = n * len(zs)
-    q = lambda i, j: j * n + i
-    faces = [(q(i, j), q(i, j + 1), q(i + 1, j + 1), q(i + 1, j)) for j in range(len(zs) - 1) for i in range(n - 1)]
-    rim = [q(i, 0) for i in range(n)] + [q(n - 1, j) for j in range(1, len(zs))] + [q(i, len(zs) - 1) for i in range(n - 2, -1, -1)] + [q(0, j) for j in range(len(zs) - 2, 0, -1)]
-    g.add(verts, faces + [tuple(a + k for a in f[::-1]) for f in faces] + [(a, b, b + k, a + k) for a, b in zip(rim, rim[1:] + rim[:1])], 'fabric-black', sharp=60)
-    put('hood-insulator', D.has(g, 'grain', 'seams'), (0, 930, 1700), lid, out=(0, -0.2, 0))
-    spot = lambda x, z: (V(top(x, z)[0][0] * [1 if x >= 0 else -1, 1, 1]) - V((0, 50.5, 0)), (0, -1, 0))
-    many('hood-insulator-clip', lambda a, w: rivet(a, w, 12), [spot(x, z) for x, z in ((-420, 1570), (420, 1570), (0, 1540), (-400, 1760), (400, 1760), (-170, 1925), (170, 1925))], lid)
+    front.insulator(sys.modules[__name__], hood, lid)
     # A bent arm on a foot, with the pin between: closed, the arm lies along the bay's edge.
     g = Geo()
     c = V((640, 0, 1300))
@@ -365,29 +342,19 @@ def hood_things(lid):
     lathe(g, 'steel-zinc-plated', [(7, -9), (7, 9), (4, 11)], facing(c + V((0, -26, -40)), 'left'), 18)
     put('hood-hinge', D.has(g, 'pressing', 'bolt', 'rivets'), c + V((0, -26, -40)), out=(0, 0.1, 0))
     put('hood-hinge-pad', lathe(Geo(), RUBBER, [(5, 0), (12, 0), (12, 2), (5, 2), (5, 0)], facing(c + V((0, 6.4, 52)), 'up'), 20), c + V((0, 6, 52)), out=(0, 0.05, 0))
-    # On the beam in the middle.
-    g = Geo()
-    here = facing((0, 742, 2071), 'front')
-    slab(g, STEEL, rect(-44, 44, -26, 34, 8, 4), 2.5, here, [circle(-34, -16, 4, 12), circle(34, -16, 4, 12)], 0.5)
-    slab(g, STEEL, [V(p) for p in ((-26, 30), (-10, 30), (-6, 4), (6, 4), (10, 30), (26, 30), (22, -20), (-22, -20))], 2.5, shifted(here, 0, 0, 9), (), 0.5)
-    slab(g, 'steel-zinc-plated', [V(p) for p in ((-14, -8), (8, -10), (14, 6), (4, 20), (-4, 12), (-12, 8))], 4, shifted(here, 0, 0, 4), [circle(0, 0, 4, 12)], 0.6)
-    lathe(g, 'steel-zinc-plated', [(5, 0), (5, 13), (3, 14)], here, 14)
-    for x in (-34, 34):
-        D.bolt(g, here @ V((x, -16, 2.6)), here.to_3x3() @ V((0, 0, 1)), 6)
-    D.body(g, 'paint-black', here, rect(20, 62, 16, 24, 2, 3), 6, 10, 1)
-    put('hood-lock', D.has(g, 'pressing', 'bolt', 'rivets', 'springs'), (0, 742, 2071), out=(0, 0, 0.12))
-    way = [V(p) for p in ((24, 752, 2076), (110, 776, 2062), (330, 780, 2020), (470, 779, 1990), (566, 752, 1932), (662, 752, 1812), (686, 764, 1700), (690, 790, 1560), (688, 916, 1420), (686, 942, 1290), (664, 916, 1180), (628, 838, 1128), (620, 800, 1112), (622, 770, 1086), (606, 660, 1020), (590, 604, 950))]
+    front.lock(sys.modules[__name__])
+    way = [V(p) for p in ((72, 789, 1935), (150, 794, 1932), (260, 789, 1929), (380, 784, 1933), (470, 776, 1940), (566, 752, 1925), (662, 752, 1812), (686, 764, 1700), (690, 790, 1560), (688, 916, 1420), (686, 942, 1290), (664, 916, 1180), (628, 838, 1128), (620, 800, 1112), (622, 770, 1086), (606, 660, 1020), (590, 604, 950))]
     g = tube(Geo(), 'loom-black', way, 3.2, step=16, n=8)
     lathe(g, 'plastic-black', [(5, 0), (6, 4), (6, 22), (4, 26)], bay.toward(way[0], way[1] - way[0]), 14)
     put('hood-lock-cable', D.has(g, 'sleeve', 'ends'), way[5], out=(0.06, 0.05, 0))
-    many('hood-lock-cable-clip', snap, [((330, 774, 2020), (0, -1, 0)), ((680, 764, 1702), (-1, 0, 0)), ((678, 944, 1292), (-1, 0, 0))])
+    many('hood-lock-cable-clip', snap, [((330, 781, 1931), (0, -1, 0)), ((680, 764, 1702), (-1, 0, 0)), ((678, 944, 1292), (-1, 0, 0))])
     c = V((590, 588, 930))
     g = D.body(Geo(), BLACK, facing(c, 'rear'), rect(-26, 26, -20, 20, 4, 4), 0, 26, 2)
     loft(g, BLACK, [[c + V((x, y - 8, -26 - d)) for x, y in ((-20, -4), (20, -4), (20, 4), (-20, 4))] for d in (0, 14, 22)])
     put('hood-lock-lever', D.has(g, 'molding', 'bolt', 'edges'), c, out=(0, 0, -0.08))
     put('hood-lock-cable-grommet', D.has(lathe(Geo(), RUBBER, [(4, -9), (12, -6), (12, -2), (9, 0), (12, 2), (15, 5), (4, 13)], bay.toward((621, 803, 1113), (0, 0.2, 1)), 20), 'folds'), (621, 803, 1113), out=(0, 0, 0.05))
-    put('hood-rod-holder', D.has(block(BLACK, (-250, 790, 1893), (22, 16, 18), 2, 'up'), 'molding', 'clips'), (-250, 790, 1893), out=(0, 0.05, 0))
-    put('hood-rod-grommet', lathe(Geo(), RUBBER, [(4.2, -6), (9, -6), (9, 6), (4.2, 6), (4.2, -6)], facing((-684, 775, 1742), 'right'), 18), (-684, 775, 1742), out=(0, 0.05, 0))
+    put('hood-rod-holder', D.has(block(BLACK, (-132, 806, 1929), (22, 14, 18), 2, 'up'), 'molding', 'clips'), (-132, 806, 1929), out=(0, 0.05, 0))
+    put('hood-rod-grommet', lathe(Geo(), RUBBER, [(4.2, -6), (9, -6), (9, 6), (4.2, 6), (4.2, -6)], facing((-638, 817, 1730), 'right'), 18), (-638, 817, 1730), out=(0, 0.05, 0))
 
 
 def fenders(shell):
@@ -412,7 +379,7 @@ def fenders(shell):
     a = side_[4]
     put('front-fender-cowl-seal', block(FOAM, a + [2, -30, 0], (16, 60, 22), 3, 'up'), a + [2, -30, 0], out=(0, 0.06, 0))
     b = side_[-6]
-    put('front-fender-top-guard', D.has(block(BLACK, b + [-8, -74, -70], (26, 50, 30), 3, 'up'), 'molding', 'ribs', 'clips'), b + [-8, -74, -70], out=(0, 0.08, 0))
+    put('front-fender-top-guard', D.has(block(BLACK, b + [0, -74, -70], (18, 50, 30), 3, 'up'), 'molding', 'ribs', 'clips'), b + [0, -74, -70], out=(0, 0.08, 0))
     q, m, *_ = ring(np.array([[u_at(935, 800), 905]]))
     c = q[0] - m[0] * 14
     put('front-fender-plug', rivet(c, tuple(m[0]), 11), c, out=(0.05, 0, 0))
@@ -430,23 +397,11 @@ def front_end(shell):
         shell.lamp_support(g, flip)
         node(f'radiator-support-side-{hand}', ROOT, car((flip * 620, 712, 1860)), D.has(g, 'pressing', 'beads', 'spots', 'holes'), out=[0.1 * flip, 0.1, 0])
     put('radiator-support-stay', strap(STEEL, [V((398, 640, 2004)), V((398, 630, 1990)), V((398, 300, 1990)), V((398, 290, 2004))], 34, (1, 0, 0), 2, [(1, 0.1), (1, 0.9)]), (398, 465, 1990), out=(0.1, 0, 0))
-    # Between the grille's upper edge and the beam. Its middle is cut out for the lock.
-    g = Geo()
+    front.cover(sys.modules[__name__])
+    front.stops(sys.modules[__name__])
     top = L['hood-front'][np.argsort(L['hood-front'][:, 0])]
-    fore = lambda x: np.interp(abs(x), top[:, 0], top[:, 2]) - 40
-    high = lambda x: np.interp(abs(x), top[:, 0], top[:, 1])
-    rear_ = lambda x: 2046 - 0.00042 * x * x + (46 if abs(x) < 66 else 24)
-    rows = []
-    xs = np.linspace(-440, 440, 45)
-    for x in xs:
-        z0, z1, y1 = rear_(x), fore(x), high(x) - 22
-        rib = 2.2 * (abs((x / 44) % 2 - 1) < 0.35)
-        rows.append([(x, 771 + rib, z0), (x, 775 + rib, z0 + (z1 - z0) * 0.35), (x, (775 + y1) / 2 + rib, z0 + (z1 - z0) * 0.7), (x, y1, z1), (x, y1 - 2.4, z1), (x, (775 + y1) / 2 - 2.4, z0 + (z1 - z0) * 0.7), (x, 772, z0 + (z1 - z0) * 0.35), (x, 768, z0)])
-    ribbon(GRAIN, rows, g)
-    put('front-top-cover', D.has(g, 'molding', 'ribs', 'clips'), (0, 775, 2110), out=(0, 0.2, 0.05))
-    many('front-top-cover-rivet', rivet, both([((x, 773.5, rear_(x) + 12), (0, 1, 0)) for x in (110, 250, 390)]))
     under = lambda x, z: float(hood(np.array([[x, z]], float))[0][0][1]) - 30
-    for name, x, z, foot in (('hood-stop', 470, 1962, 762), ('radiator-support-cushion', 600, 1856, 722)):
+    for name, x, z, foot in (('radiator-support-cushion', 600, 1856, 722),):
         h = max(14, min(under(x, z), foot + 70) - foot)
         g = lathe(Geo(), RUBBER, [(5, -8), (7, -6), (7, 0), (13, 0), (13, 5), (11, 7), (11, h - 4), (9, h - 1), (0.05, h - 1)], facing((x, foot, z), 'up'), 24)
         put(name, D.has(g, 'folds'), (x, foot, z), out=(0, 0.06, 0))
@@ -473,7 +428,7 @@ def shell_things():
     c = q[0] - m[0] * 9
     put('wheel-house-pad', block('foam', c, (74, 62, 5), 1.4, 'left'), c, out=(0.05, 0, 0))
     # A frame with three soft flaps that lean on it.
-    c = V((742, 560, -1905))
+    c = V((742, 560, -2045))
     here = facing(c, 'left', 0)
     g = slab(Geo(), BLACK, rect(-62, 62, -44, 44, 6, 4), 14, here, [rect(-54, -2, -36, 36, 3, 3), rect(2, 54, -36, 36, 3, 3)], 1)
     for x in (-28, 28):
@@ -504,7 +459,7 @@ def mouldings(doors_, tailgate):
     rows = []
     for k, (u, _) in enumerate(lo):
         t = min(1, min(k, 59 - k) / 4)
-        prof = [(272, 0.4), (270, 3.2 * t + 0.6), (262, 4.6 * t + 0.6), (240, 5.4 * t + 0.6), (222, 4.4 * t + 0.6), (214, 1.0), (214, -3)]
+        prof = [(272, 0.4), (270, 3.2 * t + 0.6), (262, 4.6 * t + 0.6), (240, 5.4 * t + 0.6), (222, 4.4 * t + 0.6), (214, 1.0), (214, -3), (216, -3), (216, 0.3), (222, 2.4 * t + 0.4), (240, 3.4 * t + 0.4), (262, 2.6 * t + 0.4)]
         p, n, *_ = ring(np.array([[u, v] for v, _ in prof]))
         rows.append([V(a + b * h) for a, b, (_, h) in zip(p, n, prof)])
     g = loft(Geo(), PAINT, rows)
@@ -584,10 +539,10 @@ def doors_things(on_):
             hang_('corner-foam', block(FOAM, c, (24, 40, 14), 3, 'left'), c, (0.03, 0, 0))
             g, p, n = on_skin('plastic-black-gloss', np.array(low)[2:12] + [0, 34], flat(30, 0.1, 0.45))
             hang_('edge-film', D.has(g, 'print'), p[5], (0.03, 0, 0))
-            tri = np.array([level(lower, 850) + [0, 14], level(lower, 742) + [0, 12], level(upper, 742) + [0, -26]])
+            tri = np.array([level(lower, 838) + [0, 14], level(lower, 748) + [0, 12], level(upper, 748) + [0, -36]])
             p, n, *_ = ring(tri)
             g = Geo()
-            loops = [[V(a - b * d + (p.mean(0) - a) * s) for a, b in zip(p, n)] for d, s in ((14, 0.0), (20, 0.0), (23, 0.06))]
+            loops = [[V(a - b * d + (p.mean(0) - a) * s) for a, b in zip(p, n)] for d, s in ((10, 0.0), (14, 0.0), (16, 0.06))]
             loft(g, GRAIN, loops)
             hang_('mirror-corner', D.has(g, 'molding', 'clips'), p.mean(0) - n.mean(0) * 34)
             uv = [on('door-mid')[k] + [-40, 0] for k in (6, 18, 30)]

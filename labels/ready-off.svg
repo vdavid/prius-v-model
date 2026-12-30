@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 83 53">
+	<metadata>{"what": "On the radiator’s top cover: the READY lamp has to be off before one works under the hood. Six languages", "read": "partly", "source": "This car: engine-bay/this-car-engine-bay-from-above-2026-12-30.jpg, and its lower rows this-car/2023-06-08-engine-bay-and-hood-underside.jpg", "size": "measured in three photos of this car with fitted cameras: 78.5 x 48 within the dark rim, ± 2 mm", "round": 2, "note": "The last two Russian rows are too blurred. In the other small letters, one or two may differ."}</metadata>
+	<rect x="0" y="0" width="83" height="53" fill="#1c1c1e"/>
+	<rect x="2.25" y="2.5" width="78.5" height="48" fill="#f3f3f0"/>
+	<rect x="2.25" y="2.5" width="78.5" height="4.6" fill="#ee6a2c"/>
+	<use href="#alert" x="3.6" y="2.9" width="3.8" height="3.8" style="color:#1a1a1a;--in:#ee6a2c"/>
+	<text x="8.2" y="6.3" font-size="4" class="b" textLength="8.6" lengthAdjust="spacingAndGlyphs">警告</text>
+	<text x="18" y="6.3" font-size="4.3" class="b" textLength="61.5" lengthAdjust="spacingAndGlyphs">WARNING AVERTISSEMENT ОСТОРОЖНО</text>
+	<path d="M2.25 13.2H80.75M2.25 21.8H80.75M2.25 30.4H80.75M2.25 36.6H80.75M2.25 42.6H80.75" fill="none" stroke="#1a1a1a" stroke-width="0.25"/>
+	<g font-size="2.4">
+		<text x="3.2" y="9.7" textLength="76.5" lengthAdjust="spacingAndGlyphs">エンジンルーム内作業時は、メータ内のREADYランプが消灯しているのを確認してください。</text>
+		<text x="3.2" y="12.4" textLength="39" lengthAdjust="spacingAndGlyphs">詳しくはオーナーズマニュアルをご覧ください。</text>
+		<text x="3.2" y="15.8" textLength="74" lengthAdjust="spacingAndGlyphs">TO AVOID INJURY, PLEASE MAKE SURE THAT THE READY LAMP ON</text>
+		<text x="3.2" y="18.4" textLength="76.5" lengthAdjust="spacingAndGlyphs">THE METER IS OFF BEFORE WORKING IN THE ENGINE COMPARTMENT.</text>
+		<text x="3.2" y="21" textLength="41" lengthAdjust="spacingAndGlyphs">SEE OWNER’S MANUAL FOR DETAILS.</text>
+		<text x="3.2" y="24.4" textLength="74" lengthAdjust="spacingAndGlyphs">AFIN D’ÉVITER DE SE BLESSER, PRIÈRE DE S’ASSURER QUE LE TÉMOIN “READY” DU TABLEAU DE</text>
+		<text x="3.2" y="27" textLength="76.5" lengthAdjust="spacingAndGlyphs">BORD EST ÉTEINT AVANT DE PROCÉDER À TOUTE INTERVENTION DANS LE COMPARTIMENT MOTEUR.</text>
+		<text x="3.2" y="29.6" textLength="48" lengthAdjust="spacingAndGlyphs">POUR PLUS DE DÉTAILS, VOIR LE MANUEL DU PROPRIÉTAIRE.</text>
+		<text x="3.2" y="33" class="zh b" textLength="66" lengthAdjust="spacingAndGlyphs">为了避免受伤，在发动机室内作业前，请确定仪表盘上的</text>
+		<text x="3.2" y="35.8" class="zh b" textLength="67" lengthAdjust="spacingAndGlyphs">READY（就绪）灯处于熄灭状态。详细信息请参见用户手册。</text>
+		<text x="3.2" y="39.2" class="b" textLength="64" lengthAdjust="spacingAndGlyphs">為了避免傷害，在引擎室內工作前，請確定儀錶盤上的</text>
+		<text x="3.2" y="42" class="b" textLength="68" lengthAdjust="spacingAndGlyphs">READY（就緒）燈處於熄滅狀態。詳細資訊請參見車主手冊。</text>
+		<text x="3.2" y="45.2" textLength="76.5" lengthAdjust="spacingAndGlyphs">ВО ИЗБЕЖАНИЕ ТРАВМЫ ПЕРЕД РАБОТОЙ В МОТОРНОМ ОТСЕКЕ УБЕДИТЕСЬ В</text>
+	</g>
+	<unread x="3.2" y="46.9" width="70" size="1.5" lines="1"/>
+	<unread x="3.2" y="48.9" width="62" size="1.3" lines="1"/>
+</svg>

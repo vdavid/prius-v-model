@@ -44,8 +44,8 @@
           "part_number": {"value": "16793-28040", "source": "catalog"},
           "catalog_groups": ["16793B"],
           "accuracy": "none",
-          "facts": {"drawing": {"value": "labels/cooling-fan.svg", "source": "photos", "why": "Blurred: nobody could read one"}},
-          "missing": ["A photo of it", "The cover over the radiator that it sits on"]
+          "facts": {"drawing": {"value": "labels/cooling-fan.svg", "source": "this-car", "why": "Read off this car’s own, in five languages"}},
+          "missing": ["A node of its own: it’s part of the cover over the radiators"]
         },
         {
           "id": "tire-pressure-label",

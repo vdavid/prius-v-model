@@ -10,7 +10,7 @@ const [mine, body] = await Promise.all(['outside-fittings', 'body'].map((name) =
 const box = (file, name) => { const { min, max } = file.bounds(name); return { min: min.map((v) => v * 1000), max: max.map((v) => v * 1000) }; };
 
 test('every part has its nodes, and the right side mirrors the left', () => {
-	const plan = readFileSync(join(import.meta.dirname, 'plan.py'), 'utf8');
+	const plan = readFileSync(join(import.meta.dirname, 'fittings_plan.py'), 'utf8');
 	const ids = [...plan.matchAll(/^ {4}\('([a-z-]+)'/gm)].map(([, id]) => id);
 	assert.ok(ids.length > 100);
 	const parts = ['body', 'doors'].flatMap((name) => JSON.parse(readFileSync(join(root, `parts/${name}.json`), 'utf8')).assemblies.flatMap((one) => one.parts ?? []));

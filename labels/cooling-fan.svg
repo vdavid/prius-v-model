@@ -1,6 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 74 30">
-	<metadata>{"what": "On the radiator’s top cover: the fan may start by itself", "read": "unread", "source": "None. A yellow label is there in engine-bay/priusv-lhd-wildsau.jpg, too small to read", "size": "the photo’s share of the cover, ± 15 mm", "number": "16793-28040", "round": 2, "note": "The shop that has a photo of it refuses robots."}</metadata>
-	<rect x="0" y="0" width="74" height="30" fill="#f5bb14"/>
-	<unread x="4" y="7" width="60" size="3.4" lines="1"/>
-	<unread x="4" y="13" width="64" size="2.2" lines="5" step="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 44">
+	<metadata>{"what": "On the radiator’s top cover: the fans may start by themselves, and go on after the car is off. Five languages", "read": "real", "source": "This car: engine-bay/this-car-engine-bay-from-above-2026-12-30.jpg, and its last row this-car/2023-06-08-engine-bay-and-hood-underside.jpg", "size": "measured in three photos of this car with fitted cameras: 79 x 39 within the dark rim, ± 2 mm", "number": "16793-28040", "round": 2, "note": "The small letters are blurred in the photo. Read together with their sense, one or two may differ."}</metadata>
+	<rect x="0" y="0" width="84" height="44" fill="#1c1c1e"/>
+	<rect x="2.5" y="2.5" width="79" height="39" fill="#f3f3f0"/>
+	<rect x="2.5" y="2.5" width="79" height="5.1" fill="#f6c51c"/>
+	<use href="#alert" x="7" y="3.1" width="4" height="4" style="color:#1a1a1a;--in:#f6c51c"/>
+	<text x="13.5" y="6.7" font-size="4.3" class="b" textLength="8" lengthAdjust="spacingAndGlyphs">注意</text>
+	<text x="24.5" y="6.7" font-size="4.6" textLength="46" lengthAdjust="spacingAndGlyphs">CAUTION  ATTENTION</text>
+	<path d="M18.6 7.6L18.6 41.5M2.5 15.2L18.6 15.2M2.5 19.7L18.6 19.7M2.5 29.6L18.6 29.6M2.5 35.6L18.6 35.6" fill="none" stroke="#1a1a1a" stroke-width="0.25"/>
+	<text x="3.5" y="12.6" font-size="2.9" class="b" textLength="14.2" lengthAdjust="spacingAndGlyphs">冷却ファン</text>
+	<text x="3.3" y="18.7" font-size="3" textLength="14.6" lengthAdjust="spacingAndGlyphs">COOLING FANS</text>
+	<text x="3.3" y="26" font-size="3" textLength="14.6" lengthAdjust="spacingAndGlyphs">VENTILATEURS</text>
+	<text x="4" y="33.8" font-size="2.9" class="zh b" textLength="12.6" lengthAdjust="spacingAndGlyphs">冷却风扇</text>
+	<text x="4" y="39.8" font-size="2.9" class="b" textLength="12.6" lengthAdjust="spacingAndGlyphs">冷卻風扇</text>
+	<g font-size="2.35">
+		<text x="19.2" y="10" textLength="51" lengthAdjust="spacingAndGlyphs">回転部に手を入れないでください。イグニッションON時は</text>
+		<text x="19.2" y="12.6" textLength="61.5" lengthAdjust="spacingAndGlyphs">ファンは自動的に回ることがあります。イグニッションOFF後も</text>
+		<text x="19.2" y="15.1" textLength="43.5" lengthAdjust="spacingAndGlyphs">ファンはしばらく回り続けることがあります。</text>
+		<text x="19.2" y="17.7" textLength="61.5" lengthAdjust="spacingAndGlyphs">TO AVOID INJURY, KEEP HANDS CLEAR. FANS MAY START AUTOMATICALLY WHEN IGNITION</text>
+		<text x="19.2" y="20.2" textLength="53" lengthAdjust="spacingAndGlyphs">IS ON AND MAY KEEP ROTATING FOR A WHILE EVEN AFTER IGNITION IS OFF.</text>
+		<text x="19.2" y="23.3" textLength="57" lengthAdjust="spacingAndGlyphs">POUR ÉVITER DES BLESSURES, N’APPROCHEZ PAS VOS MAINS DES VENTILATEURS. LES</text>
+		<text x="19.2" y="26" textLength="61.5" lengthAdjust="spacingAndGlyphs">VENTILATEURS RISQUENT DE DÉMARRER AUTOMATIQUEMENT QUAND LE CONTACT EST MIS ET</text>
+		<text x="19.2" y="28.7" textLength="60" lengthAdjust="spacingAndGlyphs">PEUVENT MÊME FONCTIONNER PENDANT UN MOMENT APRÈS QU’ON A COUPÉ LE CONTACT.</text>
+		<text x="19.2" y="31.8" class="zh" textLength="61.5" lengthAdjust="spacingAndGlyphs">为避免伤害，请勿将手靠近。点火开关转到ON时，风扇可能自动开始运转。</text>
+		<text x="19.2" y="34.4" class="zh" textLength="48" lengthAdjust="spacingAndGlyphs">即使点火开关转到OFF，风扇仍可能在短时间内持续运转。</text>
+		<text x="19.2" y="37.4" textLength="50" lengthAdjust="spacingAndGlyphs">為了避免傷害，請將雙手遠離風扇。當開啟點火開關後，</text>
+		<text x="19.2" y="40.2" textLength="61.5" lengthAdjust="spacingAndGlyphs">風扇可能自動啟動，即使關閉點火開關後，風扇也會運轉一段時間。</text>
+	</g>
 </svg>
