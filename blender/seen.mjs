@@ -18,6 +18,15 @@ import { follow } from './couplings.mjs';
 import { motions, nodesOf, poseOf, readId } from './motions.mjs';
 
 const root = join(import.meta.dirname, '..');
+/** What one is meant to see on the closed car, for `--closed`. What else shows past a panel's edge or through it is listed. */
+const OUTSIDE = new RegExp(`^(look-)?(${[
+	'body$|front-door-(left|right)|rear-door-(left|right)|front-fender-(left|right)|hood|side-panel|roof|windshield|rear-window|quarter-window|quarter-film|front-pane|tailgate(-garnish.*|-opener.*|-sill.*)?$|spoiler|fuel-lid',
+	'front-bumper|rear-bumper|front-lower|rear-lower|rear-panel-strip|front-lip|front-slot|front-emblem|rear-emblem|name-badge|hybrid-badge|grille|rocker-molding|roof-molding|.*-edge-film|.*belt-molding|.*pillar-trim|.*corner-trim|.*dark-tape|.*glass-run',
+	'.*-door-handle|mirror-(housing|foot|glass|turn-signal|cover)|wiper-|rear-wiper|antenna(-fin|-base)?$|cowl-(louver|side-cover)|front-fender-cowl-seal|headlamp-(cover|lens|projector|turn)|front-headlamp|tail-lamp|rear-fog|reversing-lamp|rear-reflector|front-fog|daytime|lamp-service-lid',
+	'license-plate|plate-holder|key-antenna-outside|.*door-window|washer-nozzle|hood-seal',
+	// Below and behind the wheels one sees into the arches and under the car.
+	'tire|rim|wheel-|.*wheel-liner|.*wheel-deflector|.*brake|.*caliper|.*pad-|.*axle|.*damper|.*spring|front-strut|front-hub|.*wheel-nut|front-knuckle|.*under-cover|tail-pipe|muffler|front-subframe|.*rear-axle.*|parking-|tool-holder|condenser|radiator|front-air-frame|front-tie|front-stabilizer|front-lower-arm',
+].join('|')})`);
 
 const HOOD = { 'hood-turn': 66, 'hood-prop-rod-turn': 96 };
 const BOOT = { 'tailgate-turn': 80 };
@@ -45,6 +54,11 @@ export const VIEWS = [
 	{ name: 'on a lift, under the front', from: [0, -1.1, 1.4], at: [0, 0.3, 1.35], up: [0, 0, 1], fov: 75, weight: 1 },
 	{ name: 'on a lift, under the middle', from: [0, -1.1, 0], at: [0, 0.3, 0], up: [0, 0, 1], fov: 75, weight: 0.7 },
 	{ name: 'on a lift, under the rear', from: [0, -1.1, -1.5], at: [0, 0.3, -1.5], up: [0, 0, 1], fov: 75, weight: 0.7 }
+];
+/** The closed car from close by, all around and at each corner: for `--closed`. */
+export const AROUND = [
+	...[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].flatMap((turn) => [0.5, 1.2, 2.4].map((y) => ({ name: `${turn}° at ${y} m`, from: [4.6 * Math.sin((turn * Math.PI) / 180), y, 5.4 * Math.cos((turn * Math.PI) / 180)], at: [0, 0.75, 0], fov: 46 }))),
+	...[[0.75, 0.75, 1.95], [0.95, 1.02, 0.85], [0.85, 0.8, 0.3], [0.8, 0.8, -0.8], [0.75, 0.9, -1.95], [0, 0.95, 1.4], [0, 1.4, -1.9]].flatMap(([x, y, z]) => [[1.1, 0.5, 0.9], [1.3, 0.1, 0], [1.1, 0.5, -0.9]].map(([a, b, c]) => ({ name: `near ${x}, ${y}, ${z}`, from: [x + a, y + b, z + c], at: [x, y, z], fov: 40 }))),
 ];
 const GRADES = { 'like-photo': 0.02, good: 0.15, plain: 0.7, wrong: 1.2 };
 
@@ -153,6 +167,52 @@ window.look = ({ from, at, up = [0, 1, 0], fov, pose, winter }, picture) => {
 	}
 	return { sums, shot };
 };
+/** What shows in front, by node: how many pixels, and where the middle one of them is, in the car's mm. */
+window.front = (view, outside, picture) => {
+	window.look({ ...view, pose: {} }, false);
+	const meant = new RegExp(outside);
+	const camera = new T.PerspectiveCamera(view.fov, wide / tall, 0.05, 40);
+	camera.position.set(...view.from);
+	camera.lookAt(...view.at);
+	camera.updateMatrixWorld();
+	const nodes = [], colors = [];
+	car.traverse((node) => {
+		if (!node.isMesh || node.isInstancedMesh) return;
+		nodes.push(node);
+		colors.push(node.material.color.clone());
+		node.material.color.setRGB((nodes.length & 255) / 255, (nodes.length >> 8) / 255, 1);
+	});
+	renderer.render(scene, camera);
+	const gl = renderer.getContext(), pixels = new Uint8Array(wide * tall * 4), at = {};
+	gl.readPixels(0, 0, wide, tall, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+	for (let i = 0; i < pixels.length; i += 4) if (pixels[i + 2] > 128 && pixels[i] + pixels[i + 1]) (at[pixels[i] + pixels[i + 1] * 256] ??= []).push(i / 4);
+	nodes.forEach((node, k) => node.material.color.copy(colors[k]));
+	let shot = null;
+	if (picture) {
+		const inner = (node) => { for (let up = node; up && up !== car; up = up.parent) if (meant.test(up.name)) return false; return true; };
+		car.traverse((node) => { if (node.isMesh && !node.isInstancedMesh && !inner(node)) node.material = node.userData.real; else if (node.isMesh && !node.isInstancedMesh) { node.userData.old = node.material.color.clone(); node.material.color.set('#ff00ff'); } });
+		scene.background = new T.Color('#8d9093');
+		const light = new T.HemisphereLight(0xffffff, 0x777777, 4);
+		scene.add(light);
+		renderer.render(scene, camera);
+		scene.remove(light);
+		shot = c.toDataURL('image/webp', 0.8).split(',')[1];
+		car.traverse((node) => { if (node.isMesh && node.userData.old) { node.material.color.copy(node.userData.old); node.userData.old = null; } });
+	}
+	const ray = new T.Raycaster();
+	const parts = Object.entries(at).map(([k, list]) => {
+		const node = nodes[k - 1], i = list[list.length >> 1];
+		if (!node) return null;
+		ray.setFromCamera(new T.Vector2((((i % wide) + 0.5) / wide) * 2 - 1, ((Math.floor(i / wide) + 0.5) / tall) * 2 - 1), camera);
+		const hit = ray.intersectObject(node, false)[0];
+		let up = node;
+		const above = [];
+		while (up && up !== car) { above.push(up.name); up = up.parent; }
+		const color = node.userData.real.color, light = Math.round(100 * Math.max(color.r, color.g, color.b));
+		return { name: above[0].replace(/_\d+$/, ''), above, material: node.userData.real.name, light, count: list.length, place: hit?.point.toArray().map((v) => Math.round(v * 1000)) };
+	}).filter(Boolean);
+	return { parts, shot };
+};
 window.ready = true;
 </script>`;
 
@@ -177,6 +237,23 @@ async function main() {
 	await withPage(page, urls, async (tab) => {
 		const { lost } = await tab.evaluate((...given) => window.build(...given), files.map(({ name, url }) => ({ name, url })), [...joins], battery, owners);
 		if (lost.length) console.log('Not joined, since a node is missing:', lost.join(', '));
+		if (process.argv.includes('--closed')) {
+			const found = {};
+			for (const [k, view] of AROUND.entries()) {
+				const { parts, shot } = await tab.evaluate((v, o, p) => window.front(v, o, p), view, OUTSIDE.source, pictures);
+				if (shot) writeFileSync(join(outdir, `closed-${k}.webp`), Buffer.from(shot, 'base64'));
+				for (const one of parts) {
+				if (one.above.some((name) => OUTSIDE.test(name))) continue;
+				const all = (found[one.name] ??= { count: 0, views: 0, most: 0 });
+				all.count += one.count; all.views++;
+				if (one.count > all.most) Object.assign(all, { most: one.count, view: view.name, place: one.place, material: one.material, light: one.light });
+				}
+			}
+			const list = Object.entries(found).sort((a, b) => b[1].most - a[1].most);
+			for (const [name, one] of list) console.log(`${String(one.most).padStart(6)} px  ${name} (${one.material}, ${one.light}% light), at (${one.place}), from ${one.view}, in ${one.views} views`);
+			console.log(`${list.length} parts of the inside show on the closed car`);
+			process.exit(0);
+		}
 		for (const view of VIEWS) {
 			const { sums, shot } = await tab.evaluate((v, p) => window.look(v, p), { ...view, pose: posed(view.pose ?? {}) }, pictures);
 			seen.push(sums);
