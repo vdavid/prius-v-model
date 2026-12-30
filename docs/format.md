@@ -18,6 +18,8 @@
 ## Part
 
 - `id`: unique in the whole list, lowercase with dashes. Ours, never the catalog's.
+- `kind`: one of the 20 families of [factory.md](factory.md). `factory/kinds.json` says what every real part of it has, and `go run ./cmd/parts looks -fill-kinds` guesses it from the name.
+- `look`: how real it looks beside a photo: `grade`, `by`, `photo`, `view`, `crop`, `without`, `why`. Only written by `go run ./cmd/parts looks -set`: [looks.md](looks.md).
 - `name`: our own plain English. `parent`: an assembly or another part.
 - `quantity`: a fact, on the whole car. The catalog has no quantities, so it takes another source.
 - `applies`: a fact with `yes`, `no`, or `unknown`, and always a `why`.

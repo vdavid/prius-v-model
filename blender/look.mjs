@@ -59,9 +59,6 @@ async function fileOf(part) {
 /** A part alone, from a side: what isn't it is hidden, and the camera stands so that it fills the picture. */
 async function alone(file, part, [around, up, roll]) {
 	const { nodes, bounds } = await open(file);
-	const mine = new Set();
-	const take = (node) => { mine.add(node.getName()); node.listChildren().forEach(take); };
-	part.nodes.forEach((name) => nodes.has(name) && take(nodes.get(name)));
 	const box = { min: [9, 9, 9], max: [-9, -9, -9] };
 	for (const name of part.nodes) {
 		if (!nodes.has(name)) continue;
@@ -73,8 +70,7 @@ async function alone(file, part, [around, up, roll]) {
 	const [a, b] = [(around * Math.PI) / 180, (up * Math.PI) / 180];
 	const far = radius / Math.sin((12.5 * Math.PI) / 180) / 1.12;
 	const from = [at[0] + far * Math.sin(a) * Math.cos(b), at[1] + far * Math.sin(b), at[2] + far * Math.cos(a) * Math.cos(b)];
-	const hide = [...nodes].filter(([name, node]) => name && (node.getMesh() || node.getExtras().shape) && !mine.has(name)).map(([name]) => name);
-	return { from, at, roll: ((roll ?? 0) * Math.PI) / 180, fov: 25, width: 900, height: 720, hide, ground: false };
+	return { from, at, roll: ((roll ?? 0) * Math.PI) / 180, fov: 25, width: 900, height: 720, only: part.nodes, ground: false };
 }
 
 const cameras = {};
@@ -133,8 +129,7 @@ async function main() {
 				writeFileSync(before, execFileSync('git', ['show', `HEAD:${relative(root, file)}`], { cwd: root, maxBuffer: 1e9 }));
 				temporary.push(before);
 			}
-			const { nodes } = await open(before);
-			cells.push({ url: add(before, { ...shot, hide: (shot.hide ?? []).filter((name) => nodes.has(name)) }), crop: camera ? crop : undefined, name: 'before' });
+			cells.push({ url: add(before, shot), crop: camera ? crop : undefined, name: 'before' });
 		}
 		rows.push({ title: part.id, cells });
 	}

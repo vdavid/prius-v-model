@@ -45,12 +45,12 @@ test("the plug's lever turns around its pins", () => {
 	assert.equal(motions().get('service-plug-lever-turn').node, 'service-plug-handle');
 	assert.deepEqual(badJoints(nodes), []);
 	assert.equal(lever.getParentNode().getName(), 'service-plug', 'it comes along when the plug is pulled');
-	// The pins stick out on both sides, 6.5 mm around the origin, and nothing of the lever is further forward or lower.
+	// The pins are in the middle of both arms, which reach 12 mm below and 9 mm in front of them.
 	const [x, y, z] = lever.getWorldTranslation();
 	const { min, max } = bounds('service-plug-handle');
 	near(((min[0] + max[0]) / 2 - x) * 1000, 0, 0.2);
-	near((y - min[1]) * 1000, 6.5, 0.6);
-	near((max[2] - z) * 1000, 7, 0.6);
+	near((y - min[1]) * 1000, 12, 0.6);
+	near((max[2] - z) * 1000, 9, 0.6);
 });
 
 test('the nodes that the parts list names are in the file', () => {

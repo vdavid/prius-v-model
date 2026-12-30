@@ -82,6 +82,7 @@
           },
           "nodes": ["tire-summer-front", "tire-summer-rear"],
           "accuracy": "shaped",
+          "look": {"without": {"casting": "rubber: its tread and lettering are its details", "machined": "rubber"}},
           "missing": ["The tread: its rows and cuts follow a photo of another size, and their number around the tire is a guess"]
         },
         {

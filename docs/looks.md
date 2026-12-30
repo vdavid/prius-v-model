@@ -20,3 +20,53 @@ A part can have the right size and still look like a toy: a cable without ribs, 
 **Geometry where it shows in the outline, a texture where it doesn't.** Ribs of a sleeve near the eye are geometry, tape is a texture, and so are the ribs of a sleeve in the far corner. Equal pieces share one mesh (`mesh_of`), and all parts share one copy of each texture.
 
 **Sizes of details** are on top of `details.py`: from standards and makers where there are any, or counted in photos.
+
+## Photos
+
+1. **`go run ./cmd/source number <number or part id> …`** fetches up to three sellers' photos of the used part into `private/photos/by-number/<number>/`, with their source. It reads `autoparts-24.com`, and remembers what isn't for sale there. Hybrid parts and bare covers seldom are.
+2. **Nothing there?** An image search by number, then `go run ./cmd/source photo <assembly> <name> <picture> <page>`. Photos for an assembly that we have already show most of its parts: name a `crop`. Sites that refused us are in [sources.md](sources.md), "Photos of parts".
+3. **Never commit one**, and never copy a label's text or a logo off it.
+
+## The look check
+
+`node blender/look.mjs <assembly or part>` puts each part's photo beside our model from the same angle, into `private/compare/looks/`. `--before HEAD` adds how it looked at the last commit.
+
+- Write the photo down: `go run ./cmd/parts looks -set service-plug -photo by-number/G3834-48010/c-1.jpg -view 200,40,0`. `view` is where the photo was taken from: degrees around from the car's front to its left, degrees up, and roll. `node blender/look.mjs <part> --angles` draws 16 sides to pick from.
+- A photo whose points or camera are in the assembly's `photos.mjs` needs no `view`.
+- `-crop left,top,width,height` cuts the part out of a photo that shows more.
+
+## The grade
+
+`look` in the parts list. It says nothing about size, and `parts status` counts it apart.
+
+- **`like-photo`**: beside a photo of this part number or its twin, the shape and every detail over 1% of the part's length are there. One has to search for differences.
+- **`good`**: the right shape, with all details of its kind. What differs is small, and `why` names it.
+- **`plain`**: one sees what it is, but it's simpler than the real one, or a clear feature is missing or in the wrong place.
+- **`wrong`**: it doesn't look like the photo.
+- No grade: nobody compared it.
+
+`like-photo` and `good` need a photo. **Whoever built a part may only give a first grade (`-by builder`), never `like-photo`, and it isn't final.** `parts looks` says when a model changed after it was graded.
+
+### For the one who reviews
+
+You didn't build it. You look for what's wrong, and when in doubt, you take the lower grade.
+
+1. Run `node blender/look.mjs <assembly>`, and look at each row at full size.
+2. For each part, in this order: is the **outline** the same? Are its **big features** all there, in the right number and place (fields, ribs, openings, feet)? The **details of its kind** (`factory/kinds.json`)? Is each **detail the right size** beside the part, such as a bolt's head or the pitch of ribs? **Color and gloss**, aside from dirt and light?
+3. Name the three clearest differences. None over 1% of its length: `like-photo`. Only small ones: `good`. One that you see at arm's length: `plain`.
+4. Is the photo too blurred, from another angle, or of another part? Say so, and don't grade.
+5. `go run ./cmd/parts looks -set <part> -by review -grade plain -why "the three differences"`.
+
+## What to redo first
+
+[redo.md](redo.md), written by `node blender/seen.mjs`: how much of a part shows, times how much its place is looked at, times how plain it is. Run it again after you redid something.
+
+**When you redo one**: photos first, then its kind's details, then one look check with `--before HEAD`. Id, node names, pivots, motion, and place stay. **Look at the photos before you trust the old shape**: the battery's service plug was a block, and three sellers' photos showed two sockets on a bridge.
+
+## What the battery taught
+
+- **The details alone did half of it.** Sleeves, plugs, marked bolts with a dab of paint, and stickers with word-sized bars made it look real at once. The other half was shape: a field with ribs across it in place of three fields, notches that run over the edge.
+- **Coarse is worse than smooth.** Its first sleeve had ribs twice as far apart as real ones and hardly any depth, so it looked like a mistake. Count ribs in a photo.
+- **A grain that shows from 1 m is too strong.** Die-cast lids are nearly smooth.
+- **Flat light hides details.** The studio is even and gray, a garage has dark and bright sides. So a photo always has more contrast, and that's no reason to change a color.
+- What it costs: 59,000 to 179,000 triangles, and 304 to 954 KB. A quarter of that are sleeves near the eye: use `near=False` for what's long or hidden.

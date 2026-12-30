@@ -95,11 +95,19 @@ func read(file string, out map[string]Node) error {
 		if n.Extras.Shape != "" {
 			node.Details = append(node.Details, "shape")
 		}
+		meshes := []*int{n.Mesh}
 		for _, c := range n.Children {
-			node.Children = append(node.Children, gltf.Nodes[c].Name)
+			if child := gltf.Nodes[c]; child.Name != "" {
+				node.Children = append(node.Children, child.Name)
+			} else {
+				meshes = append(meshes, child.Mesh) // packing moves a mesh into a child without a name
+			}
 		}
-		if n.Mesh != nil {
-			for _, p := range gltf.Meshes[*n.Mesh].Primitives {
+		for _, mesh := range meshes {
+			if mesh == nil {
+				continue
+			}
+			for _, p := range gltf.Meshes[*mesh].Primitives {
 				if p.Indices != nil {
 					node.Triangles += gltf.Accessors[*p.Indices].Count / 3
 				}
@@ -120,6 +128,7 @@ type Finding struct {
 	Asked     int      // how many groups its kind needs
 	Triangles int
 	Stale     bool // the model changed after it was graded
+	Old       bool // its file was built before models noted their details, so nothing can be said
 }
 
 // Look compares every modeled part with what its kind needs. Nodes of other parts below a part's node don't count for it.
@@ -130,6 +139,12 @@ func Look(list *partslist.List, kinds map[string]Kind, nodes map[string]Node) []
 			owner[n] = p.ID
 		}
 	})
+	noted := map[string]bool{}
+	for _, n := range nodes {
+		if slices.ContainsFunc(n.Details, func(d string) bool { return d != "shape" }) {
+			noted[n.File] = true
+		}
+	}
 	var out []Finding
 	list.Parts(func(a partslist.Assembly, p partslist.Part) {
 		if len(p.Nodes) == 0 {
@@ -167,6 +182,10 @@ func Look(list *partslist.List, kinds map[string]Kind, nodes map[string]Node) []
 		if p.Look != nil {
 			without = p.Look.Without
 			f.Stale = p.Look.Triangles != 0 && p.Look.Triangles != f.Triangles
+		}
+		if f.Old = !noted[f.File]; f.Old {
+			out = append(out, f)
+			return
 		}
 		for _, group := range kinds[p.Kind].Needs {
 			f.Asked++

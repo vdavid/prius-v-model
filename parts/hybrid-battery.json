@@ -50,6 +50,7 @@
           },
           "nodes": ["battery"],
           "accuracy": "shaped",
+          "look": {"photo": "hybrid-battery/06-left-side.jpg", "crop": [80, 360, 1520, 740], "without": {"plug": "its plugs are parts of their own"}},
           "missing": ["Where it sits in the car, against the floor and the seats"]
         },
         {
@@ -124,6 +125,7 @@
             "cell-8-7"
           ],
           "accuracy": "shaped",
+          "look": {"without": {"bolt": "held by the frames", "casting": "a drawn can", "plug": "terminals only", "sticker": "no photo of a bare cell"}},
           "missing": ["A photo of a bare cell: its lid, terminals, and vent are guessed", "Which block sits where"]
         },
         {
@@ -136,6 +138,7 @@
           "part_number": {"value": "G3834-48010", "source": "catalog"},
           "nodes": ["service-plug"],
           "accuracy": "rough",
+          "look": {"photo": "by-number/G3834-48010/c-1.jpg", "view": [200, 40, 0], "without": {"bolt": "it snaps in, photos of three used ones"}},
           "missing": ["How far it slides before it comes out"],
           "note": "It cuts the high voltage. The real one slides a bit forward before it pulls out, which isn’t modeled."
         },
@@ -148,6 +151,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["service-plug-handle"],
           "accuracy": "rough",
+          "look": {"photo": "by-number/G3834-48010/c-2.jpg", "view": [110, -25, 0]},
           "missing": ["How far it turns"],
           "motion": [
             {
@@ -163,13 +167,14 @@
         {
           "id": "battery-junction-block",
           "name": "High-voltage junction block, with the relays",
-          "kind": "wires-and-connectors",
+          "kind": "sealed-units",
           "parent": "hybrid-battery-pack",
           "quantity": {"value": 1, "source": "reasoning", "why": "One of each, from what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G92Z0-47030", "source": "catalog"},
           "nodes": ["relays"],
-          "accuracy": "rough"
+          "accuracy": "rough",
+          "look": {"photo": "hybrid-battery/12-front-open-right.jpg", "view": [330, 25, 0], "crop": [560, 320, 330, 420]}
         },
         {
           "id": "battery-voltage-sensor",
@@ -180,7 +185,8 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "89806-47010", "source": "catalog"},
           "nodes": ["ecu"],
-          "accuracy": "rough"
+          "accuracy": "rough",
+          "look": {"photo": "hybrid-battery/11-front-open-left.jpg", "view": [70, 25, 0], "crop": [80, 430, 460, 260]}
         },
         {
           "id": "battery-pack-wire",
@@ -192,6 +198,7 @@
           "part_number": {"value": "G92X2-47031", "source": "catalog"},
           "nodes": ["wiring"],
           "accuracy": "rough",
+          "look": {"photo": "hybrid-battery/11-front-open-left.jpg", "view": [65, 25, 0], "crop": [260, 110, 520, 400]},
           "missing": ["Where the cables go below the upper stack"]
         },
         {
@@ -203,7 +210,8 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G920Q-47030", "source": "catalog"},
           "nodes": ["case-front"],
-          "accuracy": "shaped"
+          "accuracy": "shaped",
+          "look": {"photo": "hybrid-battery/08-top-front.jpg", "view": [0, 50, 0], "crop": [540, 640, 400, 520]}
         },
         {
           "id": "battery-shield-2",
@@ -326,6 +334,7 @@
           "part_number": {"value": "G92F1-47020", "source": "catalog"},
           "nodes": ["duct-left"],
           "accuracy": "rough",
+          "look": {"photo": "hybrid-battery/10-rear-ducts.jpg", "view": [140, 25, 0], "crop": [700, 300, 190, 440]},
           "missing": ["Whether it’s really the left one"]
         }
       ]

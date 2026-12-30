@@ -7,7 +7,7 @@ The guide for whoever builds the next one. **You make it better before you finis
 David's rule:
 
 1. **Where a standard or published sizes exist, go for `exact` or `sized` right away.**
-2. **The rest gets one quick version**, good enough to see, understand, and maintain the car. Don't polish it by eye.
+2. **The rest gets one version, whose sizes nobody polishes by eye.** But details that every real part of its kind has are part of that first version, and they come from the library, in one line each: ribs of a sleeve, clamps, clips, beads, welds, marked bolts. [looks.md](looks.md).
 3. **Replace it only when there's a real source.** Nobody will scan or measure a part, so don't plan on it. A swapped shape keeps the part's id, node name, pivot, motion, and place.
 
 Bolts, nuts, clips, and seals may already have a shape: `go run ./cmd/factory shapes -why`, and [factory.md](factory.md). Use it by its id, and don't draw your own.
@@ -23,7 +23,8 @@ Bolts, nuts, clips, and seals may already have a shape: `go run ./cmd/factory sh
 7. **Write down motion and removal**: what moves against what, around which axis, how far, and what drives it. Then what comes off first, and which bolts hold it.
 8. **`go run ./cmd/parts check`**, then commit, before you model. Changed the list by script? `go run ./cmd/parts fmt parts/<system>.json` lays it out as before.
 9. **Place it by [the frame](../frame/CLAUDE.md)**: `go run ./cmd/frame list <region>`. Add the points you need, and better ones that you find. Then **model it** by [modeling.md](modeling.md). Set `nodes` and an honest `accuracy`.
-10. **`check` and `status` again**, commit, push, and report the numbers before and after.
+10. **How real does it look?** `go run ./cmd/parts looks <assembly>` lists what your parts lack, and `node blender/look.mjs <assembly>` puts photos beside them. [looks.md](looks.md).
+11. **`check` and `status` again**, commit, push, and report the numbers before and after.
 
 ## What to watch for
 

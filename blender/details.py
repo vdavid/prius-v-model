@@ -372,11 +372,11 @@ def hexhead(geo, place, wrench, high, flange=0, grade='8T', mat='steel-zinc-plat
 def bolt(geo, at, way, size=6, grade='8T', washer=True, stud=0, dab=None, turn=0.0):
     """
     A bolt's head by its thread `size` (M5 to M14), or with `stud` a nut on a stud that stands up by that many mm. `dab`: the material of the paint
-    stroke that a worker leaves after tightening: many have it. For bolts that a guide undoes, use the shared library (kit.standard).
+    stroke that a worker leaves after tightening: many have it. `washer` may be its diameter in mm. For bolts that a guide undoes, use the shared library (kit.standard).
     """
     wrench, high = {5: (8, 4), 6: (10, 5), 8: (12, 6.5), 10: (14, 8), 12: (17, 9.5), 14: (19, 11)}[size]
     place = facing(at, way) @ Matrix.Rotation(turn or (sum(Vector(at)) * 0.37) % 1.05, 4, 'Z')
-    hexhead(geo, place, wrench, high, size * 2.4 if washer else 0, '4T' if stud else grade)
+    hexhead(geo, place, wrench, high, 0 if not washer else size * 2.4 if washer is True else washer, '4T' if stud else grade)
     if stud:
         rings = [(size / 2, high - 0.5)]
         while rings[-1][1] < stud - 1.5:

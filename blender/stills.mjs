@@ -5,7 +5,7 @@
  *   node blender/stills.mjs hybrid-battery nose rear    # only these, bigger
  *
  * The single pictures go to blender/.out/<assembly>/ (not in git). The shots are in assemblies/<assembly>/shots.mjs, `SHOTS`:
- * `{ name, from, at?, roll? (radians), fov?, hide?: [nodes], fade?: { node: opacity }, apart?: 0..1, color?: { node: color },
+ * `{ name, from, at?, roll? (radians), fov?, hide?: [nodes], only?: [nodes] (alone, without all others), fade?: { node: opacity }, apart?: 0..1, color?: { node: color },
  * joints?: { joint id: deg or mm } (from the parts list; what's coupled to them follows), width?, height?, background?, place?: 'studio' | 'outdoor', light?: true
  * (the phone's materials), takeOff?: [parts] (held beside their place, and what comes off before them is gone), alsoOff?: [parts],
  * cut?: [{ nodes: [nodes], away: [[x, y, z, d], …] }] (cut open: what's in front of all these planes, x·X + y·Y + z·Z > d, is gone, and cut metal is one flat color),
@@ -50,7 +50,7 @@ const kept = [];
 const joined = {};
 const joins = await (await fetch('/joins.json')).json();
 const encode = async (canvas) => new Uint8Array(await (await canvas.convertToBlob({ type: 'image/webp', quality: 0.9 })).arrayBuffer()).toBase64();
-window.shoot = async ({ name, from, at = [0, 0, 0], roll = 0, fov = 26, hide = [], fade = {}, apart = 0, color = {}, pose = {}, out = {}, right = null, width = 1100, height = 700, background = '#8d9093', place = 'studio', light: isLight = false, ground = true, material = {}, zebra = false, cut = [], with: others = [] }) => {
+window.shoot = async ({ name, from, at = [0, 0, 0], roll = 0, fov = 26, hide = [], only = null, fade = {}, apart = 0, color = {}, pose = {}, out = {}, right = null, width = 1100, height = 700, background = '#8d9093', place = 'studio', light: isLight = false, ground = true, material = {}, zebra = false, cut = [], with: others = [] }) => {
 	const pack = clone(file.scene);
 	// Other assemblies hang on this one where its joins.json says.
 	for (const name of others) {
@@ -96,6 +96,14 @@ window.shoot = async ({ name, from, at = [0, 0, 0], roll = 0, fov = 26, hide = [
 		}
 	}
 	if (hardware) attach(T, pack, hardware);
+	if (only) {
+		const kept = new Set(only);
+		pack.traverse((node) => {
+			let up = node;
+			while (up && !kept.has(up.name)) up = up.parent;
+			if (node.isMesh && !up) node.visible = false;
+		});
+	}
 	const each = (one, change) => find(pack, one).traverse((node) => node.isMesh && change((node.material = node.material.clone())));
 	for (const [one, opacity] of Object.entries(fade)) each(one, (m) => Object.assign(m, { transparent: true, opacity, depthWrite: false }));
 	for (const [one, value] of Object.entries(color)) each(one, (m) => (m.color.set(value), (m.metalness = 0.2)));

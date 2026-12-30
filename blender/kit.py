@@ -723,7 +723,7 @@ def mesh_of(name, geo, origin, aim=None):
         mesh.uv_layers.new(name='grain').data.foreach_set('uv', lay(geo))
     mesh.normals_split_custom_set([back @ Vector((-n.y, n.x, n.z)) for face in geo.normals for n in face])
     mesh.update()
-    detailed[mesh.name] = geo.details | ({'machined'} if any(m.endswith('-machined') for m in used) else set())
+    detailed[mesh.name] = geo.details | ({'machined'} if any(m.endswith('-machined') for m in used) else set()) | ({'weave'} if {'carpet-black', 'belt-webbing'} & set(used) else set())
     return mesh
 
 

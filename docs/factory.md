@@ -5,7 +5,7 @@ How a part number becomes a shape at its place, for a car with thousands of part
 ## The rule (David, 2026-12-30)
 
 1. **Where a standard or published sizes exist, go for `exact` or `sized` right away.**
-2. **Everything else gets one quick version**, good enough to see, understand, and maintain the car. Never polish it by eye.
+2. **Everything else gets one version**, good enough to see, understand, and maintain the car. Never polish its sizes by eye. Details that every real part of its kind has belong to it, from the library: [looks.md](looks.md).
 3. **Replace that only when there's a real source**: a standard, a maker's drawing or size, or a CAD file or scan by others. For private use any of those will do, whatever its license: keep it out of git, with a record of its license ([imports.md](imports.md)).
 
 Nobody will scan or measure a part, so no plan may count on that.

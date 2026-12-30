@@ -15,6 +15,7 @@ A parts list and a 3D model of a 2019 Toyota Prius Plus (ZVW40, seven seats, lit
 **Read [docs/workflow.md](docs/workflow.md) before you build an assembly.** Then what you need of:
 
 - [docs/plan.md](docs/plan.md): the order of work, who can work in parallel, and what's worth paying for
+- [docs/looks.md](docs/looks.md): **how a part gets to look real**: the library of details, photos by number, the look check, and grades. [docs/redo.md](docs/redo.md): what to redo first
 - [docs/factory.md](docs/factory.md): making many parts without an agent each: families, shapes from part numbers, places from contacts, and what the files weigh
 - [docs/questions-for-toyota-tech.md](docs/questions-for-toyota-tech.md): what to look up if David ever buys a day at Toyota's site
 - [docs/this-car.md](docs/this-car.md): exactly which car it is: equipment, wheels, replaced parts, what's still open

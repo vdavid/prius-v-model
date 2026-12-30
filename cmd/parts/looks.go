@@ -1,10 +1,12 @@
 package main
 
 import (
+	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
 	"io"
+	"maps"
 	"os"
 	"path/filepath"
 	"slices"
@@ -81,6 +83,7 @@ func runLooks(args []string) error {
 	crop := fs.String("crop", "", "with -set: left,top,width,height in the photo's pixels")
 	why := fs.String("why", "", "with -set: what still differs")
 	without := fs.String("without", "", "with -set: detail=how we know that this part has none")
+	asJSON := fs.Bool("json", false, "print all modeled parts as JSON, for blender/seen.mjs")
 	all := fs.Bool("all", false, "also parts that lack nothing")
 	if err := fs.Parse(args); err != nil {
 		return err
@@ -194,14 +197,38 @@ func runLooks(args []string) error {
 		}
 		return fmt.Errorf("%s isn't in %s", *set, *dir)
 	}
+	if *asJSON {
+		type row struct {
+			ID      string   `json:"id"`
+			File    string   `json:"file"`
+			Nodes   []string `json:"nodes"`
+			Grade   string   `json:"grade"`
+			Missing []string `json:"missing"`
+			Asked   int      `json:"asked"`
+			Old     bool     `json:"old"`
+		}
+		rows := []row{}
+		for _, f := range found {
+			one := row{ID: f.Part.ID, File: f.File, Nodes: f.Part.Nodes, Missing: append([]string{}, f.Missing...), Asked: f.Asked, Old: f.Old}
+			if f.Part.Look != nil {
+				one.Grade = f.Part.Look.Grade
+			}
+			rows = append(rows, one)
+		}
+		return json.NewEncoder(os.Stdout).Encode(rows)
+	}
 	wanted := fs.Args()
 	lacking, plain := 0, 0
+	old := map[string]bool{}
 	for _, f := range found {
 		if len(f.Missing) > 0 {
 			lacking++
 		}
 		if f.Part.Kind == "" {
 			plain++
+		}
+		if f.Old {
+			old[filepath.Base(filepath.Dir(f.File))] = true
 		}
 		if len(wanted) > 0 && !slices.Contains(wanted, f.Assembly) && !slices.Contains(wanted, f.Part.ID) && !slices.Contains(wanted, filepath.Base(filepath.Dir(f.File))) {
 			continue
@@ -221,6 +248,10 @@ func runLooks(args []string) error {
 		}
 	}
 	fmt.Printf("%d of %d modeled parts lack a detail that every part of their kind has. %d have no kind.\n", lacking, len(found), plain)
+	if len(old) > 0 {
+		names := slices.Sorted(maps.Keys(old))
+		fmt.Printf("Not checked, since they were built before models noted their details. Build them again: %s\n", strings.Join(names, ", "))
+	}
 	if len(wanted) == 0 && !*all {
 		fmt.Println("Name an assembly or a part to see which. What each kind needs: factory/kinds.json, and what draws it: docs/looks.md")
 	}

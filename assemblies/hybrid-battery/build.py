@@ -14,7 +14,8 @@ from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
-from kit import Geo, Press, Profile, begin, bolt, box, circle, fillet, finish, frame, lathe, loft, mesh_of, node, rect, sheet, size, slab, tube
+from details import bolt, clip, facing, flag, has, hexhead, loom, molded, pins, plug, raised, rib, ribs, seam_line, sticker, taped, tie, wires
+from kit import Geo, Press, Profile, begin, box, circle, fillet, finish, frame, lathe, loft, mesh_of, node, rect, sheet, size, slab, tube
 
 # ---------------------------------------------------------------- Sizes
 
@@ -37,6 +38,7 @@ STACK_FLOOR = size((22, 170), 'measured', 'bottom of the lower and the upper cel
 RECESS = size((308, 743, 145, 218, 7), 'measured', "the sides' long recess: X from, X to, Z from, Z to, depth")
 RECESS_RIBS = size(((442, 476), (589, 624)), 'measured', 'what divides the recess into three')
 SIDE_BOLTS = size(((339, 173), (417, 203), (494, 174), (535, 202), (569, 175), (650, 204), (718, 177)), 'measured', 'X, Z')
+LOW_RIBS = size((348, 476, 590, 700), 'measured', 'X of the ribs across the band below; off one photo')
 LOW_BOLTS = size(((415, 48), (532, 48), (645, 48)), 'measured', 'X, Z')
 SIDE_BRACKETS = size((393, 670), 'measured', 'X of the two small bridges in the recess, at Z 177')
 TOP_STEPS = size(((321, 345), (391, 466), (535, 603), (703, 760)), 'measured', 'the pressed fields along the upper edge')
@@ -86,13 +88,15 @@ def side_shell(side):
     bend = Profile([(half, 2), (BODY, 2), (BODY, LID), (BODY - 22, LID)], [0, 7, 11, 0], 4, 1)
     z = lambda value: bend.where(1, value, 25)
     x0, x1, z0, z1, deep = RECESS
-    fields = [(x0, RECESS_RIBS[0][0] + 7), (RECESS_RIBS[0][1] - 7, RECESS_RIBS[1][0] + 7), (RECESS_RIBS[1][1] - 7, x1)]
-    presses = [Press(rect(a, b, z(z0), z(z1), [14 if a == x0 else 8, 14 if b == x1 else 8, 14 if b == x1 else 8, 14 if a == x0 else 8]), -deep, 7) for a, b in fields]
-    presses += [Press(rect(a, b, z(LID - 38), z(LID - 14), 6, 3), -3.5, 5) for a, b in TOP_STEPS]
-    presses += [Press(rect(SHELL_FRONT + 26, 850, z(24), z(CREASE), 9), -4, 7)]
-    presses += [Press(rect(x - 34, x + 34, z(31), z(59), 7, 3), -2.5, 5) for x, _ in LOW_BOLTS]
-    presses += [Press(circle(CASE_LENGTH + 4, z(183), 27, 20), -6, 8)]
-    presses += [Press(rect(SHELL_FRONT - 20, SHELL_FRONT + 22, z(20), z(LID - 14), 6, 3), -3, 6)]
+    # One long field, with two ribs left standing across it.
+    presses = [Press(rect(x0, x1, z(z0), z(z1), [24, 28, 28, 24]), -deep, 13)]
+    presses += [Press(rect(a - 4, b + 4, z(z0), z(z1), 9, 3), deep * 0.8, 13) for a, b in RECESS_RIBS]
+    # The notches along the top run over its edge.
+    presses += [Press(rect(a, b, z(LID - 38), bend.length + 12, 7, 3), -4, 6) for a, b in TOP_STEPS]
+    presses += [Press(rect(SHELL_FRONT + 26, 862, z(12), z(CREASE), [4, 4, 12, 12]), -5, 8)]
+    presses += [Press(rect(x - 9, x + 9, z(12), z(CREASE), 7, 3), 4, 6) for x in LOW_RIBS]
+    presses += [Press(circle(CASE_LENGTH + 4, z(183), 27, 20), -5, 8)]
+    presses += [Press(rect(SHELL_FRONT - 20, SHELL_FRONT + 22, z(20), bend.length + 12, 6, 3), -4, 7)]
     edge = [Vector((x, wave(x))) for x in range(SHELL_FRONT, CASE_LENGTH + 1, 11)]
     if edge[-1].x < CASE_LENGTH:
         edge.append(Vector((CASE_LENGTH, 0)))
@@ -101,9 +105,9 @@ def side_shell(side):
     sheet(geo, 'steel-galvanized', outline, place, presses, holes, bend)
 
     for x, height in SIDE_BOLTS:
-        bolt(geo, (x, side * (BODY - deep), height), (0, side, 0))
+        bolt(geo, (x, side * (BODY - deep), height), (0, side, 0), washer=17, dab='label-blue')
     for x, height in LOW_BOLTS:
-        bolt(geo, (x, side * (BODY - 6.5), height), (0, side, 0))
+        bolt(geo, (x, side * (BODY - 5), height), (0, side, 0), washer=17, dab='label-blue')
     for x in SIDE_BRACKETS:
         hat = Profile([(x - 30, 1.4), (x - 15, 1.4), (x - 12, 11), (x + 12, 11), (x + 15, 1.4), (x + 30, 1.4)], [0, 2, 2, 2, 2, 0], 1, -1)
         ends = fillet([(168, 0), (187, 0), (187, hat.length), (168, hat.length)], 7, 3)
@@ -111,7 +115,7 @@ def side_shell(side):
         for foot in (x - 23, x + 23):
             lathe(geo, 'steel-galvanized', [(4, 0), (3, 1.6)], frame((foot, side * (BODY - deep + 1.4), 177), (1, 0, 0), (0, 0, -side)), 10)
     for x in FLANGE_BOLTS:
-        bolt(geo, (x, side * (half - 10), 2), (0, 0, 1))
+        bolt(geo, (x, side * (half - 10), 2), (0, 0, 1), washer=17, dab='label-blue')
     for x in (334, 705):
         box(geo, 'steel-galvanized', x - 8, x + 8, min(side * 87, side * 97), max(side * 87, side * 97), 34, 38, 1)
         box(geo, 'steel-galvanized', x - 8, x + 8, min(side * 94, side * 97), max(side * 94, side * 97), 34, 48, 1)
@@ -140,19 +144,9 @@ def side_shell(side):
     for x, height in bolts:
         bolt(geo, (x, side * (BODY + 0.6), height), (0, side, 0))
 
-    # The warning label: only its fields, no copied text.
+    # The warning label: its fields and bars for its words, no copied text.
     a, b, c, d = LABEL_LEFT if side < 0 else LABEL_RIGHT
-    paint = lambda mat, p, q, r, s, lift: slab(geo, mat, rect(p, q, r, s), 0.3, frame((0, side * (BODY + lift), 0), (1, 0, 0) if side < 0 else (1, 0, 0), (0, 0, 1)) if side < 0 else Matrix(((1, 0, 0, 0), (0, 0, 1, BODY + lift), (0, 1, 0, 0), (0, 0, 0, 1))), (), 0.05, False)
-    paint('label-white', a, b, c, d, 0.15)
-    first = a if side < 0 else b - 90
-    signs = (first + 3, first + 47) if side < 0 else (first + 3, first + 44)
-    paint('label-red', *signs, d - 15, d - 3, 0.5)
-    for k in range(3):
-        for row in range(2):
-            paint(('label-yellow', 'label-red', 'label-blue')[(k + row) % 3], signs[0] + 3 + k * 14, signs[0] + 12 + k * 14, d - 28 - row * 13, d - 19 - row * 13, 0.5)
-    text = (first + 53, b - 6) if side < 0 else (a + 6, first - 4)
-    for k in range(7):
-        paint('label-gray', text[0], text[1] - (26 if k % 3 == 2 else 0), d - 9 - k * 7, d - 6.4 - k * 7, 0.5)
+    sticker(geo, frame(((a + b) / 2, side * (BODY + 0.15), (c + d) / 2), (-side, 0, 0), (0, 0, 1)), b - a, d - c, 'warning')
     return geo
 
 
@@ -163,8 +157,8 @@ def case_top():
     presses = [Press(rect(-46, 70, a, b, 9, 3), 3, 6) for a, b in ((290, 372), (438, 515), (530, 636), (704, 790))]
     sheet(geo, 'steel-galvanized', rect(-80, 80, x0, x1, 5, 3), place, presses)
     for x in (276, 532, 816):
-        bolt(geo, (x, -62, LID + 1.6), (0, 0, 1), 17)
-        bolt(geo, (x + (18 if x == 532 else 0), 72, LID + 1.6), (0, 0, 1), 17)
+        bolt(geo, (x, -62, LID + 1.6), (0, 0, 1), stud=17)
+        bolt(geo, (x + (18 if x == 532 else 0), 72, LID + 1.6), (0, 0, 1), stud=17)
     for x in LID_BRACKETS:
         top = TOTAL_HEIGHT - 1.4
         low = LID + 3
@@ -176,11 +170,7 @@ def case_top():
     # The two tongues at the rear that the ducts hang on.
     for y in (-34, 34):
         slab(geo, 'steel-galvanized', fillet([(y - 14, LID - 34), (y + 14, LID - 34), (y + 14, LID + 1), (y - 14, LID + 1)], [11, 11, 0, 0], 3), 1.6, frame((CASE_LENGTH - 3, 0, 0), (0, 1, 0), (0, 0, 1)), [circle(y, LID - 20, 4, 10)], 0.4)
-    flat = lambda mat, a, b, c, d, lift: slab(geo, mat, rect(a, b, c, d), 0.3, frame((0, 0, LID + 4.6 + lift), (1, 0, 0), (0, 1, 0)), (), 0.05, False)
-    flat('label-white', 296, 366, -30, 4, 0.15)
-    flat('label-blue', 298, 312, -28, 2, 0.5)
-    for k in range(4):
-        flat('label-gray', 318, 360 - 12 * (k % 2), -26 + k * 7, -23.4 + k * 7, 0.5)
+    sticker(geo, frame((331, -13, LID + 4.75), (1, 0, 0), (0, 1, 0)), 70, 34, 'code', seed=2)
     return geo
 
 
@@ -204,19 +194,25 @@ def case_front():
         shape = fillet([(foot + 7, NOSE_TOP - 12), (neck + 8.5, 286), (shoulder + 4, top - 8.6), (end, top - 8.6), (end, 300), (250, 262), (244, 216), (214, 200), (204, NOSE_TOP - 12)], [4, 14, 9, 0, 6, 12, 12, 10, 4], 3)
         sheet(geo, 'steel-galvanized', shape, lambda u, v, h: (u, side * (half - 0.2 + h), v), [Press(circle(224, 238, 15, 16), -1.8, 4)])
         bolt(geo, (224, side * (half - 1.8), 238), (0, side, 0))
-    # The sleeve that the high-voltage cables come out of.
+    # The arch that the high-voltage cables come out under: open below, as in the photo from above.
     front, y0, y1, z0, z1 = HOOD
-    ring = lambda x, grow: [(x, p.x, p.y) for p in rect(y0 - grow, y1 + grow, z0 - grow, z1 + grow, 12 + grow)]
-    loft(geo, 'steel-galvanized', [ring(2, 7), ring(-2, 2), ring(-6, 0), ring(front, 0)], (False, False))
-    loft(geo, 'steel-galvanized', [ring(front, 0), ring(front, -1.4), ring(0, -1.4)], (False, False))
-    # Clips for the wiring that passes by, and the orange warning beside the plug.
-    box(geo, 'plastic-black', 128, 176, -58, -48, NOSE_TOP + 2, NOSE_TOP + 10, 2)
-    box(geo, 'plastic-black', neck - 13, neck - 3, -70, -14, 236, 246, 2)
-    flat = lambda mat, p, q, r, s, lift: slab(geo, mat, rect(p, q, r, s), 0.3, frame((0, 0, NOSE_TOP + 1.9 + lift), (1, 0, 0), (0, 1, 0)), (), 0.05, False)
-    flat('label-white', 90, 158, -40, -6, 0.15)
-    flat('label-red', 92, 122, -38, -8, 0.5)
-    for k in range(4):
-        flat('label-gray', 126, 154 - 8 * (k % 2), -36 + k * 7.6, -33 + k * 7.6, 0.5)
+    arch = [(y0, z0), *[(p.x, p.y) for p in fillet([(y0, z0), (y0, z1), (y1, z1), (y1, z0)], [0, 20, 20, 0], 5)[1:-1]], (y1, z0)]
+    row = lambda x, by: [Vector((x, y + (by if y < (y0 + y1) / 2 else -by) * (1 if z > z0 else 1), z - (by if z > z0 + 1 else 0))) for y, z in arch]
+    rows = [row(4, 0), row(front, 0), row(front, 1.4), row(4, 1.4)]
+    m = len(arch)
+    faces = [(k * m + i, k * m + i + 1, (k + 1) * m + i + 1, (k + 1) * m + i) for k in range(3) for i in range(m - 1)]
+    geo.add([v for one in rows for v in one], [f[::-1] for f in faces], 'steel-galvanized')
+    # Holders for the wiring that passes by, each on its small bracket.
+    for (x, y, z), way, up in (((152, -52, NOSE_TOP + 2), (1, 0, 0), (0, 0, 1)), ((neck - 1, -42, 241), (0, 1, 0), (-1, 0, 0.12))):
+        holder = facing((x, y, z), up, way)
+        sheet(geo, 'steel-zinc-plated', fillet([(-30, -8), (14, -8), (14, 8), (-30, 8)], 7, 3), lambda u, v, h: holder @ Vector((u, v, 1.6 + h)), [Press(rect(-12, 10, -5, 5, 4, 3), 1.5, 3)], [circle(-22, 0, 3, 10)])
+        body = Geo()
+        loft(body, 'plastic-black', [[holder @ Vector((p.x, p.y, h)) for p in rect(-24 + by, 24 - by, -4.5 + by, 4.5 - by, 2, 2)] for by, h in ((0, 3), (0, 7), (1, 8))])
+        geo.put(body, Matrix.Identity(4))
+        clip(geo, 'plastic-black', holder, 0, 0, 6, 9, 7.4)
+    for x, y in ((40, -74), (150, 72), (24, 68)):
+        lathe(geo, 'steel-zinc-plated', [(4, 0), (3.4, 1.2), (1.6, 1.4)], facing((x, y, NOSE_TOP + 1.2), (0, 0, 1)), 14)
+    sticker(geo, frame((124, -23, NOSE_TOP + 2.2), (0, 1, 0), (-1, 0, 0)), 40, 58, 'warning', 'plastic-orange', seed=3)
     return geo
 
 
@@ -293,8 +289,8 @@ def bus_row(shifted):
         box(geo, 'plastic-orange', a, b, -wide / 2, -wide / 2 + 2, 0, tall - 5, 0)
         box(geo, 'copper', a + 3.5, b - 3.5, -8.5, 7.5, 2.2, 4, 0)
         for k in cells:
-            lathe(geo, 'steel-zinc-plated', [(5, 4), (5, 9.2), (4.2, 10)], frame((center(k), 0, 0), (1, 0, 0), (0, 1, 0)), 6)
-    return geo
+            hexhead(geo, frame((center(k), 0, 4), (1, 0, 0), (0, 1, 0)), 10, 5.5, grade='4T')
+    return has(geo, 'molding', 'clips')
 
 
 STACK_LENGTH = BLOCKS_PER_STACK * CELLS_PER_BLOCK * PITCH
@@ -333,7 +329,7 @@ def stack_frame(tier):
     foot = [Vector((p.x, p.y)) for p in fillet([(-60, END_PLATE), (60, END_PLATE), (52, 806), (20, 812), (0, 800), (-20, 812), (-52, 806)], [0, 0, 8, 8, 14, 8, 8], 3)]
     slab(geo, 'steel-zinc-plated', foot, 1.6, frame((0, 0, base), (0, 1, 0), (-1, 0, 0)) @ Matrix.Diagonal((1, -1, 1, 1)), (), 0.4)
     for y in (-34, 34):
-        bolt(geo, (797, y, base + 1.6), (0, 0, 1), 16)
+        bolt(geo, (797, y, base + 1.6), (0, 0, 1), stud=16)
     return geo
 
 
@@ -395,105 +391,154 @@ def duct(side):
         (196, front, back - 2, 48, 93), (250, front, back - 4, 48, 93), (284, front, back - 8, 49, 92), (301, front + 1, back - 17, 51, 90), (309, front + 5, back - 27, 55, 86),
     ]  # fmt: skip
     loft(geo, 'plastic-black', [[(p.x, side * p.y, z) for p in rect(a, b, c, d, min(12, (b - a) / 2.3), 3)] for z, a, b, c, d in levels], (True, True))
-    # The tongue that bolts it to the case, and a raised field for the side's name.
+    # Blow-molded in two halves: the seam runs down its middle, front and rear, and its name stands on it.
+    for k in (0, 1):
+        ends = [(front - 0.4 if k == 0 else [a, b, c, d][1] + 0.5, side * (c + d) / 2, z) for z, a, b, c, d in levels[1:-1]]
+        for (xa, ya, za), (xb, yb, zb) in zip(ends, ends[1:]):
+            loft(geo, 'plastic-black', [[(x + w * (1 if k else -1), y + t, z) for w, t in ((-0.6, -0.8), (0.5, -0.4), (0.5, 0.4), (-0.6, 0.8))] for x, y, z in ((xa, ya, za), (xb, yb, zb))], (False, False))
+    outer = frame((front + (back - front) / 2 - 2, side * 93.3, 226), (-side, 0, 0), (0, 0, 1))
+    raised(geo, 'plastic-black', outer, 'LH' if side < 0 else 'RH', 11, 0.9)
+    raised(geo, 'plastic-black', outer @ Matrix.Translation((0, -20, 0)), '>PE-HD<', 5, 0.8)
+    has(geo, 'molding', 'parting-line')
+    # The tongue that bolts it to the case.
     box(geo, 'plastic-black', front, front + 5, *sorted((side * 23, side * 62)), LID - 52, LID - 8, 2)
     bolt(geo, (front + 5, side * 34, LID - 20), (1, 0, 0))
-    box(geo, 'plastic-black', back - 10, back - 1.6, *sorted((side * 60, side * 82)), 212, 238, 1.5)
     return geo
 
 
 def ecu():
     geo = Geo()
     x0, x1, z0, z1 = ECU
+    # Its frame: x up, y to the rear, z out of the lid.
     up = frame((0, -86, 0), (0, 0, 1), (1, 0, 0))
-    slab(geo, 'aluminum-cast', rect(z0, z1, x0, x1, 9), 5, up, (), 1.2)
-    slab(geo, 'aluminum-cast', rect(z0 + 6, z1 - 7, x0 + 7, x1 - 7, 9), 22, up @ Matrix.Translation((0, 0, 4)), (), 3.5)
-    slab(geo, 'aluminum-cast', rect(z0 + 22, z1 - 24, x0 + 26, x1 - 26, 8), 2.5, up @ Matrix.Translation((0, 0, 25.5)), (), 1.2)
-    slab(geo, 'aluminum-cast', rect(z0 + 8, z1 - 9, x0 + 9, x1 - 9, 9), 3.4, frame((0, -85.5, 0), (1, 0, 0), (0, 0, 1)) @ Matrix(((0, 1, 0, 0), (1, 0, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1))), (), 2)
+    lid = lambda by, h: [up @ Vector((p.x, p.y, h)) for p in rect(z0 + by, z1 - by, x0 + by, x1 - by, 12, 4)]
+    loft(geo, 'aluminum-cast', [lid(0.6, 0), lid(0, 0.6), lid(0, 4.4), lid(0.6, 5), lid(5, 5.2), lid(6.5, 7), lid(8, 14), lid(10, 21), lid(13, 24.5), lid(18, 26)])
+    seam_line(geo, 'aluminum-cast', up, rect(z0, z1, x0, x1, 12, 4), 2.6)
+    loft(geo, 'aluminum-cast', [[up @ Vector((p.x, p.y, h)) for p in rect(z0 + 9, z1 - 9, x0 + 9, x1 - 9, 9)] for h in (0.2, -2.6)], (False, True))
+    pins(geo, 'aluminum-cast', up, [(z0 + 24, x0 + 26), (z0 + 24, x1 - 26), (z1 - 26, x0 + 26)], 25.7)
+    reading = up @ Matrix.Translation(((z0 + z1) / 2, (x0 + x1) / 2, 26)) @ Matrix.Rotation(math.pi / 2, 4, 'Z') @ Matrix.Rotation(math.pi, 4, 'Z')
+    sticker(geo, reading @ Matrix.Translation((-22, 14, 0.05)), 58, 24, 'code', seed=7)
+    raised(geo, 'aluminum-cast', reading @ Matrix.Translation((30, -26, -0.1)), '>ADC12<', 6)
     for x in (x0 + 12, x1 - 12):
-        bolt(geo, (x, -88, z1 + 7), (0, 1, 0))
+        bolt(geo, (x, -83, z1 + 7), (0, 1, 0), stud=13)
         slab(geo, 'aluminum-cast', rect(z1 - 8, z1 + 15, x - 10, x + 10, 6, 3), 3, up, (), 0.6)
-    # The wide orange connector takes the cells' sense wires, the white one goes to the car.
-    box(geo, 'plastic-orange', 102, 168, -82, -64, z1 - 9, z1 + 8, 1.5)
+    # Five orange plugs side by side take the cells' sense wires, the white one goes to the car.
     for k in range(5):
-        box(geo, 'plastic-orange', 105 + k * 12.6, 114 + k * 12.6, -65, -62.6, z1 - 6, z1 + 5, 0.6)
-    box(geo, 'plastic-white', 56, 88, -80, -64, z1 - 9, z1 + 7, 1.5)
-    box(geo, 'plastic-white', 62, 82, -65, -62, z1 - 5, z1 + 3, 0.8)
-    return geo
+        plug(geo, (107 + k * 13.6, -73, z1 - 9), (0, 0, 1), (0, 1, 0), 12.4, 13, 18, 'plastic-orange', ways=6, wire=1.3, tail=16)
+    plug(geo, (72, -73, z1 - 9), (0, 0, 1), (0, 1, 0), 31, 14, 17, 'plastic-white', ways=9, wire=1.5, tail=16)
+    return has(geo, 'casting', 'machined')
 
 
 def relays():
     geo = Geo()
     x0, x1, y0, y1, z0, z1 = RELAY_BLOCK
-    box(geo, 'plastic-black', x0 + 34, x1, y0, y1, z0, z0 + 34, 3)
-    box(geo, 'plastic-black', x0, x0 + 38, y0 + 26, y1 - 6, z0, z0 + 22, 3)
+    flat = Matrix.Translation((0, 0, 0))
+    black = lambda a, b, c, d, low, high, **more: molded(geo, flat, rect(a, b, c, d, 3, 2), low, high, edge=2, wall=2, **{'lip': 0, 'clips': 0, 'draft': 0.6, **more})
+    black(x0 + 34, x1, y0, y1, z0, z0 + 34, lip=2.5, clips=6)
+    black(x0, x0 + 38, y0 + 26, y1 - 6, z0, z0 + 22, clips=2)
     # Three relays side by side, and the current sensor behind them.
     for k in range(3):
-        box(geo, 'plastic-black', x0 + 42 + k * 31, x0 + 70 + k * 31, y0 + 5, y0 + 47, z0 + 32, z1 - (0 if k < 2 else 14), 2.5)
-    box(geo, 'label-white', x0 + 48, x0 + 64, y0 + 4.6, y0 + 5.2, z0 + 44, z0 + 60, 0)
-    box(geo, 'plastic-black', x0 + 138, x1 - 4, y0 + 6, y0 + 44, z0 + 32, z1 - 24, 2)
+        a, top = x0 + 42 + k * 31, z1 - (0 if k < 2 else 14)
+        black(a, a + 28, y0 + 5, y0 + 47, z0 + 32, top, rib_grid=(0, 3))
+        for y in (y0 + 16, y0 + 36):
+            rib(geo, 'plastic-black', frame((a - 0.1, y, z0 + 34), (0, 0, 1), (0, 1, 0)), (0, 0), (top - z0 - 38, 0), 1.2, 1.4)
+    sticker(geo, frame((x0 + 56, y0 + 4.7, z0 + 52), (1, 0, 0), (0, 0, 1)), 20, 26, 'code', seed=5)
+    black(x0 + 138, x1 - 4, y0 + 6, y0 + 44, z0 + 32, z1 - 24, clips=2)
+    # The two poles that the car's cables bolt to, each between walls.
     for y in (4, 50):
         slab(geo, 'steel-zinc-plated', rect(x0 + 5, x0 + 31, y - 13, y + 13, 2, 1), 2.4, frame((0, 0, z0 + 21), (1, 0, 0), (0, 1, 0)), (), 0.6)
-        lathe(geo, 'steel-zinc-plated', [(4, 0), (4, 17), (3, 19)], frame((x0 + 18, y, z0 + 23), (1, 0, 0), (0, 1, 0)), 10)
+        bolt(geo, (x0 + 18, y, z0 + 23.4), (0, 0, 1), 6, stud=17)
     for y in (-16, 27, 72):
-        box(geo, 'plastic-black', x0 + 2, x0 + 34, y - 3, y + 3, z0 + 18, z0 + 38, 1.5)
-    # The service plug's black socket on its orange base.
+        black(x0 + 2, x0 + 34, y - 3, y + 3, z0 + 18, z0 + 38)
+    # The service plug's black socket on its orange base: open on top, with ribs around it.
     a, b, c, d = WINDOW
-    box(geo, 'plastic-orange', a + 4, b - 4, c + 6, d - 4, z1 - 42, z1 + 14, 2.5)
-    for x in (a + 12, b - 28):
-        box(geo, 'plastic-orange', x, x + 16, d - 5, d - 1, z1 - 34, z1 + 6, 1.2)
+    base = rect(a + 4, b - 4, c + 6, d - 4, 3, 2)
+    molded(geo, flat, base, z1 - 42, z1 + 14, 'plastic-orange', edge=2, wall=2, lip=2, clips=4, draft=0.4)
+    for x in (a + 14, a + 34, b - 30, b - 12):
+        rib(geo, 'plastic-orange', frame((x, d - 4.2, z1 - 38), (0, 0, 1), (-1, 0, 0)), (0, 0), (46, 0), 2, 1.6)
     ring = lambda z, grow: [(p.x, p.y, z) for p in rect(a + 6 - grow, b - 6 + grow, c + 7 - grow, d - 7 + grow, 4 + grow, 2)]
     loft(geo, 'plastic-black', [ring(z1 + 12, 0), ring(NOSE_TOP - 9, 0), ring(NOSE_TOP - 8, -1), ring(NOSE_TOP - 8, -2.5), ring(z1 + 24, -3)], (False, True))
-    return geo
+    for x in (a + 18, a + 38, b - 22):
+        rib(geo, 'plastic-black', frame((x, d - 7.1, z1 + 14), (0, 0, 1), (-1, 0, 0)), (0, 0), (NOSE_TOP - z1 - 25, 0), 1.4, 1.6)
+    return has(geo, 'molding', 'plug')
 
 
 PLUG_HINGE = (WINDOW[0] + 20, 38, NOSE_TOP + 17)
 
 
 def service_plug():
+    """The plug without its lever, by eight photos of three used ones: a bridge with two square sockets that hang down, and the small interlock plug beside it."""
     geo = Geo()
     a, b, c, d = WINDOW
-    box(geo, 'plastic-orange', a + 11, b - 11, c + 12, d - 12, NOSE_TOP - 40, NOSE_TOP + 8, 2.5)
-    box(geo, 'plastic-orange', a + 14, b - 26, c + 16, d - 16, NOSE_TOP + 6, NOSE_TOP + 16, 2.5)
-    box(geo, 'plastic-orange', b - 28, b - 13, c + 20, d - 20, NOSE_TOP + 6, NOSE_TOP + 12, 1.5)
-    for y in (c + 11, d - 17):
-        box(geo, 'plastic-orange', a + 12, a + 30, y, y + 6, NOSE_TOP + 6, NOSE_TOP + 22, 1.8)
-    return geo
+    x0, x1, y0, y1 = a + 12, b - 12, c + 18, d - 18
+    top = NOSE_TOP + 12
+    here = Matrix.Identity(4)
+    molded(geo, here, rect(x0, x1, y0, y1, 4, 3), NOSE_TOP - 4, top, 'plastic-orange', edge=2.5, wall=2.2, lip=0, clips=0, draft=0.5)
+    for low, high in ((x0 + 1, x0 + 19), (x1 - 19, x1 - 1)):
+        ring = lambda z, by: [Vector((p.x, p.y, z)) for p in rect(low + by, high - by, y0 + 2 + by, y1 - 2 - by, 1.5, 2)]
+        loft(geo, 'plastic-orange', [ring(NOSE_TOP - 30, 2.2), ring(NOSE_TOP - 44, 2.2), ring(NOSE_TOP - 44, 0.3), ring(NOSE_TOP - 43.5, 0), ring(NOSE_TOP - 2, 0)][::-1], (False, True))
+        for y, way in ((y0 + 2, -1), (y1 - 2, 1)):
+            for x in (low + 5, high - 5):
+                rib(geo, 'plastic-orange', frame((x, y, NOSE_TOP - 43), (0, 0, 1), (-way, 0, 0)), (0, 0), (38, 0), 1.6, 1.4)
+    # Between the lever's arms: the step, its thumb plate, and the word on it.
+    molded(geo, here, rect(x0 + 6, x0 + 44, y0 + 3, y1 - 3, 2, 2), top - 0.5, top + 3, 'plastic-orange', edge=1.2, wall=1, lip=0, clips=0)
+    raised(geo, 'plastic-orange', frame((x0 + 25, (y0 + y1) / 2, top + 3), (0, 1, 0), (-1, 0, 0)), 'UNLOCK', 5, 0.5)
+    plug(geo, (x1 - 22, y0 - 4, top - 6), (1, 0, 0), (0, 0, 1), 13, 13, 20, 'plastic-orange', ways=0, lock='top')
+    sticker(geo, frame((x1 - 9, (y0 + y1) / 2, top + 0.05), (0, 1, 0), (-1, 0, 0)), 22, 13, 'warning', 'plastic-orange', seed=6)
+    # The pins that the lever's arms turn on.
+    for y, way in ((y0, -1), (y1, 1)):
+        lathe(geo, 'plastic-orange', [(5, -1), (5, 3), (4.4, 3.6)], frame((PLUG_HINGE[0], y, PLUG_HINGE[2] - 8), (1, 0, 0), (0, 0, -way)), 16)
+    return has(geo, 'molding')
 
 
 def plug_handle():
-    """The lever, folded flat. It turns on its two round pins, which sit on PLUG_HINGE."""
+    """The lever, folded flat: two arms with the slots that pull the plug, and a loop to hold. It turns on its two round pins, which sit on PLUG_HINGE."""
     geo = Geo()
     x, y, z = PLUG_HINGE
-    outline = fillet([(x - 7, y - 25), (x + 66, y - 22), (x + 66, y + 22), (x - 7, y + 25)], [4, 13, 13, 4], 5)
-    window = fillet([(x + 12, y - 15), (x + 56, y - 13), (x + 56, y + 13), (x + 12, y + 15)], [4, 7, 7, 4], 3)
-    slab(geo, 'plastic-orange', outline, 8, frame((0, 0, z - 3), (1, 0, 0), (0, 1, 0)), [window], 1.8)
+    wide = 24
     for side in (-1, 1):
-        lathe(geo, 'plastic-orange', [(6.5, 0), (6.5, 3), (5.5, 4)], frame((x, y + side * 24, z), (1, 0, 0), (0, 0, -side)), 14)
-    return geo
+        arm = fillet([(x - 9, z - 12), (x + 26, z - 12), (x + 44, z - 1), (x + 44, z + 5), (x - 9, z + 5)], [5, 5, 4, 1, 4], 3)
+        slot = fillet([(x - 3, z - 9), (x + 14, z - 9), (x + 30, z - 1), (x + 24, z + 1.5), (x + 11, z - 4), (x - 3, z - 4)], 2, 2)
+        place = frame((0, y + side * wide + (0 if side < 0 else 3.4), 0), (1, 0, 0), (0, 0, 1))
+        slab(geo, 'plastic-orange', arm, 3.4, place, [slot], 0.5)
+        lathe(geo, 'plastic-orange', [(5.6, 0), (5.6, 1.6), (4.8, 2.4)], frame((x, y + side * (wide + (3.2 if side < 0 else 3.2)), z), (1, 0, 0), (0, 0, -side)), 16)
+    outline = fillet([(x + 38, y - wide - 1), (x + 74, y - wide + 2), (x + 74, y + wide - 2), (x + 38, y + wide + 1)], [3, 19, 19, 3], 7)
+    window = fillet([(x + 45, y - wide + 6), (x + 67, y - wide + 8), (x + 67, y + wide - 8), (x + 45, y + wide - 6)], [3, 13, 13, 3], 6)
+    slab(geo, 'plastic-orange', outline, 7, frame((0, 0, z - 2), (1, 0, 0), (0, 1, 0)), [window], 2)
+    # The rib around the loop's rim, and the bar that joins the arms.
+    box(geo, 'plastic-orange', x + 38, x + 42, y - wide, y + wide, z - 5, z + 5, 1)
+    box(geo, 'plastic-orange', x + 72, x + 76, y - 2.5, y + 2.5, z - 0.5, z + 3.5, 0.8)
+    return has(geo, 'molding', 'holes')
 
 
 def wiring():
-    """Orange tubes hold the high voltage, and thin wires in one of them tell the ECU every cell's voltage."""
+    """Orange sleeves hold the high voltage, and thin wires in one of them tell the ECU every cell's voltage."""
     geo = Geo()
     top = STACK_FLOOR[1] + CELL[2] + 12
     # From the junction block up to the upper stack, down to the lower one, and from the service plug to both.
-    tube(geo, 'cable-orange', [(150, 30, 80), (178, 34, 104), (200, 34, 150), (214, 30, 220), (232, 24, 276), (262, 12, top + 4), (300, 6, top + 6)], 6.5, 7.6, 6, 1.3)
-    tube(geo, 'cable-orange', [(168, 58, 70), (196, 62, 104), (216, 58, 160), (224, 44, 226), (236, 30, 282), (262, 33, top + 4)], 5.8, 7.6, 6, 1.2)
-    tube(geo, 'cable-orange', [(160, 6, 62), (192, 4, 74), (222, 14, 104), (240, 30, 132), (262, 35, 146)], 5.8, 7.6, 6, 1.2)
-    box(geo, 'plastic-orange', 203, 222, 48, 70, 118, 156, 2.5)
-    box(geo, 'plastic-orange', 200, 225, 51, 67, 128, 146, 2)
+    loom(geo, [(150, 30, 80), (178, 34, 104), (200, 34, 150), (214, 30, 220), (232, 24, 276), (262, 12, top + 4), (300, 6, top + 6)], 13)
+    loom(geo, [(168, 58, 70), (196, 62, 104), (212, 59, 122)], 11.6)
+    loom(geo, [(213, 58, 162), (224, 44, 226), (236, 30, 282), (262, 33, top + 4)], 11.6)
+    loom(geo, [(160, 6, 62), (192, 4, 74), (222, 14, 104), (240, 30, 132), (262, 35, 146)], 11.6)
+    # The plug in the middle of one, both halves.
+    plug(geo, (212.5, 58.5, 142), (0.02, -0.04, 1), (-1, 0, 0), 21, 17, 24, 'plastic-orange', ways=0, mate=4)
+    plug(geo, (212.5, 58.5, 142), (0, 0, -1), (-1, 0, 0), 18, 14, 24, 'plastic-orange', ways=0, lock=None)
     # The long cable over the upper stack, between its two rows of covers.
-    tube(geo, 'cable-orange', [(300, 6, top + 6), (360, 2, top + 5), (460, -1, top + 4), (565, 0, top + 4)], 6, 26, 10)
-    # The sense wires: in a tube from both stacks, and open just before the ECU's connector.
-    tube(geo, 'cable-orange', [(256, -34, top + 3), (238, -34, 270), (224, -42, 214), (208, -52, 184), (190, -62, 176)], 7, 7.6, 6, 1.3)
+    loom(geo, [(300, 6, top + 6), (360, 2, top + 5), (460, -1, top + 4), (565, 0, top + 4)], 12, near=False)
+    # The sense wires: in a sleeve from both stacks, and open just before the ECU's connector.
+    loom(geo, [(256, -34, top + 3), (238, -34, 270), (224, -42, 214), (208, -52, 190), (196, -60, 182)], 14)
+    taped(geo, [(203, -55, 186), (196, -60, 182), (186, -64, 179)], 15.4, 'plastic-orange')
     for k in range(5):
-        mat = ('wire-brown', 'plastic-white', 'wire-blue', 'rubber', 'wire-brown')[k]
-        x = 108 + k * 13
-        tube(geo, mat, [(192, -62 + (k - 2) * 2, 176), (178 - (4 - k) * 5, -66 + k, 176 + (k % 2) * 3), (x + 4, -73, 172), (x, -73, 158)], 1.7, 9, 5)
-    # The black one to the car's own wiring, and its white connector.
-    tube(geo, 'rubber', [(72, -72, 158), (78, -66, 168), (110, -52, 170), (160, -40, 160), (206, -28, 150), (222, -26, 126)], 4.5, 14, 7)
-    box(geo, 'plastic-white', 212, 232, -38, -16, 104, 128, 1.5)
+        x = 107 + k * 13.6
+        wires(geo, [(188, -63 + (k - 2) * 1.5, 179), (176 - (4 - k) * 5, -66 + k, 180 + (k % 2) * 3), (x + 4, -73, 180), (x, -73, 169)], 6, 1.4, twist=60)
+    for at, way, aside in (((214, 30, 220), (0.2, -0.1, 1), -1.5), ((224, -42, 214), (0.4, 0.3, 1), 1.5)):
+        flag(geo, at, way, 13.6, aside=aside)
+    # The black one to the car's own wiring, in tape and a sleeve, and its white connector.
+    wires(geo, [(72, -73, 168), (76, -70, 176), (92, -62, 176)], 7, 1.5, twist=60)
+    taped(geo, [(88, -64, 176), (110, -52, 172), (140, -44, 165)], 9)
+    loom(geo, [(138, -45, 166), (160, -40, 160), (206, -28, 150), (222, -26, 134)], 9.4, 'plastic-black')
+    tie(geo, (160, -40, 160), (1, 0.15, -0.2), 9.8)
+    plug(geo, (222, -26, 106), (0, 0, 1), (-1, 0, 0), 22, 17, 24, 'plastic-white', ways=0, mate=8)
     return geo
 
 
