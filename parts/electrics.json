@@ -2436,16 +2436,16 @@
       "parts": [
         {
           "id": "roof-antenna",
-          "name": "Antenna on the roof: foot and rod",
+          "name": "Antenna on the roof: its foot. This car's has no rod",
           "kind": "covers-and-trims",
           "parent": "radio",
           "quantity": {"value": 1, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
           "part_number": {"value": "86309-47050", "source": "catalog"},
           "catalog_groups": ["86309E"],
-          "nodes": ["antenna"],
+          "nodes": ["antenna", "antenna-fin"],
           "accuracy": "rough",
-          "missing": ["Its length: ± 20 mm"]
+          "missing": ["What the small fin in front of it is: it isn't in the catalog, and the car was a taxi"]
         },
         {
           "id": "antenna-amplifier-right",

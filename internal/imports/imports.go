@@ -10,8 +10,10 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"sort"
+	"strings"
 
 	"github.com/vdavid/prius-v-model/internal/partslist"
 )
@@ -92,8 +94,9 @@ func parts(list *partslist.List) map[string]*partslist.Part {
 	return out
 }
 
-// Check returns what's wrong. `models` are our own .glb files, which must not have a borrowed shape in them.
-func (a All) Check(list *partslist.List, models []string) []string {
+// Check returns what's wrong. `models` are the committed .glb files. A borrowed shape in one needs its file's id on the node
+// (`"import"`), a license that lets everybody pass it on, and a credit in `credits`, the text of CREDITS.md.
+func (a All) Check(list *partslist.List, models []string, credits string) []string {
 	var out []string
 	say := func(where, format string, args ...any) { out = append(out, where+": "+fmt.Sprintf(format, args...)) }
 	used := map[string]bool{}
@@ -150,12 +153,31 @@ func (a All) Check(list *partslist.List, models []string) []string {
 	}
 	for _, path := range models {
 		if data, err := os.ReadFile(path); err == nil && bytes.Contains(data, []byte(`"borrowed"`)) {
-			say(path, "it has a borrowed shape in it. Those belong in private/models/")
+			ids := importIDs.FindAllSubmatch(data, -1)
+			if len(ids) == 0 {
+				say(path, "it has a borrowed shape in it, and doesn't say from where. Those belong in private/models/")
+			}
+			told := map[string]bool{}
+			for _, found := range ids {
+				id := string(found[1])
+				if told[id] {
+					continue
+				}
+				told[id] = true
+				if a.Files[id].MayShare != "yes" {
+					say(path, "it has a borrowed shape from %q in it, which may not be passed on. Those belong in private/models/", id)
+				} else if !strings.Contains(credits, id) {
+					say(path, "it has a borrowed shape from %q in it, and CREDITS.md doesn't name it", id)
+				}
+			}
 		}
 	}
 	sort.Strings(out)
 	return out
 }
+
+// importIDs finds which file a borrowed node says it's from.
+var importIDs = regexp.MustCompile(`"import":"([a-z0-9-]+)"`)
 
 func turns(m [3][3]float64) bool {
 	dot := func(a, b [3]float64) float64 { return a[0]*b[0] + a[1]*b[1] + a[2]*b[2] }

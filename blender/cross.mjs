@@ -43,16 +43,46 @@ function moved({ turn = 0, about = [1, 0, 0], slide = [0, 0, 0], scale = [1, 1, 
 }
 
 /**
+ * How big a body's open ends are together, as twice their area. Each rim counts for itself: a frame around a door has two that cancel each other
+ * in the sum, and taken for closed, it "holds" whatever stands in the car.
+ */
+function holesOf(body, points, faces, same) {
+	const edges = new Map();
+	for (const k of body) for (let i = 0; i < 3; i++) {
+		const [a, b] = [same[faces[k + i]], same[faces[k + ((i + 1) % 3)]]];
+		if (a === b) continue;
+		const back = `${b},${a}`;
+		if (edges.get(back) > 0) edges.set(back, edges.get(back) - 1);
+		else edges.set(`${a},${b}`, (edges.get(`${a},${b}`) ?? 0) + 1);
+	}
+	const open = [...edges].filter(([, many]) => many > 0).map(([key]) => key.split(',').map(Number));
+	const above = new Map(open.flat().map((k) => [k, k]));
+	const top = (k) => { while (above.get(k) !== k) k = above.get(k); return k; };
+	for (const [a, b] of open) above.set(top(a), top(b));
+	const rims = new Map();
+	for (const [a, b] of open) {
+		const id = top(a);
+		const rim = rims.get(id) ?? [0, 0, 0];
+		rims.set(id, rim);
+		const [u, v] = [a, b].map((k) => [0, 1, 2].map((j) => points[k * 3 + j] - points[id * 3 + j]));
+		[u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]].forEach((one, j) => { rim[j] += one; });
+	}
+	return [...rims.values()].reduce((sum, rim) => sum + Math.hypot(...rim), 0);
+}
+
+/**
  * Turns skins that look inward around, so that rays can count them. Each body of a piece is judged by its volume. One that looks inward
- * and lies within another is an inner wall, and stays. `solid` in the result: the faces of bodies that are closed. An open sheet has no inside.
+ * and lies within another is an inner wall, and stays. `solid` in the result: the faces of bodies that are closed, but for ends of
+ * less than a twelfth of them, such as a bolt's. An open sheet or frame has no inside.
  */
 function outward(piece) {
 	const { points, faces } = piece;
 	const same = new Map();
+	const same_ = [];
 	const root = Array.from({ length: points.length / 3 }, (_, k) => {
 		const key = `${Math.round(points[k * 3] * 100)},${Math.round(points[k * 3 + 1] * 100)},${Math.round(points[k * 3 + 2] * 100)}`;
 		if (!same.has(key)) same.set(key, k);
-		return same.get(key);
+		return (same_[k] = same.get(key));
 	});
 	const find = (k) => { while (root[k] !== k) k = root[k] = root[root[k]]; return k; };
 	for (let k = 0; k < faces.length; k += 3) { root[find(faces[k])] = find(faces[k + 1]); root[find(faces[k + 1])] = find(faces[k + 2]); }
@@ -77,10 +107,7 @@ function outward(piece) {
 	const all = [...bodies.values()];
 	for (const one of all) if (one.volume < 0 && !all.some((other) => other !== one && Math.abs(other.volume) > -one.volume && [0, 1, 2].every((j) => other.low[j] <= one.low[j] && other.high[j] >= one.high[j]))) for (const k of one.faces) [faces[k + 1], faces[k + 2]] = [faces[k + 2], faces[k + 1]];
 	piece.solid = [];
-	for (const one of all) {
-		// All that looks up is as big as all that looks down when it's closed. A bolt without its end still counts, a sheet doesn't.
-		if (Math.hypot(...one.way) < 0.08 * one.area) for (const k of one.faces) piece.solid.push(faces[k], faces[k + 1], faces[k + 2]);
-	}
+	for (const one of all) if (holesOf(one.faces, points, faces, same_) < 0.08 * one.area) for (const k of one.faces) piece.solid.push(faces[k], faces[k + 1], faces[k + 2]);
 	return piece;
 }
 
@@ -96,7 +123,9 @@ export async function solids(names, joints = {}) {
 		const file = join(root, 'assemblies', name, 'joins.json');
 		if (!existsSync(file)) continue;
 		for (const [other, pairs] of Object.entries(JSON.parse(readFileSync(file, 'utf8')))) for (const [one, above] of Object.entries(pairs)) {
-			const [child, holder] = [files.get(other)?.nodes.get(one), files.get(name).nodes.get(above)];
+			// Mostly the other one hangs on this one. Doors and tailgate say it the other way around: their own node, and what of the other holds it.
+			const [ours, theirs] = [files.get(name).nodes, files.get(other)?.nodes];
+			const [child, holder] = theirs?.get(one) && ours.get(above) ? [theirs.get(one), ours.get(above)] : [ours.get(one), theirs?.get(above)];
 			if (child && holder?.getParentNode()) onto.set(child, holder);
 		}
 	}

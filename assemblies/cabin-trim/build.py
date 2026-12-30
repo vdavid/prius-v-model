@@ -439,7 +439,7 @@ def curtain_airbags():
         for k in range(1, len(line) - 1):
             p = line[k]
             slab(geo, 'steel-galvanized', fillet([(-13, -9), (13, -9), (13, 24), (-13, 24)], 4), 1.6, more.facing(p + C(s * 11, 0, 0), C(s, 0, 0), C(0, 0, 1)), [circle(0, 16, 3.6, 12)])
-        a, b = C(s * (lining_edge(-1230)[0] + 6), lining_edge(-1230)[1] + 32, -1230), C(s * (lining_edge(-1480)[0] + 6), lining_edge(-1480)[1] + 34, -1480)
+        a, b = C(s * (lining_edge(-1230)[0] + 6), lining_edge(-1230)[1] + 32, -1230), C(s * (lining_edge(-1480)[0] - 10), lining_edge(-1480)[1] + 34, -1480)
         lathe(geo, 'steel-galvanized', [(6, -30), (10, -10), (15, 0), (15, (b - a).length - 8), (12, (b - a).length), (0.1, (b - a).length)], more.facing(a, b - a), 24)
         more.plug(geo, b, (b - a).normalized(), C(0, 1, 0), 14, 10, 14, 'plastic-yellow', 2)
         more.label(geo, more.facing(a.lerp(b, 0.5) + C(-s * 15.2, 0, 0), C(-s, 0, 0)), 'unread-tag', 36)

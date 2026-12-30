@@ -13,5 +13,8 @@
  },
  "body-shell": {},
  "brakes-and-wheels": {},
- "spark-plug-area": {}
+ "spark-plug-area": {},
+ "license-plates": {
+  "plates-on-tailgate": "tailgate"
+ }
 }

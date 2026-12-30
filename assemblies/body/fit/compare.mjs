@@ -3,7 +3,7 @@
  *
  *   node assemblies/body/fit/compare.mjs [press-f34 …]
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { withPage } from '../../../blender/browser.mjs';
 import { stills } from '../../../blender/stills.mjs';
@@ -13,6 +13,13 @@ const here = import.meta.dirname;
 const root = join(here, '../../..');
 const read = (name) => JSON.parse(readFileSync(join(here, name), 'utf8')).photos;
 const [cameras, told] = [read('cameras.json'), read('points.json')];
+for (const one of Object.values(told)) one.file = join('body', one.file);
+// The ones that more.py placed, such as those of David's own car.
+if (existsSync(join(here, 'cameras-more.json'))) for (const [name, one] of Object.entries(JSON.parse(readFileSync(join(here, 'cameras-more.json'), 'utf8')))) {
+	const { points, lines } = JSON.parse(readFileSync(join(here, 'more.json'), 'utf8'))[name];
+	cameras[name] = one;
+	told[name] = { file: one.file, size: one.size, crop: [0, 0, 1], points: Object.fromEntries([...Object.values(points), ...Object.values(lines).flat()].entries()) };
+}
 const names = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(cameras).filter((one) => !one.startsWith('brochure'));
 const out = join(root, 'private/compare/body');
 mkdirSync(out, { recursive: true });
@@ -38,7 +45,7 @@ window.pair = async (k, box) => {
 };
 window.ready = true;
 </script>`;
-const files = Object.fromEntries(names.flatMap((name, k) => [[`/photo-${k}`, join(root, 'private/photos/body', told[name].file)], [`/model-${k}`, join(out, 'models', `${name}.webp`)]]));
+const files = Object.fromEntries(names.flatMap((name, k) => [[`/photo-${k}`, join(root, 'private/photos', told[name].file)], [`/model-${k}`, join(out, 'models', `${name}.webp`)]]));
 await withPage(page, files, async (tab) => {
 	for (const [k, name] of names.entries()) {
 		const { size: [w, h], points, crop: [x0, y0, s] } = told[name];

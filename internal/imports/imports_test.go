@@ -29,7 +29,7 @@ func sample() (All, *partslist.List) {
 
 func TestAGoodListHasNoProblems(t *testing.T) {
 	all, list := sample()
-	if got := all.Check(list, nil); len(got) > 0 {
+	if got := all.Check(list, nil, ""); len(got) > 0 {
 		t.Errorf("%v", got)
 	}
 	if c := all.Count(); c.Parts != 2 || c.NotOurs != 1 || c.Unfinished != 2 || c.Grades["sized"] != 1 {
@@ -58,8 +58,30 @@ func TestCheckFindsMistakes(t *testing.T) {
 	} {
 		all, list := sample()
 		change(&all)
-		if got := strings.Join(all.Check(list, []string{model}), "\n"); !strings.Contains(got, wanted) {
+		if got := strings.Join(all.Check(list, []string{model}, ""), "\n"); !strings.Contains(got, wanted) {
 			t.Errorf("%q isn't among: %s", wanted, got)
+		}
+	}
+}
+
+func TestCheckAcceptsWhatMayBePassedOn(t *testing.T) {
+	model := filepath.Join(t.TempDir(), "body.glb")
+	if err := os.WriteFile(model, []byte(`glTF {"extras":{"borrowed":"surface","import":"open"}}`), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	for _, one := range []struct{ share, credits, wanted string }{{"yes", "Record: open", ""}, {"yes", "", "CREDITS.md doesn't name it"}, {"no", "Record: open", "may not be passed on"}, {"unclear", "Record: open", "may not be passed on"}} {
+		all, list := sample()
+		f := all.Files["open"]
+		f.MayShare = one.share
+		all.Files["open"] = f
+		got := ""
+		for _, line := range all.Check(list, []string{model}, one.credits) {
+			if strings.HasPrefix(line, model) {
+				got += line
+			}
+		}
+		if (one.wanted == "") != (got == "") || !strings.Contains(got, one.wanted) {
+			t.Errorf("%+v: got %q", one, got)
 		}
 	}
 }

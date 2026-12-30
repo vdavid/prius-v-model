@@ -261,7 +261,7 @@
 			"body-shell$"
 		],
 		"most": 3.5,
-		"why": "The floor has a hole of 26 mm there that isn't drawn"
+		"why": "It sits in its hole, and its lip lies on the sheet around it"
 	},
 	{
 		"pair": [
@@ -300,16 +300,16 @@
 			"low-voltage-cable-grommet$",
 			"body-shell$"
 		],
-		"most": 17,
-		"why": "The rubber sits in a hole of the floor that isn't drawn"
+		"most": 3.5,
+		"why": "It sits in its hole, and its lip lies on the sheet around it"
 	},
 	{
 		"pair": [
 			"high-voltage-cable-plate$",
 			"body-shell$"
 		],
-		"most": 4,
-		"why": "It closes a hole in the tunnel's roof that isn't drawn"
+		"most": 3.5,
+		"why": "It sits in its hole, and its lip lies on the sheet around it"
 	},
 	{
 		"pair": [
@@ -396,8 +396,8 @@
 			"grommet-",
 			"body-shell$"
 		],
-		"most": 18,
-		"why": "The rubber sits in a hole of the wall that isn't drawn"
+		"most": 3.5,
+		"why": "It sits in its hole, and its lip lies on the sheet around it"
 	},
 	{
 		"pair": [
@@ -692,7 +692,7 @@
 			"headlining",
 			"rear-door-opening-seal"
 		],
-		"most": 4.1,
+		"most": 4.8,
 		"why": "The body’s seal lies over the edges of trims and guides with a soft lip, which is drawn as a round tube"
 	},
 	{
@@ -956,7 +956,7 @@
 			"front-door-lifter-arm",
 			"front-door-window-switch"
 		],
-		"most": 2.7,
+		"most": 3.8,
 		"why": "Open: how deep the lifter stands is only known to ± 15 mm, and no photo shows it from the side"
 	},
 	{
@@ -1164,7 +1164,7 @@
 			"front-door-armrest-plate",
 			"front-door-lifter-arm"
 		],
-		"most": 2.2,
+		"most": 3.1,
 		"why": "Open: how deep the lifter stands is only known to ± 15 mm, and no photo shows it from the side"
 	},
 	{
@@ -1726,5 +1726,141 @@
 		],
 		"most": 2,
 		"why": "The gasket is pressed between head and manifold"
+	},
+	{
+		"pair": [
+			"middle-belt-left-reel",
+			"rear-door-inner-frame"
+		],
+		"most": 7.5,
+		"why": "A trim that lies on it. Both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"middle-belt-right-reel",
+			"rear-door-inner-frame"
+		],
+		"most": 7.5,
+		"why": "A trim that lies on it. Both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"windshield-molding",
+			"wiper-blade"
+		],
+		"most": 5.0,
+		"why": "Open: the dashboard’s and the glass’s edges are by eye, ± 10"
+	},
+	{
+		"pair": [
+			"body-shell",
+			"tailgate-hinge-gate-half"
+		],
+		"most": 3.5,
+		"why": "Bolted to it through the folded edge. Hinges are guessed to ± 30 mm"
+	},
+	{
+		"pair": [
+			"middle-belt-right-hanger",
+			"rear-door-lining"
+		],
+		"most": 3.4,
+		"why": "A trim that lies on it. Both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"middle-belt-left-hanger",
+			"rear-door-lining"
+		],
+		"most": 3.4,
+		"why": "A trim that lies on it. Both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"body-shell",
+			"heat-recovery-actuator"
+		],
+		"most": 3.1,
+		"why": "Open: the battery’s flat was moved forward over it, and both heights are by eye"
+	},
+	{
+		"pair": [
+			"rear-door-cable",
+			"rear-door-lifter-arm"
+		],
+		"most": 2.4,
+		"why": "The cable lies on it. Its way is by eye"
+	},
+	{
+		"pair": [
+			"rear-door-lifter-arm",
+			"rear-door-lock-cable"
+		],
+		"most": 2.4,
+		"why": "The cable lies on it. Its way is by eye"
+	},
+	{
+		"pair": [
+			"roof",
+			"windshield-camera"
+		],
+		"most": 2.3,
+		"why": "Open: the dashboard’s and the glass’s edges are by eye, ± 10"
+	},
+	{
+		"pair": [
+			"front-door-inner-lock-knob",
+			"front-door-lifter-cross-arm"
+		],
+		"most": 2.1,
+		"why": "Open: how deep the lifter stands is only known to ± 15 mm, and no photo shows it from the side"
+	},
+	{
+		"pair": [
+			"body-shell",
+			"pillar-center"
+		],
+		"most": 1.5,
+		"why": "Lies on it"
+	},
+	{
+		"pair": [
+			"front-door-check-strap-box",
+			"front-door-lining"
+		],
+		"most": 1.3,
+		"why": "Bolted to it through the folded edge. Hinges are guessed to ± 30 mm"
+	},
+	{
+		"pair": [
+			"body-shell",
+			"heat-recovery-shield"
+		],
+		"most": 1.1,
+		"why": "Open: the battery’s flat was moved forward over it, and both heights are by eye"
+	},
+	{
+		"pair": [
+			"body-shell",
+			"crash-sensor-pillar"
+		],
+		"most": 6.3,
+		"why": "Bolted to it. Its seat in the sheet isn’t drawn"
+	},
+	{
+		"pair": [
+			"body-shell",
+			"middle-seat-center-rails"
+		],
+		"most": 2.5,
+		"why": "Bolted to it. Its seat in the sheet isn’t drawn"
+	},
+	{
+		"pair": [
+			"body-shell",
+			"high-voltage-cable-plate-nut"
+		],
+		"most": 1.3,
+		"why": "Bolted to it. Its seat in the sheet isn’t drawn"
 	}
 ]

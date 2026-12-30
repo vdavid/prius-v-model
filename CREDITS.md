@@ -6,3 +6,18 @@ Whose things are in this repo, besides our own.
 - **Makers of parts**: Denso, JTEKT, Koito, Tokico, and others own their names on the type labels.
 - **Fonts** in `labels/fonts/`: Arimo, Michroma, Noto Sans JP, Noto Sans SC, and Noto Naskh Arabic, all under the SIL Open Font License, which is beside them.
 - Shapes by others have their records in `imports/`, with who shared them and under what license.
+
+## The outside of the car
+
+["2012 Toyota Prius V"](https://sketchfab.com/3d-models/2012-toyota-prius-v-5fe40140c80a44c2a14a2c7d2028cc22) by [Nieve5677](https://sketchfab.com/niev) (also credited as iori308408), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Record: `sketchfab-prius-v`.
+
+It's the surface of doors, fenders, side panels, roof, windshield, and tailgate, and the shape of handles, mirrors, and spoiler. So these files have it in them: `assemblies/body/fit/{skins,pieces}.npz`, and the .glb files and pictures of `body`, `glass`, `lamps`, `body-shell`, `doors`, and `tailgate`.
+
+Changes:
+
+- Turned into smooth skins, and slid, stretched, and lifted onto lines read off photos of the Prius Plus
+- Nose, hood, lamps, and rear bumper drawn anew, as the facelift of 2015 has them
+- Cut into panels along our own gaps, so that doors, hood, tailgate, and fuel lid open
+- Everything inside is ours: glass that slides, frames, locks, hinges, and struts
+
+If you reuse those files, give the same credit.

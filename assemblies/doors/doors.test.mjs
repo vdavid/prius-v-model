@@ -19,7 +19,9 @@ const both = ['front', 'rear'];
 test('every part of the insides has its nodes, on both sides, and turns around its own pivot', () => {
 	assert.deepEqual(badJoints(doors.nodes), []);
 	const others = new Map([...glass.nodes, ...body.nodes]);
-	for (const part of parts().values()) {
+	// Wires and switches of the doors are in other lists, and in other files.
+	const mine = JSON.parse(readFileSync(join(root, 'parts/doors.json'), 'utf8')).assemblies.flatMap(({ parts = [] }) => parts);
+	for (const part of mine) {
 		if (!/^(front|rear)-door-/.test(part.id)) continue;
 		const names = [...(part.nodes ?? []), ...(part.motion ?? []).flatMap(nodesOf)];
 		assert.deepEqual(names.filter((name) => !doors.nodes.has(name) && !others.has(name)), [], part.id);

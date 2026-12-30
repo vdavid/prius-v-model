@@ -3,7 +3,12 @@
 # dependencies = ["numpy", "scipy", "trimesh", "embreex", "pillow"]
 # ///
 """
-The borrowed car seen as heights over our skins' bases: `Form(name)` has its height, and which piece it is, every 2 mm.
+The car's skins: "2012 Toyota Prius V" by Nieve5677 (CC BY 4.0, CREDITS.md), slid and lifted smoothly until its gaps lie on the lines that
+photos of our car show. Writes skins.npz, laid.json, and pieces.npz.
+
+    uv run assemblies/body/fit/form.py      # 90 seconds, needs that car in private/imports/
+
+`Form(name)` sees it as heights over a skin's base, and which piece is where, every 2 mm.
 """
 import numpy as np
 
@@ -120,7 +125,6 @@ RING = {
 }
 
 FLAT = {
-    'hood': ({'hood-side': (('hood',), ('fender',)), 'hood-front': (('hood',), ('front-bumper',)), 'hood-rear': (('hood',), ('windshield',))}, ('hood', 'fender', 'front-bumper', 'windshield', 'side'), ('hood',), (0, 2, 1)),
     'glass': ({'pillar-a': (('windshield',), ('side', 'fender')), 'windshield-upper': (('windshield',), ('roof-edge',))}, ('windshield', 'side', 'fender'), ('windshield',), (0, 2, 1)),
     'roof': ({'windshield-upper': (('side', 'roof-panel'), ('windshield',))}, ('side', 'roof-panel', 'windshield', 'spoiler', 'rear-glass'), ('side', 'roof-panel'), (0, 2, 1)),
     'gate': ({'tailgate-side': (('tailgate',), ('rear-bumper',)), 'tailgate-bottom': (('tailgate',), ('rear-bumper',)), 'rear-glass-low': (('tailgate', 'garnish'), ('rear-glass',)), 'rear-glass-side': (('rear-glass',), ('side',))},
@@ -237,7 +241,9 @@ def with_nose(u, v, whole, ring):
     back = np.interp(V, [220, 370, 652, 736, 1100], [1110, 1110, 1235, 1030, 1220])
     w = soft((back + 60 - U) / 60) * soft((960 - V) / 80)
     out = whole.copy()
-    out[part] += (w[part] * (skin(U[part], V[part]) - whole[part]))
+    vee = sf.ridge(np.stack([U[part], V[part]], 1), skin.seen('press-front', sf.VEE_LOW), (3.0, 13.0))
+    # Above the gap the hood has its own.
+    out[part] += w[part] * (skin(U[part], V[part]) + vee - whole[part])
     return out
 
 
@@ -275,18 +281,8 @@ def lift(name, shift, form, high, pairs, axes, sign=1, still=None):
     return lambda uv: fit(np.asarray(uv) / 100)
 
 
-def with_own_nose(name, skin):
-    """For our own skins: only the nose is finer than surface.py's knots."""
-    if name != 'ring':
-        return skin
-    (u0, u1), (v0, v1), _ = base_of(name)
-    u, v = np.linspace(u0, u1, round((u1 - u0) / 4) + 1), np.linspace(v0, v1, round((v1 - v0) / 4) + 1)
-    whole = np.asarray(skin(*np.stack(np.meshgrid(u, v, indexing='ij'), -1).reshape(-1, 2).T)).reshape(len(u), len(v))
-    return Fine(skin, u, v, with_nose(u, v, whole, skin))
-
-
 # Our own nose, lamps, and rear bumper: the source is the car before the facelift. Its panels there only serve to find gaps.
-RING_KEEP = {'fender': 11, 'side': 5, 'front-door': 4, 'rear-door': 4, 'sill': 5, 'pane-back': 14, 'pane-rear': 14, 'pane-front': 14, 'pane-tip': 14}
+RING_KEEP = {'fender': 22, 'side': 12, 'front-door': 4, 'rear-door': 4, 'sill': 5, 'pane-back': 14, 'pane-rear': 14, 'pane-front': 14, 'pane-tip': 14}
 
 
 def make():
@@ -342,12 +338,18 @@ def make():
         i, j = np.nonzero(np.isfinite(got[::4, ::4]))
         samples[name] = u[::4][i], v[::4][j], got[::4, ::4][i, j]
 
+    from scipy.ndimage import gaussian_filter
+
     def finer(name, skin):
         """Our coarse skin, with all the source has beyond it, and at the front our own nose."""
         u, v, got, *_ = fields[name]
         flat = np.stack(np.meshgrid(u, v, indexing='ij'), -1).reshape(-1, 2)
         plain = np.asarray(skin(*flat.T)).reshape(got.shape)
-        whole = plain + bridge(got - plain, 4.0)
+        more = bridge(got - plain, 4.0)
+        # What was filled in starts at a staircase of the grid, which would show as ripples beside the gaps.
+        gap = gaussian_filter((~np.isfinite(got)).astype(float), 3)
+        w = np.clip(gap * 2.5, 0, 1)
+        whole = plain + (1 - w) * more + w * gaussian_filter(more, 3.5)
         return Fine(skin, u, v, with_nose(u, v, whole, Fine(skin, u, v, whole)) if name == 'ring' else whole)
 
     # Near the seam the roof follows the side's skin, whose height the photos lifted.
@@ -355,7 +357,7 @@ def make():
     inner = u < np.interp(-v, -sf.SEAM[:, 2], sf.SEAM[:, 0]) - 70
     samples['roof'] = u[inner], v[inner], h[inner]
     skins = sf.make(samples, finer)
-    for name in ('hood', 'glass', 'gate'):
+    for name in ('glass', 'gate'):
         # The roof stays smooth: the source has a glass one with a seam around it, and this car a plain one.
         skins[name] = finer(name, skins[name])
     # Small free shapes that sit on the skins go along with them.
@@ -384,11 +386,6 @@ def make():
 
 
 if __name__ == '__main__':
-    from pathlib import Path
-
-    # From a borrowed mesh, so it stays out of git: docs/imports.md.
-    out = Path(__file__).resolve().parents[3] / 'private/models/body-form'
-    out.mkdir(parents=True, exist_ok=True)
     skins, carried = make()
-    sf.write(skins, out / 'laid.json', out / 'skins.npz')
-    np.savez_compressed(out / 'pieces.npz', **carried)
+    sf.write(skins, sf.HERE / 'laid.json', sf.HERE / 'skins.npz')
+    np.savez_compressed(sf.HERE / 'pieces.npz', **carried)

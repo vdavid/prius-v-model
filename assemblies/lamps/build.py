@@ -20,7 +20,8 @@ from shape import *  # noqa: E402, F403
 from skin import car, even, inside, moved, panel, rounded  # noqa: E402
 import skin as sk  # noqa: E402
 
-MEANT = []
+# What's built into one lamp.
+MEANT = [('headlamp-housing', 'headlamp-'), ('headlamp-housing', 'front-turn-signal'), ('high-stop-lamp', 'spoiler'), ('license-plate-lamps', 'tailgate-garnish')]
 BLACK, CHROME = 'plastic-black', 'chrome'
 # Reflectors that aren't mirrors, and dark shiny fields.
 SATIN, GLOSS = 'aluminum-machined', 'plastic-black-gloss'
@@ -41,6 +42,11 @@ def seen_front(points, start=(620, 740, 2020)):
 
 def seen_rear(points, start=(760, 1000, -2000)):
     return pixels('press-r34', ring, points, ring.onto([start])[0], *REAR)
+
+
+def seen_own(points, start=(700, 800, 1920)):
+    """Off a photo of this very car: a cut-out of 1,000 pixels, drawn 900 wide."""
+    return pixels('this-car-front', ring, points, ring.onto([start])[0], (1350, 1500), 1 / 0.9)
 
 
 def cup(geo, mat, center, way, rings, n=32):
@@ -99,18 +105,26 @@ def headlamp():
     way_in = np.array([[0.35, -1.0]]) / np.hypot(0.35, 1)
     guide = np.vstack([line[3:-6] + way_in * 21])
     guide = guide[inside(np.asarray(outline), guide)]
-    along(guide, -17, 7, 7, geo, 'plastic-trim-gray')
+    along(guide, -17, 15, 8, geo, 'label-white')
     tail_ = seen_front([[1075, 745], [1100, 765], [1130, 800], [1165, 822]])
-    along(even(tail_, 8), -17, 6, 6, geo, 'plastic-trim-gray')
+    along(even(tail_, 8), -17, 9, 7, geo, 'label-white')
     pair('headlamp-light-guide', geo, [600, 790, 2000])
     # The bright shell under the lens, and the turn signal's ribbed reflector with its bulb.
     geo = Geo()
-    shell = seen_front([[1335, 700], [1375, 665], [1405, 690], [1440, 745], [1497, 765], [1560, 745], [1600, 700], [1625, 655], [1640, 690], [1600, 750], [1530, 776], [1440, 772]])
-    panel(geo, ring, CHROME, shell, gap=0, edge=1, flange=20, lift=-26, grid=12, step=6, corner=2)
-    fin = seen_front([[1440, 420], [1540, 400], [1575, 470], [1590, 540], [1520, 520], [1430, 560]])
-    # The big field behind the lens is dark, with a bright edge.
-    panel(geo, ring, GLOSS, fin, gap=0, edge=1, flange=20, lift=-30, grid=14, step=8, corner=6)
-    along(even(np.vstack([fin, fin[:1]]), 8), -29, 3, 3, geo, CHROME)
+    off = np.array([850, 397])
+    field = lambda points: seen_own(np.array(points, float) - off)
+    # The bright bowl beside the lens, the band above it, the chrome sweep, and the ribbed field behind that.
+    for mat, lift, points in (
+        (SATIN, -40, [[1090, 665], [1180, 628], [1222, 606], [1216, 684], [1255, 706], [1300, 712], [1190, 708], [1130, 694]]),
+        (SATIN, -34, [[1262, 578], [1440, 482], [1556, 456], [1536, 494], [1400, 534], [1340, 566]]),
+        (CHROME, -24, [[1306, 712], [1352, 664], [1378, 600], [1412, 556], [1520, 506], [1508, 524], [1428, 578], [1404, 640], [1348, 706]]),
+        (SATIN, -34, [[1356, 706], [1410, 642], [1434, 584], [1506, 530], [1476, 604], [1440, 678]]),
+    ):
+        panel(geo, ring, mat, field(points), gap=0, edge=1, flange=14, lift=lift, grid=12, step=6, corner=3)
+    ribs = field([[1434, 590], [1476, 604]]), field([[1362, 700], [1436, 676]])
+    for t in np.linspace(0.05, 0.95, 12):
+        a, b = ((1 - t) * ribs[0][k] + t * ribs[1][k] for k in (0, 1))
+        along(np.linspace(a, b, 5), -33, 2.4, 3, geo, SATIN)
     pair('headlamp-reflector', geo, [740, 790, 1900])
     geo = Geo()
     turn = seen_front([[1140, 765], [1300, 705], [1330, 712], [1430, 778], [1420, 802], [1215, 832], [1190, 828]])
@@ -141,7 +155,7 @@ def low_lamps():
     geo = Geo()
     cup(geo, 'lamp-clear', c, way, [(1, -10.5), (14, -11), (28, -13), (37, -16), (39, -19), (39, -26)])
     pair('front-fog-lamp', geo, c)
-    # Running light in the slot's lower end: four LED bowls behind a clear strip.
+    # Running light in the slot's lower end: a frosted block behind a clear strip.
     out, inn = on('drl-outer'), on('drl-inner', back=True)
     foot = [out[-1] - [4, 7], inn[0] + [4, -7]]
     outline = sk.join(out, foot, inn)
@@ -149,11 +163,8 @@ def low_lamps():
     panel(geo, ring, 'lamp-clear', outline, gap=5, edge=1.4, flange=20, lift=-3, grid=14, step=7, corner=8)
     pair('daytime-lamp-cover', geo, [835, 380, 1985])
     geo = Geo()
-    top, end = (out[0] + inn[-1]) / 2 - [0, 22], (out[-1] + inn[0]) / 2 + [0, 12]
-    for t in np.linspace(0, 1, 5):
-        q, m, *_ = ring((top + (end - top) * t)[None], -26)
-        cup(geo, CHROME, q[0], m[0] + [0, 0, 0.6], [(16, 14), (13, 5), (6, 0), (1, 0)], 20)
-        cup(geo, 'label-white', q[0], m[0] + [0, 0, 0.6], [(5, 1), (5, 4), (1, 6)], 12)
+    # This car's is one frosted block, where dearer ones have four bright dots.
+    panel(geo, ring, 'label-white', outline, gap=9, edge=2, flange=12, lift=-9, grid=12, step=7, corner=8)
     pair('daytime-lamp', geo, [830, 380, 1975])
 
 
@@ -205,8 +216,8 @@ def tail_lamp():
     panel(geo, ring, 'lamp-red', patch, gap=0.6, edge=1.2, flange=10, grid=12, step=6, corner=3)
     pair('tail-lamp-clear-cover', geo, [770, 940, -2030])
     geo = Geo()
-    panel(geo, ring, SATIN, clear, gap=8, edge=1, flange=2, lift=-30, grid=24, corner=2)
-    panel(geo, ring, BLACK, red, gap=8, edge=1, flange=2, lift=-44, grid=24, corner=2)
+    panel(geo, ring, CHROME, clear, gap=22, edge=1, flange=2, lift=-30, grid=24, corner=2)
+    panel(geo, ring, BLACK, red, gap=26, edge=1, flange=2, lift=-40, grid=24, corner=2)
     # Three light bars: the tail light.
     for v, h in ((570, 26), (650, 22), (715, 26)):
         row = seen_rear([[130 + (740 - v) * 0.95, v + 8], [320, v], [470 - (740 - v) * 0.12, v + 4]])
@@ -243,12 +254,13 @@ def rest(hinge):
     p = car(hinge['tailgate'])
     node('lamps-on-tailgate', 'lamps', p)
     geo = Geo()
-    y, z = 1477, -2101
-    rows = [[car([x, y + h, z + d + 0.0012 * x * x]) for h, d in ((-8, 3), (-6, -5), (6, -9), (8, -4), (8, 10), (-8, 14))] for x in np.linspace(-112, 112, 24)]
+    # In the spoiler's rear face, 250 wide.
+    y, z = 1443, -2116
+    rows = [[car([x, y + h, z + d + 0.0012 * x * x]) for h, d in ((-11, 7), (-9, -5), (9, -9), (11, -6), (11, 6))] for x in np.linspace(-125, 125, 24)]
     loft(geo, 'lamp-red', rows)
     node('high-stop-lamp', 'lamps-on-tailgate', car([0, y, z]), geo)
     geo = Geo()
-    for x in (-190, 190):
+    for x in (-150, 150):
         g, n, *_ = gate(np.array([[abs(x), 936]]))
         place = car([x, 930, g[0][2] - 4])
         box(geo, 'lamp-clear', place.x - 10, place.x + 8, place.y - 22, place.y + 22, place.z - 5, place.z + 5, 2)
@@ -274,7 +286,7 @@ def build():
     spec = util.spec_from_file_location('body_build', os.path.join(FOLDER, '../body/build.py'))
     body = util.module_from_spec(spec)
     spec.loader.exec_module(body)
-    node('lamps')
+    node('lamps', **FROM)
     node('lamps-right').scale = (-1, 1, 1)
     headlamp()
     low_lamps()
@@ -284,4 +296,4 @@ def build():
 
 if __name__ == '__main__':
     build()
-    finish(glb('lamps'))
+    finish(os.path.join(FOLDER, 'lamps.glb'))

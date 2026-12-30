@@ -214,11 +214,12 @@ def moved(skin, loop, by, lift=0.0, round_=0):
     return loop + np.linalg.solve(g, r[..., None])[..., 0]
 
 
-def panel(geo, skin, mat, outline, holes=(), gap=3.6, edge=1.6, flange=11, grid=17, thick=0, lift=0.0, corner=3, step=9, mirror=False, back=None, bump=None, folds=2.5):
+def panel(geo, skin, mat, outline, holes=(), gap=3.6, edge=1.6, flange=11, grid=17, thick=0, lift=0.0, corner=3, step=9, mirror=False, back=None, bump=None, folds=2.5, hem=None):
     """
     A pressed panel: the skin within `outline`, half a `gap` smaller, with its edge rolled in by the radius `edge` and folded in by
     `flange` mm, as the hem of a door. `thick` draws its back too, that far behind. `holes` have the same edge. `mirror`: also the other
     half, for a panel across the car's middle, whose outline has one side on u = 0, or on the u that `mirror` says. `bump(places, normals, uv)` may change both.
+    `hem`: {'wide': how far the outer edge folds back behind the panel, 'slots': [(u, v), …] where water runs out, 'long': their length}.
     """
     geo.details.update(['hem'])
     loops = [np.asarray(l, float) for l in (outline, *holes)]
@@ -310,6 +311,10 @@ def panel(geo, skin, mat, outline, holes=(), gap=3.6, edge=1.6, flange=11, grid=
             if bump:
                 p, n = bump(p, n, uv)
             rings.append((p - n * deep, n, a))
+        fold = hem if hem and l is loops[0] else None
+        if fold:
+            p, n, *_ = skin(shrink(l, gap / 2 + fold['wide'], flat), lift)
+            rings.append((p - n * (edge + flange + 0.6), n, 0.0))
         # The rim's direction: from the skin's edge outward.
         out = rings[3][0] + rings[3][1] * rings[3][1].shape[0] * 0 - (rings[0][0] - rings[0][1] * 0)
         out -= rings[0][1] * (out * rings[0][1]).sum(1, keepdims=True)
@@ -322,6 +327,8 @@ def panel(geo, skin, mat, outline, holes=(), gap=3.6, edge=1.6, flange=11, grid=
             for i in range(n):
                 j = (i + 1) % n
                 if flat[i] and flat[j]:
+                    continue
+                if fold and k >= 3 and any(np.linalg.norm((l[i] + l[j]) / 2 - slot) < fold['long'] / 2 for slot in fold['slots']):
                     continue
                 q = (k * n + i, k * n + j, (k + 1) * n + j, (k + 1) * n + i)
                 faces += [(q[0], q[1], q[2]), (q[0], q[2], q[3])]

@@ -67,7 +67,7 @@ Read online, with nothing kept:
 
 What we use, what we left, and the rule for licenses: [imports.md](imports.md).
 
-- **"2012 Toyota Prius V" by Nieve5677**, CC BY 4.0, 1.46 million triangles, 17 materials: the only one of this body. <https://sketchfab.com/3d-models/5fe40140c80a44c2a14a2c7d2028cc22>. The uploader has many detailed cars and gives no origin, so the license may not be theirs to give. Before anyone uses it, it needs a record as in [imports.md](imports.md).
+- **"2012 Toyota Prius V" by Nieve5677**, CC BY 4.0, 1.46 million triangles, 17 materials: the only one of this body. <https://sketchfab.com/3d-models/5fe40140c80a44c2a14a2c7d2028cc22>. The surface of our outside comes from it: [the body](../assemblies/body/CLAUDE.md), with credit in [CREDITS.md](../CREDITS.md).
 - **`prius-under-bonnet`**: "Prius under bonnet" by TheHybridFix.Co.uk, CC BY-NC-SA 4.0, a phone scan (Scaniverse): <https://sketchfab.com/3d-models/prius-under-bonnet-5e6a2be323f343528b86700c66681cd4>. **A right-hand-drive ZVW30 from 2009 to 2011**, 1.2% too big, sharp to a few millimeters. Measured in [engine-bay.md](measurements/engine-bay.md), with [cmd/scan](scans.md). Non-commercial and share-alike: its record is in `imports/files.json`.
 - **Photo of a 2012 US Prius v's engine bay**, left-hand drive, 1,600 pixels wide, everything in view: <https://wildsau.ca/2012/06/2012-toyota-prius-v/>. The best picture of our bay so far. In `private/photos/engine-bay/`.
 - **Prius gen 3 inverter on GrabCAD**: <https://grabcad.com/library/prius-gen-3-inverter-1>. Coarse. We use a laser scan of the same one: [imports.md](imports.md).

@@ -21,15 +21,19 @@ from skin import car, even, moved, panel, rounded  # noqa: E402
 import skin as sk  # noqa: E402
 
 PAINT, LINER = 'paint-car', 'plastic-black-grained'
-MEANT = []
+# What's bolted to it, goes through it in a rubber, or presses on it.
+MEANT = [('body-shell', name) for name in ('front-door-hinge', 'rear-door-hinge', 'front-door-striker', 'rear-door-striker', 'front-door-opening-seal', 'rear-door-opening-seal', 'front-door-seal', 'rear-door-seal', 'tailgate-seal', 'tailgate-strut-bracket',
+                                           'front-door-check-strap-bracket', 'rear-door-check-strap-bracket', 'tailgate-hinge-body', 'tailgate-striker', 'front-strut-mount', 'front-strut-bearing', 'front-spring-seat', 'rear-spring-upper-pad',
+                                           'front-seat-left-bolt', 'front-seat-right-bolt', 'middle-seat-left-bolt', 'middle-seat-right-bolt', 'middle-seat-center-bolt', 'third-seat-bolt', 'accelerator-bolt', 'front-belt-left-guide', 'front-belt-right-guide', 'middle-belt-left-guide', 'middle-belt-right-guide',
+                                           'parking-brake-cable', 'parking-brake-equalizer', 'parking-brake-tunnel-bracket', 'brake-tube-clip', 'rear-speed-wire-bend', 'exhaust-hanger', 'brake-booster', 'brake-pedal-bracket', 'roof-pad', 'engine-side-cover', 'tailgate-sill-plate', 'brake-tube-floor', 'air-duct-end', 'middle-belt', 'kick-panel', 'headlining', 'tailgate-garnish', 'cabin-carpet')]
 
 
-def band(geo, skin_, loop, rows, open_ends=False, flips=(1, -1), more=lambda uv: 0.0):
-    """A frame around an opening: rows of (inset, depth) from the skin's edge inward. `more(uv)`: how much deeper it lies at a place."""
+def band(geo, skin_, loop, rows, open_ends=False, flips=(1, -1), more=lambda uv: 0.0, wide=lambda uv: np.zeros(len(uv))):
+    """A frame around an opening: rows of (inset, depth) from the skin's edge inward. `more(uv)`: how much deeper it lies at a place, and `wide(uv)`: how much further in it ends."""
     loop = even(rounded(loop, 18), 14, not open_ends)
     lines = []
     for inset, deep in rows:
-        p, n, *_ = skin_(moved(skin_, loop, inset))
+        p, n, *_ = skin_(moved(skin_, loop, inset + np.reshape(wide(loop) * (inset > 27), (-1, 1))))
         lines.append(p - n * (deep + np.reshape(more(loop) if deep < 60 else 0.0, (-1, 1))))
     n = len(loop)
     for flip in flips:
@@ -38,6 +42,7 @@ def band(geo, skin_, loop, rows, open_ends=False, flips=(1, -1), more=lambda uv:
         # Seen from the opening, in whichever way round the loop runs.
         turn = 1 if (sk.area(loop) > 0) == (flip > 0) else -1
         geo.add(verts, [f[::turn] for f in faces], PAINT, sharp=50)
+    return lines[0]
 
 
 def wall(geo, mat, points, thick=1.5):
@@ -49,17 +54,17 @@ def wall(geo, mat, points, thick=1.5):
 
 
 def openings(geo):
-    rows = size([(-2, 15), (2, 34), (12, 52), (30, 56), (31, 84)], 'guessed', 'frame of the door openings')
+    rows = size([(-2, 15), (2, 40), (11, 57), (30, 58), (31, 74)], 'guessed', 'frame of the door openings')
     front = sk.join(on('door-front'), on('door-sill'), on('door-mid', back=True), between(upper, B_TOP, BAR_TOP), between(lower, BAR_LOW, BELT_F))
     rear = sk.join(on('door-mid'), on('door-rear'), [level(upper, -1010)], between(upper, C_TOP, B_TOP))
     # A door's front edge swings in when it opens, up to 40 mm.
     ahead = lambda start: lambda uv: 34 * np.clip((start + 60 - uv[:, 0]) / 40, 0, 1) * (uv[:, 1] < 1010)
     band(geo, ring, front, rows, more=ahead(on('door-front')[:, 0].max()))
-    band(geo, ring, rear, rows)
+    band(geo, ring, rear, rows, more=ahead(on('door-mid')[:, 0].max()))
     # Behind the front hinges: the post that carries them, with an edge for the door's seal.
     line = even(on('door-front'), 24)
     line = line[(line[:, 1] > 330) & (line[:, 1] < 930)]
-    rows_ = [ring(line + [d, 0])[0] - ring(line + [d, 0])[1] * deep for d, deep in ((31, 84), (100, 84), (104, 96))]
+    rows_ = [ring(line + [d, 0])[0] - ring(line + [d, 0])[1] * deep for d, deep in ((31, 74), (100, 74), (104, 85))]
     wall(geo, PAINT, [row.tolist() for row in rows_])
     # The pillar between the doors, behind both.
     line = np.vstack([on('door-mid', back=True), [B_TOP]])
@@ -72,40 +77,125 @@ def openings(geo):
     # Behind the gap between the rear door and the quarter window.
     a, b = level(lower, -1246), level(upper, -1014)
     strip_ = np.array([a - [40, 0], a + [40, 0], b + [40, 0], b - [40, 0]])
-    p, *_ = ring(strip_, -14)
+    p, *_ = ring(strip_, -42)
     for flip in (1, -1):
         geo.add([car(q * [flip, 1, 1]) for q in p], [(0, 1, 2, 3)[::flip]], LINER)
     # Around the tailgate: from the glass's upper edge down to the bumper, across the middle.
     whole = sk.join(on('tailgate-bottom', gate, True), on('tailgate-side', gate, True), on('taillamp-inner', gate)[2:22], on('rear-glass-side', gate)[1:], [[0, L['rear-glass-side'][-1][1] + 22]])
-    band(geo, gate, whole[::-1], [(4, 30), (12, 46), (34, 50), (36, 96)], open_ends=True)
+    edge = band(geo, gate, whole[::-1], [(4, 30), (8, 50), (13, 58), (28, 59), (40, 77), (42, 106)], open_ends=True, more=lambda uv: (100 * gutter(uv[:, 1]) + 55 * np.clip((uv[:, 1] - 1180) / 70, 0, 1)) * np.clip((uv[:, 0] - 440) / 60, 0, 1), wide=lambda uv: 22 * np.clip((uv[:, 1] - 740) / 60, 0, 1) + 26 * gutter(uv[:, 1]) * np.clip((uv[:, 0] - 440) / 60, 0, 1))
+    # Between it and the roof's end, under the hinges: the gutter that leads rain to both sides.
+    top = edge[(edge[:, 1] > 1405) & (edge[:, 0] >= -1)]
+    top = top[np.argsort(top[:, 0])]
+    ends = np.stack([top[:, 0], roof(np.stack([top[:, 0], np.full(len(top), -1768.0)], 1))[0][:, 1] - 13, np.full(len(top), -1768.0)], 1)
+    low = (top + ends) / 2 - [0, 26, 0]
+    wall(geo, PAINT, [top.tolist(), low.tolist(), ends.tolist()])
+
+
+HOLES = size([(-245, 1003, 14), (-66, 878, 46)], 'measured', 'holes in the tunnel and its side, by what passes: the heater box’s drain hose, and the high-voltage cable below its plate')
+REAR_HOLES = size([(-392, -640, 20)], 'measured', 'hole in the rear floor for the 12 V cable’s grommet')
+WALL_HOLES = size([(323, 643, 25), (-560, 760, 25)], 'measured', 'holes in the front wall for the harnesses’ grommets')
 
 
 def floor(geo):
     """The pans, bent around what hangs below them: a tunnel over the exhaust, a high part over the tank and the rear axle, and a tray behind it. Heights are guesses."""
     def at_(x0, x1, y0, y1, z0, z1, mat=PAINT):
-        box(geo, mat, -z1, -z0, -x1, -x0, y0, y1, 3)
+        # Sheet of 1.6 mm, at its lower or rear side.
+        ends = [[x0, x1], [y0, y1], [z0, z1]]
+        thin = min(ends, key=lambda one: one[1] - one[0])
+        thin[1] = thin[0] + min(1.6, thin[1] - thin[0])
+        (x0, x1), (y0, y1), (z0, z1) = ends
+        box(geo, mat, -z1, -z0, -x1, -x0, y0, y1, 0.4)
 
-    def pan(rows, thick=6):
-        """Cross sections from the front to the rear, each from the right to the left."""
-        loft(geo, PAINT, [[car([x, y, z]) for z, line in [row] for x, y in line] + [car([x, y + thick, row[0]]) for x, y in reversed(row[1])] for row in rows])
+    def pan(rows, holes=(), thick=1.6, upright=False):
+        """A sheet through cross sections from the front to the rear, each from the right to the left. `holes`: (x, z, radius), each with its rim.
+        `upright`: a wall, whose sections are given from below upward, with z where a floor has its height."""
+        put = (lambda x, h, z: car([x, z, h])) if upright else (lambda x, h, z: car([x, h, z]))
+        def split(line, n):
+            line = np.array(line, float)
+            at = np.concatenate([[0], np.cumsum(np.maximum(np.linalg.norm(np.diff(line, axis=0), axis=1), 1e-6))])
+            return np.vstack([np.linspace(line[k], line[k + 1], c + 1)[: c + (k == len(n) - 1)] for k, c in enumerate(n)])
+        # As many steps in each cross section, so that they join up.
+        many = [max(1, int(max(np.linalg.norm(np.subtract(line[k + 1], line[k])) for _, line in rows) / 14)) for k in range(len(rows[0][1]) - 1)]
+        grid, zs = [], []
+        for (z0, a), (z1, b) in zip(rows[:-1], rows[1:]):
+            a, b = split(a, many), split(b, many)
+            c = max(1, int(abs(z1 - z0) / 14))
+            for t in np.linspace(0, 1, c + 1)[:-1]:
+                grid.append(a + (b - a) * t), zs.append(z0 + (z1 - z0) * t)
+        grid.append(split(rows[-1][1], many)), zs.append(rows[-1][0])
+        grid, zs = np.array(grid), np.array(zs)
+        n, m = grid.shape[:2]
+        # The points nearest to a hole move onto its rim.
+        gone = np.zeros((n - 1, m - 1), bool)
+        zz = np.repeat(zs[:, None], m, 1)
+        for x, z, r in holes:
+            d = np.stack([grid[..., 0] - x, zz - z], -1)
+            far = np.linalg.norm(d, axis=-1)
+            inside_ = far < r + 5
+            for i in range(n - 1):
+                for j in range(m - 1):
+                    gone[i, j] |= np.linalg.norm([(grid[i, j, 0] + grid[i + 1, j + 1, 0]) / 2 - x, (zs[i] + zs[i + 1]) / 2 - z]) < r + 3
+            edge = np.zeros((n, m), bool)
+            for i, j in np.argwhere(gone & (np.linalg.norm(np.stack([(grid[:-1, :-1, 0] + grid[1:, 1:, 0]) / 2 - x, (zz[:-1, :-1] + zz[1:, 1:]) / 2 - z], -1), axis=-1) < r + 3)):
+                edge[i : i + 2, j : j + 2] = True
+            for i, j in np.argwhere(edge):
+                if far[i, j] > 1e-3:
+                    grid[i, j, 0], zz[i, j] = x + d[i, j, 0] / far[i, j] * r, z + d[i, j, 1] / far[i, j] * r
+        top = [put(grid[i, j, 0], grid[i, j, 1] + thick, zz[i, j]) for i in range(n) for j in range(m)]
+        low = [put(grid[i, j, 0], grid[i, j, 1], zz[i, j]) for i in range(n) for j in range(m)]
+        faces, count = [], {}
+        for i in range(n - 1):
+            for j in range(m - 1):
+                if not gone[i, j]:
+                    q = (i * m + j, i * m + j + 1, (i + 1) * m + j + 1, (i + 1) * m + j)
+                    faces.append(q)
+                    for a, b in zip(q, q[1:] + q[:1]):
+                        count[a, b] = True
+        k = n * m
+        rims = [(b, a, a + k, b + k) for a, b in count if (b, a) not in count]
+        up = (top[faces[0][1]] - top[faces[0][0]]).cross(top[faces[0][3]] - top[faces[0][0]]).dot(top[0] - low[0]) > 0
+        flip = (lambda f: f) if up else (lambda f: f[::-1])
+        geo.add(top + low, [flip(f) for f in faces] + [flip(tuple(v + k for v in f[::-1])) for f in faces] + [flip(r) for r in rims], PAINT, sharp=40)
 
     def section(half, top, low, out=705):
         side = [(half + 22, low), (half + 8, low + 14), (half, top - 22), (half - 22, top)]
         return [(-out, low), *[(-x, y) for x, y in side], *reversed(side), (out, low)]
 
-    pan([(1112, section(222, 505, 335, 640)), (1000, section(222, 470, 290)), (900, section(222, 415, 250)), (560, section(222, 405, 250)), (470, section(222, 400, 250)), (440, section(196, 338, 250)), (-366, section(186, 338, 250))])
+    # On the right, the hybrid battery's cooling duct lies in a trough beside the tunnel's flat.
+    trough = [(-705, 254.5), (-224, 254.5), (-218, 292), (-60, 292), (-55, 337), (172, 337), (194, 315), (202, 268), (216, 254.5), (705, 254.5)]
+    # The flat carries the battery, up to z 672, under the console's cup holders.
+    pan([(1112, section(222, 505, 335, 640)), (1000, section(204, 470, 290)), (900, section(194, 411, 254.5)), (745, section(214, 401, 254.5)), (710, section(214, 401, 254.5)), (672, section(196, 338, 254.5)), (-84, section(194, 337, 254.5)), (-89, trough), (-318, trough)], HOLES)
+    # Behind it two air ducts come up beside each other.
+    for x0, x1 in ((-186, -100), (-20, 20), (100, 186)):
+        at_(x0, x1, 334, 337, -366, -316)
     for flip in (1, -1):
-        at_(*sorted((flip * 700, flip * 790)), 215, 335, -960, 985)
-        # The wall behind the engine, and the step in front of the tank.
-        at_(*sorted((flip * 216, flip * 640)), 330, 880, 1108, 1116)
-        at_(*sorted((flip * 188, flip * 700)), 250, 447, -372, -364)
-        at_(*sorted((flip * 285, flip * 560)), 440, 447, -1500, -1290)
+        # The sill: its top steps in below the doors, whose seals and linings reach down to y 324.
+        x = [flip * a for a in (700, 704, 748, 764, 764, 704)]
+        loft(geo, PAINT, [[car([a, b, z]) for a, b in zip(x, (316, 218, 218, 232, 308, 318))][::flip] for z in (985, -960)], caps=(False, False))
+        # The step in front of the tank.
+        at_(*sorted((flip * 194, flip * 668)), 286, 443, -372, -364)
+        at_(*sorted((flip * 285, flip * 440)), 444, 448, -1500, -1290)
+        # Over the springs.
+        at_(*sorted((flip * 440, flip * 497)), 470, 474, -1500, -1290)
+    # The wall behind the engine. On the left it stands further in front behind the brake pedal, with holes for the steering shaft and the booster's rod.
+    for x0, x1, y0, y1, z in ((216, 234, 335, 880, 1108), (234, 296, 494, 880, 1108), (296, 304, 335, 880, 1108), (432, 640, 335, 880, 1108),
+                              (300, 336, 688, 868, 1194), (372, 436, 688, 868, 1194), (336, 372, 688, 750, 1194), (336, 372, 784, 868, 1194)):
+        at_(x0, x1, y0, y1, z, z + (8 if z < 1150 else 3))
+    for x0, x1, y0, y1 in ((-640, -216, 330, 880), (304, 432, 335, 688)):
+        pan([(y0, [(x0, 1108), (x1, 1108)]), (y1, [(x0, 1108), (x1, 1108)])], [h for h in WALL_HOLES if x0 < h[0] < x1], upright=True)
+    for x in (298, 430):
+        at_(x, x + 6, 688, 868, 1108, 1197)
+    at_(300, 436, 682, 690, 1108, 1197)
     # The middle of that wall, with openings for the heater's pipes on the left and the expansion valve on the right (assemblies/climate-cabin).
     for x0, x1, y0, y1 in ((-222, -146, 500, 880), (-146, -106, 500, 762), (-146, -106, 844, 880), (-106, 125, 500, 880), (125, 176, 500, 694), (125, 176, 792, 880), (176, 222, 500, 880)):
         at_(x0, x1, y0, y1, 1108, 1116)
-    at_(-190, 190, 338, 447, -372, -364)
-    at_(-700, 700, 440, 447, -1010, -364)
-    at_(-560, 560, 440, 447, -1300, -1010)
+    # Between them, with openings for the two air ducts to the rear.
+    for x0, x1, y0, y1 in ((-184, -100, 338, 443), (-42, 42, 338, 443), (100, 184, 338, 443)):
+        at_(x0, x1, y0, y1, -372, -364)
+    pan([(-382, [(-680, 440), (680, 440)]), (-1010, [(-680, 440), (680, 440)])], REAR_HOLES)
+    for x0, x1 in ((-668, -100), (-42, 42), (100, 668)):
+        at_(x0, x1, 440, 443, -386, -364)
+    at_(-560, 560, 440, 443, -1300, -1010)
     at_(-560, -285, 440, 447, -2140, -1490)
     # On the left the filler comes up behind the axle.
     at_(285, 322, 440, 447, -2140, -1490)
@@ -122,39 +212,56 @@ def floor(geo):
 def wheel_houses(geo):
     """The liners: from the rolled edge of each arch into a tunnel around the wheel, so that nobody looks past it into the body."""
     r = size(372, 'guessed', 'wheel houses: 46 mm around the tire')
-    # At full lock the front tire's edge comes in to 488 mm from the middle.
-    for z, inner, arch in ((1390, 470, sk.join(on('arch-front-a'), on('arch-front-b'))), (-1390, 555, sk.join(on('arch-rear-a'), on('arch-rear-b')))):
+    for z, arch in ((1390, sk.join(on('arch-front-a'), on('arch-front-b'))), (-1390, sk.join(on('arch-rear-a'), on('arch-rear-b')))):
+        front = z > 0
         edge = ring(even(arch, 12), -13)[0]
         turn = np.unwrap(np.arctan2(edge[:, 1] - 326, edge[:, 2] - z))
         order = np.argsort(turn)
         edge, turn = edge[order], turn[order]
-        t = np.linspace(turn[0], turn[-1], 60)
+        t = np.linspace(turn[0], turn[-1], 90)
         lip = np.stack([np.interp(t, turn, edge[:, k]) for k in range(3)], 1)
         far = np.hypot(lip[:, 1] - 326, lip[:, 2] - z)
-        cross = lambda x, r_: [[x, 326 + q * math.sin(a), z + q * math.cos(a)] for q, a in zip(np.broadcast_to(r_, len(t)), t)]
+        cross = lambda x, r_: [[a, 326 + q * math.sin(b), z + q * math.cos(b)] for a, q, b in zip(np.broadcast_to(x, len(t)), np.broadcast_to(r_, len(t)), t)]
         tunnel = np.maximum(r, far + 4)
-        front = z > 0
-        # Above the front wheel's middle the liner ends at the strut's tower, and the inner wall has a wide hole for the axle's parts.
-        tower = front & (np.abs(tunnel * np.cos(t) - (1340 - z)) < 150) & (np.sin(t) > 0)
-        inward = lambda x, r_: [[max(p[0], 655) if up else p[0], *p[1:]] for p, up in zip(cross(x, r_), np.broadcast_to(tower, len(t)))]
-        # The rear axle's arm leaves the house to the front, low down.
-        hole = 205 if front else np.where((np.cos(t) > 0.25) & (np.sin(t) < 0.45), tunnel, 240)
-        wall(geo, LINER, [lip.tolist(), (lip - [9, 0, 0]).tolist(), cross(lip[:, 0].min() - 30, tunnel), inward(inner + 40, tunnel), inward(inner, np.maximum(np.where(tower, tunnel, tunnel - 40), hole)), inward(inner, np.where(tower, tunnel, hole))])
-        wall(geo, PAINT, [cross(lip[:, 0].min() - 32, tunnel + 5), inward(inner - 2, tunnel + 5)])
+        along, up = tunnel * np.cos(t), np.sin(t) > 0
+        if front:
+            # At full lock the tire's edge comes in to 488 mm from the middle. Above the wheel the liner ends at the spring.
+            above = (np.sin(t) > np.where(along > 0, 0.5, 0.3))
+            inner, hole = np.where(above, 676, 466), np.where(above, tunnel, 212)
+        else:
+            # The damper stands in a pocket. In front of the wheel the axle's arm comes through, and behind it the filler's pipe passes inside.
+            pocket = up & (np.abs(along + 72) < 98)
+            arm = (np.cos(t) > 0.25) & (np.sin(t) < 0.45)
+            ahead = (np.cos(t) > 0.25) & up
+            inner, hole = np.where(pocket, 492, np.where(arm | ahead, 690, 652)), np.where(arm | ahead, tunnel, 240)
+        start = lip[:, 0].min() - 30
+        wall(geo, LINER, [lip.tolist(), (lip - [9, 0, 0]).tolist(), cross(start, tunnel), cross(np.minimum(start, inner + 12), tunnel), cross(inner, np.maximum(tunnel - 14, hole)), cross(inner, hole)])
+
+
+APRON = size(676, 'guessed', 'aprons beside the engine: outside of the fuse box’s foot and the coolant tank, which reach 665 mm from the middle')
+# Around the spring: its axis at two heights, [left, up, front], and the tower's radius there.
+TOWER = size([(563, 723, 1345, 98), (557, 850, 1332, 91), (557, 862, 1329, 84), (557, 867, 1328, 80), (556, 880, 1325, 78), (556, 908, 1322, 74)], 'measured', 'strut towers: around the springs and their mounts of the suspension’s own model')
 
 
 def bay(geo):
     """The aprons beside the engine, the strut towers, the rail that carries the fender, and the beam in front with the hood's lock."""
-    front, rear = 2020, 1118
-    top = lambda z: float(np.interp(z, [1118, 1374, 1720, 2020], [950, 960, 860, 770]))
-    zs = np.linspace(rear, front, 16)
-    wall(geo, PAINT, [[[600 - 90 * smooth_((z - 1750) / 250), 400, z] for z in zs], [[610 - 90 * smooth_((z - 1750) / 250), top(z) - 24, z] for z in zs], [[622 - 90 * smooth_((z - 1750) / 250), top(z), z] for z in zs], [[690 - 110 * smooth_((z - 1700) / 300), top(z) + 2, z] for z in zs], [[694 - 110 * smooth_((z - 1700) / 300), top(z) - 40, z] for z in zs]])
-    tower = size([546, 905, 1318], 'guessed', 'strut towers, by the frame of hard points')
+    zs = np.r_[np.linspace(1120, 1400, 12), np.linspace(1424, 1790, 14)]
+    # Above the wheel house, and low where fuse box and coolant tank stand on it.
+    foot = lambda z: 326 + math.sqrt(max(0.0, 388**2 - (z - 1390) ** 2)) if abs(z - 1390) < 388 else 326
+    top = lambda z: float(np.interp(z, [1120, 1375, 1430, 1790], [935, 925, 728, 726]))
+    foot_ = lambda z: min(foot(z), top(z) - 6)
+    wall(geo, PAINT, [[[APRON, max(420, foot_(z)), z] for z in zs], [[APRON, top(z) - 3, z] for z in zs], [[APRON + 4, top(z), z] for z in zs], [[694, top(z) + 1, z] for z in zs]])
     for flip in (1, -1):
-        c = car(np.array(tower) * [flip, 1, 1])
-        loft(geo, PAINT, [[c + Vector((r * math.cos(t), r * math.sin(t), h)) for t in np.linspace(0, 2 * math.pi, 32, endpoint=False)] for r, h in ((104, -330), (98, -20), (84, 0), (34, 2), (30, -6))], caps=(False, True))
+        # Its inner front side is flat where the brake fluid's tank stands.
+        flat = lambda t, y: 33 * smooth_((y - 862) / 5) * max(0.0, math.cos(t - 2.28)) ** 4
+        rows = [[car([flip * (x + (q - flat(t, y)) * math.cos(t)), y, z + (q - flat(t, y)) * math.sin(t)]) for t in np.linspace(0, 2 * math.pi, 36, endpoint=False)] for x, y, z, q in TOWER]
+        x, y, z, _ = TOWER[-1]
+        rows += [[car([flip * (x + q * math.cos(t)), y + d, z + q * math.sin(t)]) for t in np.linspace(0, 2 * math.pi, 36, endpoint=False)] for q, d in ((40, 1), (38, -3))]
+        loft(geo, PAINT, [row[::flip] for row in rows], caps=(False, False))
+        # From the apron to the beam's end, below the lamp.
+        loft(geo, PAINT, [[car([flip * (a + d), 712 + h, b]) for d, h in ((-8, -9), (8, -9), (8, 9), (-8, 9))][::flip] for a, b in ((676, 1786), (636, 1846), (556, 1912))], caps=(False, False))
     rows = [[car([x, 742 + dy - 0.00006 * x * x, 2046 - 0.00042 * x * x + dz]) for dy, dz in ((0, -26), (22, -22), (22, 22), (0, 26), (-22, 22), (-22, -22))] for x in np.linspace(-560, 560, 24)]
-    loft(geo, PAINT, rows)
+    loft(geo, PAINT, rows, caps=(False, False))
 
 
 def smooth_(t):
@@ -169,9 +276,9 @@ def roof_inside(geo):
         half = float(np.interp(z, DITCH_LINE[::-1, 2], DITCH_LINE[::-1, 0])) - 18
         xs = np.linspace(-half, half, 20)
         y = roof(np.stack([np.abs(xs), np.full(20, z)], 1))[0][:, 1]
-        rows.append([[car([x, h - 14 - d, z + s]) for d, s in ((0, -32), (12, -22), (12, 22), (0, 32))] for x, h in zip(xs, y)])
+        rows.append([[car([x, h - 14 - d, z + s]) for d, s in ((0, -32), (9, -22), (9, 22), (0, 32))] for x, h in zip(xs, y)])
     for one in rows:
-        loft(geo, PAINT, one)
+        loft(geo, PAINT, one, caps=(False, False))
 
 
 def build():
@@ -182,9 +289,9 @@ def build():
     wheel_houses(geo)
     bay(geo)
     roof_inside(geo)
-    node('body-shell', None, None, geo)
+    node('body-shell', None, None, geo, **FROM)
 
 
 if __name__ == '__main__':
     build()
-    finish(glb('body-shell'))
+    finish(os.path.join(FOLDER, 'body-shell.glb'))

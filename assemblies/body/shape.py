@@ -14,21 +14,20 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
 import skin as sk  # noqa: E402
 
-# Our own skins, or with OUTSIDE=form the ones that carry a borrowed car's shape. Whatever is built from those stays in private/.
-FORM = os.environ.get('OUTSIDE') == 'form'
-ROOT = os.path.join(HERE, '../..')
-FIT = os.path.join(ROOT, 'private/models/body-form') if FORM else os.path.join(HERE, 'fit')
+FIT = os.path.join(HERE, 'fit')
 S = sk.load(os.path.join(FIT, 'skins.npz'))
 with open(os.path.join(FIT, 'laid.json'), encoding='utf8') as file:
     L = {k: np.array(v) for k, v in json.load(file).items()}
 with open(os.path.join(HERE, 'fit/cameras.json'), encoding='utf8') as file:
     CAMERAS = json.load(file)['photos']
+if os.path.exists(os.path.join(HERE, 'fit/cameras-more.json')):
+    with open(os.path.join(HERE, 'fit/cameras-more.json'), encoding='utf8') as file:
+        CAMERAS |= json.load(file)
 ring, hood, glass, roof, gate, mask = (S[k] for k in ('ring', 'hood', 'glass', 'roof', 'gate', 'mask'))
 
 
-def glb(name):
-    """Where a build's file goes."""
-    return os.path.join(ROOT, 'private/models' if FORM else f'assemblies/{name}', f'{name}.glb')
+# On the root of each file whose shapes are cut from these skins, for `parts check`: CREDITS.md.
+FROM = {'borrowed': 'surface', 'import': 'sketchfab-prius-v'}
 
 
 def on(name, skin=ring, back=False):
@@ -180,12 +179,20 @@ def rear_bumper():
 def hood_line():
     lamp = hood.onto(L['lamp-upper'])
     k = int(np.argmin(np.linalg.norm(lamp - on('hood-front', hood)[0], axis=1)))
-    return sk.join(on('hood-front', hood, True), lamp[:k][::-1], on('hood-side', hood, True), on('hood-rear', hood))
+    # Its corner is where the wipers' cover begins. From there on the fender runs along that and the windshield.
+    side_ = L['hood-side'][L['hood-side'][:, 2] > L['hood-rear'][0][2] + 5]
+    return sk.join(on('hood-front', hood, True), lamp[:k][::-1], hood.onto(side_)[::-1], on('hood-rear', hood))
 
 
 def tailgate():
     """The painted part below the glass, down to the bumper."""
     return sk.join(on('rear-glass-low', gate, True), on('taillamp-inner', gate, True)[int(np.argmin(np.linalg.norm(L['taillamp-inner'][::-1] - L['rear-glass-low'][0], axis=1))) + 1 :], on('tailgate-side', gate), on('tailgate-bottom', gate))
+
+
+def gutter(v):
+    """How much further in the tailgate's opening runs at a height, for the gas struts, which stand outside of its seal: 0 to 1."""
+    t = np.clip((v - 950) / 45, 0, 1)
+    return t * t * (3 - 2 * t)
 
 
 def rear_glass():
@@ -195,12 +202,16 @@ def rear_glass():
 
 def roof_line():
     ditch = DITCH_LINE[:, [0, 2]] - [4, 0]
-    front = on('windshield-upper', roof, True) - [0, 8]
-    return sk.join(front, ditch, [[0, -1792]])
+    front = on('windshield-upper', roof, True) - [0, 3]
+    return sk.join(front, ditch, [[0, -1800]])
 
 
 def windshield():
-    upper = on('windshield-upper', glass, True) + [0, 2]
+    upper = on('windshield-upper', glass, True) + [0, 1]
     side = on('pillar-a', glass) - [4, 0]
+    # Its lower edge is under the wipers' cover: a fit of twelve photos (docs/measurements/engine-bay.md) has the middle at 1290 and 600 out at 1209.
+    low = lambda x: 1290 - 81 * (x / 600) ** 2
     side = side[side[:, 1] < 1225]
-    return sk.join([[0, 1335]], np.array([[x, 1335 - 105 * (x / 700) ** 2] for x in np.linspace(80, side[-1][0] - 15, 12)]), side[::-1], upper[::-1])
+    side = side[side[:, 1] > low(side[:, 0]) + 3]
+    end = side[np.argmin(side[:, 1])]
+    return sk.join([[0, low(0)]], np.array([[x, low(x)] for x in np.linspace(80, end[0] - 12, 12)]), side[np.argsort(side[:, 1])], upper[::-1])

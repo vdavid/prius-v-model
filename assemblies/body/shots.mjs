@@ -3,7 +3,7 @@ const front = { from: [3.93, 1.35, 5.95], at: [0.15, 0.74, 0.25], fov: 25, width
 const rear = { from: [4.66, 1.45, -6.4], at: [0.05, 0.76, -0.35], fov: 23, width: 1500, height: 850 };
 const side = { from: [14, 0.95, 0], at: [0, 0.78, 0], fov: 19, width: 1500, height: 720 };
 /** With the other assemblies, by joins.json. The brakes' file has both sets of wheels, and only the left ones. */
-const car = { with: ['glass', 'lamps', 'body-shell', 'brakes-and-wheels', 'spark-plug-area'], right: ['front-left', 'rear-left'], hide: ['wheel-winter-front', 'wheel-winter-rear'] };
+const car = { with: ['glass', 'lamps', 'body-shell', 'brakes-and-wheels', 'spark-plug-area', 'license-plates'], right: ['front-left', 'rear-left'], hide: ['wheel-winter-front', 'wheel-winter-rear'] };
 const close = { ...car, fov: 16, ground: false };
 const OPEN = { 'front-door-turn': 58, 'rear-door-turn': 64, 'hood-turn': 42, 'tailgate-turn': 66, 'fuel-lid-turn': 75, 'front-door-window-turn': 7, 'rear-door-window-turn': 5 };
 

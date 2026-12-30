@@ -44,7 +44,7 @@ with open(os.path.join(FOLDER, 'fit/places.json'), encoding='utf8') as file:
 STEEL, PAINT, ZINC, BLACK, GRAIN, LEATHER = 'steel-bare', 'paint-car', 'steel-zinc-plated', 'plastic-black', 'plastic-black-grained', 'leather-black'
 HANDS = ('left', 'right')
 # What sits in another part's recess on purpose, and rubber that's pressed.
-MEANT = [(f'{one}-door-{a}', f'{one}-door-{b}') for one in ('front', 'rear') for a, b in (('lining-', 'window-switch'), ('armrest-plate', 'window-switch'), ('lining-', 'lining-clip'), ('inner-frame', 'lining-clip'), ('window-switch', 'window-key'), ('belt-seal', 'lining-'), ('lifter-base', 'window-motor'), ('hinge-', 'hinge-'), ('hinge-', 'inner-frame'), ('check-strap', 'inner-frame'), ('check-strap', 'check-strap'), ('sunshade', 'sunshade'), ('lock', 'lock-rod'), ('lining-', 'courtesy'))] + [(f'look-{one}-door-hinge', f'{one}-door-hinge') for one in ('front', 'rear')] + [(f'look-{one}-door-window-key', f'{one}-door-{b}') for one in ('front', 'rear') for b in ('window-switch', 'armrest-plate', 'lining-')] + [(f'look-{one}-door-check-strap', f'{one}-door-{b}') for one in ('front', 'rear') for b in ('inner-frame',)] + [(f'look-{one}-door-check-strap', f'look-{one}-door-check-strap') for one in ('front', 'rear')] + [(f'look-{one}-door-hinge', f'{one}-door-inner-frame') for one in ('front', 'rear')] + [(f'look-{one}-door-window', f'{one}-door-{b}') for one in ('front', 'rear') for b in ('glass-run', 'belt-seal')] + [(f'look-{one}-door-window', f'look-{one}-door-lifter-rail') for one in ('front', 'rear')]
+MEANT = [('front-door-lock', 'look-front-door-lock-'), ('rear-door-lock', 'look-rear-door-lock-')] + [(f'{one}-door-{a}', f'{one}-door-{b}') for one in ('front', 'rear') for a, b in (('lining-', 'window-switch'), ('armrest-plate', 'window-switch'), ('lining-', 'lining-clip'), ('inner-frame', 'lining-clip'), ('window-switch', 'window-key'), ('belt-seal', 'lining-'), ('lifter-base', 'window-motor'), ('hinge-', 'hinge-'), ('hinge-', 'inner-frame'), ('check-strap', 'inner-frame'), ('check-strap', 'check-strap'), ('sunshade', 'sunshade'), ('lock', 'lock-rod'), ('lining-', 'courtesy'))] + [(f'look-{one}-door-hinge', f'{one}-door-hinge') for one in ('front', 'rear')] + [(f'look-{one}-door-window-key', f'{one}-door-{b}') for one in ('front', 'rear') for b in ('window-switch', 'armrest-plate', 'lining-')] + [(f'look-{one}-door-check-strap', f'{one}-door-{b}') for one in ('front', 'rear') for b in ('inner-frame',)] + [(f'look-{one}-door-check-strap', f'look-{one}-door-check-strap') for one in ('front', 'rear')] + [(f'look-{one}-door-hinge', f'{one}-door-inner-frame') for one in ('front', 'rear')] + [(f'look-{one}-door-window', f'{one}-door-{b}') for one in ('front', 'rear') for b in ('glass-run', 'belt-seal')] + [(f'look-{one}-door-window', f'look-{one}-door-lifter-rail') for one in ('front', 'rear')]
 MOTION = {}
 
 # ---------------------------------------------------------------- Sizes
@@ -54,13 +54,16 @@ HALF_ARM = size(140, 'measured', 'half the length of the lifter’s arms: off th
 RAIL = size(430, 'measured', 'rail of the lifter: its length against the arms, in two photos of used ones')
 RISE = {'front': size(200, 'guessed', 'front rail above the lifter’s pivot when closed'), 'rear': size(231, 'measured', 'rear rail above the lifter’s pivot when closed')}
 PIVOT_Z = {'front': size(510, 'guessed', 'front lifter’s pivot: as far from the rail’s middle as in the rear'), 'rear': size(-489, 'measured', 'rear lifter’s pivot')}
-RAIL_LOW = {'front': size(86, 'guessed', 'front rail under the belt when closed'), 'rear': size(158, 'measured', 'rear rail under the belt when closed: from where it hangs in the photo, and how far the glass came down')}
+RAIL_LOW = {'front': size(140, 'guessed', 'front rail under the belt when closed: low enough that its arms pass below the switches on the armrest'), 'rear': size(158, 'measured', 'rear rail under the belt when closed: from where it hangs in the photo, and how far the glass came down')}
 TRAVEL = {'front': size(385, 'measured', 'front window: all of it goes into the door'), 'rear': size(340, 'measured', 'rear window: its top edge stays 100 mm above the belt')}
 LATCH_Y = {'front': size(770, 'guessed', 'front lock: a rod’s length below the handle'), 'rear': size(909, 'measured', 'rear lock: its slot in the photo')}
-HINGE_Y = {'front': size((830, 440), 'guessed', 'front hinges: by the drawing, ± 40'), 'rear': size((865, 465), 'guessed', 'rear hinges: by the drawing, ± 40')}
+HINGE_Y = {'front': size((790, 440), 'guessed', 'front hinges: by the drawing, ± 40'), 'rear': size((820, 465), 'guessed', 'rear hinges: by the drawing, ± 40')}
 CHECK_Y = size({'front': 670, 'rear': 680}, 'guessed', 'check straps, by the drawing, ± 40')
 SPEAKER = {'front': size((735, 520, 88, 112), 'guessed', 'front speaker: an oval, by the drawing and the lining’s grille'), 'rear': size((-288, 531, 76, 76), 'measured', 'rear speaker: its hole')}
 OPEN = {'front': 58, 'rear': 68}
+BEAM = size({'front': ((840, 560), (-62, 468)), 'rear': ((-190, 560), (-985, 500))}, 'guessed', 'impact beams: from below the upper hinge to the lock’s side. Toyota only says that they are there, and of hot-pressed steel in front')
+# Around the rear lifter's motor, whose room is pressed out toward the cabin.
+MOTOR = [(-446, 540), (-446, 752), (-272, 752), (-280, 650), (-340, 616), (-362, 546)]
 
 # ---------------------------------------------------------------- Places
 
@@ -213,14 +216,32 @@ def inner_frame(d):
     z0, z1 = (690, 20) if d.front else (-330, -1010)
     y = 660 if d.front else 750
     steps = [
-        Step(d.inset(10, 74, 160), RIM - 8, 13, 24),
+        Step(d.inset(18, 74, 160), RIM - 8, 13, 24),
         Step(d.inset(48, 112, -34), DEEP - RIM, 20, 40),
         # Beads that stiffen the field, and the bar behind the armrest.
         Step(poly([(z0 - 150, y + 14), (z0 - 150, y + 46), (z1 + 90, y + 46), (z1 + 90, y + 14)]), -12, 9, 14),
         Step(poly([(z0 - 60, 930), (z0 - 60, 965), (z1 + 60, 985), (z1 + 60, 950)]), 8, 8, 14),
+        *([] if d.front else [Step(poly(MOTOR), 38, 22, 20)]),
         Step(poly([(z0 - 170, 420), (z0 - 170, 640), (z0 - 215, 640), (z0 - 215, 420)]), -10, 9, 12),
     ]
-    geo = relief(Geo(), ring, PAINT, d.inset(6, 7, -3), Relief(8, *steps), 1.0, holes=holes_of(d), grid=18, corner=14, hem=5)
+    field, holes = Relief(8, *steps), holes_of(d)
+    geo = relief(Geo(), ring, PAINT, d.inset(6, 7, -3), field, 1.0, holes=holes, grid=18, corner=14, hem=5)
+    # The big holes have a small wall, or the sheet would flutter and tear there.
+    for hole in holes[: 3]:
+        line = even(rounded(clean(hole), 6), 9, True)
+        rows = [ring(moved(ring, line, by), -(field(line) + deep))[0] for by, deep in ((0.3, 0.5), (1.2, 2.5), (1.5, 6.0), (2.5, 6.0), (2.2, 2.0))]
+        n = len(line)
+        geo.add([car(q) for row in rows for q in row], [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i) for k in range(4) for i in range(n)], PAINT, sharp=50)
+    # A second sheet where the hinges and the lock pull, on the side of the glass.
+    plates = [(d.front_u(y) + 14, d.front_u(y) + 66, y - 52, y + 52) for y in HINGE_Y[d.which]]
+    y = LATCH_Y[d.which]
+    edge = u_of(d.rear_z(y))
+    plates += [(edge - 66, edge - 16, y + 20, y + 66), (edge - 66, edge - 16, y - 66, y - 20)]
+    for u0, u1, v0, v1 in plates:
+        us, vs = np.linspace(u0, u1, 9), np.linspace(v0, v1, 13)
+        uv = np.array([[u, v] for v in vs for u in us])
+        p, m, *_ = ring(uv, -(field(uv) - 1.8))
+        geo.add([car(q) for q in p], [(k * 9 + i, k * 9 + i + 1, (k + 1) * 9 + i + 1, (k + 1) * 9 + i) for k in range(12) for i in range(8)], PAINT, sharp=50)
     # The outer panel's hem is welded to it all around, and the hinges' plates sit on nuts.
     hem = d.inset(17, 17, -3)
     hem = even(hem[hem[:, 1] < belt(hem) - 40], 42)
@@ -229,6 +250,25 @@ def inner_frame(d):
         more.spot_welds(geo, [car(one)], car(-way), 1.0, PAINT)
     more.has(geo, 'pressing', 'beads', 'holes')
     pair(f'{d.name}-inner-frame', car(d.hinge), geo, d.on)
+
+
+def impact_beam(d):
+    """A hat of hard steel behind the outer skin, from the hinges' side to the lock's. Its feet stand on the inner frame's rim."""
+    (z0, y0), (z1, y1) = BEAM[d.which]
+    zs = np.linspace(z0, z1, 40)
+    rows = []
+    for k, z in enumerate(zs):
+        t = k / 39
+        y = y0 + (y1 - y0) * t
+        # Flat at its ends.
+        high = 4 + 17 * min(1, min(t, 1 - t) / 0.09)
+        deep = 37
+        shape = [(-34, deep), (-20, deep), (-13, deep - high), (13, deep - high), (20, deep), (34, deep)]
+        shape += [(s * 0.96, h + 1.6) for s, h in reversed(shape)]
+        rows.append([car(ring(np.array([U(z, y + s)]), -h)[0][0]) for s, h in shape])
+    geo = loft(Geo(), 'steel-bare', rows)
+    more.has(geo, 'pressing', 'flange')
+    pair(f'{d.name}-impact-beam', car(ring(np.array([U((z0 + z1) / 2, (y0 + y1) / 2)]), -20)[0][0]), geo, d.on)
 
 
 # ---------------------------------------------------------------- Window lifter
@@ -348,7 +388,7 @@ def lifter(d):
     bar(geo, BLACK, tilt, (-20, 40), (-62, -36), (-48, -30), 4)
     way = tilt.to_3x3()
     more.plug(geo, tilt @ Vector((40, -49, -39)), way @ Vector((1, 0, 0)), out, 22, 12, 24, ways=6)
-    more.sticker(geo, turn(shift(c, 0, 0, -48.3), 180, 'X'), 26, 13, 'number', seed=5)
+    more.label(geo, turn(shift(c, 0, 0, -48.3), 180, 'X'), 'unread-code', 26)
     more.has(geo, 'molding', 'bolt')
     pair(f'{d.name}-window-motor', c @ Vector((0, 0, -30)), geo, mount)
 
@@ -399,8 +439,8 @@ def seals(d):
         pts = [car(one) for one in q]
         return tube(Geo(), 'rubber', [*pts, pts[0]], radius, step=13, n=10)
 
-    pair(f'{d.name}-seal', car(d.hinge), around(26, RIM + 7, 5.5, 104), d.on)
-    pair(f'{d.name}-opening-seal', car(d.hinge), around(35, 90, 6, 60))
+    pair(f'{d.name}-seal', car(d.hinge), around(26, RIM + 7, 5.5, 112), d.on)
+    pair(f'{d.name}-opening-seal', car(d.hinge), around(27, 83, 6, 52))
 
 
 # ---------------------------------------------------------------- Hinges, check strap
@@ -413,8 +453,8 @@ def hinges(d):
         stand = turn(m, -90, 'X')
         geo = Geo()
         lathe(geo, PAINT, [(7.5, -22), (8, -21.5), (8, 21.5), (7.5, 22)], stand, 24)
-        bar(geo, PAINT, m, (4, 15), (-21, 21), (-12, 6), 1)
-        bar(geo, PAINT, m, (11, 15), (-32, 32), (-13, 27), 1.2)
+        bar(geo, PAINT, m, (4, 15), (-21, 21), (-12, 4), 1)
+        bar(geo, PAINT, m, (11, 15), (-32, 32), (-26, 6), 1.2)
         pair(f'{d.name}-hinge-{name}-door-half', car([x, y, z]), geo, d.on)
         geo = Geo()
         for y0 in (-36, 23):
@@ -424,7 +464,7 @@ def hinges(d):
         bar(geo, PAINT, m, (-66, 2), (-36, 36), (-48, -44), 1.2)
         pair(f'{d.name}-hinge-{name}-body-half', car([x, y, z]), geo)
         # Two bolts for each half.
-        for kind, on_, spots, way in (('door', d.on, ((11, 20, 17), (11, -20, 2)), (-1, 0, 0)), ('body', None, ((-52, 20, -44), (-30, -20, -44)), (0, 0, 1))):
+        for kind, on_, spots, way in (('door', d.on, ((11, 20, -6), (11, -20, -16)), (-1, 0, 0)), ('body', None, ((-52, 20, -44), (-30, -20, -44)), (0, 0, 1))):
             for k, spot in enumerate(spots, 1):
                 at_ = m @ Vector(spot)
                 geo = Geo()
@@ -532,7 +572,7 @@ def lock(d):
     lathe(geo, 'foam', [(15, 46), (15, 51), (9, 51)], turn(shift(m, -86, -30), 180, 'X'), 24)
     inner = lambda x, y, z=0: m.to_3x3() @ Vector((x, y, z))
     more.plug(geo, m @ Vector((-100, -58, -32)), inner(0, -1), inner(0, 0, 1), 30, 14, 26, ways=8)
-    more.sticker(geo, turn(shift(m, -78, -16, -47.2), 180, 'Y'), 34, 14, 'code', seed=3)
+    more.label(geo, turn(shift(m, -78, -16, -47.2), 180, 'Y'), 'unread-tag', 34)
     more.has(geo, 'molding', 'bolt')
     pair(f'{d.name}-lock', car(s0), geo, d.on)
     pair(f'{d.name}-lock-fork', car(s0 + [0, FORK['arm'], 0]), fork, d.on, look=True)
@@ -553,7 +593,7 @@ def lock(d):
 
 # ---------------------------------------------------------------- Handles
 
-INNER = {'front': size((436, 868), 'measured', 'front inner handle: off a photo of the lining'), 'rear': size((-322, 922), 'measured', 'rear inner handle: its hole in the frame')}
+INNER = {'front': size((436, 868), 'measured', 'front inner handle: off a photo of the lining'), 'rear': size((-485, 915), 'measured', 'rear inner handle: off a photo across the cabin, against the window’s corners, ± 20. The frame’s hole at z -322 in front of it is the upper speaker’s')}
 
 
 def handles(d):
@@ -598,7 +638,7 @@ def handles(d):
     pair(f'{d.name}-inner-lock-knob', f @ Vector((-46, 24, -2)), geo, d.on, look=True)
     for k, name in enumerate(('cable', 'lock-cable')):
         start, end = f @ Vector((-40 + 6 * k, -12 + 30 * k, 12)), d.cable_end[k]
-        a, b = car(S(z - 95, y + 28 - 20 * k, 78)), car(S(z - 215, y + 12 - 20 * k, 76))
+        a, b = car(S(z - 95, y + 28 - 20 * k, 79)), car(S(z - 215, y + 12 - 20 * k, 77))
         path = [start, f @ Vector((26, -4 + 18 * k, 28)), a, b, end + Vector((-55, 0, 0)), end]
         geo = tube(Geo(), 'rubber', path, 2.6, step=9, n=8)
         line = spline(path, 9)
@@ -660,6 +700,8 @@ def lining(d):
         Step(pocket, -9, 14, 0),
         Step(grille, 7, 7, 0),
         Step(insert, 2.5, 5, 0),
+        # Beside the dashboard's end it's thinner, and over the rear lifter's motor thicker.
+        *([Step(poly([(930, 850), (930, 1040), (590, 1040), (590, 850)]), -17, 26, 10)] if d.front else [Step(poly(MOTOR), 36, 26, 20)]),
         Along(lambda uv: 8 * np.exp(-(((uv[:, 1] - 440) / 110) ** 2))),
     )
 
@@ -671,7 +713,7 @@ def lining(d):
         soft = inside(insert, uv) | inside(cap, uv)
         return [LEATHER if s else GRAIN for s in soft]
 
-    holes = [poly([(z + 64, y - 30), (z + 50, y + 37), (z - 63, y + 33), (z - 51, y - 38)]), moved(ring, grille, 9)] + ([poly(LAMP)] if d.front else [])
+    holes = [poly([(z + 69, y - 34), (z + 54, y + 42), (z - 67, y + 37), (z - 55, y - 42)]), moved(ring, grille, 9)] + ([poly(LAMP)] if d.front else [])
     geo = relief(Geo(), ring, cover, d.inset(39, edge, -5), field, 2.5, holes=holes, grid=15, corner=30, hem=3)
     # What isn't seen: posts for the clips, and ribs behind the armrest.
     for z_, y_ in CLIPS[d.which]:
@@ -712,6 +754,8 @@ def armrest(d):
     """The plate on the armrest with its switches, and the rear doors' sunshade."""
     name = d.name
     (za, ya), (zm, ym), (zb, yb) = SHELF[d.which]
+    # In front the lifter's arms pass right behind.
+    IN = 13 if d.front else 0
     zs = np.linspace(zb - 26, zm + (10 if d.front else 60), 26)
     p, n, *_ = ring(np.array([U(z, np.interp(z, [za, zm, zb], [ya, ym, yb])) for z in zs]), -(LINING + 3))
     up_ = np.array([0, 1.0, 0])
@@ -719,14 +763,14 @@ def armrest(d):
     for i in range(len(p)):
         t = i / (len(p) - 1)
         reach = 45 * min(1, 0.45 + 2.2 * t) * min(1, 1 - 2 * (t - 0.9))
-        rows.append([car(p[i] - n[i] * s + up_ * h) for s, h in ((0, 1), (0, 7), (reach - 3, 7), (reach, 4), (reach, 1))])
+        rows.append([car(p[i] - n[i] * (s + IN) + up_ * h) for s, h in ((0, 1), (0, 7), (reach - 3, 7), (reach, 4), (reach, 1))])
     pair(f'{name}-armrest-plate', car(p.mean(0)), loft(Geo(), BLACK, rows), f'{name}-lining')
 
     def key(i, s):
         """x to the front, z up."""
         way = car(p[i - 1] - p[i + 1]).normalized()
         across = Vector((0, 0, 1)).cross(way)
-        return frame_(car(p[i] - n[i] * s + up_ * 9.5), way, across)
+        return frame_(car(p[i] - n[i] * (s + IN) + up_ * 9.5), way, across)
 
     # Four window switches for the driver, one for everybody else.
     sets = {'left': [(8, 12), (8, 32), (12, 12), (12, 32)] if d.front else [(9, 22)], 'right': [(9, 22)]}
@@ -780,7 +824,13 @@ def film(d):
     """The sheet that keeps rain and drafts behind the lining."""
     front = [(790, 690), (810, 905), (640, 940), (330, 960), (30, 985), (-10, 850), (5, 560), (40, 400), (190, 350), (330, 360), (520, 470), (625, 640)]
     loop = poly(front) if d.front else ring.onto(SEEN['rear-door film'])
-    geo = relief(Geo(), ring, 'plastic-tank', loop, Relief(DEEP + 3.5), 0.4, grid=50, corner=30, step=20)
+    field = Relief(DEEP + 3.5, *([] if d.front else [Step(poly(MOTOR), 38, 22, 20)]))
+    geo = relief(Geo(), ring, 'plastic-tank', loop, field, 0.4, grid=50, corner=30, step=20)
+    # The line of black butyl that holds it, without a break.
+    line = even(rounded(moved(ring, loop, 5), 26), 12, True)
+    rows = [[car(q) for q in ring(moved(ring, line, by), -(field(line) + deep))[0]] for by, deep in ((-3.5, -0.1), (3.5, -0.1), (2.5, -3.0), (-2.5, -3.0))]
+    n = len(line)
+    geo.add([q for row in rows for q in row], [(k * n + i, k * n + (i + 1) % n, ((k + 1) % 4) * n + (i + 1) % n, ((k + 1) % 4) * n + i) for k in range(4) for i in range(n)], 'rubber', sharp=40)
     pair(f'{d.name}-film', car(ring(np.array([loop.mean(0)]), -DEEP)[0][0]), geo, d.on)
 
 
@@ -800,12 +850,12 @@ def lining_fasteners(d):
             standard(f'look-{full}', full, car(p[0]), 'screw-9356855016', car(-n[0]))
 
 
-MAKERS = (inner_frame, lifter, channels, seals, hinges, strap, lock, handles, lining, speaker, film, lining_fasteners)
+MAKERS = (inner_frame, impact_beam, lifter, channels, seals, hinges, strap, lock, handles, lining, speaker, film, lining_fasteners)
 
 
 def build():
     begin((0, 0, 0))
-    node('doors')
+    node('doors', **FROM)
     node('doors-right').scale = (-1, 1, 1)
     for which in ('front', 'rear'):
         d = Door(which)

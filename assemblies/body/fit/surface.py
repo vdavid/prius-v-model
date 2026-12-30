@@ -3,9 +3,7 @@
 # dependencies = ["numpy", "scipy"]
 # ///
 """
-Lays smooth skins through the car's lines:
-
-    uv run assemblies/body/fit/surface.py      # skins.npz, and how far each line is from its skin
+Lays smooth skins through the car's lines. form.py calls it, with more places per skin. For the hood, nose, and lower panel it's all there is.
 
 A skin is a height over a simple base, as a cubic B-spline with a knot every 14 mm. Of all those that pass near the lines, it
 takes the one whose curvature changes the least, as a bent spline of a boat builder does. That makes reflections flow. Where
@@ -163,6 +161,10 @@ def onto(p):
 
 
 LINES = {k: np.array(v) for k, v in json.loads((HERE / 'lines.json').read_text()).items()}
+if (HERE / 'hood-lines.json').exists():
+    LINES |= {k: np.array(v) for k, v in json.loads((HERE / 'hood-lines.json').read_text()).items()}
+# Several heights in the hood's middle, and no line.
+FIELD = LINES.pop('hood-field', None)
 
 
 def soft(points, n=41):
@@ -224,6 +226,22 @@ def pixels(points, at=(3350, 2150), scale=0.78947):
 
 
 VEE = pixels([[440, 590], [560, 470], [690, 340], [830, 215]])
+# The V goes on below the hood's gap, to the emblem.
+VEE_LOW = pixels([[285, 766], [360, 680], [440, 590]])
+
+
+def ridge(uv, line, tops, wide=110.0, soft=6.0):
+    """How high a fold stands over the smooth skin: a roof along `line`, from `tops[0]` mm at its first point to `tops[1]` at its last, that ends `wide` mm away."""
+    uv, line = np.asarray(uv, float), np.asarray(line, float)
+    along = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))])
+    best, top = np.full(len(uv), 1e12), np.zeros(len(uv))
+    for a, b, s0, s1 in zip(line[:-1], line[1:], along[:-1], along[1:]):
+        t = np.clip(((uv - a) @ (b - a)) / ((b - a) @ (b - a)), 0, 1)
+        far = ((uv - a - t[:, None] * (b - a)) ** 2).sum(1)
+        part = (s0 + t * (s1 - s0)) / along[-1]
+        top = np.where(far < best, tops[0] + (tops[1] - tops[0]) * part * part * (3 - 2 * part), top)
+        best = np.minimum(best, far)
+    return top * np.exp(-(np.sqrt(best + soft * soft) - soft) / wide * 1.6)
 NOSE = (0, 1320), (150, 1100)
 NOSE_LINES = ('hood-front', 'lamp-upper', 'lamp-lower', 'lamp-back', 'fender-bumper', 'grille-upper', 'grille-lower', 'mask-edge', 'bumper-bottom', 'arch-front-a', 'slot-outer', 'slot-inner', 'drl-outer', 'drl-inner')
 # Read off a cut-out of the photo from straight ahead: 1,700 pixels wide from (3350, 2300), drawn 760 wide.
@@ -232,7 +250,7 @@ HIP = front([[566, 252], [520, 284], [470, 314], [420, 342]])
 CHIN = front([[528, 550], [562, 523], [600, 499], [626, 482]])
 
 
-def nose(ring, forms=None):
+def nose(ring):
     """
     The front bumper, with a knot every 7 mm and its folds: from the slot's top to the black panel's corner (the hip, which is
     round), and at the foot (the chin). `ring` is too stiff for it: it runs through the lines' average, like a balloon.
@@ -317,6 +335,8 @@ def tie(moved, homes):
     told = json.loads((HERE / 'curves.json').read_text())['curves']
     ends = {}
     for name, line in moved.items():
+        if name not in told:
+            continue
         for k, end in ((0, told[name]['ends'][0]), (-1, told[name]['ends'][1])):
             if end:
                 ends.setdefault((end, homes.get(name, 'ring')), []).append((name, k, line[k].copy()))
@@ -328,10 +348,9 @@ def tie(moved, homes):
     return moved
 
 
-def make(forms=None, finer=lambda name, skin: skin):
-    """`forms`: more places per skin, as (u, v, height), that count more than lines whose depth is vague: our measured sections, or form.py's.
+def make(forms, finer):
+    """`forms`: more places per skin, as (u, v, height), that count more than lines whose depth is vague.
     `finer(name, skin)` may add detail to one before its neighbors are laid beside it."""
-    forms = forms or {k: np.array(v).T for k, v in json.loads((HERE / 'sections.json').read_text()).items()}
     skins = {}
     more = lambda name, skin: skin.add(*forms[name], 0.8 if len(forms[name][0]) > 500 else 1.5) if name in forms else None
     ring = Skin((0, ALONG[-1]), (150, 1620), mirror=(0, ALONG[-1] - 1e-6))
@@ -350,13 +369,7 @@ def make(forms=None, finer=lambda name, skin: skin):
     order = np.argsort(top[:, 0])
     inside = lambda u, v: v < np.interp(u, top[order, 0], top[order, 1]) + 25
     more('ring', ring)
-    ring.solve(0.8 if 'shoulder' in forms else 1.5, where=inside)
-    # The two long folds of the side: above the handles, and above the sill.
-    for name, sharp in (('shoulder', 0.02), ('foot', 0.02)):
-        if name in forms:
-            ring.add(*forms[name], 1.5)
-            ring.crease(np.stack(forms[name][:2], 1), 10, sharp)
-    ring.solve(0.8 if 'shoulder' in forms else 1.5, where=inside)
+    ring.solve(1.5, where=inside)
     skins['ring'] = ring = finer('ring', ring)
 
     def plane(line):
@@ -364,14 +377,19 @@ def make(forms=None, finer=lambda name, skin: skin):
         return line[:, 0], line[:, 2], line[:, 1]
 
     hood = Skin((0, 800), (1180, 2300), mirror=(0,))
-    for line, how in ((LINES['hood-front'], 1.5), (LINES['hood-side'], 1.5), (LINES['lamp-upper'][:14], 1.5), (LINES['hood-rear'], 4)):
+    side = LINES['hood-side']
+    for line, how in ((LINES['hood-front'], 1.5), (side[side[:, 2] > LINES['hood-rear'][0, 2]], 1.5), (LINES['lamp-upper'][:14], 1.5), (LINES['hood-rear'], 2), (LINES['hood-fold'], 1.5), (FIELD, 5)):
         hood.add(*plane(line), how)
-    more('hood', hood)
+    # In front of the wipers it lies flatter, from a fold on.
+    hood.crease(LINES['hood-fold'][:, [0, 2]], 16, 0.05)
     hood.solve()
-    uv = hood.seen('press-front', VEE)
-    hood.add(*uv.T, hood(*uv.T) + 4, 2)
-    hood.crease(uv, 20, 0.08)
-    skins['hood'] = hood.solve()
+    from form import Fine
+
+    u, v = np.linspace(0, 800, 201), np.linspace(1180, 2300, 281)
+    flat = np.stack(np.meshgrid(u, v, indexing='ij'), -1).reshape(-1, 2)
+    line = hood.seen('press-front', VEE)
+    line = np.vstack([line[0] + (line[0] - line[1]) * 0.5, line])
+    skins['hood'] = Fine(hood, u, v, (hood(*flat.T) + ridge(flat, line, (6.5, 0), soft=3) + ridge(flat, LINES['hood-fold'][::-1][:, [0, 2]], (3.5, 0.5), 60, 2)).reshape(len(u), -1))
     glass = Skin((0, 800), (380, 1460), mirror=(0,))
     for line, how in ((LINES['windshield-upper'], 6), (LINES['pillar-a'][:34], 2)):
         glass.add(*plane(line), how)
@@ -408,7 +426,10 @@ HOMES = {'hood-front': 'hood', 'hood-side': 'hood', 'hood-rear': 'hood', 'windsh
 def write(skins, laid_to, skins_to):
     """Moves the lines onto the skins, says how far their edges are from the photos, and stores both."""
     ring = skins['ring']
+    told = json.loads((HERE / 'curves.json').read_text())
     for name, line in LINES.items():
+        if name not in told['curves']:
+            continue
         u, v, h = onto(line)
         miss = ring(u, v) - h
         near = {'ring': miss}
@@ -418,7 +439,7 @@ def write(skins, laid_to, skins_to):
         vague = f', depth +- {np.median(depth_error(name)):.0f}' if best == 'ring' else ''
         print(f'{name:18} {best:6} {np.sqrt((near[best]**2).mean()):6.1f} mm, at worst {np.abs(near[best]).max():6.1f}{vague}')
     homes = HOMES
-    moved = {k: laid(k, skins[homes.get(k, 'ring')]) for k in LINES}
+    moved = {k: laid(k, skins[homes.get(k, 'ring')]) if k in told['curves'] else v for k, v in LINES.items()}
     moved = tie(moved, homes)
     moved['seam'] = seam(ring)
     print('Moved onto their skins by at most:', ', '.join(f'{k} {np.linalg.norm(moved[k] - LINES[k], axis=1).max():.0f}' for k in LINES))
@@ -445,8 +466,3 @@ def write(skins, laid_to, skins_to):
     laid_to.write_text('{\n' + ',\n'.join(f'"{k}": {json.dumps(np.round(v, 1).tolist())}' for k, v in moved.items()) + '\n}\n')
     np.savez_compressed(skins_to, path=PATH, **{f'{k}_{part}': value for k, one in skins.items() for part, value in zip(('at', 'c'), one.store())})
 
-
-if __name__ == '__main__':
-    from form import with_own_nose
-
-    write(make(finer=with_own_nose), HERE / 'laid.json', HERE / 'skins.npz')

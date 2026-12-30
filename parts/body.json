@@ -195,6 +195,28 @@
           "nodes": ["fuel-lid"],
           "accuracy": "shaped",
           "missing": ["Its hinge arm"]
+        },
+        {
+          "id": "hood-prop-rod",
+          "name": "Rod that holds the hood open",
+          "kind": "brackets",
+          "parent": "hood-and-fenders",
+          "quantity": {"value": 1, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car's months"},
+          "part_number": {"value": "53440-47042", "source": "catalog"},
+          "catalog_groups": ["53451"],
+          "motion": [
+            {
+              "id": "hood-prop-rod-turn",
+              "node": "hood-prop-rod",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Across both of its places: on the apron, and under the open hood"},
+              "limits": {"min": 0, "max": 70.5, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Then it stands in the hood's hole when hood-turn is at 42"}
+            }
+          ],
+          "nodes": ["hood-prop-rod"],
+          "accuracy": "rough",
+          "missing": ["Its length, and where its foot stands: ± 30 mm, off one photo", "How far the hood opens"]
         }
       ]
     },
@@ -409,6 +431,19 @@
           "nodes": ["windshield"],
           "accuracy": "shaped",
           "missing": ["How much it’s arched: ± 15 mm in its middle"]
+        },
+        {
+          "id": "windshield-molding",
+          "name": "Rubber around the windshield, with the bead of glue below",
+          "kind": "weatherstrips",
+          "parent": "cowl",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car's months"},
+          "part_number": {"value": "75533-47060", "source": "catalog"},
+          "catalog_groups": ["75533"],
+          "nodes": ["windshield-molding"],
+          "accuracy": "rough",
+          "missing": ["Its section: by eye", "The glue is part of it here"]
         }
       ]
     },
@@ -541,7 +576,7 @@
           "quantity": {"value": 3, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
           "catalog_groups": ["75441E", "75442A"],
-          "nodes": ["name-badge-left", "name-badge-right", "hybrid-synergy-badge"],
+          "nodes": ["name-badge-left", "name-badge-right"],
           "accuracy": "rough"
         },
         {
@@ -887,7 +922,14 @@
           "removal": {"undo": ["engine-side-cover-right-clip"], "out": [-0.15, 0, 0], "source": "reasoning catalog-drawings"},
           "nodes": ["engine-side-cover-right"],
           "accuracy": "rough",
-          "look": {"grade": "plain", "by": "builder", "photo": "by-number/51443-12080/c-1.jpg", "view": [90, 35, 0], "triangles": 11358, "why": "Mirrored from the left one: the real one's rear edge is rounder, without the notch"},
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "by-number/51443-12080/c-1.jpg",
+            "view": [90, 35, 0],
+            "triangles": 11358,
+            "why": "Mirrored from the left one: the real one's rear edge is rounder, without the notch"
+          },
           "missing": ["Its size: photos of used ones give the shape, and the drawing roughly how long it is"]
         },
         {

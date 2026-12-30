@@ -21,7 +21,8 @@ from shape import *  # noqa: E402, F403
 from skin import car, even, inside, moved, panel, rounded  # noqa: E402
 
 THICK = size(4.0, 'guessed', 'side panes: 3.5 to 4 mm is usual')
-MEANT = []
+# Glue and rubber around the glass.
+MEANT = [('windshield', 'windshield-molding'), ('windshield-molding', 'roof'), ('windshield-molding', 'side-panel'), ('windshield-molding', 'body-shell'), ('windshield-molding', 'front-fender'), ('windshield-molding', 'cowl-'), ('windshield-molding', 'dash-pad'), ('windshield-molding', 'pillar-front'), ('windshield-molding', 'headlining')]
 
 
 class Drum:
@@ -110,7 +111,7 @@ def carriers():
 def build():
     begin((0, 0, 0))
     hinge = carriers()
-    node('glass')
+    node('glass', **FROM)
     node('glass-right').scale = (-1, 1, 1)
     root = {'left': 'glass', 'right': 'glass-right'}
     geo = Geo()
@@ -120,6 +121,18 @@ def build():
     hole = np.array([[0, 640], [170, 640], [215, 560], [560, 545], [600, 590], [688, 1130], [660, 1205], [0, 1288]], float)
     panel(geo, glass, 'plastic-black', print_band(line, hole), gap=8, edge=0.3, flange=0.2, lift=-6.2, mirror=True, grid=30, corner=20)
     node('windshield', 'glass', car([0, 1240, 940]), geo)
+
+    # The rubber around it, from under the glass to under roof and pillars. It hides the bead of glue that holds the glass, and keeps rain out.
+    line = even(rounded(windshield(), 30, axis=0.0), 14)
+    line[[0, -1], 0] = 0
+    rows = []
+    for by, deep in ((13, 6.6), (4.2, 6.6), (3.4, 1.2), (-5, 2.2), (-8, 13), (13, 13)):
+        half = glass(moved_open(line, by), -deep)[0]
+        rows.append(np.vstack([half, half[::-1][1:-1] * [-1, 1, 1]]))
+    n = len(rows[0])
+    geo = Geo()
+    geo.add([car(q) for row in rows for q in row], [(k * n + i, k * n + (i + 1) % n, ((k + 1) % 6) * n + (i + 1) % n, ((k + 1) % 6) * n + i) for k in range(6) for i in range(n)], 'rubber', sharp=50)
+    node('windshield-molding', 'glass', car([0, 1420, 480]), geo)
 
     p = car(hinge['tailgate'])
     node('glass-on-tailgate', 'glass', p)
@@ -135,11 +148,11 @@ def build():
             node(f'glass-on-{name}-{hand}', root[hand], car(hinge[name]))
     for name, which, mat in (('front-door', 'front', 'glass-clear'), ('rear-door', 'rear', 'glass-tinted')):
         see = pane(which)
-        # The pane reaches 12 mm under its frame, and 60 mm down into the door, or 120 to the rear window's rail.
+        # The pane reaches 12 mm under its frame, and 110 to 120 mm down into the door, to the lifter's rail.
         center = see.mean(0)
         grown = center + (see - center) * (1 + 24 / (see.max(0) - see.min(0)))
         bottom = see[:, 1] < level(lower, (sum(DOOR_Z[which]) / 2))[1] + 60
-        grown[bottom, 1] -= 60 if which == 'front' else 120
+        grown[bottom, 1] -= 110 if which == 'front' else 120
         drum = Drum(see, -16, 450 if which == 'front' else 400)
         print(f'{name} window: {drum.miss:.1f} mm from the skin at worst, drum of {drum.r:.0f} mm around {drum.cy:.0f}, lowered up to {drum.deep} mm inside the door\'s skin')
         spot, way = drum.axis()
@@ -169,6 +182,13 @@ def grow(line, by):
     return moved(ring, even(rounded(line, 25 if by < 0 else 4), 14, True), -by)
 
 
+def moved_open(half, by):
+    """Half an outline that ends on the car's middle, moved into itself: there it only moves along it."""
+    new = moved(glass, np.vstack([half, half[::-1][1:-1] * [-1, 1]]), by)[: len(half)]
+    new[[0, -1], 0] = 0
+    return new
+
+
 def print_band(line, hole):
     """A band across the car's middle with a hole in it, as one outline of the left half: out along the edge, back along the hole."""
     axis = np.abs(line[:, 0]) < 1
@@ -186,4 +206,4 @@ def print_band(line, hole):
 
 if __name__ == '__main__':
     build()
-    finish(glb('glass'))
+    finish(os.path.join(FOLDER, 'glass.glb'))

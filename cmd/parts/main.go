@@ -195,7 +195,11 @@ func runCheck(args []string) error {
 		return err
 	}
 	models, _ := filepath.Glob(filepath.Join(*importsDir, "../assemblies/*/*.glb"))
-	problems = append(problems, borrowed.Check(list, models)...)
+	credits, err := os.ReadFile(filepath.Join(*importsDir, "../CREDITS.md"))
+	if err != nil {
+		return err
+	}
+	problems = append(problems, borrowed.Check(list, models, string(credits))...)
 	book, wrong := why.Load(filepath.Join(*importsDir, "../why"))
 	problems = append(problems, wrong...)
 	problems = append(problems, book.Check(list, why.Folders(filepath.Join(*importsDir, "..")))...)

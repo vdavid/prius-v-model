@@ -33,37 +33,35 @@ GLOSS = 'plastic-black'
 # Between painted panels. Toyota's usual gaps; in the photo from straight ahead the hood's is 3 to 5 mm.
 GAP = size(4.0, 'measured', 'gaps between panels')
 # What lies in another part's bowl or edge on purpose.
-MEANT = [('look-front-door', 'look-front-door-handle'), ('look-rear-door', 'look-rear-door-handle')]
+MEANT = [('look-front-door', 'look-front-door-handle'), ('look-rear-door', 'look-rear-door-handle'), ('roof', 'antenna'), ('roof', 'antenna-fin'), ('roof', 'roof-molding'), ('side-panel', 'roof-molding'), ('rear-emblem', 'tailgate-garnish'), ('look-front-door', 'front-door-belt-molding'), ('look-rear-door', 'rear-door-belt-molding'), ('front-door-belt-molding', 'front-pane-frame'),
+         ('look-fuel-lid', 'look-fuel-lid-pin'), ('side-panel', 'look-fuel-lid-pin'), ('side-panel', 'fuel-lid-retainer'), ('side-panel', 'fuel-lid-cable')]
 
 # ---------------------------------------------------------------- Pivots, in [left, up, front]
 
 HINGE = {
-    'front-door': size([838, 640, 893], 'guessed', 'front door hinges: behind the shut line, so that its edge clears the fender'),
-    'rear-door': size([843, 640, -178], 'guessed', 'rear door hinges'),
+    'front-door': size([832, 640, 893], 'guessed', 'front door hinges: behind the shut line, so that its edge clears the fender'),
+    'rear-door': size([832, 640, -178], 'guessed', 'rear door hinges'),
     'hood': size([0, 1008, 1276], 'guessed', 'hood hinges'),
-    'tailgate': size([0, round(float(roof(np.array([[340, -1785]]))[0][0][1])) - 14, -1785], 'measured', 'tailgate hinges: 14 mm under the roof at its rear edge, where the struts fit at their published lengths'),
+    'tailgate': size([0, round(float(roof(np.array([[340, -1785]]))[0][0][1])) - 18, -1785], 'measured', 'tailgate hinges: 18 mm under the roof at its rear edge, where the struts fit at their published lengths'),
     'fuel-lid': size([828, 886, -1540], 'measured', 'fuel lid: its front edge'),
     'mirror': size([905, 960, 900], 'measured', 'mirror: its foot'),
 }
 
 
-def borrowed(geo, mat, *names, by=(0, 0, 0), into=None):
-    """With OUTSIDE=form: small shapes of the borrowed car, moved along with its skin by fit/form.py. Otherwise False, and we draw our own.
-    `by` moves them, `into` (low, high) stretches them."""
-    if not FORM:
-        return False
+def ready(geo, mat, *names, by=(0, 0, 0), into=None, shift=lambda p: p):
+    """Small shapes that came with the skins' car, already moved along with them by fit/form.py. `by` moves them, `into` (low, high) stretches them, and `shift` may change each place."""
     with np.load(os.path.join(FIT, 'pieces.npz')) as all_:
         for name in names:
             p, n, f = (all_[f'{name}_{k}'] for k in 'pnf')
             if into is not None:
                 low, size_ = p.min(0), p.max(0) - p.min(0)
                 p = into[0] + (p - low) / size_ * (np.array(into[1]) - into[0])
-            geo.add([car(q) for q in p + np.array(by)], [tuple(int(i) for i in t) for t in f], mat, [car(q) for q in n])
+            geo.add([car(q) for q in shift(p + np.array(by))], [tuple(int(i) for i in t) for t in f], mat, [car(q) for q in n])
     return geo
 
 
 def boxed(name):
-    """The borrowed piece's lowest and highest places."""
+    """A ready piece's lowest and highest places."""
     with np.load(os.path.join(FIT, 'pieces.npz')) as all_:
         return all_[f'{name}_p'].min(0), all_[f'{name}_p'].max(0)
 
@@ -118,7 +116,8 @@ def doors():
             return CUP[2] * smooth((1 - r) / 0.42) * (1 - 0.25 * np.clip(r, 0, 1) ** 2)
 
         pressed = sk.press(ring, bowl)
-        panel(geo, ring, PAINT, door(front), gap=GAP, bump=pressed, grid=13)
+        # Folded back around the inner frame, with three slots at the bottom, where the rain that ran down the window gets out.
+        panel(geo, ring, PAINT, door(front), gap=GAP, bump=pressed, grid=13, corner=16, flange=8.4, hem={'wide': 14, 'long': 26, 'slots': [level(on('door-sill') if front else on('door-rear'), z) for z in DRAINS[name]]})
         panel(geo, ring, GLOSS, frame(front), holes=[pane('front' if front else 'rear')], gap=GAP, lift=-1.0, edge=1.2, flange=8)
         side_pair(name, pivot, geo, look=True)
         geo = Geo()
@@ -135,34 +134,16 @@ HANDLES = {'front-door': at(28, 890), 'rear-door': at(-1100, 960)}
 size(0, 'measured', 'places of the door handles')
 
 
+# Along the car, by eye: one at each end and one between.
+DRAINS = size({'front-door': (820, 380, -70), 'rear-door': (-215, -500, -790)}, 'guessed', 'slots in the doors’ lower fold')
+
+
 def handle(name, pivot):
-    """A bar of 240 mm on two feet, along the fold of the door."""
     center = HANDLES[name]
-    rows = []
-    slope = math.radians(3.3)
-    for t in np.linspace(-1, 1, 33):
-        x = 118 * t
-        p, n, a, b = ring(np.array([center + [x * math.cos(slope), x * math.sin(slope)]]))
-        p, n = p[0], n[0]
-        a, b = a[0] / np.linalg.norm(a[0]), b[0] / np.linalg.norm(b[0])
-        # Its back dips into the bowl's rim at both ends, and it's thickest in the middle.
-        close = max(0, 1 - abs(t)) ** 0.35 if abs(t) < 1 else 0
-        high, wide = 3 + 15 * close, 7 + 11 * close
-        low = -4
-        middle = p + n * (high + low) / 2 + n * 7
-        ring_ = []
-        for k in range(20):
-            s = 2 * math.pi * k / 20
-            c, d = math.cos(s), math.sin(s)
-            ring_.append(car(middle + b * wide * math.copysign(abs(c) ** 0.75, c) + n * (high - low) / 2 * math.copysign(abs(d) ** 0.75, d)))
-        rows.append(ring_)
-    if FORM:
-        piece = 'handle-front' if name == 'front-door' else 'handle-rear'
-        low, high = boxed(piece)
-        p, n, *_ = ring(center[None])
-        geo = borrowed(Geo(), PAINT, piece, by=p[0] + n[0] * 4 - (low + high) / 2)
-    else:
-        geo = loft(Geo(), PAINT, rows)
+    piece = 'handle-front' if name == 'front-door' else 'handle-rear'
+    low, high = boxed(piece)
+    p, n, *_ = ring(center[None])
+    geo = ready(Geo(), PAINT, piece, by=p[0] + n[0] * 4 - (low + high) / 2)
     side_pair(f'{name}-handle', car(ring(np.array([center - [100, 0]]))[0][0]), geo, parent=name, look=True)
 
 
@@ -206,9 +187,41 @@ def lids():
     p = car(HINGE['hood'])
     node('hood', 'body', p)
     node('look-hood', 'hood', p, geo)
+    prop()
     p = car(HINGE['tailgate'])
     node('tailgate', 'body', p)
     tail()
+
+
+PROP = size({'foot': [-684, 746, 1772], 'rests': [0, 0.4646, -0.8855], 'long': 549, 'hood': 42}, 'measured', 'the hood’s rod: beside the coolant tank on the car’s right, in a photo by Toyota UK, ± 30. Its length follows from how far the hood opens')
+
+
+def prop():
+    """A thin rod that stands under the open hood, and lies on the right apron when it's shut."""
+    foot, rests = np.array(PROP['foot'], float), np.array(PROP['rests'], float)
+    hinge, t = np.array(HINGE['hood'], float), math.radians(PROP['hood'])
+    # The place on the hood's inner sheet that is as far from the foot as the rod is long, once the hood is open.
+    best = None
+    for z in np.arange(1500, 2000, 2.0):
+        p = hood(np.array([[628, z]]))[0][0] * [-1, 1, 1] - [0, 30, 0] - hinge
+        up = np.array([p[0], p[1] * math.cos(t) + p[2] * math.sin(t), p[2] * math.cos(t) - p[1] * math.sin(t)]) + hinge
+        miss = abs(np.linalg.norm(up - foot) - PROP['long'])
+        if best is None or miss < best[0]:
+            best = miss, up
+    way = (best[1] - foot) / np.linalg.norm(best[1] - foot)
+    axis = np.cross(rests, way)
+    print(f'The rod turns by {math.degrees(math.atan2(np.linalg.norm(axis), rests @ way)):.1f} degrees, and misses the hood by {best[0]:.1f} mm')
+    axis /= np.linalg.norm(axis)
+    tip = foot + rests * PROP['long']
+    side_ = np.cross(axis, rests)
+    at_ = car(foot)
+    geo = Geo()
+    # Hooked at its foot, and bent at its tip, which goes into a hole of the hood.
+    tube(geo, 'paint-black', [car(p) for p in (foot - axis * 14, foot - axis * 4, foot + rests * 10, tip - rests * 22, tip - rests * 5 + side_ * 3, tip + side_ * 12)], 3.6, n=12)
+    tube(geo, 'foam', [car(foot + rests * a) for a in (330, 400)], 6.5, n=14)
+    node('mount-hood-prop-rod', 'body', at_, aim=car(axis))
+    node('hood-prop-rod', 'mount-hood-prop-rod', at_)
+    node('look-hood-prop-rod', 'hood-prop-rod', at_, mesh=mesh_of('hood-prop-rod', geo, at_, aimed['hood-prop-rod']))
 
 
 def bumpers():
@@ -241,11 +254,19 @@ def bumpers():
     lower_panel()
 
 
+def grille_hole():
+    line = sk.moved(ring, sk.even(sk.rounded(grille(), 6, axis=0.0), 8, True), 9)
+    line = line[line[:, 0] > 9]
+    k = int(np.argmax(np.linalg.norm(np.roll(line, -1, 0) - line, axis=1)))
+    return np.roll(line, -k - 1, 0)
+
+
 def grille_insert():
-    """Three bars and a dark back, 35 mm in."""
+    """Three bars in a dark frame, 35 mm in."""
     geo = Geo()
     up, low = on('grille-upper'), on('grille-lower')
-    panel(geo, ring, GLOSS, grille(), gap=-6, mirror=True, lift=-46, flange=1)
+    # A frame around the opening. Behind it is the radiator, so air has to get through.
+    panel(geo, ring, GLOSS, grille(), holes=[grille_hole()], gap=-6, mirror=True, lift=-46, flange=1)
     ends = lambda t: np.array([[u, (1 - t) * np.interp(u, up[::-1, 0] if up[0, 0] > up[-1, 0] else up[:, 0], up[::-1, 1] if up[0, 0] > up[-1, 0] else up[:, 1]) + t * np.interp(u, LOW[:, 0], LOW[:, 1])] for u in np.linspace(0, up[0][0] - 8, 40)])
     LOW = low[np.argsort(low[:, 0])]
     LOW = LOW[LOW[:, 1] <= up[0][1]]
@@ -266,11 +287,10 @@ def grille_insert():
 
 
 FOG = size([533, 359, 2199], 'measured', 'fog lamp: middle')
-PLATE = size([520, 110], 'published', 'license plate, the European size')
 
 
 def lower_panel():
-    """The shiny black panel with the lower grille, the plate, and the fog lamps' bowls."""
+    """The shiny black panel with the lower grille and the fog lamps' bowls."""
     opening = np.array([[0, 402], [250, 402], [455, 396], [487, 378], [480, 312], [440, 292], [250, 280], [0, 276]], float)
     top = np.array([[0, 568], [300, 566], [340, 562], [298, 545], [250, 541], [0, 541]], float)
     fog = ellipse(FOG[:2], 52, 50, 28)
@@ -282,32 +302,15 @@ def lower_panel():
     node('front-lower-panel', 'body', car([0, 400, 2280]), geo)
     geo = Geo()
     back = np.array([[0, 420], [470, 412], [510, 380], [500, 300], [450, 270], [0, 258]], float)
-    panel(geo, mask, GLOSS, back, mirror=True, lift=-62, flange=1, grid=40, step=30)
-    panel(geo, mask, GLOSS, np.array([[0, 580], [345, 578], [345, 535], [0, 530]], float), mirror=True, lift=-40, flange=1, grid=40, step=30)
+    # Open to the radiators, too.
+    inner = np.array([[8, 408], [462, 400], [496, 374], [486, 306], [442, 280], [8, 270]], float)
+    panel(geo, mask, GLOSS, back, holes=[inner], mirror=True, lift=-62, flange=1, grid=40, step=30)
     for y in (373, 341, 309):
         for flip in (1, -1):
             line = np.array([[x, y + (4 if y > 350 else 0) * (x / 470) ** 2] for x in np.linspace(0, 484 if y > 320 else 470, 30)])
             p, n, a, b = mask(line)
             loft(geo, BLACK, [[car((q + [0, s, -d]) * [flip, 1, 1]) for d, s in ((6, 0), (9, 5), (58, 7), (58, -7), (9, -5))] for q in p])
     node('front-lower-grille', 'body', car([0, 340, 2280]), geo)
-    plate('front-plate', 'body', [0, 476, 2300], 0)
-
-
-def plate(name, parent, at_, lean):
-    """A blank license plate. No number ever goes on it."""
-    geo = Geo()
-    w, h = PLATE
-    # Its x to the car's left as seen from ahead, z out of it.
-    out = np.array([0, math.sin(lean), math.cos(lean)]) * (1 if at_[2] > 0 else [1, 1, -1])
-    up = np.array([0, math.cos(lean), -math.sin(lean)]) * (1 if at_[2] > 0 else [1, 1, -1])
-    a, b = car(np.cross(up, out)), car(up)
-    place = Matrix((a, b, a.cross(b))).transposed().to_4x4()
-    place.translation = car(at_)
-    slab(geo, BLACK, rect(-w / 2 - 6, w / 2 + 6, -h / 2 - 6, h / 2 + 6, 8), 5, place, bevel=1)
-    place = place.copy()
-    place.translation = car(np.array(at_) + out * 4)
-    slab(geo, 'label-white', rect(-w / 2, w / 2, -h / 2, h / 2, 9), 2.4, place, bevel=0.6)
-    node(name, parent, car(at_), geo)
 
 
 # ---------------------------------------------------------------- What sits on the tailgate
@@ -317,8 +320,11 @@ def tail():
     p = car(HINGE['tailgate'])
     geo = Geo()
     line = tailgate()
-    recess = lambda uv: 24 * smooth((335 - np.abs(uv[:, 0])) / 45) * smooth((uv[:, 1] - 742) / 60) * smooth((965 - uv[:, 1]) / 30)
-    panel(geo, gate, PAINT, line, gap=GAP, mirror=True, grid=12, bump=sk.press(gate, recess))
+    recess = lambda uv: 24 * smooth((335 - np.abs(uv[:, 0])) / 45) * smooth((uv[:, 1] - 768) / 50) * smooth((965 - uv[:, 1]) / 30)
+    low = on('tailgate-bottom', gate)
+    low = low[np.argsort(low[:, 0])]
+    slots = [[x * s, np.interp(x, *low.T)] for x in (0, 210, 470) for s in (1,)]
+    panel(geo, gate, PAINT, line, gap=GAP, mirror=True, grid=12, bump=sk.press(gate, recess), flange=8.4, hem={'wide': 14, 'long': 26, 'slots': slots})
     node('look-tailgate', 'tailgate', p, geo)
     geo = Geo()
     kink, low = gate.onto(L['rear-glass-low'])[14], [402, 953]
@@ -327,12 +333,6 @@ def tail():
     bar = sk.join(top[::-1] + [0, -2], [low, [330, 941], [90, 938], [55, 934], [0, 932]])
     panel(geo, gate, PAINT, bar, gap=0, mirror=True, lift=11, edge=5, flange=9, grid=14, corner=10)
     node('tailgate-garnish', 'tailgate', car([0, 1000, -2250]), geo)
-    # Flat on the recess, whose upper edge stands out most.
-    spots = np.array([[x, y] for x in (0, 130, 262) for y in (812, 868, 924)], float)
-    x, n = sk.press(gate, recess)(*gate(spots)[:2], spots)
-    lean = math.atan2(-(x[2, 2] - x[0, 2]), 112)
-    out = np.array([0, math.sin(lean), -math.cos(lean)])
-    plate('rear-plate', 'tailgate', x[1] + out * (max((x - x[1]) @ out) + 4), lean)
     spoiler()
 
 
@@ -345,31 +345,15 @@ SPOILER = size({'half': 600, 'end': -2122}, 'measured', 'roof spoiler: half its 
 
 
 def spoiler():
-    """The wing over the rear window, from the roof's end back. Its middle is a bit lower and holds the stop lamp."""
-    geo = Geo()
-    rows = []
-    half = SPOILER['half']
-    for x in np.linspace(-1, 1, 81):
-        s = abs(x)
-        w = half * (s if s < 0.93 else 0.93 + (s - 0.93) * 0.75) * (1 if x > 0 else -1)
-        round_ = math.sqrt(max(0, 1 - max(0, (s - 0.9) / 0.1) ** 2)) if s < 1 else 0
-        reach = min(abs(w), 546)
-        y0 = roof(np.array([[reach, -1786]]))[0][0][1] - max(0, abs(w) - 540) * 0.75
-        z0 = -1796 - 52 * smooth((s - 0.8) / 0.2)
-        z1 = SPOILER['end'] + 118 * s**2.6
-        y1 = 1504 - 8 * (1 - smooth(s / 0.75)) - 34 * smooth((s - 0.72) / 0.28)
-        thick = 6 + 16 * (0.25 + 0.75 * round_)
-        glass_y = 1448 - 14 * s**2
-        z2 = -1902 + 30 * s**2
-        top = [np.array([y0 * (1 - t) + y1 * t + 9 * math.sin(math.pi * t) * (0.4 + 0.6 * round_), z0 * (1 - t) + z1 * t]) for t in np.linspace(0, 1, 13)]
-        # Trailing edge, then the underside back to the glass, and up inside the roof's end.
-        low = np.array([y1 - thick, z1 + 5])
-        under = [low * (1 - t) + np.array([glass_y + 6, z2]) * t + np.array([-5 * math.sin(math.pi * t), 0]) for t in np.linspace(0, 1, 8)]
-        edge = [np.array([y1 - 3, z1 - 4]), np.array([y1 - thick + 4, z1 - 3])]
-        close = [np.array([glass_y + 10, z2 + 14]), np.array([y0 - 12, z0 - 2])]
-        rows.append([car([w, y, z]) for y, z in [*top, *edge, *under, *close]])
-    if not borrowed(geo, PAINT, 'spoiler', into=(np.array([-SPOILER['half'] + 20, 1420, SPOILER['end']]), [SPOILER['half'] - 20, 1512, -1800])):
-        loft(geo, PAINT, rows[::-1])
+    def above(p):
+        """Its underside lies on the tailgate, whose hinges and frame are right below."""
+        p = p.copy()
+        low = p[:, 1] < 1490
+        limit = gate(np.stack([np.minimum(np.abs(p[:, 0]), 560), p[:, 1]], 1))[0][:, 2] - 2
+        p[low, 2] = np.minimum(p[low, 2], limit[low])
+        return p
+
+    geo = ready(Geo(), PAINT, 'spoiler', shift=above, into=(np.array([-SPOILER['half'] + 20, 1420, SPOILER['end']]), [SPOILER['half'] - 20, 1505, -1815]))
     node('spoiler', 'tailgate', car([0, 1490, -1900]), geo)
 
 
@@ -380,56 +364,16 @@ MIRROR = size({'in': 856, 'tip': 1076, 'top': 1139, 'low': 1006}, 'measured', 'd
 
 
 def mirrors():
-    by = (0, 0, 0)
-    if FORM:
-        # To where the photos have it.
-        low, high = boxed('mirror')
-        by = np.array([MIRROR['tip'] - high[0], (MIRROR['top'] + MIRROR['low'] - high[1] - low[1]) / 2, 940 - high[2]])
+    # To where the photos have it.
+    low, high = boxed('mirror')
+    by = np.array([MIRROR['tip'] - high[0], (MIRROR['top'] + MIRROR['low'] - high[1] - low[1]) / 2, 934 - high[2]])
     at_ = car(HINGE['mirror'])
     side_pair('mirror', at_, parent='front-door', look=False)
-    paint, black, face = Geo(), Geo(), Geo()
-    upper_, lower_ = [], []
-    steps = np.concatenate([np.linspace(0, 0.8, 18), 0.8 + 0.2 * np.sin(np.linspace(0.12, 1, 14) * np.pi / 2)])
-    for t in steps:
-        x = MIRROR['in'] + (MIRROR['tip'] - MIRROR['in']) * t
-        r = max(0.02, (1 - t**4.2)) ** 0.5
-        r *= 1 - 0.10 * (1 - min(1, t / 0.10)) ** 2
-        up, down = 1070 + (MIRROR['top'] - 1070) * r - 10 * t, 1070 - (1070 - MIRROR['low']) * r**0.8 + 14 * t**2
-        front = 906 + 34 * r - 30 * t**2
-        back = 842 + 6 * t
-        zone = []
-        for k in range(28):
-            a = 2 * math.pi * k / 28
-            c, d = math.cos(a), math.sin(a)
-            y = (up + down) / 2 + (up - down) / 2 * math.copysign(abs(d) ** 0.66, d)
-            z = back + (front - back) * (max(0, c) ** 0.6 if c > 0 else 0) - (8 * abs(c) ** 0.5 if c < 0 else 0)
-            zone.append(car([x, y, z]))
-        upper_.append(zone)
-    if borrowed(paint, PAINT, 'mirror', by=by):
-        borrowed(paint, BLACK, 'mirror-rim', by=by)
-    else:
-        loft(paint, PAINT, upper_)
-    side_pair('mirror-housing', at_, paint, parent='mirror')
-    # The dark foot, from the door up to the housing.
-    rows = []
-    for t in np.linspace(0, 1, 12):
-        c = np.array([838, 925, 886]) * (1 - t) ** 2 + 2 * t * (1 - t) * np.array([884, 938, 888]) + t * t * np.array([905, 1022, 890])
-        w, h = 32 - 4 * t, 34 - 14 * t
-        axis = np.array([1, 0.2 + 1.6 * t, -0.2])
-        axis /= np.linalg.norm(axis)
-        side_ = np.cross(axis, [0, 0, 1.0])
-        side_ /= np.linalg.norm(side_)
-        rows.append([car(c + side_ * h * math.cos(a) + np.array([0, 0, 1.0]) * w * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 18, endpoint=False)])
-    if not borrowed(black, BLACK, 'mirror-foot', by=by):
-        loft(black, BLACK, rows)
-    side_pair('mirror-foot', car(HINGE['mirror']), black, parent='front-door')
+    housing = ready(ready(Geo(), PAINT, 'mirror', by=by), BLACK, 'mirror-rim', by=by)
+    side_pair('mirror-housing', at_, housing, parent='mirror')
+    side_pair('mirror-foot', at_, ready(Geo(), BLACK, 'mirror-foot', by=by), parent='front-door')
     # The mirror itself tilts in the housing.
-    middle = car([962, 1070, 833])
-    out = [car([962 + 93 * math.copysign(abs(math.cos(a)) ** 0.62, math.cos(a)) - 5 * math.sin(a), 1068 + 56 * math.copysign(abs(math.sin(a)) ** 0.72, math.sin(a)) * (1 - 0.12 * math.cos(a)), 832]) for a in np.linspace(0, 2 * math.pi, 48, endpoint=False)]
-    back = [p + Vector((-4, 0, 0)) for p in out]
-    if not borrowed(face, 'chrome', 'mirror-face', by=by):
-        loft(face, 'chrome', [back, out])
-    side_pair('mirror-glass', middle, face, parent='mirror', look=True)
+    side_pair('mirror-glass', car([962, 1070, 833]), ready(Geo(), 'chrome', 'mirror-face', by=by), parent='mirror', look=True)
 
 
 def small():
@@ -441,15 +385,21 @@ def small():
         rows.append([car(base + [w * math.cos(a), 34 * t - 1, -l * math.sin(a) - 12 * t]) for a in np.linspace(0, 2 * math.pi, 24, endpoint=False)])
     loft(geo, BLACK, rows)
     node('antenna', 'body', car(base), geo)
+    # This car's has no rod, and a small fin in front of it that isn't Toyota's: it was a taxi.
     geo = Geo()
-    tube(geo, 'rubber', [car(base + [0, 30, -16]), car(base + [0, 95, -62])], 4.2)
-    tube(geo, 'rubber', [car(base + [0, 95, -62]), car(base + [0, 195, -132])], 2.4)
-    node('antenna-rod', 'antenna', car(base + [0, 30, -16]), geo)
+    foot = np.array([0, roof(np.array([[0, -1533]]))[0][0][1], -1533])
+    rows = []
+    for t in np.linspace(0, 1, 16):
+        # Wide and long at its foot, a thin blade that leans back above.
+        w, l = 24 * (1 - t) ** 2.4 + 2.2 * (1 - 0.6 * t), 48 * (1 - t) ** 1.5 + 11
+        rows.append([car(foot + [w * math.cos(a), 62 * t - 1.5, -l * math.sin(a) - 26 * t**1.5]) for a in np.linspace(0, 2 * math.pi, 28, endpoint=False)])
+    loft(geo, GLOSS, rows)
+    node('antenna-fin', 'body', car(foot), geo)
     emblem('front-emblem', 'body', ring, [0, 723], 80, 55, 12)
     emblem('rear-emblem', 'tailgate', gate, [0, 1020], 66, 45, 11)
     rear_wiper()
     letters('hybrid-badge', ring, at(1010, 842), 105, 15, 'HYBRID', pair=True)
-    for name, x, wide, y, h, text in (('name-badge-left', 540, 100, 975, 15, 'TOYOTA'), ('name-badge-right', -520, 125, 985, 17, 'PRIUS+'), ('hybrid-synergy-badge', -522, 66, 870, 13, 'HYBRID')):
+    for name, x, wide, y, h, text in (('name-badge-left', 540, 125, 978, 17, 'PRIUS+'), ('name-badge-right', -535, 112, 972, 15, 'HYBRID')):
         letters(name, gate, [x, y], wide, h, text)
 
 
@@ -535,7 +485,7 @@ def letters(name, skin_, uv, wide, high, text, pair=False):
 
 def build():
     begin((0, 0, 0))
-    node('body')
+    node('body', **FROM)
     node('right').scale = (-1, 1, 1)
     doors()
     fixed(fuel_lid())
@@ -547,4 +497,4 @@ def build():
 
 if __name__ == '__main__':
     build()
-    finish(glb('body'))
+    finish(os.path.join(HERE, 'body.glb'))
