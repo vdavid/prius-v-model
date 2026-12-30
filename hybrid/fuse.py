@@ -17,7 +17,7 @@ import fast_simplification
 import igl
 import numpy as np
 import trimesh
-from scipy.ndimage import gaussian_filter
+from scipy.ndimage import distance_transform_edt, gaussian_filter, label
 from skimage.measure import marching_cubes
 
 import shapes
@@ -106,6 +106,35 @@ def field(mesh, face_weight=None):
     return np.clip(s, -far, far), None if face_weight is None else face_weight[face]
 
 
+def solid_field(mesh, face_weight, behind=None):
+    """
+    As `field`, but hollow shapes count as solid. The model makes covers as a skin that's thinner than a step of the grid, with cracks. So this
+    floods in from outside, where cracks under 2 mm hold, and what it doesn't reach is inside.
+    """
+    s, face, on = igl.signed_distance(grid, np.asarray(mesh.vertices, float), np.asarray(mesh.faces, np.int64), sign_type=igl.SIGNED_DISTANCE_TYPE_FAST_WINDING_NUMBER)[:3]
+    d = np.abs(s)
+    free = ((s > 0) & (d > 1.0)).reshape(size)
+    of, _ = label(np.pad(free, 1, constant_values=True))
+    flooded = (of == of[0, 0, 0])[1:-1, 1:-1, 1:-1]
+    # The flood stops 1 mm before the surface. What's left up to it is outside too, if nothing is in between.
+    gap, nearest = distance_transform_edt(~flooded, return_indices=True)
+    rim = np.where((s > 0) & ~flooded.ravel() & (gap.ravel() * h < 2.6))[0]
+    to = lo + h * np.stack([one.ravel()[rim] for one in nearest], 1)
+    way = to - grid[rim]
+    long = np.linalg.norm(way, axis=1)
+    hit, ray, _ = mesh.ray.intersects_location(grid[rim], way / long[:, None], multiple_hits=False)
+    clear = np.ones(len(rim), bool)
+    clear[ray[np.linalg.norm(hit - grid[rim][ray], axis=1) < long[ray]]] = False
+    outside = flooded.ravel().copy()
+    outside[rim[clear]] = True
+    if behind is not None:
+        # What the camera saw is a skin, and everything behind it is solid.
+        ask = np.where(outside)[0]
+        outside[ask[mesh.ray.intersects_any(grid[ask] + behind * 0.05, np.tile(behind, (len(ask), 1)))]] = False
+    deep = distance_transform_edt(~outside.reshape(size)).ravel() * h - 0.8 * h
+    return np.clip(np.where(outside, d, -np.maximum(d, deep)), -far, far), face_weight[face]
+
+
 def inside(zone):
     """1 in a zone, 0 outside, soft over `seam` mm. A zone is a `box` [[low], [high]], or a `rod` [[from], [to], radius]."""
     if 'box' in zone:
@@ -126,7 +155,7 @@ def inside(zone):
 own, _ = field(base)
 total, weight = own * recipe.get('ours', 0.03), np.full(len(grid), recipe.get('ours', 0.03))
 for mesh, facing, view in laid:
-    s, w = field(mesh, facing)
+    s, w = solid_field(mesh, facing, view['camera'] if view.get('solid_behind') else None)
     w = gaussian_filter(w.reshape(size), 1.5 / h).ravel() ** 2 * view.get('weight', 1) + view.get('everywhere', 0)
     if 'only' in view:
         w *= np.max([inside(zone) for zone in view['only']], axis=0)
