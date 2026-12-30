@@ -10,6 +10,7 @@ const names = [
 	'movie',
 	'chart-bar',
 	'heart-handshake',
+	'road',
 	// Layers
 	'door',
 	'wiper',
@@ -48,7 +49,11 @@ const names = [
 	'weight',
 	'alert-triangle',
 	'hand-click',
-	'adjustments'
+	'adjustments',
+	'volume',
+	'volume-off',
+	'arrow-big-up',
+	'arrow-big-down'
 ];
 
 async function get(url) {

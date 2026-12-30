@@ -88,6 +88,8 @@ export class Car {
 	>();
 	/** The shapes below a node, for as long as no file is added. */
 	readonly #below = new Map<Object3D, number[]>();
+	/** Which wheels are on. */
+	readonly #season: 'summer' | 'winter';
 	#library?: Object3D;
 	#motion: Motion;
 	#joints: Joints = {};
@@ -106,7 +108,13 @@ export class Car {
 		depthWrite: false
 	});
 
-	constructor({ joins, battery }: Manifest, parts: PartFacts[], motion: Motion) {
+	constructor(
+		{ joins, battery }: Manifest,
+		parts: PartFacts[],
+		motion: Motion,
+		season: 'summer' | 'winter' = 'summer'
+	) {
+		this.#season = season;
 		this.#joins = new Map(joins);
 		this.#battery = battery;
 		this.#parts = parts;
@@ -130,7 +138,7 @@ export class Car {
 			this.#tree.add(scene);
 			scene.traverse((node) => {
 				if (node.name && !this.#nodes.has(node.name)) this.#nodes.set(node.name, node);
-				if (node.userData.season === 'winter') node.visible = false;
+				if (node.userData.season && node.userData.season !== this.#season) node.visible = false;
 				node.userData.file = name;
 			});
 		}
@@ -397,6 +405,23 @@ export class Car {
 			this.#glow.set(nth, glow);
 			this.group.add(glow);
 		}
+	}
+
+	/** Makes lamps shine: what's above 1 in the color is light of its own. By nodes, since a lamp's left and right are one part. */
+	shine(nodes: string[], color = new Color(1, 1, 1)) {
+		for (const name of nodes) {
+			const node = this.#nodes.get(name);
+			if (!node) continue;
+			for (const k of this.#under(node)) {
+				const { nth } = this.#hung[k];
+				if (nth !== undefined) this.#batches.color(nth, color);
+			}
+		}
+	}
+	/** Where a node's own middle is now, in the car. */
+	placeOf(name: string): Vector3 | undefined {
+		const node = this.#nodes.get(name);
+		return node && new Vector3().setFromMatrixPosition(node.matrixWorld);
 	}
 
 	choose(...given: Parameters<Batches['choose']>) {
