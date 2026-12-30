@@ -1268,7 +1268,281 @@
         }
       ]
     },
-    {"id": "console", "name": "Center console and shifter", "catalog_sections": ["5806", "3312"], "status": "skeleton"},
+    {
+      "id": "console",
+      "name": "Center console and shifter",
+      "catalog_sections": ["5806"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "console-top",
+          "name": "Top of the center console, with the front cup holder",
+          "kind": "covers-and-trims",
+          "parent": "console",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "58804-47100-C0", "source": "catalog"},
+          "catalog_groups": ["58804A"],
+          "nodes": ["console-top"],
+          "accuracy": "shaped",
+          "missing": ["Read off photos with fitted cameras on top. The rest is by eye"],
+          "removal": {"out": [0, 0.12, 0], "how": "Pull it up out of six clips. The keys come along.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "console-cup-ring-front",
+          "name": "Bright ring of the front cup holder",
+          "kind": "covers-and-trims",
+          "parent": "console-top",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["console-cup-ring-front"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "console-mode-panel",
+          "name": "Silver strip with the mode keys",
+          "kind": "covers-and-trims",
+          "parent": "console-top",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["console-mode-panel"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "console-mode-switch",
+          "name": "Switch for EV, ECO, and PWR modes",
+          "kind": "sealed-units",
+          "parent": "console-top",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["console-mode-switch"],
+          "accuracy": "rough",
+          "missing": ["Its part number: no line of the catalog names it"]
+        },
+        {
+          "id": "console-key-ev",
+          "name": "EV key",
+          "kind": "covers-and-trims",
+          "parent": "console-mode-switch",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["console-key-ev"],
+          "accuracy": "shaped",
+          "motion": [
+            {
+              "id": "console-key-ev-press",
+              "node": "console-key-ev",
+              "joint": "slide",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "Out of the panel: its node is turned so"},
+              "limits": {"min": -2, "max": 0, "unit": "mm", "source": "cabin-photos", "basis": "estimated", "why": "By eye"}
+            }
+          ]
+        },
+        {
+          "id": "console-key-eco",
+          "name": "ECO key",
+          "kind": "covers-and-trims",
+          "parent": "console-mode-switch",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["console-key-eco"],
+          "accuracy": "shaped",
+          "motion": [
+            {
+              "id": "console-key-eco-press",
+              "node": "console-key-eco",
+              "joint": "slide",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "Out of the panel: its node is turned so"},
+              "limits": {"min": -2, "max": 0, "unit": "mm", "source": "cabin-photos", "basis": "estimated", "why": "By eye"}
+            }
+          ]
+        },
+        {
+          "id": "console-key-pwr",
+          "name": "PWR key",
+          "kind": "covers-and-trims",
+          "parent": "console-mode-switch",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["console-key-pwr"],
+          "accuracy": "shaped",
+          "motion": [
+            {
+              "id": "console-key-pwr-press",
+              "node": "console-key-pwr",
+              "joint": "slide",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "Out of the panel: its node is turned so"},
+              "limits": {"min": -2, "max": 0, "unit": "mm", "source": "cabin-photos", "basis": "estimated", "why": "By eye"}
+            }
+          ]
+        },
+        {
+          "id": "console-lid",
+          "name": "Padded lid of the center console",
+          "kind": "covers-and-trims",
+          "parent": "console",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "58905-47230-C1", "source": "catalog"},
+          "catalog_groups": ["58905"],
+          "nodes": ["console-lid"],
+          "accuracy": "shaped",
+          "missing": ["Its hinge, and how the latch works"],
+          "motion": [
+            {
+              "id": "console-lid-open",
+              "node": "console-lid",
+              "joint": "turn",
+              "axis": {"value": [-1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 80, "unit": "deg", "source": "cabin-photos", "basis": "estimated", "why": "By eye: it swings up toward the rear"}
+            }
+          ]
+        },
+        {
+          "id": "console-bin",
+          "name": "Bin in the center console",
+          "kind": "covers-and-trims",
+          "parent": "console",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "58810-47100-C1", "source": "catalog"},
+          "catalog_groups": ["58810J"],
+          "nodes": ["console-bin"],
+          "accuracy": "rough",
+          "missing": ["How deep it is: by the drawing"],
+          "removal": {"after": ["console-top"], "undo": ["console-bolt"], "out": [0, 0.12, 0], "how": "Four bolts at its bottom.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "console-bin-mat",
+          "name": "Mat in the console’s bin",
+          "kind": "covers-and-trims",
+          "parent": "console-bin",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "58817-47030-C0", "source": "catalog"},
+          "catalog_groups": ["58817A"],
+          "nodes": ["console-bin-mat"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "console-frame",
+          "name": "Frame around the console’s bin",
+          "kind": "covers-and-trims",
+          "parent": "console",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "58821-47030-C0", "source": "catalog"},
+          "catalog_groups": ["58821C"],
+          "nodes": ["console-frame"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "console-support",
+          "name": "Support below the front of the console",
+          "kind": "covers-and-trims",
+          "parent": "console",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "58861-47020-C0", "source": "catalog"},
+          "catalog_groups": ["58861A"],
+          "nodes": ["console-support"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "console-side",
+          "name": "Side of the center console",
+          "kind": "covers-and-trims",
+          "parent": "console",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["58811H", "58812C"],
+          "nodes": ["console-side-left", "console-side-right"],
+          "accuracy": "rough",
+          "missing": ["Its line below the dashboard is dark in every photo"],
+          "removal": {
+            "after": ["console-top", "console-rear"],
+            "undo": ["console-push-clip"],
+            "out": [0.12, 0, 0],
+            "how": "Take out its push clips, then pull it off sideways. Move the seat to the rear first.",
+            "source": "catalog-drawings reasoning"
+          }
+        },
+        {
+          "id": "console-push-clip",
+          "name": "Push clip in the console’s side",
+          "kind": "clips-and-clamps",
+          "parent": "console",
+          "quantity": {"value": 4, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["58910D", "58811D"],
+          "nodes": ["console-push-clip-left-1", "console-push-clip-left-2", "console-push-clip-right-1", "console-push-clip-right-2"],
+          "accuracy": "rough",
+          "part_number": {"value": "90467-07212-C0", "source": "catalog"}
+        },
+        {
+          "id": "console-rear",
+          "name": "Rear end of the console, with a cup holder",
+          "kind": "covers-and-trims",
+          "parent": "console",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "58923-47060-C0", "source": "catalog"},
+          "catalog_groups": ["58923A"],
+          "nodes": ["console-rear"],
+          "accuracy": "rough",
+          "missing": ["One photo shows it, from the second row"],
+          "removal": {"out": [0, 0.02, -0.15], "how": "Pull it to the rear out of its clips.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "console-cup-ring-rear",
+          "name": "Bright ring of the rear cup holder",
+          "kind": "covers-and-trims",
+          "parent": "console-rear",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "58933-47010", "source": "catalog"},
+          "catalog_groups": ["58933"],
+          "nodes": ["console-cup-ring-rear"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "console-tunnel-cover",
+          "name": "Cover beside the tunnel, below the dashboard",
+          "kind": "covers-and-trims",
+          "parent": "console",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["58533F", "58534H"],
+          "nodes": ["console-tunnel-cover-left", "console-tunnel-cover-right"],
+          "accuracy": "rough",
+          "removal": {"out": [0.1, 0, 0], "how": "Pull it off sideways.", "source": "catalog-drawings reasoning"}
+        },
+        {
+          "id": "console-bracket",
+          "name": "Bracket that holds the console to the tunnel",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "console",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["55388C", "55389A"],
+          "nodes": ["console-bracket-left", "console-bracket-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "console-bolt",
+          "name": "Bolt of the console’s bin",
+          "kind": "fasteners",
+          "parent": "console",
+          "quantity": {"value": 4, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90119-06480", "source": "catalog"},
+          "nodes": ["console-bolt-1", "console-bolt-2", "console-bolt-3", "console-bolt-4"],
+          "accuracy": "rough",
+          "missing": ["Its length"],
+          "fastener": {"thread": "M6x1.0", "source": "catalog reasoning", "why": "The diameter follows from the number. Pitch, length, and head are guesses"}
+        }
+      ]
+    },
     {
       "id": "front-seats",
       "name": "Front seats",

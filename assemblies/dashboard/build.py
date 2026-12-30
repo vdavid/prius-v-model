@@ -638,7 +638,7 @@ def driver_side():
 
 def ends():
     for s, side in ((1, 'left'), (-1, 'right')):
-        line = [(1040, 770), (1048, 868), (1020, 888), (930, 886), (820, 870), (740, 846), (640, 830), (614, 800), (660, 752), (740, 716), (846, 688), (946, 700), (1012, 724)]
+        line = [(1040, 770), (1046, 806), (1020, 826), (940, 842), (820, 866), (740, 846), (640, 830), (614, 800), (660, 752), (740, 716), (846, 688), (946, 700), (1012, 724)]
         geo = Geo()
         outline = fillet([(z, y) for y, z in line], 10)
         place = frame(C(s * 719, 0, 0), C(0, 0, 1), C(0, 1, 0)) if s < 0 else frame(C(s * 719, 0, 0), C(0, 0, 1), C(0, 1, 0))
@@ -646,7 +646,7 @@ def ends():
         slab(geo, GRAIN, outline, 2.6, place, bevel=1)
         flip = frame(C(s * 718, 0, 0), C(0, 0, 1), C(0, 1, 0))
         inward = more.facing(C(s * 718, 900, 850), C(-s, 0, 0))
-        for y, z in ((1015, 850), (900, 780), (700, 780), (950, 860)):
+        for y, z in ((1015, 790), (900, 780), (700, 780), (930, 820)):
             more.clip(geo, BLACK, more.facing(C(s * 718, y, z), C(-s, 0, 0)))
         more.raised(geo, BLACK, more.facing(C(s * 718, 900, 860), C(-s, 0, 0)), '>PP<', 8)
         node(f'dash-end-cover-{side}', ROOT, C(s * 719, 900, 850), more.has(geo, 'molding'), out=[s * 0.2, 0, 0])
