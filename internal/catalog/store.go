@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
@@ -145,6 +146,55 @@ func (im *Importer) Details(db *sql.DB, sections []string) (left int, err error)
 		}
 	}
 	return 0, nil
+}
+
+// Drawings fetches the exploded drawings of some sections, for this car's time, into a private folder. The pictures are
+// Toyota's: look at them, and never commit or trace them.
+func (im *Importer) Drawings(db *sql.DB, sections []string, dir string) error {
+	first, last := im.Match.months()
+	var urls []string
+	for _, s := range sections {
+		rows, err := db.Query(`select f.image_url from figures f join section_figures sf on sf.figure = f.key
+			where sf.section = ? and (f.to_month = '' or f.to_month >= ?) and f.from_month <= ? order by f.key`, s, first, last)
+		if err != nil {
+			return err
+		}
+		for rows.Next() {
+			var u string
+			if err := rows.Scan(&u); err != nil {
+				rows.Close()
+				return err
+			}
+			urls = append(urls, u)
+		}
+		rows.Close()
+		if err := rows.Err(); err != nil {
+			return err
+		}
+	}
+	for _, u := range urls {
+		host, path, ok := cutHost(u)
+		if !ok {
+			return fmt.Errorf("a drawing without an address: %q", u)
+		}
+		// The pictures sit in a plain file store, which has no robots.txt.
+		store := &Fetcher{Base: host, Dir: dir, Pause: im.Fetch.Pause, Budget: im.Fetch.Budget, Client: im.Fetch.Client, asked: true, last: im.Fetch.last}
+		_, err := store.Get(path)
+		im.Fetch.Budget, im.Fetch.last = store.Budget, store.last
+		im.Fetch.Requests += store.Requests
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func cutHost(address string) (host, path string, ok bool) {
+	u, err := url.Parse(address)
+	if err != nil || u.Host == "" {
+		return "", "", false
+	}
+	return u.Scheme + "://" + u.Host, u.EscapedPath(), true
 }
 
 // Build makes the database anew from the pages on disk. It never touches the network.
@@ -314,8 +364,8 @@ func (im *Importer) Build(path string) error {
 	put(`insert into numbers select number, replace(number, '-', ''), 'line',
 		case when sum(applies = 'yes') > 0 then 'yes' when sum(applies = 'unknown') > 0 then 'unknown' else 'no' end
 		from lines group by number`)
-	put(`insert or ignore into numbers select substr(code, 1, 5) || '-' || substr(code, 6), code, 'drawing', 'unknown'
-		from callouts where listed = 0 and length(code) = 10 group by code`)
+	put(`insert or ignore into numbers select substr(code, 1, 5) || '-' || substr(code, 6, 5) || case when length(code) > 10 then '-' || substr(code, 11) else '' end, code, 'drawing', 'unknown'
+		from callouts where listed = 0 and length(code) in (10, 12) group by code`)
 	put(`insert or ignore into numbers select n, replace(n, '-', ''), 'link', null from
 		(select number n from number_links union select other from number_links)`)
 	if failed != nil {

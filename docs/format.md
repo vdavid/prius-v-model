@@ -6,7 +6,7 @@
 
 - `{ "value": 296, "unit": "mm", "source": "brembo", "basis": "published" }`.
 - **`source`**: one or more ids from `parts/sources.json`, with spaces between. Every known value needs one.
-- **`basis`**: how we know. `standard` (follows from a standard, like a thread), `published`, `measured` (on this car), or `estimated` (by eye, from photos, or reasoned). Sizes and motion need it.
+- **`basis`**: how we know. `standard` (follows from a standard, like a thread), `published`, `measured` (on this car or on the real part), `fitted` (worked out from photos by `blender/photos.mjs`, with an error), or `estimated` (by eye, from photos, or reasoned). Sizes and motion need it.
 - **`also`**: what other sources say, when there's more than one: `"also": [{ "value": 295, "unit": "mm", "source": "...", "basis": "published" }]`. `value` is the one to build with. When they disagree, `why` says why that one won. Never drop a source that disagrees.
 - **Unknown is `"value": null`**, with a `why` that helps the next agent. Never guess a value without `"basis": "estimated"` and a `why`.
 
@@ -24,9 +24,22 @@
 - `part_number`: a fact. The one for this car, only where it's useful.
 - `fastener`: `{ thread: "M10x1.25", length_mm, wrench_mm, class, torque_nm, source, torque_source, why }`. Read [fasteners.md](fasteners.md) before you take a size from a number.
 - `material`, `color`: facts. `sizes`: named facts with a unit and a basis. `facts`: anything else.
-- `nodes`: the 3D nodes that show it. `accuracy`: the grade of what's modeled (AGENTS.md has the grades), `none` without nodes.
+- `nodes`: the 3D nodes in this repo that show it. **A part counts as modeled only with a node of its own**, and never through a node that shows several parts. `accuracy`: the grade, `none` without nodes.
+- `replaces`: nodes of car-logger's rough model that this part should take over once it's modeled.
+- `catalog_groups`: the catalog's codes for this part. Only needed when the part number doesn't find them: for one entry that stands for a left and a right number, or when the number is unknown. `status` matches by them, or else by the part number within the assembly's `catalog_sections`.
 - `missing`: what to measure or look up to make it better.
 - `motion` and `removal`: below.
+
+## Grades
+
+How true a part's 3D shape is, and what it takes to claim it. When in doubt, take the lower one. The place in the car isn't part of the grade: write doubts about it in `missing`.
+
+- **`exact`**: within 0.5 mm all over. Everything follows from a standard, a maker's drawing, or measuring or scanning the real part. Bolts, bearings, plugs.
+- **`sized`**: its main sizes are `published` or `measured`, good to 1 mm, and they're enough to fix the shape. Details in between are within about 3 mm. A brake disc with a maker's diameter, thickness, and height.
+- **`shaped`**: the outline follows photos that were fitted together, or one published size plus photos. Within about 10 mm, less for small parts: 5% of its length.
+- **`rough`**: the right kind of thing, about the right size and place, by eye. It may be off by several centimeters or 20%.
+- **`show`**: nobody can check it, such as the inside of a sealed unit. It only explains how it works.
+- **`none`**: not modeled.
 
 ## Motion
 
@@ -64,7 +77,7 @@ A list, since a part can move in more than one way. Each entry is a joint. This 
 `parts/couplings.json` is a list. Each names joints by id. A joint has at most one coupling that sets it. Angles in `deg`, slides in `mm`.
 
 - **`linear`**: `output = ratio × input + offset`. `ratio` and `offset` are facts (`offset` is 0 when left out). For gears, chains, belts, and a rack and pinion (then `ratio` is in mm per deg). A minus turns the other way.
-- **`crank-slider`**: `input` is the crank's `turn`, `output` the piston's `slide`, `rod` (optional) the rod's `turn` around the piston pin. `crank_radius`, `rod_length` (mm), and `phase` (deg) are facts. With `a = input + phase`, `r` the radius, and `l` the rod: the pin is `r·cos a + √(l² − r²·sin² a)` from the crank's axis, `a = 0` is top dead center, and the slide is that minus its value at `input = 0`.
+- **`crank-slider`**: `input` is the crank's `turn`, `output` the piston's `slide`, `rod` (optional) the rod's `turn` around the piston pin. `crank_radius`, `rod_length` (mm), and `phase` (deg) are facts. `crank_offset` (mm, 0 when left out) is how far the cylinder's middle line passes beside the crank's axis: positive when it lies on the side that the crank pin swings to in the first quarter turn from the top, with `input` growing. With `a = input + phase`, `r` the radius, `l` the rod, and `e` the offset: the pin is `r·cos a + √(l² − (r·sin a − e)²)` above the crank's axis, `a = 0` points the crank along the cylinder, and the slide is that minus its value at `input = 0`.
 - **`planetary`**: `sun`, `ring`, and `carrier` are joints, `sun_teeth` and `ring_teeth` facts. Any two set the third: `sun_teeth × sun + ring_teeth × ring = (sun_teeth + ring_teeth) × carrier`. The carrier has no teeth of its own. `planet` and `planet_teeth` are optional, for drawing the small gears.
 - **`table`**: `points` is a fact, a list of `[input, output]` pairs with straight lines between. For whatever isn't linear, such as the steering arms and the suspension.
 

@@ -205,8 +205,8 @@ func TestDetail(t *testing.T) {
 
 func TestApplies(t *testing.T) {
 	april := DefaultCar
-	april.Built = "2019-04"
-	april.NoteRules = map[string]string{"W(FANCY ROOF)": "no", "STANDARD ROOF": "yes"}
+	april.Built = "2019-03"
+	april.NoteRules = map[string]string{"W(FANCY ROOF)": "no", "STANDARD ROOF": "yes", "TAIWAN SPEC": "no"}
 	for _, c := range []struct {
 		name  string
 		car   Car
@@ -220,10 +220,13 @@ func TestApplies(t *testing.T) {
 		{"started later", april, Line{From: "2019-05"}, false, nil, "no"},
 		{"changed that year, month known", april, Line{From: "2019-02"}, false, nil, "yes"},
 		{"changed that year, month unknown", DefaultCar, Line{From: "2019-02"}, false, nil, "unknown"},
-		{"changed in that very month", april, Line{From: "2019-04"}, false, nil, "yes"},
+		{"changed in that very month", april, Line{From: "2019-03"}, false, nil, "yes"},
 		{"other side", april, Line{Codes: []Code{{Code: "RHD"}}}, false, nil, "no"},
 		{"unknown condition", april, Line{Codes: []Code{{Code: "FANCY"}}}, false, nil, "unknown"},
 		{"thickness note", april, Line{HasNote: true}, true, []string{"T=2.20"}, "yes"},
+		{"several sizes", april, Line{HasNote: true}, true, []string{"L=12,OD=4.0", "*8-1.00PX23-15"}, "yes"},
+		{"a footnote", april, Line{HasNote: true}, true, []string{"*119"}, "unknown"},
+		{"a size and another market", april, Line{HasNote: true}, true, []string{"17X4T,TAIWAN SPEC&T=2"}, "no"},
 		{"option note", april, Line{HasNote: true}, true, []string{"W(SOMETHING)"}, "unknown"},
 		{"option we know it lacks", april, Line{HasNote: true}, true, []string{"W(FANCY ROOF)"}, "no"},
 		{"option we know it has", april, Line{HasNote: true}, true, []string{"STANDARD ROOF"}, "yes"},

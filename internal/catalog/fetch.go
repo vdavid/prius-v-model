@@ -39,6 +39,9 @@ var ErrBudget = errors.New("this run's requests are used up")
 
 func (f *Fetcher) file(path string) string {
 	name := strings.NewReplacer("/", "__", "?", "_", "&", "_").Replace(strings.Trim(path, "/"))
+	if strings.HasSuffix(name, ".png") {
+		name = name[strings.LastIndex(name, "__")+2:]
+	}
 	if !strings.Contains(name, ".") {
 		name += ".html"
 	}

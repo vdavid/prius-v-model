@@ -232,3 +232,61 @@ func Summary(path string, w io.Writer) error {
 	}
 	return nil
 }
+
+// GroupInfo is one named part of the catalog, with the best answer of its lines.
+type GroupInfo struct {
+	Code     string
+	Sections []string
+	Applies  string
+	Numbers  []string
+}
+
+// Groups returns all named parts.
+func Groups(path string) ([]GroupInfo, error) {
+	db, err := open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer db.Close()
+	rows, err := db.Query(`select g.code, (select group_concat(section, ' ') from section_groups where grp = g.code),
+		case when sum(l.applies = 'yes') > 0 then 'yes' when sum(l.applies = 'unknown') > 0 then 'unknown' else 'no' end,
+		coalesce(group_concat(distinct l.number), '') from groups g left join lines l on l.grp = g.code group by g.code order by g.code`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []GroupInfo
+	for rows.Next() {
+		var g GroupInfo
+		var sections, numbers string
+		if err := rows.Scan(&g.Code, &sections, &g.Applies, &numbers); err != nil {
+			return nil, err
+		}
+		g.Sections, g.Numbers = strings.Fields(sections), strings.Split(numbers, ",")
+		out = append(out, g)
+	}
+	return out, rows.Err()
+}
+
+// Numbers returns every part number, and whether it applies: yes, no, unknown, or nothing when the catalog doesn't say.
+func Numbers(path string) (map[string]string, error) {
+	db, err := open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer db.Close()
+	rows, err := db.Query(`select number, coalesce(applies, '') from numbers`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := map[string]string{}
+	for rows.Next() {
+		var number, applies string
+		if err := rows.Scan(&number, &applies); err != nil {
+			return nil, err
+		}
+		out[number] = applies
+	}
+	return out, rows.Err()
+}

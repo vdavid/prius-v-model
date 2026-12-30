@@ -18,18 +18,19 @@ import (
 )
 
 const usage = `Usage, from the repo's root:
-  go run ./cmd/parts import [-max 200] [-details | -details-for 4702,4703] [-offline]
+  go run ./cmd/parts import [-max 200] [-details | -details-for 4702,4703] [-drawings-for 4702] [-offline]
   go run ./cmd/parts query [-section 4702] [-group 43512] [-number 90105] [-name "wheel nut"] [-figure 390521A]
                            [-applies yes,unknown | all] [-limit 100] [-json]
   go run ./cmd/parts query -sections
   go run ./cmd/parts check
-  go run ./cmd/parts sizes find 43512-42050     (more: sizes -help, and docs/part-sizes.md)
+  go run ./cmd/parts status [-json]
 
 import   fetches the catalog's pages into private/, one every 2.5 seconds, and builds private/catalog.sqlite.
          Stop it any time and run it again: it goes on where it was. -details also reads the lines' own pages,
-         for their notes (sizes and options). -offline only rebuilds the database.
+         for their notes (sizes and options) and the numbers they replace. -offline only rebuilds the database.
 query    searches that database. Without -applies it leaves out what can't be on this car.
 check    validates parts/. Run it before each commit.
+status   how many named parts are found, listed, and modeled, how true they are, and what moves.
 `
 
 func main() {
@@ -43,10 +44,10 @@ func main() {
 		err = runImport(os.Args[2:])
 	case "query":
 		err = runQuery(os.Args[2:])
+	case "status":
+		err = runStatus(os.Args[2:])
 	case "check":
 		err = runCheck(os.Args[2:])
-	case "sizes":
-		err = runSizes(os.Args[2:])
 	default:
 		fmt.Fprint(os.Stderr, usage)
 		os.Exit(2)
@@ -63,6 +64,7 @@ func runImport(args []string) error {
 	budget := fs.Int("max", -1, "stop after this many requests")
 	details := fs.Bool("details", false, "also read the notes of every line that may be on this car")
 	detailsFor := fs.String("details-for", "", "read the notes of these sections only, with commas between")
+	drawingsFor := fs.String("drawings-for", "", "fetch the drawings of these sections into private/drawings")
 	offline := fs.Bool("offline", false, "only rebuild the database from the pages on disk")
 	pause := fs.Duration("pause", 2500*time.Millisecond, "time between requests, at least two seconds")
 	base := fs.String("site", "https://toyota-epc.aftermarketcatalog.com", "the catalog's site")
@@ -108,6 +110,14 @@ func runImport(args []string) error {
 			return errors.Join(crawl, err)
 		}
 	}
+	if crawl == nil && !*offline && *drawingsFor != "" {
+		db, err := sql.Open("sqlite", path)
+		if err != nil {
+			return err
+		}
+		crawl = im.Drawings(db, strings.Split(*drawingsFor, ","), filepath.Join(*dir, "drawings"))
+		db.Close()
+	}
 	fmt.Printf("%d requests this time\n", im.Fetch.Requests)
 	if err := catalog.Summary(path, os.Stdout); err != nil {
 		return err
@@ -146,11 +156,21 @@ func runQuery(args []string) error {
 func runCheck(args []string) error {
 	fs := flag.NewFlagSet("check", flag.ExitOnError)
 	dir := fs.String("dir", "parts", "where the list is")
+	path := fs.String("db", "private/catalog.sqlite", "the catalog's database, to compare part numbers with when it's there")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
 	list, problems := partslist.Load(*dir)
 	problems = append(problems, list.Check()...)
+	if _, err := os.Stat(*path); err == nil {
+		numbers, err := catalog.Numbers(*path)
+		if err != nil {
+			return err
+		}
+		problems = append(problems, list.CheckNumbers(numbers)...)
+	} else {
+		fmt.Println("No private catalog here, so the part numbers aren't compared with it.")
+	}
 	for _, p := range problems {
 		fmt.Fprintln(os.Stderr, p)
 	}

@@ -68,6 +68,7 @@ type Coupling struct {
 	Rod         string `json:"rod,omitempty"`
 	CrankRadius *Fact  `json:"crank_radius,omitempty"`
 	RodLength   *Fact  `json:"rod_length,omitempty"`
+	CrankOffset *Fact  `json:"crank_offset,omitempty"`
 	Phase       *Fact  `json:"phase,omitempty"`
 
 	Sun         string `json:"sun,omitempty"`
@@ -188,6 +189,9 @@ func (l *List) checkMotion(seen map[string]string, say sayer) {
 			}
 			r, rod := number("crank_radius", c.CrankRadius, true), number("rod_length", c.RodLength, true)
 			number("phase", c.Phase, false)
+			if c.CrankOffset != nil {
+				number("crank_offset", c.CrankOffset, false)
+			}
 			if r > 0 && rod > 0 && rod <= r {
 				say(where, "the rod is shorter than the crank's radius, so it can't turn")
 			}

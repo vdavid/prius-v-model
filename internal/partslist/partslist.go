@@ -13,7 +13,7 @@ import (
 	"strings"
 )
 
-// Grades says how true a 3D part is, best first. AGENTS.md defines them.
+// Grades says how true a 3D part is, best first. docs/format.md defines them.
 var Grades = []string{"exact", "sized", "shaped", "rough", "show", "none"}
 
 // Source is where facts come from. They're all in parts/sources.json, by id.
@@ -34,7 +34,7 @@ type Fact struct {
 }
 
 // Bases says how we know a fact.
-var Bases = []string{"standard", "published", "measured", "estimated"}
+var Bases = []string{"standard", "published", "measured", "fitted", "estimated"}
 
 // Fastener is a screw's, bolt's, or nut's size.
 type Fastener struct {
@@ -64,9 +64,13 @@ type Part struct {
 	Nodes      []string        `json:"nodes,omitempty"`
 	Motion     []Joint         `json:"motion,omitempty"`
 	Removal    *Removal        `json:"removal,omitempty"`
-	Accuracy   string          `json:"accuracy"`
-	Missing    []string        `json:"missing,omitempty"`
-	Note       string          `json:"note,omitempty"`
+	// Groups are the catalog's codes for this part, when the part number alone doesn't say it all.
+	Groups []string `json:"catalog_groups,omitempty"`
+	// Replaces names nodes of car-logger's rough model that this part should take over.
+	Replaces []string `json:"replaces,omitempty"`
+	Accuracy string   `json:"accuracy"`
+	Missing  []string `json:"missing,omitempty"`
+	Note     string   `json:"note,omitempty"`
 }
 
 // Assembly is a group of parts that's modeled in one go. Status is skeleton until its parts are written down.
@@ -140,6 +144,7 @@ var (
 	idShape     = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
 	threadShape = regexp.MustCompile(`^M\d+(\.\d+)?x\d+(\.\d+)?$`)
 	numberShape = regexp.MustCompile(`^[0-9A-Z]{5}-[0-9A-Z]{5}(-[0-9A-Z]{2})?$`)
+	groupShape  = regexp.MustCompile(`^[0-9A-Z]{5,6}$`)
 	vinShape    = regexp.MustCompile(`\b[A-HJ-NPR-Z0-9]{17}\b`)
 )
 
@@ -330,6 +335,11 @@ func (l *List) checkPart(p Part, where string, seen, nodes map[string]string, sa
 	}
 	if (p.Accuracy == "none") != (len(p.Nodes) == 0) {
 		say(where, "a part has nodes and a grade, or neither (accuracy none)")
+	}
+	for _, g := range p.Groups {
+		if !groupShape.MatchString(g) {
+			say(where, "catalog group %q: write its code, like 43512 or 42311U", g)
+		}
 	}
 	for _, n := range p.Nodes {
 		if other, taken := nodes[n]; taken {

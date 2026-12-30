@@ -19,7 +19,13 @@ var DefaultCar = Car{
 	Codes:    []string{"ZVW40", "ZVW40L", "LHD", "2ZRFXE", "CVT", "07S", "7S", "EUR", "WG", "ION", "AWXEBW"},
 	NotCodes: []string{"RHD", "ZVW40R"},
 	NoteRules: map[string]string{
-		"TAIWAN SPEC": "no", // built for another market
+		"TAIWAN SPEC":   "no", // built for another market
+		"17X7J":         "no", // this car came on 16-inch wheels
+		"215/5OR17":     "no", // written with a letter O in the catalog
+		"16X6.5J":       "yes",
+		"CARTRIGE TYPE": "yes", // the screw-on oil filter, which this car has (parts/engine.json says how we know)
+		"S46B24R":       "yes", // the 12 V battery's size
+		"SC16HR11":      "yes", // the spark plug's type
 	},
 }
 
@@ -30,8 +36,30 @@ func (c Car) months() (first, last string) {
 	return c.Built, c.Built
 }
 
-// A note that only describes the part: a size, a brand's mark, a thickness, or which of several in the drawing. It says nothing about which car.
-var onlySize = regexp.MustCompile(`^(\*?[A-Z]{0,3}\d+(\.\d+)?([X\-]\d*(\.\d+)?P?X?\d*(\.\d+)?)*(-\d+(\.\d+)?)?|(T|L|D|ID|OD)=\s*[\d.]+( ?MM)?|.*\bMARK\b.*|NO\.\d+|\d+(\.\d+)?MM)$`)
+// Pieces of a note that only describe the part: a thread, a thickness, a brand's mark, or which one in the drawing.
+// They say nothing about which car. "*119" and "*149" aren't among them: they're footnotes that nobody explains.
+var onlySize = regexp.MustCompile(`^(\*?\d+-\d+(\.\d+)?PX[\d.\-]+|(T|L|D|ID|OD)=\s*[\d.]+( ?MM)?|.*\bMARK\b.*|NO\.\d+|\d+(\.\d+)?MM|TYPE [A-Z]:REFER ILLUST\.|STD|MARK\d|#|)$`)
+
+// readNote judges a note piece by piece. An open piece makes the whole note open, and a "no" beats everything.
+func (c Car) readNote(note string) string {
+	answer := "yes"
+	for piece := range strings.FieldsFuncSeq(note, func(r rune) bool { return r == ',' || r == '&' }) {
+		piece = strings.TrimSpace(piece)
+		rule := ""
+		for words, r := range c.NoteRules {
+			if strings.Contains(piece, words) && rule != "no" {
+				rule = r
+			}
+		}
+		if rule == "no" {
+			return "no"
+		}
+		if rule == "" && !onlySize.MatchString(piece) {
+			answer = "unknown"
+		}
+	}
+	return answer
+}
 
 // Applies says yes, no, or unknown, and why. It never guesses: a condition it can't read makes the answer unknown.
 func (c Car) Applies(l Line, detailRead bool, notes []string) (answer, why string) {
@@ -52,17 +80,10 @@ func (c Car) Applies(l Line, detailRead bool, notes []string) (answer, why strin
 		}
 	}
 	for _, note := range notes {
-		answer := ""
-		for words, rule := range c.NoteRules {
-			if strings.Contains(note, words) && answer != "no" {
-				answer = rule
-			}
-		}
-		switch {
-		case answer == "no":
+		switch c.readNote(note) {
+		case "no":
 			return "no", "note: " + note
-		case answer == "yes" || onlySize.MatchString(note):
-		default:
+		case "unknown":
 			open = append(open, "note: "+note)
 		}
 	}
