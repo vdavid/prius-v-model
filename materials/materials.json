@@ -104,6 +104,30 @@
 			"color": [0.014, 0.014, 0.015], "metalness": 0, "roughness": 0.42, "texture": "cast", "textureStrength": 0.12, "twoSided": true,
 			"sure": { "color": "guessed", "surface": "guessed" }, "source": "none"
 		},
+		"wheel-gray": {
+			"for": "the dark gray paint of the summer wheels, below their silver covers",
+			"color": [0.13, 0.13, 0.135],
+			"metalness": 0.6,
+			"roughness": 0.4,
+			"sure": { "color": "photos", "surface": "guessed" },
+			"source": "Photos of the wheel show it from brown-gray to dark gray. None is of this car up close"
+		},
+		"wheel-silver": {
+			"for": "silver paint on alloy wheels and on plastic wheel covers",
+			"color": [0.55, 0.555, 0.56],
+			"metalness": 0.65,
+			"roughness": 0.36,
+			"sure": { "color": "photos", "surface": "guessed" },
+			"source": "One photo of the cover"
+		},
+		"disc-coated": {
+			"for": "the gray anti-rust paint on new brake discs, everywhere but where the pads touch",
+			"color": [0.3, 0.31, 0.32],
+			"metalness": 0.5,
+			"roughness": 0.5,
+			"sure": { "color": "photos", "surface": "guessed" },
+			"source": "One photo of a febi disc. This car's are Brembo's"
+		},
 		"paint-car": {
 			"for": "the painted body: plain black under a clear coat. Paint code 218, Attitude Black Mica: its flakes are too fine to draw",
 			"color": [0.005, 0.005, 0.0055], "metalness": 0, "roughness": 0.45, "clearcoat": 1, "clearcoatRoughness": 0.03, "twoSided": true,

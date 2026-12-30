@@ -15,6 +15,7 @@ import tempfile
 import bmesh
 import bpy
 from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
 from mathutils.geometry import delaunay_2d_cdt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -413,11 +414,127 @@ def slab(geo, mat, outline, thick, place, holes=(), bevel=0.8, both=True):
             x, y = sum(found[i].x for i in t) / 3, sum(found[i].y for i in t) / 3
             if not inside(cuts[0], x, y) or any(inside(c, x, y) for c in cuts[1:]):
                 continue
+            if not all(origin[i] for i in t):
+                raise ValueError(f'a hole, grown by the bevel of {bevel}, or the outline itself, crosses a line near {x:.0f}, {y:.0f}')
             a, b, c = (ids[origin[i][0]] for i in t)
             up = (verts[b] - verts[a]).cross(verts[c] - verts[a]).z > 0
             faces.append((a, b, c) if up != flip else (a, c, b))
     shape = Geo().add(verts, faces, mat, sharp=60)
     return geo.put(shape, place)
+
+
+def revolve(geo, mat, profile, place, n=48, start=0, end=360, sharp=40):
+    """
+    A closed outline of (radius, height) turned around z, all the way or between two angles in degrees. Unlike `lathe` it can be
+    hollow, such as a disc, a rim, or a drum. `mat` is one name, or one per edge: the first is for the edge from point 0 to 1.
+    """
+    whole = end - start >= 360
+    if sum(profile[i - 1][0] * profile[i][1] - profile[i][0] * profile[i - 1][1] for i in range(len(profile))) < 0:
+        profile = profile[::-1]
+        mat = mat if isinstance(mat, str) else [*mat[-2::-1], mat[-1]]
+    m = len(profile)
+    rows = n if whole else n + 1
+    verts = []
+    for k in range(rows):
+        t = math.radians(start + (end - start) * k / n)
+        verts += [Vector((r * math.cos(t), r * math.sin(t), z)) for r, z in profile]
+    for name in dict.fromkeys([mat] if isinstance(mat, str) else mat):
+        faces, uvs = [], []
+        for i in range(m):
+            if not isinstance(mat, str) and mat[i] != name:
+                continue
+            j = (i + 1) % m
+            if profile[i][0] < 1e-6 and profile[j][0] < 1e-6:
+                continue
+            length = around(max(profile[i][0], profile[j][0])) * (end - start) / 360
+            wide = math.dist(profile[i], profile[j])
+            for k in range(n):
+                a, b = k * m, ((k + 1) % rows) * m
+                faces.append((a + i, b + i, b + j, a + j))
+                uvs.append([(length * k / n, 0), (length * (k + 1) / n, 0), (length * (k + 1) / n, wide), (length * k / n, wide)])
+        if not whole and name == (mat if isinstance(mat, str) else mat[0]):
+            _, _, tris, back, *_ = delaunay_2d_cdt([Vector(p) for p in profile], [(i, (i + 1) % m) for i in range(m)], [], 1, 1e-5)
+            for t in tris:
+                a, b, c = (back[i][0] for i in t)
+                faces += [(a, b, c), (c + n * m, b + n * m, a + n * m)]
+                uvs += [None, None]
+        geo.put(Geo().add(verts, faces, name, sharp=sharp, uvs=uvs), place)
+    return geo
+
+
+def cast(geo, mat, shapes, triangles, cuts=(), voxel=1.5, soften=5):
+    """
+    A casting: `shapes` (closed `Geo`s that overlap) melt into one skin with soft inner and outer corners, as a mold leaves
+    them, and `cuts` are taken away first. Its edges are off by about `voxel`. Draw machined faces and holes separately. For a
+    small bore, cut it, or lay a dark `slab` in it: `soften` closes holes under 6 voxels.
+    """
+    def thing(name, parts):
+        mesh = bpy.data.meshes.new(name)
+        verts, faces = [], []
+        for part in parts:
+            base = len(verts)
+            verts += part.verts
+            faces += [[base + v for v in face] for face in part.faces]
+        mesh.from_pydata(verts, [], faces)
+        bm = bmesh.new()
+        bm.from_mesh(mesh)
+        bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-4)
+        bm.to_mesh(mesh)
+        bm.free()
+        new = bpy.data.objects.new(name, mesh)
+        bpy.context.scene.collection.objects.link(new)
+        return new
+
+    def melt(one):
+        step = one.modifiers.new('melt', 'REMESH')
+        step.mode, step.voxel_size, step.adaptivity = 'VOXEL', voxel, 0
+
+    def evaluated(one):
+        return bpy.data.meshes.new_from_object(one.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+
+    made = [thing('cast', shapes)]
+    melt(made[0])
+    if cuts:
+        made.append(thing('cut', cuts))
+        melt(made[1])
+        step = made[0].modifiers.new('cut', 'BOOLEAN')
+        step.operation, step.object, step.solver = 'DIFFERENCE', made[1], 'EXACT'
+        melt(made[0])
+    if soften:
+        step = made[0].modifiers.new('soften', 'SMOOTH')
+        step.factor, step.iterations = 0.5, soften
+    fine = evaluated(made[0])
+    fine.calc_loop_triangles()
+    skin = BVHTree.FromPolygons([v.co for v in fine.vertices], [t.vertices[:] for t in fine.loop_triangles])
+    corners, smooth = [t.vertices[:] for t in fine.loop_triangles], [v.normal.copy() for v in fine.vertices]
+    step = made[0].modifiers.new('thin', 'DECIMATE')
+    step.ratio = min(1, triangles / max(1, len(corners)))
+    light = evaluated(made[0])
+
+    def normal(p):
+        """From the fine skin, so that few triangles still look round."""
+        spot, _, k, _ = skin.find_nearest(p)
+        a, b, c = (fine.vertices[i].co for i in corners[k])
+        whole = (b - a).cross(c - a).length or 1
+        shares = (b - spot).cross(c - spot).length / whole, (c - spot).cross(a - spot).length / whole, (a - spot).cross(b - spot).length / whole
+        return sum((smooth[i] * share for i, share in zip(corners[k], shares)), Vector()).normalized()
+
+    verts = [v.co.copy() for v in light.vertices]
+    geo.add(verts, [p.vertices[:] for p in light.polygons], mat, [normal(p) for p in verts])
+    for one in made:
+        bpy.data.objects.remove(one)
+    return geo
+
+
+def fastener(geo, place, wrench, head, shank, length, flange=0, tip=1.0, mat='steel-zinc-plated'):
+    """A hex bolt by its real sizes, head up: z = 0 is where it presses on the metal, and the shank goes down from there."""
+    if flange:
+        lathe(geo, mat, [(shank / 2, 0), (flange / 2, 0), (flange / 2, 1), (wrench * 0.56, 2.2)], place, 16)
+    r = wrench / math.sqrt(3)
+    lathe(geo, mat, [(shank / 2, 0), (r, 0), (r, head - r * 0.12), (r * 0.86, head)], place, 6)
+    down = place @ Matrix.Rotation(math.pi, 4, 'X')
+    lathe(geo, mat, [(shank / 2, 0), (shank / 2, length - tip), (shank / 2 - tip, length)], down, 10)
+    return geo
 
 
 def lathe(geo, mat, rings, place, n=12, turn=0.0):
@@ -549,11 +666,12 @@ def lay(geo):
     return [(uv[k] - low[k]) / 1000 for uv in out for k in (0, 1)]
 
 
-def mesh_of(name, geo, origin):
-    """A Blender mesh whose own middle is `origin`."""
+def mesh_of(name, geo, origin, aim=None):
+    """A Blender mesh whose own middle is `origin`. `aim` is how its node is turned: `node` passes it."""
     mesh = bpy.data.meshes.new(name)
     zero = to_blender(origin)
-    mesh.from_pydata([to_blender(v) - zero for v in geo.verts], [], geo.faces)
+    back = aim.transposed() if aim else Matrix.Identity(3)
+    mesh.from_pydata([back @ (to_blender(v) - zero) for v in geo.verts], [], geo.faces)
     used = list(dict.fromkeys(geo.mats))
     for m in used:
         mesh.materials.append(material(m))
@@ -561,22 +679,32 @@ def mesh_of(name, geo, origin):
     mesh.polygons.foreach_set('use_smooth', [True] * len(geo.faces))
     if any(grained(m) for m in used):
         mesh.uv_layers.new(name='grain').data.foreach_set('uv', lay(geo))
-    mesh.normals_split_custom_set([(-n.y, n.x, n.z) for face in geo.normals for n in face])
+    mesh.normals_split_custom_set([back @ Vector((-n.y, n.x, n.z)) for face in geo.normals for n in face])
     mesh.update()
     return mesh
 
 
 world = {}
+aimed = {}
 
 
-def node(name, parent=None, at=None, geo=None, mesh=None, **extras):
-    """A named node at `at` (the pack's frame). Without a place it shares its parent's."""
+def node(name, parent=None, at=None, geo=None, mesh=None, aim=None, **extras):
+    """A named node at `at` (the pack's frame). Without a place it shares its parent's. `aim`, for a
+    `mount-` node only: the way that its own +x points. What's below is still given in the assembly's frame."""
     at = Vector(at) if at is not None else (world[parent] if parent else origin.copy())
-    data = mesh or (mesh_of(name, geo, at) if geo else None)
+    above = aimed.get(parent, Matrix.Identity(3))
+    here = above
+    if aim is not None:
+        x = (to_blender(origin + Vector(aim)) - to_blender(origin)).normalized()
+        here = Vector((1, 0, 0)).rotation_difference(x).to_matrix()
+    data = mesh or (mesh_of(name, geo, at, here) if geo else None)
     thing = bpy.data.objects.new(name, data)
     bpy.context.scene.collection.objects.link(thing)
     world[name] = at
-    thing.location = to_blender(at) - (to_blender(world[parent]) if parent else Vector())
+    thing.location = above.transposed() @ (to_blender(at) - (to_blender(world[parent]) if parent else Vector()))
+    aimed[name] = here
+    if here != above:
+        thing.rotation_euler = (above.transposed() @ here).to_euler()
     if parent:
         thing.parent = bpy.data.objects[parent]
     for key, value in extras.items():

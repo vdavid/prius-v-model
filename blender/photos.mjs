@@ -6,8 +6,8 @@
  *
  * assemblies/<assembly>/photos.mjs exports:
  * - `ORIGIN`: the place in the build's frame (mm: X rear, Y right, Z up) that is the file's origin
- * - `SIZES`: { name: a first guess in mm }, what to find out
- * - `PHOTOS`: { file: { size: [w, h], eye: [mm], at: [mm], lens?: px, shot?: {hide, joints, ...}, points: { name: [x, y, (sizes) => [X, Y, Z]] } } }
+ * - `SIZES`: { name: a first guess in mm }, what to find out. `[guess, within]` pulls harder, for what a neighbor or a published part limits
+ * - `PHOTOS`: { file: { size: [w, h], eye: [mm], at: [mm], roll?: degrees (for a photo that isn't upright), lens?: px (known, or shared by photos of one phone: held within some %), shot?: {hide, joints, ...}, points: { name: [x, y, (sizes) => [X, Y, Z]] } } }
  *
  * The photos themselves stay in the gitignored private/photos/<assembly>/. Fix the scale with one published size: use its number
  * in the points, and leave it out of `SIZES`.
@@ -36,10 +36,10 @@ export function project(camera, [w, h], place) {
 	return [w / 2 + c * x - s * y, h / 2 - (s * x + c * y)];
 }
 
-export function start({ size: [w], eye, at, lens }) {
+export function start({ size: [w], eye, at, lens, roll = 0 }) {
 	const d = at.map((value, k) => value - eye[k]);
 	// A phone's main camera sees about 70 degrees across.
-	return [...eye.map((v) => v / 1000), Math.atan2(d[1], d[0]), Math.atan2(d[2], Math.hypot(d[0], d[1])), 0, (lens ?? w * 0.72) / 1000];
+	return [...eye.map((v) => v / 1000), Math.atan2(d[1], d[0]), Math.atan2(d[2], Math.hypot(d[0], d[1])), (roll * Math.PI) / 180, (lens ?? w * 0.72) / 1000];
 }
 
 function invert(matrix) {
@@ -64,6 +64,7 @@ export function fit({ SIZES, PHOTOS }) {
 	const names = Object.keys(SIZES);
 	const photos = Object.entries(PHOTOS);
 	const first = photos.map(([, photo]) => start(photo));
+	const guess = Object.fromEntries(Object.entries(SIZES).map(([name, value]) => [name, [value].flat()]));
 	const sizesIn = (v) => Object.fromEntries(names.map((name, i) => [name, v[first.length * 7 + i] * 100]));
 	const misses = (v) => {
 		const sizes = sizesIn(v);
@@ -75,11 +76,11 @@ export function fit({ SIZES, PHOTOS }) {
 			}
 		});
 		// Mild pulls: a photo with few points would else trade its lens against its distance.
-		photos.forEach((_, k) => out.push(Math.log(Math.abs(v[k * 7 + 6]) / first[k][6]) * 30));
-		names.forEach((name) => out.push((sizes[name] - SIZES[name]) * 0.05));
+		photos.forEach(([, { lens }], k) => out.push(Math.log(Math.abs(v[k * 7 + 6]) / first[k][6]) * (lens ? 200 : 30)));
+		names.forEach((name) => out.push((sizes[name] - guess[name][0]) * (guess[name][1] ? 8 / guess[name][1] : 0.05)));
 		return out;
 	};
-	let v = [...first.flat(), ...names.map((name) => SIZES[name] / 100)];
+	let v = [...first.flat(), ...names.map((name) => guess[name][0] / 100)];
 	let now = misses(v);
 	const cost = (list) => list.reduce((sum, value) => sum + value * value, 0);
 	let damping = 1;
@@ -103,7 +104,7 @@ export function fit({ SIZES, PHOTOS }) {
 	}
 	const spread = cost(now) / Math.max(1, now.length - v.length);
 	const inverse = invert(normal);
-	const sizes = Object.entries(sizesIn(v)).map(([name, value], i) => ({ name, guess: SIZES[name], value, error: Math.sqrt(inverse[first.length * 7 + i][first.length * 7 + i] * spread) * 100 }));
+	const sizes = Object.entries(sizesIn(v)).map(([name, value], i) => ({ name, guess: guess[name][0], value, error: Math.sqrt(inverse[first.length * 7 + i][first.length * 7 + i] * spread) * 100 }));
 	let i = 0;
 	const points = photos.flatMap(([photo, one]) => Object.keys(one.points).map((name) => ({ photo, name, miss: Math.hypot(now[i++], now[i++]) })));
 	return { sizes, points, cameras: photos.map(([photo], k) => ({ photo, camera: v.slice(k * 7, k * 7 + 7) })) };

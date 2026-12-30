@@ -1,6 +1,7 @@
 #!/bin/sh
 # Builds, tests, and draws one assembly: blender/make.sh hybrid-battery
-# Prints each mesh's triangles, the tests that fail, and where the contact sheet is. `--no-pictures` skips the drawing.
+# Prints each mesh's triangles, the tests that fail, and where the contact sheet is. `--no-pictures` skips the drawing, and
+# `--clash` looks for parts that poke through each other, at rest and at the ends of their joints (about 8 seconds).
 set -e
 here=$(cd "$(dirname "$0")" && pwd)
 name=${1:?which folder in assemblies/?}
@@ -14,6 +15,10 @@ if ! "$blender" -b --factory-startup --python-exit-code 1 -P "$folder/build.py" 
 	cat "$log"
 	exit 1
 fi
-grep -v 'INFO\|^prune:\|^Blender \|use_nodes\|^$' "$log" || true
+grep -v 'INFO\|^prune:\|^Blender \|use_nodes\|^quantize:\|^$' "$log" || true
 node --test --test-reporter=dot "$folder" "$here/materials.test.mjs"
+if [ "$2" = --clash ]; then
+	"$blender" -b --factory-startup --python-exit-code 1 -P "$here/clash.py" -- "$name" 2>&1 | grep -v 'INFO\|^Blender '
+	exit
+fi
 [ "$2" = --no-pictures ] || node "$here/stills.mjs" "$name"

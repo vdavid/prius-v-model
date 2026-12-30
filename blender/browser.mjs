@@ -23,9 +23,9 @@ export async function withPage(html, files, work) {
 		const path = request.url.split('?')[0];
 		if (path === '/') return response.setHeader('content-type', 'text/html').end(html);
 		try {
+			if (path.endsWith('.mjs')) response.setHeader('content-type', 'text/javascript');
 			if (Object.hasOwn(files, path)) return response.end(readFileSync(files[path]));
 			if (/^\/materials\/[\w-]+\.(mjs|glb)$/.test(path)) {
-				if (path.endsWith('.mjs')) response.setHeader('content-type', 'text/javascript');
 				return response.end(readFileSync(join(import.meta.dirname, '..', path)));
 			}
 			if (/^\/three\/[\w./-]+\.js$/.test(path) && !path.includes('..')) {

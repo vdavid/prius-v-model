@@ -21,3 +21,4 @@
 *.blend1
 /parts-tool
 .claude/worktrees/
+__pycache__/

@@ -7,13 +7,14 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 ## The shortest path
 
 1. **Look up the real numbers** in [measurements/](measurements/README.md), also what's listed there as missing. **Read the parts list** for the assembly: its parts, node names, published sizes, and motions.
-2. **Collect photos** into the gitignored `private/photos/<assembly>/`. Look at each once, at full size, and write down what it shows. See "Photos" below.
+2. **Collect photos** into the gitignored `private/photos/<assembly>/` with `go run ./cmd/source photo` (`images` lists a page's pictures). Look at each once, at full size, and write down what it shows. See "Photos" below.
 3. **Copy the battery's five files** as a pattern: `build.py`, `shots.mjs`, `photos.mjs`, `<name>.test.mjs`, `CLAUDE.md`. Start `photos.mjs` with the points you can read off at least two photos, and run `node blender/photos.mjs <assembly>`. That gives sizes with an error each, before anything is drawn.
 4. **Pick materials by name** off [the board](../renders/materials.webp): [materials/CLAUDE.md](../materials/CLAUDE.md). Never a color of your own in `build.py`.
 5. **Write all of `build.py` in one go**, rough where you don't know: first the sizes with their grades, then a function per part, then the tree of nodes. The battery's first full draft was right in most places, and the rest took one look to see.
 6. **`blender/make.sh <assembly>`** builds, tests, and draws in about four seconds. Look at `renders/<assembly>.webp`: one picture with every view.
-7. **`node blender/photos.mjs <assembly> --draw`** lays the model over each photo, from the photo's own camera. Fix what doesn't line up. Repeat 6 and 7; three or four rounds are enough.
-8. **Write the assembly's `CLAUDE.md`** (nodes, what's guessed), set its parts' accuracy in the parts list, and commit.
+7. **`blender/make.sh <assembly> --clash`** finds every pair of parts that poke through each other, at rest and at both ends of each joint, with the depth in mm. Do it before you look at pictures: it found 40 at once in the brakes, and pictures showed five.
+8. **`node blender/photos.mjs <assembly> --draw`** lays the model over each photo, from the photo's own camera. Fix what doesn't line up. Repeat 6 to 8; three or four rounds are enough.
+9. **Write the assembly's `CLAUDE.md`** (nodes, what's guessed), set its parts' accuracy in the parts list, and commit.
 
 ## What cost time
 
@@ -25,8 +26,16 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 - **Lens and distance trade against each other** when all points lie on one plane. The first fit found an impossible wide-angle lens, with a small miss. `photos.mjs` now pulls toward a phone's lens, and its error is honest.
 - **Looking at pictures one by one.** Use the contact sheet, then `stills.mjs <assembly> <shot>` for the one that needs a closer look.
 
+- **Castings from boxes and cylinders** look like boxes and cylinders. `kit.cast` melts overlapping rough shapes into one skin with soft corners. A caliper takes 20 lines, and 4,000 triangles.
+- **Guessing why `slab` fails.** It now says where a hole crosses the outline: usually the bevel made both grow into each other.
+
 ## Photos
 
+- **Shops for used parts are the best source for castings**: one part, four sides, one phone, one place, listed by Toyota number. Makers' shop photos have good light, and often only one side. Forums show what's inside.
+- **Photos that look along a straight line need `roll`** when the part lies on its side. Pick the frame so that no camera looks up or down its Z: a caliper's Z is its pads' long side.
+- **One phone, one `lens`**: give it to all its photos. Without that, distances along the view were off by 30 to 60 mm in the calipers, with a fine-looking miss of 7 px.
+- **Tell it what neighbors allow**: `[guess, within]` in `SIZES`. A disc's thickness and two pads say where a caliper's plates can be, to 5 mm.
+- **A part that slides may sit elsewhere in each photo.** Fit it, then move it to where its neighbors hold it, and say so.
 - **Use at least three**: one from each side, and one from a corner above. The corner one gives the width and the height. How sure the battery's sizes got, in mm: one side photo: height ±15, width ±9. Two opposite sides: ±11 and ±7. All three: ±10 and ±5. (A corner photo alone: height ±37.)
 - Then add ones for looks: open, from the rear, a detail. They need no points.
 - **8 to 11 points per photo**, spread out, and on **different planes**: flange holes beside the wall, both edges of the lid. Hole centers and sharp corners are good; the edge of a bend is good to 10 mm at best.
@@ -39,7 +48,8 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 
 - **Let Blender do**: beveled boxes, triangulating any outline with holes, normals per corner, the tree of nodes with shared meshes, and the glTF export.
 - **Our own math is better for**: pressed sheets (`sheet`: points only where the metal bends), cables, hoses, and turned parts (`tube`, `loft`, `lathe`). A subdivided mesh from Blender would spend triangles on flat steel too.
-- **Never tried yet**: cutting solids from each other and smoothing curved panels. Painted body panels, which must meet in smooth reflections, are different work from this. Try one panel before planning on it.
+- **Castings**: Blender's voxel remesh does what we can't, in `kit.cast`. Its edges are off by 1 to 2 mm, so draw machined faces, seats, and threads separately, with `revolve` and `fastener`.
+- **Never tried yet**: smoothing curved panels. Painted body panels, which must meet in smooth reflections, are different work from this. Try one panel before planning on it.
 - **Never save a .blend by hand.** The script is the model, and it must give the same bytes every time.
 
 ## Budgets
@@ -49,7 +59,8 @@ Per assembly, as drawn (copies count):
 - **Under 60,000 triangles, 150 draws, and 400 KB** for one shown alone on a phone. The battery: 59,438, 129, and 337 KB. The test holds them.
 - **In a whole car**, that's too much for everything at once: about 100 assemblies would be 6 million triangles. An app has to load and show only some, or we need lighter versions. Undecided.
 - **Draws**: each node costs one per material. Merge what never comes apart and never moves, and use few materials.
-- **Rough costs per piece**: bolt 56 triangles, beveled box 44, plain box 12, a cable 1,000, a pressed side with 20 fields 3,000.
+- **Wheels are the exception**: 30,000 triangles for tire, rim, and cover, so a corner of the car has 50,000. Its file has two corners and two sets of wheels.
+- **Rough costs per piece**: bolt 56 triangles (200 from `fastener`, with its shank), a caliper 4,000, a tire with its tread 7,300, beveled box 44, plain box 12, a cable 1,000, a pressed side with 20 fields 3,000.
 - **Bolts are merged into their part** in the battery. A guide that has someone undo a bolt needs it as a node of its own, with one shared mesh.
 
 ## Moving parts
@@ -63,7 +74,14 @@ This should end up as a working car. So:
 - **How it's drawn in the file is position 0.** Right hand rule: turning around +x lifts what points to the rear, and lowers what points to the front.
 - **The motion itself (kind, axis, limits) is only in the parts list**, linked by the node's name. So are couplings, as entries of their own: linear, crank-slider, planetary, or a table of points. See [format.md](format.md), "Motion" and "Couplings". Not in the .glb's extras, and not in `build.py`: two places would drift apart.
 - **`extras.out` is no motion.** It's the way a part goes in an exploded view, where all come apart at once. How one really comes off for maintenance is `removal` in the parts list.
+- **Askew axes**: `node('mount-x', …, aim=direction)` turns a parent so that its +x is the axis. Below it, places are still given in the assembly's frame.
+- **What comes off when**: `takeOff: ['front-caliper']` in a shot reads `removal` in the parts list, so the pictures test that too.
 - **Test each one**: `badJoints(nodes)` from `gltf.mjs` finds a mesh, a rotation, or a slanted axis; check the origin on its pin and the parent yourself (see the battery's test). **Draw each at both ends of its travel**, with `joints: { '<joint id>': 95 }` in `shots.mjs`, which takes the axis from the parts list, and look for parts that cut through each other.
+
+## Left and right
+
+- **Only the left side is in the file.** Which part is mirrored and which is the same one turned around is in the catalog: two part numbers or one.
+- An app makes the right side from it, by `right.mjs` in `assemblies/brakes-and-wheels`: it mirrors the corner, and what carries `extras.same` flips back. So a wheel stays the same wheel, and right-hand threads stay right-handed. Copy that file's idea for doors and suspension, or move it to `blender/` when a second assembly needs it.
 
 ## What to check in the renders
 

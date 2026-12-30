@@ -11,12 +11,14 @@ The guide for whoever builds the next one. **You make it better before you finis
 5. **List the parts**: `go run ./cmd/parts query -section 4705`, then write them into `parts/<system>.json` by [format.md](format.md). One entry for a left and a right part, with both `catalog_groups`. Our own names, and only parts that get modeled: no kits, no labels.
 6. **Collect sizes**: by part number in [part-sizes.md](part-sizes.md), from documents in [measurements/](measurements/) and [sources.md](sources.md), and for bolts in [fasteners.md](fasteners.md). When sources disagree, keep both, and say which one you build with.
 7. **Write down motion and removal**: what moves against what, around which axis, how far, and what drives it. Then what comes off first, and which bolts hold it.
-8. **`go run ./cmd/parts check`**, then commit, before you model.
+8. **`go run ./cmd/parts check`**, then commit, before you model. Changed the list by script? `go run ./cmd/parts fmt parts/<system>.json` lays it out as before.
 9. **Model it** by [modeling.md](modeling.md). Set `nodes` and an honest `accuracy`.
 10. **`check` and `status` again**, commit, push, and report the numbers before and after.
 
 ## What to watch for
 
+- **Which side of the axle, which way up?** The bleeder of a brake caliper is always on top, and a drawing's other parts tell its direction. The list had both calipers on the wrong side of their axle.
+- **Counts**: the catalog's pages have none, but a lookup by chassis number does (`cmd/epc`, [catalog-db.md](catalog-db.md)). One question for ten parts settles them in half a minute.
 - **A number from memory is wrong.** `check` compares part numbers with the catalog, and caught one that looked right on the first day.
 - **Guides on the web are about the American car or an older one.** The catalog's months and drawings, and Toyota UK's sheet of 2020, settle it. See [findings.md](findings.md), "About this car".
 - **Shops list several versions for one car.** Match by the Toyota number, never by the car's name.

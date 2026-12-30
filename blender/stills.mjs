@@ -7,13 +7,14 @@
  * The single pictures go to blender/.out/<assembly>/ (not in git). The shots are in assemblies/<assembly>/shots.mjs, `SHOTS`:
  * `{ name, from, at?, roll?, fov?, hide?: [nodes], fade?: { node: opacity }, apart?: 0..1, color?: { node: color },
  * joints?: { joint id: deg or mm } (from the parts list), width?, height?, background?, place?: 'studio' | 'outdoor', light?: true
- * (the phone's materials), ground?: false (no floor to cast a shadow on), material?: { node: material } }`.
+ * (the phone's materials), takeOff?: [parts] (held beside their place, and what comes off before them is gone), alsoOff?: [parts],
+ * right?: [nodes] (also their right-side copies, by the assembly's own right.mjs), ground?: false (no floor to cast a shadow on), material?: { node: material } }`.
  * Places are the file's own, in meters. `apart` moves each part along its `extras.out`.
  */
 import { mkdirSync, readdirSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { withPage } from './browser.mjs';
-import { poseOf } from './motions.mjs';
+import { poseOf, takenOff } from './motions.mjs';
 
 const page = `<!doctype html><script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
 <canvas id=c></canvas><script type="module">
@@ -39,7 +40,7 @@ const find = (pack, name) => {
 };
 const kept = [];
 const encode = async (canvas) => new Uint8Array(await (await canvas.convertToBlob({ type: 'image/webp', quality: 0.9 })).arrayBuffer()).toBase64();
-window.shoot = async ({ name, from, at = [0, 0, 0], roll = 0, fov = 26, hide = [], fade = {}, apart = 0, color = {}, pose = {}, width = 1100, height = 700, background = '#8d9093', place = 'studio', light: isLight = false, ground = true, material = {} }) => {
+window.shoot = async ({ name, from, at = [0, 0, 0], roll = 0, fov = 26, hide = [], fade = {}, apart = 0, color = {}, pose = {}, out = {}, right = null, width = 1100, height = 700, background = '#8d9093', place = 'studio', light: isLight = false, ground = true, material = {} }) => {
 	const pack = file.scene.clone();
 	const unknown = dress(pack, libraries[isLight ? 1 : 0].scene);
 	if (unknown.length) throw new Error('Not in materials/materials.json: ' + unknown);
@@ -58,6 +59,15 @@ window.shoot = async ({ name, from, at = [0, 0, 0], roll = 0, fov = 26, hide = [
 		node.quaternion.setFromAxisAngle(new T.Vector3(...about), (turn * Math.PI) / 180);
 		node.position.add(new T.Vector3(...slide));
 	}
+	pack.updateWorldMatrix(true, true);
+	for (const [one, way] of Object.entries(out)) {
+		const node = find(pack, one);
+		// What its parent already took along stays put.
+		let above = node.parent;
+		while (above && !out[above.name]) above = above.parent;
+		if (!above) node.position.add(new T.Vector3(...way).applyQuaternion(node.parent.getWorldQuaternion(new T.Quaternion()).invert()));
+	}
+	if (right) (await import('/assembly/right.mjs')).addRight(pack, right);
 	const each = (one, change) => find(pack, one).traverse((node) => node.isMesh && change((node.material = node.material.clone())));
 	for (const [one, opacity] of Object.entries(fade)) each(one, (m) => Object.assign(m, { transparent: true, opacity, depthWrite: false }));
 	for (const [one, value] of Object.entries(color)) each(one, (m) => (m.color.set(value), (m.metalness = 0.2)));
@@ -125,8 +135,11 @@ const save = (path, data) => writeFileSync(path, Buffer.from(data, 'base64'));
 /** Draws `shots` of the .glb `file` into `outdir`, and all of them into the picture `sheet`. */
 export async function stills(file, shots, outdir, { sheet, columns = shots.length > 4 ? 3 : 2, wide = columns === 3 ? 640 : 960 } = {}) {
 	mkdirSync(outdir, { recursive: true });
-	await withPage(page, { '/model.glb': file }, async (tab) => {
-		for (const { joints = {}, ...shot } of shots) save(join(outdir, `${shot.name.replace(': ', '-')}.webp`), await tab.evaluate((s) => window.shoot(s), { ...shot, pose: poseOf(joints) }));
+	await withPage(page, { '/model.glb': file, '/assembly/right.mjs': join(dirname(file), 'right.mjs') }, async (tab) => {
+		for (const { joints = {}, takeOff = [], alsoOff = [], hide = [], ...shot } of shots) {
+			const { gone, out } = takenOff(takeOff, alsoOff);
+			save(join(outdir, `${shot.name.replace(': ', '-')}.webp`), await tab.evaluate((s) => window.shoot(s), { ...shot, hide: [...hide, ...gone], out, pose: poseOf(joints) }));
+		}
 		if (sheet) save(sheet, await tab.evaluate((n, w) => window.sheet(n, w), columns, wide));
 	});
 }
