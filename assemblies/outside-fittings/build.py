@@ -274,20 +274,21 @@ def front_bumper():
 def rear_bumper_():
     back = lambda x: -2222 + 0.00022 * x * x
     hat = [(574, 32), (574, 2), (548, 0), (540, 9), (512, 9), (504, 0), (478, 2), (478, 32)]
-    g = bent(STEEL, [[(x, y, back(x) + d) for y, d in hat] for x in np.linspace(-545, 545, 32)], BEAM, False)
+    g = bent(STEEL, [[(x, y, back(x) + d) for y, d in hat] for x in np.linspace(-574, 574, 32)], BEAM, False)
     for x in (-460, -230, 0, 230, 460):
         D.spot_welds(g, [V((x + s * 18, 526, back(x) + 8.6)) for s in (-1, 1)], V((0, 0, -1)), 2.4, STEEL)
     put('rear-bumper-beam', D.has(g, 'pressing', 'beads', 'spots', 'holes'), (0, 526, -2200), out=(0, 0, -0.3))
     g = Geo()
-    z0 = back(478) + 33
-    for x in (434, 522):
+    # Its plate stands on the shell's rear wall, beside the tray below the load floor.
+    z0 = back(516) + 33
+    for x in (472, 560):
         box(g, STEEL, x - 1.3, x + 1.3, 484, 568, z0, -2062, 0.6)
     for y in (484, 567):
-        box(g, STEEL, 434, 522, y - 1, y + 1, z0 + 8, -2066, 0.6)
-    box(g, STEEL, 420, 536, 470, 580, -2063, -2059.5, 0.8)
-    for x, y in ((427, 478), (529, 478), (427, 572)):
+        box(g, STEEL, 472, 560, y - 1, y + 1, z0 + 8, -2066, 0.6)
+    box(g, STEEL, 458, 574, 470, 580, -2063, -2059.5, 0.8)
+    for x, y in ((465, 478), (567, 478), (465, 572)):
         D.bolt(g, V((x, y, -2059.4)), V((0, 0, 1)), 8)
-    put('rear-beam-arm', D.has(g, 'pressing', 'beads', 'holes', 'bolt'), (478, 526, -2060), out=(0, 0, -0.15))
+    put('rear-beam-arm', D.has(g, 'pressing', 'beads', 'holes', 'bolt'), (516, 526, -2060), out=(0, 0, -0.15))
     line = on('quarter-bumper')
     g, p, n = on_skin(BLACK, line[3:-3], [(-4, -11), (-4, -8), (24, -9), (24, -12), (12, -13), (10, -18), (6, -18), (5, -13)])
     for k in range(2, len(p) - 1, 5):

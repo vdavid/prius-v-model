@@ -18,7 +18,7 @@
           "nodes": ["body-shell"],
           "place": {"basis": "neighbor", "to": "side-panel", "why": "assemblies/body-shell/CLAUDE.md"},
           "accuracy": "rough",
-          "missing": ["Everything but the frames of the openings is plain, and by eye: floor, wheel houses, aprons, roof bars", "Toyota’s body dimensions"]
+          "missing": ["Where its inner sheets, rails, and cross members stand: by eye, between the outer skin and what else is in the car, ± 20 mm", "How thick its sheets are: guessed by their kind", "Beads and flanges of the floor", "Toyota’s body dimensions"]
         },
         {
           "id": "side-panel",

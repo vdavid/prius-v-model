@@ -167,7 +167,7 @@ WIRES = {
         R('fdl-switch', 9, [('fdl-trunk', 1.0), (735, 740, 470)], big()),
         R('fdl-lock', 7, [('fdl-trunk', 0.95), (770, 720, 200), (775, 660, 40)], mid(G)),
         R('fdl-speaker', 6, [('fdl-trunk', 0.3), (790, 655, 745)], small()),
-        R('fdl-mirror', 7, [('fdl-trunk', 0.5), (795, 850, 800), (800, 885, 815)], mid()),
+        R('fdl-mirror', 7, [('fdl-trunk', 0.5), (795, 850, 810), (800, 885, 824)], mid()),
         R('fdl-window', 7, [('fdl-trunk', 0.45), (795, 640, 725), (758, 592, 700)], small(G)),
         R('fdl-lamp', 5, [('fdl-lock', 0.5), (765, 480, 230), (760, 430, 240)], small()),
     ],

@@ -94,11 +94,11 @@ def cover(b):
 def seal(b):
     """The rubber that the hood's front edge presses on: a hollow lip along the cover's front edge."""
     xs = np.linspace(-552, 552, 61)
-    line = [V((x, FOOT + 3, fore(x) + 6)) for x in xs]
+    line = [V((x, FOOT + 1.2, fore(x) + 6)) for x in xs]
     g = tube(Geo(), b.RUBBER, line, 5.2, step=14, n=10)
     b.ribbon(b.RUBBER, [[p + V(d) for d in ((0, -4, -2), (0, -4, 3), (0, -9, 3), (0, -9, -2))] for p in line], g)
-    b.put('hood-front-seal', D.has(g, 'lip'), (0, FOOT + 3, fore(0) + 6), out=(0, 0.1, 0))
-    b.many('hood-front-seal-clip', b.snap, [((x, FOOT - 7.4, fore(x) + 6), (0, 1, 0)) for x in (-330, 0, 330)])
+    b.put('hood-front-seal', D.has(g, 'lip'), (0, FOOT + 1.2, fore(0) + 6), out=(0, 0.1, 0))
+    b.many('hood-front-seal-clip', b.snap, [((x, FOOT - 8.8, fore(x) + 6), (0, 1, 0)) for x in (-330, 0, 330)])
 
 
 def rivet(at, way):

@@ -1,6 +1,14 @@
 [
 	{
 		"pair": [
+			"front-door-switch",
+			"body-shell"
+		],
+		"most": 2.5,
+		"why": "It’s pushed through a hole of the pillar’s inner sheet, which isn’t cut out"
+	},
+	{
+		"pair": [
 			"mirror-turn-signal-",
 			"mirror-housing-"
 		],

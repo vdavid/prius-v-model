@@ -13,16 +13,18 @@ import numpy as np
 
 sys.dont_write_bytecode = True
 FOLDER = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, FOLDER)
 sys.path.insert(0, os.path.join(FOLDER, '../body'))
 sys.path.insert(0, os.path.join(FOLDER, '../../blender'))
 from kit import *  # noqa: E402, F403
 from shape import *  # noqa: E402, F403
 from skin import car, even, moved, panel, rounded  # noqa: E402
 import skin as sk  # noqa: E402
+import members  # noqa: E402
 
 PAINT, LINER = 'paint-car', 'plastic-black-grained'
 # What's bolted to it, goes through it in a rubber, or presses on it.
-MEANT = [('body-shell', name) for name in ('front-door-hinge', 'rear-door-hinge', 'front-door-striker', 'rear-door-striker', 'front-door-opening-seal', 'rear-door-opening-seal', 'front-door-seal', 'rear-door-seal', 'tailgate-seal', 'tailgate-strut-bracket',
+MEANT = [('body-shell', name) for name in ('front-belt-left-adjuster', 'front-belt-right-adjuster', 'look-cowl-reinforcement-bolt', 'cowl-side-brace', 'front-door-hinge', 'rear-door-hinge', 'front-door-striker', 'rear-door-striker', 'front-door-opening-seal', 'rear-door-opening-seal', 'front-door-seal', 'rear-door-seal', 'tailgate-seal', 'tailgate-strut-bracket',
                                            'front-door-check-strap-bracket', 'rear-door-check-strap-bracket', 'tailgate-hinge-body', 'tailgate-striker', 'front-strut-mount', 'front-strut-bearing', 'front-spring-seat', 'rear-spring-upper-pad',
                                            'front-seat-left-bolt', 'front-seat-right-bolt', 'middle-seat-left-bolt', 'middle-seat-right-bolt', 'middle-seat-center-bolt', 'third-seat-bolt', 'accelerator-bolt', 'front-belt-left-guide', 'front-belt-right-guide', 'middle-belt-left-guide', 'middle-belt-right-guide',
                                            'parking-brake-cable', 'parking-brake-equalizer', 'parking-brake-tunnel-bracket', 'brake-tube-clip', 'rear-speed-wire-bend', 'exhaust-hanger', 'brake-booster', 'brake-pedal-bracket', 'roof-pad', 'engine-side-cover', 'tailgate-sill-plate', 'brake-tube-floor', 'air-duct-end', 'middle-belt', 'kick-panel', 'headlining', 'tailgate-garnish', 'cabin-carpet')]
@@ -77,15 +79,6 @@ def openings(geo):
     line = line[(line[:, 1] > 330) & (line[:, 1] < 930)]
     rows_ = [ring(line + [d, 0])[0] - ring(line + [d, 0])[1] * deep for d, deep in ((31, 74), (100, 74), (104, 85))]
     wall(geo, PAINT, [row.tolist() for row in rows_])
-    # The pillar between the doors, behind both.
-    line = np.vstack([on('door-mid', back=True), [B_TOP]])
-    line = even(line, 24)
-    post = np.vstack([line + [-30, 0], (line + [30, 0])[::-1]])
-    for flip in (1, -1):
-        p, n, *_ = ring(post)
-        p = p - n * (56 + pillar_face(post))[:, None]
-        k = len(line)
-        geo.add([car(q * [flip, 1, 1]) for q in p], [(i, i + 1, 2 * k - 2 - i, 2 * k - 1 - i)[::flip] for i in range(k - 1)], PAINT)
     # Behind the gap between the rear door and the quarter window.
     a, b = level(lower, -1246), level(upper, -1014)
     strip_ = np.array([a - [40, 0], a + [40, 0], b + [40, 0], b - [40, 0]])
@@ -115,17 +108,20 @@ REAR_HOLES = size([(-392, -640, 20)], 'measured', 'hole in the rear floor for th
 WALL_HOLES = size([(323, 649, 25), (-560, 760, 25), (621, 803, 11)], 'measured', 'holes in the front wall for the grommets of the harnesses, and of the hood lock’s cable')
 
 
+PAN = size(0.8, 'guessed', 'pans of the floor and the wall to the engine: 0.7 to 0.8 mm is usual')
+
+
 def floor(geo):
     """The pans, bent around what hangs below them: a tunnel over the exhaust, a high part over the tank and the rear axle, and a tray behind it. Heights are guesses."""
     def at_(x0, x1, y0, y1, z0, z1, mat=PAINT):
-        # Sheet of 1.6 mm, at its lower or rear side.
+        # At its lower or rear side.
         ends = [[x0, x1], [y0, y1], [z0, z1]]
         thin = min(ends, key=lambda one: one[1] - one[0])
-        thin[1] = thin[0] + min(1.6, thin[1] - thin[0])
+        thin[1] = thin[0] + min(PAN, thin[1] - thin[0])
         (x0, x1), (y0, y1), (z0, z1) = ends
         box(geo, mat, -z1, -z0, -x1, -x0, y0, y1, 0.4)
 
-    def pan(rows, holes=(), thick=1.6, upright=False):
+    def pan(rows, holes=(), thick=PAN, upright=False):
         """A sheet through cross sections from the front to the rear, each from the right to the left. `holes`: (x, z, radius), each with its rim.
         `upright`: a wall, whose sections are given from below upward, with z where a floor has its height."""
         put = (lambda x, h, z: car([x, z, h])) if upright else (lambda x, h, z: car([x, h, z]))
@@ -188,14 +184,13 @@ def floor(geo):
     for x0, x1 in ((-186, -100), (-20, 20), (100, 186)):
         at_(x0, x1, 334, 337, -366, -316)
     for flip in (1, -1):
-        # The sill: its top steps in below the doors, whose seals and linings reach down to y 324.
-        x = [flip * a for a in (700, 704, 748, 764, 764, 704)]
-        loft(geo, PAINT, [[car([a, b, z]) for a, b in zip(x, (299, 218, 218, 232, 290, 301))][::flip] for z in (985, -960)], caps=(False, False))
         # The step in front of the tank.
         at_(*sorted((flip * 194, flip * 668)), 286, 443, -372, -364)
         at_(*sorted((flip * 285, flip * 440)), 444, 448, -1500, -1290)
-        # Over the springs.
+        # Over the springs, and from there out to the wheel's house.
         at_(*sorted((flip * 440, flip * 497)), 470, 474, -1500, -1290)
+        at_(*sorted((flip * 497, flip * 634)), 470, 474, -1424, -1240)
+        at_(*sorted((flip * 560, flip * 646)), 440, 443, -1770, -1545)
     # The wall behind the engine. On the left it stands further in front behind the brake pedal, with holes for the steering shaft and the booster's rod.
     for x0, x1, y0, y1, z in ((216, 234, 335, 880, 1108), (234, 296, 494, 880, 1108), (296, 304, 335, 880, 1108), (432, 600, 335, 880, 1108),
                               (300, 336, 688, 868, 1194), (372, 436, 688, 868, 1194), (336, 372, 688, 750, 1194), (336, 372, 784, 868, 1194)):
@@ -228,8 +223,9 @@ def floor(geo):
     at_(-290, 290, 366, 447, -1297, -1290)
 
 
-def wheel_houses(geo, ends=(1390, -1390), flips=(1, -1)):
-    """The liners, parts of their own that assemblies/outside-fittings draws: from the rolled edge of each arch into a tunnel around the wheel, so that nobody looks past it into the body."""
+def wheel_houses(geo, ends=(1390, -1390), flips=(1, -1), steel=False):
+    """The liners, parts of their own that assemblies/outside-fittings draws: from the rolled edge of each arch into a tunnel around the wheel, so that nobody looks past it into the body.
+    `steel`: the rear wheel's house itself, 7 mm around the liner. The damper stands in a pocket of it, which the liner leaves open."""
     r = size(372, 'guessed', 'wheel houses: 46 mm around the tire')
     for z, arch in ((1390, sk.join(on('arch-front-a'), on('arch-front-b'))), (-1390, sk.join(on('arch-rear-a'), on('arch-rear-b')))):
         if z not in ends:
@@ -254,12 +250,20 @@ def wheel_houses(geo, ends=(1390, -1390), flips=(1, -1)):
             inner, hole = np.where(above, 676, 466), np.where(above, tunnel, 212)
         else:
             # The damper stands in a pocket. In front of the wheel the axle's arm comes through, and behind it the filler's pipe passes inside.
-            pocket = up & (np.abs(along + 72) < 98)
+            pocket = up & (np.abs(along + (87 if steel else 72)) < (124 if steel else 104))
             arm = (np.cos(t) > 0.25) & (np.sin(t) < 0.45)
             ahead = (np.cos(t) > 0.25) & up
             # Above the arm it's closed again: else one looks from outside at the floor over the tank.
             open_ = arm | (ahead & (np.sin(t) < 0.66))
-            inner, hole = np.where(pocket, 492, np.where(open_, 690, np.where(ahead, 640, 652))), np.where(open_, tunnel, 240)
+            inner, hole = np.where(pocket, 499 if steel else 652, np.where(open_, 690, np.where(ahead, 668, 652))), np.where(open_ | (pocket & (not steel)), tunnel, 240)
+            if steel:
+                tunnel, inner = tunnel + 2, np.where(pocket, inner, inner - 7)
+                hole = np.where(open_ | (np.sin(t) < 0.12), tunnel - 8, 200 + 0 * t)
+                wide = lip[:, 0] - 16
+                rows = [cross(wide, tunnel), cross(np.minimum(wide, inner + 12), tunnel), cross(inner, np.maximum(tunnel - 14, hole)), cross(inner, hole)]
+                keep = (np.sin(t) > -0.15) | (z + tunnel * np.cos(t) < z)
+                members.sheet(geo, [[list(p) for p, k in zip(row, keep) if k] for row in rows], members.T['wheel house'], side=-1)
+                continue
         start = lip[:, 0].min() - 30
         wall(geo, LINER, [lip.tolist(), (lip - [9, 0, 0]).tolist(), cross(start, tunnel), cross(np.minimum(start, inner + 12), tunnel), cross(inner, np.maximum(tunnel - 14, hole)), cross(inner, hole)], flips=flips)
 
@@ -279,11 +283,13 @@ def bay(geo):
     wall(geo, PAINT, [[[APRON, max(420, foot_(z)), z] for z in zs], [[APRON, top(z) - 3, z] for z in zs], [[APRON + 4, top(z), z] for z in zs], [[694, top(z) + 1, z] for z in zs]])
     for flip in (1, -1):
         # Its inner front side is flat where the brake fluid's tank stands.
-        flat = lambda t, y: 33 * smooth_((y - 862) / 5) * max(0.0, math.cos(t - 2.28)) ** 4
-        rows = [[car([flip * (x + (q - flat(t, y)) * math.cos(t)), y, z + (q - flat(t, y)) * math.sin(t)]) for t in np.linspace(0, 2 * math.pi, 36, endpoint=False)] for x, y, z, q in TOWER]
+        flat = lambda t, y: 34 * smooth_((y - 862) / 5) * max(0.0, math.cos(t - 2.28)) ** 4
+        turn = np.linspace(0, 2 * math.pi, 37)
+        rows = [[(x + (q - flat(t, y)) * math.cos(t), y, z + (q - flat(t, y)) * math.sin(t)) for t in turn] for x, y, z, q in TOWER]
         x, y, z, _ = TOWER[-1]
-        rows += [[car([flip * (x + q * math.cos(t)), y + d, z + q * math.sin(t)]) for t in np.linspace(0, 2 * math.pi, 36, endpoint=False)] for q, d in ((40, 1), (38, -3))]
-        loft(geo, PAINT, [row[::flip] for row in rows], caps=(False, False))
+        rows += [[(x + q * math.cos(t), y + d, z + q * math.sin(t)) for t in turn] for q, d in ((40, 1), (38, -3))]
+        members.towers(geo, rows)
+        break
 
 
 def lamp_support(geo, flip):
@@ -302,25 +308,14 @@ def smooth_(t):
     return t * t * (3 - 2 * t)
 
 
-def roof_inside(geo):
-    """The roof's four cross bars."""
-    rows = []
-    for z in (-1650, -1100, -560, -60):
-        half = float(np.interp(z, DITCH_LINE[::-1, 2], DITCH_LINE[::-1, 0])) - 18
-        xs = np.linspace(-half, half, 20)
-        y = roof(np.stack([np.abs(xs), np.full(20, z)], 1))[0][:, 1]
-        rows.append([[car([x, h - 14 - d, z + s]) for d, s in ((0, -32), (9, -22), (9, 22), (0, 32))] for x, h in zip(xs, y)])
-    for one in rows:
-        loft(geo, PAINT, one, caps=(False, False))
-
-
 def build():
     begin((0, 0, 0))
     geo = Geo()
     openings(geo)
     floor(geo)
     bay(geo)
-    roof_inside(geo)
+    wheel_houses(geo, ends=(-1390,), steel=True)
+    members.members(geo, os.environ.get('ONLY', '').split(',') if os.environ.get('ONLY') else None)
     node('body-shell', None, None, geo, **FROM)
 
 
