@@ -22,7 +22,9 @@ from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
+import field
 import kit
+import numpy as np
 from details import has, label
 from kit import Geo, begin, box, carve, cast, circle, fastener, fillet, finish, flex, lathe, loft, node, rect, revolve, size, slab, tube
 
@@ -573,22 +575,21 @@ def arm_nut():
 
 # ---------------------------------------------------------------- Engine cover
 
-RIB = 17.0
+#: Ridge and hollow together, and the ridge alone: counted over eleven in a photo of this car's cover with a known camera (blender/our-bay.mjs).
+RIB, RIDGE = 13.9, 7.2
 SLOPE = math.tan(math.radians(E['lean']))
-RECESS = (-306, -198, 108, 222)
+RECESS = (-309, -192, 109, 225)
 
 
 def cover_edge(x):
     """Its rear and front edge at x."""
     rear = 83 if -300 <= x <= -8 else 126 if x > 8 else 126 - 43 * max(0, 1 - (x + 8) / 16) if x > -8 else 112 + (-300 - x) * 0.38
-    front = 277 if x > -278 else 277 - 42 * smooth(-x, 278, 325)
-    if -192 < x < -146:
-        front = 246
+    front = 277 if x > -278 else 277 - 49 * smooth(-x, 278, 325)
     return rear, front
 
 
 def cover_height(z):
-    points = [(83, 845), (124, 845), (133, 868), (150, 875), (192, 875), (215, 869), (232, 862), (253, 846), (268, 826), (277, 808)]
+    points = [(83, 845), (124, 845), (133, 868), (150, 875), (192, 875), (215, 872), (233, 865), (255, 846), (277, 825)]
     for (a, ya), (b, yb) in zip(points, points[1:]):
         if z <= b:
             return ya + (yb - ya) * max(0, (z - a) / (b - a))
@@ -596,58 +597,110 @@ def cover_height(z):
 
 
 def engine_cover():
+    """
+    One molded sheet in silver paint. Hollows run across it, and end in front of the plate, behind the emblem, and at the pocket around the oil cap.
+    Its left and right ends roll over into short walls, and the wide hose from the air box comes out through a gap in front.
+    """
     mat = 'wheel-silver'
-    xs = [-393]
-    x = -386.0
-    while x < 170:
-        xs += [x, x + 1.5, x + 10.5, x + 12]
-        x += RIB
-    xs = sorted({round(v, 1) for v in xs if v < 172 and not any(abs(v - e) < 3 for e in (*RECESS[:2], -192, -146, -300, -8))} | {*RECESS[:2], -300, -8, 8, -192.1, -191.9, -146.1, -145.9, 173})
-    zs = [83, 108, 124, 133, 150, 172, 192, 222, 246, 262, 277]
+    zs = np.linspace(60, 300, 481)
+    soft = np.convolve(np.pad([cover_height(z) for z in zs], 20, 'edge'), np.hanning(27) / np.hanning(27).sum(), 'same')[20:-20]
+    step = lambda x: field.ramp(-x, 278, 325)
+    pocket = np.array([[p.x, p.y] for p in fillet([Vector(p) for p in ((RECESS[0], RECESS[2]), (RECESS[1], RECESS[2]), (RECESS[1], RECESS[3]), (RECESS[0], RECESS[3]))], 17, 5)])
 
-    def groove(x):
-        k = ((x + 386) % RIB) if x > -386 else 99
-        return 3.2 if 11 <= k <= 16.9 or k < 0.6 else 0
+    def base(p):
+        x, z = p[:, 0], p[:, 1]
+        # On the right end, the front face starts 49 mm further back.
+        z = z + step(x) * np.maximum(0, z - 192) * 49 / 40
+        ends = np.minimum(x + 392 + 5, 174 - x)
+        return np.interp(z, zs, soft) - 13 + field.rounding(np.clip(ends, 0, 13), 13) - 2 * field.ramp(-x, 330, 392)
 
-    def rows(x):
-        rear, front = cover_edge(x)
-        end = 20 * smooth(abs(x + 110), 262, 283)
-        out = []
-        for z in zs:
-            q = max(rear, min(front, z))
-            ribs = 128 < q and not (-42 < x < 77 and q > 229) and not (-122 < x < -52 and q > 229)
-            out.append((x, cover_height(q) - end - (groove(x) if ribs else 0), q))
-        return out
+    top = field.Relief(base)
+    hollow = lambda x, z0, z1, wide=RIB - RIDGE: top.field([(x, z0), (x + wide, z0), (x + wide, z1), (x, z1)], -2.6, 1.7, 1.6)
+    for k in range(24):
+        x = -180 + RIB * k + RIDGE
+        if x > 72:
+            hollow(x, 100, 300)
+        elif x > -45:
+            hollow(x, 131, 229)
+        elif x > -127:
+            hollow(x, 131, 236 if -110 < x < -62 else 246)
+            hollow(x, 262 if -110 < x < -62 else 256, 300)
+        elif x > -146:
+            hollow(x, 131, 300)
+        else:
+            hollow(x, 131, 243)
+    for k in range(7):
+        hollow(-296 + 14.4 * k, 229, 300, 7.2)
+    for k in range(5):
+        hollow(-382 + 14.6 * k, 128 if k else 134, 211, 7.0)
+    drawn = top.__call__
+    # Two lines per hollow, its rim and its foot: a third between them would be thinned out.
+    bends = lambda: [one for k, one in enumerate(top.lines(4.0)) if k % 3 != 1]
 
-    def keep(i, j):
-        x, z = (xs[i] + xs[i + 1]) / 2, (zs[j] + zs[j + 1]) / 2
-        return not (RECESS[0] < x < RECESS[1] and RECESS[2] < z < RECESS[3])
+    def low(p):
+        y = drawn(p)
+        in_ = np.where(field.within(p, pocket), field.off(p, pocket), 0)
+        floor = 810 + (p[:, 1] - 155) * SLOPE
+        # Its rear wall lies back, and the others stand steep.
+        part = field.ramp(in_, 0.5, 9 + 12 * field.ramp(150 - p[:, 1], 0, 40))
+        return y * (1 - part) + floor * part
 
-    geo = skin(Geo(), mat, xs, rows, keep, 2.5, 30)
-    # The well around the oil cap: walls, and a floor with a round hole.
-    x0, x1, z0, z1 = RECESS
-    outer = [(x, cover_height(z) - 1, z) for x, z in ((x0, z0), (x0, 135), (x0, z1), (x1, z1), (x1, 135), (x1, z0))]
-    inner = [(x, 812 + (z - 155) * SLOPE, z) for x, z in ((-300, 114), (-300, 140), (-300, 200), (-208, 200), (-208, 140), (-208, 114))]
-    loft(geo, mat, [outer, inner], (False, False))
-    geo.add([Vector(p) for p in outer + inner], [(k, (k + 1) % 6, 6 + (k + 1) % 6, 6 + k) for k in range(6)], mat, sharp=50)
-    geo.add([Vector(p) for p in outer + inner], [(k, (k + 1) % 6, 6 + (k + 1) % 6, 6 + k)[::-1] for k in range(6)], mat, sharp=50)
-    # Its floor lies along the head cover's top, which leans with the engine.
-    far = lambda z: -z * math.hypot(1, SLOPE)
-    slab(geo, mat, [(-300, far(200)), (-208, far(200)), (-208, far(114)), (-300, far(114))], 2.5, at(0, 810 - 155 * SLOPE, 0) @ turn(-math.degrees(math.atan(SLOPE)), 'X') @ UP, [circle(-254, far(159), 39, 24)], 0.5)
+    class Cover(field.Relief):
+        def __call__(self, p):
+            return low(p)
+
+        def lines(self, step=5.0):
+            shrink = [field.even(pocket, 5) * (1 - k) + np.array([-250.5, 167]) * k for k in (0.03, 0.08, 0.14, 0.2, 0.27)]
+            return bends() + shrink + [np.stack([np.full(40, x), np.linspace(100, 275, 40)], 1) for x in (-390, -387, -382, 172, 169, 164)]
+
+    front, rear = [], []
+    xs = [-392, -380, -360, -340, *np.arange(-326, -276, 6), -270, -240, -215, -192]
+    front = [(x, cover_edge(x)[1]) for x in xs] + [(-191.5, 259.4), (-146.5, 259.4), (-146, 277)] + [(x, 277) for x in range(-130, 174, 16)] + [(174, 277)]
+    rear = [(174, 128)] + [(x, 126) for x in range(160, 8, -16)] + [(8, 126), (-1, 100), (-10, 83)] + [(x, 83) for x in range(-24, -300, -16)] + [(x, cover_edge(x)[0]) for x in (-302, -330, -360, -380, -392)]
+    line, hole, geo = np.array(front + rear, float), field.disc(-253, 157, 39, 40), Geo()
+    points, faces = field.mesh(line, (hole,), 8, (1.5,), Cover(base).lines())
+    # Edges by angle: a hollow's wall is one narrow strip, whose own light would get lost in smooth normals.
+    field.lay(geo, mat, points, faces, low, False, True)
+    field.lay(geo, mat, points, faces, lambda p: low(p) + 2.5, True, True)
+    for loop, turned in ((line, False), (hole, True)):
+        y, n = low(loop), len(loop)
+        geo.add([Vector((p[0], h + up, p[1])) for up in (0, 2.5) for p, h in zip(loop, y)], [(i, (i + 1) % n, n + (i + 1) % n, n + i)[:: -1 if turned else 1] for i in range(n)], mat)
+    # Three white marks behind the plate, each at the end of a comb of fine lines.
+    for x in (64, 78.5, 93):
+        y = float(low(np.array([[x, 201.0]]))[0]) + 2.5
+        geo.add([Vector((x + a, y + 0.9, 201 + b)) for a, b in ((-3.6, -3), (3.6, -3), (3.6, 3), (-3.6, 3))], [(0, 3, 2, 1)], 'label-white')
+    for x, z0, z1, way, deep in ((-392, cover_edge(-392)[0], cover_edge(-392)[1], 1, 1.5), (174, 128, 277, -1, 24)):
+        rows = []
+        for z in np.linspace(z0, z1, 24):
+            y = float(low(np.array([[x, z]], float))[0]) + 2.4
+            rows.append([(x, y, z), (x + 0.8 * way, y - deep, z), (x + 3.2 * way, y - deep, z), (x + 2.4 * way, y - 1, z)])
+        loft(geo, mat, rows)
     return geo
 
 
+def ellipse_ring(geo, mat, place, x, y, rx, ry, wide, high, thin=0.55):
+    """A flat, polished ring that swells: `wide` at its sides, and `thin` times that above and below."""
+    rows = []
+    for d in range(0, 361, 8):
+        c, s_ = math.cos(math.radians(d)), math.sin(math.radians(d))
+        w = wide * (thin + (1 - thin) * c * c) / 2
+        rows.append([place @ Vector((x + (rx + a * w) * c, y + (ry + a * w) * s_, z)) for a, z in ((-1, 0), (-0.8, high * 0.75), (0, high), (0.8, high * 0.75), (1, 0))])
+    return loft(geo, mat, rows, (False, False))
+
+
 def cover_plate():
-    """The bright plate in front, with its words, and Toyota's rings beside it."""
-    a, b = Vector((0, cover_height(231) + 1, 231)), Vector((0, cover_height(273) + 1, 273))
+    """The plate in front, set into the cover, with its words, and Toyota's rings beside it. Both measured: 107 by 59, and 75 by 50 mm."""
+    a, b = Vector((0, cover_height(233) + 2.5, 233)), Vector((0, cover_height(274) + 2.5, 274))
     way = (b - a).normalized()
-    m = axes((1, 0, 0), -way, Vector((1, 0, 0)).cross(-way), (17, *(a.lerp(b, 0.5) + Vector((0, 5.2, 3.4))).yz))
-    geo = slab(Geo(), 'aluminum-machined', rect(-57, 57, -31, 31, 1.5, 2), 1.4, m, (), 0.3)
-    label(geo, m @ Matrix.Translation((0, 0, 1.4)), 'hybrid-synergy-drive', 105)
-    m = axes((1, 0, 0), -way, Vector((1, 0, 0)).cross(-way), (-86, *(a.lerp(b, 0.5) + Vector((0, 5.2, 3.4))).yz))
-    for x, y, rx, ry in ((0, 0, 37, 24), (0, 0, 11, 23), (0, 11, 24, 10)):
-        ring = [(x + rx * math.cos(math.radians(d)), y + ry * math.sin(math.radians(d)), 2.4) for d in range(0, 361, 30)]
-        geo.put(tube(Geo(), 'chrome', ring, 2.2, 14, 5), m)
+    out = Vector((1, 0, 0)).cross(-way)
+    middle = a.lerp(b, 0.5) + out * 2.6
+    m = axes((1, 0, 0), -way, out, (15.5, *middle.yz))
+    geo = slab(Geo(), 'wheel-silver', rect(-55, 55, -30.5, 30.5, 2, 3), 1.6, m, (), 0.5)
+    slab(geo, 'paint-black', rect(-53.8, 53.8, -29.4, 29.4, 1.2, 2), 0.15, m @ Matrix.Translation((0, 0, 1.6)), (), 0.05)
+    label(geo, m @ Matrix.Translation((-1.5, -1.5, 1.8)), 'hybrid-synergy-drive', 106.4)
+    m = axes((1, 0, 0), -way, out, (-85, *(middle + out * 0.8).yz))
+    for x, y, rx, ry, wide, thin in ((0, 0, 35.5, 23.5, 5.0, 0.6), (0, 0.5, 8.2, 21.5, 5.4, 0.55), (0, 11.2, 24.5, 9.8, 4.6, 0.8)):
+        ellipse_ring(geo, 'chrome', m, x, y, rx, ry, wide, 2.4, thin)
     return geo
 
 

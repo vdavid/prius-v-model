@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 66">
 	<metadata>{"what": "Plate on the engine cover", "read": "real", "source": "This car’s own plate, in its owner’s photo (spark-plug-area/david/cap-missing.jpg)", "size": "`cover_plate` in assemblies/spark-plug-area", "number": "11291-37060", "metal": true, "gloss": 0.38, "note": "Toyota’s mark. Its letters are set in Michroma, which is close."}</metadata>
 	<rect x="0" y="0" width="112" height="66" fill="#d6d6d4"/>
-	<text x="10" y="22" font-size="13.5" class="wide" textLength="76" lengthAdjust="spacingAndGlyphs" fill="#3a3a3e" style="fill:#3a3a3e" stroke="#3a3a3e" stroke-width="1.5">HYBRID</text>
-	<text x="10" y="38" font-size="13.5" class="wide" textLength="96" lengthAdjust="spacingAndGlyphs" fill="#3a3a3e" style="fill:#3a3a3e" stroke="#3a3a3e" stroke-width="1.5">SYNERGY</text>
-	<text x="10" y="54" font-size="13.5" class="wide" textLength="60" lengthAdjust="spacingAndGlyphs" fill="#3a3a3e" style="fill:#3a3a3e" stroke="#3a3a3e" stroke-width="1.5">DRIVE</text>
+	<text x="10" y="22" font-size="13.5" class="wide" textLength="76" lengthAdjust="spacingAndGlyphs" fill="#58585c" style="fill:#58585c" stroke="#58585c" stroke-width="1.5">HYBRID</text>
+	<text x="10" y="38" font-size="13.5" class="wide" textLength="96" lengthAdjust="spacingAndGlyphs" fill="#58585c" style="fill:#58585c" stroke="#58585c" stroke-width="1.5">SYNERGY</text>
+	<text x="10" y="54" font-size="13.5" class="wide" textLength="60" lengthAdjust="spacingAndGlyphs" fill="#58585c" style="fill:#58585c" stroke="#58585c" stroke-width="1.5">DRIVE</text>
 </svg>
