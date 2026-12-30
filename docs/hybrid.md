@@ -41,6 +41,7 @@ A cast or molded part whose free surface comes from a photo, by an image-to-3D m
 - `tidy`: what's thinner than twice this many mm goes, such as pad clips and whiskers.
 - `close`: pits and cracks narrower than twice this many mm get filled. For the holes that thin covers come with.
 - `hollow`: a wall this many mm thick, and room behind it, for tanks. Bore the pipes in `then`.
+- `inset`: the shape this many mm further in: for the fluid in a tank, with the tank's views and a wall's thickness more than `hollow`. Cut it off at its level in `then`.
 - `flat`: faces to make flat: `at`, `way`, `radius`. `then`: exact solids to `add` and `cut`, in order: `[[from], [to], radius]` is a rod, with a second radius a ring, and `[[low], [high]]` a box.
 - `paint`: where another material starts. `voxel`, `triangles`, `seam` (mm over which zones blend), `look` (photos and their `view`, for the comparison).
 

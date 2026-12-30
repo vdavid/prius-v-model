@@ -199,6 +199,9 @@ if recipe.get('tidy'):
     r = recipe['tidy']
     core = distance_transform_edt(mixed.reshape(size) < 0) * h > r
     mixed = np.maximum(mixed, (distance_transform_edt(~core) * h - r - h).ravel())
+if recipe.get('inset'):
+    # What fills a tank: the same shape, this many mm further in.
+    mixed = recipe['inset'] + 0.5 * h - distance_transform_edt(mixed.reshape(size) < 0).ravel() * h
 if recipe.get('hollow'):
     # A tank: everything deeper than its wall is room. Bore its pipes in `then`, so that the room has its ways out.
     deep = distance_transform_edt(mixed.reshape(size) < 0).ravel() * h - 0.5 * h

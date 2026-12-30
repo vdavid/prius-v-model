@@ -295,7 +295,16 @@ def tank_outline(by=0):
     z0, z1 = TANK['z']
     p = [(x0, -z1), (x1, -z1), (x1, -z0 - 34), (x1 - 22, -z0), (x0 + 16, -z0), (x0, -z0 - 24)]
     # Shrunk before its corners are rounded: small radii would fold over.
-    return fillet(shrink([Vector(one) for one in p], by) if by else p, [max(0.5, r - by) for r in (22, 18, 20, 18, 18, 18)], 4)
+    line = fillet(shrink([Vector(one) for one in p], by) if by else p, [max(0.5, r - by) for r in (22, 18, 20, 18, 18, 18)], 4)
+    # Points all along its long sides, since the bottom's arch lies between their corners. An equal number at every inset, so that rows match.
+    out = []
+    for a, b, n in zip(line, line[1:] + line[:1], _along(line)):
+        out += [a.lerp(b, k / n) for k in range(n)]
+    return out
+
+
+def _along(line):
+    return [12 if (b - a).length > 90 else 1 for a, b in zip(line, line[1:] + line[:1])]
 
 
 def tank_rows(by, top=None):
