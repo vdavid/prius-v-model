@@ -5253,7 +5253,7 @@
               "joint": "slide",
               "node": "luggage-cover-bar",
               "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": -724, "max": 0, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From the case to the brackets beside the tailgate"}
+              "limits": {"min": -700, "max": 0, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From the case to the brackets beside the tailgate"}
             }
           ]
         },

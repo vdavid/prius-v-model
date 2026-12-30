@@ -135,7 +135,7 @@ size(0, 'measured', 'places of the door handles')
 
 
 # Along the car, by eye: one at each end and one between.
-DRAINS = size({'front-door': (820, 380, -70), 'rear-door': (-215, -500, -790)}, 'guessed', 'slots in the doors’ lower fold')
+DRAINS = size({'front-door': (820, 380, -70), 'rear-door': (-215, -500, -790), 'tailgate': (0, 210, 470)}, 'guessed', 'slots in the lower folds: how far to the front, and at the tailgate how far to each side')
 
 
 def handle(name, pivot):
@@ -193,7 +193,7 @@ def lids():
     tail()
 
 
-PROP = size({'foot': [-684, 775, 1742], 'rests': [0.871, 0.150, 0.467], 'long': 549, 'hood': 42}, 'measured', 'the hood’s rod: its foot in front of the coolant tank, and its end beside the hood’s lock, in a photo of this car’s bay, ± 30')
+PROP = size({'foot': [-630, 821, 1730], 'rests': [0.930, -0.008, 0.367], 'long': 591, 'hood': 66}, 'measured', 'the hood’s rod: the bend at its foot (± 8), its end (± 4), and how far the hood is open on it (± 4 degrees), in photos of this car’s bay from fitted cameras')
 
 
 def prop():
@@ -323,7 +323,7 @@ def tail():
     recess = lambda uv: 24 * smooth((335 - np.abs(uv[:, 0])) / 45) * smooth((uv[:, 1] - 768) / 50) * smooth((965 - uv[:, 1]) / 30)
     low = on('tailgate-bottom', gate)
     low = low[np.argsort(low[:, 0])]
-    slots = [[x * s, np.interp(x, *low.T)] for x in (0, 210, 470) for s in (1,)]
+    slots = [[x * s, np.interp(x, *low.T)] for x in DRAINS['tailgate'] for s in (1,)]
     panel(geo, gate, PAINT, line, gap=GAP, mirror=True, grid=12, bump=sk.press(gate, recess), flange=8.4, hem={'wide': 14, 'long': 26, 'slots': slots})
     node('look-tailgate', 'tailgate', p, geo)
     geo = Geo()
@@ -385,7 +385,8 @@ def spoiler():
         # Where the winglet stands up, its band goes on down to the lip's line.
         low = b[1] - band - np.interp(b[0], [296, 330, 480, 548], [0, 12, 8, 0])
         deep = min(1, far / 120)
-        run = [a + [0, -9 * deep, 0], *run, b + [0, -2.5, 0.5], [b[0], (b[1] + low) / 2, b[2] + 9 * deep], [b[0], low, b[2] + 22 * deep]]
+        # Its front edge is thin over the hinges, and over the ceiling that it dips toward as the tailgate opens.
+        run = [a + [0, -(1 if 275 < a[0] < 405 else 6) * deep, 0], *run, b + [0, -2.5, 0.5], [b[0], (b[1] + low) / 2, b[2] + 9 * deep], [b[0], low, b[2] + 22 * deep]]
         c = np.array([b[0], min(low - 6 * deep, 1428)])
         g = gate(c[None])[0][0]
         end = np.array([c[0], c[1], max(g[2] - 3, b[2] + 2)] if g[2] - 3 > b[2] + 22 * deep else [c[0], c[1], b[2] + 24 * deep])

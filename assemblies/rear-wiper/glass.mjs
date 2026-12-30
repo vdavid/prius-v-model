@@ -6,6 +6,7 @@
  *
  * Its axes, seen from behind the car: `u` to the car's right, `v` up along the glass, `w` out along the shaft, from where that comes through the glass.
  */
+import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { below, solve, surface } from '../spark-plug-area/blades.mjs';
@@ -47,5 +48,9 @@ if (import.meta.filename === process.argv[1]) {
 		at < 0 ? list.push(entry) : (list[at] = entry);
 	}
 	writeFileSync(join(import.meta.dirname, 'glass.json'), JSON.stringify({ hole: HOLE, out: W, ...ARM, rest: rest.fit.map((v) => Number(v.toPrecision(6))) }, null, '\t') + '\n');
-	if (!process.argv.includes('--dry')) writeFileSync(file, JSON.stringify(list, null, 2) + '\n');
+	if (!process.argv.includes('--dry')) {
+		writeFileSync(file, JSON.stringify(list, null, 2) + '\n');
+		// Laid out as the list always is, so that others' changes stay readable.
+		execFileSync('go', ['run', './cmd/parts', 'fmt', file], { cwd: join(import.meta.dirname, '../..') });
+	}
 }

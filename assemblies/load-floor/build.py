@@ -53,23 +53,27 @@ def bulge(x, z):
     return out
 
 
+# In front of the seats the carpet lies lower than under them, where a cross member carries the rails.
+FOOT = size(312, 'measured', 'front footwell’s carpet: Toyota’s inside height of 1,220 mm below the lining, +- 15. The accelerator needs it, too, and the sheet below is at 256')
+
+
 def bare_ground(x, z):
     """How high the carpet lies: footwells between the tunnel and the sills, a slope for the feet in front, and a step before the second row."""
     a = abs(x)
-    base = LOW - 2.5 if z > -380 else HIGH - 1 - (HIGH - 1 - LOW) * ease((z + 398) / 24)
+    base = LOW - 2.5 - (LOW - 2.5 - FOOT) * ease((z - 432) / 40) if z > -380 else HIGH - 1 - (HIGH - 1 - LOW) * ease((z + 398) / 24)
     middle = float(np.interp(z, [-398, -376, 464, 482, 500, 560, 800, 1000], [HIGH - 1, LOW - 2.5, LOW - 2.5, 385, 413, 418, 425, 482]))
     # Up the toe board, softly.
-    toe = 0.0 if z < 780 else 128 * ((z - 780) / 220) ** 1.95
+    toe = 0.0 if z < 780 else 166 * ((z - 780) / 220) ** 1.95
     y = base + toe
     if middle > y:
-        y += (middle - y) * (1 - ease((a - 212 + 20 * ease((z - 800) / 60)) / 26))
+        y += (middle - y) * (1 - ease((a - 212 + 30 * ease((z - 800) / 60)) / 26))
     # The scuff plates hold its edge down at the sills.
     y -= (11 if z > -380 else 0) * ease((a - 636) / 40)
     # Over the battery's fan and its duct, below the right front seat.
     y += 8 * ease((x + 620) / 30) * ease((-330 - x) / 30) * ease((z + 260) / 25) * ease((60 - z) / 25)
-    # Molded carpet over pads is never quite flat.
     # The accelerator's foot hangs lowest there.
-    y -= 53 * math.exp(-(((x - 222) / 54) ** 4) - ((z - 905) / 62) ** 2)
+    y -= 14 * math.exp(-(((x - 216) / 44) ** 4) - ((z - 912) / 50) ** 2)
+    # Molded carpet over pads is never quite flat.
     return y + 0.5 * math.sin(x / 61 + 1.3 * math.sin(z / 97)) * math.sin(z / 73) * (z > -370)
 
 
@@ -79,8 +83,8 @@ def ground(x, z):
 
 def carpet():
     geo = Geo()
-    xs = sorted({*np.arange(-690, 691, 20).tolist(), *(h * v for h in (1, -1) for v in (212, 222, 228, 234, 240, 246, 256, 676)), *(v for one in THROUGH for v in one[:2])})
-    zs = sorted({*np.arange(-1160, 1001, 24).tolist(), 1000, *np.arange(-402, -368, 4).tolist(), *np.arange(412, 480, 8).tolist(), *(v for one in THROUGH for v in one[2:])})
+    xs = sorted({*np.arange(-690, 691, 20).tolist(), *(h * v for h in (1, -1) for v in (212, 222, 228, 234, 240, 246, 256, 652, 676)), *(v for one in THROUGH for v in one[:2])})
+    zs = sorted({*np.arange(-1160, 1001, 24).tolist(), 1000, *np.arange(432, 474, 8).tolist(), *np.arange(-402, -368, 4).tolist(), *np.arange(412, 480, 8).tolist(), *(v for one in THROUGH for v in one[2:])})
     index, verts, faces = {}, [], []
 
     def spot(i, k, low):
@@ -94,7 +98,7 @@ def carpet():
         if not (0 <= i < len(xs) - 1 and 0 <= k < len(zs) - 1):
             return False
         x, z = (xs[i] + xs[i + 1]) / 2, (zs[k] + zs[k + 1]) / 2
-        return not any(x0 < x < x1 and z0 < z < z1 for x0, x1, z0, z1 in THROUGH) and not (abs(x) > 555 and z < -1010) and not (abs(x) > 676 and z < -380)
+        return not any(x0 < x < x1 and z0 < z < z1 for x0, x1, z0, z1 in THROUGH) and not (abs(x) > 555 and z < -1010) and not (abs(x) > 652 and z < -380)
 
     for i in range(len(xs) - 1):
         for k in range(len(zs) - 1):
@@ -110,14 +114,21 @@ def carpet():
     if n.z < 0:
         faces = [f[::-1] for f in faces]
     geo.add(verts, faces, CARPET, sharp=50)
+    # The rest for the left foot: a ribbed pad on the slope beside the sill.
+    pad = lambda x, z, up: C(x, ground(x, z) + up, z)
+    for x0, x1, up, mat in ((566, 648, 20, 'rubber'), *((x, x + 5, 23, 'rubber') for x in range(574, 640, 12))):
+        inset = 0 if up == 20 else 10
+        zs_ = np.linspace(862 + inset, 984 - inset, 12)
+        loft(geo, mat, [[pad(x0, z, 0), pad(x0 + 1.5, z, up - 1.5), pad(x0 + 3, z, up), pad(x1 - 3, z, up), pad(x1 - 1.5, z, up - 1.5), pad(x1, z, 0)][::1 if inset == 0 else 1] for z in zs_])
     more.has(geo, 'ribs')
     node('cabin-carpet', 'load-floor', C(0, LOW, 0), geo)
     # Pads of foam below it make the floor level over ducts and wires, and swallow noise.
     # The right one behind is short: the battery's fan and its duct lie in front of it.
-    for name, x0, x1, z0, z1 in (('front-left', 318, 636, 330, 770), ('front-right', -636, -318, 330, 770), ('rear-left', 318, 636, -350, -190), ('rear-right', -636, -318, -350, -236)):
+    for name, x0, x1, z0, z1 in (('front-left', 318, 636, 450, 740), ('front-right', -636, -318, 450, 740), ('rear-left', 318, 636, -350, -190), ('rear-right', -636, -318, -350, -236)):
         geo = Geo()
-        slab(geo, 'foam', rect(x0, x1, z0, z1, 24), 26, frame(C(0, LOW - 21, 0), C(1, 0, 0), C(0, 0, 1)), bevel=3)
-        node(f'floor-pad-{name}', 'load-floor', C((x0 + x1) / 2, LOW - 21, (z0 + z1) / 2), geo)
+        y = (FOOT if z0 > 0 else LOW) - 21
+        slab(geo, 'foam', rect(x0, x1, z0, z1, 24), 26, frame(C(0, y, 0), C(1, 0, 0), C(0, 0, 1)), bevel=3)
+        node(f'floor-pad-{name}', 'load-floor', C((x0 + x1) / 2, y, (z0 + z1) / 2), geo)
     # The lid over the number stamped into the floor.
     geo = Geo()
     m = more.facing(C(-500, ground(-500, 330) + 0.5, 330), C(0, 1, 0), C(1, 0, 0))
@@ -301,7 +312,7 @@ def tools():
 
 def inner(z):
     """How far from the middle the side trim is at the load floor's height."""
-    line = [(TAIL, 554), (-2078, 562), (-2066, 700), (-2042, WIDEST + 3), (-1990, WIDEST + 3), (-1955, 600), (-1800, 588), (-1760, ARCH + 1), (-1310, ARCH + 1), (-1292, 560), (-1282, 632)]
+    line = [(TAIL, 554), (-2078, 562), (-2066, 700), (-2042, WIDEST + 3), (-1998, WIDEST + 3), (-1988, 600), (-1800, 588), (-1760, ARCH + 1), (-1310, ARCH + 1), (-1292, 560), (-1282, 632)]
     return min(float(np.interp(z, *zip(*line))), wall(TOP, z, 26))
 
 
@@ -318,7 +329,7 @@ def trims():
         shelf = 915 if z > -1880 else 915 + (-1880 - z) * 0.1
         edge = min(x + 30, out - 12)
         # Its foot leans in, the edge over the arch is round, and the shelf falls a bit to the wall.
-        line = fillet([(x - 0.5, low), (x + 0.5, TOP + 10), (x + 9, shelf - 40), (min(x + 26, edge), shelf), (max(edge + 4, out - 14), shelf + 7), (out, shelf + 30), (wall(1090, z, 60), 1090)], [0, 30, 40, 16, 12, 24, 0], 6)
+        line = fillet([(x - 0.5, low), (x + 0.5, TOP + 10), (x + 9, shelf - 40), (min(x + 26, edge), shelf), (max(edge + 4, out - 14), shelf + 7), (out, shelf + 30), (wall(1090, z, 60 if z > -1950 else 67), 1090)], [0, 30, 40, 16, 12, 24, 0], 6)
         run = np.concatenate([[0], np.cumsum([(b - a).length for a, b in zip(line, line[1:])])])
         at = np.linspace(0, run[-1], 46)
         rows.append(list(zip(np.interp(at, run, [p.x for p in line]), np.interp(at, run, [p.y for p in line]))))
@@ -406,7 +417,7 @@ def small():
 
 
 # The luggage cover: stowed below the boards, or behind the second row with its bar hooked in at the tailgate. [up, front] in the car's mm.
-STOWED, HUNG, PULLED = (TOP - 56, TAIL + 74), (893, -1330), 696
+STOWED, HUNG, PULLED = (TOP - 56, TAIL + 74), (893, -1330), 672
 
 
 def luggage_cover():
@@ -456,7 +467,8 @@ def luggage_cover():
     # The brackets in the side walls that the bar's ends hook into.
     end = HUNG[1] - 40 - PULLED
     geo = Geo()
-    x = inner(end) + 10
+    # They stand on the pillar beside the opening.
+    x = 620
     m = more.facing(C(x, HUNG[0] - 4, end), C(-1, 0, 0), C(0, 0, 1))
     more.body(geo, 'plastic-black', m, rect(-22, 22, -20, 20, 6, 4), -4, 3, 1.5)
     far = x

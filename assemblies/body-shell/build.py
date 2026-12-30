@@ -112,7 +112,7 @@ def openings(geo):
 
 HOLES = size([(-245, 1003, 14), (-66, 878, 46)], 'measured', 'holes in the tunnel and its side, by what passes: the heater box’s drain hose, and the high-voltage cable below its plate')
 REAR_HOLES = size([(-392, -640, 20)], 'measured', 'hole in the rear floor for the 12 V cable’s grommet')
-WALL_HOLES = size([(323, 643, 25), (-560, 760, 25)], 'measured', 'holes in the front wall for the harnesses’ grommets')
+WALL_HOLES = size([(323, 649, 25), (-560, 760, 25), (621, 803, 11)], 'measured', 'holes in the front wall for the grommets of the harnesses, and of the hood lock’s cable')
 
 
 def floor(geo):
@@ -197,10 +197,10 @@ def floor(geo):
         # Over the springs.
         at_(*sorted((flip * 440, flip * 497)), 470, 474, -1500, -1290)
     # The wall behind the engine. On the left it stands further in front behind the brake pedal, with holes for the steering shaft and the booster's rod.
-    for x0, x1, y0, y1, z in ((216, 234, 335, 880, 1108), (234, 296, 494, 880, 1108), (296, 304, 335, 880, 1108), (432, 640, 335, 880, 1108),
+    for x0, x1, y0, y1, z in ((216, 234, 335, 880, 1108), (234, 296, 494, 880, 1108), (296, 304, 335, 880, 1108), (432, 600, 335, 880, 1108),
                               (300, 336, 688, 868, 1194), (372, 436, 688, 868, 1194), (336, 372, 688, 750, 1194), (336, 372, 784, 868, 1194)):
         at_(x0, x1, y0, y1, z, z + (8 if z < 1150 else 3))
-    for x0, x1, y0, y1 in ((-640, -216, 330, 880), (304, 432, 335, 688)):
+    for x0, x1, y0, y1 in ((-640, -216, 330, 880), (304, 432, 335, 688), (600, 640, 335, 880)):
         pan([(y0, [(x0, 1108), (x1, 1108)]), (y1, [(x0, 1108), (x1, 1108)])], [h for h in WALL_HOLES if x0 < h[0] < x1], upright=True)
     for x in (298, 430):
         at_(x, x + 6, 688, 868, 1108, 1197)
@@ -285,7 +285,7 @@ def bay(geo):
 
 def lamp_support(geo, flip):
     """From the apron to the lock's beam, below the lamp. Bolted, so it's a part of its own: assemblies/outside-fittings."""
-    loft(geo, PAINT, [[car([flip * (a + d), 712 + h, b]) for d, h in ((-8, -9), (8, -9), (8, 9), (-8, 9))][::flip] for a, b in ((676, 1786), (636, 1846), (556, 1912))], caps=(False, False))
+    loft(geo, PAINT, [[car([flip * (a + d), 712 + h, b]) for d, h in ((-8, -9), (8, -9), (8, 9), (-8, 9))][::flip] for a, b in ((667, 1794), (636, 1846), (556, 1912))], caps=(False, False))
 
 
 def lock_beam(geo):

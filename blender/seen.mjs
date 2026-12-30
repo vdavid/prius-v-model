@@ -19,7 +19,7 @@ import { motions, nodesOf, poseOf, readId } from './motions.mjs';
 
 const root = join(import.meta.dirname, '..');
 
-const HOOD = { 'hood-turn': 42, 'hood-prop-rod-turn': 70.5 };
+const HOOD = { 'hood-turn': 66, 'hood-prop-rod-turn': 96 };
 const BOOT = { 'tailgate-turn': 80 };
 /** `weight`: how much people look from there. By eye: first the outside, then the seat one drives from, the open hood, doors, and boot, and least the car on a lift. */
 export const VIEWS = [

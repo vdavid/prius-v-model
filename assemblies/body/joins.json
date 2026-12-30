@@ -17,6 +17,9 @@
  "license-plates": {
   "plates-on-tailgate": "tailgate"
  },
+ "small-lamps": {
+  "small-lamps-on-tailgate": "tailgate"
+ },
  "sensors": {
   "sensors-on-tailgate": "tailgate",
   "sensors-on-front-door-left": "front-door-left"

@@ -11,7 +11,7 @@ import { readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { solids } from './cross.mjs';
-import { falls, pools, rims, run, trace } from './flow.mjs';
+import { drips, falls, pools, rims, run, trace } from './flow.mjs';
 import { RAIN } from './rain-systems.mjs';
 import { Grid } from './voxels.mjs';
 
@@ -47,6 +47,14 @@ export function opened(grid, low, r = 5) {
 	}
 }
 
+/** Holes in a fold, as the finer test `id` finds them: `drips` of 25 mm and more. Shorter ones are the cubes' own steps along a slope. */
+const known = new Map();
+async function holes(id) {
+	if (!known.has(id)) { const { grid, flow } = await rain(id, { mesh: true }); known.set(id, foldOf(id, grid, flow)); }
+	return known.get(id);
+}
+const foldOf = (id, grid, flow) => { const { fold } = RAIN[id].drains.find((one) => one.fold) ?? {}; return fold ? drips(grid, flow, fold).filter(({ long }) => long >= 25) : null; };
+
 export async function rain(id, { tilt = [0, 0], voxel, mesh = false } = {}) {
 	const system = RAIN[id], h = voxel ?? system.voxel;
 	const pieces = await solids(system.assemblies ?? everything());
@@ -58,10 +66,16 @@ export async function rain(id, { tilt = [0, 0], voxel, mesh = false } = {}) {
 		const at = up || left ? points.map((v, k) => (k % 3 === 1 ? v + (points[k + 1] - middle[2]) * up - (points[k - 1] - middle[0]) * left : v)) : points;
 		grid.add(bare(name), at, faces);
 	}
+	for (const one of system.narrow ?? []) for (const { at } of await holes(one)) for (const side of [1, -1]) {
+		// From a little inside the fold, straight down.
+		const place = [at[0] * side, at[1] + h, at[2]];
+		if (grid.has(grid.cell(place))) opened(grid, place, h);
+	}
 	const sources = start(grid, system.pour).filter((i) => !grid.kind[i]);
 	if (!sources.length) throw new Error(`${id}: nothing to pour onto. Did the parts move?`);
 	let rim = rims(grid), flow = run(grid, rim, sources);
-	const found = { id, name: system.name, h, standing: pools(grid, rim, flow), out: falls(grid, flow, system.out), wet: flow.wet.length, ways: [] };
+	const found = { id, name: system.name, h, standing: pools(grid, rim, flow), out: falls(grid, flow, system.out), wet: flow.wet.length, ways: [], holes: foldOf(id, grid, flow) };
+	if (found.holes && !known.has(id)) known.set(id, found.holes);
 	for (const one of found.standing) one.on = grid.around(one.low, 2.5 * h).slice(0, 2);
 	if (mesh) return Object.assign(found, { grid, flow, rim, sources });
 	const again = () => ((rim = rims(grid)), (flow = run(grid, rim, sources.filter((i) => !grid.kind[i]))));
@@ -94,7 +108,7 @@ export async function rain(id, { tilt = [0, 0], voxel, mesh = false } = {}) {
 
 const at = (p) => `(${p.map((v) => Math.round(v)).join(', ')})`;
 const much = (l) => (l >= 1 ? `${l.toFixed(1)} l` : `${Math.round(l * 1000)} ml`);
-export function lines({ id, name, h, standing, out, ways, after }) {
+export function lines({ id, name, h, standing, out, ways, after, holes: found }) {
 	const { drains } = RAIN[id], say = [`## ${name}`, '', `\`${id}\`, cubes of ${h} mm.`, ''];
 	const big = standing.filter(({ liters }) => liters >= 0.02);
 	if (big.length) say.push(`**Stands in ${big.length} place${big.length > 1 ? 's' : ''}**, the biggest first. Water leaves such a place only over its rim, so the real one is either drained at its lowest place, or not as deep:`, '', ...big.slice(0, 8).map((one) => `- ${much(one.liters)}, up to ${Math.round(one.deep)} mm deep. Lowest at ${at(one.low)}, on ${one.on.map((part) => `\`${part}\``).join(' and ') || 'nothing we know'}.${one.over ? ` Spills at ${at(one.over)}` : ''}`), '');
@@ -107,8 +121,8 @@ export function lines({ id, name, h, standing, out, ways, after }) {
 	else say.push('**Nothing runs out below.**', '');
 	for (const one of drains) {
 		const near = standing.filter(({ low, liters }) => Math.abs(low[1] - one.y) < 40 && liters >= 0.02), sum = near.reduce((all, { liters }) => all + liters, 0);
-		const seam = out.find(({ size }) => Math.max(...size) > 300);
-		say.push(`- ${one.name} (${one.why}): ${sum > 0.1 ? `**missing or closed**. ${much(sum)} stand there. With a hole of 10 mm in each lowest place, ${much(after)} are left` : seam ? `**an open seam ${Math.round(Math.max(...seam.size))} mm long** instead of them. The real edge is shut, apart from its holes` : out.length ? 'water runs out there' : '**nothing comes out**'}`);
+		const long = (found ?? []).reduce((all, one) => all + one.long, 0);
+		say.push(`- ${one.name} (${one.why}): ${sum > 0.1 ? `**missing or closed**. ${much(sum)} stand there. With a hole of 10 mm in each lowest place, ${much(after)} are left` : one.fold && found.length ? `${found.length} holes, ${found.map((hole) => `${Math.round(hole.long)} mm at ${at(hole.at)}`).join(', ')}. Else its edge is ${long < 300 ? 'shut' : '**open**'}` : out.length ? 'water runs out there' : '**nothing comes out**'}`);
 	}
 	if (drains.length) say.push('');
 	return say;

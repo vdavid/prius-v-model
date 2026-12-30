@@ -89,7 +89,7 @@ def inner_frame():
     middle = np.array([[0, 806], [60, 804], [98, 830], [112, 905], [90, 948], [0, 955]], float)
     steps = [
         Step(whole(inset(10)), RIM - 8, 14, 0),
-        Step(whole(inset(72, lambda v, u: 28 * gutter(v) * np.clip((u - 440) / 60, 0, 1))), DEEP - RIM, 20, 0),
+        Step(whole(inset(72, lambda v, u: 36 * gutter(v) * np.clip((u - 440) / 60, 0, 1))), DEEP - RIM, 20, 0),
         Step(whole(np.array([[0, 1005], [250, 1000], [262, 1020], [250, 1062], [0, 1068]], float)), -28, 12, 16),
         Step(np.array([[120, 990], [430, 830], [455, 860], [180, 1010]], float), -14, 10, 10),
     ]
@@ -105,7 +105,23 @@ def inner_frame():
     near = (window[:, 0] > low[0] - 6) & (window[:, 0] < right + 6) & (window[:, 1] < 1200)
     window = np.vstack([window[~near], [[low[0], 1138], low, [right, low[1]], [right, 1138]]])
     holes = [window, side_hole, side_hole * [-1, 1], whole(middle), whole(slot)]
-    geo = relief(Geo(), Both(gate), PAINT, whole(inset(5)), Relief(8, *steps), 1.0, holes=holes, grid=18, corner=10, hem=5)
+    # Cut back where the outer skin's fold has its slots, and glued to it everywhere else.
+    low = on('tailgate-bottom', gate)
+    low = low[np.argsort(low[:, 0])]
+    drains = np.array([[x * s, np.interp(x, *low.T)] for x in doors.outside.DRAINS['tailgate'] for s in (1, -1)])
+    dry = lambda uv, far: np.min(np.linalg.norm(uv[:, None] - drains[None], axis=2), 1) > far
+    rim = np.array(whole(inset(5)))
+    rim[~dry(rim, 17), 1] += 14
+    geo = relief(Geo(), Both(gate), PAINT, rim, Relief(8, *steps), 1.0, holes=holes, grid=18, corner=10, hem=5)
+    line = inset(8)
+    line = even(line[(line[:, 0] > 0.5) & (line[:, 1] < 780)], 9)
+    for flip in (1, -1):
+        way = line * [flip, 1]
+        good = dry(way, 21)
+        ends = np.flatnonzero(np.diff(np.r_[False, good, False].astype(int)))
+        for a, b in zip(ends[::2], ends[1::2]):
+            if b - a > 3:
+                doors.tube(geo, 'rubber', [car(q) for q in Both(gate)(way[a:b], -9.4)[0]], 1.9, step=9, n=8)
     hem = inset(15)
     hem = even(hem[hem[:, 0] > 1], 42)
     q, n, *_ = gate(hem, -9.2)
@@ -132,11 +148,12 @@ def hinges():
         geo = Geo()
         for z in (-38, 26):
             lathe(geo, ZINC, [(6, z), (6.5, z + 0.5), (6.5, z + 11.5), (6, z + 12)], f, 20)
-            bar(geo, ZINC, f, (-20, -2), (-10, 2), (z, z + 12), 1)
+            bar(geo, ZINC, f, (-20, -2), (-15, 2), (z, z + 12), 1)
         lathe(geo, STEEL, [(4, -42), (4, 40), (6, 40), (6, 43)], f, 14)
-        bar(geo, ZINC, f, (-52, -14), (-12, -8), (-50, 50), 1)
+        # Low enough for the spoiler, which dips over it as the tailgate opens.
+        bar(geo, ZINC, f, (-52, -14), (-17, -13), (-50, 50), 1)
         for z in (-36, 36):
-            bolt(geo, f @ Vector((-38, -12, z)), f.to_3x3() @ Vector((0, -1, 0)))
+            bolt(geo, f @ Vector((-38, -17, z)), f.to_3x3() @ Vector((0, -1, 0)))
         node(f'tailgate-hinge-body-half-{hand}', 'tailgate-on-body', at_, geo)
 
 

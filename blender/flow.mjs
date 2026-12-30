@@ -109,6 +109,28 @@ export function falls(grid, { from }, y) {
 	return out.sort((a, b) => b.cubes - a.cubes);
 }
 
+/**
+ * Where water drips out of a fold between two sheets, such as a door's lower edge: `[{ at, long (mm) }]`, along the fold. `skin` and `frame` are the
+ * sheets' names, `axis` goes from one to the other (0 or 2), and only what's below the height `y` counts. What runs down outside of them isn't in it.
+ */
+export function drips(grid, { from }, { skin, frame, axis, y }) {
+	const { step, n, kind, part } = grid, [one, two] = [skin, frame].map((name) => grid.names.indexOf(name)), along = 2 - axis, out = [];
+	/** The first sheet that one meets from a cube. */
+	const meets = (i, way) => { for (let k = 0, room = way > 0 ? n[axis] - 1 - grid.cell(grid.middle(i))[axis] : grid.cell(grid.middle(i))[axis]; k < room; k++) { i += way * step[axis]; if (kind[i] && (part[i] === one || part[i] === two)) return part[i]; } return -1; };
+	const within = (i) => { const ends = [meets(i, 1), meets(i, -1)]; return ends.includes(one) && ends.includes(two); };
+	const places = [];
+	for (let a = 0; a < n[along]; a++) {
+		let found = -1;
+		for (let row = 1; row < Math.min(n[1] - 1, grid.cell([0, y, 0])[1]) && found < 0; row++) for (let b = 0; b < n[axis] && found < 0; b++) {
+			const i = a * step[along] + row * step[1] + b * step[axis];
+			if (from[i] >= 0 && from[i + step[1]] >= 0 && !within(i) && within(i + step[1])) found = i;
+		}
+		if (found >= 0) places.push([a, found]);
+	}
+	for (const [a, i] of places) { const last = out.at(-1); if (last && a - last.end <= 3) last.end = a; else out.push({ start: a, end: a, cube: i }); }
+	return out.map(({ start, end, cube }) => ({ at: grid.middle(cube).map((v, k) => (k === along ? v + ((end - start) / 2) * grid.h : v)), long: (end - start + 1) * grid.h }));
+}
+
 /** The way back from a wet cube to where its water came from, and its narrowest place: `{ at, wide (mm), way }`. */
 export function trace(grid, { from }, end, most = 12) {
 	const way = [end];

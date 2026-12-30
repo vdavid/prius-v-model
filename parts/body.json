@@ -681,7 +681,7 @@
                 "basis": "estimated",
                 "why": "Nobody publishes where the hinge is. Set back so that the edge clears its neighbor"
               },
-              "limits": {"min": 0, "max": 42, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye, from how such parts open"}
+              "limits": {"min": 0, "max": 66, "unit": "deg", "source": "this-car-bay-photo", "basis": "measured", "why": "On its rod in a photo of this car’s bay, from a fitted camera, ± 4"}
             }
           ],
           "nodes": ["hood"],
@@ -740,7 +740,7 @@
               "node": "hood-prop-rod",
               "joint": "turn",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Across both of its places: on the apron, and under the open hood"},
-              "limits": {"min": 0, "max": 70.5, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Then it stands in the hood's hole when hood-turn is at 42"}
+              "limits": {"min": 0, "max": 96, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Then it stands under the open hood when hood-turn is at 66"}
             }
           ],
           "nodes": ["hood-prop-rod"],

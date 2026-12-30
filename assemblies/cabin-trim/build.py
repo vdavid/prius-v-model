@@ -400,6 +400,51 @@ def quarter():
         node(f'quarter-rail-{side}', ROOT, C(s * 580, 1420, -1440), more.has(geo), out=[-s * 0.16, -0.1, 0])
 
 
+def rear_step(s, line):
+    """
+    The ribbed step at a rear door, as in the photo from the side: low beside the feet and along the door, then up a slope to the floor under the second row.
+    How wide it is, and its ribs, are by eye.
+    """
+    zs = [*np.arange(-900, -420, 16), *np.arange(-420, -360, 5), *np.arange(-360, -214, 14), -215]
+    inner = size(598, 'guessed', 'rear step: its inner edge, beside the seat’s outer rail')
+    ease = lambda t: (lambda c: c * c * (3 - 2 * c))(min(1, max(0, t)))
+    top, low = [], []
+    count = 60
+    for z in zs:
+        e = line(z)
+        # In front it ends beside the front seat's rail.
+        inner_ = inner + 16 * ease((z + 330) / 50)
+        for k in range(count):
+            t = k / (count - 1)
+            x = inner_ + (e[0] + 4 - inner_) * t
+            out = e[0] - x
+            foot = 359 + 12 * ease((x - 676) / 26)
+            up = ease((-377 - z) / 18) * ease((690 - x) / 11)
+            y = foot + (466 - foot) * up
+            # A round lip at the door, over the flange.
+            y = max(y, e[1] + 19 - 0.03 * max(0, out - 6) ** 2 - 0.3 * max(0, 4 - out) ** 2)
+            flat = (up > 0.98 and z > -880) or (up < 0.02 and out > 24)
+            if flat and (x - inner) % 21 < 5 and x - inner > 12 and z < -232:
+                y += 1.8
+            top.append(C(s * x, y, z))
+            low.append(C(s * x, y - 2.6, z))
+    n = len(top)
+    faces = []
+    for i in range(len(zs) - 1):
+        for k in range(count - 1):
+            q = (i * count + k, i * count + k + 1, (i + 1) * count + k + 1, (i + 1) * count + k)
+            faces += [q, tuple(v + n for v in q[::-1])]
+    edge_ = [*range(count), *(i * count + count - 1 for i in range(1, len(zs))), *(((len(zs) - 1) * count + k) for k in range(count - 2, -1, -1)), *(i * count for i in range(len(zs) - 2, 0, -1))]
+    faces += [(b, a, a + n, b + n) for a, b in zip(edge_, edge_[1:] + edge_[:1])]
+    verts = top + low
+    if (verts[faces[0][1]] - verts[faces[0][0]]).cross(verts[faces[0][2]] - verts[faces[0][1]]).z < 0:
+        faces = [f[::-1] for f in faces]
+    geo = Geo()
+    geo.add(verts, faces, GRAIN, sharp=40)
+    more.has(geo, 'ribs')
+    return geo
+
+
 def sills():
     for s, side in HANDS:
         for name, line, z0, z1 in (('front', sill_f, -60, 868), ('rear', sill_r, -900, -215)):
@@ -407,16 +452,16 @@ def sills():
             rows, cap = [], []
             for z in stations:
                 e = line(z)
-                floor = 352 if name == 'front' else (352 if z > -380 else 461)
+                floor = (314 if z > 450 else 352) if name == 'front' else (352 if z > -380 else 461)
                 deep = 62 if name == 'front' else 74
                 drop = min(e[1] + 6, 372)
-                rows.append((z, [(s * x, y, z) for x, y in ((e[0] + 4, e[1] + 15), (e[0] - 8, e[1] + 20), (e[0] - deep * 0.6, e[1] + 18), (e[0] - deep, max(floor + 5, e[1] - 6 if floor < 400 else floor + 5)), (e[0] - deep - 6, max(floor, 350)))]))
+                rows.append((z, [(s * x, y, z) for x, y in ((e[0] + 4, e[1] + 15), (e[0] - 8, e[1] + 20), (e[0] - deep * 0.6, e[1] + 18), (e[0] - deep, max(floor + 5, e[1] - 6 if floor < 400 else floor + 5)), (e[0] - deep - 6, floor))]))
                 o = shape.ring(sk.moved(shape.ring, np.array([shape.at(z, 330)]), 0) if False else shape.at(z, 318)[None], -12)[0][0]
                 cap.append((z, [(s * x, y, z) for x, y in ((o[0] - 52, 300), (o[0] - 58, 310), (e[0] + 6, e[1] + 4))]))
             face = Surf(rows, (-s * 0.4, 1, 0), 90)
             L = face.long
             wells = [([(z, v) for z, v in dense([(z0 + 60, L * (0.2 + 0.12 * k)), (z1 - 60, L * (0.2 + 0.12 * k)), (z1 - 60, L * (0.23 + 0.12 * k)), (z0 + 60, L * (0.23 + 0.12 * k))], 40)], -1.2, 1.2, 1) for k in range(3)]
-            geo = panel(Geo(), face, GRAIN, whole(face), wells, (), 2.6, 2.5, uv=True, corner=8, clips=5, letters='>PP<', grid=22, step=12)
+            geo = panel(Geo(), face, GRAIN, whole(face), wells, (), 2.6, 2.5, uv=True, corner=8, clips=5, letters='>PP<', grid=22, step=12) if name == 'front' else rear_step(s, line)
             node(f'sill-plate-{name}-{side}', ROOT, C(s * 710, 360, (z0 + z1) / 2), more.has(geo), out=[-s * 0.1, 0.18, 0])
             face = Surf(cap, (s * 0.4, 1, 0), 60)
             geo = panel(Geo(), face, 'plastic-black', whole(face, 1), (), (), 1.4, 1, uv=True, corner=4, grid=30, step=16)
@@ -424,8 +469,10 @@ def sills():
         # Beside the feet, in front of the door.
         rows = []
         for z in (838, 880, 940, 1010, 1070):
+            # Its foot follows the carpet up the slope.
+            foot = min(374, 322 + 166 * (max(0, z - 780) / 220) ** 1.95)
             q = [shape.ring(shape.at(min(z, 1000), y)[None], -114 - max(0, z - 900) * 0.18)[0][0][0] for y in (610, 520, 430, 372)]
-            rows.append((z, [(s * min(x, 736), y, z) for x, y in zip(q, (616, 520, 430, 374))]))
+            rows.append((z, [(s * min(x, 734), y, z) for x, y in zip(q, (616, 520, 430, foot))]))
         face = Surf(rows, (-s, 0, 0), 90)
         L = face.long
         geo = panel(Geo(), face, GRAIN, whole(face), [(dense([(880, L * 0.15), (1040, L * 0.15), (1040, L * 0.85), (880, L * 0.85)], 24), 5, 12, 16)], (), 2.6, 3, uv=True, corner=16, clips=4, letters='>PP<', grid=20, step=12)
@@ -453,7 +500,7 @@ def curtain_airbags():
 def mirror():
     size((-10, 1350, 510, 280, 90), 'measured', 'the mirror: middle and size, seen in two photos, ± 13, 16, 45. They say 486 to the front, where the headlining is')
     # Its foot on the glass, with the camera's housing beside it.
-    y = lambda z, x=0: float(shape.glass(np.array([[abs(x), z]], float))[0][0][1]) - 9
+    y = lambda z, x=0: float(shape.glass(np.array([[abs(x), z]], float))[0][0][1]) - 12.5
     geo = Geo()
     # Hollow and open to the glass: the camera (assemblies/sensors) and its bracket are inside.
     rows, inner = [], []

@@ -6,8 +6,23 @@ Outer panels, bumpers, grille, moldings, mirrors, handles, spoiler, emblems, and
 - **Both sides are in the file.** `body` holds the left and the middle, and `right` is a node that mirrors: the same meshes hang below it, as `front-door-right`. Joints mean the same on both sides. Only the side panel has its own mesh on each side: the fuel lid is on the left.
 - **`shape.py` is for every assembly that touches the outside**: `ring`, `hood`, `roof`, `glass`, `gate`, `mask` are smooth skins, `L` the lines of gaps and edges, and functions such as `door(front)` and `windshield()` give outlines. Weatherstrips, linings, and bumper supports should start from it.
 - **What moves**: doors, their handles and windows, hood and its rod, tailgate, fuel lid, mirrors (they fold, and their glass tilts). `blender/sweep.py -- body` opens each in 12 steps and finds what it cuts through. `node blender/cross.mjs --only body,doors --pose '{"front-door-turn": 25}'` does it with the insides.
+- **What sits on a door or lid hangs on it** (`hang` in `blender/hangs.py`, and a line in `joins.json`). The trunk's lamp and the plate lamps' sockets hung on the body, and the opening tailgate ran into them.
+- **The gas struts still cut 9 mm into the shell's frame and 6 mm into the side panel's edge.** Deepening or widening the frame doesn't help: the strut is drawn upright, 596 mm from the middle at both ends, though the photo has its upper end 27 mm further in. The joint would have to lean, too.
+- **The hood opens to 66 degrees**, on a rod of 591 mm: measured in photos of this car's bay.
 - **A door's edge clears its neighbor only when the hinge is 12 to 20 mm inside the skin.** Deeper in, the edge moves to the front before it moves in.
 - **The doors' and the tailgate's skins fold back around the inner frame**, with slots at the bottom for the rain (`hem` of `panel`).
+
+## Working on it without filling your context
+
+**Two agents ended here with a full context before their last checks.** What filled it were whole pictures, whole test outputs, and sections with hundreds of lines. So:
+
+- **Build one thing**: `assemblies/body/all.sh body-shell tailgate` builds and tests only what you name, in 5 to 10 seconds each. `all.sh` without a name is for the end.
+- **What runs into what, as text**: `node blender/cross.mjs --only <what you changed> --with <its neighbors> | cut -c1-120`. It ends with a count. Write `--all` into a file in the scratchpad and `grep` your part there.
+- **Doors, windows, hood, and tailgate on their way**: `node blender/open.mjs tailgate-turn`, one line per pair, with the angle. One joint takes a minute, all six take eight: run one or two per command.
+- **Rain**: one test, `node blender/rain.mjs tailgate | cut -c1-200`. Never print slices of its cubes: four of them were 200 lines.
+- **Pictures at 1,000 px, one piece at a time**: `node blender/stills.mjs body <shot>`, or `node assemblies/body/fit/compare.mjs this-car-rear@2100,480,1500,900`. Look at the whole contact sheet once, at the end.
+- **Read functions, not files**: `grep -n "^def "`, then 30 lines, with `cut -c1-240`, since lines here are long. `small-lamps`, `outside-fittings`, and `load-floor` are long, too.
+- **Commit after each step.** Several agents work around the body at once, and a build takes whatever lies on disk, also what's half done.
 
 ## Where the surface comes from
 

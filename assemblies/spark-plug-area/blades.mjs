@@ -6,6 +6,7 @@
  *
  * In the wiper link's own axes, as linkage.mjs has them: `u` from the right spindle to the left one, `v` up along the glass, `w` out along the spindles.
  */
+import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { scene } from '../../blender/scene.mjs';
@@ -110,5 +111,9 @@ if (import.meta.filename === process.argv[1]) {
 		}
 	}
 	writeFileSync(join(import.meta.dirname, 'blades.json'), JSON.stringify(out, null, '\t') + '\n');
-	if (!process.argv.includes('--dry')) writeFileSync(file, JSON.stringify(list, null, 2) + '\n');
+	if (!process.argv.includes('--dry')) {
+		writeFileSync(file, JSON.stringify(list, null, 2) + '\n');
+		// Laid out as the list always is, so that others' changes stay readable.
+		execFileSync('go', ['run', './cmd/parts', 'fmt', file], { cwd: join(import.meta.dirname, '../..') });
+	}
 }

@@ -19,7 +19,7 @@ const LISTS = { 'engine.json': ['spark-plug-area', 'cylinder-head'], 'body.json'
 /** In the same lists, but drawn in glass and washer-lines. What engine-core and engine-outside have is left out by their files. */
 const engine = await Promise.all(['engine-core', 'engine-outside'].map((name) => open(join(import.meta.dirname, `../${name}/${name}.glb`))));
 const inEngine = (names) => names.every((name) => engine.some((file) => file.nodes.has(name)));
-const ELSEWHERE = ['cylinder-head-casting', 'head-gasket', 'cylinder-head-bolt', 'camshaft-housing', 'windshield', 'windshield-molding', 'rear-window-glue', 'rain-sensor', 'rain-sensor-cover', 'rain-sensor-tape'];
+const ELSEWHERE = ['cylinder-head-casting', 'head-gasket', 'cylinder-head-bolt', 'camshaft-housing', 'windshield', 'windshield-molding', 'rear-window-glue', 'rain-sensor', 'rain-sensor-cover', 'rain-sensor-tape', 'windshield-stop'];
 const ours = Object.entries(LISTS).flatMap(([name, ids]) => read(name).assemblies.filter(({ id }) => ids.includes(id)).flatMap((one) => one.parts)).filter((part) => !inEngine(part.nodes ?? []));
 
 test('the cylinders are 87.5 mm apart, and their plugs lean to the rear at the top, more than the engine', () => {

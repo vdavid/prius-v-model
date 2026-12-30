@@ -20,6 +20,7 @@ import details as D  # noqa: E402
 import electrics as E  # noqa: E402
 from bay import part, toward  # noqa: E402
 from electrics import facing, shifted  # noqa: E402
+from hangs import hang  # noqa: E402
 from kit import Geo, begin, box, circle, finish, lathe, node, rect, size, slab  # noqa: E402
 
 V = Vector
@@ -266,8 +267,10 @@ def build():
         part('foot-lamp-left', root, (419, 637, 861), lamp_box((419, 643, 861), 'down', 40, 22, 14, 1), out=[0, -0.05, 0])
         part('foot-lamp-right', root, (-421, 595, 861), lamp_box((-421, 601, 861), 'down', 40, 22, 14, 2), out=[0, -0.05, 0])
         part('glove-box-lamp', root, (-403, 859, 789), lamp_box((-403, 866, 789), 'down', 40, 22, 14, 3), out=[0, -0.05, 0])
-        part('trunk-lamp', root, (2, 1129, -2100), rear_lamp(), out=[0, 0.05, 0.05])
-        part('trunk-lamp-bulb', root, (2, 1131, -2100), festoon((2, 1131, -2100), (1, 0, 0)), out=[0, 0.08, 0.08])
+        # In the tailgate's lining: nothing of the body is there, and as a part of it the opening tailgate would hit it.
+        gate = hang('small-lamps', root, ['tailgate'])['tailgate']
+        part('trunk-lamp', gate, (2, 1129, -2100), rear_lamp(), out=[0, 0.05, 0.05])
+        part('trunk-lamp-bulb', gate, (2, 1131, -2100), festoon((2, 1131, -2100), (1, 0, 0)), out=[0, 0.08, 0.08])
         twice('map-lamp-bulb', root, (65, 1445, 300), wedge((65, 1441, 298), (0, 0.2, 1), (9.5, 15, 8), socket=False), out=[0, -0.06, 0])
         part('room-lamp-bulb', root, (2, 1546, -534), festoon((2, 1546, -534), (1, 0, 0), 31, 9), out=[0, -0.06, 0])
         twice('vanity-lamp-bulb', root, (338, 1462, 276), festoon((338, 1462, 276), (1, 0, 0), 29, 6), out=[0, -0.06, 0])
@@ -279,7 +282,7 @@ def build():
         twice('headlamp-level-seal', root, (623, 700, 1789), ring_seal(), out=[0, 0, -0.05])
         twice('headlamp-foot', root, (476, 646, 2034), lamp_foot(), out=[0, -0.06, 0])
         twice('headlamp-foot-screw', root, (476, 667, 2034), foot_screw(), out=[0, 0.05, 0])
-        for name, at, face, turn in (('inner', (521, 896, 2001), 'up', 0), ('upper', (641, 912, 1809), 'up', 90), ('rear', (713, 894, 1647), 'up', 90), ('lower', (563, 660, 1983), 'up', 0), ('outer', (701, 684, 1701), 'up', 90)):
+        for name, at, face, turn in (('inner', (521, 894, 2001), 'up', 0), ('upper', (641, 910, 1809), 'up', 90), ('rear', (713, 894, 1647), 'up', 90), ('lower', (563, 660, 1983), 'up', 0), ('outer', (701, 684, 1696), 'up', 90)):
             twice(f'headlamp-mount-{name}', root, at, mount(at, face, turn, 1), out=[0, 0.05 if at[1] > 800 else -0.05, 0])
         twice('front-fog-lamp-bulb', root, (527, 361, 2157), fog_bulb(), out=[0, 0, -0.08])
         twice('tail-bulb-board', root, (BOARD_X, 936, -2004), bulb_board(), out=[-0.1, 0, 0])
@@ -290,8 +293,8 @@ def build():
         twice('tail-lamp-stud-seal', root, (612, 1102, -1950), stud_seal(), out=[0.03, 0, 0])
         twice('tail-lamp-guide-upper', root, (617, 1177, -1890), lamp_guide((617, 1177, -1890), 22), out=[0, 0, -0.04])
         twice('tail-lamp-guide-lower', root, (618, 865, -2106), lamp_guide((618, 865, -2104), 20), out=[0, 0, -0.04])
-        twice('plate-lamp-socket', root, (167, 954, -2172), plate_socket(), out=[0, 0.04, 0])
-        twice('plate-lamp-bulb', root, (167, 946, -2172), wedge((167, 955, -2171), (0, -1, 0), (9, 12, 8), socket=False), out=[0, -0.04, 0])
+        twice('plate-lamp-socket', gate, (167, 954, -2172), plate_socket(), out=[0, 0.04, 0])
+        twice('plate-lamp-bulb', gate, (167, 946, -2172), wedge((167, 955, -2171), (0, -1, 0), (9, 12, 8), socket=False), out=[0, -0.04, 0])
         part('shift-lever-bush', root, (65, 895, 663), lever_bush((65, 895, 663), 7), out=[0, 0.04, 0])
         part('shift-lever-insert', root, (131, 883, 681), lever_bush((131, 883, 681), 6.4), out=[0, 0.04, 0])
         part('shift-lamp-bulb', root, (62, 814, 656), lever_bulb(), out=[0, 0.03, 0])

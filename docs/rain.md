@@ -8,18 +8,15 @@ Made by `node blender/rain.mjs`, never by hand. Water falls, spreads, fills holl
 
 Stands nowhere.
 
-**Gets into the room between film and lining** in at least 4 ways:
+**Gets into the room between film and lining** in 1 way:
 
-- through a gap of about 2 mm between `front-door-cable-left` and `front-door-lining-screw-left-1`, at (743, 847, 407)
-- through a gap of about 6 mm between `front-door-inner-frame-left` and `front-door-film-left`, at (741, 847, 447), (739, 859, 369), (727, 881, 327)
-- through a gap of about 4 mm between `front-door-lifter-rail-left`, at (757, 891, 353)
-- through a gap of about 4 mm between `front-door-lifter-arm-left`, at (753, 913, 319)
+- through a gap of about 2 mm between `front-door-lock-cable-left` and `front-door-inner-frame-left`, at (751, 861, 407)
 
 **Stays dry**: the cabin.
 
-**Runs out below** at 3 places: (825, 263, 356), 26 × 1112 mm; (801, 263, 876), 30 × 76 mm; (818, 263, 905), 4 × 14 mm
+**Runs out below** at 3 places: (825, 263, 356), 26 × 1112 mm; (801, 263, 877), 30 × 74 mm; (818, 263, 905), 4 × 14 mm
 
-- Slots in the door's lowest edge (US 7,115,322 and photos of doors: drain holes in the lower fold): **an open seam 1112 mm long** instead of them. The real edge is shut, apart from its holes
+- Slots in the door's lowest edge (US 7,115,322 and photos of doors: drain holes in the lower fold): 3 holes, 32 mm at (807, 327, -70), 32 mm at (815, 303, 380), 26 mm at (815, 301, 819). Else its edge is shut
 
 ## Rear left door: rain that runs down the glass into the door
 
@@ -29,9 +26,9 @@ Stands nowhere.
 
 **Stays dry**: the cabin.
 
-**Runs out below** at 3 places: (821, 285, -493), 18 × 810 mm; (792, 285, -181), 28 × 70 mm; (831, 285, -155), 2 × 2 mm
+**Runs out below** at 4 places: (757, 285, -525), 22 × 874 mm; (821, 285, -500), 18 × 824 mm; (792, 285, -181), 28 × 70 mm; (831, 285, -155), 2 × 2 mm
 
-- Slots in the door's lowest edge (as in the front door): **an open seam 810 mm long** instead of them. The real edge is shut, apart from its holes
+- Slots in the door's lowest edge (as in the front door): 2 holes, 34 mm at (805, 329, -789), 28 mm at (809, 319, -498). Else its edge is shut
 
 ## Rain on the closed left side, from the roof down
 
@@ -39,13 +36,15 @@ Stands nowhere.
 
 **Stands in 1 place**, the biggest first. Water leaves such a place only over its rim, so the real one is either drained at its lowest place, or not as deep:
 
-- 36 ml, up to 44 mm deep. Lowest at (709, 855, 601), on `front-door-lining-left` and `front-door-inner-frame-left`. Spills at (697, 899, 85)
+- 37 ml, up to 8 mm deep. Lowest at (729, 387, -851), on `rear-door-lining-left` and `rear-door-inner-frame-left`. Spills at (745, 395, -271)
 
-**Stays dry**: the cabin at the front door.
+**Gets into the cabin at the front door** in 1 way:
+
+- through a gap of about 4 mm between `front-door-lining-left` and `front-door-armrest-plate-left`, at (689, 779, 237)
 
 **Stays dry**: the cabin at the rear door.
 
-**Runs out below** at 5 places: (867, 251, -163), 72 × 2316 mm; (653, 251, -373), 348 × 1896 mm; (797, 251, 893), 60 × 108 mm; (743, 251, 957), 80 × 76 mm; (821, 251, -151), 4 × 12 mm
+**Runs out below** at 10 places: (867, 251, -163), 72 × 2316 mm; (639, 251, -225), 320 × 2160 mm; (807, 251, 893), 40 × 108 mm; (737, 251, 957), 68 × 76 mm; (765, 251, -1057), 4 × 56 mm; (761, 251, -1151), 4 × 28 mm
 
 ## Rain on the windshield and the cowl
 
@@ -76,14 +75,14 @@ Stands nowhere.
 
 **Stands in 2 places**, the biggest first. Water leaves such a place only over its rim, so the real one is either drained at its lowest place, or not as deep:
 
-- 107 ml, up to 27 mm deep. Lowest at (439, 759, -2119), on `tailgate-lining` and `tailgate-inner-frame`. Spills at (250, 786, -2119)
+- 108 ml, up to 27 mm deep. Lowest at (439, 759, -2119), on `tailgate-lining` and `tailgate-inner-frame`. Spills at (250, 786, -2119)
 - 97 ml, up to 27 mm deep. Lowest at (-437, 759, -2119), on `tailgate-lining` and `tailgate-inner-frame`. Spills at (-251, 786, -2119)
 
 **Stays dry**: the luggage room.
 
-**Runs out below** at 9 places: (1, 600, -2253), 1443 × 156 mm; (1, 600, -2077), 1443 × 243 mm; (559, 600, -1798), 57 × 123 mm; (-560, 600, -1800), 57 × 126 mm; (462, 600, -1764), 18 × 54 mm; (-462, 600, -1761), 18 × 48 mm
+**Runs out below** at 10 places: (1, 600, -2253), 1443 × 156 mm; (1, 600, -2077), 1443 × 243 mm; (559, 600, -1798), 57 × 123 mm; (-560, 600, -1800), 57 × 126 mm; (462, 600, -1764), 18 × 54 mm; (-462, 600, -1761), 18 × 48 mm
 
-- Holes in the tailgate's lowest edge (as in the doors): **an open seam 1443 mm long** instead of them. The real edge is shut, apart from its holes
+- Holes in the tailgate's lowest edge (as in the doors): 5 holes, 33 mm at (-467, 669, -2203), 30 mm at (-213, 666, -2218), 69 mm at (-2, 675, -2194), 27 mm at (214, 660, -2230), 30 mm at (468, 666, -2215). Else its edge is shut
 
 ## Water that the evaporator takes out of the air
 
@@ -103,24 +102,24 @@ Stands nowhere.
 
 `car`, cubes of 8 mm.
 
-**Stands in 24 places**, the biggest first. Water leaves such a place only over its rim, so the real one is either drained at its lowest place, or not as deep:
+**Stands in 12 places**, the biggest first. Water leaves such a place only over its rim, so the real one is either drained at its lowest place, or not as deep:
 
-- 1.5 l, up to 56 mm deep. Lowest at (219, 664, -2233), on `tailgate` and `tailgate-inner-frame`. Spills at (59, 720, -2113)
 - 1.3 l, up to 16 mm deep. Lowest at (-373, 880, 1207), on `cowl-tray`. Spills at (-109, 896, 1167)
-- 1.3 l, up to 104 mm deep. Lowest at (-709, 728, -729), on `rear-door-inner-frame-right` and `rear-door-lining-right`. Spills at (-701, 832, -1041)
-- 497 ml, up to 32 mm deep. Lowest at (523, 1392, -1873), on `tailgate-inner-frame` and `rear-window-glue`. Spills at (555, 1424, -1881)
-- 299 ml, up to 80 mm deep. Lowest at (-485, 280, -81), on `battery-blower-wheel` and `battery-blower-motor`. Spills at (-325, 360, -57)
-- 282 ml, up to 384 mm deep. Lowest at (507, 496, -1689), on `fuel-filler-pipe` and `third-seat-left-hinge-cover`. Spills at (763, 880, -1585)
-- 243 ml, up to 40 mm deep. Lowest at (-685, 896, 591), on `front-door-lining-right` and `front-door-inner-frame-right`. Spills at (-709, 936, 631)
-- 206 ml, up to 32 mm deep. Lowest at (683, 904, 607), on `front-door-lining-left` and `front-door-inner-frame-left`. Spills at (707, 936, 631)
+- 496 ml, up to 32 mm deep. Lowest at (523, 1392, -1873), on `tailgate-inner-frame` and `rear-window-glue`. Spills at (555, 1424, -1881)
+- 198 ml, up to 56 mm deep. Lowest at (603, 872, -1321), on `deck-cup-holder-left`. Spills at (611, 928, -1289)
+- 146 ml, up to 24 mm deep. Lowest at (-725, 392, -857), on `rear-door-lining-right` and `rear-door-inner-frame-right`. Spills at (-725, 416, -385)
+- 138 ml, up to 24 mm deep. Lowest at (723, 392, -849), on `rear-door-lining-left` and `rear-door-inner-frame-left`. Spills at (723, 416, -385)
+- 72 ml, up to 32 mm deep. Lowest at (-541, 672, 1367), on `front-strut@right`. Spills at (-525, 704, 1303)
+- 71 ml, up to 24 mm deep. Lowest at (723, 936, -377), on `rear-door-inner-frame-left` and `rear-door-lining-left`. Spills at (699, 960, -665)
+- 52 ml, up to 40 mm deep. Lowest at (555, 672, -2185), on `tailgate-inner-frame` and `tailgate`. Spills at (531, 712, -2193)
 
 **Stays dry**: the front of the cabin.
 
 **Gets into the rear of the cabin** in at least 4 ways:
 
 - through a gap of about 8 mm between `headlining` and `curtain-airbag-left`, at (547, 1440, -1161)
-- through a gap of about 8 mm between `body-shell` and `quarter-trim-left`, at (579, 1368, -1137)
-- through a gap of about 8 mm between `quarter-rail-left`, at (547, 1392, -1153)
 - through a gap of about 8 mm between `middle-belt-left` and `rear-door-opening-seal-left`, at (579, 1256, -1121)
+- through a gap of about 8 mm between `quarter-rail-left` and `body-shell`, at (547, 1400, -1113)
+- through a gap of about 8 mm between `body-shell` and `curtain-airbag-left`, at (539, 1456, -1065)
 
-**Runs out below** at 44 places: (3, 176, -1), 1928 × 4680 mm; (-1, 176, -1705), 1584 × 984 mm; (-181, 176, 1431), 168 × 184 mm; (123, 176, 1443), 248 × 192 mm; (295, 176, 1783), 192 × 136 mm; (779, 176, 579), 40 × 816 mm
+**Runs out below** at 51 places: (3, 176, -1), 1928 × 4680 mm; (-25, 176, -1809), 1264 × 872 mm; (-181, 176, 1431), 168 × 184 mm; (123, 176, 1443), 248 × 192 mm; (15, 176, -1429), 960 × 432 mm; (295, 176, 1783), 192 × 136 mm

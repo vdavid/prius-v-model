@@ -5,7 +5,7 @@ const side = { from: [14, 0.95, 0], at: [0, 0.78, 0], fov: 19, width: 1500, heig
 /** With the other assemblies, by joins.json. The brakes' file has both sets of wheels: the winter ones are on this car now, and in the photos of June 2023 too. */
 const car = { with: ['glass', 'lamps', 'body-shell', 'brakes-and-wheels', 'spark-plug-area', 'license-plates', 'outside-fittings', 'rear-wiper'], right: ['front-left', 'rear-left'], hide: ['wheel-summer-front', 'wheel-summer-rear'] };
 const close = { ...car, fov: 16, ground: false };
-const OPEN = { 'front-door-turn': 58, 'rear-door-turn': 64, 'hood-turn': 42, 'tailgate-turn': 66, 'fuel-lid-turn': 75, 'front-door-window-turn': 7, 'rear-door-window-turn': 5 };
+const OPEN = { 'front-door-turn': 58, 'rear-door-turn': 64, 'hood-turn': 66, 'tailgate-turn': 66, 'fuel-lid-turn': 75, 'front-door-window-turn': 7, 'rear-door-window-turn': 5 };
 
 export const SHOTS = [
 	{ name: 'front, outdoors', ...front, ...car, place: 'outdoor' },
