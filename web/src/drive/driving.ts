@@ -175,6 +175,10 @@ export class Driving {
 	get pace() {
 		return Math.hypot(...this.#going);
 	}
+	/** Whether its right side is the lower one. */
+	get onRight() {
+		return axes(this.#turn)[0][1] > 0;
+	}
 	/** Around its own upright axis, in radians per second to the left. */
 	get turns() {
 		return dot(this.#spin, axes(this.#turn)[1]);

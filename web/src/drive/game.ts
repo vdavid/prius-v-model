@@ -3,7 +3,7 @@
  */
 import { Driving, type Input, type Under } from './driving';
 import { bump, meet, touch, type Box, type Hit, type Shove } from './hits';
-import { height, plot, POCKETS, pocketAt, pocket, TILE, type Plot } from './land';
+import { height, plot, POCKETS, pocketAt, pocket, TILE, type Plot, EDGE, shore } from './land';
 import { Patrol } from './patrol';
 import { clamp, mix, noise, random, smooth, toward } from './random';
 import { hardness, HALF, LANE, Road } from './road';
@@ -171,10 +171,12 @@ export class Game {
 		// Lay-bys are plowed.
 		const loose = smooth(HALF + 0.05, HALF + 0.7, Math.abs(d)) * (1 - pocket(road, s, d));
 		const packed = gripOf(covered);
+		// A lake is ice with a bit of snow on it.
+		const lake = Math.abs(d) > EDGE ? smooth(1.02, 0.95, shore(road, { s, d })) : 0;
 		const at = {
-			grip: mix(packed, TUNE.grip.loose, loose),
+			grip: mix(mix(packed, TUNE.grip.loose, loose), TUNE.grip.ice, lake),
 			white: covered.snow * (1 - covered.ice),
-			loose
+			loose: loose * (1 - 0.9 * lake)
 		};
 		if (Math.abs(d) < HALF) {
 			// The road is flat from side to side.
@@ -453,7 +455,12 @@ export class Game {
 					const { kind, x, z, stout } = tree;
 					const trunk = { x, z, heading: 0, long: stout, wide: stout };
 					if (stout && touch(box, trunk))
-						yield { what: kind === 'rock' ? 'rock' : 'tree', key: tree, box: trunk, mass: Infinity };
+						yield {
+							what: kind === 'rock' ? 'rock' : 'tree',
+							key: tree,
+							box: trunk,
+							mass: Infinity
+						};
 				}
 				for (const yard of yards) {
 					const { kind, x, z, turn, half } = yard;
@@ -511,8 +518,8 @@ export class Game {
 				time: this.time,
 				speed: pace,
 				change: Math.min(pace, 4),
-				from: car.lean > 0 ? -Math.PI / 2 : Math.PI / 2,
-				side: car.lean > 0 ? 'right' : 'left',
+				from: car.onRight ? -Math.PI / 2 : Math.PI / 2,
+				side: car.onRight ? 'right' : 'left',
 				hard: clamp(pace / 25, 0.1, 0.5)
 			});
 			this.#end('roll');

@@ -481,7 +481,7 @@ export class DriveScene {
 		this.#world!.step();
 		this.#things.step(this.#time);
 		this.#aim(middle);
-		this.#forest.step(root.position, this.#camera.getWorldDirection(to));
+		this.#forest.step(this.#root.position, this.#camera.getWorldDirection(to));
 	}
 	#pose() {
 		const shown = this.#car;
