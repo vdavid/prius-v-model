@@ -623,7 +623,7 @@ def cover_front(outline, bulging, holes, face, pipes):
     bulge = carve(Geo(), m, [ledge(bulging, 0, 3, 7 + BULGE, place)], heads)
     room = carve(Geo(), m, [ledge(bulging, 4, -2, 3 + BULGE, place)], [solid_at(14, 3.5, 40, x, y, place) for x, y in holes])
     foot = [revolve(Geo(), m, [(0, 0), (15, 0), (15, BULGE + 2), (11, BULGE + 5), (10, BULGE + 6), (0, BULGE + 6)], toward((*PIPES[name][:2], face - 1), (0, 0, 1)), 28) for name in pipes]
-    vessel(g, m, [slab(Geo(), m, outline, 7, place, [circle(x, y, 4.5, 14) for x, y in holes], bevel=0.8), bulge, *foot], [room], [neck(PIPES[name], (0, 0, 1), 20, 15, PIPE_LONG) for name in pipes])
+    vessel(g, m, [slab(Geo(), m, outline, 7, place, [circle(x, y, 4.5, 14) for x, y in holes], bevel=0.8), bulge, *foot], [room], [neck(PIPES[name], (0, 0, 1), 20, 15, PIPE_LONG, deep=PIPES[name][2] - face + 8) for name in pipes])
     return seal_bead(g, bulging, 4, place)
 
 

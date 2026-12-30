@@ -17,7 +17,8 @@ export function meshOf(id, room) {
 	const file = readFileSync(join(out, `${id}-${room}.mesh`));
 	const all = file.buffer.slice(file.byteOffset, file.byteOffset + file.length);
 	const [n, m] = new Uint32Array(all, 0, 2);
-	return { points: new Float32Array(all, 8, n).map((v) => v / 1000), index: new Uint32Array(all, 8 + n * 4, m) };
+	const rest = 8 + (n + m) * 4;
+	return { points: new Float32Array(all, 8, n).map((v) => v / 1000), index: new Uint32Array(all, 8 + n * 4, m), uv: rest < all.byteLength ? new Float32Array(all, rest) : null };
 }
 
 /** A ball around `at` (mm), in meters. */
@@ -55,11 +56,12 @@ export async function drawn(id) {
 	const buffer = whole.getRoot().listBuffers()[0] ?? whole.createBuffer();
 	const put = (name, mesh, material) => {
 		const accessor = (type, array) => whole.createAccessor().setType(type).setArray(array).setBuffer(buffer);
-		const one = whole.createPrimitive().setAttribute('POSITION', accessor('VEC3', mesh.points)).setAttribute('NORMAL', accessor('VEC3', normals(mesh))).setIndices(accessor('SCALAR', mesh.index)).setMaterial(whole.createMaterial(material).setDoubleSided(true));
+		const one = whole.createPrimitive().setAttribute('POSITION', accessor('VEC3', mesh.points)).setAttribute('NORMAL', accessor('VEC3', normals(mesh))).setAttribute('TEXCOORD_0', mesh.uv ? accessor('VEC2', mesh.uv) : null).setIndices(accessor('SCALAR', mesh.index)).setMaterial(whole.createMaterial(material).setDoubleSided(true));
 		whole.getRoot().listScenes()[0].addChild(whole.createNode(name).setMesh(whole.createMesh(name).addPrimitive(one)));
 	};
 	const rooms = report.rooms.map(({ room }) => room);
 	rooms.forEach((room) => put(`leak-room-${room}`, meshOf(id, room), 'fluid-coolant'));
+	if (report.flow) put('leak-flow', meshOf(id, 'flow'), 'fluid-coolant');
 	report.leaks.forEach(({ at, wide }, k) => put(`leak-spot-${k}`, ball(at, Math.max(6, wide * 0.7)), 'label-red'));
 	await io.write(file, whole);
 	const every = whole.getRoot().listNodes().filter((node) => node.getMesh()).map((node) => { while (!node.getName()) node = node.getParentNode(); return node.getName(); });

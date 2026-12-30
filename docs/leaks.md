@@ -4,17 +4,15 @@ Made by `node blender/leaks.mjs`, never by hand. It fills each system with small
 
 ## Engine coolant
 
-38 of 38 steps of its way are open. Its closed rooms hold 8.2 l. Published: 6.9 l (Toyota's European manual, with the exhaust heat recovery system, which this car has. It includes the heater). Cubes of 2.5 mm, and 40 joints looked at with 0.5 mm.
+38 of 38 steps of its way are open. Its closed rooms hold 8.2 l, and 7.2 l with the tank filled to its mark. Published: 6.9 l (Toyota's European manual, with the exhaust heat recovery system, which this car has. It includes the heater). Cubes of 2.5 mm, and 40 joints looked at with 0.5 mm.
 
-**Leaks**, the widest first:
-
-- A slit 1 mm wide at (0.091, 0.706, 1.439), in `egr-cooler`. It leaves from: filler.
+No leaks in the rooms that are closed.
 
 **Its tubes**: 37 narrow ways, looked at with cubes of 0.4 mm. Open and tight, all of them.
 
 **The core's tubes**: 24 narrow ways, looked at with cubes of 0.4 mm. Open and tight, all of them.
 
-Poured in through its filler, 2.8 l of its room keep air, since they have no way up to it.
+Poured in through its filler, 1.8 l of its room keep air, since they have no way up to it.
 
 ## Hybrid coolant
 
@@ -34,7 +32,7 @@ No leaks in the rooms that are closed.
 
 **The dipstick's tube, without the stick**: looked at with cubes of 0.5 mm. Open and tight.
 
-Poured in through its filler, 2.0 l of its room keep air, since they have no way up to it.
+Poured in through its filler, 2.1 l of its room keep air, since they have no way up to it.
 
 4.2 l stand 337 mm above the ground.
 

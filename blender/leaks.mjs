@@ -216,6 +216,23 @@ function narrow(grid, things, boxes, { in: part, line, voxel, r = 8, inRoom = 0,
 	return { liters, row };
 }
 
+/**
+ * In which order a pumped fluid or air gets everywhere: from its places `from`, never through the balls `gates`, and at last through
+ * those that are `late`. For each cube how much is full by then (0 to 1), and how far it has come (m). `level`: nothing above that counts, in the part `full.in`.
+ */
+function flowing(grid, places, { from, gates = [] }, skip) {
+	const shut = new Map(), away = new Map(), order = [];
+	gates.forEach(({ at, r, late }, k) => grid.ball(at, r).forEach((i) => shut.set(i, late ? k : -1)));
+	const put = (i, far) => { if (!grid.kind[i] && !away.has(i) && !skip(i)) (away.set(i, far), order.push(i)); };
+	for (const name of [from].flat()) put(places[name].cube, 0);
+	let k = 0;
+	const run = () => { for (; k < order.length; k++) for (const j of grid.next(order[k])) if (j >= 0 && !(shut.get(j) >= -1)) put(j, away.get(order[k]) + grid.h / 1000); };
+	run();
+	// What's left behind the late ones, in their order.
+	gates.forEach(({ late }, n) => { if (!late) return; for (const [i, which] of shut) if (which === n) shut.delete(i); for (let i = 0, all = order.length; i < all; i++) for (const j of grid.next(order[i])) if (j >= 0 && !(shut.get(j) >= -1)) put(j, away.get(order[i]) + grid.h / 1000); run(); });
+	return { order, away };
+}
+
 export async function run(id, { voxel, fill, tilt, mesh = true } = {}) {
 	const system = SYSTEMS[id];
 	const began = performance.now();
@@ -298,10 +315,24 @@ export async function run(id, { voxel, fill, tilt, mesh = true } = {}) {
 	}
 	// How high it stands after each twentieth of its volume, for the films.
 	for (const one of report.rooms) { const high = grid.heights(lists.get(one.room), down()).sort(); one.rise = Array.from({ length: 21 }, (_, k) => Math.round(high[Math.min(high.length - 1, Math.floor((k / 20) * high.length))])); one.filled = one.liters * Math.min(1, gravity.find(({ room }) => room === one.room)?.share ?? 1); }
+	let flow;
+	if (system.flow) {
+		const [lo, hi] = system.full ? boxes.get(system.full.in) : [];
+		const over = system.full ? (i) => { const m = grid.middle(i); return m[1] > system.full.level && m.every((v, k) => v > lo[k] && v < hi[k]); } : () => false;
+		const { order, away } = flowing(grid, places, system.flow, over);
+		const share = new Map(order.map((i, k) => [i, k / order.length]));
+		flow = { mesh: skin(grid, order), share, away };
+		report.flow = { drains: system.flow.drains ?? [], liters: system.partly ? order.length * grid.h ** 3 / 1e6 : holds.find(({ room }) => room === places[[system.flow.from].flat()[0]].room).liters - above, reached: Object.entries(places).filter(([, { cube }]) => share.has(cube)).map(([name, { cube }]) => ({ name, at: mm(share.get(cube) * 1000) / 1000 })).sort((a, b) => a.at - b.at) };
+	}
 	report.seconds = [loaded - began, performance.now() - loaded].map((v) => mm(v / 1000));
 	mkdirSync(out, { recursive: true });
 	writeFileSync(join(out, `${id}.json`), JSON.stringify(report, null, '\t'));
 	if (mesh) for (const [room, cubes] of lists) { const { points, index } = skin(grid, cubes); writeFileSync(join(out, `${id}-${room}.mesh`), Buffer.concat([new Uint8Array(Uint32Array.of(points.length, index.length).buffer), new Uint8Array(points.buffer), new Uint8Array(index.buffer)])); }
+	if (mesh && flow) {
+		const { points, index, owner } = flow.mesh;
+		const uv = Float32Array.from(owner.flatMap((i) => [flow.share.get(i), flow.away.get(i)]));
+		writeFileSync(join(out, `${id}-flow.mesh`), Buffer.concat([new Uint8Array(Uint32Array.of(points.length, index.length).buffer), new Uint8Array(points.buffer), new Uint8Array(index.buffer), new Uint8Array(uv.buffer)]));
+	}
 	return report;
 }
 
@@ -389,6 +420,10 @@ function words(one) {
 	for (const [name, some] of Map.groupBy(one.narrow ?? [], (way) => way.name)) {
 		const shut = some.filter((way) => !way.open);
 		lines.push(`**${name}**: ${some.length === 1 ? '' : `${some.length} narrow ways, `}looked at with cubes of ${some[0].voxel} mm. ${shut.length ? `${shut.length === some.length ? 'Blocked or leaking' : `${shut.length} blocked or leaking`}, first at ${spot(shut[0].stuck ?? shut[0].leak)}${shut[0].leak ? ', where it leaks' : shut[0].what ? `, by \`${shut[0].what}\`` : ''}.` : `Open and tight${some.length > 1 ? ', all of them' : ''}.`}`, '');
+	}
+	if (one.flow) {
+		const dry = Object.entries(one.places).filter(([name, { state }]) => state === 'room' && name !== 'filler' && !one.flow.drains?.includes(name) && !one.flow.reached.some((place) => place.name === name)).map(([name]) => name);
+		if (dry.length) lines.push(`**Pumped around, it never gets to**: ${dry.join(', ')}. They're only connected the wrong way around, through the pump's inlet.`, '');
 	}
 	const open = Object.entries(one.places).filter(([, { state }]) => state === 'open').map(([name]) => name);
 	if (open.length) lines.push(`Not closed at all, so not measured: ${open.join(', ')}.`, '');

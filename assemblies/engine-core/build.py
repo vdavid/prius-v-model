@@ -256,7 +256,7 @@ JACKET = 53.2
 RING_LOW, RING_HIGH = (-104.8, -444.4, -130.3), (-104.8, -413.6, -87.8)  # where assemblies/oil has the filter bracket's two rings
 OIL_POST = (-458.2, -1.2)
 GALLERY = (-320, -102)
-RISE = [(-33, -320, -102), (-33, -278, -62), (-33, -262, -43), (-33, DECK + 4, -43)]
+RISE = [(-43.7, -320, -102), (-43.7, -278, -62), (-33, -258, -43), (-33, DECK + 4, -43)]
 # The water's way from the pump in front of the cover into the block.
 INLET_AT = (-225, 106)
 WATER_UP = size([(x, BORES + s * 28) for x in MAINS for s in (1, -1)], 'guessed', 'holes in the gasket, between the cylinders')
@@ -318,6 +318,12 @@ def cylinder_block():
     local = cast(Geo(), AL, body, 70000, cuts, 2.0, 2)
     geo = Geo().put(local, Matrix.Identity(4))
     geo.put(deck_plate(), Matrix.Identity(4))
+    # The branches to the bearings again, as pipes in the casting: they cross the ways that the oil falls back through, and their walls are thin.
+    y, z = GALLERY
+    for x in MAINS:
+        way = [(x, y, z), (x, -311, -20), (x, CY + 28.5, CZ - 2)]
+        start = Vector(way[0]).lerp(Vector(way[1]), 0.12)
+        carve(geo, AL, [*drill([start, way[1]], 7.8, 0), *drill(way[1:], 7.8, 0), solid(7.8, -7, 7, toward(way[1], (1, 0, 0)))], [*drill(way, 4.4, 5), *(drill(RISE, 4) if x == MAINS[0] else ())])
     for x in CYL:
         # The liner: iron, cast in, and honed.
         revolve(geo, 'iron-machined', [(BORE / 2, DECK - 136), (BORE / 2 + 3.6, DECK - 136), (BORE / 2 + 3.6, DECK - 0.05), (BORE / 2, DECK - 0.05)], up(x, 0, BORES), 96)
@@ -495,8 +501,8 @@ def head_water():
     y, z = OUTLET
     # Up from the moat, and out at the transaxle's end: behind the last bolts, up to the outlet, and to the heater's pipe.
     out = [carve(Geo(), AL, [room], keep)] + [solid(4.2, -170, -141, up(x, 0, z_), None, 16) for x, z_ in WATER_UP]
-    pocket = carve(Geo(), AL, [block_of(309, 320, -137, -113, -60, 90, 0)], [solid(11, -170, -60, up(x, 0, z_)) for x, z_ in HEAD_BOLTS])
-    return out + [pocket, *drill([(318, -126, z + 8.4), (318, y, z + 8.4)], 6, 2), solid(13, 317.5, 345, S(y, z)), *drill([(318, -124, -52), (318, -91.6, -61.6)], 4.5, 1), solid(7.4, 315, 330, S(-91.6, -61.6))]
+    pocket = carve(Geo(), AL, [block_of(309, 325.5, -137, -113, 30, 92, 0)], [solid(11, -170, -60, up(x, 0, z_)) for x, z_ in HEAD_BOLTS])
+    return out + [pocket, carve(Geo(), AL, [block_of(309, 320, -137, -113, -60, 32, 0)], [solid(11, -170, -60, up(306.25, 0, -32))]), *drill([(319, -126, z + 8.4), (319, y, z + 8.4)], 6.5, 2), solid(13, 317.5, 345, S(y, z)), *drill([(318, -124, -52), (318, -91.6, -61.6)], 4.5, 1), solid(7.4, 315, 330, S(-91.6, -61.6))]
 
 
 def cylinder_head():
@@ -509,6 +515,8 @@ def cylinder_head():
     body.append(plate([(-74, -162.6), (-101.8, -161), (-101.8, -112), (-78, -106)], -50, 312, 1.5))
     body.append(plate([(100, -138), (139.2, -133), (139.2, -86), (122, -84), (100, -90)], -58, 320, 1.5))
     body.append(plate([(-78, y0), (-90, -120), (-84, y1), (112, y1), (118, -120), (112, y0)], 316, REAR - 2, 1.5))
+    # A thicker rear corner, for the coolant's way around the last bolt to its outlet.
+    body.append(block_of(312, 331.5, -143, -62, 34, 100, 3))
     # It closes the chest behind the timing cover's wide upper end.
     body += [plate([(96, y0 + 0.2), (108, y0 + 0.2), (122, -122), (133, -96), (146, y1), (96, y1)], FRONT + 0.3, FRONT + 10, 0.5), plate([(-60, y0 + 0.2), (-92, y0 + 0.2), (-94, -62), (-97, y1), (-60, y1)], FRONT + 0.3, FRONT + 10, 0.5)]
     cuts = [chamber(x) for x in CYL]
@@ -974,12 +982,17 @@ def timing_cover():
     # The oil's two ways: from the pump's post to the filter bracket, and back from it to the block.
     p, q = OIL_POST
     a, b = (-96, p, q), (-96, *RING_LOW[1:])
-    body += drill([a, b], 9.5, 3) + [solid(11, -102, -88, S(p, q))]
+    body += drill([a, b], 9.5, 3)
     cuts += drill([a, b], 5, 2) + [solid(5.2, -101, -80, S(p, q), None, 20), solid(5, -112, -92, S(*RING_LOW[1:]), None, 20)]
-    c, d, e = (-92, *RING_HIGH[1:]), (-86, -392, GALLERY[1]), (-86, *GALLERY)
+    c, d, e = (-93, *RING_HIGH[1:]), (-88, -396, GALLERY[1]), (-86, *GALLERY)
     body += drill([c, d, e], 10.5, 3) + [solid(12, -98, FRONT - 0.2, S(*GALLERY))]
     cuts += drill([c, d, e], 5, 2) + [solid(5, -112, -88, S(*RING_HIGH[1:]), None, 20), solid(5.5, -90, FRONT + 5, S(*GALLERY), None, 20)]
     geo = cast(Geo(), AL, body, 45000, cuts, 1.8, 2)
+    # The first of the two runs through the chains' room, whose cut would open it: so it's set in.
+    a, b = (-96, *OIL_POST), (-96, -448.7, -90)
+    carve(geo, AL, [*drill([a, b], 9, 3), solid(12.5, -101, -87, S(*OIL_POST))], [*drill([a, (-96, *RING_LOW[1:])], 5, 2), solid(5.2, -101.5, -80, S(*OIL_POST), None, 20)])
+    c, d = (-93, *RING_HIGH[1:]), (-88, -396, GALLERY[1])
+    carve(geo, AL, [*drill([c, d], 8.6, 0), solid(9.5, -101, -83, S(*RING_HIGH[1:]))], [*drill([c, d], 5, 9), solid(5, -112, -88, S(*RING_HIGH[1:]), None, 20)])
     # Liquid gasket along its edge, and around both ways into the block.
     rim, hole = [(p.x, p.y) for p in kit.shrink([Vector((z_, y_)) for z_, y_ in COVER], 0.4)], CHEST_ROOM
     open_ = block_of(-90, -50, -14, 10, -94, 130, 0)
@@ -1043,7 +1056,7 @@ def flywheel_bolts():
 
 def rear_seal():
     geo = Geo()
-    ring(geo, 'rubber', 40.02, 43.4, 319, 326, S(CY, CZ), 64, 0.6)
+    ring(geo, 'rubber', 40.02, 44.2, 319, 326, S(CY, CZ), 64, 0.6)
     return geo
 
 
@@ -1058,6 +1071,9 @@ def oil_pump():
     cuts += drill([(-50, y, z - 14), (-50, *OIL_POST)], 5.5, 2) + drill([(-50, y - 6, z - 14), (-40, y - 14, z - 24), (-26, y - 25, z - 28)], 7, 1)
     body += drill([(-44, y - 10, z - 20), (-28, y - 23, z - 27)], 12, 0)
     geo = cast(Geo(), AL, body, 9000, cuts, 1.6, 3)
+    # The bearings of its shaft, in front of the rotors and behind them.
+    for a in (-61.5, -43.8):
+        revolve(geo, 'copper', [(5.95, a), (9.5, a), (9.5, a + 4.2), (5.95, a + 4.2)], S(y, z), 32)
     # The rubber around the post, where it goes into the cover.
     revolve(geo, 'rubber', [(7.4, -90), (11.6, -90), (11.6, -86.6), (7.4, -86.6)], S(*OIL_POST), 24)
     hose(geo, [(-40, y - 14, z - 24), (-20, y - 30, z - 30), (6, y - 52, z - 26), (22, y - 74, z - 18), (24, y - 88, z - 16)], 17, 1.5, ST, 6, 18)
@@ -1238,7 +1254,7 @@ def gear_vanes():
 
 MEANT = [
     *(('timing-cover$', one) for one in ('water-pump-bolt', 'water-pump-long-bolt', 'water-pump-gasket', 'water-inlet-bolt', 'water-inlet-gasket')),
-    ('flywheel$', 'input-damper-bolts'), ('flywheel$', 'look-input-damper'),
+    ('oil-pump$', 'timing-cover$'), ('flywheel$', 'input-damper-bolts'), ('flywheel$', 'look-input-damper'),
     # Bolts in their threads, and what's pressed, splined, or clamped onto each other.
     ('main-bearing-', ''), ('cylinder-head-bolts', ''), ('timing-cover-bolts', ''), ('flywheel-bolts', ''), ('camshaft-cap-', 'camshaft-housing'), ('camshaft-cap-', 'cylinder-head'), ('crank-pulley-bolt', ''),
     ('connecting-rod-cap-', 'look-connecting-rod-'), ('rod-bearing-', ''), ('piston-rings-', 'look-piston-'), ('piston-pin-', 'look-piston-'), ('crank-front-seal', ''), ('crank-rear-seal', ''),

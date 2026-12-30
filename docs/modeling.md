@@ -177,6 +177,8 @@ This should end up as a working car. So:
 - **Rough castings don't seal against flat covers.** The real ones have a bead of liquid gasket there, so draw it, some mm into both.
 - **An open ring from `loft` around a tank** (a weld, a rib) makes the test see a solid plate across it. Close it by its first outline again.
 - **Shrink an outline before you round its corners**, for a tank's inner wall too, and keep its lid flat: a bent lid is cut into other triangles outside than inside, and they cross.
+- **"Connected" isn't "flows"**: two rooms can be one through the wrong end of a loop. `flow` in `blender/leak-systems.mjs` pushes the fluid out of the pump, shuts the pump's inlet with a ball (`gates`), and the test lists what's never reached. That found four blocked ways in loops whose steps were all "open".
+- **A cut that comes after opens your pipe again**: the chains' room took the wall off an oil way that was cast with it. Set such a pipe in after the `cast`, with `carve`.
 - **Ways narrower than the cubes** (a radiator's tubes, oil ways) go into `narrow` in `blender/leak-systems.mjs`, with a line along their middle. They're looked at with small cubes, and then opened for the rest of the test.
 - **It finds casting faults that no picture shows.** `cast` loses thin walls without a word, and the fluid comes out there.
 - **It lists what's drawn inside out.** `loft` picks its direction by the first ring, so a hose that starts at the inside of its end looks inward all over, and apps show its far side.

@@ -102,16 +102,15 @@ def bracket():
         shapes.append(drum(Geo(), ALU, Vector(a), Vector(b) - Vector(a), r, (Vector(b) - Vector(a)).length + 6, 3))
     # The oil comes in at the lower ring, runs down outside the plate, and goes around the thread into the filter. It comes back through the thread,
     # and up to the other ring. Both ways are plausible, by the two rings and the two blind plugs.
-    into, back_ = [(FACE - 12, 306, 77), (-383, 268, 102), (-383, 262.5, 104)], [SEAT - AXIS * 4, SEAT - AXIS * 63, (FACE - 12, 346, 111)]
-    ring_at = SEAT + (Vector((-383, 262.5, 104)) - SEAT) - AXIS * (Vector((-383, 262.5, 104)) - SEAT).dot(AXIS)
-    into.append(ring_at - AXIS * 2)
+    side = Vector((0, 0, -19))
+    into, back_ = [(FACE - 12, 306, 77), SEAT + side - AXIS * 60, SEAT + side - AXIS * 2], [SEAT - AXIS * 4, SEAT - AXIS * 63, (FACE - 12, 346, 111)]
     shapes += [closed(a, b, 9.5, 2) for a, b in zip(into, into[1:])] + [closed(a, b, 10.5, 2) for a, b in zip(back_[1:], back_[2:])] + [closed(SEAT - AXIS * 36, SEAT - AXIS * 62, 11, 0)]
     for x, y in HOLES:
         shapes.append(lathe(Geo(), ALU, [(0.01, -20), (9, -20), (9, 0), (0.01, 0)], PLATE @ I(*at(x, y), 0), 16))
     for a, way in (((-374, 238, 104), (-0.4, -1, 0.2)), ((-386, 264, 78), (-1, -0.3, -0.2))):
         shapes.append(drum(Geo(), ALU, Vector(a) - Vector(way).normalized() * 10, way, 15, 20, 1))
     cuts = [lathe(Geo(), ALU, [(0.01, -30), (4.4, -30), (4.4, 10), (0.01, 10)], PLATE @ I(*at(x, y), 0), 14) for x, y in HOLES]
-    cuts += [lathe(Geo(), ALU, [(0.01, -6), (THREAD / 2 + 1, -6), (THREAD / 2 + 1, 16), (0.01, 16)], back, 20)]
+    cuts += [lathe(Geo(), ALU, [(0.01, -6), (THREAD / 2 - 0.6, -6), (THREAD / 2 - 0.6, 16), (0.01, 16)], back, 20)]
     cuts += [revolve(Geo(), ALU, [(14, -4), (24, -4), (24, 5), (14, 5)], back, 30)]
     cuts += [closed(a, b, 4.6, 1) for way in (into, back_) for a, b in zip(way, way[1:])]
     cuts += [closed((FACE - 12, y, z), (FACE + 4, y, z), 5, 0) for y, z in ((346, 111), (306, 77))]

@@ -322,17 +322,19 @@ export class Grid {
 
 const side = (au, av, bu, bv, p, q) => (bu - au) * (q - av) - (bv - av) * (p - au);
 
-/** The skin of a set of cubes as a smooth mesh, in mm: one point per cube corner that has both sides around it, moved to the middle of its cut edges. */
+/** The skin of a set of cubes as a smooth mesh, in mm: one point per cube corner that has both sides around it, moved to the middle of its cut edges. `owner`: the cube that each point belongs to. */
 export function skin(grid, cubes, rounds = 3) {
 	const inside = new Set(cubes);
 	const { n: [nx], step: [, sy, sz] } = grid;
-	const points = [], index = [], ids = new Map(), links = [];
+	const points = [], index = [], ids = new Map(), links = [], owner = [];
+	let now = -1;
 	const corner = (i) => {
 		let id = ids.get(i);
 		if (id === undefined) {
 			ids.set(i, (id = points.length));
 			const m = grid.middle(i);
 			points.push(m.map((v) => v - grid.h / 2));
+			owner.push(now);
 			links.push(new Set());
 		}
 		return id;
@@ -340,6 +342,7 @@ export function skin(grid, cubes, rounds = 3) {
 	const FACES = [[-1, [0, sz, sz + sy, sy]], [1, [1, 1 + sy, 1 + sy + sz, 1 + sz]], [-sy, [0, 1, 1 + sz, sz]], [sy, [sy, sy + sz, sy + sz + 1, sy + 1]], [-sz, [0, sy, sy + 1, 1]], [sz, [sz, sz + 1, sz + 1 + sy, sz + sy]]];
 	for (const i of cubes) for (const [to, corners] of FACES) {
 		if (inside.has(i + to)) continue;
+		now = i;
 		const q = corners.map((c) => corner(i + c));
 		index.push(q[0], q[1], q[2], q[0], q[2], q[3]);
 		q.forEach((one, k) => links[one].add(q[(k + 1) % 4]).add(q[(k + 3) % 4]));
@@ -348,5 +351,5 @@ export function skin(grid, cubes, rounds = 3) {
 		const next = points.map((p, i) => p.map((v, k) => { let sum = 0; for (const j of links[i]) sum += points[j][k]; return v * 0.4 + (sum / links[i].size) * 0.6; }));
 		next.forEach((p, i) => (points[i] = p));
 	}
-	return { points: Float32Array.from(points.flat()), index: Uint32Array.from(index) };
+	return { points: Float32Array.from(points.flat()), index: Uint32Array.from(index), owner };
 }

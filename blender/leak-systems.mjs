@@ -6,6 +6,7 @@
  * - `places`: `{ id: { at, in, what } }`. `in` names the part that the place belongs to: when it isn't there any more, the test says so.
  *   In a hose, the place is taken to the hose's middle nearby, so it follows a new way. `at: 'middle'` is the middle of the part.
  * - `links`: which places have to be one room. `pour`: where one fills it. `first`: where the fluid stands for as long as that's closed, `tank` when left out. `partly`: the published volume doesn't fill the room.
+ * - `flow`: where a pump pushes it from, for the films, and to see that every place is reached the right way around. `drains`: places where it only runs back by itself. `gates`: balls that it never passes there, so that it goes around the right way. It passes a `late` one at last.
  * - `gas`: it doesn't drip.
  * - `ends`: openings that are meant to be open, closed by a ball of radius `r` for the test.
  * - `skins`: parts drawn as one closed skin that are hollow in the car. See-through tanks (`plastic-tank`) count as such by themselves.
@@ -57,6 +58,7 @@ export const SYSTEMS = {
 		published: { liters: 6.9, why: 'Toyota\'s European manual, with the exhaust heat recovery system, which this car has. It includes the heater' },
 		voxel: 2.5,
 		walled: ['coolant-tank'],
+		flow: { from: 'pump chamber', gates: [{ at: engine(12, -372, 188), r: 32 }, { at: bay(-236, 392, 484), r: 26, late: true }] },
 		full: { in: 'coolant-tank', level: 748 + layout.lift },
 		narrow: [...tubes('radiator', [0, 425, 617], 360, 10), ...Array.from({ length: 24 }, (_, k) => ({ name: 'The core\'s tubes', in: 'heater-core', voxel: 0.4, r: 14, mouth: 6, line: [[-98.5 + (197 / 24) * (k + 0.5), 592, 908], [-98.5 + (197 / 24) * (k + 0.5), 726, 908]] }))],
 		joints: { 'thermostat-valve-slide': 9 },
@@ -118,6 +120,7 @@ export const SYSTEMS = {
 		published: { liters: 2.7, why: 'Toyota\'s American manual' },
 		voxel: 2.5,
 		walled: ['inverter-coolant-tank'],
+		flow: { from: 'pump', gates: [{ at: bay(386, 446, 468), r: 10 }] },
 		full: { in: 'inverter-coolant-tank', level: 800 + layout.lift },
 		narrow: tubes('inverter-radiator', [0, 566, 663], 94, 9.4),
 		pour: 'filler',
@@ -158,6 +161,7 @@ export const SYSTEMS = {
 		ignore: ['paper-filter'],
 		narrow: [{ name: 'The dipstick\'s tube, without the stick', in: ['oil-dipstick-tube', 'crankcase-lower'], voxel: 0.5, r: 8, inRoom: 40, line: WAYS['oil-dipstick-tube'] }],
 		first: 'room of the camshafts',
+		flow: { drains: ['room of the camshafts', 'return way beside the cylinders', 'crankcase', 'oil pan', 'dipstick'], from: 'strainer\'s pipe', gates: [{ at: engine(24, -580, 27), r: 34 }, ...[0, 1, 2, 3, 4].map((k) => ({ at: engine(87.5 * (k - 0.5), -354, 6), r: 11 })), { at: engine(-33, -101, -43), r: 9 }] },
 		voxel: 2.5,
 		pour: 'filler',
 		places: {
@@ -209,6 +213,7 @@ export const SYSTEMS = {
 		voxel: 4,
 		pour: 'front block of the booster',
 		first: 'front block of the booster',
+		flow: { from: 'front block of the booster' },
 		narrow: Object.entries({
 			'front-left': ['brake-tube-front-left', 'front-brake-hose-upper', 'front-brake-hose-rubber'], 'front-right': ['brake-tube-front-right'], 'rear-left': ['brake-tube-rear-2', 'brake-tube-floor-left', 'rear-brake-hose-inner', 'brake-tube-arm', 'rear-brake-hose-rubber'], 'rear-right': ['brake-tube-rear-1', 'brake-tube-floor-right'], pump: ['brake-tube-pump']
 		}).map(([name, ways]) => ({ name: `Way to the ${name}${name === 'pump' ? '' : ' wheel'}`, in: ['brake-*', 'front-*', 'rear-*'], voxel: 0.4, r: 7, inRoom: 30, line: brakeWay(ways) })),
@@ -255,6 +260,7 @@ export const SYSTEMS = {
 		published: null,
 		voxel: 2.5,
 		open: 45,
+		flow: { from: 'mouth of the inlet' },
 		pour: 'mouth of the inlet',
 		ends: [{ name: 'the inlet\'s mouth', at: bay(-562, 686, 414), r: 41 }, { name: 'the hose to the crankcase', at: bay(-182, 813, 226), r: 12 }],
 		places: {
@@ -288,6 +294,7 @@ export const SYSTEMS = {
 		published: null,
 		voxel: 3,
 		open: 45,
+		flow: { from: ['exhaust port 1', 'exhaust port 2', 'exhaust port 3', 'exhaust port 4'] },
 		pour: 'where the four pipes meet',
 		first: 'where the four pipes meet',
 		ends: [{ name: 'the tailpipe\'s end', at: [-459, 338, -2146], r: 28 }, { name: 'the manifold of the intake', at: bay(56, 706, 306), r: 12 }],
@@ -320,7 +327,7 @@ export const SYSTEMS = {
 		published: null,
 		voxel: 1.6,
 		narrow: [
-			...Array.from({ length: 30 }, (_, k) => ({ name: 'The evaporator\'s tubes', in: 'evaporator', voxel: 0.4, r: 19, line: [[-125 + (250 / 30) * (k + 0.5), 526, 1034], [-125 + (250 / 30) * (k + 0.5), 743, 1034]] })),
+			...Array.from({ length: 30 }, (_, k) => ({ name: 'The evaporator\'s tubes', in: 'evaporator', voxel: 0.4, r: 19, mouth: 6, line: [[-125 + (250 / 30) * (k + 0.5), 526, 1034], [-125 + (250 / 30) * (k + 0.5), 743, 1034]] })),
 			...Array.from({ length: 36 }, (_, k) => ({ name: 'The condenser\'s tubes', in: 'condenser', voxel: 0.4, r: 9.5, line: [[-344, 240 + (292 / 36) * (k + 0.5), 2056], [344, 240 + (292 / 36) * (k + 0.5), 2056]] }))
 		],
 		pour: 'compressor',
