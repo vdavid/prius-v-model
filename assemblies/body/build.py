@@ -346,6 +346,9 @@ def smooth(t):
 SPOILER = size([(0, 1466, -2106), (100, 1465, -2104), (170, 1463, -2098), (240, 1464, -2080), (296, 1466, -2052), (306, 1468, -2047), (330, 1480, -2034), (344, 1483, -2026), (380, 1477, -2002), (430, 1464, -1968), (480, 1447, -1934), (520, 1431, -1908), (548, 1419, -1892)], 'measured', 'roof spoiler: its rear edge')
 
 
+NOZZLE = size((58, -2038, 17), 'guessed', 'hole for the rear washer nozzle: where the washers’ lines have it, and its radius')
+
+
 def spoiler():
     """One skin from the roof's edge back to the lip, around it, and in under it to the glass. Its sides come down to the window's corners."""
     x, _, z = DITCH_LINE[-1]
@@ -385,12 +388,15 @@ def spoiler():
         run = [a + [0, -9 * deep, 0], *run, b + [0, -2.5, 0.5], [b[0], (b[1] + low) / 2, b[2] + 9 * deep], [b[0], low, b[2] + 22 * deep]]
         c = np.array([b[0], min(low - 6 * deep, 1428)])
         g = gate(c[None])[0][0]
-        run += [[c[0], c[1], max(g[2] - 3, b[2] + 2)] if g[2] - 3 > b[2] + 22 * deep else [c[0], c[1], b[2] + 24 * deep]]
+        end = np.array([c[0], c[1], max(g[2] - 3, b[2] + 2)] if g[2] - 3 > b[2] + 22 * deep else [c[0], c[1], b[2] + 24 * deep])
+        run += [run[-1] + (end - run[-1]) * s for s in (0.25, 0.5, 0.75, 1)]
         rows.append(run)
     count = len(rows[0])
     geo = Geo()
     for flip in (1, -1):
-        faces = [(i * count + k, i * count + k + 1, (i + 1) * count + k + 1, (i + 1) * count + k)[::flip] for i in range(len(rows) - 1) for k in range(count - 1)]
+        # The rear window's washer looks out through a hole in its underside.
+        open_ = lambda i, k: flip > 0 and k > 18 and np.hypot(*(np.mean([rows[a][b] for a in (i, i + 1) for b in (k, k + 1)], 0) - [NOZZLE[0], 0, NOZZLE[1]])[[0, 2]]) < NOZZLE[2]
+        faces = [(i * count + k, i * count + k + 1, (i + 1) * count + k + 1, (i + 1) * count + k)[::flip] for i in range(len(rows) - 1) for k in range(count - 1) if not open_(i, k)]
         geo.add([car(np.asarray(q) * [flip, 1, 1]) for row in rows for q in row], faces, PAINT, sharp=32)
     node('spoiler', 'tailgate', car([0, 1490, -1900]), geo)
 

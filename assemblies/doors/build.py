@@ -274,6 +274,7 @@ def inner_frame(d):
         Step(poly([(z0 - 170, 420), (z0 - 170, 640), (z0 - 215, 640), (z0 - 215, 420)]), -10, 9, 12),
     ]
     field, holes = Relief(8, *steps), holes_of(d)
+    d.frame_steps = steps
     rim = even(d.inset(6, 7, -3), 6, True)
     drains = np.array([level(on('door-sill') if d.front else on('door-rear'), z) for z in outside.DRAINS[d.name]])
     dry = lambda uv, far: np.min(np.linalg.norm(uv[:, None] - drains[None], axis=2), 1) > far
@@ -474,7 +475,10 @@ def channels(d):
     rows = lambda shape, some: [[car(p[i] + away[i] * s + n[i] * h) for s, h in shape] for i in some]
     run = [(-7, 4), (9, 4), (9, -9), (-7, -9), (-7, -6.2), (3, -6.2), (3, 1.6), (-7, 1.6)]
     guide = [(9.4, 6), (11, 6), (11, -11), (1, -11), (1, -9.6), (9.4, -9.6)]
-    pair(f'{d.name}-glass-run', car(p.mean(0)), loft(Geo(), 'rubber', rows(run, range(len(p)))), d.on)
+    # Its outer lip reaches the frame, which follows the skin: the glass is up to 12 mm deeper in places, since it has to slide on one curve.
+    lip = np.where(line[:, 1] > belt(line), np.clip(((ring(line)[0] - p) * n).sum(1) - 5, 4, 15), 4)
+    outer = [[car(p[i] + away[i] * s + n[i] * (lip[i] if h == 4 else h)) for s, h in run] for i in range(len(p))]
+    pair(f'{d.name}-glass-run', car(p.mean(0)), loft(Geo(), 'rubber', outer), d.on)
     low = np.flatnonzero(line[:, 1] < belt(line) - 45)
     for name, some in (('rear', low[low < half]), ('front', low[low >= half])):
         pair(f'{d.name}-glass-guide-{name}', car(p[some].mean(0)), loft(Geo(), ZINC, rows(guide, some)), d.on)
@@ -899,8 +903,9 @@ def film(d):
     """The sheet that keeps rain and drafts behind the lining."""
     front = [(790, 690), (810, 905), (640, 940), (330, 960), (30, 985), (-10, 850), (5, 560), (40, 400), (190, 350), (330, 360), (520, 470), (625, 640)]
     loop = poly(front) if d.front else ring.onto(SEEN['rear-door film'])
-    field = Relief(d.deep + 3.5, *slim(d), Step(poly(MOTOR[d.which]), MOTOR_ROOM[d.which], 22, 20))
-    geo = relief(Geo(), ring, 'plastic-tank', loop, field, 0.4, grid=50, corner=30, step=20)
+    # In front it lies on the frame everywhere, so that its butyl touches.
+    field = Relief(8 + 1.6, *d.frame_steps) if d.front else Relief(d.deep + 3.5, Step(poly(MOTOR[d.which]), MOTOR_ROOM[d.which], 22, 20))
+    geo = relief(Geo(), ring, 'plastic-tank', loop, field, 0.4, grid=18 if d.front else 50, corner=30, step=10 if d.front else 20)
     # The line of black butyl that holds it, without a break.
     line = even(rounded(moved(ring, loop, 5), 26), 12, True)
     rows = [[car(q) for q in ring(moved(ring, line, by), -(field(line) + deep))[0]] for by, deep in ((-3.5, -0.1), (3.5, -0.1), (2.5, -3.0), (-2.5, -3.0))]

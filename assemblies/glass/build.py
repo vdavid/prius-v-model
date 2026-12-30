@@ -33,7 +33,7 @@ class Drum:
     of those that stay at least `CLEAR` and, where one exists, at most `DEEP` mm inside the door's skin on the way down, `deep` mm below the pane's lower edge.
     """
 
-    CLEAR, DEEP = 14, 60
+    CLEAR, DEEP = 9, 60
 
     def __init__(self, outline, lift, deep):
         low, high = outline.min(0), outline.max(0)

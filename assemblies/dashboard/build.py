@@ -119,7 +119,7 @@ def pad():
     geo = Geo()
     # From the glass to the seam, with a tongue missing where the meter's hood stands. Given in (x, v).
     v = lambda x, y, part=SEAM: FACE.find(x, y, 1, part)
-    fore = lambda x: FACE.find(x, 1222 - 60 * (abs(x) / 700) ** 2, 2)
+    fore = lambda x: FACE.find(x, 1218 - 60 * (abs(x) / 700) ** 2, 2)
     seam = lambda x: v(x, 1056 if abs(x) < 640 else 1052, (0.12, 0.6))
     xs = np.linspace(-722, 722, 60)
     rear = [(x, seam(x)) for x in np.linspace(688, 212, 20)] + [(s * x, FACE.find(s * x, z, 2)) for s, x, z in ((1, 212, 800), (1, 246, 835), (1, 246, 985), (1, 190, 1090), (-1, 190, 1090), (-1, 246, 985), (-1, 246, 835), (-1, 214, 800))] + [(x, seam(x)) for x in np.linspace(-216, -688, 20)]

@@ -37,7 +37,23 @@ def flat(geo, mat, outline, top, thick, bevel=1.5):
 THROUGH = [(-134, 134, -315, 660), (-535, -395, -168, -62)]
 
 
-def ground(x, z):
+# Where the carpet lies over something: a line in (left, front), how far it bulges to each side of it, and how high. By what lies there in our model.
+BULGES = [([(-135, 930), (-85, 820), (-22, 665), (-22, 540)], 46, 36), ([(-392, -600), (-396, -640), (-402, -720)], 50, 18)]
+
+
+def bulge(x, z):
+    out = 0.0
+    for line, wide, high in BULGES:
+        for (x0, z0), (x1, z1) in zip(line, line[1:]):
+            t = min(1, max(0, ((x - x0) * (x1 - x0) + (z - z0) * (z1 - z0)) / max(1e-9, (x1 - x0) ** 2 + (z1 - z0) ** 2)))
+            far = math.hypot(x - x0 - t * (x1 - x0), z - z0 - t * (z1 - z0)) / wide
+            # Flat above what it covers, then down in a soft curve.
+            t = min(1, max(0, (1.7 - far) / 1.1))
+            out = max(out, high * t * t * (3 - 2 * t))
+    return out
+
+
+def bare_ground(x, z):
     """How high the carpet lies: footwells between the tunnel and the sills, a slope for the feet in front, and a step before the second row."""
     a = abs(x)
     base = LOW - 2.5 if z > -380 else HIGH - 1 - (HIGH - 1 - LOW) * ease((z + 398) / 24)
@@ -55,6 +71,10 @@ def ground(x, z):
     # The accelerator's foot hangs lowest there.
     y -= 53 * math.exp(-(((x - 222) / 54) ** 4) - ((z - 905) / 62) ** 2)
     return y + 0.5 * math.sin(x / 61 + 1.3 * math.sin(z / 97)) * math.sin(z / 73) * (z > -370)
+
+
+def ground(x, z):
+    return bare_ground(x, z) + bulge(x, z)
 
 
 def carpet():

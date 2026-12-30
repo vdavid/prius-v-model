@@ -92,6 +92,9 @@ def openings(geo):
     p, *_ = ring(strip_, -42)
     for flip in (1, -1):
         geo.add([car(q * [flip, 1, 1]) for q in p], [(0, 1, 2, 3)[::flip]], LINER)
+        # Its rear edge comes up to the window, so that what runs in at the gap goes down, and not around it.
+        up_ = ring(strip_[1:3], -9)[0]
+        geo.add([car(q * [flip, 1, 1]) for q in (p[1], up_[0], up_[1], p[2])], [(0, 1, 2, 3)[::flip]], LINER)
     # Around the tailgate: from the glass's upper edge down to the bumper, across the middle.
     whole = sk.join(on('tailgate-bottom', gate, True), on('tailgate-side', gate, True), on('taillamp-inner', gate)[2:22], on('rear-glass-side', gate)[1:], [[545, 1438], [505, 1458], [0, 1476]])
     edge = band(geo, gate, whole[::-1], [(4, 30), (8, 50), (13, 58), (28, 59), (39, 62), (42, 62), (43, 106)], open_ends=True, closes=True, more=lambda uv: (100 * gutter(uv[:, 1]) + 58 * np.clip((uv[:, 1] - 1180) / 70, 0, 1)) * np.clip((uv[:, 0] - 440) / 60, 0, 1), wide=lambda uv: 22 * np.clip((uv[:, 1] - 740) / 60, 0, 1) + 26 * gutter(uv[:, 1]) * np.clip((uv[:, 0] - 440) / 60, 0, 1))

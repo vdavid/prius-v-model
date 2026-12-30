@@ -203,7 +203,7 @@ def airbag_computer():
     """A die-cast box low on the tunnel, on three long feet: it feels the crash itself, so it has to sit hard on the floor."""
     w, l, h = SIZES['airbag']
     g = Geo()
-    here = facing((8, 431, 742), 'up', 180)
+    here = facing((66, 438, 778), 'up', 180)
     D.body(g, 'aluminum-cast', here, rect(-w / 2 + 22, w / 2 - 22, -l / 2, l / 2, 5, 3), 0, h, 3, 1, 3)
     D.body(g, 'aluminum-cast', here, rect(-w / 2 + 16, w / 2 - 16, -l / 2 + 8, l / 2 + 4, 5, 3), 0, 7, 1.5, 0, 1)
     for x, y, way in ((w / 2 - 20, 38, 20), (-w / 2 + 20, 38, 160), (w / 2 - 22, -40, 0)):
@@ -296,7 +296,7 @@ def build():
         part('smart-key-computer', root, (-658, 762, 861), boxed('smart', 'right', (-648, 766, 861), [(0, 82, 16, 14)], label=[('computer-key', 0, -4)]), out=[0.05, 0, -0.1])
         part('immobilizer-computer', root, (248, 880, 1002), boxed('immobilizer', 'rear', (248, 866, 1006), [(0, 36, 14, 6)], label=[('unread-code', 0, 0, 40)]), out=[0, 0, -0.1])
         part('key-receiver', root, (581, 1216, -1554), receiver(), out=[-0.1, 0, 0])
-        part('airbag-computer', root, (8, 445, 742), airbag_computer(), out=[0, 0.1, 0])
+        part('airbag-computer', root, (66, 452, 778), airbag_computer(), out=[0, 0.1, 0])
         part('airbag-cutoff-switch', root, (-649, 844, 699), cutoff_switch(), out=[-0.06, 0, 0])
         part('lamp-cut-relay', root, (572, 884, 948), small_relay((572, 873, 948), 'up', 1), out=[0, 0.05, 0])
         part('rear-fog-relay', root, (590, 884, 948), small_relay((592, 873, 948), 'up', 2), out=[0, 0.05, 0])

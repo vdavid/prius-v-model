@@ -9,14 +9,6 @@
 	},
 	{
 		"pair": [
-			"washer-nozzle-rear$",
-			"spoiler$"
-		],
-		"most": 2.5,
-		"why": "The nozzle comes through a hole in the spoiler, which isn’t drawn"
-	},
-	{
-		"pair": [
 			"radiator$",
 			"radiator-fan-shroud$"
 		],
@@ -329,22 +321,6 @@
 	},
 	{
 		"pair": [
-			"high-voltage-cable-end$",
-			"cabin-carpet$"
-		],
-		"most": 8.6,
-		"why": "The carpet lies over it. Its bulge isn't drawn"
-	},
-	{
-		"pair": [
-			"high-voltage-cable-floor$",
-			"cabin-carpet$"
-		],
-		"most": 10,
-		"why": "The carpet lies over it. Its bulge isn't drawn"
-	},
-	{
-		"pair": [
 			"high-voltage-cable-plate$",
 			"cabin-carpet$"
 		],
@@ -476,7 +452,7 @@
 			"dash-pad",
 			"windshield$"
 		],
-		"most": 6.1,
+		"most": 2.1,
 		"why": "Open: the dashboard’s and the glass’s edges are by eye, ± 10"
 	},
 	{
@@ -2742,5 +2718,29 @@
 		],
 		"most": 2.1,
 		"why": "Open: it lies between spoiler and glass, and how much room there is is ± 10 mm"
+	},
+	{
+		"pair": [
+			"airbag-computer",
+			"cabin-carpet$"
+		],
+		"most": 2.5,
+		"why": "The carpet is cut out around its feet, which isn’t drawn"
+	},
+	{
+		"pair": [
+			"console-bracket-",
+			"cabin-carpet$"
+		],
+		"most": 2.7,
+		"why": "The carpet is cut out around its feet, which isn’t drawn"
+	},
+	{
+		"pair": [
+			"washer-nozzle-rear$",
+			"spoiler$"
+		],
+		"most": 1.3,
+		"why": "It snaps into the hole’s rim"
 	}
 ]

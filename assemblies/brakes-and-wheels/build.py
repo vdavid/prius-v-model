@@ -186,7 +186,9 @@ def winter_wheel():
     geo = cast(Geo(), 'wheel-silver', shapes, 26000, cuts, voxel=1.3, soften=3)
     rim(geo, 'wheel-silver')
     pockets(geo, 'wheel-silver')
-    # The cap: a shallow dome without a mark.
+    # The cap: a shallow dome. The maker's name is on it, as in three photos of this car from 2023: worn off on some caps by now.
+    raised(geo, 'plastic-black', at(0, 4.6, 46.0), 'PRIME', 9.5, 0.9)
+    raised(geo, 'plastic-black', at(0, -5.6, 46.0), 'WHEELS', 6.5, 0.9)
     return revolve(geo, 'wheel-silver', [(0.1, 32), (33, 32), (33, 42), (31.5, 43.5), (22, 45.6), (10, 46.8), (0.1, 47)], I, 48, sharp=30)
 
 
