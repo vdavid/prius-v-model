@@ -3,18 +3,22 @@
  * thick or thin, and wrong materials.
  *
  *   node blender/weigh.mjs                  # the whole car, ten seconds, and docs/weights.md with all that's off
- *   node blender/weigh.mjs --part front-hub # one part and its bodies. `*` at the end takes all that start so
+ *   node blender/weigh.mjs --part front-hub # one part and its bodies. `*` at the end takes all that start so, and commas separate several
+ *   node blender/weigh.mjs --last --part front-hub   # the same from the last run, at once
  *
  * A closed body counts with its volume. An open sheet has none, so it counts with its area times the wall that weights.json gives its
  * material. How sure that is: docs/modeling.md, "Does it weigh what it should?".
  */
-import { mkdirSync, readdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { solids } from './cross.mjs';
+import { masses, writeMasses } from './masses.mjs';
+import { implausible } from './sane.mjs';
 import { DATA, report } from './weigh-report.mjs';
 
 const root = join(import.meta.dirname, '..');
+const PAIRS = [[0, 0], [1, 1], [2, 2], [0, 1], [0, 2], [1, 2]];
 const like = (pattern) => (pattern.endsWith('*') ? (name) => name.startsWith(pattern.slice(0, -1)) : (name) => name === pattern);
 
 /**
@@ -39,7 +43,7 @@ export function bodies({ points, faces, materials = [{ name: '', from: 0 }] }) {
 		if (a === b || b === c || a === c) continue;
 		const home = find(a);
 		let one = found.get(home);
-		if (!one) found.set(home, (one = { o: [0, 1, 2].map((j) => points[home * 3 + j]), volume: 0, area: 0, moment: [0, 0, 0], flat: [0, 0, 0], low: [1e9, 1e9, 1e9], high: [-1e9, -1e9, -1e9], by: new Map(), edges: new Map(), list: [] }));
+		if (!one) found.set(home, (one = { o: [0, 1, 2].map((j) => points[home * 3 + j]), volume: 0, area: 0, moment: [0, 0, 0], flat: [0, 0, 0], thick: [0, 0, 0, 0, 0, 0], thin: [0, 0, 0, 0, 0, 0], low: [1e9, 1e9, 1e9], high: [-1e9, -1e9, -1e9], by: new Map(), edges: new Map(), list: [] }));
 		one.list.push(k);
 		add(one, a, b, c, materials[which].name);
 		for (const [s, t] of [[a, b], [b, c], [c, a]]) { const key = Math.min(s, t) * n + Math.max(s, t); const sum = (one.edges.get(key) ?? 0) + (s < t ? 1 : -1); sum ? one.edges.set(key, sum) : one.edges.delete(key); }
@@ -50,6 +54,12 @@ export function bodies({ points, faces, materials = [{ name: '', from: 0 }] }) {
 		const u = q.map((v, j) => v - p[j]), w = r.map((v, j) => v - p[j]);
 		const area = Math.hypot(u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]) / 2;
 		one.volume += six / 6;
+		const sum = [p[0] + q[0] + r[0], p[1] + q[1] + r[1], p[2] + q[2] + r[2]];
+		for (let k = 0; k < 6; k++) {
+			const [i, j] = PAIRS[k], v = p[i] * p[j] + q[i] * q[j] + r[i] * r[j] + sum[i] * sum[j];
+			one.thick[k] += (six / 120) * v;
+			if (material !== null) one.thin[k] += (area / 12) * v;
+		}
 		for (let j = 0; j < 3; j++) {
 			one.moment[j] += (six / 24) * (p[j] + q[j] + r[j]);
 			if (material === null) continue;
@@ -73,35 +83,44 @@ export function bodies({ points, faces, materials = [{ name: '', from: 0 }] }) {
 		// A few triangles that are missing make many tiny loops, and no opening.
 		const closed = !loops || lids < 0.004 * one.area || (loops === 1 && lids < 0.15 * one.area);
 		const at = closed && Math.abs(one.volume) > 1e-6 ? one.moment.map((v, j) => one.o[j] + v / one.volume) : one.flat.map((v, j) => one.o[j] + v / one.area);
-		return { closed, volume: one.volume, area: one.area, at, low: one.low, high: one.high, by: one.by, loops, list: one.list };
+		const solid = closed && Math.abs(one.volume) > 1e-6;
+		const spread = shifted(solid ? one.thick : one.thin, solid ? -one.volume : -one.area, at.map((v, j) => v - one.o[j]));
+		return { closed, volume: one.volume, area: one.area, at, spread, low: one.low, high: one.high, by: one.by, loops, list: one.list };
 	});
 	// An inner wall belongs to what it lies in, so that a shell counts as one body with two skins.
 	for (const one of all.filter(({ closed, volume }) => closed && volume < 0)) {
 		const home = all.filter((other) => other.closed && other.volume > -one.volume && [0, 1, 2].every((j) => other.low[j] <= one.low[j] && other.high[j] >= one.high[j])).toSorted((a, b) => a.volume - b.volume)[0];
 		if (!home) continue;
 		const volume = home.volume + one.volume;
-		if (volume > 1e-6) home.at = home.at.map((v, j) => (v * home.volume + one.at[j] * one.volume) / volume);
+		if (volume > 1e-6) {
+			const at = home.at.map((v, j) => (v * home.volume + one.at[j] * one.volume) / volume);
+			home.spread = plus(shifted(home.spread, home.volume, less(home.at, at)), shifted(one.spread, one.volume, less(one.at, at)));
+			home.at = at;
+		}
 		home.volume = volume;
 		home.area += one.area;
 		for (const [name, area] of one.by) home.by.set(name, (home.by.get(name) ?? 0) + area);
 		one.gone = true;
 	}
+	// Drawn inside out.
+	for (const one of all) if (one.closed && one.volume < 0 && !one.gone) (one.turned = true), (one.volume *= -1), (one.spread = one.spread.map((v) => -v));
 	return all.filter(({ gone }) => !gone);
 }
 
 /**
  * Whether an open body has a second skin right behind the first, as a sheet with drawn thickness and an open edge does: `{ share (of its area), wall (mm) }`.
+ * The back may be a body of its own among `others`, such as a pane's inner face, but only within `apart` mm: a hood's inner panel is no back of its skin.
  * Looks backward from up to `most` of its faces, spread over its area, for one that faces the other way within `deep` mm.
  */
-export function backed({ points, faces }, body, { most = 90, deep = 6 } = {}) {
-	const tri = body.list, n = tri.length, p = (k, j) => points[faces[k] * 3 + j];
+export function backed({ points, faces }, body, { most = 90, deep = 6, others = [], apart = 0 } = {}) {
+	const own = body.list.length, tri = others.length ? body.list.concat(...others.map(({ list }) => list)) : body.list, n = tri.length, p = (k, j) => points[faces[k] * 3 + j];
 	const at = new Float64Array(n * 9), sums = new Float64Array(n);
 	let sum = 0;
 	const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 	for (let t = 0; t < n; t++) {
 		for (let i = 0; i < 9; i++) at[t * 9 + i] = p(tri[t] + ((i / 3) | 0), i % 3);
 		const o = t * 9;
-		sums[t] = sum += Math.hypot(...cross([3, 4, 5].map((j) => at[o + j] - at[o + j - 3]), [6, 7, 8].map((j) => at[o + j] - at[o + j - 6]))) / 2;
+		if (t < own) sums[t] = sum += Math.hypot(...cross([3, 4, 5].map((j) => at[o + j] - at[o + j - 3]), [6, 7, 8].map((j) => at[o + j] - at[o + j - 6]))) / 2;
 	}
 	const found = [], every = Math.max(1, sum / most);
 	let looked = 0;
@@ -117,14 +136,14 @@ export function backed({ points, faces }, body, { most = 90, deep = 6 } = {}) {
 			if (q === t || Math.min(at[b], at[b + 3], at[b + 6]) > from[0] + deep || Math.max(at[b], at[b + 3], at[b + 6]) < from[0] - deep || Math.min(at[b + 1], at[b + 4], at[b + 7]) > from[1] + deep || Math.max(at[b + 1], at[b + 4], at[b + 7]) < from[1] - deep || Math.min(at[b + 2], at[b + 5], at[b + 8]) > from[2] + deep || Math.max(at[b + 2], at[b + 5], at[b + 8]) < from[2] - deep) continue;
 			const e = [at[b + 3] - at[b], at[b + 4] - at[b + 1], at[b + 5] - at[b + 2]], f = [at[b + 6] - at[b], at[b + 7] - at[b + 1], at[b + 8] - at[b + 2]];
 			const h = cross(way, f), a = e[0] * h[0] + e[1] * h[1] + e[2] * h[2];
-			// Only what faces the other way: seen from inside the sheet, its back.
-			if (a > -1e-9) continue;
+			// Only what faces the other way: seen from inside the sheet, its back. A sheet of two bodies may be inside out, and has its back in front.
+			if (a > -1e-9 && (q < own || a < 1e-9)) continue;
 			const s = [from[0] - at[b], from[1] - at[b + 1], from[2] - at[b + 2]], u = (s[0] * h[0] + s[1] * h[1] + s[2] * h[2]) / a;
 			if (u < 0 || u > 1) continue;
 			const g = cross(s, e), v = (way[0] * g[0] + way[1] * g[1] + way[2] * g[2]) / a;
 			if (v < 0 || u + v > 1) continue;
 			const far = (f[0] * g[0] + f[1] * g[1] + f[2] * g[2]) / a;
-			if (far > 0.05 && far < near) near = far;
+			if ((a < 0 ? far : -far) > 0.05 && Math.abs(far) < near && (q < own || Math.abs(far) < apart)) near = Math.abs(far);
 		}
 		if (near < deep) found.push(near);
 	}
@@ -132,26 +151,36 @@ export function backed({ points, faces }, body, { most = 90, deep = 6 } = {}) {
 	return { share: looked ? found.length / looked : 0, wall: found.length ? found[found.length >> 1] : 0 };
 }
 
-/** What a piece weighs: `{ kg, at, sheet (kg of it that comes from open sheets), wall (mean, mm), bodies }`. `rule`: an entry of `parts` in weights.json. */
+/** A spread (∫ x·xᵀ around the middle, as [xx, yy, zz, xy, xz, yz]) of `by` kg or mm³, seen from a point `d` away from that middle. */
+export const shifted = (spread, by, d) => spread.map((v, k) => v + by * d[[0, 1, 2, 0, 0, 1][k]] * d[[0, 1, 2, 1, 2, 2][k]]);
+const plus = (a, b, by = 1) => a.map((v, k) => v + by * b[k]);
+const less = (a, b) => a.map((v, k) => v - b[k]);
+
+/** What a piece weighs: `{ kg, at, spread (kg·mm² around `at`), sheet (kg of it that comes from open sheets), wall (mean, mm), bodies }`. `rule`: an entry of `parts` in weights.json. */
 export function weigh(piece, rule = {}, data = DATA) {
 	const all = bodies(piece);
 	let kg = 0, sheet = 0, volume = 0, area = 0;
 	const at = [0, 0, 0];
 	for (const one of all) {
+		// Printed or painted on what lies below it.
+		if (rule.coats) for (const name of rule.coats) if ([...one.by].every(([other]) => other === name) && !one.closed) one.coat = true;
 		const share = [...one.by].map(([name, part]) => [data.materials[rule.material ?? (name.startsWith('label:') ? 'label-white' : name)] ?? (() => { throw new Error(`weights.json has no material ${name}`); })(), part / one.area]);
 		// A label or a coat of another color on a closed body is no part of its inside.
 		const main = share.toSorted((a, b) => b[1] - a[1])[0][0];
-		const twice = !one.closed && one.area > 5000 ? backed(piece, one) : { share: 0, wall: 0 };
+		const usual = rule.wall ?? main.wall, sheets = all.filter((other) => other !== one && !other.closed && other.area > 5000);
+		const twice = !one.closed && one.area > 5000 ? backed(piece, one, { others: sheets, apart: Math.min(6, Math.max(1.6, 1.6 * usual)) }) : { share: 0, wall: 0 };
 		one.back = twice.share;
-		one.kg = one.closed ? (one.volume * (rule.density ?? main.density)) / 1e6 : share.reduce((sum, [m, part]) => sum + (one.area * part * ((1 - twice.share) * (rule.wall ?? m.wall) + (twice.share / 2) * twice.wall) * (rule.density ?? m.density)) / 1e6, 0);
+		one.kg = one.coat ? 0 : one.closed ? (one.volume * (rule.density ?? main.density)) / 1e6 : share.reduce((sum, [m, part]) => sum + (one.area * part * ((1 - twice.share) * (rule.wall ?? m.wall) + (twice.share / 2) * twice.wall) * (rule.density ?? m.density)) / 1e6, 0);
 		if (twice.share > 0.5) one.wall = twice.wall;
 		kg += one.kg;
 		if (!one.closed) sheet += one.kg;
 		else (volume += one.volume), (area += one.area);
 		one.at.forEach((v, j) => (at[j] += v * one.kg));
 	}
+	const middle = kg ? at.map((v) => v / kg) : at;
+	const spread = all.reduce((sum, one) => (one.kg ? plus(sum, shifted(one.spread.map((v) => (v * one.kg) / (one.closed ? one.volume : one.area)), one.kg, less(one.at, middle))) : sum), [0, 0, 0, 0, 0, 0]);
 	const biggest = all.toSorted((a, b) => b.kg - a.kg)[0];
-	return { kg, at: kg ? at.map((v) => v / kg) : at, sheet, wall: area ? (2 * volume) / area : null, material: biggest ? [...biggest.by].sort((a, b) => b[1] - a[1])[0][0] : '', bodies: all };
+	return { kg, at: middle, spread, sheet, wall: area ? (2 * volume) / area : null, material: biggest ? [...biggest.by].sort((a, b) => b[1] - a[1])[0][0] : '', bodies: all };
 }
 
 /** The whole car: `[{ name, assembly, bolt, kg, at, … }]`. */
@@ -160,20 +189,27 @@ export async function car(joints) {
 	return (await solids(names, joints)).map((piece) => {
 		const name = piece.name.replace(/^look-/, '');
 		const rule = DATA.parts?.find(({ match }) => [match].flat().some((one) => like(one)(name.replace(/@right$/, ''))));
-		return { name, assembly: piece.assembly, bolt: piece.bolt, rule, ...weigh(piece, rule) };
+		return { name, assembly: piece.assembly, bolt: piece.bolt, place: piece.place, places: piece.places, above: piece.above, rule, ...weigh(piece, rule) };
 	});
 }
 
+/** One part, body by body, as lines. */
+const shown = (one) => [`${one.name}  ${one.kg.toFixed(3)} kg, wall ${one.wall?.toFixed(1)} mm, sheet ${one.sheet.toFixed(2)} kg`, ...one.bodies.toSorted((a, c) => c.kg - a.kg).slice(0, 8).map((b) => `   ${b.closed ? 'closed' : `open(${b.loops})${b.wall ? `, two skins ${b.wall.toFixed(1)} mm apart` : ''}`} ${b.kg.toFixed(3)} kg  ${(b.volume / 1000).toFixed(1)} cm³  ${(b.area / 100).toFixed(0)} cm²  ${b.high.map((v, j) => Math.round(v - b.low[j])).join('×')} mm  ${[...b.by.keys()].join(' ')}`)].join('\n');
+
 if (import.meta.filename === process.argv[1]) {
-	const { values } = parseArgs({ options: { part: { type: 'string' } } });
-	const all = await car();
-	const show = values.part ? all.filter(({ name }) => like(values.part)(name)) : all;
-	if (values.part) {
-		for (const one of show) {
-			console.log(`${one.name}  ${one.kg.toFixed(3)} kg, wall ${one.wall?.toFixed(1)} mm, sheet ${one.sheet.toFixed(2)} kg`);
-			for (const b of one.bodies.toSorted((a, c) => c.kg - a.kg).slice(0, 8)) console.log(`   ${b.closed ? 'closed' : `open(${b.loops})${b.wall ? `, two skins ${b.wall.toFixed(1)} mm apart` : ''}`} ${b.kg.toFixed(3)} kg  ${(b.volume / 1000).toFixed(1)} cm³  ${(b.area / 100).toFixed(0)} cm²  ${b.high.map((v, j) => Math.round(v - b.low[j])).join('×')} mm  ${[...b.by.keys()].join(' ')}`);
+	const { values } = parseArgs({ options: { part: { type: 'string' }, last: { type: 'boolean' } } });
+	const out = join(import.meta.dirname, '.out'), file = join(out, 'bodies.json');
+	const print = (texts) => { const tests = values.part.split(',').map(like); for (const [name, text] of texts) if (tests.some((test) => test(name))) console.log(text); };
+	mkdirSync(out, { recursive: true });
+	if (values.part && values.last) print(Object.entries(JSON.parse(readFileSync(file, 'utf8'))));
+	else {
+		const all = await car();
+		writeFileSync(file, JSON.stringify(Object.fromEntries(all.map((one) => [one.name, shown(one)]))));
+		if (values.part) print(all.map((one) => [one.name, shown(one)]));
+		else {
+			const real = report(all);
+			writeMasses(masses(all, real), implausible(all).map(({ text }) => text));
+			writeFileSync(join(out, 'weights.json'), JSON.stringify(all.map(({ bodies: _, rule: __, place: ___, places: ______, above: ____, spread: _____, ...one }) => one)));
 		}
-	} else report(all);
-	mkdirSync(join(import.meta.dirname, '.out'), { recursive: true });
-	if (!values.part) writeFileSync(join(import.meta.dirname, '.out/weights.json'), JSON.stringify(all.map(({ bodies: _, rule: __, ...one }) => one)));
+	}
 }

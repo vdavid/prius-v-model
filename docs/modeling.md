@@ -215,14 +215,18 @@ This should end up as a working car. So:
 
 ## Does it weigh what it should?
 
-`node blender/weigh.mjs` weighs the whole car in 12 seconds and writes [weights.md](weights.md): what's off from a published weight, and what's drawn solid. `--part front-hub` shows one part, body by body. **Look for your parts there after a build**: a muffler of 35 kg is a solid one.
+`node blender/weigh.mjs` weighs the whole car in half a minute. It writes [weights.md](weights.md) (a budget by system, what's off from a published weight, what's drawn solid) and `parts/generated/masses.json` ([format.md](format.md), "Masses"). **Look for your parts there after a build**: a muffler of 35 kg is a solid one. `--part front-hub` shows one part, body by body, and `--last --part …` the same from the last run, at once.
 
-- **How it counts**: a closed body has a volume, and that times the density of its material is its weight. An open sheet has none, so it gets its area times a usual wall (`blender/weights.json`: 0.7 mm for painted steel, 2.2 to 2.8 mm for plastic). A body with one small opening counts as closed, one with two as a tube without thickness.
+- **How it counts**: a closed body has a volume, and that times the density of its material is its weight. An open sheet has none, so it gets its area times a usual wall (`blender/weights.json`: 0.7 mm for painted steel, 2.2 to 2.8 mm for plastic). One with its back drawn too, even as a body of its own, gets that thickness, once. A body with one small opening counts as closed, one with two as a tube without thickness.
 - **How sure**: a closed part is as good as its shape, within a few percent. An open sheet is ± 30%, since we chose its wall. Two bodies that overlap within one part count twice there.
-- **A published weight** comes from makers and shops by Toyota number (`published` in `blender/weights.json`). Makers agree within 5 to 10%. Shops may weigh the box: they're 5 to 20% high, and a few are plainly wrong (a front hub of 0.64 kg).
-- **toyotapartsdeal.com has an `Item Weight` for about half of its Prius v parts**, on its pages by kind (`oem-2012-toyota-prius_v-exhaust_pipe.html`). It's in the page itself, so `curl` will do.
-- **Never thin a wall to hit a weight.** A wrong weight says to look for a room, a wall, or a material that you got wrong.
-- **A block that nobody opens** (a motor, a computer) may stay solid. Then its weight here means nothing.
+- **What's printed or painted on a part** (letters on a tire, the black rim of a window) needs a rule in `weights.json`: `coats`, or `wall` 0. Without one, the letters of four tires weighed 54 kg.
+- **`paint-black` counts as steel.** Black paint on plastic, foam, or rubber needs a rule in `parts` there, or a material of its own.
+- **A published weight** comes from makers and shops by Toyota number (`published` in `blender/weights.json`). Makers agree within 5 to 10%.
+- **`go run ./cmd/source weights` asks toyotapartsdeal.com for each of our numbers**: 9 of 10 pages say a weight. **It has the box in it.** Under 1 kg it only says what the part weighs at most (a valve's seat of 5 g comes as 180 g), above that it's 0 to 25% high. Some are plainly wrong (a fan of 6.2 kg, a front hub of 0.64). So where the shop and we differ more than 2.5 times, it's listed, and nobody wins.
+- **Without a published weight**, `blender/sane.mjs` says what can't be right: a wall that nobody makes, a trim of steel, or far off others of its kind, material, and size. `parts check` prints the worst, and never fails over it.
+- **Never thin a wall or change a density to hit a weight.** A wrong weight says to look for a room, a wall, a material, or a size that you got wrong.
+- **A block that nobody opens** (a motor, a computer) may stay solid. Then its weight here means nothing, and a published one has to say it.
+- **A new material needs a density** in `weights.json`. `parts check` fails without one.
 
 ## Does it balance?
 

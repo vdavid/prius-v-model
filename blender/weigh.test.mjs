@@ -70,3 +70,23 @@ test('a sheet with two skins and open edges weighs its drawn thickness, once', (
 	near(weigh(folded, {}, DATA).kg, 0.3 * 0.3 * 2 * 7.85, 0.05);
 	assert.equal(backed(box([0, 0, 0], [300, 300, 200], { without: [1, 2, 3] }), bodies(box([0, 0, 0], [300, 300, 200], { without: [1, 2, 3] }))[0]).share, 0);
 });
+test('a block turns as hard as its formula says, wherever it stands, and a hollow one is harder to turn for its weight', () => {
+	const { kg, spread } = weigh(box([1000, 0, 0], [1100, 200, 300]), {}, DATA);
+	[100, 200, 300].forEach((side, k) => near(spread[k], (kg * side ** 2) / 12, 1e-3 * spread[k]));
+	spread.slice(3).forEach((v) => near(v, 0, 1));
+	const full = weigh(box([0, 0, 0], [100, 100, 100]), {}, DATA), shell = weigh(join(box([0, 0, 0], [100, 100, 100]), box([2, 2, 2], [98, 98, 98], { inward: true })), {}, DATA);
+	near(shell.spread[0], ((1e6 * 100 ** 2 - 96 ** 5) / 12) * 7.85e-6, 1);
+	assert.ok(shell.spread[0] / shell.kg > 1.5 * (full.spread[0] / full.kg));
+});
+test('two halves turn as hard as the whole, and a thin sheet like a plate', () => {
+	const whole = weigh(box([0, 0, 0], [200, 100, 100]), {}, DATA), halves = weigh(join(box([0, 0, 0], [99, 100, 100]), box([99.05, 0, 0], [200, 100, 100])), {}, DATA);
+	whole.spread.forEach((v, k) => near(halves.spread[k], v, whole.spread[0] * 1e-2));
+	const plate = weigh(box([0, 0, 0], [100, 100, 100], { without: [1, 2, 3, 4, 5] }), {}, DATA);
+	near(plate.spread[1], (plate.kg * 100 ** 2) / 12, 1e-6 * 1e3);
+	near(plate.spread[0], 0);
+});
+test("a pane whose two faces aren't joined weighs its thickness once, and a panel far behind another keeps its own wall", () => {
+	const faces = (gap) => join(box([0, 0, 0], [300, 300, gap], { without: [0, 1, 2, 3, 4] }), box([0, 0, 0], [300, 300, gap], { without: [0, 1, 2, 3, 5] }));
+	near(weigh(faces(1.4), {}, DATA).kg, 0.3 * 0.3 * 1.4 * 7.85, 1e-3);
+	near(weigh(faces(5), {}, DATA).kg, 2 * 0.3 * 0.3 * 7.85, 1e-3);
+});

@@ -66,9 +66,13 @@
 		{ "match": ["radiator", "condenser", "evaporator", "heater-core", "inverter-radiator"], "density": 2.7, "wall": 0.25, "why": "Fins are foil of about 0.1 mm, and tubes 0.2 to 0.3" },
 		{ "match": "cell-*", "density": 2.1, "why": "A lithium cell with its inside, not solid aluminum" },
 		{ "match": "oil-filter", "density": 3, "wall": 0.5, "why": "A can with paper in it" },
+		{ "match": [ "tire-summer*", "tire-winter*" ], "wall": 0, "why": "Its open sheets are letters and dark strips on the rubber, without a weight of their own" },
+		{ "match": [ "windshield", "rear-window", "quarter-window-*" ], "coats": [ "plastic-black" ], "why": "The black rim is baked onto the glass" },
+		{ "match": "hood", "density": 2.7, "wall": 1, "most": 3, "why": "Aluminum, as docs/oddities.md says: a magnet doesn't hold. Outer sheets of it are about 1 mm" },
 		{ "match": "brake-tank-cap", "material": "plastic-black" }
 	],
 	"published": [
+		{ "part": [ "tire" ], "kg": [ 9.07, 9.82 ], "source": "tiresize-t005 check24-t005", "why": "Bridgestone Turanza T005 205/60R16 92H: 20 lb, and 9.823 kg" },
 		{ "part": [ "front-pipe" ], "kg": [ 5.5, 5.7 ], "source": "toyotapartsdeal", "why": "17410-37550 and -37551, which this car's -37553 replaces" },
 		{ "part": [ "tail-pipe" ], "kg": 5.49, "source": "toyotapartsdeal" },
 		{ "part": [ "exhaust-manifold" ], "kg": 3.31, "source": "toyotapartsdeal" },
@@ -121,6 +125,33 @@
 		{ "part": [ "generator-stator" ], "kg": 8.6, "source": "ornl-2010-prius" },
 		{ "part": [ "generator-rotor" ], "kg": 3.9, "source": "ornl-2010-prius" }
 	],
+	"metal": [ "timing-cover", "head-cover", "cowl-tray", "inverter-tray", "inverter-lid", "battery-12v-tray", "transaxle-coolant-cover-motor", "exhaust-manifold-gasket", "battery-left-cover", "fuel-pump-cover", "license-plate" ],
+	"like": { "wheel-winter": "wheel-summer", "tire-winter": "tire" },
+	"budget": {
+		"why": "What each system of a 2010 Toyota Venza weighs (1,711 kg, taken apart by FEV for the EPA; the table is in inl-14-33863, p71 to 73, the bare body in lotus-venza-slides, p49). `like` scales it to this car: 0.88, as both cars' weights without their drives, unless `expect` has something better, in kg",
+		"like": 0.88,
+		"systems": [
+			{ "name": "Bare body: frame, floor, roof, and sides", "assemblies": [ "body-shell" ], "parts": [ "roof-panel", "side-panel" ], "venza": 382.5 },
+			{ "name": "Hood, fenders, doors, and tailgate, without glass and linings", "assemblies": [ "body", "doors", "tailgate" ], "venza": 124.4, "why": "Venza: 143 with its fenders, locks, and hinges, less 13.3 for linings and 5 for locks. This hood is aluminum" },
+			{ "name": "Bumper beams, brackets, and seals outside", "assemblies": [ "outside-fittings", "license-plates", "door-labels" ], "venza": 31.2, "why": "Bumpers 17.9, trim outside 13.4" },
+			{ "name": "Glass", "assemblies": [ "glass" ], "parts": [ "front-door-window", "rear-door-window", "front-door-glass", "rear-door-glass" ], "venza": 48.0 },
+			{ "name": "Seats", "assemblies": [ "front-seats", "middle-row", "rear-row" ], "expect": [ 85, 115 ], "why": "Venza: 92.6 with five seats. This car has seven" },
+			{ "name": "Dashboard, console, and computers", "assemblies": [ "dashboard", "console", "computers" ], "venza": 43.4 },
+			{ "name": "Linings, carpets, and load floor", "assemblies": [ "cabin-trim", "load-floor" ], "venza": 69.7, "why": "Trim 65.2, sound and heat 4.5. With pads, airbags at the roof aren't in it" },
+			{ "name": "Climate", "assemblies": [ "climate-bay", "climate-cabin", "climate-ducts" ], "expect": [ 20, 28 ], "why": "Venza: 15.7 without its compressor and condenser, which weigh 5.6 and 2.5 here" },
+			{ "name": "Suspension, steering, subframe, rear axle, and drive shafts", "assemblies": [ "steering-and-suspension" ], "venza": 186, "why": "Venza: 24.2 steering, 43.7 subframes, 32.9 front, 23.6 rear, 42.9 struts, and 18.7 half shafts" },
+			{ "name": "Wheels, tires, and brakes", "assemblies": [ "brakes-and-wheels", "floor-cable", "pedals", "brake-lines" ], "expect": [ 155, 190 ], "why": "Wheels and tires are published for this car: 74. Venza's brakes: 86.7" },
+			{ "name": "Engine with what's on it", "assemblies": [ "engine-core", "engine-outside", "oil", "spark-plug-area", "intake", "sensors", "engine-mounts" ], "expect": [ 105, 130 ], "why": "97 for the engine by one website, and its mounts, air filter, and covers" },
+			{ "name": "Cooling", "assemblies": [ "cooling" ], "venza": 14.1 },
+			{ "name": "Transaxle", "assemblies": [ "transaxle" ], "expect": [ 83, 91 ], "why": "88 to 92 with 3 of fluid by Toyota and Weber" },
+			{ "name": "Hybrid battery and inverter", "assemblies": [ "hybrid-battery", "battery-cooling", "inverter" ], "expect": [ 48, 58 ], "why": "Both are published" },
+			{ "name": "Exhaust", "assemblies": [ "exhaust" ], "venza": 26.6 },
+			{ "name": "Fuel tank and lines", "assemblies": [ "fuel" ], "expect": [ 10, 18 ], "why": "Venza: 24.3 with a tank of steel. This one is plastic" },
+			{ "name": "12 V battery, wires, lamps, wipers, and small things", "assemblies": [ "battery-12v", "wiring", "bay-electrics-and-fluids", "lamps", "small-lamps", "rear-wiper", "washer-lines", "steering-wheel" ], "expect": [ 55, 75 ], "why": "Battery 13, wires 24, lamps 10, wipers and washers 6 in a Venza, steering wheel 3, and the brake booster" },
+			{ "name": "Covers below", "assemblies": [ "under-covers" ], "expect": [ 6, 12 ], "why": "By eye" },
+			{ "name": "Fluids", "assemblies": [ "fluids" ], "expect": [ 49, 52 ], "why": "Fuel, coolants, and oils, by their volumes" }
+		]
+	},
 	"car": {
 		"curb": [1495, 1565],
 		"front": [0.59, 0.6],

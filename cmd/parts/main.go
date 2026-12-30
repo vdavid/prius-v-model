@@ -181,6 +181,7 @@ func runCheck(args []string) error {
 	fs := flag.NewFlagSet("check", flag.ExitOnError)
 	dir := fs.String("dir", "parts", "where the list is")
 	path := fs.String("db", "private/catalog.sqlite", "the catalog's database, to compare part numbers with when it's there")
+	allMasses := fs.Bool("masses", false, "show each mass that looks wrong")
 	importsDir := fs.String("imports", "imports", "where the records of borrowed shapes are")
 	if err := fs.Parse(args); err != nil {
 		return err
@@ -216,8 +217,26 @@ func runCheck(args []string) error {
 	book, wrong := why.Load(filepath.Join(*importsDir, "../why"))
 	problems = append(problems, wrong...)
 	problems = append(problems, book.Check(list, why.Folders(filepath.Join(*importsDir, "..")))...)
+	lacking, err := partslist.CheckDensities(filepath.Join(*importsDir, "../materials/materials.json"), filepath.Join(*importsDir, "../blender/weights.json"))
+	if err != nil {
+		return err
+	}
+	problems = append(problems, lacking...)
 	for _, p := range problems {
 		fmt.Fprintln(os.Stderr, p)
+	}
+	masses, err := partslist.ReadMasses(filepath.Join(*dir, "generated/masses.json"))
+	if err != nil {
+		return err
+	}
+	if warnings := list.MassWarnings(masses); len(warnings) > 0 {
+		fmt.Printf("%d masses look wrong, the worst first (-masses for all, docs/weights.md for more):\n", len(warnings))
+		if !*allMasses {
+			warnings = warnings[:min(5, len(warnings))]
+		}
+		for _, w := range warnings {
+			fmt.Println("  " + w)
+		}
 	}
 	if len(problems) > 0 {
 		return fmt.Errorf("%d problems", len(problems))

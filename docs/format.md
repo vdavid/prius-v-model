@@ -48,6 +48,18 @@ One fact has one home. The others link to it, or name the part's id.
 - `missing`: what's wrong or unknown, and what to measure or look up to make it better. A `rough` part has to say it.
 - `motion` and `removal`: below.
 
+## Masses
+
+`parts/generated/masses.json` has every part's mass. `node blender/weigh.mjs` writes it, never by hand, and `parts/<system>.json` has none of it.
+
+- **`parts`**, by id: `kg` for one of `count`, `basis`, `error` (a share, 0.3 is ± 30%), `source` when published, and `at`, the middle of all of them together in the car, in m. `missing`: it isn't drawn. `sum`: it's made of other parts, which count for themselves, so never add it. `alike`: taken from that part.
+- **`nodes`**, by name: `kg`, `center` in m from the node's origin, and `inertia` around that center, `[xx, yy, zz, xy, xz, yz]` in kg·m², all in the node's own axes. That's what a physics engine takes: `xy`, `xz`, and `yz` are the tensor's own entries, with their minus in them. A right side's node is the left's, mirrored with it.
+- **`moving`**, by the node that a joint moves: the same for all that hangs on it, at rest, as one rigid body. A wheel with its tire, a door with its glass and lock. **Take this one for a body that moves as a whole.** What moves again within it, such as a window in its door, is in both.
+- **`basis`**, best first: `published` (its own number's weight), `whole` (its share of a unit whose weight is published, by our volumes), `closed` (volume times density), `hollowed` (drawn solid, so we take the usual wall of its material), `sheet` (area times a usual wall), and `kind` (not drawn: the middle of its family).
+- Where a published weight set the mass, center and inertia still come from our shape, scaled.
+- **How sure is a center?** As sure as the part's `place`. The error above is only about its mass.
+- `warnings`: what can't be right. `parts check` prints the worst, and `check -masses` all.
+
 ## Grades
 
 How true a part's 3D shape is, and what it takes to claim it. When in doubt, take the lower one. The place in the car isn't part of the grade: that has `place`, and doubts about it go into `missing`.

@@ -31,7 +31,7 @@ A parts list and a 3D model of a 2019 Toyota Prius Plus (ZVW40, seven seats, lit
 - [docs/imports.md](docs/imports.md): CAD files and scans by others: what we have, their licenses, and how they get into the model
 - [docs/leaks.md](docs/leaks.md): where fluids and air leak out or get stuck in the model, written by `blender/leaks.mjs`
 - [docs/rain.md](docs/rain.md): where rain stands in the model, gets in, and runs out, written by `blender/rain.mjs`
-- [docs/weights.md](docs/weights.md): what each part and the car weigh against published weights, written by `blender/weigh.mjs`
+- [docs/weights.md](docs/weights.md): what each part and the car weigh against published weights, written by `blender/weigh.mjs`. **Masses for physics are in `parts/generated/masses.json`**: [docs/format.md](docs/format.md), "Masses"
 - [docs/balance.md](docs/balance.md), [docs/small-tests.md](docs/small-tests.md): weight on the wheels, springs, the tailgate's struts, air to the radiators, and chains
 - [docs/fasteners.md](docs/fasteners.md): what a bolt's number says
 - [docs/catalog-db.md](docs/catalog-db.md): the private database

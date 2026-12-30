@@ -119,7 +119,7 @@ function outward(piece) {
 
 /**
  * Every piece of these assemblies in the car's millimeters: `{ name, assembly, bolt, points, faces, materials: [{ name, from (in faces) }] }`. The right
- * side's names end in `@right`. A hybrid part has `hybrid: true`. With `drawn`, what the build drew for it comes along as `drawn: true`.
+ * side's names end in `@right`. `place`: the matrix of the part's own node in the car, in mm, `above`: the names from it up to the root, and `places`: the matrix of each of those. A hybrid part has `hybrid: true`. With `drawn`, what the build drew for it comes along as `drawn: true`.
  */
 export async function solids(names, joints = {}, { drawn = false } = {}) {
 	const files = new Map();
@@ -188,6 +188,11 @@ export async function solids(names, joints = {}, { drawn = false } = {}) {
 		for (const right of [false, true]) {
 			if (right ? !corner || side === 'left' : corner && side === 'right') continue;
 			const piece = { name: right ? `${title}@right` : title, assembly, bolt: !!shape, ...(line.some((one) => one.getExtras().hybrid && one.getName() === title) && { hybrid: true }), points: [], faces: [] };
+			const own = line.find((one) => one.getName() === title.replace(/^look-/, '')) ?? line.find((one) => one.getName());
+			const inCar = (node) => world(node, right, caches[+right]).map((v, k) => (k > 11 && k < 15 ? v * 1000 + (PLACED[assembly]?.[k - 12] ?? 0) : v));
+			piece.place = inCar(own);
+			piece.above = line.map((one) => one.getName()).filter(Boolean);
+			piece.places = Object.fromEntries(line.filter((one) => one.getName()).map((one) => [one.getName(), inCar(one)]));
 			if (shape) {
 				// As in factory/attach.mjs: a library part is the same one on both sides.
 				const m = world(node, right, caches[+right]);

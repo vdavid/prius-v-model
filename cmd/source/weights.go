@@ -127,6 +127,16 @@ func writeWeights() error {
 	if err != nil {
 		return err
 	}
+	ids, err := numbersOf("parts")
+	if err != nil {
+		return err
+	}
+	ours := map[string]bool{}
+	for _, n := range ids {
+		ours[n] = true
+	}
+	// Only our own parts' go into the repo.
+	public := []string{}
 	var out bytes.Buffer
 	found := 0
 	for _, file := range files {
@@ -139,13 +149,20 @@ func writeWeights() error {
 			continue
 		}
 		found++
+		if number := strings.TrimSuffix(filepath.Base(file), ".html"); ours[number] {
+			public = append(public, fmt.Sprintf("\t\t%q: %.2f", number, kg))
+		}
 		text := make([]string, len(sides))
 		for i, v := range sides {
 			text[i] = strconv.Itoa(int(v + 0.5))
 		}
 		fmt.Fprintf(&out, "%s\t%.3f\t%s\n", strings.TrimSuffix(filepath.Base(file), ".html"), kg, strings.Join(text, "x"))
 	}
-	fmt.Printf("%d of %d pages say a weight: private/sizes/weights/found.tsv\n", found, len(files))
+	fmt.Printf("%d of %d pages say a weight: private/sizes/weights/found.tsv. %d are our parts': blender/dealer.json\n", found, len(files), len(public))
+	text := fmt.Sprintf("{\n\t\"about\": \"What toyotapartsdeal.com says that our parts weigh, in kg, by number. Written by `go run ./cmd/source weights`, never by hand.\",\n\t\"kg\": {\n%s\n\t}\n}\n", strings.Join(public, ",\n"))
+	if err := os.WriteFile("blender/dealer.json", []byte(text), 0o644); err != nil {
+		return err
+	}
 	return os.WriteFile("private/sizes/weights/found.tsv", out.Bytes(), 0o644)
 }
 
