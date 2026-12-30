@@ -91,5 +91,35 @@
     "used": false,
     "why": "Not as a piece in shapes.json. The outside's shape between our photos' lines: assemblies/body/fit/form.py. What's made from it is in private/models only. Our own skins took depths at a few hundred places from it, in fit/sections.json",
     "sha256": "9aa875e4724f3a25f86643d99128fc39898fdfb03e9ca470cc756eb0dbdbc3d7"
+  },
+  "ai-trellis": {
+    "title": "Three parts that Microsoft’s TRELLIS-image-large made up from photos",
+    "link": "https://huggingface.co/microsoft/TRELLIS-image-large",
+    "author": "Generated here, 2026-12-30. Model by Microsoft, run by vinayapathak/trellis-mac-mps at f7c175a",
+    "license": "Weights and code are MIT. The photos they were made from belong to shops, who gave no license",
+    "may_share": "unclear",
+    "ask": "The shops, and David: results stay private until he decides",
+    "fetched": "2026-12-30",
+    "file": "results.zip",
+    "kind": "generated, not measured. Cleaned, 150,000 triangles each, scaled to one known length",
+    "shows": "Front caliper, throttle body, inverter. Photos: front-caliper-used-1 to -4 in brakes-and-wheels, throttle-a-1, -a-2, -b-1, -b-2 in intake, and five of g9200-29015 in inverter, whose sources.txt name their shops",
+    "used": false,
+    "why": "Melted, and features at wrong places: docs/imports.md, \"Shapes made from photos\"",
+    "sha256": "da290311f48ad6b88c8da9edb3557d42dcc2995031e9c6aa217e3b7822abb264"
+  },
+  "ai-triposg": {
+    "title": "Three parts that VAST’s TripoSG made up from one photo each",
+    "link": "https://huggingface.co/VAST-AI/TripoSG",
+    "author": "Generated here, 2026-12-30. Model by VAST-AI, code VAST-AI-Research/TripoSG at a2fce33",
+    "license": "Weights and code are MIT. The photos they were made from belong to shops, who gave no license",
+    "may_share": "unclear",
+    "ask": "The shops, and David: results stay private until he decides",
+    "fetched": "2026-12-30",
+    "file": "results.zip",
+    "kind": "generated, not measured. Cleaned, 150,000 triangles each, scaled to one known length",
+    "shows": "Front caliper, throttle body, inverter. Photos: front-caliper-used-3 in brakes-and-wheels, throttle-a-1 in intake, and g9200-29015-…f99d in inverter, whose sources.txt name their shops",
+    "used": false,
+    "why": "Good on the side in the photo, made up on the others: docs/imports.md, \"Shapes made from photos\"",
+    "sha256": "87e135c63d9813375f9aa70c090130acde7f056eada9a23a9dfbde955b444a2c"
   }
 }

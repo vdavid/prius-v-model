@@ -37,6 +37,27 @@ CAD files and scans by others, how they get into the model, and how the repo sta
 
 - **A whole Prius v of 2012**, from Sketchfab: the surface between our photos' lines, and the car in the app. Its page says CC BY 4.0, but it looks like a commercial model that someone else uploaded: exported in 2011, with Russian names for its pieces. So it's `unclear`, and what's made from it stays in `private/`. How it's used: [the body](../assemblies/body/CLAUDE.md).
 
+## Shapes made from photos
+
+**Tried on 2026-12-30, and there's no tool for it, on purpose**: image-to-3D models draw a likely part, and ours are closer to the real one. Three parts, on the M1, at one known length each. Pictures: `private/compare/ai-shapes/`. Results and scripts: `private/imports/ai-trellis/` and `ai-triposg/`.
+
+- **Inverter, against the laser scan** (mean distance from the scan to the shape, outsides only): ours 4.7 mm, with 74% within 5 mm. TRELLIS from five photos: 7.3, 8.2, and 9.5 mm in three runs, 32 to 39% within 5 mm. One run put the big connector on the wrong end, though a photo showed it. TripoSG from one photo: 15.4 mm, 18% within 5 mm, since what it made up sticks out and spoils the scale. With the best scale it's still 8.6.
+- **Throttle, against its maker's 82 × 125 × 149 mm**, scaled to 149: TRELLIS 100 × 134, and it merged two views into a throttle with two motor covers. TripoSG 118 × 142.
+- **Front caliper**: nothing exact to compare with. TRELLIS melted it, and in a second run laid it out differently. TripoSG's photographed side looks better than ours, with the bracket's steps and bosses at the right places. Behind it there's no claw, but a second cylinder.
+- **The mesh**: one lump per part, so nothing moves or comes off. 0.7 to 4.2 million triangles, and 400 to 1,000 loose crumbs. Edges are round, bolts are knobs, flat faces wave. TripoSG's are crisp where the photo shows them.
+- **Time**: 3.5 to 4.5 minutes a run for TRELLIS, 5 to 8 for TripoSG. Lining a result up with a reference and checking it takes longer than that.
+- **Not ruled out**: nobody has compared the Mac port of TRELLIS with the original on CUDA, so part of the melting may be the port's.
+
+**What it's good for**: at most, seeing the relief of the photographed side from other angles before you draw it, on a cast part with one good photo. Never take a size from it, or a side that no photo shows.
+
+**The models**: TRELLIS-image-large (MIT, takes several photos) and TripoSG (MIT, one photo) have weights as safetensors on their makers' pages and need only DINOv2 (Apache). Left out:
+
+- **TRELLIS.2, Pixal3D, BLIP-3D**: newer and likely better, but they need Meta's DINOv3, which is behind a license that David would have to accept at [its page](https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m). BLIP-3D is also non-commercial. **If anyone tries this again, try Pixal3D's multi-view model** (MIT): it takes each photo's camera, and we have fitted cameras for many. `raven38/pixal3d.cpp` says that it runs it on Metal.
+- **Hunyuan3D-2mv**: its license excludes the EU, results too.
+- **SAM 3D Objects**: behind a gate too. **Direct3D-S2**: pickled weights, one photo. **Step1X-3D**: one photo, about 27 GB of CUDA memory.
+
+**Cutting a part out of its photo works well** without any download: macOS's own model, `private/imports/ai-triposg/cut.swift`. It took 15 of 16 photos cleanly.
+
 ## Looked at, and left
 
 - **[BoltWiki](https://boltwiki.com/3d)** (483 parts of a "2011 Corolla 2ZR-FE"): **generated, don't use.** Its own page says that outsides nobody measured are "CAD envelopes" that mate with 0.00 mm. Bores are 87.5 mm apart, as they should be, since what a manual states is right. The rest is made up: the fuel tank is 293 x 195 x 310 mm, so 18 liters at most, in a car that has 50. It also blocks fetchers.
