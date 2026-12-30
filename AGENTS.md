@@ -21,6 +21,7 @@ A parts list and a 3D model of a 2019 Toyota Prius Plus (ZVW40, seven seats, lit
 - [docs/questions-for-toyota-tech.md](docs/questions-for-toyota-tech.md): what to look up if David ever buys a day at Toyota's site
 - [docs/this-car.md](docs/this-car.md): exactly which car it is: equipment, wheels, replaced parts, what's still open
 - [docs/findings.md](docs/findings.md): how much there is, how exact it can get, and what's special about this model
+- [docs/course.md](docs/course.md): the course that will teach this car on the model, for when the model is done
 - [docs/sources.md](docs/sources.md), [docs/measurements/](docs/measurements/): technical documents and the numbers from them
 - [docs/scans.md](docs/scans.md): measuring in a 3D scan of a car
 - [docs/part-sizes.md](docs/part-sizes.md): sizes by part number

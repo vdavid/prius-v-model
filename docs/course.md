@@ -2,6 +2,14 @@
 
 A plan for learning this car on the model: from what makes it a Prius down to why a notch is where it is. Written on 2026-12-30. **No app and no finished lessons yet.** The version for people, with two lessons worked out, is `private/course/index.html`. Open decisions are at the end.
 
+## Decided by David on 2026-12-30
+
+- **The outline stands.** He likes it as it is.
+- **Build it after the model is done.** Until then, only keep the marks below true.
+- **Every lesson gets something to play with**, so that it's fun: parts from the 3D model that he turns, takes apart, or cuts open come first. A 2D drawing is fine where it explains a thing better, best if it moves too. Fun comes from handling the thing, and not from points (see the rules).
+- **Good starts that exist**: the gear set in the page's sample lesson, the films of the planetary gears (`blender/planetary-film.mjs`), and the fluid films (`blender/leaks.mjs --video`).
+- **Open**: where it lives, Anki or not, which unit is first, and the children's language. The page has a recommendation for each.
+
 ## Rules for a lesson
 
 - **One learner**: the owner, an engineer and no mechanic. Real numbers, and no points, streaks, badges, or mascots.
