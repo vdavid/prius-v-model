@@ -7,8 +7,6 @@
  */
 import type { Frame, Spot } from './types';
 
-/** So many drops fill a cube. */
-export const FULL = 8;
 /** Where water on a cube's floor goes next: along x, along z, or nowhere since it stands in a hollow. */
 const WAYS = { NONE: 0, LEFT: 1, RIGHT: 2, BACK: 3, FRONT: 4, UP: 5, DOWN: 6, HOLLOW: 8 };
 /** How fast water runs along a surface, and how fast rain falls, in m/s. */
@@ -123,6 +121,8 @@ export interface Rainfall {
 
 export class Water {
 	readonly frame: Frame;
+	/** So many drops fill a cube. */
+	readonly full: number;
 	/** Milliliters in a drop. */
 	readonly ml: number;
 	/** Seconds that one tick stands for. */
@@ -155,6 +155,8 @@ export class Water {
 	/** Ran off, and fell past without touching anything. */
 	gone = 0;
 	missed = 0;
+	/** There's more water than it can follow, so no more comes. */
+	crowded = false;
 	/** Drops that got into a place that should stay dry, by place. */
 	readonly inside: number[];
 	#owed = 0;
@@ -167,12 +169,20 @@ export class Water {
 			most = 60000,
 			gone = -Infinity,
 			dry = [],
-			seed = 1
-		}: { most?: number; gone?: number; dry?: { box: [Spot, Spot] }[]; seed?: number } = {}
+			seed = 1,
+			full = 8
+		}: {
+			full?: number;
+			most?: number;
+			gone?: number;
+			dry?: { box: [Spot, Spot] }[];
+			seed?: number;
+		} = {}
 	) {
 		this.frame = frame;
 		this.#size = kind.length;
-		this.ml = frame.h ** 3 / FULL / 1000;
+		this.full = full;
+		this.ml = frame.h ** 3 / full / 1000;
 		this.tick = frame.h / 1000 / RUN;
 		this.#kind = kind;
 		this.#way = waysOut(frame, kind);
@@ -199,10 +209,9 @@ export class Water {
 	index(p: Spot) {
 		const [x, y, z] = this.#at(p);
 		const [nx, ny, nz] = this.frame.n;
-		return x < 0 || y < 0 || z < 0 || x >= nx || y >= ny || z >= nz
-			? -1
-			: x + nx * (y + ny * z);
+		return x < 0 || y < 0 || z < 0 || x >= nx || y >= ny || z >= nz ? -1 : x + nx * (y + ny * z);
 	}
+	/** On the car, and still in the air. */
 	get on() {
 		return this.#most - this.#frees;
 	}
@@ -229,7 +238,7 @@ export class Water {
 		for (let far = 1; far < 12; far++)
 			for (const step of steps) {
 				const j = i + step * far;
-				if (j >= 0 && j < this.#size && !this.#kind[j] && this.#many[j] < FULL) return j;
+				if (j >= 0 && j < this.#size && !this.#kind[j] && this.#many[j] < this.full) return j;
 			}
 		return -1;
 	}
@@ -261,7 +270,8 @@ export class Water {
 		this.#drop(k);
 	}
 	#new(i: number, what: number, speed: number) {
-		if (!this.#frees) return -1;
+		this.crowded = !this.#frees;
+		if (this.crowded) return -1;
 		const k = this.#free[--this.#frees];
 		if (k >= this.high) this.high = k + 1;
 		this.poured++;
@@ -322,7 +332,7 @@ export class Water {
 				const r = (Math.sqrt(random()) * hose.wide) / 2;
 				i = this.index([hose.at[0] + r * Math.cos(a), hose.at[1], hose.at[2] + r * Math.sin(a)]);
 			} else i = line!.cubes[Math.floor(random() * line!.cubes.length)];
-			if (i < 0 || this.#kind[i] || this.#many[i] >= FULL) continue;
+			if (i < 0 || this.#kind[i] || this.#many[i] >= this.full) continue;
 			if (this.#new(i, LANDED, 0.5) < 0) break;
 			this.#owed--;
 		}
@@ -334,6 +344,7 @@ export class Water {
 		const [nx, ny, nz] = n;
 		const sy = nx;
 		const sz = nx * ny;
+		const FULL = this.full;
 		const kind = this.#kind;
 		const many = this.#many;
 		const faster = (G * this.tick * this.tick * 1000) / this.frame.h;
@@ -395,7 +406,7 @@ export class Water {
 				else continue;
 				// The row below the lowest one would be another layer's highest.
 				let row = ((i / nx) | 0) % ny;
-				while (steps-- && row && !kind[i - sy] && many[i - sy] < FULL) (i -= sy), row--;
+				while (steps-- && row && !kind[i - sy] && many[i - sy] < FULL) ((i -= sy), row--);
 				many[i]++;
 				this.cube[k] = i;
 				this.#tired[k] = 0;
@@ -436,14 +447,14 @@ export class Water {
 			if (landed) break;
 			const y = ((i / nx) | 0) % ny;
 			if (!y || y <= this.#gone) return this.#miss(k);
-			if (kind[i - nx] || this.#many[i - nx] >= FULL) landed = true;
+			if (kind[i - nx] || this.#many[i - nx] >= this.full) landed = true;
 			else i -= nx;
 		}
 		this.cube[k] = i;
 		if (!landed) return;
 		// Where it's full, it goes on top.
-		while (this.#many[i] >= FULL && i + nx < this.#size && !kind[i + nx]) i += nx;
-		if (this.#many[i] >= FULL) return this.#end(k);
+		while (this.#many[i] >= this.full && i + nx < this.#size && !kind[i + nx]) i += nx;
+		if (this.#many[i] >= this.full) return this.#end(k);
 		this.what[k] |= LANDED;
 		this.#speed[k] = 0;
 		this.#enter(k, i);
@@ -456,7 +467,8 @@ export class Water {
 		const y = ((i / nx) | 0) % ny;
 		for (let one = 0; one < this.#dry.length; one++) {
 			const { from, to } = this.#dry[one];
-			if (x < from[0] || x > to[0] || y < from[1] || y > to[1] || z < from[2] || z > to[2]) continue;
+			if (x < from[0] || x > to[0] || y < from[1] || y > to[1] || z < from[2] || z > to[2])
+				continue;
 			this.what[k] |= INSIDE;
 			this.inside[one]++;
 			return;

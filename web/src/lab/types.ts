@@ -18,7 +18,8 @@ export interface RainFound {
 }
 /** The same for a loop, from docs/leaks.md. */
 export interface LoopFound {
-	liters?: number;
+	/** Liters, with its tank at its mark. */
+	full?: number;
 	published?: string;
 	leaks: { wide: number; at: Spot; between: string[] }[];
 	air?: string;
@@ -35,6 +36,9 @@ export interface SpringFound {
 export interface BalanceFound {
 	curb: [number, number];
 	front: [number, number];
+	/** The most that the car and one axle may carry, in kg. */
+	most: number;
+	axle: number;
 	/** Of the weight's middle, in mm above the ground. */
 	high: number;
 	springs: { front: SpringFound; rear: SpringFound };

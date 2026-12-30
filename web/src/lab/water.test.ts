@@ -16,7 +16,14 @@ const sums = (water: Water) => water.on + water.gone + water.missed;
 const shell = (a: number) => a >= 8 && a <= 22;
 const room = (x: number, y: number, z: number) =>
 	shell(x) && shell(y) && shell(z) && [x, y, z].some((v) => v === 8 || v === 22);
-const ROOM = [{ box: [[95, 95, 95], [215, 215, 215]] as [Spot, Spot] }];
+const ROOM = [
+	{
+		box: [
+			[95, 95, 95],
+			[215, 215, 215]
+		] as [Spot, Spot]
+	}
+];
 
 test('its hollows are those of blender/flow.mjs', () => {
 	let seed = 7;
@@ -38,7 +45,11 @@ test('its hollows are those of blender/flow.mjs', () => {
 });
 test('no water is lost, with wind, a hollow, and walls that change', () => {
 	const cup = (x: number, y: number, z: number) =>
-		x > 5 && x < 25 && z > 5 && z < 25 && (y === 5 || (y > 5 && y < 9 && (x === 6 || x === 24 || z === 6 || z === 24)));
+		x > 5 &&
+		x < 25 &&
+		z > 5 &&
+		z < 25 &&
+		(y === 5 || (y > 5 && y < 9 && (x === 6 || x === 24 || z === 6 || z === 24)));
 	const { frame, kind } = box([30, 30, 30], cup);
 	const water = new Water(frame, kind, { most: 20000 });
 	for (let k = 0; k < 1500; k++) {
@@ -55,7 +66,11 @@ test('no water is lost, with wind, a hollow, and walls that change', () => {
 });
 test('a cup fills to its rim, and what’s more runs off', () => {
 	const cup = (x: number, y: number, z: number) =>
-		x >= 8 && x <= 16 && z >= 8 && z <= 16 && (y === 4 || (y > 4 && y < 8 && (x === 8 || x === 16 || z === 8 || z === 16)));
+		x >= 8 &&
+		x <= 16 &&
+		z >= 8 &&
+		z <= 16 &&
+		(y === 4 || (y > 4 && y < 8 && (x === 8 || x === 16 || z === 8 || z === 16)));
 	const { frame, kind } = box([25, 25, 25], cup);
 	const water = new Water(frame, kind);
 	for (let k = 0; k < 4000; k++) {

@@ -10,6 +10,7 @@ pnpm check && pnpm test     # types, and the data that the build made
 pnpm progress               # counts against the private catalog, into progress.json. After `parts status` changed
 pnpm gallery                # fills the private gallery. After pictures were made: docs/workflow.md
 pnpm films [id]             # web copies of private/videos/. Git keeps each version, so not for every small change
+pnpm contacts [joint]       # the lab's contacts, a few minutes each, with Blender. After doors, seats, or suspension changed
 pnpm icons                  # after adding a name in scripts/icons.mjs
 ```
 
@@ -57,6 +58,18 @@ How it hangs together, as in `blender/seen.mjs`: joins.json, then `right.mjs` fo
 - **Every way through has to stay fair**: `pilot.ts` drives by itself, and the tests fail when it hits something. In the console, `drive.auto(true)` lets it drive, `drive.run(60)` skips a minute, and `drive.again(5)` starts road number 5.
 - The wheels stay on the road while the body leans, by the suspension's own joints. `pnpm smoke` checks their height.
 - Simplified: two wheels instead of four, no sliding around, one real light (the headlights), and no shadows from them.
+
+## The lab: `src/lab/`, `src/pages/lab/`
+
+The project's own tests to play with. Each view says what it is (`View.svelte`): **live, simplified** is computed in the browser, **recorded** is a test's result played back, with one line on what it leaves out. Never let a live view claim to be a result.
+
+- **`prepare/lab.ts`** runs `blender/rain.mjs` and `blender/leaks.mjs` at build time and packs their cubes, about 2 MB. They stay in `.cache-lab/` until a model or a test changes. A test that fails leaves its view without water, with a warning in the build, and never stops it. It needs `pnpm install` in `blender/` once. It also reads what the tests found from `docs/{rain,leaks,balance}.md`: **another sentence there needs another pattern here**. Until then the view goes without, and the build warns.
+- **`water.ts`** (in `rain.worker.ts`): drops of a fixed size that fall, run to the nearest edge, fill hollows, and spill, by the rules of `blender/flow.mjs`. Doors and lids are walls of their own in the whole car's pack, once shut and once open.
+- **`loop.ts`**: a loop's rooms cube by cube: filling from the pump, and what a missing hose lets out, by heights alone. `loops.ts` lists them. Add one there, and its look and words in `Fluids.svelte`.
+- **`contacts.json`** is recorded with Blender, which CI doesn't have, so it's in git with its day.
+- **`balance.ts`**: axles, springs, and the tailgate, from `docs/balance.md`.
+- **`stage.ts`** is the lab's own scene around `Car`. `inside` is drawn over the car, so it shows through. `pnpm smoke lab` goes through all views alone.
+- The processor is fast enough for all of it: 80,000 drops take 6 ms a step of 20 ms, so nothing here needs WebGPU.
 
 ## Add a section
 

@@ -100,6 +100,7 @@ export class Car {
 	#hidden: ReadonlySet<LayerId> = new Set();
 	#alone: number | undefined;
 	#through = false;
+	#gone: ReadonlySet<string> = new Set();
 	#marked: number[] = [];
 	/** The marked part once more, over everything, so that it shows behind others too. */
 	readonly #glow = new Map<number, Mesh>();
@@ -390,6 +391,11 @@ export class Car {
 		);
 		return all.size === 1 ? [...all][0] : undefined;
 	}
+	/** Takes parts off, by their nodes' names. */
+	setGone(nodes: ReadonlySet<string>) {
+		this.#gone = nodes;
+		this.#show();
+	}
 	setThrough(through: boolean) {
 		this.#through = through;
 		this.#batches.see(through);
@@ -397,10 +403,11 @@ export class Car {
 	}
 	#show() {
 		for (const { piece, nth, mesh, season } of this.#hung) {
-			const { part, layer } = this.#pieces[piece];
+			const { part, layer, node } = this.#pieces[piece];
 			const wanted =
 				(season ?? this.#season) === this.#season &&
-				(this.#alone === undefined ? !this.#hidden.has(layer) : part === this.#alone);
+				(this.#alone === undefined ? !this.#hidden.has(layer) : part === this.#alone) &&
+				!this.#gone.has(node.name);
 			if (nth !== undefined) this.#batches.want(nth, wanted);
 			else
 				mesh!.visible = wanted && !(this.#through && SKIN.has(layer) && this.#alone === undefined);
@@ -455,14 +462,19 @@ export class Car {
 
 	/** The part under a finger. What's see-through doesn't count. */
 	partAt(ray: Ray): PartFacts | undefined {
+		return this.hitAt(ray)?.part;
+	}
+	/** The same with its node's name and the place where the finger meets it, also for a shape that's no part. */
+	hitAt(ray: Ray): { part?: PartFacts; node: string; at: Vector3 } | undefined {
 		const owner = new Map<number, number>();
 		this.#hung.forEach(({ nth, piece }) => nth !== undefined && owner.set(nth, piece));
 		const layerOf = (nth: number) => this.#pieces[owner.get(nth)!];
 		const skinless = (nth: number) =>
 			!(this.#through && SKIN.has(layerOf(nth).layer) && this.#alone === undefined);
 		const hit = this.#batches.hit(ray, skinless);
-		const found = hit && layerOf(hit.nth).part;
-		return found !== undefined && found >= 0 ? this.#parts[found] : undefined;
+		if (!hit) return undefined;
+		const { part, node } = layerOf(hit.nth);
+		return { part: part >= 0 ? this.#parts[part] : undefined, node: node.name, at: hit.at };
 	}
 
 	/** Where a part is now, as a box, for the camera. Of a left and a right one, the nearer to `eye`. */

@@ -54,7 +54,8 @@ if (process.argv[2] === '--pose') {
 }
 
 const asked = process.argv.slice(2);
-for (const id of asked) if (!ALL[id]) throw new Error(`No ${id}: there's ${Object.keys(ALL).join(', ')}`);
+for (const id of asked)
+	if (!ALL[id]) throw new Error(`No ${id}: there's ${Object.keys(ALL).join(', ')}`);
 for (const id of asked.length ? asked : Object.keys(ALL)) {
 	const { min, max } = motions().get(id).limits;
 	// Close together where it leaves its rest, since most happens there.
@@ -78,7 +79,9 @@ for (const id of asked.length ? asked : Object.keys(ALL)) {
 	const pairs = new Map();
 	for (const at of poses)
 		for (const line of said.get(at).split('\n')) {
-			const found = line.match(/([\d.]+) mm {2}(.+?) \/ (.+?)(?: \[.*?\])?,? (?:near|at) \((-?\d+), (-?\d+), (-?\d+)\)/);
+			const found = line.match(
+				/([\d.]+) mm {2}(.+?) \/ (.+?)(?: \[.*?\])?,? (?:near|at) \((-?\d+), (-?\d+), (-?\d+)\)/
+			);
 			if (!found || !+found[1]) continue;
 			const [, mm, a, b, ...spot] = found;
 			const names = [a, b].map((one) => one.trim().replace(/^look-/, ''));
@@ -89,7 +92,12 @@ for (const id of asked.length ? asked : Object.keys(ALL)) {
 		}
 	const found = [...pairs.values()].filter(({ seen }) => !seen.some(([at]) => at === 0));
 	const all = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
-	all[id] = { day: new Date().toISOString().slice(0, 10), poses, rest: pairs.size - found.length, found };
+	all[id] = {
+		day: new Date().toISOString().slice(0, 10),
+		poses,
+		rest: pairs.size - found.length,
+		found
+	};
 	writeFileSync(file, JSON.stringify(all, null, '\t') + '\n');
 	console.log(`${id}: ${found.length} found, ${pairs.size - found.length} already at rest`);
 }

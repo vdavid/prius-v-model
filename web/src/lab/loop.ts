@@ -81,7 +81,11 @@ export const within = ({ part, cells }: Room, parts: ReadonlySet<number>) =>
  */
 export function fill(
 	{ pack, cells, next, row }: Room,
-	{ from = pack.from, shut, gates = pack.gates }: { from?: ArrayLike<number>; shut?: Uint8Array; gates?: LoopPack['gates'] } = {}
+	{
+		from = pack.from,
+		shut,
+		gates = pack.gates
+	}: { from?: ArrayLike<number>; shut?: Uint8Array; gates?: LoopPack['gates'] } = {}
 ) {
 	const { length } = cells;
 	const away = new Float32Array(length).fill(-1);
@@ -216,7 +220,9 @@ function middles({ pack, cells }: Room, mouth: number[]): [number, number, numbe
 	const groups: { sum: number[]; count: number }[] = [];
 	for (const k of mouth) {
 		const p = place(pack, cells[k]);
-		const near = groups.find(({ sum, count }) => Math.hypot(...p.map((v, j) => v - sum[j] / count)) < 45);
+		const near = groups.find(
+			({ sum, count }) => Math.hypot(...p.map((v, j) => v - sum[j] / count)) < 45
+		);
 		if (near) (p.forEach((v, j) => (near.sum[j] += v)), near.count++);
 		else groups.push({ sum: p, count: 1 });
 	}
@@ -238,7 +244,12 @@ export function place({ n: [nx, ny], low, h }: LoopPack, i: number): [number, nu
  * Air with a part missing. Up to the mover (a fan, or the engine) it's sucked, so past the hole it comes in there, and what lies before the hole gets
  * none. Past the mover it's pushed, so it leaves by the hole. `share` is as in `fill`, 2 where none flows. `strange`: 1 where it came in by the hole.
  */
-export function gap(one: Room, parts: ReadonlySet<number>, before: { share: Float32Array }, mover: number) {
+export function gap(
+	one: Room,
+	parts: ReadonlySet<number>,
+	before: { share: Float32Array },
+	mover: number
+) {
 	const off = within(one, parts);
 	const { next, cells } = one;
 	const { length } = cells;
@@ -246,7 +257,8 @@ export function gap(one: Room, parts: ReadonlySet<number>, before: { share: Floa
 	const far: number[] = [];
 	let sum = 0;
 	let count = 0;
-	for (let k = 0; k < length; k++) if (off[k] && before.share[k] < 2) (sum += before.share[k]), count++;
+	for (let k = 0; k < length; k++)
+		if (off[k] && before.share[k] < 2) ((sum += before.share[k]), count++);
 	const middle = count ? sum / count : 0;
 	for (let k = 0; k < length; k++) {
 		if (off[k]) continue;
@@ -259,14 +271,10 @@ export function gap(one: Room, parts: ReadonlySet<number>, before: { share: Floa
 		}
 	}
 	const sucked = middle < mover;
-	const share = new Float32Array(length).fill(2);
+	const { share, away } = fill(one, sucked ? { from: far, shut: off } : { shut: off });
 	const strange = new Uint8Array(length);
-	if (sucked) {
-		const { share: got } = fill(one, { from: far, shut: off });
-		share.set(got);
-		strange.forEach((_, k) => (strange[k] = +(got[k] < 2)));
-	} else share.set(fill(one, { shut: off }).share);
-	return { share, strange, sucked, at: middles(one, sucked ? far : near), off };
+	if (sucked) share.forEach((at, k) => (strange[k] = +(at < 2)));
+	return { share, away, strange, sucked, at: middles(one, sucked ? far : near), off };
 }
 
 /** The skin of all cubes, smoothed, in meters. `owner`: the cube that each corner belongs to. As `skin` in blender/voxels.mjs, but quick. */
@@ -340,7 +348,10 @@ export function surface({ pack, cells, next }: Room) {
 }
 
 /** The parts that one can take off: hoses, pipes, and ducts with a good share of it, the biggest first. */
-export function pullable({ pack, part }: Room, off = /hose|pipe|tube|duct/): { id: number; node: string; share: number }[] {
+export function pullable(
+	{ pack, part }: Room,
+	off = /hose|pipe|tube|duct/
+): { id: number; node: string; share: number }[] {
 	const many = new Map<number, number>();
 	for (const id of part) many.set(id, (many.get(id) ?? 0) + 1);
 	return [...many]

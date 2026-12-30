@@ -11,7 +11,12 @@ export interface Loop {
 	off?: RegExp;
 }
 export const LOOPS: Loop[] = [
-	{ id: 'engine-coolant', name: 'Engine coolant', color: '#ff6f91', off: /hose|coolant-pipe|heater-pipes/ },
+	{
+		id: 'engine-coolant',
+		name: 'Engine coolant',
+		color: '#ff6f91',
+		off: /hose|coolant-pipe|heater-pipes/
+	},
 	{ id: 'hybrid-coolant', name: 'Hybrid coolant', color: '#ff8fa8', off: /hose-\d/ },
 	{ id: 'engine-oil', name: 'Engine oil', color: '#e8a33a', off: /filter/ },
 	{ id: 'brake-lines', name: 'Brake fluid', color: '#f0e08a' },

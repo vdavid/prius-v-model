@@ -24,6 +24,15 @@ export const SECTIONS: Section[] = [
 		load: () => import('./pages/Lesson.svelte')
 	},
 	{ path: '/drive', name: 'Drive', icon: 'road', load: () => import('./pages/Drive.svelte') },
+	{ path: '/lab', name: 'Lab', icon: 'flask', load: () => import('./pages/lab/Lab.svelte') },
+	{ path: '/lab/rain', name: 'Rain', load: () => import('./pages/lab/Rain.svelte') },
+	{ path: '/lab/fluids', name: 'Fluids', load: () => import('./pages/lab/Fluids.svelte') },
+	{ path: '/lab/open', name: 'Open and move', load: () => import('./pages/lab/Open.svelte') },
+	{
+		path: '/lab/balance',
+		name: 'Balance and weight',
+		load: () => import('./pages/lab/Balance.svelte')
+	},
 	{ path: '/films', name: 'Films', icon: 'movie', load: () => import('./pages/Films.svelte') },
 	{
 		path: '/progress',

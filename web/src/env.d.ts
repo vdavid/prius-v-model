@@ -12,3 +12,12 @@ declare module '*/motions.mjs' {
 declare module '*/right.mjs' {
 	export function addRight(pack: unknown, corners: string[]): void;
 }
+declare module '*/flow.mjs' {
+	export function rims(grid: unknown): Int16Array;
+}
+declare module '*/leak-systems.mjs' {
+	export const SYSTEMS: Record<string, { assemblies: string[] }>;
+}
+declare module '*/pack.mjs' {
+	export function hash(...data: (string | Buffer)[]): string;
+}

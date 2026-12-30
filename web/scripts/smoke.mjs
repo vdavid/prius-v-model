@@ -1,6 +1,6 @@
 /**
  * Opens the built site in headless Chromium, loads the whole car, and uses it: `pnpm build && pnpm smoke`. Fails on any error in the console and on
- * any request to elsewhere. Pictures go to .shots/. It also says how long a frame takes, on this machine.
+ * any request to elsewhere. `pnpm smoke lab`: only the lab. Pictures go to .shots/. It also says how long a frame takes, on this machine.
  */
 import { mkdirSync, readdirSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -65,11 +65,112 @@ const shot = (page, name) =>
 	page.screenshot({ path: join(out, `${name}.jpg`), type: 'jpeg', quality: 82 });
 const settle = (page, ms = 350) => page.waitForTimeout(ms);
 
+/** Every view of the lab: it has to move, count, and stay without errors. */
+async function lab(page, name) {
+	await page.goto(`${site}/lab`);
+	await page.waitForSelector('main h1');
+	await settle(page);
+	await shot(page, `${name}-lab`);
+	const loaded = () =>
+		page.waitForFunction(() => window.lab && !document.querySelector('[data-loading]'), null, {
+			timeout: 90000
+		});
+	const speed = async (what) =>
+		console.log(
+			`  lab, ${what}: ${await page.evaluate(() => `${window.lab.fps} fps, ${window.lab.measure().toFixed(1)} ms a picture`)}`
+		);
+	const water = () =>
+		page.evaluate(() => Number(document.querySelector('[data-water]').dataset.water));
+
+	await page.goto(`${site}/lab/rain`);
+	await loaded();
+	await page.locator('#mm').fill('150');
+	await page.locator('#faster').fill('4');
+	await settle(page, 5000);
+	if (!(await water())) problems.push('No rain falls in the lab');
+	await speed('rain');
+	await shot(page, `${name}-lab-rain`);
+	await page.click('text=Driver’s door');
+	await settle(page, 4000);
+	await shot(page, `${name}-lab-rain-open`);
+	// A hose falls where one taps.
+	await page.click('text=Use a hose');
+	await page.click('text=Dry it off');
+	const stage = await page.locator('canvas').boundingBox();
+	await page.mouse.click(stage.x + stage.width * 0.45, stage.y + stage.height * 0.5);
+	await settle(page, 2500);
+	if (!(await water())) problems.push('The hose in the lab gives no water');
+	await shot(page, `${name}-lab-hose`);
+	for (const one of ['Inside the door', 'Under the wipers', 'Tailgate']) {
+		// The last one is also a lid of the whole car, further down.
+		await page.locator('.pill', { hasText: one }).first().click();
+		await settle(page, 200);
+		await loaded();
+		await page.locator('#faster').fill('6');
+		await settle(page, 5000);
+		if (!(await water())) problems.push(`No water in the lab: ${one}`);
+		await speed(one);
+		await shot(page, `${name}-lab-rain-${one.split(' ').at(-1)}`);
+	}
+
+	await page.goto(`${site}/lab/fluids`);
+	await loaded();
+	for (const [k, one] of (await page.locator('aside .row .pill').all()).entries()) {
+		await one.click();
+		await page.waitForSelector('[data-full]');
+		await settle(page, 2500);
+		if (k < 2) await shot(page, `${name}-lab-fluid-${k}`);
+		if (!k) await speed('fluids');
+		const parts = page.locator('.list').first().locator('button');
+		if (!(await parts.count())) problems.push(`Nothing to take off: ${await one.textContent()}`);
+		await parts.first().click();
+		await settle(page, 1800);
+		if (k < 6) await shot(page, `${name}-lab-fluid-${k}-off`);
+	}
+
+	await page.goto(`${site}/lab/open`);
+	await loaded();
+	for (const one of await page.locator('aside .row .pill').all()) {
+		await one.click();
+		await page
+			.locator('aside input[type=range]')
+			.evaluate(
+				(input) => (
+					(input.value = input.max),
+					input.dispatchEvent(new Event('input', { bubbles: true }))
+				)
+			);
+		await settle(page, 250);
+	}
+	await page.click('text=Front doors');
+	await page.locator('aside input[type=range]').fill('8.7');
+	await settle(page, 400);
+	await shot(page, `${name}-lab-open`);
+
+	await page.goto(`${site}/lab/balance`);
+	await loaded();
+	for (const one of ['Middle left', 'Back left', 'Back right']) await page.click(`text=${one}`);
+	await page.locator('#luggage').fill('150');
+	await settle(page, 500);
+	await shot(page, `${name}-lab-balance`);
+	await page.locator('#gate').fill('50');
+	await page.click('text=Let go of it');
+	await settle(page, 2500);
+	const angle = Number(await page.locator('#gate').inputValue());
+	if (angle < 80) problems.push(`The tailgate was let go at 50° and stands at ${angle}°`);
+	await speed('balance');
+}
+
 for (const [name, viewport, more] of [
 	['desktop', { width: 1440, height: 860 }, { deviceScaleFactor: 1 }],
 	['phone', { width: 412, height: 892 }, { deviceScaleFactor: 2, isMobile: true, hasTouch: true }]
 ]) {
 	const page = await open(viewport, more);
+	if (process.argv[2] === 'lab') {
+		await lab(page, name);
+		await page.context().close();
+		continue;
+	}
 	const start = performance.now();
 	await page.goto(site);
 	await page.waitForSelector('.load');
@@ -165,6 +266,7 @@ for (const [name, viewport, more] of [
 		await settle(page);
 		if (await page.locator('dialog').count()) problems.push('The gallery’s full view stays open');
 	} else console.log('  no gallery on this machine');
+	await lab(page, name);
 	await page.goto(`${site}/course/generator`);
 	await page.click('text=It turns backward, fast');
 	await page.waitForFunction(() => !document.querySelector('.stage .wait'));

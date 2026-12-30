@@ -12,6 +12,7 @@ const names = [
 	'photo',
 	'heart-handshake',
 	'road',
+	'flask',
 	// Layers
 	'door',
 	'wiper',

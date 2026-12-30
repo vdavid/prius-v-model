@@ -4,11 +4,26 @@
  * that a model in the middle of a change never stops the site.
  */
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync } from 'node:fs';
+import {
+	existsSync,
+	mkdirSync,
+	mkdtempSync,
+	readFileSync,
+	readdirSync,
+	renameSync,
+	rmSync
+} from 'node:fs';
 import { availableParallelism, totalmem } from 'node:os';
 import { join } from 'node:path';
 import { LOOPS } from '../src/lab/loops.ts';
-import type { BalanceFound, Lab, LoopFound, RainFound, Spot, SpringFound } from '../src/lab/types.ts';
+import type {
+	BalanceFound,
+	Lab,
+	LoopFound,
+	RainFound,
+	Spot,
+	SpringFound
+} from '../src/lab/types.ts';
 import { hash } from './lab/pack.mjs';
 import { assemblies, json, read, root, web, type RawPart } from './repo.ts';
 
@@ -40,11 +55,10 @@ async function packs(): Promise<Map<string, string>> {
 			return existsSync(join(root, path)) ? read(path) : '';
 		})
 	];
-	const of = (names: Iterable<string>) => [...names].sort().map((name) => readFileSync(files.get(name)!));
+	const of = (names: Iterable<string>) =>
+		[...names].sort().map((name) => readFileSync(files.get(name)!));
 	const moves = json<unknown>('parts/couplings.json');
-	const { SYSTEMS } = (await import('../../blender/leak-systems.mjs')) as {
-		SYSTEMS: Record<string, { assemblies: string[] }>;
-	};
+	const { SYSTEMS } = await import('../../blender/leak-systems.mjs');
 	const jobs = [
 		{
 			script: 'rain',
@@ -61,9 +75,13 @@ async function packs(): Promise<Map<string, string>> {
 	];
 	mkdirSync(cache, { recursive: true });
 	const path = (name: string, key: string) => join(cache, `${name}-${key}.pack`);
-	const queue = jobs.filter(({ makes, key }) => !makes.every((name) => existsSync(path(name, key))));
+	const queue = jobs.filter(
+		({ makes, key }) => !makes.every((name) => existsSync(path(name, key)))
+	);
 	if (queue.length && !existsSync(join(root, 'blender/node_modules'))) {
-		console.warn('Careful: the lab needs `pnpm install` in blender/, so its new grids are left out');
+		console.warn(
+			'Careful: the lab needs `pnpm install` in blender/, so its new grids are left out'
+		);
 		queue.length = 0;
 	}
 	const start = performance.now();
@@ -73,22 +91,33 @@ async function packs(): Promise<Map<string, string>> {
 			const folder = mkdtempSync(join(cache, 'new-'));
 			const child = spawn(
 				process.execPath,
-				['--max-old-space-size=6000', join(import.meta.dirname, `lab/${script}.mjs`), folder, ...args],
+				[
+					'--max-old-space-size=6000',
+					join(import.meta.dirname, `lab/${script}.mjs`),
+					folder,
+					...args
+				],
 				{ stdio: ['ignore', 'ignore', 'pipe'] }
 			);
 			let said = '';
 			child.stderr.on('data', (data) => (said += data));
 			const code = await new Promise((done) => child.on('close', done));
-			if (code) console.warn(`Careful: the lab goes without ${makes.join(', ')}: ${said.match(/^\w*Error: .+/m)?.[0] ?? said.slice(0, 300)}`);
+			if (code)
+				console.warn(
+					`Careful: the lab goes without ${makes.join(', ')}: ${said.match(/^\w*Error: .+/m)?.[0] ?? said.slice(0, 300)}`
+				);
 			else for (const name of makes) renameSync(join(folder, `${name}.pack`), path(name, key));
 			rmSync(folder, { recursive: true, force: true });
 		}
 	};
 	const many = queue.length;
 	// Each may take 2 GB.
-	const lanes = Math.max(1, Math.min(4, availableParallelism() - 1, Math.floor(totalmem() / 4e9)));
+	const lanes = Math.max(1, Math.min(4, availableParallelism(), Math.floor(totalmem() / 4e9)));
 	await Promise.all(Array.from({ length: lanes }, work));
-	if (many) console.log(`${many} of the lab's tests run, ${((performance.now() - start) / 1000).toFixed(0)} s`);
+	if (many)
+		console.log(
+			`${many} of the lab's tests run, ${((performance.now() - start) / 1000).toFixed(0)} s`
+		);
 	const made = new Map(
 		jobs.flatMap(({ makes, key }) =>
 			makes.map((name) => [name, path(name, key)] as const).filter(([, file]) => existsSync(file))
@@ -100,8 +129,7 @@ async function packs(): Promise<Map<string, string>> {
 	return made;
 }
 
-const spot = (text: string, by = 1) =>
-	text.split(',').map((one) => Math.round(+one * by)) as Spot;
+const spot = (text: string, by = 1) => text.split(',').map((one) => Math.round(+one * by)) as Spot;
 const named = (text: string) => [...text.matchAll(/`([^`]+)`/g)].map(([, name]) => name);
 
 /** docs/rain.md, by the tests' ids. */
@@ -114,7 +142,9 @@ export function rainFound(text = read('docs/rain.md')): Record<string, RainFound
 		out[id] = found;
 		let where = '';
 		for (const line of section.split('\n')) {
-			const pool = line.match(/^- ([\d.]+) (m?l), up to (\d+) mm deep\. Lowest at \(([^)]+)\), on (.+?)\.(?: Spills|$)/);
+			const pool = line.match(
+				/^- ([\d.]+) (m?l), up to (\d+) mm deep\. Lowest at \(([^)]+)\), on (.+?)\.(?: Spills|$)/
+			);
 			const way = line.match(/^- through a gap of about ([\d.]+) mm between (.+), at \(([^)]+)\)/);
 			where = line.match(/^\*\*Gets into (.+?)\*\* in/)?.[1] ?? where;
 			const dry = line.match(/^\*\*Stays dry\*\*: (.+)\.$/);
@@ -141,12 +171,21 @@ export function loopsFound(text = read('docs/leaks.md')): Record<string, LoopFou
 			.map((section) => [
 				section.split('\n')[0],
 				{
-					liters: Number(section.match(/closed rooms hold ([\d.]+) l/)?.[1]) || undefined,
+					full:
+						Number(section.match(/, and ([\d.]+) l with the tank filled/)?.[1]) ||
+						Number(section.match(/closed rooms hold ([\d.]+) l/)?.[1]) ||
+						undefined,
 					published: section.match(/Published: ([\d.]+ l)/)?.[1],
 					air: section.match(/filler, ([\d.]+ m?l) of its room keep air/)?.[1],
-					leaks: [...section.matchAll(/^- A (?:slit|hole) ([\d.]+) mm wide at \(([^)]+)\), (?:in|between) (.+?)(?:, the widest|\. It)/gm)].map(
-						([, wide, at, between]) => ({ wide: +wide, at: spot(at, 1000), between: named(between) })
-					)
+					leaks: [
+						...section.matchAll(
+							/^- A (?:slit|hole) ([\d.]+) mm wide at \(([^)]+)\), (?:in|between) (.+?)(?:, the widest|\. It)/gm
+						)
+					].map(([, wide, at, between]) => ({
+						wide: +wide,
+						at: spot(at, 1000),
+						between: named(between)
+					}))
 				}
 			])
 	);
@@ -157,6 +196,9 @@ export function balanceFound(text = read('docs/balance.md')): BalanceFound | und
 	const { curb, front } = json<{ car: { curb: [number, number]; front: [number, number] } }>(
 		'blender/weights.json'
 	).car;
+	const sizes = read('docs/measurements/car.md');
+	const most = sizes.match(/kg, ([\d,]+) kg at most/)?.[1];
+	const axle = sizes.match(/Each axle carries up to ([\d,]+)/)?.[1];
 	const spring = (id: string): SpringFound => {
 		const [, lever, a, b, c, d, free, solid] = text
 			.match(
@@ -171,11 +213,15 @@ export function balanceFound(text = read('docs/balance.md')): BalanceFound | und
 		return {
 			curb,
 			front,
+			most: Number(most!.replace(',', '')),
+			axle: Number(axle!.replace(',', '')),
 			high: +text.match(/Middle of the weight: (\d+) mm above/)![1],
 			springs: { front: spring('front-spring'), rear: spring('rear-spring') },
 			gate: {
 				kg: +text.match(/It weighs ([\d.]+) kg here/)![1],
-				steps: [...text.matchAll(/^- (\d+)°: (\d+) Nm, (\d+) Nm/gm)].map(([, ...one]) => one.map(Number) as [number, number, number])
+				steps: [...text.matchAll(/^- (\d+)°: (\d+) Nm, (\d+) Nm/gm)].map(
+					([, ...one]) => one.map(Number) as [number, number, number]
+				)
 			},
 			hood: {
 				kg: +text.match(/## The hood\n\n([\d.]+) kg/)![1],
@@ -184,11 +230,16 @@ export function balanceFound(text = read('docs/balance.md')): BalanceFound | und
 			}
 		};
 	} catch {
-		console.warn("Careful: docs/balance.md reads differently, so the lab's balance is left out. See prepare/lab.ts");
+		console.warn(
+			"Careful: docs/balance.md reads differently, so the lab's balance is left out. See prepare/lab.ts"
+		);
 	}
 }
 
-export async function lab(put: (name: string, data: Buffer) => string, list: RawPart[]): Promise<Lab> {
+export async function lab(
+	put: (name: string, data: Buffer) => string,
+	list: RawPart[]
+): Promise<Lab> {
 	const made = await packs();
 	return {
 		packs: Object.fromEntries(
@@ -200,6 +251,10 @@ export async function lab(put: (name: string, data: Buffer) => string, list: Raw
 		rain: rainFound(),
 		loops: loopsFound(),
 		balance: balanceFound(),
-		names: Object.fromEntries(list.flatMap(({ name, nodes = [] }) => nodes.map((node) => [node.replace(/^look-/, ''), name])))
+		names: Object.fromEntries(
+			list.flatMap(({ name, nodes = [] }) =>
+				nodes.map((node) => [node.replace(/^look-/, ''), name])
+			)
+		)
 	};
 }

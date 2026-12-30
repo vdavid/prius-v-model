@@ -13,6 +13,7 @@
 		"smoke": "node scripts/smoke.mjs",
 		"format": "prettier --write src prepare worker scripts index.html vite.config.ts",
 		"progress": "node prepare/progress.ts",
+		"contacts": "node scripts/contacts.mjs",
 		"films": "node scripts/films.mjs",
 		"gallery": "node --no-warnings scripts/gallery.mjs",
 		"locked": "node scripts/locked.mjs",

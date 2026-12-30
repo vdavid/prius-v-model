@@ -20,6 +20,20 @@ on:
       - 'blender/motions.mjs'
       - 'blender/right.mjs'
       - 'blender/weights.json'
+      # The lab runs the project's rain and leak tests.
+      - 'blender/cross.mjs'
+      - 'blender/flow.mjs'
+      - 'blender/gltf.mjs'
+      - 'blender/leak-systems.mjs'
+      - 'blender/leaks.mjs'
+      - 'blender/matrix.mjs'
+      - 'blender/rain-systems.mjs'
+      - 'blender/rain.mjs'
+      - 'blender/scene.mjs'
+      - 'blender/voxels.mjs'
+      - 'docs/balance.md'
+      - 'docs/leaks.md'
+      - 'docs/rain.md'
       - 'cmd/site/**'
       - 'internal/why/**'
       - 'internal/partslist/**'
@@ -37,7 +51,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - name: Get the files that the site needs
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -48,6 +62,7 @@ jobs:
             cmd
             docs
             frame
+            hybrid
             internal
             parts
             web
@@ -62,7 +77,17 @@ jobs:
 
       - name: Install packages
         working-directory: web
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile && pnpm --dir ../blender install --frozen-lockfile
+
+      # Shapes and tests that didn't change are taken from the last run. Without it, the lab's tests take some minutes.
+      - name: Get what the last build made
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            web/.cache
+            web/.cache-lab
+          key: site-${{ github.run_id }}
+          restore-keys: site-
 
       - name: Build
         working-directory: web

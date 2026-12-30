@@ -28,18 +28,18 @@ const line = [];
 cells.forEach((i, k) => {
 	for (const j of grid.next(i))
 		if (!part[k] && j >= 0 && grid.kind[j] && grid.kind[j] !== KIND.PLUG && grid.part[j])
-			(part[k] = grid.part[j]), line.push(k);
+			((part[k] = grid.part[j]), line.push(k));
 });
 for (let k = 0; k < line.length; k++)
 	for (const j of grid.next(cells[line[k]])) {
 		const next = inside.get(j);
-		if (next !== undefined && !part[next]) (part[next] = part[line[k]]), line.push(next);
+		if (next !== undefined && !part[next]) ((part[next] = part[line[k]]), line.push(next));
 	}
 
 // Runs along x with one part each: `[steps from the last run's end, length, part]`.
 const runs = [];
 let end = 0;
-for (let k = 0; k < cells.length; ) {
+for (let k = 0; k < cells.length;) {
 	let long = 1;
 	while (cells[k + long] === cells[k] + long && part[k + long] === part[k]) long++;
 	runs.push(cells[k] - end, long, part[k]);
@@ -50,7 +50,10 @@ const at = (cube) => inside.get(cube) ?? -1;
 const from = [flow?.from ?? pour].flat().map((one) => at(places[one].cube));
 const gates = (flow?.gates ?? []).map(({ at: middle, r, late }) => ({
 	late: !!late,
-	cubes: grid.ball(middle, r).map(at).filter((k) => k >= 0)
+	cubes: grid
+		.ball(middle, r)
+		.map(at)
+		.filter((k) => k >= 0)
 }));
 writeFileSync(
 	join(out, `fluid-${id}.pack`),
