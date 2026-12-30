@@ -44,7 +44,7 @@ A cast or molded part whose free surface comes from a photo, by an image-to-3D m
 
 ## What there is
 
-- **Done**: `front-caliper`, `front-caliper-bracket`, `front-knuckle`, `throttle-body` (TripoSG), `rear-caliper`, `rear-caliper-bracket` (Pixal3D, the bracket's flange only). All but the throttle are in the models. They clear their neighbors at rest and at full steering lock with the wheel all the way up and down, and the brakes' fluid finds no leak. **The throttle waits** for its bolts: the photos show its ears turned by 10 degrees against ours.
+- **Done**: `front-caliper`, `front-caliper-bracket`, `front-knuckle`, `throttle-body` (TripoSG), `rear-caliper`, `rear-caliper-bracket` (Pixal3D, the bracket's flange only). They clear their neighbors at rest and at full steering lock with the wheel all the way up and down, and the brakes' fluid finds no leak.
 - **Stays ours**: the inverter (4.7 mm from the scan, and sharper) and the engine cover (its ribs are counted, and a made shape softens them).
 - **Next**: shapes of the air box lid, inverter coolant tank, and both pumps wait on the M1. Then coolant tank, EGR valve and cooler, washer tank, engine mounts, and transaxle case, which has no photos yet. `private/photos/engine-bay/this-car-engine-bay-from-above-2026-12-30.jpg` is this very car, straight from above: outline parts in it by hand with `poly:`.
 
