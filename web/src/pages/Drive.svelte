@@ -422,7 +422,7 @@
 		.pedals {
 			position: absolute;
 			right: 16px;
-			bottom: 120px;
+			bottom: 142px;
 			display: flex;
 			align-items: end;
 			gap: 14px;

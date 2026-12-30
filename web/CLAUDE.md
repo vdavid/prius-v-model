@@ -40,12 +40,21 @@ pnpm icons                  # after adding a name in scripts/icons.mjs
 Modules that know nothing of the pages, for any section to use:
 
 - `scene.ts`: camera, light, loading, doors, driving. `CarScene` is what the car page talks to.
-- `car.ts`: the whole car, without a camera: `add` files, `setJoints`, `setApart`, `setHidden`, `partAt`. **For another scene with the car in it, use `Car` and add its `group`**, call `choose(camera, height in pixels)` before each frame, and load with `loadPack` and `parse`.
+- `car.ts`: the whole car, without a camera, on summer or winter wheels: `add` files, `setJoints`, `shine` (lamps), `placeOf`, `setApart`, `setHidden`, `partAt`. **For another scene with the car in it, use `Car` and add its `group`**, call `choose(camera, height in pixels)` before each frame, and load with `loadPack` and `parse`.
 - `batches.ts`: draws all of it, material by material.
 - `motion.ts`: joints and what follows. The rules are `blender/couplings.mjs` and `motions.mjs` themselves, never a second set. `vite.config.ts` gives them a stand-in for files (`no-files.ts`).
 - `layers.ts`, `apart.ts`, `materials.ts`, `studio.ts` (light and floor), `pack.ts`, and `gears.ts` (the lesson's power split).
 
 How it hangs together, as in `blender/seen.mjs`: joins.json, then `right.mjs` for the right wheels, and bolts from `hardware.glb` by `extras.shape`.
+
+## The drive: `src/drive/`
+
+- **`tune.ts` has the numbers for how it feels**: grip, steering, camera, lean, light, and how hard it gets. Start there with any remark of David's. `real.ts` has the car's own numbers, with sources, and says which are guesses.
+- **The game knows nothing of the picture**: `game.ts` (`step(dt, input)`), `road.ts`, `land.ts`, `driving.ts`, `power.ts`, and `hits.ts`. A place on the road is `s`, meters along it, and `d`, meters to the left of its middle. The same seed gives the same road.
+- `view/` draws it: `scene.ts`, `world.ts` (made ahead of the car, dropped behind it), `things.ts` (others and signs), `sky.ts`, `controls.ts`, and `sound.ts`.
+- **Every way through has to stay fair**: `pilot.ts` drives by itself, and the tests fail when it hits something. In the console, `drive.auto(true)` lets it drive, `drive.run(60)` skips a minute, and `drive.again(5)` starts road number 5.
+- The wheels stay on the road while the body leans, by the suspension's own joints. `pnpm smoke` checks their height.
+- Simplified: two wheels instead of four, no sliding around, one real light (the headlights), and no shadows from them.
 
 ## Add a section
 

@@ -160,6 +160,35 @@ for (const [name, viewport, more] of [
 	await page.locator('.try').scrollIntoViewIfNeeded();
 	await settle(page, 1200);
 	await shot(page, `${name}-lesson`);
+
+	// A script drives for some minutes, and then into the woods.
+	await page.goto(`${site}/drive`);
+	await page.waitForSelector('.dash', { timeout: 60000 });
+	const drive = (seconds, input) =>
+		page.evaluate(([time, given]) => window.drive.run(time, given), [seconds, input]);
+	await page.evaluate(() => (window.drive.again(5), window.drive.auto(true)));
+	let far = await drive(5);
+	for (let k = 0; k < 30 && far.phase === 'driving'; k++) {
+		far = await drive(5);
+		if (Math.max(...far.hubs) > 350 || Math.min(...far.hubs) < 300)
+			problems.push(`The wheels left the road: ${far.hubs} mm`);
+		if (k === 9) await shot(page, `${name}-drive`);
+	}
+	if (far.end || far.distance < 1500)
+		problems.push(`The drive ended after ${Math.round(far.distance)} m: ${far.end}`);
+	console.log(`  drove ${(far.distance / 1000).toFixed(1)} km`);
+	console.log(`  ${JSON.stringify(await page.evaluate(() => window.drive.measure()))}`);
+	await page.click('[aria-label="Look from the driver’s seat"]');
+	await settle(page);
+	await shot(page, `${name}-drive-seat`);
+	await page.click('[aria-label="Sound on"]');
+	await page.click('[aria-label="Pause"]');
+	await page.click('text=Drive on');
+	await page.evaluate(() => window.drive.auto(false));
+	await drive(30, { gas: 0.6, brake: 0, steer: -0.5 });
+	await page.click('text=Drive again');
+	await page.waitForSelector('text=Out into the evening');
+	await shot(page, `${name}-drive-start`);
 	await page.context().close();
 }
 await browser.close();
