@@ -33,6 +33,9 @@ Bolts, nuts, clips, and seals may already have a shape: `go run ./cmd/factory sh
 - **A number from memory is wrong.** `check` compares part numbers with the catalog, and caught one that looked right on the first day.
 - **Guides on the web are about the American car or an older one.** The catalog's months and drawings, and Toyota UK's sheet of 2020, settle it. See [findings.md](findings.md), "About this car".
 - **Shops list several versions for one car.** Match by the Toyota number, never by the car's name.
+- **Check numbers against each other before you draw.** The engine's rod, block, roof, and valves came from four sources, and the compression that follows is Toyota's to 0.03. Two numbers that disagreed (which side the crank lies on, how far the engine leans) were each settled by a third thing that hangs on both: a drawing's section, the oil pan in a photo from below.
+- **A shape by others can be right as a whole, and wrong in one place.** The Corolla's CAD has the block within 2 mm, and its plug wells don't stand where the bores are.
+- **Search excerpts show numbers from sites we stay out of**, such as copies of repair manuals. Exclude those hosts in the query, and don't use what still shows up. Makers of rods, bearings, and chains give the same sizes.
 - **`unknown` is a result.** Write why, so nobody looks in the same place twice.
 - **The catalog's "2017-12" is only its label**: it has changes up to 2021.
 - **`applies` is worked out, not printed**: from months, conditions, and notes, in `internal/catalog/applies.go`. If a kind of note turns up often, teach it there.

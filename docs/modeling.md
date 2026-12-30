@@ -29,6 +29,8 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 - **Reading a maker's drawing by eye.** Measure it: convert it to a PNG, and take the middle of each dark line along a row or a column of pixels. One printed size sets the scale, and the others show how good it is: Brembo's are drawn to scale within 0.4 mm. So its unprinted chamfers, grooves, and hole places are usable too.
 - **A plate with holes**: `kit.drilled` cuts real ones, also with steps and chamfers, and leaves its rim open for `revolve`. No dark dots laid on top.
 - **`lathe` is open at the bottom, so `cast` can't cut with it.** Holes just don't appear. Use a closed `revolve`.
+- **One failing shape at a time.** Before the first full build of a big assembly, call every drawing function once in a loop with `kit.cast` switched off, and print all that fail. That's two seconds against fifteen per try.
+- **`cast` keeps thin walls only above three voxels**, and what's left standing between two cuts disappears without a word. Look at a cut view.
 - **Guessing why `slab` fails.** It now says where a hole crosses the outline: usually the bevel made both grow into each other.
 
 ## Photos
@@ -101,6 +103,10 @@ This should end up as a working car. So:
 - **What wears gets thinner**: a joint of the kind `shrink`, on a node of its own whose origin is on the side that stays. The brake pads' linings have it, coupled to the pads.
 - **Askew axes**: `node('mount-x', …, aim=direction)` turns a parent so that its +x is the axis. Below it, places are still given in the assembly's frame.
 - **What comes off when**: `takeOff: ['front-caliper']` in a shot reads `removal` in the parts list, so the pictures test that too.
+- **Name only what's turned**: `joints: { 'crankshaft-turn': 90 }` in a shot moves all that's coupled to it. The rules are in `blender/couplings.mjs`.
+- **Gears**: `blender/gears.py` draws involute teeth and says how the next gear has to stand to mesh. Start with the shaft distance and the teeth, take a standard module along the tooth, and let the helix fill the rest. Teeth that don't fit show up as overlaps of 1 mm and more, so a clash of 0.05 mm is a real test.
+- **Cams, chains, linkages: work them out in a small file without Blender** (`assemblies/engine-core/train.py`), and let the drawing, the parts list, and the test all read it. Then a cam touches its roller by construction, and one changed number moves everything.
+- **Whole cycles**: name them in the build's `CYCLES`, and run `make.sh <assembly> --cycles 0.2`. Steps of 10 degrees over two turns of the engine take two minutes.
 - **Several bars that move together**: compute them from their lengths, write the angles as `table` couplings by script, and let the test hold both to each other. `assemblies/spark-plug-area/linkage.mjs` does it for four bars and a crank.
 - **A whole slanted unit**: turn one `mount-` node so that its y is the way out, as `mount()` in `assemblies/spark-plug-area/build.py` does. Below it all bolts, coils, and shafts have the axis `[0, 1, 0]`, and library shapes stand right.
 - **Test each one**: `badJoints(nodes)` from `gltf.mjs` finds a mesh, a rotation, or a slanted axis; check the origin on its pin and the parent yourself (see the battery's test). **Draw each at both ends of its travel**, with `joints: { '<joint id>': 95 }` in `shots.mjs`, which takes the axis from the parts list, and look for parts that cut through each other.
@@ -109,6 +115,12 @@ This should end up as a working car. So:
 
 - **Only the left side is in the file.** Which part is mirrored and which is the same one turned around is in the catalog: two part numbers or one.
 - An app makes the right side from it, by `right.mjs` in `assemblies/brakes-and-wheels`: it mirrors the corner, and what carries `extras.same` flips back. So a wheel stays the same wheel, and right-hand threads stay right-handed. Copy that file's idea for doors and suspension, or move it to `blender/` when a second assembly needs it.
+
+## Cut open
+
+- `cut: [{ nodes: [...], away: [[x, y, z, d], …] }]` in a shot takes away what's in front of all those planes, and paints cut metal in one color. One plane halves it, two take out a quarter.
+- **Cut metal that fills a hollow space** means a skin that looks the wrong way or isn't closed: the oil pan's inside, once.
+- An assembly that needs its neighbor in the picture has a `joins.json`, and the shot says `with: ['transaxle']`.
 
 ## What to check in the renders
 

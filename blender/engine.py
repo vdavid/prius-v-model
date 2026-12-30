@@ -24,3 +24,20 @@ REAR = 328.7  # x of the face that meets the transaxle
 def in_car(x, y, z):
     """A place on the engine in the car's axes: to the left, up, to the front, in mm."""
     return _car @ Matrix.Translation((x, y, z)).translation
+
+
+def mounted(name, parent, frame, spot, out):
+    """A node that never moves, at `spot` in `frame`, turned so that its own y looks along `out` and its x along the frame's x."""
+    import kit
+    from mathutils import Vector
+
+    x = (frame.to_3x3() @ Vector((1, 0, 0))).normalized()
+    y = (frame.to_3x3() @ Vector(out)).normalized()
+    world = lambda v: Vector((-v.y, v.x, v.z))
+    wanted = Matrix((world(x), world(y.cross(x)), world(y))).transposed()
+    # Blender's y looks to the rear where the file's z looks to the front.
+    above = kit.aimed.get(parent, Matrix.Identity(3))
+    thing = kit.node(name, parent, frame @ Vector(spot))
+    thing.rotation_euler = (above.transposed() @ wanted).to_euler()
+    kit.aimed[name] = wanted
+    return thing

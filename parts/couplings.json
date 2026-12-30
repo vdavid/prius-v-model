@@ -7,13 +7,13 @@
     "output": "piston-1-slide",
     "rod": "connecting-rod-1-turn",
     "crank_radius": {"value": 44.15, "unit": "mm", "source": "toyota-uk-2020", "basis": "published", "why": "Half the stroke"},
-    "rod_length": {"value": null, "why": "No public source found yet"},
+    "rod_length": {"value": 146.6, "unit": "mm", "source": "maxpeedingrods-2zr", "basis": "published", "why": "A maker of replacement rods"},
     "crank_offset": {
       "value": 8,
       "unit": "mm",
       "source": "toyota-club-zr",
-      "basis": "estimated",
-      "why": "The 8 mm are published. The sign is reasoned: engines have this to straighten the rod while the piston is pushed down, and the pin is in front then"
+      "basis": "published",
+      "why": "Toyota’s own section, as Toyota-Club shows it: the crank lies 8 mm behind the bores, so the cylinder is on the side that the pin swings to"
     },
     "phase": {
       "value": 0,
@@ -31,13 +31,13 @@
     "output": "piston-2-slide",
     "rod": "connecting-rod-2-turn",
     "crank_radius": {"value": 44.15, "unit": "mm", "source": "toyota-uk-2020", "basis": "published", "why": "Half the stroke"},
-    "rod_length": {"value": null, "why": "No public source found yet"},
+    "rod_length": {"value": 146.6, "unit": "mm", "source": "maxpeedingrods-2zr", "basis": "published", "why": "A maker of replacement rods"},
     "crank_offset": {
       "value": 8,
       "unit": "mm",
       "source": "toyota-club-zr",
-      "basis": "estimated",
-      "why": "The 8 mm are published. The sign is reasoned: engines have this to straighten the rod while the piston is pushed down, and the pin is in front then"
+      "basis": "published",
+      "why": "Toyota’s own section, as Toyota-Club shows it: the crank lies 8 mm behind the bores, so the cylinder is on the side that the pin swings to"
     },
     "phase": {
       "value": 180,
@@ -55,13 +55,13 @@
     "output": "piston-3-slide",
     "rod": "connecting-rod-3-turn",
     "crank_radius": {"value": 44.15, "unit": "mm", "source": "toyota-uk-2020", "basis": "published", "why": "Half the stroke"},
-    "rod_length": {"value": null, "why": "No public source found yet"},
+    "rod_length": {"value": 146.6, "unit": "mm", "source": "maxpeedingrods-2zr", "basis": "published", "why": "A maker of replacement rods"},
     "crank_offset": {
       "value": 8,
       "unit": "mm",
       "source": "toyota-club-zr",
-      "basis": "estimated",
-      "why": "The 8 mm are published. The sign is reasoned: engines have this to straighten the rod while the piston is pushed down, and the pin is in front then"
+      "basis": "published",
+      "why": "Toyota’s own section, as Toyota-Club shows it: the crank lies 8 mm behind the bores, so the cylinder is on the side that the pin swings to"
     },
     "phase": {
       "value": 180,
@@ -79,13 +79,13 @@
     "output": "piston-4-slide",
     "rod": "connecting-rod-4-turn",
     "crank_radius": {"value": 44.15, "unit": "mm", "source": "toyota-uk-2020", "basis": "published", "why": "Half the stroke"},
-    "rod_length": {"value": null, "why": "No public source found yet"},
+    "rod_length": {"value": 146.6, "unit": "mm", "source": "maxpeedingrods-2zr", "basis": "published", "why": "A maker of replacement rods"},
     "crank_offset": {
       "value": 8,
       "unit": "mm",
       "source": "toyota-club-zr",
-      "basis": "estimated",
-      "why": "The 8 mm are published. The sign is reasoned: engines have this to straighten the rod while the piston is pushed down, and the pin is in front then"
+      "basis": "published",
+      "why": "Toyota’s own section, as Toyota-Club shows it: the crank lies 8 mm behind the bores, so the cylinder is on the side that the pin swings to"
     },
     "phase": {
       "value": 0,
@@ -94,14 +94,6 @@
       "basis": "standard",
       "why": "A four-cylinder in line: 1 and 4 go up while 2 and 3 go down. At rest, 1 is at the top"
     }
-  },
-  {
-    "id": "camshaft-intake-chain",
-    "type": "linear",
-    "why": "The chain turns the camshaft at half the crankshaft’s speed",
-    "input": "crankshaft-turn",
-    "output": "camshaft-intake-turn",
-    "ratio": {"value": 0.5, "source": "reasoning", "basis": "standard", "why": "Every four-stroke engine"}
   },
   {
     "id": "camshaft-exhaust-chain",
@@ -513,5 +505,363 @@
     "input": "differential-pinion-upper-turn",
     "output": "differential-pinion-lower-turn",
     "ratio": {"value": 1, "source": "reasoning", "basis": "standard"}
+  },
+  {
+    "id": "timing-chain-by-crank",
+    "type": "linear",
+    "why": "The chain moves by one link per tooth",
+    "input": "crankshaft-turn",
+    "output": "timing-chain-run",
+    "ratio": {"value": 0.4, "source": "toyota-club-zr engine-photos", "basis": "estimated", "why": "18 teeth of 8 mm each turn"}
+  },
+  {
+    "id": "oil-pump-chain-by-crank",
+    "type": "linear",
+    "why": "The chain moves by one link per tooth",
+    "input": "crankshaft-turn",
+    "output": "oil-pump-chain-run",
+    "ratio": {"value": 0.4586111111111111, "source": "asumi-2zr-chain engine-photos", "basis": "estimated", "why": "26 teeth of 6.35 mm each turn"}
+  },
+  {
+    "id": "oil-pump-by-chain",
+    "type": "linear",
+    "why": "The oil pump turns with the crank",
+    "input": "crankshaft-turn",
+    "output": "oil-pump-gear-turn",
+    "ratio": {"value": 1.0833333333333333, "source": "engine-photos", "basis": "estimated", "why": "26 / 24, teeth by photo"}
+  },
+  {
+    "id": "valve-intake-1-cam",
+    "type": "table",
+    "why": "The cam opens the intake valves of cylinder 1 through their rockers. The engine fires 1, 3, 4, 2",
+    "input": "camshaft-timing-gear-turn",
+    "output": "valve-intake-1-slide",
+    "plus": "camshaft-intake-shift",
+    "every": {"value": 360, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Once per turn of the camshaft"},
+    "points": {
+      "value": [
+        [0, 0],
+        [186, 0],
+        [189.068, 0.09],
+        [192.136, 0.292],
+        [195.205, 0.579],
+        [198.273, 0.937],
+        [201.341, 1.355],
+        [204.409, 1.823],
+        [207.477, 2.332],
+        [210.545, 2.871],
+        [213.614, 3.43],
+        [216.682, 4],
+        [219.75, 4.571],
+        [222.818, 5.132],
+        [225.886, 5.674],
+        [228.955, 6.187],
+        [232.023, 6.662],
+        [235.091, 7.092],
+        [238.159, 7.47],
+        [241.227, 7.787],
+        [244.295, 8.04],
+        [247.364, 8.224],
+        [250.432, 8.335],
+        [253.5, 8.373],
+        [256.568, 8.335],
+        [259.636, 8.224],
+        [262.705, 8.04],
+        [265.773, 7.787],
+        [268.841, 7.47],
+        [271.909, 7.092],
+        [274.977, 6.662],
+        [278.045, 6.187],
+        [281.114, 5.674],
+        [284.182, 5.132],
+        [287.25, 4.571],
+        [290.318, 4],
+        [293.386, 3.43],
+        [296.455, 2.871],
+        [299.523, 2.332],
+        [302.591, 1.823],
+        [305.659, 1.355],
+        [308.727, 0.937],
+        [311.795, 0.579],
+        [314.864, 0.292],
+        [317.932, 0.09],
+        [321, 0],
+        [360, 0]
+      ],
+      "source": "priuschat-cams toyota-club-zr",
+      "basis": "estimated",
+      "why": "The lift is measured on a used cam. When it opens is a guess: train.py says how"
+    }
+  },
+  {
+    "id": "rocker-intake-1-press",
+    "type": "table",
+    "why": "The rocker turns on its ball while it presses the valves",
+    "input": "valve-intake-1-slide",
+    "output": "rocker-intake-1-turn",
+    "points": {
+      "value": [[0, 0], [1.349, -2.33], [2.72, -4.659], [4.11, -6.989], [5.517, -9.319], [6.939, -11.649], [8.373, -13.978]],
+      "source": "toyota-club-zr",
+      "basis": "estimated",
+      "why": "From the rocker’s three points in the section"
+    }
+  },
+  {
+    "id": "valve-spring-intake-1-by-valve",
+    "type": "linear",
+    "why": "The spring gets shorter by what the valve opens",
+    "input": "valve-intake-1-slide",
+    "output": "valve-spring-intake-1-press",
+    "ratio": {"value": 1, "source": "reasoning", "basis": "standard"}
+  },
+  {
+    "id": "valve-intake-2-cam",
+    "type": "table",
+    "why": "The cam opens the intake valves of cylinder 2 through their rockers. The engine fires 1, 3, 4, 2",
+    "input": "camshaft-timing-gear-turn",
+    "output": "valve-intake-2-slide",
+    "plus": "camshaft-intake-shift",
+    "every": {"value": 360, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Once per turn of the camshaft"},
+    "phase": {"value": -270, "unit": "deg", "source": "motorreviewer-2zr", "basis": "published", "why": "Firing order 1, 3, 4, 2"},
+    "like": "valve-intake-1-cam"
+  },
+  {
+    "id": "rocker-intake-2-press",
+    "type": "table",
+    "why": "The rocker turns on its ball while it presses the valves",
+    "input": "valve-intake-2-slide",
+    "output": "rocker-intake-2-turn",
+    "like": "rocker-intake-1-press"
+  },
+  {
+    "id": "valve-spring-intake-2-by-valve",
+    "type": "linear",
+    "why": "The spring gets shorter by what the valve opens",
+    "input": "valve-intake-2-slide",
+    "output": "valve-spring-intake-2-press",
+    "ratio": {"value": 1, "source": "reasoning", "basis": "standard"}
+  },
+  {
+    "id": "valve-intake-3-cam",
+    "type": "table",
+    "why": "The cam opens the intake valves of cylinder 3 through their rockers. The engine fires 1, 3, 4, 2",
+    "input": "camshaft-timing-gear-turn",
+    "output": "valve-intake-3-slide",
+    "plus": "camshaft-intake-shift",
+    "every": {"value": 360, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Once per turn of the camshaft"},
+    "phase": {"value": -90, "unit": "deg", "source": "motorreviewer-2zr", "basis": "published", "why": "Firing order 1, 3, 4, 2"},
+    "like": "valve-intake-1-cam"
+  },
+  {
+    "id": "rocker-intake-3-press",
+    "type": "table",
+    "why": "The rocker turns on its ball while it presses the valves",
+    "input": "valve-intake-3-slide",
+    "output": "rocker-intake-3-turn",
+    "like": "rocker-intake-1-press"
+  },
+  {
+    "id": "valve-spring-intake-3-by-valve",
+    "type": "linear",
+    "why": "The spring gets shorter by what the valve opens",
+    "input": "valve-intake-3-slide",
+    "output": "valve-spring-intake-3-press",
+    "ratio": {"value": 1, "source": "reasoning", "basis": "standard"}
+  },
+  {
+    "id": "valve-intake-4-cam",
+    "type": "table",
+    "why": "The cam opens the intake valves of cylinder 4 through their rockers. The engine fires 1, 3, 4, 2",
+    "input": "camshaft-timing-gear-turn",
+    "output": "valve-intake-4-slide",
+    "plus": "camshaft-intake-shift",
+    "every": {"value": 360, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Once per turn of the camshaft"},
+    "phase": {"value": -180, "unit": "deg", "source": "motorreviewer-2zr", "basis": "published", "why": "Firing order 1, 3, 4, 2"},
+    "like": "valve-intake-1-cam"
+  },
+  {
+    "id": "rocker-intake-4-press",
+    "type": "table",
+    "why": "The rocker turns on its ball while it presses the valves",
+    "input": "valve-intake-4-slide",
+    "output": "rocker-intake-4-turn",
+    "like": "rocker-intake-1-press"
+  },
+  {
+    "id": "valve-spring-intake-4-by-valve",
+    "type": "linear",
+    "why": "The spring gets shorter by what the valve opens",
+    "input": "valve-intake-4-slide",
+    "output": "valve-spring-intake-4-press",
+    "ratio": {"value": 1, "source": "reasoning", "basis": "standard"}
+  },
+  {
+    "id": "valve-exhaust-1-cam",
+    "type": "table",
+    "why": "The cam opens the exhaust valves of cylinder 1 through their rockers. The engine fires 1, 3, 4, 2",
+    "input": "camshaft-exhaust-turn",
+    "output": "valve-exhaust-1-slide",
+    "every": {"value": 360, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Once per turn of the camshaft"},
+    "points": {
+      "value": [
+        [0, 0],
+        [65, 0],
+        [67.659, 0.088],
+        [70.318, 0.286],
+        [72.977, 0.568],
+        [75.636, 0.918],
+        [78.295, 1.327],
+        [80.955, 1.785],
+        [83.614, 2.282],
+        [86.273, 2.809],
+        [88.932, 3.355],
+        [91.591, 3.912],
+        [94.25, 4.468],
+        [96.909, 5.015],
+        [99.568, 5.543],
+        [102.227, 6.043],
+        [104.886, 6.506],
+        [107.545, 6.925],
+        [110.205, 7.291],
+        [112.864, 7.6],
+        [115.523, 7.846],
+        [118.182, 8.025],
+        [120.841, 8.133],
+        [123.5, 8.17],
+        [126.159, 8.133],
+        [128.818, 8.025],
+        [131.477, 7.846],
+        [134.136, 7.6],
+        [136.795, 7.291],
+        [139.455, 6.925],
+        [142.114, 6.506],
+        [144.773, 6.043],
+        [147.432, 5.543],
+        [150.091, 5.015],
+        [152.75, 4.468],
+        [155.409, 3.912],
+        [158.068, 3.355],
+        [160.727, 2.809],
+        [163.386, 2.282],
+        [166.045, 1.785],
+        [168.705, 1.327],
+        [171.364, 0.918],
+        [174.023, 0.568],
+        [176.682, 0.286],
+        [179.341, 0.088],
+        [182, 0],
+        [360, 0]
+      ],
+      "source": "priuschat-cams toyota-club-zr",
+      "basis": "estimated",
+      "why": "The lift is measured on a used cam. When it opens is a guess: train.py says how"
+    }
+  },
+  {
+    "id": "rocker-exhaust-1-press",
+    "type": "table",
+    "why": "The rocker turns on its ball while it presses the valves",
+    "input": "valve-exhaust-1-slide",
+    "output": "rocker-exhaust-1-turn",
+    "points": {
+      "value": [[0, 0], [1.321, 2.283], [2.662, 4.567], [4.019, 6.85], [5.391, 9.134], [6.775, 11.417], [8.17, 13.7]],
+      "source": "toyota-club-zr",
+      "basis": "estimated",
+      "why": "From the rocker’s three points in the section"
+    }
+  },
+  {
+    "id": "valve-spring-exhaust-1-by-valve",
+    "type": "linear",
+    "why": "The spring gets shorter by what the valve opens",
+    "input": "valve-exhaust-1-slide",
+    "output": "valve-spring-exhaust-1-press",
+    "ratio": {"value": 1, "source": "reasoning", "basis": "standard"}
+  },
+  {
+    "id": "valve-exhaust-2-cam",
+    "type": "table",
+    "why": "The cam opens the exhaust valves of cylinder 2 through their rockers. The engine fires 1, 3, 4, 2",
+    "input": "camshaft-exhaust-turn",
+    "output": "valve-exhaust-2-slide",
+    "every": {"value": 360, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Once per turn of the camshaft"},
+    "phase": {"value": -270, "unit": "deg", "source": "motorreviewer-2zr", "basis": "published", "why": "Firing order 1, 3, 4, 2"},
+    "like": "valve-exhaust-1-cam"
+  },
+  {
+    "id": "rocker-exhaust-2-press",
+    "type": "table",
+    "why": "The rocker turns on its ball while it presses the valves",
+    "input": "valve-exhaust-2-slide",
+    "output": "rocker-exhaust-2-turn",
+    "like": "rocker-exhaust-1-press"
+  },
+  {
+    "id": "valve-spring-exhaust-2-by-valve",
+    "type": "linear",
+    "why": "The spring gets shorter by what the valve opens",
+    "input": "valve-exhaust-2-slide",
+    "output": "valve-spring-exhaust-2-press",
+    "ratio": {"value": 1, "source": "reasoning", "basis": "standard"}
+  },
+  {
+    "id": "valve-exhaust-3-cam",
+    "type": "table",
+    "why": "The cam opens the exhaust valves of cylinder 3 through their rockers. The engine fires 1, 3, 4, 2",
+    "input": "camshaft-exhaust-turn",
+    "output": "valve-exhaust-3-slide",
+    "every": {"value": 360, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Once per turn of the camshaft"},
+    "phase": {"value": -90, "unit": "deg", "source": "motorreviewer-2zr", "basis": "published", "why": "Firing order 1, 3, 4, 2"},
+    "like": "valve-exhaust-1-cam"
+  },
+  {
+    "id": "rocker-exhaust-3-press",
+    "type": "table",
+    "why": "The rocker turns on its ball while it presses the valves",
+    "input": "valve-exhaust-3-slide",
+    "output": "rocker-exhaust-3-turn",
+    "like": "rocker-exhaust-1-press"
+  },
+  {
+    "id": "valve-spring-exhaust-3-by-valve",
+    "type": "linear",
+    "why": "The spring gets shorter by what the valve opens",
+    "input": "valve-exhaust-3-slide",
+    "output": "valve-spring-exhaust-3-press",
+    "ratio": {"value": 1, "source": "reasoning", "basis": "standard"}
+  },
+  {
+    "id": "valve-exhaust-4-cam",
+    "type": "table",
+    "why": "The cam opens the exhaust valves of cylinder 4 through their rockers. The engine fires 1, 3, 4, 2",
+    "input": "camshaft-exhaust-turn",
+    "output": "valve-exhaust-4-slide",
+    "every": {"value": 360, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Once per turn of the camshaft"},
+    "phase": {"value": -180, "unit": "deg", "source": "motorreviewer-2zr", "basis": "published", "why": "Firing order 1, 3, 4, 2"},
+    "like": "valve-exhaust-1-cam"
+  },
+  {
+    "id": "rocker-exhaust-4-press",
+    "type": "table",
+    "why": "The rocker turns on its ball while it presses the valves",
+    "input": "valve-exhaust-4-slide",
+    "output": "rocker-exhaust-4-turn",
+    "like": "rocker-exhaust-1-press"
+  },
+  {
+    "id": "valve-spring-exhaust-4-by-valve",
+    "type": "linear",
+    "why": "The spring gets shorter by what the valve opens",
+    "input": "valve-exhaust-4-slide",
+    "output": "valve-spring-exhaust-4-press",
+    "ratio": {"value": 1, "source": "reasoning", "basis": "standard"}
+  },
+  {
+    "id": "camshaft-intake-chain",
+    "type": "linear",
+    "why": "The chain turns the timing gear at half the crankshaft’s speed",
+    "input": "crankshaft-turn",
+    "output": "camshaft-timing-gear-turn",
+    "ratio": {"value": 0.5, "source": "reasoning", "basis": "standard", "why": "Every four-stroke engine"}
   }
 ]

@@ -1,0 +1,39 @@
+# The engine from the inside
+
+2ZR-FXE: block, crankshaft, rods, pistons, head, camshafts, 16 valves with springs, rockers, and lash adjusters, both chains with their guides, timing cover, lower crankcase, oil pan, oil pump (as a plain housing), pulley, and flywheel. `blender/make.sh engine-core` builds `engine-core.glb` (2.6 MB, 713,000 triangles) from `build.py`. Head cover, coils, and plugs are in [spark-plug-area](../spark-plug-area/CLAUDE.md), and `with: ['spark-plug-area']` or `['transaxle']` in a shot adds them.
+
+- **Its frame** is the car's. Everything hangs on `mount-engine`, which leans with the engine: there, x runs along the cylinders from number 1, y up along them from the head cover's rim, and z to the front. The place comes from `blender/engine.py`.
+- **`layout.json` has the numbers that move**, and **`train.py` works out what follows**: where pistons, rockers, and camshafts are, the cams' shape, and both chains' lines. `python3 assemblies/engine-core/train.py` prints lift, compression, and the room between valves and pistons.
+- **Changed `layout.json`?** Run `train.py --write`, then `go run ./cmd/parts fmt` on `parts/engine.json` and `parts/couplings.json`. That puts curves and lines into the parts list. The test holds them together.
+
+## What moves
+
+Turn `crankshaft-turn`, and `blender/couplings.mjs` moves the rest. 0 is cylinder 1 at the top of its working stroke. Two turns are one cycle, and it fires 1, 3, 4, 2.
+
+- **Pistons** slide, and each **rod** hangs on its piston's pin. A rod's node never turns at rest, so its look leans instead.
+- **Chains**: a node per link, moved along a line by the joint `path`. One tooth of a sprocket takes one link.
+- **`camshaft-timing-gear`** turns with the chain. **`camshaft-intake-shift`** turns the intake camshaft ahead of it, by up to 20.5 degrees: 0 is as late as it gets, as for the start.
+- **Valves**: a table per side, shared by the four cylinders with a phase each. Below each valve hang two more couplings: its rocker, and its spring, which gets shorter (`shrink`). Both valves of a cylinder are one joint.
+- **`mount-valves-intake`** and **`-exhaust`** lean by 14 degrees each, so that valves and springs move along their own y.
+- **At rest some valves should be open**, but the file has all of them closed, since 0 is "closed" for their joints. Pose it with `follow({ 'crankshaft-turn': 0 })`. Until then four rockers cut 1 mm into their cams.
+
+## The cams are made, not drawn
+
+`train.py` takes the rocker's three points, says how far it turns at each angle, and draws what the roller leaves on its way around the camshaft. So cam and roller touch at every angle, and valve lift is a result: 8.4 mm in, 8.2 out, from the cam heights that an owner measured.
+
+## Tested
+
+- `make.sh engine-core --cycles 0.2` (two minutes): two whole turns in steps of 10 degrees, with the intake late and early. **No valve meets a piston, no crank web, rod, or cap meets the block, a piston, or the other cam's parts, and the chains run through guides, cover, and sprockets, all within 0.2 mm.** Four rockers of cylinders 2 and 3 are only sure within 1.3 mm, since they already cut in at rest.
+- **Least room between a valve and the flat crown**: 3.2 mm with a late intake, 1.7 with an early one, 3.7 for the exhaust. That rests on guessed timing.
+- **Compression 12.97**, from the drawn roof and a flat piston. Toyota says 13.0.
+- The rest is in `engine-core.test.mjs`: rods keep their length, a full stroke is 88.3 mm, valves are shut when a cylinder fires, links stay on their line.
+
+## How sure it is
+
+- **Published**: bore, stroke, rod, bearings, valves, both chains' lengths and the main one's pitch, front seal.
+- **Read off Toyota's section of the head, ± 1.5 mm**: everything in the valve train.
+- **Outside of block, crankcase, cover, and pan**: numbers from the sibling's CAD, ± 5 mm where it matters. Ribs, bosses, and brackets are by eye.
+- **By eye, from photos of open engines**: crank webs, guides, sprocket wheels, caps, pulley, flywheel, cooling water's moat, wells, and ports.
+- **Guessed**: when the valves open and close, spring wire, ring thickness, teeth of the oil pump's sprockets, and where the cover's bolts are.
+- **Left out**: oil and water ways, the pump's inside, the tensioner's housing, sensors, oil nozzles, thrust washers, and the pan's bolt holes and drain plug.
+- Our model beside photos of open engines: `private/compare/engine-core/compare.mjs`.

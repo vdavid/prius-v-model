@@ -15,7 +15,7 @@ Written on 2026-12-30, with 81 of 1,883 named parts placed and 62 with only a sh
 1. **The frame: done.** [frame/](../frame/CLAUDE.md) has the hard points in the car's axes, each with its error. Every assembly starts from it, or else parallel agents build things that don't meet. Weak or empty: pedals, exhaust, fuel tank, both batteries, seat bolts, and the heights under the car.
 2. **Tools that serve many parts (5 runs, in parallel)**: an app that loads by assembly, and a first test on the phone; a generator for boxes with plugs and feet (about 100 sealed units); connectors and springs; brackets from a short description; more clip and special bolt sizes from makers' lists.
 3. **Maintenance (about 14 runs)**: coolant, oil and filter, intake, spark plugs, 12 V battery, inverter cooling, cabin filter, wipers and washers, lamps, under covers, brake lines and pedal.
-4. **What moves (about 12)**: suspension, steering, drive shafts, engine inside, transaxle, doors, hood, tailgate, seats.
+4. **What moves (about 12)**: suspension, steering, drive shafts, doors, hood, tailgate, seats. The engine's inside and the transaxle are done.
 5. **What one sees (about 17)**: body panels, bumpers, glass, and lamps are done, in one run instead of about six. Then dashboard, console, trim, seats. Weatherstrips and door linings start from [the body's lines](../assemblies/body/shape.py).
 6. **The rest (about 12)**: exhaust, fuel, climate, wiring, computers, labels.
 

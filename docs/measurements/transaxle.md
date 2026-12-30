@@ -16,6 +16,7 @@
 
 2010 Prius, counted by ORNL (`ornl-2010-prius` p49 to 51).
 
+- **Toyota's own count of the motor reduction: 22, 18, and 58** (`toyota-ttr57-prius` p15).
 - Power split: sun 30, planets 4 × 23, ring 78: **likely**
 - Motor reduction: sun 22, planets 5 × 18, ring 58. Its carrier is fixed to the case: **likely**
 - Counter gears: drive 54, driven 55: **likely**. `openinverter-p410` has them the other way around, but only ORNL's order gives Toyota's 3.267: 55/54 × 77/24.
@@ -58,7 +59,8 @@ Read off the cross section in Toyota's paper (`toyota-evs24-p410` p2, 2009 Prius
 - The teeth agree: 82 mm for the counter drive gear's radius, 83 for the driven one, 32 and 103 for the final gears of the 2009 Prius.
 - Ring gears' tooth circles: 92 mm across in the power split, 102 mm in the reduction. Planets sit 32 mm and 35 mm from the axis.
 - For 22 and 80 teeth over the same 136 mm: radii of about 29 and 107 mm.
-- **From the side, the triangle isn't known**: the section unfolds it. In a photo in `maguire-gen3`, the output is behind the first shaft and lower, by roughly 200 mm in all, ±20.
+- **From the side**: the catalog's drawing of the case, seen from the engine (390218H), has the differential behind the input shaft and 23 degrees below it. Another drawing (390521A) has the counter shaft's bearing above both. The model takes 205 ± 10 mm from first to third shaft. NHTSA's photo from below puts the differential at z 1,368 ± 20, and the model has it at 1,380.
+- **Before that, the triangle wasn't known**: the section unfolds it. In a photo in `maguire-gen3`, the output is behind the first shaft and lower, by roughly 200 mm in all, ±20.
 
 ## The face that meets the engine
 
@@ -72,10 +74,16 @@ From CAD of a plate that was made and bolted on (`maguire-gen3`, a third-generat
 - Outline: 369 mm wide, 363 mm high
 - These are the holes in the maker's plate. The threads in the case aren't stated.
 
+## What the teeth say about the distances
+
+- 109 teeth on 165 mm and 102 on 136 mm need 3.03 and 2.67 mm per tooth across the axis. Standard modules of 2.75 and 2.5 mm do that with helixes of 24.7 and 20.4 degrees, both usual. But with a free helix other modules fit too, so it's no proof
+- The planetary gears are stricter: planets 32 and 35 mm from the axis give ring gears of 92.4 and 101.5 mm, and the section shows 92 and 102
+- At the car's 165 km/h, the motor turns 13,560 rpm with these teeth, just below its 13,900
+
 ## Missing
 
 - A counted final drive for the 3.703
-- The shafts' triangle from the side, and the transaxle's angle in the car
+- The shafts' triangle from the side, better than ± 10 mm
 - Teeth and pawl of the parking gear
 - Helix angles, gear widths
 - Mounts

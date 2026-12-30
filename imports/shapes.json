@@ -13,7 +13,7 @@
     "move": [267.7, -453.7, -210.4],
     "material": "aluminum-cast",
     "grade": "rough",
-    "ours": "simple",
+    "ours": "full",
     "checked": "From the sibling engine 2ZR-FE or 1ZR-FE. Its rim is where our head cover, fitted to photos, has its own. Our head's ports likely differ on the exhaust side"
   },
   "oil-pan": {
@@ -30,7 +30,7 @@
     "move": [267.7, -453.7, -210.4],
     "material": "paint-black",
     "grade": "sized",
-    "ours": "none",
+    "ours": "full",
     "checked": "Same number, 12102-37010. 284.8 x 208.2 mm against 285 x 208 published by a shop, and the pressed fields are where photos of a used one have them. The bolt holes and the drain plug's are missing"
   },
   "cylinder-block": {
@@ -47,7 +47,7 @@
     "move": [267.7, -453.7, -210.4],
     "material": "aluminum-cast",
     "grade": "rough",
-    "ours": "none",
+    "ours": "full",
     "checked": "From the sibling engine 2ZR-FE or 1ZR-FE: bore spacing, crank offset, and lean fit, but nobody compared this part with ours. Closed: it has no bores. It includes the Corolla's water inlet"
   },
   "crankcase-lower": {
@@ -64,7 +64,7 @@
     "move": [267.7, -453.7, -210.4],
     "material": "aluminum-cast",
     "grade": "rough",
-    "ours": "none",
+    "ours": "full",
     "checked": "From the sibling engine 2ZR-FE or 1ZR-FE: bore spacing, crank offset, and lean fit, but nobody compared this part with ours. Ours is 11420-37010"
   },
   "timing-cover": {
@@ -81,7 +81,7 @@
     "move": [267.7, -453.7, -210.4],
     "material": "aluminum-cast",
     "grade": "rough",
-    "ours": "none",
+    "ours": "full",
     "checked": "From the sibling engine 2ZR-FE or 1ZR-FE: bore spacing, crank offset, and lean fit, but nobody compared this part with ours. Ours drives no belt, so the bosses for its tensioner and pumps likely differ"
   }
 }

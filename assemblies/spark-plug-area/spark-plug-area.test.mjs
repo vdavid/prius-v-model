@@ -14,6 +14,8 @@ const near = (value, wanted, off) => assert.ok(Math.abs(value - wanted) <= off, 
 const place = (name) => nodes.get(name).getWorldTranslation().map((value) => value * 1000);
 const gap = (p, q) => Math.hypot(...p.map((value, k) => value - q[k]));
 const LISTS = { 'engine.json': ['spark-plug-area', 'cylinder-head'], 'body.json': ['cowl'], 'wipers-and-washers.json': ['front-wipers'] };
+/** In the same lists, but drawn in engine-core and glass. */
+const ELSEWHERE = ['cylinder-head-casting', 'head-gasket', 'cylinder-head-bolt', 'camshaft-housing', 'windshield'];
 const ours = Object.entries(LISTS).flatMap(([name, ids]) => read(name).assemblies.filter(({ id }) => ids.includes(id)).flatMap((one) => one.parts));
 
 test('the cylinders are 87.5 mm apart, and their plugs lean to the rear at the top, more than the engine', () => {
@@ -29,8 +31,8 @@ test('what moves has its origin on its axis, and none is slanted within its moun
 });
 
 test('every node in the parts list is in the file, and every joint has a node', () => {
-	assert.deepEqual(ours.filter(({ id }) => id !== 'cylinder-head-casting').flatMap((part) => part.nodes).filter((name) => !nodes.has(name)), []);
-	for (const part of ours) for (const motion of part.motion ?? []) assert.ok(nodesOf(motion).every((name) => nodes.has(name)), motion.id);
+	assert.deepEqual(ours.filter(({ id }) => !ELSEWHERE.includes(id)).flatMap((part) => part.nodes).filter((name) => !nodes.has(name)), []);
+	for (const part of ours.filter(({ id }) => !ELSEWHERE.includes(id))) for (const motion of part.motion ?? []) assert.ok(nodesOf(motion).every((name) => nodes.has(name)), motion.id);
 });
 
 test('the wipers\' bars keep their lengths all the way around, and the list has the same angles', () => {

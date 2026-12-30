@@ -31,11 +31,11 @@ The number is roughly how many named parts of this car are in the catalog sectio
 5. **Body dimensions, inside** (about 170 parts). *Body dimensions > Floor*, or the front and center floor.
     - Seat rail bolts, second and third row mounts, belt anchors, the hybrid battery's bolts.
 6. **Engine and transaxle mounts** (about 95 parts). *Repair manual > Engine mechanical > Engine assembly > Removal, Installation*, and *Hybrid transaxle > Hybrid vehicle transaxle assembly*.
-    - How all four mounts attach, and any distance that is set at installation. How far the engine leans, if it's said. Which side the counter shaft is on. Outside view of the inverter with its feet and height.
+    - How all four mounts attach, and any distance that is set at installation. How far the engine leans, if it's said: we have 13.7 degrees. The three shafts' places seen from the side. Outside view of the inverter with its feet and height.
 7. **Steering and travel** (about 50 parts). *Steering gear assembly > Service data*, *Suspension > Service data*.
     - Rack travel in mm, rack end length, tie rod length. Free and fitted lengths of springs and dampers.
 8. **Service data for motion** (about 30 parts). *Engine mechanical > Service data*, *Hybrid transaxle > Service data*.
-    - Rod length, valve length and lift, chain length, crank and cam sprocket teeth. Final drive teeth: we expect 22 and 80.
+    - When the intake and exhaust valves open and close, and how far the intake shifts: 41 or 62 degrees. Valve springs' built-in length, ring thickness, teeth of the oil pump's sprockets. Final drive teeth: we expect 22 and 80. Teeth of the parking gear and the differential.
 9. **Pedals, column, exhaust, tank** (about 110 parts). *Brake > Brake pedal > Adjustment*, *Steering column*, *Exhaust pipe > Installation*, *Fuel tank > Components*.
     - Pedal height from the dash panel, column angle and joints, hangers of the exhaust, tank's outline.
 10. **Torques, one-time bolts, and order of removal** for the assemblies in [plan.md](plan.md), "Maintenance". Quick to collect, and no place gets better by it.

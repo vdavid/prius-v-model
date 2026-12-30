@@ -2,8 +2,10 @@
 import { angles } from './linkage.mjs';
 
 const M = [0.02, 0.86, 1.42];
-const view = { from: [0.75, 2.05, 2.85], at: M, fov: 27, ground: false };
-const near = { from: [0.35, 1.75, 2.55], at: [-0.1, 0.83, 1.47], fov: 24, ground: false };
+/** The engine below, so that nothing floats. */
+const engine = { with: ['engine-core'] };
+const view = { ...engine, from: [0.75, 2.05, 2.85], at: M, fov: 27, ground: false };
+const near = { ...engine, from: [0.35, 1.75, 2.55], at: [-0.1, 0.83, 1.47], fov: 24, ground: false };
 const arms = ['wiper-arm-left', 'wiper-arm-right'];
 const both = (name) => [`${name}-left`, `${name}-right`];
 /** The motor's crank turned by `by` degrees, and everything that follows it. */

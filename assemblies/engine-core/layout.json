@@ -1,0 +1,12 @@
+{
+	"deck": -163.9, "bores": 18, "crank": [-385, 10], "spacing": 87.5, "bore": 80.5,
+	"radius": 44.15, "rod": 146.6, "crown": 30.5, "gasket": 0.6,
+	"roof": 11, "valveAngle": 14, "valveFace": 15.8, "valveApart": 18.3,
+	"intake": { "head": 32, "length": 109.3 }, "exhaust": { "head": 27.5, "length": 108.2 }, "stem": 5.5,
+	"pivot": [74, 104.5], "roller": [55.5, 113.6, 8.6], "pad": 12, "cap": 1.7,
+	"base": 18.45, "nose": { "intake": 23.45, "exhaust": 24.15 }, "baseExhaust": 19.25,
+	"opens": { "intake": 372, "exhaust": 130 }, "closes": { "intake": 642, "exhaust": 364 }, "shift": 20.5,
+	"fires": [0, 540, 180, 360],
+	"chain": { "pitch": 8, "links": 140, "crank": 18, "cam": 36, "x": -85 },
+	"pump": { "pitch": 6.35, "links": 52, "crank": 26, "pump": 24, "x": -73, "toward": 157.5 }
+}

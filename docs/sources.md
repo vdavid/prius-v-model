@@ -30,13 +30,16 @@ Each id is a folder in `private/sources/`. "This car" is the seven-seat ZVW40 fo
 - **`toyota-evs24-p410`**: Toyota's own paper on the P410 transaxle, EVS24, 2009. Main sizes, and a cross section. <https://citelec.vub.ac.be/EVS24/files/proceedings/EVS-24-740055.pdf>
 - **`maguire-gen3`**: Damien Maguire's CAD of the face where the third-generation Prius transaxle meets its engine, with a photo of the plate bolted on. GPL-3.0. <https://github.com/damienmaguire/Prius-Gen3-Inverter> (`Transaxle/CAD/`) How its license matters: `imports/files.json`.
 - **`maguire-gen3-3dparts`**: jamiejones85's covers and connector shrouds for the same generation's inverter, as STL. MIT. <https://github.com/jamiejones85/Gen3PriusInverter3DParts>
-- **`toyota-club-zr`** and **`toyota-club-hybrid-trans`**: an enthusiast site's careful write-ups of the engine family and the transaxles. Second hand. <https://toyota-club.net/files/faq/19-09-30_faq_zr-engine_eng.htm>, <https://toyota-club.net/files/faq/21-12-01_faq_hybrid_tr_en.htm>
+- **`toyota-club-zr`** and **`toyota-club-hybrid-trans`**: an enthusiast site's careful write-ups of the engine family and the transaxles. Second hand, but **the first one shows Toyota's own sections of the ZR block and head, to scale** (up and down 3% more than sideways). In `private/photos/engine-core/club-*.png`. <https://toyota-club.net/files/faq/19-09-30_faq_zr-engine_eng.htm>, <https://toyota-club.net/files/faq/21-12-01_faq_hybrid_tr_en.htm>
+- **`toyota-ttr57-prius`**: Toyota Technical Review 57-1, July 2010, in English, with an article on the third Prius' hybrid system (PDF p12 to 19): the reduction's teeth, magnets, and engine maps. Scanned, so its text is garbled: use `look`. <https://global.toyota/pages/global_toyota/mobility/technology/toyota-technical-review/TTR_Vol57-1_E.pdf>
+- **`maxpeedingrods-2zr`, `taiho-2zr-main`, `asumi-2zr-chain`**: shops' pages with the sizes of rods, main bearings, and chains. The links are in `parts/sources.json`.
+- **`priuschat-cams`**: an owner's measurements of both camshafts, with photos.
 - **`openinverter-p410`**: a wiki page on the transaxle, for pin-outs. Its counter gears are swapped (see [transaxle.md](measurements/transaxle.md)). <https://openinverter.org/wiki/Toyota_P410_CVT>
 
 Read online, with nothing kept:
 
 - **`weber-p410`**: WeberAuto's 83-minute teardown of a P410, with subtitles. The best way to see how it goes together. <https://www.youtube.com/watch?v=5lg6yC5_-Bs>
-- **`epa-2016`**: the US EPA's draft technical assessment, EPA-420-D-16-900, on engine technology. Only a search excerpt was read, so the page is missing. <https://downloads.regulations.gov/EPA-HQ-OAR-2015-0827-9579/attachment_12.pdf>
+- **`epa-2016`**: the US EPA's draft technical assessment, EPA-420-D-16-900, on engine technology. Only a search excerpt was read, so the page is missing. It puts the crank on the wrong side of the bores. <https://downloads.regulations.gov/EPA-HQ-OAR-2015-0827-9579/attachment_12.pdf>
 
 ## Photos of parts
 
@@ -47,7 +50,7 @@ Read online, with nothing kept:
 - **NHTSA's photos of tests 8106 and 8108** are in `private/sources/`: a 2013 Prius v from straight ahead, behind, both sides, and below. Good for doors, glass, and roof, not for nose and lamps.
 - **`ws-autoteile.com`**: makers' photos. `parts sizes` has already read the pages, so search `private/sizes/pages/` for `/img/`.
 - **What parts lie on sets the scale**: a EUR pallet is 1,200 x 800 mm, with boards 145 and 100 wide.
-- **`priuschat.com`**: owners' repairs, American cars.
+- **`priuschat.com`**: owners' repairs, American cars. **Threads 179092 (page 18), 195023, and 221919 have the 2ZR-FXE taken apart**: chains, deck, crank from below, open head, and camshafts.
 - **Refuse us, so leave them**: pictures of Toyota dealers on `s3.amazonaws.com`, `customwheeloffset.com`. `factorywheelreplacement.com` allows it, and answers 429 after two.
 
 ## 3D models
@@ -71,6 +74,7 @@ Never take a size from one.
 ## Dead ends
 
 - **Copies of Toyota's repair manual** turn up in nearly every search for a clearance, an alignment angle, or a valve length: on forums' attachment servers and on "service manual" sites. We don't open, quote, or link them.
+- **`kingenginebuilders.com`, `kmotorshop.com`, and `car-parts.ie`** (engine parts with sizes) answer 403 for robots.txt or for the page.
 - **`assets.sia.toyota.com`** (US owner's manuals) answers 403.
 - **David's folder of car papers has no European owner's manual**, only the two American ones.
 - **`myportalcontent.toyota-europe.com`** (European owner's manuals) refuses robots.txt, and **`australiancar.reviews`** (engine descriptions) refuses our fetcher. Leave both alone.
