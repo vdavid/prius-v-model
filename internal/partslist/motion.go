@@ -9,16 +9,25 @@ import (
 
 // Joint is one way a part moves. docs/format.md has the conventions.
 type Joint struct {
-	ID     string  `json:"id"`
-	Node   string  `json:"node,omitempty"`
-	Kind   string  `json:"joint"`
-	To     string  `json:"to,omitempty"`
-	AlsoTo string  `json:"also_to,omitempty"`
-	Axis   *Fact   `json:"axis,omitempty"`
-	Pivot  *Fact   `json:"pivot,omitempty"`
-	Pitch  *Fact   `json:"pitch_mm,omitempty"`
-	Limits *Limits `json:"limits,omitempty"`
-	Why    string  `json:"why,omitempty"`
+	ID     string   `json:"id"`
+	Node   string   `json:"node,omitempty"`
+	Nodes  []string `json:"nodes,omitempty"` // several equal pieces, such as five wheel nuts: each moves on its own
+	Kind   string   `json:"joint"`
+	To     string   `json:"to,omitempty"`
+	AlsoTo string   `json:"also_to,omitempty"`
+	Axis   *Fact    `json:"axis,omitempty"`
+	Pivot  *Fact    `json:"pivot,omitempty"`
+	Pitch  *Fact    `json:"pitch_mm,omitempty"`
+	Limits *Limits  `json:"limits,omitempty"`
+	Why    string   `json:"why,omitempty"`
+}
+
+// Moves lists the joint's nodes.
+func (j Joint) Moves() []string {
+	if j.Node != "" {
+		return append([]string{j.Node}, j.Nodes...)
+	}
+	return j.Nodes
 }
 
 // Limits is how far a joint goes. A bound that's left out means no limit, and null means unknown, so both stay raw.
@@ -120,11 +129,11 @@ func (l *List) checkMotion(seen map[string]string, say sayer) {
 			}
 			joints[j.ID] = j
 			l.checkJoint(where, p, j, seen, say)
-			if j.Node != "" {
-				if other, taken := movedNodes[j.Node]; taken {
-					say(where, "node %q already moves by %s: nest two nodes", j.Node, other)
+			for _, node := range j.Moves() {
+				if other, taken := movedNodes[node]; taken {
+					say(where, "node %q already moves by %s: nest two nodes", node, other)
 				}
-				movedNodes[j.Node] = j.ID
+				movedNodes[node] = j.ID
 			}
 		}
 	}
@@ -257,10 +266,15 @@ func (l *List) checkJoint(where string, p Part, j Joint, seen map[string]string,
 	if j.To == p.ID {
 		say(where, "it's attached to itself")
 	}
-	if j.Node != "" && !slices.Contains(p.Nodes, j.Node) {
-		say(where, "node %q isn't among the part's nodes", j.Node)
+	if j.Node != "" && len(j.Nodes) > 0 {
+		say(where, "use node for one, or nodes for several equal pieces")
 	}
-	if j.Node == "" && len(p.Nodes) > 0 && unit != "" {
+	for _, node := range j.Moves() {
+		if !slices.Contains(p.Nodes, node) {
+			say(where, "node %q isn't among the part's nodes", node)
+		}
+	}
+	if len(j.Moves()) == 0 && len(p.Nodes) > 0 && unit != "" {
 		say(where, "the part is modeled, so name the node that moves")
 	}
 	if j.Pivot != nil {
@@ -301,6 +315,9 @@ func (l *List) checkJoint(where string, p Part, j Joint, seen map[string]string,
 			say(where, "pitch_mm is missing: write a null value when it's unknown")
 		} else {
 			l.checkFact(where, "pitch_mm", j.Pitch, say)
+			if pitch, ok := j.Pitch.Value.(float64); ok && pitch < 0 && !strings.Contains(strings.ToLower(j.Pitch.Why), "left-hand") {
+				say(where, "pitch_mm is below 0: only a left-hand thread has that, and then why says so")
+			}
 		}
 	}
 	if j.Limits == nil {

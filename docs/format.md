@@ -57,10 +57,11 @@ A list, since a part can move in more than one way. Each entry is a joint. This 
 ```
 
 - `id`: unique in the whole list. Couplings refer to it.
+- `node`: the node that moves. **`nodes` instead, a list, when several equal pieces each move on their own**, such as 20 wheel nuts: one joint, and each has its own state.
 - `joint`:
   - `turn`: around `axis`, in `deg`. A hinge or a shaft.
   - `slide`: along `axis`, in `mm`.
-  - `screw`: around `axis`, in `deg`, and along it by `pitch_mm` per turn (a fact). Positive turns move it along the axis' positive direction, so a normal right-hand bolt that comes out along its axis has a negative pitch.
+  - `screw`: around `axis`, in `deg`, and along it by `pitch_mm` per turn (a fact). A right-hand thread has a positive pitch: point the axis out of the hole, and positive turns unscrew it. Only a left-hand thread is negative, and its `why` says "left-hand".
   - `ball`: any way around the pivot. `limits.max` is the biggest tilt from rest. `axis` is optional: the direction the tilt is counted from.
   - `flex`: it bends, like a hose, a boot, or a cable. No axis. `to` and `also_to` are its two ends.
   - `fixed`: it never moves against what it's attached to. The default without `motion`, so write it only when that's worth knowing.
@@ -98,6 +99,6 @@ What it takes to get a part off. The first use of the model is maintenance.
 ```
 
 - `after`: parts that have to be off first. Only direct ones: the apps follow the chain. `check` refuses circles.
-- `undo`: the fasteners that hold it, as part ids. Their size and torque are in their own `fastener`.
+- `undo`: the fasteners that hold it, as part ids. Each comes out along its own joint. Their size and torque are in their own `fastener`.
 - `out`: the way it comes off, in meters in the car's axes, for the car's left side when there's one on each.
 - `how`: one or two sentences, in our own words.

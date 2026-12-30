@@ -6,7 +6,7 @@
       "id": "wheels-and-hubs",
       "name": "Wheels and hubs",
       "catalog_sections": ["4103", "4102", "4303"],
-      "status": "listed",
+      "status": "modeled",
       "parts": [
         {
           "id": "wheel-summer",
@@ -24,14 +24,16 @@
             "offset": {"value": 39, "unit": "mm", "source": "ankusi-wheels", "basis": "published", "why": "ET39: the mounting face is 39 mm outward of the rim’s middle"},
             "center_hole": {"value": 60.1, "unit": "mm", "source": "ankusi-wheels", "basis": "published"}
           },
-          "accuracy": "none",
-          "missing": ["The spokes’ shape: fit photos"],
+          "nodes": ["wheel-summer-front", "wheel-summer-rear", "rim-summer-front", "rim-summer-rear"],
+          "accuracy": "shaped",
+          "missing": ["How deep the spokes and the hub are: photos show the front well, and the depth less so"],
           "removal": {
             "undo": ["wheel-nut"],
             "out": [0.3, 0, 0],
             "how": "Loosen the nuts a little before the car goes up, and tighten them in a star pattern when it’s back.",
             "source": "om-eu"
           },
+          "note": "`wheel-summer-*` carries the rim, tire, valve, and cover, and comes off as one. The photos behind it show the American car’s 16-inch wheel, which looks the same as in the catalog’s drawing for this one.",
           "catalog_groups": ["42601"]
         },
         {
@@ -42,24 +44,79 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "42602-47090", "source": "catalog"},
           "color": {"value": "silver", "source": "this-car"},
-          "accuracy": "none",
-          "note": "Ten pointed blades in five V-shaped pairs, and a Toyota emblem in the middle.",
-          "removal": {"out": [0.2, 0, 0], "how": "It clips on. Pull it off evenly, by its edge.", "source": "reasoning"}
+          "nodes": ["wheel-cover-front", "wheel-cover-rear"],
+          "accuracy": "shaped",
+          "missing": ["Its depth, and the clips on its back"],
+          "removal": {"out": [0.2, 0, 0], "how": "It clips on. Pull it off evenly, by its edge.", "source": "reasoning"},
+          "note": "Ten pointed blades in five V-shaped pairs, and a Toyota emblem in the middle."
         },
         {
           "id": "tire",
-          "name": "Tire, 205/60R16",
+          "name": "Summer tire, Bridgestone Turanza T005 205/60R16 92H",
           "parent": "wheel-summer",
           "quantity": {"value": 4, "source": "reasoning", "why": "One per wheel"},
-          "applies": {"value": "yes", "source": "this-car", "why": "The size on the car"},
+          "applies": {"value": "yes", "source": "this-car", "why": "On the car since 2025"},
           "material": {"value": "rubber", "source": "reasoning"},
           "color": {"value": "black", "source": "reasoning"},
           "sizes": {
-            "outer_diameter": {"value": 652.4, "unit": "mm", "source": "tire-code", "basis": "standard"},
-            "width": {"value": 205, "unit": "mm", "source": "tire-code", "basis": "standard", "why": "The tread is narrower, and makers differ by a few mm"}
+            "outer_diameter": {
+              "value": 653,
+              "unit": "mm",
+              "source": "bridgestone-t005",
+              "basis": "published",
+              "why": "The maker’s own. The size code gives 652.4",
+              "also": [{"value": 652.4, "unit": "mm", "source": "tire-code", "basis": "standard"}]
+            },
+            "width": {
+              "value": 208,
+              "unit": "mm",
+              "source": "bridgestone-t005",
+              "basis": "published",
+              "why": "On a 6-inch rim. This one has 6.5, which makes it some 5 mm wider",
+              "also": [{"value": 205, "unit": "mm", "source": "tire-code", "basis": "standard"}]
+            },
+            "tread_depth": {"value": 7.1, "unit": "mm", "source": "bridgestone-t005", "basis": "published", "why": "9/32 inch, new"}
           },
-          "accuracy": "none",
-          "missing": ["The tread’s pattern"]
+          "nodes": ["tire-summer-front", "tire-summer-rear"],
+          "accuracy": "shaped",
+          "missing": ["The tread: its rows and cuts follow a photo of another size, and their number around the tire is a guess"]
+        },
+        {
+          "id": "wheel-winter",
+          "name": "Winter wheel, 16-inch alloy with five wide spokes",
+          "parent": "wheels-and-hubs",
+          "quantity": {"value": 4, "source": "reasoning", "why": "One per wheel"},
+          "applies": {"value": "yes", "source": "this-car", "why": "On the car in winter"},
+          "part_number": {"value": null, "why": "Its maker isn’t known: docs/this-car.md"},
+          "material": {"value": "aluminum alloy", "source": "this-car"},
+          "color": {"value": "silver", "source": "this-car"},
+          "sizes": {
+            "rim_diameter": {"value": 406.4, "unit": "mm", "source": "this-car tire-code", "basis": "standard", "why": "16 inches"},
+            "rim_width": {"value": null, "why": "Not known. Drawn like the summer wheel’s"},
+            "offset": {"value": null, "why": "Not known. Drawn like the summer wheel’s"}
+          },
+          "nodes": ["wheel-winter-front", "wheel-winter-rear", "rim-winter-front", "rim-winter-rear"],
+          "accuracy": "rough",
+          "missing": ["A photo from straight ahead, and the numbers cast into its back"],
+          "removal": {"undo": ["wheel-nut"], "out": [0.3, 0, 0], "source": "om-eu"},
+          "note": "Show either this or `wheel-summer`."
+        },
+        {
+          "id": "tire-winter",
+          "name": "Winter tire, Continental WinterContact TS 870 P 205/60R16 92H",
+          "parent": "wheel-winter",
+          "quantity": {"value": 4, "source": "reasoning", "why": "One per wheel"},
+          "applies": {"value": "yes", "source": "this-car", "why": "On the car in winter, since 2024"},
+          "material": {"value": "rubber", "source": "reasoning"},
+          "color": {"value": "black", "source": "reasoning"},
+          "sizes": {
+            "outer_diameter": {"value": 652.4, "unit": "mm", "source": "tire-code", "basis": "standard", "why": "Drawn with the summer tire’s 653"},
+            "width": {"value": 205, "unit": "mm", "source": "tire-code", "basis": "standard"},
+            "tread_depth": {"value": null, "why": "Not found for this size. Drawn with the summer tire’s"}
+          },
+          "nodes": ["tire-winter-front", "tire-winter-rear"],
+          "accuracy": "shaped",
+          "missing": ["The maker’s sizes", "Whether it rolls one way only, as its V-shaped tread suggests"]
         },
         {
           "id": "wheel-nut",
@@ -69,15 +126,50 @@
           "applies": {"value": "yes", "source": "catalog", "why": "For the alloy wheels: the catalog’s type A, which goes with the 16-inch wheel"},
           "part_number": {"value": "90942-01033", "source": "catalog"},
           "fastener": {"thread": "M12x1.5", "wrench_mm": 21, "torque_nm": 103, "source": "ankusi-wheels this-car", "torque_source": "om-eu"},
-          "accuracy": "none",
+          "sizes": {
+            "length": {
+              "value": 37,
+              "unit": "mm",
+              "source": "ws-autoteile febest",
+              "basis": "published",
+              "why": "febi writes 37.5, and Febest 36.8",
+              "also": [{"value": 37.5, "unit": "mm", "source": "ws-autoteile", "basis": "published"}]
+            },
+            "washer_diameter": {"value": 30, "unit": "mm", "source": "ws-autoteile", "basis": "published"}
+          },
+          "nodes": [
+            "wheel-nut-front-1",
+            "wheel-nut-front-2",
+            "wheel-nut-front-3",
+            "wheel-nut-front-4",
+            "wheel-nut-front-5",
+            "wheel-nut-rear-1",
+            "wheel-nut-rear-2",
+            "wheel-nut-rear-3",
+            "wheel-nut-rear-4",
+            "wheel-nut-rear-5"
+          ],
+          "accuracy": "sized",
           "motion": [
             {
               "id": "wheel-nut-screw",
+              "nodes": [
+                "wheel-nut-front-1",
+                "wheel-nut-front-2",
+                "wheel-nut-front-3",
+                "wheel-nut-front-4",
+                "wheel-nut-front-5",
+                "wheel-nut-rear-1",
+                "wheel-nut-rear-2",
+                "wheel-nut-rear-3",
+                "wheel-nut-rear-4",
+                "wheel-nut-rear-5"
+              ],
               "joint": "screw",
               "to": "hub-bolt",
-              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Out along the axle, on the car’s left side"},
-              "pitch_mm": {"value": -1.5, "source": "ankusi-wheels", "basis": "published", "why": "Right-hand thread, so it comes out turning backward"},
-              "limits": {"min": null, "max": 0, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest. How many turns it takes isn’t counted"}
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Out, on the car’s left side"},
+              "pitch_mm": {"value": 1.5, "source": "ankusi-wheels", "basis": "published", "why": "Right-hand thread on both sides of the car"},
+              "limits": {"min": 0, "max": 4320, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. About 12 turns, by the length of its thread"}
             }
           ]
         },
@@ -85,12 +177,25 @@
           "id": "hub-bolt",
           "name": "Hub bolt, which the wheel nut goes on",
           "parent": "wheels-and-hubs",
-          "quantity": {"value": 20, "source": "brembo reasoning", "why": "Five per wheel"},
+          "quantity": {"value": 20, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90942-02049", "source": "catalog"},
           "fastener": {"thread": "M12x1.5", "source": "ankusi-wheels"},
-          "accuracy": "none",
-          "missing": ["Length"],
+          "sizes": {"length": {"value": 46, "unit": "mm", "source": "febest", "basis": "estimated", "why": "The box of one alone is 46 × 19 × 19 mm"}},
+          "nodes": [
+            "hub-bolt-front-1",
+            "hub-bolt-front-2",
+            "hub-bolt-front-3",
+            "hub-bolt-front-4",
+            "hub-bolt-front-5",
+            "hub-bolt-rear-1",
+            "hub-bolt-rear-2",
+            "hub-bolt-rear-3",
+            "hub-bolt-rear-4",
+            "hub-bolt-rear-5"
+          ],
+          "accuracy": "shaped",
+          "missing": ["Its head and splines"],
           "facts": {"new_each_time": {"value": true, "source": "catalog-drawings", "basis": "published"}}
         },
         {
@@ -102,17 +207,47 @@
           "part_number": {"value": "43550-42010", "source": "catalog"},
           "sizes": {
             "disc_pilot_diameter": {"value": 62, "unit": "mm", "source": "brembo master-sport", "basis": "published", "why": "What centers the disc"},
-            "wheel_pilot_diameter": {"value": 60.1, "unit": "mm", "source": "ankusi-wheels", "basis": "published", "why": "What centers the wheel, further out"}
+            "wheel_pilot_diameter": {"value": 60.1, "unit": "mm", "source": "ankusi-wheels", "basis": "published", "why": "What centers the wheel, further out"},
+            "flange_diameter": {"value": 139, "unit": "mm", "source": "ws-autoteile", "basis": "published"},
+            "bearing_diameter": {"value": 90, "unit": "mm", "source": "ws-autoteile", "basis": "published", "why": "Where it sits in the knuckle"},
+            "spline_diameter": {"value": 28, "unit": "mm", "source": "ws-autoteile", "basis": "published"}
           },
-          "accuracy": "none",
-          "missing": ["Depth and flange"],
+          "nodes": ["front-hub", "look-front-hub", "front-hub-body"],
+          "accuracy": "shaped",
+          "missing": ["Its depth: the flange’s place follows from the disc, whose hat we guess to be 7 mm thick"],
           "motion": [
             {
               "id": "front-hub-turn",
               "joint": "turn",
               "why": "The disc, the wheel, and its cover turn with it",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Wheels and the crossways engine turn around the car’s width"},
-              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"},
+              "node": "front-hub"
+            }
+          ]
+        },
+        {
+          "id": "front-hub-body-bolt",
+          "name": "Bolt of the front hub, from behind the knuckle",
+          "parent": "wheels-and-hubs",
+          "quantity": {"value": 8, "source": "catalog-drawings", "why": "The drawing prints (8)"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "Printed on the drawing for this version"},
+          "part_number": {"value": "91552-L1250", "source": "catalog-drawings"},
+          "sizes": {
+            "thread_diameter": {"value": 12, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"},
+            "length": {"value": 50, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number. Drawn 40 mm long, up to the ear’s front"}
+          },
+          "nodes": ["front-hub-body-bolt-1", "front-hub-body-bolt-2", "front-hub-body-bolt-3", "front-hub-body-bolt-4"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "front-hub-body-bolt-screw",
+              "nodes": ["front-hub-body-bolt-1", "front-hub-body-bolt-2", "front-hub-body-bolt-3", "front-hub-body-bolt-4"],
+              "joint": "screw",
+              "to": "front-hub",
+              "axis": {"value": [-1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Inward: its head is behind the knuckle"},
+              "pitch_mm": {"value": null, "why": "M12 is usually 1.25 at Toyota, but nothing says so for this one"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
             }
           ]
         },
@@ -125,17 +260,22 @@
           "part_number": {"value": "42450-47050", "source": "catalog"},
           "sizes": {
             "disc_pilot_diameter": {"value": 62, "unit": "mm", "source": "brembo master-sport", "basis": "published", "why": "What centers the disc"},
-            "wheel_pilot_diameter": {"value": 60.1, "unit": "mm", "source": "ankusi-wheels", "basis": "published", "why": "What centers the wheel, further out"}
+            "wheel_pilot_diameter": {"value": 60.1, "unit": "mm", "source": "ankusi-wheels", "basis": "published", "why": "What centers the wheel, further out"},
+            "flange_diameter": {"value": 152, "unit": "mm", "source": "ws-autoteile", "basis": "published"},
+            "bearing_diameter": {"value": 74, "unit": "mm", "source": "ws-autoteile", "basis": "published"},
+            "depth": {"value": 64, "unit": "mm", "source": "ws-autoteile", "basis": "published"}
           },
-          "accuracy": "none",
-          "missing": ["Depth and flange"],
+          "nodes": ["rear-hub", "look-rear-hub", "rear-hub-body"],
+          "accuracy": "shaped",
+          "missing": ["Where its four bolts are"],
           "motion": [
             {
               "id": "rear-hub-turn",
               "joint": "turn",
               "why": "The disc, the wheel, and its cover turn with it",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Wheels and the crossways engine turn around the car’s width"},
-              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"},
+              "node": "rear-hub"
             }
           ],
           "note": "The wheel speed sensor is part of it."
@@ -144,24 +284,50 @@
           "id": "rear-hub-bearing-bolt",
           "name": "Bolt of the rear hub",
           "parent": "wheels-and-hubs",
-          "quantity": {"value": null, "why": "Not counted yet"},
+          "quantity": {"value": 8, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90105-12350", "source": "catalog"},
-          "sizes": {
-            "thread_diameter": {"value": 12, "unit": "mm", "source": "catalog toyota-bolt-numbers", "basis": "estimated", "why": "From the part number: docs/fasteners.md"}
-          },
-          "accuracy": "none",
-          "missing": ["Count, pitch, and length"]
+          "sizes": {"thread_diameter": {"value": 12, "unit": "mm", "source": "catalog toyota-bolt-numbers", "basis": "estimated", "why": "From the part number: docs/fasteners.md"}},
+          "nodes": ["rear-hub-bearing-bolt-1", "rear-hub-bearing-bolt-2", "rear-hub-bearing-bolt-3", "rear-hub-bearing-bolt-4"],
+          "accuracy": "rough",
+          "missing": ["Pitch and length. Drawn 35 mm long, with a 17 mm head"],
+          "motion": [
+            {
+              "id": "rear-hub-bearing-bolt-screw",
+              "nodes": ["rear-hub-bearing-bolt-1", "rear-hub-bearing-bolt-2", "rear-hub-bearing-bolt-3", "rear-hub-bearing-bolt-4"],
+              "joint": "screw",
+              "to": "rear-hub",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Out, on the car’s left side"},
+              "pitch_mm": {"value": null, "why": "M12 is usually 1.25 at Toyota, but nothing says so for this one"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+            }
+          ]
         },
         {
           "id": "drive-shaft-nut",
           "name": "Nut on the end of the front drive shaft",
           "parent": "wheels-and-hubs",
-          "quantity": {"value": null, "why": "Not counted yet"},
+          "quantity": {"value": 2, "source": "reasoning", "why": "One per front wheel"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90177-22001", "source": "catalog"},
-          "sizes": {"thread_diameter": {"value": 22, "unit": "mm", "source": "catalog toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"}},
-          "accuracy": "none"
+          "sizes": {
+            "thread_diameter": {"value": 22, "unit": "mm", "source": "catalog toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"},
+            "height": {"value": 22, "unit": "mm", "source": "febest", "basis": "estimated", "why": "The box of one alone"}
+          },
+          "nodes": ["drive-shaft-nut", "look-drive-shaft-nut"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "drive-shaft-nut-screw",
+              "node": "drive-shaft-nut",
+              "joint": "screw",
+              "to": "front-hub",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Out, on the car’s left side"},
+              "pitch_mm": {"value": 1.5, "source": "febest", "basis": "published", "why": "M22x1.5, right-hand thread"},
+              "limits": {"min": 0, "max": 3600, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. About 10 turns, by the length of its thread"}
+            }
+          ],
+          "note": "New each time. The end of the shaft is drawn with it, since the shaft isn’t modeled yet."
         },
         {
           "id": "tire-valve",
@@ -170,7 +336,8 @@
           "quantity": {"value": 4, "source": "reasoning", "why": "One per wheel"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "42607-42021", "source": "catalog"},
-          "accuracy": "none"
+          "nodes": ["tire-valve-front", "tire-valve-rear"],
+          "accuracy": "rough"
         },
         {
           "id": "tire-valve-cap",
@@ -179,7 +346,8 @@
           "quantity": {"value": 4, "source": "reasoning", "why": "One per wheel"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90942-05039", "source": "catalog"},
-          "accuracy": "none"
+          "nodes": ["tire-valve-cap-front", "tire-valve-cap-rear"],
+          "accuracy": "rough"
         }
       ]
     },
@@ -187,7 +355,7 @@
       "id": "front-brakes",
       "name": "Front brakes",
       "catalog_sections": ["4705"],
-      "status": "listed",
+      "status": "modeled",
       "note": "The left ones. The right ones mirror them.",
       "parts": [
         {
@@ -215,15 +383,23 @@
               "why": "Toyota UK gives this for the Prius Plus. The American car, and Brembo’s smaller pair, have 275 × 25",
               "also": [{"value": 25, "unit": "mm", "source": "brembo rm-front-brake", "basis": "published"}]
             },
-            "height": {"value": 49.2, "unit": "mm", "source": "master-sport", "basis": "published", "why": "Brembo rounds it to 49"},
+            "height": {
+              "value": 49.3,
+              "unit": "mm",
+              "source": "ws-autoteile",
+              "basis": "published",
+              "why": "febi and Herth+Buss. Others round it",
+              "also": [{"value": 49.2, "unit": "mm", "source": "master-sport", "basis": "published"}, {"value": 49, "unit": "mm", "source": "brembo", "basis": "published"}]
+            },
             "hat_inner_diameter": {"value": 145, "unit": "mm", "source": "master-sport", "basis": "published"},
             "center_hole": {"value": 62, "unit": "mm", "source": "brembo master-sport", "basis": "published"},
             "bolt_circle": {"value": 114.3, "unit": "mm", "source": "master-sport", "basis": "published", "why": "Written as 114"},
             "hole_diameter": {"value": 14.5, "unit": "mm", "source": "master-sport", "basis": "published"}
           },
+          "nodes": ["front-brake-disc"],
+          "accuracy": "sized",
+          "missing": ["Shape and number of the cooling fins inside: drawn as 48 straight ones, by a photo of its edge", "How thick the hat is: drawn 7 mm"],
           "facts": {"least_thickness": {"value": 25, "unit": "mm", "source": "brembo", "basis": "published", "why": "For the 28 mm disc. 22 belongs to the American 25 mm one"}},
-          "accuracy": "none",
-          "missing": ["Shape of the cooling fins inside"],
           "removal": {"after": ["front-caliper-bracket"], "out": [0.25, 0, 0], "how": "Mark how it sits on the hub, and put it back the same way.", "source": "rm-front-brake"},
           "note": "It turns with the hub."
         },
@@ -236,12 +412,12 @@
           "part_number": {"value": "04465-42180", "source": "catalog"},
           "sizes": {
             "width": {
-              "value": 147,
+              "value": 146.7,
               "unit": "mm",
-              "source": "brembo",
+              "source": "ws-autoteile",
               "basis": "published",
-              "why": "Brembo’s own pad. Master-Sport’s differs a little",
-              "also": [{"value": 146, "unit": "mm", "source": "master-sport", "basis": "published"}]
+              "why": "Herth+Buss and febi. Delphi has 146.4, Textar 146.5",
+              "also": [{"value": 147, "unit": "mm", "source": "brembo", "basis": "published"}, {"value": 146, "unit": "mm", "source": "master-sport", "basis": "published"}]
             },
             "height": {
               "value": 57,
@@ -252,26 +428,50 @@
               "also": [{"value": 56.7, "unit": "mm", "source": "master-sport", "basis": "published"}]
             },
             "thickness": {
-              "value": 18,
+              "value": 17.5,
               "unit": "mm",
-              "source": "brembo",
+              "source": "ws-autoteile master-sport",
               "basis": "published",
-              "why": "With its back plate. Master-Sport’s is thinner",
-              "also": [{"value": 17.5, "unit": "mm", "source": "master-sport", "basis": "published"}]
+              "why": "Without the shim. Drawn with a 5.5 mm back plate, which is a guess",
+              "also": [{"value": 18, "unit": "mm", "source": "brembo", "basis": "published"}]
             }
           },
-          "accuracy": "none",
+          "nodes": ["front-brake-pad-outer", "front-brake-pad-inner", "look-front-brake-pad-outer", "look-front-brake-pad-inner"],
+          "accuracy": "sized",
           "motion": [
             {
-              "id": "front-brake-pad-slide",
+              "id": "front-brake-pad-outer-slide",
+              "node": "front-brake-pad-outer",
               "joint": "slide",
               "to": "front-caliper-bracket",
-              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Wheels and the crossways engine turn around the car’s width"},
-              "limits": {"min": null, "max": null, "unit": "mm", "why": "Less than a millimeter in use, and as far as the lining is thick as it wears"}
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Along the axle"},
+              "limits": {
+                "min": -12.0,
+                "max": 0,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "0 is a new pad on a new disc, and the other end is a lining worn to its plate. In use: less than 1 mm"
+              }
+            },
+            {
+              "id": "front-brake-pad-inner-slide",
+              "node": "front-brake-pad-inner",
+              "joint": "slide",
+              "to": "front-caliper-bracket",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Along the axle"},
+              "limits": {
+                "min": 0,
+                "max": 12.0,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "0 is a new pad on a new disc, and the other end is a lining worn to its plate. In use: less than 1 mm"
+              }
             }
           ],
           "removal": {"after": ["front-caliper"], "out": [0.05, 0, 0], "how": "They slide out of the clips in the bracket.", "source": "rm-front-brake"},
-          "note": "The number is the kit for both wheels."
+          "note": "The number is the kit for both wheels. The outline follows Delphi’s picture."
         },
         {
           "id": "front-caliper",
@@ -281,23 +481,36 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47750-42091", "source": "catalog"},
           "material": {"value": "cast iron", "source": "reasoning"},
-          "sizes": {"piston_diameter": {"value": 63, "unit": "mm", "source": "brembo", "basis": "published", "why": "Of Brembo’s rebuilt one"}},
-          "accuracy": "none",
-          "missing": ["Its whole outer shape: photos, or a scan of a used one"],
+          "sizes": {
+            "piston_diameter": {"value": 63, "unit": "mm", "source": "brembo", "basis": "published", "why": "Of Brembo’s rebuilt one"},
+            "pin_spacing": {"value": 170, "unit": "mm", "source": "caliper-photos", "basis": "fitted", "why": "± 6. The fit says 172"},
+            "cylinder_diameter": {"value": 84, "unit": "mm", "source": "caliper-photos", "basis": "fitted", "why": "± 4. The fit says 86"}
+          },
+          "nodes": ["front-caliper", "look-front-caliper"],
+          "accuracy": "shaped",
+          "missing": ["Its casting’s details, and its angle around the axle: drawn level"],
           "motion": [
             {
               "id": "front-caliper-slide",
+              "node": "front-caliper",
               "joint": "slide",
               "to": "front-caliper-bracket",
-              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Wheels and the crossways engine turn around the car’s width"},
-              "limits": {"min": null, "max": null, "unit": "mm", "why": "It floats on its pins as the pads wear"}
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Along the axle"},
+              "limits": {
+                "min": -12.0,
+                "max": 0,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "It floats inward on its pins as the outer pad and the disc wear. 0 is all new"
+              }
             }
           ],
           "removal": {
             "after": ["wheel-summer"],
             "undo": ["front-caliper-bolt"],
-            "out": [0, 0.06, -0.12],
-            "how": "Hang it up. Never let it hang on its hose.",
+            "out": [0, 0.06, 0.12],
+            "how": "Hang it up. Never let it hang on its hose. It sits in front of the axle.",
             "source": "rm-front-brake"
           },
           "catalog_groups": ["47730", "47750"]
@@ -309,17 +522,49 @@
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47731-12A70", "source": "catalog"},
-          "sizes": {"diameter": {"value": 63, "unit": "mm", "source": "brembo", "basis": "published", "why": "Of Brembo’s rebuilt caliper"}},
-          "accuracy": "none",
+          "sizes": {
+            "diameter": {
+              "value": 63.3,
+              "unit": "mm",
+              "source": "febest",
+              "basis": "published",
+              "why": "Brembo rounds it to 63",
+              "also": [{"value": 63, "unit": "mm", "source": "brembo ws-autoteile", "basis": "published"}]
+            },
+            "length": {"value": 49, "unit": "mm", "source": "febest", "basis": "published", "why": "The box of one alone, 63 × 63 × 49 mm"}
+          },
+          "nodes": ["front-caliper-piston", "look-front-caliper-piston"],
+          "accuracy": "sized",
           "motion": [
             {
               "id": "front-piston-slide",
+              "node": "front-caliper-piston",
               "joint": "slide",
               "to": "front-caliper",
-              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Wheels and the crossways engine turn around the car’s width"},
-              "limits": {"min": 0, "max": null, "unit": "mm", "source": "reasoning", "basis": "standard", "why": "All the way in is 0"}
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Along the axle"},
+              "limits": {
+                "min": 0,
+                "max": 24.0,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "0 is all the way in, for new pads. The other end: both linings worn to their plates"
+              }
             }
           ]
+        },
+        {
+          "id": "front-piston-boot",
+          "name": "Rubber boot around the front piston",
+          "parent": "front-caliper",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "Part of a kit that the catalog fits to this version"},
+          "part_number": {"value": "04478-33100", "source": "catalog"},
+          "material": {"value": "rubber", "source": "reasoning"},
+          "nodes": ["front-piston-boot"],
+          "accuracy": "rough",
+          "motion": [{"id": "front-piston-boot-flex", "joint": "flex", "to": "front-caliper", "also_to": "front-caliper-piston"}],
+          "note": "The number is the kit."
         },
         {
           "id": "front-caliper-bolt",
@@ -329,7 +574,19 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90105-08164", "source": "catalog"},
           "fastener": {"thread": "M8x1.0", "length_mm": 23, "wrench_mm": 14, "source": "catalog this-car", "why": "The catalog prints the size. 15 mm of it is thread"},
-          "accuracy": "none"
+          "nodes": ["front-caliper-bolt-1", "front-caliper-bolt-2"],
+          "accuracy": "sized",
+          "motion": [
+            {
+              "id": "front-caliper-bolt-screw",
+              "nodes": ["front-caliper-bolt-1", "front-caliper-bolt-2"],
+              "joint": "screw",
+              "to": "front-slide-pin-1",
+              "axis": {"value": [-1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Inward: its head faces the car"},
+              "pitch_mm": {"value": 1.0, "source": "catalog", "basis": "published", "why": "M8x1.0, right-hand thread"},
+              "limits": {"min": 0, "max": 5400, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. About 15 turns, by the length of its thread"}
+            }
+          ]
         },
         {
           "id": "front-slide-pin-1",
@@ -338,7 +595,10 @@
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "One per caliper"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47715-52190", "source": "catalog"},
-          "accuracy": "none"
+          "sizes": {"length": {"value": 77, "unit": "mm", "source": "febest", "basis": "published"}},
+          "nodes": ["front-slide-pin-1"],
+          "accuracy": "shaped",
+          "note": "Drawn as the upper one, by the drawing."
         },
         {
           "id": "front-slide-pin-2",
@@ -347,7 +607,10 @@
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "One per caliper"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47715-12A10", "source": "catalog"},
-          "accuracy": "none"
+          "sizes": {"length": {"value": 70, "unit": "mm", "source": "febest", "basis": "published"}},
+          "nodes": ["front-slide-pin-2"],
+          "accuracy": "shaped",
+          "note": "Drawn as the lower one, by the drawing."
         },
         {
           "id": "front-slide-boot",
@@ -356,9 +619,10 @@
           "quantity": {"value": 4, "source": "catalog-drawings", "why": "One per pin"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47775-52190", "source": "catalog"},
-          "accuracy": "none",
-          "motion": [{"id": "front-slide-boot-flex", "joint": "flex", "to": "front-caliper-bracket", "also_to": "front-slide-pin-1"}],
-          "facts": {"new_each_time": {"value": true, "source": "catalog-drawings", "basis": "published"}}
+          "nodes": ["front-slide-boot-1", "front-slide-boot-2"],
+          "accuracy": "rough",
+          "facts": {"new_each_time": {"value": true, "source": "catalog-drawings", "basis": "published"}},
+          "motion": [{"id": "front-slide-boot-flex", "joint": "flex", "to": "front-caliper-bracket", "also_to": "front-slide-pin-1"}]
         },
         {
           "id": "front-caliper-bracket",
@@ -367,8 +631,11 @@
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47722-42091", "source": "catalog"},
-          "accuracy": "none",
-          "removal": {"after": ["front-caliper", "front-brake-pad"], "undo": ["front-bracket-bolt"], "out": [0, 0, -0.16], "source": "rm-front-brake"},
+          "sizes": {"hole_spacing": {"value": 158, "unit": "mm", "source": "caliper-photos", "basis": "fitted", "why": "± 6."}},
+          "nodes": ["front-caliper-bracket"],
+          "accuracy": "shaped",
+          "missing": ["Its casting’s details"],
+          "removal": {"after": ["front-caliper", "front-brake-pad"], "undo": ["front-bracket-bolt"], "out": [0, 0, 0.16], "source": "rm-front-brake"},
           "catalog_groups": ["47721", "47722"]
         },
         {
@@ -379,35 +646,63 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90105-12208", "source": "catalog"},
           "fastener": {"thread": "M12x1.25", "length_mm": 29.5, "wrench_mm": 17, "source": "catalog this-car", "why": "The catalog prints the size. 23 mm of it is thread"},
-          "accuracy": "none",
-          "missing": ["Torque for this car"]
+          "nodes": ["front-bracket-bolt-1", "front-bracket-bolt-2"],
+          "accuracy": "sized",
+          "missing": ["Torque for this car"],
+          "motion": [
+            {
+              "id": "front-bracket-bolt-screw",
+              "nodes": ["front-bracket-bolt-1", "front-bracket-bolt-2"],
+              "joint": "screw",
+              "to": "front-caliper-bracket",
+              "axis": {"value": [-1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Inward: its head faces the car"},
+              "pitch_mm": {"value": 1.25, "source": "catalog", "basis": "published", "why": "M12x1.25, right-hand thread"},
+              "limits": {"min": 0, "max": 6480, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. About 18 turns, by the length of its thread"}
+            }
+          ]
         },
         {
           "id": "front-pad-clip-1",
           "name": "Front pad clip, first kind",
           "parent": "front-brakes",
-          "quantity": {"value": 4, "source": "catalog-drawings", "why": "Two per wheel"},
+          "quantity": {"value": 4, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47716-52191", "source": "catalog"},
-          "accuracy": "none"
+          "nodes": ["front-pad-clip-inner-upper", "front-pad-clip-outer-lower"],
+          "accuracy": "rough",
+          "missing": ["Its real shape: both kinds are drawn the same"]
         },
         {
           "id": "front-pad-clip-2",
           "name": "Front pad clip, second kind",
           "parent": "front-brakes",
-          "quantity": {"value": 4, "source": "catalog-drawings", "why": "Two per wheel"},
+          "quantity": {"value": 4, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47717-52191", "source": "catalog"},
-          "accuracy": "none"
+          "nodes": ["front-pad-clip-outer-upper", "front-pad-clip-inner-lower"],
+          "accuracy": "rough",
+          "missing": ["Its real shape: both kinds are drawn the same"]
+        },
+        {
+          "id": "front-pad-shim",
+          "name": "Thin plate on the back of a front pad, against squealing",
+          "parent": "front-brakes",
+          "quantity": {"value": 8, "source": "catalog-drawings", "why": "Two layers per pad, drawn as one"},
+          "applies": {"value": "yes", "source": "catalog", "why": "Part of a kit that the catalog fits to this version"},
+          "part_number": {"value": "04945-42060", "source": "catalog"},
+          "nodes": ["front-pad-shim-outer", "front-pad-shim-inner"],
+          "accuracy": "rough",
+          "note": "The number is the kit."
         },
         {
           "id": "front-pad-wear-plate",
           "name": "Metal tab that squeals when a front pad is worn",
           "parent": "front-brakes",
-          "quantity": {"value": 4, "source": "catalog-drawings", "why": "Two per wheel"},
+          "quantity": {"value": 4, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47771-52191", "source": "catalog"},
-          "accuracy": "none"
+          "nodes": ["front-pad-wear-plate-outer", "front-pad-wear-plate-inner"],
+          "accuracy": "rough"
         },
         {
           "id": "front-bleeder",
@@ -416,7 +711,21 @@
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47547-20010", "source": "catalog"},
-          "accuracy": "none"
+          "fastener": {"thread": "M7x1.0", "length_mm": 32, "wrench_mm": 10, "source": "febest"},
+          "nodes": ["front-bleeder", "look-front-bleeder"],
+          "accuracy": "sized",
+          "missing": ["Its seat and head: only length, thread, and wrench are published"],
+          "motion": [
+            {
+              "id": "front-bleeder-screw",
+              "node": "front-bleeder",
+              "joint": "screw",
+              "to": "front-caliper",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Along its own +x: a mount above it carries the slant"},
+              "pitch_mm": {"value": 1.0, "source": "febest", "basis": "published", "why": "M7x1, right-hand thread"},
+              "limits": {"min": 0, "max": 3600, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. About 10 turns, by the length of its thread"}
+            }
+          ]
         },
         {
           "id": "front-bleeder-cap",
@@ -426,7 +735,42 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "31478-30010", "source": "catalog"},
           "material": {"value": "rubber", "source": "reasoning"},
-          "accuracy": "none"
+          "nodes": ["front-bleeder-cap"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "front-brake-hose",
+          "name": "End of the front brake hose, at the caliper",
+          "parent": "front-brakes",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Every caliper has one"},
+          "part_number": {"value": null, "why": "90947-02G30 or 90947-02G31: the catalog doesn’t say which is the left one"},
+          "material": {"value": "rubber", "source": "reasoning"},
+          "nodes": ["front-brake-hose"],
+          "accuracy": "rough",
+          "missing": ["Where it leads: only its first 15 cm are drawn"],
+          "motion": [{"id": "front-brake-hose-flex", "joint": "flex", "to": "front-caliper"}]
+        },
+        {
+          "id": "front-hose-bolt",
+          "name": "Hollow bolt of the front brake hose",
+          "parent": "front-brakes",
+          "quantity": {"value": 2, "source": "toyotaepc", "why": "Counted there for this car"},
+          "applies": {"value": "yes", "source": "toyotaepc", "why": "Listed for this car"},
+          "part_number": {"value": "90401-10058", "source": "toyotaepc"},
+          "nodes": ["front-hose-bolt", "look-front-hose-bolt"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "front-hose-bolt-screw",
+              "node": "front-hose-bolt",
+              "joint": "screw",
+              "to": "front-caliper",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Along its own +x: a mount above it carries the direction"},
+              "pitch_mm": {"value": null, "why": "M10 with 1.0 or 1.25: not looked up"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+            }
+          ]
         },
         {
           "id": "front-dust-shield",
@@ -436,7 +780,14 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47782-42040", "source": "catalog"},
           "material": {"value": "sheet steel", "source": "reasoning"},
-          "accuracy": "none",
+          "sizes": {
+            "outer_diameter": {"value": 310, "unit": "mm", "source": "ws-autoteile", "basis": "published"},
+            "inner_diameter": {"value": 90, "unit": "mm", "source": "ws-autoteile", "basis": "published"}
+          },
+          "nodes": ["front-dust-shield"],
+          "accuracy": "rough",
+          "missing": ["Its pressed shape and its opening"],
+          "removal": {"after": ["front-brake-disc", "front-hub"], "out": [0.2, 0, 0], "how": "The hub’s four bolts hold it.", "source": "catalog-drawings"},
           "catalog_groups": ["47781", "47782"]
         }
       ]
@@ -445,14 +796,14 @@
       "id": "rear-brakes",
       "name": "Rear brakes",
       "catalog_sections": ["4707"],
-      "status": "listed",
+      "status": "modeled",
       "note": "The left ones. The right ones mirror them.",
       "parts": [
         {
           "id": "rear-brake-disc",
           "name": "Rear brake disc, with the parking brake’s drum inside",
           "parent": "rear-brakes",
-          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "quantity": {"value": 2, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "42431-47080", "source": "catalog"},
           "material": {"value": "cast iron", "source": "reasoning"},
@@ -466,11 +817,21 @@
               "also": [{"value": 291, "unit": "mm", "source": "toyota-uk-2020", "basis": "published"}]
             },
             "thickness": {"value": 12, "unit": "mm", "source": "toyota-uk-2020 brembo jurid rm-rear-brake", "basis": "published"},
-            "height": {"value": 53, "unit": "mm", "source": "brembo jurid", "basis": "published"},
+            "height": {
+              "value": 53,
+              "unit": "mm",
+              "source": "brembo jurid",
+              "basis": "published",
+              "why": "This car has Brembo’s disc 08.C931.11",
+              "also": [{"value": 53.3, "unit": "mm", "source": "ws-autoteile", "basis": "published"}, {"value": 54, "unit": "mm", "source": "ws-autoteile", "basis": "published"}]
+            },
             "center_hole": {"value": 62, "unit": "mm", "source": "brembo jurid", "basis": "published"},
             "bolt_circle": {"value": 114.3, "unit": "mm", "source": "jurid", "basis": "published", "why": "Written as 114"},
             "drum_diameter": {"value": 180, "unit": "mm", "source": "brembo", "basis": "published", "why": "From the shoes’ size"}
           },
+          "nodes": ["rear-brake-disc"],
+          "accuracy": "sized",
+          "missing": ["How thick the hat is: drawn 6.5 mm"],
           "facts": {
             "least_thickness": {
               "value": 10.5,
@@ -481,14 +842,13 @@
               "also": [{"value": 11, "unit": "mm", "source": "jurid", "basis": "published"}]
             }
           },
-          "accuracy": "none",
           "removal": {
             "after": ["rear-caliper-bracket"],
             "out": [0.25, 0, 0],
             "how": "Release the parking brake. When it’s rusted on, two M8 screws in its threaded holes push it off.",
             "source": "this-car"
           },
-          "note": "It turns with the hub."
+          "note": "It turns with the hub. On this car it’s Brembo 08.C931.11: painted gray, and bare where the pads touch. The plug of the adjuster’s hole, 47491-22020, is drawn with it."
         },
         {
           "id": "rear-brake-pad",
@@ -498,29 +858,96 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "04466-47140", "source": "catalog"},
           "sizes": {
-            "width": {"value": 115, "unit": "mm", "source": "brembo", "basis": "published"},
-            "height": {
-              "value": 46,
+            "width": {
+              "value": 115.2,
               "unit": "mm",
-              "source": "brembo",
+              "source": "this-car",
               "basis": "published",
-              "why": "Master-Sport’s is 45.8",
-              "also": [{"value": 45.8, "unit": "mm", "source": "master-sport", "basis": "published"}]
+              "why": "The Bosch pads on this car",
+              "also": [{"value": 115, "unit": "mm", "source": "brembo", "basis": "published"}, {"value": 115.1, "unit": "mm", "source": "ws-autoteile", "basis": "published"}]
             },
-            "thickness": {"value": 15, "unit": "mm", "source": "brembo master-sport", "basis": "published", "why": "With its back plate"}
+            "height": {
+              "value": 45.7,
+              "unit": "mm",
+              "source": "this-car",
+              "basis": "published",
+              "why": "The Bosch pads on this car",
+              "also": [
+                {"value": 46, "unit": "mm", "source": "brembo", "basis": "published"},
+                {"value": 45.8, "unit": "mm", "source": "master-sport", "basis": "published"},
+                {"value": 45.6, "unit": "mm", "source": "ws-autoteile", "basis": "published"}
+              ]
+            },
+            "thickness": {
+              "value": 15.2,
+              "unit": "mm",
+              "source": "this-car",
+              "basis": "published",
+              "why": "The Bosch pads on this car, with their back plate",
+              "also": [
+                {"value": 15, "unit": "mm", "source": "brembo master-sport", "basis": "published"},
+                {"value": 14.5, "unit": "mm", "source": "ws-autoteile", "basis": "published"}
+              ]
+            }
           },
-          "accuracy": "none",
+          "nodes": ["rear-brake-pad-outer", "rear-brake-pad-inner", "look-rear-brake-pad-outer", "look-rear-brake-pad-inner"],
+          "accuracy": "sized",
           "motion": [
             {
-              "id": "rear-brake-pad-slide",
+              "id": "rear-brake-pad-outer-slide",
+              "node": "rear-brake-pad-outer",
               "joint": "slide",
               "to": "rear-caliper-bracket",
-              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Wheels and the crossways engine turn around the car’s width"},
-              "limits": {"min": null, "max": null, "unit": "mm", "why": "Less than a millimeter in use, and as far as the lining is thick as it wears"}
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Along the axle"},
+              "limits": {
+                "min": -10.2,
+                "max": 0,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "0 is a new pad on a new disc, and the other end is a lining worn to its plate. In use: less than 1 mm"
+              }
+            },
+            {
+              "id": "rear-brake-pad-inner-slide",
+              "node": "rear-brake-pad-inner",
+              "joint": "slide",
+              "to": "rear-caliper-bracket",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Along the axle"},
+              "limits": {
+                "min": 0,
+                "max": 10.2,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "0 is a new pad on a new disc, and the other end is a lining worn to its plate. In use: less than 1 mm"
+              }
             }
           ],
           "removal": {"after": ["rear-caliper"], "out": [0.05, 0, 0], "how": "They slide out of the clips in the bracket.", "source": "rm-rear-brake"},
-          "note": "The number is the kit for both wheels."
+          "note": "The number is Toyota’s kit for both wheels. On this car are Bosch 0 986 495 174 since 2026. The outline follows Textar’s picture."
+        },
+        {
+          "id": "rear-pad-shim",
+          "name": "Thin plate on the back of a rear pad, against squealing",
+          "parent": "rear-brakes",
+          "quantity": {"value": 8, "source": "catalog-drawings", "why": "Two layers per pad, drawn as one"},
+          "applies": {"value": "yes", "source": "catalog", "why": "Part of a kit that the catalog fits to this version"},
+          "part_number": {"value": "04946-47120", "source": "catalog"},
+          "nodes": ["rear-pad-shim-outer", "rear-pad-shim-inner"],
+          "accuracy": "rough",
+          "note": "The number is the kit."
+        },
+        {
+          "id": "rear-pad-clip",
+          "name": "Rear pad clip",
+          "parent": "rear-brakes",
+          "quantity": {"value": 8, "source": "catalog-drawings", "why": "Four per wheel"},
+          "applies": {"value": "yes", "source": "catalog", "why": "Part of a kit that the catalog fits to this version"},
+          "part_number": {"value": "04948-30240", "source": "catalog"},
+          "nodes": ["rear-pad-clip-outer-upper", "rear-pad-clip-outer-lower", "rear-pad-clip-inner-upper", "rear-pad-clip-inner-lower"],
+          "accuracy": "rough",
+          "note": "The number is the kit."
         },
         {
           "id": "rear-caliper",
@@ -530,27 +957,40 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47850-47170", "source": "catalog"},
           "material": {"value": "cast iron", "source": "reasoning"},
-          "sizes": {"piston_diameter": {"value": 43, "unit": "mm", "source": "brembo", "basis": "published", "why": "Of Brembo’s rebuilt one"}},
-          "accuracy": "none",
-          "missing": ["Its whole outer shape: photos, or a scan of a used one"],
+          "sizes": {
+            "piston_diameter": {"value": 43, "unit": "mm", "source": "brembo", "basis": "published", "why": "Of Brembo’s rebuilt one"},
+            "pin_spacing": {"value": 150, "unit": "mm", "source": "caliper-photos", "basis": "fitted", "why": "± 8."},
+            "window_width": {"value": 36, "unit": "mm", "source": "caliper-photos", "basis": "fitted", "why": "± 3."}
+          },
+          "nodes": ["rear-caliper", "look-rear-caliper"],
+          "accuracy": "shaped",
+          "missing": ["Its casting’s details", "Its angle around the axle: drawn 25 degrees above level, by the backing plate’s drawing"],
           "motion": [
             {
               "id": "rear-caliper-slide",
+              "node": "rear-caliper",
               "joint": "slide",
               "to": "rear-caliper-bracket",
-              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Wheels and the crossways engine turn around the car’s width"},
-              "limits": {"min": null, "max": null, "unit": "mm", "why": "It floats on its pins as the pads wear"}
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Along the axle"},
+              "limits": {
+                "min": -10.2,
+                "max": 0,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "It floats inward on its pins as the outer pad and the disc wear. 0 is all new"
+              }
             }
           ],
           "removal": {
             "after": ["wheel-summer"],
             "undo": ["rear-caliper-bolt"],
-            "out": [0, 0.06, 0.12],
-            "how": "Hang it up. Never let it hang on its hose.",
+            "out": [0, 0.06, -0.12],
+            "how": "Hang it up. Never let it hang on its hose. It sits behind the axle.",
             "source": "rm-rear-brake"
           },
-          "catalog_groups": ["47830", "47850"],
-          "note": "The caliper changed in 2018-12, just before this car. Photos of older ones show another shape."
+          "note": "The caliper changed in 2018-12, just before this car. Photos of older ones show another shape.",
+          "catalog_groups": ["47830", "47850"]
         },
         {
           "id": "rear-caliper-piston",
@@ -560,23 +1000,46 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47831-30300", "source": "catalog"},
           "sizes": {"diameter": {"value": 43, "unit": "mm", "source": "brembo", "basis": "published", "why": "Of Brembo’s rebuilt caliper"}},
-          "accuracy": "none",
+          "nodes": ["rear-caliper-piston", "look-rear-caliper-piston"],
+          "accuracy": "shaped",
+          "missing": ["Its length: drawn 44 mm"],
           "motion": [
             {
               "id": "rear-piston-slide",
+              "node": "rear-caliper-piston",
               "joint": "slide",
               "to": "rear-caliper",
-              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Wheels and the crossways engine turn around the car’s width"},
-              "limits": {"min": 0, "max": null, "unit": "mm", "source": "this-car", "basis": "measured", "why": "All the way in is 0"}
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Along the axle"},
+              "limits": {
+                "min": 0,
+                "max": 20.4,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "0 is all the way in, for new pads. The other end: both linings worn to their plates"
+              }
             }
           ],
           "note": "A hollow cup that pushes straight back, without turning."
         },
         {
+          "id": "rear-piston-boot",
+          "name": "Rubber boot around the rear piston",
+          "parent": "rear-caliper",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "Part of a kit that the catalog fits to this version"},
+          "part_number": {"value": "04479-47150", "source": "catalog"},
+          "material": {"value": "rubber", "source": "reasoning"},
+          "nodes": ["rear-piston-boot"],
+          "accuracy": "rough",
+          "motion": [{"id": "rear-piston-boot-flex", "joint": "flex", "to": "rear-caliper", "also_to": "rear-caliper-piston"}],
+          "note": "The number is the kit."
+        },
+        {
           "id": "rear-caliper-bolt",
           "name": "Bolt of the rear caliper, into its slide pin",
           "parent": "rear-brakes",
-          "quantity": {"value": 4, "source": "catalog-drawings", "why": "Two per caliper"},
+          "quantity": {"value": 4, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90105-08164", "source": "catalog"},
           "fastener": {
@@ -588,16 +1051,30 @@
             "torque_source": "rm-rear-brake",
             "why": "The catalog prints the size. 15 mm of it is thread"
           },
-          "accuracy": "none"
+          "nodes": ["rear-caliper-bolt-1", "rear-caliper-bolt-2"],
+          "accuracy": "sized",
+          "motion": [
+            {
+              "id": "rear-caliper-bolt-screw",
+              "nodes": ["rear-caliper-bolt-1", "rear-caliper-bolt-2"],
+              "joint": "screw",
+              "to": "rear-slide-pin",
+              "axis": {"value": [-1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Inward: its head faces the car"},
+              "pitch_mm": {"value": 1.0, "source": "catalog", "basis": "published", "why": "M8x1.0, right-hand thread"},
+              "limits": {"min": 0, "max": 5400, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. About 15 turns, by the length of its thread"}
+            }
+          ]
         },
         {
           "id": "rear-slide-pin",
           "name": "Rear caliper’s slide pin",
           "parent": "rear-brakes",
-          "quantity": {"value": 4, "source": "catalog-drawings", "why": "Two per caliper"},
+          "quantity": {"value": 4, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47814-47160", "source": "catalog"},
-          "accuracy": "none"
+          "nodes": ["rear-slide-pin-1", "rear-slide-pin-2"],
+          "accuracy": "rough",
+          "missing": ["Length: drawn 66 mm"]
         },
         {
           "id": "rear-slide-boot",
@@ -606,9 +1083,10 @@
           "quantity": {"value": 4, "source": "catalog-drawings", "why": "One per pin"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47775-52190", "source": "catalog"},
-          "accuracy": "none",
-          "motion": [{"id": "rear-slide-boot-flex", "joint": "flex", "to": "rear-caliper-bracket", "also_to": "rear-slide-pin"}],
-          "facts": {"new_each_time": {"value": true, "source": "catalog-drawings", "basis": "published"}}
+          "nodes": ["rear-slide-boot-1", "rear-slide-boot-2"],
+          "accuracy": "rough",
+          "facts": {"new_each_time": {"value": true, "source": "catalog-drawings", "basis": "published"}},
+          "motion": [{"id": "rear-slide-boot-flex", "joint": "flex", "to": "rear-caliper-bracket", "also_to": "rear-slide-pin"}]
         },
         {
           "id": "rear-caliper-bracket",
@@ -617,15 +1095,19 @@
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47821-47160", "source": "catalog"},
-          "accuracy": "none",
-          "removal": {"after": ["rear-caliper", "rear-brake-pad"], "undo": ["rear-bracket-bolt"], "out": [0, 0, 0.16], "source": "rm-rear-brake"},
-          "catalog_groups": ["47721C", "47722A"]
+          "sizes": {"hole_spacing": {"value": 112, "unit": "mm", "source": "caliper-photos", "basis": "fitted", "why": "± 8."}},
+          "nodes": ["rear-caliper-bracket"],
+          "accuracy": "shaped",
+          "missing": ["Its casting’s details"],
+          "removal": {"after": ["rear-caliper", "rear-brake-pad"], "undo": ["rear-bracket-bolt"], "out": [0, 0, -0.16], "source": "rm-rear-brake"},
+          "catalog_groups": ["47721C", "47722A"],
+          "note": "The left and the right one have the same number."
         },
         {
           "id": "rear-bracket-bolt",
           "name": "Bolt of the rear caliper’s bracket",
           "parent": "rear-brakes",
-          "quantity": {"value": 4, "source": "catalog-drawings", "why": "Two per bracket"},
+          "quantity": {"value": 4, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90105-10576", "source": "catalog"},
           "sizes": {
@@ -637,12 +1119,24 @@
               "why": "From the part number: docs/fasteners.md. Toyota’s usual pitch would be 1.25"
             }
           },
+          "nodes": ["rear-bracket-bolt-1", "rear-bracket-bolt-2"],
+          "accuracy": "rough",
+          "missing": ["Pitch and length"],
           "facts": {
             "wrench": {"value": 14, "unit": "mm", "source": "this-car", "basis": "measured"},
             "torque": {"value": 72, "unit": "Nm", "source": "rm-rear-brake", "basis": "published", "why": "From the American car, which has the same rear brakes"}
           },
-          "accuracy": "none",
-          "missing": ["Pitch and length"]
+          "motion": [
+            {
+              "id": "rear-bracket-bolt-screw",
+              "nodes": ["rear-bracket-bolt-1", "rear-bracket-bolt-2"],
+              "joint": "screw",
+              "to": "rear-caliper-bracket",
+              "axis": {"value": [-1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Inward: its head faces the car"},
+              "pitch_mm": {"value": null, "why": "Toyota’s usual pitch would be 1.25, but nothing says so"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+            }
+          ]
         },
         {
           "id": "rear-bleeder",
@@ -651,7 +1145,21 @@
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47547-20010", "source": "catalog"},
-          "accuracy": "none"
+          "fastener": {"thread": "M7x1.0", "length_mm": 32, "wrench_mm": 10, "source": "febest"},
+          "nodes": ["rear-bleeder", "look-rear-bleeder"],
+          "accuracy": "sized",
+          "missing": ["Its seat and head: only length, thread, and wrench are published"],
+          "motion": [
+            {
+              "id": "rear-bleeder-screw",
+              "node": "rear-bleeder",
+              "joint": "screw",
+              "to": "rear-caliper",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Along its own +x: a mount above it carries the slant"},
+              "pitch_mm": {"value": 1.0, "source": "febest", "basis": "published", "why": "M7x1, right-hand thread"},
+              "limits": {"min": 0, "max": 3600, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. About 10 turns, by the length of its thread"}
+            }
+          ]
         },
         {
           "id": "rear-bleeder-cap",
@@ -661,7 +1169,42 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "31478-30010", "source": "catalog"},
           "material": {"value": "rubber", "source": "reasoning"},
-          "accuracy": "none"
+          "nodes": ["rear-bleeder-cap"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "rear-brake-hose",
+          "name": "End of the rear brake hose, at the caliper",
+          "parent": "rear-brakes",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Every caliper has one"},
+          "part_number": {"value": null, "why": "90947-02F86 (rear left) or 90947-02F87: the catalog doesn’t say which one meets the caliper"},
+          "material": {"value": "rubber", "source": "reasoning"},
+          "nodes": ["rear-brake-hose"],
+          "accuracy": "rough",
+          "missing": ["Where it leads: only its first 15 cm are drawn"],
+          "motion": [{"id": "rear-brake-hose-flex", "joint": "flex", "to": "rear-caliper"}]
+        },
+        {
+          "id": "rear-hose-bolt",
+          "name": "Hollow bolt of the rear brake hose",
+          "parent": "rear-brakes",
+          "quantity": {"value": 2, "source": "toyotaepc", "why": "Counted there for this car"},
+          "applies": {"value": "yes", "source": "toyotaepc", "why": "Listed for this car"},
+          "part_number": {"value": "90401-10058", "source": "toyotaepc"},
+          "nodes": ["rear-hose-bolt", "look-rear-hose-bolt"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "rear-hose-bolt-screw",
+              "node": "rear-hose-bolt",
+              "joint": "screw",
+              "to": "rear-caliper",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Along its own +x: a mount above it carries the direction"},
+              "pitch_mm": {"value": null, "why": "M10 with 1.0 or 1.25: not looked up"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+            }
+          ]
         }
       ]
     },
@@ -680,19 +1223,47 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "46540-47020", "source": "catalog"},
           "sizes": {
-            "drum_diameter": {"value": 180, "unit": "mm", "source": "brembo", "basis": "published"},
+            "drum_diameter": {
+              "value": 180,
+              "unit": "mm",
+              "source": "brembo",
+              "basis": "published",
+              "also": [{"value": 179, "unit": "mm", "source": "ws-autoteile", "basis": "published"}],
+              "why": "Herth+Buss writes 179, which would be the shoes’ own"
+            },
             "width": {"value": 37, "unit": "mm", "source": "brembo", "basis": "published"}
           },
-          "accuracy": "none",
+          "nodes": ["parking-brake-shoe-front", "look-parking-brake-shoe-front"],
+          "accuracy": "shaped",
+          "missing": ["The web’s outline"],
           "motion": [
             {
               "id": "parking-shoe-front-turn",
+              "node": "parking-brake-shoe-front",
               "joint": "turn",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "It swings a little around its lower end"},
-              "limits": {"min": null, "max": null, "unit": "deg", "why": "Not looked up"}
+              "limits": {
+                "min": 0,
+                "max": 0.35,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "Until the lining touches the drum, with half a millimeter of room at rest"
+              }
             }
           ],
-          "removal": {"after": ["rear-brake-disc"], "source": "reasoning"},
+          "removal": {
+            "after": [
+              "rear-brake-disc",
+              "parking-brake-return-spring-1",
+              "parking-brake-return-spring-2",
+              "parking-brake-return-spring-3",
+              "parking-brake-hold-spring",
+              "parking-brake-strut"
+            ],
+            "out": [0.08, 0, 0.05],
+            "source": "reasoning"
+          },
           "catalog_groups": ["46540", "46580"]
         },
         {
@@ -703,19 +1274,48 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "46590-47020", "source": "catalog"},
           "sizes": {
-            "drum_diameter": {"value": 180, "unit": "mm", "source": "brembo", "basis": "published"},
+            "drum_diameter": {
+              "value": 180,
+              "unit": "mm",
+              "source": "brembo",
+              "basis": "published",
+              "also": [{"value": 179, "unit": "mm", "source": "ws-autoteile", "basis": "published"}],
+              "why": "Herth+Buss writes 179, which would be the shoes’ own"
+            },
             "width": {"value": 37, "unit": "mm", "source": "brembo", "basis": "published"}
           },
-          "accuracy": "none",
+          "nodes": ["parking-brake-shoe-rear", "look-parking-brake-shoe-rear"],
+          "accuracy": "shaped",
+          "missing": ["The web’s outline"],
           "motion": [
             {
               "id": "parking-shoe-rear-turn",
+              "node": "parking-brake-shoe-rear",
               "joint": "turn",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "It swings a little around its lower end"},
-              "limits": {"min": null, "max": null, "unit": "deg", "why": "Not looked up"}
+              "limits": {
+                "min": -0.35,
+                "max": 0,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "Until the lining touches the drum, with half a millimeter of room at rest"
+              }
             }
           ],
-          "removal": {"after": ["rear-brake-disc"], "source": "reasoning"},
+          "removal": {
+            "after": [
+              "rear-brake-disc",
+              "parking-brake-return-spring-1",
+              "parking-brake-return-spring-2",
+              "parking-brake-return-spring-3",
+              "parking-brake-hold-spring",
+              "parking-brake-strut"
+            ],
+            "out": [0.08, 0, -0.05],
+            "how": "The lever comes along. Unhook the cable from it.",
+            "source": "reasoning"
+          },
           "catalog_groups": ["46550", "46590"]
         },
         {
@@ -725,13 +1325,23 @@
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "46621-47030", "source": "catalog"},
-          "accuracy": "none",
+          "nodes": ["parking-brake-lever", "look-parking-brake-lever"],
+          "accuracy": "rough",
           "motion": [
             {
               "id": "parking-lever-turn",
+              "node": "parking-brake-lever",
               "joint": "turn",
-              "axis": {"value": null, "why": "Not looked up"},
-              "limits": {"min": null, "max": null, "unit": "deg", "why": "Not looked up"}
+              "to": "parking-brake-shoe-rear",
+              "axis": {"value": [1, 0, 0], "source": "part-photos", "basis": "estimated", "why": "Around the pin at the shoe’s upper end"},
+              "limits": {
+                "min": -7,
+                "max": 0,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "Its pin is 14 mm from the strut, which has to push both shoes 0.8 mm out. The cable pulls its lower end forward"
+              }
             }
           ],
           "catalog_groups": ["47611", "47612"]
@@ -740,10 +1350,12 @@
           "id": "parking-brake-strut",
           "name": "Strut between the shoes",
           "parent": "parking-brake",
-          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "quantity": {"value": 2, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "46612-47020", "source": "catalog"},
-          "accuracy": "none",
+          "nodes": ["parking-brake-strut"],
+          "accuracy": "rough",
+          "removal": {"after": ["parking-brake-return-spring-1", "parking-brake-return-spring-3"], "out": [0.08, 0.02, 0], "source": "reasoning"},
           "catalog_groups": ["47613E", "47614"]
         },
         {
@@ -753,13 +1365,15 @@
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47406-30040", "source": "catalog"},
-          "accuracy": "none",
+          "nodes": ["parking-brake-adjuster", "look-parking-brake-adjuster"],
+          "accuracy": "rough",
           "motion": [
             {
               "id": "parking-adjuster-screw",
+              "node": "parking-brake-adjuster",
               "joint": "screw",
-              "axis": {"value": null, "why": "Not looked up"},
-              "pitch_mm": {"value": null, "why": "Not looked up"},
+              "axis": {"value": [0, 0, 1], "source": "part-photos", "basis": "estimated", "why": "It lies along the car, between the shoes’ lower ends"},
+              "pitch_mm": {"value": null, "why": "Not looked up. The left and the right one have their own numbers, so probably opposite threads"},
               "limits": {"min": null, "max": null, "unit": "deg", "why": "Not looked up"}
             }
           ],
@@ -773,53 +1387,64 @@
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "46504-47050", "source": "catalog"},
-          "accuracy": "none",
+          "nodes": ["parking-brake-plate"],
+          "accuracy": "rough",
           "catalog_groups": ["46503", "46504"]
         },
         {
           "id": "parking-brake-hold-spring",
           "name": "Spring that holds a shoe to the plate",
           "parent": "parking-brake",
-          "quantity": {"value": null, "why": "Not counted yet"},
+          "quantity": {"value": 4, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "46555-47020", "source": "catalog"},
-          "accuracy": "none"
+          "nodes": ["parking-brake-hold-spring-front", "parking-brake-hold-spring-rear"],
+          "accuracy": "rough",
+          "removal": {"after": ["rear-brake-disc"], "out": [0.08, 0, 0], "how": "Press it in and turn the pin by a quarter.", "source": "reasoning"}
         },
         {
           "id": "parking-brake-hold-pin",
           "name": "Pin of the hold-down spring",
           "parent": "parking-brake",
-          "quantity": {"value": null, "why": "Not counted yet"},
+          "quantity": {"value": 4, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47447-10020", "source": "catalog"},
-          "accuracy": "none"
+          "nodes": ["parking-brake-hold-pin-front", "parking-brake-hold-pin-rear"],
+          "accuracy": "rough"
         },
         {
           "id": "parking-brake-return-spring-1",
           "name": "Return spring of the shoes, first",
           "parent": "parking-brake",
-          "quantity": {"value": null, "why": "Not counted yet"},
+          "quantity": {"value": 2, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90015-DY013", "source": "catalog"},
-          "accuracy": "none"
+          "nodes": ["parking-brake-return-spring-1"],
+          "accuracy": "rough",
+          "removal": {"after": ["rear-brake-disc"], "out": [0.08, 0.02, 0], "source": "reasoning"}
         },
         {
           "id": "parking-brake-return-spring-2",
           "name": "Return spring of the shoes, second",
           "parent": "parking-brake",
-          "quantity": {"value": null, "why": "Not counted yet"},
+          "quantity": {"value": 2, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90015-DY007", "source": "catalog"},
-          "accuracy": "none"
+          "nodes": ["parking-brake-return-spring-2"],
+          "accuracy": "rough",
+          "removal": {"after": ["rear-brake-disc"], "out": [0.08, -0.03, 0], "source": "reasoning"},
+          "note": "The lower one, above the adjuster. The other two go up to the anchor."
         },
         {
           "id": "parking-brake-return-spring-3",
           "name": "Return spring of the shoes, third",
           "parent": "parking-brake",
-          "quantity": {"value": null, "why": "Not counted yet"},
+          "quantity": {"value": 2, "source": "toyotaepc", "why": "Counted there for this car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90015-DY012", "source": "catalog"},
-          "accuracy": "none"
+          "nodes": ["parking-brake-return-spring-3"],
+          "accuracy": "rough",
+          "removal": {"after": ["rear-brake-disc"], "out": [0.08, 0.02, 0], "source": "reasoning"}
         },
         {
           "id": "parking-brake-pedal",

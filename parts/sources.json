@@ -16,7 +16,10 @@
     "title": "Toyota Europe press kit, Prius+ 2012: hybrid powertrain with a lithium-ion battery",
     "url": "https://newsroom.toyota.eu/2019-prius-2012-dpl-optimised-full-hybrid-powertrain-featuring-a-new-lithium-ion-battery/"
   },
-  "wards-primearth": {"title": "WardsAuto on Primearth, who made the battery", "url": "https://wardsauto.com/news/archive-wards-primearth-aesc-power-players-in-ev-phev-production/788414"},
+  "wards-primearth": {
+    "title": "WardsAuto on Primearth, who made the battery",
+    "url": "https://wardsauto.com/news/archive-wards-primearth-aesc-power-players-in-ev-phev-production/788414"
+  },
   "brembo": {
     "title": "Brembo parts catalog, Prius Plus (ZVW40W, ZVW41W)",
     "url": "https://www.bremboparts.com/europe/en/catalogue/toyota-prius-plus-w4-1-8-hybrid-zvw40w-zvw41w/000010538-1",
@@ -88,5 +91,26 @@
     "title": "Ankusi, a wheel maker: fitment data for the Prius Plus, CC BY 4.0",
     "url": "https://ankusiwheels.com/fitment-guide/toyota-prius-plus",
     "note": "Read through a search excerpt. Two other fitment sites say the same."
+  },
+  "ws-autoteile": {
+    "title": "ws-autoteile, a German parts shop: makers’ sizes by Toyota number",
+    "url": "https://www.ws-autoteile.com",
+    "note": "Read by `parts sizes`: febi, Herth+Buss, Meyle, Textar, Zimmermann, and others. `parts sizes find <number>` lists each maker."
+  },
+  "febest": {
+    "title": "Febest’s parts catalog",
+    "url": "https://catalog.febest.eu",
+    "note": "Read by `parts sizes`. Boxes are close to the part’s own size only for small parts packed alone."
+  },
+  "caliper-photos": {
+    "title": "Eight photos of a used left front and left rear caliper, 47750-42091 and 47850-47170, sold as from a Prius Plus",
+    "url": "https://www.autoparts-24.com/item/D_0036_1117896/",
+    "note": "The front one: item D_0036_1133158. Fitted by blender/photos.mjs in assemblies/brakes-and-wheels."
+  },
+  "part-photos": {"title": "Photos of the parts by their makers and by shops", "note": "Kept in private/photos/brakes-and-wheels, with their addresses in sources.txt."},
+  "bridgestone-t005": {
+    "title": "Turanza T005 205/60R16 92H: Bridgestone’s own page, and the same sizes in mm by Tire Reviews",
+    "url": "https://tires.bridgestone.com/en-us/tires/automotive/turanza/t005",
+    "note": "Read through a search excerpt. The width is for a 6-inch rim."
   }
 }

@@ -28,8 +28,8 @@
               "id": "spark-plug-screw",
               "joint": "screw",
               "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Cylinders stand about upright; how far the engine leans isn’t known"},
-              "pitch_mm": {"value": 1.25, "source": "denso-plug", "basis": "published", "why": "Up is out, so it turns backward to come out: see the limits"},
-              "limits": {"min": null, "max": 0, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+              "pitch_mm": {"value": 1.25, "source": "denso-plug", "basis": "published", "why": "Right-hand thread. Up is out"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
             }
           ],
           "removal": {

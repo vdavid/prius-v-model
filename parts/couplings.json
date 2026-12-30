@@ -162,5 +162,69 @@
     "input": "differential-turn",
     "output": "front-hub-turn",
     "ratio": {"value": 1, "source": "reasoning", "basis": "standard", "why": "Straight ahead only"}
+  },
+  {
+    "id": "parking-lever-rear-shoe",
+    "type": "linear",
+    "why": "The cable turns the lever, whose pin and strut push both shoes against the drum",
+    "input": "parking-lever-turn",
+    "output": "parking-shoe-rear-turn",
+    "ratio": {"value": 0.05, "source": "reasoning", "basis": "estimated", "why": "The lever moves each shoe by 7 mm per radian, 140 mm above the place that it swings around"}
+  },
+  {
+    "id": "parking-lever-front-shoe",
+    "type": "linear",
+    "why": "The cable turns the lever, whose pin and strut push both shoes against the drum",
+    "input": "parking-lever-turn",
+    "output": "parking-shoe-front-turn",
+    "ratio": {"value": -0.05, "source": "reasoning", "basis": "estimated", "why": "The lever moves each shoe by 7 mm per radian, 140 mm above the place that it swings around"}
+  },
+  {
+    "id": "front-wear-caliper",
+    "type": "linear",
+    "why": "The piston pushes the inner pad, and pulls the caliper with the outer pad the other way",
+    "input": "front-piston-slide",
+    "output": "front-caliper-slide",
+    "ratio": {"value": -0.5, "source": "reasoning", "basis": "estimated", "why": "As if both linings wore at the same rate"}
+  },
+  {
+    "id": "front-wear-brake-pad-outer",
+    "type": "linear",
+    "why": "The piston pushes the inner pad, and pulls the caliper with the outer pad the other way",
+    "input": "front-piston-slide",
+    "output": "front-brake-pad-outer-slide",
+    "ratio": {"value": -0.5, "source": "reasoning", "basis": "estimated", "why": "As if both linings wore at the same rate"}
+  },
+  {
+    "id": "front-wear-brake-pad-inner",
+    "type": "linear",
+    "why": "The piston pushes the inner pad, and pulls the caliper with the outer pad the other way",
+    "input": "front-piston-slide",
+    "output": "front-brake-pad-inner-slide",
+    "ratio": {"value": 0.5, "source": "reasoning", "basis": "estimated", "why": "As if both linings wore at the same rate"}
+  },
+  {
+    "id": "rear-wear-caliper",
+    "type": "linear",
+    "why": "The piston pushes the inner pad, and pulls the caliper with the outer pad the other way",
+    "input": "rear-piston-slide",
+    "output": "rear-caliper-slide",
+    "ratio": {"value": -0.5, "source": "reasoning", "basis": "estimated", "why": "As if both linings wore at the same rate"}
+  },
+  {
+    "id": "rear-wear-brake-pad-outer",
+    "type": "linear",
+    "why": "The piston pushes the inner pad, and pulls the caliper with the outer pad the other way",
+    "input": "rear-piston-slide",
+    "output": "rear-brake-pad-outer-slide",
+    "ratio": {"value": -0.5, "source": "reasoning", "basis": "estimated", "why": "As if both linings wore at the same rate"}
+  },
+  {
+    "id": "rear-wear-brake-pad-inner",
+    "type": "linear",
+    "why": "The piston pushes the inner pad, and pulls the caliper with the outer pad the other way",
+    "input": "rear-piston-slide",
+    "output": "rear-brake-pad-inner-slide",
+    "ratio": {"value": 0.5, "source": "reasoning", "basis": "estimated", "why": "As if both linings wore at the same rate"}
   }
 ]
