@@ -33,13 +33,18 @@ Outer panels, bumpers, grille, moldings, mirrors, handles, spoiler, emblems, and
 No panel is drawn by eye. Run these after changing what they read, in this order. Then **`assemblies/body/all.sh`** rebuilds and tests what's cut from the skins. After a change at the rear or the roof also cabin-trim, sensors, small-lamps, load-floor, and the wipers (`glass.mjs`, `blades.mjs`), whose places are numbers of their own:
 
 1. `uv run assemblies/body/fit/cameras.py`: where nine photos were taken from, by 44 points read off them (`points.json`). A point on the car's right counts as the left one's mirror picture, so two photos of different sides help each other. They miss by 1.3 to 2.1 px of 1,600, the crash lab's and the brochure's by 4 to 5.
-2. `uv run assemblies/body/fit/curves.py`: 45 lines in space (`curves.json` has what was read off, `lines.json` the result). **A line needs no point that's the same in two photos**, so gaps and glass edges can be read off anywhere along them.
+2. `uv run assemblies/body/fit/curves.py`: 45 lines in space (`curves.json` has what was read off, `lines.json` the result; `sure` and `guess` hold a line where photos are vague). It also reads this car's own photos, once `more.py` has placed them. **A line needs no point that's the same in two photos**, so gaps and glass edges can be read off anywhere along them.
 3. `uv run assemblies/body/fit/hood.py` (2 minutes): the hood's rear edge, its corner, the fold in front of the wipers, and how high its middle is, from `hood.json`: five photos, its outline against walls, and the rubber it rests on.
-4. `uv run assemblies/body/fit/form.py` (90 seconds): the skins (`skins.npz`), and the lines moved onto them (`laid.json`). `surface.py` is its library: `nose()` is the front bumper, a knot every 7 mm with its folds, and `ridge()` draws the V on the hood.
-5. `uv run assemblies/body/fit/more.py`: where more photos were taken from, by the finished lines (`more.json`). David's own car is there. It's the best check, since the fit never saw those photos.
+4. `uv run assemblies/body/fit/form.py` (90 seconds): the skins (`skins.npz`), and the lines moved onto them (`laid.json`). `surface.py` is its library: `nose()` is the front bumper, a knot every 7 mm with its folds, `tail()` the rear bumper, and `ridge()` draws the V on the hood.
+5. `uv run assemblies/body/fit/more.py`: where more photos were taken from, by the finished lines (`more.json`). David's own car is there. It's the best check for doors, glass, and lamps, since the fit only takes the bumpers' lines from them. Its cameras feed step 2, so run 2, 4, and 5 twice after changing a bumper's line.
 6. `node assemblies/body/fit/compare.mjs [this-car-rear …]`: the model over each photo, in `private/compare/body/`. **`this-car-rear@2100,480,1500,900` puts one piece side by side, sharp**: it showed more in one look than whole cars did. `fit/pick.mjs` says which part is under a pixel, and `fit/tri.py` turns pixels of several photos into a place. `private/compare/duel/` has the comparison sheets.
 
 ## What went wrong the first time
+
+- **The rear bumper's side was bent in for weeks, and every check was green.** Its edge at the wheel had been read off two photos from the side, one of them of the US car, whose bumper differs. They say nothing about how far out it is, and it was 35 mm too far in. The front bumper's foot was 30 mm in, for the same reason. **Each line needs one photo from the front or behind, and a silhouette there is a width.** The tires, whose place is known, tell such a photo's scale.
+- **`node …/compare.mjs` in black shows no dents.** A zebra and a map of where the skin is hollow do: draw both before and after.
+- **More lines made it lumpy**: ten lines that each miss by 3 to 10 mm fold a soft skin. Drop those that another skin rules, hold the flat part by a grid of places, and stiffen until the map is of one color.
+- **`panel` moves a hole's edge inward, too**: the fuel flap had no gap. Give it an outline that's a gap wider.
 
 **Edges within 3 mm of nine photos, and still a balloon.** Learn from it before you lay a skin through lines:
 
@@ -56,7 +61,8 @@ No panel is drawn by eye. Run these after changing what they read, in this order
 
 ## How sure it is
 
-- **Edges against the nine photos: 2.9 mm off in half of 966 places, under 10 in nine of ten.** The crash lab's side photo, of a car from before the facelift: 6.5 and 22.
+- **The rear bumper**: its edges lie 2 to 5 mm from what this car's photo from the left shows, 6 to 18 from the one from the right, whose camera is less sure. The black strip's lower edge is ± 15 mm in depth.
+- **Edges against all photos: 3.1 mm off in half of 1,100 places, under 11 in nine of ten.** The crash lab's side photo, of a car from before the facelift: 6.5 and 22.
 - **Against two photos of David's own car that the fit never saw: 3 to 11 mm for doors, gaps, and lamps**, up to 24 at the windows' upper edge.
 - **The doors' gaps are right.** They lie on the gaps in the crash lab's photo of the very car it measured. Its numbers (`frame/sources.json`, nhtsa-8106) are taken at the belt and at the lower corner, and agree within 9 mm at the belt and 25 below. The source of our surface has 36 mm less, because its wheels stand 8 cm too far apart and we squeeze that.
 - Length, width, and height are tested against the published ones, within 25 and 12 mm.

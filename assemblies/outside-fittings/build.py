@@ -442,7 +442,7 @@ def shell_things():
     for name, at_, size_ in (('cowl-side-foam', (786, 560, 1000), (30, 50, 44)), ('pillar-foam', (744, 346, -150), (22, 30, 26))):
         put(name, block(FOAM, at_, size_, 4, 'up'), at_, out=(0.05, 0, 0))
     q, m, *_ = ring(np.array([[u_at(-1830, 900), 905]]))
-    c = q[0] - m[0] * 9
+    c = q[0] - m[0] * 16  # flat, and the skin isn’t: closer, its corner came through the paint
     put('wheel-house-pad', block('foam', c, (74, 62, 5), 1.4, 'left'), c, out=(0.05, 0, 0))
     # A frame with three soft flaps that lean on it.
     c = V((742, 560, -2045))

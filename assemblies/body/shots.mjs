@@ -26,5 +26,6 @@ export const SHOTS = [
 	{ name: 'mirror', ...close, from: [2.4, 1.4, 2.2], at: [0.95, 1.02, 0.9], fov: 18, joints: { 'door-mirror-fold': 0 } },
 	{ name: 'spoiler', ...close, from: [2.2, 2.2, -4.2], at: [0.2, 1.4, -1.9], fov: 22 },
 	{ name: 'tailgate', ...close, from: [0.5, 1.2, -5.2], at: [0, 0.95, -2.2], fov: 24 },
+	{ name: 'fuel flap, open', ...close, with: [...car.with, 'fuel'], from: [2.1, 1.2, -2.0], at: [0.82, 0.86, -1.6], fov: 22, joints: { 'fuel-lid-turn': 75 } },
 	{ name: 'phone', ...front, ...car, fov: 34, width: 412, height: 300, light: true }
 ];
