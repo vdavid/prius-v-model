@@ -1,0 +1,159 @@
+// Command parts imports the private parts catalog, searches it, and checks our own list.
+package main
+
+import (
+	"database/sql"
+	"encoding/json"
+	"errors"
+	"flag"
+	"fmt"
+	"net/http"
+	"os"
+	"path/filepath"
+	"strings"
+	"time"
+
+	"github.com/vdavid/prius-v-model/internal/catalog"
+	"github.com/vdavid/prius-v-model/internal/partslist"
+)
+
+const usage = `Usage, from the repo's root:
+  go run ./cmd/parts import [-max 200] [-details | -details-for 4702,4703] [-offline]
+  go run ./cmd/parts query [-section 4702] [-group 43512] [-number 90105] [-name "wheel nut"] [-figure 390521A]
+                           [-applies yes,unknown | all] [-limit 100] [-json]
+  go run ./cmd/parts query -sections
+  go run ./cmd/parts check
+
+import   fetches the catalog's pages into private/, one every 2.5 seconds, and builds private/catalog.sqlite.
+         Stop it any time and run it again: it goes on where it was. -details also reads the lines' own pages,
+         for their notes (sizes and options). -offline only rebuilds the database.
+query    searches that database. Without -applies it leaves out what can't be on this car.
+check    validates parts/. Run it before each commit.
+`
+
+func main() {
+	if len(os.Args) < 2 {
+		fmt.Fprint(os.Stderr, usage)
+		os.Exit(2)
+	}
+	var err error
+	switch os.Args[1] {
+	case "import":
+		err = runImport(os.Args[2:])
+	case "query":
+		err = runQuery(os.Args[2:])
+	case "check":
+		err = runCheck(os.Args[2:])
+	default:
+		fmt.Fprint(os.Stderr, usage)
+		os.Exit(2)
+	}
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "parts:", err)
+		os.Exit(1)
+	}
+}
+
+func runImport(args []string) error {
+	fs := flag.NewFlagSet("import", flag.ExitOnError)
+	dir := fs.String("dir", "private", "where the private files are")
+	budget := fs.Int("max", -1, "stop after this many requests")
+	details := fs.Bool("details", false, "also read the notes of every line that may be on this car")
+	detailsFor := fs.String("details-for", "", "read the notes of these sections only, with commas between")
+	offline := fs.Bool("offline", false, "only rebuild the database from the pages on disk")
+	pause := fs.Duration("pause", 2500*time.Millisecond, "time between requests, at least two seconds")
+	base := fs.String("site", "https://toyota-epc.aftermarketcatalog.com", "the catalog's site")
+	carPath := fs.String("car", "/vehicle/EU/225510", "the car's page on it")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	car := catalog.DefaultCar
+	if data, err := os.ReadFile(filepath.Join(*dir, "car.json")); err == nil {
+		if err := json.Unmarshal(data, &car); err != nil {
+			return fmt.Errorf("car.json: %w", err)
+		}
+	}
+	im := &catalog.Importer{
+		Fetch: &catalog.Fetcher{Base: *base, Dir: filepath.Join(*dir, "pages"), Pause: *pause, Budget: *budget,
+			Client: &http.Client{Timeout: time.Minute}},
+		Car: *carPath, Match: car,
+	}
+	path := filepath.Join(*dir, "catalog.sqlite")
+	var crawl error
+	if !*offline {
+		crawl = im.Crawl()
+	}
+	if err := im.Build(path); err != nil {
+		return errors.Join(crawl, err)
+	}
+	if crawl == nil && !*offline && (*details || *detailsFor != "") {
+		db, err := sql.Open("sqlite", path)
+		if err != nil {
+			return err
+		}
+		var sections []string
+		if *detailsFor != "" {
+			sections = strings.Split(*detailsFor, ",")
+		}
+		left, err := im.Details(db, sections)
+		db.Close()
+		crawl = err
+		if left > 0 {
+			fmt.Printf("%d note pages left\n", left)
+		}
+		if err := im.Build(path); err != nil {
+			return errors.Join(crawl, err)
+		}
+	}
+	fmt.Printf("%d requests this time\n", im.Fetch.Requests)
+	if err := catalog.Summary(path, os.Stdout); err != nil {
+		return err
+	}
+	return crawl
+}
+
+func runQuery(args []string) error {
+	fs := flag.NewFlagSet("query", flag.ExitOnError)
+	path := fs.String("db", "private/catalog.sqlite", "the database")
+	var q catalog.Query
+	fs.StringVar(&q.Section, "section", "", "section number")
+	fs.StringVar(&q.Group, "group", "", "group code, or its start")
+	fs.StringVar(&q.Number, "number", "", "part number, or its start, dashes or not")
+	fs.StringVar(&q.Name, "name", "", "words in the name, in any order")
+	fs.StringVar(&q.Figure, "figure", "", "drawing")
+	applies := fs.String("applies", "yes,unknown", "yes, no, unknown, with commas between, or all")
+	fs.IntVar(&q.Limit, "limit", 100, "at most this many lines")
+	fs.BoolVar(&q.JSON, "json", false, "print JSON")
+	sections := fs.Bool("sections", false, "list the sections")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	if fs.NArg() > 0 {
+		return fmt.Errorf("use a flag for %q, such as -name", fs.Arg(0))
+	}
+	if *applies != "all" {
+		q.Applies = strings.Split(*applies, ",")
+	}
+	if *sections {
+		return catalog.Sections(*path, os.Stdout)
+	}
+	return q.Run(*path, os.Stdout)
+}
+
+func runCheck(args []string) error {
+	fs := flag.NewFlagSet("check", flag.ExitOnError)
+	dir := fs.String("dir", "parts", "where the list is")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	list, problems := partslist.Load(*dir)
+	problems = append(problems, list.Check()...)
+	for _, p := range problems {
+		fmt.Fprintln(os.Stderr, p)
+	}
+	if len(problems) > 0 {
+		return fmt.Errorf("%d problems", len(problems))
+	}
+	fmt.Println(list.Summary())
+	return nil
+}

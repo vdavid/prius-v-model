@@ -1,0 +1,301 @@
+package catalog
+
+import (
+	"database/sql"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"net/http"
+	"os"
+	"path/filepath"
+	"strings"
+
+	_ "modernc.org/sqlite"
+)
+
+const schema = `
+create table meta(key text primary key, value text);
+create table sections(id text primary key, name text not null);
+create table figures(key text primary key, from_month text, to_month text, image_url text);
+create table section_figures(section text, figure text, primary key(section, figure));
+create table groups(code text primary key, name text not null);
+create table section_groups(section text, grp text, primary key(section, grp));
+create table callouts(figure text, code text, listed int, x real, y real, w real, h real);
+create table lines(
+  id integer primary key, grp text not null, number text not null, name text, from_month text, to_month text,
+  ended int, has_note int, detail_read int not null default 0, notes text, replaced_by text, interchanges text,
+  model_period text, destination text, applies text, why text);
+create table line_codes(line int, code text, meaning text);
+create table figure_lines(figure text, line int, primary key(figure, line));
+create table info(page text, row int, cells text);
+create index lines_grp on lines(grp);
+create index lines_number on lines(number);
+create index callouts_code on callouts(code);
+`
+
+var infoPages = []string{"characteristics", "frames", "groups", "new-parts", "notes", "specs"}
+
+// Importer walks one car's catalog.
+type Importer struct {
+	Fetch *Fetcher
+	Car   string // the path of the car in the catalog, such as /vehicle/EU/225510
+	Match Car
+}
+
+// Crawl fetches what the lists and drawings need. It's safe to stop and start again.
+func (im *Importer) Crawl() error {
+	index, err := im.Fetch.Get(im.Car)
+	if err != nil {
+		return err
+	}
+	sections, _, err := ParseIndex(index)
+	if err != nil {
+		return err
+	}
+	for _, page := range append([]string{""}, infoPages...) {
+		if _, err := im.Fetch.Get(strings.TrimSuffix(im.Car+"/info/"+page, "/")); err != nil {
+			return err
+		}
+	}
+	figures, groups := []string{}, []string{}
+	seen := map[string]bool{}
+	for _, s := range sections {
+		page, err := im.Fetch.Get(im.Car + "/s/" + s.ID)
+		if err != nil {
+			return err
+		}
+		figs, grps, err := ParseSection(page)
+		if err != nil {
+			return fmt.Errorf("section %s: %w", s.ID, err)
+		}
+		for _, f := range figs {
+			if !seen["f"+f.Key] {
+				seen["f"+f.Key] = true
+				figures = append(figures, f.Key)
+			}
+		}
+		for _, g := range grps {
+			if !seen["g"+g.Code] {
+				seen["g"+g.Code] = true
+				groups = append(groups, g.Code)
+			}
+		}
+	}
+	covered := map[string]bool{}
+	for _, key := range figures {
+		page, err := im.Fetch.Get(im.Car + "/f/" + key)
+		if err != nil {
+			return err
+		}
+		lines, err := ParseLines(page, "", "")
+		if err != nil {
+			return fmt.Errorf("drawing %s: %w", key, err)
+		}
+		for _, l := range lines {
+			covered[l.Group] = true
+		}
+	}
+	// A group that's on no drawing has a page of its own.
+	for _, g := range groups {
+		if !covered[g] {
+			if _, err := im.Fetch.Get(im.Car + "/g/" + g); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
+// Details fetches the pages of lines with a note, for the given sections (all of them when none is given). Lines that
+// can't be on the car are left out.
+func (im *Importer) Details(db *sql.DB, sections []string) (left int, err error) {
+	query := `select distinct l.id from lines l join section_groups sg on sg.grp = l.grp
+		where l.has_note = 1 and l.detail_read = 0 and l.applies <> 'no'`
+	var args []any
+	if len(sections) > 0 {
+		query += ` and sg.section in (?` + strings.Repeat(",?", len(sections)-1) + `)`
+		for _, s := range sections {
+			args = append(args, s)
+		}
+	}
+	rows, err := db.Query(query+` order by l.id`, args...)
+	if err != nil {
+		return 0, err
+	}
+	defer rows.Close()
+	var ids []int
+	for rows.Next() {
+		var id int
+		if err := rows.Scan(&id); err != nil {
+			return 0, err
+		}
+		ids = append(ids, id)
+	}
+	if err := rows.Err(); err != nil {
+		return 0, err
+	}
+	for i, id := range ids {
+		if _, err := im.Fetch.Get(fmt.Sprintf("/part/%d", id)); err != nil {
+			return len(ids) - i, err
+		}
+	}
+	return 0, nil
+}
+
+// Build makes the database anew from the pages on disk. It never touches the network.
+func (im *Importer) Build(path string) error {
+	disk := &Fetcher{Base: im.Fetch.Base, Dir: im.Fetch.Dir, Budget: 0, Client: http.DefaultClient, asked: true}
+	tmp := path + ".new"
+	if err := os.Remove(tmp); err != nil && !errors.Is(err, os.ErrNotExist) {
+		return err
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return err
+	}
+	db, err := sql.Open("sqlite", tmp)
+	if err != nil {
+		return err
+	}
+	defer db.Close()
+	if _, err := db.Exec(schema); err != nil {
+		return err
+	}
+	tx, err := db.Begin()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	var failed error
+	put := func(query string, args ...any) {
+		if failed == nil {
+			_, failed = tx.Exec(query, args...)
+		}
+	}
+	missing := 0
+	get := func(p string) []byte {
+		page, err := disk.Get(p)
+		if err != nil {
+			missing++
+			return nil
+		}
+		return page
+	}
+
+	index := get(im.Car)
+	if index == nil {
+		return fmt.Errorf("nothing is imported yet: run `import` first")
+	}
+	sections, total, err := ParseIndex(index)
+	if err != nil {
+		return err
+	}
+	put(`insert into meta values('source', ?), ('lines_promised', ?), ('built', ?)`, im.Fetch.Base+im.Car, total, im.Match.Built)
+	for _, name := range append([]string{""}, infoPages...) {
+		page := get(strings.TrimSuffix(im.Car+"/info/"+name, "/"))
+		if page == nil {
+			continue
+		}
+		table, err := ParseTable(page)
+		if err != nil {
+			return err
+		}
+		if name == "" {
+			name = "variants"
+		}
+		for i, row := range table {
+			cells, _ := json.Marshal(row)
+			put(`insert into info values(?, ?, ?)`, name, i, string(cells))
+		}
+	}
+	addLines := func(lines []Line, figure string) {
+		for _, l := range lines {
+			if figure != "" {
+				put(`insert or ignore into figure_lines values(?, ?)`, figure, l.ID)
+			}
+			var known int
+			if failed == nil {
+				failed = tx.QueryRow(`select count(*) from lines where id = ?`, l.ID).Scan(&known)
+			}
+			if failed != nil || known > 0 {
+				continue
+			}
+			var d Detail
+			read := disk.Cached(fmt.Sprintf("/part/%d", l.ID))
+			if read {
+				page := get(fmt.Sprintf("/part/%d", l.ID))
+				if d, failed = ParseDetail(page); failed != nil {
+					return
+				}
+			}
+			answer, why := im.Match.Applies(l, read, d.Notes)
+			put(`insert into lines values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, l.ID, l.Group, l.Number, l.Name, l.From, l.To,
+				l.Ended, l.HasNote, read, strings.Join(d.Notes, "\n"), strings.Join(d.ReplacedBy, " "), strings.Join(d.Interchanges, " "),
+				d.ModelPeriod, d.Destination, answer, why)
+			for _, c := range l.Codes {
+				put(`insert into line_codes values(?, ?, ?)`, l.ID, c.Code, c.Meaning)
+			}
+		}
+	}
+	doneFigures := map[string]bool{}
+	var groups []Group
+	for _, s := range sections {
+		put(`insert into sections values(?, ?)`, s.ID, s.Name)
+		page := get(im.Car + "/s/" + s.ID)
+		if page == nil {
+			continue
+		}
+		figs, grps, err := ParseSection(page)
+		if err != nil {
+			return fmt.Errorf("section %s: %w", s.ID, err)
+		}
+		for _, g := range grps {
+			put(`insert or ignore into groups values(?, ?)`, g.Code, g.Name)
+			put(`insert or ignore into section_groups values(?, ?)`, s.ID, g.Code)
+			groups = append(groups, g)
+		}
+		for _, f := range figs {
+			put(`insert or ignore into figures values(?, ?, ?, ?)`, f.Key, f.From, f.To, f.Image)
+			put(`insert or ignore into section_figures values(?, ?)`, s.ID, f.Key)
+			if doneFigures[f.Key] {
+				continue
+			}
+			doneFigures[f.Key] = true
+			page := get(im.Car + "/f/" + f.Key)
+			if page == nil {
+				continue
+			}
+			lines, err := ParseLines(page, "", "")
+			if err != nil {
+				return fmt.Errorf("drawing %s: %w", f.Key, err)
+			}
+			addLines(lines, f.Key)
+			callouts, err := ParseCallouts(page)
+			if err != nil {
+				return err
+			}
+			for _, c := range callouts {
+				put(`insert into callouts values(?,?,?,?,?,?,?)`, f.Key, c.Code, c.Listed, c.X, c.Y, c.W, c.H)
+			}
+		}
+	}
+	for _, g := range groups {
+		if p := im.Car + "/g/" + g.Code; disk.Cached(p) {
+			lines, err := ParseLines(get(p), g.Code, g.Name)
+			if err != nil {
+				return fmt.Errorf("group %s: %w", g.Code, err)
+			}
+			addLines(lines, "")
+		}
+	}
+	put(`insert into meta values('pages_missing', ?)`, missing)
+	if failed != nil {
+		return failed
+	}
+	if err := tx.Commit(); err != nil {
+		return err
+	}
+	if err := db.Close(); err != nil {
+		return err
+	}
+	return os.Rename(tmp, path)
+}

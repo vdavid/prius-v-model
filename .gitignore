@@ -1,0 +1,22 @@
+# Everything from Toyota or the catalog stays here. Never force-add.
+/private/
+
+# Drawings, pages, databases, and photos are ignored wherever they land. Our own renders go in `renders/`.
+*.html
+*.sqlite*
+*.db
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.tif
+*.tiff
+*.heic
+!/renders/**
+
+.DS_Store
+.env*
+*.blend1
+/parts-tool
+.claude/worktrees/
