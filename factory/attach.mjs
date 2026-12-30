@@ -27,13 +27,19 @@ export function attach(T, model, library) {
 			model.add(set);
 		});
 	}
+	const mirror = new T.Matrix4().makeScale(-1, 1, 1);
 	const [place, none, back] = [new T.Matrix4(), new T.Matrix4().makeScale(0, 0, 0), new T.Matrix4()];
 	const shown = (node) => { for (let one = node; one && one !== model; one = one.parent) if (!one.visible) return false; return true; };
 	const update = () => {
 		model.updateWorldMatrix(true, true);
 		back.copy(model.matrixWorld).invert();
 		for (const { set, nodes, own } of sets) {
-			nodes.forEach((node, k) => set.setMatrixAt(k, shown(node) ? place.multiplyMatrices(back, node.matrixWorld).multiply(own) : none));
+			nodes.forEach((node, k) => {
+				place.multiplyMatrices(back, node.matrixWorld);
+				// In a mirrored right side it would be inside out, with a left-hand thread. It's the same part there, so it's turned back.
+				if (place.determinant() < 0) place.multiply(mirror);
+				set.setMatrixAt(k, shown(node) ? place.multiply(own) : none);
+			});
 			set.instanceMatrix.needsUpdate = true;
 			set.computeBoundingSphere();
 		}

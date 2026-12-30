@@ -19,6 +19,7 @@ import { poseOf, takenOff } from './motions.mjs';
 const page = `<!doctype html><script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
 <canvas id=c></canvas><script type="module">
 import * as T from 'three';
+import { attach } from '/attach.mjs';
 import { dress } from '/materials/dress.mjs';
 import { light } from '/materials/lights.mjs';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
@@ -33,6 +34,9 @@ const places = Object.fromEntries(['studio', 'outdoor'].map((name) => {
 }));
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const [file, ...libraries] = await Promise.all(['/model.glb', '/materials/full.glb', '/materials/light.glb'].map((url) => loader.loadAsync(url)));
+let hardware;
+file.scene.traverse((node) => (hardware ??= node.userData.shape));
+if (hardware) hardware = (await loader.loadAsync('/hardware.glb')).scene;
 const find = (pack, name) => {
 	const node = pack.getObjectByName(name);
 	if (!node) throw new Error('No node named ' + name);
@@ -42,7 +46,7 @@ const kept = [];
 const encode = async (canvas) => new Uint8Array(await (await canvas.convertToBlob({ type: 'image/webp', quality: 0.9 })).arrayBuffer()).toBase64();
 window.shoot = async ({ name, from, at = [0, 0, 0], roll = 0, fov = 26, hide = [], fade = {}, apart = 0, color = {}, pose = {}, out = {}, right = null, width = 1100, height = 700, background = '#8d9093', place = 'studio', light: isLight = false, ground = true, material = {} }) => {
 	const pack = file.scene.clone();
-	const unknown = dress(pack, libraries[isLight ? 1 : 0].scene);
+	const unknown = [pack, hardware].flatMap((one) => (one ? dress(one, libraries[isLight ? 1 : 0].scene) : []));
 	if (unknown.length) throw new Error('Not in materials/materials.json: ' + unknown);
 	const library = libraries[isLight ? 1 : 0].scene.getObjectByName('materials');
 	for (const [one, name] of Object.entries(material)) library.traverse((node) => node.material?.name === name && find(pack, one).traverse((mesh) => mesh.isMesh && (mesh.material = node.material)));
@@ -54,8 +58,9 @@ window.shoot = async ({ name, from, at = [0, 0, 0], roll = 0, fov = 26, hide = [
 	if (place === 'outdoor') scene.add(sky);
 	for (const one of hide) find(pack, one).visible = false;
 	pack.traverse((node) => node.userData.out && node.position.addScaledVector(new T.Vector3(...node.userData.out), apart));
-	for (const [one, { turn = 0, about = [1, 0, 0], slide = [0, 0, 0] }] of Object.entries(pose)) {
+	for (const [one, { turn = 0, about = [1, 0, 0], slide = [0, 0, 0], scale = [1, 1, 1] }] of Object.entries(pose)) {
 		const node = find(pack, one);
+		node.scale.multiply(new T.Vector3(...scale));
 		node.quaternion.setFromAxisAngle(new T.Vector3(...about), (turn * Math.PI) / 180);
 		node.position.add(new T.Vector3(...slide));
 	}
@@ -68,6 +73,7 @@ window.shoot = async ({ name, from, at = [0, 0, 0], roll = 0, fov = 26, hide = [
 		if (!above) node.position.add(new T.Vector3(...way).applyQuaternion(node.parent.getWorldQuaternion(new T.Quaternion()).invert()));
 	}
 	if (right) (await import('/assembly/right.mjs')).addRight(pack, right);
+	if (hardware) attach(T, pack, hardware);
 	const each = (one, change) => find(pack, one).traverse((node) => node.isMesh && change((node.material = node.material.clone())));
 	for (const [one, opacity] of Object.entries(fade)) each(one, (m) => Object.assign(m, { transparent: true, opacity, depthWrite: false }));
 	for (const [one, value] of Object.entries(color)) each(one, (m) => (m.color.set(value), (m.metalness = 0.2)));
@@ -130,12 +136,13 @@ window.sheet = (columns, wide) => {
 window.ready = true;
 </script>`;
 
+const root = join(import.meta.dirname, '..');
 const save = (path, data) => writeFileSync(path, Buffer.from(data, 'base64'));
 
 /** Draws `shots` of the .glb `file` into `outdir`, and all of them into the picture `sheet`. */
 export async function stills(file, shots, outdir, { sheet, columns = shots.length > 4 ? 3 : 2, wide = columns === 3 ? 640 : 960 } = {}) {
 	mkdirSync(outdir, { recursive: true });
-	await withPage(page, { '/model.glb': file, '/assembly/right.mjs': join(dirname(file), 'right.mjs') }, async (tab) => {
+	await withPage(page, { '/model.glb': file, '/assembly/right.mjs': join(dirname(file), 'right.mjs'), '/attach.mjs': join(root, 'factory/attach.mjs'), '/hardware.glb': join(root, 'assemblies/hardware/hardware.glb') }, async (tab) => {
 		for (const { joints = {}, takeOff = [], alsoOff = [], hide = [], ...shot } of shots) {
 			const { gone, out } = takenOff(takeOff, alsoOff);
 			save(join(outdir, `${shot.name.replace(': ', '-')}.webp`), await tab.evaluate((s) => window.shoot(s), { ...shot, hide: [...hide, ...gone], out, pose: poseOf(joints) }));

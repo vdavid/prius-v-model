@@ -19,7 +19,7 @@ from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
-from kit import Geo, begin, box, cast, circle, fastener, fillet, finish, frame, lathe, mesh_of, node, rect, revolve, size, slab, tube
+from kit import Geo, begin, box, cast, circle, drilled, fastener, fillet, finish, frame, lathe, mesh_of, node, rect, revolve, size, slab, standard, tube
 
 # ---------------------------------------------------------------- Sizes
 
@@ -32,8 +32,9 @@ FLANGE = size(17.5, 'published', 'height of a J flange, from the rim standard')
 BOLTS_R, WHEEL_BORE = size(57.15, 'published', 'bolt circle'), size(60.1, 'published')
 TIRE_R, TIRE_W, TREAD = size(326.5, 'published', 'Turanza T005: 653 mm across'), size(208, 'published', 'on a 6-inch rim'), size(7.1, 'published')
 
-F_DISC = size({'r': 148, 'thick': 28, 'height': 49.3, 'hat': 72.5, 'bore': 31}, 'published')
-R_DISC = size({'r': 145, 'thick': 12, 'height': 53, 'drum': 90, 'bore': 31}, 'published')
+# From Brembo's drawings 09.A417.10 and 08.C931.11: see `front_disc`.
+F_DISC = size({'r': 148, 'thick': 28, 'height': 49.3, 'hat': 6.3, 'bore': 31.03, 'hole': 7.275, 'gap': 13, 'fins': 58}, 'published')
+R_DISC = size({'r': 145, 'thick': 12, 'height': 53.3, 'hat': 5.3, 'bore': 31.03, 'hole': 7.275, 'drum': 90.05, 'drum_wide': 31.7}, 'published')
 F_PAD, R_PAD = size((146.7, 57, 17.5), 'published'), size((115.2, 45.7, 15.2), 'published', 'the Bosch pads on this car')
 F_PISTON, R_PISTON = size((31.65, 49), 'published'), size((21.5, 44), 'published', 'its length is guessed')
 F_HUB = size({'flange': 69.5, 'body': 45, 'spline': 14}, 'published')
@@ -266,7 +267,7 @@ def around_holes(r, holes=5, first=-90, hole=7.0, n=10):
     return [circle(*polar(r, first + 360 / holes * k), hole, n) for k in range(holes)]
 
 
-F_HAT, R_HAT = 7.0, 6.5  # guessed: how thick the hats are, and so where the hubs' flanges are
+F_HAT, R_HAT = F_DISC['hat'], R_DISC['hat']  # how thick the hats are, and so where the hubs' flanges are
 
 
 def front_hub():
@@ -309,41 +310,63 @@ def rear_hub_body():
     return box(geo, 'plastic-black', -8, 8, 4, 18, back - 14, back + 8, 2)
 
 
+def hat_holes(disc, z, bevel, jack, extra=()):
+    """The holes of a disc's hat, from the top down: the bore, five for the studs, and two M8 threads for pushing it off the hub."""
+    bore, hole, wide = disc['bore'], disc['hole'], 6.8 / 2
+    wall = lambda r, by: [(r, 0), (r, z + by), (r + by, z)]
+    out = [(0, 0, wall(bore, bevel))]
+    out += [(*polar(BOLTS_R, -90 + 72 * k), wall(hole, 0.8)) for k in range(5)]
+    return out + [(*polar(45.1, a), [(wide, 0), (wide, z)]) for a in (jack, jack + 180)] + list(extra)
+
+
 def front_disc():
+    """
+    By Brembo's drawing of 09.A417.10, their part for Toyota's 43512-42050. It prints the big sizes. The rest was measured in it, which is
+    good to 0.4 mm: that's how far the printed sizes are off when measured the same way. the fins' ends are drawn without their small fillets.
+    """
     geo, d = Geo(), F_DISC
-    back = -d['height']
-    front, web = back + d['thick'], 8.5
+    back, r = -d['height'], d['r']
+    front = back + d['thick']
+    web = (d['thick'] - d['gap']) / 2
     cast_, face = 'iron-cast', 'iron-machined'
-    # From the hat's middle, out over its corner, down to the front face, around the outer plate, and back inside.
-    outer = [(d['bore'], -F_HAT), (d['bore'], 0), (d['hat'] + 4.5, 0), (d['hat'] + 7, -3), (d['hat'] + 7, front - 3), (90, front), (d['r'] - 0.8, front), (d['r'], front - 0.8), (d['r'], front - web), (86, front - web), (d['hat'], front - web), (d['hat'], -F_HAT)]
-    revolve(geo, [cast_] * 5 + [face, face] + [cast_] * 5, outer, I, 72)
-    inner = [(86, back), (86, back + web), (d['r'], back + web), (d['r'], back + 0.8), (d['r'] - 0.8, back)]
-    revolve(geo, [cast_] * 3 + [face, face], inner, I, 72)
-    for k in range(48):
-        a = 7.5 * k
-        box_ = box(Geo(), cast_, 87, d['r'] - 1.5, -2.2, 2.2, back + web - 0.5, front - web + 0.5, 0)
-        geo.put(box_, Matrix.Rotation(math.radians(a), 4, 'Z'))
-    return holes_in_hat(geo, d['hat'] + 4)
-
-
-def holes_in_hat(geo, r, extra=()):
-    """Dark dots, laid 0.1 mm over the hat: the studs, jacking screws, and rust hide more of them than this lacks."""
-    for x, y, one in [(*polar(BOLTS_R, -90 + 72 * k), 7.25) for k in range(5)] + list(extra):
-        slab(geo, 'plastic-black', circle(x, y, one, 14), 0.12, I, (), 0.05)
+    drilled(geo, cast_, [(77.05, 0), (71.9, -F_HAT)], hat_holes(d, -F_HAT, 3, 108), 72)
+    # From the hat's rim down its side, through the groove behind the front face, around the outer plate, and back inside the hat.
+    side = [(77.05, 0), (77.65, -0.6), (77.8, -16), (78.1, -16.5), (78.2, -26.8), (79.3, -28.3), (81.3, -28.6), (83.2, -27.6), (95.25, front), (r - 0.4, front), (r, front - 0.4), (r, front - web)]
+    inside = [(98.7, front - web), (92.9, -30.8), (89, -32.5), (83.4, -35.5), (72.6, -35.5), (72.6, -10.1), (72.4, -9.8), (72.4, -6.8), (71.9, -F_HAT)]
+    revolve(geo, [cast_] * 8 + [face, face] + [cast_] * 10 + [None], side + inside, I, 72)
+    revolve(geo, [cast_] * 3 + [face, face], [(95.25, back), (95.25, back + web), (r, back + web), (r, back + 0.4), (r - 0.4, back)], I, 72)
+    for k in range(d['fins']):
+        turn = Matrix.Rotation(math.radians(90 + 360 / d['fins'] * (k + 0.5)), 4, 'Z')
+        # Both ends are round, and the outer one flares into the plates.
+        half = [(97.8, 0), (98.1, 1.2), (99.3, 2.2), (142.5, 3.2), (145, 2.6), (146.1, 1.3), (146.3, 0)]
+        outline = [(x, -y) for x, y in half] + half[-2:0:-1]
+        low, high, n = back + web, front - web, len(half) * 2 - 2
+        rows = [(low, 1.6), (low + 0.6, 0.6), (low + 2, 0), (high - 2, 0), (high - 0.6, 0.6), (high, 1.6)]
+        verts = [(x + flare * max(0, (x - 142.5) / 3.8), y, z) for z, flare in rows for x, y in outline]
+        # Its inner end reaches into the plate in front, which slopes away from it.
+        verts = [(x, y, z - 0.3 if z == high and x < 98.7 else z) for x, y, z in verts]
+        geo.put(Geo().add(verts, [(q * n + i, q * n + (i + 1) % n, (q + 1) * n + (i + 1) % n, (q + 1) * n + i) for q in range(5) for i in range(n)], cast_), turn)
     return geo
 
 
 def rear_disc():
+    """By Brembo's drawing of 08.C931.11, the very disc on this car, measured the same way. Only the depth of the step in the adjuster's hole is less sure: 2.8 +- 0.6 mm."""
     geo, d = Geo(), R_DISC
-    back = -d['height']
-    front, hat = back + d['thick'], d['drum'] + 8
+    back, r, drum = -d['height'], d['r'], d['drum']
+    front = back + d['thick']
     coat, face = 'disc-coated', 'iron-machined'
-    outline = [(d['bore'], -R_HAT), (d['bore'], 0), (hat - 2.5, 0), (hat, -2.5), (hat, front - 3), (hat + 4, front), (d['r'] - 0.8, front), (d['r'], front - 0.8), (d['r'], back + 0.8), (d['r'] - 0.8, back), (d['drum'] + 3, back), (d['drum'], back + 3), (d['drum'], -R_HAT)]
-    revolve(geo, [coat] * 5 + [face] + [coat] * 3 + [face, coat, face, coat], outline, I, 72)
-    jacks = [(*polar(BOLTS_R, -90 + 36 + 18 * s), 3.4) for s in (1, 11)]
-    holes_in_hat(geo, hat, jacks)
-    x, y = polar(78, -126)
-    return lathe(geo, 'rubber', [(8.5, 0), (8.5, 0.3), (5, 0.5)], at(x, y, 0), 14)
+    drilled(geo, coat, [(93.5, 0), (86.6, -R_HAT)], hat_holes(d, -R_HAT, 3.7, 144, [(*polar(77.9, -126), [(9, 0), (9, -2.8), (5.25, -2.8), (5.25, -R_HAT)])]), 72)
+    # Down the hat's side, over the ring before the braking face, around the edge, the groove behind, and up the drum.
+    side = [(93.5, 0), (95, -1.5), (95, -35.6), (95.65, -36.4), (95.65, front + 0.35), (102, front + 0.35), (102, front), (r - 0.4, front), (r, front - 0.4), (r, back + 0.4), (r - 0.4, back)]
+    inside = [(102, back), (102, back + 5.2), (101.4, back + 5.65), (96, back + 5.65), (95, back + 4.6), (95, back), (drum + 0.5, back), (drum, back + 0.5), (drum, back + d['drum_wide']), (89.63, -20.7), (89.63, -9.4), (89.1, -8.9), (87.1, -8.9), (87.1, -5.8), (86.6, -R_HAT)]
+    revolve(geo, [coat] * 6 + [face] + [coat] * 3 + [face] + [coat] * 7 + [face] + [coat] * 6 + [None], side + inside, I, 72)
+    return geo
+
+
+def adjuster_plug():
+    """Rubber, in the step of the rear disc's hole. Only the hole is published."""
+    x, y = polar(77.9, -126)
+    return lathe(Geo(), 'rubber', [(5, -5), (5, -2.7), (8.6, -2.7), (8.6, -0.8), (7.6, -0.2)], at(x, y, 0), 16)
 
 
 # ---------------------------------------------------------------- Pads
@@ -357,18 +380,19 @@ R_LINING = [(0, 3.7), (27.9, 6.5), (36.2, 7.9), (41.6, 13.8), (42.6, 18.7), (42,
 
 
 def pad(back, lining, top, whole, plate_thick, disc_half, slit=0.0):
-    """Drawn for the outer side, touching the disc's outer face with 0.2 mm to spare."""
+    """The plate, and the lining by itself, since it gets thinner. Drawn for the outer side, touching the disc's outer face with 0.2 mm to spare."""
     outline = both([(x, top - y) for x, y in back])
     face = both([(x, top - y) for x, y in lining])
     z = disc_half + 0.2
     geo = slab(Geo(), 'paint-black', outline, plate_thick, at(0, 0, z + whole - plate_thick), (), 0.6)
+    soft = Geo()
     if slit:
         for side in (-1, 1):
             part = [p for p in [Vector((x * side, top - y)) for x, y in lining[1:]]]
-            slab(geo, 'brake-pad', [Vector((slit * side, top - lining[0][1])), *part, Vector((slit * side, top - lining[-1][1]))], whole - plate_thick, at(0, 0, z), (), 1.2)
+            slab(soft, 'brake-pad', [Vector((slit * side, top - lining[0][1])), *part, Vector((slit * side, top - lining[-1][1]))], whole - plate_thick, at(0, 0, z), (), 1.2)
     else:
-        slab(geo, 'brake-pad', face, whole - plate_thick, at(0, 0, z), (), 1.2)
-    return geo
+        slab(soft, 'brake-pad', face, whole - plate_thick, at(0, 0, z), (), 1.2)
+    return geo, soft
 
 
 def shim(back, top, z, hooks):
@@ -562,12 +586,12 @@ def hose_bolt():
 
 SHOE_LOW = polar(74, -76)  # where a shoe rests on the adjuster: it swings around that
 LEVER_PIN = Vector((24, 70))
-SHOE_Z = -R_HAT - 5 - SHOE_W / 2
+SHOE_Z = -R_DISC['height'] + R_DISC['drum_wide'] / 2  # in the middle of the drum's turned part
 
 
 def shoe():
     """The rear one: a web, a curved table on its edge, and the lining on that."""
-    geo, r = Geo(), R_DISC['drum'] - 0.5
+    geo, r = Geo(), R_DISC['drum'] - 0.55
     revolve(geo, 'brake-pad', [(r - 3.5, SHOE_Z - SHOE_W / 2 + 1), (r, SHOE_Z - SHOE_W / 2 + 1), (r, SHOE_Z + SHOE_W / 2 - 1), (r - 3.5, SHOE_Z + SHOE_W / 2 - 1)], I, 20, -54, 58)
     revolve(geo, 'iron-cast', [(r - 5.5, SHOE_Z - SHOE_W / 2), (r - 3.5, SHOE_Z - SHOE_W / 2), (r - 3.5, SHOE_Z + SHOE_W / 2), (r - 5.5, SHOE_Z + SHOE_W / 2)], I, 24, -66, 68)
     web = [polar(r - 5, -76 + 152 * k / 24) for k in range(25)] + [polar(68, 78), polar(66, 62), polar(66, 40), polar(66, 0), polar(66, -40), polar(66, -62), polar(68, -78)]
@@ -576,7 +600,7 @@ def shoe():
 
 def brake_lever():
     """It hangs beside the rear shoe's web. The cable pulls its lower end forward, and its pin pushes the shoes apart."""
-    way = [(LEVER_PIN.x - 4, 80), (LEVER_PIN.x + 11, 76), (48, 58), (58, 38), (62, 12), (60, -12), (52, -20), (46, -16), (50, 8), (44, 32), (32, 48), (LEVER_PIN.x - 6, 58), (LEVER_PIN.x - 12, 68)]
+    way = [(LEVER_PIN.x - 4, 80), (LEVER_PIN.x + 11, 76), (54, 61), (65, 42), (66, 12), (65, -11), (57, -21), (50, -17), (54, 8), (55, 30), (50, 49), (36, 59), (LEVER_PIN.x - 6, 58), (LEVER_PIN.x - 12, 68)]
     geo = slab(Geo(), 'steel-bare', fillet(way, 5, 3), 4, at(0, 0, SHOE_Z - 6.4), [circle(*LEVER_PIN, 4, 12)], 0.7)
     return lathe(geo, 'steel-bare', [(7, 0), (7, 2), (4.5, 2.4), (4.5, 12), (3.8, 13)], at(LEVER_PIN.x, LEVER_PIN.y, SHOE_Z - 8.8), 14)
 
@@ -659,6 +683,12 @@ def screw(name, parent, spot, mesh, **extras):
     node(f'look-{name}', name, spot, mesh=mesh)
 
 
+def bolted(name, parent, spot, shape, out_way, **extras):
+    """The same for one from the shared library. `out_way` points from the metal to its head."""
+    node(name, parent, spot, **extras)
+    standard(f'look-{name}', name, spot, shape, out_way)
+
+
 def slanted(name, parent, spot, aim, geo, **extras):
     """The same for one whose axis lies askew: below a mount whose +x points out along it. `geo` has that way as its z."""
     aim = Vector(aim).normalized()
@@ -679,6 +709,8 @@ def wheel_side(corner):
     node(f'look-{hub}', same, middle, moved(front_hub() if corner == 'front' else rear_hub(), m), out=[0.0, 0, 0])
     disc = f'{corner}-brake-disc'
     node(disc, same, middle, moved(front_disc() if corner == 'front' else rear_disc(), m), out=[0.12 if corner == 'front' else 0.2, 0, 0])
+    if corner == 'rear':
+        node('rear-disc-plug', disc, middle, moved(adjuster_plug(), m), out=[0.04, 0, 0])
 
     def stud(k, z):
         x, y = polar(BOLTS_R, -90 + 72 * k)
@@ -721,10 +753,13 @@ def caliper_side(corner):
 
     node(f'{corner}-caliper-bracket', parent, place(m, 0, mid, -30), moved(front_bracket() if front else rear_bracket(), m), out=off(0, 130, 0))
     for k, t in enumerate((ht, -ht), 1):
-        bolt = (lambda: fastener(Geo(), I, 17, 8, 12, 29.5, 22)) if front else (lambda: fastener(Geo(), I, 14, 6.5, 10, 26, 19))
         # Its head is on the inner side, against the knuckle or the axle: they aren't here.
         spot = place(m, t, hr, o['plate'][0] - (13 if front else 12))
-        screw(f'{corner}-bracket-bolt-{k}', parent, spot, shared(f'{corner}-bracket-bolt', bolt, m @ Matrix.Rotation(math.pi, 4, 'X')), out=[-0.1, 0, 0])
+        if front:
+            bolted(f'front-bracket-bolt-{k}', parent, spot, 'bolt-9010512208', way(m, 0, 0, -1), out=[-0.1, 0, 0])
+        else:
+            # The library can't have it: nobody publishes its length.
+            screw(f'rear-bracket-bolt-{k}', parent, spot, shared('rear-bracket-bolt', lambda: fastener(Geo(), I, 14, 6.5, 10, 26, 19), m @ Matrix.Rotation(math.pi, 4, 'X')), out=[-0.1, 0, 0])
 
     slide = f'{corner}-caliper'
     c = place(m, 0, mid, 0)
@@ -741,8 +776,7 @@ def caliper_side(corner):
     eye = head + 6
     for k, t in enumerate((pt, -pt), 1):
         spot = place(m, t, pr, eye)
-        bolt = shared(f'{corner}-caliper-bolt', lambda: fastener(Geo(), I, 14, 5.5, 8, 23, 17), m @ Matrix.Rotation(math.pi, 4, 'X'))
-        screw(f'{corner}-caliper-bolt-{k}', slide, spot, bolt, out=[-0.08, 0, 0])
+        bolted(f'{corner}-caliper-bolt-{k}', slide, spot, 'bolt-9010508164', way(m, 0, 0, -1), out=[-0.08, 0, 0])
         long = (77 if k == 1 else 70) if front else 66
         # Which of the front two is the longer one is on the drawing: the upper.
         node(f'{corner}-slide-pin-{k}', slide, place(m, t, pr, eye + 14), moved(slide_pin(long, 0), m @ at(t, pr, eye + 14)), out=[0.05, 0, 0])
@@ -770,7 +804,13 @@ def caliper_side(corner):
         spot = place(m, 0, mid, s * half)
         one = f'{corner}-brake-pad-{name}'
         node(one, parent, spot, out=[a + b for a, b in zip([0.07 * s, 0, 0], off(0, 190, 0))])
-        node(f'look-{one}', one, spot, moved(pad(back, lining, top, whole, 5.5 if front else 5, half, 0.9 if front else 0.8), look))
+        plate_thick = 5.5 if front else 5
+        hard, soft = pad(back, lining, top, whole, plate_thick, half, 0.9 if front else 0.8)
+        node(f'look-{one}', one, spot, moved(hard, look))
+        # It wears toward its plate, so that's where its origin is.
+        foot = place(m, 0, mid, s * (half + 0.2 + whole - plate_thick))
+        node(f'{one}-lining', one, foot)
+        node(f'look-{one}-lining', f'{one}-lining', foot, moved(soft, look))
         node(f'{corner}-pad-shim-{name}', one, spot, moved(shim(back, top, half + 0.3 + whole, (34, top - 5.5, top - 52) if front else (24, top - 3, top - 43)), look), out=[0.03 * s, 0, 0])
         if front:
             tab = Geo()
@@ -793,8 +833,8 @@ def front_rest():
     node('front-dust-shield', 'front-left', middle, moved(shield, m), out=[-0.12, 0, 0])
     for k, a in enumerate(F_EARS):
         x, y = polar(56, a)
-        # Its head is behind the knuckle, which is 14 mm thick here and isn't drawn.
-        screw(f'front-hub-body-bolt-{k + 1}', 'front-left', place(m, x, y, -74), shared('front-hub-body-bolt', lambda: fastener(Geo(), I, 17, 8, 12, 40, 24), m @ Matrix.Rotation(math.pi, 4, 'X')), out=[-0.2, 0, 0])
+        # Its 50 mm end level with the ear that it's screwed into. So the knuckle, which isn't drawn, is about 24 mm thick here.
+        bolted(f'front-hub-body-bolt-{k + 1}', 'front-left', place(m, x, y, -84), 'bolt-91552l1250', way(m, 0, 0, -1), out=[-0.2, 0, 0])
 
 
 def rear_rest():
@@ -838,8 +878,8 @@ MEANT = [
     ('parking-brake-return-spring', 'parking-brake-plate'), ('front-hub-body', 'look-front-hub-body-bolt'), ('front-piston-boot', 'look-front-caliper'), ('rear-piston-boot', 'look-rear-caliper'),
     ('parking-brake-hold-pin', 'parking-brake-plate'), ('front-slide-', 'front-slide-'), ('rear-slide-', 'rear-slide-'), ('look-front-caliper-bolt', 'front-slide-pin'), ('look-rear-caliper-bolt', 'rear-slide-pin'), ('front-pad-shim', 'look-front-brake-pad'),
     ('rear-pad-shim', 'look-rear-brake-pad'), ('look-parking-brake-adjuster', 'look-parking-brake-shoe'), ('front-brake-hose', 'look-front-caliper'), ('rear-brake-hose', 'look-rear-caliper'),
-    # The nut is only undone with the wheel off. A worn lining isn't drawn thinner: what's left of it sinks into the disc.
-    ('look-drive-shaft-nut', 'rim-winter'), ('look-front-brake-pad', 'front-brake-disc'), ('look-rear-brake-pad', 'rear-brake-disc'), ('look-rear-brake-pad', 'look-rear-brake-pad')
+    # The nut is only undone with the wheel off. The plug is squeezed into its hole.
+    ('look-drive-shaft-nut', 'rim-winter'), ('rear-disc-plug', 'rear-brake-disc')
 ]
 
 

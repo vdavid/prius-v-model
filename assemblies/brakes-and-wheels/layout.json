@@ -1,4 +1,4 @@
 {
 	"front": { "x": -1390, "z": 326.2, "mount": -809, "discMiddle": -35.3, "way": -1, "lift": 0, "pistonR": 118 },
-	"rear": { "x": 1390, "z": 326.2, "mount": -811.5, "discMiddle": -47, "way": 1, "lift": 25, "pistonR": 122 }
+	"rear": { "x": 1390, "z": 326.2, "mount": -811.5, "discMiddle": -47.3, "way": 1, "lift": 25, "pistonR": 122 }
 }

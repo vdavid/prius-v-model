@@ -4,7 +4,7 @@ Makers of replacement parts publish sizes, because a part has to fit. `go run ./
 
 ## The shortest path
 
-1. **Brakes first look at Brembo's drawings**: `sizes drawings` puts them into `private/sizes/drawings/`. They're real technical drawings for this car, with every diameter, step, and thickness of the discs, and the outlines of the pads. Look things up in them, and never trace or commit them.
+1. **Brakes first look at Brembo's drawings**: `sizes drawings` puts them into `private/sizes/drawings/`. They're real technical drawings for this car, with every diameter, step, and thickness of the discs, and the outlines of the pads. Look things up in them, and never trace or commit them. **They're drawn to scale**, so what has no printed size can be measured in them within 0.4 mm. The front disc is 09.A417 (296 × 28), and 09.B520 is the American 275 mm one.
 2. **`sizes find 43512-42050`** for one number, or `sizes find "disc front"` for names. `sizes run -sections 4705` asks about a whole section: about ten seconds for each new shop page. Stop it any time and run it again. `sizes report -sections 4705` lists what's there and what disagrees.
 3. **"Nothing published"? Try a seed** (below) before you give up.
 4. **Put a size into `parts/`** with the maker in `source`, `"basis": "published"`, and every other value in `also`. See [format.md](format.md).

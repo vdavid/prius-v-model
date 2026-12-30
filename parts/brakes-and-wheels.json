@@ -235,10 +235,16 @@
           "part_number": {"value": "91552-L1250", "source": "catalog-drawings"},
           "sizes": {
             "thread_diameter": {"value": 12, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"},
-            "length": {"value": 50, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number. Drawn 40 mm long, up to the ear’s front"}
+            "length": {
+              "value": 50,
+              "unit": "mm",
+              "source": "toyota-bolt-numbers",
+              "basis": "estimated",
+              "why": "From the part number. It’s placed so that it ends level with the ear it’s screwed into"
+            }
           },
           "nodes": ["front-hub-body-bolt-1", "front-hub-body-bolt-2", "front-hub-body-bolt-3", "front-hub-body-bolt-4"],
-          "accuracy": "rough",
+          "accuracy": "sized",
           "motion": [
             {
               "id": "front-hub-body-bolt-screw",
@@ -386,20 +392,51 @@
             "height": {
               "value": 49.3,
               "unit": "mm",
-              "source": "ws-autoteile",
+              "source": "brembo-drawings ws-autoteile",
               "basis": "published",
-              "why": "febi and Herth+Buss. Others round it",
+              "why": "Printed on Brembo’s drawing. Its web page rounds to 49",
               "also": [{"value": 49.2, "unit": "mm", "source": "master-sport", "basis": "published"}, {"value": 49, "unit": "mm", "source": "brembo", "basis": "published"}]
             },
-            "hat_inner_diameter": {"value": 145, "unit": "mm", "source": "master-sport", "basis": "published"},
+            "hat_inner_diameter": {
+              "value": 145.2,
+              "unit": "mm",
+              "source": "brembo-drawings",
+              "basis": "published",
+              "also": [{"value": 145, "unit": "mm", "source": "master-sport", "basis": "published"}],
+              "why": "From Brembo’s drawing. The other is rounded"
+            },
             "center_hole": {"value": 62, "unit": "mm", "source": "brembo master-sport", "basis": "published"},
-            "bolt_circle": {"value": 114.3, "unit": "mm", "source": "master-sport", "basis": "published", "why": "Written as 114"},
-            "hole_diameter": {"value": 14.5, "unit": "mm", "source": "master-sport", "basis": "published"}
+            "bolt_circle": {
+              "value": 114.3,
+              "unit": "mm",
+              "source": "brembo-drawings",
+              "basis": "published",
+              "also": [{"value": 114, "unit": "mm", "source": "master-sport", "basis": "published"}],
+              "why": "From Brembo’s drawing. The other is rounded"
+            },
+            "hole_diameter": {
+              "value": 14.55,
+              "unit": "mm",
+              "source": "brembo-drawings",
+              "basis": "published",
+              "also": [{"value": 14.5, "unit": "mm", "source": "master-sport", "basis": "published"}],
+              "why": "From Brembo’s drawing. The other is rounded"
+            },
+            "hat_outer_diameter": {"value": 155.3, "unit": "mm", "source": "brembo-drawings", "basis": "published"},
+            "hat_thickness": {"value": 6.3, "unit": "mm", "source": "brembo-drawings", "basis": "published"},
+            "braking_face_inner_diameter": {"value": 190.5, "unit": "mm", "source": "brembo-drawings", "basis": "published"},
+            "vent_width": {"value": 13, "unit": "mm", "source": "brembo-drawings", "basis": "published", "why": "Between two plates of 7.5"}
           },
           "nodes": ["front-brake-disc"],
           "accuracy": "sized",
-          "missing": ["Shape and number of the cooling fins inside: drawn as 48 straight ones, by a photo of its edge", "How thick the hat is: drawn 7 mm"],
-          "facts": {"least_thickness": {"value": 25, "unit": "mm", "source": "brembo", "basis": "published", "why": "For the 28 mm disc. 22 belongs to the American 25 mm one"}},
+          "missing": [
+            "Whether Toyota’s own disc, which is probably on this car, has Brembo’s 58 fins, chamfers, and groove behind the face: the shape is Brembo’s 09.A417.10, made for the same number",
+            "The fillets where the fins meet the plates"
+          ],
+          "facts": {
+            "least_thickness": {"value": 25, "unit": "mm", "source": "brembo", "basis": "published", "why": "For the 28 mm disc. 22 belongs to the American 25 mm one"},
+            "fins": {"value": 58, "source": "brembo-drawings", "basis": "published"}
+          },
           "removal": {"after": ["front-caliper-bracket"], "out": [0.25, 0, 0], "how": "Mark how it sits on the hub, and put it back the same way.", "source": "rm-front-brake"},
           "note": "It turns with the hub."
         },
@@ -436,7 +473,16 @@
               "also": [{"value": 18, "unit": "mm", "source": "brembo", "basis": "published"}]
             }
           },
-          "nodes": ["front-brake-pad-outer", "front-brake-pad-inner", "look-front-brake-pad-outer", "look-front-brake-pad-inner"],
+          "nodes": [
+            "front-brake-pad-outer",
+            "front-brake-pad-inner",
+            "look-front-brake-pad-outer",
+            "look-front-brake-pad-inner",
+            "front-brake-pad-outer-lining",
+            "look-front-brake-pad-outer-lining",
+            "front-brake-pad-inner-lining",
+            "look-front-brake-pad-inner-lining"
+          ],
           "accuracy": "sized",
           "motion": [
             {
@@ -467,6 +513,36 @@
                 "source": "reasoning",
                 "basis": "estimated",
                 "why": "0 is a new pad on a new disc, and the other end is a lining worn to its plate. In use: less than 1 mm"
+              }
+            },
+            {
+              "id": "front-brake-pad-outer-lining-wear",
+              "node": "front-brake-pad-outer-lining",
+              "joint": "shrink",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Along the axle, toward its back plate"},
+              "full_mm": {"value": 12.0, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The published thickness without the back plate, which is estimated"},
+              "limits": {
+                "min": 0,
+                "max": 12.0,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "From new to worn down to its plate. The brake’s service limit comes earlier"
+              }
+            },
+            {
+              "id": "front-brake-pad-inner-lining-wear",
+              "node": "front-brake-pad-inner-lining",
+              "joint": "shrink",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Along the axle, toward its back plate"},
+              "full_mm": {"value": 12.0, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The published thickness without the back plate, which is estimated"},
+              "limits": {
+                "min": 0,
+                "max": 12.0,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "From new to worn down to its plate. The brake’s service limit comes earlier"
               }
             }
           ],
@@ -573,7 +649,13 @@
           "quantity": {"value": 4, "source": "catalog-drawings", "why": "Two per caliper"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90105-08164", "source": "catalog"},
-          "fastener": {"thread": "M8x1.0", "length_mm": 23, "wrench_mm": 14, "source": "catalog this-car", "why": "The catalog prints the size. 15 mm of it is thread"},
+          "fastener": {
+            "thread": "M8x1.0",
+            "length_mm": 23,
+            "wrench_mm": 14,
+            "source": "catalog this-car",
+            "why": "The catalog prints the size, and 15 mm of it is thread. The wrench is the one that fitted at work on this car, for the slide and the bracket bolts: JIS B 1189 would have 12 for M8"
+          },
           "nodes": ["front-caliper-bolt-1", "front-caliper-bolt-2"],
           "accuracy": "sized",
           "motion": [
@@ -818,20 +900,41 @@
             },
             "thickness": {"value": 12, "unit": "mm", "source": "toyota-uk-2020 brembo jurid rm-rear-brake", "basis": "published"},
             "height": {
-              "value": 53,
+              "value": 53.3,
               "unit": "mm",
-              "source": "brembo jurid",
+              "source": "brembo-drawings ws-autoteile",
               "basis": "published",
-              "why": "This car has Brembo’s disc 08.C931.11",
-              "also": [{"value": 53.3, "unit": "mm", "source": "ws-autoteile", "basis": "published"}, {"value": 54, "unit": "mm", "source": "ws-autoteile", "basis": "published"}]
+              "why": "Brembo’s drawing of the disc on this car. Its web page rounds it to 53",
+              "also": [{"value": 53, "unit": "mm", "source": "brembo jurid", "basis": "published"}, {"value": 54, "unit": "mm", "source": "ws-autoteile", "basis": "published"}]
             },
             "center_hole": {"value": 62, "unit": "mm", "source": "brembo jurid", "basis": "published"},
-            "bolt_circle": {"value": 114.3, "unit": "mm", "source": "jurid", "basis": "published", "why": "Written as 114"},
-            "drum_diameter": {"value": 180, "unit": "mm", "source": "brembo", "basis": "published", "why": "From the shoes’ size"}
+            "bolt_circle": {
+              "value": 114.3,
+              "unit": "mm",
+              "source": "brembo-drawings",
+              "basis": "published",
+              "also": [{"value": 114, "unit": "mm", "source": "jurid", "basis": "published"}],
+              "why": "From Brembo’s drawing. The other is rounded"
+            },
+            "drum_diameter": {
+              "value": 180.1,
+              "unit": "mm",
+              "source": "brembo-drawings",
+              "basis": "published",
+              "why": "New. At most 181",
+              "also": [{"value": 180, "unit": "mm", "source": "brembo", "basis": "published"}]
+            },
+            "hat_outer_diameter": {"value": 190, "unit": "mm", "source": "brembo-drawings", "basis": "published"},
+            "hat_thickness": {"value": 5.3, "unit": "mm", "source": "brembo-drawings", "basis": "published"},
+            "braking_face_inner_diameter": {"value": 204, "unit": "mm", "source": "brembo-drawings", "basis": "published"},
+            "drum_width": {"value": 31.7, "unit": "mm", "source": "brembo-drawings", "basis": "published", "why": "The turned part, where the shoes rub"},
+            "hole_diameter": {"value": 14.55, "unit": "mm", "source": "brembo-drawings", "basis": "published"}
           },
           "nodes": ["rear-brake-disc"],
           "accuracy": "sized",
-          "missing": ["How thick the hat is: drawn 6.5 mm"],
+          "missing": [
+            "How deep the step in the adjuster’s hole is: drawn 2.8 mm, ± 0.6, off the small picture in Brembo’s drawing. All else follows from the drawing within 0.5 mm, so this is what keeps it from being exact"
+          ],
           "facts": {
             "least_thickness": {
               "value": 10.5,
@@ -848,7 +951,21 @@
             "how": "Release the parking brake. When it’s rusted on, two M8 screws in its threaded holes push it off.",
             "source": "this-car"
           },
-          "note": "It turns with the hub. On this car it’s Brembo 08.C931.11: painted gray, and bare where the pads touch. The plug of the adjuster’s hole, 47491-22020, is drawn with it."
+          "note": "It turns with the hub. On this car it’s Brembo 08.C931.11: painted gray, and bare where the pads touch."
+        },
+        {
+          "id": "rear-disc-plug",
+          "name": "Rubber plug in the rear disc, over the parking brake’s adjuster",
+          "parent": "rear-brake-disc",
+          "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "47491-22020", "source": "catalog"},
+          "material": {"value": "rubber", "source": "reasoning"},
+          "nodes": ["rear-disc-plug"],
+          "accuracy": "rough",
+          "missing": ["Its real shape: only the hole that it fills is published, 18 mm wide and 10.5 behind the step"],
+          "removal": {"after": ["wheel-summer"], "out": [0.05, 0, 0], "how": "Pry it out to turn the adjuster’s star wheel through the hole.", "source": "reasoning"},
+          "catalog_groups": ["42491"]
         },
         {
           "id": "rear-brake-pad",
@@ -890,7 +1007,16 @@
               ]
             }
           },
-          "nodes": ["rear-brake-pad-outer", "rear-brake-pad-inner", "look-rear-brake-pad-outer", "look-rear-brake-pad-inner"],
+          "nodes": [
+            "rear-brake-pad-outer",
+            "rear-brake-pad-inner",
+            "look-rear-brake-pad-outer",
+            "look-rear-brake-pad-inner",
+            "rear-brake-pad-outer-lining",
+            "look-rear-brake-pad-outer-lining",
+            "rear-brake-pad-inner-lining",
+            "look-rear-brake-pad-inner-lining"
+          ],
           "accuracy": "sized",
           "motion": [
             {
@@ -921,6 +1047,36 @@
                 "source": "reasoning",
                 "basis": "estimated",
                 "why": "0 is a new pad on a new disc, and the other end is a lining worn to its plate. In use: less than 1 mm"
+              }
+            },
+            {
+              "id": "rear-brake-pad-outer-lining-wear",
+              "node": "rear-brake-pad-outer-lining",
+              "joint": "shrink",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Along the axle, toward its back plate"},
+              "full_mm": {"value": 10.2, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The published thickness without the back plate, which is estimated"},
+              "limits": {
+                "min": 0,
+                "max": 10.2,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "From new to worn down to its plate. The brake’s service limit comes earlier"
+              }
+            },
+            {
+              "id": "rear-brake-pad-inner-lining-wear",
+              "node": "rear-brake-pad-inner-lining",
+              "joint": "shrink",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Along the axle, toward its back plate"},
+              "full_mm": {"value": 10.2, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The published thickness without the back plate, which is estimated"},
+              "limits": {
+                "min": 0,
+                "max": 10.2,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "From new to worn down to its plate. The brake’s service limit comes earlier"
               }
             }
           ],
@@ -1049,7 +1205,7 @@
             "torque_nm": 27,
             "source": "catalog this-car",
             "torque_source": "rm-rear-brake",
-            "why": "The catalog prints the size. 15 mm of it is thread"
+            "why": "The catalog prints the size, and 15 mm of it is thread. The wrench is the one that fitted at work on this car, for the slide and the bracket bolts: JIS B 1189 would have 12 for M8"
           },
           "nodes": ["rear-caliper-bolt-1", "rear-caliper-bolt-2"],
           "accuracy": "sized",

@@ -21,12 +21,13 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 - **Shapes that poke through each other** were most of the first round: air channels as deep as the pressed field in front of them. Before drawing, write the layers from the middle outward with their numbers (cell 55.5, channel 59 to 82, pressed field 85, wall 92).
 - **A cover and the sheet under it with the same outline** leave a slit that shows the inside. Overlap them, as the real ones do.
 - **Shading facets on flat steel**: a normal that's off by a third of a degree shows on metal. Take normals from the formula, never from differences between points: Blender's vectors have single precision. `kit.sheet` does it right.
-- **Triangles go into what's repeated.** The first draft had 102,000: 20,000 in 56 cells and 30,000 in the bus bars. Half of what they had was too small to see. Look at `make.sh`'s list, and count triangles times copies.
 - **Measuring one photo as if it were flat** gave sizes that looked exact and weren't. Two sides that agreed within 5 mm still shared the same mistake: the box came out 8 mm too low. Fitting several photos together, with the errors, is what to trust.
 - **Lens and distance trade against each other** when all points lie on one plane. The first fit found an impossible wide-angle lens, with a small miss. `photos.mjs` now pulls toward a phone's lens, and its error is honest.
 - **Looking at pictures one by one.** Use the contact sheet, then `stills.mjs <assembly> <shot>` for the one that needs a closer look.
 
 - **Castings from boxes and cylinders** look like boxes and cylinders. `kit.cast` melts overlapping rough shapes into one skin with soft corners. A caliper takes 20 lines, and 4,000 triangles.
+- **Reading a maker's drawing by eye.** Measure it: convert it to a PNG, and take the middle of each dark line along a row or a column of pixels. One printed size sets the scale, and the others show how good it is: Brembo's are drawn to scale within 0.4 mm. So its unprinted chamfers, grooves, and hole places are usable too.
+- **A plate with holes**: `kit.drilled` cuts real ones, also with steps and chamfers, and leaves its rim open for `revolve`. No dark dots laid on top.
 - **`lathe` is open at the bottom, so `cast` can't cut with it.** Holes just don't appear. Use a closed `revolve`.
 - **Guessing why `slab` fails.** It now says where a hole crosses the outline: usually the bevel made both grow into each other.
 
@@ -57,16 +58,16 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 - **Never tried yet**: smoothing curved panels. Painted body panels, which must meet in smooth reflections, are different work from this. Try one panel before planning on it.
 - **Never save a .blend by hand.** The script is the model, and it must give the same bytes every time.
 
-## Budgets
+## Size: no budgets
 
-Per assembly, as drawn (copies count):
+**We build one model, in full detail, once** (David, 2026-12-30). Never cut detail, and never build a part twice, to make a file smaller. What the files weigh today, and how to test on a phone: [factory.md](factory.md), "Size".
 
-- **Under 60,000 triangles, 150 draws, and 400 KB** for one shown alone on a phone. The battery: 59,438, 129, and 337 KB. The test holds them.
-- **In a whole car**, that's too much for everything at once: 70 assemblies would be 4 million triangles. So an app loads an assembly when someone opens it, and light versions stand in for the rest: see [factory.md](factory.md), "Size".
-- **Draws**: each node costs one per material. Merge what never comes apart and never moves, and use few materials.
-- **Wheels are the exception**: 30,000 triangles for tire, rim, and cover, so a corner of the car has 50,000. Its file has two corners and two sets of wheels.
-- **Rough costs per piece**: bolt 56 triangles (200 from `fastener`, with its shank), a caliper 4,000, a tire with its tread 7,300, beveled box 44, plain box 12, a cable 1,000, a pressed side with 20 fields 3,000.
-- **Bolts are merged into their part** in the battery. A guide that has someone undo a bolt needs it as a node of its own. In new assemblies, make that an empty node with `extras.shape`, the id of a shape in `assemblies/hardware`: see [factory.md](factory.md), "Size".
+What costs no detail, so do it:
+
+- **Bolts from the shared library**: an empty node made by `kit.standard`, with the id of a shape in `assemblies/hardware`. The battery still has its own, merged into its parts, so no guide can have someone undo them.
+- **One mesh for equal pieces** (`mesh_of`, then `node(…, mesh=…)`).
+- **Merge what never comes apart and never moves**, and use few materials: each node costs one draw per material.
+- **No triangles where nothing bends.** A flat sheet needs none in its middle, and nobody sees what's inside a closed casting.
 
 ## Moving parts
 
@@ -79,6 +80,7 @@ This should end up as a working car. So:
 - **How it's drawn in the file is position 0.** Right hand rule: turning around +x lifts what points to the rear, and lowers what points to the front.
 - **The motion itself (kind, axis, limits) is only in the parts list**, linked by the node's name. So are couplings, as entries of their own: linear, crank-slider, planetary, or a table of points. See [format.md](format.md), "Motion" and "Couplings". Not in the .glb's extras, and not in `build.py`: two places would drift apart.
 - **`extras.out` is no motion.** It's the way a part goes in an exploded view, where all come apart at once. How one really comes off for maintenance is `removal` in the parts list.
+- **What wears gets thinner**: a joint of the kind `shrink`, on a node of its own whose origin is on the side that stays. The brake pads' linings have it, coupled to the pads.
 - **Askew axes**: `node('mount-x', …, aim=direction)` turns a parent so that its +x is the axis. Below it, places are still given in the assembly's frame.
 - **What comes off when**: `takeOff: ['front-caliper']` in a shot reads `removal` in the parts list, so the pictures test that too.
 - **Several bars that move together**: compute them from their lengths, write the angles as `table` couplings by script, and let the test hold both to each other. `assemblies/spark-plug-area/linkage.mjs` does it for four bars and a crank.
@@ -96,5 +98,5 @@ This should end up as a working car. So:
 - Straight from the side and from above: proportions, and shading that isn't even on flat metal.
 - Open: is each part held by something? What's never seen can go.
 - Exploded: is each part whole from all sides, and named right?
-- One at a phone's size: what can't be recognized there is too small to be worth triangles.
+- One at a phone's size: is it clear what it is?
 - Over the photos: outline first, then the bolts, then the pressed fields.

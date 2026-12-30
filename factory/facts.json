@@ -26,7 +26,7 @@
     "12": { "pitch": 1.25, "wrench": 17, "flange": 25, "head": 10.2, "nut": 11.5, "washer": 24 }
   },
   "single": [
-    { "part_number": "90105-08164", "kind": "bolt", "name": "Flange bolt with a fine thread", "thread": "M8x1.0", "sizes": { "length": [23, "catalog"], "thread_length": [15, "catalog"] } },
+    { "part_number": "90105-08164", "kind": "bolt", "name": "Flange bolt with a fine thread", "thread": "M8x1.0", "sizes": { "length": [23, "catalog"], "thread_length": [15, "catalog"], "wrench": [14, "this-car"] } },
     { "part_number": "90105-12208", "kind": "bolt", "name": "Flange bolt", "thread": "M12x1.25", "sizes": { "length": [29.5, "catalog"], "thread_length": [23, "catalog"] } },
     { "part_number": "90119-06915", "kind": "bolt", "name": "Hex bolt with a washer, the most used one on this car", "thread": "M6x1.0", "plain_head": true, "washer": true, "accuracy": "rough",
       "sizes": { "length": [15, "reddit-90119-06915"], "wrench": [10, "reddit-90119-06915"], "washer": [12.5, "reddit-90119-06915"] }, "missing": ["Its length: shops say 13 mm, and numbers that stand in for it say 12 and 14"] },

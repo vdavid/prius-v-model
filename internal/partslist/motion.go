@@ -18,6 +18,7 @@ type Joint struct {
 	Axis   *Fact    `json:"axis,omitempty"`
 	Pivot  *Fact    `json:"pivot,omitempty"`
 	Pitch  *Fact    `json:"pitch_mm,omitempty"`
+	Full   *Fact    `json:"full_mm,omitempty"` // how thick it is at 0, for what shrinks
 	Limits *Limits  `json:"limits,omitempty"`
 	Why    string   `json:"why,omitempty"`
 }
@@ -89,7 +90,7 @@ type Coupling struct {
 	PlanetTeeth *Fact  `json:"planet_teeth,omitempty"`
 }
 
-var jointUnits = map[string]string{"turn": "deg", "screw": "deg", "ball": "deg", "slide": "mm", "flex": "", "fixed": ""}
+var jointUnits = map[string]string{"turn": "deg", "screw": "deg", "ball": "deg", "slide": "mm", "shrink": "mm", "flex": "", "fixed": ""}
 
 func (l *List) parts() []Part {
 	var out []Part
@@ -235,6 +236,13 @@ func (l *List) checkMotion(seen map[string]string, say sayer) {
 	}
 }
 
+func limitsMax(l *Limits) json.RawMessage {
+	if l == nil {
+		return nil
+	}
+	return l.Max
+}
+
 func rising(points []any) bool {
 	last := math.Inf(-1)
 	for _, p := range points {
@@ -255,7 +263,7 @@ func rising(points []any) bool {
 func (l *List) checkJoint(where string, p Part, j Joint, seen map[string]string, say sayer) {
 	unit, ok := jointUnits[j.Kind]
 	if !ok {
-		say(where, "joint %q: use turn, slide, screw, ball, flex, or fixed", j.Kind)
+		say(where, "joint %q: use turn, slide, screw, ball, shrink, flex, or fixed", j.Kind)
 		return
 	}
 	for _, id := range []string{j.To, j.AlsoTo} {
@@ -319,6 +327,19 @@ func (l *List) checkJoint(where string, p Part, j Joint, seen map[string]string,
 				say(where, "pitch_mm is below 0: only a left-hand thread has that, and then why says so")
 			}
 		}
+	}
+	if j.Kind == "shrink" {
+		if j.Full == nil {
+			say(where, "full_mm is missing: how thick it is when new")
+		} else {
+			l.checkFact(where, "full_mm", j.Full, say)
+			full, _ := j.Full.Value.(float64)
+			if high, state := Bound(limitsMax(j.Limits)); full <= 0 || state == "known" && high > full {
+				say(where, "full_mm: it can't lose more than it has")
+			}
+		}
+	} else if j.Full != nil {
+		say(where, "full_mm is only for what shrinks")
 	}
 	if j.Limits == nil {
 		say(where, "limits is missing: leave out only min or max when there's none")

@@ -14,4 +14,5 @@ Checked against sizes that the catalog itself prints. Anything not listed here s
 - **Hose clamps, probably**: 96136-42501 is for 25 mm, 96111-10650 for 65. One case fits, so `estimated`.
 - **The pitch is never in the number.** M6x1.0 is safe: Toyota's torque table knows no other. **M8 isn't**: the table says 1.25, and the caliper bolts of this car have 1.0. M10 and M12 are usually 1.25.
 - **In the catalog's notes**, `*8-1.00PX23-15` means M8, pitch 1.0, length 23, of which 15 is thread. `query` shows notes.
+- **Wrench sizes aren't in the number either.** JIS says 12 mm for M8, but this car's caliper slide bolts (90105-08164, M8) take 14, as its owner found while working on it. What fitted the car beats the standard.
 - **On drawings, `(4)` after a number means four of them**, and ※1 and ※2 are explained at the bottom.

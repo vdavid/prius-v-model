@@ -22,8 +22,10 @@ export function motions() {
 /** The nodes that a joint moves: one, or several equal ones that each move on their own. */
 export const nodesOf = ({ node, nodes = [] }) => (node ? [node, ...nodes] : nodes);
 
-/** How a joint that stands `by` deg or mm from rest places its node: `{ turn, about, slide }`, the slide in meters. */
-export function place({ id, joint, axis, pitch_mm: pitch }, by) {
+/** How a joint that stands `by` deg or mm from rest places its node: `{ turn, about, slide, scale }`, the slide in meters. */
+export function place({ id, joint, axis, pitch_mm: pitch, full_mm: full }, by) {
+	// Never quite 0: a shape without any thickness has no normals.
+	if (joint === 'shrink') return { slide: [0, 0, 0], scale: axis.value.map((one) => 1 - Math.abs(one) * Math.min(by / full.value, 0.999)) };
 	if (!axis?.value || !['turn', 'slide', 'screw'].includes(joint)) throw new Error(`${id} isn't a turn, a slide, or a screw with an axis in the parts list`);
 	if (joint === 'screw' && !pitch?.value) throw new Error(`${id} has no known pitch in the parts list`);
 	const along = joint === 'slide' ? by : joint === 'screw' ? (by / 360) * pitch.value : 0;

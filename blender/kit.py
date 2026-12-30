@@ -39,8 +39,8 @@ with open(os.path.join(HERE, '../materials/materials.json'), encoding='utf8') as
 
 
 def grained(mat):
-    """Whether its full version lays something on the surface, so that the mesh needs texture coordinates."""
-    return 'texture' in MATERIALS[mat] or 'anisotropy' in MATERIALS[mat]
+    """Whether its full version has grooves that run a certain way, so that the mesh needs texture coordinates. dress.mjs lays the other textures."""
+    return 'anisotropy' in MATERIALS[mat]
 
 
 # ---------------------------------------------------------------- Drawing
@@ -423,10 +423,40 @@ def slab(geo, mat, outline, thick, place, holes=(), bevel=0.8, both=True):
     return geo.put(shape, place)
 
 
+def drilled(geo, mat, outer, holes, n=48, place=None):
+    """
+    A round plate with holes that go through it, as a disc's hat or a hub's flange has them. `outer` is its rim and each hole's wall as
+    (radius, height) from the top down: `(x, y, [(9, 0), (9, -2.8), (5, -2.8), (5, -6)])` is a hole with a step. Only the top and the
+    bottom are closed: the rim is left open for `revolve`, with None for its edge there, and as many corners `n`.
+    """
+    place = place or Matrix.Identity(4)
+    top, bottom = outer
+    for (r, z), k, up in ((top, 0, True), (bottom, -1, False)):
+        loops = [circle(0, 0, r, n)] + [circle(x, y, wall[k][0], 28 if wall[k][0] > 20 else 16) for x, y, wall in holes]
+        points, edges = [], []
+        for loop in loops:
+            edges += [(len(points) + i, len(points) + (i + 1) % len(loop)) for i in range(len(loop))]
+            points += loop
+        found, _, tris, *_ = delaunay_2d_cdt(points, edges, [], 0, 1e-5)
+        faces = []
+        for a, b, c in tris:
+            x, y = (found[a] + found[b] + found[c]) / 3
+            if inside(loops[0], x, y) and not any(inside(loop, x, y) for loop in loops[1:]):
+                faces.append((a, b, c) if ((found[b] - found[a]).cross(found[c] - found[a]) > 0) == up else (a, c, b))
+        geo.put(Geo().add([(p.x, p.y, z) for p in found], faces, mat), place)
+    for x, y, wall in holes:
+        count = 28 if wall[0][0] > 20 else 16
+        verts = [(p.x, p.y, z) for r, z in wall for p in circle(x, y, r, count)]
+        faces = [(row * count + i, row * count + (i + 1) % count, (row + 1) * count + (i + 1) % count, (row + 1) * count + i) for row in range(len(wall) - 1) for i in range(count)]
+        geo.put(Geo().add(verts, faces, mat), place)
+    return geo
+
+
 def revolve(geo, mat, profile, place, n=48, start=0, end=360, sharp=40):
     """
     A closed outline of (radius, height) turned around z, all the way or between two angles in degrees. Unlike `lathe` it can be
-    hollow, such as a disc, a rim, or a drum. `mat` is one name, or one per edge: the first is for the edge from point 0 to 1.
+    hollow, such as a disc, a rim, or a drum. `mat` is one name, or one per edge: the first is for the edge from point 0 to 1, and
+    None leaves an edge open.
     """
     whole = end - start >= 360
     if sum(profile[i - 1][0] * profile[i][1] - profile[i][0] * profile[i - 1][1] for i in range(len(profile))) < 0:
@@ -438,7 +468,7 @@ def revolve(geo, mat, profile, place, n=48, start=0, end=360, sharp=40):
     for k in range(rows):
         t = math.radians(start + (end - start) * k / n)
         verts += [Vector((r * math.cos(t), r * math.sin(t), z)) for r, z in profile]
-    for name in dict.fromkeys([mat] if isinstance(mat, str) else mat):
+    for name in dict.fromkeys([mat] if isinstance(mat, str) else [one for one in mat if one]):
         faces, uvs = [], []
         for i in range(m):
             if not isinstance(mat, str) and mat[i] != name:
@@ -709,6 +739,17 @@ def node(name, parent=None, at=None, geo=None, mesh=None, aim=None, **extras):
         thing.parent = bpy.data.objects[parent]
     for key, value in extras.items():
         thing[key] = value
+    return thing
+
+
+def standard(name, parent, at, shape, way, **extras):
+    """
+    A bolt, nut, or clip from the shared library: an empty node that asks for `shape`, an id in factory/shapes.json. `at` is where it
+    presses, and `way` points out of the metal. factory/attach.mjs hangs the shape on it. One that moves needs a node of its own above.
+    """
+    thing = node(name, parent, at, shape=shape, **extras)
+    out = (to_blender(origin + Vector(way)) - to_blender(origin)).normalized()
+    thing.rotation_euler = (aimed.get(parent, Matrix.Identity(3)).transposed() @ Vector((0, 0, 1)).rotation_difference(out).to_matrix()).to_euler()
     return thing
 
 

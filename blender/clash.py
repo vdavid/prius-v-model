@@ -25,6 +25,16 @@ spec = importlib.util.spec_from_file_location('build', os.path.join(ROOT, 'assem
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 module.build()
+# What comes from the shared library is only an empty node in a build.
+sys.path.insert(0, os.path.join(ROOT, 'factory'))
+for thing in [thing for thing in bpy.data.objects if 'shape' in thing]:
+    from kit import Geo, mesh_of
+    from shapes import make
+
+    one, thing.name = thing.name, thing.name + '@'
+    drawn = bpy.data.objects.new(one, mesh_of(one, make(Geo(), thing['shape'], Matrix.Identity(4)), (0, 0, 0)))
+    bpy.context.scene.collection.objects.link(drawn)
+    drawn.parent = thing
 bpy.context.view_layer.update()
 
 with open(os.path.join(ROOT, 'parts/couplings.json'), encoding='utf8') as source:
@@ -134,6 +144,12 @@ def nodes_of(j):
 
 def reach(j, by, found):
     """Where a joint at `by` puts its node, and those of all joints that follow it."""
+    if j['joint'] == 'shrink':
+        axis, full = j['axis']['value'], j['full_mm']['value']
+        some = [abs(axis[0]), abs(axis[2]), abs(axis[1])]
+        for n in nodes_of(j)[:1]:
+            found[n] = rest[n] @ Matrix.Diagonal((*(1 - way * min(by / full, 0.999) for way in some), 1))
+        return found
     axis, pitch = (j.get('axis') or {}).get('value'), (j.get('pitch_mm') or {}).get('value') if j['joint'] == 'screw' else 0
     if axis and pitch is not None and j['joint'] in ('turn', 'slide', 'screw'):
         way = Vector((axis[0], -axis[2], axis[1]))

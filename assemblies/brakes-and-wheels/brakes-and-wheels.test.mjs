@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync, statSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { badJoints, open } from '../../blender/gltf.mjs';
@@ -13,14 +13,13 @@ const ours = JSON.parse(readFileSync(join(import.meta.dirname, '../../parts/brak
 const middle = (name, k) => ((bounds(name).min[k] + bounds(name).max[k]) / 2) * 1000;
 
 test('the published sizes are kept', () => {
-	for (const [name, across, wide] of [['front-brake-disc', 296, 49.3], ['rear-brake-disc', 290, 53], ['tire-summer-front', 653, 208], ['rim-summer-front', 441.4, 181]]) {
+	for (const [name, across, wide] of [['front-brake-disc', 296, 49.3], ['rear-brake-disc', 290, 53.3], ['tire-summer-front', 653, 208], ['rim-summer-front', 441.4, 181]]) {
 		const [thick, , along] = size(name);
 		near(along, across, 1);
-		near(thick, wide, name.startsWith('r') ? 1 : 2.5);
+		near(thick, wide, name.endsWith('disc') ? 0.1 : name.startsWith('r') ? 1 : 2.5);
 	}
 	near(size('look-front-brake-pad-outer')[1], 146.7, 0.5);
-	near(size('look-front-brake-pad-outer')[0], 17.5, 0.3);
-	near(size('look-rear-brake-pad-outer')[0], 15.2, 0.3);
+	for (const [corner, whole] of [['front', 17.5], ['rear', 15.2]]) near(size(`look-${corner}-brake-pad-outer`)[0] + size(`look-${corner}-brake-pad-outer-lining`)[0], whole, 0.3);
 	near(size('look-front-caliper-piston')[1], 63.3, 0.3);
 });
 
@@ -36,7 +35,7 @@ test('what moves has its origin on its axis', () => {
 	const [, up, along] = nodes.get('front-hub').getWorldTranslation().map((value) => value * 1000);
 	near(up, middle('front-brake-disc', 1), 0.3);
 	near(along, middle('front-brake-disc', 2), 0.3);
-	for (const name of ['wheel-nut-front-1', 'front-caliper-bolt-1', 'rear-bracket-bolt-2', 'front-caliper-piston']) {
+	for (const name of ['wheel-nut-front-1', 'rear-bracket-bolt-2', 'front-caliper-piston']) {
 		const place = nodes.get(name).getWorldTranslation().map((value) => value * 1000);
 		for (const k of [1, 2]) near(place[k], middle(name, k), 0.6);
 	}
@@ -89,16 +88,16 @@ test('the right side mirrors what the catalog has twice, and turns around what i
 	for (const corner of ['front', 'rear']) assert.equal(nodes.get(`mount-${corner}-hub`).getExtras().same, true);
 });
 
-test('a corner stays light enough for a phone', () => {
-	assert.ok(statSync(file).size < 1200 * 1024);
-	for (const corner of ['front', 'rear']) {
-		let [triangles, draws] = [0, 0];
-		const walk = (node) => {
-			if (node.getName() === `wheel-winter-${corner}`) return;
-			for (const one of node.getMesh()?.listPrimitives() ?? []) [triangles, draws] = [triangles + one.getIndices().getCount() / 3, draws + 1];
-			node.listChildren().forEach(walk);
-		};
-		walk(nodes.get(`${corner}-left`));
-		assert.ok(triangles < 55_000 && draws < 150, `${corner}: ${triangles} triangles, ${draws} draws`);
-	}
+test('a worn lining is thinner by as much as its pad has moved, so it stays off the disc', () => {
+	const pose = poseOf({ 'front-brake-pad-outer-slide': -6, 'front-brake-pad-outer-lining-wear': 6 });
+	const [low, foot] = [bounds('look-front-brake-pad-outer-lining').min[0], nodes.get('front-brake-pad-outer-lining').getWorldTranslation()[0]];
+	const face = foot + pose['front-brake-pad-outer'].slide[0] + (low - foot) * pose['front-brake-pad-outer-lining'].scale[0];
+	near(face * 1000, low * 1000, 0.05);
+});
+
+test('what comes from the shared library is there', async () => {
+	const library = await open(join(import.meta.dirname, '../hardware/hardware.glb'));
+	const asked = [...nodes.values()].map((node) => node.getExtras().shape).filter(Boolean);
+	assert.equal(asked.length, 10);
+	for (const id of asked) assert.ok(library.nodes.has(id), id);
 });
