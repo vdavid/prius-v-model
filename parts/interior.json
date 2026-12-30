@@ -3656,7 +3656,7 @@
               "joint": "turn",
               "node": "middle-belt-left-reel-spool",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": 0, "max": 1160.3, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 486 mm"}
+              "limits": {"min": 0, "max": 1160, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 486 mm"}
             },
             {
               "id": "middle-belt-left-reel-pawl-turn",
@@ -3677,7 +3677,7 @@
               "joint": "turn",
               "node": "middle-belt-right-reel-spool",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": 0, "max": 1160.3, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 486 mm"}
+              "limits": {"min": 0, "max": 1160, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 486 mm"}
             },
             {
               "id": "middle-belt-right-reel-pawl-turn",
@@ -3740,7 +3740,7 @@
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
               "limits": {
                 "min": 0,
-                "max": 531.96,
+                "max": 533.03,
                 "unit": "mm",
                 "source": "reasoning",
                 "basis": "estimated",
@@ -3759,7 +3759,7 @@
               "joint": "turn",
               "node": "middle-belt-left-tongue",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": 0, "max": 32.89, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
+              "limits": {"min": 0, "max": 32.87, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
             },
             {
               "id": "middle-belt-left-chest-turn",
@@ -3824,7 +3824,7 @@
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
               "limits": {
                 "min": 0,
-                "max": 531.96,
+                "max": 533.03,
                 "unit": "mm",
                 "source": "reasoning",
                 "basis": "estimated",
@@ -3843,7 +3843,7 @@
               "joint": "turn",
               "node": "middle-belt-right-tongue",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": 0, "max": 32.89, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
+              "limits": {"min": 0, "max": 32.87, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
             },
             {
               "id": "middle-belt-right-chest-turn",
@@ -5402,6 +5402,15 @@
           "nodes": ["deck-trim-left", "deck-trim-right"],
           "place": {"basis": "guess"},
           "accuracy": "rough",
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "load-floor/de-boot.jpg",
+            "view": [170, 20, 0],
+            "crop": [0, 250, 330, 300],
+            "triangles": 24696,
+            "why": "Left: the arch's box with its rear wall and round edges, as in the photo. The right one still goes around the 12 V battery, and the lip below the shelf is missing on both"
+          },
           "missing": ["Its height over the arch. By eye"]
         },
         {

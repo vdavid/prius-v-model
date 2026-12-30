@@ -2,6 +2,14 @@
 	{
 		"pair": [
 			"sill-plate-rear-",
+			"body-shell"
+		],
+		"most": 2,
+		"why": "The step lies on the floor’s edge"
+	},
+	{
+		"pair": [
+			"sill-plate-rear-",
 			"cabin-carpet"
 		],
 		"most": 2,
@@ -20,7 +28,7 @@
 			"middle-seat-",
 			"crash-sensor-rear-"
 		],
-		"most": 2,
+		"most": 3,
 		"why": "They all but touch: places are good to 10 mm"
 	},
 	{

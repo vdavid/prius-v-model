@@ -192,11 +192,13 @@ def boards():
     tube(geo, 'rubber', [C(0, TOP + 0.1, TAIL + 50), C(0, TOP + 0.1, FRONT - 3)], 0.9, step=60, n=6)
     more.has(geo, 'molding', 'ribs')
     moving('deck-board', 'load-floor', (0, TOP - 14, FRONT - 4), geo)
-    geo = Geo()
-    flat(geo, CARPET, fillet([(482, FRONT - 26), (482, TAIL + 12), (546, TAIL + 12), (552, -2076), (690, -2066), (774, -2044), (776, -1994), (584, -1945), (572, -1820)], [6, 6, 10, 10, 16, 16, 16, 16, 30]), TOP, 14, 3)
-    more.has(geo, 'molding', 'shape', 'ribs')
-    node('deck-side-board-left', 'load-floor', C(600, TOP, -1950), geo)
-    mirrored('mirror-deck-side-board', bpy.data.objects['deck-side-board-left'], ('left', 'right'), 'load-floor')
+    # The left one reaches to the wall behind the arch, the right one goes around the 12 V battery's cover.
+    for hand, side, ends in ((1, 'left', [(774, -1878), (744, -1862), (556, -1802)]), (-1, 'right', [(776, -1994), (584, -1945), (572, -1820)])):
+        geo, one = Geo(), Geo()
+        flat(one, CARPET, fillet([(482, FRONT - 26), (482, TAIL + 12), (546, TAIL + 12), (552, -2076), (690, -2066), (774, -2044), *ends], [6, 6, 10, 10, 16, 16, 16, 16, 30]), TOP, 14, 3)
+        geo.put(one, Matrix.Scale(hand, 4, C(1, 0, 0)))
+        more.has(geo, 'molding', 'shape', 'ribs')
+        node(f'deck-side-board-{side}', 'load-floor', C(hand * 600, TOP, -1950), geo)
 
 
 def tub(geo, mat, x0, x1, z0, z1, low, high, lean=18, wall_=3, rim=14, hole=None):
@@ -310,61 +312,86 @@ def tools():
     node('tire-sealant', 'load-floor', C(-140, n, b), geo)
 
 
-def inner(z):
+def inner(z, left=False):
     """How far from the middle the side trim is at the load floor's height."""
     line = [(TAIL, 554), (-2078, 562), (-2066, 700), (-2042, WIDEST + 3), (-1998, WIDEST + 3), (-1988, 600), (-1800, 588), (-1760, ARCH + 1), (-1310, ARCH + 1), (-1292, 560), (-1282, 632)]
-    return min(float(np.interp(z, *zip(*line))), wall(TOP, z, 26))
+    if left:
+        # The arch's box ends in a wall that faces the tailgate, and behind it the room is wide, as in Toyota UK's photo through the tailgate.
+        line = [(TAIL, 554), (-2078, 562), (-2066, 700), (-2042, WIDEST + 3), (-1868, WIDEST + 3), (-1850, 760), (-1792, 548), (-1770, ARCH + 1), (-1310, ARCH + 1), (-1292, 560), (-1282, 632)]
+    # Round where the wall turns around the arch, and sharp where the 12 V battery needs the room.
+    soft = 26 * ease((z + 1960) / 60) * ease((-1335 - z) / 30)
+    x = np.mean([np.interp(z + d, *zip(*line)) for d in np.linspace(-soft, soft, 15)])
+    return min(float(x), wall(TOP, z, 26))
 
 
-CUP = (ARCH + 88, -1345)  # the hole for a cup in the shelf over the wheel arch
+def leaned(y, z):
+    """The front end of the arch's box leans back at the top, so that the second row's backs can recline beside it."""
+    return z - 52 * ease((y - 735) / 130) * ease((z + 1500) / 190)
+
+
+CUP = (ARCH + 88, -1392)  # the hole for a cup in the shelf over the wheel arch
+
+
+def side_wall(geo, left):
+    """The molded wall over the wheel arch, drawn on the car's left. The right one is another shape: the 12 V battery's pole needs room."""
+    zs = sorted({round(float(z), 1) for z in [*sorted({*np.linspace(TAIL, -1755, 56).tolist(), -2078, -2066, -2042, -1990, -1955}), *np.linspace(-1740, -1310, 40), *np.linspace(-1880, -1756, 26), -1301, -1294, -1289, -1285, -1282]})
+    rows = []
+    for z in zs:
+        x, out = inner(z, left), wall(1000, z, 62)
+        low = HIGH + 22 if z > -1770 else TOP - 18
+        shelf = 915 if z > -1880 else 915 + (-1880 - z) * 0.1
+        # At the tailgate's seal it's sharper.
+        k = ease((z + 2060) / 60)
+        edge = min(x + 30 + 4 * k, out - 12)
+        # Its foot leans in, the edge over the arch is round, and the shelf falls a bit to the wall.
+        line = fillet([(x - 0.5, low), (x + 0.5, TOP + 10), (x + 9 + 3 * k, shelf - 40 - 20 * k), (min(x + 26 + 6 * k, edge), shelf), (max(edge + 4, out - 14), shelf + 7), (out, shelf + 30), (wall(1090, z, 60 if z > -1950 else 67), 1090)], [0, 30, 40 + 30 * k, 16 + 12 * k, 12, 24, 0], 7)
+        run = np.concatenate([[0], np.cumsum([(b - a).length for a, b in zip(line, line[1:])])])
+        at = np.linspace(0, run[-1], 46)
+        rows.append(list(zip(np.interp(at, run, [p.x for p in line]), np.interp(at, run, [p.y for p in line]))))
+    verts = [C(x, y, leaned(y, z)) for z, row in zip(zs, rows) for x, y in row]
+    n = len(rows[0])
+    middle = lambda k, i: (leaned(rows[k][i][1], (zs[k] + zs[k + 1]) / 2), sum(rows[a][b][0] for a in (k, k + 1) for b in (i, i + 1)) / 4, rows[k][i][1])
+    hole = lambda k, i: (lambda z, x, y: y > 880 and y < 960 and math.hypot(x - CUP[0], z - CUP[1]) < 47)(*middle(k, i))
+    geo.add(verts, [(k * n + i, k * n + i + 1, (k + 1) * n + i + 1, (k + 1) * n + i) for k in range(len(zs) - 1) for i in range(n - 1) if not hole(k, i)], PLASTIC, sharp=70)
+    return zs, rows
 
 
 def trims():
     geo = Geo()
-    zs = [*sorted({*np.linspace(TAIL, -1755, 56).tolist(), -2078, -2066, -2042, -1990, -1955}), *np.linspace(-1740, -1310, 40), -1301, -1294, -1289, -1285, -1282]
-    rows = []
-    for z in zs:
-        x, out = inner(z), wall(1000, z, 62)
-        low = HIGH + 22 if z > -1770 else TOP - 18
-        shelf = 915 if z > -1880 else 915 + (-1880 - z) * 0.1
-        edge = min(x + 30, out - 12)
-        # Its foot leans in, the edge over the arch is round, and the shelf falls a bit to the wall.
-        line = fillet([(x - 0.5, low), (x + 0.5, TOP + 10), (x + 9, shelf - 40), (min(x + 26, edge), shelf), (max(edge + 4, out - 14), shelf + 7), (out, shelf + 30), (wall(1090, z, 60 if z > -1950 else 67), 1090)], [0, 30, 40, 16, 12, 24, 0], 6)
-        run = np.concatenate([[0], np.cumsum([(b - a).length for a, b in zip(line, line[1:])])])
-        at = np.linspace(0, run[-1], 46)
-        rows.append(list(zip(np.interp(at, run, [p.x for p in line]), np.interp(at, run, [p.y for p in line]))))
-    verts = [C(x, y, z) for z, row in zip(zs, rows) for x, y in row]
-    n = len(rows[0])
-    middle = lambda k, i: ((zs[k] + zs[k + 1]) / 2, sum(rows[a][b][0] for a in (k, k + 1) for b in (i, i + 1)) / 4, rows[k][i][1])
-    hole = lambda k, i: (lambda z, x, y: y > 880 and y < 960 and math.hypot(x - CUP[0], z - CUP[1]) < 47)(*middle(k, i))
-    geo.add(verts, [(k * n + i, k * n + i + 1, (k + 1) * n + i + 1, (k + 1) * n + i) for k in range(len(zs) - 1) for i in range(n - 1) if not hole(k, i)], PLASTIC, sharp=70)
+    zs, rows = side_wall(geo, True)
     # Lines where its pieces meet: a panel that hides the belt's lower end, by Toyota UK's photos.
-    face = lambda z, y, lift=0.4: C(float(np.interp(y, [p[1] for p in rows[int(np.argmin(np.abs(np.array(zs) - z)))][:26]], [p[0] for p in rows[int(np.argmin(np.abs(np.array(zs) - z)))][:26]])) - lift, y, z)
+    face = lambda z, y, lift=0.4: C(float(np.interp(y, [p[1] for p in rows[int(np.argmin(np.abs(np.array(zs) - z)))][:26]], [p[0] for p in rows[int(np.argmin(np.abs(np.array(zs) - z)))][:26]])) - lift, y, leaned(y, z))
     for line in ([(-1520, 720), (-1535, 780), (-1570, 850), (-1590, 885)], [(-1400, 720), (-1395, 750), (-1370, 768), (-1320, 772)]):
         tube(geo, 'rubber', [face(z, y) for z, y in line], 0.9, step=10, n=6)
     for z in (-1360, -1500, -1650):
-        more.clip(geo, 'plastic-white', more.facing(C(inner(z) + 24, 850, z), C(1, 0, 0)))
+        more.clip(geo, 'plastic-white', more.facing(C(inner(z, True) + 24, 850, z), C(1, 0, 0)))
     more.has(geo, 'molding', 'ribs')
     node('deck-trim-left', 'load-floor', C(ARCH, TOP, -1400), geo)
-    mirrored('mirror-deck-trim', bpy.data.objects['deck-trim-left'], ('left', 'right'), 'load-floor')
+    geo, flat_ = Geo(), Geo()
+    side_wall(flat_, False)
+    geo.put(flat_, Matrix.Scale(-1, 4, C(1, 0, 0)))
+    for z in (-1360, -1500, -1650):
+        more.clip(geo, 'plastic-white', more.facing(C(-inner(z) - 24, 850, z), C(-1, 0, 0)))
+    more.has(geo, 'molding', 'ribs')
+    node('deck-trim-right', 'load-floor', C(-ARCH, TOP, -1400), geo)
 
     # The plate with the cup holder, set into the shelf.
     geo = Geo()
     x0, x1 = ARCH + 34, ARCH + 146
     m = frame(C(0, 921, 0), C(1, 0, 0), C(0, 0, 1))
-    slab(geo, 'plastic-soft-black', fillet([(x0, -1296), (x1, -1296), (x1, -1500), (x0 + 20, -1560), (x0, -1540)], [18, 16, 20, 14, 22], 6), 7, m, holes=[[Vector((CUP[0] + 40 * math.cos(t), CUP[1] + 40 * math.sin(t))) for t in np.linspace(0, 2 * math.pi, 40, endpoint=False)]], bevel=2.6)
+    slab(geo, 'plastic-soft-black', fillet([(x0 + 4, -1346), (x1, -1346), (x1, -1520), (x0 + 24, -1580), (x0 + 4, -1560)], [18, 16, 20, 14, 22], 6), 7, m, holes=[[Vector((CUP[0] + 40 * math.cos(t), CUP[1] + 40 * math.sin(t))) for t in np.linspace(0, 2 * math.pi, 40, endpoint=False)]], bevel=2.6)
     revolve(geo, 'plastic-black', [(0, -62), (33, -62), (36, -58), (40.4, 0), (39, 0.5), (34.6, -56), (32, -59.5), (0, -59.5)], more.facing(C(CUP[0], 920, CUP[1]), C(0, 1, 0)), 40)
-    for z in (-1310, -1520):
-        more.clip(geo, 'plastic-black', more.facing(C(x0 + 12, 918, z), C(0, -1, 0)))
+    for z in (-1360, -1540):
+        more.clip(geo, 'plastic-black', more.facing(C(x0 + 16, 918, z), C(0, -1, 0)))
     node('deck-cup-holder-left', 'load-floor', C(CUP[0], 921, CUP[1]), more.has(geo, 'molding', 'ribs'))
     mirrored('mirror-deck-cup-holder', bpy.data.objects['deck-cup-holder-left'], ('left', 'right'), 'load-floor')
 
     # The right one has the lid of a 12 V outlet beside the cup.
     geo = Geo()
-    m = more.facing(C(-(ARCH + 88), 925, -1448), C(0, 1, 0), C(1, 0, 0))
+    m = more.facing(C(-(ARCH + 88), 925, -1478), C(0, 1, 0), C(1, 0, 0))
     lathe(geo, 'plastic-black', [(17, 0), (17, 2.4), (15.6, 4), (0.1, 4.4)], m, 32)
     more.raised(geo, 'label-white', m @ Matrix.Translation((0, 0, 4.3)), '12V', 5, 0.12)
-    node('trunk-outlet-lid', 'load-floor', C(-(ARCH + 88), 925, -1448), more.has(geo, 'molding', 'clips'))
+    node('trunk-outlet-lid', 'load-floor', C(-(ARCH + 88), 925, -1478), more.has(geo, 'molding', 'clips'))
     # Round caps over the screws of the side walls.
     for k, (y, z) in enumerate(((770, -1640), (850, -1310)), 1):
         geo = Geo()

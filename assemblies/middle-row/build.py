@@ -204,7 +204,7 @@ def belts():
     geo = Geo()
     guide(geo, over, (-1, 0, 0))
     node('middle-belt-left-guide', 'middle-row', C(*over), geo)
-    at = (666, 1000, -1345)
+    at = (666, 1000, -1350)
     reel('middle-belt-left-reel', 'middle-row', at, (0, 1, 0), (0, 0, 1), wide=53)
     geo = Geo()
     strip(geo, BELT, [(at[0] - 21, 1000, at[2]), (at[0] - 20, 1050, at[2] + 4), (inner(1170, -34), 1170, -1220), (inner(high, 3), high - 3, z - 3), over])
