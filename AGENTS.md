@@ -34,6 +34,7 @@ A parts list and a 3D model of a 2019 Toyota Prius Plus (ZVW40, seven seats, lit
 - **No license plate, VIN, exact dates of the car, or anything else personal** in tracked files. What only the import needs to know about the car is in `private/car.json`.
 - **Never invent** a size, a number, an axis, or that a part applies. Unknown is a fine value. An estimate says so, and why.
 - **Every fact has a source** from `parts/sources.json`.
+- **Any source that lets you in is fine, without asking David**: shops, makers, papers, forums, CAD sites. He said to get data from anywhere. Ask him only when it needs money, a new account, or his own hands.
 - **Fetch gently**: one request at a time, two seconds apart, each page once. When a site says no (robots.txt, 403, 429), stop there and use another source.
 - **Motion is data in `parts/`.** No animation and no code in the models.
 - **Before you finish, leave it better**: update the docs with what worked, what wasted time, and which sources were good, and turn what you did twice into a tool. Rewrite and prune.
