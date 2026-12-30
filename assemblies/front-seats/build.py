@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.join(FOLDER, '../body'))
 sys.path.insert(0, os.path.join(FOLDER, '../../blender'))
 from kit import *  # noqa: E402, F403
 from seats import *  # noqa: E402, F403
+import airbags  # noqa: E402
 import details as more  # noqa: E402
 import shape  # noqa: E402
 
@@ -22,7 +23,7 @@ RAIL = 205  # how far each rail is from the seat's middle
 MEANT = [('front-seat-left-bolt', 'front-seat-left-track-cover'), ('front-seat-right-bolt', 'front-seat-right-track-cover'), ('front-seat-power-switch', 'look-front-seat-left-cushion'), ('front-seat-lumbar-switch', 'look-front-seat-left-cushion'), ('front-belt-left-low', 'front-seat-lumbar-switch'), ('front-belt-left-end-cover', 'front-belt-left-low'), ('front-belt-right-end-cover', 'front-belt-right-low'), ('front-belt-left-end-cover', 'front-belt-left-end$'), ('front-belt-right-end-cover', 'front-belt-right-end$'),
          ('front-seat-left-rails', 'front-seat-left-track-cover'), ('front-seat-right-rails', 'front-seat-right-track-cover'), ('look-front-seat-recline-lever', 'look-front-seat-right-cushion'), ('front-buckle', 'look-front-buckle'), ('front-seat-left-inner-shield', 'look-front-seat-left'), ('front-seat-right-inner-shield', 'look-front-seat-right'), ('front-seat-left-hinge-cap', 'look-front-seat-left-cushion'), ('front-seat-right-hinge-cap', 'look-front-seat-right-cushion'),
          ('look-front-seat-left-back', 'front-seat-left-back-frame'), ('look-front-seat-right-back', 'front-seat-right-back-frame'), ('look-front-seat-left-back', 'front-seat-left-airbag'), ('look-front-seat-right-back', 'front-seat-right-airbag'),
-         ('front-seat-left-airbag', 'front-seat-left-back-frame'), ('front-seat-right-airbag', 'front-seat-right-back-frame'), ('look-front-seat-left-back', 'look-front-seat-left-cushion'), ('look-front-seat-right-back', 'look-front-seat-right-cushion'),
+         ('front-seat-left-airbag', 'front-seat-left-airbag-'), ('front-seat-right-airbag', 'front-seat-right-airbag-'), ('front-seat-left-airbag-', 'front-seat-left-back-frame'), ('front-seat-right-airbag-', 'front-seat-right-back-frame'), ('look-front-seat-left-back', 'front-seat-left-airbag-'), ('look-front-seat-right-back', 'front-seat-right-airbag-'), ('front-seat-left-airbag', 'front-seat-left-back-frame'), ('front-seat-right-airbag', 'front-seat-right-back-frame'), ('look-front-seat-left-back', 'look-front-seat-left-cushion'), ('look-front-seat-right-back', 'look-front-seat-right-cushion'),
          ('front-buckle', 'look-front-belt'), ('look-front-belt', 'look-front-buckle'), ('front-belt-left-low', 'look-front-seat-left-cushion'), ('front-belt-right-low', 'look-front-seat-right-cushion'), ('front-seat-left-headrest-support', 'look-front'), ('front-seat-right-headrest-support', 'look-front'),
          ('front-seat-left-headrest-support', 'front-seat-left-back-frame'), ('front-seat-right-headrest-support', 'front-seat-right-back-frame'), ('look-front-headrest', 'front-seat-left-back-frame'), ('look-front-headrest', 'front-seat-right-back-frame'),
          ('front-belt-left-low', 'front-belt-left-end'), ('front-belt-right-low', 'front-belt-right-end'), ('front-belt-left', 'front-belt-left-reel'), ('front-belt-right', 'front-belt-right-reel'),
@@ -209,12 +210,17 @@ def seat(side='left'):
     # The side airbag: a flat box in the outer bolster, which tears its seam open.
     geo = Geo()
     m = frame(place(X + 218, 300, 6), place(0, 0, 1) - place(0, 0, 0), place.way)
-    more.body(geo, 'plastic-black', m, rect(-22, 22, -118, 118, 6, 4), -12, 14, 4)
-    more.label(geo, m @ Matrix.Translation((0, 30, 14.1)) @ Matrix.Rotation(math.pi / 2, 4, 'Z'), 'unread-tag', 70)
-    more.plug(geo, place(X + 218, 176, 6), -place.way, C(1, 0, 0), 12, 9, 14, 'plastic-yellow', 2, tail=16)
+    airbags.can(rect(-22, 22, -118, 118, 6, 4), -12, 13, m, 1.6, mat='plastic-black', geo=geo)
+    more.body(geo, 'plastic-black', m, rect(-22, 22, -118, 118, 6, 4), 13, 14.2, 0.6)
+    more.label(geo, m @ Matrix.Translation((0, 30, 14.3)) @ Matrix.Rotation(math.pi / 2, 4, 'Z'), 'unread-tag', 70)
     for up in (222, 372):
         more.bolt(geo, place(X + 206, up, 6), C(-1, 0, 0), 6)
     node(f'{name}-airbag', f'{name}-back', place(X + 218, 300, 6), geo)
+    # About 12 l: 0.4 m² of cloth, beside a gas generator as thick as a finger.
+    node(f'{name}-airbag-bag', f'{name}-airbag', place(X + 218, 300, 6), airbags.folded(rect(-1, 19.5, -112, 112, 3), -9.5, 12.5, m, 3.6))
+    geo = airbags.tube_generator(9, 150, m @ Matrix.Translation((-11, 50, 1)) @ Matrix.Rotation(math.pi / 2, 4, 'X'), 2.0)
+    more.plug(geo, place(X + 218, 176, 6), -place.way, C(1, 0, 0), 12, 9, 14, 'plastic-yellow', 2, tail=16)
+    node(f'{name}-airbag-inflator', f'{name}-airbag', place(X + 218, 250, 6), geo)
     geo = Geo()
     inner_shield(geo)
     node(f'{name}-inner-shield', f'{name}-cushion', C(X - 256, HY, HZ), geo)

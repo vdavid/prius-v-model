@@ -42,14 +42,17 @@ export function compared(all, data = DATA, list = parts()) {
 	});
 }
 
+/** What of a rule is about one of the part's materials: `by` has what's special for each, such as fins that are painted like steel and are aluminum foil. */
+export const ruleFor = ({ by, ...rule } = {}, name) => ({ ...rule, ...by?.[name] });
+
 /** What a piece would weigh if its closed bodies that are too thick had the usual wall of their material. */
 export function hollow({ kg: is, bodies, rule }, data = DATA) {
 	let less = 0;
 	for (const one of bodies ?? []) {
 		if (!one.closed || one.volume <= 0) continue;
-		const own = data.materials[rule?.material ?? [...one.by].sort((a, b) => b[1] - a[1])[0][0]];
-		const most = rule?.most ?? own.most, wall = (2 * one.volume) / one.area;
-		if (most && wall > most) less += one.kg - (one.area * (rule?.wall ?? own.wall) * (rule?.density ?? own.density)) / 1e6;
+		const name = [...one.by].sort((a, b) => b[1] - a[1])[0][0], mine = ruleFor(rule, name), own = data.materials[mine.material ?? name];
+		const most = mine.most ?? own.most, wall = (2 * one.volume) / one.area;
+		if (most && wall > most) less += one.kg - (one.area * (mine.wall ?? own.wall) * (mine.density ?? own.density)) / 1e6;
 	}
 	return is - Math.max(0, less);
 }

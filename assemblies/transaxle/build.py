@@ -379,6 +379,12 @@ def stator_one():
         for s in (1, -1):
             box_ = slab(Geo(), 'plastic-white', rect(r0 + 5, back - 1, -tooth - 0.6, tooth + 0.6, 1.5), 2, Matrix.Translation((0, 0, s * ((b - a) / 2 + 1.1) - 1)), (), 0.2)
             geo.put(box_, turn)
+    # All of it is cast into a gray compound full of aluminum oxide, which leads the heat out (`ornl-2010-prius`, PDF p54). It lies between the coils, so they still show.
+    for k in range(12):
+        turn = at() @ Matrix.Rotation(math.pi / 6 * (k + 0.5), 4, 'Z')
+        far = lambda r: r * math.tan(half) - (tooth + 12) / math.cos(half) * (0.75 + 0.25 * (back - r) / (back - r0))
+        wedge = [Vector((back - 1, -max(far(back - 1), 1))), Vector((back - 1, max(far(back - 1), 1))), Vector((r0 + 8, max(far(r0 + 8), 1))), Vector((r0 + 8, -max(far(r0 + 8), 1)))]
+        slab(geo, 'plastic-gray', wedge, high - low - 4, turn @ Matrix.Translation((0, 0, low + 2)), (), 0.5)
     ring(geo, 'plastic-black', back - 4, r2 - 4, b + 2, b + 9, at(), 96)
     return geo
 

@@ -221,6 +221,7 @@ def meter():
     outline = [(-222, -36), (222, -36), (220, 6), (206, 26), (170, 36), (-170, 36), (-206, 26), (-220, 6)]
     slab(geo, GLOSS, fillet(outline, 8), 2.5, here @ Matrix.Translation((0, 0, -2.5)))
     more.body(geo, BLACK, here @ Matrix.Rotation(math.pi, 4, 'Y'), [(-a, b) for a, b in fillet([(-196, -40), (196, -40), (190, 2), (165, 22), (-165, 22), (-190, 2)], 8)], 2.4, 52, 4)
+    more.insides(geo, BLACK, here @ Matrix.Rotation(math.pi, 4, 'Y'), more.grown([Vector((-a, b)) for a, b in fillet([(-196, -40), (196, -40), (190, 2), (165, 22), (-165, 22), (-190, 2)], 8)][::-1], -4), 2.4, 52, 2.5)
     # What they show, as in this car: speed, shift position, and fuel on the left, the color display, and the clock (labels/screen-*).
     for name, x, y in (('screen-speed', -91, -2), ('screen-display', 32, -1), ('screen-clock', 133, -1)):
         more.label(geo, here @ Matrix.Translation((x, y, 0.1)), name)
@@ -438,7 +439,9 @@ def radio():
     prism(geo, 'rubber', ST.on(-37, 999.5, -3), -73, 73, -2, 2, -4, 1.5, 0.3)
     for x in (38, -114):
         prism(geo, 'aluminum-machined', ST.on(x, 999.5, 0), -5, 5, -1, 1, -0.5, 0.8, 0.3)
-    prism(geo, BLACK, ST.on(-37, 960, -8), -92, 92, -48, 48, -150, -4, 3)
+    # Behind the screen a box of sheet steel, with the player and two boards.
+    prism(geo, 'steel-galvanized', ST.on(-37, 960, -8), -92, 92, -48, 48, -150, -4, 3)
+    more.insides(geo, 'steel-galvanized', ST.on(-37, 960, -8), rect(-92, 92, -48, 48, 3), -150, -4, 1.0, 2)
     more.plug(geo, ST.on(-10, 960, -150) @ Vector((0, 0, -8)), ST.on(-37, 960).to_3x3() @ Vector((0, 0, -1)), Vector((0, 0, 1)), 46, 20, 22, 'plastic-gray', 20)
     more.label(geo, ST.on(-70, 975, -158.2) @ Matrix.Rotation(math.pi, 4, 'Y'), 'unread-code')
     more.fins(geo, BLACK, ST.on(-90, 960, -158) @ Matrix.Rotation(math.pi, 4, 'Y'), -28, 28, -30, 0, 10)

@@ -15,7 +15,7 @@ import { parseArgs } from 'node:util';
 import { solids } from './cross.mjs';
 import { masses, writeMasses } from './masses.mjs';
 import { implausible } from './sane.mjs';
-import { DATA, report } from './weigh-report.mjs';
+import { DATA, report, ruleFor } from './weigh-report.mjs';
 
 const root = join(import.meta.dirname, '..');
 const PAIRS = [[0, 0], [1, 1], [2, 2], [0, 1], [0, 2], [1, 2]];
@@ -87,9 +87,9 @@ export function bodies({ points, faces, materials = [{ name: '', from: 0 }] }) {
 		const spread = shifted(solid ? one.thick : one.thin, solid ? -one.volume : -one.area, at.map((v, j) => v - one.o[j]));
 		return { closed, volume: one.volume, area: one.area, at, spread, low: one.low, high: one.high, by: one.by, loops, list: one.list };
 	});
-	// An inner wall belongs to what it lies in, so that a shell counts as one body with two skins.
+	// An inner wall belongs to what it lies in (2 mm of play, since a sharp corner of a room may stick out further than the round one around it), so that a shell counts as one body with two skins.
 	for (const one of all.filter(({ closed, volume }) => closed && volume < 0)) {
-		const home = all.filter((other) => other.closed && other.volume > -one.volume && [0, 1, 2].every((j) => other.low[j] <= one.low[j] && other.high[j] >= one.high[j])).toSorted((a, b) => a.volume - b.volume)[0];
+		const home = all.filter((other) => other.closed && other.volume > -one.volume && [0, 1, 2].every((j) => other.low[j] - 2 <= one.low[j] && other.high[j] + 2 >= one.high[j])).toSorted((a, b) => a.volume - b.volume)[0];
 		if (!home) continue;
 		const volume = home.volume + one.volume;
 		if (volume > 1e-6) {
@@ -162,15 +162,16 @@ export function weigh(piece, rule = {}, data = DATA) {
 	let kg = 0, sheet = 0, volume = 0, area = 0;
 	const at = [0, 0, 0];
 	for (const one of all) {
+		const mine = ruleFor(rule, [...one.by].sort((a, b) => b[1] - a[1])[0][0]);
 		// Printed or painted on what lies below it.
 		if (rule.coats) for (const name of rule.coats) if ([...one.by].every(([other]) => other === name) && !one.closed) one.coat = true;
-		const share = [...one.by].map(([name, part]) => [data.materials[rule.material ?? (name.startsWith('label:') ? 'label-white' : name)] ?? (() => { throw new Error(`weights.json has no material ${name}`); })(), part / one.area]);
+		const share = [...one.by].map(([name, part]) => [data.materials[rule.material ?? (name.startsWith('label:') ? 'label-white' : name)] ?? (() => { throw new Error(`weights.json has no material ${name}`); })(), part / one.area, ruleFor(rule, name)]);
 		// A label or a coat of another color on a closed body is no part of its inside.
 		const main = share.toSorted((a, b) => b[1] - a[1])[0][0];
-		const usual = rule.wall ?? main.wall, sheets = all.filter((other) => other !== one && !other.closed && other.area > 5000);
-		const twice = !one.closed && one.area > 5000 ? backed(piece, one, { others: sheets, apart: Math.min(6, Math.max(1.6, 1.6 * usual)) }) : { share: 0, wall: 0 };
+		const usual = mine.wall ?? main.wall, sheets = all.filter((other) => other !== one && !other.closed && other.area > 5000);
+		const twice = !one.closed && one.area > 5000 && mine.wall === undefined ? backed(piece, one, { others: sheets, apart: Math.min(6, Math.max(1.6, 1.6 * usual)) }) : { share: 0, wall: 0 };
 		one.back = twice.share;
-		one.kg = one.coat ? 0 : one.closed ? (one.volume * (rule.density ?? main.density)) / 1e6 : share.reduce((sum, [m, part]) => sum + (one.area * part * ((1 - twice.share) * (rule.wall ?? m.wall) + (twice.share / 2) * twice.wall) * (rule.density ?? m.density)) / 1e6, 0);
+		one.kg = one.coat ? 0 : one.closed ? (one.volume * (mine.density ?? main.density)) / 1e6 : share.reduce((sum, [m, part, own]) => sum + (one.area * part * ((1 - twice.share) * (own.wall ?? m.wall) + (twice.share / 2) * twice.wall) * (own.density ?? m.density)) / 1e6, 0);
 		if (twice.share > 0.5) one.wall = twice.wall;
 		kg += one.kg;
 		if (!one.closed) sheet += one.kg;

@@ -481,6 +481,22 @@ def pins(geo, mat, place, spots, z, size=PIN):
     return has(geo, 'pin-marks')
 
 
+def insides(geo, mat, place, outline, low, high, wall=2.0, boards=1):
+    """
+    The room in a block of `body`: without it, a computer weighs like a brick. `outline`, `low`, and `high` are the block's own. In it are `boards`: circuit boards
+    with what's soldered on them, drawn as one plate of 4 mm each, which weighs as much (0.4 g/cm²).
+    """
+    room = body(Geo(), mat, place, grown(outline, -wall), low + wall, high - wall, 0.5, 0, 0)
+    room.faces = [face[::-1] for face in room.faces]
+    room.normals = [[-n for n in normals][::-1] for normals in room.normals]
+    room.uvs = [uvs and uvs[::-1] for uvs in room.uvs]
+    geo.put(room, Matrix())
+    for k in range(boards):
+        z = low + (high - low) * (k + 1) / (boards + 1)
+        body(geo, 'plastic-gray', place, grown(outline, -wall - 1.5), z - 2, z + 2, 0.3, 0, 0)
+    return geo
+
+
 def housing(geo, place, outline, low, high, mat='aluminum-cast', edge=4.0, flange=8.0, thick=5.0, bolts=(), size=6, rib_grid=(0, 0), rib_high=4.0, letters='', face='aluminum-machined'):
     """
     A cast housing on its flange: leaning walls, round edges, the mold's line, a milled seat with a post and a bolt at each of `bolts` (x, y in `place`), ribs over the

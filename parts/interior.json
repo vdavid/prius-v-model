@@ -2404,6 +2404,30 @@
           "missing": ["Its size: by eye, off the catalog’s drawing"]
         },
         {
+          "id": "front-seat-airbag-bag",
+          "name": "Folded bag of the front seat’s side airbag",
+          "kind": "sealed-units",
+          "parent": "front-seat-airbag",
+          "quantity": {"value": 2, "source": "reasoning", "why": "One in each airbag"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of the airbag, which this car has. The catalog has no number of its own for it"},
+          "nodes": ["front-seat-left-airbag-bag", "front-seat-right-airbag-bag"],
+          "place": {"basis": "neighbor", "to": "front-seat-airbag", "why": "Inside it"},
+          "accuracy": "show",
+          "missing": ["Its size, wall, and weight: guessed from what such units usually are (blender/airbags.py)"]
+        },
+        {
+          "id": "front-seat-airbag-inflator",
+          "name": "Gas generator of the front seat’s side airbag",
+          "kind": "sealed-units",
+          "parent": "front-seat-airbag",
+          "quantity": {"value": 2, "source": "reasoning", "why": "One in each airbag"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of the airbag, which this car has. The catalog has no number of its own for it"},
+          "nodes": ["front-seat-left-airbag-inflator", "front-seat-right-airbag-inflator"],
+          "place": {"basis": "neighbor", "to": "front-seat-airbag", "why": "Inside it"},
+          "accuracy": "show",
+          "missing": ["Its size, wall, and weight: guessed from what such units usually are (blender/airbags.py)"]
+        },
+        {
           "id": "front-seat-inner-shield",
           "name": "Front seat’s inner side cover",
           "kind": "covers-and-trims",

@@ -581,12 +581,21 @@ def knuckle():
 # ---------------------------------------------------------------- Strut
 
 
+WALLS = size({'tube': 2.6, 'inner': 1.5}, 'guessed', 'walls of a strut and a damper with two tubes: 2 to 3 mm outside, 1.2 to 2 inside')
+BORE = size(32, 'guessed', 'the piston: common ones are 30 and 32 mm')
+
+
 def strut_tube():
     """Tube, spring seat, and the two cheeks around the knuckle. Lengths beside a ruler: +- 5 mm."""
     r = TUBE / 2
     bolts = [S.inverted() @ C(*p) for p in P['strutBolts']]
     top, low = sorted(bolts, key=lambda p: -p.z)
-    geo = revolve(Geo(), BLACK, [(12, -204), (r - 1, -204), (r, -206), (r, low.z - 38), (0, low.z - 38), (0, low.z - 34), (12, low.z - 34)], S, 40)
+    # Two tubes: the piston runs in the inner one, and oil goes in and out of the room between them.
+    foot = low.z - 38
+    geo = revolve(Geo(), BLACK, [(12, -204), (r - 1, -204), (r, -206), (r, foot), (0, foot), (0, foot + 4), (r - WALLS['tube'], foot + 4), (r - WALLS['tube'], -210), (12, -210)], S, 40)
+    revolve(geo, STEEL, [(BORE / 2, foot + 9), (BORE / 2 + WALLS['inner'], foot + 9), (BORE / 2 + WALLS['inner'], -211), (BORE / 2, -211)], S, 32)
+    # The rod's guide with its seal, pressed into the top.
+    revolve(geo, STEEL, [(11.3, -230), (r - WALLS['tube'] - 0.1, -230), (r - WALLS['tube'] - 0.1, -212), (11.3, -212)], S, 32)
     # The seat: a cone welded to the tube, and a wavy pan on it with a rolled rim, water holes, and the step where the spring's end stops.
     cone = [(r, SEAT - 40), (r + 8, SEAT - 26), (40, SEAT - 16), (57, SEAT - 11.5), (57, SEAT - 8.8), (42, SEAT - 13), (r + 11, SEAT - 22), (r + 2.4, SEAT - 40)]
     revolve(geo, BLACK, cone, S, 56)
@@ -1124,7 +1133,10 @@ D = upright(D_HIGH, DAMP, OUT)
 
 def damper_tube():
     r, low = 22.5, -(D_HIGH - D_LOW).length + 19
-    geo = revolve(Geo(), BLACK, [(0, low), (r - 3, low), (r, low + 3), (r, -168), (r - 2, -165), (7, -165), (7, -160), (0, -160)], D, 32)
+    # Hollow, with the inner tube that the piston runs in.
+    geo = revolve(Geo(), BLACK, [(0, low), (r - 3, low), (r, low + 3), (r, -168), (r - 2, -165), (7, -165), (7, -170), (r - 2, -170), (r - 2, low + 4), (0, low + 4)], D, 32)
+    revolve(geo, STEEL, [(12.5, low + 8), (14, low + 8), (14, -171), (12.5, -171)], D, 28)
+    revolve(geo, STEEL, [(6.6, -192), (r - 2.1, -192), (r - 2.1, -171.5), (6.6, -171.5)], D, 28)
     eye = upright(D_LOW, OUT)
     revolve(geo, BLACK, [(15, -20), (20, -20), (20, 20), (15, 20)], eye, 32)
     revolve(geo, RUBBER, [(9, -19), (15, -19), (15, 19), (9, 19)], eye, 28)

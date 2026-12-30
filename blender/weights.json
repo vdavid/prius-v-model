@@ -63,7 +63,7 @@
 		{ "match": [ "headlamp-reflector-*", "front-fog-lamp-*", "front-emblem", "rear-emblem", "hybrid-badge*", "tailgate-badge*", "tail-lamp-inside-*", "front-turn-signal-*", "mirror-turn-signal-*", "console-cup-ring-*", "front-door-inner-handle-*", "rear-door-inner-handle-*" ], "density": 1.15, "wall": 2.5, "most": 6, "why": "Plastic with a metal skin" },
 		{ "match": [ "mirror-glass-*", "inner-mirror" ], "density": 2.5, "wall": 2, "why": "Glass" },
 		{ "match": ["front-caliper*", "rear-caliper*", "front-stabilizer-bar", "drive-shaft-*", "front-strut-rod", "engine-computer"], "most": 60, "why": "Solid by nature" },
-		{ "match": ["radiator", "condenser", "evaporator", "heater-core", "inverter-radiator"], "density": 2.7, "wall": 0.25, "why": "Fins are foil of about 0.1 mm, and tubes 0.2 to 0.3" },
+		{ "match": ["radiator", "condenser", "evaporator", "heater-core", "inverter-radiator"], "by": { "steel-galvanized": { "density": 2.7, "wall": 0.08 }, "aluminum-machined": { "wall": 0.3 } }, "why": "The fins look like zinc, and are aluminum foil of 0.06 to 0.1 mm. Tubes are 0.2 to 0.4" },
 		{ "match": "cell-*", "density": 2.1, "why": "A lithium cell with its inside, not solid aluminum" },
 		{ "match": "oil-filter", "density": 3, "wall": 0.5, "why": "A can with paper in it" },
 		{ "match": [ "tire-summer*", "tire-winter*" ], "wall": 0, "why": "Its open sheets are letters and dark strips on the rubber, without a weight of their own" },
@@ -72,6 +72,8 @@
 		{ "match": [ "wheel-airbag-bag", "passenger-airbag-bag", "knee-airbag-bag", "front-seat-left-airbag-bag", "front-seat-right-airbag-bag" ], "density": 0.6, "most": 60, "why": "Nylon cloth (1.14), folded tight. About half is air" },
 		{ "match": "curtain-airbag-bag-*", "density": 0.8, "most": 60, "why": "Coated cloth, rolled" },
 		{ "match": "battery-12v-cells", "density": 3.3, "most": 200, "why": "Lead plates of 1.5 mm, grid and paste together about 5 g/cm³, and between them 1.2 mm of glass wool full of acid, 1.25" },
+		{ "match": "motor-stator", "by": { "copper": { "density": 4.3 } }, "why": "Our copper is the whole winding with its varnish and gaps. Oak Ridge weighed 4.93 kg of copper in it, 45% of the room it takes here (ornl-2010-prius, PDF p52)" },
+		{ "match": "generator-stator", "by": { "plastic-gray": { "density": 2.4 } }, "why": "A compound full of aluminum oxide, which has 3.95 g/cm³: about half of it" },
 		{ "match": "brake-tank-cap", "material": "plastic-black" }
 	],
 	"published": [

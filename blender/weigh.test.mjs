@@ -90,3 +90,8 @@ test("a pane whose two faces aren't joined weighs its thickness once, and a pane
 	near(weigh(faces(1.4), {}, DATA).kg, 0.3 * 0.3 * 1.4 * 7.85, 1e-3);
 	near(weigh(faces(5), {}, DATA).kg, 2 * 0.3 * 0.3 * 7.85, 1e-3);
 });
+test('a rule about one material leaves the others alone', () => {
+	const both = join(box([0, 0, 0], [100, 100, 100]), box([200, 0, 0], [300, 100, 100], {}, 'paper'));
+	near(weigh(both, { by: { steel: { density: 5 } } }, DATA).kg, 5 + 1);
+	near(weigh(both, { by: { paper: { density: 2 } } }, DATA).kg, 7.85 + 2);
+});

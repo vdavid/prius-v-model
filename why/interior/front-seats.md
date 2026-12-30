@@ -24,6 +24,8 @@ A seat holds a person in place for hours, and for a tenth of a second in a crash
 - `front-seat-back-frame`: carries the body, the headrest, and the airbag. The foam only spreads the load over it. (likely)
 - `front-seat-airbag`: fills the gap between chest and door in a few hundredths of a second. It sits in the seat, so it’s beside the body wherever the seat stands. (likely)
   - **Compared, standard**: Most cars have one in each front seat. It means that a seat cover without a gap there can hold the airbag back. (likely)
+- `front-seat-airbag-bag`: the cushion itself, folded so that it opens forward along the door. (likely)
+- `front-seat-airbag-inflator`: fills the bag with gas. A side airbag has only about 5 cm of room to work in, so it has to be faster than the front ones. (likely)
 - `front-seat-inner-shield`: hides the hinge beside the console, so that no coin or finger gets in. (likely)
 - `front-seat-hinge-cap`: hides the hinge’s nut. It comes off first when the seat is taken apart. (likely)
 - `front-seat-track-cover`: covers the bolts and sharp edges of the rails, where feet go. (likely)

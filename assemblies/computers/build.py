@@ -43,6 +43,8 @@ def junction():
     w, l, h = SIZES['junction']
     g = Geo()
     D.body(g, GRAY, JUNCTION, rect(-w / 2, w / 2, -l / 2, l / 2, 3, 3), 0, h, 2, 0.8, 1)
+    # Inside: bars of copper alloy between the plugs, on two boards.
+    D.insides(g, GRAY, JUNCTION, rect(-w / 2 + 1.5, w / 2 - 1.5, -l / 2 + 1.5, l / 2 - 1.5, 3, 3), 0, h, 2.2, 2)
     D.seam_line(g, GRAY, JUNCTION, rect(-w / 2, w / 2, -l / 2, l / 2, 3, 3), 17, 0.6, 1.4)
     frame_ = Geo()
     for x0, x1, y0, y1 in ((-34, 34, 84, 87), (-34, 34, -87, -84), (-34, -31, -87, 87), (31, 34, -87, 87), (-1, 1, -84, 84)):
@@ -131,7 +133,9 @@ def steering_computer():
     outline = rect(-w / 2, w / 2, -l / 2, l / 2, 6, 4)
     D.body(g, 'aluminum-cast', here, D.grown(outline, -1), 0, 10, 1, 1, 0)
     D.fins(g, 'aluminum-cast', here @ Matrix.Rotation(math.pi, 4, 'X'), -w / 2 + 14, w / 2 - 14, -l / 2 + 12, l / 2 - 12, 5, 11, 2.4)
+    # The lid is sheet of 1.5 mm. It drives a motor of its own, so there are two boards: one that thinks, and one that switches.
     D.body(g, 'steel-galvanized', here, outline, 7, h, 4, 0.4, 0.5)
+    D.insides(g, 'steel-galvanized', here, D.grown(outline, -2), 8.5, h, 1.5, 2)
     E.socket(g, here, -38, -l / 2, 24, 44, 22, WHITE, 8, True, 9, 14)
     E.socket(g, here, 26, -l / 2, 24, 62, 22, WHITE, 14, True, 9, 14)
     D.label(g, shifted(here, 0, 8, h + 0.05), 'computer-steering')

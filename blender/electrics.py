@@ -68,6 +68,10 @@ def unit(geo, place, wide, long, high, plugs=(), mat='plastic-black', tabs=2, la
     """
     outline = rect(-wide / 2, wide / 2, -long / 2, long / 2, 3, 3)
     D.body(geo, mat, place, outline, 0, high, edge, 0.8, draft)
+    if high > 10 and min(wide, long) > 14:
+        # Its walls are 2 mm, and lean with the draft.
+        lean = high * math.tan(math.radians(draft)) + max(0, edge - 2)
+        D.insides(geo, mat, place, D.grown(outline, -lean), 0, high, 2.0)
     D.seam_line(geo, mat, place, outline, high * 0.42, 0.5, 1.2)
     if field:
         inner = rect(-wide / 2 + 7, wide / 2 - 7, -long / 2 + 9, long / 2 - 7, 5, 3)
