@@ -45,7 +45,7 @@ def pick(mesh, side, u, v, r=0):
     """The point that one sees at (u, v) from a side. With `r`, the middle of a ring there, so that the middle of a hole has the height of its rim."""
     way, right, up = (np.array(a, float) for a in SIDES[side])
     turn = np.linspace(0, 2 * np.pi, 24, endpoint=False) if r else [0]
-    far = np.linalg.norm(mesh.extents) * 2
+    far = (mesh.vertices @ way).max() + np.linalg.norm(mesh.extents)
     at = np.array([(u + r * np.cos(t)) * right + (v + r * np.sin(t)) * up + far * way for t in turn])
     hit, ray, _ = mesh.ray.intersects_location(at, np.tile(-way, (len(at), 1)), multiple_hits=False)
     if not len(hit):
@@ -61,7 +61,7 @@ def picture(mesh, side, size=520, frame=None, light=None):
     span = (hi - lo).max() * 1.06
     lo = (lo + hi) / 2 - span / 2
     u, v = np.meshgrid(lo[0] + (np.arange(size) + .5) / size * span, lo[1] + (size - .5 - np.arange(size)) / size * span)
-    far = np.linalg.norm(mesh.extents) * 2
+    far = (mesh.vertices @ way).max() + np.linalg.norm(mesh.extents)
     at = u.reshape(-1, 1) * right + v.reshape(-1, 1) * up + far * way
     hit, ray, face = mesh.ray.intersects_location(at, np.tile(-way, (len(at), 1)), multiple_hits=False)
     normal, depth = mesh.face_normals[face], hit @ way

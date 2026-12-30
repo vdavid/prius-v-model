@@ -190,6 +190,11 @@ if recipe.get('room'):
     at = shapes.place(model, recipe.get('about') or recipe['nodes'][0])
     for other, free in recipe['room'].items():
         mixed = np.maximum(mixed, free - field(shapes.neighbor(other, model, at))[0])
+if recipe.get('tidy'):
+    # What's thinner than twice `tidy` goes, such as clips and whiskers.
+    r = recipe['tidy']
+    core = distance_transform_edt(mixed.reshape(size) < 0) * h > r
+    mixed = np.maximum(mixed, (distance_transform_edt(~core) * h - r - h).ravel())
 mixed = gaussian_filter(mixed.reshape(size), recipe.get('soften', 0.5))
 v, f, _, _ = marching_cubes(np.pad(mixed, 1, constant_values=far), 0)
 mesh = trimesh.Trimesh((v - 1) * h + lo, f[:, ::-1])

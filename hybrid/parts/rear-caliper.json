@@ -1,0 +1,237 @@
+{
+ "model": "assemblies/brakes-and-wheels/brakes-and-wheels.glb",
+ "nodes": [
+  "rear-caliper"
+ ],
+ "exact": [
+  "iron-machined",
+  "rubber"
+ ],
+ "triangles": 36000,
+ "look": [
+  {
+   "photo": "private/photos/brakes-and-wheels/rear-caliper-used-3.jpg",
+   "view": [
+    262,
+    0,
+    -90
+   ]
+  },
+  {
+   "photo": "private/photos/brakes-and-wheels/rear-caliper-used-4.jpg",
+   "view": [
+    180,
+    20,
+    0
+   ]
+  },
+  {
+   "photo": "private/photos/brakes-and-wheels/rear-caliper-used-2.jpg",
+   "view": [
+    80,
+    0,
+    90
+   ]
+  }
+ ],
+ "views": [
+  {
+   "solid": "rear-caliper",
+   "apart": [
+    "rear-caliper-bracket"
+   ],
+   "shift": [
+    0,
+    0,
+    0
+   ],
+   "not": [
+    {
+     "rod": [
+      [
+       -110,
+       80,
+       6
+      ],
+      [
+       60,
+       80,
+       6
+      ],
+      12
+     ]
+    },
+    {
+     "rod": [
+      [
+       -110,
+       -56,
+       -58
+      ],
+      [
+       60,
+       -56,
+       -58
+      ],
+      12
+     ]
+    },
+    {
+     "rod": [
+      [
+       -140,
+       20,
+       16
+      ],
+      [
+       -100,
+       20,
+       16
+      ],
+      22
+     ]
+    },
+    {
+     "box": [
+      [
+       -34,
+       -60,
+       -10
+      ],
+      [
+       14,
+       60,
+       60
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "ours_in": [
+  {
+   "rod": [
+    [
+     -90,
+     0,
+     0
+    ],
+    [
+     -30,
+     0,
+     0
+    ],
+    27
+   ]
+  },
+  {
+   "rod": [
+    [
+     -96,
+     80,
+     6
+    ],
+    [
+     -74,
+     80,
+     6
+    ],
+    12
+   ]
+  },
+  {
+   "rod": [
+    [
+     -96,
+     -56,
+     -58
+    ],
+    [
+     -74,
+     -56,
+     -58
+    ],
+    12
+   ]
+  }
+ ],
+ "ours_too": [
+  {
+   "rod": [
+    [
+     -110,
+     0,
+     0
+    ],
+    [
+     -42,
+     0,
+     0
+    ],
+    36
+   ]
+  },
+  {
+   "box": [
+    [
+     -96,
+     28,
+     -40
+    ],
+    [
+     -70,
+     100,
+     30
+    ]
+   ]
+  },
+  {
+   "box": [
+    [
+     -96,
+     -76,
+     -80
+    ],
+    [
+     -70,
+     -20,
+     10
+    ]
+   ]
+  }
+ ],
+ "room": {
+  "rear-brake-disc": 2.5,
+  "rear-brake-pad-inner": 0.6,
+  "rear-brake-pad-outer": 0.6,
+  "rear-slide-pin-1": 0.3,
+  "rear-slide-pin-2": 0.3,
+  "rear-slide-boot-1": 0.5,
+  "rear-slide-boot-2": 0.5,
+  "rear-pad-clip-outer-lower": 1.7,
+  "rear-pad-clip-outer-upper": 1.7,
+  "rear-bleeder-cap": 0.3,
+  "rear-pad-shim-outer": 0.3,
+  "rear-hose-bolt": 0.2
+ },
+ "tidy": 2,
+ "smooth": 20,
+ "then": [
+  {
+   "cut": [
+    [
+     [
+      -33,
+      3,
+      -90
+     ],
+     [
+      13,
+      36,
+      -22
+     ]
+    ]
+   ]
+  }
+ ]
+}

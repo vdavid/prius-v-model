@@ -1,0 +1,200 @@
+{
+ "model": "assemblies/brakes-and-wheels/brakes-and-wheels.glb",
+ "nodes": [
+  "rear-caliper-bracket"
+ ],
+ "exact": [
+  "iron-machined"
+ ],
+ "triangles": 30000,
+ "look": [
+  {
+   "photo": "private/photos/brakes-and-wheels/rear-caliper-used-3.jpg",
+   "view": [
+    262,
+    0,
+    -90
+   ]
+  },
+  {
+   "photo": "private/photos/brakes-and-wheels/rear-caliper-used-4.jpg",
+   "view": [
+    180,
+    20,
+    0
+   ]
+  },
+  {
+   "photo": "private/photos/brakes-and-wheels/rear-caliper-used-2.jpg",
+   "view": [
+    80,
+    0,
+    90
+   ]
+  }
+ ],
+ "views": [
+  {
+   "solid": "rear-caliper",
+   "apart": [
+    "rear-caliper"
+   ],
+   "shift": [
+    0,
+    0,
+    0
+   ],
+   "only": [
+    {
+     "box": [
+      [
+       -50,
+       -130,
+       -110
+      ],
+      [
+       -17,
+       130,
+       110
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "ours_in": [
+  {
+   "rod": [
+    [
+     -60,
+     82,
+     2
+    ],
+    [
+     34,
+     82,
+     2
+    ],
+    14
+   ]
+  },
+  {
+   "rod": [
+    [
+     -60,
+     -54,
+     -62
+    ],
+    [
+     34,
+     -54,
+     -62
+    ],
+    14
+   ]
+  }
+ ],
+ "room": {
+  "rear-brake-disc": 2.5,
+  "rear-brake-pad-inner": 0.6,
+  "rear-brake-pad-outer": 0.6,
+  "rear-slide-pin-1": 0.2,
+  "rear-slide-pin-2": 0.2,
+  "rear-slide-boot-1": 0.5,
+  "rear-slide-boot-2": 0.5,
+  "rear-pad-clip-inner-lower": 0.3,
+  "rear-pad-clip-inner-upper": 0.3,
+  "rear-piston-boot": 1
+ },
+ "tidy": 2.2,
+ "flat": [
+  {
+   "at": [
+    -29.8,
+    -64.82,
+    7.47
+   ],
+   "way": [
+    -1,
+    0,
+    0
+   ],
+   "radius": 13,
+   "within": 6
+  },
+  {
+   "at": [
+    -29.8,
+    36.68,
+    54.8
+   ],
+   "way": [
+    -1,
+    0,
+    0
+   ],
+   "radius": 13,
+   "within": 6
+  }
+ ],
+ "then": [
+  {
+   "cut": [
+    [
+     [
+      -60,
+      -64.82,
+      7.47
+     ],
+     [
+      0,
+      -64.82,
+      7.47
+     ],
+     5.7
+    ],
+    [
+     [
+      -60,
+      36.68,
+      54.8
+     ],
+     [
+      0,
+      36.68,
+      54.8
+     ],
+     5.7
+    ],
+    [
+     [
+      -60,
+      -64.82,
+      7.47
+     ],
+     [
+      -29.9,
+      -64.82,
+      7.47
+     ],
+     14
+    ],
+    [
+     [
+      -60,
+      36.68,
+      54.8
+     ],
+     [
+      -29.9,
+      36.68,
+      54.8
+     ],
+     14
+    ]
+   ]
+  }
+ ],
+ "smooth": 20,
+ "seam": 5
+}
