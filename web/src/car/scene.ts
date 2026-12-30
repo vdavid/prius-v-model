@@ -87,6 +87,10 @@ export class CarScene {
 	#flight:
 		{ from: Vector3; at: Vector3; toFrom: Vector3; toAt: Vector3; since: number } | undefined;
 	#turning = false;
+	/** Unpacking holds frames up, so a turn would stutter: the car stands still until all of it is there. */
+	#loading = true;
+	/** From 0 to 1, how fast it turns, so that it starts gently. */
+	#spin = 0;
 	#still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 	#moves = RESTING;
 	/** Where the doors and the rest are on their way to `#moves`. */
@@ -276,6 +280,8 @@ export class CarScene {
 			tell();
 			this.invalidate();
 		}
+		this.#loading = false;
+		this.invalidate();
 	}
 
 	// ---------------------------------------------------------------- What the page asks for
@@ -361,6 +367,7 @@ export class CarScene {
 	}
 	setTurning(turning: boolean) {
 		this.#turning = turning && !this.#still;
+		if (!this.#turning) this.#spin = 0;
 		this.invalidate();
 	}
 	mark(part: string | undefined) {
@@ -452,10 +459,13 @@ export class CarScene {
 			this.#camera.lookAt(this.#controls.target);
 			if (t === 1) this.#flight = undefined;
 			more = true;
-		} else if (this.#turning) {
+		} else if (this.#turning && !this.#loading) {
+			// A late frame slows the turn down for a moment. Catching up would show as a jump.
+			const step = Math.min(ms, 34);
+			this.#spin = Math.min(1, this.#spin + step / 1500);
 			const way = this.#camera.position.clone().sub(this.#controls.target);
 			this.#camera.position
-				.copy(way.applyAxisAngle(new Vector3(0, 1, 0), ms * 0.00016))
+				.copy(way.applyAxisAngle(new Vector3(0, 1, 0), step * 0.00016 * ease(this.#spin)))
 				.add(this.#controls.target);
 			more = true;
 		}
@@ -553,6 +563,8 @@ export class CarScene {
 	};
 	/** A device that can't keep up gets fewer pixels while something moves. */
 	#pace(ms: number) {
+		// Frames are late because of the unpacking then, not because of the pixels.
+		if (this.#loading) return;
 		if (this.times.push(ms) > 240) this.times.shift();
 		this.#slow = ms > 22 ? this.#slow + 1 : Math.max(0, this.#slow - 0.5);
 		if (this.#slow < 12 || this.#sharp <= 0.5) return;
