@@ -13,6 +13,17 @@ A cast or molded part whose free surface comes from a photo, by an image-to-3D m
 5. `hybrid/fuse.py <recipe> --fit` prints how far each landmark is off, and draws both beside each other. Under 3 mm is good. A landmark that's far off alone is a wrong pair.
 6. `hybrid/fuse.py <recipe>` (15 seconds) makes it, `node hybrid/build.mjs` puts all of them into `private/models/<model>.glb`, and `node hybrid/compare.mjs <part>` shows photo, hybrid, and ours.
 
+## Several photos of one part: Pixal3D
+
+**The better way when there are three to five photos all around it.** One photo per side gives a shape in the car's own mm, with every feature on its right side. Tested on the inverter against its laser scan: 5.8 mm off on average, where TripoSG from one photo was 15.4, TRELLIS 7.3 to 9.5, and our own drawing 4.7. Its edges are softer than TripoSG's on a straight photo. Picture: `private/compare/ai-shapes/inverter-pixal3d.jpg`.
+
+1. **Cut the photos free**: `hybrid/generate.sh` does, into `private/imports/ai-triposg/cut/`.
+2. **Write `hybrid/views/<name>.json`**: `middle` and `across` of the part in mm (across its longest side, plus a tenth), and per photo six or more points, a pixel and its place in mm. Bolts and holes that we measured are best. Not all in one plane. Or a `camera` that `node hybrid/cameras.mjs <assembly> <photo>…` prints, when photos.mjs has fitted it.
+3. `hybrid/views.py hybrid/views/<name>.json` solves the cameras, and says how many pixels each point is off. Under 5 of 640 is good. A point that's far off alone is a mix-up.
+4. Send `private/imports/ai-pixal3d/views/<name>` to `~/ai3d/views/` on the M1, run `p3run.sh <name>` there detached (9 minutes, 5 GB), and fetch `out/p3.<name>.glb` into `private/imports/ai-pixal3d/raw/<name>.glb`.
+5. `hybrid/solid.py <name>` closes it: what a camera sees past is outside, all else is solid.
+6. In the recipe, a view is `{"solid": "<name>"}`, with no `fit`. `only`, `not`, and `shift` (mm) work. **Two parts in one photo**, such as a caliper and its bracket: `apart: ["<the other node>"]` keeps what's nearer to ours than to that one.
+
 ## A recipe
 
 - `model`, `nodes`: ours. The first node gets the new look. `exact`: our materials that go in unchanged, such as `iron-machined` for turned faces.
@@ -41,3 +52,6 @@ A cast or molded part whose free surface comes from a photo, by an image-to-3D m
 1. `uv venv --python 3.12 venv`, then torch, torchvision, transformers, diffusers, accelerate, trimesh, scikit-image, fast-simplification, einops, opencv-python-headless, jaxtyping, typeguard, peft, omegaconf, and scipy.
 2. TripoSG's code, `VAST-AI-Research/TripoSG` at a2fce33, in `triposg/`. In `triposg/inference_utils.py`, `cuda` becomes `mps` in three places.
 3. Its weights from `VAST-AI/TripoSG` on Hugging Face in `weights/triposg`, and empty folders `queue` and `out`. `generate.sh` brings `worker.py` along.
+4. **Pixal3D**: `raven38/pixal3d.cpp` at 1421050, built with cmake and Metal in `pixal3d.cpp/`. Weights from their makers' pages: `TencentARC/Pixal3D` (MIT, the `_mv` files and the decoders), NAF from `valeoai/NAF`'s release, and DINOv3 from `facebook/dinov3-vitl16-pretrain-lvd1689m`, whose license David accepted on 2026-12-30. `p3go.sh` there renames DINOv3's tensors for the port and converts all to `weights/pixal3d-gguf`.
+
+**The M1 is shared**: Cmdr's builds and the family's photo search run there. Both scripts wait until its load is under 25. Once it got so busy that nobody could log in for ten minutes.

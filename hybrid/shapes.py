@@ -103,13 +103,13 @@ def place(model, node):
     return json.loads(subprocess.run(['node', '--input-type=module', '-e', code, model, node], capture_output=True, text=True, check=True).stdout)
 
 
-def neighbor(name, model, at):
+def neighbor(name, model, at, hybrid=True):
     """`node` in the same model, or `assembly:node` in another, in mm from `at`. Its hybrid, where it has one."""
     if ':' in name:
         folder, name = name.split(':')
         model = os.path.join(root, 'assemblies', folder, folder + '.glb')
     made = [trimesh.load(file, force='mesh') for file in glob.glob(os.path.join(root, 'private/imports/ai-triposg/parts', name + '.*.stl'))]
-    if made:
+    if made and hybrid:
         mesh = trimesh.util.concatenate(made)
         mesh.vertices += 1000 * (np.array(place(model, name)) - at)
         return mesh

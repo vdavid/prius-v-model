@@ -162,6 +162,10 @@ own, _ = field(base)
 total, weight = own * recipe.get('ours', 0.03), np.full(len(grid), recipe.get('ours', 0.03))
 for mesh, facing, view in laid:
     s, w = solid_field(mesh, facing, view['camera'] if view.get('solid_behind') else None)
+    if 'apart' in view:
+        # Two parts in one photo: what's nearer to our version of the other one belongs to that.
+        for other in view['apart']:
+            s = np.maximum(s, (own - field(shapes.neighbor(other, os.path.join(shapes.root, recipe['model']), shapes.place(os.path.join(shapes.root, recipe['model']), recipe.get('about') or recipe['nodes'][0]), hybrid=False))[0]) / 2)
     w = gaussian_filter(w.reshape(size), 1.5 / h).ravel() ** 2 * view.get('weight', 1) + view.get('everywhere', 0)
     if 'only' in view:
         w *= np.max([inside(zone) for zone in view['only']], axis=0)
