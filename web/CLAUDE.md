@@ -1,6 +1,6 @@
 # The site
 
-https://prius.veszelovszki.com, for David only: the car in 3D, the course, the films, and our progress. Svelte, TypeScript, three.js, and no server: static files on a Cloudflare Worker.
+https://prius.veszelovszki.com, open to anyone with the link (search engines are asked not to list it), except `/gallery`, which is for David only: the car in 3D, the course, the films, and our progress. Svelte, TypeScript, three.js, and no server: static files on a Cloudflare Worker.
 
 ```
 pnpm install
@@ -14,8 +14,10 @@ pnpm icons                  # after adding a name in scripts/icons.mjs
 
 ## Who may see it
 
-- **Cloudflare Access guards the whole host**: infra repo, `cloudflare/access-apps.tf`, app `prius`. `workers_dev` and `preview_urls` in `wrangler.jsonc` stay off, since those addresses would go around it.
-- After a change to either: without a login, `curl -sI` of `/`, one `/car/….pack`, and a made-up path must all answer 302 to `cloudflareaccess.com`.
+- **The site is public, and only `/gallery` is locked**, by Cloudflare Access (infra repo, `cloudflare/access-apps.tf`, app `prius_gallery`) and by the Worker's own check. So nothing private in the static files: no others' photos, no names, places, or drives.
+- **Visits** are counted by David's own Umami (`index.html`, `anal.veszelovszki.com`, site "Prius Plus"), without cookies. It's the only outside request.
+- `workers_dev` and `preview_urls` in `wrangler.jsonc` stay off, since those addresses would go around it.
+- After a change to either: without a login, `curl -sI` of `/gallery`, `/gallery/`, and a made-up path below it must all answer 302 to `cloudflareaccess.com`.
 - **Nothing comes from elsewhere at runtime.** The policy in `vite.config.ts` forbids it, and `pnpm smoke` fails on it.
 - Only what's in git gets here. Others' photos, drawings, and borrowed shapes stay in `private/`.
 

@@ -8,8 +8,8 @@
 		"directory": "./dist",
 		"not_found_handling": "single-page-application"
 	},
-	// Cloudflare Access guards this hostname (infra repo, cloudflare/access-apps.tf, app `prius`, David only).
-	// The workers.dev and preview URLs would skip Access, so they stay off.
+	// The site is public. Cloudflare Access guards only /gallery (infra repo, cloudflare/access-apps.tf, app `prius_gallery`, David only).
+	// The workers.dev and preview URLs would skip that lock, so they stay off.
 	"routes": [{ "pattern": "prius.veszelovszki.com", "custom_domain": true }],
 	"workers_dev": false,
 	"preview_urls": false
