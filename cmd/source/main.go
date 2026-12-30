@@ -25,6 +25,8 @@ const usage = `Usage, from the repo's root:
                                              fetches a photo once into private/photos/<assembly>/, and notes where it's from
   go run ./cmd/source photos <assembly> <name> <page-url> <part of the pictures' addresses>
                                              fetches all big pictures of one thing for sale, as <name>-1, <name>-2, …
+  go run ./cmd/source number <number or part id> …
+                                             finds photos of used parts by Toyota number, into private/photos/by-number/<number>/
   go run ./cmd/source images <page-url>      lists a page's pictures, for photo
 Needs pdftotext and pdftoppm (Homebrew's poppler).
 `
@@ -45,6 +47,8 @@ func run(args []string) error {
 		return errors.New("\n" + usage)
 	}
 	switch {
+	case args[0] == "number":
+		return numbered(args[1:])
 	case args[0] == "fetch" && len(args) == 3:
 		return fetch(args[1], args[2])
 	case args[0] == "photo" && (len(args) == 4 || len(args) == 5):

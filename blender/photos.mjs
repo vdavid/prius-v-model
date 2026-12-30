@@ -159,7 +159,7 @@ export function sheet(name, seen, fixed = {}) {
 }
 
 /** A fitted camera as a shot of stills.mjs. */
-function shotOf(camera, { size: [width, height], shot }, { ORIGIN: origin = [0, 0, 0], TO_FILE: toFile }) {
+export function shotOf(camera, { size: [width, height], shot }, { ORIGIN: origin = [0, 0, 0], TO_FILE: toFile }) {
 	const place = toFile ?? (([x, y, z]) => [(origin[1] / 1000 - y), z - origin[2] / 1000, origin[0] / 1000 - x]);
 	const { ahead, up } = axes(camera);
 	const eye = camera.slice(0, 3);
