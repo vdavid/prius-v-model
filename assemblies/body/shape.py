@@ -133,7 +133,7 @@ def pane(which):
 def side():
     """The one big pressing around the doors: sill, rear quarter, roof edge, and front pillar."""
     top_u = on('taillamp-front')[0]
-    rear = np.array([ring.onto([p])[0] for p in L['rear-glass-side'][3:]])
+    rear = np.array([ring.onto([p])[0] for p in L['rear-glass-side'] if p[1] > L['taillamp-front'][0][1] + 4])
     ditch = ring.onto(DITCH_LINE)
     front, low, back = cut(on('arch-front-b'), 1, FOOT, True), on('sill-low'), on('arch-rear-b')[::-1]
     low = low[(low[:, 0] > front[-1][0] + 5) & (low[:, 0] < back[0][0] - 5)]

@@ -22,6 +22,8 @@ import skin as sk  # noqa: E402
 
 MEANT = []
 BLACK, CHROME = 'plastic-black', 'chrome'
+# Reflectors that aren't mirrors, and dark shiny fields.
+SATIN, GLOSS = 'aluminum-machined', 'plastic-black-gloss'
 FRONT = ((3350, 2150), 0.78947)
 REAR = ((3650, 1950), 0.86842)
 
@@ -82,13 +84,13 @@ def headlamp():
     # The lens in its two rings. It looks straight ahead, and a bit out.
     geo = Geo()
     spot = seen_front([[1497, 647]])
-    c = ring(spot, -34)[0][0]
+    c = ring(spot, -24)[0][0]
     way = np.array([0.10, 0.02, 1.0])
     # A clear thing behind a clear cover isn't drawn (see materials/CLAUDE.md), so the lens is shiny black, as it looks when it's off.
     cup(geo, BLACK, c, way, [(33, -16), (32.5, -8), (29, 1), (22, 8), (12, 12.5), (1, 14)])
     cup(geo, BLACK, c, way, [(1, -30), (30, -28), (33.5, -16)])
-    cup(geo, CHROME, c, way, [(33.8, -20), (34.5, 3), (37, 7), (44, 5), (46, -2), (46, -24)])
-    cup(geo, BLACK, c, way, [(46, -24), (47, 0), (51, 2), (53, -4), (54, -26)])
+    cup(geo, CHROME, c, way, [(33.8, -20), (34.5, 6), (38, 11), (45, 9), (48, 2), (48, -24)])
+    cup(geo, BLACK, c, way, [(48, -24), (49, 2), (53, 4), (56, -4), (57, -26)])
     pair('headlamp-projector', geo, c)
     # The light guide along the upper edge: the daytime running light.
     up = on('lamp-upper')
@@ -106,7 +108,9 @@ def headlamp():
     shell = seen_front([[1335, 700], [1375, 665], [1405, 690], [1440, 745], [1497, 765], [1560, 745], [1600, 700], [1625, 655], [1640, 690], [1600, 750], [1530, 776], [1440, 772]])
     panel(geo, ring, CHROME, shell, gap=0, edge=1, flange=20, lift=-26, grid=12, step=6, corner=2)
     fin = seen_front([[1440, 420], [1540, 400], [1575, 470], [1590, 540], [1520, 520], [1430, 560]])
-    panel(geo, ring, CHROME, fin, gap=0, edge=1, flange=20, lift=-30, grid=14, step=8, corner=6)
+    # The big field behind the lens is dark, with a bright edge.
+    panel(geo, ring, GLOSS, fin, gap=0, edge=1, flange=20, lift=-30, grid=14, step=8, corner=6)
+    along(even(np.vstack([fin, fin[:1]]), 8), -29, 3, 3, geo, CHROME)
     pair('headlamp-reflector', geo, [740, 790, 1900])
     geo = Geo()
     turn = seen_front([[1140, 765], [1300, 705], [1330, 712], [1430, 778], [1420, 802], [1215, 832], [1190, 828]])
@@ -115,7 +119,7 @@ def headlamp():
         run = np.array([[u, v] for v in np.linspace(low[1], high[1], 24)])
         run = run[inside(turn, run)]
         if len(run) > 3:
-            along(run, -34 - 6 * (k % 2), 11, 12, geo, CHROME)
+            along(run, -34 - 6 * (k % 2), 11, 12, geo, SATIN)
     b = ring(turn.mean(0)[None], -26)[0][0]
     cup(geo, 'plastic-orange', b, [0.1, 0, 1], [(1, 8), (4, 6), (5, 0), (5, -12)])
     pair('front-turn-signal', geo, b)
@@ -159,7 +163,17 @@ def low_lamps():
 def tail_lamp():
     inner = ring.onto(L['taillamp-inner'])
     outline = sk.join(on('taillamp-front'), on('taillamp-bottom'), inner)
+    # Beside the rear window the tailgate's skin and this one touch: the cover stays off it.
+    near = np.min(((outline[:, None] - inner[None]) ** 2).sum(2), 1) < 4
+    outline[near, 0] -= 7 * np.clip((outline[near, 1] - 1040) / 60, 0, 1)
     outline = rounded(outline, 6)
+    # The black seal around it, in the gap to the paint.
+    geo = Geo()
+    seal = even(outline, 9, True)
+    loops = [ring(moved(ring, seal, by), h)[0] for by, h in ((-2.2, -7), (-2.0, -0.6), (2.6, -0.4), (3.0, -7))]
+    n = len(seal)
+    geo.add([car(q) for one in loops for q in one], [f for k in range(3) for i in range(n) for f in [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i)]], 'rubber')
+    seal_geo = geo
     # Every field ends where the photo shows its edge. Together they cover the lamp.
     cut_y = lambda uv: uv[:, 1]
     split = seen_rear([[100, 770], [300, 772], [488, 778]])
@@ -191,7 +205,7 @@ def tail_lamp():
     panel(geo, ring, 'lamp-red', patch, gap=0.6, edge=1.2, flange=10, grid=12, step=6, corner=3)
     pair('tail-lamp-clear-cover', geo, [770, 940, -2030])
     geo = Geo()
-    panel(geo, ring, CHROME, clear, gap=8, edge=1, flange=2, lift=-44, grid=24, corner=2)
+    panel(geo, ring, SATIN, clear, gap=8, edge=1, flange=2, lift=-30, grid=24, corner=2)
     panel(geo, ring, BLACK, red, gap=8, edge=1, flange=2, lift=-44, grid=24, corner=2)
     # Three light bars: the tail light.
     for v, h in ((570, 26), (650, 22), (715, 26)):
@@ -206,6 +220,7 @@ def tail_lamp():
         run = run[inside(turn, run)]
         if len(run) > 3:
             along(run, -30, 9, 9, geo, CHROME)
+    geo.put(seal_geo, Matrix.Identity(4))
     pair('tail-lamp-inside', geo, [770, 1000, -2000])
     geo = Geo()
     panel(geo, ring, 'lamp-red', last, gap=0.6, edge=1.2, flange=10, grid=12, step=7, corner=6)
@@ -220,7 +235,7 @@ def tail_lamp():
     node('reversing-lamp', 'lamps-right', car([730, 880, -2100]), geo)
     geo = Geo()
     a, b = on('reflector-outer')[0], on('reflector-outer')[-1]
-    panel(geo, ring, 'lamp-red', np.array([a, b, b + [22, 0], a + [22, 0]]), gap=0, edge=1.5, flange=5, lift=3, grid=12, step=8, corner=3)
+    panel(geo, ring, 'lamp-red', np.array([a, b, b + [22, 0], a + [22, 0]]), gap=0, edge=1.5, flange=5, lift=-4, grid=12, step=8, corner=3)
     pair('rear-reflector', geo, [790, 543, -2190])
 
 

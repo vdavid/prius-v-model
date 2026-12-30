@@ -35,11 +35,13 @@ CAD files and scans by others, how they get into the model, and how the repo sta
 - **Head, block, lower crankcase, timing cover**: from the same file, `rough`. Our own full versions are in `assemblies/engine-core` now. They're the sibling engine's, so ours may differ in places. Their numbers are in [engine.md](measurements/engine.md). Closed on the inside.
 - **More in that file, not used**: head cover (ours follows photos of our own number), intake manifold, alternator, compressor, pumps with a belt, manual gearbox. The hybrid has others, or none.
 
+- **A whole Prius v of 2012**, from Sketchfab: the surface between our photos' lines, and the car in the app. Its page says CC BY 4.0, but it looks like a commercial model that someone else uploaded: exported in 2011, with Russian names for its pieces. So it's `unclear`, and what's made from it stays in `private/`. How it's used: [the body](../assemblies/body/CLAUDE.md).
+
 ## Looked at, and left
 
 - **[BoltWiki](https://boltwiki.com/3d)** (483 parts of a "2011 Corolla 2ZR-FE"): **generated, don't use.** Its own page says that outsides nobody measured are "CAD envelopes" that mate with 0.00 mm. Bores are 87.5 mm apart, as they should be, since what a manual states is right. The rest is made up: the fuel tank is 293 x 195 x 310 mm, so 18 liters at most, in a car that has 50. It also blocks fetchers.
 - **GrabCAD** ([terms](https://grabcad.com/terms) don't forbid automated use, and allow only private, non-commercial use): ignition coils 90919-02239 and -02240 are 154 and 148 mm long, ours is 176. The "eCVT" and the damper are of the 2004 to 2009 Prius, and SolidWorks only. An air flow sensor never got past "archive being created". TOYAR's Prius answers 404. Nothing for 2ZR, P410, or Aisin.
 - **TraceParts**: nothing downloaded. It has standard bearings and seals, and we don't know the maker's number of a single bearing in this car. The seals we have sizes for come from our own generator.
-- **Sketchfab**: whole cars from games, and the engine bay's scan. Its 1ZZ-FE is the previous engine family.
+- **Sketchfab**: other whole cars from games, and the engine bay's scan. Its 1ZZ-FE is the previous engine family.
 - **Printables, Thingiverse**: accessories and trims for the third-generation Prius, no scans of parts.
 - **3dengine.shop** sells engine scans, none of a ZR.

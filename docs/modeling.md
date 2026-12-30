@@ -41,6 +41,8 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 - **Two photos of the same place, each with a fitted camera, give a place without any fit**: `node blender/rays.mjs`. One pixel in each, and it says where they meet, and how far apart they pass. With one photo, give a plane.
 - **A closed box that opens needs an inner wall**: `inside_out` in `blender/bay.py`. And shrink a polygon before you round its corners: the other way around, small radii fold over and the wall tears.
 - **Assemblies that are fine alone can still run through each other.** A review found eight hoses in the radiator's fan and its frame, a coolant loop that ended 50 mm from its port, and a pump inside the block, all in assemblies whose own checks were green. What they teach:
+- **Something new between things that are there? Draw a cut first**: `blender/slice.mjs`. Beam, meter, and airbag left three gaps for the air ducts, and one picture showed all of them.
+- **Boxes with rooms inside, such as a heater's case**: draw each wall as a line from the side and extrude it across (`strip` in `assemblies/climate-cabin/build.py`), with two plates at the ends. Openings are gaps between two lines.
     - **An exception for "everything" hides everything.** Name what a hose is pushed onto (`PORTS`, and pairs in `MEANT`). Rules: `blender/meant.py`.
     - **Give a hose a real way**: `node blender/route.mjs` finds one from port to port. A straight guess between two ends goes through whatever is there.
     - **Both ends need a port that's drawn.** No port in the neighbor's drawing? Look at the neighbor's catalog page: the transaxle's showed four pipes and a hose that nobody had.
@@ -90,6 +92,8 @@ Black paint shows a dent of 1 mm. We tried two ways on the hood, and judged them
 
 - **Blender's subdivision surface** on a cage of 7 x 7 points from the panel's edges: smooth, but it rounds off corners and misses its own edges by up to 13 mm, its stripes swirl near corners, and two panels made this way don't meet in one curve.
 - **A fitted skin: this one.** One B-spline surface with a knot every 14 mm, which passes near all known lines and changes its curvature as little as possible (`assemblies/body/fit/surface.py`, 3 seconds). It hits the hood's edges within 0.4 mm, and its stripes flow. Fenders, doors, and bumpers are cut out of one skin, so a reflection runs across the gaps.
+
+**A skin that hits all its lines can still be a balloon**: photos from similar angles say nothing about depth. Get a second source for depth, draw cross sections, and read [what went wrong with the body](../assemblies/body/CLAUDE.md) first.
 
 What makes it work:
 

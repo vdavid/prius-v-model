@@ -47,13 +47,17 @@ HINGE = {
 }
 
 
-def borrowed(geo, mat, *names, by=(0, 0, 0)):
-    """With OUTSIDE=form: small shapes of the borrowed car, moved along with its skin by fit/form.py. Otherwise False, and we draw our own."""
+def borrowed(geo, mat, *names, by=(0, 0, 0), into=None):
+    """With OUTSIDE=form: small shapes of the borrowed car, moved along with its skin by fit/form.py. Otherwise False, and we draw our own.
+    `by` moves them, `into` (low, high) stretches them."""
     if not FORM:
         return False
     with np.load(os.path.join(FIT, 'pieces.npz')) as all_:
         for name in names:
             p, n, f = (all_[f'{name}_{k}'] for k in 'pnf')
+            if into is not None:
+                low, size_ = p.min(0), p.max(0) - p.min(0)
+                p = into[0] + (p - low) / size_ * (np.array(into[1]) - into[0])
             geo.add([car(q) for q in p + np.array(by)], [tuple(int(i) for i in t) for t in f], mat, [car(q) for q in n])
     return geo
 
@@ -115,7 +119,7 @@ def doors():
 
         pressed = sk.press(ring, bowl)
         panel(geo, ring, PAINT, door(front), gap=GAP, bump=pressed, grid=13)
-        panel(geo, ring, GLOSS, frame(front), holes=[pane('front' if front else 'rear')], gap=GAP, lift=-1.0, edge=1.2, flange=14)
+        panel(geo, ring, GLOSS, frame(front), holes=[pane('front' if front else 'rear')], gap=GAP, lift=-1.0, edge=1.2, flange=8)
         side_pair(name, pivot, geo, look=True)
         geo = Geo()
         ends = (BELT_F, BELT_M) if front else (BELT_M, BELT_R)
@@ -213,7 +217,10 @@ def bumpers():
     panel(geo, ring, PAINT, front_bumper(), holes=[slot()], gap=GAP, mirror=True, grid=14, flange=26)
     node('front-bumper', 'body', car([0, 600, 2200]), geo)
     geo = Geo()
-    panel(geo, ring, PAINT, rear_bumper(), gap=GAP, mirror=END, grid=14, flange=30)
+    # The reflector sits in a shallow pocket that opens toward the car's middle.
+    a, b = on('reflector-outer')[[0, -1]]
+    pocket = sk.dent(ring, (a + b) / 2 + [26, 0], (44, abs(a[1] - b[1]) / 2 + 26), 9, soft=0.22)
+    panel(geo, ring, PAINT, rear_bumper(), gap=GAP, mirror=END, grid=14, flange=30, bump=pocket)
     # Its shelf, in under the tailgate.
     edge, foot = ring(even(moved(ring, on('ledge'), -3), 20))[0], L['tailgate-bottom']
     xs = np.linspace(0, 1, 40)
@@ -361,7 +368,7 @@ def spoiler():
         edge = [np.array([y1 - 3, z1 - 4]), np.array([y1 - thick + 4, z1 - 3])]
         close = [np.array([glass_y + 10, z2 + 14]), np.array([y0 - 12, z0 - 2])]
         rows.append([car([w, y, z]) for y, z in [*top, *edge, *under, *close]])
-    if not borrowed(geo, PAINT, 'spoiler'):
+    if not borrowed(geo, PAINT, 'spoiler', into=(np.array([-SPOILER['half'] + 20, 1420, SPOILER['end']]), [SPOILER['half'] - 20, 1512, -1800])):
         loft(geo, PAINT, rows[::-1])
     node('spoiler', 'tailgate', car([0, 1490, -1900]), geo)
 

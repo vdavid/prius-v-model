@@ -286,7 +286,7 @@ def with_own_nose(name, skin):
 
 
 # Our own nose, lamps, and rear bumper: the source is the car before the facelift. Its panels there only serve to find gaps.
-RING_KEEP = {'fender': 5, 'side': 5, 'front-door': 4, 'rear-door': 4, 'sill': 5, 'pane-back': 14, 'pane-rear': 14, 'pane-front': 14, 'pane-tip': 14}
+RING_KEEP = {'fender': 11, 'side': 5, 'front-door': 4, 'rear-door': 4, 'sill': 5, 'pane-back': 14, 'pane-rear': 14, 'pane-front': 14, 'pane-tip': 14}
 
 
 def make():

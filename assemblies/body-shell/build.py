@@ -24,13 +24,13 @@ PAINT, LINER = 'paint-car', 'plastic-black-grained'
 MEANT = []
 
 
-def band(geo, skin_, loop, rows, open_ends=False, flips=(1, -1)):
-    """A frame around an opening: rows of (inset, depth) from the skin's edge inward."""
+def band(geo, skin_, loop, rows, open_ends=False, flips=(1, -1), more=lambda uv: 0.0):
+    """A frame around an opening: rows of (inset, depth) from the skin's edge inward. `more(uv)`: how much deeper it lies at a place."""
     loop = even(rounded(loop, 18), 14, not open_ends)
     lines = []
     for inset, deep in rows:
         p, n, *_ = skin_(moved(skin_, loop, inset))
-        lines.append(p - n * deep)
+        lines.append(p - n * (deep + np.reshape(more(loop) if deep < 60 else 0.0, (-1, 1))))
     n = len(loop)
     for flip in flips:
         verts = [car(q * [flip, 1, 1]) for line in lines for q in line]
@@ -52,8 +52,10 @@ def openings(geo):
     rows = size([(-2, 15), (2, 34), (12, 52), (30, 56), (31, 84)], 'guessed', 'frame of the door openings')
     front = sk.join(on('door-front'), on('door-sill'), on('door-mid', back=True), between(upper, B_TOP, BAR_TOP), between(lower, BAR_LOW, BELT_F))
     rear = sk.join(on('door-mid'), on('door-rear'), [level(upper, -1010)], between(upper, C_TOP, B_TOP))
-    for loop in (front, rear):
-        band(geo, ring, loop, rows)
+    # A door's front edge swings in when it opens, up to 40 mm.
+    ahead = lambda start: lambda uv: 34 * np.clip((start + 60 - uv[:, 0]) / 40, 0, 1) * (uv[:, 1] < 1010)
+    band(geo, ring, front, rows, more=ahead(on('door-front')[:, 0].max()))
+    band(geo, ring, rear, rows)
     # Behind the front hinges: the post that carries them, with an edge for the door's seal.
     line = even(on('door-front'), 24)
     line = line[(line[:, 1] > 330) & (line[:, 1] < 930)]
@@ -119,7 +121,7 @@ def wheel_houses(geo):
     """The liners: from the rolled edge of each arch into a tunnel around the wheel, so that nobody looks past it into the body."""
     r = size(372, 'guessed', 'wheel houses: 46 mm around the tire')
     # At full lock the front tire's edge comes in to 488 mm from the middle.
-    for z, inner, arch in ((1390, 470, sk.join(on('arch-front-a'), on('arch-front-b'))), (-1390, 590, sk.join(on('arch-rear-a'), on('arch-rear-b')))):
+    for z, inner, arch in ((1390, 470, sk.join(on('arch-front-a'), on('arch-front-b'))), (-1390, 555, sk.join(on('arch-rear-a'), on('arch-rear-b')))):
         edge = ring(even(arch, 12), -13)[0]
         turn = np.unwrap(np.arctan2(edge[:, 1] - 326, edge[:, 2] - z))
         order = np.argsort(turn)
@@ -129,9 +131,14 @@ def wheel_houses(geo):
         far = np.hypot(lip[:, 1] - 326, lip[:, 2] - z)
         cross = lambda x, r_: [[x, 326 + q * math.sin(a), z + q * math.cos(a)] for q, a in zip(np.broadcast_to(r_, len(t)), t)]
         tunnel = np.maximum(r, far + 4)
-        # Down to the sill and the bumper, flat walls close what the round part leaves open.
-        wall(geo, LINER, [lip.tolist(), (lip - [9, 0, 0]).tolist(), cross(lip[:, 0].min() - 30, tunnel), cross(inner + 40, tunnel), cross(inner, tunnel - 40), cross(inner, 150)])
-        wall(geo, PAINT, [cross(lip[:, 0].min() - 32, tunnel + 5), cross(inner - 2, tunnel + 5)])
+        front = z > 0
+        # Above the front wheel's middle the liner ends at the strut's tower, and the inner wall has a wide hole for the axle's parts.
+        tower = front & (np.abs(tunnel * np.cos(t) - (1340 - z)) < 150) & (np.sin(t) > 0)
+        inward = lambda x, r_: [[max(p[0], 655) if up else p[0], *p[1:]] for p, up in zip(cross(x, r_), np.broadcast_to(tower, len(t)))]
+        # The rear axle's arm leaves the house to the front, low down.
+        hole = 205 if front else np.where((np.cos(t) > 0.25) & (np.sin(t) < 0.45), tunnel, 240)
+        wall(geo, LINER, [lip.tolist(), (lip - [9, 0, 0]).tolist(), cross(lip[:, 0].min() - 30, tunnel), inward(inner + 40, tunnel), inward(inner, np.maximum(np.where(tower, tunnel, tunnel - 40), hole)), inward(inner, np.where(tower, tunnel, hole))])
+        wall(geo, PAINT, [cross(lip[:, 0].min() - 32, tunnel + 5), inward(inner - 2, tunnel + 5)])
 
 
 def bay(geo):
