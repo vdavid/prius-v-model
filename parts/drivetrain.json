@@ -679,11 +679,11 @@
           "part_number": {"value": "43420-12A60", "source": "catalog"},
           "sizes": {
             "joint_to_joint": {
-              "value": 435,
+              "value": 376,
               "unit": "mm",
               "source": "axle-photos nhtsa-underbody",
               "basis": "measured",
-              "why": "± 12. Beside a ruler, and between the joints’ places in the car"
+              "why": "± 20. A used one beside a ruler gives 396, and the transaxle’s left end leaves room for 380"
             }
           },
           "nodes": ["drive-shaft-left-plunge", "drive-shaft-left-swing", "drive-shaft-left-tilt", "drive-shaft-left", "look-drive-shaft-left"],
@@ -864,7 +864,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "43410-12B30", "source": "catalog"},
           "sizes": {
-            "joint_to_joint": {"value": 698, "unit": "mm", "source": "axle-photos nhtsa-underbody", "basis": "measured", "why": "± 25. Between the joints’ places in the car"}
+            "joint_to_joint": {"value": 719, "unit": "mm", "source": "axle-photos nhtsa-underbody", "basis": "measured", "why": "± 25. Between the joints’ places in the car"}
           },
           "nodes": ["drive-shaft-right-plunge", "drive-shaft-right-swing", "drive-shaft-right-tilt", "drive-shaft-right", "look-drive-shaft-right"],
           "accuracy": "shaped",
@@ -1549,6 +1549,7 @@
             "level_mark_low": {"value": "L, 60 mm above the foot", "source": "engine-bay-photos", "basis": "estimated", "why": "By eye"}
           },
           "removal": {
+            "after": ["inverter-hose-2", "inverter-hose-6"],
             "undo": ["inverter-tank-bolt", "inverter-tank-foot-bolt"],
             "out": [0, 0.2, 0],
             "how": "Drain it first. Two bolts and two hoses.",

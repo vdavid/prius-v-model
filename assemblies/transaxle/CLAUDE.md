@@ -29,7 +29,7 @@ Turn any shaft, and `blender/couplings.mjs` turns the rest: `node blender/coupli
 
 - **Published**: teeth of both planetary gears and the counter gears, both motors' sizes, magnets, slots, and the length of the case.
 - **Read off the section in Toyota's paper, ± 2 mm**: every place along the shafts, gear widths, bearings, wall positions, damper.
-- **From the catalog's drawing of the case, seen from the engine**: the differential lies 23 degrees below the horizontal behind the input shaft, and the counter shaft above both. The 205 mm between first and third shaft are ± 10.
+- **From the catalog's drawing of the case, seen from the engine**: the differential lies 23 degrees below the horizontal behind the input shaft, and the counter shaft above both. The 205 mm between first and third shaft were ± 10 there. **It's drawn with 216**: NHTSA's photo from below has the drive shaft that much farther behind the oil pan.
 - **Inferred**: 22 and 80 teeth of the final drive, from Toyota's 3.703.
 - **Guessed**: teeth of the differential (14 and 10), of the parking gear (18), and lobes of the oil pump, the parking arm's place, the case's outline from the side with its ribs and bolts, and all windings, which only look like wire.
 - **Left out**: water jackets, resolvers and their wires, power cables, the shift actuator, strainer, magnet, mounts, and splines for the drive shafts.

@@ -27,3 +27,5 @@ Everything between the body and the wheels: subframe, arms, struts, bar, rack, c
 ## Checked for collisions
 
 Lock to lock at three heights, and both axles over their whole way (`CYCLES` in `build.py`, `make.sh steering-and-suspension --cycles 1`). No wheel touches anything. What's left: 5 mm between the bar and the subframe at full bump with full lock, and 1 to 2 mm at the ball joint and the rack's boot.
+
+**Against the transaxle**: put `"transaxle": {}` into `joins.json` for a run of `--clash`. The left inner joint is 5 mm in the case's boss, and one case bolt 3 mm in the subframe, both less than their places are sure. The right drive shaft shows up too, only because it's drawn on the left.

@@ -206,7 +206,7 @@ def on_knuckle(x, y, z):
 def subframe():
     """Two pressed halves welded into a box, as four shops' photos and NHTSA's from below show it. Its holes are fitted, its beads are by eye."""
     x, z = P['armRear'][0], P['armRear'][2]
-    half = [(0, z + 196), (118, z + 202), (205, z + 178), (262, z + 128), (268, z + 45), (300, z - 60), (292, z - 118), (240, z - 95), (150, z - 45), (0, z - 18)]
+    half = [(0, z + 196), (118, z + 202), (205, z + 178), (258, z + 128), (268, z + 45), (300, z - 60), (292, z - 118), (240, z - 95), (150, z - 45), (0, z - 18)]
     shapes = [plate(half + [(-a, b) for a, b in reversed(half) if a], 174, 232)]
     px, _, pz = P['armFront']
     cuts = [rod(C(a, 120, z + b), C(a, 320, z + b), r) for a, b, r in ((42, 184, 13), (117, 184, 13), (42, 55, 14), (137, 50, 14))]
@@ -216,7 +216,7 @@ def subframe():
         c = lambda a, y, b: C(s * a, y, b)
         # The post at the front mount, on a swept arm.
         fx, fy, fz = P_FRONT
-        shapes += chain([(c(190, 208, z + 178), 50, 64), (c(296, 250, z + 206), 46, 56), (c(385, 310, z + 210), 48, 52), (c(fx - 8, 336, fz), 48, 44)], BLACK)
+        shapes += chain([(c(262, 206, z + 170), 48, 46), (c(296, 250, z + 206), 46, 56), (c(385, 310, z + 210), 48, 52), (c(fx - 8, 336, fz), 48, 44)], BLACK)
         shapes.append(rod(c(fx, 300, fz), c(fx, fy, fz), 21, mat=BLACK))
         # The rear lobe: two plates that hold the arm's rear bushing between them, joined behind and inward.
         lobe = [(255, z + 92), (330, z + 78), (x + 38, z + 40), (x + 46, z - 5), (x + 34, z - 60), (P_REAR[0] + 40, z - 128), (P_REAR[0] - 20, z - 132), (268, z - 100)]
@@ -224,8 +224,8 @@ def subframe():
         shapes += [plate(lobe, 234, 243), plate(lobe, 161, 170), bar(c(300, 202, z - 74), c(x + 20, 202, z - 80), 74, 24, mat=BLACK), bar(c(272, 202, z + 80), c(278, 202, z - 90), 74, 30, mat=BLACK)]
         shapes.append(rod(c(P_REAR[0], 165, P_REAR[2]), c(P_REAR[0], P_REAR[1] + 32, P_REAR[2]), 19, mat=BLACK))
         # The front corner: a box around the arm's front bushing, open to the wheel, and the shelf for the side rail's bolts.
-        shapes += [bar(c(235, 205, z + 180), c(284, 205, pz + 40), 74, 60, 80, 30, mat=BLACK)]
-        shapes += [bar(c(262, 205, pz + 45), c(px + 40, 205, pz + 45), 80, 12, mat=BLACK), bar(c(262, 205, pz - 45), c(px + 26, 205, pz - 45), 80, 12, mat=BLACK), bar(c(284, 205, pz + 50), c(276, 205, pz - 50), 80, 12, mat=BLACK)]
+        shapes += [bar(c(268, 203, z + 120), c(296, 205, pz + 40), 68, 60, 80, 24, mat=BLACK)]
+        shapes += [bar(c(286, 205, pz + 45), c(px + 40, 205, pz + 45), 80, 12, mat=BLACK), bar(c(286, 205, pz - 45), c(px + 26, 205, pz - 45), 80, 12, mat=BLACK), bar(c(290, 205, pz + 50), c(288, 205, pz - 50), 80, 12, mat=BLACK)]
         rx, rz = P_RAIL[0], P_RAIL[2]
         shapes.append(plate([(s * a, b) for a, b in ((285, pz + 42), (px + 42, pz + 42), (rx + 40, rz - 6), (rx + 38, rz + 22), (rx - 42, rz + 24), (300, pz + 66))], 165, 176))
         cuts += [rod(c(fx, 280, fz), c(fx, 420, fz), 8.5), rod(c(P_REAR[0], 120, P_REAR[2]), c(P_REAR[0], 300, P_REAR[2]), 8), rod(c(x, 120, z), c(x, 300, z), 8.6)]
@@ -652,16 +652,16 @@ def shaft_parts(side):
     line, inner, can = upright(a, way), upright(a, OUT), CAN / 2
     # The can with three tracks, and its stub into the transaxle.
     outline = [polar(can if abs(d) < 34 else can - 5.5, 120 * k + d) for k in range(3) for d in (-60, -40, -30, -15, 0, 15, 30, 40)]
-    geo = slab(Geo(), STEEL, outline, 74, inner @ T(0, 0, -44), [[p * 0.88 for p in outline]], 1)
-    revolve(geo, STEEL, [(0, -40), (can - 6, -40), (can - 6, -48), (34, -48), (24, -54), (20, -58), (20, -84), (13.6, -86), (13.6, -116), (12, -118), (0, -118)], inner, 40)
-    ring = revolve(Geo(), BLACK, [(can - 8, -50), (can + 3, -50), (can + 4, -45), (can + 1, -45), (can + 1, -48), (can - 8, -48)], inner, 40)
+    geo = slab(Geo(), STEEL, outline, 70, inner @ T(0, 0, -36), [[p * 0.88 for p in outline]], 1)
+    revolve(geo, STEEL, [(0, -32), (can - 6, -32), (can - 6, -40), (34, -40), (24, -45), (20, -48), (20, -84), (13.6, -86), (13.6, -116), (12, -118), (0, -118)], inner, 40)
+    ring = revolve(Geo(), BLACK, [(can - 8, -41.6), (can + 3, -41.6), (can + 4, -37), (can + 1, -37), (can + 1, -40), (can - 8, -40)], inner, 40)
     start, end = 118 if side == 'left' else 130, whole - 116
     body = [(12.5, start), (13, start + 6), (12, end - 60), (12.5, end)] if side == 'left' else [(12.5, start), (21, start + 20), (21, end - 24), (12.5, end)]
     shaft = lathe(Geo(), BLACK, [(11, -14), (12, -12), (12, start - 6), *body, (12.5, whole - 14), (11, whole - 12)], line, 28)
     spider = revolve(Geo(), STEEL, [(12, -14), (17, -14), (17, 14), (12, 14)], line, 24)
     for k in range(3):
         spider.put(revolve(Geo(), STEEL, [(0, 14), (8, 14), (8, 20), (16, 20), (16, 32), (13, 35), (0, 35)], line @ spin(120 * k) @ frame((0, 0, 0), (0, 1, 0), (0, 0, 1)), 20), I)
-    mid, r = (start + (end - start) * 0.62, 12.6) if side == 'left' else (258, 21)
+    mid, r = (start + (end - start) * 0.62, 12.6) if side == 'left' else (278, 21)
     at = line @ T(0, 0, mid)
     weight = revolve(Geo(), RUBBER, [(r, -36), (r + 4, -36), (r + 4, -26), (max(25, r + 6), -24), (max(27, r + 9), -20), (max(27, r + 9), 20), (max(25, r + 6), 24), (r + 4, 26), (r + 4, 36), (r, 36)], at, 32)
     for z in (-34, 28):
