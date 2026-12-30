@@ -5,7 +5,8 @@ Everything that comes off for the spark plugs of a Prius Plus (ZVW40, left-hand 
 
 Four frames, all in mm:
 - the build's own, as kit.py has it: X to the rear, Y to the right, Z up. The file's origin is the car's, on the ground.
-- the bay's: x to the car's left, y up, z to the front from the front axle, as in docs/measurements/engine-bay.md. `BAY` leads out.
+- the bay's: x to the car's left, y up, z to the front from the front axle, as in docs/measurements/engine-bay.md. `BAY` leads out, and
+  lifts everything by `lift`, since the scan's height counts from another car's ground (frame/CLAUDE.md).
 - the engine's: x along the cylinders from number 1, y up along the plugs, z to the front, 0 on the head cover's rim. `up(x, y, z)`
   stands on it with its own z along the plugs, x along the cylinders, and y to the rear.
 - the wiper link's: u from the right spindle to the left one, v up along the glass, w out along the spindles. `LINK` leads out.
@@ -29,7 +30,7 @@ with open(os.path.join(HERE, 'layout.json'), encoding='utf8') as file:
 
 # ---------------------------------------------------------------- Frames
 
-BAY = Matrix(((0, 0, -1, LAYOUT['axle']), (-1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
+BAY = Matrix(((0, 0, -1, LAYOUT['axle']), (-1, 0, 0, 0), (0, 1, 0, LAYOUT['lift']), (0, 0, 0, 1)))
 
 
 def axes(x, y, z, at):

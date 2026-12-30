@@ -18,7 +18,7 @@
 The error to the car is big, and between neighbors small. So when you build two parts of one group, take the difference between their points, and trust it.
 
 - **Front suspension**: ball joint, arm, subframe, rack bolts, and the engine's rear mount are one chain, from the wheel inward. All hang on one judgment, x 705 for the ball joint, which also sets the subframe's scale: 20 mm there are 6% of its width.
-- **Engine bay**: engine, inverter, and wipers come from one scan and photos laid into it. Among them ± 4 to 12 mm. Their height above the hubs is the open question: the scanned Prius' axle sits about 25 mm lower, so all of them may be up to 25 mm higher.
+- **Engine bay**: engine, inverter, and wipers come from one scan and photos laid into it. Among them ± 4 to 12 mm. **The bay's height**: the scan counts from the ground of a car whose hubs are at 301, ours are at 326. So all of them got 25 mm more than [engine-bay.md](../docs/measurements/engine-bay.md) says, good to ± 18. The rescue sheet's outline agrees: its hood is at y 1,037 ± 20 above the hood seal (z 1,501), and lifted seal plus hood make about 1,025. So does the differential, which comes out 16 mm above the hubs with the engine leaning 13.7 degrees.
 - **Rear axle**: the beam's points are within 20 mm of each other. Its height at the front end is a guess.
 - **Cabin and glass**: read off one drawing, good to 20 to 50 mm.
 

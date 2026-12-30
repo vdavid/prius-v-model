@@ -1,7 +1,7 @@
 import L from './layout.json' with { type: 'json' };
 export const ORIGIN = [0, 0, 0];
 /** From the bay's axes (docs/measurements/engine-bay.md: x left, y up, z to the front from the front axle) to the build's. */
-const bay = (x, y, z) => [L.axle - z, -x, y];
+const bay = (x, y, z) => [L.axle - z, -x, y + L.lift];
 const a = (L.engine.lean * Math.PI) / 180;
 /** From the engine's: along the cylinders to the car's left, up along the plugs, to the front, from cylinder 1 on the head cover's rim. */
 const eng = (x, y, z) => bay(L.engine.x + x, L.engine.y + y * Math.cos(a) + z * Math.sin(a), L.engine.z - y * Math.sin(a) + z * Math.cos(a));

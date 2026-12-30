@@ -170,35 +170,35 @@
 		{
 			"id": "cylinder-1", "region": "engine",
 			"what": "Cylinder 1's axis at the head cover's rim",
-			"at": [-268.2, 774, 1481], "error": [12, 30, 20], "axis": [0, 0.99, -0.139],
+			"at": [-268.2, 799, 1481], "error": [12, 30, 20], "axis": [0, 0.99, -0.139],
 			"basis": "fitted", "source": "prius-under-bonnet spark-plug-photos",
-			"why": "From the fit of the spark plug area: used heads and head covers, and two photos of the bay, one of this very car. y counts from the ground of the scanned Prius, whose axle sits about 25 mm lower than here, so the engine may be up to 25 mm higher. Between two cylinders: 87.5 +- 0.5"
+			"why": "From the fit of the spark plug area: used heads and head covers, and two photos of the bay, one of this very car. y counts from the ground of the scanned Prius, and got 25 mm more here: see “The bay’s height” in CLAUDE.md. Between two cylinders: 87.5 +- 0.5"
 		},
 		{
 			"id": "cylinder-2", "region": "engine",
 			"what": "Cylinder 2's axis at the head cover's rim",
-			"at": [-180.7, 774, 1481], "error": [12, 30, 20], "axis": [0, 0.99, -0.139],
+			"at": [-180.7, 799, 1481], "error": [12, 30, 20], "axis": [0, 0.99, -0.139],
 			"basis": "fitted", "source": "prius-under-bonnet spark-plug-photos",
-			"why": "From the fit of the spark plug area: used heads and head covers, and two photos of the bay, one of this very car. y counts from the ground of the scanned Prius, whose axle sits about 25 mm lower than here, so the engine may be up to 25 mm higher. Between two cylinders: 87.5 +- 0.5"
+			"why": "From the fit of the spark plug area: used heads and head covers, and two photos of the bay, one of this very car. y counts from the ground of the scanned Prius, and got 25 mm more here: see “The bay’s height” in CLAUDE.md. Between two cylinders: 87.5 +- 0.5"
 		},
 		{
 			"id": "cylinder-3", "region": "engine",
 			"what": "Cylinder 3's axis at the head cover's rim",
-			"at": [-93.2, 774, 1481], "error": [12, 30, 20], "axis": [0, 0.99, -0.139],
+			"at": [-93.2, 799, 1481], "error": [12, 30, 20], "axis": [0, 0.99, -0.139],
 			"basis": "fitted", "source": "prius-under-bonnet spark-plug-photos",
-			"why": "From the fit of the spark plug area: used heads and head covers, and two photos of the bay, one of this very car. y counts from the ground of the scanned Prius, whose axle sits about 25 mm lower than here, so the engine may be up to 25 mm higher. Between two cylinders: 87.5 +- 0.5"
+			"why": "From the fit of the spark plug area: used heads and head covers, and two photos of the bay, one of this very car. y counts from the ground of the scanned Prius, and got 25 mm more here: see “The bay’s height” in CLAUDE.md. Between two cylinders: 87.5 +- 0.5"
 		},
 		{
 			"id": "cylinder-4", "region": "engine",
 			"what": "Cylinder 4's axis at the head cover's rim",
-			"at": [-5.7, 774, 1481], "error": [12, 30, 20], "axis": [0, 0.99, -0.139],
+			"at": [-5.7, 799, 1481], "error": [12, 30, 20], "axis": [0, 0.99, -0.139],
 			"basis": "fitted", "source": "prius-under-bonnet spark-plug-photos",
-			"why": "From the fit of the spark plug area: used heads and head covers, and two photos of the bay, one of this very car. y counts from the ground of the scanned Prius, whose axle sits about 25 mm lower than here, so the engine may be up to 25 mm higher. Between two cylinders: 87.5 +- 0.5"
+			"why": "From the fit of the spark plug area: used heads and head covers, and two photos of the bay, one of this very car. y counts from the ground of the scanned Prius, and got 25 mm more here: see “The bay’s height” in CLAUDE.md. Between two cylinders: 87.5 +- 0.5"
 		},
 		{
 			"id": "crank-axis", "region": "engine",
 			"what": "Crankshaft's axis, halfway between cylinders 2 and 3",
-			"at": [-137, 439, 1537], "error": [15, 45, 38], "axis": [1, 0, 0],
+			"at": [-137, 464, 1537], "error": [15, 45, 38], "axis": [1, 0, 0],
 			"basis": "estimated", "source": "prius-under-bonnet toyota-club-zr reasoning",
 			"why": "339 +- 25 mm from the head cover's rim along the cylinders (half the stroke, rod, piston, and head, the last three estimated), then 8 mm to the front. The engine leans 8 +- 4 degrees to the rear by the fit"
 		},
@@ -213,17 +213,17 @@
 		{
 			"id": "oil-cap", "region": "engine",
 			"what": "Top of the oil filler cap",
-			"at": [-255, 838, 1545], "error": [8, 25, 18],
+			"at": [-255, 863, 1545], "error": [8, 25, 18],
 			"basis": "measured", "source": "prius-under-bonnet",
 			"why": "The same cover as ours"
 		},
 		{
 			"id": "engine-mount-right", "region": "engine",
 			"what": "Bolt on top of the engine's right mount",
-			"at": [-410, 790, 1677], "error": [40, 28, 30],
+			"at": [-410, 815, 1677], "error": [40, 28, 30],
 			"basis": "measured", "source": "prius-under-bonnet",
 			"why": "The photo of a Prius v has it 38 mm farther to the left, or one of the two points is misread",
-			"also": [{"at": [-393, 786, 1677], "source": "prius-v-lhd-photo", "why": "If the photo is right"}]
+			"also": [{"at": [-393, 811, 1677], "source": "prius-v-lhd-photo", "why": "If the photo is right"}]
 		},
 		{
 			"id": "engine-mount-rear", "region": "engine",
@@ -249,17 +249,17 @@
 		{
 			"id": "transaxle-face", "region": "transaxle",
 			"what": "Where engine and transaxle meet, on the crank's axis",
-			"at": [55, 439, 1537], "error": [25, 45, 38], "axis": [1, 0, 0],
+			"at": [55, 464, 1537], "error": [25, 45, 38], "axis": [1, 0, 0],
 			"basis": "estimated", "source": "reasoning prius-under-bonnet",
 			"why": "Cylinder 4, half a bore, a wall, and the block's rear edge"
 		},
 		{
 			"id": "transaxle-left-end", "region": "transaxle",
 			"what": "Left end of the case, on the crank's axis",
-			"at": [427, 439, 1537], "error": [40, 45, 38], "axis": [1, 0, 0],
+			"at": [427, 464, 1537], "error": [40, 45, 38], "axis": [1, 0, 0],
 			"basis": "published", "source": "toyota-evs24-p410",
 			"why": "372 mm from the face. About 410 with the oil pump",
-			"also": [{"at": [465, 439, 1537], "source": "toyota-evs24-p410", "why": "Read off its section, with the oil pump"}]
+			"also": [{"at": [465, 464, 1537], "source": "toyota-evs24-p410", "why": "Read off its section, with the oil pump"}]
 		},
 		{
 			"id": "counter-shaft", "region": "transaxle",
@@ -271,7 +271,7 @@
 		{
 			"id": "differential-axis", "region": "transaxle",
 			"what": "Third shaft, which turns the drive shafts, in the middle of the case around it",
-			"at": [165, 305, 1390], "error": [50, 35, 30], "axis": [1, 0, 0],
+			"at": [165, 330, 1390], "error": [50, 35, 30], "axis": [1, 0, 0],
 			"basis": "estimated", "source": "maguire-gen3 reasoning",
 			"why": "About 200 mm behind and below the first shaft in a photo, +-20. With the crank where it is, that's level with the hubs, as it should be. x follows from the left drive shaft's length"
 		},
@@ -299,21 +299,21 @@
 		{
 			"id": "inverter-top-center", "region": "inverter",
 			"what": "Middle of the housing's upper face",
-			"at": [337, 785, 1830], "error": [10, 25, 18],
+			"at": [337, 810, 1830], "error": [10, 25, 18],
 			"basis": "measured", "source": "prius-under-bonnet",
 			"why": "The scan's other Prius, tested against a photo of a Prius v: within 3 mm across the view. Between two bolts: +-4. 325 wide, 218 deep. It slopes 34 mm down to the front"
 		},
 		{
 			"id": "inverter-bolt-rear-right", "region": "inverter",
 			"what": "Upper cover's bolt, rear row, first from the right",
-			"at": [193, 799, 1751], "error": [8, 25, 18],
+			"at": [193, 824, 1751], "error": [8, 25, 18],
 			"basis": "measured", "source": "prius-under-bonnet",
 			"why": "The scan's other Prius, tested against a photo of a Prius v: within 3 mm across the view. Between two bolts: +-4"
 		},
 		{
 			"id": "inverter-bolt-rear-left", "region": "inverter",
 			"what": "Upper cover's bolt, rear row, last",
-			"at": [492, 800, 1754], "error": [8, 25, 18],
+			"at": [492, 825, 1754], "error": [8, 25, 18],
 			"basis": "measured", "source": "prius-under-bonnet",
 			"why": "The scan's other Prius, tested against a photo of a Prius v: within 3 mm across the view. Between two bolts: +-4"
 		},
@@ -327,7 +327,7 @@
 		{
 			"id": "inverter-tank-cap", "region": "inverter",
 			"what": "Cap of its coolant tank",
-			"at": [345, 882, 1563], "error": [8, 25, 18],
+			"at": [345, 907, 1563], "error": [8, 25, 18],
 			"basis": "measured", "source": "prius-under-bonnet",
 			"why": "The same tank as ours. Within 6 mm in the photo of a Prius v"
 		},
@@ -362,7 +362,7 @@
 		{
 			"id": "washer-cap", "region": "front-end",
 			"what": "Cap of the washer tank",
-			"at": [-458, 788, 1905], "error": [8, 28, 18],
+			"at": [-458, 813, 1905], "error": [8, 28, 18],
 			"basis": "measured", "source": "prius-under-bonnet",
 			"why": "Within 5 mm in the photo of a Prius v"
 		},
@@ -399,7 +399,7 @@
 		{
 			"id": "wiper-pivot-left", "region": "cowl",
 			"what": "The left wiper's shaft, at the arm",
-			"at": [600, 977, 1306], "error": [20, 30, 22],
+			"at": [600, 1002, 1306], "error": [20, 30, 22],
 			"basis": "fitted", "source": "spark-plug-photos",
 			"why": "From the fit of the spark plug area: photos of the used linkage laid into photos of the bay. y as for the engine",
 			"also": [{"at": [470, null, 1344], "source": "car-logger-car", "why": "By trying axes until the blades followed the glass. The photos are better"}]
@@ -407,7 +407,7 @@
 		{
 			"id": "wiper-pivot-right", "region": "cowl",
 			"what": "The right wiper's shaft, at the arm",
-			"at": [206, 970, 1354], "error": [20, 30, 22],
+			"at": [206, 995, 1354], "error": [20, 30, 22],
 			"basis": "fitted", "source": "spark-plug-photos",
 			"why": "From the fit of the spark plug area: photos of the used linkage laid into photos of the bay. y as for the engine",
 			"also": [{"at": [160, null, 1398], "source": "car-logger-car", "why": "As on the left"}]
