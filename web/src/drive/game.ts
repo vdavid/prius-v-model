@@ -9,6 +9,7 @@ import { clamp, mix, noise, random, smooth, toward } from './random';
 import { hardness, HALF, LANE, Road } from './road';
 import { REAL } from './real';
 import { cover, gripOf } from './surface';
+import { EcoScore } from './eco';
 import { Trip } from './trip';
 import { TUNE } from './tune';
 
@@ -111,6 +112,7 @@ export class Game {
 	/** Called at the first touch of each hit, while the car still has its speed: this is what airbags wait for. */
 	onhit?: (hit: Hit) => void;
 	readonly trip = new Trip();
+	readonly eco = new EcoScore();
 	things: Thing[] = [];
 	signs: Sign[] = [];
 	phase: Phase = 'ready';
@@ -590,6 +592,7 @@ export class Game {
 			const { mode, battery } = car.hybrid.flow;
 			const braked = mode === 'braking' ? Math.max(-battery, 0) : 0;
 			this.trip.step(dt, Math.abs(car.speed) * dt, car.hybrid.fuel - burnt, braked);
+			this.eco.step(dt, car.kmh, car.hybrid.flow);
 		}
 		this.s = s;
 		this.d = d;

@@ -282,7 +282,8 @@
 				<p class="tip">
 					Or play the game that Prius owners love: get the average down. Ease off early, brake
 					softly, and let the battery do the slow parts. The l/100 km are estimates, close to what
-					owners of this car log.
+					owners of this car log. So is the eco score on the car’s own display: Toyota doesn’t say
+					how it counts.
 				</p>
 				<p class="keys">
 					<kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> or <kbd>W</kbd> <kbd>A</kbd>

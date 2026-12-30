@@ -1,5 +1,6 @@
 /** Whose work the site stands on. Anything new that ships in it goes here and into CREDITS.md. */
 import meshoptimizer from './licenses/meshoptimizer.txt?raw';
+import opensans from './licenses/open-sans.txt?raw';
 import svelte from './licenses/svelte.txt?raw';
 import tabler from './licenses/tabler-icons.txt?raw';
 import three from './licenses/three.txt?raw';
@@ -45,5 +46,13 @@ export const CREDITS = [
 		license: 'SIL Open Font License 1.1',
 		text: ofl,
 		url: 'https://fonts.google.com/specimen/Hanken+Grotesk'
+	},
+	{
+		name: 'Open Sans',
+		by: 'Steve Matteson, Google',
+		what: 'The letters on the car’s own displays in the drive.',
+		license: 'Apache 2.0',
+		text: opensans,
+		url: 'https://fonts.google.com/specimen/Open+Sans'
 	}
 ];

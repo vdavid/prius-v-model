@@ -14,6 +14,7 @@ Whose things are in this repo, besides our own.
 - [three.js](https://threejs.org), [Svelte](https://svelte.dev), and [meshoptimizer](https://meshoptimizer.org): MIT
 - [Tabler Icons](https://tabler.io/icons): MIT
 - [Hanken Grotesk](https://fonts.google.com/specimen/Hanken+Grotesk): SIL Open Font License 1.1
+- [Open Sans](https://fonts.google.com/specimen/Open+Sans), version 1.10, cut down to plain letters: Apache License 2.0
 
 ## The outside of the car
 

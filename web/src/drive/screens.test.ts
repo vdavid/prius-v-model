@@ -1,9 +1,10 @@
 /** What the car's own displays show, as far as numbers go. */
 import { expect, test } from 'vitest';
 import { ARROWS, Energy, WORDS, type EnergyState } from './energy';
-import { Hybrid } from './power';
+import { Hybrid, type Flow } from './power';
 import { REAL } from './real';
-import { barsOf, reach } from './view/display';
+import { AREAS, EcoScore, PARTS, reach } from './eco';
+import { barsOf } from './view/display';
 import { bars, fuelBars } from './view/screens';
 
 test('the display rounds, hides leading zeros, and stays at three digits', () => {
@@ -22,7 +23,7 @@ test('the fuel gauge sinks, and never to nothing', () => {
 test('the indicator goes from CHG over ECO to PWR', () => {
 	const all = [-30, -10, -1, 0, 5, 20, 40, 60, 80, 100].map(reach);
 	expect(all).toEqual([...all].sort((a, b) => a - b));
-	expect([reach(-25), reach(0), reach(20), reach(100)]).toEqual([0, 0.17, 0.5, 1]);
+	expect([reach(-25), reach(0), reach(20), reach(100)]).toEqual([0, AREAS.charge, 0.5, 1]);
 	expect([barsOf(0.2), barsOf(0.6), barsOf(0.8)]).toEqual([1, 4, 8]);
 });
 test('the arrows and the words follow what the drive does', () => {
@@ -47,4 +48,40 @@ test('the arrows and the words follow what the drive does', () => {
 		if (shown.includes('motor-battery'))
 			expect(shown.some((one) => one.endsWith('-motor'))).toBe(true);
 	}
+});
+const flow = (set: Partial<Flow>): Flow => ({
+	mode: 'electric',
+	engine: 0,
+	battery: 0,
+	wheels: 0,
+	discs: 0,
+	turns: false,
+	rpm: 0,
+	petrol: 0,
+	...set
+});
+/** So many seconds from one speed to another, 100 steps each. */
+function go(eco: EcoScore, seconds: number, from: number, to: number, set: Partial<Flow>) {
+	for (let k = 0; k < seconds * 100; k++)
+		eco.step(0.01, from + ((to - from) * k) / (seconds * 100), flow(set));
+}
+test('the eco score rates only what happened, and calm driving gets more', () => {
+	const [calm, hasty] = [new EcoScore(), new EcoScore()];
+	expect([calm.total, ...PARTS.map((part) => calm.bars(part))]).toEqual([undefined, 0, 0, 0]);
+	go(calm, 14, 0, 50, { wheels: 14 });
+	expect(PARTS.map((part) => calm.bars(part))).toEqual([5, 0, 0]);
+	expect(calm.total).toBe(100);
+	go(calm, 20, 50, 50, { wheels: 6 });
+	go(calm, 12, 50, 5, { battery: -12, mode: 'braking' });
+	go(hasty, 5, 0, 90, { wheels: 90 });
+	go(hasty, 20, 90, 90, { wheels: 45 });
+	go(hasty, 5, 90, 5, { battery: -20, discs: 80, mode: 'braking' });
+	expect(calm.total).toBeGreaterThan(85);
+	expect(hasty.total).toBeLessThan(35);
+	for (const part of PARTS) expect(hasty.bars(part)).toBeGreaterThanOrEqual(1);
+	// Standing keeps it, and going again begins a new one.
+	go(calm, 4, 0, 0, {});
+	expect(calm.total).toBeGreaterThan(85);
+	go(calm, 0.5, 2, 4, { wheels: 5 });
+	expect(calm.total).toBe(undefined);
 });

@@ -32,6 +32,7 @@ import { clamp, mix } from '../random';
 import { REAL } from '../real';
 import { TUNE } from '../tune';
 import { Controls, type Press } from './controls';
+import { PARTS } from '../eco';
 import { PAGES } from './display';
 import { Odometer } from './odometer';
 import { Screens } from './screens';
@@ -164,7 +165,8 @@ export class DriveScene {
 	readonly #odometer = new Odometer();
 	#energy = new Energy();
 	#counted = { meters: 0, liters: 0 };
-	#page = 0;
+	/** The eco score, as in most of David's photos. */
+	#page = PAGES.indexOf('score');
 	#line: 'odo' | 'trip' = 'odo';
 	#game!: Game;
 	#world?: World;
@@ -288,7 +290,7 @@ export class DriveScene {
 		this.#wire(car);
 		// The displays' letters are drawn with it.
 		await Promise.all(
-			[600, 800].map((bold) => document.fonts.load(`${bold} 20px 'Hanken Grotesk'`))
+			[`600 20px 'Hanken Grotesk'`, `20px 'Open Sans'`].map((font) => document.fonts.load(font))
 		);
 		signal.throwIfAborted();
 		this.#screens = new Screens(car);
@@ -529,7 +531,7 @@ export class DriveScene {
 	}
 	/** What the car's own displays have to say. */
 	readonly #looks = () => {
-		const { car, trip, distance } = this.#game;
+		const { car, trip, eco, distance } = this.#game;
 		const { flow, charge } = car.hybrid;
 		const { liters } = this.#odometer;
 		const left = REAL.tank - (liters % (REAL.tank - 5));
@@ -545,6 +547,10 @@ export class DriveScene {
 			odometer: this.#odometer.km,
 			trip: distance / 1000,
 			minutes: trip.minutes,
+			eco: PARTS.map((part) => eco.bars(part)),
+			score: eco.total,
+			limit: this.#game.limit(this.#game.s),
+			lights: this.#lights !== 'off',
 			speed: trip.seconds ? (trip.meters / trip.seconds) * 3.6 : 0,
 			// From a usual number, until the drive has one of its own.
 			range: (left / clamp(trip.average ?? 6, 3, 15)) * 100,

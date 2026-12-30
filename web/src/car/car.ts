@@ -453,10 +453,13 @@ export class Car {
 	}
 	/** The material of a label, by its name in labels/, for one that changes, such as a screen. */
 	labelOf(name: string): MeshStandardMaterial | undefined {
-		for (const { mesh } of this.#hung)
-			if (mesh && (mesh.material as Material).name === `label:${name}`)
-				return mesh.material as MeshStandardMaterial;
-		return undefined;
+		return this.sheetOf(name)?.material as MeshStandardMaterial | undefined;
+	}
+	/** The label itself. */
+	sheetOf(name: string): Mesh | undefined {
+		return this.#hung.find(
+			({ mesh }) => mesh && (mesh.material as Material).name === `label:${name}`
+		)?.mesh;
 	}
 	/** Where a node's own middle is now, in the car. */
 	placeOf(name: string): Vector3 | undefined {

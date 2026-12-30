@@ -5,6 +5,12 @@
 	font-weight: 100 900;
 	font-display: block;
 }
+/* What the car's own displays are written in, as far as a free one gets: only the drive loads it, and only its plain letters. */
+@font-face {
+	font-family: 'Open Sans';
+	src: url('./fonts/OpenSans.woff2') format('woff2');
+	font-display: block;
+}
 :root {
 	--page: #0b0d10;
 	--ink: #f3f5f6;
