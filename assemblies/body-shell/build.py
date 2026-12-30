@@ -90,7 +90,7 @@ def openings(geo):
         geo.add([car(q * [flip, 1, 1]) for q in (p[1], up_[0], up_[1], p[2])], [(0, 1, 2, 3)[::flip]], LINER)
     # Around the tailgate: from the glass's upper edge down to the bumper, across the middle.
     whole = sk.join(on('tailgate-bottom', gate, True), on('tailgate-side', gate, True), on('taillamp-inner', gate)[2:22], on('rear-glass-side', gate)[1:], [[545, 1438], [505, 1458], [0, 1476]])
-    edge = band(geo, gate, whole[::-1], [(4, 30), (8, 50), (13, 58), (28, 59), (39, 62), (42, 62), (43, 106)], open_ends=True, closes=True, more=lambda uv: (100 * gutter(uv[:, 1]) + 58 * np.clip((uv[:, 1] - 1180) / 70, 0, 1)) * np.clip((uv[:, 0] - 440) / 60, 0, 1), push=lambda uv: (32 + 21 * np.clip((uv[:, 1] - 1290) / 60, 0, 1)) * (1 - 0.6 * np.clip((uv[:, 1] - 1380) / 25, 0, 1)) * np.clip((uv[:, 1] - 1080) / 90, 0, 1) * np.clip((uv[:, 0] - 455) / 60, 0, 1), wide=lambda uv: 22 * np.clip((uv[:, 1] - 740) / 60, 0, 1) + 26 * gutter(uv[:, 1]) * np.clip((uv[:, 0] - 440) / 60, 0, 1))
+    edge = band(geo, gate, whole[::-1], [(4, 30), (8, 50), (13, 58), (28, 59), (39, 62), (42, 62), (43, 106)], open_ends=True, closes=True, more=lambda uv: (100 * gutter(uv[:, 1]) + 58 * np.clip((uv[:, 1] - 1180) / 70, 0, 1)) * np.clip((uv[:, 0] - 440) / 60, 0, 1), push=lambda uv: (32 + 34 * np.clip((uv[:, 1] - 1290) / 60, 0, 1)) * (1 - 0.6 * np.clip((uv[:, 1] - 1416) / 36, 0, 1)) * np.clip((uv[:, 1] - 1240) / 50, 0, 1) * np.clip((uv[:, 0] - 470) / 50, 0, 1), wide=lambda uv: 22 * np.clip((uv[:, 1] - 740) / 60, 0, 1) + 26 * gutter(uv[:, 1]) * np.clip((uv[:, 0] - 440) / 60, 0, 1))
     # Between it and the roof's end, under the hinges: the gutter that leads rain to both sides.
     top = edge[(edge[:, 1] > 1405) & (edge[:, 0] >= -1)]
     top = top[np.argsort(top[:, 0])]
@@ -259,7 +259,7 @@ def wheel_houses(geo, ends=(1390, -1390), flips=(1, -1), steel=False):
             if steel:
                 tunnel, inner = tunnel + 2, np.where(pocket, inner, inner - 7)
                 hole = np.where(open_ | (np.sin(t) < 0.12), tunnel - 8, 200 + 0 * t)
-                wide = lip[:, 0] - 16
+                wide = lip[:, 0] - 40
                 rows = [cross(wide, tunnel), cross(np.minimum(wide, inner + 12), tunnel), cross(inner, np.maximum(tunnel - 14, hole)), cross(inner, hole)]
                 keep = (np.sin(t) > -0.15) | (z + tunnel * np.cos(t) < z)
                 members.sheet(geo, [[list(p) for p, k in zip(row, keep) if k] for row in rows], members.T['wheel house'], side=-1)

@@ -2103,7 +2103,7 @@
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Nobody publishes where the hinge is. Set back so that the edge clears its neighbor"},
               "limits": {
                 "min": 0,
-                "max": 89.5,
+                "max": 89,
                 "unit": "deg",
                 "source": "strut-makers open-tailgate-photo",
                 "basis": "estimated",
@@ -2175,7 +2175,7 @@
               "nodes": ["tailgate-strut-left", "tailgate-strut-right"],
               "joint": "turn",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Worked out from where its ends are"},
-              "limits": {"min": 0, "max": 3.53, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Worked out from where its ends are"}
+              "limits": {"min": 0, "max": 3.6, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Worked out from where its ends are"}
             },
             {
               "id": "tailgate-strut-lean",
@@ -2185,9 +2185,9 @@
                 "value": [1, 0, 0],
                 "source": "reasoning",
                 "basis": "estimated",
-                "why": "Across the strut. The mount above it is turned that way. Its upper ball stands about 30 mm further in than its lower one"
+                "why": "Across the strut. The mount above it is turned that way. Its upper ball stands 46 mm further in than its lower one"
               },
-              "limits": {"min": -1.232, "max": 0, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Worked out from where its ends are"}
+              "limits": {"min": -1.572, "max": 0, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Worked out from where its ends are"}
             }
           ],
           "nodes": ["tailgate-strut-left", "tailgate-strut-right", "tailgate-strut-lean-left", "tailgate-strut-lean-right"],

@@ -4,7 +4,7 @@ Made by `node blender/weigh.mjs`, never by hand. Volume times density for what i
 
 ## The car
 
-- As drawn: **1236 kg**. The real one: 1,495 to 1,565 kg.
+- As drawn: **1237 kg**. The real one: 1,495 to 1,565 kg.
 - Best guess of what's modeled: **1269 kg, 83% of the car**. For that, parts have their published weight if there is one, what's drawn solid gets the usual wall of its material, and fluids are in. The rest isn't modeled, or its walls are thicker in the real car.
 - 235 kg of what's drawn are open sheets, whose wall we chose: ± 30%.
 
@@ -12,14 +12,14 @@ Made by `node blender/weigh.mjs`, never by hand. Volume times density for what i
 
 By system: published, computed, and what it should weigh. What each system of a 2010 Toyota Venza weighs (1,711 kg, taken apart by FEV for the EPA; the table is in inl-14-33863, p71 to 73, the bare body in lotus-venza-slides, p49). `like` scales it to this car: 0.88, as both cars' weights without their drives, unless `expect` has something better, in kg.
 
-- Bare body: frame, floor, roof, and sides: **155 kg**, of which 0.00 published and 155 computed. Should be 296 to 377. **Missing: about 182 kg**. This car's own frame parts by number, where the dealer says a weight, are 200 kg or so in 136 numbers, and that's without its floor pans, rear rails, sills, and quarter panels: front rails with their reinforcements 35, rails under the floor 13, wall to the engine 13, radiator support 16, center pillars 7, front pillars 7, inner quarter panels 14, inner roof sides 9, wheel houses 5, and cross members and roof bows 19. **Ours lacks the inner sheets and reinforcements**: one skin where the real one has two or three
+- Bare body: frame, floor, roof, and sides: **155 kg**, of which 0.00 published and 155 computed. Should be 296 to 377. **Missing: about 182 kg**. This car's own frame parts by number, where the dealer says a weight, are 200 kg or so in 136 numbers, and that's without its floor pans, rear rails, sills, and quarter panels: front rails with their reinforcements 35, rails under the floor 13, wall to the engine 13, radiator support 16, center pillars 7, front pillars 7, inner quarter panels 14, inner roof sides 9, wheel houses 5, and cross members and roof bows 19. **Ours has one inner sheet and one reinforcement at most, where the real one has two or three**, and lacks gussets, torque boxes, and the cross members at the rear axle
 - Linings, carpets, and load floor: **23 kg**, of which 0.00 published and 23 computed. Should be 54 to 69. **Missing: about 38 kg**. Trim 65.2, sound and heat 4.5. With pads, airbags at the roof aren't in it
-- 12 V battery, wires, lamps, wipers, and small things: **51 kg**, of which 14 published and 37 computed. Should be 55 to 75. **Missing: about 14 kg**. Battery 13, wires 24, lamps 10, wipers and washers 6 in a Venza, steering wheel 3, and the brake booster
+- 12 V battery, wires, lamps, wipers, and small things: **51 kg**, of which 14 published and 38 computed. Should be 55 to 75. **Missing: about 14 kg**. Battery 13, wires 24, lamps 10, wipers and washers 6 in a Venza, steering wheel 3, and the brake booster
 - Dashboard, console, and computers: **31 kg**, of which 6.2 published and 24 computed. Should be 34 to 43. **Missing: about 7.7 kg**
 - Exhaust: **17 kg**, of which 14 published and 2.7 computed. Should be 21 to 26. **Missing: about 6.3 kg**
 - Covers below: **5.4 kg**, of which 1.4 published and 4.1 computed. Should be 6.0 to 12. **Missing: about 3.6 kg**. By eye
 - Cooling: **15 kg**, of which 11 published and 4.6 computed. Should be 11 to 14. **Too much: about 2.8 kg**
-- Hood, fenders, doors, and tailgate, without glass and linings: **139 kg**, of which 16 published and 123 computed. Should be 121 to 154, fits. Venza: 143 with fenders and hinges, 8.2 for seals, and 4.9 for locks and handles. This hood is aluminum
+- Hood, fenders, doors, and tailgate, without glass and linings: **138 kg**, of which 16 published and 123 computed. Should be 121 to 154, fits. Venza: 143 with fenders and hinges, 8.2 for seals, and 4.9 for locks and handles. This hood is aluminum
 - Bumper beams, brackets, and seals outside: **25 kg**, of which 4.6 published and 20 computed. Should be 24 to 31, fits. Bumpers 17.9, trim outside 13.4
 - Glass: **42 kg**, of which 2.4 published and 39 computed. Should be 37 to 47, fits
 - Seats: **99 kg**, of which 0.00 published and 99 computed. Should be 85 to 115, fits. Venza: 92.6 with five seats. This car has seven
@@ -119,7 +119,7 @@ By assembly, as drawn and as our best guess, in kg:
 - `climate-bay`: 9.5, 12
 - `outside-fittings`: 22, 24
 - `glass`: 40, 42
-- `load-floor`: 17, 15
+- `load-floor`: 16, 15
 - `cabin-trim`: 9.4, 8.3
 - `cooling`: 16, 15
 - `climate-cabin`: 7.4, 8.2

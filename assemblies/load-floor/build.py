@@ -347,7 +347,11 @@ def side_wall(geo, left):
         line = fillet([(x - 0.5, low), (x + 0.5, TOP + 10), (x + 9 + 3 * k, shelf - 40 - 20 * k), (min(x + 26 + 6 * k, edge), shelf), (max(edge + 4, out - 14), shelf + 7), (out, shelf + 30), (wall(1090, z, 60 if z > -1950 else 67), 1090)], [0, 30, 40 + 30 * k, 16 + 12 * k, 12, 24, 0], 7)
         run = np.concatenate([[0], np.cumsum([(b - a).length for a, b in zip(line, line[1:])])])
         at = np.linspace(0, run[-1], 46)
-        rows.append(list(zip(np.interp(at, run, [p.x for p in line]), np.interp(at, run, [p.y for p in line]))))
+        xs, ys = np.interp(at, run, [p.x for p in line]), np.interp(at, run, [p.y for p in line])
+        if z < -1780:
+            # Inside of the body's skin, which it came through behind the wheel, and of the tail lamp. The published 1,580 mm of width are here.
+            xs = [min(x, wall(y, z, 2.5 + 30 * ease((-2010 - z) / 40))) for x, y in zip(xs, ys)]
+        rows.append(list(zip(xs, ys)))
     verts = [C(x, y, leaned(y, z)) for z, row in zip(zs, rows) for x, y in row]
     n = len(rows[0])
     middle = lambda k, i: (leaned(rows[k][i][1], (zs[k] + zs[k + 1]) / 2), sum(rows[a][b][0] for a in (k, k + 1) for b in (i, i + 1)) / 4, rows[k][i][1])

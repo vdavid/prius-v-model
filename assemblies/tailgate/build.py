@@ -35,7 +35,7 @@ H = np.array(doors.HINGE['tailgate'], float)
 RIM, DEEP, LINING = size((42, 84, 101), 'guessed', 'depth behind the outer skin: the inner frame at its rim and in its field, and the lining')
 STRUT = size({'open': 615.5, 'stroke': 165.5, 'tube': 18.5, 'rod': 8}, 'published', 'gas strut: Stabilus, Magneti Marelli, and others')
 STUD = size([593, 1020, -2101], 'measured', 'the strut’s ball on the tailgate: its hole in a photo of this very part, ± 20, at the end where the strut’s lengths fit')
-FOOT_WAY = size([-36, 345, 289], 'measured', 'which way the strut goes up to its ball on the body: a photo of an open car, ± 30. Its closed length is published')
+FOOT_WAY = size([-46, 345, 289], 'measured', 'which way the strut goes up to its ball on the body: a photo of an open car has it 27 mm further in than the lower ball, ± 30. With 46 the strut is clear of the body all the way. Its closed length is published')
 HINGE_X = size(340, 'measured', 'hinges: half their distance, the same in two photos')
 LATCH = size([0, 746, -2163], 'guessed', 'where the lock holds the striker: its middle and height off a photo, ± 25')
 

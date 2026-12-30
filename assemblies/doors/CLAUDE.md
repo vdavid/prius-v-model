@@ -28,5 +28,7 @@ What's behind the outer panels of all four side doors: inner frame, window lifte
 - **Known overlaps, up to 8 mm**, are in `blender/overlaps.json` with their reasons: seals where they're pressed, strikers whose notch isn't cut out, and the front lifter's arms at the armrest.
 - **The rear inner handle is at z −485**, by a photo across the cabin. The frame's hole at −322 is for a small speaker, which the American car has there.
 - **The front lock's striker stands on the pillar's face**, and looks forward into the lock.
+- **The front lock's case stands outside of the window**, 19 mm further out than its latch would have it, and the harness runs below the lifter: the lowered glass takes all other room. By reason, no photo shows it.
+- **`window_frame`** is the sheet around each window that carries the seal. Without it, rain ran past the glass into the cabin.
 - **Impact beams**: only Toyota's word says that they're there. Their shape is by eye.
 - **Not here**: the sunshade can't be pulled out, no wiring, no key, and the outer handle's cover isn't a piece of its own.

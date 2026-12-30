@@ -204,11 +204,13 @@ def feet(geo):
 def strut_channels(geo):
     """The front wall of the channel for the tailgate's gas strut, from the frame of the opening out to the skin. It keeps rain from the roof's end out of the cabin."""
     rows = []
-    for a in ((588, 992, -2002), (582, 1040, -1975), (575, 1090, -1905), (565, 1141, -1841), (561, 1183, -1807), (550, 1232, -1766), (528, 1270, -1737), (486, 1300, -1724), (477, 1334, -1748), (462, 1375, -1757), (446, 1416, -1757), (446, 1486, -1757)):
-        u = float(U(a[2]))
+    for a in ((592, 912, -2056), (588, 950, -2032), (588, 992, -2002), (582, 1040, -1975), (575, 1090, -1905), (565, 1141, -1841), (561, 1183, -1807), (550, 1232, -1766), (528, 1270, -1737), (486, 1300, -1724), (477, 1334, -1748), (462, 1375, -1757), (446, 1416, -1757), (446, 1486, -1757)):
+        # In front of the tail lamp, which reaches in beside the channel.
+        z = a[2] + float(np.interp(a[1], [912, 992, 1060, 1185, 1230], [0, 0, 42, 40, 0]))
+        u = float(U(z))
         for _ in range(4):
             # The skin leans, so its place at that height is further in front.
-            u += float(ring(np.array([[u, min(a[1], 1500)]], float))[0][0][2]) - a[2]
+            u += float(ring(np.array([[u, min(a[1], 1500)]], float))[0][0][2]) - z
         out = lambda deep: (lambda p, n, *_: (p - n * deep)[0])(*ring(np.array([[u, min(a[1], 1500)]], float)))
         a, b = np.array(a, float), out(9)
         rows.append([a, a + (b - a) * 0.15 + [0, 0, 0.6 * (b - a)[2]], a + (b - a) * 0.5 + [0, 0, 0.5 * (b - a)[2] + 6], b, out(8) + [0, 0, 14]])
@@ -235,15 +237,15 @@ def quarters(geo):
     rear_door = rear_door[np.argsort(rear_door[:, 1])]
     front = lambda y: float(np.interp(y, rear_door[:, 1], rear_door[:, 0])) + 33
     window = lower[np.argsort(lower[:, 0])]
-    sill = lambda u: float(np.interp(u, *window.T)) - 16
+    sill = lambda u: float(np.interp(u, *window.T)) - 1
     end = window[-1]
     top = [[u, sill(u)] for u in np.linspace(front(1130) + 6, end[0] - 25, 12)]
     at_ = lambda z, y: [float(U(z)), y]
-    outline = np.array([[front(y), y] for y in (716, 800, 900, 1000, 1100)] + top + [[end[0] + 16, end[1] - 4], [end[0] + 16, end[1] + 20], at_(-1775, end[1] + 16), at_(-1782, 1200), at_(-1830, 1000), at_(-1925, 940), at_(-1945, 800), at_(-1945, 716)])
+    outline = np.array([[front(y), y] for y in (716, 800, 900, 1000, 1100)] + top + [[end[0] + 6, end[1] - 1], [end[0] + 6, end[1] + 20], at_(-1775, end[1] + 16), at_(-1782, 1200), at_(-1830, 1000), at_(-1840, 940), at_(-1836, 800), at_(-1836, 716)])
     depth = Along(lambda uv: -8 * np.clip((uv[:, 1] - 1160) / 60, 0, 1))
     both = []
     for hand in (1, -1):
-        holes = [oval(-1385, 965, 52, 70), oval(-1520, 1040, 40, 44), oval(-1800, 830, 60, 46), oval(-1300, 800, 34, 30)]
+        holes = [oval(-1385, 965, 52, 70), oval(-1520, 1040, 40, 44), oval(-1740, 830, 44, 40), oval(-1300, 800, 34, 30)]
         if hand > 0:
             # The filler's pipe goes in at the fuel flap.
             holes += [oval(-1598, 862, 84, 84), oval(-1750, 953, 34, 30)]
