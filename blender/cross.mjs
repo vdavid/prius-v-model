@@ -84,7 +84,7 @@ function outward(piece) {
 	return piece;
 }
 
-/** Every piece of these assemblies in the car's millimeters: `{ name, assembly, bolt, points, faces }`. The right side's names end in `@right`. */
+/** Every piece of these assemblies in the car's millimeters: `{ name, assembly, bolt, points, faces, materials: [{ name, from (in faces) }] }`. The right side's names end in `@right`. */
 export async function solids(names, joints = {}) {
 	const files = new Map();
 	for (const name of names) files.set(name, await open(join(root, 'assemblies', name, readdirSync(join(root, 'assemblies', name)).find((file) => file.endsWith('.glb')))));
@@ -131,6 +131,7 @@ export async function solids(names, joints = {}) {
 			const [at, indices, first] = [primitive.getAttribute('POSITION'), primitive.getIndices().getArray(), into.points.length / 3];
 			const flip = place.flip;
 			for (let k = 0; k < at.getCount(); k++) into.points.push(...place(at.getElement(k, []), primitive, k));
+			(into.materials ??= []).push({ name: primitive.getMaterial()?.getName() ?? '', from: into.faces.length });
 			for (let k = 0; k < indices.length; k += 3) into.faces.push(first + indices[k], first + indices[k + (flip ? 2 : 1)], first + indices[k + (flip ? 1 : 2)]);
 		}
 	};

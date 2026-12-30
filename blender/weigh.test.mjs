@@ -1,0 +1,60 @@
+/** The scale, tried on shapes whose weight is known. */
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { balance, believed, compared, hollow } from './weigh-report.mjs';
+import { bodies, weigh } from './weigh.mjs';
+
+const DATA = { materials: { steel: { density: 7.85, wall: 1, most: 8 }, paper: { density: 1, wall: 0.1 } }, published: [], car: { fluids: [] } };
+/** A box's skin. `inward`: seen from within. `without`: leaves out these of its six sides. */
+function box([x0, y0, z0], [x1, y1, z1], { inward = false, without = [] } = {}, material = 'steel') {
+	const points = [0, 1, 2, 3, 4, 5, 6, 7].flatMap((k) => [k & 1 ? x1 : x0, k & 2 ? y1 : y0, k & 4 ? z1 : z0]);
+	const quads = [[0, 4, 6, 2], [1, 3, 7, 5], [0, 1, 5, 4], [2, 6, 7, 3], [0, 2, 3, 1], [4, 5, 7, 6]].filter((_, k) => !without.includes(k));
+	return { points, faces: quads.flatMap(([a, b, c, d]) => (inward ? [a, c, b, a, d, c] : [a, b, c, a, c, d])), materials: [{ name: material, from: 0 }] };
+}
+function join(...shapes) {
+	const out = { points: [], faces: [], materials: [] };
+	for (const { points, faces, materials } of shapes) {
+		const base = out.points.length / 3;
+		out.materials.push(...materials.map(({ name, from }) => ({ name, from: from + out.faces.length })));
+		out.points.push(...points);
+		out.faces.push(...faces.map((i) => i + base));
+	}
+	return out;
+}
+const near = (is, should, by = 1e-6) => assert.ok(Math.abs(is - should) < by, `${is}, not ${should}`);
+
+test('a solid block weighs its volume, and its middle is in the middle', () => {
+	const one = weigh(box([1000, 0, 0], [1100, 100, 100]), {}, DATA);
+	near(one.kg, 7.85);
+	one.at.forEach((v, k) => near(v, [1050, 50, 50][k], 1e-3));
+	near(one.wall, 100 / 3);
+});
+test('a hollow block weighs its walls', () => near(weigh(join(box([0, 0, 0], [100, 100, 100]), box([2, 2, 2], [98, 98, 98], { inward: true })), {}, DATA).kg, ((1e6 - 96 ** 3) * 7.85) / 1e6));
+test('an open sheet weighs its area times the wall of its material', () => {
+	const one = weigh(box([0, 0, 0], [100, 100, 100], { without: [1, 2, 3, 4, 5] }), {}, DATA);
+	near(one.kg, 0.0785);
+	near(one.sheet, 0.0785);
+});
+test('a tube without ends is a sheet, a rod without one end is a rod', () => {
+	assert.equal(bodies(box([0, 0, 0], [100, 10, 10], { without: [0, 1] }))[0].closed, false);
+	const rod = bodies(box([0, 0, 0], [100, 10, 10], { without: [1] }))[0];
+	assert.equal(rod.closed, true);
+	near(rod.volume, 10000, 1e-3);
+});
+test("a label on a block doesn't change what the block is made of", () => near(weigh(join(box([0, 0, 0], [100, 100, 100], { without: [1] }), box([0, 0, 0], [100, 100, 100], { without: [0, 2, 3, 4, 5] }, 'paper')), {}, DATA).kg, 7.85));
+test('a block that should be a shell is found, and a shell is left alone', () => {
+	const block = weigh(box([0, 0, 0], [100, 100, 100]), {}, DATA);
+	near(hollow(block, DATA), (60000 * 7.85) / 1e6);
+	const shell = weigh(join(box([0, 0, 0], [100, 100, 100]), box([2, 2, 2], [98, 98, 98], { inward: true })), {}, DATA);
+	near(hollow(shell, DATA), shell.kg, 0.3);
+});
+test('published weights are per piece, and set the best guess', () => {
+	const piece = (name, x) => ({ name, assembly: 'a', bolt: false, ...weigh(box([x, 0, 0], [x + 20, 20, 20]), {}, DATA) });
+	const all = [piece('disc', 0), piece('disc@right', 100), piece('other', 50)];
+	const data = { ...DATA, published: [{ part: ['disc'], kg: [0.1, 0.12] }] };
+	const [one] = compared(all, data, new Map([['disc', { nodes: ['disc'], quantity: { value: 2 } }]]));
+	near(one.is, 0.0628);
+	near(one.off, 0.0628 - 0.1);
+	assert.equal(one.found.length, 2);
+	near(balance(believed(all, { ...data, published: [{ pieces: ['disc'], count: 2, kg: 0.5 }] })).at[0], 60, 1e-3);
+});

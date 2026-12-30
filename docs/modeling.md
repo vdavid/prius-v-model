@@ -184,6 +184,17 @@ This should end up as a working car. So:
 - **A hole's width** is good to half a cube. The place is where the way out is narrowest, so for a crack between two rooms it's in the wall, and not where one would see it drip.
 - **It fills, and doesn't flow**: no pressure, no speed, no air bubbles that move. With `--fill 0.3 --tilt 10,0` it shows where the surface stands when the car's nose is up by 10 degrees. `--video` films it for people, into `private/videos/`, about half a minute each.
 
+## Does it weigh what it should?
+
+`node blender/weigh.mjs` weighs the whole car in 12 seconds and writes [weights.md](weights.md): what's off from a published weight, and what's drawn solid. `--part front-hub` shows one part, body by body. **Look for your parts there after a build**: a muffler of 35 kg is a solid one.
+
+- **How it counts**: a closed body has a volume, and that times the density of its material is its weight. An open sheet has none, so it gets its area times a usual wall (`blender/weights.json`: 0.7 mm for painted steel, 2.2 to 2.8 mm for plastic). A body with one small opening counts as closed, one with two as a tube without thickness.
+- **How sure**: a closed part is as good as its shape, within a few percent. An open sheet is ± 30%, since we chose its wall. Two bodies that overlap within one part count twice there.
+- **A published weight** comes from makers and shops by Toyota number (`published` in `blender/weights.json`). Makers agree within 5 to 10%. Shops may weigh the box: they're 5 to 20% high, and a few are plainly wrong (a front hub of 0.64 kg).
+- **toyotapartsdeal.com has an `Item Weight` for about half of its Prius v parts**, on its pages by kind (`oem-2012-toyota-prius_v-exhaust_pipe.html`). It's in the page itself, so `curl` will do.
+- **Never thin a wall to hit a weight.** A wrong weight says to look for a room, a wall, or a material that you got wrong.
+- **A block that nobody opens** (a motor, a computer) may stay solid. Then its weight here means nothing.
+
 ## What to check in the renders
 
 - Closed, from three corners: slits, things that poke through, edges that float.
