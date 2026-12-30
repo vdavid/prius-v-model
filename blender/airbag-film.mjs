@@ -80,6 +80,12 @@ const dust = Object.entries(PUFFS).map(([id, at]) => ({ id, at, balls: Array.fro
 const glow = new T.MeshBasicMaterial({ color: '#c3adff', transparent: true, opacity: 0.8, depthTest: false, depthWrite: false }), marks = [];
 for (const name of ['wheel-airbag-bag', 'passenger-airbag-bag', 'knee-airbag-bag', 'front-seat-left-airbag-bag', 'front-seat-right-airbag-bag', 'curtain-airbag-bag-left', 'curtain-airbag-bag-right'])
 	car.getObjectByName(name)?.traverse((mesh) => { if (!mesh.isMesh) return; const one = new T.Mesh(mesh.geometry, glow); one.matrixAutoUpdate = false; one.matrix.copy(mesh.matrixWorld); one.renderOrder = 9; scene.add(one); marks.push(one); });
+// Black belts on black seats: the driver's is marked, as long as it's what the film is about.
+const webbing = [];
+for (const name of ['chest', 'lap', 'shoulder', 'upper', 'lower', 'low']) car.getObjectByName('front-belt-left-' + name)?.traverse((mesh) => mesh.isMesh && webbing.push([mesh, mesh.material]));
+car.traverse((mesh) => mesh.isSkinnedMesh && /front-belt-left/.test(mesh.name + mesh.parent?.name) && webbing.push([mesh, mesh.material]));
+const violet = new T.MeshStandardMaterial({ color: '#b9a2ff', roughness: 0.7, side: T.DoubleSide });
+window.belt = (on) => webbing.forEach(([mesh, own]) => (mesh.material = on ? violet : own));
 window.hide = (list) => { const test = new RegExp(list); car.traverse((one) => { if (one.name) one.visible = !test.test(one.name); }); };
 const flat = Object.assign(document.createElement('canvas'), { width: ${WIDE}, height: ${HIGH} }), pen = flat.getContext('2d');
 const wide = (text, size, weight) => { pen.font = weight + ' ' + size + 'px system-ui'; return pen.measureText(text).width; };
@@ -132,7 +138,7 @@ function belts(tight) {
 	for (const side of ['left', 'right']) given[`front-belt-${side}-pull`] = BUCKLED;
 	const values = follow(given);
 	for (const side of ['left', 'right']) {
-		values[`front-belt-${side}-lap-turn`] = 96 - 46 * tight;
+		values[`front-belt-${side}-lap-turn`] = 96 - 26 * tight;
 		values[`front-belt-${side}-upper-turn`] = 55 - 25 * tight;
 		values[`front-belt-${side}-lower-turn`] = 88 - 38 * tight;
 		values[`front-belt-${side}-reel-spool-turn`] -= 220 * tight;
@@ -140,11 +146,11 @@ function belts(tight) {
 	return poseOf(Object.fromEntries(Object.entries(values).filter(([id]) => id.startsWith('front-belt') && nodesOf(all.get(readId(id).name) ?? {}).length)), all);
 }
 
-const FAR = { front: { from: [-1.75, 1.72, -0.95], at: [0.02, 0.98, 0.42], fov: 40 }, side: { from: [1.95, 1.55, 1.15], at: [0.42, 1.0, -0.3], fov: 46 }, all: { from: [-2.6, 3.1, -2.9], at: [0, 0.85, -0.35], fov: 33 }, wheel: { from: [0.98, 1.36, -0.02], at: [0.36, 1.0, 0.5], fov: 44 }, seat: { from: [0.37, 1.27, -0.1], at: [0.37, 0.95, 0.9], fov: 62 } };
+const FAR = { belt: { from: [0.95, 1.4, 0.95], at: [0.36, 0.86, -0.02], fov: 40 }, front: { from: [-1.7, 1.75, -0.8], at: [0.02, 1.0, 0.5], fov: 36 }, side: { from: [1.95, 1.55, 1.15], at: [0.42, 1.0, -0.3], fov: 46 }, all: { from: [-2.6, 3.1, -2.9], at: [0, 0.85, -0.35], fov: 33 }, wheel: { from: [0.98, 1.36, -0.02], at: [0.36, 1.0, 0.5], fov: 44 }, seat: { from: [0.37, 1.27, -0.1], at: [0.37, 0.95, 0.9], fov: 62 } };
 /** Whatever stands between the camera and the bags. The shell is one piece, so it goes as a whole. */
 const OPEN = 'body-shell|curtain-airbag|^(look-)?(middle|front)-belt-(center|roof)|grip|coat-hook|roof-pad|glass-on-tailgate|rear-window';
 const HIDE = { front: `${OPEN}|(front|rear)-door.*-right|headlining|visor|lamp|pillar-.*-right|quarter-.*-right|front-pane-right|front-belt-right|middle-belt|glass-right|sill-plate.*right|kick-panel-right`, side: `${OPEN}|(front|rear)-door.*-left|headlining|visor|pillar-.*-left|quarter-.*-left|front-pane-left|middle-belt|sill-plate|front-belt-left-(reel|guide|adjuster)|room-lamp|map-lamp` };
-HIDE.all = `${HIDE.front}|windshield|(front|rear)-door`; HIDE.wheel = HIDE.side; HIDE.seat = '^$';
+HIDE.all = `${HIDE.front}|windshield|(front|rear)-door`; HIDE.wheel = HIDE.belt = HIDE.side; HIDE.seat = '^$';
 
 const spark = Object.fromEntries(['driver', 'passenger', 'knee', 'side', 'curtain'].map((id) => [id, 0]));
 const files = () => {
@@ -159,12 +165,65 @@ const files = () => {
 const since = (ids, t) => Object.fromEntries(ids.flatMap((id) => (t > spark[id.replace('-right', '')] ? [[id, t - spark[id.replace('-right', '')]]] : [])));
 const FRONT = ['driver', 'passenger', 'knee'], SIDE = ['side', 'curtain'];
 
-if (process.argv[2] === '--look') {
+const smooth = (t) => t * t * (3 - 2 * t);
+/** Seconds of film, from and to which ms, and what it says. `ids`: which bags open. */
+const STORY = [
+	{ view: 'all', s: 6.5, mark: true, en: ['Seven airbags', 'Folded away: driver, passenger, the driver’s knees, two in the seats, two above the windows'], hu: ['Hét légzsák', 'Összehajtva: a vezetőé, az utasé, egy a vezető térdénél, kettő az ülésekben, kettő az ablakok fölött'] },
+	{ view: 'belt', s: 3.5, ms: [0, 10], en: ['A hit from the front', 'Like 25 km/h into a wall. Sensors watch how fast the car loses speed'], hu: ['Ütközés elölről', 'Mintha 25 km/h-val falnak menne. Az érzékelők azt figyelik, milyen gyorsan lassul az autó'] },
+	{ view: 'belt', s: 4, ms: [10, 17], tight: true, en: ['The belts go first', 'A small charge winds in their slack. The airbags only help them'], hu: ['Először az övek', 'Egy kis töltet feltekeri, ami laza belőlük. A légzsák csak segít nekik'] },
+	{ view: 'front', s: 6.5, ms: [14, 30], ids: FRONT, en: ['The covers tear', 'Tablets burn in a steel can, and their gas unfolds the bag'], hu: ['Felszakadnak a burkolatok', 'Tabletták égnek el egy acéldobozban, és a gázuk kihajtja a zsákot'] },
+	{ view: 'front', s: 7, ms: [30, 62], ids: FRONT, en: ['Full in 30 milliseconds', 'The passenger’s starts later, since it’s farther away. A blink takes 100 or more'], hu: ['30 ezredmásodperc alatt tele', 'Az utasé később indul, mert messzebb van. Egy pislogás legalább 100'] },
+	{ view: 'wheel', s: 5, ms: [62, 260], ids: FRONT, en: ['And soft right away', 'Vents at the back let the gas out. That’s what makes it a cushion, and no ball'], hu: ['És rögtön puha', 'Hátul nyílások engedik ki a gázt. Ettől lesz párna, és nem labda'] },
+	{ view: 'seat', s: 5, ms: [260, 3800], ids: FRONT, en: ['Then it hangs down', 'So one can see again'], hu: ['Aztán lelóg', 'Így megint ki lehet látni'] },
+	{ view: 'side', s: 7.5, ms: [2, 30], ids: SIDE, en: ['A hit from the side', 'There’s only a hand’s width of room, so these are full in half the time'], hu: ['Ütközés oldalról', 'Itt csak tenyérnyi a hely, ezért ezek fele annyi idő alatt telnek meg'] },
+	{ view: 'side', s: 4.5, ms: [30, 3800], ids: SIDE, en: ['The curtain stays full', 'It has no vents, and reaches past the third row'], hu: ['A függöny tele marad', 'Nincs rajta nyílás, és a harmadik sor mögé ér'] },
+	{ view: 'all', s: 5, ms: [3800, 3900], ids: [...FRONT, ...SIDE, 'side-right', 'curtain-right'], en: ['Each opens only once', 'And only the ones that help: a hit from behind opens none'], hu: ['Mindegyik csak egyszer nyílik', 'És csak az, amelyik segít: hátulról jövő ütközésnél egyik sem'] }
+];
+const FOOT = { en: 'An illustration, no crash simulation. Times as published for ordinary cars, shapes and tear lines partly guessed', hu: 'Szemléltetés, nem ütközési szimuláció. Az idők átlagos autók közzétett adatai, az alakok és a szakadási vonalak részben becslések' };
+const slow = (rate) => +(1 / rate).toPrecision(2);
+const clock = (t, hu) => { const text = t < 1000 ? `${Math.floor(t)} ms` : `${(t / 1000).toFixed(1)} s`; return hu ? text.replace('.', ',') : text; };
+
+async function film() {
+	mkdirSync(videos, { recursive: true });
+	const names = ['airbags', 'airbags-hu'].map((name) => join(videos, `${name}.mp4`));
+	const makers = names.map((file) => { const maker = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-threads', '4', '-preset', 'medium', '-crf', '19', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', file], { stdio: ['pipe', 'inherit', 'inherit'] }); return { maker, done: once(maker, 'exit') }; });
+	let made = 0;
+	await withPage(page, files(), async (tab) => {
+		for (const { view, s, ms, ids = [], mark, tight, en, hu } of STORY) {
+			await tab.evaluate((one, on) => (window.hide(one), window.belt(on)), HIDE[view], view === 'belt');
+			const many = Math.round(s * FPS), { from, at, fov } = FAR[view];
+			for (let k = 0; k < many; k++) {
+				const by = k / many, range = ms && ms[1] / Math.max(ms[0], 1) > 8 && ms[1] > 1000;
+				// Milliseconds go by evenly, and seconds ever faster.
+				const t = ms ? (range ? ms[0] * (ms[1] / ms[0]) ** by : ms[0] + (ms[1] - ms[0]) * by) : 0;
+				const turn = (view === 'all' ? 0.5 : 0.07) * (by - 0.5), [x, z] = [from[0] - at[0], from[2] - at[2]];
+				const seen = view === 'seat' ? from : [at[0] + x * Math.cos(turn) + z * Math.sin(turn), from[1], at[2] - x * Math.sin(turn) + z * Math.cos(turn)];
+				const rate = ms ? ((ms[1] - ms[0]) / 1000 / s) * (range ? 0 : 1) : 0;
+				const texts = [en, hu].map(([title, line], n) => ({ title, line, clock: ms && !(view === 'all') ? clock(t, n) : '', small: rate ? (n ? `${slow(rate)}× lassítás` : `slowed down ${slow(rate)}×`) : range ? (n ? 'gyorsítva' : 'speeding up') : '', foot: FOOT[n ? 'hu' : 'en'] }));
+				const both = await tab.evaluate((one) => window.frame(one), { ms: since(ids, t), pose: belts(tight ? smooth(Math.min(by * 1.6, 1)) : t > 14 ? 1 : 0), view: { from: seen, at, fov }, mark: mark ? smooth(Math.min(by * 6, 1)) * (0.75 + 0.25 * Math.sin(by * 14)) : 0, texts });
+				for (const [n, { maker }] of makers.entries()) {
+					const jpg = Buffer.from(both[n], 'base64');
+					if (n === 1 && k === Math.floor(many * 0.7)) writeFileSync(join(out, `airbags-hu-${made}.jpg`), jpg);
+					if (!maker.stdin.write(jpg)) await once(maker.stdin, 'drain');
+				}
+			}
+			made++;
+		}
+	});
+	for (const [n, { maker, done }] of makers.entries()) {
+		maker.stdin.end();
+		if ((await done)[0]) throw new Error('ffmpeg failed');
+		console.log(`${names[n]}: ${STORY.reduce((sum, { s }) => sum + s, 0)} seconds`);
+	}
+}
+
+if (process.argv[2] !== '--look') await film();
+else {
 	const shots = process.argv.slice(3), list = [];
 	for (let k = 0; k < shots.length; k += 3) list.push(shots.slice(k, k + 3));
 	await withPage(page, files(), async (tab) => {
 		for (const [name, which, at] of list) {
-			await tab.evaluate((one) => window.hide(one), HIDE[name]);
+			await tab.evaluate((one, on) => (window.hide(one), window.belt(on)), HIDE[name], name === 'belt');
 			const ids = which === 'front' ? FRONT : which === 'side' ? SIDE : which === 'all' ? [...FRONT, ...SIDE, 'side-right', 'curtain-right'] : which.split('+');
 			const [jpg] = await tab.evaluate((one) => window.frame(one), { ms: since(ids, +at), pose: belts(1), view: FAR[name], mark: +at === 0 ? 1 : 0, texts: [{ title: name, line: '', clock: `${at} ms`, small: '', foot: '' }] });
 			writeFileSync(join(out, `look-${name}-${which}-${at}.jpg`), Buffer.from(jpg, 'base64'));
