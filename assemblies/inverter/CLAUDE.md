@@ -1,0 +1,16 @@
+# The inverter
+
+The inverter with everything bolted onto it: guard, lid, control socket, three orange cables, 12 V output, wire bundle, tray, and the hybrid system's coolant tank. `blender/make.sh inverter` builds `inverter.glb` (585 KB, 100,000 triangles) from `build.py`.
+
+- **Its frame** is the car's: meters, y up, front toward `+z`, the car's left `+x`. All bay assemblies share that, and [blender/bay.py](../../blender/bay.py).
+- **`INV` in `build.py`** is the inverter's own frame, tilted forward by 18 degrees. All its numbers are in there, as read off the views of the scan.
+- **Bolts stand under `mount-<name>` nodes**, so each turns around its own y.
+- **The coolant** is a node of its own (`inverter-coolant`), inside a tank that one can see through. An app can hide it, or lower it.
+
+## How sure it is
+
+- **The scanned inverter is G9200-47140, ours G9200-29015.** Photos of a used 29015 show the same casting, plus the plastic guard, which is here. No surface of the scan is in the model: bolts, ports, feet, and openings were read as places and diameters, good to 1 mm, and the shapes between them are drawn.
+- **Tank**: front, top, and cap from two photos with fitted cameras, ± 5. Depth and foot by proportions of used ones, ± 10.
+- **Orange cables**: the upper 20 cm from a photo of this car and the scan, ± 8. They end in the air, below what photos show. Which one goes to which motor is a guess.
+- **The tray is `rough`**: one photo of a used one, and its foot points. Its beam touches the feet's webs by up to 6 mm.
+- **Left out**: everything inside, the wires' clips, and the plug of the air conditioning's cable, whose round hole on the right is open here.

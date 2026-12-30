@@ -83,23 +83,5 @@
     "grade": "rough",
     "ours": "none",
     "checked": "From the sibling engine 2ZR-FE or 1ZR-FE: bore spacing, crank offset, and lean fit, but nobody compared this part with ours. Ours drives no belt, so the bosses for its tensioner and pumps likely differ"
-  },
-  "inverter": {
-    "part": "inverter-unit",
-    "model": "inverter",
-    "in": null,
-    "import": "openinverter-anders-inverter",
-    "files": ["ToyotaG9200-47140.stl"],
-    "turn": [
-      [0.22461, -0.70929, -0.66818],
-      [-0.97244, -0.20719, -0.10695],
-      [-0.06258, 0.67378, -0.73627]
-    ],
-    "move": [21.88637, 676.20535, 1478.95987],
-    "crumbs": 200,
-    "material": "aluminum-cast",
-    "grade": "sized",
-    "ours": "none",
-    "checked": "Number G9200-47140, ours is G9200-29015: photos of a used 29015 show the same casting, lid, ports, and feet. Against a phone scan of a Prius's bay, 11 bolts meet within 2 mm on average (the worst 3.5), and the scales agree within 0.03%"
   }
 }

@@ -69,6 +69,41 @@
 			"light": { "roughness": 0.6 },
 			"sure": { "color": "guessed", "surface": "guessed" }, "source": "no photo of this car's trim yet"
 		},
+		"plastic-tank": {
+			"for": "milky tanks that show their fluid: coolant, brake fluid, washer fluid",
+			"color": [0.78, 0.77, 0.7], "metalness": 0, "roughness": 0.42, "opacity": 0.5, "twoSided": true,
+			"sure": { "color": "photos", "surface": "guessed" }, "source": "engine-bay-photos: used tanks on a white table"
+		},
+		"plastic-gray": {
+			"for": "gray plugs, wiring clips, and the slotted tubes around wires",
+			"color": [0.17, 0.175, 0.18], "metalness": 0, "roughness": 0.5,
+			"sure": { "color": "photos", "surface": "guessed" }, "source": "engine-bay-photos: this car's own bay"
+		},
+		"fluid-coolant": {
+			"for": "Toyota's pink long life coolant, as it looks in a tank",
+			"color": [0.8, 0.1, 0.32], "metalness": 0, "roughness": 0.2,
+			"sure": { "color": "photos", "surface": "guessed" }, "source": "engine-bay-photos: this car's own bay"
+		},
+		"fluid-brake": {
+			"for": "brake fluid in its tank",
+			"color": [0.72, 0.55, 0.22], "metalness": 0, "roughness": 0.2,
+			"sure": { "color": "photos", "surface": "guessed" }, "source": "engine-bay-photos: this car's own bay"
+		},
+		"plastic-yellow": {
+			"for": "the dipstick's handle",
+			"color": [0.75, 0.4, 0.02], "metalness": 0, "roughness": 0.45,
+			"sure": { "color": "photos", "surface": "guessed" }, "source": "engine-bay-photos: two used dipsticks"
+		},
+		"foam": {
+			"for": "seals of black foam, felt, and the paper of an air filter's edge",
+			"color": [0.035, 0.035, 0.037], "metalness": 0, "roughness": 0.95,
+			"sure": { "color": "guessed", "surface": "guessed" }, "source": "no source yet"
+		},
+		"paper-filter": {
+			"for": "the folded paper of filters",
+			"color": [0.72, 0.66, 0.5], "metalness": 0, "roughness": 0.9,
+			"sure": { "color": "guessed", "surface": "guessed" }, "source": "no source yet"
+		},
 		"plastic-white": {
 			"for": "natural white nylon: low-voltage connectors, clips, a coolant tank",
 			"color": [0.72, 0.68, 0.57], "metalness": 0, "roughness": 0.45,

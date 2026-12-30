@@ -11,7 +11,8 @@
     "file": "ToyotaG9200-47140.stl",
     "kind": "real scan, 750,000 triangles, sharp enough to show seams and bolt heads",
     "shows": "The whole inverter from outside, with its bolts, hose ends, and a cut-off plug. Its covers have no thickness",
-    "used": true,
+    "used": false,
+    "why": "Our own version in assemblies/inverter took its place. It was read for sizes and places only",
     "sha256": "54cda88404a35305bfb58bbf870351aec7cd3fb43e1aba7cf72cb8bd7ed79e2c"
   },
   "grabcad-toyar-corolla-powertrain": {

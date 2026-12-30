@@ -669,26 +669,588 @@
       "id": "inverter",
       "name": "Inverter",
       "catalog_sections": ["8431"],
-      "status": "listed",
+      "status": "modeled",
       "parts": [
         {
           "id": "inverter-unit",
           "name": "Inverter with converter",
           "parent": "inverter",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G9200-29015", "source": "catalog"},
           "sizes": {
             "width": {"value": 416, "unit": "mm", "source": "inverter-scan", "basis": "measured", "why": "Across the car, with both hose ends, as it sits"},
             "height": {"value": 249, "unit": "mm", "source": "inverter-scan", "basis": "measured", "why": "As it sits, tilted forward"},
-            "depth": {"value": 297.5, "unit": "mm", "source": "inverter-scan", "basis": "measured", "why": "Along the car, with the plug at its rear, as it sits"}
+            "depth": {"value": 297.5, "unit": "mm", "source": "inverter-scan", "basis": "measured", "why": "Along the car, with the plug at its rear, as it sits"},
+            "lid_bolts_apart": {
+              "value": 299,
+              "unit": "mm",
+              "source": "inverter-scan scan-prius-under-bonnet",
+              "basis": "measured",
+              "why": "Between the outer bolts of the rear row, in both scans"
+            },
+            "coolant_port": {"value": 16.7, "unit": "mm", "source": "inverter-scan", "basis": "measured", "why": "Outer diameter"}
           },
           "facts": {"label": {"value": "G9200-28030", "source": "inverter-photos", "why": "On the unit of a 2020 Prius Plus, which the seller also lists as G9200-29015"}},
-          "accuracy": "none",
-          "missing": ["The plastic guard on its lid, which the scanned one lacks", "Its tray and feet in the car"]
+          "accuracy": "sized",
+          "missing": ["What’s inside: boards, coils, and the power module aren’t modeled"],
+          "nodes": ["inverter-housing", "inverter-cooler"],
+          "removal": {
+            "after": ["inverter-lid", "high-voltage-cable", "generator-cable", "motor-cable", "inverter-harness", "inverter-hose-connector", "inverter-power-output"],
+            "undo": ["inverter-tray-bolt"],
+            "out": [0, 0.35, 0.1],
+            "how": "No work for an owner: 650 V can stay in it for minutes after the car is off, even with the service plug out.",
+            "source": "reasoning catalog-drawings"
+          }
+        },
+        {
+          "id": "inverter-guard",
+          "name": "Black plastic guard on the inverter",
+          "parent": "inverter",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G9140-47010", "source": "catalog"},
+          "accuracy": "shaped",
+          "nodes": ["inverter-guard"],
+          "removal": {"out": [0, 0.1, 0.05], "how": "It clips on. Pull it up at the rear first.", "source": "reasoning inverter-photos"},
+          "missing": ["Its clips: hidden in every photo"]
+        },
+        {
+          "id": "inverter-lid",
+          "name": "Lid over the inverter’s cable ends",
+          "parent": "inverter",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G9022-47041", "source": "catalog"},
+          "accuracy": "sized",
+          "nodes": ["inverter-lid"],
+          "removal": {
+            "after": ["inverter-guard"],
+            "undo": ["inverter-lid-bolt"],
+            "out": [0, 0.12, 0.04],
+            "how": "No work for an owner: 650 V can stay in it for minutes after the car is off, even with the service plug out.",
+            "source": "reasoning catalog-drawings"
+          }
+        },
+        {
+          "id": "inverter-lid-bolt",
+          "name": "Bolt of the inverter’s lid",
+          "parent": "inverter",
+          "quantity": {"value": 9, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "91673-80622", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": [
+            "inverter-lid-bolt-1",
+            "inverter-lid-bolt-2",
+            "inverter-lid-bolt-3",
+            "inverter-lid-bolt-4",
+            "inverter-lid-bolt-5",
+            "inverter-lid-bolt-6",
+            "inverter-lid-bolt-7",
+            "inverter-lid-bolt-8",
+            "inverter-lid-bolt-9"
+          ],
+          "fastener": {"thread": "M6x1.0", "length_mm": 22, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "inverter-lid-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 7128, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 19.8 turns"},
+              "nodes": [
+                "inverter-lid-bolt-1",
+                "inverter-lid-bolt-2",
+                "inverter-lid-bolt-3",
+                "inverter-lid-bolt-4",
+                "inverter-lid-bolt-5",
+                "inverter-lid-bolt-6",
+                "inverter-lid-bolt-7",
+                "inverter-lid-bolt-8",
+                "inverter-lid-bolt-9"
+              ]
+            }
+          ],
+          "missing": ["The drawing says 90105-06331, whose shape nobody publishes: the library’s M6 flange bolt stands in"]
+        },
+        {
+          "id": "inverter-seam-bolt",
+          "name": "Bolt between the inverter’s two castings",
+          "parent": "inverter",
+          "quantity": {"value": 11, "source": "inverter-scan"},
+          "applies": {"value": "yes", "source": "inverter-scan inverter-photos", "why": "Counted in the scan and in photos of our number"},
+          "part_number": {"value": "91673-80622", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": [
+            "inverter-seam-bolt-1",
+            "inverter-seam-bolt-2",
+            "inverter-seam-bolt-3",
+            "inverter-seam-bolt-4",
+            "inverter-seam-bolt-5",
+            "inverter-seam-bolt-6",
+            "inverter-seam-bolt-7",
+            "inverter-seam-bolt-8",
+            "inverter-seam-bolt-9",
+            "inverter-seam-bolt-10",
+            "inverter-seam-bolt-11"
+          ],
+          "fastener": {"thread": "M6x1.0", "length_mm": 22, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "inverter-seam-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 7128, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 19.8 turns"},
+              "nodes": [
+                "inverter-seam-bolt-1",
+                "inverter-seam-bolt-2",
+                "inverter-seam-bolt-3",
+                "inverter-seam-bolt-4",
+                "inverter-seam-bolt-5",
+                "inverter-seam-bolt-6",
+                "inverter-seam-bolt-7",
+                "inverter-seam-bolt-8",
+                "inverter-seam-bolt-9",
+                "inverter-seam-bolt-10",
+                "inverter-seam-bolt-11"
+              ]
+            }
+          ],
+          "missing": ["Its part number: it isn’t sold apart"]
+        },
+        {
+          "id": "inverter-pan",
+          "name": "Pan under the inverter",
+          "parent": "inverter",
+          "quantity": {"value": 1, "source": "inverter-scan"},
+          "applies": {"value": "yes", "source": "inverter-photos", "why": "On the used inverter with our number"},
+          "accuracy": "sized",
+          "nodes": ["inverter-pan"],
+          "missing": ["It has no part number of its own"]
+        },
+        {
+          "id": "inverter-pan-bolt",
+          "name": "Bolt of the pan under the inverter",
+          "parent": "inverter",
+          "quantity": {"value": 10, "source": "inverter-scan"},
+          "applies": {"value": "yes", "source": "inverter-scan inverter-photos", "why": "Counted in the scan and in photos of our number"},
+          "part_number": {"value": "91673-80616", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": [
+            "inverter-pan-bolt-1",
+            "inverter-pan-bolt-2",
+            "inverter-pan-bolt-3",
+            "inverter-pan-bolt-4",
+            "inverter-pan-bolt-5",
+            "inverter-pan-bolt-6",
+            "inverter-pan-bolt-7",
+            "inverter-pan-bolt-8",
+            "inverter-pan-bolt-9",
+            "inverter-pan-bolt-10"
+          ],
+          "fastener": {"thread": "M6x1.0", "length_mm": 16, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "inverter-pan-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 5184, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 14.4 turns"},
+              "nodes": [
+                "inverter-pan-bolt-1",
+                "inverter-pan-bolt-2",
+                "inverter-pan-bolt-3",
+                "inverter-pan-bolt-4",
+                "inverter-pan-bolt-5",
+                "inverter-pan-bolt-6",
+                "inverter-pan-bolt-7",
+                "inverter-pan-bolt-8",
+                "inverter-pan-bolt-9",
+                "inverter-pan-bolt-10"
+              ]
+            }
+          ],
+          "missing": ["Its part number and length"]
+        },
+        {
+          "id": "inverter-front-bracket",
+          "name": "Plate on the inverter’s two front posts",
+          "parent": "inverter",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G9214-47060", "source": "catalog"},
+          "accuracy": "shaped",
+          "nodes": ["inverter-front-bracket"],
+          "removal": {"undo": ["inverter-front-bracket-bolt"], "out": [0, 0.08, 0.08], "how": "Two bolts.", "source": "reasoning catalog-drawings"}
+        },
+        {
+          "id": "inverter-front-bracket-bolt",
+          "name": "Bolt of the plate on the inverter’s front",
+          "parent": "inverter",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "91673-80622", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": ["inverter-front-bracket-bolt-1", "inverter-front-bracket-bolt-2"],
+          "fastener": {"thread": "M6x1.0", "length_mm": 22, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "inverter-front-bracket-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 7128, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 19.8 turns"},
+              "nodes": ["inverter-front-bracket-bolt-1", "inverter-front-bracket-bolt-2"]
+            }
+          ],
+          "missing": ["The drawing gives three of this bolt around here, and we see two"]
+        },
+        {
+          "id": "inverter-control-plug",
+          "name": "Socket for the inverter’s control wires",
+          "parent": "inverter",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G922L-47010", "source": "catalog"},
+          "accuracy": "sized",
+          "nodes": ["inverter-control-plug"],
+          "missing": ["Its pins: their number is made up"],
+          "removal": {
+            "after": ["inverter-control-connectors"],
+            "undo": ["inverter-control-plug-bolt"],
+            "out": [-0.08, 0, 0],
+            "how": "No work for an owner: 650 V can stay in it for minutes after the car is off, even with the service plug out.",
+            "source": "reasoning catalog-drawings"
+          }
+        },
+        {
+          "id": "inverter-control-plug-bolt",
+          "name": "Bolt of the control socket",
+          "parent": "inverter",
+          "quantity": {"value": 4, "source": "inverter-scan"},
+          "applies": {"value": "yes", "source": "inverter-scan inverter-photos", "why": "Counted in the scan and in photos of our number"},
+          "part_number": {"value": "91673-80622", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": ["inverter-control-plug-bolt-1", "inverter-control-plug-bolt-2", "inverter-control-plug-bolt-3", "inverter-control-plug-bolt-4"],
+          "fastener": {"thread": "M6x1.0", "length_mm": 22, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "inverter-control-plug-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 7128, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 19.8 turns"},
+              "nodes": ["inverter-control-plug-bolt-1", "inverter-control-plug-bolt-2", "inverter-control-plug-bolt-3", "inverter-control-plug-bolt-4"]
+            }
+          ],
+          "missing": ["Its part number"]
+        },
+        {
+          "id": "inverter-control-connectors",
+          "name": "Connectors of the inverter’s control wires",
+          "parent": "inverter",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Something has to go into the socket"},
+          "accuracy": "rough",
+          "nodes": ["inverter-control-connectors"],
+          "missing": ["No photo shows them"]
+        },
+        {
+          "id": "high-voltage-cable",
+          "name": "Orange cable from the hybrid battery to the inverter",
+          "parent": "inverter",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "82164-47161", "source": "catalog"},
+          "catalog_groups": ["82164"],
+          "accuracy": "shaped",
+          "nodes": ["high-voltage-cable"],
+          "removal": {
+            "after": ["inverter-lid"],
+            "undo": ["high-voltage-cable-bolt"],
+            "out": [0, 0.03, -0.12],
+            "how": "No work for an owner: 650 V can stay in it for minutes after the car is off, even with the service plug out.",
+            "source": "reasoning catalog-drawings"
+          },
+          "motion": [{"id": "high-voltage-cable-flex", "node": "high-voltage-cable", "joint": "flex", "to": "inverter-unit"}],
+          "missing": ["Its way down behind the engine: only the upper 20 cm show in photos. The rest to the battery isn’t modeled"]
+        },
+        {
+          "id": "high-voltage-cable-bolt",
+          "name": "Bolt of the orange cable’s plug",
+          "parent": "inverter",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "91673-80622", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": ["high-voltage-cable-bolt-1", "high-voltage-cable-bolt-2"],
+          "fastener": {"thread": "M6x1.0", "length_mm": 22, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "high-voltage-cable-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 7128, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 19.8 turns"},
+              "nodes": ["high-voltage-cable-bolt-1", "high-voltage-cable-bolt-2"]
+            }
+          ],
+          "missing": ["Its part number"]
+        },
+        {
+          "id": "generator-cable",
+          "name": "Orange cable from the inverter to the generator, MG1",
+          "parent": "inverter",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "this-car engine-bay-photos", "why": "Seen in a photo of this car"},
+          "accuracy": "shaped",
+          "nodes": ["generator-cable"],
+          "sizes": {"sleeve": {"value": 23, "unit": "mm", "source": "scan-prius-under-bonnet", "basis": "measured", "why": "Its orange sleeve"}},
+          "motion": [{"id": "generator-cable-flex", "node": "generator-cable", "joint": "flex", "to": "inverter-unit"}],
+          "removal": {
+            "after": ["inverter-lid"],
+            "undo": ["motor-cable-bolt"],
+            "out": [0, 0.03, -0.12],
+            "how": "No work for an owner: 650 V can stay in it for minutes after the car is off, even with the service plug out.",
+            "source": "reasoning catalog-drawings"
+          },
+          "missing": ["Which of the two is the generator’s: the inner one is a guess", "Its lower end, at the transaxle"]
+        },
+        {
+          "id": "motor-cable",
+          "name": "Orange cable from the inverter to the drive motor, MG2",
+          "parent": "inverter",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "this-car engine-bay-photos", "why": "Seen in a photo of this car"},
+          "accuracy": "shaped",
+          "nodes": ["motor-cable"],
+          "sizes": {"sleeve": {"value": 23, "unit": "mm", "source": "scan-prius-under-bonnet", "basis": "measured", "why": "Its orange sleeve"}},
+          "motion": [{"id": "motor-cable-flex", "node": "motor-cable", "joint": "flex", "to": "inverter-unit"}],
+          "removal": {
+            "after": ["inverter-lid"],
+            "undo": ["motor-cable-bolt"],
+            "out": [0, 0.03, -0.12],
+            "how": "No work for an owner: 650 V can stay in it for minutes after the car is off, even with the service plug out.",
+            "source": "reasoning catalog-drawings"
+          },
+          "missing": ["Which of the two is the motor’s: the outer one is a guess", "Its lower end, at the transaxle"]
+        },
+        {
+          "id": "motor-cable-bolt",
+          "name": "Bolt of the two orange motor cables’ shoes",
+          "parent": "inverter",
+          "quantity": {"value": 4, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "91673-80622", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": ["motor-cable-bolt-1", "motor-cable-bolt-2", "motor-cable-bolt-3", "motor-cable-bolt-4"],
+          "fastener": {"thread": "M6x1.0", "length_mm": 22, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "motor-cable-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 7128, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 19.8 turns"},
+              "nodes": ["motor-cable-bolt-1", "motor-cable-bolt-2", "motor-cable-bolt-3", "motor-cable-bolt-4"]
+            }
+          ],
+          "missing": ["Its part number: the drawing sends to the transaxle’s"]
+        },
+        {
+          "id": "inverter-power-output",
+          "name": "Plug of the inverter’s 12 V output",
+          "parent": "inverter",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "82112-47030", "source": "catalog"},
+          "catalog_groups": ["82112"],
+          "accuracy": "rough",
+          "nodes": ["inverter-power-output"],
+          "missing": ["Where its cable goes"],
+          "removal": {
+            "out": [0, 0, -0.1],
+            "how": "No work for an owner: 650 V can stay in it for minutes after the car is off, even with the service plug out.",
+            "source": "reasoning catalog-drawings"
+          }
+        },
+        {
+          "id": "inverter-harness",
+          "name": "Black bundle of wires along the inverter’s rear edge",
+          "parent": "inverter",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "this-car catalog", "why": "Seen in a photo of this car. The number is the one for cold areas"},
+          "part_number": {"value": "82111-47W40", "source": "catalog"},
+          "catalog_groups": ["82111"],
+          "accuracy": "shaped",
+          "nodes": ["inverter-harness"],
+          "sizes": {"diameter": {"value": 24, "unit": "mm", "source": "engine-bay-photos scan-prius-under-bonnet", "basis": "fitted", "why": "± 2"}},
+          "motion": [{"id": "inverter-harness-flex", "node": "inverter-harness", "joint": "flex", "to": "inverter-unit"}],
+          "missing": ["Only the piece on the inverter. The rest of the engine room’s wiring isn’t modeled"]
+        },
+        {
+          "id": "inverter-harness-guard",
+          "name": "Plastic guard for the wires at the inverter’s right side",
+          "parent": "inverter",
+          "quantity": {"value": 1, "source": "engine-bay-photos"},
+          "applies": {"value": "yes", "source": "this-car engine-bay-photos", "why": "Seen in a photo of this car"},
+          "accuracy": "rough",
+          "nodes": ["inverter-harness-guard"],
+          "missing": ["Its part number"]
+        },
+        {
+          "id": "inverter-tray",
+          "name": "Steel tray that carries the inverter and its coolant tank",
+          "parent": "inverter",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G9110-47030", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["inverter-tray"],
+          "missing": ["Its shape: one photo of a used one, and it isn’t fitted", "Where it’s bolted to the body"],
+          "removal": {
+            "after": ["inverter-unit", "inverter-coolant-tank"],
+            "out": [0, 0.2, 0],
+            "how": "It stays in the car unless the transaxle comes out.",
+            "source": "reasoning catalog-drawings"
+          }
+        },
+        {
+          "id": "inverter-tray-bolt",
+          "name": "Bolt of the inverter’s three feet",
+          "parent": "inverter",
+          "quantity": {"value": 3, "source": "inverter-scan"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "91671-80820", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": ["inverter-tray-bolt-1", "inverter-tray-bolt-2", "inverter-tray-bolt-3"],
+          "fastener": {"thread": "M8x1.25", "length_mm": 20, "wrench_mm": 12, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "inverter-tray-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.25, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 5184, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 14.4 turns"},
+              "nodes": ["inverter-tray-bolt-1", "inverter-tray-bolt-2", "inverter-tray-bolt-3"]
+            }
+          ],
+          "missing": ["The drawing gives 91673-80622 for the feet. An M8 fits their 9 mm holes better, so one of the two is misread"]
         }
       ]
     },
-    {"id": "inverter-cooling", "name": "Inverter cooling", "catalog_sections": ["8432"], "status": "skeleton"}
+    {
+      "id": "inverter-cooling",
+      "name": "Inverter cooling",
+      "catalog_sections": ["8432"],
+      "status": "listed",
+      "parts": [
+        {
+          "id": "inverter-coolant-tank",
+          "name": "Coolant tank of the hybrid system",
+          "parent": "inverter-cooling",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G92A0-47011", "source": "catalog"},
+          "accuracy": "shaped",
+          "nodes": ["inverter-coolant-tank", "inverter-coolant"],
+          "sizes": {
+            "width": {"value": 118, "unit": "mm", "source": "engine-bay-photos scan-prius-under-bonnet", "basis": "fitted", "why": "± 5"},
+            "neck_to_car_middle": {"value": 345, "unit": "mm", "source": "engine-bay-photos scan-prius-under-bonnet", "basis": "fitted", "why": "± 5"}
+          },
+          "facts": {
+            "level_mark_full": {"value": "F, 98 mm above the foot", "source": "engine-bay-photos", "basis": "estimated", "why": "By eye"},
+            "level_mark_low": {"value": "L, 60 mm above the foot", "source": "engine-bay-photos", "basis": "estimated", "why": "By eye"}
+          },
+          "removal": {
+            "undo": ["inverter-tank-bolt", "inverter-tank-foot-bolt"],
+            "out": [0, 0.2, 0],
+            "how": "Drain it first. Two bolts and two hoses.",
+            "source": "reasoning catalog-drawings"
+          },
+          "missing": ["Its rear and its foot: seen on used ones only"]
+        },
+        {
+          "id": "inverter-coolant-cap",
+          "name": "Cap of the hybrid system’s coolant tank",
+          "parent": "inverter-cooling",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16475-28140", "source": "catalog"},
+          "accuracy": "shaped",
+          "nodes": ["inverter-coolant-cap"],
+          "sizes": {"diameter": {"value": 46, "unit": "mm", "source": "scan-prius-under-bonnet", "basis": "measured"}},
+          "facts": {"opens_at": {"value": 108, "unit": "kPa", "source": "engine-bay-photos", "basis": "published", "why": "Printed on this car’s cap"}},
+          "motion": [
+            {
+              "id": "inverter-coolant-cap-screw",
+              "joint": "screw",
+              "to": "inverter-coolant-tank",
+              "axis": {"value": [0, 1, 0], "source": "engine-bay-photos", "basis": "estimated", "why": "Its neck stands upright in both photos"},
+              "pitch_mm": {"value": 4, "source": "reasoning", "basis": "estimated", "why": "A coarse thread. Right-hand, by its look"},
+              "limits": {"min": 0, "max": 450, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 1.2 turns"},
+              "node": "inverter-coolant-cap"
+            }
+          ],
+          "removal": {"out": [0, 0.08, 0], "how": "Only when the system is cold: it’s under pressure when warm.", "source": "rm-inverter-coolant"}
+        },
+        {
+          "id": "inverter-tank-bolt",
+          "name": "Front bolt of the hybrid system’s coolant tank",
+          "parent": "inverter-cooling",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "91673-80622", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": ["inverter-tank-bolt"],
+          "fastener": {"thread": "M6x1.0", "length_mm": 22, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "inverter-tank-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 7128, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 19.8 turns"},
+              "node": "inverter-tank-bolt"
+            }
+          ]
+        },
+        {
+          "id": "inverter-tank-foot-bolt",
+          "name": "Rear bolt of the hybrid system’s coolant tank",
+          "parent": "inverter-cooling",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "part_number": {"value": "91673-80622", "source": "catalog-drawings"},
+          "accuracy": "sized",
+          "nodes": ["inverter-tank-foot-bolt"],
+          "fastener": {"thread": "M6x1.0", "length_mm": 22, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "inverter-tank-foot-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.0, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 7128, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 19.8 turns"},
+              "node": "inverter-tank-foot-bolt"
+            }
+          ]
+        },
+        {
+          "id": "inverter-hose-connector",
+          "name": "Quick connector of a hose on the inverter",
+          "parent": "inverter-cooling",
+          "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G922K-47011", "source": "catalog"},
+          "accuracy": "rough",
+          "nodes": ["inverter-hose-connector-right", "inverter-hose-connector-left"],
+          "missing": ["Its catch, and which way it points"],
+          "removal": {"out": [-0.05, 0, 0], "how": "Squeeze its white catch, and pull. Coolant runs out.", "source": "reasoning catalog-drawings"}
+        }
+      ]
+    }
   ]
 }

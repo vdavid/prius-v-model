@@ -148,5 +148,10 @@
     "title": "Toyota Technical Review 57-1, July 2010: Hybrid Technologies in the Third Generation Prius",
     "url": "https://global.toyota/pages/global_toyota/mobility/technology/toyota-technical-review/TTR_Vol57-1_E.pdf",
     "note": "PDF pages 12 to 19. Toyota’s own count of the reduction’s teeth"
+  },
+  "engine-bay-photos": {
+    "title": "Photos of this car’s engine bay, of a US Prius v’s, and of used parts sold by this car’s numbers",
+    "url": "https://wildsau.ca/2012/06/2012-toyota-prius-v/",
+    "note": "Two photos of the bay with fitted cameras (assemblies/spark-plug-area), so what shows in both has a place within 5 to 10 mm. Each part’s photos are listed in private/photos/<assembly>/sources.txt."
   }
 }

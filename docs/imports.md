@@ -30,7 +30,7 @@ CAD files and scans by others, how they get into the model, and how the repo sta
 
 ## What we have
 
-- **Inverter**: a laser scan by Anders, `sized`. The scanned one is G9200-47140, ours G9200-29015. Six photos of a used 29015 show the same casting. In the engine bay's scan it meets 11 bolts within 2 mm on average (the worst 3.5), and the two scales agree within 0.03%. So it also gives the inverter's height and place: [inverter.md](measurements/inverter.md).
+- **Inverter**: a laser scan by Anders, `sized`. Not used as a shape anymore: [assemblies/inverter](../assemblies/inverter/CLAUDE.md) is our own full version, drawn from sizes and places read off it. The scanned one is G9200-47140, ours G9200-29015. Six photos of a used 29015 show the same casting. In the engine bay's scan it meets 11 bolts within 2 mm on average (the worst 3.5), and the two scales agree within 0.03%. So it also gives the inverter's height and place: [inverter.md](measurements/inverter.md).
 - **Lower oil pan**: from TOYAR's Corolla, `sized`. The same part number as ours, and a shop's sizes agree within 0.2 mm in length and width. It has no bolt holes.
 - **Head, block, lower crankcase, timing cover**: from the same file, `rough`. They're the sibling engine's, so ours may differ in places. Their numbers are in [engine.md](measurements/engine.md). Closed on the inside.
 - **More in that file, not used**: head cover (ours follows photos of our own number), intake manifold, alternator, compressor, pumps with a belt, manual gearbox. The hybrid has others, or none.
