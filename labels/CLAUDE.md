@@ -29,6 +29,6 @@ The license plate's letters are traced: `assemblies/license-plates/trace.py` lay
 
 ## Not drawn yet
 
-No photo or text found: child lock label (69339-33040), fuel label (74559-11030), the outlets' notes (85539-60020), the tires' and brake discs' lettering, glass stamps, belt tags, and the 12 V battery's label. **This car's own fan label, battery location label (missing here), and the warning on the radiator's cover show in `private/photos/labels/this-car-*.png`**: redraw them from there. The fuse box label still needs a photo by the owner.
+No photo or text found: child lock label (69339-33040), fuel label (74559-11030), the outlets' notes (85539-60020), the tires' and brake discs' lettering, glass stamps, belt tags, and the 12 V battery's label. **This car's own battery location label shows in `private/photos/labels/this-car-battery-location.png`**: redraw it from there. The two on the radiator's cover came from system fonts for some characters: our cut fonts lack them. The fuse box label still needs a photo by the owner.
 
 The marks and texts belong to Toyota and the parts' makers: [CREDITS.md](../CREDITS.md).
