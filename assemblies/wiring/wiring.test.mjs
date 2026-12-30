@@ -9,7 +9,7 @@ const box = (name) => { const { min, max } = bounds(name); return { min: min.map
 
 test('every node is a listed part', () => {
 	const listed = new Set(JSON.parse(readFileSync(join(import.meta.dirname, '../../parts/electrics.json'), 'utf8')).assemblies.flatMap(({ parts = [] }) => parts.flatMap(({ nodes: names = [] }) => names)));
-	for (const [name] of nodes) if (name && name !== 'wiring') assert.ok(listed.has(name), name);
+	for (const [name] of nodes) if (name && name !== 'wiring' && !/^wiring-(on-|right-side)/.test(name)) assert.ok(listed.has(name), name);
 });
 
 const routes = JSON.parse(readFileSync(join(import.meta.dirname, 'routes.json'), 'utf8'));

@@ -225,7 +225,22 @@ def inner_frame(d):
         Step(poly([(z0 - 170, 420), (z0 - 170, 640), (z0 - 215, 640), (z0 - 215, 420)]), -10, 9, 12),
     ]
     field, holes = Relief(8, *steps), holes_of(d)
-    geo = relief(Geo(), ring, PAINT, d.inset(6, 7, -3), field, 1.0, holes=holes, grid=18, corner=14, hem=5)
+    rim = even(d.inset(6, 7, -3), 6, True)
+    drains = np.array([level(on('door-sill') if d.front else on('door-rear'), z) for z in outside.DRAINS[d.name]])
+    dry = lambda uv, far: np.min(np.linalg.norm(uv[:, None] - drains[None], axis=2), 1) > far
+    # Cut back where the outer skin's fold has its slots.
+    rim[~dry(rim, 17), 1] += 22
+    geo = relief(Geo(), ring, PAINT, rim, field, 1.0, holes=holes, grid=18, corner=4, hem=5)
+    # Glue and sealer in the fold, all around but at the slots.
+    line = even(moved(ring, even(d.outline, 9, True), 9.5), 9, True)
+    line = line[(line[:, 1] < belt(line) - 24)]
+    start = int(np.argmax(np.linalg.norm(np.roll(line, -1, 0) - line, axis=1)))
+    line = np.roll(line, -start - 1, 0)
+    good = dry(line, 21)
+    ends = np.flatnonzero(np.diff(np.r_[False, good, False].astype(int)))
+    for a, b in zip(ends[::2], ends[1::2]):
+        if b - a > 3:
+            tube(geo, 'rubber', [car(q) for q in ring(line[a:b], -9.4)[0]], 1.9, step=9, n=8)
     # The big holes have a small wall, or the sheet would flutter and tear there.
     for hole in holes[: 3]:
         line = even(rounded(clean(hole), 6), 9, True)

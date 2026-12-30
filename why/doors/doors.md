@@ -20,6 +20,13 @@ The painted skin: it closes the side, and spreads a push from outside into the f
 - **Bowl behind the handle**: room for fingers, also in gloves. (likely; in the model)
 - **Soft pads glued to its inside**: they stop the skin from ringing like a drum when the door shuts. (likely; missing)
 
+## `front-door-impact-beam`, `rear-door-impact-beam`
+
+It keeps a car that hits the door out of the cabin, and leads its push into the pillars. (known: toyota-eu-prius-plus-chassis)
+
+- **Compared, standard**: Every car's side doors have one, and nobody ever sees it. (likely)
+- **Pressed as a hat**: a folded strip bends much less than a flat one of the same weight. (likely; in the model)
+
 ## `front-door-inner-frame`, `rear-door-inner-frame`
 
 The door's skeleton. The hinges, the lock, the lifter, the speaker, and the lining all hang on it. (likely)

@@ -28,14 +28,14 @@ from skin import car, even, moved, rounded  # noqa: E402
 SEEN, PAINT, ZINC, BLACK, GRAIN, STEEL, V = doors.SEEN, doors.PAINT, doors.ZINC, doors.BLACK, doors.GRAIN, doors.STEEL, doors.V
 bar, shift, turn = doors.bar, doors.shift, doors.turn
 # What presses on another part, or is bolted to it.
-MEANT = [('tailgate-hinge', 'tailgate-hinge'), ('tailgate-hinge', 'tailgate-inner-frame'), ('tailgate-inner-frame', 'tailgate-stop'), ('tailgate-inner-frame', 'tailgate-weight'), ('tailgate-inner-frame', 'tailgate-strut-stud'), ('look-tailgate-strut', 'tailgate-strut-stud'), ('look-tailgate-strut-rod', 'tailgate-strut-bracket'), ('look-tailgate-strut-left', 'look-tailgate-strut-rod-left'), ('look-tailgate-strut-right', 'look-tailgate-strut-rod-right'), ('tailgate-lock', 'look-tailgate-lock'), ('tailgate-lock', 'tailgate-striker'), ('look-tailgate-opener', 'tailgate-garnish'), ('tailgate-seal', 'tailgate-inner-frame'), ('tailgate-seal', 'tailgate-lining'), ('tailgate-seal', 'tailgate-sill-plate'), ('tailgate-striker', 'tailgate-sill-plate'), ('tailgate-lining-lid', 'tailgate-lining'), ('tailgate-inner-frame', 'tailgate-sill-plate'), ('tailgate-garnish-side', 'tailgate-inner-frame'), ('tailgate-garnish-side', 'rear-window')]
+MEANT = [('tailgate-hinge', 'tailgate-hinge'), ('tailgate-hinge', 'tailgate-inner-frame'), ('tailgate-inner-frame', 'tailgate-stop'), ('tailgate-inner-frame', 'tailgate-weight'), ('tailgate-inner-frame', 'tailgate-strut-stud'), ('look-tailgate-strut', 'tailgate-strut-stud'), ('look-tailgate-strut-rod', 'tailgate-strut-bracket'), ('look-tailgate-strut-left', 'look-tailgate-strut-rod-left'), ('look-tailgate-strut-right', 'look-tailgate-strut-rod-right'), ('tailgate-lock', 'look-tailgate-lock'), ('tailgate-lock', 'tailgate-striker'), ('look-tailgate-opener', 'tailgate-garnish'), ('tailgate-seal', 'tailgate-inner-frame'), ('tailgate-seal', 'tailgate-lining'), ('tailgate-seal', 'tailgate-sill-plate'), ('tailgate-striker', 'tailgate-sill-plate'), ('tailgate-lining-lid', 'tailgate-lining'), ('tailgate-inner-frame', 'tailgate-sill-plate'), ('tailgate-garnish-side', 'tailgate-inner-frame'), ('tailgate-garnish-side', 'rear-window'), ('tailgate-seal', 'tailgate-garnish')]
 MOTION = {}
 H = np.array(doors.HINGE['tailgate'], float)
 
 RIM, DEEP, LINING = size((42, 84, 101), 'guessed', 'depth behind the outer skin: the inner frame at its rim and in its field, and the lining')
 STRUT = size({'open': 615.5, 'stroke': 165.5, 'tube': 18.5, 'rod': 8}, 'published', 'gas strut: Stabilus, Magneti Marelli, and others')
 STUD = size([596, 1020, -2105], 'measured', 'the strut’s ball on the tailgate: its hole in a photo of this very part, ± 20, at the end where the strut’s lengths fit')
-FOOT_WAY = size([-16, 345, 289], 'measured', 'which way the strut goes up to its ball on the body: a photo of an open car, ± 30. Its closed length is published')
+FOOT_WAY = size([-27, 345, 289], 'measured', 'which way the strut goes up to its ball on the body: a photo of an open car, ± 30. Its closed length is published')
 HINGE_X = size(340, 'measured', 'hinges: half their distance, the same in two photos')
 LATCH = size([0, 746, -2182], 'guessed', 'where the lock holds the striker: its middle and height off a photo, ± 25')
 
@@ -51,20 +51,20 @@ def outline():
     return line
 
 
-def drawn_in(half, by, start, more=lambda v: 0.0):
+def drawn_in(half, by, start, more=lambda v, u: 0.0):
     """
     Half an outline moved `by` mm into itself, but for its side on the car's middle, where both halves meet. It starts at the end near the
     height `start`.
     """
     half = even(np.asarray(half, float), 12, True)
-    line = calm(moved(gate, half, by + np.reshape(more(half[:, 1]) * np.ones(len(half)), (-1, 1)))[half[:, 0] > 1])
+    line = calm(moved(gate, half, by + np.reshape(more(half[:, 1], half[:, 0]) * np.ones(len(half)), (-1, 1)))[half[:, 0] > 1])
     line = np.roll(line, -int(np.argmin(np.hypot(line[:, 0], line[:, 1] - start))), 0)
     if line[1, 0] < line[0, 0]:
         line = np.roll(line[::-1], 1, 0)
     return clean(np.vstack([[0, line[0, 1]], line, [0, line[-1, 1]]]))
 
 
-def inset(by, more=lambda v: 0.0):
+def inset(by, more=lambda v, u: 0.0):
     return drawn_in(outline(), by, 654, more)
 
 
@@ -85,12 +85,13 @@ def inner_frame():
     middle = np.array([[0, 806], [60, 804], [98, 830], [112, 905], [90, 948], [0, 955]], float)
     steps = [
         Step(whole(inset(10)), RIM - 8, 14, 0),
-        Step(whole(inset(70)), DEEP - RIM, 20, 0),
-        # Around the window it comes up to the glass.
-        Step(whole(grown(WINDOW, 62)), 26 - DEEP, 30, 0),
+        Step(whole(inset(72, lambda v, u: 28 * gutter(v) * np.clip((u - 440) / 60, 0, 1))), DEEP - RIM, 20, 0),
         Step(whole(np.array([[0, 1005], [250, 1000], [262, 1020], [250, 1062], [0, 1068]], float)), -28, 12, 16),
         Step(np.array([[120, 990], [430, 830], [455, 860], [180, 1010]], float), -14, 10, 10),
     ]
+    # Around the window it comes up to the glass.
+    before, around_ = Relief(8, *steps[:2]), Step(whole(grown(WINDOW, 14)), 0, 1, 0)
+    steps.insert(2, doors.Along(lambda uv: np.minimum(0, 28 + 1.6 * np.clip(-around_.far(uv), 0, None) - before(uv))))
     slot = np.array([[0, 690], [66, 690], [66, 792], [0, 792]], float)
     holes = [grown(WINDOW, 2), SEEN['tailgate hole-left'][:, :2], middle, slot]
     geo = relief(Geo(), gate, PAINT, inset(5), Relief(8, *steps), 1.0, holes=holes, grid=18, corner=10, mirror=True, hem=5)
@@ -228,11 +229,11 @@ def lock():
 
 def rubber():
     """The seal around the body's opening, and the stops that the tailgate rests on."""
-    p = gate(even(rounded(inset(30, lambda v: 13 * np.clip((v - 740) / 60, 0, 1) + 26 * gutter(v) * (v < 1420)), 60, axis=0.0), 14), -67)[0]
+    p = gate(even(rounded(inset(33, lambda v, u: 25 * np.clip((v - 740) / 60, 0, 1) + 26 * gutter(v) * np.clip((u - 440) / 60, 0, 1)), 60, axis=0.0), 14), -49.5)[0]
     p = p[: len(p)]
     loop = [car(q) for q in p] + [car(q * [-1, 1, 1]) for q in p[::-1] if q[0] > 1]
-    node('tailgate-seal', 'tailgate-on-body', car([0, 1000, -2150]), tube(Geo(), 'rubber', [*loop, loop[0]], 8, step=14, n=12))
-    for name, one, r, long_ in (('upper', SEEN['tailgate buffers-high'][0], 13, 16), ('lower', SEEN['tailgate buffers-low'][0] + [-25, 26, 0], 11, 18)):
+    node('tailgate-seal', 'tailgate-on-body', car([0, 1000, -2150]), tube(Geo(), 'rubber', [*loop, loop[0]], 11.5, step=14, n=12))
+    for name, one, r, long_ in (('upper', SEEN['tailgate buffers-high'][0], 13, 16), ('lower', SEEN['tailgate buffers-low'][0] + [-25, 14, 0], 11, 18)):
         q, n, *_ = gate(np.array([one[:2]]), -RIM - 2)
         for hand, s in (('left', 1), ('right', -1)):
             a, b = q[0] * [s, 1, 1], -n[0] * [s, 1, 1]
@@ -280,8 +281,8 @@ def lining():
     geo.put(inside_, Matrix.Identity(4))
     node('tailgate-grip', 'tailgate-lining', rows[0][0], geo)
     # The light gray frame around the window: one piece above it, one at each side.
-    out, hole = inset(62, lambda v: 26 * gutter(v)), grown(WINDOW, 6)
-    field = Relief(50, Step(whole(inset(64, lambda v: 26 * gutter(v))), LINING - 58, 26, 0), Step(whole(grown(WINDOW, 34)), -(LINING - 34), 24, 0))
+    out, hole = inset(78, lambda v, u: 22 * gutter(v) * np.clip((u - 440) / 60, 0, 1)), grown(WINDOW, 6)
+    field = Relief(50, Step(whole(inset(80, lambda v, u: 22 * gutter(v) * np.clip((u - 440) / 60, 0, 1))), LINING - 58, 26, 0), Step(whole(grown(WINDOW, 34)), -(LINING - 34), 24, 0))
     high = lambda line: line[(line[:, 0] <= 372) & (line[:, 1] > 1300)]
     beside = lambda line: line[((line[:, 0] > 376) & (line[:, 1] > 1300)) | ((line[:, 1] <= 1300) & (line[:, 1] > 1172))]
     top, low = high(out), high(hole)

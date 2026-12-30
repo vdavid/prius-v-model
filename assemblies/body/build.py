@@ -193,11 +193,11 @@ def lids():
     tail()
 
 
-PROP = size({'foot': [-684, 746, 1772], 'rests': [0, 0.4646, -0.8855], 'long': 549, 'hood': 42}, 'measured', 'the hood’s rod: beside the coolant tank on the car’s right, in a photo by Toyota UK, ± 30. Its length follows from how far the hood opens')
+PROP = size({'foot': [-684, 775, 1742], 'rests': [0.871, 0.150, 0.467], 'long': 549, 'hood': 42}, 'measured', 'the hood’s rod: its foot in front of the coolant tank, and its end beside the hood’s lock, in a photo of this car’s bay, ± 30')
 
 
 def prop():
-    """A thin rod that stands under the open hood, and lies on the right apron when it's shut."""
+    """A thin rod that stands under the open hood, and lies across the front of the bay when it's shut."""
     foot, rests = np.array(PROP['foot'], float), np.array(PROP['rests'], float)
     hinge, t = np.array(HINGE['hood'], float), math.radians(PROP['hood'])
     # The place on the hood's inner sheet that is as far from the foot as the rod is long, once the hood is open.
@@ -397,35 +397,9 @@ def small():
     node('antenna-fin', 'body', car(foot), geo)
     emblem('front-emblem', 'body', ring, [0, 723], 80, 55, 12)
     emblem('rear-emblem', 'tailgate', gate, [0, 1020], 66, 45, 11)
-    rear_wiper()
     letters('hybrid-badge', ring, at(1010, 842), 105, 15, 'HYBRID', pair=True)
     for name, x, wide, y, h, text in (('name-badge-left', 540, 125, 978, 17, 'PRIUS+'), ('name-badge-right', -535, 112, 972, 15, 'HYBRID')):
         letters(name, gate, [x, y], wide, h, text)
-
-
-def rear_wiper():
-    spot = np.array([-12.0, 1118.0])
-    p, n, *_ = gate(np.array([[abs(spot[0]), spot[1]]]))
-    c, out = p[0] * [-1, 1, 1], n[0]
-    at_ = car(c + out * 14)
-    geo = Geo()
-    lathe(geo, GLOSS, [(19, 0), (19, 14), (15, 22), (6, 24)], frame_of(c, out), 24)
-    line = [[4, 0, 22], [90, 6, 24], [200, 5, 22], [262, 2, 18]]
-    on_glass = lambda x, y, h: (lambda q, m: q[0] * [1 if spot[0] + x > 0 else -1, 1, 1] + m[0] * h)(*gate(np.array([[abs(spot[0] + x), spot[1] + y]]))[:2])
-    rows = []
-    for (x, y, h), w in zip(line, (15, 13, 10, 7)):
-        q = on_glass(x, y, h)
-        rows.append([car(q + np.array([0, w * math.cos(t), 5 * math.sin(t)])) for t in np.linspace(0, 2 * math.pi, 12, endpoint=False)])
-    loft(geo, BLACK, rows)
-    rows = []
-    for x in np.linspace(85, 390, 18):
-        q = on_glass(x, 0, 1)
-        rows.append([car(q + out * h + np.array([0, w, 0])) for h, w in ((0, -1), (6, -4), (13, -5), (15, 0), (13, 5), (6, 4), (0, 1))])
-    loft(geo, 'rubber', rows)
-    # Its axis stands square to the glass, so the mount turns, and the arm's own x is the axis.
-    node('mount-rear-wiper-arm', 'tailgate', at_, aim=car(-out))
-    node('rear-wiper-arm', 'mount-rear-wiper-arm', at_)
-    node('look-rear-wiper-arm', 'rear-wiper-arm', at_, mesh=mesh_of('rear-wiper-arm', geo, at_, aimed['rear-wiper-arm']))
 
 
 def frame_of(c, out):

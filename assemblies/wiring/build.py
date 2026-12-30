@@ -21,6 +21,7 @@ import details as D  # noqa: E402
 import electrics as E  # noqa: E402
 from bay import part, toward  # noqa: E402
 from electrics import facing, shifted  # noqa: E402
+from hangs import hang  # noqa: E402
 from kit import Geo, begin, box, finish, lathe, node, rect, size, slab  # noqa: E402
 from harness_ways import WIRES  # noqa: E402
 
@@ -167,9 +168,11 @@ def build():
     begin((0, 0, 0))
     root = 'wiring'
     node(root)
+    on = hang('wiring', root, ['tailgate', 'front-door', 'rear-door'])
+    moves = {'tailgate-wire': on['tailgate'], **{name.replace('door-', 'door-wire-'): parent for name, parent in on.items() if 'door' in name}}
     with bay.in_car():
         for name in HARNESS:
-            part(name, root, WAY[WIRES[name][0].name][0], harness(name), out=[0, 0.12 if 'floor' not in name else 0.05, 0])
+            part(name, moves.get(name, root), WAY[WIRES[name][0].name][0], harness(name), out=[0, 0.12 if 'floor' not in name else 0.05, 0])
         for name, run, a, b, wide, high, up in TROUGHS:
             line = WAY[run]
             long = E.length(line)

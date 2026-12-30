@@ -22,7 +22,7 @@ from skin import car, even, inside, moved, panel, rounded  # noqa: E402
 
 THICK = size(4.0, 'guessed', 'side panes: 3.5 to 4 mm is usual')
 # Glue and rubber around the glass.
-MEANT = [('windshield', 'windshield-molding'), ('windshield-molding', 'roof'), ('windshield-molding', 'side-panel'), ('windshield-molding', 'body-shell'), ('windshield-molding', 'front-fender'), ('windshield-molding', 'cowl-'), ('windshield-molding', 'dash-pad'), ('windshield-molding', 'pillar-front'), ('windshield-molding', 'headlining')]
+MEANT = [('rear-window', 'rear-window-glue'), ('rear-window-glue', 'tailgate-'), ('windshield', 'windshield-molding'), ('windshield-molding', 'roof'), ('windshield-molding', 'side-panel'), ('windshield-molding', 'body-shell'), ('windshield-molding', 'front-fender'), ('windshield-molding', 'cowl-'), ('windshield-molding', 'dash-pad'), ('windshield-molding', 'pillar-front'), ('windshield-molding', 'headlining')]
 
 
 class Drum:
@@ -126,12 +126,12 @@ def build():
     line = even(rounded(windshield(), 30, axis=0.0), 14)
     line[[0, -1], 0] = 0
     rows = []
-    for by, deep in ((13, 6.6), (4.2, 6.6), (3.4, 1.2), (-5, 2.2), (-8, 13), (13, 13)):
+    for by, deep in ((13, 6.6), (4.2, 6.6), (3.4, 1.2), (-5, 2.2), (-9, 5), (-16, 9), (-16, 14), (13, 14)):
         half = glass(moved_open(line, by), -deep)[0]
         rows.append(np.vstack([half, half[::-1][1:-1] * [-1, 1, 1]]))
     n = len(rows[0])
     geo = Geo()
-    geo.add([car(q) for row in rows for q in row], [(k * n + i, k * n + (i + 1) % n, ((k + 1) % 6) * n + (i + 1) % n, ((k + 1) % 6) * n + i) for k in range(6) for i in range(n)], 'rubber', sharp=50)
+    geo.add([car(q) for row in rows for q in row], [(k * n + i, k * n + (i + 1) % n, ((k + 1) % len(rows)) * n + (i + 1) % n, ((k + 1) % len(rows)) * n + i) for k in range(len(rows)) for i in range(n)], 'rubber', sharp=50)
     node('windshield-molding', 'glass', car([0, 1420, 480]), geo)
 
     p = car(hinge['tailgate'])
@@ -142,6 +142,19 @@ def build():
     hole = np.array([[0, 1398], [380, 1394], [470, 1330], [520, 1230], [470, 1150], [330, 1118], [0, 1112]], float)
     panel(geo, gate, 'plastic-black', print_band(line, hole), gap=8, edge=0.3, flange=0.2, lift=-4.6, mirror=True, grid=30, corner=40)
     node('rear-window', 'glass-on-tailgate', car([0, 1260, -2080]), geo)
+    # The glue that holds it on the tailgate's frame, and keeps rain out.
+    line = even(rounded(line, 24, axis=0.0), 14)
+    line[[0, -1], 0] = 0
+    rows = []
+    for by, deep in ((29, 4.6), (17, 4.6), (17, 34), (29, 34)):
+        new = moved(gate, np.vstack([line, line[::-1][1:-1] * [-1, 1]]), by)[: len(line)]
+        new[[0, -1], 0] = 0
+        half = gate(new, -deep)[0]
+        rows.append(np.vstack([half, half[::-1][1:-1] * [-1, 1, 1]]))
+    n = len(rows[0])
+    geo = Geo()
+    geo.add([car(q) for row in rows for q in row], [(k * n + i, k * n + (i + 1) % n, ((k + 1) % 4) * n + (i + 1) % n, ((k + 1) % 4) * n + i) for k in range(4) for i in range(n)], 'rubber', sharp=50)
+    node('rear-window-glue', 'glass-on-tailgate', car([0, 1440, -1900]), geo)
 
     for hand in ('left', 'right'):
         for name in ('front-door', 'rear-door'):

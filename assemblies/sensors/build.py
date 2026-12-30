@@ -20,6 +20,7 @@ import details as D  # noqa: E402
 import electrics as E  # noqa: E402
 from bay import part, toward  # noqa: E402
 from electrics import facing, shifted  # noqa: E402
+from hangs import hang  # noqa: E402
 from kit import Geo, begin, box, circle, finish, lathe, loft, node, rect, size, slab  # noqa: E402
 
 V = Vector
@@ -425,10 +426,11 @@ def build():
     begin((0, 0, 0))
     root = 'sensors'
     node(root)
+    on = hang('sensors', root, ['tailgate', 'front-door'], hands=('left',))
     with bay.in_car():
         part('radar', root, (0, 702, 2140), radar(), out=[0, 0, 0.12])
         part('radar-bracket', root, (0, 690, 2110), radar_bracket(), out=[0, 0, 0.06])
-        part('rear-camera', root, (98, 978, -2208), rear_camera(), out=[0, -0.02, -0.1])
+        part('rear-camera', on['tailgate'], (98, 978, -2208), rear_camera(), out=[0, -0.02, -0.1])
         part('front-camera', root, (0, 1378, 662), front_camera(), out=[0, -0.1, -0.05])
         part('front-camera-latch', root, (0, 1370, 656), camera_latch(), out=[0, -0.14, -0.07])
         part('front-camera-heater', root, (0, 1387, 667), camera_heater(), out=[0, -0.04, -0.02])
@@ -455,7 +457,7 @@ def build():
         part('microphone-amplifier', root, (-58, 1447, 330), microphone(-62), out=[0, -0.05, 0])
         twice('front-door-switch', root, (803, 562, -150), door_switch((802.5, 562, -150), (0.97, 0, 0.24)), out=[0.06, 0, 0])
         twice('rear-door-switch', root, (771, 543, -1044), door_switch((768, 543, -1044), (0.9, 0, 0.44)), out=[0.06, 0, 0.02])
-        part('mirror-switch', root, (707, 750, 570), mirror_switch(), out=[0, 0.05, 0])
+        part('mirror-switch', on['front-door-left'], (707, 750, 570), mirror_switch(), out=[0, 0.05, 0])
         part('seat-knob-slide', root, (672, 538, 192), seat_knob((669, 530, 192), 56, 13, 0), out=[0.04, 0, 0])
         part('seat-knob-back', root, (672, 552, 140), seat_knob((669, 552, 143), 40, 12, 80), out=[0.04, 0, 0])
         part('tire-pressure-switch', root, (623, 805, 690), tire_switch(), out=[0, 0, -0.08])

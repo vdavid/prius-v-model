@@ -22,7 +22,7 @@ ROOT = 'cabin-trim'
 CLOTH, GRAY, BLACK, GRAIN, GLOSS = 'fabric-gray', 'plastic-trim-gray', 'plastic-black', 'plastic-black-grained', 'plastic-black-gloss'
 HANDS = ((1, 'left'), (-1, 'right'))
 MEANT = [('headlining', 'visor-holder'), ('headlining', 'grip-foot'), ('headlining', 'look-grip'), ('headlining', 'map-lamp'), ('headlining', 'room-lamp'), ('headlining', 'headlining-clip'), ('headlining', 'mount-visor'), ('headlining', 'look-visor'), ('map-lamp', 'look-map'), ('grip-foot', 'look-grip'),
-         ('pillar-', 'pillar-'), ('look-visor', 'look-visor'), ('look-visor', 'visor-'), ('inner-mirror-foot', 'look-inner-mirror'), ('headlining', 'pillar-'), ('sill-', 'sill-'), ('sill-', 'pillar-'), ('quarter-trim', 'third-belt'), ('headlining', 'middle-belt'), ('front-belt', 'pillar-center'), ('quarter-trim', 'body-shell'), ('curtain-airbag', 'headlining'), ('curtain-airbag', 'grip-foot'), ('curtain-airbag', 'pillar-front'), ('curtain-airbag', 'quarter-trim'), ('look-coat', 'grip-foot')]
+         ('pillar-', 'pillar-'), ('look-visor', 'look-visor'), ('look-visor', 'visor-'), ('inner-mirror-foot', 'look-inner-mirror'), ('headlining', 'pillar-'), ('sill-', 'sill-'), ('sill-', 'pillar-'), ('quarter-trim', 'third-belt'), ('headlining', 'middle-belt'), ('front-belt', 'pillar-center'), ('quarter-trim', 'body-shell'), ('curtain-airbag', 'headlining'), ('curtain-airbag', 'grip-foot'), ('curtain-airbag', 'pillar-front'), ('curtain-airbag', 'quarter-trim'), ('look-coat', 'grip-foot'), ('inner-mirror-foot', 'windshield-camera')]
 UNDER = size(56, 'measured', 'headlining below the roof’s outer skin, in the middle: 55 at the map lamp and 58 at the room lamp by fitted photos, 50 by the published load height')
 
 
@@ -408,7 +408,7 @@ def sills():
                 drop = min(e[1] + 6, 372)
                 rows.append((z, [(s * x, y, z) for x, y in ((e[0] + 4, e[1] + 15), (e[0] - 8, e[1] + 20), (e[0] - deep * 0.6, e[1] + 18), (e[0] - deep, max(floor + 5, e[1] - 6 if floor < 400 else floor + 5)), (e[0] - deep - 6, max(floor, 350)))]))
                 o = shape.ring(sk.moved(shape.ring, np.array([shape.at(z, 330)]), 0) if False else shape.at(z, 318)[None], -12)[0][0]
-                cap.append((z, [(s * x, y, z) for x, y in ((o[0] + 6, 300), (o[0] - 12, 308), (e[0] + 13, e[1] + 4))]))
+                cap.append((z, [(s * x, y, z) for x, y in ((o[0] - 52, 300), (o[0] - 58, 310), (e[0] + 6, e[1] + 4))]))
             face = Surf(rows, (-s * 0.4, 1, 0), 90)
             L = face.long
             wells = [([(z, v) for z, v in dense([(z0 + 60, L * (0.2 + 0.12 * k)), (z1 - 60, L * (0.2 + 0.12 * k)), (z1 - 60, L * (0.23 + 0.12 * k)), (z0 + 60, L * (0.23 + 0.12 * k))], 40)], -1.2, 1.2, 1) for k in range(3)]
@@ -451,14 +451,18 @@ def mirror():
     # Its foot on the glass, with the camera's housing beside it.
     y = lambda z, x=0: float(shape.glass(np.array([[abs(x), z]], float))[0][0][1]) - 9
     geo = Geo()
-    rows = []
-    for z, w, h in ((728, 20, 4), (718, 32, 16), (680, 40, 28), (630, 42, 34), (594, 36, 30)):
+    # Hollow and open to the glass: the camera (assemblies/sensors) and its bracket are inside.
+    rows, inner = [], []
+    for z, w, h in ((742, 40, 6), (730, 60, 44), (690, 64, 68), (640, 64, 70), (612, 60, 62), (606, 54, 52)):
         t = y(z)
+        u, d = max(w - 3, 5), max(h - 3, 2)
+        inner.append([C(x, yy, min(738, max(610, z))) for x, yy in ((-u, t), (u, t), (u * 0.94, t - d * 0.7), (u * 0.6, t - d), (-u * 0.6, t - d), (-u * 0.94, t - d * 0.7))])
         rows.append([C(x, yy, z) for x, yy in ((-w, t), (w, t), (w * 0.94, t - h * 0.7), (w * 0.6, t - h), (-w * 0.6, t - h), (-w * 0.94, t - h * 0.7))])
     loft(geo, BLACK, rows)
-    lathe(geo, GLOSS, [(9, -2), (9, 1), (7, 2.5), (0.1, 2.5)], more.facing(C(0, y(724) - 21, 720), C(0, 0.1, 1)), 24)
-    more.plug(geo, C(20, y(600) - 14, 593), C(0, 0.4, -1), C(0, 1, 0), 18, 9, 14, 'plastic-white', 10)
-    more.raised(geo, BLACK, more.facing(C(0, y(650) - 34, 650), C(0, -1, -0.1)), '>PC<', 6)
+    loft(geo, BLACK, [row[::-1] for row in inner])
+    lathe(geo, GLOSS, [(9, -2), (9, 1), (7, 2.5), (0.1, 2.5)], more.facing(C(0, y(724) - 36, 727), C(0, 0.1, 1)), 24)
+    more.plug(geo, C(20, y(606) - 24, 603), C(0, 0.4, -1), C(0, 1, 0), 18, 9, 14, 'plastic-white', 10)
+    more.raised(geo, BLACK, more.facing(C(0, y(650) - 70, 650), C(0, -1, -0.1)), '>PC<', 6)
     node('windshield-camera', ROOT, C(0, y(660), 660), more.has(geo, 'molding'), out=[0, -0.05, -0.2])
     ball = C(-10, 1368, 540)
     geo = Geo()

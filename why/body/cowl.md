@@ -14,6 +14,8 @@ It catches the water, leads it to the sides, and carries the wipers. (likely)
 
 - `cowl-louver`: a plastic grid that lets air in and keeps leaves out. (likely)
 - `hood-seal`: keeps the bay's hot air and smells away from the cabin's air intake. (likely)
+- `windshield-molding`: hides the gap and the glue, and leads rain around the glass. The glue below it does the real work: it makes the glass a part of the body that stiffens it. (likely)
+- `rear-window-glue`: as in front. No screw, so nothing where the glass could crack. (likely)
 - `cowl-side-cover`: closes the ends, where hood, fender, and glass meet. (likely)
 - `cowl-clip`: holds the plastic, and comes out without harm, since the wipers are below it. (likely)
 - `cowl-reinforcement`: ties both spring towers together, straight across. (known: toyota-eu-prius-plus-chassis)

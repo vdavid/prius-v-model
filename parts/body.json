@@ -444,6 +444,17 @@
           "nodes": ["windshield-molding"],
           "accuracy": "rough",
           "missing": ["Its section: by eye", "The glue is part of it here"]
+        },
+        {
+          "id": "rear-window-glue",
+          "name": "Bead of glue around the rear window",
+          "kind": "weatherstrips",
+          "parent": "cowl",
+          "quantity": {"value": 1, "source": "reasoning"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "The glass has no screws and no rubber around it, so it's glued, like every fixed window of a car today"},
+          "nodes": ["rear-window-glue"],
+          "accuracy": "show",
+          "missing": ["Its section and place: by eye"]
         }
       ]
     },

@@ -102,7 +102,7 @@ async function main() {
 	const flap = await below([['body', 'hood']]), hood = middle((name) => flap.has(name)), axis = await node('body', 'hood');
 	const edge = Math.max(...all.filter(({ name }) => name === 'hood').flatMap(({ bodies }) => bodies.map(({ high: h }) => h[2]))) - axis[2];
 	const at = lid({ hinge: axis.slice(1), middle: hood.at.slice(1), kg: hood.kg, up: -1 }, 42);
-	say.push('## The hood', '', `${kilo(hood.kg)} kg here. A hand at its front edge lifts ${mm((hood.kg * G * (hood.at[2] - axis[2])) / edge)} N when it's closed. At 42° it still turns down with ${mm(at.needs)} Nm, so it needs its rod, which isn't drawn. A rod that stands under it 60 cm in front of the hinge carries ${mm(at.needs / 0.6 / G)} kg.`, '');
+	say.push('## The hood', '', `${kilo(hood.kg)} kg here. A hand at its front edge lifts ${mm((hood.kg * G * (hood.at[2] - axis[2])) / edge)} N when it's closed. At 42° it still turns down with ${mm(at.needs)} Nm, so it needs its rod. One that stands under it 60 cm in front of the hinge carries ${mm(at.needs / 0.6 / G)} kg.`, '');
 	say.push('## Pedals', '', "No test yet: nobody publishes a pedal's force, spring, or weight for this car, and its lever (4.4) is a guess.", '');
 	const text = `${say.join('\n').trimEnd()}\n`;
 	writeFileSync(join(root, 'docs/balance.md'), text);

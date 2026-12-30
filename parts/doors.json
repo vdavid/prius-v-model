@@ -1624,7 +1624,7 @@
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Nobody publishes where the hinge is. Set back so that the edge clears its neighbor"},
               "limits": {
                 "min": 0,
-                "max": 96,
+                "max": 95.9,
                 "unit": "deg",
                 "source": "strut-makers open-tailgate-photo",
                 "basis": "estimated",
@@ -1693,7 +1693,7 @@
               "nodes": ["tailgate-strut-left", "tailgate-strut-right"],
               "joint": "turn",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Worked out from where its ends are"},
-              "limits": {"min": 0, "max": 7.07, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Worked out from where its ends are"}
+              "limits": {"min": 0, "max": 7.12, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Worked out from where its ends are"}
             }
           ],
           "nodes": ["tailgate-strut-left", "tailgate-strut-right"],

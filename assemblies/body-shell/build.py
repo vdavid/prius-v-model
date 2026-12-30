@@ -28,17 +28,22 @@ MEANT = [('body-shell', name) for name in ('front-door-hinge', 'rear-door-hinge'
                                            'parking-brake-cable', 'parking-brake-equalizer', 'parking-brake-tunnel-bracket', 'brake-tube-clip', 'rear-speed-wire-bend', 'exhaust-hanger', 'brake-booster', 'brake-pedal-bracket', 'roof-pad', 'engine-side-cover', 'tailgate-sill-plate', 'brake-tube-floor', 'air-duct-end', 'middle-belt', 'kick-panel', 'headlining', 'tailgate-garnish', 'cabin-carpet')]
 
 
-def band(geo, skin_, loop, rows, open_ends=False, flips=(1, -1), more=lambda uv: 0.0, wide=lambda uv: np.zeros(len(uv))):
+def band(geo, skin_, loop, rows, open_ends=False, flips=(1, -1), more=lambda uv: 0.0, wide=lambda uv: np.zeros(len(uv)), closes=False):
     """A frame around an opening: rows of (inset, depth) from the skin's edge inward. `more(uv)`: how much deeper it lies at a place, and `wide(uv)`: how much further in it ends."""
     loop = even(rounded(loop, 18), 14, not open_ends)
     lines = []
+    if closes:
+        # Up to the side panel's edge, where the frame lies too deep to meet it.
+        k = np.clip((loop[:, 1] - 1225) / 20, 0, 1)[:, None]
+        p, n, *_ = skin_(moved(skin_, loop, 3 - 10 * k))
+        lines.append(p - n * (29 - 15 * k))
     for inset, deep in rows:
         p, n, *_ = skin_(moved(skin_, loop, inset + np.reshape(wide(loop) * (inset > 27), (-1, 1))))
         lines.append(p - n * (deep + np.reshape(more(loop) if deep < 60 else 0.0, (-1, 1))))
     n = len(loop)
     for flip in flips:
         verts = [car(q * [flip, 1, 1]) for line in lines for q in line]
-        faces = [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i) for k in range(len(rows) - 1) for i in range(n - (1 if open_ends else 0))]
+        faces = [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i) for k in range(len(lines) - 1) for i in range(n - (1 if open_ends else 0))]
         # Seen from the opening, in whichever way round the loop runs.
         turn = 1 if (sk.area(loop) > 0) == (flip > 0) else -1
         geo.add(verts, [f[::turn] for f in faces], PAINT, sharp=50)
@@ -81,11 +86,12 @@ def openings(geo):
     for flip in (1, -1):
         geo.add([car(q * [flip, 1, 1]) for q in p], [(0, 1, 2, 3)[::flip]], LINER)
     # Around the tailgate: from the glass's upper edge down to the bumper, across the middle.
-    whole = sk.join(on('tailgate-bottom', gate, True), on('tailgate-side', gate, True), on('taillamp-inner', gate)[2:22], on('rear-glass-side', gate)[1:], [[0, L['rear-glass-side'][-1][1] + 22]])
-    edge = band(geo, gate, whole[::-1], [(4, 30), (8, 50), (13, 58), (28, 59), (40, 77), (42, 106)], open_ends=True, more=lambda uv: (100 * gutter(uv[:, 1]) + 55 * np.clip((uv[:, 1] - 1180) / 70, 0, 1)) * np.clip((uv[:, 0] - 440) / 60, 0, 1), wide=lambda uv: 22 * np.clip((uv[:, 1] - 740) / 60, 0, 1) + 26 * gutter(uv[:, 1]) * np.clip((uv[:, 0] - 440) / 60, 0, 1))
+    whole = sk.join(on('tailgate-bottom', gate, True), on('tailgate-side', gate, True), on('taillamp-inner', gate)[2:22], on('rear-glass-side', gate)[1:], [[545, 1438], [505, 1458], [0, 1476]])
+    edge = band(geo, gate, whole[::-1], [(4, 30), (8, 50), (13, 58), (28, 59), (39, 62), (42, 62), (43, 106)], open_ends=True, closes=True, more=lambda uv: (100 * gutter(uv[:, 1]) + 78 * np.clip((uv[:, 1] - 1180) / 70, 0, 1)) * np.clip((uv[:, 0] - 440) / 60, 0, 1), wide=lambda uv: 22 * np.clip((uv[:, 1] - 740) / 60, 0, 1) + 26 * gutter(uv[:, 1]) * np.clip((uv[:, 0] - 440) / 60, 0, 1))
     # Between it and the roof's end, under the hinges: the gutter that leads rain to both sides.
     top = edge[(edge[:, 1] > 1405) & (edge[:, 0] >= -1)]
     top = top[np.argsort(top[:, 0])]
+    top[0, 0] = 0
     ends = np.stack([top[:, 0], roof(np.stack([top[:, 0], np.full(len(top), -1768.0)], 1))[0][:, 1] - 13, np.full(len(top), -1768.0)], 1)
     low = (top + ends) / 2 - [0, 26, 0]
     wall(geo, PAINT, [top.tolist(), low.tolist(), ends.tolist()])
@@ -171,7 +177,7 @@ def floor(geo):
     for flip in (1, -1):
         # The sill: its top steps in below the doors, whose seals and linings reach down to y 324.
         x = [flip * a for a in (700, 704, 748, 764, 764, 704)]
-        loft(geo, PAINT, [[car([a, b, z]) for a, b in zip(x, (316, 218, 218, 232, 308, 318))][::flip] for z in (985, -960)], caps=(False, False))
+        loft(geo, PAINT, [[car([a, b, z]) for a, b in zip(x, (299, 218, 218, 232, 290, 301))][::flip] for z in (985, -960)], caps=(False, False))
         # The step in front of the tank.
         at_(*sorted((flip * 194, flip * 668)), 286, 443, -372, -364)
         at_(*sorted((flip * 285, flip * 440)), 444, 448, -1500, -1290)

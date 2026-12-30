@@ -16,5 +16,16 @@
  "spark-plug-area": {},
  "license-plates": {
   "plates-on-tailgate": "tailgate"
+ },
+ "sensors": {
+  "sensors-on-tailgate": "tailgate",
+  "sensors-on-front-door-left": "front-door-left"
+ },
+ "wiring": {
+  "wiring-on-tailgate": "tailgate",
+  "wiring-on-front-door-left": "front-door-left",
+  "wiring-on-front-door-right": "front-door-right",
+  "wiring-on-rear-door-left": "rear-door-left",
+  "wiring-on-rear-door-right": "rear-door-right"
  }
 }
