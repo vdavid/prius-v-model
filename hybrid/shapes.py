@@ -26,13 +26,22 @@ def made(name):
 def placed(name, at):
     """A shape from several photos by Pixal3D, which is in the car's axes and millimeters already: solid.py made it. In mm from `at`, meters."""
     mesh = trimesh.load(os.path.join(root, 'private/imports/ai-pixal3d/solid', name + '.stl'), force='mesh')
-    mesh.vertices -= 1000 * np.array(at)
+    return local(mesh, at)
+
+
+def local(mesh, at):
+    """From the car's millimeters into those of a place that `place` gave."""
+    mesh.vertices = (mesh.vertices - 1000 * at[:3, 3]) @ at[:3, :3]
     return mesh
+
+
+def flat(at):
+    return at.T.flatten().tolist()
 
 
 def ours(model, nodes, about=None, skip=(), only=None):
     """Our own nodes in millimeters, in the car's axes, with the origin on the node `about`. Pieces by material."""
-    text = subprocess.run(['node', os.path.join(here, 'ours.mjs'), model, json.dumps({'nodes': nodes, 'about': about or nodes[0], 'at': list(place(model, about or nodes[0]))})], capture_output=True, text=True, check=True).stdout
+    text = subprocess.run(['node', os.path.join(here, 'ours.mjs'), model, json.dumps({'nodes': nodes, 'about': about or nodes[0], 'at': flat(place(model, about or nodes[0]))})], capture_output=True, text=True, check=True).stdout
     pieces = {}
     for one in json.loads(text):
         if one['material'] in skip or (only and one['material'] not in only):
@@ -99,16 +108,19 @@ def sheet(mesh, out, sides=('+z', '+x', '+y', '-z', '-x', '-y'), size=520):
 
 def place(model, node):
     """
-    Where our millimeters count from, in the car's meters: a node's pivot, plus the recipe's `from`. For a hybrid part that's where the build put it, since
+    Where our millimeters count from, as a matrix in the car's meters: a node's pivot and its axes, plus the recipe's `from`. For a hybrid part that's where the build put it, since
     packing moves the origin of a node that has a mesh of its own.
     """
     drawn = os.path.join(root, 'blender/.out/drawn', os.path.basename(model))
     recipes = [one for one in (json.load(open(file, encoding='utf8')) for file in glob.glob(os.path.join(here, 'parts/*.json'))) if node in one['nodes'] and os.path.basename(one['model']) == os.path.basename(model)]
     if recipes and not os.path.exists(drawn):
         raise SystemExit(f"{node}: what we drew isn't here. Run blender/make.sh {os.path.basename(model)[:-4]}")
-    code = f"const {{ open }} = await import({json.dumps(os.path.join(root, 'blender/gltf.mjs'))}); console.log(JSON.stringify((await open(process.argv[1])).nodes.get(process.argv[2]).getWorldTranslation()))"
+    code = f"const {{ open }} = await import({json.dumps(os.path.join(root, 'blender/gltf.mjs'))}); console.log(JSON.stringify((await open(process.argv[1])).nodes.get(process.argv[2]).getWorldMatrix()))"
     at = json.loads(subprocess.run(['node', '--input-type=module', '-e', code, drawn if recipes else model, node], capture_output=True, text=True, check=True).stdout)
-    return [v + by / 1000 for v, by in zip(at, recipes[0].get('from', [0, 0, 0]) if recipes else [0, 0, 0])]
+    at = np.array(at).reshape(4, 4).T
+    at[:3, :3] /= np.linalg.norm(at[:3, :3], axis=0)
+    at[:3, 3] += at[:3, :3] @ np.array(recipes[0].get('from', [0, 0, 0]) if recipes else [0, 0, 0]) / 1000
+    return at
 
 
 def neighbor(name, model, at, hybrid=True):
@@ -119,7 +131,8 @@ def neighbor(name, model, at, hybrid=True):
     made = [trimesh.load(file, force='mesh') for file in glob.glob(os.path.join(root, 'private/imports/ai-triposg/parts', name + '.*.stl'))]
     if made and hybrid:
         mesh = trimesh.util.concatenate(made)
-        mesh.vertices += 1000 * (np.array(place(model, name)) - at)
-        return mesh
-    text = subprocess.run(['node', os.path.join(here, 'ours.mjs'), model, json.dumps({'nodes': [name], 'about': name, 'at': list(at), 'asIs': hybrid})], capture_output=True, text=True, check=True).stdout
+        own = place(model, name)
+        mesh.vertices = mesh.vertices @ own[:3, :3].T + 1000 * own[:3, 3]
+        return local(mesh, at)
+    text = subprocess.run(['node', os.path.join(here, 'ours.mjs'), model, json.dumps({'nodes': [name], 'about': name, 'at': flat(at), 'asIs': hybrid})], capture_output=True, text=True, check=True).stdout
     return trimesh.util.concatenate([trimesh.Trimesh(np.array(one['points']).reshape(-1, 3), np.array(one['faces']).reshape(-1, 3)) for one in json.loads(text)])

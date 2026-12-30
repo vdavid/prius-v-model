@@ -23,7 +23,7 @@ for name in sys.argv[1:]:
     recipe = json.load(open(os.path.join(shapes.here, 'parts', name + '.json'), encoding='utf8'))
     model, nodes = os.path.join(shapes.root, recipe['model']), recipe['nodes']
     about = recipe.get('about') or nodes[0]
-    text = subprocess.run(['node', os.path.join(shapes.here, 'ours.mjs'), model, json.dumps({'nodes': nodes, 'about': about, 'at': list(shapes.place(model, about)), 'others': True})], capture_output=True, text=True, check=True).stdout
+    text = subprocess.run(['node', os.path.join(shapes.here, 'ours.mjs'), model, json.dumps({'nodes': nodes, 'about': about, 'at': shapes.flat(shapes.place(model, about)), 'others': True})], capture_output=True, text=True, check=True).stdout
     others = {}
     for one in json.loads(text):
         others.setdefault(one['name'], []).append(trimesh.Trimesh(np.array(one['points']).reshape(-1, 3), np.array(one['faces']).reshape(-1, 3)))

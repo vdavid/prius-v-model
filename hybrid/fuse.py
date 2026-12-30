@@ -70,7 +70,8 @@ for view in recipe['views']:
     if 'solid' in view:
         # From several photos, and in place. It counts everywhere.
         at = shapes.place(os.path.join(shapes.root, recipe['model']), recipe.get('about') or recipe['nodes'][0])
-        mesh = shapes.placed(view['solid'], at + np.array(view.get('shift', [0, 0, 0])) / -1000)
+        mesh = shapes.placed(view['solid'], at)
+        mesh.vertices += np.array(view.get('shift', [0, 0, 0]))
         laid.append((mesh, np.ones(len(mesh.faces)), {**view, 'camera': np.array([1.0, 0, 0])}))
         continue
     mesh, camera = lay(view)

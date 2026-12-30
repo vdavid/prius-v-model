@@ -352,5 +352,8 @@
  "room": {
   "engine-mount-front-bracket": 0.2,
   "cooling:radiator-fan-shroud": 1.5
- }
+ },
+ "exact": [
+  "aluminum-cast"
+ ]
 }

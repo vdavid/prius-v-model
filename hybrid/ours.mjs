@@ -7,8 +7,8 @@ import { drawnFile } from './swap.mjs';
 const [file, ask] = process.argv.slice(2);
 const { nodes: names, about, others, at: given, asIs } = JSON.parse(ask);
 const { nodes, every } = await open(file);
-// `at`: count from this place of the car instead, in meters, to see a neighbor in another model.
-const at = given ?? nodes.get(about).getWorldTranslation();
+// `at`: count from this place and along its axes, a matrix in meters.
+const at = given ?? [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, ...nodes.get(about).getWorldTranslation(), 1];
 const out = [];
 const visit = (node, first, name) => {
 	// Children with a name of their own in the parts list are other parts: ask for them by name. `look-` ones are the shape of this one.
@@ -19,7 +19,8 @@ const visit = (node, first, name) => {
 		const points = [], v = [];
 		for (let i = 0; i < from.getCount(); i++) {
 			from.getElement(i, v);
-			for (let k = 0; k < 3; k++) points.push(+(1000 * (m[k] * v[0] + m[4 + k] * v[1] + m[8 + k] * v[2] + m[12 + k] - at[k])).toFixed(3));
+			const p = [0, 1, 2].map((k) => m[k] * v[0] + m[4 + k] * v[1] + m[8 + k] * v[2] + m[12 + k] - at[12 + k]);
+			for (let k = 0; k < 3; k++) points.push(+(1000 * (at[k * 4] * p[0] + at[k * 4 + 1] * p[1] + at[k * 4 + 2] * p[2])).toFixed(3));
 		}
 		out.push({ name, material: primitive.getMaterial().getName(), points, faces: [...primitive.getIndices().getArray()] });
 	}

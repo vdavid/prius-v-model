@@ -34,6 +34,12 @@ function moved(one, m, document, material) {
 	return document.createPrimitive().setAttribute('POSITION', accessor('VEC3', p)).setAttribute('NORMAL', accessor('VEC3', n)).setIndices(accessor('SCALAR', Uint32Array.from(one.getIndices().getArray()))).setMaterial(material);
 }
 
+/** A node's place and axes in the car, without its size. */
+function rigid(node) {
+	const m = node.getWorldMatrix();
+	return [0, 4, 8].flatMap((k) => { const long = Math.hypot(...m.slice(k, k + 3)); return [...m.slice(k, k + 3).map((v) => v / long), 0]; }).concat(m.slice(12, 15), 1);
+}
+
 /** Returns the parts that it put in. `material(name)` finds or makes one in `document`. */
 export async function swapHybrids(document, assembly, io, material) {
 	const recipes = recipesOf(assembly);
@@ -49,18 +55,18 @@ export async function swapHybrids(document, assembly, io, material) {
 		const holders = recipe.nodes.map((name) => [nodes.get(`look-${name}`), nodes.get(name)].find((node) => node?.getMesh()));
 		if (holders.includes(undefined)) throw new Error(`hybrid/parts/${part}.json: ${assembly} has no shape for ${recipe.nodes.join(', ')}`);
 		recipe.nodes.forEach((name, k) => {
-			const mesh = drawn.createMesh(name), at = nodes.get(name).getWorldTranslation();
-			const back = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, ...at.map((v) => -v), 1];
+			const mesh = drawn.createMesh(name), at = rigid(nodes.get(name));
+			const back = Matrix4.invert(at);
 			for (const one of holders[k].getMesh().listPrimitives()) {
 				const its = one.getMaterial().getName();
 				if (!names.has(its)) names.set(its, drawn.createMaterial(its));
 				mesh.addPrimitive(moved(one, Matrix4.multiply(back, holders[k].getWorldMatrix()), drawn, names.get(its)));
 			}
-			scene.addChild(drawn.createNode(name).setTranslation(at).setMesh(mesh));
+			scene.addChild(drawn.createNode(name).setMatrix(at).setMesh(mesh));
 		});
 		if (!existsSync(recipe.made)) continue;
-		const about = nodes.get(recipe.about ?? recipe.nodes[0]).getWorldTranslation().map((v, k) => v + (recipe.from?.[k] ?? 0) / 1000);
-		const place = Matrix4.multiply(Matrix4.invert(holders[0].getWorldMatrix()), [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, ...about, 1]);
+		const about = Matrix4.multiply(rigid(nodes.get(recipe.about ?? recipe.nodes[0])), [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, ...(recipe.from ?? [0, 0, 0]).map((v) => v / 1000), 1]);
+		const place = Matrix4.multiply(Matrix4.invert(holders[0].getWorldMatrix()), about);
 		const mesh = document.createMesh(part);
 		for (const one of holders[0].getMesh().listPrimitives()) if (recipe.exact?.includes(one.getMaterial().getName())) mesh.addPrimitive(one.clone());
 		for (const node of (await io.read(recipe.made)).getRoot().listNodes()) for (const one of node.getMesh()?.listPrimitives() ?? []) {

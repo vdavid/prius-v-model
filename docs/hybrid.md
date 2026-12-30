@@ -29,6 +29,7 @@ A cast or molded part whose free surface comes from a photo, by an image-to-3D m
 
 ## A recipe
 
+- **All millimeters count along the axes of the first node** (or of `about`), which are the car's unless something turns it. So a part that gets turned in `build.py` takes its hybrid along.
 - `from`: mm from the first node's pivot to where the recipe counts from, when that isn't the pivot. **Take places from `blender/.out/drawn/`, never from the packed model**: packing moves the origin of a node that has a mesh of its own. Two brackets were 31 mm off that way.
 - `model`, `nodes`: ours. The first node gets the new look. `exact`: our materials that go in unchanged, such as `iron-machined` for turned faces.
 - `views`: each with its `shape`, `fit`, and `seen`, the direction of its camera in the made shape's own axes. It only counts where that camera saw it.
