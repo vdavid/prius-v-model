@@ -64,7 +64,7 @@ You didn't build it. You look for what's wrong, and when in doubt, you take the 
 
 ## What to redo first
 
-[redo.md](redo.md), written by `node blender/seen.mjs`: how much of a part shows, times how much its place is looked at, times how plain it is. Run it again after you redid something.
+[redo.md](redo.md), written by `node blender/seen.mjs`: it draws the finished car from 22 views (outside, hood, doors, and boot open, driver's seat, middle row, on a lift) and counts each part's pixels, times how much one looks from there, times how plain the part is. **Take the next part from it**, and run it again with each land: it takes five seconds. It can't see that an outline is wrong, or that a part should be bigger than ours: that takes a look check.
 
 **When you redo one**: photos first, then its kind's details, then one look check with `--before HEAD`. Id, node names, pivots, motion, and place stay. **Look at the photos before you trust the old shape**: the battery's service plug was a block, and three sellers' photos showed two sockets on a bridge.
 

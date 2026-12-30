@@ -1,6 +1,6 @@
 # The plan for a whole car
 
-Written on 2026-12-30, with 1,191 of 1,761 named parts placed and 42 with only a shape. The runs below were estimated the same morning, with 81 placed. How a part gets made: [factory.md](factory.md). What a run does: [workflow.md](workflow.md).
+Written on 2026-12-30, with 1,191 of 1,761 named parts in the model somewhere. What it is now, and how much of it holds: `go run ./cmd/parts status`. The runs below were estimated the same morning, with 81 placed. How a part gets made: [factory.md](factory.md). What a run does: [workflow.md](workflow.md).
 
 **A run** is one agent on one assembly, from listing to commit. Estimates rest on two finished assemblies only, so expect them to be off by half. **They're runs, never hours.**
 
