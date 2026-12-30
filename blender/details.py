@@ -274,9 +274,18 @@ def ear_clamp(geo, at, way, outer, aside=0.0, mat='steel-zinc-plated', wide=None
 CLAMPS = {'spring': spring_clamp, 'worm': worm_clamp, 'ear': ear_clamp}
 
 
+def hollow(geo, mat, line, radius, bore, n=16, sharp=50):
+    """A pipe's or hose's whole wall along `along`'s places: its outside, its bore of radius `bore`, and the ring at each end. Fluids can run through it."""
+    skin(geo, mat, line, radius, n, caps=False, sharp=sharp)
+    ring = lambda place, r: [place[0] + (place[1] * math.cos(t) + place[2] * math.sin(t)) * r for t in (2 * math.pi * k / n for k in range(n))]
+    rings = [ring(line[0], radius(line[0][4], 0)), *[ring(place, bore) for place in line], ring(line[-1], radius(line[-1][4], 0))]
+    faces = [(i * n + k, (i + 1) * n + k, (i + 1) * n + (k + 1) % n, i * n + (k + 1) % n) for i in range(len(rings) - 1) for k in range(n)]
+    return geo.add([v for one in rings for v in one], faces, mat, sharp=sharp)
+
+
 def hose(geo, points, outer, wall=3.5, mat='rubber', clamps='spring', inset=12, bead=1.0, stripe=None, sides=(True, True), aside=0.0, n=20):
     """
-    A rubber hose as it sits on its pipes: open ends with a round edge, a swelling where it goes over each pipe's bead, and its clamps
+    A rubber hose as it sits on its pipes, hollow all the way: ends with a round edge, a swelling where it goes over each pipe's bead, and its clamps
     there: 'spring', 'worm', 'ear', or None when they're parts of their own (their nodes need `CLAMPS` or the shared library).
     `stripe`: a material for the line that shows how to turn it. `sides`: which ends have a pipe.
     """
@@ -292,17 +301,7 @@ def hose(geo, points, outer, wall=3.5, mat='rubber', clamps='spring', inset=12, 
                 r += bead * math.exp(-(((d - inset - 11) / 4) ** 2)) - (0.45 if clamps and abs(d - inset) < 4 else 0)
         return r
 
-    skin(geo, mat, line, swell, n, caps=False)
-    deep = 6
-    for ends in (line[:deep], line[-deep:]):
-        first = ends[0] is line[0]
-        ends = ends if first else ends[::-1]
-        rings = [[p + (a * math.cos(t) + b * math.sin(t)) * r for t in (2 * math.pi * k / n for k in range(n))] for (p, a, b, _, s), r in zip([ends[0], *ends], [swell(ends[0][4], 0), *[outer / 2 - wall] * deep])]
-        # Seen from outside the end: the ring's face, then the bore.
-        verts = [v for ring in rings for v in ring]
-        faces = [(i * n + k, (i + 1) * n + k, (i + 1) * n + (k + 1) % n, i * n + (k + 1) % n) for i in range(deep) for k in range(n)]
-        faces.append(tuple(range(deep * n, (deep + 1) * n)))
-        geo.add(verts, faces if first else [f[::-1] for f in faces], mat, sharp=50)
+    hollow(geo, mat, line, swell, outer / 2 - wall, n)
     if stripe:
         half = 1.1 / (outer / 2)
         verts = [p + (a * math.cos(t) + b * math.sin(t)) * (swell(s, 0) + 0.08) for p, a, b, _, s in line[4:-4] for t in (-half, half)]
@@ -314,12 +313,12 @@ def hose(geo, points, outer, wall=3.5, mat='rubber', clamps='spring', inset=12, 
     return has(geo, 'hose')
 
 
-def pipe(geo, points, outer, mat='aluminum-machined', beads=(True, True), n=16):
-    """A bent metal pipe with the rolled bead near its ends that keeps a hose on."""
+def pipe(geo, points, outer, mat='aluminum-machined', beads=(True, True), n=16, wall=1.5):
+    """A bent metal pipe, hollow all the way, with the rolled bead near its ends that keeps a hose on."""
     line = along(points, 3)
     far = line[-1][4]
     grow = lambda s, t: outer / 2 + sum(max(0, 1.2 - ((min(s, far) if k == 0 else far - s) - 7) ** 2 * 0.28) for k in (0, 1) if beads[k])
-    return has(skin(geo, mat, line, grow, n, sharp=60), 'pipe')
+    return has(hollow(geo, mat, line, grow, outer / 2 - wall, n, 60), 'pipe')
 
 
 def boot(geo, start, stop, r0, r1, folds=5, deep=None, mat='rubber', cuffs=8, clamps=None, n=32):

@@ -184,7 +184,7 @@ def tab(geo, mat, at, normal, along, length, width, thick, hole=0, boss=0):
 
 
 def hose(geo, points, outer, wall=3.5, mat='rubber', step=6, n=16, ridge=0, pitch=6):
-    """A hose along a curve, open at both ends. With a `ridge` it's a corrugated one."""
+    """A hose along a curve, hollow all the way, with a real wall. With a `ridge` it's a corrugated one."""
     geo.details.update(['hose'])
     line = spline(points, pitch / 4 if ridge else step)
     side = None
@@ -199,9 +199,8 @@ def hose(geo, points, outer, wall=3.5, mat='rubber', step=6, n=16, ridge=0, pitc
     ring = lambda p, a, b, r: [p + (a * math.cos(2 * math.pi * k / n) + b * math.sin(2 * math.pi * k / n)) * r for k in range(n)]
     whole = [ring(*one) for one in loops]
     inner = [ring(p, a, b, outer / 2 - wall) for p, a, b, _ in loops]
-    deep = min(len(inner) - 1, max(2, int(18 / step)))
-    # Inside only as deep as one can look.
-    loft(geo, mat, [inner[deep], *inner[deep - 1::-1], *whole, *inner[:-deep - 1:-1]], (True, True))
+    # Out along its outside, back along its inside, and closed: a wall all the way, that fluids can run through.
+    loft(geo, mat, [*whole, *inner[::-1], whole[0]], (False, False))
     return geo
 
 

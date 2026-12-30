@@ -662,7 +662,13 @@ def loft(geo, mat, sections, caps=(True, True)):
             faces.append((i * n + k, i * n + j, (i + 1) * n + j, (i + 1) * n + k))
     middle = sum((Vector(p) for p in sections[0]), Vector()) / n
     a, b, c = (verts[i] for i in faces[0][:3])
-    if (b - a).cross(c - a).dot(a - middle) < 0:
+    if all(caps):
+        # A closed shape says by its volume which way is out, also when its first outline lies in a hollow end.
+        ends = tuple(range(n))[::-1], tuple(range(len(verts) - n, len(verts)))
+        out = sum(((verts[f[0]] - middle).dot((verts[f[i]] - middle).cross(verts[f[i + 1]] - middle)) for f in [*faces, *ends] for i in range(1, len(f) - 1)), 0.0) > 0
+    else:
+        out = (b - a).cross(c - a).dot(a - middle) >= 0
+    if not out:
         faces = [f[::-1] for f in faces]
         ends = tuple(range(n)), tuple(range(len(verts) - n, len(verts)))[::-1]
     else:
