@@ -103,7 +103,8 @@ export function takenOff(ids, others = []) {
 	const out = {};
 	for (const id of ids) {
 		const { nodes = [], removal: { out: way = [0, 0, 0], undo = [] } = {} } = get(id);
-		for (const node of nodes) out[node] = way;
+		// `…-press` holds the node beside it, for the pedal's part of its way. Moving both would move it twice.
+		for (const node of nodes) if (!node.endsWith('-press')) out[node] = way;
 		// A bolt comes out along its axis first, and is then held 5 cm from its place.
 		for (const bolt of undo) if (!gone.has(bolt)) for (const motion of get(bolt).motion ?? []) for (const node of nodesOf(motion)) out[node] = motion.axis.value.map((one) => one * 0.05);
 	}

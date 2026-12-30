@@ -3,7 +3,7 @@
 What the driver's feet work: brake pedal, accelerator, and the parking brake's pedal with its front cable and the equalizer on the tunnel. `blender/make.sh pedals` builds `pedals.glb` (200 KB, 28,000 triangles) from `build.py`, in the car's millimeters.
 
 - **The brake pedal is built around the booster's rod**, which is in [bay-electrics-and-fluids](../bay-electrics-and-fluids/CLAUDE.md): `EYE` is where its pin goes through the rod's fork, and the bracket stands on the booster's four studs. Moved the booster? Change `EYE` and `WALL`. The test holds both files to each other.
-- **What moves**: `brake-pedal-turn` pushes the rod and takes the stroke sensor's lever along. `parking-pedal-turn` pulls the front cable and the equalizer, and with them the rear cables ([brake-lines](../brake-lines/CLAUDE.md)) and the levers that spread the shoes ([brakes-and-wheels](../brakes-and-wheels/CLAUDE.md)). `accelerator-pedal-turn` works nothing: a sensor in its housing reads it.
+- **What moves**: `brake-pedal-turn` pushes the rod, takes the stroke sensor's lever along, and closes all four brakes ([brakes-and-wheels](../brakes-and-wheels/CLAUDE.md), `press.mjs`). `parking-pedal-turn` pulls the front cable and the equalizer, and with them the rear cables ([brake-lines](../brake-lines/CLAUDE.md)) and the levers that spread the shoes ([brakes-and-wheels](../brakes-and-wheels/CLAUDE.md)). `accelerator-pedal-turn` works nothing: a sensor in its housing reads it.
 - **In the parts list** these parts are in `foot-controls`, also the accelerator.
 
 ## How sure it is

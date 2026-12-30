@@ -498,7 +498,9 @@
             "front-brake-pad-outer-lining",
             "look-front-brake-pad-outer-lining",
             "front-brake-pad-inner-lining",
-            "look-front-brake-pad-inner-lining"
+            "look-front-brake-pad-inner-lining",
+            "front-brake-pad-outer-press",
+            "front-brake-pad-inner-press"
           ],
           "accuracy": "sized",
           "motion": [
@@ -561,6 +563,36 @@
                 "basis": "estimated",
                 "why": "From new to worn down to its plate. The brake’s service limit comes earlier"
               }
+            },
+            {
+              "id": "front-brake-pad-outer-press-slide",
+              "node": "front-brake-pad-outer-press",
+              "joint": "slide",
+              "to": "front-caliper-bracket",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Along the axle"},
+              "limits": {
+                "min": -0.2,
+                "max": 0,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "0 is released. The gap of 0.2 mm at each pad is a guess: usual for discs, and nobody publishes it"
+              }
+            },
+            {
+              "id": "front-brake-pad-inner-press-slide",
+              "node": "front-brake-pad-inner-press",
+              "joint": "slide",
+              "to": "front-caliper-bracket",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Along the axle"},
+              "limits": {
+                "min": 0,
+                "max": 0.2,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "0 is released. The gap of 0.2 mm at each pad is a guess: usual for discs, and nobody publishes it"
+              }
             }
           ],
           "removal": {"after": ["front-caliper"], "out": [0.05, 0, 0], "how": "They slide out of the clips in the bracket.", "source": "rm-front-brake"},
@@ -580,7 +612,7 @@
             "pin_spacing": {"value": 170, "unit": "mm", "source": "caliper-photos", "basis": "fitted", "why": "± 6. The fit says 172"},
             "cylinder_diameter": {"value": 84, "unit": "mm", "source": "caliper-photos", "basis": "fitted", "why": "± 4. The fit says 86"}
           },
-          "nodes": ["front-caliper", "look-front-caliper"],
+          "nodes": ["front-caliper", "look-front-caliper", "front-caliper-press"],
           "accuracy": "shaped",
           "missing": ["Its casting’s details, and its angle around the axle: drawn level"],
           "motion": [
@@ -597,6 +629,21 @@
                 "source": "reasoning",
                 "basis": "estimated",
                 "why": "It floats inward on its pins as the outer pad and the disc wear. 0 is all new"
+              }
+            },
+            {
+              "id": "front-caliper-press-slide",
+              "node": "front-caliper-press",
+              "joint": "slide",
+              "to": "front-caliper-bracket",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Along the axle"},
+              "limits": {
+                "min": -0.2,
+                "max": 0,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "0 is released. The gap of 0.2 mm at each pad is a guess: usual for discs, and nobody publishes it"
               }
             }
           ],
@@ -628,7 +675,7 @@
             },
             "length": {"value": 49, "unit": "mm", "source": "febest", "basis": "published", "why": "The box of one alone, 63 × 63 × 49 mm"}
           },
-          "nodes": ["front-caliper-piston", "look-front-caliper-piston"],
+          "nodes": ["front-caliper-piston", "look-front-caliper-piston", "front-caliper-piston-press"],
           "accuracy": "sized",
           "motion": [
             {
@@ -644,6 +691,21 @@
                 "source": "reasoning",
                 "basis": "estimated",
                 "why": "0 is all the way in, for new pads. The other end: both linings worn to their plates"
+              }
+            },
+            {
+              "id": "front-piston-press-slide",
+              "node": "front-caliper-piston-press",
+              "joint": "slide",
+              "to": "front-caliper",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Along the axle"},
+              "limits": {
+                "min": 0,
+                "max": 0.4,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "0 is released. The gap of 0.2 mm at each pad is a guess: usual for discs, and nobody publishes it"
               }
             }
           ]
@@ -1053,7 +1115,9 @@
             "rear-brake-pad-outer-lining",
             "look-rear-brake-pad-outer-lining",
             "rear-brake-pad-inner-lining",
-            "look-rear-brake-pad-inner-lining"
+            "look-rear-brake-pad-inner-lining",
+            "rear-brake-pad-outer-press",
+            "rear-brake-pad-inner-press"
           ],
           "accuracy": "sized",
           "motion": [
@@ -1116,6 +1180,36 @@
                 "basis": "estimated",
                 "why": "From new to worn down to its plate. The brake’s service limit comes earlier"
               }
+            },
+            {
+              "id": "rear-brake-pad-outer-press-slide",
+              "node": "rear-brake-pad-outer-press",
+              "joint": "slide",
+              "to": "rear-caliper-bracket",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Along the axle"},
+              "limits": {
+                "min": -0.2,
+                "max": 0,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "0 is released. The gap of 0.2 mm at each pad is a guess: usual for discs, and nobody publishes it"
+              }
+            },
+            {
+              "id": "rear-brake-pad-inner-press-slide",
+              "node": "rear-brake-pad-inner-press",
+              "joint": "slide",
+              "to": "rear-caliper-bracket",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Along the axle"},
+              "limits": {
+                "min": 0,
+                "max": 0.2,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "0 is released. The gap of 0.2 mm at each pad is a guess: usual for discs, and nobody publishes it"
+              }
             }
           ],
           "removal": {"after": ["rear-caliper"], "out": [0.05, 0, 0], "how": "They slide out of the clips in the bracket.", "source": "rm-rear-brake"},
@@ -1159,7 +1253,7 @@
             "pin_spacing": {"value": 150, "unit": "mm", "source": "caliper-photos", "basis": "fitted", "why": "± 8."},
             "window_width": {"value": 36, "unit": "mm", "source": "caliper-photos", "basis": "fitted", "why": "± 3."}
           },
-          "nodes": ["rear-caliper", "look-rear-caliper"],
+          "nodes": ["rear-caliper", "look-rear-caliper", "rear-caliper-press"],
           "accuracy": "shaped",
           "missing": ["Its casting’s details", "Its angle around the axle: drawn 25 degrees above level, by the backing plate’s drawing"],
           "motion": [
@@ -1176,6 +1270,21 @@
                 "source": "reasoning",
                 "basis": "estimated",
                 "why": "It floats inward on its pins as the outer pad and the disc wear. 0 is all new"
+              }
+            },
+            {
+              "id": "rear-caliper-press-slide",
+              "node": "rear-caliper-press",
+              "joint": "slide",
+              "to": "rear-caliper-bracket",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Along the axle"},
+              "limits": {
+                "min": -0.2,
+                "max": 0,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "0 is released. The gap of 0.2 mm at each pad is a guess: usual for discs, and nobody publishes it"
               }
             }
           ],
@@ -1198,7 +1307,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47831-30300", "source": "catalog"},
           "sizes": {"diameter": {"value": 43, "unit": "mm", "source": "brembo", "basis": "published", "why": "Of Brembo’s rebuilt caliper"}},
-          "nodes": ["rear-caliper-piston", "look-rear-caliper-piston"],
+          "nodes": ["rear-caliper-piston", "look-rear-caliper-piston", "rear-caliper-piston-press"],
           "accuracy": "shaped",
           "missing": ["Its length: drawn 44 mm"],
           "motion": [
@@ -1215,6 +1324,21 @@
                 "source": "reasoning",
                 "basis": "estimated",
                 "why": "0 is all the way in, for new pads. The other end: both linings worn to their plates"
+              }
+            },
+            {
+              "id": "rear-piston-press-slide",
+              "node": "rear-caliper-piston-press",
+              "joint": "slide",
+              "to": "rear-caliper",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Along the axle"},
+              "limits": {
+                "min": 0,
+                "max": 0.4,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "0 is released. The gap of 0.2 mm at each pad is a guess: usual for discs, and nobody publishes it"
               }
             }
           ],

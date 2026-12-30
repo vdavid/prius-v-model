@@ -4,6 +4,8 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { badJoints, open } from '../../blender/gltf.mjs';
 import { motions, nodesOf, parts, poseOf, takenOff } from '../../blender/motions.mjs';
+import { follow } from '../../blender/couplings.mjs';
+import { TOUCH, couplings } from './press.mjs';
 import { addRight } from './right.mjs';
 
 const file = join(import.meta.dirname, 'brakes-and-wheels.glb');
@@ -94,6 +96,35 @@ test('a worn lining is thinner by as much as its pad has moved, so it stays off 
 	const [low, foot] = [bounds('look-front-brake-pad-outer-lining').min[0], nodes.get('front-brake-pad-outer-lining').getWorldTranslation()[0]];
 	const face = foot + pose['front-brake-pad-outer'].slide[0] + (low - foot) * pose['front-brake-pad-outer-lining'].scale[0];
 	near(face * 1000, low * 1000, 0.05);
+});
+
+test('step on the pedal, and both linings of each wheel touch the disc and go no farther, worn or not', () => {
+	const listed = new Map(JSON.parse(readFileSync(join(import.meta.dirname, '../../parts/couplings.json'), 'utf8')).map((one) => [one.id, one]));
+	for (const one of couplings()) assert.deepEqual(listed.get(one.id), one, `${one.id}: run press.mjs --write`);
+	// The brake pedal's own way is long enough for it, with more than half left for the pressure.
+	assert.ok(TOUCH < follow({ 'brake-pedal-turn': 20 })['brake-booster-rod-slide'] / 2);
+	for (const corner of ['front', 'rear']) {
+		const disc = bounds(`${corner}-brake-disc`);
+		// The rim outside the pads' reach is as thick as the disc's friction faces.
+		const gap = (values) => {
+			const pose = poseOf(Object.fromEntries(Object.entries(follow(values)).filter(([id]) => id.startsWith(`${corner}-brake-pad`))));
+			return ['outer', 'inner'].map((side) => {
+				const pad = `${corner}-brake-pad-${side}`;
+				const { min, max } = bounds(`look-${pad}-lining`);
+				const foot = nodes.get(`${pad}-lining`).getWorldTranslation()[0];
+				const free = side === 'outer' ? min[0] : max[0];
+				const at = (name) => pose[name]?.slide[0] ?? 0;
+				const face = foot + at(pad) + at(`${pad}-press`) + (free - foot) * (pose[`${pad}-lining`]?.scale[0] ?? 1);
+				const middle = (nodes.get(`${corner}-brake-pad-outer`).getWorldTranslation()[0] + nodes.get(`${corner}-brake-pad-inner`).getWorldTranslation()[0]) / 2;
+				return Math.abs(face - middle) * 1000 - (corner === 'front' ? 14 : 6);
+			});
+		};
+		assert.ok(disc.max[0] - disc.min[0] > 0);
+		for (const worn of [0, 8]) {
+			for (const one of gap({ [`${corner}-piston-slide`]: worn })) near(one, 0.2, 0.06);
+			for (const one of gap({ [`${corner}-piston-slide`]: worn, 'brake-pedal-turn': 20 })) near(one, 0, 0.06);
+		}
+	}
 });
 
 test('what comes from the shared library is there', async () => {

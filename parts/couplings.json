@@ -1978,5 +1978,109 @@
     "input": "tailgate-opener-press",
     "output": "tailgate-lock-pawl-turn",
     "ratio": {"value": 12, "source": "reasoning", "basis": "estimated", "why": "By the lengths or teeth we drew"}
+  },
+  {
+    "id": "brake-press-front-piston",
+    "type": "table",
+    "why": "The rod’s piston moves fluid into all four calipers, until the pads touch the discs. After that only the pressure grows",
+    "input": "brake-booster-rod-slide",
+    "output": "front-piston-press-slide",
+    "points": {
+      "value": [[0, 0], [1, 0], [10.44, 0.4], [35, 0.4]],
+      "source": "brembo reasoning",
+      "basis": "estimated",
+      "why": "Pistons of 63 and 43 mm are published, two each. Guesses: the gap of 0.2 mm at each pad, the rod’s free way of 1 mm, a piston of 22.2 mm (7/8 inch) at the rod, and that all four move at once. In the car, a computer and a pump sit in between"
+    }
+  },
+  {
+    "id": "brake-press-front-caliper",
+    "type": "linear",
+    "why": "The piston pushes the inner pad, and pulls the caliper with the outer pad the other way",
+    "input": "front-piston-press-slide",
+    "output": "front-caliper-press-slide",
+    "ratio": {
+      "value": -0.5,
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "A floating caliper: what pushes one pad pulls the other. The springy clips share the gap out evenly"
+    }
+  },
+  {
+    "id": "brake-press-front-brake-pad-outer",
+    "type": "linear",
+    "why": "The piston pushes the inner pad, and pulls the caliper with the outer pad the other way",
+    "input": "front-piston-press-slide",
+    "output": "front-brake-pad-outer-press-slide",
+    "ratio": {
+      "value": -0.5,
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "A floating caliper: what pushes one pad pulls the other. The springy clips share the gap out evenly"
+    }
+  },
+  {
+    "id": "brake-press-front-brake-pad-inner",
+    "type": "linear",
+    "why": "The piston pushes the inner pad, and pulls the caliper with the outer pad the other way",
+    "input": "front-piston-press-slide",
+    "output": "front-brake-pad-inner-press-slide",
+    "ratio": {
+      "value": 0.5,
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "A floating caliper: what pushes one pad pulls the other. The springy clips share the gap out evenly"
+    }
+  },
+  {
+    "id": "brake-press-rear-piston",
+    "type": "table",
+    "why": "The rod’s piston moves fluid into all four calipers, until the pads touch the discs. After that only the pressure grows",
+    "input": "brake-booster-rod-slide",
+    "output": "rear-piston-press-slide",
+    "points": {
+      "value": [[0, 0], [1, 0], [10.44, 0.4], [35, 0.4]],
+      "source": "brembo reasoning",
+      "basis": "estimated",
+      "why": "Pistons of 63 and 43 mm are published, two each. Guesses: the gap of 0.2 mm at each pad, the rod’s free way of 1 mm, a piston of 22.2 mm (7/8 inch) at the rod, and that all four move at once. In the car, a computer and a pump sit in between"
+    }
+  },
+  {
+    "id": "brake-press-rear-caliper",
+    "type": "linear",
+    "why": "The piston pushes the inner pad, and pulls the caliper with the outer pad the other way",
+    "input": "rear-piston-press-slide",
+    "output": "rear-caliper-press-slide",
+    "ratio": {
+      "value": -0.5,
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "A floating caliper: what pushes one pad pulls the other. The springy clips share the gap out evenly"
+    }
+  },
+  {
+    "id": "brake-press-rear-brake-pad-outer",
+    "type": "linear",
+    "why": "The piston pushes the inner pad, and pulls the caliper with the outer pad the other way",
+    "input": "rear-piston-press-slide",
+    "output": "rear-brake-pad-outer-press-slide",
+    "ratio": {
+      "value": -0.5,
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "A floating caliper: what pushes one pad pulls the other. The springy clips share the gap out evenly"
+    }
+  },
+  {
+    "id": "brake-press-rear-brake-pad-inner",
+    "type": "linear",
+    "why": "The piston pushes the inner pad, and pulls the caliper with the outer pad the other way",
+    "input": "rear-piston-press-slide",
+    "output": "rear-brake-pad-inner-press-slide",
+    "ratio": {
+      "value": 0.5,
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "A floating caliper: what pushes one pad pulls the other. The springy clips share the gap out evenly"
+    }
   }
 ]

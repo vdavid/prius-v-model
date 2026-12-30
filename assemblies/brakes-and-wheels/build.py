@@ -801,12 +801,15 @@ def caliper_side(corner):
 
     slide = f'{corner}-caliper'
     c = place(m, 0, mid, 0)
-    node(slide, parent, c, out=off(0, 260, 0))
+    # What the pedal does is a node of its own around what wear does: caliper, piston, and pads each have one. press.mjs has the numbers.
+    node(f'{slide}-press', parent, c)
+    node(slide, f'{slide}-press', c, out=off(0, 260, 0))
     node(f'look-{slide}', slide, c, moved(front_caliper() if front else rear_caliper(), m))
     r, length = F_PISTON if front else R_PISTON
     face = -(14 + 0.2 + F_PAD[2] + 1.2) if front else -(6 + 0.2 + R_PAD[2] + 1.2)
     spot = place(m, 0, mid, face)
-    node(f'{slide}-piston', slide, spot, out=[0.1, 0, 0])
+    node(f'{slide}-piston-press', slide, spot)
+    node(f'{slide}-piston', f'{slide}-piston-press', spot, out=[0.1, 0, 0])
     node(f'look-{slide}-piston', f'{slide}-piston', spot, moved(piston(r, length, 0), m @ at(0, mid, face)))
     node(f'{corner}-piston-boot', slide, spot, moved(piston_boot(r, -53 if front else -43, face - 3), m @ at(0, mid, 0)), out=[0.06, 0, 0])
 
@@ -844,7 +847,8 @@ def caliper_side(corner):
         look = m @ Matrix.Diagonal((1, 1, s, 1))
         spot = place(m, 0, mid, s * half)
         one = f'{corner}-brake-pad-{name}'
-        node(one, parent, spot, out=[a + b for a, b in zip([0.07 * s, 0, 0], off(0, 190, 0))])
+        node(f'{one}-press', parent, spot)
+        node(one, f'{one}-press', spot, out=[a + b for a, b in zip([0.07 * s, 0, 0], off(0, 190, 0))])
         plate_thick = 5.5 if front else 5
         hard, soft = pad(back, lining, top, whole, plate_thick, half, 0.9 if front else 0.8)
         node(f'look-{one}', one, spot, moved(hard, look))
