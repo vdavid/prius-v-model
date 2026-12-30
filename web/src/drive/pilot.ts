@@ -8,23 +8,30 @@ import { cover, gripOf } from './surface';
 
 export class Pilot {
 	#out = false;
+	/** What it saw of the road ahead, once per meter. */
+	#looked = { at: -Infinity, goal: 0, least: 0 };
 	constructor(readonly most = 78) {}
 
-	drive(game: Game): Input {
-		const { car, road, s, things } = game;
-		const front = s + REAL.wheelbase + 1;
-		let lane = -LANE;
-		let goal = this.most / 3.6;
-		// What the worst of its wheels will hold, in m/s².
-		let least = Infinity;
-		const holds = (at: number) =>
-			9.81 * Math.min(...[-1, 1].map((side) => gripOf(cover(road.seed, at, game.d + side * 0.8))));
+	/** How fast the bends ahead allow, and what the worst of its wheels will hold on the way, in m/s². */
+	#look({ road, s, d }: Game) {
+		let [goal, least] = [Infinity, Infinity];
 		for (let ahead = 0; ahead < 150; ahead += 6) {
-			const grip = holds(s + ahead);
+			const grip =
+				9.81 *
+				Math.min(...[-1, 1].map((side) => gripOf(cover(road.seed, s + ahead, d + side * 0.8))));
 			const tight = Math.sqrt((grip * 0.34) / Math.max(Math.abs(road.at(s + ahead).curve), 1e-5));
 			goal = Math.min(goal, Math.sqrt(tight * tight + 2 * 1.4 * ahead));
 			if (ahead < 100) least = Math.min(least, grip);
 		}
+		return { at: s, goal, least };
+	}
+	drive(game: Game): Input {
+		const { car, road, s, things } = game;
+		const front = s + REAL.wheelbase + 1;
+		let lane = -LANE;
+		if (Math.abs(s - this.#looked.at) > 1) this.#looked = this.#look(game);
+		const { least } = this.#looked;
+		let goal = Math.min(this.most / 3.6, this.#looked.goal);
 		const slows = clamp(least * 0.5, 1, 3);
 		const stopFor = (gap: number, speed = 0, near = 7) =>
 			(goal = Math.min(goal, Math.max(speed, 0) + Math.sqrt(2 * slows * Math.max(gap - near, 0))));

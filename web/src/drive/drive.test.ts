@@ -13,6 +13,8 @@ import { cover, gripOf } from './surface';
 import { TUNE } from './tune';
 
 const STEP = 1 / 120;
+/** GitHub's machines take five times as long, and their minutes count: there, one short drive has to do. The laptop drives them all. */
+const SHORT = !!process.env.CI;
 const begin = (game: Game) => void (game.phase = 'driving');
 const G = 9.81;
 
@@ -341,7 +343,7 @@ describe('the car', () => {
 	});
 });
 
-describe('the game', () => {
+describe('the game', { timeout: 90000 }, () => {
 	const play = (seed: number, seconds: number, pilot = new Pilot()) => {
 		const game = new Game(seed);
 		for (let t = 0; t < seconds && game.phase !== 'over'; t += STEP)
@@ -355,8 +357,8 @@ describe('the game', () => {
 		expect(game.distance).toBe(0);
 	});
 	test('a careful driver gets far, so every way through is fair', () => {
-		const ends = [1, 2, 4, 5].map((seed) => {
-			const game = play(seed, 360);
+		const ends = (SHORT ? [2] : [1, 2, 3, 4, 5, 6, 7, 8]).map((seed) => {
+			const game = play(seed, SHORT ? 150 : 420);
 			return {
 				seed,
 				km: +(game.distance / 1000).toFixed(1),
@@ -365,8 +367,8 @@ describe('the game', () => {
 			};
 		});
 		expect(ends.filter(({ end }) => end)).toEqual([]);
-		for (const { km } of ends) expect(km).toBeGreaterThan(4.3);
-	}, 60000);
+		for (const { km } of ends) expect(km).toBeGreaterThan(SHORT ? 1.8 : 4.8);
+	});
 	/** Drives until the police say that, and gives the game. */
 	const until = (what: Word['what'], pilot: (game: Game) => Pilot, seeds = 12) => {
 		for (let seed = 1; seed <= seeds; seed++) {
