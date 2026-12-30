@@ -16,3 +16,4 @@ The way of the air: inlet with its big silencer, air box with filter and air flo
 - **Left out**: fuel rail, injectors, the vapor valve on the manifold, and the two coolant hoses that warm the throttle.
 - **The exhaust gas cooler has ten tubes for the gas and water around them**, as such coolers are built. No photo shows it open.
 - **Air runs from the inlet's mouth to the valves** (`--leaks`). The manifold is one hollow piece on the head's flange. Outsides are by photos and the scan. Plausible only: wall thicknesses, the neck between inlet and silencer box, the box beside the small silencer, and the way that spreads exhaust gas over the four pipes (`GAS`).
+- **Which way around**: seen from its motor cover, the throttle has motor and plug on the left and its bore on the right, by four photos of two used ones (it was drawn mirrored once). The manifold's exhaust gas pipe is on the car's left with the big room below the ports, by three photos.

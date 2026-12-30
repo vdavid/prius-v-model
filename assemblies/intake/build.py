@@ -284,7 +284,8 @@ def throttle():
     for at, way in (((x + 40, y + 44, z - 4), (0.2, 1, -0.2)), ((x + 60, y + 30, z - 14), (1, 0.2, 0))):
         spout(g, 'aluminum-machined', at, way, 10.5, 7, 28, 0.6)
     drum(g, 'steel-bare', (x - 53, y + 26, z), (1, 0, 0), 5, 3, 0.4, 14)
-    return g
+    # Drawn the other way around: from its cover, the photos have motor and plug on the left, and the bore on the right.
+    return Geo().put(g, Matrix.Translation((x, 0, 0)) @ Matrix.Scale(-1, 4, (1, 0, 0)) @ Matrix.Translation((-x, 0, 0)))
 
 
 def butterfly():
