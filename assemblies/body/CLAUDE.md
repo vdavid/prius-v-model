@@ -19,7 +19,7 @@ No panel is drawn by eye. Run these after changing what they read, in this order
 ## How sure it is
 
 - **Edges against the photos: 3.4 mm off in half of 979 places, under 12 mm in nine of ten.** The crash lab's side photo: 6 and 22.
-- **Length 4,626 (published 4,645), width 1,788 (1,775), height 1,589 (1,588)**, tested within 25 and 12 mm. The rear bumper's depth hangs on the published overhang.
+- **Length 4,624 (published 4,645), width 1,786 (1,775), height 1,589 (1,588)**, tested within 25 and 12 mm. The rear bumper's depth hangs on the published overhang.
 - **Depth is weaker than the outline**: ± 5 to 15 mm on the doors and front, ± 25 at the tail, since both photos from behind look from the same angle. One more photo from straight behind, of a facelifted car, would help most.
 - **Shut lines of the doors lie 14 and 20 mm further to the front than NHTSA measured them** on a 2013 car (error ± 12). Not resolved: moving them would leave the photos.
 - **Softer than the car**: the fold along the doors, and the folds beside the grille and running lights. The skins are kept stiff, since an error of 5 mm in a line shows in black paint as a dent.
