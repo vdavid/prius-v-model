@@ -1,5 +1,5 @@
 {
-	"toCounter": 165, "toFinal": 136, "across": 216, "below": 23,
+	"toCounter": 165, "toFinal": 136, "across": 198, "below": 23,
 	"teeth": { "sun": 30, "planet": 23, "ring": 78, "motorSun": 22, "motorPlanet": 18, "motorRing": 58, "counterDrive": 54, "counterDriven": 55, "pinion": 22, "final": 80, "side": 14, "small": 10 },
 	"orbit": 32, "module": 1.185, "motorOrbit": 35,
 	"coolant": {

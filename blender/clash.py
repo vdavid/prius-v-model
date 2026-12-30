@@ -70,6 +70,8 @@ from meant import fits
 meant = getattr(module, 'MEANT', [])
 joints = []
 for file in sorted(os.listdir(os.path.join(ROOT, 'parts'))):
+    if not file.endswith('.json'):
+        continue
     with open(os.path.join(ROOT, 'parts', file), encoding='utf8') as source:
         data = json.load(source)
     if isinstance(data, dict):

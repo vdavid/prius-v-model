@@ -43,6 +43,8 @@ Both motors, both planet gears, the final gear, and the differential in one alum
   - **Compared, standard**: Every automatic has one. It's what makes P hold. (likely)
 - `parking-pawl-shaft`: what that arm swings on. (likely)
 - `transaxle-housing`: the half at the engine. It holds the generator, and carries heat to the coolant. (likely)
+- `transaxle-generator-cover`: parts the dry bell, with its damper, from the generator, which runs in oil. A cover of its own, since the generator goes in from the engine's side. (likely)
+- `transaxle-generator-cover-bolt`: holds that cover. (likely)
 - `transaxle-case`: the half around the drive motor. Its ribs stiffen it, and parts were tuned so that they don't hum at the same note. (known: toyota-evs24-p410)
 - `transaxle-case-bolt`: holds both halves together, in a close ring, so that the liquid gasket stays tight. (likely)
 - `transaxle-coolant-cover-lower`, `transaxle-coolant-cover-generator`, `transaxle-coolant-cover-motor`: close the rooms where coolant passes the motors. (likely)

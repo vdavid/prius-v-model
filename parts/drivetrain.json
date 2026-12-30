@@ -690,7 +690,31 @@
           "nodes": ["transaxle-housing"],
           "place": {"basis": "neighbor", "to": "cylinder-block-casting", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "rough",
-          "missing": ["Outline from the side, bolts to the engine, and ribs"]
+          "missing": ["Its ribs, and its outline between the bell and the seam"]
+        },
+        {
+          "id": "transaxle-generator-cover",
+          "name": "Cover between the bell and the generator’s room",
+          "kind": "castings-and-machined",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "photos"},
+          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "nodes": ["transaxle-generator-cover"],
+          "place": {"basis": "photo", "why": "assemblies/transaxle/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["The steps of its dome"]
+        },
+        {
+          "id": "transaxle-generator-cover-bolt",
+          "name": "Bolt of the cover between the bell and the generator’s room",
+          "kind": "fasteners",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 13, "source": "photos"},
+          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "nodes": ["transaxle-generator-cover-bolts"],
+          "place": {"basis": "photo", "why": "assemblies/transaxle/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its size: M8 by eye"]
         },
         {
           "id": "transaxle-case",
@@ -710,12 +734,12 @@
           "name": "Bolt around the transaxle’s case",
           "kind": "fasteners",
           "parent": "hybrid-gears",
-          "quantity": {"value": null, "why": "The drawings show them without a full count"},
+          "quantity": {"value": null, "why": "16 around the seam and 2 above it by the drawing 390218H. Those of the rear cover aren't counted"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
           "nodes": ["transaxle-case-bolts", "transaxle-cover-bolts"],
           "place": {"basis": "neighbor", "to": "transaxle-case"},
           "accuracy": "rough",
-          "missing": ["How many, and where"]
+          "missing": ["The two above the seam, and where the rear cover's are"]
         },
         {
           "id": "transaxle-coolant-cover-lower",

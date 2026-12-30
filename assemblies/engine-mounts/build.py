@@ -82,21 +82,22 @@ def front_mount():
     return geo
 
 
+CASE_FRONT = 1757.2  # the face of its three lugs on the transaxle
+FRONT_HOLES = size([(75, 443), (118, 443), (72, 371)], 'measured', 'the lugs on the transaxle: assemblies/transaxle/photos.mjs, ± 5, and their face ± 8')
+
+
 def front_bracket():
-    """Two cheeks from the bushing back to three bolts on the transaxle."""
+    """A plate on the transaxle's three lugs, two above and one below, and two cheeks from it down to the bushing. No photo shows it: the ends are known."""
     x, y, z = FRONT
-    geo, w = Geo(), 35.4
-    cheek = [(z + 17, y + 6), (z + 13, y + 17), (z - 14, y + 34), (1766, 396), (1741, 412), (1741, 330), (1766, 304), (z - 12, y - 15), (z + 8, y - 16), (z + 17, y - 6)]
+    geo, w, f = Geo(), 35.4, CASE_FRONT
+    cheek = [(z + 17, y + 6), (z + 13, y + 17), (z - 22, y + 104), (f + 12, 424), (f, 428), (f, 359), (f + 14, 344), (z - 12, y - 15), (z + 8, y - 16), (z + 17, y - 6)]
     for s in (1, -1):
-        window = [Vector((a, -b)) for a, b in ((1759, 342), (1780, 326), (1794, 316), (1790, 330), (1764, 362))]
+        window = [Vector((a, -b)) for a, b in ((f + 16, 392), (f + 18, 364), (z - 24, 332), (z - 16, 340), (z - 34, 384))]
         slab(geo, BLACK, fillet([Vector((a, -b)) for a, b in cheek], 5, 3), 3.6, toward((x + s * w - (1.8), 0, 0), (1, 0, 0), (0, 0, 1)), [circle(z, -y, 7.3, 24), window], 0.8)
-    face(fillet([(x - w, 326), (x + w, 326), (x + w, 414), (x - w, 414)], 5, 3), 1737.4, 1741, [(a, b, 5.4) for a, b in FRONT_HOLES], geo=geo)
-    box(geo, BLACK, x - w, x + w, 398, 401.6, 1741, 1764, 0.8)
+    face(fillet([(x - w, 356), (x + w, 356), (x + w + 14, 428), (x + w + 14, 458), (x - w + 9, 458), (x - w, 440)], 5, 3), f, f + 3.6, [(a, b, 5.4) for a, b in FRONT_HOLES], geo=geo)
+    box(geo, BLACK, x - w, x + w, 418, 421.6, f + 1, f + 14, 0.8)
     geo.details.update(['pressing', 'weld'])
     return geo
-
-
-FRONT_HOLES = size([(65, 342), (105, 342), (85, 388)], 'guessed', 'three bolts, says the drawing. Where, by what the casting leaves')
 
 
 # ---------------------------------------------------------------- Behind
@@ -250,9 +251,9 @@ def build():
     with bay.in_car():
         x, y, z = FRONT
         part('engine-mount-front', root, FRONT, front_mount(), out=[0, -0.02, 0.16])
-        part('engine-mount-front-bracket', root, (x, 372, 1741), front_bracket(), out=[0, 0.04, 0.05])
+        part('engine-mount-front-bracket', root, (x, 400, CASE_FRONT), front_bracket(), out=[0, 0.04, 0.05])
         bolts('engine-mount-front-foot-bolt', root, [(x, 196, z + s * FRONT_SIZE['apart'] / 2) for s in (1, -1)], (0, -1, 0), 'bolt-91672l1230', way=[0, -0.08, 0.16])
-        bolts('engine-mount-front-bracket-bolt', root, [(a, b, 1741.1) for a, b in FRONT_HOLES], (0, 0, 1), 'bolt-9167281025', way=[0, 0.04, 0.1])
+        bolts('engine-mount-front-bracket-bolt', root, [(a, b, CASE_FRONT + 3.7) for a, b in FRONT_HOLES], (0, 0, 1), 'bolt-9167281025', way=[0, 0.04, 0.1])
         long_bolt('engine-mount-front-bolt', root, (x + 37.4, y, z), (1, 0, 0), 14, 92, 19, [0.12, 0, 0.16])
 
         x, y, z = REAR

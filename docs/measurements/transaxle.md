@@ -59,7 +59,7 @@ Read off the cross section in Toyota's paper (`toyota-evs24-p410` p2, 2009 Prius
 - The teeth agree: 82 mm for the counter drive gear's radius, 83 for the driven one, 32 and 103 for the final gears of the 2009 Prius.
 - Ring gears' tooth circles: 92 mm across in the power split, 102 mm in the reduction. Planets sit 32 mm and 35 mm from the axis.
 - For 22 and 80 teeth over the same 136 mm: radii of about 29 and 107 mm.
-- **From the side**: the catalog's drawing of the case, seen from the engine (390218H), has the differential behind the input shaft and 23 degrees below it. Another drawing (390521A) has the counter shaft's bearing above both. The model takes 205 ± 10 mm from first to third shaft. NHTSA's photo from below puts the differential at z 1,368 ± 20, and the model has it at 1,380.
+- **From the side**: the catalog's drawing of the case, seen from the engine (390218H), has the differential behind the input shaft and 23 degrees below it. Another drawing (390521A) has the counter shaft's bearing above both. **First to third shaft by that drawing: 200 mm** and 23 degrees, with its scale and its turn (6.4 degrees) from the plate's 13 holes below, which fit within 3 mm on average. Photos give 197 ± 3. The model has 198, so the differential is at z 1,387. NHTSA's photo from below puts it at 1,368 ± 20.
 - **Before that, the triangle wasn't known**: the section unfolds it. In a photo in `maguire-gen3`, the output is behind the first shaft and lower, by roughly 200 mm in all, ±20.
 
 ## The face that meets the engine
@@ -83,6 +83,8 @@ Fitted by `assemblies/transaxle/photos.mjs`, in mm to the front, to the left fro
 - Cover over the generator's water: pipes at (115 left, -52) and (90, -118), whose ends are at 188 and 194
 - Drive motor's cable: enters the case at 185 to the rear, 288 left (± 13), 64 up. Its shoe ends at 263
 - First to third shaft: 197 ± 3, with the third 23 degrees below the first
+- The front mount's lugs: (15 left, 21 up), (58, 21), and (12, -51), their face at 193 ± 8
+- Bolts of the seam between both castings, by the drawing 390218H, front and up: 50 mm long at (-131, 161), (-210, 145), (-262, 89), (-275, 36), (-305, -48), (-298, -129), (-228, -193), (-135, -190), and 35 mm at (102, 144), (167, 77), (184, -13), (169, -74), (162, -150), (116, -166), (-15, -183), (-55, -183)
 - The plate's drawing above is turned by 5 degrees against the car: what's in front goes up
 
 ## What the teeth say about the distances
@@ -94,7 +96,6 @@ Fitted by `assemblies/transaxle/photos.mjs`, in mm to the front, to the left fro
 ## Missing
 
 - A counted final drive for the 3.703
-- The shafts' triangle from the side, better than ± 10 mm
 - Teeth and pawl of the parking gear
 - Helix angles, gear widths
 - Mounts

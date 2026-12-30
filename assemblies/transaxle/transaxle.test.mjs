@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import { broken, follow } from '../../blender/couplings.mjs';
 import { badJoints, open } from '../../blender/gltf.mjs';
 import { nodesOf } from '../../blender/motions.mjs';
+import PLACE from '../spark-plug-area/layout.json' with { type: 'json' };
 import L from './layout.json' with { type: 'json' };
 
 const { nodes, bounds, size } = await open(join(import.meta.dirname, 'transaxle.glb'));
@@ -13,6 +14,12 @@ const near = (value, wanted, off) => assert.ok(Math.abs(value - wanted) <= off, 
 const place = (name) => nodes.get(name).getWorldTranslation().map((value) => value * 1000);
 const gap = (p, q) => Math.hypot(...[1, 2].map((k) => place(p)[k] - place(q)[k]));
 const teeth = L.teeth;
+/** All corners of a node's mesh, in the car's millimeters. */
+const points = (name) => {
+	const node = nodes.get(name), m = node.getWorldMatrix();
+	return node.getMesh().listPrimitives().flatMap((one) => Array.from({ length: one.getAttribute('POSITION').getCount() }, (_, k) => one.getAttribute('POSITION').getElement(k, [])))
+		.map(([x, y, z]) => [0, 1, 2].map((i) => (m[i] * x + m[4 + i] * y + m[8 + i] * z + m[12 + i]) * 1000));
+};
 
 test('every node in the parts list is in the file, every node is in the list, and joints sit on their axes', () => {
 	const listed = list.flatMap((part) => part.nodes);
@@ -43,8 +50,13 @@ test('what the build works out from the teeth agrees with what Toyota\'s section
 });
 
 test('each of the coolant\'s four pipes looks to the front, with nothing of the case before it', () => {
-	const front = Math.max(...['transaxle-housing', 'transaxle-case', 'transaxle-rear-cover'].map((name) => bounds(name).max[2]));
-	for (const side of ['generator', 'motor']) assert.ok(bounds(`transaxle-coolant-cover-${side}`).max[2] > front + 0.005, `${side}: ${bounds(`transaxle-coolant-cover-${side}`).max[2]}, case ${front}`);
+	// In front of each pipe's end, 14 mm around it, as wide as its hose. The bell's corner reaches as far to the front, but elsewhere: photos.mjs has it at 187, and the pipes at 188 and 194.
+	const case_ = ['transaxle-housing', 'transaxle-case', 'transaxle-rear-cover'].flatMap(points);
+	for (const [name, [x, y]] of Object.entries(L.coolant.pipes)) {
+		const [, high] = [x, y + PLACE.lift], end = bounds(`transaxle-coolant-cover-${name === 'in' || name === 'to-motor' ? 'generator' : 'motor'}`).max[2] * 1000 - 15;
+		const near_ = case_.filter(([a, b]) => Math.hypot(a - x, b - high) < 14).map(([, , c]) => c);
+		assert.ok(near_.length && Math.max(...near_) < end - 5, `${name}: ${Math.max(...near_)}, its end ${end}`);
+	}
 });
 
 test('the planets fit in evenly, as a planetary gear has to be made', () => {

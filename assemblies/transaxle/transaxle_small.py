@@ -25,7 +25,7 @@ def motor_frame(x, z):
     return T_((x, CASE_AT - 1, z)) @ Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))
 
 
-ENGINE_BOLTS = size([(143, 41), (128, -109), (17, -146), (-101, -106), (-140, -52), (-146, 24), (-117, 88)], 'measured', 'the drawing 390218H, by the bell\'s own size, ± 6')
+ENGINE_BOLTS = size([(155, 43), (140, -113), (19, -158), (-108, -110), (-146, -56), (-156, 26), (-126, 93)], 'measured', 'the drawing 390218H, laid on the plate that somebody bolted there (docs/measurements/transaxle.md), ± 3')
 TANK_TOP = size(180.8, 'measured', 'the case\'s flat top as it\'s drawn')
 SHIM = size({'counter': 2.0, 'final': 2.05, 'sun': 3.88}, 'published', 'the catalog\'s notes: one of a row of thicknesses that\'s chosen when it\'s put together')
 
@@ -68,11 +68,11 @@ def add(B, top):
 
     # ------------------------------------------------ Oil
     geo = Geo()
-    slab(geo, 'iron-cast', fillet([Vector(p) for p in ((-24, -9), (24, -9), (24, 9), (-24, 9))], 3, 2), 5, up(-213.4, -8, 172), (), 0.6)
+    slab(geo, 'iron-cast', fillet([Vector(p) for p in ((-24, -9), (24, -9), (24, 9), (-24, 9))], 3, 2), 5, up(fin.x - 129, -95, 172), (), 0.6)
     for k in range(4):
-        slab(geo, 'iron-cast', [Vector((-20 + 11 * k, -8)), Vector((-15 + 11 * k, -8)), Vector((-15 + 11 * k, 8)), Vector((-20 + 11 * k, 8))], 1.2, up(-208.6, -8, 172), (), 0.2)
-    node('transaxle-magnet', top, at(-211, -8, 172).translation, geo, out=out(0, -0.25))
-    x0, y0 = -192, -34
+        slab(geo, 'iron-cast', [Vector((-20 + 11 * k, -8)), Vector((-15 + 11 * k, -8)), Vector((-15 + 11 * k, 8)), Vector((-20 + 11 * k, 8))], 1.2, up(fin.x - 124.2, -95, 172), (), 0.2)
+    node('transaxle-magnet', top, at(fin.x - 126.6, -95, 172).translation, geo, out=out(0, -0.25))
+    x0, y0 = fin.x - 107.6, 24
     geo = slab(Geo(), BLACK, fillet([Vector(p) for p in ((-26, -17), (26, -17), (26, 17), (-26, 17))], 6, 3), 15, up(x0, y0, 162), (), 2)
     slab(geo, SHEET, fillet([Vector(p) for p in ((-22, -13), (22, -13), (22, 13), (-22, 13))], 4, 2), 0.8, up(x0 - 0.9, y0, 162), [circle(-15 + 7.5 * k, -8 + 8 * j, 2.6, 12) for k in range(5) for j in range(3)], 0.1)
     revolve(geo, BLACK, [(5.4, 176), (8, 176), (8, 189), (7, 190), (7, 192.2), (8, 192.4), (8, 195), (5.4, 195)], at(x0 + 8, y0 - 8, 0), 28)

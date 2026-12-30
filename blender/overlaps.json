@@ -145,14 +145,6 @@
 	},
 	{
 		"pair": [
-			"transaxle-case$",
-			"drive-shaft-left-dust-ring"
-		],
-		"most": 2.2,
-		"why": "Open: the inner joint’s place along the shaft is ± 20, and the case’s bulge around the counter shaft ± 5"
-	},
-	{
-		"pair": [
 			"brake-tank-bracket$",
 			"brake-fluid-tank$"
 		],
@@ -2342,14 +2334,6 @@
 		],
 		"most": 1.2,
 		"why": "Our oil way runs where the real sensor sits: its places are plausible, not known"
-	},
-	{
-		"pair": [
-			"look-side-gear-",
-			"drive-shaft-"
-		],
-		"most": 1.8,
-		"why": "The ring springs open behind the gear, which isn't drawn with its groove"
 	},
 	{
 		"pair": [

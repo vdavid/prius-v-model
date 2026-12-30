@@ -5108,9 +5108,9 @@
           "part_number": {"value": "12311-37090", "source": "catalog"},
           "catalog_groups": ["12311A"],
           "nodes": ["engine-mount-front-bracket"],
-          "place": {"basis": "neighbor", "to": "engine-mount-front"},
+          "place": {"basis": "photo", "why": "Its three lugs on used transaxles: assemblies/transaxle/photos.mjs, ± 5"},
           "accuracy": "rough",
-          "missing": ["Its three bolts' places"]
+          "missing": ["Its bends, and where its cheeks stand"]
         },
         {
           "id": "engine-mount-front-bolt",

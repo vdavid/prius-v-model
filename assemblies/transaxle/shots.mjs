@@ -2,8 +2,8 @@
 const A = [0.24, 0.385, 1.500];
 const numbered = (name, many) => Array.from({ length: many }, (_, k) => `${name}-${k + 1}`);
 const covers = ['lower', 'generator', 'motor'].map((one) => `transaxle-coolant-cover-${one}`);
-const housing = ['transaxle-housing', 'transaxle-case', 'transaxle-rear-cover', ...covers];
-const bolts = ['transaxle-case-bolts', 'transaxle-cover-bolts', ...numbered(`${covers[0]}-bolt`, 6), ...numbered(`${covers[1]}-bolt`, 6), ...numbered(`${covers[2]}-bolt`, 10)];
+const housing = ['transaxle-housing', 'transaxle-case', 'transaxle-rear-cover', 'transaxle-generator-cover', ...covers];
+const bolts = ['transaxle-case-bolts', 'transaxle-cover-bolts', 'transaxle-generator-cover-bolts', ...numbered(`${covers[0]}-bolt`, 6), ...numbered(`${covers[1]}-bolt`, 6), ...numbered(`${covers[2]}-bolt`, 10)];
 const motors = ['generator-stator', 'motor-stator', 'generator-rotor', 'motor-rotor'];
 const engine = ['input-damper', 'input-damper-bolts'];
 const bearings = ['generator-right', 'generator-left', 'ring-right', 'ring-left', 'motor-right', 'motor-left', 'counter-right', 'counter-left', 'differential-right', 'differential-left'].map((one) => `bearing-${one}`);
@@ -20,7 +20,7 @@ const open = (nodes, z = 1.569) => ({ nodes, away: [[0, 0, 1, z]] });
 
 export const SHOTS = [
 	{ name: 'closed, from the front left', from: [1.25, 0.775, 2.430], at: A, fov: 22, ground: false },
-	{ name: 'closed, from the engine', from: [-0.95, 0.675, 1.980], at: A, fov: 24, ground: false },
+	{ name: 'closed, from the engine, damper off', from: [-1.05, 0.53, 1.60], at: [0.1, 0.39, 1.52], fov: 24, ground: false, hide: ['input-damper', 'input-damper-bolts'] },
 	{ name: 'cut open, from the front', from: [0.3, 0.645, 2.830], at: [0.25, 0.400, 1.480], fov: 19, ground: false, hide: bolts, cut: [open([...housing, 'generator-stator', 'motor-stator', 'generator-rotor', 'motor-rotor'])] },
 	{ name: 'case cut off', from: [-0.35, 0.975, 2.430], at: [0.24, 0.385, 1.480], fov: 21, ground: false, hide: [...bolts, 'generator-stator-bolts', 'motor-stator-bolts'], cut: [{ nodes: [...housing, 'generator-stator', 'motor-stator'], away: [[0, 0, 1, 1.569], [0, 1, 0, 0.422]] }] },
 	{ name: 'all that turns', from: [-0.55, 0.875, 2.280], at: [0.24, 0.395, 1.480], fov: 20, ground: false, hide: [...bare, 'generator-stator', 'motor-stator', 'oil-pump-cover'] },
