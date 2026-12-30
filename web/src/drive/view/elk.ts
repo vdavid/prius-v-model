@@ -253,7 +253,7 @@ function make(form: ElkForm): BufferGeometry {
 		color(build.coat),
 		color(build.back),
 		color('#211a16'),
-		color(form === 'calf' ? '#64584a' : '#6d6458'),
+		color(form === 'calf' ? '#4c4236' : '#524a40'),
 		color('#17130f'),
 		color('#6d5d4f'),
 		color('#8d7f70')

@@ -67,7 +67,14 @@ class Growth {
 		);
 	}
 	/** A round piece of wood along its points, each with its thickness. */
-	wood(leaf: Leaf, points: [at: Vector3, thick: number][], sides = 6, light = 1, from = 0, to = 1) {
+	wood(
+		leaf: Leaf,
+		points: [at: Vector3, thick: number][],
+		sides = 6,
+		light: number | Color = 1,
+		from = 0,
+		to = 1
+	) {
 		const rows = points.map(([at, thick], k) => {
 			const way = points[Math.min(k + 1, points.length - 1)][0]
 				.clone()
@@ -695,10 +702,17 @@ const SHAPES: Record<TreeKind, ((g: Growth) => void)[]> = {
 				7,
 				1
 			);
-			for (let k = 0; k < 6; k++) {
-				const at = new Vector3(-3 + k * 1.05, 0.32 - k * 0.012, 0.04 * k);
-				cap(g, at, 0.3, 0.09);
-			}
+			// Snow along its back.
+			g.wood(
+				'plain',
+				[
+					[new Vector3(-3.1, 0.29, 0), 0.13],
+					[new Vector3(0, 0.25, 0.12), 0.12],
+					[new Vector3(3.3, 0.24, 0), 0.07]
+				],
+				7,
+				SNOW
+			);
 			// Its roots stand up.
 			clump(g, 'shrub', 0.01, 0.01);
 			g.wood(
