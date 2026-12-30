@@ -52,5 +52,23 @@
   ],
   "file": "this-car/outside/2023-06-21-3-rear-left.jpg",
   "side": -1
+ },
+ "this-car-front-right": {
+  "size": [
+   4080,
+   3072
+  ],
+  "camera": [
+   -2.335907,
+   1.597313,
+   2.991636,
+   2.370818,
+   -0.322927,
+   0.009294,
+   0.72263,
+   0.00815
+  ],
+  "file": "this-car/outside/2023-06-21-2-front-left.jpg",
+  "side": -1
  }
 }
