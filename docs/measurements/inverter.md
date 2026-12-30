@@ -16,7 +16,7 @@ From a laser scan of a G9200-47140 (`inverter-scan`), laid onto the engine bay's
 
 - As it sits, tilted forward by 18 degrees: 416 mm wide with both hose ends, **249 high**, 298 deep with the plug at its rear
 - Place, in the axes of engine-bay.md: x 125 to 541, y 554 to 803, z 251 to 548. Two thirds of the phone scan's points lie within 1 mm of it (rms), and the 11 bolts meet within 2 mm on average, the worst 3.5.
-- The whole shape is in `private/models/inverter.glb`: [imports.md](../imports.md)
+- Places of its bolts, ports, feet, and openings, in its own frame: the top of `assemblies/inverter/build.py`, which is our own full version
 
 ## Missing
 

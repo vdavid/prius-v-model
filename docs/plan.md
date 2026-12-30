@@ -14,7 +14,7 @@ Written on 2026-12-30, with 81 of 1,883 named parts placed and 62 with only a sh
 
 1. **The frame: done.** [frame/](../frame/CLAUDE.md) has the hard points in the car's axes, each with its error. Every assembly starts from it, or else parallel agents build things that don't meet. Weak or empty: pedals, exhaust, fuel tank, both batteries, seat bolts, and the heights under the car.
 2. **Tools that serve many parts (5 runs, in parallel)**: an app that loads by assembly, and a first test on the phone; a generator for boxes with plugs and feet (about 100 sealed units); connectors and springs; brackets from a short description; more clip and special bolt sizes from makers' lists.
-3. **Maintenance (about 14 runs)**: coolant, oil and filter, intake, spark plugs, 12 V battery, inverter cooling, cabin filter, wipers and washers, lamps, under covers, brake lines and pedal.
+3. **Maintenance (about 14 runs)**. Done: spark plugs, and the rest of the engine bay in one long run (inverter, both coolant loops, intake, oil and filter, fuse box, brake and washer tanks, horns) with the 12 V battery. Open: cabin filter, wipers and washers, lamps, under covers, brake lines and pedal.
 4. **What moves (about 12)**: doors, hood, tailgate, seats. The engine's inside, the transaxle, steering, suspension, and drive shafts are done.
 5. **What one sees (about 17)**: body panels, bumpers, glass, and lamps are done, in one run instead of about six. Then dashboard, console, trim, seats. Weatherstrips and door linings start from [the body's lines](../assemblies/body/shape.py).
 6. **The rest (about 12)**: exhaust, fuel, climate, wiring, computers, labels.
@@ -53,7 +53,7 @@ Best first, by how many parts it reaches. Prices were read on 2026-12-30.
 2. **toyotaepc.com's offline catalog of this car, 19 USD once** ([pricing](https://toyotaepc.com/pricing)). By chassis number: quantities, and which parts fit. It would settle the 166 named parts that are open, and which of the 460 drawn fasteners this car has. **It has no sizes**, so no grade gets better. Whether its terms let agents read the file isn't checked.
 3. **toyotaepc.com's repair manual for this car, 29 USD a year** (19 for a close match). Torques and steps, like in 1, without body dimensions as far as its page says. Only if 1 doesn't work out.
 4. **Free: makers' lists.** Three shops' lists of clips gave 24 shapes in this run. Still open: 59 special bolts (90119), 49 (90105), 34 clips, and 29 nuts (90179), whose numbers give at most a diameter.
-5. **Free: CAD files.** No source for Toyota's own parts. For standard ones, artxengr.com and whole-spec.com say that they need no account (search excerpts; licenses not read). Bearings are at TraceParts, which needs an account. They'd add real threads and corners to parts that are `sized` today: good looks, few parts, so not first.
+5. **Free: CAD files and scans by others.** For private use, any we can get may be used, whatever its license, and stays out of git with a record of it: [imports.md](imports.md). One scan of the inverter gave all of its sizes, and a Corolla's CAD the engine's castings. For standard parts, artxengr.com and whole-spec.com say that they need no account (search excerpts). Bearings are at TraceParts, which needs one. Those would add real threads and corners to parts that are `sized` today: good looks, few parts, so not first.
 6. **Free: photos of used parts by part number**, as for the brake calipers. That's what makes castings `shaped`.
 
 ## Questions for the day at Toyota's site

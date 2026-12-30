@@ -256,7 +256,7 @@ def rings(line, half, n=24):
     return out
 
 
-DC = [(245, 781, 317), (249, 794, 285), (250, 806, 250), (253, 812, 226), (262, 822, 195), (270, 829, 165), (276, 828, 130), (280, 822, 105), (282, 805, 80), (283, 770, 62), (283, 720, 55)]
+DC = [(245, 781, 317), (249, 794, 285), (250, 806, 250), (253, 812, 226), (262, 822, 195), (270, 829, 165), (276, 828, 130), (276, 822, 105), (268, 806, 78), (262, 770, 58), (262, 720, 50)]
 GEN = [(332, 788, 288), (326, 779, 268), (310, 766, 254), (285, 758, 240), (255, 750, 218), (233, 746, 196), (216, 731, 170), (210, 712, 142), (212, 680, 120), (222, 640, 112)]
 MOT = [(430, 788, 288), (415, 779, 264), (392, 773, 246), (360, 760, 240), (325, 744, 242), (292, 722, 232), (272, 700, 212), (256, 670, 184), (252, 634, 162)]
 
@@ -352,7 +352,7 @@ def tray():
     foot = [INV @ Vector((x, y, -60)) for x, y in FEET]
     up = (INV.to_3x3() @ Vector((0, 0, 1))).normalized()
     # A hat-shaped beam from the right foot, below the pan, to the left foot.
-    line = spline([foot[0], foot[0] + Vector((22, -34, -8)), Vector((260, 520, 430)), Vector((400, 522, 420)), foot[2] + Vector((-16, -36, 4)), foot[2]], 10)
+    line = spline([foot[0], foot[0] + Vector((22, -34, -8)), Vector((260, 534, 430)), Vector((400, 536, 420)), foot[2] + Vector((-16, -36, 4)), foot[2]], 10)
     n = len(line)
     rows = []
     for i, p in enumerate(line):
@@ -364,7 +364,7 @@ def tray():
         rows.append([p + side * a + top * b for a, b in ((-half - 9, -deep), (-half - 2, -deep), (-half, -2), (-half + 4, 0), (-half * 0.3, 0), (-half * 0.15, -5), (half * 0.15, -5), (half * 0.3, 0), (half - 4, 0), (half, -2), (half + 2, -deep), (half + 9, -deep))])
     skin(g, m, rows)
     # The arm to the rear foot, and on to the tank's front tab.
-    rear = [Vector((345, 515, 400)), Vector((366, 530, 330)), Vector((364, 590, 282)), foot[1], Vector((358, 700, 244)), Vector((351, 730, 226)), Vector((351, 752, 214.5))]
+    rear = [Vector((345, 529, 400)), Vector((366, 530, 330)), Vector((364, 590, 282)), foot[1], Vector((358, 700, 244)), Vector((351, 730, 226)), Vector((351, 752, 214.5))]
     line = spline(rear, 8)
     rows = []
     for i, p in enumerate(line):
@@ -385,7 +385,7 @@ def tray():
 # ---------------------------------------------------------------- The tank, in the bay's frame
 
 CAP_AT = size((345, 862, 173), 'measured', 'the neck: two photos and the scan')
-TANK = size({'x': (317, 435), 'z': (92, 205), 'low': 708, 'seam': 789, 'high': 860}, 'measured', 'x, front, and top by scan and photos. Depth and foot by a used tank\'s proportions')
+TANK = size({'x': (317, 435), 'z': (118, 205), 'low': 708, 'seam': 789, 'high': 860}, 'measured', 'x, front, and top by scan and photos. Its rear has to clear the brake fluid tank, and its foot is by a used one\'s proportions')
 UP = toward((0, 0, 0), (0, 1, 0), (1, 0, 0))
 
 
@@ -419,8 +419,8 @@ def tank():
     # The front tab on the tray's arm, and the foot at the rear.
     tab(g, m, (351, 748, 215), (0, 0, 1), (0, 1, 0), 30, 24, 5, 7, 15)
     box(g, m, 341, 361, 758, 782, 198, 219, 2)
-    tab(g, m, (376, 706, 72), (0, 1, 0), (0, 0, 1), 34, 24, 6, 7, 15)
-    spout(g, 'aluminum-machined', (x1 - 12, 772, 174), (0.8, -0.3, 0.5), 19, 15, 46)
+    tab(g, m, (376, 706, 72), (0, 1, 0), (0, 0, 1), 58, 24, 6, 7, 15)
+    spout(g, 'aluminum-machined', (x1 - 12, 772, 174), (0.5, -0.4, 0.77), 19, 15, 46)
     spout(g, m, (x1 - 30, 728, z1 - 12), (0.55, -0.35, 0.75), 19, 15, 40)
     for y in (806, 768):
         box(g, m, 352, 376, y - 0.8, y + 0.8, z1 - 7, z1 - 4.2, 0.3)
@@ -458,7 +458,7 @@ def build():
     part('inverter-port-right', 'inverter-cooler', (-172, *PORT['right']), port(-1), under=INV)
     part('inverter-port-left', 'inverter-cooler', (170, *PORT['left']), port(1), under=INV)
     part('inverter-hose-connector-right', root, (-212, *PORT['right']), elbow(-1, (0, -0.3, -0.95)), under=INV, out=[-0.09, 0, 0])
-    part('inverter-hose-connector-left', root, (204, *PORT['left']), elbow(1, (0, 0.5, 0.86)), under=INV, out=[0.09, 0, 0])
+    part('inverter-hose-connector-left', root, (204, *PORT['left']), elbow(1, (-0.25, 0.85, 0.45)), under=INV, out=[0.09, 0, 0])
     part('inverter-power-output', root, (106, 90, -45), power_out(), under=INV, out=[0.02, -0.02, -0.2])
     part('high-voltage-cable', root, DC[0], high_voltage(), out=[-0.1, 0.12, -0.28])
     part('generator-cable', root, GEN[0], motor_cable(GEN, OVAL[1]), out=[0, 0.05, -0.26])

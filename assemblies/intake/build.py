@@ -120,7 +120,7 @@ def case():
 
 
 CLIP_Y = -62
-FEET = size([(128, 748, 420), (-30, 736, 536), (92, 760, 232)], 'guessed', 'three ears of the case. The long one to the rear is in two photos')
+FEET = size([(126, 734, 480), (-30, 736, 536), (92, 760, 232)], 'guessed', 'three ears of the case. The long one to the rear is in two photos')
 
 
 def clip(side):
@@ -287,8 +287,8 @@ def butterfly():
 
 # ---------------------------------------------------------------- The inlet
 
-INLET = [Vector(p) for p in ((-548, 712, 470), (-500, 712, 484), (-430, 711, 502), (-350, 709, 514), (-270, 707, 520), (-200, 704, 519), (-150, 698, 508), (-118, 692, 494), (-96, 688, 484))]
-CAVE = size([(-493, 364), (-455, 425), (-315, 482), (-205, 482), (-191, 470), (-228, 362), (-250, 350), (-440, 350)], 'measured', 'the big silencer from above: the scan and one photo')
+INLET = [Vector(p) for p in ((-556, 686, 418), (-506, 685, 436), (-434, 686, 464), (-350, 688, 496), (-270, 691, 511), (-200, 694, 513), (-150, 692, 505), (-118, 690, 494), (-96, 688, 484))]
+CAVE = size([(-493, 364), (-462, 408), (-315, 474), (-205, 474), (-191, 464), (-228, 362), (-250, 350), (-440, 350)], 'measured', 'the big silencer from above: the scan and one photo')
 
 
 def inlet():

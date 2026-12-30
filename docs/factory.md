@@ -6,7 +6,7 @@ How a part number becomes a shape at its place, for a car with thousands of part
 
 1. **Where a standard or published sizes exist, go for `exact` or `sized` right away.**
 2. **Everything else gets one quick version**, good enough to see, understand, and maintain the car. Never polish it by eye.
-3. **Replace that only when there's a real source**: a standard, a maker's drawing or size, or a CAD file with a license that lets us use it.
+3. **Replace that only when there's a real source**: a standard, a maker's drawing or size, or a CAD file or scan by others. For private use any of those will do, whatever its license: keep it out of git, with a record of its license ([imports.md](imports.md)).
 
 Nobody will scan or measure a part, so no plan may count on that.
 
@@ -28,7 +28,7 @@ Nobody will scan or measure a part, so no plan may count on that.
 - **`factory/facts.json`** is what we wrote down by hand: what a number's first four digits are (`prefixes`), sizes by thread, and `single` parts, each size with its source. `[7, "?", "why"]` is an estimate.
 - **`factory/shapes.json` is made from it**, for every number that may be on this car. Never edit it. `shapes -why` lists the numbers without a shape, and why.
 - **`factory/shapes.py`** has a generator per kind. **All shapes stand the same way**: z = 0 is where it presses, +z points out of the metal, and what goes into the hole points to −z. The library is [assemblies/hardware](../assemblies/hardware/CLAUDE.md).
-- **A better shape takes the old one's place** with one entry under `files` in `facts.json`: `"bolt-9155180620": { "path": "cad/x.obj", "accuracy": "exact", "source": "…" }`. In millimeters, standing as above. Its id and node stay, so whatever uses it keeps its name, pivot, motion, and place. The library's test holds it to the same seat and sizes. Check the license first: a file that may not be shared can't go into git.
+- **A better shape takes the old one's place** with one entry under `files` in `facts.json`: `"bolt-9155180620": { "path": "cad/x.obj", "accuracy": "exact", "source": "…" }`. In millimeters, standing as above. Its id and node stay, so whatever uses it keeps its name, pivot, motion, and place. The library's test holds it to the same seat and sizes. **Its license doesn't decide whether we use it, only where it goes**: a file that may not be shared stays in `private/`, never in git, with its record in `imports/files.json` ([imports.md](imports.md)). Only a shape that may be passed on goes into `facts.json`, since the library is committed.
 - **Grades**: `exact` only for shapes that two or three published sizes describe fully (pins, flat rings, O-rings). An O-ring's or a gasket's size is a replacement maker's, not Toyota's. Bolts stay `sized`: threads are drawn smooth, and nobody says that Toyota's heads follow JIS. `rough` when a visible size is a guess.
 - **Hoses and pipes**: `hose()` and `pipe()` are ready, with real bends. But a hose is its route, so without one there's no shape to make, and none is counted.
 

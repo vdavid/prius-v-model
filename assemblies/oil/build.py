@@ -30,7 +30,7 @@ SEAT = size((-326, 262, 95), 'measured', 'behind the pan, on the car\'s right: a
 WAY = size((0.9, -0.42, 0), 'measured', 'to the car\'s left and down: one sees its end from below, about 25 degrees')
 FILTER = toward(SEAT, WAY, (0, 0, 1))
 DRAIN = size((-184, 200.5, 191), 'measured', 'the photo from below, laid on the pan: ± 10')
-STICK = size([(-365, 716, 309), (-363, 690, 305), (-354, 655, 300), (-330, 598, 294), (-292, 540, 291), (-222, 498, 290), (-170, 440, 300), (-160, 384, 316), (-163, 344, 310)], 'measured', 'its handle is in the scan. The way below is a guess')
+STICK = size([(-365, 716, 309), (-363, 690, 305), (-354, 655, 300), (-330, 598, 294), (-292, 540, 291), (-222, 498, 296), (-170, 440, 318), (-160, 384, 330), (-163, 344, 322)], 'measured', 'its handle is in the scan. The way below is a guess')
 
 
 def can():
@@ -146,7 +146,7 @@ def stick():
         rows.append([p + out * 4 * math.cos(q) + side * 3 * math.sin(q) for q in (2 * math.pi * k / 10 for k in range(10))])
     loft(g, m, rows, (False, False))
     revolve(g, 'rubber', [(3, -6), (6, -6), (6, -3), (4.6, -1), (3, -1)], place, 18)
-    line = spline([top - TOP * 3, *STICK[1:], (-168, 300, 296), (-176, 262, 276), (-184, 226, 254)], 6)
+    line = spline([top - TOP * 3, *STICK[1:], (-168, 300, 306), (-176, 262, 280), (-184, 226, 254)], 6)
     side = Vector((1, 0, 0))
     for i in range(len(line) - 1):
         way = (line[i + 1] - line[i]).normalized()
@@ -168,7 +168,7 @@ def stick_tube():
     m = 'steel-galvanized'
     tab(g, m, (-316, 556, 270), (0, 0, 1), (-0.1, 0.2, 0), 14, 20, 2.4, 7)
     slab(g, m, rect(-10, 10, 0, 24, 2), 2.4, toward((-318, 566, 270), (0.4, 1, 0), (1, 0, 0)), bevel=0.4)
-    tab(g, m, (-140, 420, 293), (0, 0, 1), (-1, 0, 0), 26, 20, 2.4, 7)
+    tab(g, m, (-140, 420, 311), (0, 0, 1), (-1, 0, 0), 26, 20, 2.4, 7)
     return g
 
 
@@ -192,7 +192,7 @@ def build():
     part('oil-drain-gasket', root, DRAIN, drain_gasket(), out=[0, -0.04, 0])
     screwed('oil-dipstick', root, STICK[0], TOP, stick(), out=[0, 0.3, 0.02])
     part('oil-dipstick-tube', root, STICK[4], stick_tube())
-    bolts('oil-dipstick-tube-bolt', root, [(-316, 556, 272.4), (-140, 420, 295.4)], (0, 0, 1), 'bolt-9155180616', way=[0, 0, 0.05])
+    bolts('oil-dipstick-tube-bolt', root, [(-316, 556, 272.4), (-140, 420, 313.4)], (0, 0, 1), 'bolt-9155180616', way=[0, 0, 0.05])
 
 
 if __name__ == '__main__':

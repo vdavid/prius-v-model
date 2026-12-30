@@ -49,6 +49,7 @@ Read online, with nothing kept:
 - **The car from outside** (`private/photos/body/`): Toyota's press pictures of the 2015 facelift from three sides, 7,000 px wide, at <https://www.toyotanews.eu/sk/modely-sk/prius-p/fotografie-prius/7-prius-2015> (the links that end in `hires=1`). Details at <https://media.toyota.co.uk/images/prius-detail-2015-current/>. Owners' cars at <https://commons.wikimedia.org/wiki/Category:Toyota_Prius%2B>. **All have fitted cameras** in `assemblies/body/fit/cameras.json`, so whatever shows in one can be placed.
 - **NHTSA's photos of tests 8106 and 8108** are in `private/sources/`: a 2013 Prius v from straight ahead, behind, both sides, and below. Good for doors, glass, and roof, not for nose and lamps.
 - **Struts and drive shafts there lie beside rulers** (Atracco, LKQ): search by the number from this car's year, and look at every seller.
+- **For many numbers at once**: `images` on `/oem/<number>/` gives one picture per item for sale, and its address has the item's id. A list of eight numbers takes two minutes.
 - **`ws-autoteile.com`**: makers' photos. `parts sizes` has already read the pages, so search `private/sizes/pages/` for `/img/`.
 - **What parts lie on sets the scale**: a EUR pallet is 1,200 x 800 mm, with boards 145 and 100 wide.
 - **`priuschat.com`**: owners' repairs, American cars. **Threads 179092 (page 18), 195023, and 221919 have the 2ZR-FXE taken apart**: chains, deck, crank from below, open head, and camshafts.

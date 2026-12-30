@@ -27,6 +27,10 @@ Bolts, nuts, clips, and seals may already have a shape: `go run ./cmd/factory sh
 
 ## What to watch for
 
+- **What does a drawing's front arrow say?** Find it before you read left and right off a drawing. For the oil filter it settled that the can points to the car's left, and a photo from below agreed.
+- **Look at the underbody photos first** for anything below the engine (`frame/underbody.mjs`): they corrected a radiator by 5 cm, and the oil filter by its whole side.
+- **Used parts by number**: `docs/sources.md`, "Photos of parts". Of 37 numbers tried for the engine bay, 27 had photos. None had: the battery with its tray and bracket, the oil filter's bracket, and the radiator by this car's own number.
+
 - **Which side of the axle, which way up?** The bleeder of a brake caliper is always on top, and a drawing's other parts tell its direction. The list had both calipers on the wrong side of their axle.
 - **Repair guides count the American car's bolts.** Around the wipers, three counts differ. The drawing for this car wins.
 - **Counts**: the catalog's pages have none, but a lookup by chassis number does (`cmd/epc`, [catalog-db.md](catalog-db.md)). One question for ten parts settles them in half a minute.

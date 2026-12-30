@@ -33,6 +33,11 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 - **`cast` keeps thin walls only above three voxels**, and what's left standing between two cuts disappears without a word. Look at a cut view.
 - **Guessing why `slab` fails.** It now says where a hole crosses the outline: usually the bevel made both grow into each other.
 
+- **A sharp scan of others is best read through straight views with a grid.** Turn it into the part's own frame, draw it from six sides at 3 px per mm, and read places and diameters off the pictures: `imports/views.py`.
+- **Two photos of the same place, each with a fitted camera, give a place without any fit**: `node blender/rays.mjs`. One pixel in each, and it says where they meet, and how far apart they pass. With one photo, give a plane.
+- **A closed box that opens needs an inner wall**: `inside_out` in `blender/bay.py`. And shrink a polygon before you round its corners: the other way around, small radii fold over and the wall tears.
+- **Assemblies that are fine alone can still run through each other.** `node blender/bay.mjs --cross` lists it for the engine bay. The first time, a dozen hoses ran through something.
+
 ## Photos
 
 - **Shops for used parts are the best source for castings**: one part, four sides, one phone, one place, listed by Toyota number. Makers' shop photos have good light, and often only one side. Forums show what's inside.

@@ -18,6 +18,10 @@ Measured in a phone scan of **another Prius**, checked against a photo of a Priu
 
 By part number: the engine cover (11212-37090) and the inverter's tank (G92A0-47011) are ours and are sold for both the 2010 to 2015 Prius and the Prius v. The fuse box's lid (82662-47210) is sold for the Prius v only (all `toyotapartsdeal`, search excerpts). Our inverter has another number (G9200-29015): the same outside is **likely**, not certain.
 
+**Later, with the camera of `assemblies/spark-plug-area`** (182 points hold it, not only the inverter's bolts), the engine coolant tank's cap lies within 5 mm of the scan's place. So that tank didn't move, and the 15 to 30 mm above came from the camera.
+
+**What the scan calls the ground is 25 mm too low for our model, and everything in it 20 mm too far to the front.** `lift` and `back` in `assemblies/spark-plug-area/layout.json` correct both, and [frame/CLAUDE.md](../../frame/CLAUDE.md) says why. The numbers here stay as measured.
+
 Below, **yes** means the same part number, or tested in the photo. **Likely** means that it looks the same there. **No** means don't use it.
 
 ## Scale
@@ -51,8 +55,8 @@ Millimeters in our axes: **x to the car's left from its middle, y up from the gr
 - Its lid, the raised part: x −57 to 95, z 342 to 511. Top y 853 at z 360, 794 at z 490: 24 degrees.
 - Hose from the lid to the right: 63 across, top at y 856, bends down and to the rear around x −170, z 360. Clamp's screw x −118, y 820, z 392.
 - Small resonator before the elbow: x −150 to −90, z 430 to 484, top y 812
-- Intake manifold, the big black box on the car's right: x −493 to −191, z 350 to 479. Top y 822 at z 375, 790 at z 455. Its pipes are hidden below.
-- Corrugated hose below it: about 58 across
+- The inlet's big silencer (17750-37070), the black box on the car's right: x −493 to −191, z 350 to 479. Top y 822 at z 375, 790 at z 455. **It isn't the intake manifold**, which sits below the air box and doesn't show from above.
+- Corrugated hose below it: about 58 across. Only on cars until 2012: ours has a smooth inlet (drawing `177951C`)
 
 ## Inverter: likely (its bolts are tested)
 
@@ -68,13 +72,14 @@ Millimeters in our axes: **x to the car's left from its middle, y up from the gr
 ## Tanks
 
 - **Inverter coolant: yes.** x 317 to 435, front face z 205, top about y 860. The rear is hidden: at least 80 deep. Cap: x 345, z 173, top y 882, 46 across. Screw tab x 351, y 761, z 216.
-- **Engine coolant: likely the same tank, but not the same place.** x −662 to −541, z 36 to 331, upper face y 800. Cap x −582, y 844, z 155 here. Ours sits 15 to 30 mm more to the left, and lower.
+- **Engine coolant: likely the same tank, at the same place.** x −662 to −541, z 36 to 331, upper face y 800. Cap x −582, y 844, z 155 here.
 - **Washer: yes for the place, unknown for the tank.** Cap x −458, y 788, z 516, 69 across. The rest is hidden behind the bumper.
-- **Brake fluid: no.** Here x −455 to −345, y 845 to 925, front face about z 98, half under the cowl. In a left-hand-drive car it's on the other side, behind the inverter's tank, and has another number. Don't mirror the place.
+- **Brake fluid: no**, since here it's on the other side. **Ours**, from two photos with fitted cameras, one of this car (`engine-bay-photos`): x 318 to 452, front face z 112, top y 903, neck x 384, z 70, all ± 6. Its rear is hidden.
 
 ## Electrics
 
-- Fuse box lid: x 546 to 686, z 99 to 333, top y 860 at the rear, 816 at the front. **Unknown**: the lid's number is the Prius v's own. Its front corner is within 10 mm of this.
+- **Ours, from the same two photos**, ± 8: fuse box lid's corners (670, 802, 316), (568, 779, 296), (538, 874, 125), (712, 830, 87). Engine computer's top edge from (473, 845, 110) to (496, 846, 307).
+- Fuse box lid in the scan: x 546 to 686, z 99 to 333, top y 860 at the rear, 816 at the front. **Unknown**: the lid's number is the Prius v's own. Its front corner is within 10 mm of this.
 - Control unit with two big plugs beside it: x 478 to 532, z 40 to 270, top about y 874. **Likely.**
 
 ## Cowl and wipers: no
@@ -102,10 +107,18 @@ Source: `spark-area-photos`, a fit of 12 photos in `assemblies/spark-plug-area/p
 - Orange cables at the inverter: conduits 23 across. The thick one with the rubber boot runs at x 250 to 270 from z 90 to 280.
 - Inverter coolant hose at its left: about 31 across, x 575 to 595 at z 350
 
+## From below: yes
+
+NHTSA's photo of a 2013 Prius v (`nhtsa-underbody`), with `onHeight` of `frame/underbody.mjs`. Across and along ± 15, and heights aren't in it. In the axes above, but already moved by `back`:
+
+- **Oil filter**: behind the pan, on the car's right. Its seat x −326, z 95. It points to the car's left and about 25 degrees down. That car has the older insert.
+- **Oil drain plug**: x −184, z 191. **Radiator**: its frame's lower bolts x ±330, z 617
+- **Hybrid system's pump**: x 385, z 468. Transaxle's coolant ports: x 163, z 366, and x 393, z 372
+- **The air conditioning's compressor** hangs in front of the pan: x −190 to −320, z 345 to 440
+
 ## Missing
 
 - **Strut towers**: both are under the cowl. Only sheet metal in front of the left one shows, about x 490 to 590, y 830 to 860, z −40 to 70.
-- Everything below about y 720: transaxle, radiator, mounts, the inverter's height and lower brackets
-- Our brake fluid tank
+- **Heights of everything below about y 720**: radiator, pumps, thermostat, hoses. And the throttle, the intake manifold, the brake booster, the washer tank, and the horns, whose places are guesses
 - Whether our engine sits at the same distance from the front axle as this one. Same transaxle family, so likely, and not tested.
 - One photo of our own car's bay with the [marker sheet](../photo-list.md) (number 9 on that list) would test all of this on the right car.
