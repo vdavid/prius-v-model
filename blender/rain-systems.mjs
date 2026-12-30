@@ -32,8 +32,9 @@ export const RAIN = {
 		dry: [{ name: 'the cabin at the front door', box: [[490, 420, 0], [620, 1250, 700]] }, { name: 'the cabin at the rear door', box: [[490, 520, -850], [600, 1250, -250]] }],
 		drains: []
 	},
+	// The box has to reach above the glass: below it, rain would start in the cabin.
 	cowl: {
-		name: 'Rain on the windshield and the cowl', assemblies: ['body', 'glass', 'body-shell', 'spark-plug-area', 'climate-cabin', 'dashboard'], voxel: 2.5, box: [[-720, 780, 1060], [720, 1140, 1560]],
+		name: 'Rain on the windshield and the cowl', assemblies: ['body', 'glass', 'body-shell', 'spark-plug-area', 'climate-cabin', 'dashboard'], voxel: 2.5, box: [[-720, 780, 1060], [720, 1210, 1560]],
 		pour: 'sky', out: 800,
 		dry: [{ name: 'the cabin, behind the front wall', box: [[-600, 800, 1062], [600, 860, 1090]] }, { name: "the cabin air's inlet", box: [[-140, 850, 1062], [150, 880, 1090]] }, { name: 'above the engine', box: [[-300, 800, 1300], [300, 850, 1500]] }],
 		drains: [{ name: "The tray's two ends", y: 880, why: 'it has to run off sideways, since the engine is in front and the cabin behind' }]

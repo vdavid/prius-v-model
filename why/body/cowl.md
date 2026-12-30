@@ -8,7 +8,7 @@ The ditch between hood and windshield. All the rain from the glass ends here. It
 
 It catches the water, leads it to the sides, and carries the wipers. (likely)
 
-- **Lower ends, or drains there**: in our [rain test](../../docs/rain.md), a level tray fills up and spills over its rear edge near the car's middle, toward the cabin's front wall. So the water has to be led outward before that. How the real one does it isn't known. (likely; missing)
+- **A long hole with a chute near each end of its rear groove**: rain runs off behind the strut towers, past the engine. Four used trays show them, about 450 mm to each side. Without them, a level tray fills up to 2.4 l and spills over its rear edge, toward the cabin’s front wall ([rain test](../../docs/rain.md)). (likely)
 
 ## The other parts
 

@@ -302,15 +302,29 @@ def tray_rows(x):
     return [(x, *p) for p in ((y0 + 14, z0 - 4), (y0, z0), (y0, z0 + 16), inner, mix(inner, (floor + 5, front), 0.33), mix(inner, (floor + 5, front), 0.66), (floor + 3, front), (y1 - 26 + 32 * ends, z1 - 52), (y1 - 5 + 14 * ends, z1 - 24), (y1 + 8 * ends, z1 - 14), (y1 + 8 * ends, z1))]
 
 
-TRAY_XS = [-659, -640, -615, -585, -550, -500, -430, -360, -290, -220, -150, -80, -10, 60, 130, 200, 260, 300, 325, 345, 362, 380, 400, 422, 445, 468, 490, 508, 526, 545, 566, 590, 615, 640, 655]
+TRAY_XS = [-659, -640, -615, -585, -550, -500, -430, -424, -388, -360, -290, -220, -150, -80, -10, 60, 130, 200, 260, 300, 325, 345, 362, 380, 388, 406, 424, 445, 468, 490, 508, 526, 545, 566, 590, 615, 640, 655]
 
 
 def to_link(p):
     return LINK.inverted() @ Vector(p)
 
 
+DRAIN = size((388, 424), 'measured', 'holes in the tray for the rain: how far from the middle')
+
+
 def tray():
-    geo = skin(Geo(), 'paint-black', TRAY_XS, tray_rows, thick=1.2)
+    # Used trays have a long hole with a chute near each end of their rear groove, 450 mm to each side by a straight photo. In ours the groove rises
+    # over the strut towers there, so they are at its lowest place, 45 mm further in.
+    hole = lambda i, j: j == 3 and DRAIN[0] <= abs(TRAY_XS[i] + TRAY_XS[i + 1]) / 2 <= DRAIN[1]
+    geo = skin(Geo(), 'paint-black', TRAY_XS, tray_rows, keep=lambda i, j: not hole(i, j), thick=1.2)
+    for s in (1, -1):
+        (_, y, z0), (_, _, z1) = tray_rows(s * DRAIN[0])[3:5]
+        z1 = min(z1, z0 + 40)
+        a, b = sorted((s * DRAIN[0], s * DRAIN[1]))
+        for one in ([(a, z0), (b, z0)], [(a, z1), (b, z1)]):
+            skin(geo, 'paint-black', [a, b], lambda x: [(x, y + 1, one[0][1]), (x, y - 22, one[0][1])], thick=1)
+        for x in (a, b):
+            skin(geo, 'paint-black', [x, x + 1], lambda q: [(q, y + 1, z0), (q, y - 22, z0), (q, y - 22, z1), (q, y + 1, z1)], thick=1)
     # The brackets that the wiper link is bolted to: one on the floor, one at the left end.
     foot = LINK @ Vector((*L['mountRight'][:2], L['mountRight'][2] - 13))
     x, y, z = foot
