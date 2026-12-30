@@ -345,5 +345,22 @@
     "title": "Toyota's instructions for recall D0H: changing the brake booster's pump on a 2010 Prius, 27 pages",
     "url": "https://attachments.priuschat.com/attachment-files/2020/10/196057_153405_D0H-TechnicalInstructions_Brake_Booster_Pump_Replacement.pdf",
     "note": "Drawings of the bay under the brake fluid's tank: which way the pump lies, its two nuts, its bracket, and the fuel tubes beside it. No sizes"
+  },
+  "cita-airbag-test": {
+    "title": "CITA, European research on testing airbags at inspections, study 2: how they work, sizes, times, and 1999's systems on a sled",
+    "url": "https://citainsp.org/wp-content/uploads/2016/01/ECS-RSP-Study-2-TP-airbags.pdf",
+    "note": "Ordinary cars of the late 1990s, none of them a Toyota Prius."
+  },
+  "iihs-airbags": {
+    "title": "IIHS, the American insurers' institute, on airbags: thresholds and times",
+    "url": "https://www.iihs.org/research-areas/airbags"
+  },
+  "ancap-prius-v": {
+    "title": "ANCAP's test report of the Prius v, 2012 to 2022: which airbags each row has",
+    "url": "https://cdn.ancap.com.au/app/public/assets/8e585000d38ac9403e12193458df069661027b17/original.pdf"
+  },
+  "toyota-nz-prius-v-safety": {
+    "title": "Toyota New Zealand on the Prius v's safety, 2012: seven airbags, belts with pretensioners and force limiters",
+    "url": "https://toyota.co.nz/about-toyota/toyota-news/2012/june/comprehensive-safety-package-for-prius-v"
   }
 }

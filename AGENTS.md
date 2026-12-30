@@ -19,7 +19,8 @@ A parts list and a 3D model of a 2019 Toyota Prius Plus (ZVW40, seven seats, lit
 **Read [docs/workflow.md](docs/workflow.md) before you build an assembly.** Then what you need of:
 
 - [docs/plan.md](docs/plan.md): the order of work, who can work in parallel, and what's worth paying for
-- [docs/looks.md](docs/looks.md): **how a part gets to look real**: the library of details, photos by number, the look check, and grades. [docs/redo.md](docs/redo.md): what to redo first
+- [docs/looks.md](docs/looks.md): **how a part gets to look real**: the library of details, photos by number, the look check, and grades. [docs/redo.md](docs/redo.md): what to redo first for its looks
+- [docs/gaps.md](docs/gaps.md): where the model is glossed over, against Toyota's drawings: missing pieces, lumps, and parts that nothing holds. **A list to pick from: nothing on it gets fixed unless David picks it.**
 - [docs/factory.md](docs/factory.md): making many parts without an agent each: families, shapes from part numbers, places from contacts, and what the files weigh
 - [docs/questions-for-toyota-tech.md](docs/questions-for-toyota-tech.md): what to look up if David ever buys a day at Toyota's site
 - [docs/this-car.md](docs/this-car.md): exactly which car it is: equipment, wheels, replaced parts, what's still open
@@ -34,6 +35,7 @@ A parts list and a 3D model of a 2019 Toyota Prius Plus (ZVW40, seven seats, lit
 - [docs/rain.md](docs/rain.md): where rain stands in the model, gets in, and runs out, written by `blender/rain.mjs`
 - [docs/weights.md](docs/weights.md): what each part and the car weigh against published weights, written by `blender/weigh.mjs`. **Masses for physics are in `parts/generated/masses.json`**: [docs/format.md](docs/format.md), "Masses"
 - [docs/balance.md](docs/balance.md), [docs/small-tests.md](docs/small-tests.md): weight on the wheels, springs, the tailgate's struts, air to the radiators, and chains
+- [docs/airbags.md](docs/airbags.md): which airbags the car has, when they open and when not, how that works, and how ours do in the model, the film, and the drive
 - [docs/fasteners.md](docs/fasteners.md): what a bolt's number says
 - [docs/catalog-db.md](docs/catalog-db.md): the private database
 - [docs/ideas.md](docs/ideas.md): what we might do later

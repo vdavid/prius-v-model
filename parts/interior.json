@@ -1181,6 +1181,7 @@
           "parent": "knee-airbag",
           "quantity": {"value": 1, "source": "reasoning", "why": "One in each airbag"},
           "applies": {"value": "yes", "source": "reasoning", "why": "Part of the airbag, which this car has. The catalog has no number of its own for it"},
+          "facts": {"opened": {"value": "About 7 l in the model", "source": "reasoning", "why": "No published size: what fits between panel and knees"}},
           "nodes": ["knee-airbag-bag"],
           "place": {"basis": "neighbor", "to": "knee-airbag", "why": "Inside it"},
           "accuracy": "show",
@@ -1225,6 +1226,13 @@
           "parent": "passenger-airbag",
           "quantity": {"value": 1, "source": "reasoning", "why": "One in each airbag"},
           "applies": {"value": "yes", "source": "reasoning", "why": "Part of the airbag, which this car has. The catalog has no number of its own for it"},
+          "facts": {
+            "opened": {
+              "value": "About 48 l in the model. European passenger’s bags are published at about 65 l",
+              "source": "cita-airbag-test",
+              "why": "What our dashboard and windshield leave it. Sparks 10 ms after the driver’s, as published for others"
+            }
+          },
           "nodes": ["passenger-airbag-bag"],
           "place": {"basis": "neighbor", "to": "passenger-airbag", "why": "Inside it"},
           "accuracy": "show",
@@ -1361,6 +1369,13 @@
           "parent": "wheel-airbag",
           "quantity": {"value": 1, "source": "reasoning", "why": "One in each airbag"},
           "applies": {"value": "yes", "source": "reasoning", "why": "Part of the airbag, which this car has. The catalog has no number of its own for it"},
+          "facts": {
+            "opened": {
+              "value": "About 31 l in the model, 60 cm wide. European driver’s bags are published at about 35 l",
+              "source": "cita-airbag-test",
+              "why": "Full 30 ms after its spark, as published for others. Not this car’s own"
+            }
+          },
           "nodes": ["wheel-airbag-bag"],
           "place": {"basis": "neighbor", "to": "wheel-airbag", "why": "Inside it"},
           "accuracy": "show",
@@ -2410,6 +2425,7 @@
           "parent": "front-seat-airbag",
           "quantity": {"value": 2, "source": "reasoning", "why": "One in each airbag"},
           "applies": {"value": "yes", "source": "reasoning", "why": "Part of the airbag, which this car has. The catalog has no number of its own for it"},
+          "facts": {"opened": {"value": "About 7 l in the model", "source": "reasoning", "why": "No published size: what fits between seat and door"}},
           "nodes": ["front-seat-left-airbag-bag", "front-seat-right-airbag-bag"],
           "place": {"basis": "neighbor", "to": "front-seat-airbag", "why": "Inside it"},
           "accuracy": "show",
@@ -5128,6 +5144,13 @@
           "parent": "curtain-airbag",
           "quantity": {"value": 2, "source": "reasoning", "why": "One in each airbag"},
           "applies": {"value": "yes", "source": "reasoning", "why": "Part of the airbag, which this car has. The catalog has no number of its own for it"},
+          "facts": {
+            "opened": {
+              "value": "About 25 l in the model, in rooms side by side, from the windshield’s pillar to behind the third row",
+              "source": "toyota-de-prius-plus-rescue",
+              "why": "Its length is by the rescue sheet, how far it falls and its rooms are guessed"
+            }
+          },
           "nodes": ["curtain-airbag-bag-left", "curtain-airbag-bag-right"],
           "place": {"basis": "neighbor", "to": "curtain-airbag", "why": "Inside it"},
           "accuracy": "show",
