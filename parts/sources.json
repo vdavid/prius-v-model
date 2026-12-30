@@ -62,6 +62,11 @@
     "url": "https://media.toyota.co.uk/wp-content/uploads/sites/5/2021/03/1599224534200312MPriustechspecWLTP.pdf",
     "note": "The best source for this car: the seven-seater of its last years."
   },
+  "scan-prius-under-bonnet": {
+    "title": "Phone scan of a 2009 to 2011 Prius’s engine bay, by TheHybridFix.Co.uk, CC BY-NC-SA 4.0",
+    "url": "https://sketchfab.com/3d-models/prius-under-bonnet-5e6a2be323f343528b86700c66681cd4",
+    "note": "Another car. docs/measurements/engine-bay.md says what carries over, and how exact it is. Measurements only."
+  },
   "ornl-2010-prius": {
     "title": "Oak Ridge National Laboratory, teardown of the 2010 Prius’s drivetrain, 2011",
     "url": "https://info.ornl.gov/sites/publications/files/Pub26762.pdf",

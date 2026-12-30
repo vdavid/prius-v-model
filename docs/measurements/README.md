@@ -6,6 +6,7 @@ Facts for the modelers, in our own words. Sources are ids from [sources.md](../s
 - [engine.md](engine.md): 2ZR-FXE
 - [transaxle.md](transaxle.md): P410, its gears, motors, shaft positions, and bolt pattern
 - [inverter.md](inverter.md): power control unit
+- [engine-bay.md](engine-bay.md): where things sit under the hood, measured in a scan
 - [chassis.md](chassis.md): steering, suspension, brakes, wheels
 
 How to read a line: value, source and page, the vehicle it's for, and whether it applies to this car (**yes**, **likely**, or **unknown**) with the reason. A line without a vehicle takes it from its section. **Derived** means our own arithmetic or reading: enter it as `estimated` in the parts list. Everything else is `published`. `toyota-eu-om47821e` was read once, from a site we no longer fetch. Each file ends with what's missing. Leave it missing until there's a source.

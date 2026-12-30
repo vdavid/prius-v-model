@@ -5,13 +5,14 @@ A parts list and a 3D model of a 2019 Toyota Prius Plus (ZVW40, seven seats, lit
 - `parts/`: our list. System > assembly > part, with sources, sizes, motion, and how each comes off. [docs/format.md](docs/format.md)
 - `assemblies/`, `blender/`: the 3D models and the tools that build them. [docs/modeling.md](docs/modeling.md)
 - `materials/`: every material by name, and the light to show them in. Pick from [the board](renders/materials.webp). [materials/CLAUDE.md](materials/CLAUDE.md)
-- `cmd/parts`: `import`, `query`, `check`, `status`, `sizes`. `cmd/source`: technical documents. Go, no framework.
+- `cmd/parts`: `import`, `query`, `check`, `status`, `sizes`. `cmd/source`: technical documents. `cmd/scan`: measures in phone scans, whose picked points are in `scans/`. Go, no framework.
 - `private/`: everything from others. Never in git.
 
 **Read [docs/workflow.md](docs/workflow.md) before you build an assembly.** Then what you need of:
 
 - [docs/findings.md](docs/findings.md): how much there is, how exact it can get, and what's special about this car
 - [docs/sources.md](docs/sources.md), [docs/measurements/](docs/measurements/): technical documents and the numbers from them
+- [docs/scans.md](docs/scans.md): measuring in a 3D scan of a car
 - [docs/part-sizes.md](docs/part-sizes.md): sizes by part number
 - [docs/fasteners.md](docs/fasteners.md): what a bolt's number says
 - [docs/catalog-db.md](docs/catalog-db.md): the private database

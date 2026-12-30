@@ -12,4 +12,4 @@ All from the 2010 Prius (`ornl-2010-prius`). For this car: **unknown** for the o
 
 ## Missing
 
-- Length, width, and height, and where it's bolted on. The scans in [sources.md](../sources.md) could give the first.
+- Height, and where it's bolted on. Length, width, place, and the upper bolts are in [engine-bay.md](engine-bay.md).

@@ -36,10 +36,11 @@ Read online, with nothing kept:
 ## 3D models
 
 - **"2012 Toyota Prius V" by Nieve5677**, CC BY 4.0, 1.46 million triangles, 17 materials: the only one of this body. <https://sketchfab.com/3d-models/5fe40140c80a44c2a14a2c7d2028cc22>. The uploader has many detailed cars and gives no origin, so the license may not be theirs to give. Use it to look at, and don't build on it before that's clear.
-- **"Prius under bonnet" by TheHybridFix.Co.uk**, CC BY-NC-SA 4.0, a phone scan (Scaniverse): <https://sketchfab.com/3d-models/prius-under-bonnet-5e6a2be323f343528b86700c66681cd4>. Which Prius isn't said. Such scans have real scale, good to a few percent. Non-commercial and share-alike: take measurements from it, no geometry.
+- **`prius-under-bonnet`**: "Prius under bonnet" by TheHybridFix.Co.uk, CC BY-NC-SA 4.0, a phone scan (Scaniverse): <https://sketchfab.com/3d-models/prius-under-bonnet-5e6a2be323f343528b86700c66681cd4>. **A right-hand-drive ZVW30 from 2009 to 2011**, 1.2% too big, sharp to a few millimeters. Measured in [engine-bay.md](measurements/engine-bay.md), with [cmd/scan](scans.md). Non-commercial and share-alike: measurements only, no geometry.
+- **Photo of a 2012 US Prius v's engine bay**, left-hand drive, 1,600 pixels wide, everything in view: <https://wildsau.ca/2012/06/2012-toyota-prius-v/>. The best picture of our bay so far. In `private/photos/engine-bay/`.
 - **Prius gen 3 inverter on GrabCAD**: <https://grabcad.com/library/prius-gen-3-inverter-1>. License not checked.
 - **"Toyota 1ZZ-FE, complete engine block, 3D scan" by SYBA garage**, CC BY: <https://sketchfab.com/3d-models/0746cac279b24dea90e3bc952e8d0614>. The previous engine family. Take no sizes from it.
-- All of these need an account to download, and agents don't make accounts. David can download one while signed in, if he wants to.
+- All of these need an account to download, and agents don't make accounts. David's own Chrome is signed in to Sketchfab.
 
 ## Patents, for how things fit together
 
