@@ -45,6 +45,8 @@ Raw casting and machined face on one part are two materials: a brake disc is `ir
 
 `light(THREE, renderer, 'studio' | 'outdoor')` computes an environment when it's called: 5 KB of code, and nothing to download. The studio is only grays, for judging colors. Outdoors, metal turns blue from the sky, as it does in reality.
 
+**Judge black paint outdoors only**: it's nothing but what it mirrors, so on a white background it looks matte whatever its material says. Both places take `{ size }`, the pixels of each side of the mirrored world: 256 for a phone, 1024 in `stills.mjs`. At 256, clouds and leaves in the paint blur, which looks like a dull clear coat.
+
 Neither is a photo of a place. A real one (Poly Haven has CC0 ones) would have finer reflections in chrome, for about 1 MB.
 
 ## Shadows

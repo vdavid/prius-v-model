@@ -47,6 +47,8 @@ const PLACES = {
 				return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
 			}
 			float layers(vec2 p) { return 0.5 * noise(p) + 0.27 * noise(p * 2.1 + 7.0) + 0.15 * noise(p * 4.3 + 3.0) + 0.08 * noise(p * 9.0); }
+			// The same, with detail down to a leaf: black paint and glass show it sharply.
+			float fine(vec2 p) { return 0.42 * noise(p) + 0.25 * noise(p * 2.1 + 7.0) + 0.15 * noise(p * 4.3 + 3.0) + 0.09 * noise(p * 9.1 + 1.0) + 0.05 * noise(p * 19.0 + 5.0) + 0.04 * noise(p * 41.0); }
 			vec3 radiance(vec3 d) {
 				vec3 toSun = normalize(vec3(0.6, 0.85, 0.45));
 				if (d.y < 0.0) {
@@ -56,19 +58,19 @@ const PLACES = {
 				}
 				float up = d.y;
 				vec3 sky = mix(vec3(0.98, 1.04, 1.12), vec3(0.30, 0.47, 0.82), pow(up, 0.55));
-				float cloud = smoothstep(0.46, 0.74, layers(d.xz / (up + 0.18) * 1.3 + 4.0)) * smoothstep(0.02, 0.2, up);
+				float cloud = smoothstep(0.46, 0.66, fine(d.xz / (up + 0.18) * 1.3 + 4.0)) * smoothstep(0.02, 0.2, up);
 				sky = mix(sky, vec3(1.9, 1.88, 1.85), 0.75 * cloud);
 				float near = max(dot(d, toSun), 0.0);
 				sky += vec3(1.0, 0.92, 0.78) * (1.2 * pow(near, 12.0) + 14.0 * pow(near, 220.0));
 				// The skyline goes around once: trees, with houses between.
 				float round_ = atan(d.x, d.z) * 9.0;
-				float trees = 0.06 + 0.13 * layers(vec2(round_, 1.0)) + 0.03 * noise(vec2(round_ * 6.0, 5.0));
+				float trees = 0.06 + 0.13 * layers(vec2(round_, 1.0)) + 0.03 * noise(vec2(round_ * 6.0, 5.0)) + 0.02 * (fine(vec2(round_ * 9.0, up * 90.0)) - 0.5);
 				float block_ = floor(round_ * 0.45);
 				float house = step(0.55, hash(vec2(block_, 3.0))) * (0.10 + 0.13 * hash(vec2(block_, 8.0)));
-				vec3 leaves = vec3(0.05, 0.075, 0.03) * (0.6 + 1.3 * noise(vec2(round_ * 7.0, up * 60.0)));
+				vec3 leaves = vec3(0.05, 0.075, 0.03) * (0.25 + 2.0 * smoothstep(0.3, 0.75, fine(vec2(round_ * 4.0, up * 38.0))));
 				vec3 wall = mix(vec3(0.42, 0.36, 0.30), vec3(0.55, 0.53, 0.50), hash(vec2(block_, 1.0)));
 				sky = mix(sky, wall, smoothstep(house + 0.004, house, up) * step(0.01, house));
-				return mix(leaves, sky, smoothstep(trees - 0.012, trees + 0.012, up));
+				return mix(leaves, sky, smoothstep(trees - 0.004, trees + 0.004, up));
 			}`
 	}
 };

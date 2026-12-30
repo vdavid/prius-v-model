@@ -208,10 +208,12 @@ def wheel_cover():
             faces += [(i * 6 + a, i * 6 + (a + 1) % 6, i * 6 + 6 + (a + 1) % 6, i * 6 + 6 + a) for i in range(3) for a in range(6)]
             shapes.append(Geo().add(verts, faces, mat))
     cuts = [rod(*polar(BOLTS_R, -90 + 72 * k), 14, 20, 80) for k in range(5)]
-    cuts.append(plate([polar(140, -96), polar(196, -96), polar(196, -85), polar(140, -85)], 30, 70))
+    cuts.append(plate([polar(140, -97), polar(199, -96), polar(199, -84), polar(140, -83)], 30, 70))
     geo = carve(Geo(), mat, shapes, cuts, 30)
     # Hooks behind its rim snap into the wheel, each with a rib that keeps it stiff.
     for k in range(10):
+        if k == 7:
+            continue  # The valve is there.
         turn = Matrix.Rotation(math.radians(18 + 36 * k), 4, 'Z')
         geo.put(box(Geo(), mat, 186, 188.5, -7, 7, 32, 46.5, 0.6), turn)
         geo.put(box(Geo(), mat, 188, 190.6, -7, 7, 32, 35, 0.8), turn)

@@ -33,7 +33,7 @@ renderer.shadowMap.enabled = true;
 renderer.localClippingEnabled = true;
 renderer.shadowMap.type = T.VSMShadowMap;
 const places = Object.fromEntries(['studio', 'outdoor'].map((name) => {
-	const made = light(T, renderer, name);
+	const made = light(T, renderer, name, { size: 1024 });
 	return [name, { ...made, way: made.sun.position.clone().normalize() }];
 }));
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);

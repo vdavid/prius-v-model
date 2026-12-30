@@ -192,9 +192,9 @@
 		},
 		"paint-car": {
 			"for": "the painted body: plain black under a clear coat. Paint code 218, Attitude Black Mica: its flakes are too fine to draw",
-			"color": [0.005, 0.005, 0.0055], "metalness": 0, "roughness": 0.45, "clearcoat": 1, "clearcoatRoughness": 0.03, "twoSided": true,
+			"color": [0.005, 0.005, 0.0055], "metalness": 0, "roughness": 0.45, "ior": 1.15, "clearcoat": 1, "clearcoatRoughness": 0.01, "twoSided": true,
 			"light": { "roughness": 0.05 },
-			"sure": { "color": "guessed", "surface": "guessed" }, "source": "Paint code: toyotaepc, see docs/this-car.md. Without sparkle: the owner looked at it. How dark: guessed. Clear coat over a base: pb: car paint"
+			"sure": { "color": "guessed", "surface": "guessed" }, "source": "Paint code: toyotaepc, see docs/this-car.md. Without sparkle: the owner looked at it. How dark: guessed. Clear coat over a base: pb: car paint. The base reflects little of its own, since the coat on it is no air: a gray haze over the black otherwise"
 		},
 		"glass-clear": {
 			"for": "windshield, front windows, instrument covers",
@@ -234,6 +234,7 @@
 		"plastic-silver": {"for": "satin silver paint on trim in the cabin: switch panel, steering wheel, console", "color": [0.43, 0.435, 0.44], "metalness": 0.55, "roughness": 0.42, "sure": {"color": "photos", "surface": "guessed"}, "source": "cabin-photos: Toyota UK's cabin, by eye"},
 		"leather-black": { "for": "the synthetic leather of seats, headrests, and armrests", "color": [0.03, 0.03, 0.0315], "metalness": 0, "roughness": 0.44, "texture": "leather", "textureStrength": 0.55, "twoSided": true, "light": { "roughness": 0.52 }, "sure": { "color": "photos", "surface": "guessed" }, "source": "seat-photos: Toyota UK's black seats, by eye, and this car's in the ad, where it's lighter than the plastic beside it. The brochure calls this car's dark gray" },
 		"carpet-black": { "for": "carpet: floor, deck boards, and the rear of the third row's backs", "color": [0.034, 0.034, 0.036], "metalness": 0, "roughness": 0.97, "texture": "pile", "textureStrength": 1, "twoSided": true, "sure": { "color": "photos", "surface": "guessed" }, "source": "seat-photos, by eye" },
+		"plastic-blue-dark": { "for": "the POWER switch and the shift lever's knob", "color": [0.012, 0.055, 0.17], "metalness": 0, "roughness": 0.16, "sure": { "color": "photos", "surface": "guessed" }, "source": "cabin-photos: Toyota UK's cabin, by eye" },
 		"fabric-black": { "for": "the luggage cover's sheet, sun blinds, and backs of soft panels", "color": [0.022, 0.022, 0.024], "metalness": 0, "roughness": 0.85, "texture": "weave", "textureStrength": 0.5, "twoSided": true, "sure": { "color": "guessed", "surface": "guessed" }, "source": "no source yet" },
 		"belt-webbing": { "for": "seat belts and pull straps", "color": [0.028, 0.028, 0.03], "metalness": 0, "roughness": 0.72, "texture": "webbing", "textureStrength": 0.8, "twoSided": true, "sure": { "color": "photos", "surface": "guessed" }, "source": "seat-photos, by eye" },
 		"thread-gray": { "for": "light stitching on seats", "color": [0.36, 0.36, 0.35], "metalness": 0, "roughness": 0.8, "sure": { "color": "guessed", "surface": "guessed" }, "source": "photos of the car show light stitching. How light is a guess" }
