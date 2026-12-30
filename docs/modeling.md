@@ -26,7 +26,9 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 - **Lens and distance trade against each other** when all points lie on one plane. The first fit found an impossible wide-angle lens, with a small miss. `photos.mjs` now pulls toward a phone's lens, and its error is honest.
 - **Looking at pictures one by one.** Use the contact sheet, then `stills.mjs <assembly> <shot>` for the one that needs a closer look.
 
-- **Name a plan file after its assembly.** Two builds with a `plan.py` each can't be read in one run: the second gets the first one's, and `cross.mjs` ends with an ImportError.
+- **Name every file beside a `build.py` after its assembly.** Two builds with a `plan.py` or a `small.py` each can't be read in one run: the second gets the first one's, and `cross.mjs` fails for everybody.
+- **Many small parts for a big build go into a file of their own** (`engine_small.py`): `build.py` passes itself along, so frames and helpers stay in one place.
+- **Shared lists: never write them with `json.dump`.** It changes every line, and hides others' work in the diff. Add your entry as text, or use `cmd/commit-own.mjs` afterward.
 - **What lies inside a neighbor that's drawn as a solid block** (a camera under its cover) gets an entry in `overlaps.json` that says so. Don't reshape the neighbor for it while its builder is at work.
 - **Molded tanks, shields, and covers** are heights over an outline: `blender/field.py` meshes the outline, takes smooth normals from the height's own function, and gives the volume. A published volume is then a check.
 - **Outside the engine bay**, `with bay.in_car():` lets `part`, `bolts`, `mount`, and the rest of `blender/bay.py` take the car's millimeters.

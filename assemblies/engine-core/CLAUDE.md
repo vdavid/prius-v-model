@@ -1,6 +1,6 @@
 # The engine from the inside
 
-2ZR-FXE: block, crankshaft, rods, pistons, head, camshafts, 16 valves with springs, rockers, and lash adjusters, both chains with their guides, timing cover, lower crankcase, oil pan, oil pump (as a plain housing), pulley, and flywheel. `blender/make.sh engine-core` builds `engine-core.glb` (2.6 MB, 713,000 triangles) from `build.py`. Head cover, coils, and plugs are in [spark-plug-area](../spark-plug-area/CLAUDE.md), and `with: ['spark-plug-area']` or `['transaxle']` in a shot adds them.
+2ZR-FXE: block, crankshaft, rods, pistons, head, camshafts, 16 valves with springs, rockers, and lash adjusters, both chains with their guides, timing cover, lower crankcase, oil pan, oil pump with its relief valve, pulley, and flywheel. `blender/make.sh engine-core` builds `engine-core.glb` (2.6 MB, 713,000 triangles) from `build.py`. Head cover, coils, and plugs are in [spark-plug-area](../spark-plug-area/CLAUDE.md), and `with: ['spark-plug-area']` or `['transaxle']` in a shot adds them.
 
 - **Its frame** is the car's. Everything hangs on `mount-engine`, which leans with the engine: there, x runs along the cylinders from number 1, y up along them from the head cover's rim, and z to the front. The place comes from `blender/engine.py`.
 - **`layout.json` has the numbers that move**, and **`train.py` works out what follows**: where pistons, rockers, and camshafts are, the cams' shape, and both chains' lines. `python3 assemblies/engine-core/train.py` prints lift, compression, and the room between valves and pistons.
@@ -36,7 +36,10 @@ Turn `crankshaft-turn`, and `blender/couplings.mjs` moves the rest. 0 is cylinde
 - **By eye, from photos of open engines**: crank webs, guides, sprocket wheels, caps, pulley, flywheel, cooling water's moat, wells, and ports.
 - **Guessed, ± 25**: the water pump's housing on the timing cover (drawing 165705C has it in front of the block), and the pad for the oil filter's bracket.
 - **Guessed**: when the valves open and close, spring wire, ring thickness, teeth of the oil pump's sprockets, and where the cover's bolts are.
-- **Left out**: oil and water ways, the pump's inside, the tensioner's housing, sensors, oil nozzles, thrust washers, and the pan's bolt holes and drain plug.
+- **Left out**: the pump's rotors, the tensioner's housing, and holes for the pan's bolts.
+- **`engine_small.py` has the small parts**: seats, guides, dowels, shells, oil jets, both position sensors, plugs, and covers at the flange. Dowels have their sizes from the catalog's notes. Their places come from the drawings 119257D, 119267D, and 119268, by the block's own size (1.8 mm per pixel), ± 6.
+- **What repeats per valve shares one mesh, which is drawn around 0**: `moves(…, key)` places it. Drawn at its place, it lands twice as far out.
+- **The crank's sensor is a compromise**: the drawing has it lower, where our oil way and filter bracket are.
 - Our model beside photos of open engines: `private/compare/engine-core/compare.mjs`.
 - **Water and oil run through it** (`--leaks`). Known: cylinders, chambers, ports, and valves. **Plausible only, since nobody shows them for this engine**: the head's water room (`head_water`: all that's left between chambers, ports, guides, plugs, and bolts), the ten holes from the moat up into it, the pump's way into the block (`INLET_AT`), and all oil ways (`GALLERY`, `RISE`, `RING_LOW`, `RING_HIGH`): pump > timing cover > filter bracket > timing cover > rear side of the block > five bearings, and up to the camshafts.
 - **Castings are joined by beads of liquid gasket**, drawn with one of the two. They go some mm into both, and `blender/overlaps.json` says so.

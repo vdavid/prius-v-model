@@ -15,7 +15,7 @@ Bolts, nuts, clips, and seals may already have a shape: `go run ./cmd/factory sh
 ## Steps
 
 1. **Note the numbers**: `go run ./cmd/parts status`. You report them again at the end.
-2. **Pick the assembly** in `parts/`. `skeleton` means that nobody wrote its parts down yet.
+2. **Pick the assembly** in `parts/`. `go run ./cmd/parts status -missing engine` lists a system's named parts without a place, with their numbers. One that needs no shape gets its reason in `internal/partslist/no-model.txt`. `skeleton` means that nobody wrote its parts down yet.
 3. **Read why it's built the way it is**: `why/<system>/<assembly>.md`, and `go run ./cmd/parts why -missing <assembly>` for the features that our model still lacks. A new assembly gets its page now: the idea behind it, how it compares with an ordinary car, and a line per part. `check` asks for it.
 4. **Get its catalog pages**: `go run ./cmd/parts import -details-for 4705 -drawings-for 4705`. The first reads the notes (options and sizes), the second puts the drawings into `private/drawings/`. Pages on disk aren't fetched again.
 5. **Look at the drawings before writing anything.** They show what goes where, how many (`(4)` after a number), what's new each time (a black dot), and what changed in which month. The lists have none of that.
@@ -49,6 +49,8 @@ Bolts, nuts, clips, and seals may already have a shape: `go run ./cmd/factory sh
 - **Read what a photo collection already has before you search**: the shot of a cabin without its console was filed under the rear brakes, and shows where the parking brake's cable runs.
 - **A test that repeats the build's own number proves nothing.** Compare with a source that the build doesn't use: a second photo, a published size of a neighbor, a count. If there's none, test how it works (the dipstick ends in the oil), or write no test.
 - **Grade by what's drawn, and not by what's in the list**: a published free length doesn't make a built-in spring `sized`, and a box's size isn't the part's.
+- **An owner's photo of the bay places what no other source does.** Fit its camera to ten things that the model has (ten lines of least squares, or `photos.mjs`), then read a place where the line of sight meets a known height. A thing of known length gives the height, too: the fuel rail did. Phones use very wide lenses up close, so leave the lens free.
+- **A photo of a part with its neighbors still on it** beats a loose one: a used transaxle with both mounts settled their height and distance in one look.
 - **`unknown` is a result.** Write why, so nobody looks in the same place twice.
 - **The catalog's "2017-12" is only its label**: it has changes up to 2021.
 - **`applies` is worked out, not printed**: from months, conditions, and notes, in `internal/catalog/applies.go`. If a kind of note turns up often, teach it there.

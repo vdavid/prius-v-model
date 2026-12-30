@@ -970,7 +970,7 @@
           "sizes": {"thread": {"value": 18, "unit": "mm", "source": "febest", "basis": "estimated", "why": "Its gasket fits 18 mm"}},
           "nodes": ["transaxle-filler-plug"],
           "accuracy": "rough",
-          "missing": ["Its place and height: ± 60 mm, so our level says nothing"],
+          "missing": ["Its place: beside the seal by two photos, ± 10 mm. Its height hangs on the differential's, ± 30"],
           "motion": [
             {
               "id": "transaxle-filler-plug-screw",
@@ -1254,7 +1254,10 @@
           "catalog_groups": ["35580"],
           "nodes": ["parking-motor"],
           "accuracy": "rough",
-          "missing": ["Its shape and place: by the drawings 390521A and 390218H, and the free room at the case's front, ± 30 mm", "What's inside"]
+          "missing": [
+            "Its place: photos of two used transaxles (private/photos/by-number/30900-47060) have it about 75 mm further to the car's left and 70 lower than ours, and twice as wide. Our case has no metal there, since its front is by eye. It stays with the lever and rod that we drew",
+            "What's inside"
+          ]
         },
         {
           "id": "parking-motor-bolt",
@@ -2427,10 +2430,7 @@
             "how": "No work for an owner: 650 V can stay in it for minutes after the car is off, even with the service plug out.",
             "source": "reasoning catalog-drawings"
           },
-          "missing": [
-            "Which of the two is the generator’s: the inner one is a guess",
-            "Its lower end: the shoe on the transaxle is by the drawing 390521A, and its place is a guess"
-          ],
+          "missing": ["Which of the two is the generator’s: the inner one is a guess", "Its lower end: photos of used transaxles have it on top, as here, ± 40 mm"],
           "catalog_groups": ["G2148"],
           "part_number": {"value": "G2148-47051", "source": "catalog"}
         },
@@ -2452,7 +2452,10 @@
             "how": "No work for an owner: 650 V can stay in it for minutes after the car is off, even with the service plug out.",
             "source": "reasoning catalog-drawings"
           },
-          "missing": ["Which of the two is the motor’s: the outer one is a guess", "Its lower end: the shoe on the transaxle is by the drawing 390521A, and its place is a guess"],
+          "missing": [
+            "Which of the two is the motor’s: the outer one is a guess",
+            "Its lower end is wrong: photos of used transaxles have its shoe on the case's rear side, at half its height (about x 310, y 530, z 1,290). Our brake pump stands there, so one of the two has to move first"
+          ],
           "catalog_groups": ["G1148"],
           "part_number": {"value": "G1148-47051", "source": "catalog"}
         },

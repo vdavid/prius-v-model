@@ -26,10 +26,9 @@ def add(B, top):
     out = lambda x=0.0, y=0.0, z=0.0: [x, y, z]
     # A frame that looks to the front at a place: its x up, its y to the car's left, its z to the front.
     ahead = lambda x, y, z: at(x, y, z) @ Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))
-    # Looks up, down, and to the rear.
+    # Looks up and down.
     up = lambda x, y, z: at(x, y, z) @ Matrix(((0, 0, 1, 0), (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
     down = lambda x, y, z: up(x, y, z) @ Matrix.Rotation(math.pi, 4, 'X')
-    back = lambda x, y, z: ahead(x, y, z) @ Matrix.Rotation(math.pi, 4, 'X')
 
     # ------------------------------------------------ To the engine
     for k, (x, y) in enumerate(ENGINE_BOLTS, 1):
@@ -45,7 +44,8 @@ def add(B, top):
 
     fin = B.FINAL
     plug('transaxle-drain-plug', down(fin.x - 122.2, fin.y + 6, 160), 'transaxle-drain-gasket', out(0, -0.09))
-    plug('transaxle-filler-plug', back(fin.x + 10, fin.y - 122, 160), 'transaxle-filler-gasket', out(0, 0, -0.09))
+    # Beside the drive shaft's seal, on the side that meets the engine: photos of two used ones show it there, and so does the drawing 390218H.
+    plug('transaxle-filler-plug', at(fin.x - 2, fin.y - 57, 25) @ Matrix.Rotation(math.pi, 4, 'X'), 'transaxle-filler-gasket', out(-0.09))
     plug('transaxle-top-plug', up(181.6, 34, 208), 'transaxle-top-gasket', out(0, 0.09))
     spot = B.LOWER['plug'][0], B.LOWER['at'] - 12, B.LOWER['plug'][1]
     from bay import part, toward

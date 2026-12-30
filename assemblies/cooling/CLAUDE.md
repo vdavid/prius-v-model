@@ -21,5 +21,5 @@ From the drawings for this car. Read them again before you change it: the dashed
 - **Seen from below**, in NHTSA's photo (`frame/underbody.mjs`), so across and along the car ± 15, and in height a guess, ± 50: the radiator by its frame's two bolts, the hybrid pump, the drain plug, and three hoses: both of the radiator's, and hose 4 between the transaxle's two rooms.
 - **By reasoning only**: engine pump and thermostat ± 25. A photo from below shows the lower hose arriving where the thermostat is here.
 - **Hoses whose way is only a guess between two ends** are marked `ends` in `ROUTES`, and `rough` in the parts list: seven of fourteen. They keep 3 mm from all else, which says that such a way exists, and not that it's the real one.
-- **Left out**: the condenser of the air conditioning in front, the seals of foam, the two hoses that warm the throttle, and the heater's hoses.
+- **Left out**: the condenser of the air conditioning in front, and the heater's hoses. Foam strips and the throttle's hoses are in [engine-outside](../engine-outside/CLAUDE.md).
 - **Fluids run through it**: radiators, tanks, pumps, housings, and hoses are hollow, with real walls (`blender/make.sh cooling --leaks`). No photo shows the electric pump's room, the thermostat housing's inside, or the wall thicknesses: those are plausible, not known.

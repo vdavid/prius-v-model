@@ -33,7 +33,10 @@ Turn any shaft, and `blender/couplings.mjs` turns the rest: `node blender/coupli
 - **Inferred**: 22 and 80 teeth of the final drive, from Toyota's 3.703.
 - **Guessed**: teeth of the differential (14 and 10), of the parking gear (18), and lobes of the oil pump, the parking arm's place, the case's outline from the side with its ribs and bolts, and all windings, which only look like wire.
 - **The coolant's rooms**: three covers and the four pipes on them. The drawings 390218H, 390521A, and 84B989D say which pipe takes which hose, how the pipes sit to each other, and that the drain plug is in the lower cover. NHTSA's photo from below gives the place of the lower cover, its plug, and the pipes across and along, ± 20. Their heights are ± 40. `layout.json` has the pipes, for `assemblies/cooling` too.
-- **Left out**: the coolant's rooms behind the covers, resolvers and their wires, power cables, the shift actuator, strainer, magnet, mounts, and splines for the drive shafts.
+- **`transaxle_small.py` has the small parts**: the parking lock's linkage, strainer, magnet, shims, rings, plugs, and the bolts to the engine.
+- **The parking lock works like this**: `parking-lock-lever-turn` from 0 to -22 pushes `parking-rod` 9 mm toward the car's right, and its cone gets under the arm. The arm itself isn't coupled, since the size of its swing is a guess.
+- **Two things that photos of used transaxles show otherwise** (`private/photos/by-number/30900-47060`, `-47073`): the parking motor is about 75 mm further to the car's left, 70 lower, and twice as wide, and the drive motor's cable goes in at the rear, half as high. Our case has no metal at the first place, and the brake pump stands at the second.
+- **Left out**: resolvers and their wires, and splines for the drive shafts.
 
 ## Tests
 

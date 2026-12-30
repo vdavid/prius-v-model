@@ -22,7 +22,7 @@ from kit import Geo, begin, box, carve, cast, circle, fillet, finish, loft, node
 
 BLACK, IRON, ALU, RUB, BARE, ZINC = 'paint-black', 'iron-cast', 'aluminum-cast', 'rubber', 'steel-bare', 'steel-zinc-plated'
 
-FRONT = size(Vector((85, 281, 1837)), 'measured', 'its bushing: across and along by the frame\'s point, ± 35 and 40. The height is its own size on the front member')
+FRONT = size(Vector((85, 281, 1829)), 'measured', 'its bushing: across and along by the frame\'s point, ± 35 and 40. The height is its own size on the front member')
 REAR = size(Vector((85, 352, 1226)), 'measured', 'its bushing: across by the frame\'s point, ± 16. It has to clear the steering rack below, so the height is a guess')
 RIGHT = size(Vector((-401, 815, 1658)), 'measured', 'the nut on top, in a photo of this very car, ± 5')
 LEFT = size(Vector((356, 626, 1545)), 'guessed', 'over the transaxle, below the inverter: the only free room there. No photo shows it in place')

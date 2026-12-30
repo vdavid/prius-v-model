@@ -4751,7 +4751,10 @@
           "catalog_groups": ["12372A"],
           "nodes": ["engine-mount-left"],
           "accuracy": "shaped",
-          "missing": ["Its place: no photo shows it in a car. Ours is the only free room between transaxle and inverter, ± 40 mm", "Shape by photos of the 2010 Prius' 12372-37110"]
+          "missing": [
+            "Its place: photos of a used transaxle show its bracket on top, near the left end, maybe 50 mm further to the left than ours. Ours is the free room between transaxle and inverter, ± 50 mm",
+            "Shape by photos of the 2010 Prius' 12372-37110"
+          ]
         },
         {
           "id": "engine-mount-left-bracket",
@@ -4963,8 +4966,10 @@
           "part_number": {"value": "12371-37260", "source": "catalog"},
           "catalog_groups": ["12371A"],
           "nodes": ["engine-mount-rear"],
-          "accuracy": "rough",
-          "missing": ["Its shape is by the drawing 11G266B alone: no used one was for sale", "Its height"]
+          "accuracy": "shaped",
+          "missing": [
+            "Its feet and its bushing's height agree within 10 mm with a photo of a used one on its transaxle (private/photos/by-number/30900-47073). Its sheet is simpler than the real one"
+          ]
         },
         {
           "id": "engine-mount-rear-bracket",
