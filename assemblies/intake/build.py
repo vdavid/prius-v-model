@@ -220,8 +220,12 @@ def elbow():
     g = carve(Geo(), 'rubber', [core(ELBOW, radii, 0, over=0), stub], [core(ELBOW, radii, 3.5), bore], 50)
     for at, way in ((ELBOW[1] - _way * 2, _way), (ELBOW[-1], ELBOW[-2] - ELBOW[-1])):
         revolve(g, 'rubber', [(36.5, -1), (40, 0), (40, 3), (36.5, 4)], toward(at, way), 36)
-    spout(g, BLACK, Vector((-176, 818, 366)) + Vector((-0.05, 0.5, -0.9)).normalized() * 24, (-0.05, 0.5, -0.9), 17, 13, 40)
     return g
+
+
+def union():
+    """The plastic pipe piece in the elbow's stub, that the crankcase's hose goes onto."""
+    return spout(Geo(), BLACK, Vector((-176, 818, 366)) + Vector((-0.05, 0.5, -0.9)).normalized() * 24, (-0.05, 0.5, -0.9), 17, 13, 40)
 
 
 def silencer():
@@ -268,8 +272,8 @@ def throttle():
         pillow(Geo(), ALU, up, fillet([(28, -40), (62, -40), (62, 26), (28, 26)], 12), 6, 46, edge=0),
         drum(Geo(), ALU, (x - 34, y + 26, z + 4), (-1, 0, 0), 13, 18)
     ]
-    for a, b in ((-34, -32), (34, -32), (34, 32), (-34, 32)):
-        shapes.append(lathe(Geo(), ALU, [(0.01, 0), (8.5, 0), (7.5, 26), (0.01, 26)], up @ I(a, b, 0), 16))
+    for a, b in THROTTLE_BOLTS:
+        shapes.append(lathe(Geo(), ALU, [(0.01, 0), (8.5, 0), (7.5, EAR), (0.01, EAR)], up @ I(-a, -b, 0), 16))  # it's mirrored below
     cuts = [lathe(Geo(), ALU, [(0.01, -6), (28, -6), (28, 95), (0.01, 95)], up, 40)]
     g = cast(Geo(), ALU, shapes, 7000, cuts, voxel=1.4, soften=3)
     revolve(g, 'aluminum-machined', [(27.4, 1), (28.4, 1), (28.4, 81), (27.4, 81)], up, 48)
@@ -281,11 +285,16 @@ def throttle():
         box(rib := Geo(), BLACK, 22, 27, -0.8, 0.8, 13, 16.5, 0.3)
         g.put(rib, face @ I(-22, 27, 0) @ Matrix.Rotation(t, 4, 'Z'))
     plug(g, (x + 40, y + 50, z + 52), (0, 1, 0), (0, 0, 1), 34, 13, 20, 0)
-    for at, way in (((x + 40, y + 44, z - 4), (0.2, 1, -0.2)), ((x + 60, y + 30, z - 14), (1, 0.2, 0))):
-        spout(g, 'aluminum-machined', at, way, 10.5, 7, 28, 0.6)
+    # Two nozzles for warm coolant, by photos of two used ones: one up, one to the rear. It's mirrored below.
+    for at, way, long in (((x + 49, y + 46, z - 31), (0, 1, 0), 34), ((x + 49, y + 31, z - 46), (0, 0, -1), 28)):
+        spout(g, 'aluminum-machined', at, way, 8.8, 6, long, 0.6)
     drum(g, 'steel-bare', (x - 53, y + 26, z), (1, 0, 0), 5, 3, 0.4, 14)
     # Drawn the other way around: from its cover, the photos have motor and plug on the left, and the bore on the right.
     return Geo().put(g, Matrix.Translation((x, 0, 0)) @ Matrix.Scale(-1, 4, (1, 0, 0)) @ Matrix.Translation((-x, 0, 0)))
+
+
+THROTTLE_BOLTS = size([(40, 23), (30, -36), (-40, -23), (-30, 36)], 'measured', 'x and z from its bore, by photos of used ones, ± 4: the rectangle is turned by 10 degrees against the cover')
+EAR = size(38, 'guessed', 'how high its ears are: the drawing 223038F has bolts of 50 mm there, which leaves 12 for the thread')
 
 
 PLATE_AT = size(41, 'measured', 'how far the plate is above the manifold\'s face: the middle of a body of 82 mm, which Nissens publishes, by photos')
@@ -368,7 +377,7 @@ def manifold():
     g = Geo()
     m = BLACK
     r_ = lambda x, by: rect(x - PORT['wide'] / 2 + by, x + PORT['wide'] / 2 - by, -PORT['high'] / 2 + by, PORT['high'] / 2 - by, 11)
-    solids, rooms = [slab(Geo(), m, fillet([(-60, -26), (-40, -42), (300, -42), (322, -20), (322, 40), (-60, 40)], 10), 12, FACE, [circle(x, y, 4.4, 14) for x, y in MOUNTS], bevel=1)], []
+    solids, rooms = [slab(Geo(), m, fillet([(-60, -26), (-40, -42), (300, -42), (322, -20), (322, 40), *[(x + a, y) for x in CYL[::-1] for a, y in ((20, 40), (14, 25), (-14, 25), (-20, 40))], (-60, 40)], 5), 12, FACE, [circle(x, y, 4.4, 14) for x, y in MOUNTS], bevel=1)], []
     n = 24
     for x in CYL:
         start = FACE @ Vector((x, 0, 10))
@@ -414,7 +423,7 @@ def manifold():
     solids.append(loft(Geo(), m, both[0]))
     rooms.append(loft(Geo(), m, both[1][2:-2]))
     up = toward((tx, ty, tz), (0, 1, 0), (1, 0, 0))
-    solids += [revolve(Geo(), m, [(0, -44), (24, -44), (36, -36), (40, -20), (38, -5), (0, -5)], up, 32), slab(Geo(), m, fillet([(-43, -41), (43, -41), (43, 41), (-43, 41)], 12), 11, up @ I(0, 0, -11.5), [circle(a, b, 3.6, 12) for a in (-34, 34) for b in (-32, 32)], bevel=1)]
+    solids += [revolve(Geo(), m, [(0, -44), (24, -44), (36, -36), (40, -20), (38, -5), (0, -5)], up, 32), slab(Geo(), m, fillet([(-48, -44), (48, -44), (48, 44), (-48, 44)], 13), 11, up @ I(0, 0, -11.5), [circle(a, -b, 3.6, 12) for a, b in THROTTLE_BOLTS], bevel=1)]
     rooms.append(revolve(Geo(), m, [(0, -40.5), (22, -40.5), (33, -34), (36.5, -20), (28.5, -12), (28.5, 1), (0, 1)], up, 32))
     # The flange for the exhaust gas on its left end, and the way that spreads it over all four pipes. That way is plausible, and shows in no photo.
     y, z = GAS
@@ -423,7 +432,10 @@ def manifold():
     rooms += [bar(-262, 6.4, 300), revolve(Geo(), m, [(0, -8), (8, -8), (8, 1), (0, 1)], toward(EGR[0], (1, 0, 0)), 20)]
     # A nozzle on top for the brakes, which this car leaves closed.
     blind, _ = neck((-235, 640, 380), (0, 0.6, 0.8), 14, 10, 30, inward=4)
-    vessel(g, m, [*solids, blind], rooms, sharp=35)
+    # Two more for hoses, closed here too: the crankcase's gas comes in below, and the tank's vapor beside the throttle.
+    crank, _ = neck((-58, 577, 345), (0, -1, 0), 10.8, 7, 27, 0.8, inward=8)
+    vapor, _ = neck((-122, 551, 434), (1, 0, 0), 8.8, 6, 26, 0.7, inward=8)
+    vessel(g, m, [*solids, blind, crank, vapor], rooms, sharp=35)
     revolve(g, 'rubber', [(29, -2), (32, -2), (32, 1.5), (29, 1.5)], up, 40)
     return g
 
@@ -468,9 +480,6 @@ def egr_valve():
     # The gas's way from the cooler to the pipe. The valve's plunger isn't drawn: it closes this way at idle.
     way = [Vector(COOLER[0]) - Vector((0, 0.28, 0.96)) * 6, Vector(COOLER[0]) + Vector((0, 0.28, 0.96)) * 10, c + Vector((-4, 2, 4)), EGR[-1] - Vector((0.25, 0, -1)) * -14, EGR[-1] + Vector((0.25, 0, -1)) * -4]
     g = cast(Geo(), ALU, shapes, 7000, [rod(way, 17, 4, 20)], voxel=1.4, soften=3)
-    # Gaskets to the cooler and to the pipe.
-    revolve(g, 'steel-bare', [(9, -2.4), (16.5, -2.4), (16.5, 2.4), (9, 2.4)], toward(COOLER[0], (0, 0.28, 0.96), (1, 0, 0)), 28)
-    revolve(g, 'steel-bare', [(8.4, -2), (12.5, -2), (12.5, 2), (8.4, 2)], toward(EGR[-1], (0.25, 0, -1), (0, 1, 0)), 28)
     way = Vector((1, 0.25, 0)).normalized()
     place = toward(c + Vector((0, 4, 0)) + way * 25.5, way, (0, 0, 1))
     lathe(g, BLACK, [(27, 0), (27, 4), (23.5, 6), (23.5, 32), (20, 36), (9, 36), (9, 38), (0.01, 38)], place, 32)
@@ -479,6 +488,30 @@ def egr_valve():
         lathe(g, 'steel-zinc-plated', [(5, 4), (5, 5.6), (3.6, 7.4)], place @ I(29 * s, 0, 0), 16)
     plug(g, place @ Vector((-20, 0, 20)), place.to_3x3() @ Vector((-1, 0, 0)), way, 26, 18, 30, 6, 'plastic-gray')
     slab(g, 'steel-galvanized', fillet([(-12, -10), (56, -10), (62, 4), (40, 10), (-12, 10)], 5), 2.4, toward(c + Vector((4, 22, -44)), (0.4, 1, 0), (0, 0.2, -1)), [circle(0, 0, 4, 12)], bevel=0.4)
+    return g
+
+
+# Makers' sizes: 34 mm inside for the first (Blue Print, febi), 19.6 and 57 long (febi, Ajusa), 97 long and 0.5 thick (Ajusa), 22 and 28.5 (febi).
+EGR_GASKETS = size({'valve': (17, 33.5), 'pipe': (9.8, 28.5), 'cooler': (17, 48.5), 'inlet': (11, 14.25)}, 'published', 'half the hole and half the length')
+
+
+def egr_gasket(which):
+    """A thin steel sheet with a bead around its hole. The bead reaches into both sides, whose castings are rough here."""
+    g, (hole, half) = Geo(), EGR_GASKETS[which]
+    if which == 'inlet':
+        return revolve(g, 'plastic-orange', [(8.4, -2.2), (half - 2, -2.2), (half - 2, -0.1), (half, -0.1), (half, 0.7), (8.4, 0.7)], toward(EGR[0], (1, 0, 0)), 32)
+    a, b = (Vector(p) for p in COOLER)
+    way = (b - a).normalized()
+    if which == 'pipe':
+        place, bead = toward(EGR[-1], (0.25, 0, -1), (0, 1, 0.2)), (8.4, 12.5, 2)
+        outline = [(-half, -7), (-11, -14), (11, -14), (half, -7), (half, 7), (11, 14), (-11, 14), (-half, 7)]
+        bolts_at = 19
+    else:
+        place = (toward(a, way, (1, 0, 0)) @ I(0, 0, 0.3) if which == 'valve' else toward(b, way, (1, 0, 0))) @ Matrix.Rotation(math.radians(35), 4, 'Z')
+        bead, bolts_at = (9, 16.5, 2.4) if which == 'valve' else (15, 18, 0.5), 29 if which == 'valve' else 37
+        outline = [(-half, -8), (-14, -23), (14, -23), (half, -8), (half, 8), (14, 23), (-14, 23), (-half, 8)]
+    slab(g, 'steel-bare', fillet([Vector(p) for p in outline], 5, 3), 0.5, place @ I(0, 0, -0.25), [circle(0, 0, bead[1] - 0.4, 32), *(circle(s * bolts_at * (0.86 if which == 'valve' else 1), 0, 3.4, 14) for s in (1, -1))], bevel=0.05)
+    revolve(g, 'steel-bare', [(bead[0], -bead[2]), (bead[1], -bead[2]), (bead[1], bead[2]), (bead[0], bead[2])], place, 32)
     return g
 
 
@@ -507,7 +540,9 @@ def egr_cooler():
     # The thermostat's hose comes to its side.
     side = a + way * 52 + Vector((-32, 0, 0))
     pipe = [side + Vector((8, 1, 0)), side + Vector((-4, -2, 2)), (87, 714, 52), (86, 698, 68), (90, 684, 92), (94, 671, 116), (94, 658, 134)]
-    vessel(g, m, [skin(ROWS), rod(pipe, 21, 4, 20)], [*gas, room, rod(pipe, 17.6, 4, 20, 2)], ends, [hole(x, y, z) for x, y in spots for z in (low, high)])
+    # A small nozzle on that pipe, for the throttle's water: closed here.
+    small, _ = neck((94, 686, 88), (1, 0, 0), 9, 6, 28, 0.7, inward=6)
+    vessel(g, m, [skin(ROWS), rod(pipe, 21, 4, 20), small], [*gas, room, rod(pipe, 17.6, 4, 20, 2)], ends, [hole(x, y, z) for x, y in spots for z in (low, high)])
     for x, y in spots:
         revolve(g, m, [(4.4, low - 4), (5.2, low - 4), (5.2, high + 4), (4.4, high + 4)], place @ I(x, y, 0), 16)
     flange = fillet([(-38, -11), (-14, -26), (14, -26), (38, -11), (38, 11), (14, 26), (-14, 26), (-38, 11)], 8)
@@ -524,7 +559,7 @@ VENT = [Vector(p) for p in ((-178.1, 839, 328), (-179, 847.5, 313), (-180, 851, 
 # ---------------------------------------------------------------- Together
 
 # Meant: hoses over their pipes, bolts in their threads, the filter between both halves, and the sensor in its tube.
-MEANT = [('air-hose-elbow', 'look-air-box-lid'), ('air-hose-elbow', 'air-silencer-small$'), ('air-hose-elbow', 'crankcase-hose$'), ('air-hose-lower', 'air-silencer-small$'), ('air-hose-lower', 'throttle-body$'), ('air-hose-clamp-', 'air-hose-'), ('air-hose-clamp-', 'air-silencer-small$'), ('air-hose-clamp-throttle', 'throttle-body$'), ('air-hose-clamp-lid', 'look-air-box-lid'), ('air-hose-clamp-lid', 'air-flow-sensor$'),
+MEANT = [('egr-valve-gasket', 'egr-'), ('egr-pipe-gasket', 'egr-'), ('egr-cooler-gasket', 'egr-cooler$'), ('egr-inlet-gasket', 'intake-manifold$'), ('egr-inlet-gasket', 'egr-pipe$'), ('air-hose-union', 'air-hose-elbow$'), ('air-hose-union', 'crankcase-hose$'), ('air-hose-elbow', 'look-air-box-lid'), ('air-hose-elbow', 'air-silencer-small$'), ('air-hose-elbow', 'crankcase-hose$'), ('air-hose-lower', 'air-silencer-small$'), ('air-hose-lower', 'throttle-body$'), ('air-hose-clamp-', 'air-hose-'), ('air-hose-clamp-', 'air-silencer-small$'), ('air-hose-clamp-throttle', 'throttle-body$'), ('air-hose-clamp-lid', 'look-air-box-lid'), ('air-hose-clamp-lid', 'air-flow-sensor$'),
          ('air-inlet', 'air-box-case'), ('intake-manifold$', 'throttle-body$'), ('air-filter', 'air-box-case'), ('air-filter', 'look-air-box-lid'), ('air-flow-sensor$', 'look-air-box-lid'), ('air-flow-sensor$', 'air-hose-elbow'), ('air-flow-sensor-bolt', ''), ('air-box-clip', ''), ('look-air-box-clip', ''), ('look-throttle-plate', 'throttle'), ('look-air-box-lid', 'air-box-case'), ('crankcase-hose$', 'look-air-box-lid'), ('crankcase-hose$', 'head-cover$'), ('crankcase-hose-clamp', ''), ('crankcase-hose-clamp', 'head-cover$'),
          ('intake-manifold-seal', ''), ('egr-pipe', 'egr-valve'), ('egr-pipe', 'intake-manifold$'), ('egr-cooler', 'egr-valve'), *((f'{one}-bolt', '') for one in ('air-box', 'air-inlet', 'intake-manifold', 'throttle-body', 'air-flow-sensor', 'egr-pipe', 'egr-valve'))]
 
@@ -546,6 +581,7 @@ def build():
     bolts('air-flow-sensor-bolt', 'air-box-lid', [SENSOR @ Vector((20, 10, 1.6)), SENSOR @ Vector((-20, -8, 1.6))], d, 'screw-9356014010', way=[0, 0.05, -0.13])
 
     part('air-hose-elbow', root, ELBOW[2], elbow(), out=[-0.05, 0.3, 0])
+    part('air-hose-union', root, Vector((-176, 818, 366)), union(), out=[-0.05, 0.34, -0.05])
     part('air-hose-clamp-lid', root, ELBOW[1], band(ELBOW[1] - _way * 11, _way, 37.6, (0, 0.2, 1)), out=[0.02, 0.36, 0])
     part('air-hose-clamp-elbow', root, ELBOW[-1], band(ELBOW[-1] + Vector((0, 9, -4)), ELBOW[-2] - ELBOW[-1], 37.4, (0.6, 0.2, 0.8)), out=[-0.05, 0.23, 0.03])
     part('air-silencer-small', root, (-163, 740, 434), silencer(), out=[-0.05, 0.17, 0.05])
@@ -563,9 +599,11 @@ def build():
     f = (0, 0, 1)
     bolts('intake-manifold-bolt', root, [FACE @ Vector((x, y, 12.2)) for x, y in MOUNTS], FACE.to_3x3() @ Vector(f), 'bolt-9155180835', way=[0, -0.1, 0.2])
     x, y, z = THROTTLE
-    bolts('throttle-body-bolt', root, [(x + a, y + 26, z + b) for a in (-34, 34) for b in (-32, 32)], (0, 1, 0), 'bolt-9155180625', way=[-0.02, 0.12, 0.06])
+    bolts('throttle-body-bolt', root, [(x + a, y + EAR, z + b) for a, b in THROTTLE_BOLTS], (0, 1, 0), 'bolt-9167180650', way=[-0.02, 0.12, 0.06])
 
     part('egr-valve', root, VALVE, egr_valve(), out=[0.12, 0.1, 0])
+    for name, which, at, out in (('egr-valve-gasket', 'valve', COOLER[0], [0.12, 0.08, -0.05]), ('egr-pipe-gasket', 'pipe', EGR[-1], [0.1, 0.08, 0.03]), ('egr-cooler-gasket', 'cooler', COOLER[1], [0.12, 0.02, -0.18]), ('egr-inlet-gasket', 'inlet', EGR[0], [0.04, 0.03, 0.05])):
+        part(name, root, at, egr_gasket(which), out=out)
     part('egr-pipe', root, EGR[2], egr_pipe(), out=[0.08, 0.05, 0.05])
     part('egr-cooler', root, COOLER[0], egr_cooler(), out=[0.12, 0.04, -0.12])
     way = Vector((0.25, 0, -1)).normalized()

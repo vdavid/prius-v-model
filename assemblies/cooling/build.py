@@ -463,6 +463,17 @@ E = toward(ELECTRIC, (0, 1, 0), (0, 0, 1))
 PUMP_OUT = (-0.8, 0, -0.6)
 
 
+def pump_wire():
+    """A short piece of wiring from the pump's plug up to the engine room's: an adapter, so a new pump fits the old wires."""
+    g = Geo()
+    start = E @ Vector((-34, 0, -40)) + Vector((0, -0.2, -1)).normalized() * 25
+    line = [start, start + Vector((0, -4, -14)), start + Vector((14, 4, -26)), start + Vector((26, 34, -30)), start + Vector((28, 62, -28))]
+    D.loom(g, line, 9, 'loom-black')
+    D.plug(g, line[-1], (0, 1, 0), (0, 0, 1), 24, 15, 30, ways=4, tail=0)
+    D.tie(g, line[2], line[3] - line[2], 9.4)
+    return g
+
+
 def electric_pump():
     """Three ears in rubber, a round pump half with two pipes, and a square motor below."""
     g = Geo()
@@ -660,7 +671,7 @@ PORTS = {
 MEANT = [
     ('radiator-fan-motor-', 'radiator-fan-shroud'), ('water-pump-gasket', ''), ('water-inlet-gasket', ''), *((name, '') for name in (*BOLTED, 'radiator-cushion', 'inverter-radiator-cushion')),
     *((one, f'{port}$') for hose, ports in PORTS.items() for one in (hose, f'{hose}-clamp') for port in ports), *((f'{hose}-clamp', f'{hose}$') for hose in PORTS),
-    ('look-radiator-drain-cock', 'radiator$'), ('look-water-pump-impeller', 'water-pump'), ('look-inverter-pump-impeller', 'inverter-pump$'), ('inverter-pump-strap', 'inverter-pump$'), ('coolant-in-tank', 'coolant-tank$'), ('look-coolant-tank-cap', 'coolant-tank$'),
+    ('look-radiator-drain-cock', 'radiator$'), ('look-water-pump-impeller', 'water-pump'), ('look-inverter-pump-impeller', 'inverter-pump$'), ('inverter-pump-strap', 'inverter-pump$'), ('inverter-pump-wire', 'inverter-pump$'), ('coolant-in-tank', 'coolant-tank$'), ('look-coolant-tank-cap', 'coolant-tank$'),
     ('thermostat', 'water-inlet'), ('look-thermostat', 'water-inlet'), ('look-thermostat', 'thermostat'), ('coolant-tee', 'coolant-clip'), ('coolant-clip-bolt', 'air-inlet$'), ('look-inverter-coolant-drain-plug', 'transaxle-coolant-cover-lower$'), ('look-inverter-coolant-drain-plug', 'transaxle-housing$'),
 ]
 
@@ -715,6 +726,7 @@ def build():
     bolts('coolant-clip-bolt', root, [(-322, 742, 472.2)], (0, 0, -1), 'bolt-9155180616', way=[0, 0.22, 0])
 
     part('inverter-pump', root, ELECTRIC, electric_pump(), out=[0.16, 0, 0.04])
+    part('inverter-pump-wire', root, (386, 366, 424), pump_wire(), out=[0.16, -0.04, -0.06])
     part('inverter-pump-impeller', root, ELECTRIC, electric_impeller(), moves=True, out=[0.16, 0.1, 0.04])
     part('inverter-pump-bracket', root, (ELECTRIC[0], 402, ELECTRIC[2]), pump_bracket(), out=[0.16, -0.12, 0.02])
     part('inverter-pump-strap', root, EAR[1], pump_strap(), out=[0.16, 0.07, 0.04])

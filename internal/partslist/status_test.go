@@ -3,6 +3,7 @@ package partslist
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -82,5 +83,17 @@ func TestCheckNumbers(t *testing.T) {
 	got := list.CheckNumbers(map[string]string{"10001-00010": "yes", "20001-00010": "no"})
 	if len(got) != 2 {
 		t.Errorf("got %q", got)
+	}
+}
+
+func TestNoModelHasReasons(t *testing.T) {
+	reasons := noModel()
+	if len(reasons) < 5 {
+		t.Fatalf("only %d reasons", len(reasons))
+	}
+	for code, why := range reasons {
+		if strings.ContainsAny(code, " #") || len(why) < 20 {
+			t.Errorf("%q: %q", code, why)
+		}
 	}
 }

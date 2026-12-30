@@ -972,12 +972,16 @@ def shaft_parts(side):
     mid, r = (start + (end - start) * 0.62, 12.6) if side == 'left' else (278, 21)
     at = line @ T(0, 0, mid)
     weight = revolve(Geo(), RUBBER, [(r, -36), (r + 4, -36), (r + 4, -26), (max(25, r + 6), -24), (max(27, r + 9), -20), (max(27, r + 9), 20), (max(25, r + 6), 24), (r + 4, 26), (r + 4, 36), (r, 36)], at, 32)
-    for z in (-34, 28):
-        weight.put(band(r + 4, 6, at, z), I)
     has(weight, 'molding', 'shape')
+    straps = Geo().put(band(r + 4, 6, at, -34), I).put(band(r + 4, 6, at, 28), I)
+    # A wire in a groove at the can's mouth keeps the rollers from pulling out. An open ring near the stub's end snaps in behind the side gear.
+    lip = [p * 0.872 for p in outline]
+    stop = tube(Geo(), STEEL, [inner @ V(p.x, p.y, 31) for p in lip[1:]], 1.1, 5, 8)
+    tip = -118 if side == 'left' else -128
+    snap = revolve(Geo(), STEEL, [(12.4, tip + 5), (14.6, tip + 5), (14.6, tip + 6.6), (12.4, tip + 6.6)], inner, 32, 25, 335)
     boots = bellows(24, 24 + BOOT_IN[2], can + 0.6, BOOT_IN[0] / 2, 6, 6, line, neck=9), bellows(whole - 14 - BOOT_OUT[2], whole - 14, BOOT_OUT[0] / 2, BELL / 2 + 0.6, 6, 6, line, neck=9)
     clamps = band(can + 2.3, 7, line, 25), band(BOOT_IN[0] / 2 + 1.7, 7, line, 16 + BOOT_IN[2]), band(BOOT_OUT[0] / 2 + 1.7, 7, line, whole - 13 - BOOT_OUT[2]), band(BELL / 2 + 2.3, 7, line, whole - 22)
-    return a, b, way, whole, geo, ring, shaft, spider, weight, boots, clamps
+    return a, b, way, whole, geo, ring, shaft, spider, weight, boots, clamps, (straps, stop, snap)
 
 
 def outer_bell(b):
@@ -1286,7 +1290,7 @@ def stabilizer_side(s):
 def drive_shaft(s, side):
     """Both sides' shafts are drawn on the left: they differ in length, and `side` says which one to show where."""
     n = f'drive-shaft-{side}'
-    a, b, way, whole, can, ring, shaft, spider, weight, boots, clamps = shaft_parts(side)
+    a, b, way, whole, can, ring, shaft, spider, weight, boots, clamps, (straps, stop, snap) = shaft_parts(side)
     node(f'{n}-inner', s, a, side=side)
     node(f'look-{n}-inner', f'{n}-inner', a, can, out=[-0.05, 0.1, 0.4])
     node(f'{n}-dust-ring', f'{n}-inner', a, ring, out=[-0.12, 0.1, 0.4])
@@ -1298,6 +1302,9 @@ def drive_shaft(s, side):
     node(f'look-{n}', n, a, shaft, out=[0.06, 0.1, 0.4])
     node(f'{n}-rollers', n, a, spider, out=[0.0, 0.1, 0.4])
     node(f'{n}-damper', n, a, weight, out=[0.06, 0.2, 0.4])
+    node(f'{n}-damper-clamps', n, a, straps, out=[0.06, 0.28, 0.4])
+    node(f'{n}-inner-stop-ring', f'{n}-inner', a, stop, out=[-0.01, 0.1, 0.4])
+    node(f'{n}-snap-ring', f'{n}-inner', a, snap, out=[-0.16, 0.1, 0.4])
     node(f'mount-{n}-outer', 'front-knuckle', b, aim=OUT, side=side)
     node(f'{n}-outer', f'mount-{n}-outer', b)
     node(f'look-{n}-outer', f'{n}-outer', b, outer_bell(b), out=[-0.03, -0.1, 0.36])

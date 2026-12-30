@@ -3198,5 +3198,18 @@
       "basis": "fitted"
     },
     "why": "The arm’s spring keeps the blade on the glass. Measured on the model’s rear window by assemblies/rear-wiper/glass.mjs."
+  },
+  {
+    "id": "parking-rod-by-lever",
+    "type": "linear",
+    "why": "The lever's end is 24 mm from its shaft, and pushes the rod along",
+    "input": "parking-lock-lever-turn",
+    "output": "parking-rod-slide",
+    "ratio": {
+      "value": 0.409,
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "24 mm times the sine of 22 degrees, over 22 degrees"
+    }
   }
 ]

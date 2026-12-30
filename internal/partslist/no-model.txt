@@ -1,0 +1,11 @@
+# Named parts of the catalog that get no shape of their own, with the reason. `parts status -missing` shows it beside them.
+# One per line: the catalog's code, a colon, the reason. They stay in the count of parts on this car, so nobody has to trust this list.
+11000: the whole engine as one item. Its parts are modeled one by one
+11400: the short block as one item (block, crankshaft, pistons). Its parts are modeled one by one
+04111: a repair kit of gaskets. Each is a part of its own
+04112: a repair kit of gaskets for the head. Each is a part of its own
+17700: the air cleaner as one item. Case, lid, filter, and clips are modeled one by one
+30900: the whole transaxle as one item. Its parts are modeled one by one
+G1100C: the drive motor with its case as one item. Rotor, stator, sun, bearings, and case are modeled one by one
+G2100C: the generator with its housing as one item. Rotor, stator, bearings, and housing are modeled one by one
+04899H: a set of caps and pipes that closes the inverter's water ways while it's shipped. It isn't on the car

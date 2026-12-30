@@ -26,7 +26,7 @@ const usage = `Usage, from the repo's root:
   go run ./cmd/parts query -sections
   go run ./cmd/parts fmt [parts/engine.json …]
   go run ./cmd/parts check
-  go run ./cmd/parts status [-json]
+  go run ./cmd/parts status [-json | -missing engine]
   go run ./cmd/parts looks [assembly or part …]   (-set part -grade good -photo … -why …)
   go run ./cmd/parts why front-door-inner-frame   (-missing, -open, or -unusual, for all or for the assemblies named)
   go run ./cmd/parts sizes find 43512-42050     (more: sizes -help, and docs/part-sizes.md)

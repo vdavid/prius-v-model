@@ -169,7 +169,6 @@ def stick():
         out = way.cross(side)
         rows.append([p + out * 4 * math.cos(q) + side * 3 * math.sin(q) for q in (2 * math.pi * k / 10 for k in range(10))])
     loft(g, m, rows, (False, False))
-    revolve(g, 'rubber', [(3, -6), (6, -6), (6, -3), (4.6, -1), (3, -1)], place, 18)
     line = spline([top - TOP * 3, *STICK[1:], (-168, 300, 306), (-176, 262, 280), (-184, 226, 254)], 6)
     side = Vector((1, 0, 0))
     for i in range(len(line) - 1):
@@ -180,6 +179,17 @@ def stick():
     return g
 
 
+def stick_ring():
+    """The O-ring under the handle: it closes the tube, which would suck in air beside it otherwise."""
+    return revolve(Geo(), 'rubber', [(3, -6), (6, -6), (6, -3), (4.6, -1), (3, -1)], toward(STICK[0], TOP, (1, 0, 0)), 18)
+
+
+def tube_ring():
+    """The O-ring that seals the tube's lower end in the engine."""
+    smooth = spline([Vector(STICK[0]) - TOP * 6.4, *STICK[1:]], 5)
+    return revolve(Geo(), 'rubber', [(5, -5), (7.4, -4.6), (7.4, 0), (5, 1)], toward(smooth[-1], smooth[-1] - smooth[-2]), 20)
+
+
 def stick_tube():
     """The steel tube with its bead, its two feet, and the rubber ring that seals it in the engine."""
     g = Geo()
@@ -188,7 +198,6 @@ def stick_tube():
     smooth = spline(line, 5)
     for k in (5, -6):
         revolve(g, 'steel-galvanized', [(5, -1.4), (6.6, 0), (5, 1.4)], toward(smooth[k], smooth[k + 1] - smooth[k]), 18)
-    revolve(g, 'rubber', [(5, -5), (7.4, -4.6), (7.4, 0), (5, 1)], toward(smooth[-1], smooth[-1] - smooth[-2]), 20)
     m = 'steel-galvanized'
     tab(g, m, (-316, 556, 279.5), (0, 0, 1), (-0.1, 0.2, 0), 14, 20, 2.4, 7)
     slab(g, m, rect(-10, 10, 0, 7, 2), 2.4, toward((-318, 566, 279.5), (0.4, 1, 0), (1, 0, 0)), bevel=0.4)
@@ -197,7 +206,7 @@ def stick_tube():
 
 
 # Meant: threads and rings sit in what they close, and the stick in its tube.
-MEANT = [('look-oil-filter', 'oil-filter'), ('oil-filter-union', 'oil-filter-bracket'), ('oil-filter-union', 'look-oil-filter'), ('look-oil-drain-plug', 'oil-pan'), ('look-oil-drain-plug', 'oil-drain-gasket'), ('oil-filter-bracket-', 'oil-filter-bracket$'), ('oil-filter-bracket-bolt', ''), ('oil-filter-bracket-bolt', 'timing-cover$'), ('oil-filter-bracket-rings', 'timing-cover$'), ('look-oil-dipstick', 'oil-dipstick-tube'), ('oil-dipstick-tube-bolt', ''), ('oil-dipstick-tube-bolt', 'cylinder-block$'), ('look-oil-dipstick', 'crankcase-lower$'), ('oil-filter-gasket', '')]
+MEANT = [('look-oil-filter', 'oil-filter'), ('oil-filter-union', 'oil-filter-bracket'), ('oil-filter-union', 'look-oil-filter'), ('look-oil-drain-plug', 'oil-pan'), ('look-oil-drain-plug', 'oil-drain-gasket'), ('oil-filter-bracket-', 'oil-filter-bracket$'), ('oil-filter-bracket-bolt', ''), ('oil-filter-bracket-bolt', 'timing-cover$'), ('oil-filter-bracket-rings', 'timing-cover$'), ('look-oil-dipstick', 'oil-dipstick-tube'), ('oil-dipstick-ring', 'oil-dipstick-tube'), ('oil-dipstick-ring', 'look-oil-dipstick'), ('oil-dipstick-tube-ring', 'oil-dipstick-tube$'), ('oil-dipstick-tube-ring', 'crankcase-lower$'), ('oil-dipstick-tube-ring', 'look-oil-dipstick'), ('oil-dipstick-tube-bolt', ''), ('oil-dipstick-tube-bolt', 'cylinder-block$'), ('look-oil-dipstick', 'crankcase-lower$'), ('oil-filter-gasket', '')]
 
 
 def build():
@@ -215,7 +224,9 @@ def build():
     screwed('oil-drain-plug', root, DRAIN, (0, -1, 0), drain(), out=[0, -0.08, 0])
     part('oil-drain-gasket', root, DRAIN, drain_gasket(), out=[0, -0.04, 0])
     screwed('oil-dipstick', root, STICK[0], TOP, stick(), out=[0, 0.3, 0.02])
+    part('oil-dipstick-ring', 'oil-dipstick', STICK[0], stick_ring())
     part('oil-dipstick-tube', root, STICK[4], stick_tube())
+    part('oil-dipstick-tube-ring', root, STICK[-1], tube_ring(), out=[0, -0.02, 0])
     bolts('oil-dipstick-tube-bolt', root, [(-316, 556, 281.9), (-140, 420, 313.4)], (0, 0, 1), 'bolt-9155180616', way=[0, 0, 0.05])
 
 

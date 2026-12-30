@@ -19,6 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
 sys.path.insert(0, HERE)
 import kit
+import engine_small as bits
 import train
 from bay import ENGINE as ENGINE_BAY
 from bay import hose, toward
@@ -30,6 +31,15 @@ DECK, BORES, (CY, CZ), SPACING = L['deck'], L['bores'], L['crank'], L['spacing']
 AL, ST, FE = 'aluminum-cast', 'steel-bare', 'iron-cast'
 
 # ---------------------------------------------------------------- Frames
+
+
+class HERE_:
+    """This file, for engine_small.py: it asks for frames, places, and helpers by name."""
+    def __getattr__(self, name):
+        return globals()[name]
+
+
+HERE_ = HERE_()
 
 
 def S(y=0.0, z=0.0, x=0.0):
@@ -181,8 +191,6 @@ def rod_half(cap):
     if cap:
         pts = [*arc(r, 91, 269, 24)[::-1], Vector((-0.4, 35.5)), Vector((-14, 35.5)), Vector((-19, 31)), *arc(29.5, 128, 232), Vector((-19, -31)), Vector((-14, -35.5)), Vector((-0.4, -35.5))]
         slab(geo, ST, pts, 2 * w - 0.4, o @ shift(z=0.2 - w), (), 0.8)
-        for s in (1, -1):
-            bolt(geo, o @ shift(-14, s * 29.6, 0) @ turn(-90, 'Y'), 7, 38, 9, 11)
         return geo
     # The big end, a thin web with a rib along each edge, and the small end.
     big = [Vector((0.4, 35.5)), Vector((13, 35.5)), Vector((21, 30)), Vector((31, 17)), Vector((31, -17)), Vector((21, -30)), Vector((13, -35.5)), Vector((0.4, -35.5)), *arc(r, -89, 89, 24)]
@@ -194,7 +202,6 @@ def rod_half(cap):
         slab(geo, ST, rib, 14, o @ shift(z=-7), (), 1.2)
     e = o @ shift(far, 0, 0)
     ring(geo, ST, 11.3, 14.5, -w + 0.6, w - 0.6, e, 48)
-    ring(geo, 'copper', 10.01, 11.3, -w + 0.7, w - 0.7, e, 48, 0.3)
     return geo
 
 
@@ -539,6 +546,9 @@ def cylinder_head():
     # Oil falls back beside the cylinders, and comes up at the chain's end.
     cuts += [solid(6.5, y0 - 5, -92, up(x, 0, z)) for x, z in RETURNS] + [solid(4, y0 - 5, -92, up(RISE[-1][0], 0, RISE[-1][2]), None, 16)]
     cuts += head_water()
+    boss, holes = bits.bores(HERE_)
+    body += boss
+    cuts += holes
     local = cast(Geo(), AL, body, 80000, cuts, 1.8, 2)
     posts = Geo()
     # Its milled face, with the same holes as the gasket.
@@ -549,10 +559,8 @@ def cylinder_head():
     for name in train.SIDES:
         for x in VALVE_X:
             m = leaning(name, x)
-            # Seat, guide, and what the spring stands on.
-            r = L[name]['head'] / 2
-            revolve(posts, ST, [(r - 0.02, -0.5), (r + 1.6, -0.5), (r + 1.6, 7), (r - 2.45, 7), (r - 2.45, 3.42), (r - 0.02, 1.0)], m, 48)
-            revolve(posts, 'aluminum-machined', [(L['stem'] / 2 - 0.04, 34), (5.7, 34), (5.7, 60), (13.5, 60), (13.5, 62.6), (5.2, 62.6), (5.2, 74), (L['stem'] / 2 - 0.04, 74)], m, 32)
+            # What the guide is pressed into, and what the spring stands on. Seats and guides are parts of their own.
+            revolve(posts, 'aluminum-machined', [(5.02, 34), (5.7, 34), (5.7, 60), (13.5, 60), (13.5, 62.6), (5.02, 62.6)], m, 32)
             revolve(posts, 'rubber', [(L['stem'] / 2 + 0.03, 74.1), (5.9, 72), (6.4, 72), (6.4, 78), (4, 81), (L['stem'] / 2 + 0.03, 81)], m, 24)
             p = lash(name, x)
             revolve(posts, AL, [(6.1, -34), (9.6, -40), (9.6, -9), (6.1, -9)], p, 28)
@@ -564,6 +572,8 @@ def cylinder_head():
     y, z = OUTLET
     slab(posts, AL, fillet([Vector((y + a, z + b)) for a, b in ((-24, -8), (-24, 8), (-8, 34), (8, 34), (24, 8), (24, -8), (8, -34), (-8, -34))], 8, 3), 18, S(0, 0, 325), [circle(y, z, 13, 28)], 1)
     revolve(posts, AL, [(13, 342.8), (17, 342.8), (17, 372), (18, 374), (17, 378), (16, 380), (13, 380)], S(y, z), 32)
+    # A nozzle beside it for the throttle's water. It's closed here.
+    revolve(posts, 'steel-galvanized', [(0, 328), (4.4, 328), (4.4, 345), (5.2, 347), (5.2, 349), (4.2, 354), (0, 354)], S(-133.6, 59.8), 20)
     return local.put(posts, Matrix.Identity(4))
 
 
@@ -587,7 +597,6 @@ def head_bolts():
     geo = Geo()
     for x, z in HEAD_BOLTS:
         place = up(x, -96, z)
-        ring(geo, ST, 5.6, 10, 0, 2, place, 24)
         lathe(geo, ST, [(8.5, 2), (8.5, 12), (7.6, 13)], place, 12)
         lathe(geo, ST, [(5, 0), (5, 148), (4.2, 149)], place @ turn(180, 'X'), 14)
     return geo
@@ -619,7 +628,7 @@ def camshaft_housing():
         for y, z in (train.CAMS['intake'], train.CAMS['exhaust']):
             saddle(local, x, y, z, r, 9, -92 if z < 0 else z - 20, z + 20 if z < 0 else 115)
     for y, z in train.CAMS.values():
-        saddle(local, FIRST, y, z, JOURNAL['first'] / 2 + 0.03, 12, -92 if z < 0 else z - 28, z + 28 if z < 0 else 115)
+        saddle(local, FIRST, y, z, JOURNAL['first'] / 2 + 0.03 + bits.SHELL, 12, -92 if z < 0 else z - 28, z + 28 if z < 0 else 115)
     return local
 
 
@@ -638,27 +647,43 @@ def cam_cap(x, first=False):
     """The upper half of the bearings: one bar across both camshafts, with its bolts."""
     geo = Geo()
     half = 12 if first else 8.5
-    r = JOURNAL['first' if first else 'rest'] / 2 + 0.03
+    r = JOURNAL['first' if first else 'rest'] / 2 + 0.03 + (bits.SHELL if first else 0)
     (ye, ze), (yi, zi) = train.CAMS['exhaust'], train.CAMS['intake']
     y = (ye + yi) / 2
     arc = lambda yy, z: [Vector((yy + r * math.cos(t), z + r * math.sin(t))) for t in [math.pi * (0.5 - k / 16) for k in range(17)]]
     pts = [Vector((ye + 0.1, ze - r - 15)), Vector((ye + 12, ze - r - 15)), Vector((ye + r + 7, ze - 9)), Vector((ye + r + 7, ze + 9)), Vector((ye + 14, ze + r + 10)), Vector((yi + 14, zi - r - 10)), Vector((yi + r + 7, zi - 9)), Vector((yi + r + 7, zi + 9)), Vector((yi + 12, zi + r + 15)), Vector((yi + 0.1, zi + r + 15)), *arc(yi + 0.1, zi), *arc(ye + 0.1, ze)]
     slab(geo, 'aluminum-machined', pts, 2 * half, S(0, 0, x - half), (), 0.6)
-    for yy, z in ((ye + 12, ze - r - 8.5), (ye + 14, ze + r + 9), (yi + 14, zi - r - 9), (yi + 12, zi + r + 8.5)):
-        bolt(geo, up(x, yy, z), 7, 26, 10, 14)
+    for yy, z in ((ye + 12, ze - r - 8.5), (yi + 12, zi + r + 8.5)):
+        bolt(geo, up(x, yy, z), 8, 26, 10, 14)
     return geo
+
+
+def cap_top():
+    """How high the first cap is between the camshafts."""
+    return (train.CAMS['exhaust'][0] + train.CAMS['intake'][0]) / 2 + 14
+
+
+def _inner():
+    spots = []
+    for x in [FIRST, *CAPS]:
+        r = JOURNAL['first' if x == FIRST else 'rest'] / 2 + 0.03 + (bits.SHELL if x == FIRST else 0)
+        (ye, ze), (yi, zi) = train.CAMS['exhaust'], train.CAMS['intake']
+        spots += [(x, ye + 14, ze + r + 9, r), (x, yi + 14, zi - r - 9, r)]
+    return spots
+
+
+INNER_CAP_BOLTS = _inner()  # the two of each cap beside its middle. The drawing 119257D has a third size there, for M7
 
 
 # ---------------------------------------------------------------- Valve train
 
 
 def valve(name):
-    """Stands on its face, with the keepers, the retainer, and the cap that ride along."""
+    """Stands on its face, with the keepers and the cap that ride along. The retainer is a part of its own."""
     geo, r, long, s = Geo(), L[name]['head'] / 2, L[name]['length'], L['stem'] / 2
     o = Matrix.Identity(4)
     revolve(geo, ST, [(0, 0), (r - 0.9, 0), (r, 0.9), (r, 1.0), (r - 2.2, 3.2), (r * 0.62, 5.2), (s + 3.5, 9), (s + 1, 14), (s, 21), (s, long - 7), (s - 0.5, long - 6.6), (s - 0.5, long - 5.4), (s, long - 5), (s, long - 0.5), (s - 0.5, long), (0, long)], o, 48)
     top = SPRING['top']
-    revolve(geo, ST, [(4.6, top - 5), (7, top - 5), (7.4, top - 0.2), (RETAINER / 2, top), (RETAINER / 2, top + 1.6), (8.6, top + 2.6), (5.6, top + 3.6)], o, 40)
     revolve(geo, ST, [(s, top - 4.6), (4.5, top - 4.6), (5.5, top + 3.4), (s, top + 3.4)], o, 24)
     ring(geo, ST, 0, 4.6, long, long + L['cap'], o, 24)
     return geo
@@ -993,11 +1018,11 @@ def timing_cover():
     carve(geo, AL, [*drill([a, b], 9, 3), solid(12.5, -101, -87, S(*OIL_POST))], [*drill([a, (-96, *RING_LOW[1:])], 5, 2), solid(5.2, -101.5, -80, S(*OIL_POST), None, 20)])
     c, d = (-93, *RING_HIGH[1:]), (-88, -396, GALLERY[1])
     carve(geo, AL, [*drill([c, d], 8.6, 0), solid(9.5, -101, -83, S(*RING_HIGH[1:]))], [*drill([c, d], 5, 9), solid(5, -112, -88, S(*RING_HIGH[1:]), None, 20)])
-    # Liquid gasket along its edge, and around both ways into the block.
+    # Liquid gasket along its edge, and around the water's way into the block. The oil's way has an O-ring, `oil-way-ring`.
     rim, hole = [(p.x, p.y) for p in kit.shrink([Vector((z_, y_)) for z_, y_ in COVER], 0.4)], CHEST_ROOM
     open_ = block_of(-90, -50, -14, 10, -94, 130, 0)
     carve(geo, 'rubber', [plate(rim, FRONT - 3.4, FRONT + 3, 0.01)], [plate(hole, FRONT - 5, FRONT + 5, 0.01), open_])
-    for (v, w), r0, r1 in ((INLET_AT, 9.8, 14), (GALLERY, 5.4, 10.4)):
+    for (v, w), r0, r1 in ((INLET_AT, 9.8, 14),):
         revolve(geo, 'rubber', [(r0, FRONT - 3), (r1, FRONT - 3), (r1, FRONT + 2.6), (r0, FRONT + 2.6)], S(v, w), 32)
     return geo
 
@@ -1070,6 +1095,10 @@ def oil_pump():
     cuts = [solid(6.2, -70, -20, S(y, z), None, 20), solid(25, -57, -44, S(y, z)), solid(4.6, -100, -46, S(*OIL_POST), None, 20)]
     cuts += drill([(-50, y, z - 14), (-50, *OIL_POST)], 5.5, 2) + drill([(-50, y - 6, z - 14), (-40, y - 14, z - 24), (-26, y - 25, z - 28)], 7, 1)
     body += drill([(-44, y - 10, z - 20), (-28, y - 23, z - 27)], 12, 0)
+    # The relief valve's bore: oil at too high a pressure pushes its piston down, and gets out at its side.
+    down = bits.relief(HERE_)
+    body.append(solid(11.5, 28, 71, down, None, 28))
+    cuts += [*drill([down @ Vector((-13, 0, 20)), down @ Vector((0, 0, 34))], 3, 2), solid(6.1, 35, 80, down, None, 28), solid(3, 0, 14, toward(down @ Vector((0, 0, 47)), down.to_3x3() @ Vector((0, 1, 0))), None, 16)]
     geo = cast(Geo(), AL, body, 9000, cuts, 1.6, 3)
     # The bearings of its shaft, in front of the rotors and behind them.
     for a in (-61.5, -43.8):
@@ -1122,6 +1151,7 @@ def build():
     still('flywheel-bolts', 'flywheel', (334, CY, CZ), flywheel_bolts(), out=out(0.07))
 
     kit_piston, kit_rings, kit_pin = piston(), piston_rings(), wrist_pin()
+    snap, bush, screws = bits.pin_rings(WRIST['long']), bits.rod_bush(L['rod'], PIN['wide'] / 2), bits.rod_bolts(bolt, turn, shift)
     body, cap = rod_half(False), rod_half(True)
     for k, (x, a) in enumerate(zip(CYL, THROWS), 1):
         high, lean = train.pin_height(a)
@@ -1129,14 +1159,14 @@ def build():
         name = f'piston-{k}'
         moves(name, m, spot, kit_piston, 'piston', out=out(0, 0.3 if k in (1, 4) else 0.36))
         at = ENGINE @ Vector(spot)
-        for part, geo in (('piston-rings', kit_rings), ('piston-pin', kit_pin)):
+        for part, geo in (('piston-rings', kit_rings), ('piston-pin', kit_pin), ('piston-pin-rings', snap)):
             if part not in meshes:
                 meshes[part] = node(f'{part}-{k}', name, at, placed(geo, shift(*spot))).data
             else:
                 node(f'{part}-{k}', name, at, mesh=meshes[part])
         # The rod's node sits on the piston's pin, and never turns at rest. So its look leans instead.
         moves(f'connecting-rod-{k}', name, spot)
-        for part, geo in (('look-connecting-rod', body), ('connecting-rod-cap', cap), ('rod-bearing', shells(22.01, 23.49, PIN['wide'] - 4.8, 0, Matrix(((0, 0, 1, 0), (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1)))))):
+        for part, geo in (('look-connecting-rod', body), ('connecting-rod-cap', cap), ('connecting-rod-bolts', screws), ('connecting-rod-bush', bush), ('rod-bearing', shells(22.01, 23.49, PIN['wide'] - 4.8, 0, Matrix(((0, 0, 1, 0), (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1)))))):
             if part not in meshes:
                 thing = node(f'{part}-{k}', f'connecting-rod-{k}', at, placed(geo, shift(*spot) @ shift(y=-L['rod'])))
                 meshes[part] = thing.data
@@ -1167,6 +1197,8 @@ def build():
         group = f'mount-valves-{name}'
         mounted(group, top, ENGINE, w.translation, way)
         one, coil, arm, foot = valve(name), spring(), rocker(name), adjuster()
+        pressed = {'seat': (bits.seat(L[name]['head']), 0.44), 'guide': (bits.guide(L), 0.62)}
+        plate_ = bits.retainer(SPRING['top'], RETAINER)
         py, pz = train.in_engine(name, L['pivot'])
         for k, x in enumerate(VALVE_X):
             tag = f'{name}-{k // 2 + 1}{"ab"[k % 2]}'
@@ -1178,6 +1210,17 @@ def build():
                 meshes[key] = node(f'look-valve-{tag}', f'valve-{tag}', at.translation, Geo().put(one, at)).data
             else:
                 node(f'look-valve-{tag}', f'valve-{tag}', at.translation, mesh=meshes[key])
+            key = f'retainer-{name}'
+            if key not in meshes:
+                meshes[key] = node(f'valve-retainer-{tag}', f'valve-{tag}', at.translation, Geo().put(plate_, at), out=out(0, 0.16)).data
+            else:
+                node(f'valve-retainer-{tag}', f'valve-{tag}', at.translation, mesh=meshes[key], out=out(0, 0.16))
+            for kind, (shape, high) in pressed.items():
+                part, key = f'valve-{name}-{kind}-{tag.split("-")[1]}', f'{kind}-{name}'
+                if key not in meshes:
+                    meshes[key] = node(part, group, at.translation, Geo().put(shape, at), out=out(0, high)).data
+                else:
+                    node(part, group, at.translation, mesh=meshes[key], out=out(0, high))
             foot_at = at @ shift(z=SPRING['low'])
             node(f'valve-spring-{tag}', group, foot_at.translation, out=out(0, 0.8, 0.06 * train.SIDES[name]))
             key = f'spring-{name}'
@@ -1213,6 +1256,7 @@ def build():
     still('timing-cover-bolts', 'timing-cover', (-84, -240, BORES), cover_bolts(), out=out(-0.06))
     still('crank-front-seal', m, (-103, CY, CZ), front_seal(), out=out(-0.5))
     still('crank-rear-seal', m, (322, CY, CZ), rear_seal(), out=out(0.1))
+    bits.around(HERE_, m)
 
 
 VVT = size({'r': 42, 'x0': -115, 'x1': -87}, 'measured', 'a photo, beside the chain')
@@ -1253,6 +1297,7 @@ def gear_vanes():
 
 
 MEANT = [
+    *bits.MEANT,
     *(('timing-cover$', one) for one in ('water-pump-bolt', 'water-pump-long-bolt', 'water-pump-gasket', 'water-inlet-bolt', 'water-inlet-gasket')),
     ('oil-pump$', 'timing-cover$'), ('flywheel$', 'input-damper-bolts'), ('flywheel$', 'look-input-damper'),
     # Bolts in their threads, and what's pressed, splined, or clamped onto each other.

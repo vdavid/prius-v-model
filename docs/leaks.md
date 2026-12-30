@@ -74,9 +74,7 @@ Poured in through its filler, 0.3 l of its room keep air, since they have no way
 
 19 of 19 steps of its way are open. Its closed rooms hold 11.4 l. No published volume in our documents. Cubes of 2.5 mm, and 40 joints looked at with 0.5 mm.
 
-**Leaks**, the widest first:
-
-- A slit 1 mm wide at (-0.046, 0.660, 1.557), in `cylinder-head`. It leaves from: mouth of the inlet.
+No leaks in the rooms that are closed.
 
 Poured in through its filler, 8.3 l of its room keep air, since they have no way up to it.
 
@@ -88,7 +86,7 @@ Poured in through its filler, 8.3 l of its room keep air, since they have no way
 
 **Leaks**, the widest first:
 
-- A slit 1 mm wide at (-0.026, 0.676, 1.503), in `cylinder-head`. It leaves from: exhaust port 1.
+- A slit 1 mm wide at (-0.107, 0.635, 1.493), between `cylinder-head` and `valve-exhaust-seat-3a`. It leaves from: exhaust port 1.
 
 Poured in through its filler, 11.6 l of its room keep air, since they have no way up to it.
 

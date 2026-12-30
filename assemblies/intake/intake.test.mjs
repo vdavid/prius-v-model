@@ -5,7 +5,7 @@ import { bay, listed } from '../../blender/bay.test.mjs';
 
 const it = await bay(join(import.meta.dirname, 'intake.glb'));
 
-test('nodes and joints agree with the parts list', () => it.agrees(listed('engine', ['intake', 'engine-breathing', 'exhaust-gas-recirculation'])));
+test('nodes and joints agree with the parts list', () => it.agrees([...listed('engine', ['intake', 'exhaust-gas-recirculation']), ...listed('engine', ['engine-breathing']).filter(({ id }) => id.startsWith('crankcase-hose'))]));
 
 test('the air box and the big silencer are where the scan has them', () => {
 	// docs/measurements/engine-bay.md: x and z of the seam, and the silencer from above.

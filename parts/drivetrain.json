@@ -621,7 +621,7 @@
           "part_number": {"value": "35557-47030", "source": "catalog"},
           "nodes": ["parking-pawl"],
           "accuracy": "rough",
-          "missing": ["Its shape and its place around the shaft: the section doesn’t show it", "What presses it down: cone, rod, and actuator aren’t modeled"],
+          "missing": ["Its shape and its place around the shaft: the section doesn't show it"],
           "motion": [
             {
               "id": "parking-pawl-turn",
@@ -872,7 +872,596 @@
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
           "nodes": ["differential-seal-left", "differential-seal-right"],
           "accuracy": "rough",
-          "missing": ["Sizes"]
+          "missing": ["Sizes"],
+          "catalog_groups": ["43410M", "43420H"]
+        },
+        {
+          "id": "transaxle-engine-bolt",
+          "name": "Bolt between engine and transaxle",
+          "kind": "fasteners",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 7, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "91612-61045", "source": "catalog"},
+          "catalog_groups": ["30900A"],
+          "fastener": {"thread": "M10x1.25", "wrench_mm": 14, "source": "toyota-bolt-numbers", "why": "Read from the number", "length_mm": 45},
+          "nodes": [
+            "transaxle-engine-bolt-1",
+            "transaxle-engine-bolt-2",
+            "transaxle-engine-bolt-3",
+            "transaxle-engine-bolt-4",
+            "transaxle-engine-bolt-5",
+            "transaxle-engine-bolt-6",
+            "transaxle-engine-bolt-7"
+          ],
+          "accuracy": "sized",
+          "missing": ["Places read off the drawing 390218H, ± 6 mm. Two heads sit in metal, where the real block has pockets"],
+          "motion": [
+            {
+              "id": "transaxle-engine-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "standard", "why": "Its mount's y looks out of the hole"},
+              "pitch_mm": {"value": 1.25, "source": "reasoning", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 11520, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Out after its thread's length"},
+              "nodes": [
+                "transaxle-engine-bolt-1",
+                "transaxle-engine-bolt-2",
+                "transaxle-engine-bolt-3",
+                "transaxle-engine-bolt-4",
+                "transaxle-engine-bolt-5",
+                "transaxle-engine-bolt-6",
+                "transaxle-engine-bolt-7"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "transaxle-drain-plug",
+          "name": "Drain plug of the transaxle's fluid",
+          "kind": "fasteners",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "sizes": {"thread": {"value": 18, "unit": "mm", "source": "febest", "basis": "estimated", "why": "Its gasket fits 18 mm"}},
+          "nodes": ["transaxle-drain-plug"],
+          "accuracy": "rough",
+          "missing": ["Its place: the drawing shows it at the lower edge, ± 40 mm"],
+          "motion": [
+            {
+              "id": "transaxle-drain-plug-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "standard", "why": "Its mount's y looks out of the hole"},
+              "pitch_mm": {"value": 1.5, "source": "reasoning", "basis": "estimated", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 2520, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Out after its thread's length"},
+              "node": "transaxle-drain-plug"
+            }
+          ],
+          "removal": {
+            "after": ["engine-under-cover"],
+            "out": [0, -0.09, 0],
+            "how": "Open the filler plug first: if that one is stuck, the car can still drive.",
+            "source": "reasoning catalog-drawings"
+          }
+        },
+        {
+          "id": "transaxle-drain-gasket",
+          "name": "Gasket of the drain plug",
+          "kind": "seals-and-gaskets",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90430-18008", "source": "catalog"},
+          "catalog_groups": ["30900R"],
+          "sizes": {
+            "inner": {"value": 18, "unit": "mm", "source": "febest", "basis": "published"},
+            "outer": {"value": 24, "unit": "mm", "source": "febest", "basis": "published"},
+            "thickness": {"value": 2, "unit": "mm", "source": "febest", "basis": "published"}
+          },
+          "nodes": ["transaxle-drain-gasket"],
+          "accuracy": "exact"
+        },
+        {
+          "id": "transaxle-filler-plug",
+          "name": "Filler plug of the transaxle's fluid",
+          "kind": "fasteners",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "sizes": {"thread": {"value": 18, "unit": "mm", "source": "febest", "basis": "estimated", "why": "Its gasket fits 18 mm"}},
+          "nodes": ["transaxle-filler-plug"],
+          "accuracy": "rough",
+          "missing": ["Its place and height: ± 60 mm, so our level says nothing"],
+          "motion": [
+            {
+              "id": "transaxle-filler-plug-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "standard", "why": "Its mount's y looks out of the hole"},
+              "pitch_mm": {"value": 1.5, "source": "reasoning", "basis": "estimated", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 2520, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Out after its thread's length"},
+              "node": "transaxle-filler-plug"
+            }
+          ]
+        },
+        {
+          "id": "transaxle-filler-gasket",
+          "name": "Gasket of the filler plug",
+          "kind": "seals-and-gaskets",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90430-18008", "source": "catalog"},
+          "catalog_groups": ["30900S"],
+          "sizes": {
+            "inner": {"value": 18, "unit": "mm", "source": "febest", "basis": "published"},
+            "outer": {"value": 24, "unit": "mm", "source": "febest", "basis": "published"},
+            "thickness": {"value": 2, "unit": "mm", "source": "febest", "basis": "published"}
+          },
+          "nodes": ["transaxle-filler-gasket"],
+          "accuracy": "exact"
+        },
+        {
+          "id": "transaxle-top-plug",
+          "name": "Screw plug on top of the transaxle",
+          "kind": "fasteners",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90341-18060", "source": "catalog"},
+          "catalog_groups": ["30900H"],
+          "nodes": ["transaxle-top-plug"],
+          "accuracy": "rough",
+          "missing": ["What it's for, and its place on top"],
+          "motion": [
+            {
+              "id": "transaxle-top-plug-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "standard", "why": "Its mount's y looks out of the hole"},
+              "pitch_mm": {"value": 1.5, "source": "reasoning", "basis": "estimated", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 2520, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Out after its thread's length"},
+              "node": "transaxle-top-plug"
+            }
+          ]
+        },
+        {
+          "id": "transaxle-top-gasket",
+          "name": "Gasket of that plug",
+          "kind": "seals-and-gaskets",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90430-18008", "source": "catalog"},
+          "catalog_groups": ["30900J"],
+          "sizes": {
+            "inner": {"value": 18, "unit": "mm", "source": "febest", "basis": "published"},
+            "outer": {"value": 24, "unit": "mm", "source": "febest", "basis": "published"},
+            "thickness": {"value": 2, "unit": "mm", "source": "febest", "basis": "published"}
+          },
+          "nodes": ["transaxle-top-gasket"],
+          "accuracy": "exact"
+        },
+        {
+          "id": "transaxle-coolant-drain-gasket",
+          "name": "Gasket of the coolant's drain plug",
+          "kind": "seals-and-gaskets",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90430-18008", "source": "catalog"},
+          "catalog_groups": ["30900G"],
+          "sizes": {
+            "inner": {"value": 18, "unit": "mm", "source": "febest", "basis": "published"},
+            "outer": {"value": 24, "unit": "mm", "source": "febest", "basis": "published"},
+            "thickness": {"value": 2, "unit": "mm", "source": "febest", "basis": "published"}
+          },
+          "nodes": ["transaxle-coolant-drain-gasket"],
+          "accuracy": "exact"
+        },
+        {
+          "id": "transaxle-breather",
+          "name": "Breather on top of the transaxle",
+          "kind": "mechanisms",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90930-03201", "source": "catalog"},
+          "catalog_groups": ["30900N"],
+          "nodes": ["transaxle-breather"],
+          "accuracy": "rough",
+          "missing": ["Its place on top"]
+        },
+        {
+          "id": "transaxle-magnet",
+          "name": "Magnet in the transaxle's sump",
+          "kind": "sealed-units",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "33449-12020", "source": "catalog"},
+          "catalog_groups": ["33449F"],
+          "nodes": ["transaxle-magnet"],
+          "accuracy": "rough",
+          "missing": ["Its size"]
+        },
+        {
+          "id": "transaxle-oil-separator",
+          "name": "Curved sheet beside the big gear",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "35174-47010", "source": "catalog"},
+          "catalog_groups": ["35174A"],
+          "nodes": ["transaxle-oil-separator"],
+          "accuracy": "rough",
+          "missing": ["Its real outline and place"]
+        },
+        {
+          "id": "transaxle-strainer",
+          "name": "Sieve that the oil pump sucks through",
+          "kind": "sealed-units",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "35395-47040", "source": "catalog"},
+          "catalog_groups": ["35395D"],
+          "nodes": ["transaxle-strainer"],
+          "accuracy": "rough",
+          "missing": ["Its shape by the drawing 390521A. The way from it to the pump isn't cut into the case"]
+        },
+        {
+          "id": "transaxle-strainer-ring",
+          "name": "O-ring of the sieve",
+          "kind": "seals-and-gaskets",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90301-11019", "source": "catalog"},
+          "catalog_groups": ["35395E"],
+          "nodes": ["transaxle-strainer-ring"],
+          "accuracy": "rough",
+          "missing": ["Its size: the number says 11, and ours fits the pipe as drawn"]
+        },
+        {
+          "id": "oil-pump-cover-seal",
+          "name": "Ring that seals the oil pump's cover",
+          "kind": "seals-and-gaskets",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90301-51005", "source": "catalog"},
+          "catalog_groups": ["35308G"],
+          "nodes": ["oil-pump-cover-seal"],
+          "accuracy": "rough",
+          "missing": ["The real one follows the cover's shape, like a horseshoe"]
+        },
+        {
+          "id": "oil-pump-cover-plug",
+          "name": "Plug in the oil pump's cover",
+          "kind": "fasteners",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90341-08001", "source": "catalog"},
+          "catalog_groups": ["35308H"],
+          "sizes": {"thread": {"value": 8, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the number"}},
+          "nodes": ["oil-pump-cover-plug"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "oil-pump-cover-plug-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "standard", "why": "Its mount's y looks out of the hole"},
+              "pitch_mm": {"value": 1.5, "source": "reasoning", "basis": "estimated", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 2520, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Out after its thread's length"},
+              "node": "oil-pump-cover-plug"
+            }
+          ]
+        },
+        {
+          "id": "oil-pump-cover-plug-ring",
+          "name": "O-ring of that plug",
+          "kind": "seals-and-gaskets",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90301-06196", "source": "catalog"},
+          "catalog_groups": ["35308F"],
+          "sizes": {"inner": {"value": 6, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the number"}},
+          "nodes": ["oil-pump-cover-plug-ring"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "motor-shaft-ring",
+          "name": "Snap ring on the drive motor's shaft",
+          "kind": "clips-and-clamps",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90520-22026", "source": "catalog"},
+          "catalog_groups": ["35715E"],
+          "nodes": ["motor-shaft-ring"],
+          "accuracy": "rough",
+          "missing": ["The number may mean 22 mm. Our shaft is thicker there, so it may sit elsewhere"]
+        },
+        {
+          "id": "generator-shaft-ring",
+          "name": "Snap ring on the generator's shaft",
+          "kind": "clips-and-clamps",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90520-31035", "source": "catalog"},
+          "catalog_groups": ["35719D"],
+          "sizes": {
+            "thickness": {
+              "value": 3.88,
+              "unit": "mm",
+              "source": "catalog",
+              "basis": "published",
+              "why": "The first of the row, from 3.88 up. Which one is in this car, only a feeler gauge knows"
+            }
+          },
+          "nodes": ["generator-shaft-ring"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "sun-thrust-race",
+          "name": "Thrust bearing's ring at the power split",
+          "kind": "bearings-pins-and-shims",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "35786-49005", "source": "catalog"},
+          "catalog_groups": ["35786C"],
+          "nodes": ["sun-thrust-race"],
+          "accuracy": "rough",
+          "missing": ["The drawing has three pieces: two rings and needles. We draw one"]
+        },
+        {
+          "id": "counter-gear-shim",
+          "name": "Shim beside the counter gear's bearing",
+          "kind": "bearings-pins-and-shims",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90564-50281", "source": "catalog"},
+          "catalog_groups": ["35783J"],
+          "sizes": {"thickness": {"value": 2.0, "unit": "mm", "source": "catalog", "basis": "published", "why": "The first of 13 thicknesses"}},
+          "nodes": ["counter-gear-shim"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "differential-shim",
+          "name": "Shim beside the differential's bearing",
+          "kind": "bearings-pins-and-shims",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90564-64031", "source": "catalog"},
+          "catalog_groups": ["G2100A"],
+          "sizes": {"thickness": {"value": 2.05, "unit": "mm", "source": "catalog", "basis": "published", "why": "From the middle of the row, 1.70 to 2.45"}},
+          "nodes": ["differential-shim"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "parking-motor",
+          "name": "Motor that locks the wheels for P",
+          "kind": "sealed-units",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "35580-47030", "source": "catalog"},
+          "catalog_groups": ["35580"],
+          "nodes": ["parking-motor"],
+          "accuracy": "rough",
+          "missing": ["Its shape and place: by the drawings 390521A and 390218H, and the free room at the case's front, ± 30 mm", "What's inside"]
+        },
+        {
+          "id": "parking-motor-bolt",
+          "name": "Bolt of the parking motor",
+          "kind": "fasteners",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 3, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "35513-47010", "source": "catalog"},
+          "catalog_groups": ["35513"],
+          "nodes": ["parking-motor-bolt-1", "parking-motor-bolt-2", "parking-motor-bolt-3"],
+          "accuracy": "rough",
+          "missing": ["Its size and thread"],
+          "motion": [
+            {
+              "id": "parking-motor-bolt-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "standard", "why": "Its mount's y looks out of the hole"},
+              "pitch_mm": {"value": 1.5, "source": "reasoning", "basis": "estimated", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 2520, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Out after its thread's length"},
+              "nodes": ["parking-motor-bolt-1", "parking-motor-bolt-2", "parking-motor-bolt-3"]
+            }
+          ]
+        },
+        {
+          "id": "parking-motor-bolt-cap",
+          "name": "Cap on a bolt of the parking motor",
+          "kind": "covers-and-trims",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 3, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "35514-47010", "source": "catalog"},
+          "catalog_groups": ["35514"],
+          "nodes": ["parking-motor-bolt-cap-1", "parking-motor-bolt-cap-2", "parking-motor-bolt-cap-3"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "parking-motor-seal",
+          "name": "Seal around the parking lock's shaft",
+          "kind": "seals-and-gaskets",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "35563-75010", "source": "catalog"},
+          "catalog_groups": ["35563"],
+          "nodes": ["parking-motor-seal"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "parking-lock-lever",
+          "name": "Shaft and lever of the parking lock",
+          "kind": "mechanisms",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "35505-79005", "source": "catalog"},
+          "catalog_groups": ["35505K"],
+          "nodes": ["parking-lock-lever"],
+          "accuracy": "rough",
+          "missing": ["Its shape and lengths"],
+          "motion": [
+            {
+              "id": "parking-lock-lever-turn",
+              "node": "parking-lock-lever",
+              "joint": "turn",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Its mount's y looks to the front, along the shaft"},
+              "limits": {
+                "min": -22,
+                "max": 0,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "0 is while driving. At -22 the lock is in, by our lever's length"
+              }
+            }
+          ]
+        },
+        {
+          "id": "parking-rod",
+          "name": "Rod of the parking lock",
+          "kind": "mechanisms",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "reasoning", "why": "The sleeve has to sit on one. The catalog has it with the lever"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["parking-rod"],
+          "accuracy": "rough",
+          "missing": ["Its shape, and its spring"],
+          "motion": [
+            {
+              "id": "parking-rod-slide",
+              "node": "parking-rod",
+              "joint": "slide",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Across the car, along the gears' shafts"},
+              "limits": {"min": -9, "max": 0, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "As far as its cone needs to get under the arm"}
+            }
+          ]
+        },
+        {
+          "id": "parking-rod-sleeve",
+          "name": "Cone on that rod, which lifts the arm",
+          "kind": "castings-and-machined",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "35598-47020", "source": "catalog"},
+          "catalog_groups": ["35598A"],
+          "nodes": ["parking-rod-sleeve"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "parking-stopper",
+          "name": "Plate that the cone runs on",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "35596-48010", "source": "catalog"},
+          "catalog_groups": ["35596B"],
+          "nodes": ["parking-stopper"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "parking-detent-spring",
+          "name": "Spring that clicks the lever into place",
+          "kind": "springs",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "35409-75010", "source": "catalog"},
+          "catalog_groups": ["35409C"],
+          "nodes": ["parking-detent-spring"],
+          "accuracy": "rough",
+          "missing": ["Its shape and place"]
+        },
+        {
+          "id": "parking-pawl-spring",
+          "name": "Spring around the parking arm's pin",
+          "kind": "springs",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90949-03134", "source": "catalog"},
+          "catalog_groups": ["35556M"],
+          "nodes": ["parking-pawl-spring"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "parking-shaft-spacer",
+          "name": "Ring on the parking lock's shaft",
+          "kind": "bearings-pins-and-shims",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90560-20006", "source": "catalog"},
+          "catalog_groups": ["35556L"],
+          "nodes": ["parking-shaft-spacer"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "parking-shaft-clip",
+          "name": "Wire clip on that shaft",
+          "kind": "clips-and-clamps",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90524-09003", "source": "catalog"},
+          "catalog_groups": ["35556K"],
+          "nodes": ["parking-shaft-clip"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "transaxle-cable-bracket-1",
+          "name": "Bracket for the motors' cables, right",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G1143-47020", "source": "catalog"},
+          "catalog_groups": ["G1143"],
+          "nodes": ["transaxle-cable-bracket-1"],
+          "accuracy": "rough",
+          "missing": ["Its shape and place: by the drawing 390218H"]
+        },
+        {
+          "id": "transaxle-cable-bracket-2",
+          "name": "Bracket for the motors' cables, left",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G1143-47030", "source": "catalog"},
+          "nodes": ["transaxle-cable-bracket-2"],
+          "accuracy": "rough",
+          "missing": ["Its shape and place"]
+        },
+        {
+          "id": "transaxle-cable-cap",
+          "name": "Rubber lid where a motor's cable goes in",
+          "kind": "seals-and-gaskets",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G114D-47021", "source": "catalog"},
+          "catalog_groups": ["G114D"],
+          "nodes": ["generator-cable-cap", "motor-cable-cap"],
+          "accuracy": "rough",
+          "missing": ["The real one closes the hole that the screws are reached through"]
         }
       ]
     },
@@ -1023,7 +1612,7 @@
             "small_end": {"value": 25, "unit": "mm", "source": "febest", "basis": "published"},
             "large_end": {"value": 80, "unit": "mm", "source": "febest", "basis": "published", "why": "It sits on a joint of 86, so it’s stretched, or measured inside a groove"}
           },
-          "nodes": ["drive-shaft-left-inner-boot", "drive-shaft-left-clamp-1", "drive-shaft-left-clamp-2"],
+          "nodes": ["drive-shaft-left-inner-boot"],
           "accuracy": "sized",
           "motion": [
             {"id": "drive-shaft-left-inner-boot-bend", "node": "drive-shaft-left-inner-boot", "joint": "flex", "to": "drive-shaft-left-inner-joint", "also_to": "drive-shaft-left"}
@@ -1043,7 +1632,7 @@
             "small_end": {"value": 26, "unit": "mm", "source": "febest", "basis": "published"},
             "large_end": {"value": 88, "unit": "mm", "source": "febest", "basis": "published"}
           },
-          "nodes": ["drive-shaft-left-outer-boot", "drive-shaft-left-clamp-3", "drive-shaft-left-clamp-4"],
+          "nodes": ["drive-shaft-left-outer-boot"],
           "accuracy": "sized",
           "motion": [
             {"id": "drive-shaft-left-outer-boot-bend", "node": "drive-shaft-left-outer-boot", "joint": "flex", "to": "drive-shaft-left", "also_to": "drive-shaft-left-outer-joint"}
@@ -1210,7 +1799,7 @@
             "small_end": {"value": 25, "unit": "mm", "source": "febest", "basis": "published"},
             "large_end": {"value": 80, "unit": "mm", "source": "febest", "basis": "published", "why": "It sits on a joint of 86, so it’s stretched, or measured inside a groove"}
           },
-          "nodes": ["drive-shaft-right-inner-boot", "drive-shaft-right-clamp-1", "drive-shaft-right-clamp-2"],
+          "nodes": ["drive-shaft-right-inner-boot"],
           "accuracy": "sized",
           "motion": [
             {
@@ -1235,7 +1824,7 @@
             "small_end": {"value": 26, "unit": "mm", "source": "febest", "basis": "published"},
             "large_end": {"value": 88, "unit": "mm", "source": "febest", "basis": "published"}
           },
-          "nodes": ["drive-shaft-right-outer-boot", "drive-shaft-right-clamp-3", "drive-shaft-right-clamp-4"],
+          "nodes": ["drive-shaft-right-outer-boot"],
           "accuracy": "sized",
           "motion": [
             {
@@ -1272,6 +1861,184 @@
           "nodes": ["drive-shaft-right-dust-ring"],
           "accuracy": "rough",
           "catalog_groups": ["41336D"]
+        },
+        {
+          "id": "drive-shaft-left-clamp-1",
+          "name": "Left drive shaft: big clamp of the inner boot",
+          "kind": "clips-and-clamps",
+          "parent": "drive-shafts",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "42345-12230", "source": "catalog"},
+          "catalog_groups": ["43448F"],
+          "nodes": ["drive-shaft-left-clamp-1"],
+          "accuracy": "rough",
+          "missing": ["Which of two numbers is the big one: by the order in the catalog"]
+        },
+        {
+          "id": "drive-shaft-left-clamp-2",
+          "name": "Left drive shaft: small clamp of the inner boot",
+          "kind": "clips-and-clamps",
+          "parent": "drive-shafts",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "42345-12180", "source": "catalog"},
+          "catalog_groups": ["43448G"],
+          "nodes": ["drive-shaft-left-clamp-2"],
+          "accuracy": "rough",
+          "missing": ["Which of two numbers is the big one: by the order in the catalog"]
+        },
+        {
+          "id": "drive-shaft-left-clamp-3",
+          "name": "Left drive shaft: small clamp of the outer boot",
+          "kind": "clips-and-clamps",
+          "parent": "drive-shafts",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "42345-12240", "source": "catalog"},
+          "catalog_groups": ["43447F"],
+          "nodes": ["drive-shaft-left-clamp-3"],
+          "accuracy": "rough",
+          "missing": ["Which of two numbers is the big one: by the order in the catalog"]
+        },
+        {
+          "id": "drive-shaft-left-clamp-4",
+          "name": "Left drive shaft: big clamp of the outer boot",
+          "kind": "clips-and-clamps",
+          "parent": "drive-shafts",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "42345-12230", "source": "catalog"},
+          "catalog_groups": ["43447E"],
+          "nodes": ["drive-shaft-left-clamp-4"],
+          "accuracy": "rough",
+          "missing": ["Which of two numbers is the big one: by the order in the catalog"]
+        },
+        {
+          "id": "drive-shaft-left-damper-clamp",
+          "name": "Clamps of the left drive shaft's weight",
+          "kind": "clips-and-clamps",
+          "parent": "drive-shafts",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "42345-12090", "source": "catalog"},
+          "catalog_groups": ["43474G"],
+          "nodes": ["drive-shaft-left-damper-clamps"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "drive-shaft-left-inner-stop-ring",
+          "name": "Wire ring in the left inner joint's mouth",
+          "kind": "clips-and-clamps",
+          "parent": "drive-shafts",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90521-33002", "source": "catalog"},
+          "catalog_groups": ["43040B"],
+          "nodes": ["drive-shaft-left-inner-stop-ring"],
+          "accuracy": "rough",
+          "missing": ["Its shape"]
+        },
+        {
+          "id": "drive-shaft-left-snap-ring",
+          "name": "Snap ring that holds the left drive shaft in the transaxle",
+          "kind": "clips-and-clamps",
+          "parent": "drive-shafts",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "43425-12070", "source": "catalog"},
+          "catalog_groups": ["43412B"],
+          "nodes": ["drive-shaft-left-snap-ring"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "drive-shaft-right-clamp-1",
+          "name": "Right drive shaft: big clamp of the inner boot",
+          "kind": "clips-and-clamps",
+          "parent": "drive-shafts",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "42345-12230", "source": "catalog"},
+          "catalog_groups": ["43448C"],
+          "nodes": ["drive-shaft-right-clamp-1"],
+          "accuracy": "rough",
+          "missing": ["Which of two numbers is the big one: by the order in the catalog"]
+        },
+        {
+          "id": "drive-shaft-right-clamp-2",
+          "name": "Right drive shaft: small clamp of the inner boot",
+          "kind": "clips-and-clamps",
+          "parent": "drive-shafts",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "42345-12180", "source": "catalog"},
+          "catalog_groups": ["43448E"],
+          "nodes": ["drive-shaft-right-clamp-2"],
+          "accuracy": "rough",
+          "missing": ["Which of two numbers is the big one: by the order in the catalog"]
+        },
+        {
+          "id": "drive-shaft-right-clamp-3",
+          "name": "Right drive shaft: small clamp of the outer boot",
+          "kind": "clips-and-clamps",
+          "parent": "drive-shafts",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "42345-12240", "source": "catalog"},
+          "catalog_groups": ["43447D"],
+          "nodes": ["drive-shaft-right-clamp-3"],
+          "accuracy": "rough",
+          "missing": ["Which of two numbers is the big one: by the order in the catalog"]
+        },
+        {
+          "id": "drive-shaft-right-clamp-4",
+          "name": "Right drive shaft: big clamp of the outer boot",
+          "kind": "clips-and-clamps",
+          "parent": "drive-shafts",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "42345-12230", "source": "catalog"},
+          "catalog_groups": ["43447C"],
+          "nodes": ["drive-shaft-right-clamp-4"],
+          "accuracy": "rough",
+          "missing": ["Which of two numbers is the big one: by the order in the catalog"]
+        },
+        {
+          "id": "drive-shaft-right-damper-clamp",
+          "name": "Clamps of the right drive shaft's weight",
+          "kind": "clips-and-clamps",
+          "parent": "drive-shafts",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "42345-12100", "source": "catalog"},
+          "catalog_groups": ["43474F"],
+          "nodes": ["drive-shaft-right-damper-clamps"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "drive-shaft-right-inner-stop-ring",
+          "name": "Wire ring in the right inner joint's mouth",
+          "kind": "clips-and-clamps",
+          "parent": "drive-shafts",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90521-33002", "source": "catalog"},
+          "catalog_groups": ["43030B"],
+          "nodes": ["drive-shaft-right-inner-stop-ring"],
+          "accuracy": "rough",
+          "missing": ["Its shape"]
+        },
+        {
+          "id": "drive-shaft-right-snap-ring",
+          "name": "Snap ring that holds the right drive shaft in the transaxle",
+          "kind": "clips-and-clamps",
+          "parent": "drive-shafts",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "43425-12070", "source": "catalog"},
+          "catalog_groups": ["43411E"],
+          "nodes": ["drive-shaft-right-snap-ring"],
+          "accuracy": "rough"
         }
       ]
     },
@@ -1302,9 +2069,15 @@
             },
             "coolant_port": {"value": 16.7, "unit": "mm", "source": "inverter-scan", "basis": "measured", "why": "Outer diameter"}
           },
-          "facts": {"label": {"value": "G9200-28030", "source": "inverter-photos", "why": "On the unit of a 2020 Prius Plus, which the seller also lists as G9200-29015"}},
+          "facts": {
+            "label": {
+              "value": "G9200-28030",
+              "source": "this-car inverter-photos",
+              "why": "On this car's own unit, in David's photo of 2026-12-30, and on the unit of a 2020 Prius Plus that a seller also lists as G9200-29015. So the label names the unit inside the assembly, and the catalog's number is the assembly's"
+            }
+          },
           "accuracy": "sized",
-          "missing": ["What’s inside: boards, coils, and the power module aren’t modeled"],
+          "missing": ["What's inside is only shown: nobody can check it"],
           "nodes": ["inverter-housing", "inverter-cooler"],
           "removal": {
             "after": ["inverter-lid", "high-voltage-cable", "generator-cable", "motor-cable", "inverter-harness", "inverter-hose-connector", "inverter-power-output"],
@@ -1452,7 +2225,8 @@
           "sizes": {
             "bolts_across": {"value": 339, "unit": "mm", "source": "inverter-scan", "basis": "measured", "why": "Between the outermost of its ten bolts"},
             "bolts_along": {"value": 217, "unit": "mm", "source": "inverter-scan", "basis": "measured", "why": "Between the outermost of its ten bolts"}
-          }
+          },
+          "catalog_groups": ["04899"]
         },
         {
           "id": "inverter-pan-bolt",
@@ -1653,7 +2427,12 @@
             "how": "No work for an owner: 650 V can stay in it for minutes after the car is off, even with the service plug out.",
             "source": "reasoning catalog-drawings"
           },
-          "missing": ["Which of the two is the generator’s: the inner one is a guess", "Its lower end, at the transaxle"]
+          "missing": [
+            "Which of the two is the generator’s: the inner one is a guess",
+            "Its lower end: the shoe on the transaxle is by the drawing 390521A, and its place is a guess"
+          ],
+          "catalog_groups": ["G2148"],
+          "part_number": {"value": "G2148-47051", "source": "catalog"}
         },
         {
           "id": "motor-cable",
@@ -1673,7 +2452,9 @@
             "how": "No work for an owner: 650 V can stay in it for minutes after the car is off, even with the service plug out.",
             "source": "reasoning catalog-drawings"
           },
-          "missing": ["Which of the two is the motor’s: the outer one is a guess", "Its lower end, at the transaxle"]
+          "missing": ["Which of the two is the motor’s: the outer one is a guess", "Its lower end: the shoe on the transaxle is by the drawing 390521A, and its place is a guess"],
+          "catalog_groups": ["G1148"],
+          "part_number": {"value": "G1148-47051", "source": "catalog"}
         },
         {
           "id": "motor-cable-bolt",
@@ -1782,6 +2563,71 @@
             }
           ],
           "missing": ["The drawing gives 91673-80622 for the feet. An M8 fits their 9 mm holes better, so one of the two is misread"]
+        },
+        {
+          "id": "inverter-power-module",
+          "name": "Power transistors with their driver board",
+          "kind": "sealed-units",
+          "parent": "inverter",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "04899-47070", "source": "catalog"},
+          "catalog_groups": ["04899G"],
+          "nodes": ["inverter-power-module"],
+          "accuracy": "show",
+          "missing": ["Nobody can check it: it shows how such an inverter is built"]
+        },
+        {
+          "id": "inverter-motor-computer",
+          "name": "Board that commands both motors",
+          "kind": "sealed-units",
+          "parent": "inverter",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G920H-47040", "source": "catalog"},
+          "catalog_groups": ["G920H"],
+          "nodes": ["inverter-motor-computer"],
+          "accuracy": "show",
+          "missing": ["Nobody can check it: it shows how such an inverter is built"]
+        },
+        {
+          "id": "inverter-current-sensor",
+          "name": "Sensors for the current to the motors",
+          "kind": "sealed-units",
+          "parent": "inverter",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G920J-52010", "source": "catalog"},
+          "catalog_groups": ["G920J"],
+          "nodes": ["inverter-current-sensor"],
+          "accuracy": "show",
+          "missing": ["Nobody can check it: it shows how such an inverter is built"]
+        },
+        {
+          "id": "inverter-sensor-wire",
+          "name": "Wires inside the inverter",
+          "kind": "wires-and-connectors",
+          "parent": "inverter",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G9208-47090", "source": "catalog"},
+          "catalog_groups": ["G9208A"],
+          "nodes": ["inverter-sensor-wire"],
+          "accuracy": "show",
+          "missing": ["Nobody can check it: it shows how such an inverter is built"]
+        },
+        {
+          "id": "inverter-compressor-fuse",
+          "name": "Fuse of the electric compressor",
+          "kind": "sealed-units",
+          "parent": "inverter",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90982-11050", "source": "catalog"},
+          "catalog_groups": ["86210G"],
+          "nodes": ["inverter-compressor-fuse"],
+          "accuracy": "show",
+          "missing": ["Nobody can check it: it shows how such an inverter is built"]
         }
       ]
     },
@@ -2095,7 +2941,7 @@
           "parent": "inverter-cooling",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings nhtsa-underbody", "why": "The drawing for this car shows it, and so does a photo of a Prius v from below"},
-          "part_number": {"value": null, "why": "The drawing calls it G9228B, and the catalog’s list has no line for that"},
+          "part_number": {"value": "G9228-47041", "source": "catalog"},
           "accuracy": "shaped",
           "nodes": ["inverter-hose-4"],
           "sizes": {"outer": {"value": 26, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp’s number, less the clamp"}},
@@ -2108,7 +2954,8 @@
             "how": "Drain the hybrid system’s coolant first. Air in it later can damage the inverter, so bleed it as the guide says.",
             "source": "reasoning catalog-drawings"
           },
-          "missing": ["Its height: a photo from below shows its way across, ± 20 mm, and not how high it runs"]
+          "missing": ["Its height: a photo from below shows its way across, ± 20 mm, and not how high it runs"],
+          "catalog_groups": ["G9228B"]
         },
         {
           "id": "inverter-hose-5",
@@ -2260,6 +3107,19 @@
           ],
           "removal": {"out": [0, -0.06, 0], "how": "With a hex key, with the system cold and the car off. Put on a new gasket.", "source": "rm-inverter-coolant"},
           "missing": ["Its height, ± 25 mm. Across and along it’s ± 15, from a photo from below"]
+        },
+        {
+          "id": "inverter-pump-wire",
+          "name": "Short wiring of the hybrid system's coolant pump",
+          "kind": "wires-and-connectors",
+          "parent": "inverter-cooling",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "G9208-47080", "source": "catalog"},
+          "catalog_groups": ["G9208"],
+          "nodes": ["inverter-pump-wire"],
+          "accuracy": "rough",
+          "missing": ["Its way and its second plug: by the small drawing 84B989D"]
         }
       ]
     }

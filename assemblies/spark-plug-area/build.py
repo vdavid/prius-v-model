@@ -702,7 +702,6 @@ def head_cover():
     lathe(geo, 'steel-zinc-plated', [(8, 0), (8, 12), (9, 14), (8, 16)], up(236, 44, 100) @ turn(90, 'X') @ turn(180, 'X'), 14)
     lathe(geo, 'steel-bare', [(14, 0), (14, 20), (12, 22)], up(-64, 28, 30) @ turn(-90, 'X') @ turn(35, 'X'), 16)
     box(geo, 'plastic-black', -72, -52, 42, 60, 2, 22, 2)
-    box(geo, 'plastic-black', 318, 348, 24, 46, 68, 92, 3)
     return geo
 
 
@@ -715,9 +714,12 @@ def ball_stud():
 def oil_cap():
     geo = Geo()
     lathe(geo, 'plastic-black', [(28, 36), (28, 40), (33.5, 41), (33.5, 47), (31, 48)], up(CAP[0], 0, CAP[2]), 28)
-    revolve(geo, 'rubber', [(26.5, 34.2), (32, 34.2), (32, 37.4), (26.5, 37.4)], up(CAP[0], 0, CAP[2]), 28)
     grip = box(Geo(), 'plastic-black', -29, 29, -8, 8, 46, CAP[1], 2.5)
     return geo.put(grip, up(CAP[0], 0, CAP[2]) @ turn(-55))
+
+
+def oil_cap_gasket():
+    return revolve(Geo(), 'rubber', [(26.5, 34.2), (32, 34.2), (32, 37.4), (26.5, 37.4)], up(CAP[0], 0, CAP[2]), 28)
 
 
 def coil(turned):
@@ -836,6 +838,7 @@ def engine(top):
         small(f'head-cover-bolt-{k}', 'mount-engine', ENGINE, (x, 9, z), 'bolt-9155180625')
     small('head-cover-long-bolt', 'mount-engine', ENGINE, (49, 27.8, -0.4), 'bolt-9155180670')
     part('oil-filler-cap', 'mount-engine', ENGINE, (CAP[0], 40, CAP[2]), oil_cap(), True)
+    part('oil-filler-cap-gasket', 'oil-filler-cap', ENGINE, (CAP[0], 36, CAP[2]), oil_cap_gasket())
     plug = moved(spark_plug(), at(0, 0, -SEAT))
     for k in range(4):
         n, x = k + 1, BORE * k
@@ -854,7 +857,7 @@ MEANT = [
     ('look-spark-plug', 'cylinder-head$'),
     ('wiper-link-frame', 'cowl-tray$'),
     ('head-cover-bolt', 'camshaft-housing'), ('head-cover-bolt', 'timing-cover'), ('head-cover-long-bolt', 'camshaft-cap-'),
-    ('head-cover', 'ignition-coil-bolt'), ('head-cover', 'head-cover-'), ('head-cover', 'look-engine-cover-stud'), ('head-cover', 'look-oil-filler-cap'), ('cylinder-head', 'head-cover-'),
+    ('head-cover', 'ignition-coil-bolt'), ('head-cover', 'head-cover-'), ('head-cover', 'look-engine-cover-stud'), ('head-cover', 'look-oil-filler-cap'), ('oil-filler-cap-gasket', 'head-cover$'), ('oil-filler-cap-gasket', 'look-oil-filler-cap'), ('cylinder-head', 'head-cover-'),
     ('look-ignition-coil', 'look-spark-plug'), ('ignition-coil-connector', 'look-ignition-coil'), ('wiper-link-frame', 'wiper-motor'), ('wiper-link-frame', 'look-wiper-'), ('wiper-arm-cap', 'wiper-arm'), ('look-wiper-arm', 'wiper-'), ('wiper-blade-', 'wiper-strips-'), ('wiper-blade-', 'wiper-rubber-'), ('wiper-strips-', 'wiper-rubber-'), ('wiper-blade-', 'look-wiper-blade-'), ('look-wiper-blade-', 'wiper-strips-'), ('look-wiper-blade-', 'wiper-rubber-'), ('wiper-motor-clamp', 'wiper-link-frame'), ('wiper-motor-clamp', 'wiper-motor$'), ('look-wiper-crank', 'look-wiper-crank-rod'),
     ('look-cowl-', 'cowl-'), ('cowl-tray', 'cowl-tray-insulator'), ('look-wiper-arm-nut', 'look-wiper-spindle')
 ]

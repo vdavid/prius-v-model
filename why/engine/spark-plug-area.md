@@ -15,3 +15,6 @@ The lid over the camshafts, and what lights the fire. Each cylinder has its own 
 - `head-cover`: keeps the oil in, brings it to the rockers through a pipe of its own, and has a well for each plug so that the plug stays dry. (known: toyota-club-zr)
 - `head-cover-bolt`, `head-cover-long-bolt`: press the cover on its gasket. Many small ones make an even line. (likely)
 - `oil-filler-cap`: the way in for new oil. It must seal, or the engine sucks air that nobody measured. (likely)
+- `engine-cover-cushion`: one for each ball stud. The cover sits soft, so it dampens noise and adds none. Three pulls, and it's off. (likely)
+- `head-cover-bolt-washer`: this bolt goes through the oily room, so its hole has to be sealed under the head. (likely)
+- `oil-filler-cap-gasket`: it keeps oil mist in and false air out. A hard one lets the engine idle badly. (likely)

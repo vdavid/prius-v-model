@@ -1,6 +1,7 @@
 package partslist
 
 import (
+	_ "embed"
 	"fmt"
 	"io"
 	"slices"
@@ -37,6 +38,27 @@ type SystemStatus struct {
 	Modeled int    `json:"modeled"`    // shape and place
 }
 
+//go:embed no-model.txt
+var noModelText string
+
+// noModel says why a named part of the catalog gets no shape of its own, by its code.
+func noModel() map[string]string {
+	reasons := map[string]string{}
+	for _, line := range strings.Split(noModelText, "\n") {
+		if code, why, found := strings.Cut(line, ": "); found && !strings.HasPrefix(line, "#") {
+			reasons[code] = why
+		}
+	}
+	return reasons
+}
+
+// NotPlaced is a named part on this car that has no shape at its place yet.
+type NotPlaced struct {
+	System string
+	Group  CatalogGroup
+	Listed bool // our list has it, without a node
+}
+
 // Status counts what we have. It keeps what's known apart from what's guessed, and has no single number for accuracy,
 // since that would hide more than it says.
 type Status struct {
@@ -53,7 +75,8 @@ type Status struct {
 		Percent float64        `json:"percent"`
 		Systems []SystemStatus `json:"systems"`
 	} `json:"modeled"`
-	Shapes struct {
+	NotPlaced []NotPlaced `json:"-"` // `status -missing` prints it
+	Shapes    struct {
 		Made        int            `json:"made"` // part numbers with a shape from the factory
 		Grades      map[string]int `json:"grades"`
 		NamedOnly   int            `json:"named_parts_with_only_a_shape"`
@@ -202,7 +225,10 @@ func (l *List) Status(groups []CatalogGroup, made Made) Status {
 		if modeled[g.Code] {
 			row.Modeled++
 			st.Modeled.Count++
-		} else if slices.ContainsFunc(g.Fitting, func(n string) bool { return made.Shapes[plainColor(n)] != "" }) {
+			continue
+		}
+		st.NotPlaced = append(st.NotPlaced, NotPlaced{System: system, Group: g, Listed: listed[g.Code] != ""})
+		if slices.ContainsFunc(g.Fitting, func(n string) bool { return made.Shapes[plainColor(n)] != "" }) {
 			row.Shape++
 			st.Shapes.NamedOnly++
 		}
@@ -325,6 +351,37 @@ func (p Part) match(assembly, system []string, byCode map[string]CatalogGroup, b
 		}
 	}
 	return out
+}
+
+// PrintMissing lists the named parts of one system that have no shape at their place, by catalog section. It says no
+// when there's no such system.
+func (st Status) PrintMissing(w io.Writer, system string) bool {
+	if !slices.ContainsFunc(st.Modeled.Systems, func(s SystemStatus) bool { return s.ID == system }) {
+		return false
+	}
+	var rows []NotPlaced
+	for _, p := range st.NotPlaced {
+		if p.System == system {
+			rows = append(rows, p)
+		}
+	}
+	slices.SortFunc(rows, func(a, b NotPlaced) int {
+		return strings.Compare(strings.Join(a.Group.Sections, ",")+a.Group.Code, strings.Join(b.Group.Sections, ",")+b.Group.Code)
+	})
+	reasons, needless := noModel(), 0
+	for _, p := range rows {
+		note := ""
+		if why := reasons[p.Group.Code]; why != "" {
+			needless++
+			note = "  needs none: " + why
+		}
+		if p.Listed {
+			note = "  (listed, without a node)"
+		}
+		fmt.Fprintf(w, "%-10s %-8s %-52s %s%s\n", strings.Join(p.Group.Sections, ","), p.Group.Code, p.Group.Name, strings.Join(p.Group.Fitting, " "), note)
+	}
+	fmt.Fprintf(w, "%d named parts of %s have no place yet. %d of them need none.\n", len(rows), system, needless)
+	return true
 }
 
 // Print writes the status for people.

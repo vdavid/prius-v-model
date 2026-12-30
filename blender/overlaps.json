@@ -2374,5 +2374,69 @@
 		],
 		"most": 1.8,
 		"why": "The battery’s height on the floor is ± 50"
+	},
+	{
+		"pair": [
+			"head-cover$",
+			"cam-position-sensor$"
+		],
+		"most": 11.5,
+		"why": "The sensor stands in a hole of the cover that isn't drawn"
+	},
+	{
+		"pair": [
+			"look-parking-rod$",
+			"transaxle-case$"
+		],
+		"most": 2.5,
+		"why": "The parking lock's room is by eye: nobody shows it"
+	},
+	{
+		"pair": [
+			"parking-motor$",
+			"transaxle-case$"
+		],
+		"most": 2,
+		"why": "Its flange lies on the rough casting"
+	},
+	{
+		"pair": [
+			"crank-position-sensor$",
+			"oil-way-ring$"
+		],
+		"most": 1.2,
+		"why": "Our oil way runs where the real sensor sits: its places are plausible, not known"
+	},
+	{
+		"pair": [
+			"look-side-gear-",
+			"drive-shaft-"
+		],
+		"most": 1.8,
+		"why": "The ring springs open behind the gear, which isn't drawn with its groove"
+	},
+	{
+		"pair": [
+			"look-coolant-temperature-sensor$",
+			"coolant-hose-egr"
+		],
+		"most": 2,
+		"why": "Open: the sensor's place on the head's end is a guess of 20 mm, and the cooler's of 40"
+	},
+	{
+		"pair": [
+			"look-coolant-temperature-sensor$",
+			"egr-cooler$"
+		],
+		"most": 1.4,
+		"why": "Open: the sensor's place on the head's end is a guess of 20 mm, and the cooler's of 40"
+	},
+	{
+		"pair": [
+			"throttle-body$",
+			"throttle-water-hose-2"
+		],
+		"most": 2.8,
+		"why": "It's pushed onto the throttle's nozzle, right beside an ear"
 	}
 ]

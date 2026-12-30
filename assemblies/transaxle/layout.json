@@ -6,5 +6,6 @@
 		"drain": [139, 182, 252], "pipeLong": 40,
 		"pipes": { "in": [172, 300, 345], "to-motor": [150, 240, 359], "from-generator": [370, 366, 349], "out": [322, 416, 349] }
 	},
+	"cables": { "generator": [224, 1512], "motor": [254, 1560] },
 	"normal": { "split": 1.125, "motor": 1.625, "counter": 2.75, "final": 2.5 }
 }

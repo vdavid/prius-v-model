@@ -32,3 +32,8 @@ The engine needs clean, cool, measured air, and shouldn't be heard while it brea
 - `egr-pipe`: the way from the valve to the manifold. (likely)
   - **Compared, usual for hybrids**: Ordinary petrol engines have no pipe from the exhaust to the intake. (likely)
 - `egr-pipe-bolt`, `egr-valve-bolt`: hold that pipe at its two ends. (likely)
+- `egr-valve-gasket`: thin steel with a bead that's flattened once. (likely)
+- `egr-pipe-gasket`: the same at the valve's way out. (likely)
+- `egr-cooler-gasket`: it sees the hottest gas of the three. (likely)
+- `egr-inlet-gasket`: heat-proof rubber: the gas is cooled by now, and the manifold is plastic. (likely)
+- `air-hose-union`: a hard pipe in soft rubber, so that a clamp has something to press against. (likely)

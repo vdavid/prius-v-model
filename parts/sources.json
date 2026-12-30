@@ -321,5 +321,19 @@
     "title": "Transportstyrelsen's rules on vehicle registration, TSFS 2015:63, chapter 6: sizes and colors of Swedish license plates",
     "url": "https://transportstyrelsen.se/TSFS/TSFS%202015_63k.pdf",
     "note": "Its page on plates adds the tolerance, 1.3 mm along and 3.1 mm across, and that VIN and maker's code are on each plate. Neither names the font or the letters' height."
+  },
+  "engine-part-photos": {
+    "title": "Photos of used engine mounts, brackets, fuel rails, injectors, vapor valves, and sensors, by Toyota number",
+    "url": "https://www.autoparts-24.com/oem/12361-37150/",
+    "note": "Kept in private/photos/by-number, with their addresses in sources.txt. Two mounts are the 2010 Prius' (12305-37160 and 12372-37110), since this car's weren't for sale"
+  },
+  "this-car-bay-photo": {
+    "title": "David's photo of this car's engine bay from above, 2026-12-30",
+    "note": "In private/photos/engine-bay. Its camera is fitted by ten known places, 5 px off on average: a very wide lens, about 35 cm above the engine cover"
+  },
+  "engine-gasket-makers": {
+    "title": "Makers' sizes of the engine's small parts, by Toyota number: febi, Blue Print, Ajusa, Metelli, TRW",
+    "url": "https://carparts247.co.uk",
+    "note": "Read by `parts sizes`, kept in private/sizes"
   }
 }

@@ -19,7 +19,9 @@ from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
+sys.path.insert(0, HERE)
 import kit
+import transaxle_small as bits
 from kit import Geo, begin, box, carve, cast, circle, drilled, fastener, finish, lathe, node, rect, revolve, shrink, size, slab, tube
 from engine import CRANK, REAR, in_car
 from bay import LAYOUT, bolts, neck, part, toward, vessel
@@ -46,6 +48,16 @@ COUNTER = _way * _along + Vector((-_way.y, _way.x, 0)) * _aside
 COUNTER = COUNTER if COUNTER.x > (_way * _along).x else _way * _along - Vector((-_way.y, _way.x, 0)) * _aside
 TO_COUNTER = math.atan2(COUNTER.y, COUNTER.x)
 TO_FINAL = math.atan2(FINAL.y - COUNTER.y, FINAL.x - COUNTER.x)
+
+
+class HERE_:
+    """This file, for transaxle_small.py: it asks for frames, places, and helpers by name."""
+    def __getattr__(self, name):
+        return globals()[name]
+
+
+HERE_ = HERE_()
+CABLES = {name: (x - FACE[0], z - FACE[2]) for name, (x, z) in L['cables'].items()}  # where the motors' orange cables come in, on top
 
 
 def at(x=0, y=0, z=0):
@@ -685,6 +697,7 @@ def case():
     rooms.append(sump)
     arm = PAWL['spot'] * (86 / 96) + Vector((PAWL['spot'].y, -PAWL['spot'].x, 0)).normalized() * 22
     rooms.append(solid(42, 163, 187, arm))
+    rooms.append(solid(27, 163, 199, (-80, 70)))  # for the parking lock's lever and rod
     rooms += water()
     # Holes for the bolts of the stators come with the ears' rooms.
     ears = lambda z0, z1, r, start: [solid(15, z0, z1, (r * math.cos(2 * math.pi * k / 3 + start), r * math.sin(2 * math.pi * k / 3 + start)), None, 20) for k in range(3)]
@@ -824,9 +837,11 @@ def build():
     bolts('transaxle-coolant-cover-lower-bolt', top, [(x, LOWER['at'] - 7, z) for x, z in LOWER['bolts']], (0, -1, 0), 'bolt-9155180820', way=[0, -0.16, 0])
     bolts('transaxle-coolant-cover-generator-bolt', top, [(x, y, 345) for x, y in FRONT_BOLTS], (0, 0, 1), 'bolt-9155180820', way=[0, 0, 0.2])
     bolts('transaxle-coolant-cover-motor-bolt', top, [(x, y, 349) for x, y in SIDE_BOLTS], (0, 0, 1), 'bolt-9155180820', way=[0, 0, 0.2])
+    bits.add(HERE_, top)
 
 
 MEANT = [
+    *bits.MEANT,
     # Pressed or splined into each other, or bolts in their threads.
     ('look-power-split-carrier', 'look-power-split-planet-'), ('reduction-carrier', 'look-motor-planet-'), ('look-power-split-sun', 'generator-rotor'), ('look-motor-sun', 'motor-rotor'),
     ('bearing-', 'look-'), ('bearing-', 'transaxle-'), ('transaxle-', 'transaxle-'), ('-stator-bolts', ''), ('generator-stator', 'generator-stator-bolts'), ('motor-stator', 'motor-stator-bolts'),

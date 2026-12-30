@@ -22,6 +22,7 @@ func runStatus(args []string) error {
 	whyDir := fs.String("why", "why", "where the reasons are")
 	importsDir := fs.String("imports", "imports", "where the records of borrowed shapes are")
 	asJSON := fs.Bool("json", false, "print JSON")
+	missing := fs.String("missing", "", "list the named parts of this system that have no place yet, such as engine")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -63,6 +64,12 @@ func runStatus(args []string) error {
 		return fmt.Errorf("why/ can't be read: %v", wrong)
 	}
 	status, reasons := list.Status(groups, made), book.Count(list)
+	if *missing != "" {
+		if !status.PrintMissing(os.Stdout, *missing) {
+			return fmt.Errorf("no system named %q", *missing)
+		}
+		return nil
+	}
 	borrowed, err := imports.Read(*importsDir)
 	if err != nil {
 		return err

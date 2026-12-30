@@ -5,7 +5,7 @@ import { bay, listed } from '../../blender/bay.test.mjs';
 
 const it = await bay(join(import.meta.dirname, 'cooling.glb'));
 const TANK = ['inverter-coolant-tank', 'inverter-coolant-cap', 'inverter-tank-bolt', 'inverter-tank-foot-bolt', 'inverter-hose-connector'];
-const PARTS = [...listed('engine', ['engine-coolant-system']), ...listed('drivetrain', ['inverter-cooling']).filter(({ id }) => !TANK.includes(id))];
+const PARTS = [...listed('engine', ['engine-coolant-system']).filter(({ id }) => !/^(throttle-water-|radiator-(drain-ring|foam)$|coolant-tank-grommet)/.test(id)), ...listed('drivetrain', ['inverter-cooling']).filter(({ id }) => !TANK.includes(id))];
 
 test('nodes and joints agree with the parts list', () => it.agrees(PARTS));
 

@@ -24,3 +24,4 @@ The order is from cold to warm: radiator, inverter, tank, pump, transaxle, and b
 - `inverter-hose-1`, `inverter-hose-2`, `inverter-hose-3`, `inverter-hose-4`, `inverter-hose-5`, `inverter-hose-6`: link body and transaxle, which move against each other, so they're soft. (likely)
 - `inverter-hose-1-clamp`, `inverter-hose-2-clamp`, `inverter-hose-3-clamp`, `inverter-hose-4-clamp`, `inverter-hose-5-clamp`, `inverter-hose-6-clamp`: springs that keep pressing while the rubber ages. (likely)
 - `inverter-coolant-drain-plug`: lets the coolant out at the lowest place. (likely)
+- `inverter-pump-wire`: a piece between the pump's plug and the engine room's wires. When the pump fails, nobody has to touch the big bundle. (likely)

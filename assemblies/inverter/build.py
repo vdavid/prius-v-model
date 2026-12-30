@@ -15,8 +15,10 @@ from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
+sys.path.insert(0, HERE)
 from bay import axes, bolts, hose, knurled, neck, part, pillow, spout, stack, tab, toward, vessel
 import details as D
+import inverter_inside as inside
 from kit import Geo, Press, begin, box, carve, cast, circle, fillet, finish, frame, lathe, loft, node, rect, revolve, sheet, shrink, size, slab, spline, tube
 
 TILT = size(18, 'measured', 'the scan of the inverter, laid onto the scan of a bay')
@@ -275,8 +277,8 @@ def rings(line, half, n=24):
 
 
 DC = [(245, 781, 317), (249, 794, 285), (250, 806, 250), (253, 812, 226), (262, 822, 195), (270, 829, 165), (276, 828, 130), (276, 822, 105), (268, 806, 78), (262, 770, 58), (262, 720, 50)]
-GEN = [(332, 788, 288), (326, 779, 268), (310, 766, 254), (285, 758, 240), (255, 750, 218), (233, 746, 196), (216, 731, 170), (210, 712, 142), (212, 680, 120), (222, 640, 112)]
-MOT = [(430, 788, 288), (415, 779, 264), (392, 773, 246), (360, 760, 240), (325, 744, 242), (292, 722, 232), (272, 700, 212), (256, 670, 184), (252, 634, 162)]
+GEN = [(332, 788, 288), (326, 779, 268), (310, 766, 254), (285, 758, 240), (255, 750, 218), (233, 746, 196), (216, 731, 170), (210, 712, 142), (210, 688, 128), (216, 655, 136), (224, 625, 142)]
+MOT = [(430, 788, 288), (415, 779, 264), (392, 773, 246), (360, 760, 240), (325, 744, 242), (292, 722, 232), (272, 700, 212), (262, 676, 194), (256, 650, 188), (254, 625, 190)]
 
 
 def high_voltage():
@@ -297,6 +299,16 @@ def high_voltage():
     flat = [k for k, (d, _) in enumerate(whole) if 92 < d < 140]
     loft(g, 'foam', [ring for _, ring in rings(line[flat[0]:flat[-1]], lambda d: (15.5, 13.5))])
     return g
+
+
+def cable_foot(g, at):
+    """The cable's other end: a cast shoe on the transaxle's top, with two bolts."""
+    place = toward((at.x, 579.4, at.z), (0, 1, 0), (1, 0, 0))
+    pillow(g, A, place, fillet([(-21, -11), (21, -11), (21, 11), (-21, 11)], 8, 4), 3.6, 24, edge=3, draft=1.5)
+    slab(g, A, fillet([Vector(p) for p in ((-32, -9), (32, -9), (32, 9), (-32, 9))], 8, 3), 6, place @ I(0, 0, 3.6), bevel=0.8)
+    for s in (1, -1):
+        D.bolt(g, place @ Vector((s * 26, 0, 9.6)), Vector((0, 1, 0)), 6)
+    revolve(g, 'plastic-black', [(11, 22), (15, 22), (14, 34), (11, 36)], place, 28)
 
 
 def motor_cable(points, socket):
@@ -320,6 +332,7 @@ def motor_cable(points, socket):
     tail = [p for p, (d, _) in zip(line, whole) if d >= 54]
     hose(g, tail, 23, 3, 'cable-orange', ridge=1.2, pitch=6)
     lathe(g, 'plastic-black', [(12, 0), (14, 1), (14, 11), (12, 12)], toward(tail[0], tail[1] - tail[0]), 20)
+    cable_foot(g, Vector(points[-1]))
     return g
 
 
@@ -464,7 +477,7 @@ def cap():
 # ---------------------------------------------------------------- Together
 
 # Meant: bolts sit in their threads, cables and pipes end in their sockets, and fluid and cap touch the tank.
-MEANT = [*((f'{name}-bolt', '') for name in ('inverter-lid', 'inverter-seam', 'inverter-pan', 'inverter-control-plug', 'inverter-front-bracket', 'motor-cable', 'high-voltage-cable', 'inverter-tray', 'inverter-tank', 'inverter-tank-foot')), ('inverter-coolant$', 'inverter-coolant-tank$'), ('inverter-coolant-cap', 'inverter-coolant-tank$'), ('inverter-port-', 'inverter-housing$'), ('inverter-port-', 'inverter-cooler$'), ('inverter-port-', 'inverter-hose-connector-'), ('inverter-control-', 'inverter-control-'), ('inverter-blind-covers', 'inverter-housing'), ('inverter-cooler$', 'inverter-housing$'), ('inverter-pan$', 'inverter-cooler$'), ('inverter-tray$', 'inverter-cooler$'), ('inverter-tray$', 'inverter-coolant-tank$'),
+MEANT = [*inside.MEANT, *((f'{name}-bolt', '') for name in ('inverter-lid', 'inverter-seam', 'inverter-pan', 'inverter-control-plug', 'inverter-front-bracket', 'motor-cable', 'high-voltage-cable', 'inverter-tray', 'inverter-tank', 'inverter-tank-foot')), ('inverter-coolant$', 'inverter-coolant-tank$'), ('inverter-coolant-cap', 'inverter-coolant-tank$'), ('inverter-port-', 'inverter-housing$'), ('inverter-port-', 'inverter-cooler$'), ('inverter-port-', 'inverter-hose-connector-'), ('inverter-control-', 'inverter-control-'), ('inverter-blind-covers', 'inverter-housing'), ('inverter-cooler$', 'inverter-housing$'), ('inverter-pan$', 'inverter-cooler$'), ('inverter-tray$', 'inverter-cooler$'), ('inverter-tray$', 'inverter-coolant-tank$'),
          ('inverter-harness$', 'inverter-harness-guard$'), ('inverter-harness$', 'fuse-box$'), ('inverter-harness-guard$', 'inverter-control-plug$'), ('generator-cable$', 'inverter-housing$'), ('motor-cable$', 'inverter-housing$'), ('high-voltage-cable$', 'inverter-housing$')]
 
 def build():
@@ -474,6 +487,7 @@ def build():
     part('inverter-housing', root, (0, 0, 0), upper(), under=INV, out=[0, 0.16, 0])
     part('inverter-blind-covers', 'inverter-housing', (0, 0, 0), blind_covers(), under=INV)
     part('inverter-cooler', root, (0, 0, -43), lower(), under=INV)
+    inside.add(root, INV)
     part('inverter-pan', root, (0, 0, -80), lower_pan(), under=INV, out=[0, -0.12, 0.03])
     part('inverter-lid', root, (0, 45, LID_AT), lid(), under=INV, out=[0, 0.3, 0.02])
     part('inverter-guard', root, (40, -40, TOP), guard(), under=INV, out=[0, 0.34, 0.24])
