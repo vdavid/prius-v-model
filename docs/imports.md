@@ -10,10 +10,10 @@ CAD files and scans by others, how they get into the model, and how the repo sta
 
 ## Where things are
 
-- **`private/imports/<source>-<name>/`**: others' files. **`private/models/<model>.glb`**: our models with borrowed shapes in them. Neither ever goes into git, since the history would be published along with the repo.
+- **`private/imports/<source>-<name>/`**: others' files. **`private/models/<model>.glb`**: our models with borrowed shapes in them. Neither goes into git, since the history would be published along with the repo. **The exception**: a shape whose license lets everybody pass it on (`may_share: yes`, such as CC BY). It may be in our models, with credit in [CREDITS.md](../CREDITS.md).
 - **`imports/files.json`**, in git: a record per file: link, author, license as stated, whether it may be passed on (`yes`, `no`, `unclear`), whom to ask, dates, hash, what it shows, and why it isn't used.
 - **`imports/shapes.json`**, in git: which node takes which piece, its `turn` and `move` (file's millimeters to the frame of the node in `in`), material, grade, what it was checked against, and `ours`: our own version is `none`, `simple`, or `full`.
-- `go run ./cmd/parts check` compares both with the parts list, and refuses a committed .glb that has a borrowed shape in it. A part whose only shape is borrowed has no `nodes` and stays `none` in `parts/`: the list says what's ours.
+- `go run ./cmd/parts check` compares both with the parts list, and refuses a committed .glb with a borrowed shape in it that may not be passed on, or that CREDITS.md doesn't name. A part whose only shape is borrowed has no `nodes` and stays `none` in `parts/`: the list says what's ours.
 
 ## Bringing one in
 
@@ -35,11 +35,11 @@ CAD files and scans by others, how they get into the model, and how the repo sta
 - **Head, block, lower crankcase, timing cover**: from the same file, `rough`. Our own full versions are in `assemblies/engine-core` now. They're the sibling engine's, so ours may differ in places. Their numbers are in [engine.md](measurements/engine.md). Closed on the inside.
 - **More in that file, not used**: head cover (ours follows photos of our own number), intake manifold, alternator, compressor, pumps with a belt, manual gearbox. The hybrid has others, or none.
 
-- **A whole Prius v of 2012**, from Sketchfab: the surface between our photos' lines, and the car in the app. Its page says CC BY 4.0, but it looks like a commercial model that someone else uploaded: exported in 2011, with Russian names for its pieces. So it's `unclear`, and what's made from it stays in `private/`. How it's used: [the body](../assemblies/body/CLAUDE.md).
+- **A whole Prius v of 2012**, from Sketchfab: the surface between our photos' lines, and the car in the app. CC BY 4.0, so what's made from it is in git, with credit in [CREDITS.md](../CREDITS.md). The file itself (49 MB) is in `private/imports/`. How it's used: [the body](../assemblies/body/CLAUDE.md).
 
 ## Shapes made from photos
 
-**Tried on 2026-12-30, and there's no tool for it, on purpose**: image-to-3D models draw a likely part, and ours are closer to the real one. Three parts, on the M1, at one known length each. Pictures: `private/compare/ai-shapes/`. Results and scripts: `private/imports/ai-trellis/` and `ai-triposg/`.
+**Alone they aren't a part, but fused with ours they beat what we drew**: [hybrid.md](hybrid.md) says how, and has the tools. These are the numbers of the first test, with nothing fused. Three parts, on the M1, at one known length each. Pictures: `private/compare/ai-shapes/`. Results and scripts: `private/imports/ai-trellis/` and `ai-triposg/`.
 
 - **Inverter, against the laser scan** (mean distance from the scan to the shape, outsides only): ours 4.7 mm, with 74% within 5 mm. TRELLIS from five photos: 7.3, 8.2, and 9.5 mm in three runs, 32 to 39% within 5 mm. One run put the big connector on the wrong end, though a photo showed it. TripoSG from one photo: 15.4 mm, 18% within 5 mm, since what it made up sticks out and spoils the scale. With the best scale it's still 8.6.
 - **Throttle, against its maker's 82 × 125 × 149 mm**, scaled to 149: TRELLIS 100 × 134, and it merged two views into a throttle with two motor covers. TripoSG 118 × 142.
@@ -48,7 +48,7 @@ CAD files and scans by others, how they get into the model, and how the repo sta
 - **Time**: 3.5 to 4.5 minutes a run for TRELLIS, 5 to 8 for TripoSG. Lining a result up with a reference and checking it takes longer than that.
 - **Not ruled out**: nobody has compared the Mac port of TRELLIS with the original on CUDA, so part of the melting may be the port's.
 
-**What it's good for**: at most, seeing the relief of the photographed side from other angles before you draw it, on a cast part with one good photo. Never take a size from it, or a side that no photo shows.
+**What it's good for**: the free surface of a cast or molded part, on sides that a photo shows straight on. Never take a size from it, or a side that no photo shows.
 
 **The models**: TRELLIS-image-large (MIT, takes several photos) and TripoSG (MIT, one photo) have weights as safetensors on their makers' pages and need only DINOv2 (Apache). Left out:
 
@@ -56,7 +56,7 @@ CAD files and scans by others, how they get into the model, and how the repo sta
 - **Hunyuan3D-2mv**: its license excludes the EU, results too.
 - **SAM 3D Objects**: behind a gate too. **Direct3D-S2**: pickled weights, one photo. **Step1X-3D**: one photo, about 27 GB of CUDA memory.
 
-**Cutting a part out of its photo works well** without any download: macOS's own model, `private/imports/ai-triposg/cut.swift`. It took 15 of 16 photos cleanly.
+**Cutting a part out of its photo works well** without any download: macOS's own model, `hybrid/cut.swift`. It took 15 of 16 photos cleanly.
 
 ## Looked at, and left
 

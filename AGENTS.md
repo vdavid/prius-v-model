@@ -12,6 +12,7 @@ A parts list and a 3D model of a 2019 Toyota Prius Plus (ZVW40, seven seats, lit
 - `assemblies/load-floor/space.mjs`: what fits in the car, with the seats up, folded, or any way between. [assemblies/load-floor/CLAUDE.md](assemblies/load-floor/CLAUDE.md)
 - `factory/`, `cmd/factory`: shapes from part numbers, and places from what parts touch. [docs/factory.md](docs/factory.md)
 - `cmd/parts`: `import`, `query`, `check`, `fmt`, `status`, `sizes`, and `why <part>`, which prints all that we know about one part. `cmd/source`: technical documents. `cmd/epc`: a question about this very car's parts. `cmd/scan`: measures in phone scans, whose picked points are in `scans/`. Go, no framework.
+- `hybrid/`: castings and molded parts with their surface from a photo and their holes and sizes from us. [docs/hybrid.md](docs/hybrid.md)
 - `private/`: everything from others. Never in git.
 
 **Read [docs/workflow.md](docs/workflow.md) before you build an assembly.** Then what you need of:
