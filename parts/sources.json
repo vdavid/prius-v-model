@@ -138,5 +138,15 @@
     "title": "Shops’ sizes for oil pan 12102-37010",
     "url": "https://mustangdyne.com/products/toyota-genuine-parts-pan-sub-assy-oil-n-12102-37010/227779975",
     "note": "The package, 11.22 x 8.19 x 1.57 inches. Another shop says 8.10 wide and 1.60 deep. Read through search excerpts."
+  },
+  "toyota-evs24-p410": {
+    "title": "Toyota’s paper on the P410 transaxle, EVS24, 2009",
+    "url": "https://citelec.vub.ac.be/EVS24/files/proceedings/EVS-24-740055.pdf",
+    "note": "Its cross section is to scale once it’s squeezed by 9% sideways: docs/measurements/transaxle.md"
+  },
+  "toyota-ttr57-prius": {
+    "title": "Toyota Technical Review 57-1, July 2010: Hybrid Technologies in the Third Generation Prius",
+    "url": "https://global.toyota/pages/global_toyota/mobility/technology/toyota-technical-review/TTR_Vol57-1_E.pdf",
+    "note": "PDF pages 12 to 19. Toyota’s own count of the reduction’s teeth"
   }
 }

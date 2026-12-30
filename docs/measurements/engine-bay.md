@@ -89,7 +89,7 @@ Source: `spark-area-photos`, a fit of 12 photos in `assemblies/spark-plug-area/p
 - **Lower edge of the windshield**: (0, 988, -80), and (±600, 1,014, -161), ± 10
 - **Hood seal, its top**: (0, 972, 111), and (±600, 965, 0). Plastic cowl's front edge: (0, 925, 142), (±560, 897, 43)
 - **Metal tray's bolts**: rear (±601, 891, -206), (222, 859, -195), and (-83, 854, -194), front ends (±623, 897, 32), sides (642, 886, -16) and (-659, 897, -36). Heights ± 15 in front, ± 36 at the rear.
-- **Spark plugs**: cylinder 1 at x -268, then every 87.5 to the left. Middle of the well at the head cover's rim: y 774, z 92. **The engine leans to the rear by 8 ± 4 degrees**, by the slope of the oil cap in the scan. In a Corolla it's 13.7 (`corolla-engine-cad`).
+- **Spark plugs**: cylinder 1 at x -268, then every 87.5 to the left. Middle of the well at the head cover's rim: y 774, z 92. That's in the scan's own numbers with a lean of 8 degrees. **The engine leans to the rear by 13.7 degrees**: see [engine.md](engine.md), "The lean". The scan's oil cap alone gave 8 ± 4.
 
 ## Body: no, except as a hint
 
@@ -107,6 +107,5 @@ Source: `spark-area-photos`, a fit of 12 photos in `assemblies/spark-plug-area/p
 - **Strut towers**: both are under the cowl. Only sheet metal in front of the left one shows, about x 490 to 590, y 830 to 860, z −40 to 70.
 - Everything below about y 720: transaxle, radiator, mounts, the inverter's height and lower brackets
 - Our brake fluid tank
-- A better number for the engine's lean
 - Whether our engine sits at the same distance from the front axle as this one. Same transaxle family, so likely, and not tested.
 - One photo of our own car's bay with the [marker sheet](../photo-list.md) (number 9 on that list) would test all of this on the right car.

@@ -6,8 +6,8 @@
       "id": "hybrid-gears",
       "name": "The transaxle’s gears",
       "catalog_sections": ["3901"],
-      "status": "listed",
-      "note": "Only what the couplings need. The case, the motors, and the rest are still missing.",
+      "status": "modeled",
+      "note": "Places come from the cross section in Toyota’s paper, and the gears from their teeth. Not modeled: water jackets, resolvers, cables, the shift actuator, strainer, and magnet.",
       "parts": [
         {
           "id": "input-damper",
@@ -16,40 +16,84 @@
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "31270-47060", "source": "catalog"},
-          "accuracy": "none"
+          "sizes": {"outer_diameter": {"value": 258, "unit": "mm", "source": "toyota-evs24-p410", "basis": "estimated", "why": "Read off the cross section in Toyota’s paper, ± 2"}},
+          "nodes": ["input-damper"],
+          "accuracy": "rough",
+          "missing": ["Its bolt circle, and its springs’ size"],
+          "motion": [
+            {
+              "id": "input-damper-turn",
+              "node": "input-damper",
+              "joint": "turn",
+              "to": "crankshaft",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "The shafts lie across the car"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"},
+              "why": "It’s bolted to the flywheel. Its springs let the hub run ahead by some degrees, which isn’t modeled"
+            }
+          ],
+          "removal": {"undo": ["input-damper-bolt"], "out": [0.15, 0, 0], "how": "Only with the transaxle off the engine.", "source": "catalog-drawings"}
+        },
+        {
+          "id": "input-damper-bolt",
+          "name": "Bolt from the damper to the flywheel",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 6, "source": "catalog-drawings", "why": "The drawing says six"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "Drawn for this version, with its number"},
+          "part_number": {"value": "91551-10818", "source": "catalog-drawings", "basis": "published"},
+          "nodes": ["input-damper-bolts"],
+          "accuracy": "rough",
+          "missing": ["A node for each one, to undo them"]
+        },
+        {
+          "id": "power-split-carrier",
+          "name": "Input shaft with the power split’s carrier",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "ornl-2010-prius"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it as the input shaft"},
+          "part_number": {"value": "35710-47041", "source": "catalog"},
+          "sizes": {
+            "orbit_radius": {
+              "value": 32,
+              "unit": "mm",
+              "source": "toyota-evs24-p410",
+              "basis": "estimated",
+              "why": "Read off the cross section in Toyota’s paper, ± 2. The teeth fit it with a module of 1.185 mm"
+            }
+          },
+          "nodes": ["power-split-carrier"],
+          "accuracy": "shaped",
+          "missing": ["Splines"],
+          "motion": [
+            {
+              "id": "power-split-carrier-turn",
+              "node": "power-split-carrier",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "The shafts lie across the car"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"},
+              "why": "The engine turns it"
+            }
+          ],
+          "catalog_groups": ["35710"]
         },
         {
           "id": "power-split-sun",
           "name": "Sun gear of the power split, on the generator’s shaft",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "ornl-2010-prius"},
-          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "35719-47040", "source": "catalog"},
           "facts": {"teeth": {"value": 30, "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"}},
-          "accuracy": "none",
+          "nodes": ["power-split-sun"],
+          "accuracy": "shaped",
+          "missing": ["Tooth width, helix, and module as Toyota made them: ours fit the shaft distances"],
           "motion": [
             {
               "id": "power-split-sun-turn",
+              "node": "power-split-sun",
               "joint": "turn",
-              "why": "The generator turns with it",
-              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Wheels and the crossways engine turn around the car’s width"},
-              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
-            }
-          ]
-        },
-        {
-          "id": "power-split-carrier",
-          "name": "Carrier of the power split, on the engine’s shaft",
-          "parent": "hybrid-gears",
-          "quantity": {"value": 1, "source": "ornl-2010-prius"},
-          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
-          "accuracy": "none",
-          "motion": [
-            {
-              "id": "power-split-carrier-turn",
-              "joint": "turn",
-              "why": "The engine turns it",
-              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Wheels and the crossways engine turn around the car’s width"},
-              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "The shafts lie across the car"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"},
+              "why": "The generator turns with it"
             }
           ]
         },
@@ -60,52 +104,104 @@
           "quantity": {"value": 4, "source": "ornl-2010-prius"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
           "facts": {"teeth": {"value": 23, "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"}},
-          "accuracy": "none",
+          "nodes": ["power-split-planet-1", "power-split-planet-2", "power-split-planet-3", "power-split-planet-4"],
+          "accuracy": "shaped",
+          "missing": ["Tooth width, helix, and module as Toyota made them: ours fit the shaft distances"],
           "motion": [
             {
               "id": "power-split-planet-turn",
+              "nodes": ["power-split-planet-1", "power-split-planet-2", "power-split-planet-3", "power-split-planet-4"],
               "joint": "turn",
               "to": "power-split-carrier",
-              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Wheels and the crossways engine turn around the car’s width"},
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "The shafts lie across the car"},
               "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
             }
           ]
         },
         {
           "id": "ring-gear",
-          "name": "Ring gear, shared by both planetary gears",
+          "name": "Compound gear: both ring gears, the counter drive gear, and the parking gear",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "ornl-2010-prius"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "sizes": {
+            "split_ring_pitch_diameter": {"value": 92.4, "unit": "mm", "source": "toyota-evs24-p410", "basis": "estimated", "why": "From the teeth. The paper’s section shows 92"},
+            "motor_ring_pitch_diameter": {"value": 101.5, "unit": "mm", "source": "toyota-evs24-p410", "basis": "estimated", "why": "From the teeth. The paper’s section shows 102"}
+          },
           "facts": {
             "teeth_power_split": {"value": 78, "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"},
-            "teeth_motor": {"value": 58, "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"},
-            "teeth_counter": {"value": 54, "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"}
+            "teeth_motor": {"value": 58, "source": "ornl-2010-prius toyota-ttr57-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"},
+            "teeth_counter": {"value": 54, "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"},
+            "teeth_parking": {"value": null, "why": "Nobody published it. Drawn with 18"}
           },
-          "accuracy": "none",
+          "nodes": ["ring-gear"],
+          "accuracy": "shaped",
+          "missing": ["Tooth width, helix, and module as Toyota made them: ours fit the shaft distances", "Teeth of the parking gear"],
           "motion": [
             {
               "id": "ring-gear-turn",
+              "node": "ring-gear",
               "joint": "turn",
-              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Wheels and the crossways engine turn around the car’s width"},
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "The shafts lie across the car"},
               "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
             }
-          ]
+          ],
+          "catalog_groups": ["41310G"]
         },
         {
           "id": "motor-sun",
           "name": "Sun gear of the reduction, on the drive motor’s shaft",
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "ornl-2010-prius"},
-          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
-          "facts": {"teeth": {"value": 22, "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"}},
-          "accuracy": "none",
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "35715-47010", "source": "catalog"},
+          "facts": {
+            "teeth": {"value": 22, "source": "ornl-2010-prius toyota-ttr57-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"}
+          },
+          "nodes": ["motor-sun"],
+          "accuracy": "shaped",
+          "missing": ["Tooth width, helix, and module as Toyota made them: ours fit the shaft distances"],
           "motion": [
             {
               "id": "motor-sun-turn",
+              "node": "motor-sun",
               "joint": "turn",
-              "why": "The drive motor turns with it",
-              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Wheels and the crossways engine turn around the car’s width"},
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "The shafts lie across the car"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"},
+              "why": "The drive motor turns with it"
+            }
+          ]
+        },
+        {
+          "id": "reduction-carrier",
+          "name": "Carrier of the reduction, which stands still",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "ornl-2010-prius"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "35760-47040", "source": "catalog"},
+          "sizes": {"orbit_radius": {"value": 35, "unit": "mm", "source": "toyota-evs24-p410", "basis": "estimated", "why": "Read off the cross section in Toyota’s paper, ± 2"}},
+          "nodes": ["reduction-carrier"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "motor-planet",
+          "name": "Small gear of the motor’s reduction",
+          "parent": "reduction-carrier",
+          "quantity": {"value": 5, "source": "ornl-2010-prius"},
+          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "facts": {
+            "teeth": {"value": 18, "source": "ornl-2010-prius toyota-ttr57-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"}
+          },
+          "nodes": ["motor-planet-1", "motor-planet-2", "motor-planet-3", "motor-planet-4", "motor-planet-5"],
+          "accuracy": "shaped",
+          "missing": ["Tooth width, helix, and module as Toyota made them: ours fit the shaft distances"],
+          "motion": [
+            {
+              "id": "motor-planet-turn",
+              "nodes": ["motor-planet-1", "motor-planet-2", "motor-planet-3", "motor-planet-4", "motor-planet-5"],
+              "joint": "turn",
+              "to": "reduction-carrier",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "The shafts lie across the car"},
               "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
             }
           ]
@@ -116,6 +212,15 @@
           "parent": "hybrid-gears",
           "quantity": {"value": 1, "source": "ornl-2010-prius"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "sizes": {
+            "from_first_shaft": {
+              "value": 165,
+              "unit": "mm",
+              "source": "toyota-evs24-p410",
+              "basis": "estimated",
+              "why": "± 3. 54 and 55 teeth of a 2.75 module at 24.7 degrees fill it"
+            }
+          },
           "facts": {
             "teeth_driven": {"value": 55, "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"},
             "teeth_final": {
@@ -125,32 +230,437 @@
               "why": "22 and 80 are the only likely teeth that give Toyota’s 3.703 with 54 and 55. The 2010 Prius has 24 and 77"
             }
           },
-          "accuracy": "none",
+          "nodes": ["counter-gear"],
+          "accuracy": "shaped",
+          "missing": ["Tooth width, helix, and module as Toyota made them: ours fit the shaft distances", "A counted final drive"],
           "motion": [
             {
               "id": "counter-gear-turn",
+              "node": "counter-gear",
               "joint": "turn",
-              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Wheels and the crossways engine turn around the car’s width"},
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "The shafts lie across the car"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
+            }
+          ],
+          "catalog_groups": ["41310G"]
+        },
+        {
+          "id": "differential",
+          "name": "Differential’s case with the final gear and its pin",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "sizes": {
+            "from_second_shaft": {
+              "value": 136,
+              "unit": "mm",
+              "source": "toyota-evs24-p410",
+              "basis": "estimated",
+              "why": "± 3. 22 and 80 teeth of a 2.5 module at 20.4 degrees fill it"
+            }
+          },
+          "facts": {"teeth": {"value": 80, "source": "reasoning toyota-uk-2020", "basis": "estimated", "why": "See the counter shaft"}},
+          "nodes": ["differential"],
+          "accuracy": "shaped",
+          "missing": ["How many bolts hold the final gear: drawn with 10"],
+          "motion": [
+            {
+              "id": "differential-turn",
+              "node": "differential",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "The shafts lie across the car"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
+            }
+          ],
+          "catalog_groups": ["41310G"]
+        },
+        {
+          "id": "differential-pinion",
+          "name": "Small gear on the differential’s pin",
+          "parent": "differential",
+          "quantity": {"value": 2, "source": "toyota-evs24-p410"},
+          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "facts": {"teeth": {"value": 10, "source": "reasoning", "basis": "estimated", "why": "Usual for this size. Nobody published it"}},
+          "nodes": ["differential-pinion-upper", "differential-pinion-lower"],
+          "accuracy": "rough",
+          "missing": ["Teeth"],
+          "motion": [
+            {
+              "id": "differential-pinion-upper-turn",
+              "node": "differential-pinion-upper",
+              "joint": "turn",
+              "axis": {
+                "value": [0, -1, 0],
+                "source": "reasoning",
+                "basis": "standard",
+                "why": "Along the pin, in opposite directions for the two, so that both turn by the same number"
+              },
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
+            },
+            {
+              "id": "differential-pinion-lower-turn",
+              "node": "differential-pinion-lower",
+              "joint": "turn",
+              "axis": {
+                "value": [0, 1, 0],
+                "source": "reasoning",
+                "basis": "standard",
+                "why": "Along the pin, in opposite directions for the two, so that both turn by the same number"
+              },
               "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
             }
           ]
         },
         {
-          "id": "differential",
-          "name": "Differential with the final gear",
+          "id": "side-gear",
+          "name": "Gear that turns one drive shaft",
           "parent": "hybrid-gears",
-          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "quantity": {"value": 2, "source": "toyota-evs24-p410"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
-          "facts": {"teeth": {"value": 80, "source": "reasoning toyota-uk-2020", "basis": "estimated", "why": "See the counter shaft"}},
-          "accuracy": "none",
+          "facts": {"teeth": {"value": 14, "source": "reasoning", "basis": "estimated", "why": "Usual for this size. Nobody published it"}},
+          "nodes": ["side-gear-left", "side-gear-right"],
+          "accuracy": "rough",
+          "missing": ["Teeth", "Splines for the drive shafts"],
           "motion": [
             {
-              "id": "differential-turn",
+              "id": "side-gear-left-turn",
+              "node": "side-gear-left",
               "joint": "turn",
-              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Wheels and the crossways engine turn around the car’s width"},
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "The shafts lie across the car"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"},
+              "why": "The left wheel turns with it"
+            },
+            {
+              "id": "side-gear-right-turn",
+              "node": "side-gear-right",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "The shafts lie across the car"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"},
+              "why": "The right wheel turns with it"
+            }
+          ]
+        },
+        {
+          "id": "generator-rotor",
+          "name": "Rotor of the generator, MG1",
+          "parent": "power-split-sun",
+          "quantity": {"value": 1, "source": "ornl-2010-prius"},
+          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "sizes": {
+            "diameter": {"value": 151.3, "unit": "mm", "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"},
+            "hole": {"value": 90, "unit": "mm", "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"},
+            "length": {"value": 27, "unit": "mm", "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"}
+          },
+          "nodes": ["generator-rotor"],
+          "accuracy": "sized",
+          "missing": ["Where its magnets lie: drawn like the motor’s"]
+        },
+        {
+          "id": "generator-stator",
+          "name": "Stator of the generator, MG1",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "ornl-2010-prius"},
+          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "sizes": {
+            "outer_diameter": {"value": 246, "unit": "mm", "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"},
+            "inner_diameter": {"value": 152.7, "unit": "mm", "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"},
+            "length": {"value": 27, "unit": "mm", "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"}
+          },
+          "facts": {"teeth": {"value": 12, "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"}},
+          "nodes": ["generator-stator"],
+          "accuracy": "sized",
+          "missing": ["Its wires: shaped, and not counted"]
+        },
+        {
+          "id": "motor-rotor",
+          "name": "Rotor of the drive motor, MG2",
+          "parent": "motor-sun",
+          "quantity": {"value": 1, "source": "ornl-2010-prius"},
+          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "sizes": {
+            "diameter": {"value": 160.4, "unit": "mm", "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"},
+            "hole": {"value": 51, "unit": "mm", "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"},
+            "length": {"value": 50.2, "unit": "mm", "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"}
+          },
+          "facts": {"poles": {"value": 8, "source": "toyota-evs24-p410", "basis": "published"}},
+          "nodes": ["motor-rotor"],
+          "accuracy": "sized"
+        },
+        {
+          "id": "motor-stator",
+          "name": "Stator of the drive motor, MG2",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "ornl-2010-prius"},
+          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "sizes": {
+            "outer_diameter": {"value": 264, "unit": "mm", "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"},
+            "inner_diameter": {"value": 161.9, "unit": "mm", "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"},
+            "length": {"value": 50.8, "unit": "mm", "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"}
+          },
+          "facts": {"slots": {"value": 48, "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"}},
+          "nodes": ["motor-stator"],
+          "accuracy": "sized",
+          "missing": ["Its wires: shaped, and not counted"]
+        },
+        {
+          "id": "stator-bolt",
+          "name": "Bolt that holds a stator in the case",
+          "parent": "hybrid-gears",
+          "quantity": {"value": null, "why": "The section shows one in each. Drawn with three each"},
+          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "nodes": ["generator-stator-bolts", "motor-stator-bolts"],
+          "accuracy": "rough",
+          "missing": ["How many"]
+        },
+        {
+          "id": "counter-bearing-right",
+          "name": "Right bearing of the counter shaft",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "toyota-evs24-p410"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90363-30082", "source": "catalog"},
+          "sizes": {"bore": {"value": 30, "unit": "mm", "source": "catalog", "basis": "estimated", "why": "Toyota’s bearing numbers usually carry the bore"}},
+          "nodes": ["bearing-counter-right"],
+          "accuracy": "rough",
+          "missing": ["Outer diameter and width"],
+          "catalog_groups": ["35783K"]
+        },
+        {
+          "id": "counter-bearing-left",
+          "name": "Left bearing of the counter shaft",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "toyota-evs24-p410"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90363-34005", "source": "catalog"},
+          "sizes": {"bore": {"value": 34, "unit": "mm", "source": "catalog", "basis": "estimated", "why": "Toyota’s bearing numbers usually carry the bore"}},
+          "nodes": ["bearing-counter-left"],
+          "accuracy": "rough",
+          "missing": ["Outer diameter and width"],
+          "catalog_groups": ["35783L"]
+        },
+        {
+          "id": "bearing-generator-right",
+          "name": "Right bearing of the generator’s shaft",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "toyota-evs24-p410"},
+          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "nodes": ["bearing-generator-right"],
+          "accuracy": "rough",
+          "missing": ["Its sizes: read off the section, ± 2"]
+        },
+        {
+          "id": "bearing-generator-left",
+          "name": "Left bearing of the generator’s shaft",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "toyota-evs24-p410"},
+          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "nodes": ["bearing-generator-left"],
+          "accuracy": "rough",
+          "missing": ["Its sizes: read off the section, ± 2"]
+        },
+        {
+          "id": "bearing-ring-right",
+          "name": "Right bearing of the compound gear",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "toyota-evs24-p410"},
+          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "nodes": ["bearing-ring-right"],
+          "accuracy": "rough",
+          "missing": ["Its sizes: read off the section, ± 2"]
+        },
+        {
+          "id": "bearing-ring-left",
+          "name": "Left bearing of the compound gear",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "toyota-evs24-p410"},
+          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "nodes": ["bearing-ring-left"],
+          "accuracy": "rough",
+          "missing": ["Its sizes: read off the section, ± 2"]
+        },
+        {
+          "id": "bearing-motor-right",
+          "name": "Right bearing of the drive motor’s shaft",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "toyota-evs24-p410"},
+          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "nodes": ["bearing-motor-right"],
+          "accuracy": "rough",
+          "missing": ["Its sizes: read off the section, ± 2"]
+        },
+        {
+          "id": "bearing-motor-left",
+          "name": "Left bearing of the drive motor’s shaft",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "toyota-evs24-p410"},
+          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "nodes": ["bearing-motor-left"],
+          "accuracy": "rough",
+          "missing": ["Its sizes: read off the section, ± 2"]
+        },
+        {
+          "id": "bearing-differential-right",
+          "name": "Right bearing of the differential",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "toyota-evs24-p410"},
+          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "nodes": ["bearing-differential-right"],
+          "accuracy": "rough",
+          "missing": ["Its sizes: read off the section, ± 2"]
+        },
+        {
+          "id": "bearing-differential-left",
+          "name": "Left bearing of the differential",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "toyota-evs24-p410"},
+          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "nodes": ["bearing-differential-left"],
+          "accuracy": "rough",
+          "missing": ["Its sizes: read off the section, ± 2"]
+        },
+        {
+          "id": "oil-pump-shaft",
+          "name": "Shaft from the input shaft to the oil pump",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "toyota-evs24-p410"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "35371-47040", "source": "catalog"},
+          "nodes": ["oil-pump-shaft"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "oil-pump-shaft-turn",
+              "node": "oil-pump-shaft",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "The shafts lie across the car"},
               "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
             }
           ]
+        },
+        {
+          "id": "oil-pump-rotor-inner",
+          "name": "Inner rotor of the oil pump",
+          "parent": "oil-pump-shaft",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "35351-47040", "source": "catalog"},
+          "facts": {"lobes": {"value": 9, "source": "catalog-drawings", "basis": "estimated", "why": "By eye"}},
+          "nodes": ["oil-pump-rotor-inner"],
+          "accuracy": "rough",
+          "missing": ["Lobes and sizes"]
+        },
+        {
+          "id": "oil-pump-rotor-outer",
+          "name": "Outer rotor of the oil pump",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "35352-47020", "source": "catalog"},
+          "nodes": ["oil-pump-rotor-outer"],
+          "accuracy": "rough",
+          "missing": ["Lobes and sizes"],
+          "motion": [
+            {
+              "id": "oil-pump-rotor-outer-turn",
+              "node": "oil-pump-rotor-outer",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "The shafts lie across the car"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
+            }
+          ]
+        },
+        {
+          "id": "oil-pump-cover",
+          "name": "Oil pump’s cover",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "35308-47040", "source": "catalog"},
+          "nodes": ["oil-pump-cover"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "parking-pawl",
+          "name": "Arm that locks the parking gear",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "35557-47030", "source": "catalog"},
+          "nodes": ["parking-pawl"],
+          "accuracy": "rough",
+          "missing": ["Its shape and its place around the shaft: the section doesn’t show it", "What presses it down: cone, rod, and actuator aren’t modeled"],
+          "motion": [
+            {
+              "id": "parking-pawl-turn",
+              "node": "parking-pawl",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "The shafts lie across the car"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "0 is lifted, as drawn"}
+            }
+          ]
+        },
+        {
+          "id": "parking-pawl-shaft",
+          "name": "Shaft of the parking arm",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "35556-48010", "source": "catalog"},
+          "nodes": ["parking-pawl-shaft"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "transaxle-housing",
+          "name": "Transaxle’s housing at the engine’s side",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "nodes": ["transaxle-housing"],
+          "accuracy": "rough",
+          "missing": ["Outline from the side, bolts to the engine, and ribs"]
+        },
+        {
+          "id": "transaxle-case",
+          "name": "Transaxle’s case around the drive motor, with its rear cover",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "sizes": {"overall_length": {"value": 372, "unit": "mm", "source": "toyota-evs24-p410", "basis": "published", "why": "2009 Prius"}},
+          "nodes": ["transaxle-case", "transaxle-rear-cover"],
+          "accuracy": "rough",
+          "missing": ["Outline from the side, water jackets, mounts, ribs, and plugs"]
+        },
+        {
+          "id": "transaxle-case-bolt",
+          "name": "Bolt around the transaxle’s case",
+          "parent": "hybrid-gears",
+          "quantity": {"value": null, "why": "The drawings show them without a full count"},
+          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "nodes": ["transaxle-case-bolts", "transaxle-cover-bolts"],
+          "accuracy": "rough",
+          "missing": ["How many, and where"]
+        },
+        {
+          "id": "input-shaft-seal",
+          "name": "Seal of the input shaft",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90311-21003", "source": "catalog"},
+          "nodes": ["input-shaft-seal"],
+          "accuracy": "rough",
+          "missing": ["Outer diameter and width"],
+          "catalog_groups": ["35710A"]
+        },
+        {
+          "id": "differential-seal",
+          "name": "Seal where a drive shaft enters the transaxle",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "nodes": ["differential-seal-left", "differential-seal-right"],
+          "accuracy": "rough",
+          "missing": ["Sizes"]
         }
       ]
     },

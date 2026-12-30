@@ -6,8 +6,8 @@ Everything that comes off for the spark plugs of a Prius Plus (ZVW40, left-hand 
 Four frames, all in mm:
 - the build's own, as kit.py has it: X to the rear, Y to the right, Z up. The file's origin is the car's, on the ground.
 - the bay's: x to the car's left, y up, z to the front from the front axle, as in docs/measurements/engine-bay.md. `BAY` leads out, and
-  lifts everything by `lift`, since the scan's height counts from another car's ground (frame/CLAUDE.md).
-- the engine's: x along the cylinders from number 1, y up along the plugs, z to the front, 0 on the head cover's rim. `up(x, y, z)`
+  lifts everything by `lift` and moves it back by `back`, since the scan's height counts from another car's ground (frame/CLAUDE.md).
+- the engine's: x along the cylinders from number 1, y up along the cylinders, z to the front, 0 on the head cover's rim, in the middle of the plug wells. `up(x, y, z)`
   stands on it with its own z along the plugs, x along the cylinders, and y to the rear.
 - the wiper link's: u from the right spindle to the left one, v up along the glass, w out along the spindles. `LINK` leads out.
 
@@ -30,7 +30,7 @@ with open(os.path.join(HERE, 'layout.json'), encoding='utf8') as file:
 
 # ---------------------------------------------------------------- Frames
 
-BAY = Matrix(((0, 0, -1, LAYOUT['axle']), (-1, 0, 0, 0), (0, 1, 0, LAYOUT['lift']), (0, 0, 0, 1)))
+BAY = Matrix(((0, 0, -1, LAYOUT['axle'] + LAYOUT['back']), (-1, 0, 0, 0), (0, 1, 0, LAYOUT['lift']), (0, 0, 0, 1)))
 
 
 def axes(x, y, z, at):
@@ -43,6 +43,8 @@ E, L = LAYOUT['engine'], LAYOUT['link']
 _c, _s = math.cos(math.radians(E['lean'])), math.sin(math.radians(E['lean']))
 ENGINE = axes((1, 0, 0), (0, _c, -_s), (0, _s, _c), (E['x'], E['y'], E['z']))
 _right, _left = Vector(L['right']), Vector(L['left'])
+# The wells lean more than the cylinders: up here they're 18 mm behind the bores, and down there the plug has to be in the chamber's middle.
+WELLS = ENGINE @ Matrix.Rotation(math.radians(-E['wells']), 4, 'X')
 SPAN = (_left - _right).length
 _u = (_left - _right).normalized()
 _t = Vector((0, math.cos(math.radians(L['tilt'])), math.sin(math.radians(L['tilt']))))
@@ -61,6 +63,11 @@ def turn(degrees, axis='Z'):
 
 def up(x=0, y=0, z=0):
     return at(x, y, z) @ UP
+
+
+def well(k):
+    """As `up`, at cylinder k + 1, leaning with its well."""
+    return at(BORE * k, 0, 0) @ turn(-E['wells'], 'X') @ UP
 
 
 def moved(geo, matrix):
@@ -119,7 +126,7 @@ COIL = size({'whole': 176}, 'published')
 STICK = size({'below': 152, 'tube': 11.7, 'boot': 8.5, 'collar': 20.5}, 'measured')
 PLUG = size({'thread': 6, 'reach': 26.5, 'hex': 14}, 'published')
 PLUG_TOP = size(50.6, 'measured', 'above its seat, off a picture of the NGK plug with the same thread')
-SEAT = size(-142, 'guessed', 'how deep the plug sits: where the coil ends, less what its boot covers')
+SEAT = size(-124, 'guessed', 'how deep the plug sits: its tip has to be in the chamber, above the piston. The coil as measured ends 14 mm lower than this leaves room for')
 CAP = size((14.2, 54.2, 70.7), 'measured')
 BLADE_LEFT, BLADE_RIGHT = size(700, 'published', 'the blades on this car since 2026'), size(400, 'published')
 COIL_BOLT = [(-28.5, 18)] * 3 + [(-28, -16)]
@@ -587,18 +594,18 @@ def head_cover():
     shapes = [plate(fillet(flat(OUTLINE), 8, 2), 0, 9), dome(-118, 340, -96, 130, 24, 14, 8), dome(-112, 335, -90, -24, 28, 12, 10)]
     shapes += [dome(80, 238, 28, 102, 62, 14, 10), moved(solid(mat, [(42, 0), (35.5, 18), (34, 36)], 28), up(CAP[0], 0, CAP[2]))]
     shapes += [moved(solid(mat, [(12, 0), (12, 9)], 14), up(x, 0, z)) for x, z in COVER_BOLTS]
-    shapes += [moved(solid(mat, [(WELL['outer'] + 3, 0), (WELL['outer'], 27)], 24), up(BORE * k, 0, 0)) for k in range(4)]
-    shapes += [moved(solid(mat, [(8, 0), (7, 30.2)], 12), up(BORE * k + a, 0, b)) for k, (a, b) in enumerate(COIL_BOLT)]
+    shapes += [moved(solid(mat, [(WELL['outer'] + 3, 0), (WELL['outer'], 27)], 24), well(k)) for k in range(4)]
+    shapes += [moved(solid(mat, [(8, 0), (7, 30.2)], 12), well(k) @ at(a, -b, 0)) for k, (a, b) in enumerate(COIL_BOLT)]
     shapes += [moved(solid(mat, [(8, 0), (7, y - 6)], 12), up(x, 0, z)) for x, z, y in STUDS]
     # The housing of the valve timing's oil valve, at the chain end.
     shapes.append(moved(solid(mat, [(17, -40), (17, 44)], 16), up(-66, 26, 68) @ turn(90, 'X')))
     shapes.append(moved(solid(mat, [(11, 0), (10.5, 18)], 14), up(236, 44, 84) @ turn(90, 'X')))
-    cuts = [moved(solid(mat, [(18.5, -10), (18.5, 60)], 24), up(BORE * k, 0, 0)) for k in range(4)]
+    cuts = [moved(solid(mat, [(18.5, -10), (18.5, 60)], 24), well(k)) for k in range(4)]
     geo = cast(Geo(), mat, shapes, 7000, cuts, voxel=2.4, soften=3)
     for k in range(4):
-        revolve(geo, 'aluminum-machined', [(WELL['inner'], WELL['top'] - 14), (WELL['inner'], WELL['top']), (WELL['outer'], WELL['top']), (WELL['outer'], WELL['top'] - 6), (19, WELL['top'] - 14)], up(BORE * k, 0, 0), 28)
+        revolve(geo, 'aluminum-machined', [(WELL['inner'], WELL['top'] - 14), (WELL['inner'], WELL['top']), (WELL['outer'], WELL['top']), (WELL['outer'], WELL['top'] - 6), (19, WELL['top'] - 14)], well(k), 28)
     for k, (a, b) in enumerate(COIL_BOLT):
-        revolve(geo, 'aluminum-machined', [(3, 28), (6.6, 28), (6.6, 31), (3, 31)], up(BORE * k + a, 0, b), 12)
+        revolve(geo, 'aluminum-machined', [(3, 28), (6.6, 28), (6.6, 31), (3, 31)], well(k) @ at(a, -b, 0), 12)
     lathe(geo, 'steel-zinc-plated', [(8, 0), (8, 12), (9, 14), (8, 16)], up(236, 44, 100) @ turn(90, 'X') @ turn(180, 'X'), 14)
     lathe(geo, 'steel-bare', [(14, 0), (14, 20), (12, 22)], up(-64, 28, 30) @ turn(-90, 'X') @ turn(35, 'X'), 16)
     box(geo, 'plastic-black', -72, -52, 42, 60, 2, 22, 2)
@@ -609,22 +616,6 @@ def head_cover():
 def ball_stud():
     geo = Geo()
     lathe(geo, 'steel-zinc-plated', [(5.8, -6), (5.8, 0), (3, 1), (3, 5), (4.6, 7), (4.8, 10), (3, 13)], I, 10)
-    return geo
-
-
-def head():
-    geo, mat = Geo(), 'aluminum-cast'
-    holes = lambda r: [circle(BORE * k, 0, r, 20) for k in range(4)]
-    slab(geo, mat, fillet(flat([(-122, -98), (345, -98), (345, 126), (-122, 126)]), 6, 2), 64, up(0, -65, 0), holes(19), 1)
-    slab(geo, mat, fillet(flat([(-78, -62), (336, -62), (336, 130), (-78, 130)]), 6, 2), 76, up(0, -142, 0), holes(19), 1)
-    slab(geo, mat, fillet(flat([(-78, -62), (336, -62), (336, 122), (-78, 122)]), 6, 2), 36, up(0, -179, 0), (), 1)
-    slab(geo, 'aluminum-machined', fillet(flat([(-50, 118), (312, 118), (312, 137), (-50, 137)]), 4, 2), 76, up(0, -149, 0), (), 1)
-    oval = lambda x: [Vector((x + sx * 14 + 15 * math.cos(a), 15 * math.sin(a))) for sx, angles in ((1, (-1.57, -0.8, 0, 0.8, 1.57)), (-1, (1.57, 2.36, 3.14, 3.93, 4.71))) for a in angles]
-    for k in range(4):
-        slab(geo, 'plastic-black', oval(BORE * k), 0.4, at(0, -111, 137), (), 0.05)
-        slab(geo, 'plastic-black', circle(-BORE * k, 0, 18, 18), 0.4, at(0, -146, -62) @ turn(180, 'Y'), (), 0.05)
-        # The tube that the coil hangs in, down to the plug's seat.
-        revolve(geo, 'aluminum-machined', [(WELL['inner'], WELL['top'] - 12), (18.4, WELL['top'] - 12), (18.4, SEAT - 6), (6.3, SEAT - 30), (6.3, SEAT), (11, SEAT), (WELL['inner'], SEAT + 6)], up(BORE * k, 0, 0), 24)
     return geo
 
 
@@ -730,7 +721,8 @@ def engine(top):
     part('engine-cover', top, I, (-110, 850, 170), engine_cover(), out=[0, 0.13, 0.12])
     part('engine-cover-badge', 'engine-cover', I, (-30, 850, 250), cover_plate())
     mount('mount-engine', top, ENGINE, (0, 0, 0), (0, 1, 0))
-    part('cylinder-head', 'mount-engine', ENGINE, (130, -100, 0), head(), out=[0, -0.13, 0])
+    # The head itself is in engine-core.
+    mount('mount-wells', top, WELLS, (0, 0, 0), (0, 1, 0))
     part('head-cover', 'mount-engine', ENGINE, (110, 10, 15), head_cover())
     for k, (x, y, z) in enumerate(STUDS, 1):
         many(f'engine-cover-stud-{k}', 'mount-engine', ENGINE, up(x, z, y), 'stud', ball_stud())
@@ -745,10 +737,10 @@ def engine(top):
         node(f'cylinder-{n}', 'mount-engine', BAY @ ENGINE @ Vector((x, 0, 0)))
         a, b = COIL_BOLT[k]
         eye = math.degrees(math.atan2(-b, a))
-        many(f'spark-plug-{n}', 'mount-engine', ENGINE, up(x, SEAT, 0), 'plug', plug, out=[0, 0, 0])
-        many(f'ignition-coil-{n}', 'mount-engine', ENGINE, up(x, WELL['top'], 0), f'coil-{b > 0}', moved(coil(eye), at(0, 0, -WELL['top'])), out=[0, 0.06, 0])
-        part(f'ignition-coil-connector-{n}', f'ignition-coil-{n}', ENGINE, (x, WELL['top'] + 20, 0), moved(coil_plug(), up(x, WELL['top'], 0) @ turn(eye)))
-        small(f'ignition-coil-bolt-{n}', 'mount-engine', ENGINE, (x + a, WELL['top'] + 13, b), 'bolt-9155180625', out=[0, 0.1, 0])
+        many(f'spark-plug-{n}', 'mount-wells', WELLS, up(x, SEAT, 0), 'plug', plug, out=[0, 0, 0])
+        many(f'ignition-coil-{n}', 'mount-wells', WELLS, up(x, WELL['top'], 0), f'coil-{b > 0}', moved(coil(eye), at(0, 0, -WELL['top'])), out=[0, 0.06, 0])
+        part(f'ignition-coil-connector-{n}', f'ignition-coil-{n}', WELLS, (x, WELL['top'] + 20, 0), moved(coil_plug(), up(x, WELL['top'], 0) @ turn(eye)))
+        small(f'ignition-coil-bolt-{n}', 'mount-wells', WELLS, (x + a, WELL['top'] + 13, b), 'bolt-9155180625', out=[0, 0.1, 0])
 
 
 # What touches or goes into each other on purpose, by the start of their names: for blender/clash.py.

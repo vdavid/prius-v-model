@@ -137,7 +137,7 @@
     "why": "The drive motor turns the ring gear through a planetary gear whose carrier stands still, so it turns the other way",
     "input": "ring-gear-turn",
     "output": "motor-sun-turn",
-    "ratio": {"value": -2.6364, "source": "ornl-2010-prius", "basis": "published", "why": "−58 / 22, from the teeth of the 2010 Prius"}
+    "ratio": {"value": -2.6363636363636362, "source": "ornl-2010-prius toyota-ttr57-prius", "basis": "published", "why": "−58 / 22, from the teeth"}
   },
   {
     "id": "counter-gears",
@@ -145,7 +145,7 @@
     "why": "The ring gear drives the counter shaft",
     "input": "ring-gear-turn",
     "output": "counter-gear-turn",
-    "ratio": {"value": -0.9818, "source": "ornl-2010-prius", "basis": "published", "why": "−54 / 55, from the teeth of the 2010 Prius"}
+    "ratio": {"value": -0.9818181818181818, "source": "ornl-2010-prius", "basis": "published", "why": "−54 / 55, from the teeth of the 2010 Prius"}
   },
   {
     "id": "final-drive",
@@ -156,12 +156,12 @@
     "ratio": {"value": -0.275, "source": "reasoning toyota-uk-2020", "basis": "estimated", "why": "−22 / 80. Those teeth are worked out from Toyota’s total of 3.703"}
   },
   {
-    "id": "wheels-straight-ahead",
+    "id": "left-wheel",
     "type": "linear",
-    "why": "Driving straight, both front wheels turn with the differential. In a bend, one turns faster and the other slower",
-    "input": "differential-turn",
+    "why": "The left drive shaft turns the left front wheel",
+    "input": "side-gear-left-turn",
     "output": "front-hub-turn",
-    "ratio": {"value": 1, "source": "reasoning", "basis": "standard", "why": "Straight ahead only"}
+    "ratio": {"value": 1, "source": "reasoning", "basis": "standard", "why": "The joints only bend. They gear nothing"}
   },
   {
     "id": "parking-lever-rear-shoe",
@@ -462,5 +462,56 @@
       "basis": "fitted"
     },
     "why": "Worked out from the bars’ lengths by assemblies/spark-plug-area/linkage.mjs. Off by up to 0.2 degrees between the points."
+  },
+  {
+    "id": "engine-to-damper",
+    "type": "linear",
+    "why": "The damper is bolted to the flywheel",
+    "input": "crankshaft-turn",
+    "output": "input-damper-turn",
+    "ratio": {"value": 1, "source": "reasoning", "basis": "standard"}
+  },
+  {
+    "id": "motor-planets",
+    "type": "linear",
+    "why": "The small gears turn inside the ring, so the same way",
+    "input": "ring-gear-turn",
+    "output": "motor-planet-turn",
+    "ratio": {"value": 3.2222222222222223, "source": "ornl-2010-prius toyota-ttr57-prius", "basis": "published", "why": "58 / 18, from the teeth"}
+  },
+  {
+    "id": "oil-pump-drive",
+    "type": "linear",
+    "why": "The oil pump runs whenever the engine turns",
+    "input": "power-split-carrier-turn",
+    "output": "oil-pump-shaft-turn",
+    "ratio": {"value": 1, "source": "toyota-evs24-p410", "basis": "published"}
+  },
+  {
+    "id": "oil-pump-rotors",
+    "type": "linear",
+    "why": "The inner rotor has one lobe fewer than the outer one has pockets",
+    "input": "oil-pump-shaft-turn",
+    "output": "oil-pump-rotor-outer-turn",
+    "ratio": {"value": 0.9, "source": "catalog-drawings", "basis": "estimated", "why": "9 / 10, by eye"}
+  },
+  {
+    "id": "differential-halves",
+    "type": "differential",
+    "why": "Both wheels together always turn twice as far as the differential’s case. In a bend, one gives what the other takes",
+    "left": "side-gear-left-turn",
+    "right": "side-gear-right-turn",
+    "carrier": "differential-turn",
+    "planet": "differential-pinion-upper-turn",
+    "side_teeth": {"value": 14, "source": "reasoning", "basis": "estimated", "why": "Usual for this size. Nobody published it"},
+    "planet_teeth": {"value": 10, "source": "reasoning", "basis": "estimated", "why": "Usual for this size. Nobody published it"}
+  },
+  {
+    "id": "differential-pinions",
+    "type": "linear",
+    "why": "Both small gears run between the same two big ones",
+    "input": "differential-pinion-upper-turn",
+    "output": "differential-pinion-lower-turn",
+    "ratio": {"value": 1, "source": "reasoning", "basis": "standard"}
   }
 ]
