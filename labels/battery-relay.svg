@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 26">
+	<metadata>{"what": "Type label of each of the two big relays in the hybrid battery's junction block", "read": "partly", "source": "private/photos/hybrid-battery/11-front-open-left.jpg", "size": "about 34 by 26 mm, beside the socket above it", "note": "The maker's name and the last line can be read. The lines between them hold numbers that the photo cuts off."}</metadata>
+	<rect x="0" y="0" width="34" height="26" fill="#d9d8d2"/>
+	<text x="2" y="7" font-size="5.4" font-weight="700" textLength="27" lengthAdjust="spacingAndGlyphs">Panasonic</text>
+	<unread x="2" y="11.4" width="29" size="2.6" lines="1"/>
+	<unread x="2" y="15.4" width="24" size="2.6" lines="1"/>
+	<unread x="2" y="19.4" width="26" size="2.6" lines="1"/>
+	<text x="2" y="24" font-size="2.9" textLength="22" lengthAdjust="spacingAndGlyphs">Made in Japan</text>
+</svg>

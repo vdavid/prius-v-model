@@ -36,7 +36,7 @@ def orange():
     D.loom(g, [*down[:-2], *E.part_of(tray, 0, 30)], ORANGE, 'cable-orange')
     D.skin(g, 'cable-orange', D.along(E.part_of(tray, 25, -25), 8), 9.5, 12)
     D.loom(g, [*E.part_of(tray, -30, -4), *WAY['orange-tunnel'][2:], V((-100, 392, 903)), V(PLATE) + V((0, -14, 6))], ORANGE, 'cable-orange')
-    D.loom(g, [V(PLATE) + V((3, 20, -8)), *[p for p in WAY['orange-cabin'][1:-1] if p.z > 612], V((-23, 432, 600))], ORANGE, 'cable-orange')
+    D.loom(g, [V(PLATE) + V((3, 20, -8)), *[p for p in WAY['orange-cabin'][1:-1] if p.z > 668], V((-23, 424, 652))], ORANGE, 'cable-orange')
     # The worker's marks in tape, where the channels start.
     for line, at in ((down, -40), (WAY['orange-tunnel'], 40), (WAY['orange-tunnel'], -70)):
         D.taped(g, E.part_of(line, at, at + 26), ORANGE + 1.4)
@@ -64,8 +64,8 @@ def rubber_plate():
 def battery_end():
     """What goes into the battery: a flat orange boot, a white comb, and two copper lugs."""
     g = Geo()
-    way = (V((-22, 421, 520)) - V((-23, 432, 603))).normalized()
-    start = V((-23, 432, 603))
+    way = (V((-22, 411, 556)) - V((-23, 424, 655))).normalized()
+    start = V((-23, 424, 655))
     side = V((1, 0, 0))
     up = side.cross(way).normalized()
     up = up if up.y > 0 else -up
@@ -82,8 +82,13 @@ def battery_end():
             box(white, 'plastic-white', x - 8.6, x + 8.6, 8, 10, 13 + k * 3.4, 14.4 + k * 3.4, 0.2)
     g.put(white, here)
     for x in (-11.5, 11.5):
-        lug = [V((x - 5, 24)), V((x + 5, 24)), *(V((x + 7 * math.cos(t), 39 + 7 * math.sin(t))) for t in (math.radians(-40 + 26 * k) for k in range(11)))]
-        slab(g, 'copper', lug, 2, here @ Matrix(((1, 0, 0, 0), (0, 0, 1, -3), (0, 1, 0, 0), (0, 0, 0, 1))), [[V((x + 3.3 * math.cos(t), 39 + 3.3 * math.sin(t))) for t in (math.radians(30 * k) for k in range(12))]], 0.3)
+        # Each lug is bent down onto its pole's plate, which leans to the front by 30 degrees.
+        lean = bay.axes(V((1, 0, 0)), V((0, 0.5, -0.866)), V((0, 0.866, 0.5)), V((-22 + x, 411, 556)))
+        lean = lean if (lean.to_3x3() @ V((0, 0, 1))).y > 0 and lean.determinant() > 0 else bay.axes(V((-1, 0, 0)), V((0, 0.5, -0.866)), V((0, 0.866, 0.5)), V((-22 + x, 411, 556)))
+        eye = [V((-5, -11)), V((5, -11)), *(V((7 * math.cos(t), 7 * math.sin(t))) for t in (math.radians(-40 + 26 * k) for k in range(11)))]
+        slab(g, 'copper', eye, 2, lean, [[V((3.3 * math.cos(t), 3.3 * math.sin(t))) for t in (math.radians(30 * k) for k in range(12))]], 0.3)
+        strip = [start + way * 84 + V((x, -2, 0)), start + way * 88 + V((x, -3, 0)), lean @ V((0, -11, 1))]
+        loft(g, 'copper', [[p + V((a, b, 0)) for a, b in ((-5, -1), (5, -1), (5, 1), (-5, 1))] for p in strip])
     return D.has(g, 'plug')
 
 
@@ -161,7 +166,7 @@ def build():
         part('high-voltage-cable-plate', root, PLATE, rubber_plate(), out=[0, -0.06, 0])
         spots = [(PLATE[0] + 66 * math.sin(math.radians(a)) * s, ROOF - 3.4, PLATE[2] + 66 * math.cos(math.radians(a))) for a, s in ((30, -1), (150, -1), (270, -1))]
         bolts('high-voltage-cable-plate-nut', root, spots, (0, -1, 0), 'nut-9017906178', way=[0, -0.14, 0])
-        part('high-voltage-cable-end', root, (-22, 408, 552), battery_end(), out=[0, 0.05, 0.05])
+        part('high-voltage-cable-end', root, (-22, 414, 612), battery_end(), out=[0, 0.05, 0.05])
         part('low-voltage-cable', root, WAY['black-out'][0], black(), out=[0, -0.1, 0])
         part('low-voltage-cable-branch', root, WAY['black-fuse-box'][0], black_front(), out=[0, 0.1, 0])
         for k, z in enumerate((620, 480, 60), 1):

@@ -1,4 +1,5 @@
 /** Triangles of whole assemblies in the car's millimeters, in any pose, for tools that work without a picture. */
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
@@ -7,6 +8,9 @@ import { follow } from './couplings.mjs';
 import { Matrix4 } from './matrix.mjs';
 import { motions, nodesOf, poseOf, readId } from './motions.mjs';
 import { assembly } from './stills.mjs';
+
+/** The hybrid battery's file has its origin in its own middle, on the floor. All others count in the car's axes. */
+const PLACED = { 'hybrid-battery': JSON.parse(readFileSync(join(import.meta.dirname, '../frame/points.json'), 'utf8')).points.find(({ id }) => id === 'hybrid-battery-floor').at.map((v) => v / 1000) };
 
 const KINDS = { 5120: 127, 5121: 255, 5122: 32767, 5123: 65535 };
 
@@ -46,6 +50,8 @@ export async function scene(assemblies, { wants = () => true, bolts = false, tur
 	};
 	const all = motions();
 	const nodes = roots.flatMap((root) => root.listNodes());
+	/** Where the nodes without a parent of such a file stand. */
+	const placed = new Map(roots.flatMap((root, k) => (PLACED[assemblies[k]] ? root.listNodes().filter((node) => !node.getParentNode()).map((node) => [node, PLACED[assemblies[k]]]) : [])));
 
 	const poses = (joints) => {
 		if (!Object.keys(joints).length) return {};
@@ -62,7 +68,7 @@ export async function scene(assemblies, { wants = () => true, bolts = false, tur
 				if (!known.has(node)) {
 					const { turn: by, about = [1, 0, 0], slide = [0, 0, 0], scale = [1, 1, 1] } = pose[node.getName()] ?? {};
 					const half = ((by ?? 0) * Math.PI) / 360;
-					const own = local(node.getTranslation().map((v, k) => v + slide[k]), by === undefined ? node.getRotation() : [...about.map((v) => v * Math.sin(half)), Math.cos(half)], node.getScale().map((v, k) => v * scale[k]));
+					const own = local(node.getTranslation().map((v, k) => v + slide[k] + (placed.get(node)?.[k] ?? 0)), by === undefined ? node.getRotation() : [...about.map((v) => v * Math.sin(half)), Math.cos(half)], node.getScale().map((v, k) => v * scale[k]));
 					known.set(node, Matrix4.multiply(world(node.getParentNode()), own));
 				}
 				return known.get(node);

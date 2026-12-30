@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 40">
+	<metadata>{"what": "On top of the hybrid battery’s service plug: don’t touch without gloves, high voltage inside", "read": "real", "source": "private/photos/by-number/G3834-48010/c-1.jpg", "size": "by the plug’s width, ± 3 mm", "note": "The lever covers the start of the lines in the photo. They say the same as the label beside the plug, so they’re from there. Its real corners are stepped, and orange plastic shows there."}</metadata>
+	<rect x="0" y="0" width="34" height="40" fill="#1a1a1a"/>
+	<rect x="0.7" y="0.7" width="32.6" height="14" fill="#f4f4f1"/>
+	<text x="1.8" y="4.2" font-size="3.3" textLength="30" lengthAdjust="spacingAndGlyphs">內部高電壓 内部高电压</text>
+	<text x="1.8" y="7.5" font-size="2.9" textLength="30" lengthAdjust="spacingAndGlyphs">HAUTE TENSION À L’INTÉRIEUR</text>
+	<text x="1.8" y="10.6" font-size="2.9" textLength="30" lengthAdjust="spacingAndGlyphs">ВНУТРИ ВЫСОКОЕ НАПРЯЖЕНИЕ</text>
+	<text x="1.8" y="13.8" font-size="2.9" textLength="30" lengthAdjust="spacingAndGlyphs">HIGH VOLTAGE INSIDE</text>
+	<rect x="0.7" y="15.2" width="7" height="7.8" fill="#f4f4f1"/>
+	<rect x="26.3" y="15.2" width="7" height="7.8" fill="#f4f4f1"/>
+	<rect x="8.2" y="15.2" width="8.6" height="7.8" fill="#f4f4f1"/>
+	<use href="#volts" x="8.9" y="15.5" width="7.2" height="7.2"/>
+	<rect x="17.2" y="15.2" width="8.6" height="7.8" fill="#ee7a24"/>
+	<use href="#alert" x="17.9" y="15.5" width="7.2" height="7.2" style="color:#1a1a1a;--in:#ee7a24"/>
+	<rect x="0.7" y="23.5" width="32.6" height="8" fill="#ee7a24"/>
+	<text x="1.8" y="27.1" font-size="3.3" class="b" textLength="7.6" lengthAdjust="spacingAndGlyphs">警告</text>
+	<text x="11" y="27.1" font-size="3.3" class="b" textLength="21" lengthAdjust="spacingAndGlyphs">AVERTISSEMENT</text>
+	<text x="1.8" y="30.6" font-size="3.3" class="b" textLength="15" lengthAdjust="spacingAndGlyphs">ОСТОРОЖНО</text>
+	<text x="18.4" y="30.6" font-size="3.3" class="b" textLength="13.6" lengthAdjust="spacingAndGlyphs">WARNING</text>
+	<rect x="0" y="32" width="6.4" height="8" fill="#e8551c"/>
+	<rect x="27.6" y="32" width="6.4" height="8" fill="#e8551c"/>
+	<rect x="7" y="32" width="20" height="7.3" fill="#f4f4f1"/>
+	<use href="#no-touch" x="13.4" y="32" width="7.2" height="7.2"/>
+</svg>

@@ -35,6 +35,9 @@ const DECK = -163.9;
 /** A radiator's flat tubes, as assemblies/cooling draws them. */
 const tubes = (part, [, my, mz], high, pitch) => { const n = Math.round(high / pitch); return Array.from({ length: n + 1 }, (_, k) => ({ name: 'Its tubes', in: part, voxel: 0.4, r: 9.5, line: [bay(-322, my - high / 2 + (high / n) * k, mz), bay(322, my - high / 2 + (high / n) * k, mz)] })); };
 
+/** Where the hybrid battery stands: the middle of its case, on the floor. */
+const BATTERY = JSON.parse(readFileSync(join(import.meta.dirname, '../frame/points.json'), 'utf8')).points.find(({ id }) => id === 'hybrid-battery-floor').at;
+
 /** The brake tubes' and hoses' middles, from the booster outward, as their builds write them down. */
 const WAYS = Object.assign({}, ...['brake-lines', 'brakes-and-wheels', 'oil'].map((name) => JSON.parse(readFileSync(join(import.meta.dirname, `../assemblies/${name}/ways.json`), 'utf8'))));
 const PORTS = ['front-right', 'rear-1', 'front-left', 'rear-2', 'pump'].map((name) => WAYS[`brake-tube-${name}`][0].slice(1));
@@ -354,6 +357,41 @@ export const SYSTEMS = {
 			['evaporator, upper tank', 'evaporator, lower tank'], ['evaporator, upper tank', 'expansion valve, way out'], ['expansion valve, way out', 'cold pipe'], ['cold pipe', 'hose to the compressor'], ['hose to the compressor', 'compressor']
 		],
 		view: { from: [-1.9, 1.5, 3.4], at: [-0.1, 0.55, 1.6], fov: 26 }
+	},
+	'battery-air': {
+		name: 'Air through the hybrid battery',
+		color: '#8fd3c0',
+		gas: true,
+		assemblies: ['battery-cooling', 'hybrid-battery'],
+		parts: ['battery-intake-duct-*', 'battery-blower', 'battery-blower-bracket', 'battery-blower-motor', 'duct-left', 'duct-right', 'air-channel-*', 'cell-*', 'spacers-*', 'frame-lower', 'frame-upper'],
+		published: null,
+		voxel: 2.5,
+		open: 45,
+		flow: { from: 'under the grille' },
+		pour: 'under the grille',
+		ends: [
+			...[-56, -28, 0, 28, 56].map((x) => ({ name: 'the grille under the right front seat', at: [-465 + x, 362, -55], r: 31 })),
+			{ name: 'the slots at the exhaust duct\'s foot', at: [72.5, 376.5, BATTERY[2] - 473], r: 27 }
+		],
+		places: {
+			'under the grille': { at: [-465, 366, -100], in: 'battery-intake-duct-1' },
+			'middle of the fan': { at: [-430, 318, -110], in: 'battery-blower' },
+			'fan\'s outlet': { at: [-385, 300, -168], in: 'battery-blower' },
+			'duct below the seat\'s rail': { at: [-170, 316, -147], in: 'battery-intake-duct-2' },
+			'duct behind the battery, right': { at: [-70, 495, BATTERY[2] - 445], in: 'duct-right' },
+			'channel, upper right': { at: [-70, BATTERY[1] + 220, BATTERY[2]], in: 'air-channel-right' },
+			'channel, lower right': { at: [-70, BATTERY[1] + 72, BATTERY[2]], in: 'air-channel-right' },
+			'channel, upper left': { at: [70, BATTERY[1] + 220, BATTERY[2]], in: 'air-channel-left' },
+			'channel, lower left': { at: [70, BATTERY[1] + 72, BATTERY[2]], in: 'air-channel-left' },
+			'duct behind the battery, left': { at: [70, 495, BATTERY[2] - 445], in: 'duct-left' }
+		},
+		links: [
+			['under the grille', 'middle of the fan'], ['middle of the fan', 'fan\'s outlet'], ['fan\'s outlet', 'duct below the seat\'s rail'], ['duct below the seat\'s rail', 'duct behind the battery, right'], ['duct behind the battery, right', 'channel, upper right'], ['duct behind the battery, right', 'channel, lower right'],
+			['channel, upper right', 'channel, upper left'], ['channel, lower right', 'channel, lower left'], ['channel, upper left', 'duct behind the battery, left'], ['channel, lower left', 'duct behind the battery, left']
+		],
+		// Between two cells there are 3.5 mm, with a thin plate in the middle. One line per gap.
+		narrow: [22, 170].flatMap((floor) => Array.from({ length: 27 }, (_, k) => { const at = [BATTERY[1] + floor + 47.2, BATTERY[2] + 415 - (268 + 17.5 * k + 16.87)]; return { name: 'The gaps between the cells', in: ['spacers-*', 'cell-*'], voxel: 0.4, r: 10, inRoom: 18, line: [[-70, ...at], [70, ...at]] }; })),
+		view: { from: [-1.1, 1.1, -1.1], at: [-0.15, 0.45, 0], fov: 32 }
 	},
 	'cabin-air': {
 		name: 'Air for the cabin, half warm, to the feet',

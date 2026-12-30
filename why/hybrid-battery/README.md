@@ -6,7 +6,7 @@ In this car it sits between the front seats, under the console, since the third 
 
 Two things rule its shape: **heat**, so air is led between the cells, and **danger**, so everything with high voltage is behind steel, is orange outside, and can be cut in the middle by pulling one plug.
 
-- [hybrid-battery.md](hybrid-battery.md)
+- [hybrid-battery.md](hybrid-battery.md), [battery-cooling.md](battery-cooling.md)
 
 ## Compared with an ordinary car
 

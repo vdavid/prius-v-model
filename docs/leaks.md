@@ -111,6 +111,16 @@ Poured in through its filler, 11.6 l of its room keep air, since they have no wa
 
 Poured in through its filler, 1.2 l of its room keep air, since they have no way up to it.
 
+## Air through the hybrid battery
+
+10 of 10 steps of its way are open. Its closed rooms hold 8.7 l. No published volume in our documents. Cubes of 2.5 mm, and 40 joints looked at with 0.5 mm.
+
+No leaks in the rooms that are closed.
+
+**The gaps between the cells**: 54 narrow ways, looked at with cubes of 0.4 mm. Open and tight, all of them.
+
+Poured in through its filler, 5.9 l of its room keep air, since they have no way up to it.
+
 ## Air for the cabin, half warm, to the feet
 
 13 of 13 steps of its way are open. Its closed rooms hold 47.2 l. No published volume in our documents. Cubes of 2.5 mm, and 40 joints looked at with 0.5 mm.

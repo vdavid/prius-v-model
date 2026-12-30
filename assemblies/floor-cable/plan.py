@@ -18,7 +18,7 @@ class Run:
 
 OWN = ('high-voltage-cable',)
 PLATE = (-70, 409, 885)  # where it comes through the tunnel's roof: three nuts from below
-BATTERY = (-22, 430, 552)  # the arch in the battery's front
+BATTERY = (-22, 414, 640)  # in the hood on the battery's front, whose poles are at z 556
 CABIN = (-392, 443, -640)  # the hole behind the front seats, under the second row
 TRAY = [(262, 652, 1192), (150, 636, 1192), (20, 634, 1184), (-76, 636, 1178)]  # the long black channel on the wall behind the engine
 
@@ -27,7 +27,7 @@ WIRES = {
         Run('orange-down', 11.5, [(262, 743, 1420), (262, 712, 1330), TRAY[0]], OWN),
         Run('orange-tray', 19, TRAY),
         Run('orange-tunnel', 11.5, [TRAY[-1], (-120, 530, 1150), (-140, 440, 1010), (-120, 370, 930)]),
-        Run('orange-cabin', 11.5, [(-60, 432, 850), (-98, 430, 770), (-98, 428, 670), BATTERY], ('cabin-carpet',)),
+        Run('orange-cabin', 11.5, [(-60, 432, 850), (-98, 430, 770), (-60, 430, 706), BATTERY], ('cabin-carpet',)),
     ],
     'low-voltage': [
         Run('black-out', 11, [(-120, 372, 930), (-172, 318, 892), (-196, 236, 880), (-262, 230, 862), (-315, 238, 760)]),
