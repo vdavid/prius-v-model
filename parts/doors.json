@@ -705,7 +705,14 @@
           "nodes": ["front-door-lining-left", "front-door-lining-right"],
           "place": {"basis": "photo", "why": "assemblies/doors/CLAUDE.md"},
           "accuracy": "rough",
-          "look": {"grade": "plain", "by": "builder", "photo": "doors/lining-f2.jpg", "view": [270, 3, 0], "triangles": 130044, "why": "Outline, cap, insert, armrest, pocket curve, and speaker field are where the photo has them. The bottle's hollow in the pocket and the stitching are missing, edges are softer than the real ones, and the speaker's bulge has a corner at the armrest"},
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "doors/lining-f2.jpg",
+            "view": [270, 3, 0],
+            "triangles": 130044,
+            "why": "Outline, cap, insert, armrest, pocket curve, and speaker field are where the photo has them. The bottle's hollow in the pocket and the stitching are missing, edges are softer than the real ones, and the speaker's bulge has a corner at the armrest"
+          },
           "missing": ["Its depth: by eye", "Its lower corners: ours are square, and the photos have big round ones", "Its armrest and the field above it: ours are flat"],
           "removal": {
             "undo": ["front-door-lining-screw"],
@@ -1760,8 +1767,20 @@
           "nodes": ["rear-door-lining-left", "rear-door-lining-right"],
           "place": {"basis": "neighbor", "to": "rear-door"},
           "accuracy": "rough",
-          "look": {"grade": "plain", "by": "builder", "photo": "cabin/lhd-13.jpg", "view": [262, 14, 0], "crop": [270, 400, 640, 700], "triangles": 82792, "why": "Cap, insert, short silver strip, and handle as in the photo. The lower half is hidden there and follows the front door"},
-          "missing": ["How far its fields stand out: by eye", "Its fields: off one photo across the cabin, 25 mm either way", "Its lower rear part: hidden behind the seat in the photo"],
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "cabin/lhd-13.jpg",
+            "view": [262, 14, 0],
+            "crop": [270, 400, 640, 700],
+            "triangles": 82792,
+            "why": "Cap, insert, short silver strip, and handle as in the photo. The lower half is hidden there and follows the front door"
+          },
+          "missing": [
+            "How far its fields stand out: by eye",
+            "Its fields: off one photo across the cabin, 25 mm either way",
+            "Its lower rear part: hidden behind the seat in the photo"
+          ],
           "removal": {
             "undo": ["rear-door-lining-screw"],
             "out": [-0.3, 0.06, 0],
