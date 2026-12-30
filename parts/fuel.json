@@ -1,1 +1,820 @@
-{"id": "fuel", "name": "Fuel", "assemblies": [{"id": "fuel-tank-and-lines", "name": "Fuel tank and lines", "catalog_sections": ["7701"], "status": "skeleton"}]}
+{
+  "id": "fuel",
+  "name": "Fuel",
+  "assemblies": [
+    {
+      "id": "fuel-tank-and-lines",
+      "name": "Fuel tank and lines",
+      "catalog_sections": ["7701"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "fuel-tank",
+          "name": "Fuel tank",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77001-47250", "source": "catalog"},
+          "catalog_groups": ["77100"],
+          "material": {"value": "Polyethylene with a barrier layer (>PE-HD, EVOH<)", "source": "fuel-tank-photos"},
+          "removal": {
+            "after": ["front-pipe", "fuel-tank-shield", "fuel-tank-band-left", "fuel-tank-band-right", "fuel-filler-hose", "fuel-main-line"],
+            "out": [0, -0.4, 0],
+            "how": "Pump it empty first. The exhaust has to be off, since it runs below. Then the tank comes down on a jack.",
+            "source": "reasoning catalog-drawings"
+          },
+          "sizes": {
+            "width": {"value": 1037, "unit": "mm", "source": "nhtsa-underbody nhtsa-underbody-far", "basis": "fitted", "why": "Across the car. ± 15"},
+            "length": {"value": 538, "unit": "mm", "source": "nhtsa-underbody nhtsa-underbody-far", "basis": "fitted", "why": "Along the car. ± 10"},
+            "height": {
+              "value": 173,
+              "unit": "mm",
+              "source": "reasoning",
+              "basis": "estimated",
+              "why": "From its flat bottom to the pads on top. Chosen so that it holds 45 l and 15% of air. Three photos of used tanks, fitted, say 235 ± 28"
+            }
+          },
+          "facts": {"volume": {"value": 45, "unit": "l", "source": "toyota-uk-2020"}},
+          "nodes": ["fuel-tank"],
+          "accuracy": "shaped",
+          "missing": ["Its height: one number from a real tank settles it", "How much thinner it gets toward both ends"]
+        },
+        {
+          "id": "fuel-tank-breather",
+          "name": "Breather hose of the tank",
+          "parent": "fuel-tank",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "fuel-tank-photos", "why": "It comes with the tank, and photos of used tanks show it"},
+          "part_number": {"value": "77001-47250", "source": "catalog"},
+          "catalog_groups": [],
+          "nodes": ["fuel-tank-breather"],
+          "accuracy": "rough",
+          "missing": ["Its height above the tank"]
+        },
+        {
+          "id": "fuel-tank-pad",
+          "name": "Foam pad on the tank",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 4, "source": "fuel-tank-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77651-12070", "source": "catalog"},
+          "catalog_groups": ["77651A", "77652A"],
+          "removal": {"after": ["fuel-tank"], "out": [0, 0.05, 0], "how": "They’re glued on. New ones each time.", "source": "reasoning catalog-drawings"},
+          "nodes": ["fuel-tank-pad-1", "fuel-tank-pad-2", "fuel-tank-pad-3", "fuel-tank-pad-4"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "fuel-tank-band-left",
+          "name": "Left band under the tank",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77602-47110", "source": "catalog"},
+          "catalog_groups": ["77602B"],
+          "removal": {
+            "after": ["front-pipe"],
+            "undo": ["fuel-tank-band-left-bolt"],
+            "out": [0, -0.2, 0],
+            "how": "Hold the tank with a jack first.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["fuel-tank-band-left"],
+          "accuracy": "rough",
+          "missing": ["Where its ends are bolted: ± 40 mm"]
+        },
+        {
+          "id": "fuel-tank-band-left-strip",
+          "name": "Rubber strip on the left band",
+          "parent": "fuel-tank-band-left",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77681-47030", "source": "catalog"},
+          "catalog_groups": ["77682"],
+          "nodes": ["fuel-tank-band-left-strip"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-tank-band-left-bolt",
+          "name": "Bolt of the left band",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "91673-A1025", "source": "catalog-drawings"},
+          "fastener": {
+            "thread": "M10x1.25",
+            "length_mm": 25,
+            "wrench_mm": 14,
+            "source": "toyota-bolt-numbers catalog-drawings",
+            "why": "The drawing has (2) beside each band’s bolt"
+          },
+          "motion": [
+            {
+              "id": "fuel-tank-band-left-bolt-screw",
+              "nodes": ["fuel-tank-band-left-bolt-1", "fuel-tank-band-left-bolt-2"],
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.25, "source": "toyota-bolt-numbers", "basis": "estimated", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 5760, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 16 turns"}
+            }
+          ],
+          "nodes": ["fuel-tank-band-left-bolt-1", "fuel-tank-band-left-bolt-2"],
+          "accuracy": "sized"
+        },
+        {
+          "id": "fuel-tank-band-right",
+          "name": "Right band under the tank",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77601-47120", "source": "catalog"},
+          "catalog_groups": ["77601B"],
+          "removal": {
+            "after": ["front-pipe"],
+            "undo": ["fuel-tank-band-right-bolt"],
+            "out": [0, -0.2, 0],
+            "how": "Hold the tank with a jack first.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["fuel-tank-band-right"],
+          "accuracy": "rough",
+          "missing": ["Where its ends are bolted: ± 40 mm"]
+        },
+        {
+          "id": "fuel-tank-band-right-strip",
+          "name": "Rubber strip on the right band",
+          "parent": "fuel-tank-band-right",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77681-21010", "source": "catalog"},
+          "catalog_groups": ["77681"],
+          "nodes": ["fuel-tank-band-right-strip"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-tank-band-right-bolt",
+          "name": "Bolt of the right band",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "91673-A1025", "source": "catalog-drawings"},
+          "fastener": {
+            "thread": "M10x1.25",
+            "length_mm": 25,
+            "wrench_mm": 14,
+            "source": "toyota-bolt-numbers catalog-drawings",
+            "why": "The drawing has (2) beside each band’s bolt"
+          },
+          "motion": [
+            {
+              "id": "fuel-tank-band-right-bolt-screw",
+              "nodes": ["fuel-tank-band-right-bolt-1", "fuel-tank-band-right-bolt-2"],
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.25, "source": "toyota-bolt-numbers", "basis": "estimated", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 5760, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 16 turns"}
+            }
+          ],
+          "nodes": ["fuel-tank-band-right-bolt-1", "fuel-tank-band-right-bolt-2"],
+          "accuracy": "sized"
+        },
+        {
+          "id": "fuel-tank-shield",
+          "name": "Heat shield under the tank",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77641-47040", "source": "catalog"},
+          "catalog_groups": ["77641A"],
+          "removal": {
+            "after": ["front-pipe"],
+            "undo": ["fuel-tank-shield-clip"],
+            "out": [0, -0.15, 0],
+            "how": "It hangs on the tank by four push nuts.",
+            "source": "reasoning catalog-drawings"
+          },
+          "facts": {"same": {"value": "The same number is under the American Prius v, whose photos it’s built from", "source": "toyotapartsdeal"}},
+          "nodes": ["fuel-tank-shield"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "fuel-tank-shield-clip",
+          "name": "Push nut of the heat shield",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 4, "source": "fuel-tank-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77512-35140", "source": "catalog"},
+          "catalog_groups": ["77511A"],
+          "motion": [
+            {
+              "id": "fuel-tank-shield-clip-slide",
+              "joint": "slide",
+              "axis": {"value": [0, -1, 0], "source": "reasoning", "basis": "estimated", "why": "As it’s built"},
+              "limits": {"min": 0, "max": 40, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "Off its stud"},
+              "nodes": ["fuel-tank-shield-clip-1", "fuel-tank-shield-clip-2", "fuel-tank-shield-clip-3", "fuel-tank-shield-clip-4"]
+            }
+          ],
+          "nodes": ["fuel-tank-shield-clip-1", "fuel-tank-shield-clip-2", "fuel-tank-shield-clip-3", "fuel-tank-shield-clip-4"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-tank-ring",
+          "name": "Ring that holds the pump",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77169-47050", "source": "catalog"},
+          "catalog_groups": ["77169A"],
+          "motion": [
+            {
+              "id": "fuel-tank-ring-screw",
+              "node": "fuel-tank-ring",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "As it’s built"},
+              "limits": {"min": 0, "max": 1080, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Three turns, by eye"},
+              "pitch_mm": {"value": 6, "source": "reasoning", "basis": "estimated", "why": "By eye, from the thread in a photo. Right-hand"}
+            }
+          ],
+          "removal": {
+            "after": ["fuel-tank-tube", "fuel-tank-vapor-tube", "fuel-canister-hose", "fuel-tube-clip"],
+            "out": [0, 0.15, 0],
+            "how": "Through the hatch in the floor, with a claw wrench. The tank stays in the car.",
+            "source": "reasoning catalog-drawings"
+          },
+          "sizes": {"opening": {"value": 128, "unit": "mm", "source": "fuel-tank-photos", "basis": "measured", "why": "± 8, from above, by the tank’s width"}},
+          "nodes": ["fuel-tank-ring"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "fuel-tank-gasket",
+          "name": "Gasket of the pump’s opening",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77169-47050", "source": "catalog"},
+          "catalog_groups": ["77169A"],
+          "removal": {"after": ["fuel-pump-plate"], "out": [0, 0.1, 0], "how": "A new one each time.", "source": "reasoning catalog-drawings"},
+          "nodes": ["fuel-tank-gasket"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-pump-plate",
+          "name": "Lid of the pump’s opening, with its frame",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77024-47110", "source": "catalog"},
+          "catalog_groups": ["77024A", "77020A"],
+          "motion": [
+            {
+              "id": "fuel-pump-plate-slide",
+              "node": "fuel-pump-plate",
+              "joint": "slide",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Straight up, through the opening in the tank and in the floor"},
+              "limits": {"min": 0, "max": 260, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "Until the cup is out of the opening"}
+            }
+          ],
+          "removal": {
+            "after": ["fuel-tank-ring"],
+            "out": [0, 0.35, 0],
+            "how": "Everything below hangs on it. Tilt it, so that the float’s arm gets out unbent.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["fuel-pump-plate"],
+          "accuracy": "rough",
+          "missing": ["A photo of this module: its inside follows a drawing"]
+        },
+        {
+          "id": "fuel-canister",
+          "name": "Vapor canister",
+          "parent": "fuel-pump-plate",
+          "quantity": {"value": 1, "source": "reasoning catalog-drawings"},
+          "applies": {
+            "value": "yes",
+            "source": "reasoning catalog-drawings toyotaepc",
+            "why": "The European car has no canister of its own in the catalog. The hose “canister outlet” starts at the pump’s lid, and the drawing shows a ribbed drum under it. So it’s likely inside the tank. American cars have a big one behind the axle"
+          },
+          "part_number": {"value": "77024-47110", "source": "reasoning catalog-drawings"},
+          "catalog_groups": [],
+          "nodes": ["fuel-canister"],
+          "accuracy": "show",
+          "missing": ["Proof that it’s in there, and its size"]
+        },
+        {
+          "id": "fuel-filter",
+          "name": "Fuel filter",
+          "parent": "fuel-pump-plate",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "It comes with the lid, and the drawing shows it as a cup with a white top"},
+          "part_number": {"value": "77024-47110", "source": "catalog"},
+          "catalog_groups": [],
+          "removal": {"after": ["fuel-pump-cup"], "out": [0, -0.1, 0], "source": "reasoning catalog-drawings"},
+          "nodes": ["fuel-filter"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-pump",
+          "name": "Fuel pump, with its strainer",
+          "parent": "fuel-pump-plate",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "23220-21211", "source": "catalog"},
+          "catalog_groups": ["23220A"],
+          "removal": {"after": ["fuel-pump-cup"], "out": [0, -0.12, 0], "source": "reasoning catalog-drawings"},
+          "nodes": ["fuel-pump"],
+          "accuracy": "rough",
+          "missing": ["Its diameter from a maker"]
+        },
+        {
+          "id": "fuel-pump-spacer",
+          "name": "Rubber ring on the pump",
+          "parent": "fuel-pump-plate",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "23225-21020", "source": "catalog"},
+          "catalog_groups": ["23225A"],
+          "removal": {"after": ["fuel-pump"], "out": [0, -0.08, 0], "source": "reasoning catalog-drawings"},
+          "nodes": ["fuel-pump-spacer"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-pump-o-ring",
+          "name": "O-ring on the pump",
+          "parent": "fuel-pump-plate",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "90301-08020", "source": "catalog-drawings"},
+          "removal": {"after": ["fuel-pump-spacer"], "out": [0, -0.06, 0], "how": "A new one each time.", "source": "reasoning catalog-drawings"},
+          "nodes": ["fuel-pump-o-ring"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-pressure-regulator",
+          "name": "Pressure regulator",
+          "parent": "fuel-pump-plate",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "23280-21010", "source": "catalog"},
+          "catalog_groups": ["23280J"],
+          "removal": {"after": ["fuel-pump-cup"], "out": [0.03, -0.06, -0.03], "source": "reasoning catalog-drawings"},
+          "nodes": ["fuel-pressure-regulator"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-suction-support",
+          "name": "Clip around the filter",
+          "parent": "fuel-pump-plate",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77174-75010", "source": "catalog"},
+          "catalog_groups": ["77174"],
+          "nodes": ["fuel-suction-support"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-pump-cup",
+          "name": "Cup around the pump",
+          "parent": "fuel-pump-plate",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing shows it as the module’s lowest part"},
+          "part_number": {"value": "77020-47102", "source": "catalog"},
+          "catalog_groups": [],
+          "removal": {"after": ["fuel-pump-plate"], "out": [0, -0.2, 0], "source": "reasoning catalog-drawings"},
+          "nodes": ["fuel-pump-cup"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-level-sender",
+          "name": "Fuel level sender",
+          "parent": "fuel-pump-plate",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "83320-47130", "source": "catalog"},
+          "catalog_groups": ["83320"],
+          "removal": {"after": ["fuel-pump-plate"], "out": [0.06, 0, 0], "source": "reasoning catalog-drawings"},
+          "nodes": ["fuel-level-sender"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-level-arm",
+          "name": "Float of the level sender",
+          "parent": "fuel-level-sender",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "It comes with the sender"},
+          "part_number": {"value": "83320-47130", "source": "catalog"},
+          "catalog_groups": [],
+          "motion": [
+            {
+              "id": "fuel-level-arm-turn",
+              "node": "fuel-level-arm",
+              "joint": "turn",
+              "axis": {"value": [0, 0, 1], "source": "reasoning", "basis": "estimated", "why": "Its pin lies along the car. Which way the arm points isn’t known"},
+              "limits": {
+                "min": -28,
+                "max": 28,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "0 is half full, −28 empty, and 28 full. It follows from the arm’s guessed length and the tank’s height"
+              }
+            }
+          ],
+          "nodes": ["fuel-level-arm"],
+          "accuracy": "rough",
+          "missing": ["Its angles and the ohms at empty and full"]
+        },
+        {
+          "id": "fuel-pump-harness",
+          "name": "Wires inside the tank",
+          "parent": "fuel-pump-plate",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77785-12010", "source": "catalog"},
+          "catalog_groups": ["77785"],
+          "nodes": ["fuel-pump-harness"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-filler-hose",
+          "name": "Hose between tank and filler",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77213-47130", "source": "catalog"},
+          "catalog_groups": ["77213E"],
+          "removal": {"undo": ["fuel-filler-hose-clamp"], "out": [0.05, -0.08, -0.02], "source": "reasoning catalog-drawings"},
+          "sizes": {"inside": {"value": 38, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "Its clamp’s number has a 46, likely the hose’s outside"}},
+          "nodes": ["fuel-filler-hose"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-filler-hose-clamp",
+          "name": "Clamp of the filler hose",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "90460-46005", "source": "catalog"},
+          "catalog_groups": ["77211B"],
+          "nodes": ["fuel-filler-hose-clamp-1", "fuel-filler-hose-clamp-2"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-filler-pipe",
+          "name": "Filler pipe, with its breather",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77201-47210", "source": "catalog"},
+          "catalog_groups": ["77201E"],
+          "removal": {
+            "after": ["fuel-filler-shield", "fuel-filler-hose", "fuel-filler-protector", "fuel-filler-clamp", "fuel-breather-clamp"],
+            "out": [-0.05, -0.3, -0.1],
+            "how": "Downward, behind the left rear wheel, with the wheel arch’s liner off.",
+            "source": "reasoning catalog-drawings"
+          },
+          "nodes": ["fuel-filler-pipe"],
+          "accuracy": "rough",
+          "missing": ["Its way between the axle and the lid. A photo of a loose one would do"]
+        },
+        {
+          "id": "fuel-breather-thin",
+          "name": "Thin breather of the canister",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77226-47140", "source": "catalog"},
+          "catalog_groups": ["77226A"],
+          "removal": {"after": ["fuel-breather-holder"], "out": [0.05, -0.2, -0.1], "source": "reasoning catalog-drawings"},
+          "nodes": ["fuel-breather-thin"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-canister-hose",
+          "name": "Canister’s air hose",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77754-47060", "source": "catalog"},
+          "catalog_groups": ["77754B"],
+          "removal": {"out": [0, 0.08, 0], "source": "reasoning catalog-drawings"},
+          "nodes": ["fuel-canister-hose"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-breather-clamp",
+          "name": "Clamp of the breather hose",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "90460-22002", "source": "catalog-drawings"},
+          "nodes": ["fuel-breather-clamp"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-cap",
+          "name": "Fuel cap",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77300-48020", "source": "catalog"},
+          "catalog_groups": ["77310A"],
+          "motion": [
+            {
+              "id": "fuel-cap-screw",
+              "node": "fuel-cap",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of the neck. The mount above it holds the slant"},
+              "limits": {"min": 0, "max": 200, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "A bit more than half a turn, by eye"},
+              "pitch_mm": {"value": 9, "source": "reasoning", "basis": "estimated", "why": "A steep thread, by eye. Right-hand: “tighten until 1 click” is clockwise"}
+            }
+          ],
+          "removal": {"out": [0.12, 0.03, 0], "how": "Slowly: the tank may be under pressure. It stays on its cord.", "source": "om-eu"},
+          "nodes": ["fuel-cap"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "fuel-cap-gasket",
+          "name": "Gasket of the fuel cap",
+          "parent": "fuel-cap",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77316-75020", "source": "catalog"},
+          "catalog_groups": ["77316"],
+          "nodes": ["fuel-cap-gasket"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-cap-tether",
+          "name": "Cord of the fuel cap",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "nhtsa-underbody-far", "why": "A crash lab’s photo of an open lid shows it"},
+          "part_number": {"value": "77300-48020", "source": "catalog"},
+          "catalog_groups": [],
+          "nodes": ["fuel-cap-tether"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-filler-shield",
+          "name": "Rubber cup around the filler’s end",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77291-47060", "source": "catalog"},
+          "catalog_groups": ["77291A"],
+          "removal": {"after": ["fuel-cap"], "undo": ["fuel-filler-shield-ring"], "out": [0.1, 0.03, 0], "source": "reasoning catalog-drawings"},
+          "nodes": ["fuel-filler-shield"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-filler-shield-ring",
+          "name": "Wire ring of the rubber cup",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77391-12020", "source": "catalog"},
+          "catalog_groups": ["77391", "77391A"],
+          "nodes": ["fuel-filler-shield-ring-1", "fuel-filler-shield-ring-2"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-filler-clamp",
+          "name": "Holder of the filler pipes, in front",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77281-72010", "source": "catalog"},
+          "catalog_groups": ["77281A"],
+          "nodes": ["fuel-filler-clamp"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-breather-holder",
+          "name": "Holder of the filler pipes, at the rear",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77229-12070", "source": "catalog"},
+          "catalog_groups": ["77229C", "77229E"],
+          "nodes": ["fuel-breather-holder"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-filler-support-lower",
+          "name": "Lower bracket of the filler pipe",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77217-47120", "source": "catalog"},
+          "catalog_groups": ["77217A"],
+          "nodes": ["fuel-filler-support-lower"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-filler-support-upper",
+          "name": "Upper bracket of the filler pipe",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77218-47060", "source": "catalog"},
+          "catalog_groups": ["77218A"],
+          "nodes": ["fuel-filler-support-upper"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-filler-protector",
+          "name": "Stone guard of the filler pipe",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77277-12180", "source": "catalog"},
+          "catalog_groups": ["77277R"],
+          "removal": {"out": [0.02, -0.05, 0.15], "source": "reasoning catalog-drawings"},
+          "nodes": ["fuel-filler-protector"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-tank-tube",
+          "name": "Fuel tube on the tank",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77209-47110", "source": "catalog"},
+          "catalog_groups": ["77209F"],
+          "removal": {"after": ["fuel-tube-clip"], "out": [0, 0.1, 0], "how": "Let the pressure off first.", "source": "reasoning catalog-drawings"},
+          "nodes": ["fuel-tank-tube"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-tank-tube-lock",
+          "name": "Quick connector of the fuel tube",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "It comes with the tube"},
+          "part_number": {"value": "77209-47110", "source": "catalog"},
+          "catalog_groups": [],
+          "nodes": ["fuel-tank-tube-lock"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-tube-clip",
+          "name": "Clip that locks the tube on the pump",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77241-33011", "source": "catalog"},
+          "catalog_groups": ["77241W"],
+          "removal": {"out": [0, 0.06, 0], "how": "Pull it up, then the tube off.", "source": "reasoning catalog-drawings"},
+          "nodes": ["fuel-tube-clip"],
+          "accuracy": "rough",
+          "missing": ["The catalog ends it in 2021-07 and has it for this car’s time"]
+        },
+        {
+          "id": "fuel-tank-vapor-tube",
+          "name": "Vapor tube on the tank",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77026-47030", "source": "catalog"},
+          "catalog_groups": ["77026A"],
+          "removal": {"out": [0, 0.1, 0], "source": "reasoning catalog-drawings"},
+          "nodes": ["fuel-tank-vapor-tube"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-main-line",
+          "name": "Fuel line to the engine",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77251-47090", "source": "catalog"},
+          "catalog_groups": ["77251B"],
+          "removal": {"after": ["fuel-tank-tube-lock", "fuel-line-holder"], "out": [0, -0.1, 0], "source": "reasoning catalog-drawings"},
+          "nodes": ["fuel-main-line"],
+          "accuracy": "shaped",
+          "missing": ["Its way up behind the engine"]
+        },
+        {
+          "id": "fuel-vapor-line",
+          "name": "Vapor line to the engine",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77261-47090", "source": "catalog"},
+          "catalog_groups": ["77261D"],
+          "removal": {"after": ["fuel-line-holder"], "out": [0, -0.1, 0], "source": "reasoning catalog-drawings"},
+          "nodes": ["fuel-vapor-line"],
+          "accuracy": "shaped",
+          "missing": ["Its way up behind the engine"]
+        },
+        {
+          "id": "fuel-line-holder",
+          "name": "Holder of the lines, middle",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 3, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77298-52070", "source": "catalog"},
+          "catalog_groups": ["77298B"],
+          "nodes": ["fuel-line-holder-1", "fuel-line-holder-2", "fuel-line-holder-3"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "fuel-line-holder-front",
+          "name": "Holder of the lines, front",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77298-68010", "source": "catalog"},
+          "catalog_groups": ["77298C"],
+          "nodes": ["fuel-line-holder-front"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-line-holder-rear",
+          "name": "Holder of the lines, rear",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77298-12120", "source": "catalog"},
+          "catalog_groups": ["77298A"],
+          "nodes": ["fuel-line-holder-rear"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-line-holder-bay",
+          "name": "Holder of the lines, behind the engine",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77286-12120", "source": "catalog"},
+          "catalog_groups": ["77286D"],
+          "nodes": ["fuel-line-holder-bay-1", "fuel-line-holder-bay-2"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-lid-lever",
+          "name": "Lever that opens the fuel lid",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77306-52060", "source": "catalog"},
+          "catalog_groups": ["77306"],
+          "motion": [
+            {
+              "id": "fuel-lid-lever-turn",
+              "node": "fuel-lid-lever",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "It’s pulled toward the driver"},
+              "limits": {"min": 0, "max": 35, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye"}
+            }
+          ],
+          "nodes": ["fuel-lid-lever"],
+          "accuracy": "rough",
+          "missing": ["Its place: ± 100 mm"]
+        },
+        {
+          "id": "fuel-lid-pin",
+          "name": "Pin that holds the fuel lid",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "nhtsa-underbody-far", "why": "The end of the cable. A crash lab’s photo shows it at the bowl’s rear edge"},
+          "part_number": {"value": "77035-47081", "source": "catalog"},
+          "catalog_groups": [],
+          "motion": [
+            {
+              "id": "fuel-lid-pin-slide",
+              "node": "fuel-lid-pin",
+              "joint": "slide",
+              "axis": {"value": [0, 0, 1], "source": "reasoning", "basis": "estimated", "why": "Along the car"},
+              "limits": {"min": -9, "max": 0, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "As far as it takes to free the lid, by eye"}
+            }
+          ],
+          "nodes": ["fuel-lid-pin"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-lid-retainer",
+          "name": "Retainer of the lid’s pin",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77377-75010", "source": "catalog"},
+          "catalog_groups": ["77377"],
+          "nodes": ["fuel-lid-retainer"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "fuel-lid-cable",
+          "name": "Cable from the lever to the lid",
+          "parent": "fuel-tank-and-lines",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "77035-47081", "source": "catalog"},
+          "catalog_groups": ["77035"],
+          "nodes": ["fuel-lid-cable"],
+          "accuracy": "rough",
+          "missing": ["Its way inside the car"]
+        }
+      ]
+    }
+  ]
+}

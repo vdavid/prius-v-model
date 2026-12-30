@@ -50,3 +50,6 @@ Bolts, nuts, clips, and seals may already have a shape: `go run ./cmd/factory sh
 - **In `parts/sources.json`, only add.** Others refer to what's there.
 - **Someone else's entries in the same list?** `node blender/commit-own.mjs message.txt --own parts/couplings.json:third-seat- <your paths>` commits only yours, and leaves the rest as it is.
 - `private/catalog.sqlite` is rebuilt as a whole. Only one `import` at a time.
+- **Read a shared file right before you change it, and change only your lines.** Replacing a whole function that you had read an hour before threw away another agent's edit of 50 seconds earlier. `git status` on the file first: an `M` that isn't yours means someone is in it.
+- **`ls` before you name a new tool.** One with the same name and job was there already.
+- **The same Toyota number on another market's car** means that its photos are about your part. The American Prius v shares this car's manifold, both exhaust pipes, and the tank's heat shield.

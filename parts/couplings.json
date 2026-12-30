@@ -1657,5 +1657,13 @@
     "input": "side-gear-right-turn",
     "output": "front-hub-turn@right",
     "ratio": {"value": 1, "source": "reasoning", "basis": "standard", "why": "The joints only bend. They gear nothing"}
+  },
+  {
+    "id": "fuel-lid-lever-to-pin",
+    "type": "linear",
+    "input": "fuel-lid-lever-turn",
+    "output": "fuel-lid-pin-slide",
+    "ratio": {"value": -0.2571, "unit": "mm/deg", "source": "reasoning", "basis": "estimated", "why": "The lever’s whole way pulls the pin all the way back"},
+    "why": "The lever in the footwell pulls the pin out of the lid by a cable"
   }
 ]

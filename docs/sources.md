@@ -86,3 +86,6 @@ Never take a size from one.
 - **SAE papers** cost money. These would help most: 2009-01-1061 (the 2ZR-FXE) and 2009-01-0726 (the P410). A library may have them.
 - **`gazoo.com`** (Toyota's own magazine, with a test of the Prius α's seats and load space) answers 403.
 - **`enginetechspecs.com`, `tractortechspecs.com`, `cartimeline.com`**: written by a machine, or mixed from several engines. They contradict Toyota on valves, brakes, and steering.
+- **`nhtsa-underbody-far`**: tests 8108 (P101) and 8110 (P069), the whole underbody of the American Prius v in one picture each. Public domain. The best source for exhaust, tank, lines, and shields: [frame/CLAUDE.md](../frame/CLAUDE.md), 7.
+- **`fuel-tank-photos`**: used Prius Plus tanks at autoparts24, from above and below. **speedysusedparts.com answered 429**, so stay out.
+- **`toyotapartsdeal`**: an American dealer's sizes per number, maybe of the box, and which cars a number fits.

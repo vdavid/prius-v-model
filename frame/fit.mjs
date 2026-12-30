@@ -5,7 +5,7 @@
 import { fit } from '../blender/photos.mjs';
 
 const name = process.argv[2];
-if (!/^(subframe|beam|arm|knuckle|underbody)$/.test(name)) throw new Error('Which part? subframe, beam, arm, knuckle, or underbody');
+if (!/^(subframe|beam|arm|knuckle|underbody|far-below)$/.test(name)) throw new Error('Which part? subframe, beam, arm, knuckle, underbody, or far-below');
 const { sizes, points, cameras } = fit(await import(`./${name}.mjs`));
 for (const { name: size, guess, value, error } of sizes) console.log(`${size.padEnd(10)} ${String(guess).padStart(5)} -> ${value.toFixed(0).padStart(5)} +- ${error.toFixed(0)}`);
 const mean = Math.sqrt(points.reduce((sum, { miss }) => sum + miss * miss, 0) / points.length);

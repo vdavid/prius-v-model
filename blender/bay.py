@@ -8,6 +8,7 @@ by what the frame says (frame/CLAUDE.md, "The bay's height").
 import json
 import math
 import os
+from contextlib import contextmanager
 
 from mathutils import Matrix, Vector
 
@@ -29,6 +30,21 @@ def axes(x, y, z, at):
 
 
 # The engine's: x along the cylinders from number 1, y up along the plugs, z to the front, 0 on the head cover's rim.
+# The car's own millimeters: x to its left, y up from the ground, z to the front from between the axles. `with in_car():` lets everything here draw in them.
+CAR = Matrix(((0, 0, -1, 0), (-1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
+
+
+@contextmanager
+def in_car():
+    """For assemblies outside the engine bay: `with bay.in_car(): …`, and `part`, `bolts`, `mount`, and the rest take the car's millimeters."""
+    global BAY
+    before, BAY = BAY, CAR
+    try:
+        yield
+    finally:
+        BAY = before
+
+
 ENGINE = axes((1, 0, 0), (0, _c, -_s), (0, _s, _c), (_engine['x'], _engine['y'], _engine['z']))
 
 

@@ -25,6 +25,8 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 - **Lens and distance trade against each other** when all points lie on one plane. The first fit found an impossible wide-angle lens, with a small miss. `photos.mjs` now pulls toward a phone's lens, and its error is honest.
 - **Looking at pictures one by one.** Use the contact sheet, then `stills.mjs <assembly> <shot>` for the one that needs a closer look.
 
+- **Molded tanks, shields, and covers** are heights over an outline: `blender/field.py` meshes the outline, takes smooth normals from the height's own function, and gives the volume. A published volume is then a check.
+- **Outside the engine bay**, `with bay.in_car():` lets `part`, `bolts`, `mount`, and the rest of `blender/bay.py` take the car's millimeters.
 - **Castings from boxes and cylinders** look like boxes and cylinders. `kit.cast` melts overlapping rough shapes into one skin with soft corners. A caliper takes 20 lines, and 4,000 triangles.
 - **Reading a maker's drawing by eye.** Measure it: convert it to a PNG, and take the middle of each dark line along a row or a column of pixels. One printed size sets the scale, and the others show how good it is: Brembo's are drawn to scale within 0.4 mm. So its unprinted chamfers, grooves, and hole places are usable too.
 - **A plate with holes**: `kit.drilled` cuts real ones, also with steps and chamfers, and leaves its rim open for `revolve`. No dark dots laid on top.
@@ -41,6 +43,8 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 
 ## Photos
 
+- **Read points off `blender/grid.sh photo.jpg left top width height out.png`**: a piece enlarged under a grid with the photo's own pixels. Good to about one pixel.
+- **A fitted camera that others made** needs no points: `FIXED` in `photos.mjs` and `--draw` (see `assemblies/exhaust/photos.mjs`). It shows at a glance whether a whole assembly sits right.
 - **Shops for used parts are the best source for castings**: one part, four sides, one phone, one place, listed by Toyota number. Makers' shop photos have good light, and often only one side. Forums show what's inside.
 - **Photos that look along a straight line need `roll`** when the part lies on its side. Pick the frame so that no camera looks up or down its Z: a caliper's Z is its pads' long side.
 - **Leave `eye` out**: `photos.mjs` finds by itself where a photo was taken from. Eight photos of a knuckle, lying every which way, took three seconds and no thinking.

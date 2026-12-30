@@ -3949,7 +3949,508 @@
         }
       ]
     },
-    {"id": "exhaust", "name": "Exhaust", "catalog_sections": ["1702"], "status": "skeleton"},
+    {
+      "id": "exhaust",
+      "name": "Exhaust",
+      "catalog_sections": ["1702", "1701"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "exhaust-manifold",
+          "name": "Exhaust manifold",
+          "parent": "exhaust",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "17141-37150", "source": "catalog"},
+          "catalog_groups": ["17141"],
+          "removal": {
+            "after": ["exhaust-manifold-shield-upper", "exhaust-manifold-stay", "front-pipe"],
+            "undo": ["exhaust-manifold-nut"],
+            "out": [0, 0, -0.12],
+            "how": "From behind the engine. The exhaust gas cooler comes off its left end first.",
+            "source": "reasoning catalog-drawings"
+          },
+          "sizes": {
+            "width": {"value": 381, "unit": "mm", "source": "toyotapartsdeal", "basis": "published", "why": "An upper limit: it may be the box"},
+            "height": {"value": 333, "unit": "mm", "source": "toyotapartsdeal", "basis": "published", "why": "As above"},
+            "depth": {"value": 183, "unit": "mm", "source": "toyotapartsdeal", "basis": "published", "why": "As above"}
+          },
+          "facts": {"catalyst": {"value": "None inside: it weighs 3.3 kg, and both catalysts are in the front pipe", "source": "toyotapartsdeal reasoning"}},
+          "nodes": ["exhaust-manifold"],
+          "accuracy": "rough",
+          "missing": ["A photo of a loose one: its pipes are by eye from a drawing", "Where its lower flange is: ± 40 mm"]
+        },
+        {
+          "id": "exhaust-manifold-gasket",
+          "name": "Gasket of the exhaust manifold",
+          "parent": "exhaust",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "17173-37010", "source": "catalog"},
+          "catalog_groups": ["17173"],
+          "removal": {"after": ["exhaust-manifold"], "out": [0, 0, -0.05], "how": "A new one each time.", "source": "reasoning catalog-drawings"},
+          "nodes": ["exhaust-manifold-gasket"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "exhaust-manifold-nut",
+          "name": "Nut of the exhaust manifold",
+          "parent": "exhaust",
+          "quantity": {"value": 5, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "94151-80841", "source": "catalog-drawings"},
+          "fastener": {
+            "thread": "M8x1.25",
+            "wrench_mm": 12,
+            "source": "toyota-bolt-numbers catalog-drawings",
+            "why": "The drawing offers three nuts for this place, all M8. Which one this car has isn’t known"
+          },
+          "motion": [
+            {
+              "id": "exhaust-manifold-nut-screw",
+              "nodes": ["exhaust-manifold-nut-1", "exhaust-manifold-nut-2", "exhaust-manifold-nut-3", "exhaust-manifold-nut-4", "exhaust-manifold-nut-5"],
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.25, "source": "toyota-bolt-numbers", "basis": "estimated", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 4320, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 12 turns"}
+            }
+          ],
+          "nodes": ["exhaust-manifold-nut-1", "exhaust-manifold-nut-2", "exhaust-manifold-nut-3", "exhaust-manifold-nut-4", "exhaust-manifold-nut-5"],
+          "accuracy": "sized"
+        },
+        {
+          "id": "exhaust-manifold-stud",
+          "name": "Stud of the exhaust manifold",
+          "parent": "exhaust",
+          "quantity": {"value": 5, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog lists it. Five nuts need five studs"},
+          "part_number": {"value": "90126-08052", "source": "catalog"},
+          "catalog_groups": ["17159"],
+          "nodes": ["exhaust-manifold-stud"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "exhaust-manifold-shield-upper",
+          "name": "Upper heat shield of the manifold",
+          "parent": "exhaust",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "17167-37080", "source": "catalog"},
+          "catalog_groups": ["17167"],
+          "removal": {"undo": ["exhaust-manifold-shield-upper-bolt"], "out": [0, 0.05, -0.15], "source": "reasoning catalog-drawings"},
+          "nodes": ["exhaust-manifold-shield-upper"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "exhaust-manifold-shield-upper-bolt",
+          "name": "Bolt of the upper heat shield",
+          "parent": "exhaust",
+          "quantity": {"value": 3, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "91671-80814", "source": "catalog-drawings"},
+          "fastener": {
+            "thread": "M8x1.25",
+            "length_mm": 14,
+            "wrench_mm": 12,
+            "source": "toyota-bolt-numbers catalog-drawings",
+            "why": "The Japanese one. A locally made one is 90119-W0116"
+          },
+          "motion": [
+            {
+              "id": "exhaust-manifold-shield-upper-bolt-screw",
+              "nodes": ["exhaust-manifold-shield-upper-bolt-1", "exhaust-manifold-shield-upper-bolt-2", "exhaust-manifold-shield-upper-bolt-3"],
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.25, "source": "toyota-bolt-numbers", "basis": "estimated", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 3240, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 9 turns"}
+            }
+          ],
+          "nodes": ["exhaust-manifold-shield-upper-bolt-1", "exhaust-manifold-shield-upper-bolt-2", "exhaust-manifold-shield-upper-bolt-3"],
+          "accuracy": "sized"
+        },
+        {
+          "id": "exhaust-manifold-shield-lower",
+          "name": "Lower heat shield of the manifold",
+          "parent": "exhaust",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "17168-37110", "source": "catalog"},
+          "catalog_groups": ["17168"],
+          "removal": {"undo": ["exhaust-manifold-shield-lower-bolt"], "out": [0, -0.08, -0.05], "source": "reasoning catalog-drawings"},
+          "nodes": ["exhaust-manifold-shield-lower"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "exhaust-manifold-shield-lower-bolt",
+          "name": "Bolt of the lower heat shield",
+          "parent": "exhaust",
+          "quantity": {"value": 3, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "91671-80814", "source": "catalog-drawings"},
+          "fastener": {"thread": "M8x1.25", "length_mm": 14, "wrench_mm": 12, "source": "toyota-bolt-numbers catalog-drawings"},
+          "motion": [
+            {
+              "id": "exhaust-manifold-shield-lower-bolt-screw",
+              "nodes": ["exhaust-manifold-shield-lower-bolt-1", "exhaust-manifold-shield-lower-bolt-2", "exhaust-manifold-shield-lower-bolt-3"],
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.25, "source": "toyota-bolt-numbers", "basis": "estimated", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 3240, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 9 turns"}
+            }
+          ],
+          "nodes": ["exhaust-manifold-shield-lower-bolt-1", "exhaust-manifold-shield-lower-bolt-2", "exhaust-manifold-shield-lower-bolt-3"],
+          "accuracy": "sized"
+        },
+        {
+          "id": "exhaust-manifold-stay",
+          "name": "Stay between manifold and block",
+          "parent": "exhaust",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "17118-37080", "source": "catalog"},
+          "catalog_groups": ["17118"],
+          "removal": {"undo": ["exhaust-manifold-stay-bolt"], "out": [-0.1, 0, -0.05], "source": "reasoning catalog-drawings"},
+          "nodes": ["exhaust-manifold-stay"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "exhaust-manifold-stay-bolt",
+          "name": "Bolt of the stay",
+          "parent": "exhaust",
+          "quantity": {"value": 3, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "91672-81025", "source": "catalog-drawings"},
+          "fastener": {
+            "thread": "M10x1.25",
+            "length_mm": 25,
+            "wrench_mm": 14,
+            "source": "toyota-bolt-numbers catalog-drawings",
+            "why": "The Japanese one. A locally made one is 90119-W0026"
+          },
+          "motion": [
+            {
+              "id": "exhaust-manifold-stay-bolt-screw",
+              "nodes": ["exhaust-manifold-stay-bolt-1", "exhaust-manifold-stay-bolt-2", "exhaust-manifold-stay-bolt-3"],
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.25, "source": "toyota-bolt-numbers", "basis": "estimated", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 5760, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 16 turns"}
+            }
+          ],
+          "nodes": ["exhaust-manifold-stay-bolt-1", "exhaust-manifold-stay-bolt-2", "exhaust-manifold-stay-bolt-3"],
+          "accuracy": "sized"
+        },
+        {
+          "id": "front-pipe-gasket",
+          "name": "Ring between manifold and front pipe",
+          "parent": "exhaust",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "17451-28040", "source": "catalog"},
+          "catalog_groups": ["17451"],
+          "removal": {"after": ["front-pipe"], "out": [0, -0.05, -0.05], "how": "A new one each time.", "source": "reasoning catalog-drawings"},
+          "nodes": ["front-pipe-gasket"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "front-pipe",
+          "name": "Front exhaust pipe, with catalysts and heat recovery",
+          "parent": "exhaust",
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "toyotaepc", "why": "The lookup by chassis number names this one. It’s the one for cold areas, with the heat recovery"},
+          "part_number": {"value": "17410-37553", "source": "toyotaepc"},
+          "catalog_groups": ["17410"],
+          "removal": {
+            "undo": ["front-pipe-bolt", "tail-pipe-bolt", "exhaust-hanger-front", "exhaust-hanger-middle"],
+            "out": [0, -0.35, 0],
+            "how": "Drain some coolant first: two hoses go to the heat recovery. It weighs a lot, so two people or a jack.",
+            "source": "reasoning catalog-drawings"
+          },
+          "sizes": {
+            "pipe": {"value": 45, "unit": "mm", "source": "nhtsa-underbody nhtsa-underbody-far", "basis": "fitted", "why": "± 3"},
+            "recovery_length": {"value": 254, "unit": "mm", "source": "nhtsa-underbody nhtsa-underbody-far", "basis": "fitted", "why": "± 10"},
+            "recovery_width": {"value": 159, "unit": "mm", "source": "nhtsa-underbody nhtsa-underbody-far", "basis": "fitted", "why": "± 8"},
+            "big_can": {"value": 146, "unit": "mm", "source": "nhtsa-underbody nhtsa-underbody-far", "basis": "fitted", "why": "Its diameter. ± 8"},
+            "height": {
+              "value": 245,
+              "unit": "mm",
+              "source": "nhtsa-underbody nhtsa-underbody-far",
+              "basis": "estimated",
+              "why": "Of its middle above the ground, on unloaded tires. ± 35"
+            }
+          },
+          "facts": {
+            "same": {"value": "The same number is on the American Prius v, whose photos it’s built from", "source": "toyotapartsdeal"},
+            "heat_recovery": {"value": "Yes: warm exhaust gas heats the coolant after a cold start. So the engine’s coolant is 6.9 l", "source": "toyotaepc catalog"}
+          },
+          "nodes": ["front-pipe"],
+          "accuracy": "shaped",
+          "missing": ["Whether the big can has a second catalyst or only damps sound", "The part before the first bend, which no photo shows"]
+        },
+        {
+          "id": "front-pipe-bolt",
+          "name": "Shouldered bolt of the front joint",
+          "parent": "exhaust",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "90901-05020", "source": "catalog-drawings"},
+          "fastener": {"thread": "M10x1.25", "wrench_mm": 14, "source": "reasoning", "why": "The number says nothing about its size. M10 is usual here"},
+          "motion": [
+            {
+              "id": "front-pipe-bolt-screw",
+              "nodes": ["front-pipe-bolt-1", "front-pipe-bolt-2"],
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.25, "source": "toyota-bolt-numbers", "basis": "estimated", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 7200, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 20 turns"}
+            }
+          ],
+          "nodes": ["front-pipe-bolt-1", "front-pipe-bolt-2"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "front-pipe-bolt-spring",
+          "name": "Spring of the front joint",
+          "parent": "exhaust",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "90501-35037", "source": "catalog-drawings"},
+          "sizes": {"wire": {"value": 3.5, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "35 in the number, as in other springs"}},
+          "nodes": ["front-pipe-bolt-spring-1", "front-pipe-bolt-spring-2"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "front-pipe-shield",
+          "name": "Heat shield under the second can",
+          "parent": "exhaust",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "17055-37010", "source": "catalog"},
+          "catalog_groups": ["17551"],
+          "removal": {"undo": ["front-pipe-shield-bolt"], "out": [0, -0.1, 0], "source": "reasoning catalog-drawings"},
+          "nodes": ["front-pipe-shield"],
+          "accuracy": "rough",
+          "missing": ["The photos show American cars without it, so its shape follows the drawing"]
+        },
+        {
+          "id": "front-pipe-shield-bolt",
+          "name": "Bolt of the lower heat shield",
+          "parent": "exhaust",
+          "quantity": {"value": 4, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "91551-80610", "source": "catalog-drawings"},
+          "fastener": {
+            "thread": "M6x1.0",
+            "length_mm": 10,
+            "wrench_mm": 10,
+            "source": "toyota-bolt-numbers catalog-drawings",
+            "why": "Two of them are 91551-A0622 in the drawing, 22 long. All four are drawn as the short one"
+          },
+          "motion": [
+            {
+              "id": "front-pipe-shield-bolt-screw",
+              "nodes": ["front-pipe-shield-bolt-1", "front-pipe-shield-bolt-2", "front-pipe-shield-bolt-3", "front-pipe-shield-bolt-4"],
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 2880, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 8 turns"}
+            }
+          ],
+          "nodes": ["front-pipe-shield-bolt-1", "front-pipe-shield-bolt-2", "front-pipe-shield-bolt-3", "front-pipe-shield-bolt-4"],
+          "accuracy": "sized"
+        },
+        {
+          "id": "heat-recovery-actuator",
+          "name": "Actuator of the heat recovery’s flap",
+          "parent": "exhaust",
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "17046-37092", "source": "catalog"},
+          "catalog_groups": ["17046"],
+          "removal": {"after": ["front-pipe", "heat-recovery-shield"], "undo": ["heat-recovery-actuator-bolt"], "out": [0, 0.08, 0], "source": "reasoning catalog-drawings"},
+          "nodes": ["heat-recovery-actuator"],
+          "accuracy": "rough",
+          "missing": ["How it moves: likely a wax capsule, so nothing is animated"]
+        },
+        {
+          "id": "heat-recovery-actuator-gasket",
+          "name": "Gasket of the actuator",
+          "parent": "exhaust",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "17499-31020", "source": "catalog"},
+          "catalog_groups": ["17499"],
+          "removal": {"after": ["heat-recovery-actuator"], "out": [0, 0.03, 0], "source": "reasoning catalog-drawings"},
+          "nodes": ["heat-recovery-actuator-gasket"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "heat-recovery-actuator-bolt",
+          "name": "Bolt of the actuator",
+          "parent": "exhaust",
+          "quantity": {"value": 3, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "90105-06335", "source": "catalog-drawings"},
+          "fastener": {"thread": "M6x1.0", "length_mm": 16, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings", "why": "M6 from the number. Its length is a guess"},
+          "motion": [
+            {
+              "id": "heat-recovery-actuator-bolt-screw",
+              "nodes": ["heat-recovery-actuator-bolt-1", "heat-recovery-actuator-bolt-2", "heat-recovery-actuator-bolt-3"],
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1, "source": "toyota-bolt-numbers", "basis": "standard", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 5040, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 14 turns"}
+            }
+          ],
+          "nodes": ["heat-recovery-actuator-bolt-1", "heat-recovery-actuator-bolt-2", "heat-recovery-actuator-bolt-3"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "heat-recovery-pipe",
+          "name": "Coolant pipe of the heat recovery",
+          "parent": "exhaust",
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "17146-37030", "source": "catalog"},
+          "catalog_groups": ["17146B"],
+          "removal": {"after": ["front-pipe"], "out": [0.03, 0.05, 0.05], "source": "reasoning catalog-drawings"},
+          "nodes": ["heat-recovery-pipe"],
+          "accuracy": "rough",
+          "missing": ["Its two bolts, 91551-80814"]
+        },
+        {
+          "id": "heat-recovery-pipe-gasket",
+          "name": "Gasket of the coolant pipe",
+          "parent": "exhaust",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "17499-37010", "source": "catalog"},
+          "catalog_groups": ["17499"],
+          "removal": {"after": ["heat-recovery-pipe"], "out": [0, 0.03, 0], "source": "reasoning catalog-drawings"},
+          "nodes": ["heat-recovery-pipe-gasket"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "heat-recovery-shield",
+          "name": "Heat shield over the actuator",
+          "parent": "exhaust",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "17551-21030", "source": "catalog"},
+          "catalog_groups": ["17552"],
+          "removal": {"after": ["front-pipe"], "out": [0, 0.08, 0], "source": "reasoning catalog-drawings"},
+          "nodes": ["heat-recovery-shield"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "tail-pipe-gasket",
+          "name": "Ring between front and tail pipe",
+          "parent": "exhaust",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "17451-23042", "source": "catalog"},
+          "catalog_groups": ["17451A"],
+          "removal": {"after": ["tail-pipe"], "out": [0, -0.05, 0.05], "how": "A new one each time.", "source": "reasoning catalog-drawings"},
+          "nodes": ["tail-pipe-gasket"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "tail-pipe",
+          "name": "Tail pipe, with the silencer",
+          "parent": "exhaust",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "17430-37480", "source": "catalog"},
+          "catalog_groups": ["17430"],
+          "removal": {
+            "undo": ["tail-pipe-bolt", "exhaust-hanger-rear"],
+            "out": [0, -0.2, -0.4],
+            "how": "Over the rear axle’s beam: lower the front end first, then pull it to the rear.",
+            "source": "reasoning catalog-drawings"
+          },
+          "sizes": {
+            "silencer_length": {"value": 445, "unit": "mm", "source": "nhtsa-underbody nhtsa-underbody-far", "basis": "fitted", "why": "± 8"},
+            "silencer_width": {"value": 176, "unit": "mm", "source": "nhtsa-underbody nhtsa-underbody-far", "basis": "fitted", "why": "± 8"},
+            "silencer_height": {"value": 136, "unit": "mm", "source": "nhtsa-underbody-far", "basis": "estimated", "why": "From behind, one sees its lowest 40 mm below the bumper"},
+            "whole": {"value": 1232, "unit": "mm", "source": "toyotapartsdeal", "basis": "published", "why": "Its longest side. Ours is 1,230 along the car, so it fits"}
+          },
+          "facts": {"same": {"value": "The same number is on the American Prius v, whose photos it’s built from", "source": "toyotapartsdeal"}},
+          "nodes": ["tail-pipe"],
+          "accuracy": "shaped",
+          "missing": ["Its height over the beam"]
+        },
+        {
+          "id": "tail-pipe-bolt",
+          "name": "Shouldered bolt of the rear joint",
+          "parent": "exhaust",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "90901-05026", "source": "catalog-drawings"},
+          "fastener": {"thread": "M10x1.25", "wrench_mm": 14, "source": "reasoning", "why": "The number says nothing about its size. M10 is usual here"},
+          "motion": [
+            {
+              "id": "tail-pipe-bolt-screw",
+              "nodes": ["tail-pipe-bolt-1", "tail-pipe-bolt-2"],
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Out of its thread. The mount above it holds the slant"},
+              "pitch_mm": {"value": 1.25, "source": "toyota-bolt-numbers", "basis": "estimated", "why": "Right-hand thread"},
+              "limits": {"min": 0, "max": 7200, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "Tight at rest. Off after about 20 turns"}
+            }
+          ],
+          "nodes": ["tail-pipe-bolt-1", "tail-pipe-bolt-2"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "tail-pipe-bolt-spring",
+          "name": "Spring of the rear joint",
+          "parent": "exhaust",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "90501-35035", "source": "catalog-drawings"},
+          "nodes": ["tail-pipe-bolt-spring-1", "tail-pipe-bolt-spring-2"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "exhaust-hanger-front",
+          "name": "Front rubber hanger of the exhaust",
+          "parent": "exhaust",
+          "quantity": {"value": 2, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "17565-28010", "source": "catalog"},
+          "catalog_groups": ["17565A"],
+          "removal": {"out": [0, 0, 0.05], "how": "Spray the rod, then lever the rubber off.", "source": "reasoning catalog-drawings"},
+          "nodes": ["exhaust-hanger-front-1", "exhaust-hanger-front-2"],
+          "accuracy": "rough",
+          "missing": ["Its size from a maker"]
+        },
+        {
+          "id": "exhaust-hanger-middle",
+          "name": "Middle rubber hanger of the exhaust",
+          "parent": "exhaust",
+          "quantity": {"value": 1, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "17565-22030", "source": "catalog"},
+          "catalog_groups": ["17564"],
+          "removal": {"out": [0, 0, 0.05], "how": "Spray the rod, then lever the rubber off.", "source": "reasoning catalog-drawings"},
+          "nodes": ["exhaust-hanger-middle"],
+          "accuracy": "rough",
+          "missing": ["Its size from a maker"]
+        },
+        {
+          "id": "exhaust-hanger-rear",
+          "name": "Rear rubber hanger of the exhaust",
+          "parent": "exhaust",
+          "quantity": {"value": 2, "source": "toyotaepc"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
+          "part_number": {"value": "17565-22040", "source": "catalog"},
+          "catalog_groups": ["17565"],
+          "removal": {"out": [0, 0, 0.05], "how": "Spray the rod, then lever the rubber off.", "source": "reasoning catalog-drawings"},
+          "nodes": ["exhaust-hanger-rear-1", "exhaust-hanger-rear-2"],
+          "accuracy": "rough",
+          "missing": ["Its size from a maker"]
+        }
+      ]
+    },
     {"id": "fuel-injection", "name": "Fuel injection", "catalog_sections": ["2211", "8404"], "status": "skeleton"},
     {
       "id": "exhaust-gas-recirculation",

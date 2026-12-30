@@ -26,6 +26,7 @@ From `toyota-uk-prius-plus-2020` p2 (Prius+, 2020, Europe) unless it says otherw
 - Curb weight 1,495 to 1,565 kg, 2,115 kg at most (`toyota-uk-prius-plus-2013` p13). Toyota Sweden counts 1,605 kg, by the Swedish rule that adds a driver (`toyota-se-prius-plus-2018-09` p4). Each axle carries up to 1,110 kg (`toyota-eu-om47821e` p540, the only source).
 - Fuel tank 45 l. Engine oil 4.2 l with the filter, 3.9 l without (`toyota-us-prius-v-my17` p556, p557).
 - Coolant: engine 6.9 l with the exhaust heat recovery system, power control unit 2.7 l (`toyota-us-prius-v-my17` p559). Without that system the engine has 6.5 l (`toyota-eu-om47821e` p547, the only source). Which one this car has is **unknown**.
+- **Settled since: this car has the heat recovery**, so 6.9 l. The lookup by chassis number names its actuator (17046-37092) and coolant pipe (17146-37030).
 - Transaxle fluid 3.4 l (`toyota-us-prius-v-my17` p560).
 
 ## Missing
