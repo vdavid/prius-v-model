@@ -11,6 +11,7 @@ CAD files and scans by others, how they get into the model, and how the repo sta
 ## Where things are
 
 - **`private/imports/<source>-<name>/`**: others' files. **`private/models/<model>.glb`**: our models with borrowed shapes in them. Neither goes into git, since the history would be published along with the repo. **The exception**: a shape whose license lets everybody pass it on (`may_share: yes`, such as CC BY). It may be in our models, with credit in [CREDITS.md](../CREDITS.md).
+- **What we fuse from sellers' photos and our own holes and sizes is ours, and in git**: `hybrid/made/` ([hybrid.md](hybrid.md)). Only the photos and the AI models' raw output stay in `private/`.
 - **`imports/files.json`**, in git: a record per file: link, author, license as stated, whether it may be passed on (`yes`, `no`, `unclear`), whom to ask, dates, hash, what it shows, and why it isn't used.
 - **`imports/shapes.json`**, in git: which node takes which piece, its `turn` and `move` (file's millimeters to the frame of the node in `in`), material, grade, what it was checked against, and `ours`: our own version is `none`, `simple`, or `full`.
 - `go run ./cmd/parts check` compares both with the parts list, and refuses a committed .glb with a borrowed shape in it that may not be passed on, or that CREDITS.md doesn't name. A part whose only shape is borrowed has no `nodes` and stays `none` in `parts/`: the list says what's ours.
@@ -24,7 +25,7 @@ CAD files and scans by others, how they get into the model, and how the repo sta
 5. **Add it to `shapes.json`**, then `imports/build.sh <model>`. The node keeps its name, pivot, joints, children, and place. `node --test blender/swap.test.mjs` holds that.
 6. `check`, look at the result, commit the records.
 
-`make.sh` builds only ours. An app that wants the borrowed ones loads `private/models/` when it's there, and our own .glb when not.
+`make.sh` builds ours, hybrid parts included. An app that wants the borrowed ones loads `private/models/` when it's there, and our own .glb when not.
 
 **The STEP reader** is Open CASCADE, through CadQuery's `cadquery-ocp`. `step.sh` fetches a pinned version with `uv`, and nothing gets installed. FreeCAD would do too, but it's a whole app. `occt-import-js` had no release since 2024.
 

@@ -12,7 +12,7 @@ A parts list and a 3D model of a 2019 Toyota Prius Plus (ZVW40, seven seats, lit
 - `assemblies/load-floor/space.mjs`: what fits in the car, with the seats up, folded, or any way between. [assemblies/load-floor/CLAUDE.md](assemblies/load-floor/CLAUDE.md)
 - `factory/`, `cmd/factory`: shapes from part numbers, and places from what parts touch. [docs/factory.md](docs/factory.md)
 - `cmd/parts`: `import`, `query`, `check`, `fmt`, `status`, `sizes`, and `why <part>`, which prints all that we know about one part. `cmd/source`: technical documents. `cmd/epc`: a question about this very car's parts. `cmd/scan`: measures in phone scans, whose picked points are in `scans/`. Go, no framework.
-- `hybrid/`: castings and molded parts with their surface from a photo and their holes and sizes from us. [docs/hybrid.md](docs/hybrid.md)
+- `hybrid/`: castings and molded parts with their surface from a photo and their holes and sizes from us. `blender/make.sh` puts them into the models by itself. [docs/hybrid.md](docs/hybrid.md)
 - `private/`: everything from others. Never in git.
 
 **Read [docs/workflow.md](docs/workflow.md) before you build an assembly.** Then what you need of:
@@ -40,7 +40,7 @@ A parts list and a 3D model of a 2019 Toyota Prius Plus (ZVW40, seven seats, lit
 ## Rules
 
 - **Two layers, strictly apart.** `private/` has the catalog, drawings, photos, and manuals. Git has our own list, words, and models. We may look things up in a catalog, but not republish it, or Toyota's drawings. So: no bulk copies of the catalog's rows, no drawing traced or committed, our own names and ids.
-- **Shapes by others may be used, whatever their license, and never committed.** Their files and what's made from them stay in `private/`, and `imports/` has a record of each. Our own full version is the goal: [docs/imports.md](docs/imports.md).
+- **Shapes by others may be used, whatever their license, and never committed.** Parts that we fused from photos (`hybrid/made/`) are ours and go in, their photos don't. Others' files and what's made from them stay in `private/`, and `imports/` has a record of each. Our own full version is the goal: [docs/imports.md](docs/imports.md).
 - **Before each push**: `git ls-files private` prints nothing. Never `git add -f`, and `git add` by path.
 - **License plate and VIN are neutral facts** (David, 2026-12-30): use them where they belong, such as on the plate and the real labels, without hiding them and without spreading them. Names, addresses, and recorded drives stay out of tracked files.
 - **Keep every original photo.** Download it right into the project, next to what it's for (`private/photos/<assembly>/`, later the assembly's own folder), with its source, and never into scratch or `/tmp`. Git ignores all photo formats.

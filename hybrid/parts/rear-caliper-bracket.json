@@ -3,6 +3,11 @@
  "nodes": [
   "rear-caliper-bracket"
  ],
+ "from": [
+  23.001,
+  -1.989,
+  3.303
+ ],
  "exact": [
   "iron-machined"
  ],

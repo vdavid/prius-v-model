@@ -113,13 +113,13 @@
     "author": "Generated here, 2026-12-30. Model by VAST-AI, code VAST-AI-Research/TripoSG at a2fce33",
     "license": "Weights and code are MIT. The photos they were made from belong to shops, who gave no license",
     "may_share": "unclear",
-    "ask": "The shops, and David: results stay private until he decides",
+    "ask": "David decided on 2026-12-30: the fused parts may go into git. The raw shapes and the photos stay private",
     "fetched": "2026-12-30",
     "file": "results.zip",
     "kind": "generated, not measured. Raw shapes 1 long, up to 400,000 triangles, and the fused parts in mm",
     "shows": "Front caliper, its bracket, front knuckle, throttle body, and tries. photos.txt beside it says which photo each came from. The recipes: hybrid/parts/",
     "used": false,
-    "why": "Not as a piece in shapes.json: hybrid/build.mjs puts them into private/models, fused with our exact holes and sizes. docs/hybrid.md",
+    "why": "Not as a piece in shapes.json: hybrid/made/ has the parts, fused with our exact holes and sizes, and every build puts them in. docs/hybrid.md",
     "sha256": "026bd280b27520f2e57f0b83bf6b88a0147fe09b15a80fd857524aaeaf70ea49"
   },
   "ai-pixal3d": {
@@ -128,13 +128,13 @@
     "author": "Generated here, 2026-12-30. Model by Tencent ARC, run by raven38/pixal3d.cpp at 1421050",
     "license": "Weights and code are MIT. It needs Meta’s DINOv3, under Meta’s own license, which David accepted on 2026-12-30. The photos belong to shops, who gave no license",
     "may_share": "unclear",
-    "ask": "The shops, and David: results stay private until he decides",
+    "ask": "David decided on 2026-12-30: the fused parts may go into git. The raw shapes and the photos stay private",
     "fetched": "2026-12-30",
     "file": "results.zip",
     "kind": "generated, not measured, but in the part’s own mm through solved cameras",
     "shows": "Inverter from five photos, rear caliper with its bracket from four. The photos: hybrid/views/",
     "used": false,
-    "why": "Not as a piece in shapes.json: hybrid/build.mjs puts them into private/models, fused with our exact holes and sizes. docs/hybrid.md",
+    "why": "Not as a piece in shapes.json: hybrid/made/ has the parts, fused with our exact holes and sizes, and every build puts them in. docs/hybrid.md",
     "sha256": "ab0cfce1719685aa769a7346d9986e0f355f4ab76dec2d767106d8709d071cbc"
   }
 }

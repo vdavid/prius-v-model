@@ -1,10 +1,12 @@
 /** Gives Blender's raw export its materials, by name and in their light version, and makes it small: `node pack.mjs <raw.glb> <battery.glb>`. */
 import { readFileSync } from 'node:fs';
+import { basename } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { NodeIO, PropertyType } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
-import { dedup, meshopt, weld } from '@gltf-transform/functions';
+import { dedup, meshopt, prune, weld } from '@gltf-transform/functions';
 import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
+import { swapHybrids } from '../hybrid/swap.mjs';
 import { stick } from './labels.mjs';
 import { DATA, fill, needsUv } from './materials.mjs';
 import { Matrix4 } from './matrix.mjs';
@@ -44,6 +46,12 @@ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies(
 const document = await io.read(input);
 document.getRoot().getAsset().generator = 'prius-v-model';
 for (const material of document.getRoot().listMaterials()) (material.getName().startsWith('label:') ? stick : fill)(document, material, material.getName());
+const looks = new Map(document.getRoot().listMaterials().map((one) => [one.getName(), one]));
+const hybrids = await swapHybrids(document, basename(output, '.glb'), io, (name) => {
+	if (!looks.has(name)) looks.set(name, document.createMaterial(name)), fill(document, looks.get(name), name);
+	return looks.get(name);
+});
+if (hybrids.length) console.log(`hybrid shapes: ${hybrids.join(', ')}`);
 // What bends between two nodes, such as a boot or a spring, becomes a skin that follows both, so no app needs code for it.
 const named = new Map(document.getRoot().listNodes().map((node) => [node.getName(), node]));
 for (const node of named.values()) {
@@ -78,7 +86,7 @@ for (const node of named.values()) {
 for (const mesh of document.getRoot().listMeshes()) for (const one of mesh.listPrimitives()) if (!needsUv(one.getMaterial().getName())) one.setAttribute('TEXCOORD_0', null);
 // Materials that happen to look the same in their light version stay apart: their names pick the full one.
 const same = dedup({ propertyTypes: [PropertyType.ACCESSOR, PropertyType.MESH] });
-await document.transform(same, weld());
+await document.transform(prune({ propertyTypes: [PropertyType.MESH, PropertyType.PRIMITIVE, PropertyType.ACCESSOR], keepLeaves: true, keepExtras: true, keepAttributes: true }), same, weld());
 // A triangle has one direction of grooves, which shows as rays on a turned disc. One per corner, blended, makes them round.
 for (const mesh of document.getRoot().listMeshes()) for (const one of mesh.listPrimitives()) if (DATA.materials[one.getMaterial().getName()]?.anisotropy) one.setAttribute('TANGENT', tangents(document, one));
 // Paint and glass mirror their surroundings: with 8 bits per normal, the reflections show steps, and `high` always takes 8.

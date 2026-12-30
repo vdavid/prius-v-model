@@ -1,8 +1,11 @@
-/** Prints our own nodes' triangles by material, in millimeters from one node's origin, in the car's axes: for shapes.py. With `others`, all nodes but these, each with its name. */
+/** Prints our own nodes' triangles by material, in millimeters from one node's origin, in the car's axes: for shapes.py. With `others`, all nodes but these, each with its name. A part that is a hybrid in the model comes as the build drew it, unless `asIs`. */
+import { existsSync } from 'node:fs';
+import { basename } from 'node:path';
 import { open } from '../blender/gltf.mjs';
+import { drawnFile } from './swap.mjs';
 
 const [file, ask] = process.argv.slice(2);
-const { nodes: names, about, others, at: given } = JSON.parse(ask);
+const { nodes: names, about, others, at: given, asIs } = JSON.parse(ask);
 const { nodes, every } = await open(file);
 // `at`: count from this place of the car instead, in meters, to see a neighbor in another model.
 const at = given ?? nodes.get(about).getWorldTranslation();
@@ -26,6 +29,10 @@ const known = (node) => (node.getName() && !/^look-/.test(node.getName()) ? node
 if (others) for (const node of every) if (node.getMesh() && !names.includes(known(node))) visit(node, true, known(node));
 if (!others) for (const name of names) {
 	if (!nodes.has(name)) throw new Error(`No node ${name}`);
-	visit(nodes.get(name), true);
+	const holder = [nodes.get(`look-${name}`), nodes.get(name)].find((node) => node?.getExtras().hybrid);
+	const file_ = drawnFile(basename(file, '.glb'));
+	if (!holder || asIs) visit(nodes.get(name), true);
+	else if (existsSync(file_)) visit((await open(file_)).nodes.get(name), true);
+	else throw new Error(`${name} is a hybrid, and what we drew for it isn't here. Run blender/make.sh ${basename(file, '.glb')}`);
 }
 process.stdout.write(JSON.stringify(out));

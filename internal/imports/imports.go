@@ -55,8 +55,9 @@ type Shape struct {
 
 // All is both files.
 type All struct {
-	Files  map[string]File
-	Shapes map[string]Shape
+	Files   map[string]File
+	Shapes  map[string]Shape
+	Hybrids int // parts in hybrid/made/, which are ours
 }
 
 func read(path string, into any) error {
@@ -78,6 +79,11 @@ func Read(dir string) (All, error) {
 	if err := read(filepath.Join(dir, "files.json"), &a.Files); err != nil {
 		return a, err
 	}
+	made, err := filepath.Glob(filepath.Join(dir, "../hybrid/made/*.glb"))
+	if err != nil {
+		return a, err
+	}
+	a.Hybrids = len(made)
 	return a, read(filepath.Join(dir, "shapes.json"), &a.Shapes)
 }
 
@@ -200,6 +206,8 @@ type Count struct {
 	Unfinished int            `json:"without_a_full_version_of_ours"`
 	// Placed is how many more named parts have a shape at their place, thanks to them.
 	Placed int `json:"more_named_parts_placed"`
+	// Hybrids is how many parts of our models have a shape in hybrid/made/.
+	Hybrids int `json:"hybrid_parts"`
 }
 
 // Lend gives each part without a node of its own the borrowed one, so that Status can count again. It changes the list.
@@ -214,7 +222,7 @@ func (a All) Lend(list *partslist.List) {
 
 // Count counts parts, not shapes: a part may take several.
 func (a All) Count() Count {
-	c := Count{Grades: map[string]int{}}
+	c := Count{Grades: map[string]int{}, Hybrids: a.Hybrids}
 	notOurs, unfinished, grade := map[string]bool{}, map[string]bool{}, map[string]string{}
 	for _, s := range a.Shapes {
 		if at, ok := grade[s.Part]; !ok || slices.Index(partslist.Grades, s.Grade) > slices.Index(partslist.Grades, at) {
@@ -236,7 +244,8 @@ func (a All) Count() Count {
 
 // Print writes the count for people.
 func (c Count) Print(w io.Writer) {
-	fmt.Fprintf(w, "Borrowed shapes (private/models only, not in the numbers above): %d parts use one:", c.Parts)
+	fmt.Fprintf(w, "Hybrid parts (surface from photos, holes and sizes from us, in the models and in the numbers above): %d.\n", c.Hybrids)
+	fmt.Fprintf(w, "Borrowed shapes (from others, in private/models only, and not in the numbers above): %d parts use one:", c.Parts)
 	for _, g := range partslist.Grades[:len(partslist.Grades)-1] {
 		fmt.Fprintf(w, " %s %d", g, c.Grades[g])
 	}

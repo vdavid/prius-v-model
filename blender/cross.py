@@ -10,7 +10,7 @@ A depth is how far a point of one lies inside the other, in mm, with the place w
 corners, and all over the triangles that cross, every 2 mm, so a thin sheet through a hose counts too. A ray counts skins by which way they look,
 so bodies of several overlapping pieces are solid, and a box with an inner wall is hollow.
 
-A hybrid part stands in for ours. Where it may touch something, it's measured against what we drew: only what goes deeper than that is listed.
+Where a hybrid part may touch something, it's measured against what the build drew for it: only what goes deeper than that is listed.
 """
 import importlib.util
 import json
@@ -122,7 +122,7 @@ def main():
     ours = {}
     for one in solids:
         if one.drawn:
-            ours.setdefault(one.name.removeprefix('look-'), []).append(one)
+            ours.setdefault(one.name, []).append(one)
     solids = [one for one in solids if not one.drawn]
     allowed = {name: pairs for name, (pairs, _) in said.items()}
     with open(os.path.join(HERE, 'overlaps.json'), encoding='utf8') as file:
@@ -144,7 +144,7 @@ def main():
     def deeper(a, b):
         """For a pair that may touch, with a hybrid in it: how deep, where, and how deep it was as we drew it. None when it's no deeper."""
         deep, where = depth(a, b)
-        if deep < LEAST:
+        if deep < LEAST or any(one.hybrid and one.name not in ours for one in (a, b)):
             return None
         was = max((depth(one, other)[0] for one in (ours[a.name] if a.hybrid else [a]) for other in (ours[b.name] if b.hybrid else [b])), default=0)
         return (deep, where, was) if deep >= was + LEAST else None

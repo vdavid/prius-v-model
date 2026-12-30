@@ -2,7 +2,9 @@
 
 A cast or molded part whose free surface comes from a photo, by an image-to-3D model, and whose holes, bores, flat faces, sizes, and places are ours. David picked this over purely drawn castings on 2026-12-30.
 
-**Everything made from the photos stays in `private/`** ([imports.md](imports.md)). In git are only the tools and the recipes, `hybrid/parts/<part>.json`, which say what comes from where.
+**The finished parts are in git, and every build has them** (David, 2026-12-30): `hybrid/made/<part>.glb`, and the recipe that made it, `hybrid/parts/<part>.json`. `blender/pack.mjs` puts them in the place of what `build.py` drew, so there's one model, and an assembly's builder needs to do nothing. **The photos, their cutouts, and what the AI models made of them stay in `private/`.** No seller's name or logo in a tracked file or on a shape.
+
+**`build.py` still draws the part**, and it stays worth keeping right: the recipe takes holes, turned faces, and zones from it, and clashes are measured against it. What it drew is in `blender/.out/drawn/<assembly>.glb` after each `make.sh`. A part whose drawing beats its hybrid gets no `hybrid/made/` file, and that's all it takes.
 
 ## Making one
 
@@ -11,7 +13,7 @@ A cast or molded part whose free surface comes from a photo, by an image-to-3D m
 3. `hybrid/sides.py <that name> a.png` draws it from six sides with rulers, and `hybrid/sides.py <model.glb>:<node> b.png` does it for ours. Look at both.
 4. **Write the recipe.** `fit` pairs four to six landmarks: a point on the made shape, and where it is in our part, in mm from the node's origin. Holes and pins that we measured are best. A point is `[x, y, z]`, or `["+z", right, up]` to take what one sees there from that side, with a fourth number for the ring around a hole.
 5. `hybrid/fuse.py <recipe> --fit` prints how far each landmark is off, and draws both beside each other. Under 3 mm is good. A landmark that's far off alone is a wrong pair.
-6. `hybrid/fuse.py <recipe>` (15 seconds) makes it, `node hybrid/build.mjs` puts all of them into `private/models/<model>.glb`, and `node hybrid/compare.mjs <part>` shows photo, hybrid, and ours.
+6. `hybrid/fuse.py <recipe>` (15 seconds) makes it, `node hybrid/build.mjs <part>` writes `hybrid/made/<part>.glb`, `blender/make.sh <assembly>` puts it into the model, and `node hybrid/compare.mjs <part>` shows photo, hybrid, and ours.
 7. **`node blender/cross.mjs --only <assembly>`** (15 seconds) finds what it runs into in the whole car, without a list of neighbors, and with `--pose` while it moves. What may touch, such as a bolt in its hole, is listed when the hybrid goes 1 mm deeper than ours. `--ours` leaves the hybrids out, to see whose fault it is.
 
 ## Several photos of one part: Pixal3D
@@ -27,6 +29,7 @@ A cast or molded part whose free surface comes from a photo, by an image-to-3D m
 
 ## A recipe
 
+- `from`: mm from the first node's pivot to where the recipe counts from, when that isn't the pivot. **Take places from `blender/.out/drawn/`, never from the packed model**: packing moves the origin of a node that has a mesh of its own. Two brackets were 31 mm off that way.
 - `model`, `nodes`: ours. The first node gets the new look. `exact`: our materials that go in unchanged, such as `iron-machined` for turned faces.
 - `views`: each with its `shape`, `fit`, and `seen`, the direction of its camera in the made shape's own axes. It only counts where that camera saw it.
     - `everywhere: 1` counts its unseen surface too. For a shape that is good all around, or together with `only`.
@@ -41,7 +44,7 @@ A cast or molded part whose free surface comes from a photo, by an image-to-3D m
 
 ## What there is
 
-- **Done**: `front-caliper`, `front-caliper-bracket`, `front-knuckle`, `throttle-body` (TripoSG), `rear-caliper`, `rear-caliper-bracket` (Pixal3D, the bracket's flange only). They clear their neighbors at rest, and all nodes keep their places.
+- **Done**: `front-caliper`, `front-caliper-bracket`, `front-knuckle`, `throttle-body` (TripoSG), `rear-caliper`, `rear-caliper-bracket` (Pixal3D, the bracket's flange only). All but the throttle are in the models. They clear their neighbors at rest and at full steering lock with the wheel all the way up and down, and the brakes' fluid finds no leak. **The throttle waits** for its bolts: the photos show its ears turned by 10 degrees against ours.
 - **Stays ours**: the inverter (4.7 mm from the scan, and sharper) and the engine cover (its ribs are counted, and a made shape softens them).
 - **Next**: shapes of the air box lid, inverter coolant tank, and both pumps wait on the M1. Then coolant tank, EGR valve and cooler, washer tank, engine mounts, and transaxle case, which has no photos yet. `private/photos/engine-bay/this-car-engine-bay-from-above-2026-12-30.jpg` is this very car, straight from above: outline parts in it by hand with `poly:`.
 

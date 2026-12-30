@@ -218,5 +218,23 @@
  "near": [
   "steering-and-suspension:front-knuckle",
   "steering-and-suspension:front-lower-arm"
+ ],
+ "then": [
+  {
+   "cut": [
+    [
+     [
+      -130,
+      33,
+      -20
+     ],
+     [
+      -107,
+      60,
+      30
+     ]
+    ]
+   ]
+  }
  ]
 }

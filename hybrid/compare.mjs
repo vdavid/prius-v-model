@@ -1,5 +1,5 @@
 /**
- * Photo, hybrid, and ours from the same side: `node hybrid/compare.mjs front-caliper-bracket …`, into private/compare/hybrid/<part>.webp.
+ * Photo, hybrid, and what we drew from the same side, once `blender/make.sh` has put the hybrid in: `node hybrid/compare.mjs front-caliper-bracket …`, into private/compare/hybrid/<part>.webp.
  * Where the photos were taken from is in the recipe's `look`: [{ photo, view: [around, up, roll] in degrees, as in docs/looks.md }].
  */
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -7,6 +7,7 @@ import { basename, join } from 'node:path';
 import { withPage } from '../blender/browser.mjs';
 import { open } from '../blender/gltf.mjs';
 import { stills } from '../blender/stills.mjs';
+import { drawnFile } from './swap.mjs';
 
 const root = join(import.meta.dirname, '..');
 const out = join(root, 'private/compare/hybrid');
@@ -48,8 +49,8 @@ for (const name of process.argv.slice(2)) {
 		await stills(model, shots.map(({ photo, ...one }) => ({ ...one, name: `${one.name}-${kind}` })), out);
 		for (const one of shots) { made.push(join(out, `${one.name}-${kind}.webp`)); files[`/${one.name}-${kind}`] = made.at(-1); }
 	};
-	await draw(join(root, 'private/models', basename(file)), 'hybrid');
-	await draw(file, 'ours');
+	await draw(file, 'hybrid');
+	await draw(drawnFile(basename(file, '.glb')), 'ours');
 	const rows = shots.map((one, k) => { files[`/photo-${k}`] = join(root, one.photo); return [{ url: `/photo-${k}`, name: `${name}: ${basename(one.photo)}` }, { url: `/${one.name}-hybrid`, name: 'hybrid' }, { url: `/${one.name}-ours`, name: 'ours' }]; });
 	await withPage(page, files, async (tab) => writeFileSync(join(out, `${name}.webp`), Buffer.from(await tab.evaluate((r) => window.sheet(r), rows), 'base64')));
 	for (const one of made) rmSync(one, { force: true });

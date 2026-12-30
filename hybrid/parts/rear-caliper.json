@@ -212,7 +212,9 @@
   "rear-pad-clip-outer-upper": 1.7,
   "rear-bleeder-cap": 0.3,
   "rear-pad-shim-outer": 0.3,
-  "rear-hose-bolt": 0.2
+  "rear-hose-bolt": 0.2,
+  "rear-brake-hose": 0,
+  "rear-bleeder": -0.3
  },
  "tidy": 2,
  "smooth": 20,
