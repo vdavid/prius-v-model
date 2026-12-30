@@ -341,7 +341,36 @@
         }
       ]
     },
-    {"id": "rear-wiper", "name": "Rear wiper", "catalog_sections": ["8502"], "status": "skeleton"},
+    {
+      "id": "rear-wiper",
+      "name": "Rear wiper",
+      "catalog_sections": ["8502"],
+      "status": "listed",
+      "parts": [
+        {
+          "id": "rear-wiper-arm",
+          "name": "Rear wiper arm with its blade",
+          "parent": "rear-wiper",
+          "quantity": {"value": 1, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "85241-42060", "source": "catalog"},
+          "catalog_groups": ["85190R"],
+          "motion": [
+            {
+              "id": "rear-wiper-turn",
+              "node": "rear-wiper-arm",
+              "joint": "turn",
+              "to": "tailgate-panel",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Square to the glass"},
+              "limits": {"min": 0, "max": 140, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye, from how such parts open"}
+            }
+          ],
+          "nodes": ["rear-wiper-arm"],
+          "accuracy": "rough",
+          "missing": ["How far it sweeps"]
+        }
+      ]
+    },
     {"id": "washers", "name": "Washers", "catalog_sections": ["8503", "8504", "8505"], "status": "skeleton"}
   ]
 }

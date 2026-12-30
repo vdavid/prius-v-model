@@ -2,9 +2,190 @@
   "id": "body",
   "name": "Body",
   "assemblies": [
-    {"id": "body-shell", "name": "Body shell", "catalog_sections": ["5304", "5305", "5801", "6101", "6102", "6104"], "status": "skeleton"},
-    {"id": "bumpers", "name": "Bumpers and grille", "catalog_sections": ["5201", "5202", "5301"], "status": "skeleton"},
-    {"id": "hood-and-fenders", "name": "Hood and front fenders", "catalog_sections": ["5302", "5303"], "status": "skeleton"},
+    {
+      "id": "body-shell",
+      "name": "Body shell",
+      "catalog_sections": ["5304", "5305", "5801", "6101", "6102", "6104"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "body-shell-frame",
+          "name": "The welded body under its outer panels, in one piece",
+          "parent": "body-shell",
+          "quantity": {"value": 1, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "nodes": ["body-shell"],
+          "accuracy": "rough",
+          "missing": ["Everything but the frames of the openings is plain, and by eye: floor, wheel houses, aprons, roof bars", "Toyota’s body dimensions"]
+        },
+        {
+          "id": "side-panel",
+          "name": "Outer side of the body in one pressing: sill, rear quarter, roof edge, and front pillar",
+          "parent": "body-shell",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "catalog_groups": ["61711", "61712"],
+          "nodes": ["side-panel-left", "side-panel-right"],
+          "accuracy": "shaped",
+          "missing": ["Its depth at the rear: both photos from behind look from the same angle, so ± 25 mm"]
+        },
+        {
+          "id": "roof-panel",
+          "name": "Roof",
+          "parent": "body-shell",
+          "quantity": {"value": 1, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "63111-47050", "source": "catalog"},
+          "catalog_groups": ["63111"],
+          "nodes": ["roof"],
+          "accuracy": "shaped",
+          "missing": ["How much it’s arched: from the published height and one side view"]
+        }
+      ]
+    },
+    {
+      "id": "bumpers",
+      "name": "Bumpers and grille",
+      "catalog_sections": ["5201", "5202", "5301"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "front-bumper-cover",
+          "name": "Front bumper cover",
+          "parent": "bumpers",
+          "quantity": {"value": 1, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "52119-47969", "source": "catalog"},
+          "catalog_groups": ["52119A"],
+          "nodes": ["front-bumper"],
+          "accuracy": "shaped",
+          "missing": ["The sharp folds beside the grille are softer here than on the car"]
+        },
+        {
+          "id": "front-lower-panel",
+          "name": "Shiny black panel around the lower grille, with the plate and the fog lamps",
+          "parent": "bumpers",
+          "quantity": {"value": 1, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "nodes": ["front-lower-panel", "front-lower-grille"],
+          "accuracy": "shaped",
+          "missing": ["Its number: the catalog lists it by a name we didn’t find", "How deep the grille sits"]
+        },
+        {
+          "id": "front-side-slot",
+          "name": "Black slot beside each fog lamp",
+          "parent": "bumpers",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "52127-47060", "source": "catalog"},
+          "catalog_groups": ["52127C", "52128B"],
+          "nodes": ["front-slot-left", "front-slot-right"],
+          "accuracy": "rough",
+          "missing": ["Which of the catalog’s covers it is"]
+        },
+        {
+          "id": "radiator-grille",
+          "name": "Upper grille",
+          "parent": "bumpers",
+          "quantity": {"value": 1, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "53111-47110", "source": "catalog"},
+          "catalog_groups": ["53111"],
+          "nodes": ["grille"],
+          "accuracy": "rough",
+          "missing": ["Its bars and depth, by eye"]
+        },
+        {
+          "id": "rear-bumper-cover",
+          "name": "Rear bumper cover",
+          "parent": "bumpers",
+          "quantity": {"value": 1, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "52159-47912", "source": "catalog"},
+          "catalog_groups": ["52159"],
+          "nodes": ["rear-bumper"],
+          "accuracy": "shaped",
+          "missing": ["Its depth: ± 25 mm"]
+        },
+        {
+          "id": "rear-lower-panel",
+          "name": "Black panel under the rear bumper",
+          "parent": "bumpers",
+          "quantity": {"value": 1, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "nodes": ["rear-lower-panel"],
+          "accuracy": "rough",
+          "missing": ["Its number, and its ribs"]
+        }
+      ]
+    },
+    {
+      "id": "hood-and-fenders",
+      "name": "Hood and front fenders",
+      "catalog_sections": ["5302", "5303"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "hood",
+          "name": "Hood",
+          "parent": "hood-and-fenders",
+          "quantity": {"value": 1, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "53301-47070", "source": "catalog"},
+          "catalog_groups": ["53301"],
+          "sizes": {"width": {"value": 1466, "unit": "mm", "source": "body-photos", "basis": "fitted", "why": "± 30. At its widest, by its shut lines"}},
+          "motion": [
+            {
+              "id": "hood-turn",
+              "node": "hood",
+              "joint": "turn",
+              "axis": {
+                "value": [-1, 0, 0],
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "Nobody publishes where the hinge is. Set back so that the edge clears its neighbor"
+              },
+              "limits": {"min": 0, "max": 42, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye, from how such parts open"}
+            }
+          ],
+          "nodes": ["hood"],
+          "accuracy": "shaped",
+          "missing": ["Its hinges’ place and height: ± 60 mm", "Its inner side is plain"]
+        },
+        {
+          "id": "front-fender",
+          "name": "Front fender",
+          "parent": "hood-and-fenders",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "53802-47080", "source": "catalog"},
+          "catalog_groups": ["53801", "53802"],
+          "nodes": ["front-fender-left", "front-fender-right"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "fuel-lid",
+          "name": "Fuel lid",
+          "parent": "hood-and-fenders",
+          "quantity": {"value": 1, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "77350-47040", "source": "catalog"},
+          "catalog_groups": ["77350"],
+          "motion": [
+            {
+              "id": "fuel-lid-turn",
+              "node": "fuel-lid",
+              "joint": "turn",
+              "axis": {"value": [0, -1, 0], "source": "reasoning", "basis": "estimated", "why": "The hinge is at its front edge: a crash lab's photo of an open one"},
+              "limits": {"min": 0, "max": 80, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye, from how such parts open"}
+            }
+          ],
+          "nodes": ["fuel-lid"],
+          "accuracy": "shaped",
+          "missing": ["Its hinge arm"]
+        }
+      ]
+    },
     {
       "id": "cowl",
       "name": "Cowl and windshield",
@@ -194,11 +375,188 @@
           "removal": {"out": [0, -0.05, 0], "how": "It stays on the tray, held by four plastic clips.", "source": "photos"},
           "nodes": ["cowl-tray-insulator"],
           "accuracy": "rough"
+        },
+        {
+          "id": "windshield",
+          "name": "Windshield",
+          "parent": "cowl",
+          "quantity": {"value": 1, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "56101-4F910", "source": "catalog"},
+          "catalog_groups": ["56111"],
+          "nodes": ["windshield"],
+          "accuracy": "shaped",
+          "missing": ["How much it’s arched: ± 15 mm in its middle"]
         }
       ]
     },
-    {"id": "quarter-windows", "name": "Fixed side windows", "catalog_sections": ["6103"], "status": "skeleton"},
-    {"id": "mouldings", "name": "Mouldings and emblems", "catalog_sections": ["7501", "7502", "7503", "7504"], "status": "skeleton"},
-    {"id": "mudguards-and-spoiler", "name": "Mudguards and spoiler", "catalog_sections": ["7601"], "status": "skeleton"}
+    {
+      "id": "quarter-windows",
+      "name": "Fixed side windows",
+      "catalog_sections": ["6103"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "front-side-pane",
+          "name": "Small fixed pane in front of the front door",
+          "parent": "quarter-windows",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "62120-47040", "source": "catalog"},
+          "catalog_groups": ["62110A", "62120B"],
+          "nodes": ["front-pane-left", "front-pane-right"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "front-side-pane-frame",
+          "name": "Black frame of that pane",
+          "parent": "quarter-windows",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "nodes": ["front-pane-frame-left", "front-pane-frame-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "quarter-window",
+          "name": "Rear side window",
+          "parent": "quarter-windows",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "62720-47080", "source": "catalog"},
+          "catalog_groups": ["62710A", "62720A"],
+          "nodes": ["quarter-window-left", "quarter-window-right"],
+          "accuracy": "shaped"
+        }
+      ]
+    },
+    {
+      "id": "mouldings",
+      "name": "Mouldings and emblems",
+      "catalog_sections": ["7501", "7502", "7503", "7504"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "roof-molding",
+          "name": "Black strip along the roof’s edge",
+          "parent": "mouldings",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "75556-47050", "source": "catalog"},
+          "catalog_groups": ["75555D", "75556C"],
+          "nodes": ["roof-molding-left", "roof-molding-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "front-door-belt-molding",
+          "name": "Strip below the front door’s window",
+          "parent": "mouldings",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "75720-47031", "source": "catalog"},
+          "catalog_groups": ["75710", "75720"],
+          "nodes": ["front-door-belt-molding-left", "front-door-belt-molding-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "rear-door-belt-molding",
+          "name": "Strip below the rear door’s window",
+          "parent": "mouldings",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "75740-47031", "source": "catalog"},
+          "catalog_groups": ["75730", "75740"],
+          "nodes": ["rear-door-belt-molding-left", "rear-door-belt-molding-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "front-emblem",
+          "name": "Emblem in the nose",
+          "parent": "mouldings",
+          "quantity": {"value": 1, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "53141-33140", "source": "catalog"},
+          "catalog_groups": ["75301A"],
+          "nodes": ["front-emblem"],
+          "accuracy": "rough",
+          "missing": ["The radar behind it"]
+        },
+        {
+          "id": "rear-emblem",
+          "name": "Emblem on the tailgate",
+          "parent": "mouldings",
+          "quantity": {"value": 1, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "75310-47020", "source": "catalog"},
+          "catalog_groups": ["75431A"],
+          "nodes": ["rear-emblem"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "hybrid-badge",
+          "name": "Badge on the front fender, drawn blank",
+          "parent": "mouldings",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "75374-47061", "source": "catalog"},
+          "catalog_groups": ["75374"],
+          "nodes": ["hybrid-badge-left", "hybrid-badge-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "tailgate-badge",
+          "name": "Badges on the tailgate, drawn blank",
+          "parent": "mouldings",
+          "quantity": {"value": 3, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "catalog_groups": ["75441E", "75442A"],
+          "nodes": ["name-badge-left", "name-badge-right", "hybrid-synergy-badge"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "tailgate-garnish",
+          "name": "Painted bar over the rear plate",
+          "parent": "mouldings",
+          "quantity": {"value": 1, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "76801-47140-C0", "source": "catalog"},
+          "catalog_groups": ["76801"],
+          "nodes": ["tailgate-garnish"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "license-plate",
+          "name": "License plate, blank",
+          "parent": "mouldings",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "sizes": {
+            "width": {"value": 520, "unit": "mm", "source": "reasoning", "basis": "standard", "why": "The European size"},
+            "height": {"value": 110, "unit": "mm", "source": "reasoning", "basis": "standard", "why": "The European size"}
+          },
+          "nodes": ["front-plate", "rear-plate"],
+          "accuracy": "sized"
+        }
+      ]
+    },
+    {
+      "id": "mudguards-and-spoiler",
+      "name": "Mudguards and spoiler",
+      "catalog_sections": ["7601"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "roof-spoiler",
+          "name": "Spoiler over the rear window",
+          "parent": "mudguards-and-spoiler",
+          "quantity": {"value": 1, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "76085-47911-C1", "source": "catalog"},
+          "catalog_groups": ["76085"],
+          "nodes": ["spoiler"],
+          "accuracy": "rough",
+          "missing": ["Its shape between its edges is by eye"]
+        }
+      ]
+    }
   ]
 }

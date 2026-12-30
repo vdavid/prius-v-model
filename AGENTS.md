@@ -4,6 +4,7 @@ A parts list and a 3D model of a 2019 Toyota Prius Plus (ZVW40, seven seats, lit
 
 - `parts/`: our list. System > assembly > part, with sources, sizes, motion, and how each comes off. [docs/format.md](docs/format.md)
 - `assemblies/`, `blender/`: the 3D models and the tools that build them. [docs/modeling.md](docs/modeling.md)
+- `assemblies/body/shape.py`: the car's outer skins and all gaps as lines. **Start from it for whatever touches the outside.** [assemblies/body/CLAUDE.md](assemblies/body/CLAUDE.md)
 - `materials/`: every material by name, and the light to show them in. Pick from [the board](renders/materials.webp). [materials/CLAUDE.md](materials/CLAUDE.md)
 - `frame/`, `cmd/frame`: where the big things sit in the car, each with its error. **Place assemblies by it.** [frame/CLAUDE.md](frame/CLAUDE.md)
 - `factory/`, `cmd/factory`: shapes from part numbers, and places from what parts touch. [docs/factory.md](docs/factory.md)

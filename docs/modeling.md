@@ -55,8 +55,26 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 - **Let Blender do**: beveled boxes, triangulating any outline with holes, normals per corner, the tree of nodes with shared meshes, and the glTF export.
 - **Our own math is better for**: pressed sheets (`sheet`: points only where the metal bends), cables, hoses, and turned parts (`tube`, `loft`, `lathe`). A subdivided mesh from Blender would spend triangles on flat steel too.
 - **Castings**: Blender's voxel remesh does what we can't, in `kit.cast`. Its edges are off by 1 to 2 mm, so draw machined faces, seats, and threads separately, with `revolve` and `fastener`.
-- **Never tried yet**: smoothing curved panels. Painted body panels, which must meet in smooth reflections, are different work from this. Try one panel before planning on it.
+- **Painted panels: neither. Fit a skin, then cut panels out of it.** See "Smooth panels" below.
 - **Never save a .blend by hand.** The script is the model, and it must give the same bytes every time.
+
+## Smooth panels
+
+Black paint shows a dent of 1 mm. We tried two ways on the hood, and judged them by stripes that the surface mirrors (`zebra: true` in a shot):
+
+- **Blender's subdivision surface** on a cage of 7 x 7 points from the panel's edges: smooth, but it rounds off corners and misses its own edges by up to 13 mm, its stripes swirl near corners, and two panels made this way don't meet in one curve.
+- **A fitted skin: this one.** One B-spline surface with a knot every 14 mm, which passes near all known lines and changes its curvature as little as possible (`assemblies/body/fit/surface.py`, 3 seconds). It hits the hood's edges within 0.4 mm, and its stripes flow. Fenders, doors, and bumpers are cut out of one skin, so a reflection runs across the gaps.
+
+What makes it work:
+
+- **Give each line its error in depth** (`depth_error`). A line that all photos see from the same side is sharp across and off by 2 cm in depth. Taken at its word, it dents the skin.
+- **Too stiff misses the lines, too soft ripples.** Look at the zebra from two corners, and take the stiffest one whose edges still lie on the photos.
+- **Then move the lines onto the skin along the cameras' view** (`laid`), or gaps shift by as much as the skin is off.
+- **A fold** is a line where bending costs nothing (`crease`).
+- **Normals come from the formula** (`blender/skin.py`), never from triangles, and need 12 bits in the file: 8 show as steps. `pack.mjs` does that for paint and glass.
+- `panel()` in `blender/skin.py` cuts a piece with even gaps, rolled edges, and a folded hem. `press` and `dent` make bowls and recesses in it.
+- **`blender/sweep.py`** opens doors and lids and finds what they cut through. `clash.py` can't: a sheet has no inside. **Look at the first two degrees**: a door's edge hits its neighbor there, when its folded hem is deeper than the door has moved out.
+- **Blender can't do class-A surfacing by hand, but it isn't needed**: it only draws what the fit made.
 
 ## Size: no budgets
 

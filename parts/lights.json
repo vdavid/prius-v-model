@@ -2,9 +2,219 @@
   "id": "lights",
   "name": "Lights",
   "assemblies": [
-    {"id": "front-lights", "name": "Front lights", "catalog_sections": ["8101", "8102", "8103", "8119"], "status": "skeleton"},
-    {"id": "rear-lights", "name": "Rear lights", "catalog_sections": ["8111", "8113", "8115", "8117"], "status": "skeleton"},
-    {"id": "side-lights", "name": "Side lights", "catalog_sections": ["8106"], "status": "skeleton"},
+    {
+      "id": "front-lights",
+      "name": "Front lights",
+      "catalog_sections": ["8101", "8102", "8103", "8119"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "headlamp",
+          "name": "Headlamp: its clear cover",
+          "parent": "front-lights",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "81070-47680", "source": "catalog"},
+          "catalog_groups": ["81135", "81175"],
+          "nodes": ["headlamp-cover-left", "headlamp-cover-right"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "headlamp-housing",
+          "name": "Dark housing of the headlamp",
+          "parent": "headlamp",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "nodes": ["headlamp-housing-left", "headlamp-housing-right"],
+          "accuracy": "show"
+        },
+        {
+          "id": "headlamp-projector",
+          "name": "Round lens of the headlamp, for low and high beam",
+          "parent": "headlamp",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "nodes": ["headlamp-projector-left", "headlamp-projector-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "headlamp-light-guide",
+          "name": "Light strip along the headlamp’s upper edge",
+          "parent": "headlamp",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "nodes": ["headlamp-light-guide-left", "headlamp-light-guide-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "headlamp-reflector",
+          "name": "Chromed shells in the headlamp",
+          "parent": "headlamp",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "nodes": ["headlamp-reflector-left", "headlamp-reflector-right"],
+          "accuracy": "show"
+        },
+        {
+          "id": "front-turn-signal",
+          "name": "Front turn signal in the headlamp",
+          "parent": "headlamp",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "nodes": ["front-turn-signal-left", "front-turn-signal-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "front-fog-lamp",
+          "name": "Front fog lamp: its glass",
+          "parent": "front-lights",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "81220-47010", "source": "catalog"},
+          "catalog_groups": ["81210A", "81220", "81211C", "81221C"],
+          "sizes": {"diameter": {"value": 78, "unit": "mm", "source": "body-photos", "basis": "fitted", "why": "± 5"}},
+          "nodes": ["front-fog-lamp-left", "front-fog-lamp-right"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "front-fog-lamp-reflector",
+          "name": "Bowl of the front fog lamp",
+          "parent": "front-fog-lamp",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "nodes": ["front-fog-lamp-inside-left", "front-fog-lamp-inside-right"],
+          "accuracy": "show"
+        },
+        {
+          "id": "daytime-lamp",
+          "name": "LED strip in the slot beside the fog lamp: its cover",
+          "parent": "front-lights",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "81440-47050", "source": "catalog"},
+          "catalog_groups": ["81430C", "81440B"],
+          "nodes": ["daytime-lamp-cover-left", "daytime-lamp-cover-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "daytime-lamp-leds",
+          "name": "Its five LEDs",
+          "parent": "daytime-lamp",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "nodes": ["daytime-lamp-left", "daytime-lamp-right"],
+          "accuracy": "show"
+        }
+      ]
+    },
+    {
+      "id": "rear-lights",
+      "name": "Rear lights",
+      "catalog_sections": ["8111", "8113", "8115", "8117"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "tail-lamp",
+          "name": "Tail lamp: its red upper field",
+          "parent": "rear-lights",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "81561-47262", "source": "catalog"},
+          "catalog_groups": ["81551D", "81561D"],
+          "nodes": ["tail-lamp-red-cover-left", "tail-lamp-red-cover-right"],
+          "accuracy": "shaped",
+          "missing": ["Its depth: ± 25 mm"]
+        },
+        {
+          "id": "tail-lamp-clear-field",
+          "name": "The clear lower field of the tail lamp",
+          "parent": "tail-lamp",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "nodes": ["tail-lamp-clear-cover-left", "tail-lamp-clear-cover-right"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "tail-lamp-inside",
+          "name": "What’s behind the tail lamp’s cover",
+          "parent": "tail-lamp",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "nodes": ["tail-lamp-inside-left", "tail-lamp-inside-right"],
+          "accuracy": "show"
+        },
+        {
+          "id": "rear-fog-lamp",
+          "name": "Rear fog lamp, on the left only",
+          "parent": "tail-lamp",
+          "quantity": {"value": 1, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "nodes": ["rear-fog-lamp"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "reversing-lamp",
+          "name": "Reversing lamp, on the right only",
+          "parent": "tail-lamp",
+          "quantity": {"value": 1, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "nodes": ["reversing-lamp"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "high-stop-lamp",
+          "name": "Stop lamp in the spoiler",
+          "parent": "rear-lights",
+          "quantity": {"value": 1, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "81570-47051", "source": "catalog"},
+          "catalog_groups": ["81570"],
+          "nodes": ["high-stop-lamp"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "rear-reflector",
+          "name": "Red reflector in the rear bumper",
+          "parent": "rear-lights",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "81920-47010", "source": "catalog"},
+          "catalog_groups": ["81910", "81920"],
+          "nodes": ["rear-reflector-left", "rear-reflector-right"],
+          "accuracy": "shaped"
+        },
+        {
+          "id": "license-plate-lamp",
+          "name": "Lamps over the rear plate",
+          "parent": "rear-lights",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "catalog_groups": ["81271"],
+          "nodes": ["license-plate-lamps"],
+          "accuracy": "rough",
+          "missing": ["Their places, by eye"]
+        }
+      ]
+    },
+    {
+      "id": "side-lights",
+      "name": "Side lights",
+      "catalog_sections": ["8106"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "mirror-turn-signal",
+          "name": "Turn signal in the door mirror",
+          "parent": "side-lights",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "81740-52040", "source": "catalog"},
+          "catalog_groups": ["81730", "81740"],
+          "nodes": ["mirror-turn-signal-left", "mirror-turn-signal-right"],
+          "accuracy": "rough"
+        }
+      ]
+    },
     {"id": "cabin-lights", "name": "Cabin lights", "catalog_sections": ["8121"], "status": "skeleton"}
   ]
 }

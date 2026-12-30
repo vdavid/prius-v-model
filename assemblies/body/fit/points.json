@@ -1,0 +1,1161 @@
+{
+ "points": {
+  "hub-front": [
+   855,
+   326,
+   1390,
+   25,
+   6,
+   3
+  ],
+  "hub-rear": [
+   857,
+   326,
+   -1390,
+   25,
+   6,
+   3
+  ],
+  "hood-cowl": [
+   700,
+   1000,
+   1230
+  ],
+  "hood-lamp": [
+   730,
+   850,
+   1700
+  ],
+  "hood-front": [
+   640,
+   820,
+   1880
+  ],
+  "lamp-tip": [
+   450,
+   740,
+   2130
+  ],
+  "lamp-rear": [
+   800,
+   850,
+   1650
+  ],
+  "lamp-low": [
+   800,
+   680,
+   1880
+  ],
+  "grille-corner": [
+   400,
+   720,
+   2180
+  ],
+  "emblem": [
+   0,
+   720,
+   2280
+  ],
+  "emblem-rear": [
+   0,
+   980,
+   -2200
+  ],
+  "windshield-top": [
+   600,
+   1420,
+   420
+  ],
+  "pane-tip": [
+   800,
+   970,
+   1150
+  ],
+  "door-belt-front": [
+   820,
+   990,
+   900
+  ],
+  "door-low-front": [
+   850,
+   340,
+   930
+  ],
+  "door-low-mid": [
+   860,
+   350,
+   -130
+  ],
+  "door-belt-mid": [
+   840,
+   1050,
+   -130
+  ],
+  "door-belt-rear": [
+   820,
+   1090,
+   -1180
+  ],
+  "quarter-tip": [
+   740,
+   1330,
+   -1750
+  ],
+  "handle-front": [
+   880,
+   900,
+   -120
+  ],
+  "handle-rear": [
+   880,
+   950,
+   -1200
+  ],
+  "taillamp-tip": [
+   800,
+   1050,
+   -1900
+  ],
+  "taillamp-top": [
+   720,
+   1170,
+   -2020
+  ],
+  "taillamp-low": [
+   790,
+   860,
+   -2040,
+   25,
+   300,
+   300
+  ],
+  "tailgate-low": [
+   600,
+   650,
+   -2250
+  ],
+  "fog": [
+   620,
+   420,
+   2150
+  ],
+  "drl-low": [
+   780,
+   350,
+   2050
+  ],
+  "drl-top": [
+   720,
+   650,
+   2080
+  ],
+  "mask-low": [
+   560,
+   250,
+   2180
+  ],
+  "bumper-arch": [
+   882,
+   650,
+   1600,
+   8,
+   300,
+   300
+  ],
+  "quarter-arch": [
+   868,
+   700,
+   -1650,
+   12,
+   300,
+   300
+  ],
+  "reflector-top": [
+   790,
+   630,
+   -2190,
+   25,
+   300,
+   300
+  ],
+  "reflector-low": [
+   790,
+   457,
+   -2190,
+   25,
+   300,
+   300
+  ],
+  "glass-lamp": [
+   680,
+   1100,
+   -2080
+  ],
+  "glass-kink": [
+   380,
+   1050,
+   -2150
+  ],
+  "garnish-low": [
+   350,
+   900,
+   -2240
+  ],
+  "taillamp-foot": [
+   700,
+   820,
+   -2150
+  ]
+ },
+ "photos": {
+  "wm-2016": {
+   "file": "wm-2016-toyota-prius-icon-cvt-1-8.jpg",
+   "size": [
+    4460,
+    2468
+   ],
+   "crop": [
+    0,
+    150,
+    2.23
+   ],
+   "eye": [
+    3500,
+    1900,
+    6500
+   ],
+   "at": [
+    300,
+    700,
+    300
+   ],
+   "lens": 1.57,
+   "lens_pull": 0.5,
+   "points": {
+    "hub-front": [
+     1057,
+     801
+    ],
+    "hub-rear": [
+     1832,
+     595
+    ],
+    "hood-lamp": [
+     858,
+     437
+    ],
+    "hood-front": [
+     675,
+     514
+    ],
+    "lamp-tip": [
+     530,
+     563
+    ],
+    "lamp-rear": [
+     935,
+     445
+    ],
+    "lamp-low": [
+     868,
+     572
+    ],
+    "emblem": [
+     273,
+     560
+    ],
+    "windshield-top": [
+     1284,
+     95
+    ],
+    "pane-tip": [
+     1101,
+     377
+    ],
+    "door-low-front": [
+     1237,
+     778
+    ],
+    "door-low-mid": [
+     1543,
+     682
+    ],
+    "door-belt-mid": [
+     1528,
+     277
+    ],
+    "door-belt-rear": [
+     1778,
+     218
+    ],
+    "quarter-tip": [
+     1834,
+     115
+    ],
+    "handle-front": [
+     1545,
+     375
+    ],
+    "handle-rear": [
+     1803,
+     308
+    ],
+    "fog": [
+     537,
+     840
+    ],
+    "drl-low": [
+     800,
+     866
+    ],
+    "drl-top": [
+     722,
+     640
+    ],
+    "mask-low": [
+     620,
+     925
+    ],
+    "bumper-arch": [
+     992,
+     613
+    ],
+    "hood-cowl": [
+     1003,
+     333
+    ]
+   }
+  },
+  "wm-2017-front": {
+   "file": "wm-2017-toyota-prius-excel--cvt-1-8-front.jpg",
+   "size": [
+    4340,
+    1969
+   ],
+   "crop": [
+    100,
+    200,
+    2.1
+   ],
+   "side": -1,
+   "eye": [
+    -5500,
+    1500,
+    5000
+   ],
+   "at": [
+    0,
+    700,
+    100
+   ],
+   "lens": 1.54,
+   "lens_pull": 0.5,
+   "points": {
+    "hub-front": [
+     1128,
+     641
+    ],
+    "hub-rear": [
+     213,
+     578
+    ],
+    "hood-lamp": [
+     1312,
+     337
+    ],
+    "hood-front": [
+     1470,
+     396
+    ],
+    "lamp-tip": [
+     1575,
+     434
+    ],
+    "lamp-rear": [
+     1253,
+     343
+    ],
+    "lamp-low": [
+     1311,
+     436
+    ],
+    "emblem": [
+     1774,
+     456
+    ],
+    "windshield-top": [
+     893,
+     80
+    ],
+    "pane-tip": [
+     1090,
+     300
+    ],
+    "door-belt-front": [
+     988,
+     292
+    ],
+    "door-low-front": [
+     945,
+     653
+    ],
+    "door-low-mid": [
+     593,
+     620
+    ],
+    "door-belt-mid": [
+     624,
+     247
+    ],
+    "door-belt-rear": [
+     305,
+     205
+    ],
+    "quarter-tip": [
+     208,
+     110
+    ],
+    "handle-front": [
+     613,
+     332
+    ],
+    "handle-rear": [
+     276,
+     293
+    ],
+    "fog": [
+     1571,
+     646
+    ],
+    "drl-low": [
+     1368,
+     663
+    ],
+    "drl-top": [
+     1432,
+     484
+    ],
+    "mask-low": [
+     1504,
+     711
+    ],
+    "bumper-arch": [
+     1205,
+     476
+    ],
+    "grille-corner": [
+     1590,
+     449
+    ]
+   }
+  },
+  "wm-2017-rear": {
+   "file": "wm-2017-toyota-prius-excel--cvt-1-8-rear.jpg",
+   "size": [
+    3787,
+    1825
+   ],
+   "crop": [
+    100,
+    150,
+    1.8435
+   ],
+   "side": -1,
+   "eye": [
+    -5500,
+    1600,
+    -5000
+   ],
+   "at": [
+    0,
+    700,
+    -100
+   ],
+   "lens": 1.54,
+   "lens_pull": 0.5,
+   "points": {
+    "hub-front": [
+     1791,
+     604
+    ],
+    "hub-rear": [
+     939,
+     688
+    ],
+    "door-low-front": [
+     1650,
+     642
+    ],
+    "door-low-mid": [
+     1345,
+     665
+    ],
+    "door-belt-mid": [
+     1310,
+     278
+    ],
+    "door-belt-rear": [
+     940,
+     250
+    ],
+    "quarter-tip": [
+     728,
+     137
+    ],
+    "handle-front": [
+     1358,
+     366
+    ],
+    "handle-rear": [
+     983,
+     348
+    ],
+    "taillamp-tip": [
+     728.8,
+     303.0
+    ],
+    "taillamp-top": [
+     618.8,
+     214.8
+    ],
+    "taillamp-low": [
+     684.3,
+     416.5
+    ],
+    "emblem-rear": [
+     280.3,
+     348.4
+    ],
+    "tailgate-low": [
+     532.8,
+     531.0
+    ],
+    "tailgate-low'": [
+     112.4,
+     541.2
+    ],
+    "quarter-arch": [
+     898,
+     494
+    ],
+    "reflector-top": [
+     624.1311906699214,
+     547.9263628966639
+    ],
+    "reflector-low": [
+     629.0303227556278,
+     642.3459994575535
+    ],
+    "glass-lamp": [
+     577.4,
+     266.4
+    ],
+    "glass-lamp'": [
+     94.6,
+     291.8
+    ],
+    "glass-kink": [
+     466.0,
+     299.9
+    ],
+    "glass-kink'": [
+     146.7,
+     315.0
+    ],
+    "garnish-low": [
+     445.1,
+     376.5
+    ],
+    "garnish-low'": [
+     151.1,
+     391.2
+    ],
+    "taillamp-foot": [
+     574.2,
+     433.0
+    ],
+    "taillamp-foot'": [
+     77.7,
+     454.4
+    ]
+   }
+  },
+  "press-f34": {
+   "file": "press-f34.jpg",
+   "size": [
+    7000,
+    5523
+   ],
+   "crop": [
+    1300,
+    1400,
+    2.05
+   ],
+   "eye": [
+    3500,
+    1000,
+    6500
+   ],
+   "at": [
+    300,
+    700,
+    300
+   ],
+   "lens": 0.9,
+   "lens_pull": 0.5,
+   "points": {
+    "hub-front": [
+     1143,
+     892
+    ],
+    "hub-rear": [
+     1811,
+     814
+    ],
+    "hood-lamp": [
+     985,
+     540
+    ],
+    "hood-front": [
+     820,
+     600
+    ],
+    "lamp-tip": [
+     683,
+     643
+    ],
+    "lamp-rear": [
+     1053,
+     548
+    ],
+    "lamp-low": [
+     998,
+     655
+    ],
+    "grille-corner": [
+     662,
+     656
+    ],
+    "emblem": [
+     430,
+     656
+    ],
+    "windshield-top": [
+     1335,
+     291
+    ],
+    "pane-tip": [
+     1191,
+     517
+    ],
+    "door-belt-front": [
+     1277,
+     513
+    ],
+    "door-low-front": [
+     1309,
+     910
+    ],
+    "door-low-mid": [
+     1563,
+     866
+    ],
+    "door-belt-mid": [
+     1550,
+     482
+    ],
+    "door-belt-rear": [
+     1757,
+     465
+    ],
+    "quarter-tip": [
+     1797,
+     392
+    ],
+    "handle-front": [
+     1568,
+     573
+    ],
+    "handle-rear": [
+     1784,
+     549
+    ],
+    "fog": [
+     693,
+     895
+    ],
+    "fog'": [
+     236,
+     858
+    ],
+    "drl-low": [
+     937,
+     926
+    ],
+    "drl-top": [
+     870,
+     706
+    ],
+    "mask-low": [
+     777,
+     978
+    ],
+    "bumper-arch": [
+     1107,
+     708
+    ],
+    "hood-cowl": [
+     1107,
+     463
+    ]
+   }
+  },
+  "press-r34": {
+   "file": "press-r34.jpg",
+   "size": [
+    7000,
+    5522
+   ],
+   "crop": [
+    1300,
+    1100,
+    2.05
+   ],
+   "eye": [
+    4500,
+    1200,
+    -6500
+   ],
+   "at": [
+    300,
+    700,
+    -300
+   ],
+   "lens": 0.9,
+   "lens_pull": 0.5,
+   "points": {
+    "hub-front": [
+     319,
+     995
+    ],
+    "hub-rear": [
+     995,
+     1121
+    ],
+    "door-low-front": [
+     415,
+     1038
+    ],
+    "door-low-mid": [
+     650,
+     1079
+    ],
+    "door-belt-mid": [
+     671,
+     704
+    ],
+    "door-belt-rear": [
+     988,
+     681
+    ],
+    "quarter-tip": [
+     1194,
+     553
+    ],
+    "handle-front": [
+     627,
+     790
+    ],
+    "handle-rear": [
+     946,
+     778
+    ],
+    "taillamp-tip": [
+     1190.0,
+     734.5
+    ],
+    "taillamp-top": [
+     1301.0,
+     635.8
+    ],
+    "taillamp-low": [
+     1240.4,
+     861.6
+    ],
+    "emblem-rear": [
+     1672.9,
+     760.7
+    ],
+    "tailgate-low": [
+     1400.5,
+     974.7
+    ],
+    "tailgate-low'": [
+     1845.3,
+     939.9
+    ],
+    "quarter-arch": [
+     1025,
+     938
+    ],
+    "reflector-top": [
+     1306.0460195121952,
+     1004.7361268292684
+    ],
+    "reflector-low": [
+     1304.3515414634146,
+     1107.252048780488
+    ],
+    "glass-lamp": [
+     1350.5,
+     689.1
+    ],
+    "glass-lamp'": [
+     1852.9,
+     685.8
+    ],
+    "glass-kink": [
+     1474.6,
+     720.5
+    ],
+    "glass-kink'": [
+     1800.8,
+     715.4
+    ],
+    "garnish-low": [
+     1499.2,
+     803.5
+    ],
+    "garnish-low'": [
+     1804.2,
+     792.9
+    ],
+    "taillamp-foot": [
+     1358.2,
+     877.2
+    ],
+    "taillamp-foot'": [
+     1879.2,
+     848.8
+    ]
+   }
+  },
+  "press-front": {
+   "file": "press-front.jpg",
+   "size": [
+    7000,
+    5522
+   ],
+   "crop": [
+    2100,
+    1100,
+    1.4
+   ],
+   "eye": [
+    0,
+    1400,
+    8000
+   ],
+   "at": [
+    0,
+    800,
+    1500
+   ],
+   "lens": 1.2,
+   "lens_pull": 0.5,
+   "points": {
+    "emblem": [
+     954,
+     1218
+    ],
+    "hood-cowl'": [
+     253,
+     795
+    ],
+    "hood-cowl": [
+     1646,
+     795
+    ],
+    "hood-lamp'": [
+     192,
+     943
+    ],
+    "hood-lamp": [
+     1708,
+     943
+    ],
+    "hood-front'": [
+     275,
+     1075
+    ],
+    "hood-front": [
+     1632,
+     1075
+    ],
+    "lamp-tip'": [
+     440,
+     1166
+    ],
+    "lamp-tip": [
+     1465,
+     1167
+    ],
+    "grille-corner'": [
+     492,
+     1192
+    ],
+    "grille-corner": [
+     1413,
+     1192
+    ],
+    "windshield-top'": [
+     430,
+     476
+    ],
+    "windshield-top": [
+     1462,
+     478
+    ],
+    "drl-top'": [
+     110,
+     1267
+    ],
+    "drl-top": [
+     1795,
+     1267
+    ],
+    "fog'": [
+     337,
+     1622
+    ],
+    "fog": [
+     1574,
+     1622
+    ],
+    "mask-low": [
+     1712.1,
+     1779.3
+    ]
+   }
+  },
+  "brochure-side": {
+   "file": "brochure-side.png",
+   "size": [
+    622,
+    272
+   ],
+   "crop": [
+    0,
+    0,
+    0.3333333333333333
+   ],
+   "side": -1,
+   "eye": [
+    -30000,
+    900,
+    0
+   ],
+   "at": [
+    0,
+    800,
+    0
+   ],
+   "lens": 6,
+   "lens_pull": 0.5,
+   "sure": 0.4,
+   "points": {
+    "hub-front": [
+     1427,
+     607
+    ],
+    "hub-rear": [
+     385,
+     607
+    ],
+    "door-low-front": [
+     1240,
+     632
+    ],
+    "door-low-mid": [
+     858,
+     625
+    ],
+    "door-belt-mid": [
+     850,
+     338
+    ],
+    "door-belt-rear": [
+     443,
+     312
+    ],
+    "quarter-tip": [
+     275,
+     232
+    ],
+    "handle-front": [
+     868,
+     401
+    ],
+    "handle-rear": [
+     450,
+     378
+    ],
+    "taillamp-tip": [
+     213,
+     328
+    ],
+    "taillamp-top": [
+     155,
+     285
+    ],
+    "pane-tip": [
+     1350,
+     367
+    ],
+    "lamp-rear": [
+     1510,
+     395
+    ],
+    "lamp-low": [
+     1582,
+     452
+    ],
+    "lamp-tip": [
+     1683,
+     463
+    ]
+   }
+  },
+  "nhtsa-right": {
+   "file": "nh-v08106P012.jpg",
+   "size": [
+    1600,
+    1200
+   ],
+   "crop": [
+    80,
+    350,
+    0.725
+   ],
+   "side": -1,
+   "eye": [
+    -9000,
+    1200,
+    0
+   ],
+   "at": [
+    0,
+    700,
+    0
+   ],
+   "lens": 1.8,
+   "lens_pull": 0.5,
+   "points": {
+    "hub-front": [
+     1598,
+     599
+    ],
+    "hub-rear": [
+     396,
+     602
+    ],
+    "door-low-front": [
+     1402,
+     613
+    ],
+    "door-low-mid": [
+     936,
+     613
+    ],
+    "door-belt-mid": [
+     932,
+     270
+    ],
+    "door-belt-rear": [
+     455,
+     245
+    ],
+    "quarter-tip": [
+     270,
+     148
+    ],
+    "handle-front": [
+     955,
+     352
+    ],
+    "handle-rear": [
+     463,
+     326
+    ],
+    "pane-tip": [
+     1506,
+     310
+    ],
+    "door-belt-front": [
+     1393,
+     298
+    ]
+   }
+  },
+  "nhtsa-rear": {
+   "file": "nh-v08108P011.jpg",
+   "size": [
+    1600,
+    1200
+   ],
+   "crop": [
+    200,
+    150,
+    0.75
+   ],
+   "eye": [
+    0,
+    1300,
+    -7500
+   ],
+   "at": [
+    0,
+    800,
+    -2000
+   ],
+   "lens": 2,
+   "lens_pull": 0.5,
+   "points": {
+    "glass-lamp": [
+     247,
+     381
+    ],
+    "glass-lamp'": [
+     1343,
+     380
+    ],
+    "glass-kink": [
+     422,
+     430
+    ],
+    "glass-kink'": [
+     1155,
+     434
+    ],
+    "garnish-low": [
+     450,
+     548
+    ],
+    "garnish-low'": [
+     1140,
+     554
+    ],
+    "tailgate-low": [
+     290,
+     795,
+     0.5
+    ],
+    "tailgate-low'": [
+     1298,
+     797,
+     0.5
+    ]
+   }
+  }
+ }
+}

@@ -2,10 +2,265 @@
   "id": "doors",
   "name": "Doors",
   "assemblies": [
-    {"id": "front-doors", "name": "Front doors", "catalog_sections": ["6701", "6703", "6704"], "status": "skeleton"},
-    {"id": "rear-doors", "name": "Rear doors", "catalog_sections": ["6705", "6706", "6707"], "status": "skeleton"},
-    {"id": "tailgate", "name": "Tailgate", "catalog_sections": ["6708", "6709"], "status": "skeleton"},
+    {
+      "id": "front-doors",
+      "name": "Front doors",
+      "catalog_sections": ["6701", "6703", "6704"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "front-door",
+          "name": "Front door",
+          "parent": "front-doors",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "67002-47111", "source": "catalog"},
+          "catalog_groups": ["67001", "67002"],
+          "motion": [
+            {
+              "id": "front-door-turn",
+              "nodes": ["front-door-left", "front-door-right"],
+              "joint": "turn",
+              "axis": {
+                "value": [0, -1, 0],
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "Nobody publishes where the hinge is. Set back so that the edge clears its neighbor"
+              },
+              "limits": {"min": 0, "max": 58, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye, from how such parts open"}
+            }
+          ],
+          "nodes": ["front-door-left", "front-door-right"],
+          "accuracy": "shaped",
+          "missing": ["Its hinges: ± 30 mm", "No lock, check strap, or lining"]
+        },
+        {
+          "id": "front-door-window",
+          "name": "Window of the front door",
+          "parent": "front-door",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "68102-47120", "source": "catalog"},
+          "catalog_groups": ["68101", "68102"],
+          "motion": [
+            {
+              "id": "front-door-window-turn",
+              "nodes": ["front-door-window-left", "front-door-window-right"],
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "It slides in its own curve, a drum of about 1.6 m"},
+              "limits": {"min": 0, "max": 14, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye, from how such parts open"}
+            }
+          ],
+          "nodes": ["front-door-window-left", "front-door-window-right"],
+          "accuracy": "shaped",
+          "missing": ["Its curve: up to 12 mm off the door’s skin"]
+        },
+        {
+          "id": "front-door-handle",
+          "name": "Outer handle of the front door",
+          "parent": "front-door",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "69210-74030-C2", "source": "catalog"},
+          "catalog_groups": ["69210", "69220"],
+          "motion": [
+            {
+              "id": "front-door-handle-turn",
+              "nodes": ["front-door-handle-left", "front-door-handle-right"],
+              "joint": "turn",
+              "axis": {"value": [0, -1, 0], "source": "reasoning", "basis": "estimated", "why": "It pulls out at its rear end"},
+              "limits": {"min": 0, "max": 12, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye, from how such parts open"}
+            }
+          ],
+          "nodes": ["front-door-handle-left", "front-door-handle-right"],
+          "accuracy": "shaped",
+          "missing": ["Its lock cover isn’t a piece of its own"]
+        }
+      ]
+    },
+    {
+      "id": "rear-doors",
+      "name": "Rear doors",
+      "catalog_sections": ["6705", "6706", "6707"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "rear-door",
+          "name": "Rear door",
+          "parent": "rear-doors",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "67004-47180", "source": "catalog"},
+          "catalog_groups": ["67003", "67004"],
+          "motion": [
+            {
+              "id": "rear-door-turn",
+              "nodes": ["rear-door-left", "rear-door-right"],
+              "joint": "turn",
+              "axis": {
+                "value": [0, -1, 0],
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "Nobody publishes where the hinge is. Set back so that the edge clears its neighbor"
+              },
+              "limits": {"min": 0, "max": 68, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye, from how such parts open"}
+            }
+          ],
+          "nodes": ["rear-door-left", "rear-door-right"],
+          "accuracy": "shaped",
+          "missing": ["Its hinges: ± 30 mm", "No lock, check strap, or lining"]
+        },
+        {
+          "id": "rear-door-window",
+          "name": "Window of the rear door",
+          "parent": "rear-door",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "68104-47090", "source": "catalog"},
+          "catalog_groups": ["68103", "68104"],
+          "motion": [
+            {
+              "id": "rear-door-window-turn",
+              "nodes": ["rear-door-window-left", "rear-door-window-right"],
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "It slides in its own curve, a drum of about 2.7 m"},
+              "limits": {"min": 0, "max": 6, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye, from how such parts open"}
+            }
+          ],
+          "nodes": ["rear-door-window-left", "rear-door-window-right"],
+          "accuracy": "shaped",
+          "missing": ["How far it opens"]
+        },
+        {
+          "id": "rear-door-handle",
+          "name": "Outer handle of the rear door",
+          "parent": "rear-door",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "69211-74020-C2", "source": "catalog"},
+          "catalog_groups": ["69230", "69240"],
+          "motion": [
+            {
+              "id": "rear-door-handle-turn",
+              "nodes": ["rear-door-handle-left", "rear-door-handle-right"],
+              "joint": "turn",
+              "axis": {"value": [0, -1, 0], "source": "reasoning", "basis": "estimated", "why": "It pulls out at its rear end"},
+              "limits": {"min": 0, "max": 12, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye, from how such parts open"}
+            }
+          ],
+          "nodes": ["rear-door-handle-left", "rear-door-handle-right"],
+          "accuracy": "shaped"
+        }
+      ]
+    },
+    {
+      "id": "tailgate",
+      "name": "Tailgate",
+      "catalog_sections": ["6708", "6709"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "tailgate-panel",
+          "name": "Tailgate: its painted part",
+          "parent": "tailgate",
+          "quantity": {"value": 1, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "67005-47470", "source": "catalog"},
+          "catalog_groups": ["67005"],
+          "motion": [
+            {
+              "id": "tailgate-turn",
+              "node": "tailgate",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "Nobody publishes where the hinge is. Set back so that the edge clears its neighbor"},
+              "limits": {"min": 0, "max": 66, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye, from how such parts open"}
+            }
+          ],
+          "nodes": ["tailgate"],
+          "accuracy": "shaped",
+          "missing": ["Its hinges: ± 45 mm", "No gas struts or lock"]
+        },
+        {
+          "id": "rear-window",
+          "name": "Rear window",
+          "parent": "tailgate",
+          "quantity": {"value": 1, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "68105-47200", "source": "catalog"},
+          "catalog_groups": ["68131"],
+          "nodes": ["rear-window"],
+          "accuracy": "shaped"
+        }
+      ]
+    },
     {"id": "lock-cylinders", "name": "Lock cylinders", "catalog_sections": ["6712"], "status": "skeleton"},
-    {"id": "mirrors", "name": "Mirrors", "catalog_sections": ["8701"], "status": "skeleton"}
+    {
+      "id": "mirrors",
+      "name": "Mirrors",
+      "catalog_sections": ["8701"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "door-mirror",
+          "name": "Door mirror",
+          "parent": "mirrors",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "87940-47160", "source": "catalog"},
+          "catalog_groups": ["87910", "87940"],
+          "motion": [
+            {
+              "id": "door-mirror-fold",
+              "nodes": ["mirror-left", "mirror-right"],
+              "joint": "turn",
+              "to": "front-door",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "It folds around its foot"},
+              "limits": {"min": 0, "max": 62, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye, from how such parts open"}
+            }
+          ],
+          "nodes": ["mirror-left", "mirror-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "door-mirror-foot",
+          "name": "Black foot of the door mirror",
+          "parent": "door-mirror",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "nodes": ["mirror-foot-left", "mirror-foot-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "door-mirror-cover",
+          "name": "Painted cover of the door mirror",
+          "parent": "door-mirror",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "87945-74010-C2", "source": "catalog"},
+          "catalog_groups": ["87915", "87945"],
+          "nodes": ["mirror-housing-left", "mirror-housing-right"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "door-mirror-glass",
+          "name": "Mirror glass",
+          "parent": "door-mirror",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "87961-47160", "source": "catalog"},
+          "catalog_groups": ["87931", "87961"],
+          "motion": [
+            {
+              "id": "door-mirror-glass-tilt",
+              "nodes": ["mirror-glass-left", "mirror-glass-right"],
+              "joint": "ball",
+              "limits": {"max": 8, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye, from how such parts open"}
+            }
+          ],
+          "nodes": ["mirror-glass-left", "mirror-glass-right"],
+          "accuracy": "rough"
+        }
+      ]
+    }
   ]
 }

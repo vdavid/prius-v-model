@@ -1,0 +1,198 @@
+"""
+The outside of the car as skins and lines, for every assembly that touches it: panels, glass, lamps, and the shell under them.
+
+`S` has the skins, `L` the lines, and the functions give the outlines of panels as (u, v) on a skin. Left side only: the right one is
+its mirror picture. All of it comes from fit/, so nothing here is drawn by eye unless it says so.
+"""
+import json
+import os
+import sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '../../blender'))
+import skin as sk  # noqa: E402
+
+S = sk.load(os.path.join(HERE, 'fit/skins.npz'))
+with open(os.path.join(HERE, 'fit/laid.json'), encoding='utf8') as file:
+    L = {k: np.array(v) for k, v in json.load(file).items()}
+with open(os.path.join(HERE, 'fit/cameras.json'), encoding='utf8') as file:
+    CAMERAS = json.load(file)['photos']
+ring, hood, glass, roof, gate, mask = (S[k] for k in ('ring', 'hood', 'glass', 'roof', 'gate', 'mask'))
+
+
+def on(name, skin=ring, back=False):
+    uv = skin.onto(L[name])
+    return uv[::-1] if back else uv
+
+
+def cut(line, axis, value, after=False):
+    """The part of a (u, v) line before (or after) it reaches a value."""
+    s = line[:, axis] - value
+    k = int(np.flatnonzero(np.sign(s[:-1]) != np.sign(s[1:]))[0])
+    p = line[k] + (line[k + 1] - line[k]) * s[k] / (s[k] - s[k + 1])
+    return np.vstack([p, line[k + 1 :]]) if after else np.vstack([line[: k + 1], p])
+
+
+def at(z, y, x=850):
+    """A place on the side by how far to the front, and how high."""
+    return ring.onto([[x, y, z]])[0]
+
+
+def level(line, z):
+    """Where a line on the side passes `z`, as (u, v)."""
+    u = at(z, 0)[0]
+    line = line if line[0, 0] < line[-1, 0] else line[::-1]
+    return np.array([u, np.interp(u, line[:, 0], line[:, 1])])
+
+
+def pixels(photo, skin, points, start, corner=(0, 0), scale=1.0, side=1):
+    """Where things in a photo lie on a skin: the photo's pixels, through its fitted camera."""
+    one = CAMERAS[photo]
+    c, size = one['camera'], one['size']
+    yaw, pitch, roll = c[3:6]
+    ahead = np.array([np.sin(yaw) * np.cos(pitch), np.sin(pitch), np.cos(yaw) * np.cos(pitch)])
+    right = np.cross(ahead, [0, 1, 0])
+    right /= np.linalg.norm(right)
+    down = np.cross(ahead, right)
+    r = np.cos(roll) * right + np.sin(roll) * down, -np.sin(roll) * right + np.cos(roll) * down
+    px = (np.asarray(points, float) * scale + corner - np.array(size) / 2) / c[6] / size[0]
+    ways = ahead + px[:, :1] * r[0] + px[:, 1:] * r[1]
+    ways /= np.linalg.norm(ways, axis=1, keepdims=True)
+    return skin.seen(np.array(c[:3]) * 1000 * [side, 1, 1], ways * [side, 1, 1], start)
+
+
+# ---------------------------------------------------------------- The side: where its pieces meet
+
+upper, lower = on('dlo-upper'), on('dlo-lower')
+SEAM = level(upper, 1135), level(on('pillar-a'), 1165)
+BELT_F, BELT_M, BELT_R = on('door-front')[0], on('door-mid')[0], on('door-rear')[-1]
+CORNER_F, CORNER_M = on('door-front')[-1], on('door-mid')[-1]
+BAR_LOW, BAR_TOP = level(lower, 805), level(upper, 728)
+B_TOP, C_TOP = level(upper, -185), level(upper, -1010)
+u_of = lambda z: at(z, 0)[0]
+
+
+def between(line, a, b):
+    """The part of a line between two places on it, by u, from a to b."""
+    lo, hi = sorted((a[0], b[0]))
+    keep = line[(line[:, 0] > lo + 0.5) & (line[:, 0] < hi - 0.5)]
+    keep = keep[np.argsort(keep[:, 0])]
+    return np.vstack([a, keep if a[0] < b[0] else keep[::-1], b])
+
+
+# How the sill's front end and the fender's lower end meet, just behind the wheel.
+FOOT = 318
+ARCH_FOOT = cut(on('arch-front-b'), 1, FOOT)[-1]
+DOOR_FOOT = cut(on('door-front'), 1, FOOT)[-1]
+
+
+def fender():
+    return sk.join(on('hood-side'), on('lamp-back', back=True), on('fender-bumper'), cut(on('arch-front-b'), 1, FOOT), cut(on('door-front'), 1, FOOT)[::-1],
+                   between(lower, BELT_F, lower[0]), between(upper, upper[0], SEAM[0]), [SEAM[1]], between(on('pillar-a'), SEAM[1], on('hood-side')[0]))
+
+
+def door(front):
+    """The painted part, below the windows."""
+    if front:
+        return sk.join(on('door-front'), on('door-sill'), on('door-mid', back=True), between(lower, BELT_M, BELT_F))
+    return sk.join(on('door-mid'), on('door-rear'), between(lower, BELT_R, BELT_M))
+
+
+def frame(front):
+    """The black part around a door's window."""
+    if front:
+        return sk.join(between(lower, BELT_M, BAR_LOW), between(upper, BAR_TOP, B_TOP))
+    return sk.join(between(lower, BELT_R, BELT_M), between(upper, B_TOP, C_TOP))
+
+
+def pane(which):
+    """The outline of a side window that one sees through its frame."""
+    up = lambda z, by: level(upper, z) + [0, -by]
+    low = lambda z, by: level(lower, z) + [0, by]
+    along = lambda line, a, b, by: np.array([level(line, z) + [0, by] for z in np.linspace(a, b, 14)])
+    if which == 'front':
+        return sk.join(along(lower, 775, -66, 16), along(upper, -112, 690, -30))
+    if which == 'rear':
+        return sk.join(along(lower, -232, -1092, 16), [[u_of(-1088), 1300]], along(upper, -968, -262, -30))
+    if which == 'tip':
+        return sk.join(along(lower, 1155, 835, 15), along(upper, 768, 1128, -14))
+    return sk.join(between(lower, level(lower, -1250), lower[-1]), between(upper, upper[-1], level(upper, -1019)))
+
+
+def side():
+    """The one big pressing around the doors: sill, rear quarter, roof edge, and front pillar."""
+    top_u = on('taillamp-front')[0]
+    rear = np.array([ring.onto([p])[0] for p in L['rear-glass-side'][3:]])
+    ditch = ring.onto(DITCH_LINE)
+    spoil = ring.onto([[592, 1441, -1952], [566, 1492, -1868], [549, 1507, -1792]])
+    front, low, back = cut(on('arch-front-b'), 1, FOOT, True), on('sill-low'), on('arch-rear-b')[::-1]
+    low = low[(low[:, 0] > front[-1][0] + 5) & (low[:, 0] < back[0][0] - 5)]
+    return sk.join(front, low, back, on('quarter-bumper', back=True), on('taillamp-front', back=True),
+                   rear, spoil, ditch[::-1], between(on('pillar-a'), on('pillar-a')[0], SEAM[1]), [SEAM[0]],
+                   between(upper, SEAM[0], upper[-1]), between(lower, lower[-1], BELT_R), on('door-rear', back=True), on('door-sill', back=True), cut(on('door-front'), 1, FOOT, True)[::-1])
+
+
+DITCH_LINE = np.array([[637, 1427, 485], [612, 1500, 150], [597, 1540, -250], [588, 1553, -650], [578, 1548, -1100], [562, 1527, -1500], [549, 1505, -1785]])
+
+
+def front_bumper():
+    lamp = on('lamp-upper')
+    k = int(np.argmin(np.linalg.norm(lamp - on('hood-front')[0], axis=1)))
+    return sk.join(on('hood-front', back=True), lamp[k + 1 :], on('lamp-lower'), on('fender-bumper'), on('arch-front-a', back=True), on('bumper-bottom', back=True), on('mask-edge'),
+                   on('grille-lower', back=True), on('grille-upper'))
+
+
+def grille():
+    return sk.join(on('grille-upper', back=True), on('grille-lower'))
+
+
+def slot():
+    out, low, inn = on('slot-outer'), on('drl-outer'), on('drl-inner', back=True)
+    foot = [low[-1] - [4, 9], inn[0] + [4, -9]]
+    return sk.join(out, low[low[:, 1] < out[-1][1] - 4], foot, inn[inn[:, 1] < on('slot-inner')[-1][1] - 4], on('slot-inner', back=True))
+
+
+END = ring.along[-1]
+
+
+def valance():
+    """The black part under the rear bumper: its upper edge, then 150 mm down and a bit in."""
+    top = on('valance')
+    return sk.join(top, [[END, 300], [top[8][0] + 60, 285], [top[0][0] + 12, top[0][1] - 45]])
+
+
+def rear_bumper():
+    foot = on('taillamp-bottom')[-1]
+    inner = np.array([ring.onto([p])[0] for p in L['tailgate-side']])
+    return sk.join(on('quarter-bumper'), on('arch-rear-a'), on('valance')[1:], on('ledge', back=True), inner[::-1][1:], [foot], on('taillamp-bottom', back=True))
+
+
+def hood_line():
+    lamp = hood.onto(L['lamp-upper'])
+    k = int(np.argmin(np.linalg.norm(lamp - on('hood-front', hood)[0], axis=1)))
+    return sk.join(on('hood-front', hood, True), lamp[:k][::-1], on('hood-side', hood, True), on('hood-rear', hood))
+
+
+def tailgate():
+    """The painted part below the glass, down to the bumper."""
+    return sk.join(on('rear-glass-low', gate, True), on('taillamp-inner', gate, True)[int(np.argmin(np.linalg.norm(L['taillamp-inner'][::-1] - L['rear-glass-low'][0], axis=1))) + 1 :], on('tailgate-side', gate), on('tailgate-bottom', gate))
+
+
+def rear_glass():
+    top = L['rear-glass-side'][-1]
+    return sk.join(on('rear-glass-low', gate, True), on('rear-glass-side', gate), [[0, top[1] + 22]])
+
+
+def roof_line():
+    ditch = DITCH_LINE[:, [0, 2]] - [4, 0]
+    front = on('windshield-upper', roof, True) - [0, 8]
+    return sk.join(front, ditch, [[0, -1792]])
+
+
+def windshield():
+    upper = on('windshield-upper', glass, True) + [0, 2]
+    side = on('pillar-a', glass) - [4, 0]
+    side = side[side[:, 1] < 1225]
+    return sk.join([[0, 1335]], np.array([[x, 1335 - 105 * (x / 700) ** 2] for x in np.linspace(80, side[-1][0] - 15, 12)]), side[::-1], upper[::-1])

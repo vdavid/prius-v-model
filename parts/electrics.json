@@ -133,7 +133,26 @@
     {"id": "airbags", "name": "Airbags", "catalog_sections": ["8421"], "status": "skeleton"},
     {"id": "locks-and-alarm", "name": "Wireless locks and alarm", "catalog_sections": ["8420", "8424"], "status": "skeleton"},
     {"id": "driver-aids", "name": "Cameras, parking sensors, and tire pressure", "catalog_sections": ["8417", "8435", "8606", "8617"], "status": "skeleton"},
-    {"id": "radio", "name": "Radio, speakers, and antenna", "catalog_sections": ["8601", "8602", "8604"], "status": "skeleton"},
+    {
+      "id": "radio",
+      "name": "Radio, speakers, and antenna",
+      "catalog_sections": ["8601", "8602", "8604"],
+      "status": "listed",
+      "parts": [
+        {
+          "id": "roof-antenna",
+          "name": "Antenna on the roof: foot and rod",
+          "parent": "radio",
+          "quantity": {"value": 1, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "part_number": {"value": "86309-47050", "source": "catalog"},
+          "catalog_groups": ["86309E"],
+          "nodes": ["antenna"],
+          "accuracy": "rough",
+          "missing": ["Its length: ± 20 mm"]
+        }
+      ]
+    },
     {"id": "horn", "name": "Horn", "catalog_sections": ["8611"], "status": "skeleton"}
   ]
 }
