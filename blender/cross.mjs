@@ -6,6 +6,10 @@
  *   node blender/cross.mjs --with exhaust,body-shell        # these too
  *   node blender/cross.mjs --pose '{ "steering-wheel-turn": 595 }'    # with these joints, and all that follows, moved
  *   node blender/cross.mjs --all                            # also what's meant to touch, with its reason
+ *   node blender/cross.mjs --ours                           # as we drew it all, without the hybrid parts
+ *
+ * **Hybrid parts** (docs/hybrid.md) are in, wherever private/ has them. What touches one is listed when we drew it free, and also where it's
+ * meant to touch, such as a bolt in its hole, when the hybrid goes at least 1 mm deeper than what we drew.
  *
  * The brakes and wheels, and what `--with` names, are neighbors: only what they do to the others is listed.
  *
@@ -13,10 +17,11 @@
  * what the numbers mean. What may touch: `MEANT` in a build.py for pairs within one, overlaps.json for the rest.
  */
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, globSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join } from 'node:path';
 import { follow } from './couplings.mjs';
 import { open } from './gltf.mjs';
+import { Matrix4 } from './matrix.mjs';
 import { motions, poseOf } from './motions.mjs';
 
 const root = join(import.meta.dirname, '..');
@@ -111,8 +116,23 @@ function outward(piece) {
 	return piece;
 }
 
-/** Every piece of these assemblies in the car's millimeters: `{ name, assembly, bolt, points, faces, materials: [{ name, from (in faces) }] }`. The right side's names end in `@right`. */
-export async function solids(names, joints = {}) {
+/** The hybrid parts that private/ has, by node: `{ assembly, nodes, about, files }`. Straight from what fuse.py made, so never older than that. */
+function hybridsOf(names) {
+	const found = new Map();
+	for (const file of globSync(join(root, 'hybrid/parts/*.json'))) {
+		const recipe = JSON.parse(readFileSync(file, 'utf8'));
+		const files = globSync(join(root, 'private/imports/ai-triposg/parts', `${basename(file, '.json')}.*.stl`));
+		const assembly = basename(dirname(recipe.model));
+		if (files.length && names.includes(assembly)) found.set(recipe.nodes[0], { assembly, nodes: recipe.nodes, about: recipe.about ?? recipe.nodes[0], files });
+	}
+	return found;
+}
+
+/**
+ * Every piece of these assemblies in the car's millimeters: `{ name, assembly, bolt, points, faces, materials: [{ name, from (in faces) }] }`. The right
+ * side's names end in `@right`. With `hybrids`, those stand in (`hybrid: true`), and what we drew for them comes along as `drawn: true`.
+ */
+export async function solids(names, joints = {}, { hybrids = false } = {}) {
 	const files = new Map();
 	for (const name of names) files.set(name, await open(join(root, 'assemblies', name, readdirSync(join(root, 'assemblies', name)).find((file) => file.endsWith('.glb')))));
 	const library = (await open(join(root, 'assemblies/hardware/hardware.glb'))).nodes;
@@ -155,6 +175,8 @@ export async function solids(names, joints = {}) {
 	};
 	const out = [];
 	const caches = [new Map(), new Map()];
+	const made = hybrids ? hybridsOf(names) : new Map();
+	const drawn = new Set([...made.values()].flatMap(({ nodes }) => nodes));
 	const read = (mesh, place, into) => {
 		for (const primitive of mesh.listPrimitives()) {
 			const [at, indices, first] = [primitive.getAttribute('POSITION'), primitive.getIndices().getArray(), into.points.length / 3];
@@ -178,7 +200,7 @@ export async function solids(names, joints = {}) {
 		if (line.some((one) => one.getExtras().season === 'winter')) continue;
 		for (const right of [false, true]) {
 			if (right ? !corner || side === 'left' : corner && side === 'right') continue;
-			const piece = { name: right ? `${title}@right` : title, assembly, bolt: !!shape, points: [], faces: [] };
+			const piece = { name: right ? `${title}@right` : title, assembly, bolt: !!shape, ...(drawn.has(title.replace(/^look-/, '')) && { drawn: true }), points: [], faces: [] };
 			if (shape) {
 				// As in factory/attach.mjs: a library part is the same one on both sides.
 				const m = world(node, right, caches[+right]);
@@ -200,19 +222,39 @@ export async function solids(names, joints = {}) {
 			if (piece.faces.length) out.push(outward(piece));
 		}
 	}
+	const { readStl } = made.size ? await import('../hybrid/build.mjs') : {};
+	for (const [name, { assembly, about, files: pieces }] of made) {
+		const node = files.get(assembly).nodes.get(name);
+		// fuse.py counts from the place of `about`, along the car's axes, at rest.
+		const rest = times(Matrix4.invert(node.getWorldMatrix()), [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, ...files.get(assembly).nodes.get(about).getWorldTranslation(), 1]);
+		for (const right of [false, true]) {
+			if (!out.some((one) => one.drawn && one.name.replace(/^look-/, '') === (right ? `${name}@right` : name))) continue;
+			const place = by(times(world(node, right, caches[+right]), rest));
+			const piece = { name: right ? `${name}@right` : name, assembly, bolt: false, hybrid: true, points: [], faces: [], materials: [] };
+			for (const file of pieces) {
+				const { points, index } = readStl(file);
+				const first = piece.points.length / 3;
+				piece.materials.push({ name: basename(file, '.stl').split('.').at(-1), from: piece.faces.length });
+				for (let k = 0; k < points.length; k += 3) piece.points.push(...place(points.subarray(k, k + 3)));
+				for (let k = 0; k < index.length; k += 3) piece.faces.push(first + index[k], first + index[k + (place.flip ? 2 : 1)], first + index[k + (place.flip ? 1 : 2)]);
+			}
+			if (PLACED[assembly]) piece.points = piece.points.map((v, k) => v + PLACED[assembly][k % 3]);
+			out.push(outward(piece));
+		}
+	}
 	return out;
 }
 
 /** Runs cross.py on them. Returns what it says, and its exit code. */
-export async function cross(names, { neighbors = [], pose = {}, args = [] } = {}) {
+export async function cross(names, { neighbors = [], pose = {}, args = [], hybrids = false } = {}) {
 	const folder = join(import.meta.dirname, '.out/cross');
 	mkdirSync(folder, { recursive: true });
-	const pieces = await solids([...names, ...neighbors], pose);
+	const pieces = await solids([...names, ...neighbors], pose, { hybrids });
 	const file = join(folder, `solids-${process.pid}`);
 	writeFileSync(`${file}.json`, JSON.stringify(pieces.map(({ points, faces, solid, ...one }) => ({ ...one, points: points.length, faces: faces.length, solid: solid.length }))));
 	writeFileSync(`${file}.bin`, Buffer.concat(pieces.flatMap(({ points, faces, solid }) => [Buffer.from(new Float32Array(points).buffer), Buffer.from(new Uint32Array(faces).buffer), Buffer.from(new Uint32Array(solid).buffer)])));
 	const { stdout, stderr, status } = spawnSync(process.env.BLENDER ?? '/opt/homebrew/bin/blender', ['-b', '--factory-startup', '--python-exit-code', '1', '-P', join(import.meta.dirname, 'cross.py'), '--', file, ...args, ...(neighbors.length ? ['--neighbors', neighbors.join(',')] : [])], { encoding: 'utf8', maxBuffer: 1e8 });
-	return { status, said: stdout.split('\n').filter((line) => / mm  |overlaps that/.test(line)).join('\n') || stderr };
+	return { status, said: stdout.split('\n').filter((line) => / mm  |overlaps that|^hybrids:/.test(line)).join('\n') || stderr };
 }
 
 if (import.meta.filename === process.argv[1]) {
@@ -220,7 +262,7 @@ if (import.meta.filename === process.argv[1]) {
 	const after = (flag) => (given.includes(flag) ? given[given.indexOf(flag) + 1] : undefined);
 	const split = (flag) => (after(flag) ?? '').split(',').filter(Boolean);
 	const names = [...new Set([...ALL, ...split('--only')])];
-	const { status, said } = await cross(names, { neighbors: [...NEIGHBORS, ...split('--with')].filter((name) => !names.includes(name)), pose: JSON.parse(after('--pose') ?? '{}'), args: [...(after('--only') ? ['--only', after('--only')] : []), ...(given.includes('--all') ? ['--all'] : [])] });
+	const { status, said } = await cross(names, { neighbors: [...NEIGHBORS, ...split('--with')].filter((name) => !names.includes(name)), pose: JSON.parse(after('--pose') ?? '{}'), hybrids: !given.includes('--ours'), args: [...(after('--only') ? ['--only', after('--only')] : []), ...(given.includes('--all') ? ['--all'] : [])] });
 	console.log(said);
 	process.exit(status ?? 1);
 }

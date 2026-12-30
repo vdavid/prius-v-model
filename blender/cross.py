@@ -9,6 +9,8 @@ Whatever is deeper, or not in there, is listed, and then it ends with 1. `--only
 A depth is how far a point of one lies inside the other, in mm, with the place where that's deepest, as (left, up, front). It looks at
 corners, and all over the triangles that cross, every 2 mm, so a thin sheet through a hose counts too. A ray counts skins by which way they look,
 so bodies of several overlapping pieces are solid, and a box with an inner wall is hollow.
+
+A hybrid part stands in for ours. Where it may touch something, it's measured against what we drew: only what goes deeper than that is listed.
 """
 import importlib.util
 import json
@@ -44,6 +46,7 @@ def meant(name):
 class Solid:
     def __init__(self, said, points, faces, solid):
         self.name, self.assembly, self.bolt = said['name'], said['assembly'], said['bolt']
+        self.hybrid, self.drawn = said.get('hybrid', False), said.get('drawn', False)
         self.points = [Vector(p) for p in points.tolist()]
         self.faces = faces.tolist()
         self.tree = BVHTree.FromPolygons(self.points, self.faces)
@@ -116,6 +119,11 @@ def load():
 
 def main():
     solids, said = load()
+    ours = {}
+    for one in solids:
+        if one.drawn:
+            ours.setdefault(one.name.removeprefix('look-'), []).append(one)
+    solids = [one for one in solids if not one.drawn]
     allowed = {name: pairs for name, (pairs, _) in said.items()}
     with open(os.path.join(HERE, 'overlaps.json'), encoding='utf8') as file:
         known = json.load(file)
@@ -132,6 +140,15 @@ def main():
             if name not in neighbors and too_wide((one, other)):
                 allowed[name] = [pair for pair in allowed[name] if pair != (one, other)]
                 found.append((99, f"{name}'s MEANT has ('{one}', '{other}')", 'the whole assembly: name what it touches instead', False))
+
+    def deeper(a, b):
+        """For a pair that may touch, with a hybrid in it: how deep, where, and how deep it was as we drew it. None when it's no deeper."""
+        deep, where = depth(a, b)
+        if deep < LEAST:
+            return None
+        was = max((depth(one, other)[0] for one in (ours[a.name] if a.hybrid else [a]) for other in (ours[b.name] if b.hybrid else [b])), default=0)
+        return (deep, where, was) if deep >= was + LEAST else None
+
     for i, a in enumerate(solids):
         for b in solids[i + 1:]:
             if only and a.assembly not in only and b.assembly not in only:
@@ -141,15 +158,23 @@ def main():
             if any(a.low[k] > b.high[k] or b.low[k] > a.high[k] for k in range(3)):
                 continue
             same = a.assembly == b.assembly
-            if same and (a.bolt or b.bolt or any(fits(pair, a.name, b.name) for pair in allowed[a.assembly])):
-                continue
+            may = same and (a.bolt or b.bolt or any(fits(pair, a.name, b.name) for pair in allowed[a.assembly]))
             # Names are the same nowhere else in the car, so a pair with two names holds between assemblies too.
-            if not same and any(fits(pair, a.name, b.name) for name in (a.assembly, b.assembly) for pair in allowed[name] if all(pair)):
+            may = may or not same and any(fits(pair, a.name, b.name) for name in (a.assembly, b.assembly) for pair in allowed[name] if all(pair))
+            entry = next((one for one in known if fits(one['pair'], a.name, b.name)), None)
+            if a.hybrid or b.hybrid:
+                more = deeper(a, b)
+                if entry and more:
+                    used.add(id(entry))
+                if more and (may or entry):
+                    deep, where, was = more
+                    found.append((deep, f'{a.name} / {b.name}', f'({where.x:.0f}, {where.y:.0f}, {where.z:.0f}), hybrid: {was:.1f} mm as we drew it', False))
+                    continue
+            if may:
                 continue
             deep, where = depth(a, b)
             if deep < LEAST:
                 continue
-            entry = next((one for one in known if fits(one['pair'], a.name, b.name)), None)
             if entry:
                 used.add(id(entry))
             fine = entry and deep <= entry['most'] + 0.5
@@ -163,6 +188,8 @@ def main():
         for one in known:
             if id(one) not in used and all(any(fits((name, ''), s.name, 'x') for s in solids) for name in one['pair']) and not all(any(fits((name, ''), s.name, 'x') for s in solids if s.assembly in neighbors) for name in one['pair']):
                 print(f'    0.0 mm  {one["pair"][0]} / {one["pair"][1]} is in overlaps.json, and they no longer touch')
+    if any(one.hybrid for one in solids):
+        print('hybrids: ' + ', '.join(sorted(one.name for one in solids if one.hybrid)))
     print(f'{len(solids)} pieces, {sum(not one[3] for one in found)} overlaps that nobody explained')
     sys.stdout.flush()
     os._exit(1 if any(not one[3] for one in found) else 0)

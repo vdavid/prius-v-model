@@ -31,5 +31,5 @@ if [ "$what" = add ]; then
 	scp -q "$here/m1/worker.py" "$here/m1/p3run.sh" "$here/m1/p3go.sh" "m1mbp:$far/"
 	ssh m1mbp "cd $far; pgrep -f '[a]i3d/worker.py' >/dev/null || (nohup nice -n 15 venv/bin/python ~/ai3d/worker.py >>worker.log 2>&1 </dev/null &) >/dev/null 2>&1"
 fi
-rsync -a "m1mbp:$far/out/" "$home/raw/"
+rsync -a --exclude 'p3.*' "m1mbp:$far/out/" "$home/raw/"
 ssh m1mbp "cd $far; grep -aE 'DONE|FAILED' worker.log | tail -5; echo waiting: \$(ls queue | tr '\n' ' ')"
