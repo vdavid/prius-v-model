@@ -262,7 +262,7 @@ def throttle():
     x, y, z = THROTTLE
     up = toward(THROTTLE, (0, 1, 0), (1, 0, 0))
     shapes = [
-        lathe(Geo(), ALU, [(0.01, 0), (39, 0), (39, 44), (0.01, 44)], up, 40), lathe(Geo(), ALU, [(0.01, 40), (32, 40), (32, 64), (0.01, 64)], up, 40),
+        lathe(Geo(), ALU, [(0.01, 0), (39, 0), (39, 44), (0.01, 44)], up, 40), lathe(Geo(), ALU, [(0.01, 40), (32, 40), (32, 82), (0.01, 82)], up, 40),
         pillow(Geo(), ALU, up, fillet([(-42, -40), (42, -40), (42, 40), (-42, 40)], 13), 0, 10, edge=0),
         pillow(Geo(), ALU, up, fillet([(-46, -44), (66, -44), (66, -24), (-46, -24)], 8), 2, 52, edge=0),
         pillow(Geo(), ALU, up, fillet([(28, -40), (62, -40), (62, 26), (28, 26)], 12), 6, 46, edge=0),
@@ -270,9 +270,9 @@ def throttle():
     ]
     for a, b in ((-34, -32), (34, -32), (34, 32), (-34, 32)):
         shapes.append(lathe(Geo(), ALU, [(0.01, 0), (8.5, 0), (7.5, 26), (0.01, 26)], up @ I(a, b, 0), 16))
-    cuts = [lathe(Geo(), ALU, [(0.01, -6), (28, -6), (28, 80), (0.01, 80)], up, 40)]
+    cuts = [lathe(Geo(), ALU, [(0.01, -6), (28, -6), (28, 95), (0.01, 95)], up, 40)]
     g = cast(Geo(), ALU, shapes, 7000, cuts, voxel=1.4, soften=3)
-    revolve(g, 'aluminum-machined', [(27.4, 1), (28.4, 1), (28.4, 63), (27.4, 63)], up, 48)
+    revolve(g, 'aluminum-machined', [(27.4, 1), (28.4, 1), (28.4, 81), (27.4, 81)], up, 48)
     face = toward((x, y, z + 44), (0, 0, 1), (1, 0, 0))
     pillow(g, BLACK, face, fillet([(-48, 0), (68, 0), (68, 40), (48, 54), (-30, 54), (-48, 40)], [8, 8, 10, 14, 14, 10]), 0, 15, edge=3)
     revolve(g, BLACK, [(16, 14), (22, 14), (22, 17), (16, 17)], face @ I(-22, 27, 0), 28)
@@ -288,15 +288,18 @@ def throttle():
     return Geo().put(g, Matrix.Translation((x, 0, 0)) @ Matrix.Scale(-1, 4, (1, 0, 0)) @ Matrix.Translation((-x, 0, 0)))
 
 
+PLATE_AT = size(41, 'measured', 'how far the plate is above the manifold\'s face: the middle of a body of 82 mm, which Nissens publishes, by photos')
+
+
 def butterfly():
     """The plate and its shaft. At 0 it's nearly closed, 6 degrees open, as without power."""
     g = Geo()
     x, y, z = THROTTLE
-    middle = Vector((x, y + 26, z))
+    middle = Vector((x, y + PLATE_AT, z))
     a = math.radians(6)
-    place = toward(middle, (0, math.cos(a), math.sin(a)), (1, 0, 0))
+    place = toward(middle, (-math.sin(a), math.cos(a), 0), (0, 0, 1))
     slab(g, 'steel-bare', circle(0, 0, 27.1, 44), 2, place @ I(0, 0, -1), bevel=0.5)
-    lathe(g, 'steel-bare', [(0.01, -31), (4.4, -31), (4.4, 31), (0.01, 31)], toward(middle, (1, 0, 0)), 16)
+    lathe(g, 'steel-bare', [(0.01, -31), (4.4, -31), (4.4, 31), (0.01, 31)], toward(middle, (0, 0, 1)), 16)
     lathe(g, 'steel-zinc-plated', [(3.4, 0), (3.4, 5), (2.4, 5.8)], place, 14)
     return g
 
@@ -554,7 +557,7 @@ def build():
     clamps('crankcase-hose-clamp', root, VENT, 'spring-clamp-9613641901', 8)
 
     part('throttle-body', root, THROTTLE, throttle(), out=[-0.02, 0.03, 0.06])
-    part('throttle-plate', 'throttle-body', (THROTTLE[0], THROTTLE[1] + 26, THROTTLE[2]), butterfly(), moves=True)
+    part('throttle-plate', 'throttle-body', (THROTTLE[0], THROTTLE[1] + PLATE_AT, THROTTLE[2]), butterfly(), moves=True)
     part('intake-manifold', root, (-130, 640, 340), manifold(), out=[0, -0.12, 0.12])
     part('intake-manifold-seal', root, FACE @ Vector((131, 0, 0)), port_seals(), out=[0, -0.1, 0.06])
     f = (0, 0, 1)

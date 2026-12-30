@@ -4018,7 +4018,7 @@
               "node": "throttle-plate",
               "joint": "turn",
               "to": "throttle-body",
-              "axis": {"value": [1, 0, 0], "source": "engine-bay-photos", "basis": "estimated", "why": "Its shaft runs along the engine"},
+              "axis": {"value": [0, 0, 1], "source": "engine-bay-photos", "basis": "estimated", "why": "Its shaft runs into the motor cover, along the car, in three photos of used ones"},
               "limits": {
                 "min": 0,
                 "max": 84,
