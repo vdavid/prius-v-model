@@ -21,7 +21,7 @@ The same engine type is in the 2010 to 2015 Prius (ZVW30) and in this car, so nu
 
 ## What it means for the motion
 
-- The crank's offset makes the piston's motion slightly uneven. [format.md](../format.md)'s `crank-slider` has no offset, so it can't say this. With 8 mm, the piston is up to about 3 mm from where the plain formula puts it halfway up or down, and right at the top and bottom (calculated for rods of 135 to 150 mm). An optional `offset` would fix it.
+- The crank's offset makes the piston's motion slightly uneven: up to about 3 mm from the plain formula halfway up or down (calculated for rods of 135 to 150 mm). It's `crank_offset` in [format.md](../format.md)'s `crank-slider`.
 
 ## Missing
 

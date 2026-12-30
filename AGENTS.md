@@ -1,9 +1,37 @@
 # prius-v-model
 
-A 3D model and parts list of a 2019 Toyota Prius Plus, meant to end up as a working model where everything moves as in the real car. This page is being filled in; [docs/modeling.md](docs/modeling.md) and `blender/` belong to the modeling side.
+A parts list and a 3D model of a 2019 Toyota Prius Plus (ZVW40, seven seats, lithium hybrid battery, 2ZR-FXE, left-hand drive, Europe). The goal: a working model, where everything looks, comes apart, and moves as in the real car, and that says how sure it is of each thing. Two apps read from it: [car-logger](https://github.com/vdavid/car-logger) and David's private CRM.
 
-- **Nothing from Toyota or the catalog goes in git**: pages, drawings, and the imported database live in the gitignored `private/`.
-- **No plate, VIN, or personal details in tracked files.**
-- Coordinates: meters, wheels on y = 0, front toward +z, the car's left +x.
-- **Real numbers, with sources**: [docs/measurements/](docs/measurements/README.md) for sizes, gear teeth, and travel, [docs/sources.md](docs/sources.md) for where they come from and how to search them. Look there before you search the web or guess.
-- [docs/photo-list.md](docs/photo-list.md): photos David may take, and the marker sheet that gives them a scale.
+- `parts/`: our list. System > assembly > part, with sources, sizes, motion, and how each comes off. [docs/format.md](docs/format.md)
+- `assemblies/`, `blender/`: the 3D models and the tools that build them. [docs/modeling.md](docs/modeling.md)
+- `cmd/parts`: `import`, `query`, `check`, `status`, `sizes`. `cmd/source`: technical documents. Go, no framework.
+- `private/`: everything from others. Never in git.
+
+**Read [docs/workflow.md](docs/workflow.md) before you build an assembly.** Then what you need of:
+
+- [docs/findings.md](docs/findings.md): how much there is, how exact it can get, and what's special about this car
+- [docs/sources.md](docs/sources.md), [docs/measurements/](docs/measurements/): technical documents and the numbers from them
+- [docs/part-sizes.md](docs/part-sizes.md): sizes by part number
+- [docs/fasteners.md](docs/fasteners.md): what a bolt's number says
+- [docs/catalog-db.md](docs/catalog-db.md): the private database
+
+## Rules
+
+- **Two layers, strictly apart.** `private/` has the catalog, drawings, photos, and manuals. Git has our own list, words, and models. We may look things up in a catalog, but not republish it, or Toyota's drawings. So: no bulk copies of the catalog's rows, no drawing traced or committed, our own names and ids.
+- **Before each push**: `git ls-files private` prints nothing. Never `git add -f`, and `git add` by path.
+- **No license plate, VIN, exact dates of the car, or anything else personal** in tracked files. What only the import needs to know about the car is in `private/car.json`.
+- **Never invent** a size, a number, an axis, or that a part applies. Unknown is a fine value. An estimate says so, and why.
+- **Every fact has a source** from `parts/sources.json`.
+- **Fetch gently**: one request at a time, two seconds apart, each page once. When a site says no (robots.txt, 403, 429), stop there and use another source.
+- **Motion is data in `parts/`.** No animation and no code in the models.
+- **Before you finish, leave it better**: update the docs with what worked, what wasted time, and which sources were good, and turn what you did twice into a tool. Rewrite and prune.
+- Run `go run ./cmd/parts check` and `go test ./...` before each commit. Commit messages say what got better and why. No AI attribution.
+
+## Coordinates
+
+The same as car-logger's model, so parts fit into it.
+
+- **Meters. Wheels on `y` = 0, `y` up. Front toward `+z`. The car's left is `+x`**, and `x` = 0 is its middle.
+- `z` = 0 is near the middle between the axles: car-logger has the front wheels at `z` = 1.42 and the rear ones at −1.46. Its car is a drawn one, 10 cm longer between the axles than the real 2.78 m. **Take distances from sources, never from that model.**
+- Blender is `z`-up: its `(x, y, z)` is `(x, −z, y)` here. The glTF export turns it.
+- An assembly's file has its own origin. Its `CLAUDE.md` says where that is.

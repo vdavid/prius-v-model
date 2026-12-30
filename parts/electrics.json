@@ -1,0 +1,139 @@
+{
+  "id": "electrics",
+  "name": "Electrics",
+  "assemblies": [
+    {
+      "id": "battery-12v-area",
+      "name": "12 V battery",
+      "catalog_sections": ["7402", "8201"],
+      "status": "listed",
+      "note": "In the boot, on the right, under the floor. The hybrid battery shares its catalog section.",
+      "parts": [
+        {
+          "id": "battery-12v",
+          "name": "12 V battery",
+          "parent": "battery-12v-area",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "28800-21171", "source": "catalog"},
+          "sizes": {
+            "length": {"value": 238, "unit": "mm", "source": "yuasa-s46b24r", "basis": "published"},
+            "width": {"value": 129, "unit": "mm", "source": "yuasa-s46b24r", "basis": "published"},
+            "height": {"value": 227, "unit": "mm", "source": "yuasa-s46b24r", "basis": "published", "why": "Up to the posts"}
+          },
+          "facts": {
+            "type": {"value": "S46B24R", "source": "catalog", "basis": "published"},
+            "capacity": {"value": 45, "unit": "Ah", "source": "yuasa-s46b24r", "basis": "published"}
+          },
+          "accuracy": "none",
+          "missing": ["Which one is in the car now, and its color"],
+          "removal": {
+            "after": ["battery-12v-negative-clamp", "battery-12v-clamp"],
+            "out": [0, 0.3, 0],
+            "how": "Take the negative (−) clamp off first, and put it on last. Leave the tailgate open: its lock needs this battery.",
+            "source": "this-car"
+          }
+        },
+        {
+          "id": "battery-12v-tray",
+          "name": "Tray under the 12 V battery",
+          "parent": "battery-12v-area",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "74440-47030", "source": "catalog"},
+          "accuracy": "none",
+          "removal": {"after": ["battery-12v"], "undo": ["battery-12v-tray-bolt"], "out": [0, 0.2, 0], "source": "catalog-drawings"}
+        },
+        {
+          "id": "battery-12v-clamp",
+          "name": "Bracket that holds the 12 V battery down",
+          "parent": "battery-12v-area",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "74481-47050", "source": "catalog"},
+          "accuracy": "none",
+          "removal": {"undo": ["battery-12v-clamp-bolt", "battery-12v-clamp-nut"], "out": [0, 0.2, 0], "source": "reasoning"}
+        },
+        {
+          "id": "battery-12v-clamp-bolt",
+          "name": "Bolt of the hold-down bracket",
+          "parent": "battery-12v-area",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "Its drawing has one version only"},
+          "part_number": {"value": "91621-J0612", "source": "catalog"},
+          "fastener": {
+            "thread": "M6x1.0",
+            "length_mm": 12,
+            "source": "catalog-drawings toyota-bolt-numbers",
+            "why": "M6 and the length from the number: docs/fasteners.md. The pitch is Toyota’s only one for M6"
+          },
+          "accuracy": "none"
+        },
+        {
+          "id": "battery-12v-clamp-nut",
+          "name": "Nut of the hold-down bracket, on the tray’s post",
+          "parent": "battery-12v-area",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "Its drawing has one version only"},
+          "part_number": {"value": "90179-06146", "source": "catalog"},
+          "sizes": {"thread_diameter": {"value": 6, "unit": "mm", "source": "catalog-drawings toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"}},
+          "accuracy": "none"
+        },
+        {
+          "id": "battery-12v-tray-bolt",
+          "name": "Bolt of the 12 V battery’s tray",
+          "parent": "battery-12v-area",
+          "quantity": {"value": 3, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "Its drawing has one version only"},
+          "part_number": {"value": "91621-J0612", "source": "catalog"},
+          "fastener": {
+            "thread": "M6x1.0",
+            "length_mm": 12,
+            "source": "catalog-drawings toyota-bolt-numbers",
+            "why": "M6 and the length from the number: docs/fasteners.md. The pitch is Toyota’s only one for M6"
+          },
+          "accuracy": "none"
+        },
+        {
+          "id": "battery-12v-vent-hose",
+          "name": "Vent hose of the 12 V battery",
+          "parent": "battery-12v-area",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "28885-37060", "source": "catalog"},
+          "accuracy": "none",
+          "motion": [{"id": "battery-12v-vent-hose-flex", "joint": "flex", "to": "battery-12v"}],
+          "note": "The battery sits inside the car, so its gas is led outside."
+        },
+        {
+          "id": "battery-12v-plate",
+          "name": "Plate beside the 12 V battery",
+          "parent": "battery-12v-area",
+          "quantity": {"value": null, "why": "Not counted yet"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "28898-16020", "source": "catalog"},
+          "accuracy": "none"
+        },
+        {
+          "id": "battery-12v-negative-clamp",
+          "name": "Clamp on the negative post",
+          "parent": "battery-12v-area",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "this-car", "why": "Seen on the car"},
+          "facts": {"wrench": {"value": 14, "unit": "mm", "source": "this-car", "basis": "measured"}},
+          "accuracy": "none",
+          "missing": ["Its part number"],
+          "removal": {"out": [0, 0.05, 0], "how": "Loosen its nut and lift it off, then tuck it away from the post.", "source": "this-car"}
+        }
+      ]
+    },
+    {"id": "wiring", "name": "Wiring", "catalog_sections": ["8202"], "status": "skeleton"},
+    {"id": "switches-and-computers", "name": "Switches, relays, and computers", "catalog_sections": ["8401", "8408", "8418"], "status": "skeleton"},
+    {"id": "meters", "name": "Meters and display", "catalog_sections": ["8301", "8603"], "status": "skeleton"},
+    {"id": "airbags", "name": "Airbags", "catalog_sections": ["8421"], "status": "skeleton"},
+    {"id": "locks-and-alarm", "name": "Wireless locks and alarm", "catalog_sections": ["8420", "8424"], "status": "skeleton"},
+    {"id": "driver-aids", "name": "Cameras, parking sensors, and tire pressure", "catalog_sections": ["8417", "8435", "8606", "8617"], "status": "skeleton"},
+    {"id": "radio", "name": "Radio, speakers, and antenna", "catalog_sections": ["8601", "8602", "8604"], "status": "skeleton"},
+    {"id": "horn", "name": "Horn", "catalog_sections": ["8611"], "status": "skeleton"}
+  ]
+}

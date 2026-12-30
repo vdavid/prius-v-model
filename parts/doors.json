@@ -1,0 +1,11 @@
+{
+  "id": "doors",
+  "name": "Doors",
+  "assemblies": [
+    {"id": "front-doors", "name": "Front doors", "catalog_sections": ["6701", "6703", "6704"], "status": "skeleton"},
+    {"id": "rear-doors", "name": "Rear doors", "catalog_sections": ["6705", "6706", "6707"], "status": "skeleton"},
+    {"id": "tailgate", "name": "Tailgate", "catalog_sections": ["6708", "6709"], "status": "skeleton"},
+    {"id": "lock-cylinders", "name": "Lock cylinders", "catalog_sections": ["6712"], "status": "skeleton"},
+    {"id": "mirrors", "name": "Mirrors", "catalog_sections": ["8701"], "status": "skeleton"}
+  ]
+}

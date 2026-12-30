@@ -60,5 +60,23 @@
   "toyota-ersg-2012": {
     "title": "Toyota emergency response guide, Prius+ (2012-01-30), page 12",
     "note": "Read through a search index’s text of a copy, not in the document itself. No link: copies on the web are not Toyota’s."
+  },
+  "toyota-uk-2020": {
+    "title": "Toyota UK, technical specifications of the Prius+, 2020",
+    "url": "https://media.toyota.co.uk/wp-content/uploads/sites/5/2021/03/1599224534200312MPriustechspecWLTP.pdf",
+    "note": "The best source for this car: the seven-seater of its last years."
+  },
+  "ornl-2010-prius": {
+    "title": "Oak Ridge National Laboratory, teardown of the 2010 Prius’s drivetrain, 2011",
+    "url": "https://info.ornl.gov/sites/publications/files/Pub26762.pdf",
+    "note": "The same transaxle family (P410) as this car, with another final drive."
+  },
+  "toyota-club-zr": {"title": "Toyota-Club: the ZR engines", "url": "https://toyota-club.net/files/faq/19-09-30_faq_zr-engine_eng.htm"},
+  "tire-code": {"title": "What a tire’s code means (width, sidewall in percent, rim in inches)", "note": "205/60R16: 205 wide, sidewalls of 123, on 406.4 mm."},
+  "rm-hub-2016": {"title": "Toyota repair manual, Prius 2016: front axle hub bolt", "note": "A later Prius, read through a forum’s attachment."},
+  "catalog-drawings": {
+    "title": "The same catalog’s exploded drawings",
+    "url": "https://toyota-epc.aftermarketcatalog.com/vehicle/EU/225510",
+    "note": "They count: a number in brackets after a fastener is how many. A black dot means a new one each time. The drawings are Toyota’s and stay in private/."
   }
 }

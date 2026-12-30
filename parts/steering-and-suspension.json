@@ -1,0 +1,11 @@
+{
+  "id": "steering-and-suspension",
+  "name": "Steering and suspension",
+  "assemblies": [
+    {"id": "steering-column", "name": "Steering column and wheel", "catalog_sections": ["4501", "4504"], "status": "skeleton"},
+    {"id": "steering-gear", "name": "Steering rack and tie rods", "catalog_sections": ["4505"], "status": "skeleton"},
+    {"id": "front-suspension", "name": "Front arms, springs, and shock absorbers", "catalog_sections": ["4802", "4803"], "status": "skeleton"},
+    {"id": "rear-suspension", "name": "Rear springs and shock absorbers", "catalog_sections": ["4804"], "status": "skeleton"},
+    {"id": "subframes-and-under-cover", "name": "Subframes and the cover underneath", "catalog_sections": ["5102"], "status": "skeleton"}
+  ]
+}

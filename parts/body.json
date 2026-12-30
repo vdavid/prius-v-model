@@ -1,0 +1,34 @@
+{
+  "id": "body",
+  "name": "Body",
+  "assemblies": [
+    {"id": "body-shell", "name": "Body shell", "catalog_sections": ["5304", "5305", "5801", "6101", "6102", "6104"], "status": "skeleton"},
+    {"id": "bumpers", "name": "Bumpers and grille", "catalog_sections": ["5201", "5202", "5301"], "status": "skeleton"},
+    {"id": "hood-and-fenders", "name": "Hood and front fenders", "catalog_sections": ["5302", "5303"], "status": "skeleton"},
+    {
+      "id": "cowl",
+      "name": "Cowl and windshield",
+      "catalog_sections": ["5503"],
+      "status": "listed",
+      "parts": [
+        {
+          "id": "cowl-tray",
+          "name": "Metal tray under the wipers, above the engine’s back",
+          "parent": "cowl",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "this-car", "why": "Seen on the car"},
+          "accuracy": "none",
+          "missing": ["Its part number"],
+          "removal": {
+            "out": [0, 0.15, 0.1],
+            "how": "Off come the wiper arms, the plastic cowl, the wiper motor, and the brace before it. Slide the plastic cowl down, away from the glass, before lifting it, or the windshield can crack.",
+            "source": "rm-spark-plugs"
+          }
+        }
+      ]
+    },
+    {"id": "quarter-windows", "name": "Fixed side windows", "catalog_sections": ["6103"], "status": "skeleton"},
+    {"id": "mouldings", "name": "Mouldings and emblems", "catalog_sections": ["7501", "7502", "7503", "7504"], "status": "skeleton"},
+    {"id": "mudguards-and-spoiler", "name": "Mudguards and spoiler", "catalog_sections": ["7601"], "status": "skeleton"}
+  ]
+}

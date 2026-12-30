@@ -1,0 +1,14 @@
+{
+  "id": "interior",
+  "name": "Interior",
+  "assemblies": [
+    {"id": "dashboard", "name": "Dashboard and glove box", "catalog_sections": ["5501"], "status": "skeleton"},
+    {"id": "console", "name": "Center console and shifter", "catalog_sections": ["5806", "3312"], "status": "skeleton"},
+    {"id": "front-seats", "name": "Front seats", "catalog_sections": ["7101"], "status": "skeleton"},
+    {"id": "rear-seats", "name": "Second and third row", "catalog_sections": ["7102"], "status": "skeleton"},
+    {"id": "seat-belts", "name": "Seat belts", "catalog_sections": ["7104"], "status": "skeleton"},
+    {"id": "cabin-trim", "name": "Trim, headlining, visors, and carpets", "catalog_sections": ["5802", "5804", "6401", "6402", "7401"], "status": "skeleton"},
+    {"id": "boot-trim", "name": "Boot floor and trim, spare wheel", "catalog_sections": ["6404", "5104"], "status": "skeleton"},
+    {"id": "pedals", "name": "Accelerator pedal", "catalog_sections": ["7801"], "status": "skeleton"}
+  ]
+}

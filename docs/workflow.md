@@ -1,0 +1,31 @@
+# From nothing to a finished assembly
+
+The guide for whoever builds the next one. **You make it better before you finish**: write down what worked, what wasted time, and which sources were good. Rewrite and prune, since it's a guide and never a log. Whatever you did twice becomes a tool.
+
+## Steps
+
+1. **Note the numbers**: `go run ./cmd/parts status`. You report them again at the end.
+2. **Pick the assembly** in `parts/`. `skeleton` means that nobody wrote its parts down yet.
+3. **Get its catalog pages**: `go run ./cmd/parts import -details-for 4705 -drawings-for 4705`. The first reads the notes (options and sizes), the second puts the drawings into `private/drawings/`. Pages on disk aren't fetched again.
+4. **Look at the drawings before writing anything.** They show what goes where, how many (`(4)` after a number), what's new each time (a black dot), and what changed in which month. The lists have none of that.
+5. **List the parts**: `go run ./cmd/parts query -section 4705`, then write them into `parts/<system>.json` by [format.md](format.md). One entry for a left and a right part, with both `catalog_groups`. Our own names, and only parts that get modeled: no kits, no labels.
+6. **Collect sizes**: by part number in [part-sizes.md](part-sizes.md), from documents in [measurements/](measurements/) and [sources.md](sources.md), and for bolts in [fasteners.md](fasteners.md). When sources disagree, keep both, and say which one you build with.
+7. **Write down motion and removal**: what moves against what, around which axis, how far, and what drives it. Then what comes off first, and which bolts hold it.
+8. **`go run ./cmd/parts check`**, then commit, before you model.
+9. **Model it** by [modeling.md](modeling.md). Set `nodes` and an honest `accuracy`.
+10. **`check` and `status` again**, commit, push, and report the numbers before and after.
+
+## What to watch for
+
+- **A number from memory is wrong.** `check` compares part numbers with the catalog, and caught one that looked right on the first day.
+- **Guides on the web are about the American car or an older one.** The catalog's months and drawings, and Toyota UK's sheet of 2020, settle it. See [findings.md](findings.md), "About this car".
+- **Shops list several versions for one car.** Match by the Toyota number, never by the car's name.
+- **`unknown` is a result.** Write why, so nobody looks in the same place twice.
+- **The catalog's "2017-12" is only its label**: it has changes up to 2021.
+- **`applies` is worked out, not printed**: from months, conditions, and notes, in `internal/catalog/applies.go`. If a kind of note turns up often, teach it there.
+
+## Several agents at once
+
+- **Commit by path** (`git commit -- <paths>`), since others have changes in the same folder. One agent per file in `parts/`.
+- **In `parts/sources.json`, only add.** Others refer to what's there.
+- `private/catalog.sqlite` is rebuilt as a whole. Only one `import` at a time.

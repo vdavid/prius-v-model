@@ -1,0 +1,623 @@
+{
+  "id": "engine",
+  "name": "Engine",
+  "assemblies": [
+    {
+      "id": "spark-plug-area",
+      "name": "Spark plugs and coils",
+      "catalog_sections": ["1901"],
+      "status": "listed",
+      "parts": [
+        {
+          "id": "spark-plug",
+          "name": "Spark plug",
+          "parent": "spark-plug-area",
+          "quantity": {"value": 4, "source": "toyota-uk-2020 reasoning", "why": "One per cylinder"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90919-01275", "source": "catalog"},
+          "fastener": {"thread": "M12x1.25", "length_mm": 26.5, "wrench_mm": 14, "torque_nm": 20, "source": "denso-plug", "torque_source": "rm-spark-plugs"},
+          "sizes": {
+            "reach": {"value": 26.5, "unit": "mm", "source": "denso-plug", "basis": "published"},
+            "hex": {"value": 14, "unit": "mm", "source": "denso-plug", "basis": "published"}
+          },
+          "facts": {"gap": {"value": 1.1, "unit": "mm", "source": "denso-plug rm-spark-plugs", "basis": "published"}},
+          "accuracy": "none",
+          "missing": ["Overall length and the insulator’s diameter: Denso’s drawing"],
+          "motion": [
+            {
+              "id": "spark-plug-screw",
+              "joint": "screw",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Cylinders stand about upright; how far the engine leans isn’t known"},
+              "pitch_mm": {"value": 1.25, "source": "denso-plug", "basis": "published", "why": "Up is out, so it turns backward to come out: see the limits"},
+              "limits": {"min": null, "max": 0, "unit": "deg", "source": "reasoning", "basis": "standard", "why": "Tight at rest"}
+            }
+          ],
+          "removal": {
+            "after": ["ignition-coil"],
+            "out": [0, 0.2, 0],
+            "how": "By hand with a long 14 mm socket, on a cold engine. If it binds, turn it back in a bit and out again.",
+            "source": "rm-spark-plugs"
+          }
+        },
+        {
+          "id": "ignition-coil",
+          "name": "Ignition coil",
+          "parent": "spark-plug-area",
+          "quantity": {"value": 4, "source": "toyota-uk-2020 reasoning", "why": "One per cylinder"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90919-02258", "source": "catalog"},
+          "accuracy": "none",
+          "motion": [
+            {
+              "id": "ignition-coil-slide",
+              "joint": "slide",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Cylinders stand about upright; how far the engine leans isn’t known"},
+              "limits": {"min": 0, "max": null, "unit": "mm", "source": "reasoning", "basis": "standard", "why": "It pulls out, off the plug"}
+            }
+          ],
+          "removal": {
+            "after": ["cowl-tray", "engine-cover"],
+            "undo": ["ignition-coil-bolt"],
+            "out": [0, 0.2, 0],
+            "how": "Unplug it by pressing its tab, then pull it straight up. Keep each on its own cylinder.",
+            "source": "rm-spark-plugs"
+          }
+        },
+        {
+          "id": "ignition-coil-bolt",
+          "name": "Bolt of an ignition coil",
+          "parent": "spark-plug-area",
+          "quantity": {"value": 4, "source": "catalog-drawings"},
+          "applies": {"value": "unknown", "why": "This one when the engine was made in Japan. One made in the UK has 90105-W0033"},
+          "part_number": {"value": "91551-80625", "source": "catalog"},
+          "fastener": {
+            "thread": "M6x1.0",
+            "length_mm": 25,
+            "wrench_mm": 10,
+            "torque_nm": 10,
+            "source": "toyota-bolt-numbers this-car",
+            "torque_source": "rm-spark-plugs",
+            "why": "Read from the number, which the drawing shows. The pitch is Toyota’s only one for M6"
+          },
+          "accuracy": "none"
+        },
+        {
+          "id": "engine-cover",
+          "name": "Plastic cover on top of the engine",
+          "parent": "spark-plug-area",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "this-car", "why": "Seen on the car"},
+          "accuracy": "none",
+          "missing": ["Its part number"],
+          "removal": {"out": [0, 0.3, 0], "how": "Pull it straight up.", "source": "rm-spark-plugs"}
+        }
+      ]
+    },
+    {
+      "id": "oil-and-filter",
+      "name": "Oil and filter",
+      "catalog_sections": ["1502"],
+      "status": "listed",
+      "parts": [
+        {
+          "id": "oil-filter",
+          "name": "Oil filter, a can that screws on",
+          "parent": "oil-and-filter",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {
+            "value": "yes",
+            "source": "catalog this-car biltema-oil-filter",
+            "why": "From 2017-09 the catalog has a screw-on filter in place of the insert (04152-37010) and its cap. The one this owner buys for the car is a screw-on one too"
+          },
+          "part_number": {"value": "90915-10003", "source": "catalog"},
+          "sizes": {
+            "diameter": {"value": 65.5, "unit": "mm", "source": "biltema-oil-filter", "basis": "published", "why": "Of Biltema’s"},
+            "height": {"value": 71, "unit": "mm", "source": "biltema-oil-filter", "basis": "published", "why": "Of Biltema’s"}
+          },
+          "facts": {
+            "thread": {"value": "3/4\"-16 UNF", "source": "biltema-oil-filter", "basis": "published"},
+            "new_each_time": {"value": true, "source": "catalog-drawings", "basis": "published"}
+          },
+          "accuracy": "none",
+          "motion": [
+            {
+              "id": "oil-filter-screw",
+              "joint": "screw",
+              "axis": {"value": null, "why": "It hangs slanted. Not looked up"},
+              "pitch_mm": {"value": 1.5875, "source": "biltema-oil-filter", "basis": "standard", "why": "16 turns per inch. The sign waits for the axis"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard"}
+            }
+          ],
+          "removal": {"after": ["oil-drain-plug"], "out": [0, -0.12, 0.05], "how": "With a cap wrench with 14 edges. Oil runs out.", "source": "this-car"},
+          "note": "Read about the 2012 car, and you find the insert in a plastic cap. That one isn’t on this car."
+        },
+        {
+          "id": "oil-filter-union",
+          "name": "Threaded pipe that the filter screws onto",
+          "parent": "oil-and-filter",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "It comes with the screw-on filter, from 2017-09"},
+          "part_number": {"value": "90904-04006", "source": "catalog"},
+          "facts": {"thread": {"value": "3/4\"-16 UNF", "source": "biltema-oil-filter", "basis": "published", "why": "The filter’s"}},
+          "accuracy": "none"
+        },
+        {
+          "id": "oil-filter-bracket",
+          "name": "Bracket that holds the filter to the engine",
+          "parent": "oil-and-filter",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {
+            "value": "yes",
+            "source": "catalog",
+            "why": "There is one. The number differs by where the engine was made, Japan or the UK, and nobody has looked at this one"
+          },
+          "accuracy": "none",
+          "catalog_groups": ["15609"],
+          "note": "Four bolts hold it."
+        },
+        {
+          "id": "oil-drain-plug",
+          "name": "Oil drain plug",
+          "parent": "oil-and-filter",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90341-12012", "source": "catalog"},
+          "fastener": {
+            "thread": "M12x1.25",
+            "wrench_mm": 14,
+            "torque_nm": 37,
+            "source": "toyota-bolt-numbers this-car",
+            "torque_source": "rm-oil",
+            "why": "M12 from the number. 1.25 is Toyota’s usual pitch for M12, and not confirmed for this plug"
+          },
+          "accuracy": "none",
+          "motion": [
+            {
+              "id": "oil-drain-plug-screw",
+              "joint": "screw",
+              "axis": {"value": null, "why": "It points down and forward. Not looked up"},
+              "pitch_mm": {"value": null, "why": "See the fastener"},
+              "limits": {"min": 0, "max": null, "unit": "deg", "source": "reasoning", "basis": "standard"}
+            }
+          ],
+          "removal": {"out": [0, -0.1, 0.03], "how": "Through the flap in the cover under the engine. It takes a new gasket each time.", "source": "rm-oil"}
+        },
+        {
+          "id": "oil-drain-gasket",
+          "name": "Gasket of the drain plug",
+          "parent": "oil-and-filter",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90430-12031", "source": "catalog"},
+          "accuracy": "none"
+        },
+        {
+          "id": "oil-pan",
+          "name": "Lower oil pan",
+          "parent": "oil-and-filter",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "12102-37010", "source": "catalog"},
+          "accuracy": "none"
+        },
+        {
+          "id": "oil-dipstick",
+          "name": "Oil dipstick",
+          "parent": "oil-and-filter",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "15301-37010", "source": "catalog"},
+          "accuracy": "none",
+          "motion": [
+            {
+              "id": "oil-dipstick-slide",
+              "joint": "slide",
+              "axis": {"value": null, "why": "Along its tube, which is slanted"},
+              "limits": {"min": 0, "max": null, "unit": "mm", "source": "reasoning", "basis": "standard"}
+            }
+          ]
+        },
+        {
+          "id": "oil-dipstick-tube",
+          "name": "Tube of the dipstick",
+          "parent": "oil-and-filter",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "11409-37010", "source": "catalog"},
+          "accuracy": "none"
+        }
+      ]
+    },
+    {
+      "id": "engine-coolant-system",
+      "name": "Coolant and thermostat",
+      "catalog_sections": ["1603", "1601"],
+      "status": "listed",
+      "parts": [
+        {
+          "id": "water-inlet-with-thermostat",
+          "name": "Water inlet with the thermostat in it",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16031-37010", "source": "catalog"},
+          "accuracy": "none",
+          "missing": ["Any size at all", "When it opens: 78 to 82 °C is published for its sister engines"],
+          "motion": [
+            {
+              "id": "thermostat-valve-slide",
+              "joint": "slide",
+              "axis": {"value": null, "why": "Not looked up"},
+              "limits": {"min": 0, "max": null, "unit": "mm", "source": "reasoning", "basis": "standard", "why": "Closed is 0"}
+            }
+          ],
+          "note": "The catalog sells the thermostat only with its housing."
+        },
+        {
+          "id": "water-pump",
+          "name": "Electric coolant pump of the engine",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "161A0-29015", "source": "catalog"},
+          "accuracy": "none",
+          "motion": [
+            {
+              "id": "water-pump-turn",
+              "joint": "turn",
+              "axis": {"value": null, "why": "Not looked up"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
+            }
+          ]
+        },
+        {
+          "id": "water-pump-gasket",
+          "name": "Gasket of the coolant pump",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16271-37020", "source": "catalog"},
+          "accuracy": "none"
+        },
+        {
+          "id": "radiator",
+          "name": "Radiator",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The only one for this car’s time"},
+          "part_number": {"value": "16400-37290", "source": "catalog"},
+          "accuracy": "none",
+          "missing": ["Core size"]
+        },
+        {
+          "id": "radiator-hose-1",
+          "name": "First radiator hose",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16571-37140", "source": "catalog"},
+          "accuracy": "none",
+          "motion": [{"id": "radiator-hose-1-flex", "joint": "flex", "to": "radiator"}]
+        },
+        {
+          "id": "radiator-hose-2",
+          "name": "Second radiator hose",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16572-37120", "source": "catalog"},
+          "accuracy": "none",
+          "motion": [{"id": "radiator-hose-2-flex", "joint": "flex", "to": "radiator"}]
+        },
+        {
+          "id": "radiator-hose-3",
+          "name": "Third radiator hose",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16573-37050", "source": "catalog"},
+          "accuracy": "none",
+          "motion": [{"id": "radiator-hose-3-flex", "joint": "flex", "to": "radiator"}]
+        },
+        {
+          "id": "radiator-pipe",
+          "name": "Coolant pipe beside the radiator",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": null, "why": "Not counted yet"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16577-37020", "source": "catalog"},
+          "accuracy": "none"
+        },
+        {
+          "id": "coolant-tank",
+          "name": "Coolant tank",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16480-28080", "source": "catalog"},
+          "color": {"value": "pink coolant in a see-through white tank", "source": "this-car"},
+          "accuracy": "none"
+        },
+        {
+          "id": "coolant-tank-cap",
+          "name": "Coolant tank’s cap",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16475-28140", "source": "catalog"},
+          "accuracy": "none"
+        },
+        {
+          "id": "radiator-drain-cock",
+          "name": "Radiator’s drain cock",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16417-21280", "source": "catalog"},
+          "accuracy": "none",
+          "motion": [
+            {
+              "id": "radiator-drain-cock-turn",
+              "joint": "turn",
+              "axis": {"value": null, "why": "Not looked up"},
+              "limits": {"min": null, "max": null, "unit": "deg", "why": "Not looked up"}
+            }
+          ]
+        },
+        {
+          "id": "radiator-fan-1",
+          "name": "First radiator fan",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16361-37010", "source": "catalog"},
+          "accuracy": "none",
+          "missing": ["Diameter and number of blades"],
+          "motion": [
+            {
+              "id": "radiator-fan-1-turn",
+              "joint": "turn",
+              "axis": {"value": [0, 0, 1], "source": "reasoning", "basis": "estimated", "why": "It blows along the car"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
+            }
+          ]
+        },
+        {
+          "id": "radiator-fan-2",
+          "name": "Second radiator fan",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16361-37020", "source": "catalog"},
+          "accuracy": "none",
+          "missing": ["Diameter and number of blades"],
+          "motion": [
+            {
+              "id": "radiator-fan-2-turn",
+              "joint": "turn",
+              "axis": {"value": [0, 0, 1], "source": "reasoning", "basis": "estimated", "why": "It blows along the car"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
+            }
+          ]
+        },
+        {
+          "id": "radiator-fan-motor-1",
+          "name": "Motor of the first fan",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16363-37050", "source": "catalog"},
+          "accuracy": "none"
+        },
+        {
+          "id": "radiator-fan-motor-2",
+          "name": "Motor of the second fan",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "16363-37020", "source": "catalog"},
+          "accuracy": "none"
+        },
+        {
+          "id": "radiator-fan-shroud",
+          "name": "Fan shroud",
+          "parent": "engine-coolant-system",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The only one for this car’s time"},
+          "part_number": {"value": "16711-37040", "source": "catalog"},
+          "accuracy": "none"
+        }
+      ]
+    },
+    {
+      "id": "crank-train",
+      "name": "Crankshaft, pistons, and camshafts",
+      "catalog_sections": ["1301", "1302"],
+      "status": "listed",
+      "note": "Listed early, since everything that moves hangs on it. The bearings, valves, and small parts are still missing.",
+      "parts": [
+        {
+          "id": "crankshaft",
+          "name": "Crankshaft",
+          "parent": "crank-train",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {
+            "value": "yes",
+            "source": "catalog",
+            "why": "There is one. The number differs by where the engine was made, Japan or the UK, and nobody has looked at this one"
+          },
+          "sizes": {"crank_radius": {"value": 44.15, "unit": "mm", "source": "toyota-uk-2020 toyota-club-zr", "basis": "published", "why": "Half of the 88.3 mm stroke"}},
+          "accuracy": "none",
+          "missing": ["Journal diameters", "The engine’s number, for where it was made"],
+          "motion": [
+            {
+              "id": "crankshaft-turn",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Wheels and the crossways engine turn around the car’s width"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
+            }
+          ],
+          "catalog_groups": ["13411"]
+        },
+        {
+          "id": "piston",
+          "name": "Piston",
+          "parent": "crank-train",
+          "quantity": {"value": 4, "source": "toyota-uk-2020", "why": "One per cylinder"},
+          "applies": {
+            "value": "yes",
+            "source": "catalog",
+            "why": "There are four. The number differs by where the engine was made, Japan or the UK, and nobody has looked at this one"
+          },
+          "sizes": {"diameter": {"value": 80.5, "unit": "mm", "source": "toyota-uk-2020", "basis": "published", "why": "The bore. The piston itself is some hundredths smaller"}},
+          "accuracy": "none",
+          "missing": ["Height, crown, and pin"],
+          "motion": [
+            {
+              "id": "piston-1-slide",
+              "joint": "slide",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Cylinders stand about upright; how far the engine leans isn’t known"},
+              "limits": {"min": -88.3, "max": 0, "unit": "mm", "source": "toyota-uk-2020", "basis": "published", "why": "The stroke, from the top down"}
+            },
+            {
+              "id": "piston-2-slide",
+              "joint": "slide",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Cylinders stand about upright; how far the engine leans isn’t known"},
+              "limits": {
+                "min": 0,
+                "max": 88.3,
+                "unit": "mm",
+                "source": "toyota-uk-2020",
+                "basis": "published",
+                "why": "The stroke, from the bottom up: at rest, 1 and 4 are at the top"
+              }
+            },
+            {
+              "id": "piston-3-slide",
+              "joint": "slide",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Cylinders stand about upright; how far the engine leans isn’t known"},
+              "limits": {
+                "min": 0,
+                "max": 88.3,
+                "unit": "mm",
+                "source": "toyota-uk-2020",
+                "basis": "published",
+                "why": "The stroke, from the bottom up: at rest, 1 and 4 are at the top"
+              }
+            },
+            {
+              "id": "piston-4-slide",
+              "joint": "slide",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "Cylinders stand about upright; how far the engine leans isn’t known"},
+              "limits": {"min": -88.3, "max": 0, "unit": "mm", "source": "toyota-uk-2020", "basis": "published", "why": "The stroke, from the top down"}
+            }
+          ],
+          "catalog_groups": ["13101"]
+        },
+        {
+          "id": "connecting-rod",
+          "name": "Connecting rod",
+          "parent": "crank-train",
+          "quantity": {"value": 4, "source": "reasoning", "why": "One per piston"},
+          "applies": {
+            "value": "yes",
+            "source": "catalog",
+            "why": "There are four. The number differs by where the engine was made, Japan or the UK, and nobody has looked at this one"
+          },
+          "sizes": {"length": {"value": null, "why": "No public source found yet"}},
+          "accuracy": "none",
+          "missing": ["Length between its two holes"],
+          "motion": [
+            {
+              "id": "connecting-rod-1-turn",
+              "joint": "turn",
+              "to": "piston",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Wheels and the crossways engine turn around the car’s width"},
+              "limits": {"min": null, "max": null, "unit": "deg", "why": "Follows from its length"}
+            },
+            {
+              "id": "connecting-rod-2-turn",
+              "joint": "turn",
+              "to": "piston",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Wheels and the crossways engine turn around the car’s width"},
+              "limits": {"min": null, "max": null, "unit": "deg", "why": "Follows from its length"}
+            },
+            {
+              "id": "connecting-rod-3-turn",
+              "joint": "turn",
+              "to": "piston",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Wheels and the crossways engine turn around the car’s width"},
+              "limits": {"min": null, "max": null, "unit": "deg", "why": "Follows from its length"}
+            },
+            {
+              "id": "connecting-rod-4-turn",
+              "joint": "turn",
+              "to": "piston",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Wheels and the crossways engine turn around the car’s width"},
+              "limits": {"min": null, "max": null, "unit": "deg", "why": "Follows from its length"}
+            }
+          ],
+          "catalog_groups": ["13201"]
+        },
+        {
+          "id": "camshaft-intake",
+          "name": "Intake camshaft",
+          "parent": "crank-train",
+          "quantity": {"value": 1, "source": "toyota-uk-2020", "why": "Two overhead camshafts, one for each side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "13501-37030", "source": "catalog"},
+          "accuracy": "none",
+          "motion": [
+            {
+              "id": "camshaft-intake-turn",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Wheels and the crossways engine turn around the car’s width"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
+            }
+          ],
+          "note": "Its timing gear shifts it against the chain a bit. That isn’t in the coupling.",
+          "catalog_groups": ["13511"]
+        },
+        {
+          "id": "camshaft-exhaust",
+          "name": "Exhaust camshaft",
+          "parent": "crank-train",
+          "quantity": {"value": 1, "source": "toyota-uk-2020", "why": "Two overhead camshafts, one for each side"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "13502-37080", "source": "catalog"},
+          "accuracy": "none",
+          "motion": [
+            {
+              "id": "camshaft-exhaust-turn",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Wheels and the crossways engine turn around the car’s width"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
+            }
+          ],
+          "catalog_groups": ["13512"]
+        },
+        {
+          "id": "timing-chain",
+          "name": "Timing chain",
+          "parent": "crank-train",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "13506-37070", "source": "catalog"},
+          "facts": {"pitch": {"value": 8, "unit": "mm", "source": "toyota-club-zr", "basis": "published"}},
+          "accuracy": "none",
+          "missing": ["Number of links"],
+          "motion": [{"id": "timing-chain-flex", "joint": "flex", "to": "crankshaft", "also_to": "camshaft-intake"}]
+        }
+      ]
+    },
+    {"id": "cylinder-head", "name": "Cylinder head", "catalog_sections": ["1104"], "status": "skeleton"},
+    {"id": "cylinder-block", "name": "Cylinder block and oil pan", "catalog_sections": ["1101", "1102", "1103", "1105", "1106"], "status": "skeleton"},
+    {"id": "oil-pump", "name": "Oil pump", "catalog_sections": ["1501"], "status": "skeleton"},
+    {"id": "engine-mounts", "name": "Engine mounts", "catalog_sections": ["1107"], "status": "skeleton"},
+    {"id": "engine-breathing", "name": "Crankcase ventilation and vacuum lines", "catalog_sections": ["1201", "1708"], "status": "skeleton"},
+    {"id": "intake", "name": "Air filter and intake", "catalog_sections": ["1703", "1701"], "status": "skeleton"},
+    {"id": "exhaust", "name": "Exhaust", "catalog_sections": ["1702"], "status": "skeleton"},
+    {"id": "fuel-injection", "name": "Fuel injection", "catalog_sections": ["2211", "8404"], "status": "skeleton"},
+    {"id": "exhaust-gas-recirculation", "name": "Exhaust gas recirculation", "catalog_sections": ["2501"], "status": "skeleton"}
+  ]
+}

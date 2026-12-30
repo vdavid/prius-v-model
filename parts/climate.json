@@ -1,0 +1,8 @@
+{
+  "id": "climate",
+  "name": "Climate",
+  "assemblies": [
+    {"id": "cabin-air", "name": "Cabin air: fan, heater, ducts, and controls", "catalog_sections": ["8714", "8715"], "status": "skeleton"},
+    {"id": "climate-lines", "name": "Compressor, pipes, and hoses", "catalog_sections": ["8716", "8718", "8719"], "status": "skeleton"}
+  ]
+}

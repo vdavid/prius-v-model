@@ -1,0 +1,161 @@
+{
+  "id": "drivetrain",
+  "name": "Hybrid drivetrain",
+  "assemblies": [
+    {
+      "id": "hybrid-gears",
+      "name": "The transaxle’s gears",
+      "catalog_sections": ["3901"],
+      "status": "listed",
+      "note": "Only what the couplings need. The case, the motors, and the rest are still missing.",
+      "parts": [
+        {
+          "id": "input-damper",
+          "name": "Damper between the engine and the transaxle",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "31270-47060", "source": "catalog"},
+          "accuracy": "none"
+        },
+        {
+          "id": "power-split-sun",
+          "name": "Sun gear of the power split, on the generator’s shaft",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "ornl-2010-prius"},
+          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "facts": {"teeth": {"value": 30, "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"}},
+          "accuracy": "none",
+          "motion": [
+            {
+              "id": "power-split-sun-turn",
+              "joint": "turn",
+              "why": "The generator turns with it",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Wheels and the crossways engine turn around the car’s width"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
+            }
+          ]
+        },
+        {
+          "id": "power-split-carrier",
+          "name": "Carrier of the power split, on the engine’s shaft",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "ornl-2010-prius"},
+          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "accuracy": "none",
+          "motion": [
+            {
+              "id": "power-split-carrier-turn",
+              "joint": "turn",
+              "why": "The engine turns it",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Wheels and the crossways engine turn around the car’s width"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
+            }
+          ]
+        },
+        {
+          "id": "power-split-planet",
+          "name": "Small gear of the power split",
+          "parent": "power-split-carrier",
+          "quantity": {"value": 4, "source": "ornl-2010-prius"},
+          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "facts": {"teeth": {"value": 23, "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"}},
+          "accuracy": "none",
+          "motion": [
+            {
+              "id": "power-split-planet-turn",
+              "joint": "turn",
+              "to": "power-split-carrier",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Wheels and the crossways engine turn around the car’s width"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
+            }
+          ]
+        },
+        {
+          "id": "ring-gear",
+          "name": "Ring gear, shared by both planetary gears",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "ornl-2010-prius"},
+          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "facts": {
+            "teeth_power_split": {"value": 78, "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"},
+            "teeth_motor": {"value": 58, "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"},
+            "teeth_counter": {"value": 54, "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"}
+          },
+          "accuracy": "none",
+          "motion": [
+            {
+              "id": "ring-gear-turn",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Wheels and the crossways engine turn around the car’s width"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
+            }
+          ]
+        },
+        {
+          "id": "motor-sun",
+          "name": "Sun gear of the reduction, on the drive motor’s shaft",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "ornl-2010-prius"},
+          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "facts": {"teeth": {"value": 22, "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"}},
+          "accuracy": "none",
+          "motion": [
+            {
+              "id": "motor-sun-turn",
+              "joint": "turn",
+              "why": "The drive motor turns with it",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Wheels and the crossways engine turn around the car’s width"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
+            }
+          ]
+        },
+        {
+          "id": "counter-gear",
+          "name": "Counter shaft with its two gears",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "ornl-2010-prius"},
+          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "facts": {
+            "teeth_driven": {"value": 55, "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"},
+            "teeth_final": {
+              "value": 22,
+              "source": "reasoning toyota-uk-2020",
+              "basis": "estimated",
+              "why": "22 and 80 are the only likely teeth that give Toyota’s 3.703 with 54 and 55. The 2010 Prius has 24 and 77"
+            }
+          },
+          "accuracy": "none",
+          "motion": [
+            {
+              "id": "counter-gear-turn",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Wheels and the crossways engine turn around the car’s width"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
+            }
+          ]
+        },
+        {
+          "id": "differential",
+          "name": "Differential with the final gear",
+          "parent": "hybrid-gears",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
+          "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
+          "facts": {"teeth": {"value": 80, "source": "reasoning toyota-uk-2020", "basis": "estimated", "why": "See the counter shaft"}},
+          "accuracy": "none",
+          "motion": [
+            {
+              "id": "differential-turn",
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "standard", "why": "Wheels and the crossways engine turn around the car’s width"},
+              "limits": {"unit": "deg", "source": "reasoning", "basis": "standard", "why": "A shaft turns forever"}
+            }
+          ]
+        }
+      ]
+    },
+    {"id": "drive-shafts", "name": "Drive shafts", "catalog_sections": ["4302"], "status": "skeleton"},
+    {"id": "inverter", "name": "Inverter", "catalog_sections": ["8431"], "status": "skeleton"},
+    {"id": "inverter-cooling", "name": "Inverter cooling", "catalog_sections": ["8432"], "status": "skeleton"}
+  ]
+}

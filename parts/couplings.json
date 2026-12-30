@@ -1,0 +1,166 @@
+[
+  {
+    "id": "piston-1",
+    "type": "crank-slider",
+    "why": "The crankshaft moves piston 1",
+    "input": "crankshaft-turn",
+    "output": "piston-1-slide",
+    "rod": "connecting-rod-1-turn",
+    "crank_radius": {"value": 44.15, "unit": "mm", "source": "toyota-uk-2020", "basis": "published", "why": "Half the stroke"},
+    "rod_length": {"value": null, "why": "No public source found yet"},
+    "crank_offset": {
+      "value": 8,
+      "unit": "mm",
+      "source": "toyota-club-zr",
+      "basis": "estimated",
+      "why": "The 8 mm are published. The sign is reasoned: engines have this to straighten the rod while the piston is pushed down, and the pin is in front then"
+    },
+    "phase": {
+      "value": 0,
+      "unit": "deg",
+      "source": "reasoning",
+      "basis": "standard",
+      "why": "A four-cylinder in line: 1 and 4 go up while 2 and 3 go down. At rest, 1 is at the top"
+    }
+  },
+  {
+    "id": "piston-2",
+    "type": "crank-slider",
+    "why": "The crankshaft moves piston 2",
+    "input": "crankshaft-turn",
+    "output": "piston-2-slide",
+    "rod": "connecting-rod-2-turn",
+    "crank_radius": {"value": 44.15, "unit": "mm", "source": "toyota-uk-2020", "basis": "published", "why": "Half the stroke"},
+    "rod_length": {"value": null, "why": "No public source found yet"},
+    "crank_offset": {
+      "value": 8,
+      "unit": "mm",
+      "source": "toyota-club-zr",
+      "basis": "estimated",
+      "why": "The 8 mm are published. The sign is reasoned: engines have this to straighten the rod while the piston is pushed down, and the pin is in front then"
+    },
+    "phase": {
+      "value": 180,
+      "unit": "deg",
+      "source": "reasoning",
+      "basis": "standard",
+      "why": "A four-cylinder in line: 1 and 4 go up while 2 and 3 go down. At rest, 1 is at the top"
+    }
+  },
+  {
+    "id": "piston-3",
+    "type": "crank-slider",
+    "why": "The crankshaft moves piston 3",
+    "input": "crankshaft-turn",
+    "output": "piston-3-slide",
+    "rod": "connecting-rod-3-turn",
+    "crank_radius": {"value": 44.15, "unit": "mm", "source": "toyota-uk-2020", "basis": "published", "why": "Half the stroke"},
+    "rod_length": {"value": null, "why": "No public source found yet"},
+    "crank_offset": {
+      "value": 8,
+      "unit": "mm",
+      "source": "toyota-club-zr",
+      "basis": "estimated",
+      "why": "The 8 mm are published. The sign is reasoned: engines have this to straighten the rod while the piston is pushed down, and the pin is in front then"
+    },
+    "phase": {
+      "value": 180,
+      "unit": "deg",
+      "source": "reasoning",
+      "basis": "standard",
+      "why": "A four-cylinder in line: 1 and 4 go up while 2 and 3 go down. At rest, 1 is at the top"
+    }
+  },
+  {
+    "id": "piston-4",
+    "type": "crank-slider",
+    "why": "The crankshaft moves piston 4",
+    "input": "crankshaft-turn",
+    "output": "piston-4-slide",
+    "rod": "connecting-rod-4-turn",
+    "crank_radius": {"value": 44.15, "unit": "mm", "source": "toyota-uk-2020", "basis": "published", "why": "Half the stroke"},
+    "rod_length": {"value": null, "why": "No public source found yet"},
+    "crank_offset": {
+      "value": 8,
+      "unit": "mm",
+      "source": "toyota-club-zr",
+      "basis": "estimated",
+      "why": "The 8 mm are published. The sign is reasoned: engines have this to straighten the rod while the piston is pushed down, and the pin is in front then"
+    },
+    "phase": {
+      "value": 0,
+      "unit": "deg",
+      "source": "reasoning",
+      "basis": "standard",
+      "why": "A four-cylinder in line: 1 and 4 go up while 2 and 3 go down. At rest, 1 is at the top"
+    }
+  },
+  {
+    "id": "camshaft-intake-chain",
+    "type": "linear",
+    "why": "The chain turns the camshaft at half the crankshaft’s speed",
+    "input": "crankshaft-turn",
+    "output": "camshaft-intake-turn",
+    "ratio": {"value": 0.5, "source": "reasoning", "basis": "standard", "why": "Every four-stroke engine"}
+  },
+  {
+    "id": "camshaft-exhaust-chain",
+    "type": "linear",
+    "why": "The chain turns the camshaft at half the crankshaft’s speed",
+    "input": "crankshaft-turn",
+    "output": "camshaft-exhaust-turn",
+    "ratio": {"value": 0.5, "source": "reasoning", "basis": "standard", "why": "Every four-stroke engine"}
+  },
+  {
+    "id": "engine-to-carrier",
+    "type": "linear",
+    "why": "The engine turns the power split’s carrier, through the damper",
+    "input": "crankshaft-turn",
+    "output": "power-split-carrier-turn",
+    "ratio": {"value": 1, "source": "ornl-2010-prius toyota-eu-2012", "basis": "published"}
+  },
+  {
+    "id": "power-split",
+    "type": "planetary",
+    "why": "The engine, the generator, and the wheels share one planetary gear. That’s the hybrid’s whole trick",
+    "sun": "power-split-sun-turn",
+    "ring": "ring-gear-turn",
+    "carrier": "power-split-carrier-turn",
+    "planet": "power-split-planet-turn",
+    "sun_teeth": {"value": 30, "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"},
+    "ring_teeth": {"value": 78, "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"},
+    "planet_teeth": {"value": 23, "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"}
+  },
+  {
+    "id": "motor-reduction",
+    "type": "linear",
+    "why": "The drive motor turns the ring gear through a planetary gear whose carrier stands still, so it turns the other way",
+    "input": "ring-gear-turn",
+    "output": "motor-sun-turn",
+    "ratio": {"value": -2.6364, "source": "ornl-2010-prius", "basis": "published", "why": "−58 / 22, from the teeth of the 2010 Prius"}
+  },
+  {
+    "id": "counter-gears",
+    "type": "linear",
+    "why": "The ring gear drives the counter shaft",
+    "input": "ring-gear-turn",
+    "output": "counter-gear-turn",
+    "ratio": {"value": -0.9818, "source": "ornl-2010-prius", "basis": "published", "why": "−54 / 55, from the teeth of the 2010 Prius"}
+  },
+  {
+    "id": "final-drive",
+    "type": "linear",
+    "why": "The counter shaft drives the differential",
+    "input": "counter-gear-turn",
+    "output": "differential-turn",
+    "ratio": {"value": -0.275, "source": "reasoning toyota-uk-2020", "basis": "estimated", "why": "−22 / 80. Those teeth are worked out from Toyota’s total of 3.703"}
+  },
+  {
+    "id": "wheels-straight-ahead",
+    "type": "linear",
+    "why": "Driving straight, both front wheels turn with the differential. In a bend, one turns faster and the other slower",
+    "input": "differential-turn",
+    "output": "front-hub-turn",
+    "ratio": {"value": 1, "source": "reasoning", "basis": "standard", "why": "Straight ahead only"}
+  }
+]

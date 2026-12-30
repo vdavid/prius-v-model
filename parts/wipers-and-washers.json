@@ -1,0 +1,9 @@
+{
+  "id": "wipers-and-washers",
+  "name": "Wipers and washers",
+  "assemblies": [
+    {"id": "front-wipers", "name": "Front wipers", "catalog_sections": ["8501"], "status": "skeleton"},
+    {"id": "rear-wiper", "name": "Rear wiper", "catalog_sections": ["8502"], "status": "skeleton"},
+    {"id": "washers", "name": "Washers", "catalog_sections": ["8503", "8504", "8505"], "status": "skeleton"}
+  ]
+}

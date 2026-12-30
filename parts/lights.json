@@ -1,0 +1,10 @@
+{
+  "id": "lights",
+  "name": "Lights",
+  "assemblies": [
+    {"id": "front-lights", "name": "Front lights", "catalog_sections": ["8101", "8102", "8103", "8119"], "status": "skeleton"},
+    {"id": "rear-lights", "name": "Rear lights", "catalog_sections": ["8111", "8113", "8115", "8117"], "status": "skeleton"},
+    {"id": "side-lights", "name": "Side lights", "catalog_sections": ["8106"], "status": "skeleton"},
+    {"id": "cabin-lights", "name": "Cabin lights", "catalog_sections": ["8121"], "status": "skeleton"}
+  ]
+}

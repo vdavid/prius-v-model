@@ -1,0 +1,8 @@
+{
+  "id": "labels-and-tools",
+  "name": "Labels and tools",
+  "assemblies": [
+    {"id": "labels", "name": "Warning labels", "catalog_sections": ["7403"], "status": "skeleton"},
+    {"id": "tools", "name": "The car’s own tools", "catalog_sections": ["0901"], "status": "skeleton"}
+  ]
+}
