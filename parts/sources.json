@@ -4,6 +4,11 @@
     "url": "https://toyota-epc.aftermarketcatalog.com/vehicle/EU/225510",
     "note": "Not Toyota’s own site. Look things up with the query tool, not on the site. It has no quantities."
   },
+  "toyotaepc": {
+    "title": "toyotaepc.com, looked up by this car’s chassis number",
+    "url": "https://toyotaepc.com",
+    "note": "Not Toyota’s own site. Ask with cmd/epc: docs/catalog-db.md says how."
+  },
   "reasoning": {"title": "Follows from how the thing works or from the other facts here", "note": "Say how in the why."},
   "photos": {"title": "Read off photos", "note": "Say which in the assembly’s CLAUDE.md. Photos stay in private/."},
   "this-car": {"title": "Seen, tried, or bought for this car"},

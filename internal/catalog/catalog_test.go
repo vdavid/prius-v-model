@@ -236,3 +236,42 @@ func TestApplies(t *testing.T) {
 		}
 	}
 }
+
+// These notes are from the catalog, and the answers from this car's own data (docs/this-car.md).
+func TestNotesOfThisCar(t *testing.T) {
+	for note, want := range map[string]string{
+		"ENGINE-2ZR-FXE(MADE IN UK),*149":              "yes",
+		"ENGINE-2ZR-FXE(MADE IN UK),(L),*149":          "unknown", // who made the part, not the engine
+		"MARK1,*119:REFER R/M":                         "no",
+		"SC16HR11,*119":                                "no",
+		"COLD AREA SPEC,NO.1":                          "yes",
+		"GRAY,TRIM1#":                                  "no",
+		"BLACK,TRIM2#,RH":                              "yes",
+		"BLACK,TRIM1#,2#":                              "yes",
+		"LT. GRAY,TRIM1#,2#,MARK 62211-47170":          "yes",
+		"PANORAMIC ROOF-WITH(FIXED),LT.GRAY,TRIM1#,2#": "no",
+		"SEAT COVER MATERIAL-SYNTHETIC LEATHER,BLACK/BLACK/BLACK,TRIM2#": "yes",
+		"SEAT COVER MATERIAL-FABRIC & SYNTHETIC LEATHER":                 "no",
+		"SEAT COVER MATERIAL-SYNTHETIC LEATHER&AUDIO-*DA&JBL&8SPEAKER":   "no",
+		"ATTITUDE BLACK MC.,218,DRIVER SIDE":                             "yes",
+		"BLACKISH AGEHA GF.,221":                                         "no",
+		"SUPER WHITE 2,040":                                              "no",
+		"SUPER WHITE 2":                                                  "unknown", // a clip's color
+		"BLACK":                                                          "unknown",
+		"EU HIGH GRADE":                                                  "no",
+		"EU MID-HIGH GRADE":                                              "yes",
+		"EU HIGH GRADE&CRUISE CONTROL-WITH(MICRO WAVE TYPE)":             "no",
+		"CRUISE CONTROL-WITH(MICRO WAVE TYPE)":                           "yes",
+		"4-SPOKE,LEATHER,BLACK,TRIM1#,2#":                                "yes",
+		"4-SPOKE,URETHANE,EU ENTRY GRADE,BLACK,TRIM1#,2#":                "no",
+		"REUNION&EU MID-HIGH GRADE&PRE-COLLISION SYSTEM-WITHOUT":         "no",
+		"W/O(MILLIMETER WAVE RADAR SENSOR),EURO6B&EU ENTRY GRADE&PRE-COLLISIONSYSTEM-WITHOUT": "no",
+		"17X4T,SPARE TIRE-TEMPORARY(T145/70D17),TYPE E:REFER ILLUST.":                         "no",
+		"SMART ENTRY-W(DRIVER SIDE ONLY) & W/O(PANIC SWITCH),ATTITUDE BLACK MC.,218":          "no",
+		"NO.2:REFER ILLUST.": "yes",
+	} {
+		if got := DefaultCar.readNote(note); got != want {
+			t.Errorf("%s: got %s, want %s", note, got, want)
+		}
+	}
+}

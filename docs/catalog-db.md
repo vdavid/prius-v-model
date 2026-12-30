@@ -14,3 +14,17 @@
 - **`line_codes`** (`line`, `code`, `meaning`), **`info`** (the catalog's own tables, as JSON rows), **`meta`**.
 
 Most likely on this car: `select number from numbers where applies = 'yes'`. Then `unknown`.
+
+After a change to the rules in `internal/catalog/applies.go` or to `private/car.json`, run `go run ./cmd/parts import -offline`. An import that was started before the change writes the old answers when it ends, so run it again then.
+
+## Asking about this very car
+
+`go run ./cmd/epc "which rear caliper does this car have, and what holds it?"` asks toyotaepc.com about this chassis number. It takes about half a minute, and it says more than our database: quantities, dates, and notes in plain words.
+
+- **When**: a line is `unknown`, several numbers say `yes`, or you need a quantity. First look in the database.
+- **Ask for a whole assembly in one question**, by catalog name or position code. It has at most eight calls per question.
+- **Only about the parts you're modeling.** Never walk through all sections: the site's terms forbid bulk downloads.
+- **Read-only**: no purchases, upgrades, or account changes. Its repair manual is locked, so there are no torques or limits.
+- Answers stay in `private/epc/`, and the same question is answered from there. `-fresh` asks again.
+- **Its words are Claude's summary**: take numbers, dates, and notes from it, and check its guesses. In `parts/`, the source is `toyotaepc`.
+- It needs David's sign-in to the `toyotaepc` connector in Claude Code. If it says that it has no such tool, that's gone: tell David.

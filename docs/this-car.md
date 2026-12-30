@@ -2,31 +2,32 @@
 
 Which Prius Plus we're building: what its papers, photos, and orders say. Private numbers, dates, and mileage are in `private/car.json` under `identity`, `history`, and `papers`.
 
-**How sure**: *settled* (a paper of this car, a photo of it, or its owner says so), *likely* (follows from Toyota Sweden's brochure for that time, `toyota-se-prius-plus-2018-09`, and nothing contradicts it), *open*.
+**How sure**: *settled* (a lookup by chassis number, a paper of this car, a photo of it, or its owner says so), *likely* (follows from Toyota Sweden's brochure for that time, `toyota-se-prius-plus-2018-09`, and nothing contradicts it), *open*.
+
+**The lookup** is `toyotaepc`: Toyota's option list for this chassis number, through toyotaepc.com. It names only the options that this car has. Ask it more with `go run ./cmd/epc` ([catalog-db.md](catalog-db.md)).
 
 ## Identity
 
-- **Settled: built in Japan**, model code ZVW40L-AWXEBW. The chassis number's prefix is the one that the catalog gives for it.
-- **Likely: spring 2019, at Toyota's Takaoka plant.** The month was copied into the owner's log from a vehicle register, and the serial number fits the catalog's order of changes. The plant comes from the chassis number's plant letter: the US vehicle agency's decoder names Takaoka for that letter on the American Prius v.
-- **Sold new in Sweden**, and a taxi for its first four years. Grade "Active", the only one sold there.
-- **Open: where the engine was built.** A chassis number from Japan says nothing about it: the catalog has engines from the UK for this model until 2020-08, in cars that were all built in Japan. No paper has the engine number.
-  - It's stamped on the front of the block, below the intake manifold, at the end away from the transaxle (`toyota-us-prius-v-my17` p556 shows where).
-  - The catalog also splits the engines into (J) and (L), and doesn't explain them. A photo of the whole number may settle that too.
+- **Settled: built in Japan in spring 2019**, model code ZVW40L-AWXEBW (`toyotaepc`). Likely in Toyota's Takaoka plant: the US vehicle agency's decoder names it for the same plant letter on the American Prius v.
+- **Settled: the engine is a 2ZR-FXE made in the UK** (`toyotaepc`). Its number should lie between U000001 and W999999.
+- **Settled: mid-high grade for Europe, with cold area equipment** (`toyotaepc`). The lookup prints the grade as "EU MID: HIGH GRADE", which is the catalog's `EU MID-HIGH GRADE`, and not its `EU HIGH GRADE`. In Sweden it was sold as "Active", the only grade there.
+- **Sold new in Sweden**, and a taxi for its first four years.
+- **Open: which engine parts were made locally, and which in Japan.** The catalog has (L) and (J) for that, also for British engines. For the head, the block, and the crankshaft it makes no difference: today's numbers are the same (`toyotaepc`).
 
 ## Outside
 
-- **Settled: plain black, without sparkle**, as its owner sees it. **Paint code assumed: 218, Attitude Black.** It's the only black in Toyota Sweden's brochure, which counts it as metallic. The older British brochure has the solid 202, Astral Black (`toyota-uk-prius-plus-2013` p11). The label on the driver's door pillar settles it.
+- **Settled: paint 218** (`toyotaepc`), called Attitude Black. The catalog adds MC, for mica, and Toyota Sweden counts it as metallic. **Its owner sees plain black, without sparkle**, so we draw no flakes. No conflict: the mica is fine, and black hides it.
 - **Settled** (photos of the car): the look from after the 2015 facelift, LED headlights with one round lens, front fog lamps, dark rear windows, mirrors with turn signals, short antenna on the roof, and no parking sensors in the front bumper.
-- **Settled: 16-inch version.** The tax decision's CO2 figure, 106 g/km, is the brochure's for 16 inches. 17 inches have 112.
-- **Likely: metal roof.** Sweden sold the glass one only together with 17-inch wheels.
+- **Settled: 16-inch version, metal roof.** The tax decision's CO2 figure, 106 g/km, is the brochure's for 16 inches, and Sweden sold the glass roof only with 17. The lookup names neither 17-inch wheels nor a glass roof.
 - **Open**: rear parking sensors. They were a dealer's extra, and no photo shows the rear bumper up close.
 - Stone chips on the hood and the front edge of the roof.
 
 ## Inside
 
-- **Settled**: black seats with light stitching, leather steering wheel with four spokes, 6.1-inch radio without navigation, reversing camera, seat heating, and an engine block heater with a socket inside.
-- **Likely: seats in dark gray synthetic leather, trim LB22**, with a power driver's seat. The ad says "full leather". Swedish cars had synthetic leather from the factory, so real leather would be a later cover.
-- **Likely**: adaptive cruise control, so with a radar behind the emblem, and the camera behind the windshield (a photo shows its housing). No spare wheel, but a repair kit.
+- **Settled** (`toyotaepc`): trim LB22, seats in synthetic leather, power driver's seat. Photos show them black with light stitching. The brochure calls the color dark gray, and the ad's "full leather" is this one.
+- **Settled** (`toyotaepc`): cruise control with radar, and the pre-collision system, so the camera behind the windshield too. A photo shows its housing.
+- **Settled** (photos, ad, and owner): leather steering wheel with four spokes, 6.1-inch radio without navigation, reversing camera, seat heating, and an engine block heater with a socket inside.
+- **Likely**: a repair kit instead of a spare wheel.
 - Four small screw holes in the dashboard, right of the radio, from the taxi's card reader.
 
 ## Wheels
@@ -51,22 +52,11 @@ Everything else in the log is oil, fluids, and inspections.
 - **Spark plugs**: replaced at every third or fourth Toyota service, the last time in 2022.
 - **Front brakes**: no record.
 
-## Catalog conditions this settles
+## In the catalog
 
-For whoever extends the note rules in `internal/catalog/applies.go`. The words are the start or a piece of a note. Tried on the 315 open notes that were on disk: 83 become `no`, 67 `yes`. Most of the rest hangs on the engine.
+The options above are rules in `internal/catalog/applies.go`, so `query` and `status` know them. They settled 595 of the 1,509 open lines, with half of the notes read. What's left, and why:
 
-- **no**: `PRE-COLLISION SYSTEM-WITHOUT` (also misspelled `PRE-COLLISIONSYSTEM-WITHOUT`), `W/O(MILLIMETER WAVE RADAR SENSOR)`, `REUNION` (the island), `PANORAMIC ROOF-WITH`, `SPARE TIRE-TEMPORARY`, `INTELLIGENT PARKING ASSIST`, `URETHANE` (the steering wheel is leather).
-- **yes**: `CRUISE CONTROL-WITH(MICRO WAVE TYPE)`, `4-SPOKE`.
-- **Trim**: `TRIM1#` is **no**, `TRIM2#` is **yes**. We read them as the trim codes that end in 10 to 19 (light gray, FB19 and LB19) and 20 to 29 (black, FB22 and LB22). It fits every color beside them.
-  - `TRIM1#,2#` means both, so it's **yes**. The rules split notes at commas, so look for this pair first, or its first half turns the line into a `no`.
-  - Beside a trim, the color's name and `DRIVER SIDE` or `PASSENGER SIDE` only describe the part. So do `RH`, `LH`, and `NO.1:REFER ILLUST.`
-- **Leave open**:
-  - `EU ENTRY GRADE`, `EU MID-HIGH GRADE`, `EU HIGH GRADE`: which one Sweden's single grade is. Entry is unlikely, since that one has the plastic steering wheel.
-  - `COLD AREA SPEC`: likely for Sweden. It has more insulation and an exhaust that warms the coolant. A look under the car, at the exhaust's front pipe, settles it.
-  - `MADE IN UK`, `(J)`, `(L)`, and the footnotes `*119` and `*149`: the engine number.
-  - `LABEL=422136-082*`: the radiator's label. The radiator isn't the original one anyway.
-
-## What would settle the most
-
-1. **The label on the driver's door pillar**: paint, trim, and model code in one photo.
-2. **The engine number**, with a phone held down in front of the engine.
+- **`(J)` and `(L)`**: part made in Japan or locally, see above. Most of what's open about the engine.
+- **`O/S`**: oversize parts for repairs. **`LABEL=422136-082*`**: the original radiator, which is gone anyway.
+- **Rules by reading, not by a source**: `TRIM1#` and `TRIM2#` stand for trim codes that end in 10 to 19 and in 20 to 29, since the colors beside them fit. `*119` means engines that aren't British, since it stands beside `*149` for the same part.
+- **A line without a note beside one that fits by its note**: both say `yes`, and the one with the note is the likelier one. Ask `cmd/epc`.

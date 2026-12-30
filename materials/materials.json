@@ -105,10 +105,10 @@
 			"sure": { "color": "guessed", "surface": "guessed" }, "source": "none"
 		},
 		"paint-car": {
-			"for": "the painted body: plain black under a clear coat. Paint code 218 (Attitude Black) is assumed, see docs/this-car.md",
+			"for": "the painted body: plain black under a clear coat. Paint code 218, Attitude Black Mica: its flakes are too fine to draw",
 			"color": [0.005, 0.005, 0.0055], "metalness": 0, "roughness": 0.45, "clearcoat": 1, "clearcoatRoughness": 0.03, "twoSided": true,
 			"light": { "roughness": 0.05 },
-			"sure": { "color": "guessed", "surface": "guessed" }, "source": "Plain black without sparkle: the owner looked at it. How dark: guessed. Clear coat over a base: pb: car paint"
+			"sure": { "color": "guessed", "surface": "guessed" }, "source": "Paint code: toyotaepc, see docs/this-car.md. Without sparkle: the owner looked at it. How dark: guessed. Clear coat over a base: pb: car paint"
 		},
 		"glass-clear": {
 			"for": "windshield, front windows, instrument covers",

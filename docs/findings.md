@@ -27,5 +27,5 @@ The big picture: how much there is, what it takes, and what's out of reach. Tech
 - **ZVW40**, code ZVW40L-AWXEBW, for Europe with the wheel on the left. ZVW41 is the Japanese five-seater with a nickel battery, though some shops put both under "Prius Plus".
 - **The American Prius v is a different car in places**: five seats, a nickel battery in the back, and smaller front brake discs (275 × 25 against 296 × 28). Same engine, transaxle, and body.
 - **It was built after several late changes**, so older guides are wrong about it: the screw-on oil filter (from 2017-09) and the rear calipers and pads (from 2018-12).
-- **Where the engine was made isn't known.** The catalog has other numbers for engines from the UK than for those from Japan. That's most of what's `unknown` about the engine. The number stamped on the block would settle it.
+- **Its engine was made in the UK**, and the car in Japan. The catalog has other numbers for some parts of British engines.
 - Equipment, wheels, and replaced parts of this very car: [this-car.md](this-car.md).
