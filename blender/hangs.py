@@ -1,5 +1,5 @@
 """
-Empty nodes at the pivots of doors and tailgate, for assemblies that have a few pieces in there: `hang('wiring', 'wiring', ['tailgate', 'front-door'])`
+Empty nodes at the pivots of doors and tailgate, for assemblies that have a few pieces in there: `hang('wiring', 'wiring', ['tailgate', 'hood', 'front-door'])`
 makes `wiring-on-tailgate`, `wiring-on-front-door-left`, and `…-right`. Give those as parents, and list them in assemblies/body/joins.json.
 """
 import importlib.util
@@ -19,7 +19,7 @@ def hang(prefix, root, names, hands=('left', 'right')):
     out = {}
     for name in names:
         x, y, z = body.HINGE[name]
-        if name == 'tailgate':
+        if name in ('tailgate', 'hood'):
             out[name] = f'{prefix}-on-{name}'
             kit.node(out[name], root, car((x, y, z)))
             continue

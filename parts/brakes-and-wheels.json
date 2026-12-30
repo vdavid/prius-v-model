@@ -93,7 +93,7 @@
           "parent": "wheels-and-hubs",
           "quantity": {"value": 4, "source": "reasoning", "why": "One per wheel"},
           "applies": {"value": "yes", "source": "this-car", "why": "On the car in winter"},
-          "part_number": {"value": null, "why": "Its maker isn’t known: docs/this-car.md"},
+          "part_number": {"value": null, "why": "By Prime Wheels, as its caps say. Which model isn’t known: docs/this-car.md"},
           "material": {"value": "aluminum alloy", "source": "this-car"},
           "color": {"value": "silver", "source": "this-car"},
           "sizes": {

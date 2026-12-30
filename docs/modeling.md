@@ -13,6 +13,7 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 5. **Write all of `build.py` in one go**, rough where you don't know: first the sizes with their grades, then a function per part, then the tree of nodes. The battery's first full draft was right in most places, and the rest took one look to see.
 6. **`blender/make.sh <assembly>`** builds, tests, and draws in about four seconds. Look at `renders/<assembly>.webp`: one picture with every view.
 7. **`node blender/cross.mjs --only <assembly>`** says what your parts run through in the whole car, on both sides, and which hoses don't reach their ports. **Get it to 0 before you finish**, and run it again without `--only` at the end: your change can break a neighbor. `--with exhaust,body-shell` takes more assemblies along, and `--pose` tries it steered or sprung.
+   **Without `--only` it looks at the engine bay, and not at the whole car**: a 0 there says nothing about doors or bumpers. Name your neighbors in `--only`.
 8. **`blender/make.sh <assembly> --clash`** finds every pair of parts that poke through each other, at rest and at both ends of each joint, with the depth in mm. Do it before you look at pictures: it found 40 at once in the brakes, and pictures showed five.
 9. **`node blender/photos.mjs <assembly> --draw`** lays the model over each photo, from the photo's own camera. Fix what doesn't line up. Repeat 6 to 9; three or four rounds are enough.
 10. **Write the assembly's `CLAUDE.md`** (nodes, what's guessed), set its parts' accuracy in the parts list, and commit.
@@ -125,7 +126,7 @@ What makes it work:
 - **A fold** is a line where bending costs nothing (`crease`).
 - **Normals come from the formula** (`blender/skin.py`), never from triangles, and need 12 bits in the file: 8 show as steps. `pack.mjs` does that for paint and glass.
 - `panel()` in `blender/skin.py` cuts a piece with even gaps, rolled edges, and a folded hem. `press` and `dent` make bowls and recesses in it.
-- **`blender/sweep.py`** opens doors and lids and finds what they cut through. `clash.py` can't: a sheet has no inside. **Look at the first two degrees**: a door's edge hits its neighbor there, when its folded hem is deeper than the door has moved out.
+- **`blender/sweep.py`** opens doors and lids and finds what they cut through. Run it over all steps, never at a few poses: the tailgate's spoiler cut the roof only past 80 degrees. `clash.py` can't: a sheet has no inside. **Look at the first two degrees**: a door's edge hits its neighbor there, when its folded hem is deeper than the door has moved out.
 - **Blender can't do class-A surfacing by hand, but it isn't needed**: it only draws what the fit made.
 
 ## Size: no budgets

@@ -2726,5 +2726,421 @@
 		],
 		"most": 1.3,
 		"why": "It snaps into the hole’s rim"
+	},
+	{
+		"pair": [
+			"battery-12v",
+			"cabin-vent"
+		],
+		"most": 27.2,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"body-shell",
+			"hood-lock-cable-grommet"
+		],
+		"most": 6.4,
+		"why": "Rubber or foam that’s pressed, drawn at its free size"
+	},
+	{
+		"pair": [
+			"low-voltage-cable",
+			"rear-wheel-liner"
+		],
+		"most": 5.5,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"body-shell",
+			"radiator-support-side"
+		],
+		"most": 5.1,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"body-shell",
+			"pillar-foam"
+		],
+		"most": 4.5,
+		"why": "Rubber or foam that’s pressed, drawn at its free size"
+	},
+	{
+		"pair": [
+			"body-shell",
+			"front-door-mirror-corner"
+		],
+		"most": 4.5,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"rocker-molding",
+			"side-panel"
+		],
+		"most": 4.5,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"deck-trim",
+			"rear-bumper-lamp-clip"
+		],
+		"most": 4.1,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"front-fender-top-guard",
+			"fuse-box-lid"
+		],
+		"most": 4.0,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"battery-12v-tray",
+			"cabin-vent"
+		],
+		"most": 4.0,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"plate-holder-rear",
+			"rear-plate-cushion"
+		],
+		"most": 3.6,
+		"why": "Rubber or foam that’s pressed, drawn at its free size"
+	},
+	{
+		"pair": [
+			"deck-trim",
+			"rear-bumper-side-support"
+		],
+		"most": 3.5,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"front-bumper",
+			"front-bumper-side-support"
+		],
+		"most": 3.3,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"rear-bumper",
+			"rear-bumper-lamp-clip"
+		],
+		"most": 3.3,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"hood-prop-rod",
+			"hood-rod-grommet"
+		],
+		"most": 3.3,
+		"why": "Rubber or foam that’s pressed, drawn at its free size"
+	},
+	{
+		"pair": [
+			"windshield",
+			"windshield-stop"
+		],
+		"most": 3.1,
+		"why": "Rubber or foam that’s pressed, drawn at its free size"
+	},
+	{
+		"pair": [
+			"mirror-fold-motor",
+			"mirror-foot"
+		],
+		"most": 2.9,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"headlamp-cap",
+			"hood-lock-cable"
+		],
+		"most": 2.8,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"battery-12v-vent-hose",
+			"cabin-vent"
+		],
+		"most": 2.8,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"body-shell",
+			"hood-lock-cable"
+		],
+		"most": 2.7,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"rear-plate-cushion",
+			"tailgate"
+		],
+		"most": 2.7,
+		"why": "Rubber or foam that’s pressed, drawn at its free size"
+	},
+	{
+		"pair": [
+			"front-top-cover",
+			"hood-lock-cable"
+		],
+		"most": 2.6,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"hood",
+			"hood-stop"
+		],
+		"most": 2.5,
+		"why": "Rubber or foam that’s pressed, drawn at its free size"
+	},
+	{
+		"pair": [
+			"rear-window-side-molding",
+			"tail-lamp-red-cover"
+		],
+		"most": 2.4,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"rear-window-side-molding",
+			"tail-lamp-inside"
+		],
+		"most": 2.4,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"cabin-carpet",
+			"fuel-pump-cover"
+		],
+		"most": 2.4,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"body-shell",
+			"pillar-foot-bracket"
+		],
+		"most": 2.3,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"rear-window",
+			"rear-window-spacer"
+		],
+		"most": 2.3,
+		"why": "Rubber or foam that’s pressed, drawn at its free size"
+	},
+	{
+		"pair": [
+			"rear-bumper",
+			"rear-bumper-side-support"
+		],
+		"most": 2.3,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"rear-window-low-molding",
+			"tail-lamp-inside"
+		],
+		"most": 2.1,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"discharge-hose",
+			"radiator-side-deflector"
+		],
+		"most": 2.0,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"rear-window-low-molding",
+			"tail-lamp-red-cover"
+		],
+		"most": 2.0,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"front-top-cover",
+			"hood"
+		],
+		"most": 1.9,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"deck-tray",
+			"rear-beam-arm"
+		],
+		"most": 1.8,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"front-bumper-bracket",
+			"front-top-cover"
+		],
+		"most": 1.8,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"rear-bumper-side-support",
+			"side-panel"
+		],
+		"most": 1.8,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"inverter-hose",
+			"radiator-support-stay"
+		],
+		"most": 1.8,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"cowl-louver",
+			"hood-hinge"
+		],
+		"most": 1.8,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"rear-window",
+			"rear-window-side-molding"
+		],
+		"most": 1.6,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"body-shell",
+			"front-door-edge-cushion"
+		],
+		"most": 1.6,
+		"why": "Rubber or foam that’s pressed, drawn at its free size"
+	},
+	{
+		"pair": [
+			"rear-wheel-deflector",
+			"side-panel"
+		],
+		"most": 1.6,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"front-wheel-liner",
+			"kick-panel"
+		],
+		"most": 1.4,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"front-air-frame",
+			"radiator-side-deflector"
+		],
+		"most": 1.3,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"rear-lower-panel",
+			"rear-panel-clip"
+		],
+		"most": 1.3,
+		"why": "It sits in the hole of what it holds, which isn’t drawn"
+	},
+	{
+		"pair": [
+			"rear-lower-panel",
+			"rear-panel-strip"
+		],
+		"most": 1.3,
+		"why": "Rubber or foam that’s pressed, drawn at its free size"
+	},
+	{
+		"pair": [
+			"front-door-opening-seal",
+			"pillar-foam"
+		],
+		"most": 1.3,
+		"why": "Rubber or foam that’s pressed, drawn at its free size"
+	},
+	{
+		"pair": [
+			"front-fender-shield",
+			"front-fender-shield-clip"
+		],
+		"most": 1.1,
+		"why": "It sits in the hole of what it holds, which isn’t drawn"
+	},
+	{
+		"pair": [
+			"front-bumper",
+			"front-bumper-corner-trim"
+		],
+		"most": 1.1,
+		"why": "It lies on it, and both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"rear-door-hinge-lower-body-half",
+			"tire-pressure-label"
+		],
+		"most": 2.1,
+		"why": "Stickers on a face that’s ± 5 mm"
+	},
+	{
+		"pair": [
+			"pillar-center-lower",
+			"tire-pressure-label"
+		],
+		"most": 1.5,
+		"why": "Stickers on a face that’s ± 5 mm"
+	},
+	{
+		"pair": [
+			"maker-plate",
+			"pillar-center-lower"
+		],
+		"most": 1.5,
+		"why": "Stickers on a face that’s ± 5 mm"
+	},
+	{
+		"pair": [
+			"front-door-seal",
+			"tire-pressure-label"
+		],
+		"most": 1.3,
+		"why": "Stickers on a face that’s ± 5 mm"
 	}
 ]

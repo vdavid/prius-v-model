@@ -10,7 +10,7 @@ import { scene } from '../../blender/scene.mjs';
 import { nodesOf, parts } from '../../blender/motions.mjs';
 
 const root = join(import.meta.dirname, '../..');
-const [doors, glass, body] = await Promise.all(['doors', 'glass', 'body'].map((name) => open(join(root, `assemblies/${name}/${name}.glb`))));
+const [doors, glass, body, fittings] = await Promise.all(['doors', 'glass', 'body', 'outside-fittings'].map((name) => open(join(root, `assemblies/${name}/${name}.glb`))));
 const joins = JSON.parse(readFileSync(join(import.meta.dirname, 'joins.json'), 'utf8'));
 const at = (file, name) => file.nodes.get(name)?.getWorldTranslation().map((v) => v * 1000) ?? assert.fail(`no node ${name}`);
 const apart = (a, b) => Math.hypot(...a.map((v, k) => v - b[k]));
@@ -19,7 +19,7 @@ const both = ['front', 'rear'];
 
 test('every part of the insides has its nodes, on both sides, and turns around its own pivot', () => {
 	assert.deepEqual(badJoints(doors.nodes), []);
-	const others = new Map([...glass.nodes, ...body.nodes]);
+	const others = new Map([...glass.nodes, ...body.nodes, ...fittings.nodes]);
 	// Wires and switches of the doors are in other lists, and in other files.
 	const mine = JSON.parse(readFileSync(join(root, 'parts/doors.json'), 'utf8')).assemblies.flatMap(({ parts = [] }) => parts);
 	for (const part of mine) {

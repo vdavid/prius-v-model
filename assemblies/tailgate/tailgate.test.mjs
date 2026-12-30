@@ -8,7 +8,7 @@ import { badJoints, open } from '../../blender/gltf.mjs';
 import { motions, nodesOf } from '../../blender/motions.mjs';
 
 const root = join(import.meta.dirname, '../..');
-const [mine, body] = await Promise.all(['tailgate', 'body'].map((name) => open(join(root, `assemblies/${name}/${name}.glb`))));
+const [mine, body, fittings] = await Promise.all(['tailgate', 'body', 'outside-fittings'].map((name) => open(join(root, `assemblies/${name}/${name}.glb`))));
 const joins = JSON.parse(readFileSync(join(import.meta.dirname, 'joins.json'), 'utf8'));
 const at = (file, name) => file.nodes.get(name)?.getWorldTranslation().map((v) => v * 1000) ?? assert.fail(`no node ${name}`);
 const apart = (a, b) => Math.hypot(...a.map((v, k) => v - b[k]));
@@ -17,7 +17,7 @@ test('every part has its nodes, and turns around its own pivot', () => {
 	assert.deepEqual(badJoints(mine.nodes), []);
 	const own = JSON.parse(readFileSync(join(root, 'parts/doors.json'), 'utf8')).assemblies.find(({ id }) => id === 'tailgate').parts.filter(({ id }) => id.startsWith('tailgate-') && id !== 'tailgate-panel');
 	assert.ok(own.length > 15);
-	for (const part of own) assert.deepEqual([...(part.nodes ?? []), ...(part.motion ?? []).flatMap(nodesOf)].filter((name) => !mine.nodes.has(name)), [], part.id);
+	for (const part of own) assert.deepEqual([...(part.nodes ?? []), ...(part.motion ?? []).flatMap(nodesOf)].filter((name) => !mine.nodes.has(name) && !fittings.nodes.has(name)), [], part.id);
 	for (const [one, onto] of Object.entries(joins.body)) assert.ok(apart(at(mine, one), at(body, onto)) < 0.1, `${one} and ${onto} are apart: rebuild both`);
 });
 

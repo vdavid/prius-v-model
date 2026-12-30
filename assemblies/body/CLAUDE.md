@@ -11,18 +11,18 @@ Outer panels, bumpers, grille, moldings, mirrors, handles, spoiler, emblems, and
 
 ## Where the surface comes from
 
-"2012 Toyota Prius V" by Nieve5677, CC BY 4.0: [CREDITS.md](../../CREDITS.md). Its doors, fenders, sides, roof, and tailgate, slid and lifted onto the lines that photos of our car show. Nose, hood, lamps, and rear bumper are our own skins, since that car is from before the facelift. Handles, mirrors, and spoiler are its pieces, moved along (`pieces.npz`). The source file (49 MB) is in `private/imports/`, and only `form.py` needs it.
+"2012 Toyota Prius V" by Nieve5677, CC BY 4.0: [CREDITS.md](../../CREDITS.md). Its doors, fenders, sides, roof, and tailgate, slid and lifted onto the lines that photos of our car show. Nose, hood, lamps, and rear bumper are our own skins, since that car is from before the facelift. Handles and mirrors are its pieces, moved along (`pieces.npz`). The source file (49 MB) is in `private/imports/`, and only `form.py` needs it.
 
 ## How the shape was found: `fit/`
 
-No panel is drawn by eye. Run these after changing what they read, in this order, then build body, glass, lamps, body-shell, doors, tailgate, `write-motion.mjs`, cabin-trim, and tailgate's and doors' tests:
+No panel is drawn by eye. Run these after changing what they read, in this order. Then **`assemblies/body/all.sh`** rebuilds and tests what's cut from the skins. After a change at the rear or the roof also cabin-trim, sensors, small-lamps, load-floor, and the wipers (`glass.mjs`, `blades.mjs`), whose places are numbers of their own:
 
 1. `uv run assemblies/body/fit/cameras.py`: where nine photos were taken from, by 44 points read off them (`points.json`). A point on the car's right counts as the left one's mirror picture, so two photos of different sides help each other. They miss by 1.3 to 2.1 px of 1,600, the crash lab's and the brochure's by 4 to 5.
 2. `uv run assemblies/body/fit/curves.py`: 45 lines in space (`curves.json` has what was read off, `lines.json` the result). **A line needs no point that's the same in two photos**, so gaps and glass edges can be read off anywhere along them.
 3. `uv run assemblies/body/fit/hood.py` (2 minutes): the hood's rear edge, its corner, the fold in front of the wipers, and how high its middle is, from `hood.json`: five photos, its outline against walls, and the rubber it rests on.
 4. `uv run assemblies/body/fit/form.py` (90 seconds): the skins (`skins.npz`), and the lines moved onto them (`laid.json`). `surface.py` is its library: `nose()` is the front bumper, a knot every 7 mm with its folds, and `ridge()` draws the V on the hood.
 5. `uv run assemblies/body/fit/more.py`: where more photos were taken from, by the finished lines (`more.json`). David's own car is there. It's the best check, since the fit never saw those photos.
-6. `node assemblies/body/fit/compare.mjs [this-car-rear …]`: the model over each photo, in `private/compare/body/`. `private/compare/duel/` has the comparison sheets.
+6. `node assemblies/body/fit/compare.mjs [this-car-rear …]`: the model over each photo, in `private/compare/body/`. **`this-car-rear@2100,480,1500,900` puts one piece side by side, sharp**: it showed more in one look than whole cars did. `fit/pick.mjs` says which part is under a pixel, and `fit/tri.py` turns pixels of several photos into a place. `private/compare/duel/` has the comparison sheets.
 
 ## What went wrong the first time
 
@@ -34,6 +34,8 @@ No panel is drawn by eye. Run these after changing what they read, in this order
 - **No folds, no car.** The shoulder above the handles and the fold above the sill are what one recognizes.
 - **A line read too far**: the hood's rear corner was taken for where the wipers hide it. It lies 140 mm further back.
 
+- **Photos from behind said nothing about how far back the tail is.** Lamps and rear window were 25 to 60 mm too far back, and all points fitted within 3 px. Two photos from the side settled it (`places`, `s1`, and `n1` in `curves.json`).
+- **The roof's rear end was drawn by eye, 30 to 50 mm too low.** Three photos see its edge, and agree within 5 px (`SEAM` in `surface.py`).
 - **An edge that all photos see edge on needs another kind of source.** The hood's rear edge was 6 to 9 cm too far back, and all photos fitted. A side photo in which the hood stands out against a wall, and the seal below it, settled it.
 - **What was filled in between pieces starts at a staircase of the grid**, and shows as ripples in the paint. It's smoothed there now (`finer` in `form.py`).
 
@@ -45,6 +47,8 @@ No panel is drawn by eye. Run these after changing what they read, in this order
 - Length, width, and height are tested against the published ones, within 25 and 12 mm.
 - **Depth**: ± 10 to 15 mm on doors, fenders, and glass. ± 25 at the tail.
 - **The hood's rear edge**: ± 14 mm along the car, ± 4 at its corner. Its middle between the V's folds is a guess.
+- **Read off photos of this car, ± 10 mm**: the spoiler with its winglets, the slot and running light, the headlamp's fields.
 - **By eye**: how high the hood's and the front bumper's folds stand, grille bars, the letters' font. **Hinges are guesses** (doors ± 30 mm, hood ± 60), but for the tailgate's, which its struts settle.
 - **This car's own**: no rod on the roof's antenna, a small fin that isn't Toyota's, PRIUS+ on the left and HYBRID on the right of the tailgate. Seen in `private/photos/this-car/outside/`.
-- **Not here**: bumper supports, parking sensors, mudguards, and the roof's glass, which this car doesn't have.
+- **The tailgate opens to 90 degrees.** Its hinge lies 40 mm behind the spoiler's front edge, which dips under the roof as it opens. Farther in front, it would cut into the roof.
+- **Not here**: bumper beams, hood lock, liners, clips, and trims are in [outside-fittings](../outside-fittings/CLAUDE.md). This car has no glass roof, and parking sensors are open.

@@ -29,7 +29,7 @@ PIPE = {'wide': (6.5, 3.8), 'thin': (4.6, 2.5)}
 WIDE = ('front-1', 'rear-1', 'rear-2')
 PUMP = {'front-1': V((-589.6, 366, 1873)), 'rear-1': V((-633.6, 361, 1878))}  # where their pipes end (assemblies/bay-electrics-and-fluids)
 DOWN = V((0.2, -1, -0.1)).normalized()
-HOOD, GATE = V((0, 1008, 1276)), V((0, 1476, -1785))  # the hinges' axes, by assemblies/body
+HOOD, GATE = V((0, 1008, 1276)), V((0, 1481, -1826))  # the hinges' axes, by assemblies/body
 
 
 def kind(name):

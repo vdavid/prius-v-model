@@ -7,6 +7,7 @@ Drawn in the wiper's own axes, seen from behind the car: u to the car's right, v
 comes through the glass. `glass.json` says where that is, and what the glass below the blade is like (glass.mjs).
 """
 import json
+import importlib.util
 import math
 import os
 import sys
@@ -229,7 +230,11 @@ def build():
     turned = lambda way: whole.to_3x3() @ V(way)
     root = 'rear-wiper'
     node(root)
-    node('rear-wiper-on-tailgate', root, bay.BAY @ V((0, 1476, -1785)))  # the body's hinge: what hangs on the tailgate has to turn around that
+    # Around the body's own hinge, wherever that is by now.
+    spec = importlib.util.spec_from_file_location('body_build', os.path.join(os.path.dirname(os.path.abspath(__file__)), '../body/build.py'))
+    body = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(body)
+    node('rear-wiper-on-tailgate', root, bay.BAY @ V(body.HINGE['tailgate']))
     top = 'rear-wiper-on-tailgate'
     part('rear-wiper-motor', top, (26, -20, -60), gears(), under=OWN, out=[0, 0.02, 0.18])
     part('rear-wiper-motor-bracket', 'rear-wiper-motor', (40, -20, -78), carrier(), under=OWN, out=[0, 0, 0.05])

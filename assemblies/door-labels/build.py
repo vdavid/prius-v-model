@@ -22,7 +22,7 @@ from skin import car  # noqa: E402
 # Width and height as in labels/*.svg, and the middle's height.
 PLATE = size({'size': (55, 117), 'up': 683}, 'measured', 'maker’s plate: off David’s photo, ± 10%. Its height by where the pillar starts to bend into the sill, ± 50')
 TIRE = size({'size': (61, 168), 'up': 524}, 'measured', 'tire label: as the plate, 17 mm below it')
-EDGE = size(22, 'measured', 'from the pillar’s outer edge to the labels: 20 to 30 in the photo')
+EDGE = size(30, 'measured', 'from the pillar’s outer edge to the labels: 20 to 30 in the photo')
 LIFT = 0.3
 
 

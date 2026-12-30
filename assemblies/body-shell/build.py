@@ -56,9 +56,9 @@ def band(geo, skin_, loop, rows, open_ends=False, flips=(1, -1), more=lambda uv:
     return lines[0]
 
 
-def wall(geo, mat, points, thick=1.5):
+def wall(geo, mat, points, thick=1.5, flips=(1, -1)):
     """A flat or bent sheet through rows of places, on both sides of the car."""
-    for flip in (1, -1):
+    for flip in flips:
         rows = [[car(np.array(p, float) * [flip, 1, 1]) for p in row] for row in points]
         n = len(rows[0])
         geo.add([v for row in rows for v in row], [(k * n + i, k * n + i + 1, (k + 1) * n + i + 1, (k + 1) * n + i)[::flip] for k in range(len(rows) - 1) for i in range(n - 1)], mat, sharp=40)
@@ -228,10 +228,12 @@ def floor(geo):
     at_(-290, 290, 366, 447, -1297, -1290)
 
 
-def wheel_houses(geo):
-    """The liners: from the rolled edge of each arch into a tunnel around the wheel, so that nobody looks past it into the body."""
+def wheel_houses(geo, ends=(1390, -1390), flips=(1, -1)):
+    """The liners, parts of their own that assemblies/outside-fittings draws: from the rolled edge of each arch into a tunnel around the wheel, so that nobody looks past it into the body."""
     r = size(372, 'guessed', 'wheel houses: 46 mm around the tire')
     for z, arch in ((1390, sk.join(on('arch-front-a'), on('arch-front-b'))), (-1390, sk.join(on('arch-rear-a'), on('arch-rear-b')))):
+        if z not in ends:
+            continue
         front = z > 0
         edge = ring(even(arch, 12), -13)[0]
         turn = np.unwrap(np.arctan2(edge[:, 1] - 326, edge[:, 2] - z))
@@ -256,7 +258,7 @@ def wheel_houses(geo):
             open_ = arm | (ahead & (np.sin(t) < 0.66))
             inner, hole = np.where(pocket, 492, np.where(open_, 690, np.where(ahead, 640, 652))), np.where(open_, tunnel, 240)
         start = lip[:, 0].min() - 30
-        wall(geo, LINER, [lip.tolist(), (lip - [9, 0, 0]).tolist(), cross(start, tunnel), cross(np.minimum(start, inner + 12), tunnel), cross(inner, np.maximum(tunnel - 14, hole)), cross(inner, hole)])
+        wall(geo, LINER, [lip.tolist(), (lip - [9, 0, 0]).tolist(), cross(start, tunnel), cross(np.minimum(start, inner + 12), tunnel), cross(inner, np.maximum(tunnel - 14, hole)), cross(inner, hole)], flips=flips)
 
 
 APRON = size(676, 'guessed', 'aprons beside the engine: outside of the fuse box’s foot and the coolant tank, which reach 665 mm from the middle')
@@ -265,7 +267,7 @@ TOWER = size([(563, 723, 1345, 98), (557, 850, 1332, 91), (557, 862, 1329, 84), 
 
 
 def bay(geo):
-    """The aprons beside the engine, the strut towers, the rail that carries the fender, and the beam in front with the hood's lock."""
+    """The aprons beside the engine, the strut towers, and the rail that carries the fender."""
     zs = np.r_[np.linspace(1120, 1400, 12), np.linspace(1424, 1790, 14)]
     # Above the wheel house, and low where fuse box and coolant tank stand on it.
     foot = lambda z: 326 + math.sqrt(max(0.0, 388**2 - (z - 1390) ** 2)) if abs(z - 1390) < 388 else 326
@@ -279,8 +281,15 @@ def bay(geo):
         x, y, z, _ = TOWER[-1]
         rows += [[car([flip * (x + q * math.cos(t)), y + d, z + q * math.sin(t)]) for t in np.linspace(0, 2 * math.pi, 36, endpoint=False)] for q, d in ((40, 1), (38, -3))]
         loft(geo, PAINT, [row[::flip] for row in rows], caps=(False, False))
-        # From the apron to the beam's end, below the lamp.
-        loft(geo, PAINT, [[car([flip * (a + d), 712 + h, b]) for d, h in ((-8, -9), (8, -9), (8, 9), (-8, 9))][::flip] for a, b in ((676, 1786), (636, 1846), (556, 1912))], caps=(False, False))
+
+
+def lamp_support(geo, flip):
+    """From the apron to the lock's beam, below the lamp. Bolted, so it's a part of its own: assemblies/outside-fittings."""
+    loft(geo, PAINT, [[car([flip * (a + d), 712 + h, b]) for d, h in ((-8, -9), (8, -9), (8, 9), (-8, 9))][::flip] for a, b in ((676, 1786), (636, 1846), (556, 1912))], caps=(False, False))
+
+
+def lock_beam(geo):
+    """The beam in front with the hood's lock, bolted too."""
     rows = [[car([x, 742 + dy - 0.00006 * x * x, 2046 - 0.00042 * x * x + dz]) for dy, dz in ((0, -26), (22, -22), (22, 22), (0, 26), (-22, 22), (-22, -22))] for x in np.linspace(-560, 560, 24)]
     loft(geo, PAINT, rows, caps=(False, False))
 
@@ -307,7 +316,6 @@ def build():
     geo = Geo()
     openings(geo)
     floor(geo)
-    wheel_houses(geo)
     bay(geo)
     roof_inside(geo)
     node('body-shell', None, None, geo, **FROM)

@@ -20,8 +20,10 @@ What's behind the outer panels of all four side doors: inner frame, window lifte
 - **Lifter**: its arm's length and where it stands come from the same photo. Front and rear have the same number, so the front one is a copy, carried along with the glass. ± 50 mm there.
 - **Front lining: off two straight photos**, ± 10 mm. The rear one follows a drawing and the frame's holes.
 - **The front inner frame's holes are off a drawing only.** Used doors that shops list as 67002-47040 are the second Prius', so don't take them.
-- **Guessed**: all depths (frame 44 and 96 mm behind the skin, lining 112), front lock's height, the front lifter's height, hinges' heights, check strap's ends (its stroke comes out at 18 mm, real ones have more), teeth, seals' sections.
+- **The frame is as deep as glass and lifter need** (`Door.room`): 143 mm in front, 102 behind, and 16 more for the lining. Above, below, and at the dashboard the front one is thinner (`slim`). A test looks from the cabin, since the front lifter once stood 40 mm in front of its lining.
+- **Guessed**: all depths, front lock's height, the front lifter's height, hinges' heights, check strap's ends (its stroke comes out at 18 mm, real ones have more), teeth, seals' sections.
 - **Known overlaps, up to 8 mm**, are in `blender/overlaps.json` with their reasons: seals where they're pressed, strikers whose notch isn't cut out, and the front lifter's arms at the armrest.
 - **The rear inner handle is at z −485**, by a photo across the cabin. The frame's hole at −322 is for a small speaker, which the American car has there.
+- **The front lock's striker stands on the pillar's face**, and looks forward into the lock.
 - **Impact beams**: only Toyota's word says that they're there. Their shape is by eye.
 - **Not here**: the sunshade can't be pulled out, no wiring, no key, and the outer handle's cover isn't a piece of its own.

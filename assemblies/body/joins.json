@@ -27,5 +27,16 @@
   "wiring-on-front-door-right": "front-door-right",
   "wiring-on-rear-door-left": "rear-door-left",
   "wiring-on-rear-door-right": "rear-door-right"
+ },
+ "outside-fittings": {
+  "outside-fittings-on-tailgate": "tailgate",
+  "outside-fittings-on-hood": "hood",
+  "outside-fittings-on-front-door-left": "front-door-left",
+  "outside-fittings-on-front-door-right": "front-door-right",
+  "outside-fittings-on-rear-door-left": "rear-door-left",
+  "outside-fittings-on-rear-door-right": "rear-door-right"
+ },
+ "rear-wiper": {
+  "rear-wiper-on-tailgate": "tailgate"
  }
 }

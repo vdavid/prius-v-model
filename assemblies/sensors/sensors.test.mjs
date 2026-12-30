@@ -15,7 +15,7 @@ test('every node is a listed part', () => {
 test('the radar looks out behind the emblem, and the reversing camera over the plate', () => {
 	const [radar, camera] = [box('radar'), box('rear-camera')];
 	assert.ok(radar.max[2] < 2212 && Math.abs(radar.min[0] + radar.max[0]) < 60);
-	assert.ok(camera.min[2] < -2215 && camera.min[1] > 920);
+	assert.ok(camera.min[2] < -2160 && camera.min[1] > 920);
 });
 
 test('crash sensors stand on both sides alike', () => {

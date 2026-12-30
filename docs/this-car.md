@@ -37,7 +37,7 @@ Which Prius Plus we're building: what its papers, photos, and orders say. Privat
 
 - **Summer: Toyota's 16 x 6.5J alloy with ten spokes**, under silver covers, offset 39 mm (`parts/brakes-and-wheels.json`). Bridgestone Turanza T005, 205/60R16 92H, since 2025. Their pressure sensors are copies of the PMV-C010 for 315 MHz, which this car can't hear.
 - **Which set is on in a photo**: winter wheels in the four of 2023-06-21 (as bought), in the close one of a wheel (`outside-4`), and since 2026-11-20. Summer wheels in July 2025, July 2026, `outside-1`, and `outside-2`. `outside-5` was taken during a change: winter in front, bare summer rim behind. The swaps are in the CRM's car log.
-- **Winter: silver alloy with five wide spokes, 16 inches.** Width, offset, and maker are **open**. It resembles Toyota's accessory wheel "Herena" (same brochure, p9), but the edges of the spokes differ. Continental WinterContact TS 870 P, 205/60R16 92H, since 2024. The car's original pressure sensors are in these.
+- **Winter: silver alloy with five wide spokes, 16 inches, by Prime Wheels.** Their caps say PRIME WHEELS in three photos of 2023-06-21; by now it's worn off on some. Model, width, and offset are **open**: they're cast into the back. Continental WinterContact TS 870 P, 205/60R16 92H, since 2024. The car's original pressure sensors are in these.
 
 - **Settled: 250 kPa (2.5 bar) in front and behind, cold, for 205/60R16 92V**, with up to seven people, says this car's own label (42661-47810). A spare wheel, T145/70D17 106M, would take 420 kPa. The owner's manual has other numbers, for other versions.
 
@@ -45,7 +45,7 @@ Which Prius Plus we're building: what its papers, photos, and orders say. Privat
 
 The owner's photo of 2026-12-30, from above and in front, with the front door open: `private/photos/labels/this-car-driver-door-frame-2026-12-30.jpg`. It shows the pillar between the doors down to the sill. Sizes are off the photo, by the flange of a hinge bolt taken as 17 mm, so ± 10%. More: [door-labels](../assemblies/door-labels/CLAUDE.md).
 
-- **Settled: the pillar's face with the labels is one flat face, 80 to 85 mm wide** beside the plate, and about 60 at the lower end of the tire label. Ours is a slope of 42 mm with a step in front of it.
+- **Settled: the pillar's face with the labels is one flat face, 80 to 85 mm wide** beside the plate, and about 60 at the lower end of the tire label. Ours has about 85, too.
 - **Settled: the maker's plate is above the tire label, 17 mm apart**, and the lower one ends about 40 mm above where the seal bends into the sill.
 - **Settled: further in, the pillar steps, and a plate stands on that step that faces out of the car.** It's upright, about 75 mm high, rounded, with one screw hole in its lower half and a thick, short, cone-shaped post above that, beside the upper half of the maker's plate.
 - **Open: whether that is the lock's striker.** A shop's photo of the striker by number (69410-33010, `private/photos/doors/striker-69410-33010.jpg`) has a thin loop between two screws, which looks different.
