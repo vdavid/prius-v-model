@@ -2,12 +2,22 @@
 
 A door that hangs from the roof's edge. So it needs what a side door doesn't: something that carries its weight while it's up. The opening it closes is the body's biggest hole, which is why Toyota ties the body together all around it (`known: toyota-eu-prius-plus-chassis`). Low and wide, the opening lets one slide heavy things in.
 
-## The parts
+## `tailgate-inner-frame`
+
+The stiff inside: a ring around the window, and a box below it, for lock, wiper motor, and struts. (likely)
+
+- **Drain holes in its lowest edge**: rain gets in here as in the side doors. In our [rain test](../../docs/rain.md), the water stands in the edge and would spill over the frame, and one hole empties it. (likely; missing)
+
+## `tailgate-strut`
+
+A gas spring that carries the lid's weight, and holds it up. Oil in it slows the last bit. (likely)
+
+- **Placed so that it pushes almost past the hinge while the lid is shut**: the lid's weight wins there, so it stays down, and a hand has to start it. Further up, the strut wins. The model's [balance](../../docs/balance.md) shows it, with an estimated weight. (likely; in the model)
+
+## The other parts
 
 - `tailgate-panel`: the painted outside. It closes the car, and its lower edge is where the air has to leave the body cleanly. (likely)
-- `tailgate-inner-frame`: the stiff inside: a ring around the window, and a box below it, for lock, wiper motor, and struts. (likely)
 - `tailgate-hinge`: two hinges at the roof's edge, hidden and out of the way of loads. Opening upward, the lid is also a roof while one loads. (likely)
-- `tailgate-strut`: a gas spring. It carries the lid's weight, so a finger lifts it, and it holds the lid up. Oil in it slows the last bit. (likely)
 - `tailgate-strut-rod`: the strut's polished rod. It points down when the lid is shut, so that the oil lies on the seal and keeps it tight. (guess)
 - `tailgate-strut-stud`: a ball, since the strut has to swing in two directions while the lid turns. (likely)
 - `tailgate-strut-bracket`: the ball on the body's side, on a plate that spreads the strut's constant push. (likely)

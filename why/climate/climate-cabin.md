@@ -2,9 +2,15 @@
 
 A maze of plastic behind the dashboard. **All air is cooled first and warmed after**, since cooling takes the water out. That's why dry windows need the air conditioning in winter, too.
 
-## The parts
+## `heater-box`
 
-- `heater-box`: holds both radiators and the flaps, and guides the air past them. Its bottom slopes to a drain. (likely)
+It holds both radiators and the flaps, and guides the air past them. (likely)
+
+- **Floor that slopes to the drain**: the evaporator drips all summer. In our [rain test](../../docs/rain.md), the flat floor keeps some water even with an open drain, and standing water smells. (likely; missing)
+- **Hole from the floor into the drain's stub**: without it, liters of water stay in the box. Our stub and hose are there, and the hole isn't. (likely; missing)
+
+## The other parts
+
 - `evaporator`: refrigerant boils in it and gets cold. Water from the air settles on its fins. (likely)
 - `evaporator-sensor`: stops the compressor before that water freezes and blocks the air. (likely)
 - `expansion-valve`: a tiny opening where the refrigerant drops its pressure, and gets cold. It opens as much as the evaporator can use. (likely)

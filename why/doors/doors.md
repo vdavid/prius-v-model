@@ -37,14 +37,14 @@ The door's skeleton. The hinges, the lock, the lifter, the speaker, and the lini
 - **Round holes along the edge**: for the lining's clips. They sit outside of the glue line, so rain can't get in through them. (likely: door-photos; partly in the model)
 - **Bigger holes with a rubber plug**: the way for a tool on the line, or for the paint to run out after the dip bath. Then closed against water and noise. (guess; missing)
 - **Two yellow square nuts in the middle**: the lining's armrest is screwed to them, so that a pull on the grip goes into steel. Which screw exactly isn't known. (guess; partly in the model)
-- **Drain slots in the lowest edge**: the door never stays dry inside, so the water needs a way out. When they clog, one hears it slosh, and the door rusts from inside. (known: patent-hem-flange; missing)
+- **Drain slots in the lowest edge**: the door never stays dry inside, so the water needs a way out. When they clog, one hears it slosh, and the door rusts from inside. In our [rain test](../../docs/rain.md), the rear door without them holds several liters and then spills over the inner frame toward the cabin, and one hole empties it. The front door only drains because its fold is drawn as a long open seam. (known: patent-hem-flange; missing)
 - **Thicker second sheet at the hinges and the lock**: an open door is a long lever, and the thin sheet would tear at the bolts. (likely; missing)
 - **Slot in the rear edge**: the striker enters the lock through it. (likely; in the model)
 - **Window frame of one piece with the door**: it presses the seal against the roof at speed, when the air outside sucks at the door. (likely; partly in the model)
 
 ## `front-door-film`, `rear-door-film`
 
-A thin plastic sheet, glued over the frame's big holes. It's the real border between rain and cabin. (likely)
+A thin plastic sheet, glued over the frame's big holes. It's the real border between rain and cabin: in our [rain test](../../docs/rain.md), the room between it and the lining stays dry. (likely)
 
 - **Unbroken line of black, sticky butyl around it**: a gap of a finger's width is enough for a wet carpet. Butyl never dries, so it can be opened and pressed on again. (likely: door-photos; missing)
 - **Its lower edge**: it ends above the drain slot, so that drops fall back into the door. (likely; in the model)
