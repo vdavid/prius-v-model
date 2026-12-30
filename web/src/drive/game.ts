@@ -5,6 +5,7 @@ import { Driving, type Input, type Under } from './driving';
 import { bump, meet, touch, type Box, type Hit, type Shove } from './hits';
 import { height, plot, POCKETS, pocketAt, pocket, TILE, type Plot, EDGE, shore } from './land';
 import { Patrol } from './patrol';
+import { Punctures } from './punctures';
 import { clamp, mix, noise, random, smooth, toward } from './random';
 import { hardness, HALF, LANE, Road } from './road';
 import { REAL } from './real';
@@ -61,7 +62,7 @@ export interface Sign {
 	s: number;
 	d: number;
 }
-export type End = Kind | 'tree' | 'rock' | 'house' | 'bales' | 'roll' | 'stuck';
+export type End = Kind | 'tree' | 'rock' | 'house' | 'bales' | 'roll' | 'stuck' | 'flat';
 export type Lights = 'off' | 'position' | 'low' | 'high';
 /** What the car is on, all in all. */
 export interface Ground {
@@ -129,6 +130,7 @@ export class Game {
 	/** Counts what was made and taken away, so that the picture knows when to look. */
 	version = 0;
 	readonly patrol: Patrol;
+	readonly punctures: Punctures;
 	readonly #next: () => number;
 	readonly #plots = new Map<string, Plot>();
 	#ids = 0;
@@ -150,6 +152,7 @@ export class Game {
 	constructor(seed: number) {
 		this.road = new Road(seed);
 		this.patrol = new Patrol(this, seed);
+		this.punctures = new Punctures(this, seed, () => this.#end('flat'));
 		this.#next = random(seed ^ 0x5bd1e995);
 		const { x, y, z, heading } = this.road.place(8, -LANE);
 		this.car.place(x, y, z, heading);
@@ -318,6 +321,7 @@ export class Game {
 		for (let k = 1; k <= long; k++) this.add('board', s + 16 + k * 5, -0.35);
 		this.add('digger', s + 16 + long * 2.7, -2.3);
 		this.#sign('limit-80', s + 60 + long * 5);
+		this.punctures.works(s + 16, long * 5);
 		return 16 + long * 5;
 	}
 	/** One at the roadside that may walk across, or that only stands there and looks. A cow often has her calf behind her. */
@@ -580,7 +584,7 @@ export class Game {
 		// After a hit the driver brakes, and all comes to rest.
 		car.step(
 			dt,
-			ending ? { gas: 0, brake: 0.6, steer: 0 } : input,
+			ending ? { gas: 0, brake: 0.6, steer: 0 } : { ...input, parks: this.punctures.changing },
 			this.#land,
 			ending ? 0 : this.ground.curve
 		);
@@ -614,14 +618,17 @@ export class Game {
 		this.#traffic(dt);
 		this.#flash(dt);
 		this.#collide(dt);
+		this.punctures.step(dt);
 		if (ending) {
 			this.since += dt;
 			this.#rests = car.pace < 0.25 && Math.abs(car.turns) < 0.15 ? this.#rests + dt : 0;
 			if (this.since > LATEST || (this.since > SOONEST && this.#rests > 0.6)) this.phase = 'over';
 			return;
 		}
-		const tries = input.gas > 0 || input.brake > 0;
-		this.#stands = car.pace < 0.35 && snow > 0.2 && tries ? this.#stands + dt : 0;
+		// Whoever stands there with a flat tire isn't stuck.
+		const tries = input.gas > 0 || (input.brake > 0 && this.punctures.tire?.doing !== 'flat');
+		this.#stands =
+			car.pace < 0.35 && snow > 0.2 && tries && !this.punctures.changing ? this.#stands + dt : 0;
 		if (this.#stands > STUCK) this.#end('stuck');
 	}
 }

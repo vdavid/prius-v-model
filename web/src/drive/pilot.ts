@@ -70,6 +70,13 @@ export class Pilot {
 				if (!gone) stopFor(one.s - front + (waits ? 18 : 0));
 			}
 
+		// A bit away from what lies at the edge of its line, or walks there. On its way back to its lane it swings a bit too far, so then it's more.
+		for (const one of game.punctures.all) {
+			const [ahead, off] = [one.s - front, one.d - lane];
+			if (ahead > -REAL.wheelbase - 2 && ahead < 55 && Math.abs(off) < 2.4)
+				lane -= Math.sign(off) * (Math.abs(game.d - lane) > 1 ? 0.9 : 0.3);
+		}
+
 		// Toward a point ahead on its line.
 		const look = 6 + car.speed * 0.55;
 		const to = road.place(s + look, lane);

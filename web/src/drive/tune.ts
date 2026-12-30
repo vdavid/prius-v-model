@@ -37,6 +37,28 @@ export const TUNE = {
 		/** How much less the rear ones hold sideways than the front ones. 1 makes a car that only runs wide, and less one whose tail comes around. */
 		tail: 0.87
 	},
+	/** A tire without air. */
+	flat: {
+		/** Seconds until it's all out. */
+		takes: 5,
+		/** What's left of its grip. */
+		grip: 0.6,
+		/** How much further it has to turn from its way to hold that. */
+		soft: 1.8,
+		/** How hard it is to roll, as a share of the weight on it. A full one has 0.0115. */
+		rolling: 0.11,
+		/** How far a front one turns the steering to its side, in radians per N that it's harder to roll than the other. */
+		pulls: 0.00002
+	},
+	/** The narrow spare one: the same three. */
+	spare: { grip: 0.85, soft: 1.2, rolling: 0.015 },
+	/** What can puncture a tire. */
+	spikes: {
+		/** Meters between two hedgehogs, at least and at most. */
+		hedgehogs: [420, 1100],
+		/** The chance of nails or a broken plank at roadworks. */
+		works: 0.35
+	},
 	/** Loose snow beside the road. */
 	loose: {
 		/** How much it holds a wheel back, as a share of the weight on it. */

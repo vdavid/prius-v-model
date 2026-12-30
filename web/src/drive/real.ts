@@ -36,6 +36,12 @@ export const REAL = {
 	petrolKwh: 8.9,
 	/** docs/oddities.md: the engine has to turn from some 65 to 75 km/h on. This car's own number is unknown. */
 	engineTurnsKmh: 70,
+	/**
+	 * The narrow spare wheel that the label in this car's door names, T145/70D17: how wide it is, half as high as it is, and how much lower than
+	 * the winter wheel that makes a corner, in m, all by its size code. It's good for 80 km/h at most (toyota-us-prius-v-my18 p517). Other cars
+	 * of this model carry one, and this car probably has a repair kit (docs/this-car.md).
+	 */
+	spare: { wide: 0.145, around: 0.3174, lower: 0.0088, kmh: 80 },
 	/** Turns of the wheels per minute at 1 km/h. */
 	wheelRpm: WHEEL_RPM,
 
@@ -67,6 +73,8 @@ export const REAL = {
 	understeer: 30,
 	/** How hard it is to turn, in kg m²: nose up or down, around, and onto its side. Usual for a car of this weight and size. */
 	turning: [2500, 2750, 620],
+	/** How much lower a flat tire is, in m: some 5 cm of rubber are left between rim and road, out of 12. */
+	flat: 0.07,
 	/** What the front stabilizer adds between left and right, in N per m of difference. By a usual lean of 6° at 1 g. */
 	stabilizer: 7000,
 	/** Dampers, in N per m/s at a wheel: about 0.35 of what would stop all swinging. */

@@ -20,6 +20,8 @@ export interface Input {
 	brake: number;
 	/** 1 is all the way to the left, −1 to the right. */
 	steer: number;
+	/** Held where it stands, whatever the pedals say: somebody is changing a wheel. */
+	parks?: boolean;
 }
 /** What's at one place on the map. */
 export interface Under {
@@ -54,6 +56,12 @@ export interface Wheel {
 	under: Under;
 	/** How far it has rolled, in m. */
 	rolled: number;
+	/** What's left of its air: 1 is all, and 0 is flat. */
+	air: number;
+	/** Whether its air is getting out. */
+	leaks: boolean;
+	/** Whether it's the narrow spare one. */
+	spare: boolean;
 }
 
 const { wheelbase, track, massHigh, mass } = REAL;
@@ -133,7 +141,10 @@ export class Driving {
 		up: 0,
 		slides: 0,
 		under: NOTHING,
-		rolled: 0
+		rolled: 0,
+		air: 1,
+		leaks: false,
+		spare: false
 	}));
 	readonly hybrid = new Hybrid();
 	/** The weight's middle, its speed, and how fast it turns, around the world's axes. */
@@ -151,6 +162,8 @@ export class Driving {
 	#wants = 0;
 	/** What the brakes and the engine did in the last step, in N. */
 	#held4 = 0;
+	/** What each tire's own rolling held back in the last step, in N. */
+	readonly #rolls = [0, 0, 0, 0];
 
 	/** Puts it on the ground there, rolling at that speed. `leans` turns it onto its right side, in radians. */
 	place(x: number, y: number, z: number, heading: number, speed = 0, sideways = 0, leans = 0) {
@@ -167,6 +180,14 @@ export class Driving {
 		this.#left = 0;
 		this.#show(1);
 		this.speed = speed;
+	}
+	/** Lets a tire's air out, over some seconds: front left, front right, rear left, rear right. */
+	puncture(k: number) {
+		this.corners[k].leaks = true;
+	}
+	/** Puts the spare on there. */
+	fit(k: number) {
+		Object.assign(this.corners[k], { air: 1, leaks: false, spare: true });
 	}
 	get kmh() {
 		return Math.abs(this.speed) * 3.6;
@@ -239,7 +260,11 @@ export class Driving {
 		if (Math.hypot(front[0], front[2]) > 0.25) this.heading = Math.atan2(front[0], front[2]);
 	}
 
-	#step({ gas, brake, steer }: Input, land: Land, curve: number) {
+	#step({ gas, brake, steer, parks }: Input, land: Land, curve: number) {
+		if (parks) {
+			[gas, brake, steer] = [0, 1, 0];
+			[this.#held, this.backward] = [true, false];
+		}
 		const own = axes(this.#turn);
 		const [left, up, front] = own;
 		const rear = plus(plus(this.#at, up, -massHigh), front, -AHEAD - wheelbase / 2);
@@ -279,8 +304,10 @@ export class Driving {
 		// The way that the rear goes, once that's more than a tire's own angle.
 		const slips = fast > 4 && this.speed > 0 ? Math.atan2(this.drift, this.speed) : 0;
 		const loose = Math.sign(slips) * Math.max(Math.abs(slips) - 0.07, 0);
+		// The front wheel that's harder to roll pulls the steering its way.
+		const pulls = (this.#rolls[0] - this.#rolls[1]) * TUNE.flat.pulls;
 		const goal = clamp(
-			clamp(angleOf(asked), -REAL.lock, REAL.lock) + angleOf(eased) + loose * catches,
+			clamp(angleOf(asked), -REAL.lock, REAL.lock) + angleOf(eased) + loose * catches + pulls,
 			-REAL.lock,
 			REAL.lock
 		);
@@ -288,7 +315,11 @@ export class Driving {
 		this.wheels = toward(this.wheels, goal, H * 0.75);
 
 		// ---- What the driver asks for, and what the helpers make of it.
-		const holds = this.corners.map(({ load, under }) => load * under.grip);
+		const tires = this.corners.map((wheel) => {
+			if (wheel.leaks) wheel.air = Math.max(wheel.air - H / TUNE.flat.takes, 0);
+			return tireOf(wheel);
+		});
+		const holds = this.corners.map(({ load, under }, k) => load * under.grip * tires[k].grip);
 		const cuts = [0, 0, 0, 0];
 		let throttle = 1;
 		let works: Driving['works'];
@@ -363,10 +394,14 @@ export class Driving {
 			const stands = dot(normal, up);
 			wheel.under = under;
 			// Lying on its side, the car has no wheels on the ground.
+			// A tire without air is lower, and so is its corner of the car.
+			const { low, grip: rubber, soft: gives, rolling: rolls } = tires[k];
 			const deep =
-				stands > 0.35 ? clamp(((under.y - foot[1]) * normal[1]) / stands, -REAL.droop, 0.4) : -1;
+				stands > 0.35
+					? clamp(((under.y - foot[1]) * normal[1]) / stands - low, -REAL.droop, 0.4)
+					: -1;
 			wheel.up = Math.max(deep, -REAL.droop);
-			const touch = plus(foot, up, deep);
+			const touch = plus(foot, up, deep + low);
 			[wheel.x, wheel.y, wheel.z] = deep > -1 ? touch : foot;
 			const spring = REAL.springs[forward ? 0 : 1];
 			const over = Math.max(wheel.up - REAL.bump, 0);
@@ -394,11 +429,12 @@ export class Driving {
 			const across = cross(normal, along);
 			const goes = dot(moves, along);
 			const drifts = dot(moves, across);
-			const holdsNow = load * under.grip;
+			const holdsNow = load * under.grip * rubber;
 			const half = forward && drives ? (way * pull) / 2 : 0;
 			// Spinning in the air or on ice, it turns faster than the car rolls.
 			const spins = clamp(Math.abs(half) / Math.max(holdsNow, 400) - 1, 0, 4);
 			wheel.rolled += (goes + way * spins * 5) * H;
+			this.#rolls[k] = 0;
 			if (!load) return;
 
 			// Brakes only hold: they never push the car back.
@@ -409,11 +445,12 @@ export class Driving {
 			if (stops > holdsNow && Math.abs(goes) > 2 && holdsNow > 300) works ??= 'abs';
 			const braked = clamp(-still, -Math.min(stops, holdsNow), Math.min(stops, holdsNow));
 			this.#held4 += Math.abs(braked);
-			const rolling = clamp(-still, -REAL.rolling * load, REAL.rolling * load);
+			const rolling = clamp(-still, -rolls * load, rolls * load);
+			this.#rolls[k] = -rolling;
 
 			// A tire holds sideways by the angle between where it points and where it goes.
 			const soft = 1 + (softer - 1) * smooth(TUNE.grip.tarmac, TUNE.grip.snow, under.grip);
-			const best = Math.tan((peak[forward ? 0 : 1] * soft * Math.PI) / 180);
+			const best = Math.tan((peak[forward ? 0 : 1] * soft * gives * Math.PI) / 180);
 			const slip = drifts / Math.max(Math.abs(goes), 3) / best;
 			const size = Math.abs(slip);
 			const side =
@@ -490,6 +527,19 @@ export class Driving {
 	#from([x, y, z]: V, [left, up, front]: [V, V, V]): V {
 		return plus(plus(plus(this.#at, left, x), up, y), front, z);
 	}
+}
+/** How a tire is by its air: how much lower than a full one, what's left of its grip, how much softer it is sideways, and how hard it is to roll. */
+function tireOf({ air, spare }: Wheel) {
+	const { grip, soft, rolling } = TUNE.flat;
+	const full = spare ? TUNE.spare : { grip: 1, soft: 1, rolling: REAL.rolling };
+	// Most of it happens once there's little air left.
+	const gone = (1 - air) ** 2;
+	return {
+		low: (spare ? REAL.spare.lower : 0) + gone * REAL.flat,
+		grip: full.grip * mix(1, grip, gone),
+		soft: full.soft * mix(1, soft, gone),
+		rolling: mix(full.rolling, rolling, gone)
+	};
 }
 /** Around its left, its up, and its forward axis. */
 const TURNING: V = [REAL.turning[0], REAL.turning[1], REAL.turning[2]];

@@ -363,10 +363,11 @@ describe('the game', { timeout: 90000 }, () => {
 				seed,
 				km: +(game.distance / 1000).toFixed(1),
 				end: game.end,
-				uses: game.trip.average?.toFixed(1)
+				uses: game.trip.average?.toFixed(1),
+				flat: game.punctures.tire?.by
 			};
 		});
-		expect(ends.filter(({ end }) => end)).toEqual([]);
+		expect(ends.filter(({ end, flat }) => end || flat)).toEqual([]);
 		for (const { km } of ends) expect(km).toBeGreaterThan(SHORT ? 1.8 : 4.8);
 	});
 	/** Drives until the police say that, and gives the game. */
