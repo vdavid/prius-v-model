@@ -4,15 +4,18 @@
  *   node blender/look.mjs hybrid-battery              # each part of an assembly that has a photo in its `look` (docs/looks.md)
  *   node blender/look.mjs service-plug --angles       # a part from 16 sides beside its photo, to find `view`
  *   node blender/look.mjs hybrid-battery --before a.glb   # a third picture: how an older file looked. HEAD takes the one in git
+ *   node blender/look.mjs --waiting                   # parts that have photos by their number on disk, and no comparison yet
+ *   node blender/look.mjs front-strut --whole         # with the parts that hang on it, for a photo of the whole thing
  *
  * A photo with points or a camera in the assembly's photos.mjs is drawn from its own camera, with the whole assembly. Any other one shows
- * the part alone, from `view`: degrees around from the car's front to its left, degrees up, and roll.
+ * the part alone, without the parts that hang on it, from `view`: degrees around from the car's front to its left, degrees up, and roll.
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, globSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve } from 'node:path';
 import { withPage } from './browser.mjs';
 import { open } from './gltf.mjs';
+import { Matrix4 } from './matrix.mjs';
 import { fit, shotOf } from './photos.mjs';
 import { stills } from './stills.mjs';
 
@@ -56,15 +59,48 @@ async function fileOf(part) {
 	throw new Error(`No model has ${part.nodes[0]}`);
 }
 
+const owners = new Map([...parts.values()].flatMap((p) => (p.nodes ?? []).map((node) => [node, p.id])));
+/** `--whole`: what hangs on a part belongs to the picture. */
+const whole = process.argv.includes('--whole');
+const files = {};
+const read = (file) => (files[file] ??= open(file));
+
+/** The room that a part takes by itself: without what hangs on it, and with the library's shape when its node asks for one. */
+async function room(file, name, id) {
+	const { nodes } = await read(file);
+	const box = { min: [9, 9, 9], max: [-9, -9, -9] };
+	const add = (mesh, m) => {
+		for (const one of mesh?.listPrimitives() ?? []) {
+			const at = one.getAttribute('POSITION');
+			for (let i = 0, p = []; i < at.getCount(); i++) {
+				at.getElement(i, p);
+				for (let k = 0; k < 3; k++) {
+					const v = m[k] * p[0] + m[4 + k] * p[1] + m[8 + k] * p[2] + m[12 + k];
+					[box.min[k], box.max[k]] = [Math.min(box.min[k], v), Math.max(box.max[k], v)];
+				}
+			}
+		}
+	};
+	const visit = async (node) => {
+		const m = node.getWorldMatrix();
+		add(node.getMesh(), m);
+		const { shape } = node.getExtras();
+		if (shape) (await read(join(root, 'assemblies/hardware/hardware.glb'))).nodes.get(shape).traverse((one) => add(one.getMesh(), Matrix4.multiply(m, one.getWorldMatrix())));
+		for (const child of node.listChildren()) if (whole || (owners.get(child.getName()) ?? id) === id) await visit(child);
+	};
+	await visit(nodes.get(name));
+	return box;
+}
+
 /** A part alone, from a side: what isn't it is hidden, and the camera stands so that it fills the picture. */
 async function alone(file, part, [around, up, roll]) {
-	const { nodes, bounds } = await open(file);
+	const { nodes } = await read(file);
 	const box = { min: [9, 9, 9], max: [-9, -9, -9] };
 	const shown = [];
 	let first = null;
 	for (const name of part.nodes) {
 		if (!nodes.has(name)) continue;
-		const { min, max } = bounds(name);
+		const { min, max } = await room(file, name, part.id);
 		if (!(max[0] >= min[0])) continue;
 		// One entry can stand for equal pieces far apart, such as a front and a rear wheel cover: the first one is enough.
 		const [middle, reach] = [min.map((one, k) => (one + max[k]) / 2), Math.hypot(...max.map((one, k) => one - min[k])) / 2];
@@ -78,7 +114,7 @@ async function alone(file, part, [around, up, roll]) {
 	const [a, b] = [(around * Math.PI) / 180, (up * Math.PI) / 180];
 	const far = radius / Math.sin((12.5 * Math.PI) / 180) / 1.12;
 	const from = [at[0] + far * Math.sin(a) * Math.cos(b), at[1] + far * Math.sin(b), at[2] + far * Math.cos(a) * Math.cos(b)];
-	return { from, at, roll: ((roll ?? 0) * Math.PI) / 180, fov: 25, width: 900, height: 720, only: shown, ground: false };
+	return { from, at, roll: ((roll ?? 0) * Math.PI) / 180, fov: 25, width: 900, height: 720, only: shown, except: whole ? [] : [...nodes.keys()].filter((node) => (owners.get(node) ?? part.id) !== part.id), ground: false };
 }
 
 const cameras = {};
@@ -94,8 +130,20 @@ async function known(folder, photo) {
 	return shotOf(entry.camera ?? cameras[folder].find((one) => one.photo === name).camera, entry, { ...told, ...entry });
 }
 
+/** Parts with photos by their own number on disk that nobody has compared with one. */
+function waiting() {
+	const folder = join(root, 'private/photos/by-number');
+	const found = [...parts.values()].filter((p) => p.nodes?.length && p.part_number?.value && !p.look?.grade).flatMap((p) => {
+		const photos = globSync(join(folder, p.part_number.value, '*.{jpg,jpeg,png,webp}'));
+		return photos.length ? [{ id: p.id, number: p.part_number.value, photos: photos.length, view: Boolean(p.look?.photo) }] : [];
+	});
+	for (const { id, number, photos, view } of found) console.log(`${id}: ${photos} in by-number/${number}${view ? ', with a photo picked, and no grade' : ''}`);
+	console.log(`${found.length} parts have photos by their own number, and no comparison yet. Next: node blender/look.mjs <part> --angles`);
+}
+
 async function main() {
 	const args = process.argv.slice(2);
+	if (args.includes('--waiting')) return waiting();
 	const angles = args.includes('--angles');
 	const older = args.includes('--before') ? args[args.indexOf('--before') + 1] : null;
 	const names = args.filter((one, k) => !one.startsWith('--') && args[k - 1] !== '--before');

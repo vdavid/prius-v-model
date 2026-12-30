@@ -826,12 +826,12 @@
           "place": {"basis": "photo", "why": "assemblies/steering-and-suspension/CLAUDE.md"},
           "accuracy": "shaped",
           "look": {
-            "grade": "good",
-            "by": "builder",
+            "grade": "plain",
+            "by": "review",
             "photo": "steering-and-suspension/strut-l-1.jpg",
             "view": [180, 5, 90],
             "triangles": 9416,
-            "why": "Seat, cheeks, ear, and spring with its paint are there; the real seat has a bigger bulge on one side"
+            "why": "The hose’s ear on the tube is missing, the spring’s seat is a flat round disc where the real one is bowed with openings, and a long folded boot covers the real rod where ours has a short stop and a bare rod"
           },
           "missing": ["Its travel. A used one’s length and its spring give about 60 mm down from where the car stands"],
           "motion": [
@@ -1552,12 +1552,12 @@
           "place": {"basis": "photo", "why": "assemblies/steering-and-suspension/CLAUDE.md"},
           "accuracy": "shaped",
           "look": {
-            "grade": "good",
-            "by": "builder",
+            "grade": "plain",
+            "by": "review",
             "photo": "frame/subframe-1.jpg",
             "view": [0, 57, 0],
-            "triangles": 67188,
-            "why": "Both sheets, posts, holes, and beads are there; the real walls are softer, and its front corners have more folds"
+            "triangles": 67572,
+            "why": "The real front and rear beams are thick, bowed horns, and ours are flatter and straighter. Its folds at the front corners are missing. The posts, holes, and the plate in the middle agree"
           },
           "missing": ["Its beads and wall edges"]
         },
@@ -1691,12 +1691,12 @@
           "place": {"basis": "photo", "why": "assemblies/steering-and-suspension/CLAUDE.md"},
           "accuracy": "shaped",
           "look": {
-            "grade": "good",
-            "by": "builder",
+            "grade": "plain",
+            "by": "review",
             "photo": "by-number/57104-47020/b-2.jpg",
             "view": [90, -89, 0],
             "triangles": 23126,
-            "why": "Outline, lip, tongue, and holes agree; the real one has seams of a second sheet around the tongue, and its box is a bit deeper"
+            "why": "The brackets at both ends are missing, the tongue’s second sheet has no seams, and the box is flatter. The outline, wavy lip, and holes agree"
           },
           "missing": ["How high it is: 28 mm, what's left between the radiator's feet and the cover below"]
         },
@@ -1719,7 +1719,14 @@
           "nodes": ["front-side-rail"],
           "place": {"basis": "photo", "why": "assemblies/steering-and-suspension/CLAUDE.md"},
           "accuracy": "shaped",
-          "look": {"grade": "plain", "by": "builder", "photo": "by-number/51108-12010/b-2.jpg", "view": [90, -80, 0], "triangles": 5056, "why": "The real one is a deeper channel with folded side walls, and small holes in its flange"},
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "by-number/51108-12010/b-2.jpg",
+            "view": [90, -80, 0],
+            "triangles": 5056,
+            "why": "The real one is a deeper channel with folded side walls, and small holes in its flange"
+          },
           "missing": ["Which holes the left and the right one don't share: the left one is drawn, and mirrored"]
         },
         {

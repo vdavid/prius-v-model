@@ -34,6 +34,8 @@ A part can have the right size and still look like a toy: a cable without ribs, 
 `node blender/look.mjs <assembly or part>` puts each part's photo beside our model from the same angle, into `private/compare/looks/`. `--before HEAD` adds how it looked at the last commit.
 
 - Write the photo down: `go run ./cmd/parts looks -set service-plug -photo by-number/G3834-48010/c-1.jpg -view 200,40,0`. `view` is where the photo was taken from: degrees around from the car's front to its left, degrees up, and roll. `node blender/look.mjs <part> --angles` draws 16 sides to pick from.
+- **A part stands alone, without the parts that hang on it.** For a photo of the whole thing, such as a strut with its spring: `--whole`.
+- **What to compare next**: `node blender/look.mjs --waiting` lists parts that have photos by their own number on disk, and no grade.
 - A photo whose points or camera are in the assembly's `photos.mjs` needs no `view`.
 - **Check the angle before you judge the part.** A wrong `view` makes a good part look wrong, and a photo of the whole can stand for a part of it, with a `crop`.
 - `-crop left,top,width,height` cuts the part out of a photo that shows more.

@@ -5,7 +5,7 @@
  *   node blender/stills.mjs hybrid-battery nose rear    # only these, bigger
  *
  * The single pictures go to blender/.out/<assembly>/ (not in git). The shots are in assemblies/<assembly>/shots.mjs, `SHOTS`:
- * `{ name, from, at?, roll? (radians), fov?, hide?: [nodes], only?: [nodes] (alone, without all others), fade?: { node: opacity }, apart?: 0..1, color?: { node: color },
+ * `{ name, from, at?, roll? (radians), fov?, hide?: [nodes], only?: [nodes] (alone, without all others), except?: [nodes] (below those of `only`, and not shown either), fade?: { node: opacity }, apart?: 0..1, color?: { node: color },
  * joints?: { joint id: deg or mm } (from the parts list; what's coupled to them follows), width?, height?, background?, place?: 'studio' | 'outdoor', light?: true
  * (the phone's materials), takeOff?: [parts] (held beside their place, and what comes off before them is gone), alsoOff?: [parts],
  * cut?: [{ nodes: [nodes], away: [[x, y, z, d], …] }] (cut open: what's in front of all these planes, x·X + y·Y + z·Z > d, is gone, and cut metal is one flat color),
@@ -50,7 +50,7 @@ const kept = [];
 const joined = {};
 const joins = await (await fetch('/joins.json')).json();
 const encode = async (canvas) => new Uint8Array(await (await canvas.convertToBlob({ type: 'image/webp', quality: 0.9 })).arrayBuffer()).toBase64();
-window.shoot = async ({ name, from, at = [0, 0, 0], roll = 0, fov = 26, hide = [], only = null, fade = {}, apart = 0, color = {}, pose = {}, out = {}, right = null, width = 1100, height = 700, background = '#8d9093', place = 'studio', light: isLight = false, ground = true, material = {}, zebra = false, cut = [], with: others = [] }) => {
+window.shoot = async ({ name, from, at = [0, 0, 0], roll = 0, fov = 26, hide = [], only = null, except = [], fade = {}, apart = 0, color = {}, pose = {}, out = {}, right = null, width = 1100, height = 700, background = '#8d9093', place = 'studio', light: isLight = false, ground = true, material = {}, zebra = false, cut = [], with: others = [] }) => {
 	const pack = clone(file.scene);
 	// Other assemblies hang on this one where its joins.json says.
 	for (const name of others) {
@@ -95,15 +95,19 @@ window.shoot = async ({ name, from, at = [0, 0, 0], roll = 0, fov = 26, hide = [
 			if (!above) node.position.add(new T.Vector3(...way).applyQuaternion(node.parent.getWorldQuaternion(new T.Quaternion()).invert()));
 		}
 	}
-	if (hardware) attach(T, pack, hardware);
 	if (only) {
-		const kept = new Set(only);
+		const [kept, not] = [new Set(only), new Set(except)];
 		pack.traverse((node) => {
 			let up = node;
-			while (up && !kept.has(up.name)) up = up.parent;
-			if (node.isMesh && !up) node.visible = false;
+			while (up && !kept.has(up.name) && !not.has(up.name)) up = up.parent;
+			if (up && kept.has(up.name)) return;
+			// By its layers, since what's invisible takes the nodes below it along. A node that asks for a shape of the library has nothing below.
+			if (node.isMesh) node.layers.disableAll();
+			else if (node.userData.shape) node.visible = false;
 		});
 	}
+	// After that, since the library's shapes are drawn beside the nodes that ask for them.
+	if (hardware) attach(T, pack, hardware);
 	const each = (one, change) => find(pack, one).traverse((node) => node.isMesh && change((node.material = node.material.clone())));
 	for (const [one, opacity] of Object.entries(fade)) each(one, (m) => Object.assign(m, { transparent: true, opacity, depthWrite: false }));
 	for (const [one, value] of Object.entries(color)) each(one, (m) => (m.color.set(value), (m.metalness = 0.2)));
@@ -207,11 +211,11 @@ function joinsOf(folder) {
 }
 
 /** Draws `shots` of the .glb `file` into `outdir`, and all of them into the picture `sheet`. */
-/** `joined`: `{ name: file }` of what stands around it, in place of its joins.json. */
-export async function stills(file, shots, outdir, { sheet, joined, columns = shots.length > 4 ? 3 : 2, wide = columns === 3 ? 640 : 960 } = {}) {
+/** `joined`: `{ name: file }` of what stands around it, in place of its joins.json. `joins`: what of them turns with which node, as in there. */
+export async function stills(file, shots, outdir, { sheet, joined, joins = {}, columns = shots.length > 4 ? 3 : 2, wide = columns === 3 ? 640 : 960 } = {}) {
 	mkdirSync(outdir, { recursive: true });
 	const around = join(outdir, 'joins.json');
-	if (joined) writeFileSync(around, JSON.stringify(Object.fromEntries(Object.keys(joined).map((name) => [name, {}]))));
+	if (joined) writeFileSync(around, JSON.stringify(Object.fromEntries(Object.keys(joined).map((name) => [name, joins[name] ?? {}]))));
 	const beside = joined ? { '/joins.json': around, ...Object.fromEntries(Object.entries(joined).map(([name, one]) => [`/joined/${name}.glb`, one])) } : joinsOf(dirname(file));
 	await withPage(page, { ...beside, '/model.glb': file, '/assembly/right.mjs': join(dirname(file), 'right.mjs'), '/blender/right.mjs': join(import.meta.dirname, 'right.mjs'), '/attach.mjs': join(root, 'factory/attach.mjs'), '/hardware.glb': join(root, 'assemblies/hardware/hardware.glb') }, async (tab) => {
 		for (const { joints = {}, takeOff = [], alsoOff = [], hide = [], ...shot } of shots) {
