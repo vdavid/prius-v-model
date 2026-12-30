@@ -13,7 +13,7 @@
  * what the numbers mean. What may touch: `MEANT` in a build.py for pairs within one, overlaps.json for the rest.
  */
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { follow } from './couplings.mjs';
 import { open } from './gltf.mjs';
@@ -25,6 +25,9 @@ export const ALL = [...BAY, 'battery-12v', 'steering-and-suspension'];
 /** Only looked at against the others: what they do among themselves is for their own builder's `make.sh … --clash`. */
 const NEIGHBORS = ['brakes-and-wheels'];
 const CORNERS = ['front-left-side', 'rear-left-side', 'front-left', 'rear-left'];
+
+/** The hybrid battery's file has its origin in its own middle, on the floor. All others count in the car's axes. */
+const PLACED = { 'hybrid-battery': JSON.parse(readFileSync(join(root, 'frame/points.json'), 'utf8')).points.find(({ id }) => id === 'hybrid-battery-floor').at };
 
 const times = (a, b) => Array.from({ length: 16 }, (_, i) => a[i % 4] * b[(i >> 2) * 4] + a[4 + (i % 4)] * b[(i >> 2) * 4 + 1] + a[8 + (i % 4)] * b[(i >> 2) * 4 + 2] + a[12 + (i % 4)] * b[(i >> 2) * 4 + 3]);
 const scaled = (x, y, z) => [x, 0, 0, 0, 0, y, 0, 0, 0, 0, z, 0, 0, 0, 0, 1];
@@ -84,7 +87,7 @@ function outward(piece) {
 /** Every piece of these assemblies in the car's millimeters: `{ name, assembly, bolt, points, faces }`. The right side's names end in `@right`. */
 export async function solids(names, joints = {}) {
 	const files = new Map();
-	for (const name of names) files.set(name, await open(join(root, 'assemblies', name, `${name}.glb`)));
+	for (const name of names) files.set(name, await open(join(root, 'assemblies', name, readdirSync(join(root, 'assemblies', name)).find((file) => file.endsWith('.glb')))));
 	const library = (await open(join(root, 'assemblies/hardware/hardware.glb'))).nodes;
 	const pose = poseOf(Object.fromEntries(Object.entries(follow(joints)).filter(([id]) => motions().has(id.replace(/@right$/, '').replace(/\/.*/, '')))), motions());
 	// What hangs on a node of another file goes along with it.
@@ -163,6 +166,7 @@ export async function solids(names, joints = {}) {
 					return sum;
 				}, { flip: joined[0].flip }), piece);
 			} else read(node.getMesh(), by(world(node, right, caches[+right])), piece);
+			if (PLACED[assembly]) piece.points = piece.points.map((v, k) => v + PLACED[assembly][k % 3]);
 			if (piece.faces.length) out.push(outward(piece));
 		}
 	}

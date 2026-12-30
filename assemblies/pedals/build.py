@@ -340,10 +340,10 @@ def tunnel_bracket():
 
 # ---------------------------------------------------------------- Together
 
-MEANT = [('brake-pedal-pad', 'look-brake-pedal'), ('brake-pedal-pin', ''), ('brake-pedal-bracket', 'look-brake-pedal'), ('brake-stroke-sensor', ''), ('look-brake-stroke-lever', ''), ('stop-lamp-switch', 'brake-pedal-bracket'),
-         ('look-accelerator-pedal', 'accelerator-body'), ('parking-brake-pedal-pad', 'look-parking-brake-pedal'), ('look-parking-brake-pedal', 'parking-brake-pedal-bracket'), ('look-parking-brake-front-wire', ''), ('parking-brake-adjusting-nut', ''),
-         ('parking-brake-cable-front', 'parking-brake-tunnel-bracket'), ('parking-brake-cable-front', 'parking-brake-pedal-bracket'), ('look-parking-brake-equalizer', 'parking-brake-cable-front'), ('brake-pedal-spring', ''), ('parking-brake-pedal-spring', ''),
-         ('parking-brake-cable-saddle', ''), ('parking-brake-cable-clamp', ''), ('parking-brake-switch', 'parking-brake-pedal-bracket')]
+MEANT = [('brake-pedal-pad', 'look-brake-pedal'), ('brake-pedal-pin', 'brake-pedal-bracket$'), ('brake-pedal-pin', 'look-brake-pedal$'), ('brake-pedal-pin', 'brake-pedal-pin'), ('brake-pedal-bracket', 'brake-booster-nut'), ('brake-pedal-bracket', 'look-brake-pedal'), ('brake-stroke-sensor', 'brake-pedal-bracket$'), ('look-brake-stroke-lever', 'brake-stroke-sensor'), ('look-brake-stroke-lever', 'brake-pedal-bracket$'), ('look-brake-stroke-lever', 'look-brake-pedal$'), ('look-brake-pedal$', 'stop-lamp-switch'), ('stop-lamp-switch', 'brake-pedal-bracket'),
+         ('look-accelerator-pedal', 'accelerator-body'), ('parking-brake-pedal-pad', 'look-parking-brake-pedal'), ('look-parking-brake-pedal', 'parking-brake-pedal-bracket'), ('look-parking-brake-front-wire', 'parking-brake-'), ('look-parking-brake-front-wire', 'look-parking-brake-'), ('parking-brake-adjusting-nut', ''),
+         ('parking-brake-cable-front', 'parking-brake-tunnel-bracket'), ('parking-brake-cable-front', 'parking-brake-pedal-bracket'), ('look-parking-brake-equalizer', 'parking-brake-cable-front'), ('brake-pedal-spring', 'brake-pedal-'), ('brake-pedal-spring', 'look-brake-pedal$'), ('parking-brake-pedal-spring', 'parking-brake-pedal-'), ('parking-brake-pedal-spring', 'look-parking-brake-pedal$'), ('parking-brake-pedal-spring', 'parking-brake-switch$'),
+         ('parking-brake-cable-saddle', 'parking-brake-cable'), ('parking-brake-tunnel-bracket', 'parking-brake-cable-rear'), ('parking-brake-cable-clamp', ''), ('parking-brake-switch', 'parking-brake-pedal-bracket')]
 CYCLES = {
     'the brake pedal over its whole way': [{'brake-pedal-turn': 2.5 * k} for k in range(9)],
     'the parking brake over its whole way': [{'parking-pedal-turn': 5 * k} for k in range(7)],

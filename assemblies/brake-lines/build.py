@@ -258,11 +258,11 @@ def strut_ear():
     return g, STRUT + out * 27 + UP * -15, out
 
 
-HOSE_FRONT = [HOLD['front'] + Vector((-0.1, -4, -1)), HOLD['front'] + Vector((-0.7, -30, -7)), (592, 538, 1420), (566, 506, 1420), (524, 490, 1390), (484, 508, 1358), (464, 544, 1334), (462, 587, 1330)]
+HOSE_FRONT = [HOLD['front'] + Vector((-0.1, -4, -1)), HOLD['front'] + Vector((-0.7, -30, -7)), (592, 538, 1420), (570, 496, 1424), (528, 472, 1404), (480, 492, 1354), (458, 540, 1332), (462, 587, 1330)]
 SENSOR = size(Vector((712, 414, 1385)), 'guessed', 'on the knuckle, above the hub, between its bolts: no photo shows it in place')
 SENSOR_WAY = (Vector((752, 344, 1386)) - SENSOR).normalized()
 WIRE_LOW = [SENSOR - SENSOR_WAY * 16, (692, 452, 1372), (668, 484, 1332), (642, 520, 1318), (618, 566, 1352), (612, 606, 1378)]
-WIRE_BEND = [(612, 606, 1378), (606, 636, 1374), (594, 652, 1322), (556, 612, 1280), (516, 636, 1262), (494, 706, 1262)]
+WIRE_BEND = [(612, 606, 1378), (606, 636, 1374), (594, 652, 1322), (554, 608, 1276), (510, 632, 1254), (494, 706, 1262)]
 WIRE_BODY = [(494, 706, 1262), (486, 740, 1250), (482, 778, 1236), (482, 812, 1226)]
 
 
@@ -329,8 +329,8 @@ def cable(points, r=5.0, thick=()):
 
 # ---------------------------------------------------------------- Together
 
-MEANT = [('front-brake-union', ''), ('brake-tube-floor', 'rear-hose-bracket'), ('brake-tube-floor', 'rear-brake-hose'), ('brake-tube', 'brake-hose'), ('brake-tube', 'brake-tube'), ('brake-tube', 'brake-line-way'), ('brake-tube', 'front-hose-bracket'), ('brake-tube-clip', ''), ('brake-hose-clip', ''), ('brake-tube-bracket', ''), ('brake-tube-clamp', ''),
-         ('front-brake-hose', 'front-hose-ear'), ('front-brake-hose', 'front-hose-bracket'), ('rear-brake-hose', 'rear-hose-strap'), ('brake-tube-arm', ''), ('brake-pump', ''), ('brake-tube-pump', 'brake-pump'), ('speed-sensor', 'speed-sensor'), ('front-speed-sensor', 'look-front-knuckle'),
+MEANT = [('front-brake-union', 'front-brake-hose'), ('front-brake-union', 'brake-tube'), ('front-brake-union', 'front-hose-'), ('brake-tube-floor', 'rear-hose-bracket'), ('brake-tube-floor', 'rear-brake-hose'), ('brake-tube', 'brake-hose'), ('brake-tube', 'brake-tube'), ('brake-tube', 'brake-line-way'), ('brake-tube', 'front-hose-bracket'), ('brake-tube-clip', ''), ('brake-hose-clip', ''), ('brake-tube-bracket', 'brake-tube'), ('brake-booster', 'brake-tube-'), ('look-parking-brake-equalizer', 'parking-brake-cable-rear'), ('parking-cable-arm', 'look-rear-axle-arm'), ('parking-cable-bolt-arm', 'look-rear-axle-arm'), ('parking-cable-spring', 'look-parking-brake-adjuster'), ('brake-tube-clamp', ''),
+         ('front-brake-hose', 'front-hose-ear'), ('front-brake-hose', 'front-hose-bracket'), ('rear-brake-hose', 'rear-hose-strap'), ('brake-tube-arm', 'rear-brake-hose'), ('brake-tube-arm', 'brake-tube'), ('brake-tube-arm', 'look-rear-axle-arm'), ('brake-pump$', 'brake-pump-'), ('brake-pump-', 'brake-pump-'), ('brake-tube-pump', 'brake-pump'), ('speed-sensor', 'speed-sensor'), ('front-speed-sensor', 'look-front-knuckle'),
          ('parking-cable', 'parking-cable'), ('parking-cable', 'parking-brake-cable-rear'), ('parking-cable', 'look-parking-brake-rear-wire'), ('parking-cable-bolt', ''), ('parking-cable-arm', 'parking-brake-plate'), ('parking-cable-saddle-arm', 'look-rear-axle-arm'),
          ('parking-cable-spring', 'look-parking-brake-lever'), ('parking-cable-spring', 'look-parking-brake-shoe'), ('look-parking-brake-rear-wire', 'look-parking-brake-shoe'), ('look-parking-brake-rear-wire', 'look-parking-brake-lever'), ('look-parking-brake-rear-wire', 'parking-brake-plate'), ('parking-cable-spring', 'parking-brake-plate'), ('parking-brake-cable-rear', 'parking-brake-cable-rear'),
          ('front-hose-ear', 'look-front-strut'), ('rear-speed-wire', 'rear-speed-wire'), ('rear-speed-wire-arm', 'look-rear-axle-arm'), ('rear-speed-wire-arm', 'rear-hub-body'), ('front-speed-wire', 'front-speed-wire'), ('front-speed-wire', 'front-speed-sensor'), ('rear-hose-strap', 'look-rear-axle-arm')]

@@ -914,6 +914,7 @@ def rear_rest():
 
 # What touches or goes into each other on purpose, by the start of their names: for blender/clash.py.
 MEANT = [
+    ('parking-brake-plate', 'look-rear-hub-bearing-bolt'), ('parking-brake-plate', 'look-parking-brake-shoe'), ('look-parking-brake-shoe', 'look-parking-brake-lever'), ('front-caliper-bracket', 'front-pad-clip'),
     ('front-brake-hose', 'front-brake-hose-rubber'), ('rear-brake-hose', 'rear-brake-hose-rubber'),
     ('tire', 'rim'), ('look-tire', 'rim'), ('tire-valve', 'rim'), ('hub-bolt', 'look-'), ('hub-bolt', ''), ('look-wheel-nut', 'rim'), ('look-front-bleeder', 'look-front-caliper'),
     ('look-rear-bleeder', 'look-rear-caliper'), ('look-front-hose-bolt', ''), ('look-rear-hose-bolt', ''), ('front-pad-wear-plate', 'look-front-brake-pad'),

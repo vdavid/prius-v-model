@@ -24,7 +24,7 @@ Bolts, nuts, clips, and seals may already have a shape: `go run ./cmd/factory sh
 8. **`go run ./cmd/parts check`**, then commit, before you model. Changed the list by script? `go run ./cmd/parts fmt parts/<system>.json` lays it out as before.
 9. **Place it by [the frame](../frame/CLAUDE.md)**: `go run ./cmd/frame list <region>`. Add the points you need, and better ones that you find. Then **model it** by [modeling.md](modeling.md). Set `nodes` and an honest `accuracy`.
 10. **How real does it look?** `go run ./cmd/parts looks <assembly>` lists what your parts lack, and `node blender/look.mjs <assembly>` puts photos beside them. [looks.md](looks.md).
-11. **`check` and `status` again**, commit, push, and report the numbers before and after.
+11. **`node blender/cross.mjs`** has to end with 0. Then **`check` and `status` again**, commit, push, and report the numbers before and after.
 
 ## What to watch for
 
@@ -44,6 +44,8 @@ Bolts, nuts, clips, and seals may already have a shape: `go run ./cmd/factory sh
 - **A cable's published length is a measuring tape.** Lay its way by photos, add it up from the end that you know, and it says where the other end is. The parking brake's two rear cables have different lengths and different ways, and both ended within 10 mm of the same place.
 - **The catalog's line diagrams** (brake tubes, hoses) say what connects to what, in which order, and with which clip. Never where. Photos from below do, for all that's under the floor.
 - **Read what a photo collection already has before you search**: the shot of a cabin without its console was filed under the rear brakes, and shows where the parking brake's cable runs.
+- **A test that repeats the build's own number proves nothing.** Compare with a source that the build doesn't use: a second photo, a published size of a neighbor, a count. If there's none, test how it works (the dipstick ends in the oil), or write no test.
+- **Grade by what's drawn, and not by what's in the list**: a published free length doesn't make a built-in spring `sized`, and a box's size isn't the part's.
 - **`unknown` is a result.** Write why, so nobody looks in the same place twice.
 - **The catalog's "2017-12" is only its label**: it has changes up to 2021.
 - **`applies` is worked out, not printed**: from months, conditions, and notes, in `internal/catalog/applies.go`. If a kind of note turns up often, teach it there.

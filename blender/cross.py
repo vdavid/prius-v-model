@@ -36,7 +36,9 @@ def meant(name):
     spec = importlib.util.spec_from_file_location(name.replace('-', '_') + '_build', os.path.join(ROOT, 'assemblies', name, 'build.py'))
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    return getattr(module, 'MEANT', []), getattr(module, 'PORTS', {})
+    ports = getattr(module, 'PORTS', {})
+    # Some builds use that name for places.
+    return getattr(module, 'MEANT', []), ports if isinstance(ports, dict) and all(isinstance(port, str) for all_of in ports.values() for port in all_of) else {}
 
 
 class Solid:
@@ -159,7 +161,7 @@ def main():
         print(f'{deep:7.1f} mm  {pair}, at {where}')
     if not only:
         for one in known:
-            if id(one) not in used and all(any(fits((name, ''), s.name, 'x') for s in solids) for name in one['pair']):
+            if id(one) not in used and all(any(fits((name, ''), s.name, 'x') for s in solids) for name in one['pair']) and not all(any(fits((name, ''), s.name, 'x') for s in solids if s.assembly in neighbors) for name in one['pair']):
                 print(f'    0.0 mm  {one["pair"][0]} / {one["pair"][1]} is in overlaps.json, and they no longer touch')
     print(f'{len(solids)} pieces, {sum(not one[3] for one in found)} overlaps that nobody explained')
     sys.stdout.flush()

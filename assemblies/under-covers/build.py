@@ -55,7 +55,7 @@ FLAP_CLIPS = [(-325, 1620), (-115, 1620), (-220, 1510)]
 def engine_cover():
     lines = [[(x, 2010), (x * 0.92, 1560)] for x in (-440, -330, 330, 440)] + [[(-250, 1990), (-250, 1720)], [(-60, 1990), (-40, 1560)], [(120, 1990), (120, 1560)], [(230, 1990), (220, 1560)], [(-480, 1800), (480, 1800)]]
     height = lambda p: UNDER + 30 * field.ramp(p[:, 1], 1985, 2070) + ribs(p, lines) + 7 * field.ramp(np.abs(p[:, 0]), 470, 560)
-    line = outline([(-560, 2085), (560, 2085), (578, 1900), (548, 1700), (476, 1482), (-476, 1482), (-548, 1700), (-578, 1900)], 26)
+    line = outline([(-560, 2085), (560, 2085), (578, 1900), (532, 1715), (462, 1482), (-462, 1482), (-532, 1715), (-578, 1900)], 26)
     x0, x1, z0, z1 = FLAP
     hole = outline([(x0 + 28, z0 + 26), (x1 - 28, z0 + 26), (x1 - 28, z1 - 26), (x0 + 28, z1 - 26)], 12)
     # Holes that let water out.
@@ -81,7 +81,7 @@ def side_cover(flip):
     """Stands between engine and wheel. Drawn lying, x along the car and z up, then set upright."""
     bulge = lambda p: 12 * field.ramp(-field.off(p, np.array([[1585, 215], [1950, 215], [1950, 470], [1585, 470]], float)), -60, -20) * -1 + ribs(p, [[(1660, 250), (1660, 420)], [(1860, 250), (1860, 420)]], 7, 6, 8)
     flat = field.plate(Geo(), SKIN, outline([(1585, 212), (1955, 212), (1962, 470), (1720, 478), (1585, 455), (1560, 330)], 24), bulge, 2.2, (), 8)
-    turn = Matrix(((0, flip, 0, flip * 514), (0, 0, 1, 0), (1, 0, 0, 0), (0, 0, 0, 1)))
+    turn = Matrix(((0, flip, 0, flip * 505), (0, 0, 1, 0), (1, 0, 0, 0), (0, 0, 0, 1)))
     return Geo().put(flat, turn) if flip > 0 else Geo().put(flat, turn)
 
 
@@ -145,8 +145,8 @@ def build():
         part('subframe-under-cover', root, (-10, 166, 1220), geo, out=[0, -0.16, 0])
         bolts('subframe-under-cover-clip', root, [at(height, *p) for p in ((-135, 1186), (134, 1186), (0, 1280))], DOWN, 'push-clip-9046707220', way=[0, -0.24, 0])
         for side, flip in (('left', 1), ('right', -1)):
-            part(f'engine-side-cover-{side}', root, (flip * 514, 340, 1760), side_cover(flip), out=[flip * 0.16, -0.05, 0])
-            bolts(f'engine-side-cover-{side}-clip', root, [V((flip * 516.5, y, z)) for z, y in SIDE_CLIPS], (flip, 0, 0), 'push-clip-9046707220', way=[flip * 0.24, -0.05, 0])
+            part(f'engine-side-cover-{side}', root, (flip * 505, 340, 1760), side_cover(flip), out=[flip * 0.16, -0.05, 0])
+            bolts(f'engine-side-cover-{side}-clip', root, [V((flip * 507.5, y, z)) for z, y in SIDE_CLIPS], (flip, 0, 0), 'push-clip-9046707220', way=[flip * 0.24, -0.05, 0])
         groups = {'pair': [], 'long': [], 'bolt': [], 'small': [], 'nut': []}
         for name, (flip, points, spots) in COVERS.items():
             geo, height = floor_cover(flip, points, spots)
@@ -167,7 +167,7 @@ def build():
 
 
 # Clips sit in their holes.
-MEANT = [('engine-under-cover', 'engine-under-cover'), ('subframe-under-cover', ''), ('engine-side-cover', 'engine-side-cover'), ('floor-cover', 'floor-cover'), ('look-floor-cover', ''), ('look-engine-under-cover', '')]
+MEANT = [('engine-under-cover', 'engine-under-cover'), ('engine-side-cover', 'engine-side-cover'), ('floor-cover', 'floor-cover')]
 
 
 if __name__ == '__main__':
