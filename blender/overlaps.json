@@ -2438,5 +2438,6 @@
 		],
 		"most": 2.8,
 		"why": "It's pushed onto the throttle's nozzle, right beside an ear"
-	}
+	},
+	{ "pair": ["inverter-hose-5", "radiator-fan-shroud"], "most": 2, "why": "The hose has to pass between the engine's front mount and the fans' shroud, and the mount's place along the car is only known to 40 mm" }
 ]
