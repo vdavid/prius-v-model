@@ -7,7 +7,7 @@
  * assemblies/<assembly>/photos.mjs exports:
  * - `ORIGIN`: the place in the build's frame (mm: X rear, Y right, Z up) that is the file's origin
  * - `SIZES`: { name: a first guess in mm }, what to find out. `[guess, within]` pulls harder, for what a neighbor or a published part limits
- * - `PHOTOS`: { file: { size: [w, h], eye: [mm], at: [mm], roll?: degrees (for a photo that isn't upright), lens?: px (known, or shared by photos of one phone: held within some %), shot?: {hide, joints, ...}, points: { name: [x, y, (sizes) => [X, Y, Z]] } } }
+ * - `PHOTOS`: { file: { size: [w, h], eye?: [mm], at?: [mm] (leave both out, and it finds them in some seconds per photo), roll?: degrees (for a photo that isn't upright), lens?: px (known, or shared by photos of one phone: held within some %), shot?: {hide, joints, ...}, points: { name: [x, y, (sizes) => [X, Y, Z]] } } }
  *
  * The photos themselves stay in the gitignored private/photos/<assembly>/. Fix the scale with one published size: use its number
  * in the points, and leave it out of `SIZES`.
@@ -42,6 +42,31 @@ export function start({ size: [w], eye, at, lens, roll = 0 }) {
 	return [...eye.map((v) => v / 1000), Math.atan2(d[1], d[0]), Math.atan2(d[2], Math.hypot(d[0], d[1])), (roll * Math.PI) / 180, (lens ?? w * 0.72) / 1000];
 }
 
+/** Where a photo was taken from, when nobody says: tries the views from all sides that fit the first guesses, and keeps the best. */
+export function findEye(photo, sizes) {
+	const guess = Object.fromEntries(Object.entries(sizes).map(([name, value]) => [name, [value].flat()[0]]));
+	const places = Object.values(photo.points).map(([, , where]) => where(guess));
+	const at = [0, 1, 2].map((k) => places.reduce((sum, one) => sum + one[k], 0) / places.length);
+	const wide = Math.max(...places.map((one) => Math.hypot(...one.map((value, k) => value - at[k]))));
+	const seen = Object.values(photo.points);
+	const [mx, my] = [0, 1].map((k) => seen.reduce((sum, one) => sum + one[k], 0) / seen.length);
+	const far = (wide * (photo.lens ?? photo.size[0] * 0.72)) / Math.max(...seen.map(([x, y]) => Math.hypot(x - mx, y - my)));
+	const fixed = Object.fromEntries(Object.entries(photo.points).map(([name, [x, y, where]]) => [name, [x, y, () => where(guess)]]));
+	let best;
+	for (const up of [-65, -35, -5, 25, 55]) for (let around = 0; around < 360; around += 30) for (let roll = -180; roll < 180; roll += 45) {
+		const [a, b] = [(up * Math.PI) / 180, (around * Math.PI) / 180];
+		const eye = [at[0] + far * Math.cos(a) * Math.cos(b), at[1] + far * Math.cos(a) * Math.sin(b), at[2] + far * Math.sin(a)];
+		const { cameras: [{ camera }], points } = fit({ SIZES: {}, PHOTOS: { one: { ...photo, eye, at, roll, points: fixed } } }, 25);
+		const cost = points.reduce((sum, { miss }) => sum + miss * miss, 0);
+		const { ahead } = axes(camera);
+		if ((!best || cost < best.cost) && places.every((one) => dot(one.map((value, k) => value - camera[k] * 1000), ahead) > 0)) best = { cost, camera };
+	}
+	const [x, y, z, yaw, pitch, roll] = best.camera;
+	const eye = [x, y, z].map((value) => value * 1000);
+	const { ahead } = axes([0, 0, 0, yaw, pitch]);
+	return { eye, at: eye.map((value, k) => value + ahead[k] * 500), roll: (roll * 180) / Math.PI };
+}
+
 function invert(matrix) {
 	const n = matrix.length;
 	const rows = matrix.map((row, i) => [...row, ...row.map((_, k) => +(i === k))]);
@@ -60,9 +85,9 @@ function invert(matrix) {
 }
 
 /** Returns the sizes, how sure each is, the cameras, and every point's miss in pixels of a 1,600 px wide photo. */
-export function fit({ SIZES, PHOTOS }) {
+export function fit({ SIZES, PHOTOS }, rounds = 400) {
 	const names = Object.keys(SIZES);
-	const photos = Object.entries(PHOTOS);
+	const photos = Object.entries(PHOTOS).map(([name, photo]) => [name, photo.eye ? photo : { ...photo, ...findEye(photo, SIZES) }]);
 	const first = photos.map(([, photo]) => start(photo));
 	const guess = Object.fromEntries(Object.entries(SIZES).map(([name, value]) => [name, [value].flat()]));
 	const sizesIn = (v) => Object.fromEntries(names.map((name, i) => [name, v[first.length * 7 + i] * 100]));
@@ -85,7 +110,7 @@ export function fit({ SIZES, PHOTOS }) {
 	const cost = (list) => list.reduce((sum, value) => sum + value * value, 0);
 	let damping = 1;
 	let normal;
-	for (let round = 0; round < 400; round++) {
+	for (let round = 0; round < rounds; round++) {
 		const slopes = v.map((_, j) => {
 			const moved = [...v];
 			moved[j] += 1e-5;

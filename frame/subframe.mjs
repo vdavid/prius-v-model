@@ -1,10 +1,10 @@
-/** The front subframe (51201-12442), fitted to photos of used ones. X to the rear, Y to the car's right, Z up, from the middle between the lower arms' rear bolts, whose distance sets the scale: it follows from the arm (arm.mjs) and the ball joint. */
+/** The front subframe (51201-12442), fitted to photos of used ones. X to the rear, Y to the car's right, Z up, from the middle between the lower arms' rear bolts, whose distance sets the scale: it follows from the arm (arm.mjs) and the ball joint, or from the whole car in underbody.mjs. */
 export const ARM_BOLT = 342;
 const names = { post: [-420, 460, 130], tube: [70, 330, 60], arm: [0, ARM_BOLT, 0], rack: [-130, 240, 0], rail: [-560, 420, -20], rail2: [-550, 350, -20], small: [-170, 180, 5] };
 /** Alone, on the car's left (Y negative): the four holes of the engine's rear mount, and the front tab's hole. */
 const alone = { mountF1: [-260, -20, 0], mountF2: [-260, -105, 0], mountR1: [-60, -20, 20], mountR2: [-60, -105, 20], tab: [-430, -95, -40] };
 export const SIZES = Object.fromEntries([...Object.entries(names), ...Object.entries(alone)].flatMap(([name, at]) => ['X', 'Y', 'Z'].map((axis, i) => [name + axis, at[i]])).filter(([name]) => !name.startsWith('arm')));
-const at = (name, side) => (s) => (name === 'arm' ? [0, side * ARM_BOLT, 0] : [s[`${name}X`], side * s[`${name}Y`], s[`${name}Z`]]);
+const at = (name, side) => (s) => (name === 'arm' ? [0, side * (s.armY ?? ARM_BOLT), 0] : [s[`${name}X`], side * s[`${name}Y`], s[`${name}Z`]]);
 /** `right` and `left` are the car's. */
 const seen = (pairs, ones) => ({
 	...Object.fromEntries(Object.entries(pairs).flatMap(([name, { right, left }]) => [right && [`${name}R`, [...right, at(name, 1)]], left && [`${name}L`, [...left, at(name, -1)]]].filter(Boolean))),

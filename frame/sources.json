@@ -52,5 +52,17 @@
   },
   "parts-list": {
     "title": "Our own parts list, with its sources there"
+  },
+  "nhtsa-underbody": {
+    "title": "NHTSA crash test 8106: two photos of a 2013 Prius v from below, each system in its own color, and one of the engine bay",
+    "url": "https://nrd-static.nhtsa.dot.gov/photos/vehdb/v00000/v08100/v08106P024.jpg",
+    "license": "US government work, public domain",
+    "note": "The American five-seater. Front suspension, steering, subframe, and rear beam are the same parts. Tank, exhaust, and everything behind the rear axle may differ. Fitted by frame/underbody.mjs"
+  },
+  "axle-photos": {
+    "title": "Photos of used parts with this car's numbers at autoparts-24.com: knuckle 43212-12410, strut 48520-80511, drive shafts, tie rod end, column, bar, links",
+    "url": "https://autoparts-24.com/oem/43212-12410/",
+    "license": "The sellers' photos, private use only. Numbers fitted to them, never the photos",
+    "note": "The knuckle is fitted by frame/knuckle.mjs. Struts and shafts lie beside rulers"
   }
 }
