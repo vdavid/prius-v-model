@@ -123,7 +123,10 @@ def breather():
     x, z = tank.VENT
     line = [(x + 1, TOP + 2, z - 26), (x + 6, TOP + 3, z - 90), (60, TOP + 6, -1000), (150, TOP + 14, -1052), (232, 388, -1084), (268, 391, -1097)]
     hose(g, line, 19, 2.9, DARK, 6, 16, ridge=1.8, pitch=5)
-    hose(g, [(258, 390, -1093), (290, 392, -1106), (330, 393, -1125)], 24, 3, 'plastic-orange' if False else RUBBER)
+    # The end has to lie along the filler's pipe for as long as that's in it, or its wall crosses the pipe's.
+    p, q = V(BREATHER[0]), V(BREATHER[1])
+    way = (q - p).normalized()
+    hose(g, [(258, 390, -1093), (284, 392, -1104), p - way * 6, p + way * 6, p + way * 22], 24, 2.8, RUBBER)
     return g
 
 
