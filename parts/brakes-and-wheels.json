@@ -1969,7 +1969,7 @@
           "part_number": {"value": "47110-47090", "source": "catalog"},
           "note": "The catalog sells it with the pedal and its pad.",
           "accuracy": "rough",
-          "look": {"grade": "plain", "by": "builder", "photo": "pedals/prius-3.jpg", "view": [90, 20, 0], "triangles": 3440, "why": "The real one is a deep channel with two flared feet; ours is two flat walls"},
+          "look": {"grade": "plain", "by": "builder", "photo": "pedals/prius-3.jpg", "view": [120, 20, 0], "triangles": 5260, "why": "A channel with feet now, but the real one has more folds, a tongue that curls up at its end, and a separate arm to the cowl"},
           "nodes": ["brake-pedal-bracket"],
           "missing": ["Its place hangs on the booster’s: ± 50 mm", "Its sheets: by eye, from the catalog’s drawing and photos of the Auris hybrid’s and the Prius’s"],
           "removal": {
@@ -2073,7 +2073,7 @@
           "catalog_groups": ["89510D"],
           "note": "The brakes work by wire: the computer reads this, and the booster’s valves make the pressure.",
           "accuracy": "rough",
-          "look": {"grade": "plain", "by": "builder", "photo": "pedals/stroke-1.jpg", "view": [90, 10, 0], "triangles": 2192, "why": "The real body is an oval with ears at one end; ours is round between two ears"},
+          "look": {"grade": "good", "by": "builder", "photo": "pedals/stroke-3.jpg", "view": [90, 0, 215], "triangles": 3460, "why": "Shape, ears, sleeves, and lettering agree; the plug has more ribs, and the frame more hollows"},
           "nodes": ["brake-stroke-sensor"],
           "missing": ["Its size: four photos of used ones with this number show its shape, without a scale"],
           "removal": {"undo": ["brake-stroke-sensor-nut"], "out": [0.06, 0, 0], "source": "catalog-drawings"}
@@ -2174,7 +2174,7 @@
           "part_number": {"value": "78110-47100", "source": "catalog"},
           "catalog_groups": ["78110K"],
           "accuracy": "rough",
-          "look": {"grade": "plain", "by": "builder", "photo": "pedals/gas-2.jpg", "view": [90, 5, 0], "triangles": 3642, "why": "Outline has too few lobes, and its star of ribs is flatter"},
+          "look": {"grade": "good", "by": "builder", "photo": "pedals/gas-2.jpg", "view": [90, 0, -15], "triangles": 5092, "why": "Outline, screws, wheel of ribs, and ears agree; the real wall flange has more ribs behind it"},
           "nodes": ["accelerator-body"],
           "missing": ["Its size and place: four photos of used ones with this number show its shape, without a scale"],
           "removal": {"undo": ["accelerator-bolt"], "out": [0, 0, -0.1], "source": "catalog-drawings"}
@@ -2188,6 +2188,7 @@
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "note": "Part of the housing’s number.",
           "accuracy": "rough",
+          "look": {"photo": "pedals/gas-2.jpg", "view": [90, 0, -20]},
           "nodes": ["accelerator-pedal", "look-accelerator-pedal"],
           "missing": ["Its size and its stroke"],
           "motion": [
@@ -3243,7 +3244,7 @@
           "catalog_groups": ["47070"],
           "note": "It fills the black tank with fluid under pressure, which the booster’s valves take from.",
           "accuracy": "rough",
-          "look": {"grade": "plain", "by": "builder", "photo": "pedals/pump-3.jpg", "view": [180, 10, 180], "triangles": 9028, "why": "The real block is a casting with many bosses and ports; ours is boxes"},
+          "look": {"grade": "plain", "by": "builder", "photo": "pedals/pump-3.jpg", "view": [0, 89, 0], "triangles": 9028, "why": "The real block is a casting with many bosses and ports; ours is boxes"},
           "nodes": ["brake-pump"],
           "missing": ["Its place in the engine bay: no photo shows it, ± 150 mm", "Its size: four photos of used ones with this number show its shape, without a scale"]
         },

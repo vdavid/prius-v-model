@@ -58,7 +58,7 @@ def coil(a, b, radius, wire, turns, hook=9):
 
 EYE = size((356, 767, 1117), 'guessed', 'the booster rod\'s eye, as its model has it: ± 50 in the car')
 PIVOT = size(Vector((356, 850, 1131)), 'guessed', 'above the eye. The lever ratio of 4.4 follows from it: typical for a pedal with a booster')
-PAD = size(Vector((335, 545, 925)), 'guessed', 'inside the frame\'s range: 330 ± 50, 480 ± 60, 900 ± 70')
+PAD = size(Vector((345, 545, 925)), 'guessed', 'inside the frame\'s range: 330 ± 50, 480 ± 60, 900 ± 70')
 WALL = size(1193, 'guessed', 'the booster\'s nuts press here')
 PAD_WAY = Vector((0, 0.47, -0.88)).normalized()  # what the foot presses against looks up and to the rear
 BRAKE_LINE = [(1138, 866), (1131, 850), (1117, 767), (1085, 688), (1030, 622), (970, 572), (936, 550)]
@@ -68,28 +68,40 @@ def bracket():
     """Two walls that stand on the booster's studs, and a roof with an ear for the bolt into the cowl."""
     g = Geo()
     f = toward((356, 767, WALL), (0, 0, -1), (1, 0, 0))
-    base = fillet([(-56, -60), (56, -60), (58, 50), (38, 66), (-38, 66), (-58, 50)], 10, 3)
-    slab(g, SHEET, base, 2.6, f, [circle(0, 0, 29, 24), *(circle(x, y, 4.6, 12) for x in (-38, 38) for y in (-38, 38))], 0.5)
-    wall = fillet([(WALL - 2, 722), (WALL - 2, 832), (1150, 902), (1060, 912), (1052, 884), (1100, 838), (1112, 800), (1150, 738)], [6, 14, 16, 8, 10, 24, 20, 10], 4)
+    # Two feet on each side, around the booster's neck, with a waist between them.
+    half = [(22, -40), (27, -58), (56, -60), (61, -38), (58, -18), (47, 0), (58, 18), (61, 38), (56, 58), (27, 60), (22, 44)]
+    base = fillet([*half, *((-x, y) for x, y in reversed(half))], 7, 3)
+    slab(g, SHEET, base, 2.6, f, [circle(0, 0, 30, 28), *(circle(x, y, 4.6, 12) for x in (-38, 38) for y in (-38, 38))], 0.5)
+    # It's a deep channel, open to the foot: two walls that lean over the feet, and a web between them on the front and top. Off photos of three used ones.
+    rear = [(1040, 904), (1066, 886), (1092, 860), (1104, 834), (1110, 806), (1128, 776), (1156, 744), (1176, 722)]
+    ahead = [(1191, 724), (1191, 838), (1176, 862), (1150, 890), (1116, 906), (1066, 912), (1036, 912)]
+    wall = fillet([*rear, *ahead], [3, 14, 20, 20, 24, 24, 20, 4, 6, 14, 20, 24, 20, 8, 3], 4)
     for x in (328, 386.4):
-        slab(g, SHEET, wall, 2.4, side(x), [circle(PIVOT.z, PIVOT.y, 6.2, 16), circle(1160, 800, 13, 18)], 0.5)
-    # Their rear edges are turned outward, and beads run down to the feet. On the left the stroke sensor needs the room.
-    for x, s, edges in ((328, -1, ([(1060, 912), (1052, 884), (1076, 861), (1100, 838), (1110, 812), (1128, 772), (1150, 738)],)), (386.4, 1, ([(1062, 912), (1052, 890)], [(1122, 784), (1150, 738)]))):
+        slab(g, SHEET, wall, 2.4, side(x), [circle(PIVOT.z, PIVOT.y, 6.2, 16), circle(1166, 790, 12, 18), circle(1078, 894, 5, 14)], 0.5)
+    web = spline([Vector((0, y, z)) for z, y in ((1191, 838), (1176, 863), (1150, 891), (1116, 907.4), (1066, 913.4), (1020, 913))], 7)
+    rings = []
+    for i, p in enumerate(web):
+        way = (web[min(i + 1, len(web) - 1)] - web[max(i - 1, 0)]).normalized()
+        out = Vector((0, -way.z, way.y))
+        out = out if out.y > 0 or out.z > 0 else -out
+        # Its corners are round, and its end is a narrower tongue.
+        wide = 30.7 if p.z > 1050 else 30.7 - 9 * ((1050 - p.z) / 30) ** 2
+        rings.append([Vector((356.9 + x, p.y, p.z)) + out * d for x, d in ((-wide, -3), (-wide + 1.6, 0.4), (-wide + 5, 2.4), (wide - 5, 2.4), (wide - 1.6, 0.4), (wide, -3), (wide - 2.4, -3), (wide - 5, 0), (-wide + 5, 0), (-wide + 2.4, -3))])
+    loft(g, SHEET, rings)
+    # Beads: one along the web, one on each foot.
+    bead = web[4:-8]
+    loft(g, SHEET, [[Vector((356.9 + x, p.y, p.z)) + Vector((0, 0.7, 0.7)) * d for x, d in ((-7, 2.6), (-4, 5), (4, 5), (7, 2.6))] for p in bead])
+    # The walls' free edges are turned outward. On the left the stroke sensor needs the room.
+    for x, s, edges in ((328, -1, (rear,)), (386.4, 1, (rear[:2], rear[5:]))):
         for edge in edges:
             line = spline([Vector((x - (2.4 if s < 0 else 0), y, z)) for z, y in edge], 8)
-            loft(g, SHEET, [[p, p + LEFT * s * 8, p + LEFT * s * 8 + FRONT * 2, p + FRONT * 2] for p in line])
-    for x, s in ((325.6, -1), (386.4, 1)):
-        f = frame((x, 0, 0), (0, 0, 1), (0, 1, 0)) if s < 0 else frame((x, 0, 0), (0, 0, -1), (0, 1, 0))
-        g.put(rib(Geo(), SHEET, f, (-s * 1172, 742), (-s * 1172, 780), 2.2, 9), Matrix.Identity(4))
-    for y in (712, 822):
-        g.put(rib(Geo(), SHEET, toward((356, y, WALL - 2.6), (0, 0, -1), LEFT), (-26, 0), (26, 0), 2, 8), Matrix.Identity(4))
-    has(g, 'pressing', 'beads', 'flange', 'holes', 'weld')
-    roof = [(1150, 902), (1105, 908), (1060, 912)]
-    loft(g, SHEET, [[(x, y + dy, z) for x, dy in ((325, 0), (387, 0), (387, 2.4), (325, 2.4))] for z, y in roof])
-    # The ear for the bolt into the cowl's reinforcement, and a rib across, below the pivot.
-    slab(g, SHEET, fillet([(-24, -30), (24, -30), (24, 14), (-24, 14)], 8, 3), 2.6, toward((356, 913, 1050), UP, LEFT), [circle(0, -12, 4.6, 14)], 0.5)
-    box(shape := Geo(), SHEET, 327, 386, 728, 730.4, 1160, 1190, 0.5)
+            loft(g, SHEET, [[p, p + LEFT * s * 7, p + LEFT * s * 7 + FRONT * 2, p + FRONT * 2] for p in line])
+    for y in (709, 825):
+        for x in (320, 392):
+            g.put(rib(Geo(), SHEET, toward((x, y, WALL - 2.6), (0, 0, -1), LEFT), (-7, 0), (7, 0), 2, 6), Matrix.Identity(4))
+    box(shape := Geo(), SHEET, 327, 386, 728, 730.4, 1172, 1190, 0.5)
     g.put(shape, Matrix.Identity(4))
+    has(g, 'pressing', 'beads', 'flange', 'holes', 'weld')
     # The axle that the pedal turns on.
     lathe(g, ZINC, [(0.01, 0), (9, 0), (9, 5), (6, 5), (6, 68), (8.5, 68), (8.5, 74), (0.01, 74)], toward((394, PIVOT.y, PIVOT.z), -LEFT), 18)
     # Two studs for the stroke sensor.
@@ -97,7 +109,7 @@ def bracket():
         lathe(g, ZINC, [(3, 0), (3, 19), (2.4, 20)], toward((388, y, z), LEFT), 10)
     # The tab that the stop lamp switch sits in, and the one for the spring.
     slab(g, SHEET, fillet([(-40, -13), (14, -13), (14, 13), (-40, 13)], 4, 2), 2.4, frame((356, SWITCH.y, SWITCH.z), (1, 0, 0), (0, 0.94, 0.34)), [circle(0, 0, 6.3, 14)], 0.5)
-    slab(g, SHEET, fillet([(1066, 868), (1040, 866), (1040, 850), (1066, 852)], 4, 2), 2.4, side(328), [circle(1047, 858, 3, 10)], 0.4)
+    slab(g, SHEET, fillet([(1098, 868), (1040, 866), (1040, 850), (1070, 850), (1100, 838)], 4, 2), 2.4, side(328), [circle(1047, 858, 3, 10)], 0.4)
     return g
 
 
@@ -121,7 +133,7 @@ def brake_pedal():
     place = toward(PAD - PAD_WAY * 11, PAD_WAY, LEFT)
     slab(g, DARK, fillet([(-36, -20), (36, -20), (36, 20), (-36, 20)], 6, 3), 3, place, (), 0.6)
     # From the arm's plane over to the pad's middle.
-    loft(g, DARK, [[Vector((x0, y, z)) + Vector((dx, dy, 0)) for dx, dy in ((-3, -9), (3, -9), (3, 9), (-3, 9))] for x0, y, z in ((356, 566, 962), (344, 552, 940), (337, 545, 934))])
+    loft(g, DARK, [[Vector((x0, y, z)) + Vector((dx, dy, 0)) for dx, dy in ((-3, -9), (3, -9), (3, 9), (-3, 9))] for x0, y, z in ((356, 566, 962), (349, 552, 940), (347, 545, 934))])
     slab(g, DARK, fillet([(1092, 836), (1092, 802), (1112, 800), (1122, 836)], 4, 2), 3, side(357.5), (), 0.5)
     slab(g, DARK, fillet([(1098, 742), (1078, 740), (1076, 726), (1100, 722)], 4, 2), 3, side(350), [circle(1083, 733, 2.6, 10)], 0.4)
     return has(g, 'pressing', 'flange', 'holes', 'weld')
@@ -156,17 +168,25 @@ def stroke_sensor():
     mid = Vector((388.9, PIVOT.y, PIVOT.z))
     along = (a - b).normalized()
     f = toward(mid, LEFT, along)
-    outline = fillet([(-54, -11), (-24, -13), (-20, -24), (20, -24), (24, -13), (54, -11), (54, 11), (24, 13), (20, 22), (-20, 22), (-24, 13), (-54, 11)], 5, 3)
-    slab(g, 'plastic-white', outline, 7, f, [rect(x - 6, x + 6, -3.6, 3.6, 3.5, 3) for x in ((a - mid).dot(along), (b - mid).dot(along))], 0.8)
-    pillow(g, BLACK, f, [(23 * math.cos(t), 23 * math.sin(t)) for t in (math.tau * k / 28 for k in range(28))], 7, 17, 1)
-    pillow(g, 'plastic-white', f, [(24 * math.cos(t), 24 * math.sin(t)) for t in (math.tau * k / 28 for k in range(28))], 17, 23, 3)
-    down = f.to_3x3() @ Vector((0, -1, 0))
-    raised(g, 'plastic-gray', f @ Matrix.Translation((0, 6, 22.9)), 'B', 12, 0.3)
-    raised(g, 'plastic-gray', f @ Matrix.Translation((0, -8, 22.9)), '89510', 5, 0.3)
+    # A white frame with an ear at each end. The ears are deep, with a steel sleeve in each slot.
+    slab(g, 'plastic-white', fillet([(-40, -10), (-22, -15), (22, -15), (40, -10), (40, 10), (22, 16), (-22, 16), (-40, 10)], 5, 3), 5, f, (), 0.8)
     for x in ((a - mid).dot(along), (b - mid).dot(along)):
-        revolve(g, 'steel-galvanized', [(3.7, 7), (8, 7), (8, 8), (3.7, 8)], f @ Matrix.Translation((x, 0, 0)), 20)
+        slot = rect(x - 6.6, x + 6.6, -4.4, 4.4, 4.3, 5)
+        slab(g, 'plastic-white', rect(x - 14, x + 14, -11.5, 11.5, 9, 6), 6.6, f, [slot], 0.8)
+        slab(g, 'steel-galvanized', slot, 6.8, f, [rect(x - 5, x + 5, -3.4, 3.4, 3.3, 5)], 0.2)
+    # On it the black housing, D-shaped, with the plug on its flat side, and a white lid with a rim.
+    shape = lambda r, flat: [Vector((r * math.cos(math.radians(t)), r * math.sin(math.radians(t)))) for t in range(0, 181, 12)] + [Vector((-r, flat + 5)), Vector((-r + 5, flat)), Vector((r - 5, flat)), Vector((r, flat + 5))]
+    pillow(g, BLACK, f, shape(21.5, -25), 5, 17, 1)
+    pillow(g, 'plastic-white', f, shape(22.4, -24), 17, 23, 3)
+    slab(g, BLACK, rect(-23.5, -20, 2, 9), 13, f @ Matrix.Translation((0, 0, 5)), (), 0.5)
+    # The little socket beside it, for the pin that holds the lever while the sensor is fitted.
+    slab(g, 'plastic-white', rect(-36, -25, -22, -9, 2, 3), 13, f, [rect(-33.5, -27.5, -19, -12, 1, 2)], 0.6)
+    down = f.to_3x3() @ Vector((0, -1, 0))
+    raised(g, 'plastic-gray', f @ Matrix.Translation((0, 6, 22.9)) @ Matrix.Rotation(math.pi, 4, 'Z'), 'B', 12, 0.3)
+    raised(g, 'plastic-gray', f @ Matrix.Translation((0, -14, 22.9)) @ Matrix.Rotation(math.pi, 4, 'Z'), '89510', 5, 0.3)
+    raised(g, 'plastic-gray', f @ Matrix.Translation((0, -8, 22.9)) @ Matrix.Rotation(math.pi, 4, 'Z'), '-47050', 5, 0.3)
     has(g, 'molding', 'letters', 'holes')
-    return plug(g, mid + LEFT * 12 + down * 20, down, LEFT, 22, 16, 30, 4)
+    return plug(g, mid + LEFT * 11 + down * 24, down, LEFT, 22, 16, 30, 4)
 
 
 def stroke_lever():
@@ -200,25 +220,28 @@ def gas_body():
     """78110-47100: a black box with a star of ribs, five bolts through its lid, a plug on top, and two ears for its bolts."""
     g = Geo()
     f = side(246)
-    outline = fillet([(1012, 548), (1024, 596), (1044, 624), (1078, 628), (1092, 606), (1092, 538), (1062, 520), (1030, 524)], 9, 4)
-    slab(g, BLACK, outline, 44, f, (), 2)
-    slab(g, BLACK, [Vector((z, y)) * 0.97 + Vector((1056, 574)) * 0.03 for z, y in outline], 3, side(248.6), (), 0.8)
+    # Off a photo seen square on, in (front, up): lobes for the screws, and a waist where the arm comes out.
+    edge = [(1065, 621), (1048, 624), (1022, 621), (1010, 604), (1004, 590), (1010, 576), (1006, 562), (1030, 540), (1036, 520), (1062, 518), (1068, 546), (1074, 568), (1074, 606)]
+    outline = fillet(edge, [8, 6, 12, 8, 9, 8, 8, 8, 8, 4, 10, 8, 14], 4)
+    slab(g, BLACK, outline, 41, f, (), 2)
+    middle = Vector((1042, 574))
+    grown = lambda k: [middle + (Vector((z, y)) - middle) * k for z, y in outline]
+    slab(g, BLACK, grown(0.965), 3, side(248.8), (), 0.8)
+    slab(g, BLACK, grown(1.03), 2.4, side(246.2), (), 0.6)
+    # A wheel of eight ribs in a round dish, where the arm's axle ends.
+    revolve(g, BLACK, [(15.5, 2.6), (18, 2.6), (18, 4), (17, 4.4), (15.5, 4.2)], toward((246, GAS.y, GAS.z), LEFT), 32)
     for k in range(8):
-        t = math.tau * k / 8
-        a = Vector((249, GAS.y, GAS.z))
-        slab(g, BLACK, rect(-1, 1, 3, 15), 2.4, side(251) @ Matrix.Translation((GAS.z, GAS.y, 0)) @ Matrix.Rotation(t, 4, 'Z'), (), 0.2)
-    drum(g, BLACK, (249, GAS.y, GAS.z), LEFT, 4, 2.6)
-    # The lid's edge stands out over the box, with bosses for its screws, and its material is molded in.
-    slab(g, BLACK, [Vector((z, y)) * 1.03 - Vector((1056, 574)) * 0.03 for z, y in outline], 2.2, side(246.2), (), 0.6)
-    for z, y in ((1022, 556), (1034, 602), (1076, 616), (1082, 546)):
-        drum(g, BLACK, (248.2, y, z), LEFT, 7.5, 1.4)
-    raised(g, BLACK, toward((248.5, 592, 1062), LEFT, -FRONT), '>PBT<', 5, 0.5)
+        slab(g, BLACK, rect(-1.1, 1.1, 5, 15.8), 1.6, side(250.4) @ Matrix.Translation((GAS.z, GAS.y, 0)) @ Matrix.Rotation(math.tau * k / 8, 4, 'Z'), (), 0.2)
+    revolve(g, BLACK, [(3, 2.6), (6, 2.6), (6, 4.6), (3, 4.6)], toward((246, GAS.y, GAS.z), LEFT), 20)
+    for z, y in ((1057, 616), (1019, 611), (1015, 572), (1052, 530)):
+        drum(g, BLACK, (248.2, y, z), LEFT, 7.2, 1.8)
+        lathe(g, ZINC, [(5, 0), (5, 1.6), (4.2, 2.6), (2, 2.6), (1.6, 1.4), (0.01, 1.4)], toward((249.8, y, z), LEFT), 18)
+    raised(g, BLACK, toward((249, 592, 1040), LEFT, -FRONT), '>PBT<', 5, 0.5)
+    # Its back: a flange against the wall, with an ear up on the left and one down on the right.
+    slab(g, BLACK, fillet([(1066, 532), (1066, 612), (1086, 606), (1086, 540)], 3, 2), 36, side(244), (), 1)
+    slab(g, BLACK, fillet([(204, 522), (172, 522), (172, 549), (202, 562), (206, 620), (252, 626), (281, 624), (281, 600), (250, 588), (246, 522)], 8, 4), 7, frame((0, 0, 1085), LEFT, UP), [circle(x, y, 5, 16) for x, y, _ in GAS_BOLTS], 0.8)
     has(g, 'molding', 'letters', 'bosses')
-    for z, y in ((1022, 556), (1034, 602), (1076, 616), (1082, 546)):
-        lathe(g, ZINC, [(4.5, 0), (4.5, 2), (3.6, 3)], toward((248.8, y, z), LEFT), 12)
-    plug(g, (224, 624, 1064), UP, LEFT, 24, 17, 24, 6, wire=1.4)
-    for (x, y, z), s in zip(GAS_BOLTS, (-1, 1)):
-        tab(g, BLACK, (x, y, z - 8), (0, 0, 1), (s, 0, 0), 24, 20, 8, 7, 11)
+    plug(g, (224, 620, 1040), UP, LEFT, 24, 17, 24, 6, wire=1.4)
     return g
 
 
@@ -228,7 +251,7 @@ def gas_pedal():
     line = [(1056, 562), (1040, 512), (1000, 484), (964, 470), (944, 452)]
     slab(g, BLACK, ribbon(line, lambda t: 24 - 3 * t), 14, side(231), (), 1.5)
     # It gets deep behind the pad, like a fin.
-    slab(g, BLACK, fillet([(976, 482), (936, 494), (884, 398), (900, 392), (934, 420), (984, 470)], 6, 3), 9, side(228.5), (), 1.2)
+    slab(g, BLACK, fillet([(962, 494), (890, 398), (900, 380), (930, 384), (962, 424), (998, 474)], 5, 3), 9, side(228.5), (), 1.2)
     drum(g, BLACK, (243, GAS.y, GAS.z), -LEFT, 11, 38)
     f = toward(GAS_PAD, Vector((0, 0.62, -0.78)), LEFT)
     outline = fillet([(-20, -66), (20, -66), (26, -52), (26, 54), (18, 66), (-18, 66), (-26, 54), (-26, -52)], 6, 3)
@@ -280,7 +303,7 @@ def foot_bracket():
 def foot_pedal():
     g = Geo()
     line = [(FOOT.z, FOOT.y), (982, 590), (950, 540), (922, 512)]
-    slab(g, DARK, ribbon(line, lambda t: 34 - 12 * t), 4, side(562), (), 0.6)
+    slab(g, DARK, ribbon(line, lambda t: 26 - 5 * t), 4, side(562), (), 0.6)
     drum(g, ZINC, (574, FOOT.y, FOOT.z), -LEFT, 11, 28)
     slab(g, DARK, fillet([(FOOT.z - 14, FOOT.y - 12), (HOOK.z + 9, HOOK.y - 9), (HOOK.z + 9, HOOK.y + 9), (FOOT.z - 14, FOOT.y + 14)], 6, 3), 4, side(556), [circle(HOOK.z, HOOK.y, 4.2, 12)], 0.6)
     f = toward(FOOT_PAD - Vector((0, 0.55, -0.83)) * 8, (0, 0.55, -0.83), LEFT)
@@ -407,7 +430,7 @@ def build():
 
     part('accelerator-body', root, GAS, gas_body(), out=[0, 0, 0.05])
     part('accelerator-pedal', root, GAS, gas_pedal(), moves=True, out=[0, -0.05, -0.06])
-    bolts('accelerator-bolt', root, GAS_BOLTS, -FRONT, 'bolt-9155480622', way=[0, 0, -0.08])
+    bolts('accelerator-bolt', root, [(x, y, z - 7) for x, y, z in GAS_BOLTS], -FRONT, 'bolt-9155480622', way=[0, 0, -0.08])
 
     part('parking-brake-pedal-bracket', root, FOOT, foot_bracket(), out=[0.05, 0.03, 0.03])
     part('parking-brake-pedal', root, FOOT, foot_pedal(), moves=True, out=[0, 0, -0.1])

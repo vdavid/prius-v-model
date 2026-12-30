@@ -859,14 +859,7 @@
           "removal": {"undo": ["engine-side-cover-right-clip"], "out": [-0.15, 0, 0], "source": "reasoning catalog-drawings"},
           "nodes": ["engine-side-cover-right"],
           "accuracy": "rough",
-          "look": {
-            "grade": "plain",
-            "by": "builder",
-            "photo": "by-number/51443-12080/c-1.jpg",
-            "view": [270, 35, 0],
-            "triangles": 11358,
-            "why": "Mirrored from the left one: the real one's rear edge is rounder, without the notch"
-          },
+          "look": {"grade": "plain", "by": "builder", "photo": "by-number/51443-12080/c-1.jpg", "view": [90, 35, 0], "triangles": 11358, "why": "Mirrored from the left one: the real one's rear edge is rounder, without the notch"},
           "missing": ["Its size: photos of used ones give the shape, and the drawing roughly how long it is"]
         },
         {

@@ -1616,9 +1616,15 @@
           },
           "nodes": ["front-crossmember"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "by-number/57104-47020/b-2.jpg", "view": [180, -89, 180], "triangles": 23126, "why": "Outline, lip, tongue, and holes agree; the real one has seams of a second sheet around the tongue, and its box is a bit deeper"},
-          "missing": ["How high it is: 28 mm, what's left between the radiator's feet and the cover below"],
-          "look": {"photo": "by-number/57104-47020/b-2.jpg", "view": [180, -80, 180]}
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "by-number/57104-47020/b-2.jpg",
+            "view": [90, -89, 0],
+            "triangles": 23126,
+            "why": "Outline, lip, tongue, and holes agree; the real one has seams of a second sheet around the tongue, and its box is a bit deeper"
+          },
+          "missing": ["How high it is: 28 mm, what's left between the radiator's feet and the cover below"]
         },
         {
           "id": "front-side-rail",
@@ -1638,9 +1644,8 @@
           },
           "nodes": ["front-side-rail"],
           "accuracy": "shaped",
-          "look": {"grade": "plain", "by": "builder", "photo": "by-number/51108-12010/b-2.jpg", "view": [270, -85, 90], "triangles": 5056, "why": "The real one is a deeper channel with folded side walls, and small holes in its flange"},
-          "missing": ["Which holes the left and the right one don't share: the left one is drawn, and mirrored"],
-          "look": {"photo": "by-number/51108-12010/b-2.jpg", "view": [90, -80, 0]}
+          "look": {"grade": "plain", "by": "builder", "photo": "by-number/51108-12010/b-2.jpg", "view": [90, -80, 0], "triangles": 5056, "why": "The real one is a deeper channel with folded side walls, and small holes in its flange"},
+          "missing": ["Which holes the left and the right one don't share: the left one is drawn, and mirrored"]
         },
         {
           "id": "engine-lower-bar",

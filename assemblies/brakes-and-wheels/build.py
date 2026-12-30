@@ -184,7 +184,7 @@ def wheel_cover():
             shapes.append(Geo().add(verts, faces, mat))
     cuts = [rod(*polar(BOLTS_R, -90 + 72 * k), 14, 20, 80) for k in range(5)]
     cuts.append(plate([polar(166, -99), polar(205, -99), polar(205, -90), polar(166, -90)], 30, 70))
-    geo = cast(Geo(), mat, shapes, 22000, cuts, voxel=1.0, soften=1)
+    geo = carve(Geo(), mat, shapes, cuts, 30)
     # Hooks behind its rim snap into the wheel, each with a rib that keeps it stiff.
     for k in range(10):
         turn = Matrix.Rotation(math.radians(18 + 36 * k), 4, 'Z')

@@ -60,9 +60,17 @@ async function fileOf(part) {
 async function alone(file, part, [around, up, roll]) {
 	const { nodes, bounds } = await open(file);
 	const box = { min: [9, 9, 9], max: [-9, -9, -9] };
+	const shown = [];
+	let first = null;
 	for (const name of part.nodes) {
 		if (!nodes.has(name)) continue;
 		const { min, max } = bounds(name);
+		if (!(max[0] >= min[0])) continue;
+		// One entry can stand for equal pieces far apart, such as a front and a rear wheel cover: the first one is enough.
+		const [middle, reach] = [min.map((one, k) => (one + max[k]) / 2), Math.hypot(...max.map((one, k) => one - min[k])) / 2];
+		first ??= { middle, reach };
+		if (Math.hypot(...middle.map((one, k) => one - first.middle[k])) > 4 * Math.max(first.reach, reach)) continue;
+		shown.push(name);
 		for (let k = 0; k < 3; k++) [box.min[k], box.max[k]] = [Math.min(box.min[k], min[k]), Math.max(box.max[k], max[k])];
 	}
 	const at = box.min.map((one, k) => (one + box.max[k]) / 2);
@@ -70,7 +78,7 @@ async function alone(file, part, [around, up, roll]) {
 	const [a, b] = [(around * Math.PI) / 180, (up * Math.PI) / 180];
 	const far = radius / Math.sin((12.5 * Math.PI) / 180) / 1.12;
 	const from = [at[0] + far * Math.sin(a) * Math.cos(b), at[1] + far * Math.sin(b), at[2] + far * Math.cos(a) * Math.cos(b)];
-	return { from, at, roll: ((roll ?? 0) * Math.PI) / 180, fov: 25, width: 900, height: 720, only: part.nodes, ground: false };
+	return { from, at, roll: ((roll ?? 0) * Math.PI) / 180, fov: 25, width: 900, height: 720, only: shown, ground: false };
 }
 
 const cameras = {};
