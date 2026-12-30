@@ -21,6 +21,7 @@ export const SECTIONS: Section[] = [
 		name: 'The generator that runs backward',
 		load: () => import('./pages/Lesson.svelte')
 	},
+	{ path: '/drive', name: 'Drive', icon: 'road', load: () => import('./pages/Drive.svelte') },
 	{ path: '/films', name: 'Films', icon: 'movie', load: () => import('./pages/Films.svelte') },
 	{
 		path: '/progress',

@@ -20,8 +20,8 @@ export const TUNE = {
 	camera: {
 		/** From behind: how far, how high, and what it looks at. */
 		far: 6.3,
-		high: 2.15,
-		at: { ahead: 5, high: 0.95 },
+		high: 2.3,
+		at: { ahead: 5, high: 0.1 },
 		/** How long it takes to swing around behind the car. Less is stiffer. */
 		lag: 0.22,
 		view: 50,
@@ -34,7 +34,7 @@ export const TUNE = {
 	shake: 0.035,
 	light: {
 		/** The headlights. */
-		beam: 210,
+		beam: 3000,
 		/** What's left of the day. */
 		dusk: 1
 	},
