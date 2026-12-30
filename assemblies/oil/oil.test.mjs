@@ -19,9 +19,17 @@ test('the filter hangs behind the pan and clears it, and the drain plug presses 
 test('the filter keeps its published size', () => {
 	const { min, max } = it.box('look-oil-filter');
 	assert.ok(Math.abs(max[2] - min[2] - 65.5) < 1);
+	// 71 high, by its maker: along its own axis, which leans. In the box, that's the height times the lean and the width times the rest.
+	const lean = Math.atan2(0.42, 0.9);
+	for (const [k, share, rest] of [[0, Math.cos(lean), Math.sin(lean)], [1, Math.sin(lean), Math.cos(lean)]]) {
+		const wide = max[k] - min[k];
+		assert.ok(Math.abs(wide - (71 * share + 65.5 * rest)) < 8, `${wide.toFixed(1)} along ${'xy'[k]}`);
+	}
 });
 
-test('the dipstick’s handle is where the scan has it', () => {
-	const { min, max } = it.box('look-oil-dipstick');
-	assert.ok(min[0] < -350 && max[1] > 730);
+test('the dipstick ends in the pan’s oil, and its handle is above the head’s joint, where a hand gets to it', () => {
+	const [stick, below] = [it.box('look-oil-dipstick'), pan.box('oil-pan')];
+	// Its end is the lowest place. Deeper than the pan's rim, and not through its bottom.
+	assert.ok(stick.min[1] < below.max[1] && stick.min[1] > below.min[1], `${stick.min[1]} isn't between ${below.min[1]} and ${below.max[1]}`);
+	assert.ok(stick.max[1] > 700, `${stick.max[1]}`);
 });

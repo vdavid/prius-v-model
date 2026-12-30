@@ -12,9 +12,10 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 4. **Pick materials by name** off [the board](../renders/materials.webp): [materials/CLAUDE.md](../materials/CLAUDE.md). Never a color of your own in `build.py`.
 5. **Write all of `build.py` in one go**, rough where you don't know: first the sizes with their grades, then a function per part, then the tree of nodes. The battery's first full draft was right in most places, and the rest took one look to see.
 6. **`blender/make.sh <assembly>`** builds, tests, and draws in about four seconds. Look at `renders/<assembly>.webp`: one picture with every view.
-7. **`blender/make.sh <assembly> --clash`** finds every pair of parts that poke through each other, at rest and at both ends of each joint, with the depth in mm. Do it before you look at pictures: it found 40 at once in the brakes, and pictures showed five.
-8. **`node blender/photos.mjs <assembly> --draw`** lays the model over each photo, from the photo's own camera. Fix what doesn't line up. Repeat 6 to 8; three or four rounds are enough.
-9. **Write the assembly's `CLAUDE.md`** (nodes, what's guessed), set its parts' accuracy in the parts list, and commit.
+7. **`node blender/cross.mjs --only <assembly>`** says what your parts run through in the whole car, on both sides, and which hoses don't reach their ports. **Get it to 0 before you finish**, and run it again without `--only` at the end: your change can break a neighbor. `--with exhaust,body-shell` takes more assemblies along, and `--pose` tries it steered or sprung.
+8. **`blender/make.sh <assembly> --clash`** finds every pair of parts that poke through each other, at rest and at both ends of each joint, with the depth in mm. Do it before you look at pictures: it found 40 at once in the brakes, and pictures showed five.
+9. **`node blender/photos.mjs <assembly> --draw`** lays the model over each photo, from the photo's own camera. Fix what doesn't line up. Repeat 6 to 9; three or four rounds are enough.
+10. **Write the assembly's `CLAUDE.md`** (nodes, what's guessed), set its parts' accuracy in the parts list, and commit.
 
 ## What cost time
 
@@ -39,7 +40,13 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 - **A sharp scan of others is best read through straight views with a grid.** Turn it into the part's own frame, draw it from six sides at 3 px per mm, and read places and diameters off the pictures: `imports/views.py`.
 - **Two photos of the same place, each with a fitted camera, give a place without any fit**: `node blender/rays.mjs`. One pixel in each, and it says where they meet, and how far apart they pass. With one photo, give a plane.
 - **A closed box that opens needs an inner wall**: `inside_out` in `blender/bay.py`. And shrink a polygon before you round its corners: the other way around, small radii fold over and the wall tears.
-- **Assemblies that are fine alone can still run through each other.** `node blender/bay.mjs --cross` lists it for the engine bay. The first time, a dozen hoses ran through something.
+- **Assemblies that are fine alone can still run through each other.** A review found eight hoses in the radiator's fan and its frame, a coolant loop that ended 50 mm from its port, and a pump inside the block, all in assemblies whose own checks were green. What they teach:
+    - **An exception for "everything" hides everything.** Name what a hose is pushed onto (`PORTS`, and pairs in `MEANT`). Rules: `blender/meant.py`.
+    - **Give a hose a real way**: `node blender/route.mjs` finds one from port to port. A straight guess between two ends goes through whatever is there.
+    - **Both ends need a port that's drawn.** No port in the neighbor's drawing? Look at the neighbor's catalog page: the transaxle's showed four pipes and a hose that nobody had.
+    - **Decide by the sources which part gives way**, never by which is easier to move. A measured part stays, and one by eye moves. When both are measured, leave it, and write into `overlaps.json` by how much and why.
+    - **An overlap is often a shape that's too simple**: a solid head cover around a chain, a flat tray over a strut tower, a wall without its opening. Photos of the used part settled each.
+    - **Published sizes have to be in the drawing, too.** The drive shafts' seals had their bores in their part numbers, and 36 mm in the drawing.
 
 ## Photos
 

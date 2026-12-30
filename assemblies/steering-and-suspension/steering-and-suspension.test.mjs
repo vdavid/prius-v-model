@@ -35,13 +35,22 @@ const poseAt = (joints) => {
 	return poseOf(Object.fromEntries(Object.entries(follow(joints)).filter(([id]) => !id.endsWith('@right') && nodesOf(all.get(id) ?? {}).some((node) => nodes.has(node)))), all);
 };
 
-test('the pivots give the published caster, and the wheel angles that follow from the turning circle', () => {
-	const kingpin = sub(P.strutTop, P.ball);
-	near((Math.atan2(-kingpin[2], kingpin[1]) * 180) / Math.PI, 6.5, 0.2, 'caster');
-	near(corner(-REACH.rack, 0).steer, 41, 3, 'inside');
-	near(-corner(REACH.rack, 0).steer, 30, 3, 'outside');
-	near(((corner(-REACH.rack, 0).steer - corner(REACH.rack, 0).steer) / 2) * P.ratio * 2, 3.31 * 360, 0.5, 'turns and ratio');
+test('what the pivots give agrees with published numbers that nobody put in', () => {
+	// The rack's travel comes from the published turns and ratio, so both wheels' mean says nothing. How it's split between them does,
+	// and so do the turning circle and the ratio near the middle. Caster isn't here: it went into the pivots.
+	const [inside, outside] = [corner(-REACH.rack, 0).steer, -corner(REACH.rack, 0).steer];
+	near(inside, 41, 3, 'inside, from the turning circle');
+	near(outside, 30, 3, 'outside, from the turning circle');
+	// Toyota: 5.5 m. As if all wheels rolled around one point, by the outer front tire.
+	near(2.78 / Math.sin((outside * Math.PI) / 180), 5.5, 0.4, 'turning radius');
+	// Toyota: 16.5. Ours is 18, which is known and in CLAUDE.md.
+	const step = REACH.rack / 50;
+	const wheelPerRack = (3.31 * 360) / (2 * REACH.rack);
+	near((2 * step * wheelPerRack) / (corner(-step, 0).steer - corner(step, 0).steer), 16.5, 2, 'ratio near the middle');
+	// The link's length by its maker.
 	near(LINK, 360, 1, 'link');
+	// The wheel hardly steers when it goes up and down: what a tie rod's place is chosen for in any car.
+	for (const swing of REACH.swing) near(corner(0, swing).steer, corner(0, 0).steer, 0.6, 'bump steer');
 });
 
 test('the parts list has what the pivots give', () => {
