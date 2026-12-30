@@ -81,3 +81,4 @@ The options above are rules in `internal/catalog/applies.go`, so `query` and `st
 ## A question for the owner's camera
 
 - **Settled: the air conditioning runs on R-1234yf, 470 ± 30 g, with ND-OIL 11.** The label under the hood says so in David's photo of 2023-06-08. Shops' photos of this type of compressor say HFC134a, but those come from older cars. The two don't mix: other fittings, another machine, and this one can burn.
+- **The inverter in this car is labeled G9200-28030** ("INVERTER ASSY W/CONVERTER", read off David's photo of 2026-12-30, `private/photos/engine-bay/`). The parts lookup by VIN gives G9200-29015 for the same place, and a used unit sold as 29015 wears the same 28030 label. So the photos of that used unit show this car's type, and 28030 is what goes on the label.
