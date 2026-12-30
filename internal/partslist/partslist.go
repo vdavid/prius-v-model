@@ -69,6 +69,7 @@ type Part struct {
 	Groups []string `json:"catalog_groups,omitempty"`
 	// Replaces names nodes of car-logger's rough model that this part should take over.
 	Replaces []string `json:"replaces,omitempty"`
+	Place    *Place   `json:"place,omitempty"` // how we know where it sits
 	Accuracy string   `json:"accuracy"`
 	Look     *Look    `json:"look,omitempty"`
 	Missing  []string `json:"missing,omitempty"`
@@ -225,6 +226,7 @@ func (l *List) Check() []string {
 	}
 	l.checkMotion(seen, say)
 	l.checkRemoval(say)
+	l.checkPlaces(say)
 	sort.Strings(out)
 	return out
 }
@@ -314,6 +316,7 @@ func (l *List) checkPart(p Part, where string, seen, nodes map[string]string, sa
 		}
 	}
 	checkLook(p, where, say)
+	checkRough(p, where, say)
 	fact("material", p.Material)
 	fact("color", p.Color)
 	for name, size := range p.Sizes {

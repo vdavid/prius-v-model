@@ -57,7 +57,7 @@ type Shape struct {
 type All struct {
 	Files   map[string]File
 	Shapes  map[string]Shape
-	Hybrids int // parts in hybrid/made/, which are ours
+	Hybrids []string // what has a file in hybrid/made/, which are ours
 }
 
 func read(path string, into any) error {
@@ -83,7 +83,9 @@ func Read(dir string) (All, error) {
 	if err != nil {
 		return a, err
 	}
-	a.Hybrids = len(made)
+	for _, file := range made {
+		a.Hybrids = append(a.Hybrids, strings.TrimSuffix(filepath.Base(file), ".glb"))
+	}
 	return a, read(filepath.Join(dir, "shapes.json"), &a.Shapes)
 }
 
@@ -208,6 +210,8 @@ type Count struct {
 	Placed int `json:"more_named_parts_placed"`
 	// Hybrids is how many parts of our models have a shape in hybrid/made/.
 	Hybrids int `json:"hybrid_parts"`
+	// HybridOthers are what's in there and isn't a part, such as the fluid in a tank.
+	HybridOthers []string `json:"hybrid_shapes_that_are_no_part"`
 }
 
 // Lend gives each part without a node of its own the borrowed one, so that Status can count again. It changes the list.
@@ -221,8 +225,16 @@ func (a All) Lend(list *partslist.List) {
 }
 
 // Count counts parts, not shapes: a part may take several.
-func (a All) Count() Count {
-	c := Count{Grades: map[string]int{}, Hybrids: a.Hybrids}
+func (a All) Count(list *partslist.List) Count {
+	c := Count{Grades: map[string]int{}, HybridOthers: []string{}}
+	known := parts(list)
+	for _, id := range a.Hybrids {
+		if known[id] != nil {
+			c.Hybrids++
+		} else {
+			c.HybridOthers = append(c.HybridOthers, id)
+		}
+	}
 	notOurs, unfinished, grade := map[string]bool{}, map[string]bool{}, map[string]string{}
 	for _, s := range a.Shapes {
 		if at, ok := grade[s.Part]; !ok || slices.Index(partslist.Grades, s.Grade) > slices.Index(partslist.Grades, at) {
@@ -244,7 +256,11 @@ func (a All) Count() Count {
 
 // Print writes the count for people.
 func (c Count) Print(w io.Writer) {
-	fmt.Fprintf(w, "Hybrid parts (surface from photos, holes and sizes from us, in the models and in the numbers above): %d.\n", c.Hybrids)
+	fmt.Fprintf(w, "Hybrid parts (surface from photos, holes and sizes from us, in the models and in the numbers above): %d.", c.Hybrids)
+	if len(c.HybridOthers) > 0 {
+		fmt.Fprintf(w, " Also made so, and no part: %s.", strings.Join(c.HybridOthers, ", "))
+	}
+	fmt.Fprintln(w)
 	fmt.Fprintf(w, "Borrowed shapes (from others, in private/models only, and not in the numbers above): %d parts use one:", c.Parts)
 	for _, g := range partslist.Grades[:len(partslist.Grades)-1] {
 		fmt.Fprintf(w, " %s %d", g, c.Grades[g])

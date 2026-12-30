@@ -34,7 +34,7 @@ for name, title, kind, assembly, groups, number, many, sides, why in PARTS:
         'quantity': {'value': many, 'source': 'catalog-drawings', 'why': 'As the drawing has it' if sides in (1, 2) else 'By eye: the drawing doesn’t say how many'},
         'applies': {'value': 'yes', 'source': 'catalog', 'why': 'The catalog fits it to this version, for the time this car was built'},
         'part_number': {'value': number, 'source': 'catalog'}, 'catalog_groups': groups,
-        'nodes': nodes(name, sides), 'accuracy': 'rough',
+        'nodes': nodes(name, sides), 'place': {'basis': 'room'}, 'accuracy': 'rough',
         'missing': ['A photo of this number: its shape is the catalog’s drawing, by eye', 'Its place: beside what the drawing has it on, where there’s room'],
     })
 for name, data in LISTS.items():

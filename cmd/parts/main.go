@@ -10,10 +10,12 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"time"
 
 	"github.com/vdavid/prius-v-model/internal/catalog"
+	"github.com/vdavid/prius-v-model/internal/factory"
 	"github.com/vdavid/prius-v-model/internal/imports"
 	"github.com/vdavid/prius-v-model/internal/partslist"
 	"github.com/vdavid/prius-v-model/internal/why"
@@ -28,6 +30,7 @@ const usage = `Usage, from the repo's root:
   go run ./cmd/parts check
   go run ./cmd/parts status [-json | -missing engine]
   go run ./cmd/parts looks [assembly or part …]   (-set part -grade good -photo … -why …)
+  go run ./cmd/parts place -set part -basis neighbor -to part   (or -from places.json: { "part": { "basis": … }, … })
   go run ./cmd/parts why front-door-inner-frame   (-missing, -open, or -unusual, for all or for the assemblies named)
   go run ./cmd/parts sizes find 43512-42050     (more: sizes -help, and docs/part-sizes.md)
 
@@ -38,6 +41,7 @@ query    searches that database. Without -applies it leaves out what can't be on
 fmt      lays out the files of parts/, or only those named, the same way each time. Run it after changing one by script.
 check    validates parts/, why/, and imports/. Run it before each commit.
 looks    which parts lack a detail that every part of their kind has (docs/looks.md), and writes grades for looks.
+place    writes how we know where a part sits: published, scan, photo, drawing, neighbor, guess, room, or unknown.
 why      all that we know about a part, from all places at once, and first of all what it's for. -missing lists the
          features with a reason that our model lacks, and -open what nobody knows for sure, and -unusual what other cars don't have. why/README.md
 status   how many named parts are found, listed, and modeled, how true they are, and what moves.
@@ -62,6 +66,8 @@ func main() {
 		err = runCheck(os.Args[2:])
 	case "looks":
 		err = runLooks(os.Args[2:])
+	case "place":
+		err = runPlace(os.Args[2:])
 	case "why":
 		err = runWhy(os.Args[2:])
 	case "sizes":
@@ -190,6 +196,13 @@ func runCheck(args []string) error {
 	} else {
 		fmt.Println("No private catalog here, so the part numbers aren't compared with it.")
 	}
+	shapes, err := factory.ReadShapes(filepath.Join(*importsDir, "../factory"))
+	if err != nil {
+		return err
+	}
+	problems = append(problems, list.CheckSized(func(number string) bool {
+		return slices.ContainsFunc(shapes, func(s factory.Shape) bool { return s.PartNumber == number && partslist.Real(s.Sizes) })
+	})...)
 	borrowed, err := imports.Read(*importsDir)
 	if err != nil {
 		return err

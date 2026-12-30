@@ -40,6 +40,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["heater-box"],
+          "place": {"basis": "photo", "why": "assemblies/climate-cabin/CLAUDE.md"},
           "accuracy": "rough",
           "missing": [
             "Its size, ± 30 mm: no shop gives any",
@@ -73,6 +74,7 @@
             "source": "priuschat-dash-out"
           },
           "nodes": ["evaporator"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Any published size"]
         },
@@ -87,6 +89,7 @@
           "catalog_groups": ["88625"],
           "removal": {"after": ["evaporator"], "out": [0, -0.3, -0.1], "how": "It's clipped into the fins.", "source": "reasoning catalog-drawings"},
           "nodes": ["evaporator-sensor"],
+          "place": {"basis": "neighbor", "to": "evaporator"},
           "accuracy": "rough",
           "missing": ["Its shape: only the drawing shows it"]
         },
@@ -101,6 +104,7 @@
           "catalog_groups": ["88515"],
           "removal": {"after": ["suction-pipe"], "out": [0, 0, 0.1], "how": "Under the hood. Only with the refrigerant drained.", "source": "reasoning catalog-drawings"},
           "nodes": ["expansion-valve"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its size", "Whether it sits in front of the firewall, as here, or behind it"]
         },
@@ -150,6 +154,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["heater-core"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "missing": ["The bends of its two pipes: photos show them, and here they're drawn to reach the firewall"]
         },
@@ -163,6 +168,7 @@
           "part_number": {"value": "87128-42010", "source": "catalog"},
           "catalog_groups": ["88897M"],
           "nodes": ["heater-core-grommet"],
+          "place": {"basis": "neighbor", "to": "heater-core"},
           "accuracy": "rough",
           "missing": ["Its size, and its place on the firewall: ± 50 mm"]
         },
@@ -189,6 +195,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["electric-heater"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "missing": ["Where exactly it sits: behind the heater core, by the drawing"]
         },
@@ -211,6 +218,7 @@
             }
           ],
           "nodes": ["temperature-flap"],
+          "place": {"basis": "unknown"},
           "accuracy": "show",
           "missing": ["Nobody shows the flaps of this box. Their job is known from the climate panel, and their shape and number are how such boxes work"]
         },
@@ -233,6 +241,7 @@
             }
           ],
           "nodes": ["face-flap"],
+          "place": {"basis": "unknown"},
           "accuracy": "show",
           "missing": ["Nobody shows the flaps of this box. Their job is known from the climate panel, and their shape and number are how such boxes work"]
         },
@@ -255,6 +264,7 @@
             }
           ],
           "nodes": ["foot-flap"],
+          "place": {"basis": "unknown"},
           "accuracy": "show",
           "missing": ["Nobody shows the flaps of this box. Their job is known from the climate panel, and their shape and number are how such boxes work"]
         },
@@ -277,6 +287,7 @@
             }
           ],
           "nodes": ["windshield-flap"],
+          "place": {"basis": "unknown"},
           "accuracy": "show",
           "missing": ["Nobody shows the flaps of this box. Their job is known from the climate panel, and their shape and number are how such boxes work"]
         },
@@ -291,6 +302,7 @@
           "catalog_groups": ["87050D"],
           "removal": {"out": [0.12, 0, 0], "how": "On the driver's side of the box, behind the dashboard: three screws and a plug.", "source": "reasoning priuschat-dash-out"},
           "nodes": ["temperature-servo"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Which of the two servo motors on this side turns which flap: by their gears, a guess"]
         },
@@ -312,6 +324,7 @@
             }
           ],
           "nodes": ["temperature-servo-gear"],
+          "place": {"basis": "neighbor", "to": "temperature-servo"},
           "accuracy": "rough",
           "missing": ["Its count of teeth and its size: photos show its shape"]
         },
@@ -326,6 +339,7 @@
           "catalog_groups": ["87050C"],
           "removal": {"out": [0.12, 0, 0], "how": "On the driver's side of the box, behind the dashboard: three screws and a plug.", "source": "reasoning priuschat-dash-out"},
           "nodes": ["mode-servo"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Which of the two servo motors on this side turns which flap: by their gears, a guess"]
         },
@@ -347,6 +361,7 @@
             }
           ],
           "nodes": ["mode-servo-gear"],
+          "place": {"basis": "neighbor", "to": "mode-servo"},
           "accuracy": "rough",
           "missing": ["Its count of teeth"]
         },
@@ -375,6 +390,7 @@
             }
           ],
           "nodes": ["mode-cam"],
+          "place": {"basis": "unknown"},
           "accuracy": "show",
           "missing": ["How the arms reach its grooves isn't drawn: no source shows it"]
         },
@@ -395,6 +411,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["blower-case"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its size: it follows from the published filter and the measured fan, and the rest is by the drawing"]
         },
@@ -424,6 +441,7 @@
             }
           ],
           "nodes": ["intake-flap"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its angle: the drawing shows only the case around it"]
         },
@@ -438,6 +456,7 @@
           "catalog_groups": ["87130K"],
           "removal": {"out": [-0.1, 0, 0], "how": "Screws and a plug, on the blower case's outer side.", "source": "reasoning catalog-drawings"},
           "nodes": ["intake-servo"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["On which side of the case it sits: the drawing shows it beside it"]
         },
@@ -459,6 +478,7 @@
             }
           ],
           "nodes": ["intake-servo-lever"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its length: photos show its shape"]
         },
@@ -486,6 +506,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["blower-motor"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped"
         },
         {
@@ -508,6 +529,7 @@
             }
           ],
           "nodes": ["blower-motor-screw-1", "blower-motor-screw-2", "blower-motor-screw-3"],
+          "place": {"basis": "neighbor", "to": "blower-motor"},
           "accuracy": "rough",
           "missing": ["Its size: the drawing has its number, 90099-00318, and nobody gives more"]
         },
@@ -540,6 +562,7 @@
             }
           ],
           "nodes": ["blower-wheel"],
+          "place": {"basis": "neighbor", "to": "blower-motor"},
           "accuracy": "shaped"
         },
         {
@@ -600,6 +623,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["cabin-filter"],
+          "place": {"basis": "unknown"},
           "accuracy": "sized",
           "missing": ["Which way its folds run"]
         },
@@ -619,6 +643,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["cabin-filter-lid"],
+          "place": {"basis": "neighbor", "to": "cabin-filter"},
           "accuracy": "rough",
           "missing": ["Its size: it follows from the filter's"]
         },
@@ -636,6 +661,7 @@
           },
           "removal": {"out": [0.1, 0, 0], "how": "One screw, on the lower left of the box.", "source": "reasoning catalog-drawings"},
           "nodes": ["climate-computer"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "missing": ["One published size"]
         },
@@ -649,6 +675,7 @@
           "part_number": {"value": "82212-12010", "source": "catalog"},
           "catalog_groups": ["82210K"],
           "nodes": ["climate-harness"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its way: the drawing shows its branches and plugs, not where they lie"]
         },
@@ -663,6 +690,7 @@
           "catalog_groups": ["88539"],
           "removal": {"out": [0, -0.05, -0.05], "how": "It pulls off the box's nipple.", "source": "reasoning catalog-drawings"},
           "nodes": ["heater-box-drain-hose"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its way through the firewall"]
         },
@@ -674,6 +702,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["heater-box-drain-grommet"],
+          "place": {"basis": "neighbor", "to": "heater-box"},
           "accuracy": "rough",
           "missing": ["Its size: the drawing has its number, 90480-26030, which says 26 mm"]
         },
@@ -693,6 +722,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["air-duct-center"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its shape between its two ends: only the drawing shows it, and here it takes the room that beam, meter, and airbag leave"]
         },
@@ -707,6 +737,7 @@
           "catalog_groups": ["55085"],
           "removal": {"out": [0, 0.1, -0.05], "how": "The dashboard's upper part has to come off first.", "source": "reasoning catalog-drawings"},
           "nodes": ["air-duct-center-vents"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its shape between its two ends: only the drawing shows it, and here it takes the room that beam, meter, and airbag leave"]
         },
@@ -726,6 +757,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["air-duct-lower-nozzle"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its shape between its two ends: only the drawing shows it, and here it takes the room that beam, meter, and airbag leave"]
         },
@@ -740,6 +772,7 @@
           "catalog_groups": ["55950G"],
           "removal": {"out": [0, 0.15, 0], "how": "The dashboard's upper part has to come off first.", "source": "reasoning catalog-drawings"},
           "nodes": ["air-duct-windshield"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its shape between its two ends: only the drawing shows it, and here it takes the room that beam, meter, and airbag leave", "How wide it blows"]
         },
@@ -754,6 +787,7 @@
           "facts": {"numbers": {"value": "Left 55084-47090, right 55086-47020", "source": "catalog"}},
           "removal": {"out": [0.05, 0.1, 0], "how": "The dashboard's upper part has to come off first. Three screws hold each.", "source": "reasoning catalog-drawings"},
           "nodes": ["air-duct-side-left", "air-duct-side-right"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": [
             "Its shape between its two ends: only the drawing shows it, and here it takes the room that beam, meter, and airbag leave",
@@ -770,6 +804,7 @@
           "catalog_groups": ["87201", "87201B"],
           "facts": {"numbers": {"value": "Left 87211-12340, right 87211-12350", "source": "catalog"}},
           "nodes": ["air-duct-foot-left", "air-duct-foot-right"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its shape between its two ends: only the drawing shows it, and here it takes the room that beam, meter, and airbag leave"]
         },
@@ -783,6 +818,7 @@
           "part_number": {"value": "87212-47030", "source": "catalog"},
           "catalog_groups": ["87212"],
           "nodes": ["air-duct-rear-fork"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its shape between its two ends: only the drawing shows it, and here it takes the room that beam, meter, and airbag leave"]
         },
@@ -797,6 +833,7 @@
           "facts": {"numbers": {"value": "Left 87213-47040, right 87213-47030, by their places on the drawing", "source": "catalog"}},
           "removal": {"after": ["cabin-carpet"], "out": [0, 0.1, 0], "how": "Front seats, console, and carpet have to come out first.", "source": "reasoning catalog-drawings"},
           "nodes": ["air-duct-floor-left", "air-duct-floor-right"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": [
             "Its shape between its two ends: only the drawing shows it, and here it takes the room that beam, meter, and airbag leave",
@@ -813,6 +850,7 @@
           "catalog_groups": ["87212G", "87212J"],
           "facts": {"numbers": {"value": "Left 87276-47020, right 87275-47020, by their places on the drawing", "source": "catalog"}},
           "nodes": ["air-duct-end-left", "air-duct-end-right"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its shape between its two ends: only the drawing shows it, and here it takes the room that beam, meter, and airbag leave"]
         },
@@ -827,6 +865,7 @@
           "catalog_groups": ["87289A"],
           "removal": {"after": ["rear-register-knob"], "out": [0, 0.06, 0], "how": "Turn both knobs, and lift it out.", "source": "reasoning catalog-drawings"},
           "nodes": ["rear-register-left", "rear-register-right"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its size, and where under the seat it is"]
         },
@@ -850,6 +889,7 @@
           ],
           "removal": {"out": [0, 0.05, 0], "how": "Turn it by a quarter, and pull it up.", "source": "reasoning catalog-drawings"},
           "nodes": ["rear-register-knob-left-a", "rear-register-knob-left-b", "rear-register-knob-right-a", "rear-register-knob-right-b"],
+          "place": {"basis": "neighbor", "to": "rear-register"},
           "accuracy": "rough",
           "missing": ["Its size. Left and right knobs have different numbers, 87225-47010 and 87224-47010, and one shape here"]
         },
@@ -863,6 +903,7 @@
           "part_number": {"value": "87226-47010", "source": "catalog"},
           "catalog_groups": ["87226"],
           "nodes": ["rear-register-socket-left-a", "rear-register-socket-left-b", "rear-register-socket-right-a", "rear-register-socket-right-b"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its size"]
         },
@@ -877,6 +918,7 @@
           "catalog_groups": ["88625Q"],
           "removal": {"out": [0, 0, 0.06], "how": "It clips into the trim beside the steering wheel, from behind.", "source": "reasoning catalog-drawings"},
           "nodes": ["room-temperature-sensor"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its size, and its place to better than 60 mm"]
         },
@@ -890,6 +932,7 @@
           "part_number": {"value": "88505-47050", "source": "catalog"},
           "catalog_groups": ["88897P"],
           "nodes": ["room-temperature-hose"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Where on the box its funnel sits"]
         },
@@ -904,6 +947,7 @@
           "catalog_groups": ["88790B"],
           "removal": {"out": [0, 0, 0.06], "how": "Behind the lower grille: press its clip, and pull it out.", "source": "reasoning catalog-drawings"},
           "nodes": ["outside-temperature-sensor"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "missing": ["Its place: behind the lower grille by the drawing, ± 150 mm across"]
         }
@@ -954,6 +998,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["compressor"],
+          "place": {"basis": "photo"},
           "accuracy": "shaped",
           "missing": ["Its height in the car: a photo from below gives only the two other directions, ± 15 mm", "Its inside is only a room: scroll and motor aren't drawn"]
         },
@@ -971,6 +1016,7 @@
             "source": "reasoning toyota-ersg-2012"
           },
           "nodes": ["compressor-plug"],
+          "place": {"basis": "neighbor", "to": "compressor"},
           "accuracy": "rough",
           "missing": ["No photo shows the plug itself, only the socket"]
         },
@@ -984,6 +1030,7 @@
           "sizes": {"outer": {"value": 15.8, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "A usual size of sleeve. The photo from below shows about that"}},
           "removal": {"after": ["compressor-plug"], "out": [0, -0.1, 0.1], "how": "High voltage: only with the service plug out.", "source": "reasoning catalog-drawings"},
           "nodes": ["compressor-cable"],
+          "place": {"basis": "neighbor", "to": "compressor"},
           "accuracy": "rough",
           "missing": ["Its way: a photo from below shows the first 15 cm at the compressor. The rest and its end at the inverter are by eye"]
         },
@@ -1056,6 +1103,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["condenser"],
+          "place": {"basis": "drawing"},
           "accuracy": "shaped",
           "missing": ["Its place in the car, ± 25 mm: by the drawing, between the horns and the inverter's radiator"]
         },
@@ -1075,6 +1123,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["condenser-dryer"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its sizes. No shop shows it"]
         },
@@ -1088,6 +1137,7 @@
           "part_number": {"value": "16716-28010", "source": "catalog"},
           "catalog_groups": ["88467"],
           "nodes": ["condenser-cushion-left", "condenser-cushion-right"],
+          "place": {"basis": "neighbor", "to": "condenser"},
           "accuracy": "rough",
           "missing": ["Its sizes"]
         },
@@ -1111,6 +1161,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["discharge-hose"],
+          "place": {"basis": "neighbor", "to": "compressor", "why": "assemblies/climate-bay/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its way in the car. Four photos of used ones show its parts and their order, and here it's bent to fit between compressor and condenser"]
         },
@@ -1134,6 +1185,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["suction-hose"],
+          "place": {"basis": "photo"},
           "accuracy": "rough",
           "missing": ["Its way below the coolant tank. Above, a photo of a Prius v's engine bay shows it, ± 30 mm"]
         },
@@ -1157,6 +1209,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["suction-pipe"],
+          "place": {"basis": "photo"},
           "accuracy": "rough",
           "missing": ["Its way behind the engine. Beside the coolant tank a photo shows it, ± 30 mm"]
         },
@@ -1180,6 +1233,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["liquid-pipe"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its way in front of the coolant tank and behind the engine"]
         },
@@ -1201,6 +1255,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["pressure-sensor"],
+          "place": {"basis": "neighbor", "to": "liquid-pipe"},
           "accuracy": "rough",
           "missing": ["Its height and its hexagon"]
         },
@@ -1213,6 +1268,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "removal": {"out": [0, 0.06, 0], "how": "Press its lock, and pull it up.", "source": "reasoning catalog-drawings"},
           "nodes": ["pressure-sensor-plug"],
+          "place": {"basis": "neighbor", "to": "liquid-pipe"},
           "accuracy": "rough",
           "missing": ["Its shape and wires"]
         },
@@ -1238,6 +1294,7 @@
           ],
           "removal": {"out": [0, 0.04, 0], "how": "By hand. The valve below it closes by itself.", "source": "reasoning engine-bay-photos"},
           "nodes": ["service-cap-low"],
+          "place": {"basis": "neighbor", "to": "suction-pipe"},
           "accuracy": "rough",
           "missing": ["Its size: read off one photo, ± 2 mm"]
         },
@@ -1263,6 +1320,7 @@
           ],
           "removal": {"out": [0, 0.04, 0], "how": "By hand. The valve below it closes by itself.", "source": "reasoning engine-bay-photos"},
           "nodes": ["service-cap-high"],
+          "place": {"basis": "neighbor", "to": "liquid-pipe"},
           "accuracy": "rough",
           "missing": ["Its size: read off one photo, ± 2 mm"]
         },
@@ -1276,6 +1334,7 @@
           "part_number": {"value": "88688-47150", "source": "catalog"},
           "catalog_groups": ["88688E"],
           "nodes": ["refrigerant-hose-clip"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "missing": ["Its shape and place: only the drawing shows it"]
         },
@@ -1289,6 +1348,7 @@
           "part_number": {"value": "88688-1E381", "source": "catalog"},
           "catalog_groups": ["88688F"],
           "nodes": ["refrigerant-pipe-clip"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "missing": ["Its shape and place: only the drawing shows it"]
         },
@@ -1303,6 +1363,7 @@
           "catalog_groups": ["87208"],
           "facts": {"only_with": {"value": "Cold area equipment: the way through the exhaust's heat recovery", "source": "catalog"}},
           "nodes": ["heater-pipes"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its shape: only the drawing shows it"]
         },
@@ -1316,6 +1377,7 @@
           "part_number": {"value": "87251-47020", "source": "catalog"},
           "catalog_groups": ["87251D"],
           "nodes": ["heater-joint"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "missing": ["Its shape and place: only the drawing shows it"]
         },
@@ -1329,6 +1391,7 @@
           "part_number": {"value": "89429-47010", "source": "catalog"},
           "catalog_groups": ["89429E"],
           "nodes": ["heater-joint-sensor"],
+          "place": {"basis": "neighbor", "to": "heater-joint"},
           "accuracy": "rough",
           "missing": ["Its size: no shop shows it"]
         },
@@ -1349,6 +1412,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["heater-hose-in"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["Its way: the drawing says what it connects, and the rest is the shortest way that clears the neighbors"]
         },
@@ -1361,6 +1425,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "96138-42501", "source": "catalog"},
           "nodes": ["heater-hose-in-clamp-1", "heater-hose-in-clamp-2"],
+          "place": {"basis": "neighbor", "to": "heater-hose-in"},
           "accuracy": "rough",
           "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
         },
@@ -1381,6 +1446,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["heater-hose-out"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["Its way: the drawing says what it connects, and the rest is the shortest way that clears the neighbors"]
         },
@@ -1393,6 +1459,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90467-22011", "source": "catalog"},
           "nodes": ["heater-hose-out-clamp-1", "heater-hose-out-clamp-2"],
+          "place": {"basis": "neighbor", "to": "heater-hose-out"},
           "accuracy": "rough",
           "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
         },
@@ -1413,6 +1480,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["heater-hose-egr-rear"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["Its way: the drawing says what it connects, and the rest is the shortest way that clears the neighbors"]
         },
@@ -1425,6 +1493,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90467-22011", "source": "catalog"},
           "nodes": ["heater-hose-egr-rear-clamp-1", "heater-hose-egr-rear-clamp-2"],
+          "place": {"basis": "neighbor", "to": "heater-hose-egr-rear"},
           "accuracy": "rough",
           "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
         },
@@ -1445,6 +1514,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["heater-hose-warmer-out"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["Its way: the drawing says what it connects, and the rest is the shortest way that clears the neighbors"]
         },
@@ -1457,6 +1527,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90467-22011", "source": "catalog"},
           "nodes": ["heater-hose-warmer-out-clamp-1", "heater-hose-warmer-out-clamp-2"],
+          "place": {"basis": "neighbor", "to": "heater-hose-warmer-out"},
           "accuracy": "rough",
           "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
         },
@@ -1477,6 +1548,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["heater-hose-warmer-in"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["Its way: the drawing says what it connects, and the rest is the shortest way that clears the neighbors"]
         },
@@ -1489,6 +1561,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90467-22011", "source": "catalog"},
           "nodes": ["heater-hose-warmer-in-clamp-1", "heater-hose-warmer-in-clamp-2"],
+          "place": {"basis": "neighbor", "to": "heater-hose-warmer-in"},
           "accuracy": "rough",
           "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
         },
@@ -1509,6 +1582,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["heater-hose-joint"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["Its way: the drawing says what it connects, and the rest is the shortest way that clears the neighbors"]
         },
@@ -1521,6 +1595,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90467-22011", "source": "catalog"},
           "nodes": ["heater-hose-joint-clamp-1", "heater-hose-joint-clamp-2"],
+          "place": {"basis": "neighbor", "to": "heater-hose-joint"},
           "accuracy": "rough",
           "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
         },
@@ -1541,6 +1616,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["heater-hose-egr-front"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["Its way: the drawing says what it connects, and the rest is the shortest way that clears the neighbors"]
         },
@@ -1553,6 +1629,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90467-22011", "source": "catalog"},
           "nodes": ["heater-hose-egr-front-clamp-1", "heater-hose-egr-front-clamp-2"],
+          "place": {"basis": "neighbor", "to": "heater-hose-egr-front"},
           "accuracy": "rough",
           "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
         }

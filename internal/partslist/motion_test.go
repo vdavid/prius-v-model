@@ -9,7 +9,7 @@ import (
 // problems checks one part with these joints, and these couplings.
 func problems(t *testing.T, motion, couplings string) string {
 	t.Helper()
-	part := `{"id": "wheel", "name": "Wheel", "parent": "gears", "nodes": ["a", "b", "c"], "accuracy": "rough",
+	part := `{"id": "wheel", "name": "Wheel", "parent": "gears", "nodes": ["a", "b", "c"], "place": {"basis": "unknown"}, "missing": ["All"], "accuracy": "rough",
 	  "quantity": {"value": 1, "source": "book"}, "applies": {"value": "yes", "source": "book", "why": "It is"}, "motion": [` + motion + `]}`
 	return strings.Join(check(t, map[string]string{
 		"sources.json":   sources,

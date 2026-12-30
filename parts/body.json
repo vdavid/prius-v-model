@@ -16,6 +16,7 @@
           "quantity": {"value": 1, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
           "nodes": ["body-shell"],
+          "place": {"basis": "neighbor", "to": "side-panel", "why": "assemblies/body-shell/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Everything but the frames of the openings is plain, and by eye: floor, wheel houses, aprons, roof bars", "Toyota’s body dimensions"]
         },
@@ -28,6 +29,7 @@
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
           "catalog_groups": ["61711", "61712"],
           "nodes": ["side-panel-left", "side-panel-right"],
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its depth at the rear: both photos from behind look from the same angle, so ± 25 mm"]
         },
@@ -41,6 +43,7 @@
           "part_number": {"value": "63111-47050", "source": "catalog"},
           "catalog_groups": ["63111"],
           "nodes": ["roof"],
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["How much it’s arched: from the published height and one side view"]
         },
@@ -54,6 +57,7 @@
           "part_number": {"value": "65637-47040", "source": "catalog"},
           "catalog_groups": ["65637", "65638"],
           "nodes": ["rear-wheel-liner-left", "rear-wheel-liner-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -67,6 +71,7 @@
           "part_number": {"value": "61043-47011", "source": "catalog"},
           "catalog_groups": ["61043A", "61044C"],
           "nodes": ["pillar-foot-bracket-left", "pillar-foot-bracket-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -80,6 +85,7 @@
           "part_number": {"value": "61103-47040", "source": "catalog"},
           "catalog_groups": ["61103A", "61104B"],
           "nodes": ["cowl-side-brace-left", "cowl-side-brace-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -93,6 +99,7 @@
           "part_number": {"value": "90333-40001", "source": "catalog"},
           "catalog_groups": ["61824D"],
           "nodes": ["noise-plate-left", "noise-plate-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -106,6 +113,7 @@
           "part_number": {"value": "62152-47010", "source": "catalog"},
           "catalog_groups": ["62151D"],
           "nodes": ["cowl-side-foam-left", "cowl-side-foam-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -119,6 +127,7 @@
           "part_number": {"value": "62554-12180", "source": "catalog"},
           "catalog_groups": ["62554B"],
           "nodes": ["pillar-foam-left", "pillar-foam-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -132,6 +141,7 @@
           "part_number": {"value": "62621-47020", "source": "catalog"},
           "catalog_groups": ["62623E", "62624E"],
           "nodes": ["wheel-house-pad-left", "wheel-house-pad-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -145,6 +155,7 @@
           "part_number": {"value": "62930-44010", "source": "catalog"},
           "catalog_groups": ["62930B", "62940B"],
           "nodes": ["cabin-vent-left", "cabin-vent-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -158,6 +169,7 @@
           "part_number": {"value": "58741-47020", "source": "catalog"},
           "catalog_groups": ["58741B", "58742B"],
           "nodes": ["quarter-film-left", "quarter-film-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -171,6 +183,7 @@
           "part_number": {"value": "55129-12040", "source": "catalog"},
           "catalog_groups": ["55129D", "55139B"],
           "nodes": ["front-wall-plug-left", "front-wall-plug-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -184,6 +197,7 @@
           "part_number": {"value": "58325-47040", "source": "catalog"},
           "catalog_groups": ["58325E"],
           "nodes": ["fuel-pump-cover"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         }
@@ -205,6 +219,7 @@
           "part_number": {"value": "52119-47969", "source": "catalog"},
           "catalog_groups": ["52119A"],
           "nodes": ["front-bumper"],
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["The sharp folds beside the grille are softer here than on the car"]
         },
@@ -216,6 +231,7 @@
           "quantity": {"value": 1, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
           "nodes": ["front-lower-panel", "front-lower-grille"],
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its number: the catalog lists it by a name we didn’t find", "How deep the grille sits"],
           "catalog_groups": ["53102A"],
@@ -231,6 +247,7 @@
           "part_number": {"value": "52127-47060", "source": "catalog"},
           "catalog_groups": ["52127C", "52128B"],
           "nodes": ["front-slot-left", "front-slot-right"],
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Which of the catalog’s covers it is"]
         },
@@ -244,6 +261,7 @@
           "part_number": {"value": "53111-47110", "source": "catalog"},
           "catalog_groups": ["53111"],
           "nodes": ["grille"],
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its bars and depth, by eye"]
         },
@@ -257,6 +275,7 @@
           "part_number": {"value": "52159-47912", "source": "catalog"},
           "catalog_groups": ["52159"],
           "nodes": ["rear-bumper"],
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its depth: ± 25 mm"]
         },
@@ -268,6 +287,7 @@
           "quantity": {"value": 1, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
           "nodes": ["rear-lower-panel"],
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its number, and its ribs"],
           "catalog_groups": ["76891"],
@@ -283,6 +303,7 @@
           "part_number": {"value": "52021-47160", "source": "catalog"},
           "catalog_groups": ["52021"],
           "nodes": ["front-bumper-beam"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -296,6 +317,7 @@
           "part_number": {"value": "57013-47030", "source": "catalog"},
           "catalog_groups": ["57013C", "57014A"],
           "nodes": ["front-beam-foot-left", "front-beam-foot-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -309,6 +331,7 @@
           "part_number": {"value": "52611-47100", "source": "catalog"},
           "catalog_groups": ["52611"],
           "nodes": ["front-bumper-absorber"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -322,6 +345,7 @@
           "part_number": {"value": "52543-47030", "source": "catalog"},
           "catalog_groups": ["52543B"],
           "nodes": ["front-beam-foam-left", "front-beam-foam-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -335,6 +359,7 @@
           "part_number": {"value": "52115-47030", "source": "catalog"},
           "catalog_groups": ["52115A", "52116A"],
           "nodes": ["front-bumper-side-support-left", "front-bumper-side-support-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -348,6 +373,7 @@
           "part_number": {"value": "52112-47020", "source": "catalog"},
           "catalog_groups": ["52112D", "52113D"],
           "nodes": ["front-bumper-corner-trim-left", "front-bumper-corner-trim-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -361,6 +387,7 @@
           "part_number": {"value": "52161-16010", "source": "catalog"},
           "catalog_groups": ["52161T", "52161R"],
           "nodes": ["front-bumper-rivet-1", "front-bumper-rivet-2", "front-bumper-rivet-3", "front-bumper-rivet-4", "front-bumper-rivet-5", "front-bumper-rivet-6"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -374,6 +401,7 @@
           "part_number": {"value": "52535-28020", "source": "catalog"},
           "catalog_groups": ["52535C"],
           "nodes": ["front-bumper-side-clip-1", "front-bumper-side-clip-2", "front-bumper-side-clip-3", "front-bumper-side-clip-4"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -387,6 +415,7 @@
           "part_number": {"value": "52618-47060", "source": "catalog"},
           "catalog_groups": ["52618"],
           "nodes": ["front-bumper-tray"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -400,6 +429,7 @@
           "part_number": {"value": "90159-60488", "source": "catalog"},
           "catalog_groups": ["52119D"],
           "nodes": ["front-bumper-tray-screw-1", "front-bumper-tray-screw-2"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -413,6 +443,7 @@
           "part_number": {"value": "90189-06193", "source": "catalog"},
           "catalog_groups": ["76851G"],
           "nodes": ["front-bumper-grommet-1", "front-bumper-grommet-2", "front-bumper-grommet-3", "front-bumper-grommet-4"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -426,6 +457,7 @@
           "part_number": {"value": "90467-05114", "source": "catalog"},
           "catalog_groups": ["53121E"],
           "nodes": ["front-bumper-foot-clip-left", "front-bumper-foot-clip-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -439,6 +471,7 @@
           "part_number": {"value": "53113-47060", "source": "catalog"},
           "catalog_groups": ["53113E"],
           "nodes": ["front-air-frame"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -452,6 +485,7 @@
           "part_number": {"value": "52821-47020", "source": "catalog"},
           "catalog_groups": ["52821", "52822"],
           "nodes": ["front-air-duct-left", "front-air-duct-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -465,6 +499,7 @@
           "part_number": {"value": "53879-30050", "source": "catalog"},
           "catalog_groups": ["53879H"],
           "nodes": ["front-air-duct-clip-1", "front-air-duct-clip-2", "front-air-duct-clip-3", "front-air-duct-clip-4"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -478,6 +513,7 @@
           "part_number": {"value": "53395-47030", "source": "catalog"},
           "catalog_groups": ["53395E"],
           "nodes": ["hood-front-seal"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -491,6 +527,7 @@
           "part_number": {"value": "53145-60030", "source": "catalog"},
           "catalog_groups": ["53145D"],
           "nodes": ["hood-front-seal-clip-1", "hood-front-seal-clip-2", "hood-front-seal-clip-3"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -504,6 +541,7 @@
           "part_number": {"value": "52023-12240", "source": "catalog"},
           "catalog_groups": ["52171A"],
           "nodes": ["rear-bumper-beam"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -517,6 +555,7 @@
           "part_number": {"value": "52015-47080", "source": "catalog"},
           "catalog_groups": ["52015A", "52016A"],
           "nodes": ["rear-beam-arm-left", "rear-beam-arm-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -530,6 +569,7 @@
           "part_number": {"value": "52155-47010", "source": "catalog"},
           "catalog_groups": ["52155A", "52156A"],
           "nodes": ["rear-bumper-side-support-left", "rear-bumper-side-support-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -543,6 +583,7 @@
           "part_number": {"value": "52575-47030", "source": "catalog"},
           "catalog_groups": ["52575", "52576"],
           "nodes": ["rear-bumper-lamp-clip-left", "rear-bumper-lamp-clip-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -556,6 +597,7 @@
           "part_number": {"value": "52591-47030", "source": "catalog"},
           "catalog_groups": ["52591", "52592"],
           "nodes": ["rear-bumper-corner-left", "rear-bumper-corner-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -569,6 +611,7 @@
           "part_number": {"value": "52161-16010", "source": "catalog"},
           "catalog_groups": ["52161B", "52161P", "52161H"],
           "nodes": ["rear-bumper-rivet-1", "rear-bumper-rivet-2", "rear-bumper-rivet-3", "rear-bumper-rivet-4"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -591,6 +634,7 @@
             "rear-panel-clip-7",
             "rear-panel-clip-8"
           ],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -604,6 +648,7 @@
           "part_number": {"value": "76872-47030", "source": "catalog"},
           "catalog_groups": ["76872A"],
           "nodes": ["rear-panel-strip"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         }
@@ -640,6 +685,7 @@
             }
           ],
           "nodes": ["hood"],
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its hinges’ place and height: ± 60 mm", "Its inner side is plain"]
         },
@@ -653,6 +699,7 @@
           "part_number": {"value": "53802-47080", "source": "catalog"},
           "catalog_groups": ["53801", "53802"],
           "nodes": ["front-fender-left", "front-fender-right"],
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
           "accuracy": "shaped"
         },
         {
@@ -674,6 +721,7 @@
             }
           ],
           "nodes": ["fuel-lid"],
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its hinge arm"]
         },
@@ -696,6 +744,7 @@
             }
           ],
           "nodes": ["hood-prop-rod"],
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its length, and where its foot stands: ± 30 mm, off one photo", "How far the hood opens"]
         },
@@ -709,6 +758,7 @@
           "part_number": {"value": "53341-47030", "source": "catalog"},
           "catalog_groups": ["53341B"],
           "nodes": ["hood-insulator"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -730,6 +780,7 @@
             "hood-insulator-clip-6",
             "hood-insulator-clip-7"
           ],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -743,6 +794,7 @@
           "part_number": {"value": "53410-47160", "source": "catalog"},
           "catalog_groups": ["53410", "53420"],
           "nodes": ["hood-hinge-left", "hood-hinge-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -756,6 +808,7 @@
           "part_number": {"value": "53497-20070", "source": "catalog"},
           "catalog_groups": ["53497"],
           "nodes": ["hood-hinge-pad-left", "hood-hinge-pad-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -769,6 +822,7 @@
           "part_number": {"value": "53510-47111", "source": "catalog"},
           "catalog_groups": ["53510"],
           "nodes": ["hood-lock"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -782,6 +836,7 @@
           "part_number": {"value": "53630-47130", "source": "catalog"},
           "catalog_groups": ["53630"],
           "nodes": ["hood-lock-cable"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -795,6 +850,7 @@
           "part_number": {"value": "90469-06005", "source": "catalog"},
           "catalog_groups": ["53630B"],
           "nodes": ["hood-lock-cable-clip-1", "hood-lock-cable-clip-2", "hood-lock-cable-clip-3"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -808,6 +864,7 @@
           "part_number": {"value": "53601-30100-C0", "source": "catalog"},
           "catalog_groups": ["53601"],
           "nodes": ["hood-lock-lever"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -821,6 +878,7 @@
           "part_number": {"value": "82817-1A810", "source": "catalog"},
           "catalog_groups": ["82819A"],
           "nodes": ["hood-lock-cable-grommet"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -834,6 +892,7 @@
           "part_number": {"value": "53452-47020", "source": "catalog"},
           "catalog_groups": ["53452"],
           "nodes": ["hood-rod-holder"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -847,6 +906,7 @@
           "part_number": {"value": "90480-15034", "source": "catalog"},
           "catalog_groups": ["53451A"],
           "nodes": ["hood-rod-grommet"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -860,6 +920,7 @@
           "part_number": {"value": "53875-47061", "source": "catalog"},
           "catalog_groups": ["53875A", "53876A"],
           "nodes": ["front-wheel-liner-left", "front-wheel-liner-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -880,6 +941,7 @@
             "front-wheel-liner-screw-5",
             "front-wheel-liner-screw-6"
           ],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -893,6 +955,7 @@
           "part_number": {"value": "53827-47040", "source": "catalog"},
           "catalog_groups": ["53827L", "53828K"],
           "nodes": ["front-fender-shield-left", "front-fender-shield-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -913,6 +976,7 @@
             "front-fender-shield-clip-5",
             "front-fender-shield-clip-6"
           ],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -926,6 +990,7 @@
           "part_number": {"value": "53851-47080", "source": "catalog"},
           "catalog_groups": ["53851D", "53852B"],
           "nodes": ["front-fender-pad-left", "front-fender-pad-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -939,6 +1004,7 @@
           "part_number": {"value": "53866-47030", "source": "catalog"},
           "catalog_groups": ["53866", "53867"],
           "nodes": ["front-fender-cowl-seal-left", "front-fender-cowl-seal-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -952,6 +1018,7 @@
           "part_number": {"value": "53825-47020", "source": "catalog"},
           "catalog_groups": ["53825A", "53826A"],
           "nodes": ["front-fender-top-guard-left", "front-fender-top-guard-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -965,6 +1032,7 @@
           "part_number": {"value": "53813-47040", "source": "catalog"},
           "catalog_groups": ["53813B", "53814B"],
           "nodes": ["front-fender-plug-left", "front-fender-plug-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -978,6 +1046,7 @@
           "part_number": {"value": "53882-16030", "source": "catalog"},
           "catalog_groups": ["53882B", "53883B"],
           "nodes": ["front-fender-foam-1", "front-fender-foam-2", "front-fender-foam-3", "front-fender-foam-4"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         }
@@ -999,6 +1068,7 @@
           "part_number": {"value": "53208-12560", "source": "catalog"},
           "catalog_groups": ["53208A"],
           "nodes": ["hood-lock-beam"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1012,6 +1082,7 @@
           "part_number": {"value": "53213-47040", "source": "catalog"},
           "catalog_groups": ["53213A", "53214A"],
           "nodes": ["radiator-support-side-left", "radiator-support-side-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1025,6 +1096,7 @@
           "part_number": {"value": "53187-12030", "source": "catalog"},
           "catalog_groups": ["53187A", "53188B"],
           "nodes": ["radiator-support-stay-left", "radiator-support-stay-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1038,6 +1110,7 @@
           "part_number": {"value": "53289-47041", "source": "catalog"},
           "catalog_groups": ["53289A"],
           "nodes": ["front-top-cover"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1058,6 +1131,7 @@
             "front-top-cover-rivet-5",
             "front-top-cover-rivet-6"
           ],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1071,6 +1145,7 @@
           "part_number": {"value": "90541-15039", "source": "catalog"},
           "catalog_groups": ["53301G"],
           "nodes": ["hood-stop-left", "hood-stop-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1084,6 +1159,7 @@
           "part_number": {"value": "90541-15037", "source": "catalog"},
           "catalog_groups": ["53202D"],
           "nodes": ["radiator-support-cushion-left", "radiator-support-cushion-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1097,6 +1173,7 @@
           "part_number": {"value": "53293-47050", "source": "catalog"},
           "catalog_groups": ["53293C", "53294C"],
           "nodes": ["radiator-side-deflector-left", "radiator-side-deflector-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1110,6 +1187,7 @@
           "part_number": {"value": "52081-47040", "source": "catalog"},
           "catalog_groups": ["52081A", "52082A"],
           "nodes": ["front-bumper-stay-left", "front-bumper-stay-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1123,6 +1201,7 @@
           "part_number": {"value": "52147-47020", "source": "catalog"},
           "catalog_groups": ["52147H"],
           "nodes": ["front-bumper-bracket"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1136,6 +1215,7 @@
           "part_number": {"value": "53803-47030", "source": "catalog"},
           "catalog_groups": ["53835D", "53836C"],
           "nodes": ["front-fender-bracket-left", "front-fender-bracket-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1149,6 +1229,7 @@
           "part_number": {"value": "55137-47030", "source": "catalog"},
           "catalog_groups": ["55137A", "55138A"],
           "nodes": ["dash-frame-brace-left", "dash-frame-brace-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         }
@@ -1177,6 +1258,7 @@
             "source": "rm-spark-plugs"
           },
           "nodes": ["cowl-louver"],
+          "place": {"basis": "photo", "why": "assemblies/spark-plug-area/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its slots are 10 mm apart, and drawn every 24", "Ribs, hooks, and the drain on its underside"]
         },
@@ -1190,7 +1272,9 @@
           "part_number": {"value": "53383-47140", "source": "catalog"},
           "removal": {"out": [0, 0.05, 0.06], "how": "It stays on the plastic cowl.", "source": "photos"},
           "nodes": ["hood-seal"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "cowl-louver"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "cowl-side-cover",
@@ -1203,6 +1287,7 @@
           "catalog_groups": ["55810F"],
           "removal": {"out": [0, 0.1, 0.05], "how": "Pull it off its claws.", "source": "rm-spark-plugs"},
           "nodes": ["cowl-side-cover-right", "cowl-side-cover-left"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its real shape: only its corner shows in the photo"]
         },
@@ -1224,6 +1309,7 @@
             }
           ],
           "nodes": ["cowl-clip-right", "cowl-clip-left"],
+          "place": {"basis": "neighbor", "to": "cowl-louver"},
           "accuracy": "rough",
           "missing": ["Its sizes"]
         },
@@ -1237,6 +1323,7 @@
           "part_number": {"value": "55736-47020", "source": "catalog"},
           "removal": {"after": ["wiper-link"], "undo": ["cowl-reinforcement-bolt"], "out": [0, 0.12, 0.05], "how": "Three bolts, and it lifts out.", "source": "rm-spark-plugs"},
           "nodes": ["cowl-reinforcement"],
+          "place": {"basis": "neighbor", "to": "cowl-tray", "why": "assemblies/spark-plug-area/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its place. The drawing shows one bolt into the tray and two into the body behind it. We put it at the tray’s only free nut"]
         },
@@ -1275,6 +1362,7 @@
             }
           ],
           "nodes": ["cowl-reinforcement-bolt-1", "cowl-reinforcement-bolt-2", "cowl-reinforcement-bolt-3"],
+          "place": {"basis": "neighbor", "to": "cowl-reinforcement", "why": "assemblies/spark-plug-area/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its length"]
         },
@@ -1295,6 +1383,7 @@
             "source": "rm-spark-plugs"
           },
           "nodes": ["cowl-tray"],
+          "place": {"basis": "photo", "why": "assemblies/spark-plug-area/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its pressed ribs, and the depth of its floor: seen only in photos from above and below, so ± 25 mm"]
         },
@@ -1338,6 +1427,7 @@
             }
           ],
           "nodes": ["cowl-tray-bolt-1", "cowl-tray-bolt-2", "cowl-tray-bolt-3", "cowl-tray-bolt-4", "cowl-tray-bolt-5", "cowl-tray-bolt-6", "cowl-tray-bolt-7", "cowl-tray-bolt-8"],
+          "place": {"basis": "neighbor", "to": "cowl-tray"},
           "accuracy": "rough",
           "missing": ["Its length"]
         },
@@ -1351,7 +1441,9 @@
           "part_number": {"value": "55224-47011", "source": "catalog"},
           "removal": {"out": [0, -0.05, 0], "how": "It stays on the tray, held by four plastic clips.", "source": "photos"},
           "nodes": ["cowl-tray-insulator"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "cowl-tray"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "windshield",
@@ -1363,6 +1455,7 @@
           "part_number": {"value": "56101-4F910", "source": "catalog"},
           "catalog_groups": ["56111"],
           "nodes": ["windshield"],
+          "place": {"basis": "photo", "why": "assemblies/glass/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["How much it’s arched: ± 15 mm in its middle"]
         },
@@ -1376,6 +1469,7 @@
           "part_number": {"value": "75533-47060", "source": "catalog"},
           "catalog_groups": ["75533G"],
           "nodes": ["windshield-molding"],
+          "place": {"basis": "photo", "why": "assemblies/glass/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its section: by eye", "The glue is part of it here"]
         },
@@ -1387,6 +1481,7 @@
           "quantity": {"value": 1, "source": "reasoning"},
           "applies": {"value": "yes", "source": "reasoning", "why": "The glass has no screws and no rubber around it, so it's glued, like every fixed window of a car today"},
           "nodes": ["rear-window-glue"],
+          "place": {"basis": "guess"},
           "accuracy": "show",
           "missing": ["Its section and place: by eye"]
         },
@@ -1400,6 +1495,7 @@
           "part_number": {"value": "56115-30100", "source": "catalog"},
           "catalog_groups": ["56115A", "56116C"],
           "nodes": ["windshield-stop-left", "windshield-stop-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         }
@@ -1421,6 +1517,7 @@
           "part_number": {"value": "62120-47040", "source": "catalog"},
           "catalog_groups": ["62110A", "62120B"],
           "nodes": ["front-pane-left", "front-pane-right"],
+          "place": {"basis": "photo", "why": "assemblies/glass/CLAUDE.md"},
           "accuracy": "shaped"
         },
         {
@@ -1431,7 +1528,9 @@
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
           "nodes": ["front-pane-frame-left", "front-pane-frame-right"],
-          "accuracy": "rough"
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "quarter-window",
@@ -1443,6 +1542,7 @@
           "part_number": {"value": "62720-47080", "source": "catalog"},
           "catalog_groups": ["62710A", "62720A"],
           "nodes": ["quarter-window-left", "quarter-window-right"],
+          "place": {"basis": "photo", "why": "assemblies/glass/CLAUDE.md"},
           "accuracy": "shaped"
         }
       ]
@@ -1463,7 +1563,9 @@
           "part_number": {"value": "75556-47050", "source": "catalog"},
           "catalog_groups": ["75555D", "75556C"],
           "nodes": ["roof-molding-left", "roof-molding-right"],
-          "accuracy": "rough"
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "front-door-belt-molding",
@@ -1475,7 +1577,9 @@
           "part_number": {"value": "75720-47031", "source": "catalog"},
           "catalog_groups": ["75710", "75720"],
           "nodes": ["front-door-belt-molding-left", "front-door-belt-molding-right"],
-          "accuracy": "rough"
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "rear-door-belt-molding",
@@ -1487,7 +1591,9 @@
           "part_number": {"value": "75740-47031", "source": "catalog"},
           "catalog_groups": ["75730", "75740"],
           "nodes": ["rear-door-belt-molding-left", "rear-door-belt-molding-right"],
-          "accuracy": "rough"
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "front-emblem",
@@ -1499,6 +1605,7 @@
           "part_number": {"value": "53141-33140", "source": "catalog"},
           "catalog_groups": ["75301A"],
           "nodes": ["front-emblem"],
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["The radar behind it"]
         },
@@ -1512,7 +1619,9 @@
           "part_number": {"value": "75310-47020", "source": "catalog"},
           "catalog_groups": ["75431A"],
           "nodes": ["rear-emblem"],
-          "accuracy": "rough"
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "hybrid-badge",
@@ -1524,7 +1633,9 @@
           "part_number": {"value": "75374-47061", "source": "catalog"},
           "catalog_groups": ["75374"],
           "nodes": ["hybrid-badge-left", "hybrid-badge-right"],
-          "accuracy": "rough"
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "tailgate-badge",
@@ -1535,7 +1646,9 @@
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
           "catalog_groups": ["75441E", "75442A"],
           "nodes": ["name-badge-left", "name-badge-right"],
-          "accuracy": "rough"
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "tailgate-garnish",
@@ -1547,6 +1660,7 @@
           "part_number": {"value": "76801-47140-C0", "source": "catalog"},
           "catalog_groups": ["76801"],
           "nodes": ["tailgate-garnish"],
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
           "accuracy": "shaped"
         },
         {
@@ -1577,6 +1691,7 @@
             }
           },
           "nodes": ["license-plate-front", "license-plate-rear"],
+          "place": {"basis": "unknown"},
           "accuracy": "sized",
           "missing": ["How far letters and rim stand out: a ruler or a photo along the plate would say", "The pale security marks in the film"]
         },
@@ -1588,6 +1703,7 @@
           "quantity": {"value": 2, "source": "own-plate-photos"},
           "applies": {"value": "yes", "source": "own-plate-photos", "why": "Both are in photos of this very car. The rear one is from its time as a taxi"},
           "nodes": ["plate-holder-front", "plate-holder-rear"],
+          "place": {"basis": "neighbor", "to": "license-plate"},
           "accuracy": "shaped",
           "missing": ["Its depth, back, and screws: no photo without the plate"]
         },
@@ -1601,6 +1717,7 @@
           "part_number": {"value": "75850-47020-C1", "source": "catalog"},
           "catalog_groups": ["75850A", "75860A"],
           "nodes": ["rocker-molding-left", "rocker-molding-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1625,6 +1742,7 @@
             "rocker-molding-clip-9",
             "rocker-molding-clip-10"
           ],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1647,6 +1765,7 @@
             "rocker-molding-foot-clip-7",
             "rocker-molding-foot-clip-8"
           ],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1660,6 +1779,7 @@
           "part_number": {"value": "75755-47030", "source": "catalog"},
           "catalog_groups": ["75755C", "75756C"],
           "nodes": ["front-door-pillar-trim-left", "front-door-pillar-trim-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1673,6 +1793,7 @@
           "part_number": {"value": "75761-47030", "source": "catalog"},
           "catalog_groups": ["75761A", "75762A"],
           "nodes": ["rear-door-pillar-trim-left", "rear-door-pillar-trim-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1686,6 +1807,7 @@
           "part_number": {"value": "75792-47010", "source": "catalog"},
           "catalog_groups": ["75792"],
           "nodes": ["door-pillar-trim-clip-1", "door-pillar-trim-clip-2", "door-pillar-trim-clip-3", "door-pillar-trim-clip-4"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1708,6 +1830,7 @@
             "roof-molding-clip-7",
             "roof-molding-clip-8"
           ],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1721,6 +1844,7 @@
           "part_number": {"value": "75129-13020", "source": "catalog"},
           "catalog_groups": ["75129"],
           "nodes": ["rear-plate-cushion-left", "rear-plate-cushion-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1734,6 +1858,7 @@
           "part_number": {"value": "75867-33040", "source": "catalog"},
           "catalog_groups": ["76817"],
           "nodes": ["tailgate-garnish-clip-1", "tailgate-garnish-clip-2", "tailgate-garnish-clip-3", "tailgate-garnish-clip-4"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         }
@@ -1755,6 +1880,7 @@
           "part_number": {"value": "76085-47911-C1", "source": "catalog"},
           "catalog_groups": ["76085"],
           "nodes": ["spoiler"],
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its shape between its edges is by eye"]
         },
@@ -1768,6 +1894,7 @@
           "part_number": {"value": "76851-47070", "source": "catalog"},
           "catalog_groups": ["76851E"],
           "nodes": ["front-lip"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1781,6 +1908,7 @@
           "part_number": {"value": "65631-47060", "source": "catalog"},
           "catalog_groups": ["65631D", "65632D"],
           "nodes": ["rear-wheel-deflector-left", "rear-wheel-deflector-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1794,6 +1922,7 @@
           "part_number": {"value": "75867-33050", "source": "catalog"},
           "catalog_groups": ["76625E"],
           "nodes": ["rear-wheel-deflector-clip-left", "rear-wheel-deflector-clip-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1807,6 +1936,7 @@
           "part_number": {"value": "76872-47020", "source": "catalog"},
           "catalog_groups": ["76872"],
           "nodes": ["spoiler-strip-left", "spoiler-strip-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1820,6 +1950,7 @@
           "part_number": {"value": "76889-47030", "source": "catalog"},
           "catalog_groups": ["76889B"],
           "nodes": ["spoiler-seal-left", "spoiler-seal-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         }
@@ -1847,6 +1978,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["engine-under-cover"],
+          "place": {"basis": "photo", "why": "assemblies/under-covers/CLAUDE.md"},
           "accuracy": "rough",
           "look": {
             "grade": "good",
@@ -1900,6 +2032,7 @@
             "engine-under-cover-clip-10",
             "engine-under-cover-clip-11"
           ],
+          "place": {"basis": "neighbor", "to": "engine-under-cover"},
           "accuracy": "sized"
         },
         {
@@ -1922,7 +2055,9 @@
             }
           ],
           "nodes": ["engine-under-cover-bolt-1", "engine-under-cover-bolt-2"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "engine-under-cover"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"]
         },
         {
           "id": "engine-under-cover-flap",
@@ -1935,6 +2070,7 @@
           "catalog_groups": ["51447D"],
           "removal": {"undo": ["engine-under-cover-flap-clip"], "out": [0, -0.12, 0], "how": "Three clips, then unhook it.", "source": "reasoning catalog-drawings"},
           "nodes": ["engine-under-cover-flap"],
+          "place": {"basis": "neighbor", "to": "engine-under-cover", "why": "assemblies/under-covers/CLAUDE.md"},
           "accuracy": "rough",
           "look": {
             "grade": "plain",
@@ -1965,6 +2101,7 @@
             }
           ],
           "nodes": ["engine-under-cover-flap-clip-1", "engine-under-cover-flap-clip-2", "engine-under-cover-flap-clip-3"],
+          "place": {"basis": "neighbor", "to": "engine-under-cover-flap"},
           "accuracy": "sized"
         },
         {
@@ -1982,6 +2119,7 @@
             "length": {"value": 122, "unit": "mm", "source": "nhtsa-underbody", "basis": "fitted", "why": "± 12"}
           },
           "nodes": ["subframe-under-cover"],
+          "place": {"basis": "photo", "why": "assemblies/under-covers/CLAUDE.md"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -2011,6 +2149,7 @@
             }
           ],
           "nodes": ["subframe-under-cover-clip-1", "subframe-under-cover-clip-2", "subframe-under-cover-clip-3"],
+          "place": {"basis": "neighbor", "to": "subframe-under-cover"},
           "accuracy": "sized"
         },
         {
@@ -2036,6 +2175,7 @@
           "catalog_groups": ["51444A"],
           "removal": {"undo": ["engine-side-cover-left-clip"], "out": [0.15, 0, 0], "source": "reasoning catalog-drawings"},
           "nodes": ["engine-side-cover-left"],
+          "place": {"basis": "photo", "why": "assemblies/under-covers/CLAUDE.md"},
           "accuracy": "rough",
           "look": {
             "grade": "plain",
@@ -2077,6 +2217,7 @@
             "engine-side-cover-left-clip-4",
             "engine-side-cover-left-clip-5"
           ],
+          "place": {"basis": "neighbor", "to": "engine-side-cover-left"},
           "accuracy": "sized"
         },
         {
@@ -2090,6 +2231,7 @@
           "catalog_groups": ["51443C"],
           "removal": {"undo": ["engine-side-cover-right-clip"], "out": [-0.15, 0, 0], "source": "reasoning catalog-drawings"},
           "nodes": ["engine-side-cover-right"],
+          "place": {"basis": "photo", "why": "assemblies/under-covers/CLAUDE.md"},
           "accuracy": "rough",
           "look": {
             "grade": "plain",
@@ -2131,6 +2273,7 @@
             "engine-side-cover-right-clip-4",
             "engine-side-cover-right-clip-5"
           ],
+          "place": {"basis": "neighbor", "to": "engine-side-cover-right"},
           "accuracy": "sized"
         },
         {
@@ -2144,6 +2287,7 @@
           "catalog_groups": ["58166A"],
           "removal": {"undo": ["floor-cover-pin", "floor-cover-long-clip", "floor-cover-bolt", "floor-cover-clip"], "out": [0, -0.15, 0], "source": "reasoning catalog-drawings"},
           "nodes": ["floor-cover-front-left"],
+          "place": {"basis": "photo", "why": "assemblies/under-covers/CLAUDE.md"},
           "accuracy": "rough",
           "look": {
             "grade": "good",
@@ -2166,6 +2310,7 @@
           "catalog_groups": ["58165C"],
           "removal": {"undo": ["floor-cover-pin", "floor-cover-long-clip", "floor-cover-bolt", "floor-cover-clip"], "out": [0, -0.15, 0], "source": "reasoning catalog-drawings"},
           "nodes": ["floor-cover-front-right"],
+          "place": {"basis": "photo", "why": "assemblies/under-covers/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its place: ± 30 mm, by the rails and the sill. American cars don’t have it"]
         },
@@ -2180,6 +2325,7 @@
           "catalog_groups": ["58168D"],
           "removal": {"undo": ["floor-cover-pin", "floor-cover-nut"], "out": [0, -0.15, 0], "source": "reasoning catalog-drawings"},
           "nodes": ["floor-cover-rear-left"],
+          "place": {"basis": "drawing", "why": "assemblies/under-covers/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its outline: no photo of a loose one found, so it follows Toyota’s drawing by eye", "Its place: ± 60 mm. American cars don’t have it"]
         },
@@ -2194,6 +2340,7 @@
           "catalog_groups": ["58167D"],
           "removal": {"undo": ["floor-cover-pin"], "out": [0, -0.15, 0], "source": "reasoning catalog-drawings"},
           "nodes": ["floor-cover-rear-right"],
+          "place": {"basis": "drawing", "why": "assemblies/under-covers/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its outline: no photo of a loose one found, so it follows Toyota’s drawing by eye", "Its place: ± 60 mm. American cars don’t have it"]
         },
@@ -2207,7 +2354,9 @@
           "part_number": {"value": "90467-17026-A0", "source": "catalog"},
           "catalog_groups": ["58165D"],
           "nodes": ["floor-cover-grommet-1", "floor-cover-grommet-2", "floor-cover-grommet-3", "floor-cover-grommet-4", "floor-cover-grommet-5"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "floor-cover-pin",
@@ -2228,7 +2377,9 @@
             }
           ],
           "nodes": ["floor-cover-pin-1", "floor-cover-pin-2", "floor-cover-pin-3", "floor-cover-pin-4", "floor-cover-pin-5"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "floor-cover-front-left"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "floor-cover-long-clip",
@@ -2248,7 +2399,9 @@
             }
           ],
           "nodes": ["floor-cover-long-clip-1", "floor-cover-long-clip-2", "floor-cover-long-clip-3", "floor-cover-long-clip-4"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "floor-cover-front-left"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "floor-cover-clip",
@@ -2268,6 +2421,7 @@
             }
           ],
           "nodes": ["floor-cover-clip-1", "floor-cover-clip-2"],
+          "place": {"basis": "neighbor", "to": "floor-cover-front-left"},
           "accuracy": "sized"
         },
         {
@@ -2290,7 +2444,9 @@
             }
           ],
           "nodes": ["floor-cover-bolt-1", "floor-cover-bolt-2"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "floor-cover-front-left"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"]
         },
         {
           "id": "floor-cover-nut",
@@ -2312,7 +2468,9 @@
             }
           ],
           "nodes": ["floor-cover-nut"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "floor-cover-rear-left"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"]
         }
       ]
     }

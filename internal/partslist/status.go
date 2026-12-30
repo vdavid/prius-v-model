@@ -75,6 +75,7 @@ type Status struct {
 		Percent float64        `json:"percent"`
 		Systems []SystemStatus `json:"systems"`
 	} `json:"modeled"`
+	Places    PlaceCount  `json:"places_of_named_parts"`
 	NotPlaced []NotPlaced `json:"-"` // `status -missing` prints it
 	Shapes    struct {
 		Made        int            `json:"made"` // part numbers with a shape from the factory
@@ -136,6 +137,7 @@ func (l *List) Status(groups []CatalogGroup, made Made) Status {
 		}
 	}
 	listed, modeled := map[string]string{}, map[string]bool{} // listed: group to the system that has it
+	byID, shows := l.byID(), map[string][]*Part{}             // shows: group to our parts that show it
 	st.Grades = map[string]int{}
 	st.List.WithoutCatalog, st.List.SectionsNowhere = []string{}, []string{}
 	for _, s := range l.Systems {
@@ -159,6 +161,9 @@ func (l *List) Status(groups []CatalogGroup, made Made) Status {
 				for _, code := range matches {
 					listed[code] = s.ID
 					modeled[code] = modeled[code] || has3D
+					if has3D {
+						shows[code] = append(shows[code], byID[p.ID])
+					}
 				}
 				for _, size := range p.Sizes {
 					st.countSize(size)
@@ -191,6 +196,7 @@ func (l *List) Status(groups []CatalogGroup, made Made) Status {
 		}
 	}
 	st.Motion.Couplings = len(l.Couplings)
+	placed := map[string][]*Part{} // those of them that count
 	rows := map[string]*SystemStatus{}
 	for _, s := range l.Systems {
 		rows[s.ID] = &SystemStatus{ID: s.ID}
@@ -225,6 +231,7 @@ func (l *List) Status(groups []CatalogGroup, made Made) Status {
 		if modeled[g.Code] {
 			row.Modeled++
 			st.Modeled.Count++
+			placed[g.Code] = shows[g.Code]
 			continue
 		}
 		st.NotPlaced = append(st.NotPlaced, NotPlaced{System: system, Group: g, Listed: listed[g.Code] != ""})
@@ -235,15 +242,19 @@ func (l *List) Status(groups []CatalogGroup, made Made) Status {
 	}
 	if st.Named.Welded > 0 {
 		l.countShell(&st, rows)
+		if shell := byID[Shell]; shell != nil && len(shell.Nodes) > 0 {
+			placed[Shell] = []*Part{shell}
+		}
 	}
+	st.Places = countPlaces(placed, byID)
 	st.Shapes.Made, st.Shapes.Grades = len(made.Shapes), map[string]int{}
 	for _, grade := range made.Shapes {
 		st.Shapes.Grades[grade]++
 	}
-	placed := map[string]bool{}
+	numbers := map[string]bool{}
 	for _, p := range l.parts() {
 		if p.PartNumber != nil && len(p.Nodes) > 0 {
-			placed[fmt.Sprint(p.PartNumber.Value)] = true
+			numbers[fmt.Sprint(p.PartNumber.Value)] = true
 		}
 	}
 	st.Shapes.Drawn = len(made.Drawn)
@@ -251,7 +262,7 @@ func (l *List) Status(groups []CatalogGroup, made Made) Status {
 		if made.Shapes[plainColor(n)] != "" {
 			st.Shapes.DrawnShaped++
 		}
-		if placed[n] {
+		if numbers[n] {
 			st.Shapes.DrawnPlaced++
 		}
 	}
@@ -386,12 +397,14 @@ func (st Status) PrintMissing(w io.Writer, system string) bool {
 
 // Print writes the status for people.
 func (st Status) Print(w io.Writer) {
+	fmt.Fprintf(w, "%d of %d named parts on this car (%.1f%%) have a shape of their own at a place with a reason. That's the number to report first.\n\n",
+		st.Places.Reason, st.Modeled.Of, 100*float64(st.Places.Reason)/float64(max(1, st.Modeled.Of)))
+	fmt.Fprint(w, st.Places)
+	fmt.Fprintf(w, "All five: %d of %d are in the model somewhere (%.1f%%). Shape only: %d more, with no place yet.\n\n", st.Modeled.Count, st.Modeled.Of, st.Modeled.Percent, st.Shapes.NamedOnly)
 	fmt.Fprintf(w, "Named parts in the catalog: %d. On this car: %d. Unknown: %d. Not on it: %d.\n", st.Named.Total, st.Named.OnCar, st.Named.Unknown, st.Named.No)
 	if st.Named.Welded > 0 {
 		fmt.Fprintf(w, "Left out: %d welded sheets under the skin. They never come apart, so all of them count as one part, the body shell.\n", st.Named.Welded)
 	}
-	fmt.Fprintf(w, "Placed: %d of %d named parts on this car have a shape at their place (%.1f%%). Shape only: %d more, with no place yet.\n",
-		st.Modeled.Count, st.Modeled.Of, st.Modeled.Percent, st.Shapes.NamedOnly)
 	fmt.Fprintf(w, "Fasteners that the catalog only draws: %d. With a shape: %d. Placed: %d.\n", st.Shapes.Drawn, st.Shapes.DrawnShaped, st.Shapes.DrawnPlaced)
 	fmt.Fprintf(w, "The factory's shapes: %d part numbers:", st.Shapes.Made)
 	for _, g := range Grades[:len(Grades)-1] {

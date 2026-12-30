@@ -303,6 +303,9 @@ func tell(root string, list *partslist.List, book *why.Book, id string) error {
 		fmt.Println("  Not modeled.")
 	} else {
 		fmt.Printf("  how true: %s. nodes: %s\n", part.Accuracy, strings.Join(part.Nodes, ", "))
+		if at := part.Place; at != nil {
+			fmt.Printf("  its place: %s\n", strings.TrimSpace(strings.Join([]string{at.Basis, at.To, at.Why}, " ")))
+		}
 	}
 	if nodes, err := looks.Nodes(looks.Models(root)); err == nil {
 		for _, n := range part.Nodes {

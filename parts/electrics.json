@@ -39,6 +39,7 @@
               "also": [{"value": "T1", "source": "yuasa-s46b24r", "basis": "published", "why": "Another page on the same battery"}]
             }
           },
+          "place": {"basis": "drawing", "why": "assemblies/battery-12v/CLAUDE.md"},
           "accuracy": "sized",
           "missing": ["Which one is in the car now, and its color", "Where it stands: ± 80 mm, and ± 130 in height", "Which way around it stands: plus to the rear is a guess"],
           "removal": {
@@ -57,6 +58,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "74440-47030", "source": "catalog"},
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "removal": {"after": ["battery-12v"], "undo": ["battery-12v-tray-bolt"], "out": [0, 0.2, 0], "how": "Three bolts.", "source": "catalog-drawings"},
           "nodes": ["battery-12v-tray"],
@@ -70,6 +72,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "74481-47050", "source": "catalog"},
+          "place": {"basis": "neighbor", "to": "battery-12v"},
           "accuracy": "rough",
           "removal": {
             "after": ["battery-12v-negative-clamp"],
@@ -90,6 +93,7 @@
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91621-J0612", "source": "catalog-drawings"},
           "fastener": {"thread": "M6x1.0", "length_mm": 12, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "battery-12v-clamp"},
           "accuracy": "sized",
           "nodes": ["battery-12v-clamp-bolt"],
           "motion": [
@@ -112,6 +116,7 @@
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "94151-80600", "source": "catalog-drawings"},
           "sizes": {"thread_diameter": {"value": 6, "unit": "mm", "source": "catalog-drawings toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"}},
+          "place": {"basis": "neighbor", "to": "battery-12v-clamp"},
           "accuracy": "sized",
           "nodes": ["battery-12v-clamp-nut"],
           "fastener": {"thread": "M6x1.0", "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -136,6 +141,7 @@
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91621-J0612", "source": "catalog-drawings"},
           "fastener": {"thread": "M6x1.0", "length_mm": 12, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "battery-12v-tray"},
           "accuracy": "sized",
           "nodes": ["battery-12v-tray-bolt-1", "battery-12v-tray-bolt-2", "battery-12v-tray-bolt-3"],
           "motion": [
@@ -157,6 +163,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "28885-37060", "source": "catalog"},
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "motion": [{"id": "battery-12v-vent-hose-flex", "joint": "flex", "to": "battery-12v"}],
           "note": "The battery sits inside the car, so its gas is led outside.",
@@ -176,6 +183,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "28898-16020", "source": "catalog"},
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["battery-12v-plate"],
           "missing": ["Where it sticks"]
@@ -188,6 +196,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "this-car", "why": "Seen on the car"},
           "facts": {"wrench": {"value": 14, "unit": "mm", "source": "this-car", "basis": "measured"}},
+          "place": {"basis": "neighbor", "to": "battery-12v"},
           "accuracy": "rough",
           "missing": ["Where its cable meets the body"],
           "removal": {"undo": ["battery-12v-negative-nut"], "out": [0, 0.05, 0], "how": "Loosen its nut and lift it off, then tuck it away from the post.", "source": "this-car"},
@@ -202,6 +211,7 @@
           "parent": "battery-12v-area",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "this-car", "why": "Its owner loosened it"},
+          "place": {"basis": "neighbor", "to": "battery-12v-negative-clamp"},
           "accuracy": "shaped",
           "nodes": ["battery-12v-negative-nut"],
           "fastener": {"thread": "M6x1.0", "wrench_mm": 14, "source": "this-car reasoning", "why": "14 mm is what fitted. The thread is the usual one"},
@@ -226,7 +236,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82675-47160", "source": "catalog"},
           "catalog_groups": ["82675C"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "nodes": ["battery-12v-positive-block"],
           "removal": {
             "after": ["battery-12v-negative-clamp", "battery-12v-positive-cable"],
@@ -244,6 +256,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82164-47161", "source": "catalog"},
           "catalog_groups": ["82164"],
+          "place": {"basis": "neighbor", "to": "battery-12v"},
           "accuracy": "rough",
           "nodes": ["battery-12v-positive-cable"],
           "removal": {
@@ -264,7 +277,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82821-47110", "source": "catalog"},
           "catalog_groups": ["82821K"],
+          "place": {"basis": "neighbor", "to": "battery-12v"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "nodes": ["battery-12v-positive-cover"],
           "removal": {"out": [0, 0.08, 0], "how": "It snaps off.", "source": "reasoning catalog-drawings"}
         },
@@ -276,6 +291,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "94151-80801", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "battery-12v-positive-cable"},
           "accuracy": "sized",
           "nodes": ["battery-12v-positive-nut"],
           "fastener": {"thread": "M8x1.25", "wrench_mm": 12, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -307,6 +323,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82164-47161", "source": "catalog"},
           "catalog_groups": ["82164"],
+          "place": {"basis": "photo"},
           "accuracy": "rough",
           "look": {"grade": "plain", "by": "builder", "photo": "by-number/82164-47161/a-1.jpg", "triangles": 23216, "why": "Right parts in the right order, but the real one has more tape and brackets along the way"},
           "nodes": ["high-voltage-cable-floor"],
@@ -326,6 +343,7 @@
           "parent": "wiring",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["high-voltage-cable-tray"],
           "missing": ["Part of 82164-47161. Its length, 35 cm, follows from the drawing, and its ribs from three photos"]
@@ -337,7 +355,9 @@
           "parent": "wiring",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "neighbor", "to": "high-voltage-cable-tray"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "nodes": ["high-voltage-cable-tray-lid"]
         },
         {
@@ -347,6 +367,7 @@
           "parent": "wiring",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "nodes": ["high-voltage-cable-plate"],
           "missing": ["Its place: the drawing, ± 50 mm, on the roof of the tunnel. The hole in the floor isn’t drawn", "Its size: by eye beside the cable"]
@@ -359,6 +380,7 @@
           "quantity": {"value": 3, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "90179-06178", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "high-voltage-cable-plate"},
           "accuracy": "sized",
           "nodes": ["high-voltage-cable-plate-nut-1", "high-voltage-cable-plate-nut-2", "high-voltage-cable-plate-nut-3"]
         },
@@ -369,6 +391,7 @@
           "parent": "wiring",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["high-voltage-cable-end"],
           "missing": ["Its size: by eye from a photo, beside the cable’s sleeve"]
@@ -382,6 +405,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82164-47161", "source": "catalog"},
           "catalog_groups": ["82164"],
+          "place": {"basis": "photo"},
           "accuracy": "rough",
           "nodes": ["low-voltage-cable"],
           "missing": [
@@ -397,6 +421,7 @@
           "parent": "wiring",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["low-voltage-cable-branch"],
           "missing": ["Its way around the brake booster is the shortest free one, and a guess"]
@@ -408,6 +433,7 @@
           "parent": "wiring",
           "quantity": {"value": 3, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "neighbor", "to": "low-voltage-cable"},
           "accuracy": "rough",
           "nodes": ["low-voltage-cable-strap-1", "low-voltage-cable-strap-2", "low-voltage-cable-strap-3"],
           "missing": ["Two of the places are the sister car’s, seen from below"]
@@ -419,7 +445,9 @@
           "parent": "wiring",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "nodes": ["low-voltage-cable-tray"]
         },
         {
@@ -429,7 +457,9 @@
           "parent": "wiring",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "neighbor", "to": "low-voltage-cable"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "nodes": ["low-voltage-cable-grommet"]
         },
         {
@@ -441,7 +471,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82817-47K10", "source": "catalog"},
           "catalog_groups": ["82818B"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "nodes": ["low-voltage-cable-shield"]
         },
         {
@@ -453,6 +485,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82111-47W40", "source": "catalog"},
           "catalog_groups": ["82111"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["engine-room-wire"],
           "missing": [
@@ -470,6 +503,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82121-47251", "source": "catalog"},
           "catalog_groups": ["82121"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["engine-wire"],
           "missing": ["Its way: the drawing from above, ± 100 mm, and in between the shortest with room", "How thick it is: by eye"]
@@ -483,6 +517,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82122-47030", "source": "catalog"},
           "catalog_groups": ["82122"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["engine-wire-transaxle"],
           "missing": ["Its way: the drawing from above, ± 100 mm, and in between the shortest with room", "How thick it is: by eye"]
@@ -496,6 +531,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82113-47280", "source": "catalog"},
           "catalog_groups": ["82113"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["bumper-wire"],
           "missing": ["Its way: the drawing from above, ± 100 mm, and in between the shortest with room", "How thick it is: by eye"]
@@ -509,6 +545,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82124-12160", "source": "catalog"},
           "catalog_groups": ["82124"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["mount-wire"],
           "missing": ["Its way: the drawing from above, ± 100 mm, and in between the shortest with room", "What it leads to: the drawing doesn’t say"]
@@ -522,6 +559,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82124-47040", "source": "catalog"},
           "catalog_groups": ["82124A"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["cold-start-wire"],
           "missing": ["Its way: the drawing from above, ± 100 mm, and in between the shortest with room", "What it leads to: the drawing shows only two plugs"]
@@ -535,6 +573,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82141-4E590", "source": "catalog"},
           "catalog_groups": ["82141"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["dash-wire"],
           "missing": ["Its way: the drawing says what it leads to, and the model where that is. In between it’s the shortest with room, so a guess", "How thick it is: by eye"]
@@ -548,6 +587,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82142-47300", "source": "catalog"},
           "catalog_groups": ["82142"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["dash-wire-top"],
           "missing": ["Its way: the drawing says what it leads to, and the model where that is. In between it’s the shortest with room, so a guess", "How thick it is: by eye"]
@@ -561,6 +601,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82140-47070", "source": "catalog"},
           "catalog_groups": ["82143C"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["dash-wire-airbag"],
           "missing": [
@@ -577,6 +618,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82161-47Y40", "source": "catalog"},
           "catalog_groups": ["82161"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["floor-wire"],
           "missing": ["Its way: the drawing through a fitted camera, ± 60 mm, and in between the shortest with room", "How thick it is: by eye"]
@@ -590,6 +632,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82162-47M31", "source": "catalog"},
           "catalog_groups": ["82162"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["floor-wire-right"],
           "missing": ["Its way: the drawing through a fitted camera, ± 60 mm, and in between the shortest with room", "How thick it is: by eye"]
@@ -603,6 +646,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "8219B-47030", "source": "catalog"},
           "catalog_groups": ["82168"],
+          "place": {"basis": "guess"},
           "accuracy": "rough",
           "nodes": ["seat-wire-middle"],
           "missing": ["Its way and what it leads to: a guess, since the drawing shows only the lead"]
@@ -616,6 +660,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82192-47050", "source": "catalog"},
           "catalog_groups": ["82192"],
+          "place": {"basis": "guess"},
           "accuracy": "rough",
           "nodes": ["seat-wire-front"],
           "missing": ["Its way: a guess, from the floor to the seat’s switch and buckle"]
@@ -629,6 +674,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82171-47L70", "source": "catalog"},
           "catalog_groups": ["82171"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["roof-wire"],
           "missing": ["Its way: the drawing through a fitted camera, ± 60 mm, and in between the shortest with room", "How thick it is: by eye"]
@@ -642,6 +688,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82151-47751", "source": "catalog"},
           "catalog_groups": ["82151", "82152"],
+          "place": {"basis": "guess"},
           "accuracy": "rough",
           "nodes": ["front-door-wire-left", "front-door-wire-right"],
           "missing": ["Its way: a guess between motor, lock, loudspeaker, and mirror", "It doesn’t bend with the door yet, and its rubber tube to the pillar is missing"]
@@ -655,6 +702,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82153-47350", "source": "catalog"},
           "catalog_groups": ["82153", "82154"],
+          "place": {"basis": "guess"},
           "accuracy": "rough",
           "nodes": ["rear-door-wire-left", "rear-door-wire-right"],
           "missing": ["Its way: a guess between motor, lock, and loudspeaker", "It doesn’t bend with the door yet, and its rubber tube to the pillar is missing"]
@@ -668,6 +716,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82184-47440", "source": "catalog"},
           "catalog_groups": ["82184"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["tailgate-wire"],
           "missing": [
@@ -684,6 +733,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90980-07463", "source": "catalog"},
           "catalog_groups": ["82001"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["ground-strap"],
           "missing": ["Where its two ends are screwed on: no drawing shows it"]
@@ -695,6 +745,7 @@
           "parent": "wiring",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["grommet-left"],
           "missing": ["The hole isn’t drawn. Its place: ± 100"]
@@ -706,6 +757,7 @@
           "parent": "wiring",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["grommet-right"],
           "missing": ["The hole isn’t drawn. Its place: ± 100"]
@@ -719,6 +771,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82817-47870", "source": "catalog"},
           "catalog_groups": ["82817"],
+          "place": {"basis": "drawing", "why": "assemblies/wiring/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["guard-cowl"],
           "missing": ["Which stretch of the harness it holds: from the drawing’s numbers, ± 150 mm along it", "Its shape: a plain channel. The real one follows its neighbors"]
@@ -732,6 +785,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82815-47620", "source": "catalog"},
           "catalog_groups": ["82815V"],
+          "place": {"basis": "drawing", "why": "assemblies/wiring/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["guard-cowl-lid"],
           "missing": ["Which stretch of the harness it holds: from the drawing’s numbers, ± 150 mm along it"]
@@ -745,6 +799,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82817-47850", "source": "catalog"},
           "catalog_groups": ["82817X"],
+          "place": {"basis": "drawing", "why": "assemblies/wiring/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["guard-room-tower"],
           "missing": ["Which stretch of the harness it holds: from the drawing’s numbers, ± 150 mm along it", "Its shape: a plain channel. The real one follows its neighbors"]
@@ -758,6 +813,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82815-47600", "source": "catalog"},
           "catalog_groups": ["82815G"],
+          "place": {"basis": "drawing", "why": "assemblies/wiring/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["guard-room-tower-lid"],
           "missing": ["Which stretch of the harness it holds: from the drawing’s numbers, ± 150 mm along it"]
@@ -771,6 +827,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82817-47860", "source": "catalog"},
           "catalog_groups": ["82817A"],
+          "place": {"basis": "drawing", "why": "assemblies/wiring/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["guard-room-left"],
           "missing": ["Which stretch of the harness it holds: from the drawing’s numbers, ± 150 mm along it", "Its shape: a plain channel. The real one follows its neighbors"]
@@ -784,6 +841,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82815-47610", "source": "catalog"},
           "catalog_groups": ["82815W"],
+          "place": {"basis": "drawing", "why": "assemblies/wiring/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["guard-room-left-lid"],
           "missing": ["Which stretch of the harness it holds: from the drawing’s numbers, ± 150 mm along it"]
@@ -797,6 +855,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82817-47800", "source": "catalog"},
           "catalog_groups": ["82817F"],
+          "place": {"basis": "drawing", "why": "assemblies/wiring/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["guard-room-front"],
           "missing": ["Which stretch of the harness it holds: from the drawing’s numbers, ± 150 mm along it", "Its shape: a plain channel. The real one follows its neighbors"]
@@ -810,6 +869,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82815-47560", "source": "catalog"},
           "catalog_groups": ["82815J"],
+          "place": {"basis": "drawing", "why": "assemblies/wiring/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["guard-room-front-lid"],
           "missing": ["Which stretch of the harness it holds: from the drawing’s numbers, ± 150 mm along it"]
@@ -823,6 +883,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82817-47720", "source": "catalog"},
           "catalog_groups": ["82817D"],
+          "place": {"basis": "drawing", "why": "assemblies/wiring/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["guard-coils"],
           "missing": ["Which stretch of the harness it holds: from the drawing’s numbers, ± 150 mm along it", "Its shape: a plain channel. The real one follows its neighbors"]
@@ -836,6 +897,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82815-47480", "source": "catalog"},
           "catalog_groups": ["82815H"],
+          "place": {"basis": "drawing", "why": "assemblies/wiring/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["guard-coils-lid"],
           "missing": ["Which stretch of the harness it holds: from the drawing’s numbers, ± 150 mm along it"]
@@ -849,6 +911,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82817-47781", "source": "catalog"},
           "catalog_groups": ["82817M"],
+          "place": {"basis": "drawing", "why": "assemblies/wiring/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["guard-engine-end"],
           "missing": ["Which stretch of the harness it holds: from the drawing’s numbers, ± 150 mm along it", "Its shape: a plain channel. The real one follows its neighbors"]
@@ -862,6 +925,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82815-47541", "source": "catalog"},
           "catalog_groups": ["82815Q"],
+          "place": {"basis": "drawing", "why": "assemblies/wiring/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["guard-engine-end-lid"],
           "missing": ["Which stretch of the harness it holds: from the drawing’s numbers, ± 150 mm along it"]
@@ -875,6 +939,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82817-47730", "source": "catalog"},
           "catalog_groups": ["82817G"],
+          "place": {"basis": "drawing", "why": "assemblies/wiring/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["guard-engine-middle"],
           "missing": ["Which stretch of the harness it holds: from the drawing’s numbers, ± 150 mm along it", "Its shape: a plain channel. The real one follows its neighbors"]
@@ -888,6 +953,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82815-47490", "source": "catalog"},
           "catalog_groups": ["82815K"],
+          "place": {"basis": "drawing", "why": "assemblies/wiring/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["guard-engine-middle-lid"],
           "missing": ["Which stretch of the harness it holds: from the drawing’s numbers, ± 150 mm along it"]
@@ -901,6 +967,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82817-47750", "source": "catalog"},
           "catalog_groups": ["82817K"],
+          "place": {"basis": "drawing", "why": "assemblies/wiring/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["guard-engine-down"],
           "missing": ["Which stretch of the harness it holds: from the drawing’s numbers, ± 150 mm along it", "Its shape: a plain channel. The real one follows its neighbors"]
@@ -914,6 +981,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82815-47510", "source": "catalog"},
           "catalog_groups": ["82815M"],
+          "place": {"basis": "drawing", "why": "assemblies/wiring/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["guard-engine-down-lid"],
           "missing": ["Which stretch of the harness it holds: from the drawing’s numbers, ± 150 mm along it"]
@@ -927,6 +995,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82817-47760", "source": "catalog"},
           "catalog_groups": ["82817L"],
+          "place": {"basis": "drawing", "why": "assemblies/wiring/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["guard-engine-low"],
           "missing": ["Which stretch of the harness it holds: from the drawing’s numbers, ± 150 mm along it", "Its shape: a plain channel. The real one follows its neighbors"]
@@ -940,6 +1009,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82815-47520", "source": "catalog"},
           "catalog_groups": ["82815N"],
+          "place": {"basis": "drawing", "why": "assemblies/wiring/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["guard-engine-low-lid"],
           "missing": ["Which stretch of the harness it holds: from the drawing’s numbers, ± 150 mm along it"]
@@ -953,6 +1023,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82817-47740", "source": "catalog"},
           "catalog_groups": ["82817J"],
+          "place": {"basis": "drawing", "why": "assemblies/wiring/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["guard-computer"],
           "missing": ["Which stretch of the harness it holds: from the drawing’s numbers, ± 150 mm along it", "Its shape: a plain channel. The real one follows its neighbors"]
@@ -966,6 +1037,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82815-47500", "source": "catalog"},
           "catalog_groups": ["82815L"],
+          "place": {"basis": "drawing", "why": "assemblies/wiring/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["guard-computer-lid"],
           "missing": ["Which stretch of the harness it holds: from the drawing’s numbers, ± 150 mm along it"]
@@ -979,6 +1051,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82817-47E70", "source": "catalog"},
           "catalog_groups": ["82817N"],
+          "place": {"basis": "drawing", "why": "assemblies/wiring/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["guard-computer-end"],
           "missing": ["Which stretch of the harness it holds: from the drawing’s numbers, ± 150 mm along it", "Its shape: a plain channel. The real one follows its neighbors"]
@@ -992,6 +1065,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82815-47530", "source": "catalog"},
           "catalog_groups": ["82815P"],
+          "place": {"basis": "drawing", "why": "assemblies/wiring/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["guard-computer-end-lid"],
           "missing": ["Which stretch of the harness it holds: from the drawing’s numbers, ± 150 mm along it"]
@@ -1005,6 +1079,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82817-47700", "source": "catalog"},
           "catalog_groups": ["82817P"],
+          "place": {"basis": "drawing", "why": "assemblies/wiring/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["guard-gears"],
           "missing": ["Which stretch of the harness it holds: from the drawing’s numbers, ± 150 mm along it", "Its shape: a plain channel. The real one follows its neighbors"]
@@ -1018,6 +1093,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82815-47470", "source": "catalog"},
           "catalog_groups": ["82815R"],
+          "place": {"basis": "drawing", "why": "assemblies/wiring/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["guard-gears-lid"],
           "missing": ["Which stretch of the harness it holds: from the drawing’s numbers, ± 150 mm along it"]
@@ -1031,6 +1107,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82817-47480", "source": "catalog"},
           "catalog_groups": ["82817B"],
+          "place": {"basis": "drawing", "why": "assemblies/wiring/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["guard-cowl-left"],
           "missing": ["Which stretch of the harness it holds: from the drawing’s numbers, ± 150 mm along it"]
@@ -1044,6 +1121,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82817-47R00", "source": "catalog"},
           "catalog_groups": ["82818E"],
+          "place": {"basis": "drawing", "why": "assemblies/wiring/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["guard-tower-right"],
           "missing": ["Which stretch of the harness it holds: from the drawing’s numbers, ± 150 mm along it", "The drawing puts it nearer to the left fender"]
@@ -1057,6 +1135,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82817-47K70", "source": "catalog"},
           "catalog_groups": ["82818D"],
+          "place": {"basis": "drawing", "why": "assemblies/wiring/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["guard-gears-front-1", "guard-gears-front-2"],
           "missing": ["Which stretch of the harness it holds: from the drawing’s numbers, ± 150 mm along it"]
@@ -1070,6 +1149,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82817-47R50", "source": "catalog"},
           "catalog_groups": ["82817T"],
+          "place": {"basis": "drawing", "why": "assemblies/wiring/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["guard-kick-left"],
           "missing": ["Its shape: by the drawing, simplified"]
@@ -1083,6 +1163,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82817-47J40", "source": "catalog"},
           "catalog_groups": ["82818"],
+          "place": {"basis": "drawing", "why": "assemblies/wiring/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["guard-quarter-left"],
           "missing": ["Its shape: by the drawing, simplified"]
@@ -1096,6 +1177,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82666-47530", "source": "catalog"},
           "catalog_groups": ["82666B"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["holder-cowl"],
           "missing": ["Its shape and how many plugs it takes: by the drawing, simplified", "Its place: beside where the drawing shows it, where there’s room"]
@@ -1109,6 +1191,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82666-47440", "source": "catalog"},
           "catalog_groups": ["82666C"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["holder-dash-left"],
           "missing": ["Its shape and how many plugs it takes: by the drawing, simplified", "Its place: beside where the drawing shows it, where there’s room"]
@@ -1122,6 +1205,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82815-47A80", "source": "catalog"},
           "catalog_groups": ["82815T"],
+          "place": {"basis": "neighbor", "to": "holder-dash-left"},
           "accuracy": "rough",
           "nodes": ["holder-dash-left-lid"],
           "missing": ["Its shape: by the drawing, simplified"]
@@ -1135,6 +1219,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82666-47450", "source": "catalog"},
           "catalog_groups": ["82666D"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["holder-dash-middle"],
           "missing": ["Its shape and how many plugs it takes: by the drawing, simplified", "Its place: beside where the drawing shows it, where there’s room"]
@@ -1148,6 +1233,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82666-47290", "source": "catalog"},
           "catalog_groups": ["82666E"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["holder-dash-right"],
           "missing": ["Its shape and how many plugs it takes: by the drawing, simplified", "Its place: beside where the drawing shows it, where there’s room"]
@@ -1161,6 +1247,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82815-47C70", "source": "catalog"},
           "catalog_groups": ["82815S"],
+          "place": {"basis": "neighbor", "to": "holder-dash-right"},
           "accuracy": "rough",
           "nodes": ["holder-dash-right-lid"],
           "missing": ["Its shape: by the drawing, simplified"]
@@ -1174,6 +1261,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82666-75070", "source": "catalog"},
           "catalog_groups": ["82666F"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["holder-kick-left-upper"],
           "missing": ["Its shape and how many plugs it takes: by the drawing, simplified", "Its place: beside where the drawing shows it, where there’s room"]
@@ -1187,6 +1275,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82666-75080", "source": "catalog"},
           "catalog_groups": ["82666G"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["holder-kick-right-upper"],
           "missing": ["Its shape and how many plugs it takes: by the drawing, simplified", "Its place: beside where the drawing shows it, where there’s room"]
@@ -1200,6 +1289,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82666-75100", "source": "catalog"},
           "catalog_groups": ["82666N"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["holder-kick-left-lower"],
           "missing": ["Its shape and how many plugs it takes: by the drawing, simplified", "Its place: beside where the drawing shows it, where there’s room"]
@@ -1213,6 +1303,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82666-47510", "source": "catalog"},
           "catalog_groups": ["82666P"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["holder-kick-right-lower"],
           "missing": ["Its shape and how many plugs it takes: by the drawing, simplified", "Its place: beside where the drawing shows it, where there’s room"]
@@ -1226,6 +1317,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82666-47500", "source": "catalog"},
           "catalog_groups": ["82666L"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["holder-roof-rear"],
           "missing": ["Its shape and how many plugs it takes: by the drawing, simplified", "Its place: beside where the drawing shows it, where there’s room"]
@@ -1239,6 +1331,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82666-47490", "source": "catalog"},
           "catalog_groups": ["82666Q"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["holder-tailgate"],
           "missing": ["Its shape and how many plugs it takes: by the drawing, simplified", "Its place: beside where the drawing shows it, where there’s room"]
@@ -1252,6 +1345,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82712-47270", "source": "catalog"},
           "catalog_groups": ["82712A", "82712B"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["harness-support-1", "harness-support-2"],
           "missing": ["Its shape: by its kind. The drawing puts one here and one under the floor (82712A)"]
@@ -1265,6 +1359,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82821-76020", "source": "catalog"},
           "catalog_groups": ["82821E"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["computer-plug-cover"],
           "missing": ["Its shape: by the drawing, simplified"]
@@ -1278,6 +1373,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82661-47040", "source": "catalog"},
           "catalog_groups": ["82661D"],
+          "place": {"basis": "neighbor", "to": "fuse-box"},
           "accuracy": "rough",
           "nodes": ["fuse-box-side-cover"],
           "missing": ["Its shape: by the drawing, simplified"]
@@ -1291,6 +1387,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82824-73040", "source": "catalog"},
           "catalog_groups": ["82824"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["wire-joint-1"],
           "missing": ["What it joins", "Its place: ± 100"]
@@ -1304,6 +1401,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82824-73050", "source": "catalog"},
           "catalog_groups": ["82824A"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["wire-joint-2"],
           "missing": ["What it joins", "Its place: ± 100"]
@@ -1317,6 +1415,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82824-75050", "source": "catalog"},
           "catalog_groups": ["82824E"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["wire-joint-3"],
           "missing": ["What it joins", "Its place: ± 100"]
@@ -1330,6 +1429,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82824-47670", "source": "catalog"},
           "catalog_groups": ["82824D"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["wire-joint-cold"],
           "missing": ["What it joins", "Its place: ± 100"]
@@ -1351,6 +1451,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82741-47020", "source": "catalog"},
           "catalog_groups": ["82741", "82663"],
+          "place": {"basis": "photo", "why": "assemblies/bay-electrics-and-fluids/CLAUDE.md"},
           "accuracy": "shaped",
           "nodes": ["fuse-box"],
           "sizes": {
@@ -1368,6 +1469,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82662-47210", "source": "catalog"},
           "catalog_groups": ["82662A"],
+          "place": {"basis": "photo", "why": "assemblies/bay-electrics-and-fluids/CLAUDE.md"},
           "accuracy": "shaped",
           "nodes": ["fuse-box-lid"],
           "sizes": {"length": {"value": 230, "unit": "mm", "source": "engine-bay-photos", "basis": "fitted", "why": "± 8"}},
@@ -1381,6 +1483,7 @@
           "quantity": {"value": 1, "source": "engine-bay-photos"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["82641", "82641C", "85924", "85926", "85927", "85927A", "85927B", "16100P", "82642D", "89530H", "86530"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["fuse-box-relays"],
           "missing": [
@@ -1396,6 +1499,7 @@
           "quantity": {"value": 1, "source": "engine-bay-photos"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["82600E", "82210P"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["fuse-box-fuses"],
           "missing": ["All are one node. Their order and colors are only typical ones: read the lid of the real one"]
@@ -1407,6 +1511,7 @@
           "parent": "switches-and-computers",
           "quantity": {"value": 1, "source": "engine-bay-photos"},
           "applies": {"value": "yes", "source": "engine-bay-photos", "why": "A video on a Prius v shows it in the same fuse box"},
+          "place": {"basis": "photo", "why": "assemblies/bay-electrics-and-fluids/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["jump-terminal"],
           "facts": {"use": {"value": "Plus of a charger or of another car’s 12 V battery", "source": "reasoning"}},
@@ -1419,7 +1524,9 @@
           "parent": "switches-and-computers",
           "quantity": {"value": 1, "source": "engine-bay-photos"},
           "applies": {"value": "yes", "source": "engine-bay-photos", "why": "In photos of two Prius v"},
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "nodes": ["jump-terminal-flap"],
           "motion": [
             {
@@ -1445,6 +1552,7 @@
           "quantity": {"value": 3, "source": "engine-bay-photos"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91551-80616", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "fuse-box"},
           "accuracy": "sized",
           "nodes": ["fuse-box-bolt-1", "fuse-box-bolt-2", "fuse-box-bolt-3"],
           "fastener": {"thread": "M6x1.0", "length_mm": 16, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -1469,6 +1577,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "89660-47730", "source": "toyotaepc"},
           "catalog_groups": ["89661"],
+          "place": {"basis": "photo", "why": "assemblies/bay-electrics-and-fluids/CLAUDE.md"},
           "accuracy": "shaped",
           "nodes": ["engine-computer"],
           "sizes": {
@@ -1487,6 +1596,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82730-47550", "source": "catalog"},
           "catalog_groups": ["82730"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "look": {"grade": "plain", "by": "builder", "photo": "by-number/82730-47550/b-1.jpg", "triangles": 4098, "why": "Only its back shows in photos. The fuses’ side is by the drawing"},
           "nodes": ["junction-block"],
@@ -1509,6 +1619,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82672-47160", "source": "catalog"},
           "catalog_groups": ["82672A"],
+          "place": {"basis": "neighbor", "to": "junction-block"},
           "accuracy": "rough",
           "nodes": ["junction-block-cover"],
           "missing": ["Its shape: only a drawing shows it"]
@@ -1521,6 +1632,7 @@
           "quantity": {"value": 30, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["82600D"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["junction-fuse"],
           "missing": ["How many there are, and which strength sits where. The catalog lists 7.5, 10, 15, 20, 25, and 30 A for this box"]
@@ -1534,6 +1646,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90982-08306", "source": "catalog"},
           "catalog_groups": ["82210N"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "nodes": ["junction-link-fuse"],
           "missing": ["The drawing marks four places"]
@@ -1547,6 +1660,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "89220-4EC90", "source": "catalog"},
           "catalog_groups": ["89221"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["body-computer"],
           "missing": [
@@ -1564,6 +1678,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "89650-47620", "source": "catalog"},
           "catalog_groups": ["89650"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "look": {"grade": "plain", "by": "builder", "photo": "by-number/89650-47620/a-1.jpg", "triangles": 5350, "why": "Right lid, but the real bracket is wider, with a fold"},
           "nodes": ["steering-computer"],
@@ -1578,6 +1693,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82877-47060", "source": "catalog"},
           "catalog_groups": ["82877"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["computer-holder"],
           "missing": ["No photo of this number: drawn as its kind looks", "Its place: beside what the catalog’s drawing shows it on, where the model has room. ± 60 mm"]
@@ -1591,6 +1707,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "89981-47340", "source": "catalog"},
           "catalog_groups": ["89981C"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "look": {"grade": "plain", "by": "builder", "photo": "by-number/89981-47340/a-2.jpg", "without": {"bolt|bosses|holes|shape": "slides into a holder, no screw in the drawing"}, "triangles": 4130, "why": "Right case and labels, but the snap tabs sit elsewhere, and the real one has a single long socket"},
           "nodes": ["hybrid-computer"],
@@ -1605,6 +1722,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "88150-47180", "source": "catalog"},
           "catalog_groups": ["88150A"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "look": {"without": {"bolt|bosses|holes|shape": "slides into a holder, no screw in the drawing"}},
           "nodes": ["driving-support-computer"],
@@ -1619,6 +1737,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "89535-12021", "source": "catalog"},
           "catalog_groups": ["89530C"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "look": {"without": {"bolt|bosses|holes|shape": "slides into a holder, no screw in the drawing"}},
           "nodes": ["transmission-computer"],
@@ -1633,6 +1752,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "89111-47080", "source": "catalog"},
           "catalog_groups": ["89111"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "look": {"without": {"bolt|bosses|holes|shape": "slides into a holder, no screw in the drawing"}},
           "nodes": ["gateway-computer"],
@@ -1647,6 +1767,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "89960-47200", "source": "catalog"},
           "catalog_groups": ["89960"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["headlamp-level-computer"],
           "missing": ["Its place: beside what the catalog’s drawing shows it on, where the model has room. ± 60 mm", "Its size: by eye, from its sockets in photos"]
@@ -1660,6 +1781,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "85940-47040", "source": "catalog"},
           "catalog_groups": ["85940"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["wiper-relay"],
           "missing": ["Its place: beside what the catalog’s drawing shows it on, where the model has room. ± 60 mm", "Its size: by eye, from its sockets in photos"]
@@ -1673,6 +1795,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "69065-12460", "source": "catalog"},
           "catalog_groups": ["69065A"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "nodes": ["airbag-cutoff-switch"],
           "missing": ["No photo of this number: drawn as its kind looks", "Its place: at the dashboard’s right end, by the drawing. No opening is drawn there"]
@@ -1686,6 +1809,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90987-02027", "source": "catalog"},
           "catalog_groups": ["84270Q"],
+          "place": {"basis": "room", "why": "assemblies/computers/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["lamp-cut-relay"],
           "missing": ["The connector holder it plugs into is part of the wiring"]
@@ -1699,6 +1823,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90987-02027", "source": "catalog"},
           "catalog_groups": ["85916L"],
+          "place": {"basis": "room", "why": "assemblies/computers/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["rear-fog-relay"],
           "missing": ["The connector holder it plugs into is part of the wiring"]
@@ -1712,6 +1837,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82620-47070", "source": "catalog"},
           "catalog_groups": ["82620A"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "nodes": ["battery-fuse-block"],
           "missing": ["No photo of this number: drawn as its kind looks", "Its place: the drawing shows it on the battery’s rear side"]
@@ -1725,6 +1851,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82620-75010", "source": "catalog"},
           "catalog_groups": ["82620D"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["fuse-box-link-block"],
           "missing": ["No photo of this number: drawn as its kind looks", "Its place: below the fuse box, where there’s room. The drawing shows it as part of that box"]
@@ -1738,6 +1865,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90982-08297", "source": "catalog"},
           "catalog_groups": ["82210M"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["fuse-box-main-link"],
           "missing": ["Its size"]
@@ -1751,6 +1879,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82620-47060", "source": "catalog"},
           "catalog_groups": ["82620B"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["fuse-box-link-block-small"],
           "missing": ["No photo of this number: drawn as its kind looks", "Its place: below the fuse box, where there’s room"]
@@ -1764,6 +1893,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82660-75010", "source": "catalog"},
           "catalog_groups": ["82660B"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["fuse-box-relay-block"],
           "missing": ["No photo of this number: drawn as its kind looks", "Its place: beside the fuse box, where there’s room", "82660-26270, a second one, isn’t drawn"]
@@ -1777,6 +1907,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82616-58010", "source": "catalog"},
           "catalog_groups": ["82616"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["fuse-puller"],
           "missing": ["No photo of this number: drawn as its kind looks"]
@@ -1790,6 +1921,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "88210-48070", "source": "catalog"},
           "catalog_groups": ["88211B"],
+          "place": {"basis": "drawing", "why": "assemblies/sensors/CLAUDE.md"},
           "accuracy": "rough",
           "look": {"grade": "plain", "by": "builder", "photo": "by-number/88210-48070/a-1.jpg", "triangles": 4590, "why": "Its arms are straight straps here. The real ones are bent, with two holes at each end"},
           "nodes": ["radar"],
@@ -1804,6 +1936,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "88201-60010", "source": "catalog"},
           "catalog_groups": ["88215"],
+          "place": {"basis": "neighbor", "to": "radar"},
           "accuracy": "rough",
           "nodes": ["radar-bracket"],
           "missing": ["No photo of this number: drawn as its kind looks. Where it’s screwed on isn’t known"]
@@ -1817,6 +1950,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "89467-52060", "source": "catalog"},
           "catalog_groups": ["89467B"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["air-fuel-sensor"],
           "missing": ["Where on the manifold it’s screwed in: the drawing shows only its outlet end", "The clip of its cable"]
@@ -1830,6 +1964,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "89465-47080", "source": "catalog"},
           "catalog_groups": ["89465"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["oxygen-sensor"],
           "missing": ["Where around the pipe it’s screwed in", "Its cable’s way"]
@@ -1843,6 +1978,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "89615-20090", "source": "catalog"},
           "catalog_groups": ["89615"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["knock-sensor"],
           "missing": ["No photo of this number: drawn as its kind looks", "Its place: beside what the drawing shows it on, where the model has room, on the block’s rear side"]
@@ -1856,6 +1992,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "83530-12060", "source": "catalog"},
           "catalog_groups": ["83530"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "nodes": ["oil-pressure-switch"],
           "missing": ["No photo of this number: drawn as its kind looks", "Its place: the drawing shows it on the head’s or block’s rear side"]
@@ -1869,6 +2006,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "89407-12030", "source": "catalog"},
           "catalog_groups": ["89407A"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["height-sensor"],
           "missing": [
@@ -1885,6 +2023,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "89121-30010", "source": "catalog"},
           "catalog_groups": ["89120A"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "nodes": ["light-sensor"],
           "missing": ["No photo of this number: drawn as its kind looks", "Its place: near the windshield, right of the middle, by the drawing. The pad’s hole isn’t drawn"]
@@ -1898,6 +2037,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "84231-60070", "source": "catalog"},
           "catalog_groups": ["84233"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["front-door-switch-left", "front-door-switch-right"],
           "missing": ["No photo of this number: drawn as its kind looks", "Its height in the pillar"]
@@ -1911,6 +2051,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "84231-60070", "source": "catalog"},
           "catalog_groups": ["84234"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["rear-door-switch-left", "rear-door-switch-right"],
           "missing": ["No photo of this number: drawn as its kind looks", "Its height behind the door"]
@@ -1924,6 +2065,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "84872-47010", "source": "catalog"},
           "catalog_groups": ["84870A"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["mirror-switch"],
           "missing": ["No photo of this number: drawn as its kind looks", "It lies under the door’s lining, whose opening isn’t drawn. It doesn’t swing with the door yet"]
@@ -1937,6 +2079,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "84921-22100-C0", "source": "catalog"},
           "catalog_groups": ["84921B"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["seat-knob-slide"],
           "missing": ["Its shape: by the drawing"]
@@ -1950,6 +2093,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "84921-22090-C0", "source": "catalog"},
           "catalog_groups": ["84921A"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["seat-knob-back"],
           "missing": ["Its shape: by the drawing"]
@@ -1963,6 +2107,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "84345-51010", "source": "catalog"},
           "catalog_groups": ["84345"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["stop-switch-sleeve"],
           "missing": ["Its size"]
@@ -1976,6 +2121,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "84633-42040", "source": "catalog"},
           "catalog_groups": ["84633"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "nodes": ["cruise-switch-wire"],
           "missing": ["Its way: by the drawing, inside the steering wheel"]
@@ -1989,6 +2135,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "35906-47030", "source": "catalog"},
           "catalog_groups": ["35906"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "nodes": ["shift-lamp-wire"],
           "missing": ["Its way: by the drawing"]
@@ -2002,6 +2149,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "33525-42010", "source": "catalog"},
           "catalog_groups": ["33525"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "nodes": ["shift-lever-bush"],
           "missing": ["Its size and place: by the drawing, beside the unit"]
@@ -2015,6 +2163,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "33544-33010", "source": "catalog"},
           "catalog_groups": ["33544"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "nodes": ["shift-lever-insert"],
           "missing": ["Its size and place: by the drawing, beside the unit"]
@@ -2028,6 +2177,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "35955-20010", "source": "catalog"},
           "catalog_groups": ["33550D"],
+          "place": {"basis": "room", "why": "assemblies/small-lamps/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["shift-lamp-bulb"],
           "missing": ["Its size: the usual one of its kind"]
@@ -2041,6 +2191,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "35956-75010", "source": "catalog"},
           "catalog_groups": ["33550E"],
+          "place": {"basis": "room", "why": "assemblies/small-lamps/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["shift-lamp-cap"],
           "missing": ["Its size and color: guessed"]
@@ -2062,6 +2213,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "86730-47040", "source": "catalog"},
           "catalog_groups": ["86730A"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["microphone"],
           "missing": ["No photo of this number: drawn as its kind looks", "In the lamp unit behind the mirror, by the drawing"]
@@ -2075,6 +2227,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "86250-52030", "source": "catalog"},
           "catalog_groups": ["86250E"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["microphone-amplifier"],
           "missing": ["No photo of this number: drawn as its kind looks", "In the lamp unit behind the mirror, by the drawing"]
@@ -2088,6 +2241,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "83822-47F30", "source": "catalog"},
           "catalog_groups": ["83134B"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["meter-frame"],
           "missing": ["The windows’ sizes: by eye, from two photos"]
@@ -2101,6 +2255,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "83852-47M50", "source": "catalog"},
           "catalog_groups": ["83138G"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["meter-glass"],
           "missing": ["It’s flat here, and bent in the real one"]
@@ -2114,6 +2269,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "83831-47M50", "source": "catalog"},
           "catalog_groups": ["83145"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["meter-lens"],
           "missing": ["Its size: by eye"]
@@ -2127,6 +2283,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "83821-47F30", "source": "catalog"},
           "catalog_groups": ["83821A"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["meter-back"],
           "missing": ["Its ribs: by the drawing"]
@@ -2140,6 +2297,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "83855-47590", "source": "catalog"},
           "catalog_groups": ["83855"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["meter-bracket-left"],
           "missing": ["Its shape is simpler than in the drawing"]
@@ -2153,6 +2311,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "83856-47590", "source": "catalog"},
           "catalog_groups": ["83856"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["meter-bracket-right"],
           "missing": ["Its shape is simpler than in the drawing"]
@@ -2174,6 +2333,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "89170-47760", "source": "catalog"},
           "catalog_groups": ["89170A"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "nodes": ["airbag-computer"],
           "missing": [
@@ -2190,6 +2350,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "89173-19445", "source": "catalog"},
           "catalog_groups": ["89173A", "89174A"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "nodes": ["crash-sensor-front-left", "crash-sensor-front-right"],
           "missing": ["No photo of this number: drawn as its kind looks", "Its place: the drawing puts one on each side, behind the headlights. ± 80"]
@@ -2203,6 +2364,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "89831-52020", "source": "catalog"},
           "catalog_groups": ["89860", "89860A"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["crash-sensor-pillar-left", "crash-sensor-pillar-right"],
           "missing": ["No photo of this number: drawn as its kind looks", "Its height in the pillar"]
@@ -2216,6 +2378,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "89831-52030", "source": "catalog"},
           "catalog_groups": ["89860B", "89860C"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["crash-sensor-rear-left", "crash-sensor-rear-right"],
           "missing": ["No photo of this number: drawn as its kind looks", "Its height behind the trim"]
@@ -2237,6 +2400,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "89990-47311", "source": "catalog"},
           "catalog_groups": ["89990A"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "look": {"without": {"bolt|bosses|holes|shape": "slides into a holder, no screw in the drawing"}},
           "nodes": ["smart-key-computer"],
@@ -2251,6 +2415,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "89784-12061", "source": "catalog"},
           "catalog_groups": ["89784"],
+          "place": {"basis": "room", "why": "assemblies/computers/CLAUDE.md"},
           "accuracy": "rough",
           "look": {"without": {"bolt|bosses|holes|shape": "slides into a holder, no screw in the drawing"}},
           "nodes": ["immobilizer-computer"],
@@ -2265,6 +2430,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "897B0-47120", "source": "catalog"},
           "catalog_groups": ["897B0"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "nodes": ["key-receiver"],
           "missing": ["Its place: the drawing, through a fitted camera, ± 60 mm", "Its size: by eye, from its sockets in photos"]
@@ -2278,6 +2444,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "89747-30040", "source": "catalog"},
           "catalog_groups": ["89747"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["key-buzzer"],
           "missing": ["No photo of this number: drawn as its kind looks", "Its place: the drawing through a fitted camera, ± 60 mm, then the nearest place with room"]
@@ -2291,6 +2458,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "899A0-47010", "source": "catalog"},
           "catalog_groups": ["899A0"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["key-antenna-front"],
           "missing": ["No photo of this number: drawn as its kind looks", "Its place: the drawing through a fitted camera, ± 60 mm, then the nearest place with room"]
@@ -2304,6 +2472,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "899A0-47042", "source": "catalog"},
           "catalog_groups": ["899A0B"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["key-antenna-middle"],
           "missing": ["No photo of this number: drawn as its kind looks", "Its place: the drawing through a fitted camera, ± 60 mm, then the nearest place with room"]
@@ -2317,6 +2486,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "899A0-47030", "source": "catalog"},
           "catalog_groups": ["899A0A"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["key-antenna-rear"],
           "missing": ["No photo of this number: drawn as its kind looks", "Its place: the drawing through a fitted camera, ± 60 mm, then the nearest place with room"]
@@ -2330,6 +2500,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "89997-30070", "source": "catalog"},
           "catalog_groups": ["89997"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["key-antenna-outside"],
           "missing": ["No photo of this number: drawn as its kind looks", "Its place: the drawing through a fitted camera, ± 60 mm, then the nearest place with room"]
@@ -2351,6 +2522,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "86790-47060", "source": "catalog"},
           "catalog_groups": ["86790D"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "look": {"grade": "plain", "by": "builder", "photo": "by-number/86790-47060/a-1.jpg", "triangles": 2532, "why": "Right plate and hood, but the real hood is longer and slants"},
           "nodes": ["rear-camera"],
@@ -2369,6 +2541,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "8646C-47050", "source": "catalog"},
           "catalog_groups": ["8646C"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "look": {"grade": "plain", "by": "builder", "photo": "by-number/8646C-47050/a-1.jpg", "triangles": 1146, "why": "Right kind of case, but the funnel and side hooks are simpler"},
           "nodes": ["front-camera"],
@@ -2383,6 +2556,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "86464-48011", "source": "catalog"},
           "catalog_groups": ["86464A"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["front-camera-latch"],
           "missing": ["No photo of this number: drawn as its kind looks"]
@@ -2396,6 +2570,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "86401-47030", "source": "catalog"},
           "catalog_groups": ["86401"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["front-camera-heater"],
           "missing": ["No photo of this number: drawn as its kind looks"]
@@ -2409,6 +2584,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "86466-47050", "source": "catalog"},
           "catalog_groups": ["86466E"],
+          "place": {"basis": "neighbor", "to": "front-camera"},
           "accuracy": "rough",
           "nodes": ["front-camera-lid"],
           "missing": ["No photo of this number: drawn as its kind looks"]
@@ -2422,6 +2598,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "84746-47010", "source": "catalog"},
           "catalog_groups": ["84746A"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["tire-pressure-switch"],
           "missing": ["Its place: beside what the drawing shows it on, where the model has room. Its opening in the dashboard isn’t drawn"]
@@ -2444,6 +2621,7 @@
           "part_number": {"value": "86309-47050", "source": "catalog"},
           "catalog_groups": ["86309E"],
           "nodes": ["antenna", "antenna-fin"],
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["What the small fin in front of it is: it isn't in the catalog, and the car was a taxi"]
         },
@@ -2456,6 +2634,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "863C0-47030", "source": "catalog"},
           "catalog_groups": ["86300B"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["antenna-amplifier-right"],
           "missing": ["No photo of this number: drawn as its kind looks", "Its place: the drawing through a fitted camera, ± 60 mm, then the nearest place with room"]
@@ -2469,6 +2648,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "86300-47150", "source": "catalog"},
           "catalog_groups": ["86300C"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["antenna-amplifier-middle"],
           "missing": ["No photo of this number: drawn as its kind looks", "Its place: the drawing through a fitted camera, ± 60 mm, then the nearest place with room"]
@@ -2482,6 +2662,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "86396-47010", "source": "catalog"},
           "catalog_groups": ["86396"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["antenna-nut"],
           "missing": ["Its size"]
@@ -2495,6 +2676,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90980-04204", "source": "catalog"},
           "catalog_groups": ["86011R"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["radio-filter"],
           "missing": ["No photo of this number: drawn as its kind looks", "Its place: the drawing through a fitted camera, ± 60 mm, then the nearest place with room"]
@@ -2508,6 +2690,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "86101-47B40", "source": "catalog"},
           "catalog_groups": ["86101"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["antenna-cord"],
           "missing": ["Its way: the drawing through a fitted camera, ± 60 mm, and in between the shortest with room"]
@@ -2521,6 +2704,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "86101-47B90", "source": "catalog"},
           "catalog_groups": ["86101J"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["antenna-cord-roof"],
           "missing": ["Its way: the drawing through a fitted camera, ± 60 mm, and in between the shortest with room"]
@@ -2542,6 +2726,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "86510-48070", "source": "catalog"},
           "catalog_groups": ["86510"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "nodes": ["horn-high"],
           "removal": {"undo": ["horn-bolt"], "out": [0, 0, 0.08], "how": "Behind the front bumper. One bolt and a plug.", "source": "reasoning catalog-drawings"},
@@ -2556,6 +2741,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "86520-47010", "source": "catalog"},
           "catalog_groups": ["86520"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "nodes": ["horn-low"],
           "removal": {"undo": ["horn-bolt"], "out": [0, 0, 0.08], "how": "Behind the front bumper. One bolt and a plug.", "source": "reasoning catalog-drawings"},
@@ -2569,6 +2755,7 @@
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91671-A0816", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "horn-high"},
           "accuracy": "sized",
           "nodes": ["horn-bolt-1", "horn-bolt-2"],
           "fastener": {"thread": "M8x1.25", "length_mm": 16, "wrench_mm": 12, "source": "toyota-bolt-numbers catalog-drawings"},

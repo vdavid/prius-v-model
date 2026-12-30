@@ -37,22 +37,31 @@ One fact has one home. The others link to it, or name the part's id.
 - `fastener`: `{ thread: "M10x1.25", length_mm, wrench_mm, class, torque_nm, source, torque_source, why }`. Read [fasteners.md](fasteners.md) before you take a size from a number.
 - `material`, `color`: facts. `sizes`: named facts with a unit and a basis. `facts`: anything else.
 - `nodes`: the 3D nodes in this repo that show it. **A part counts as modeled only with a node of its own**, and never through a node that shows several parts. `accuracy`: the grade, `none` without nodes.
+- **`place`: how we know where it sits.** Every part with nodes has one: `{ "basis": "neighbor", "to": "front-caliper", "why": "…" }`. `why` names the note or the file that says so, when it isn't in `missing`. Write it with `go run ./cmd/parts place -set <part> -basis photo -why …`, or many at once with `-from`.
+    - A reason, best first: `published` (a document gives it), `scan`, `photo` (read off one, such as through a fitted camera), `drawing` (the catalog or a maker's drawing shows where), `neighbor` (it follows from the part named in `to`: a bolt in its hole, a clamp on its hose).
+    - No reason: `guess` (by eye), `room` (beside what the drawing has it on, where there was room), `unknown` (nobody wrote it down).
+    - **A neighbor is as sure as what it follows**: a clip on a cover that stands where there was room counts as `room`.
+    - Most were filled by script from older notes. **`unknown` there means that no note says it, so when you know, write it down.**
 - **Shape and place are counted apart.** `nodes` means that it's in the car, at its place. A part whose number has a shape in `factory/shapes.json`, and that has no `nodes` yet, counts as "shape only" in `status`. Never give it a node at a made-up place.
 - `replaces`: nodes of car-logger's rough model that this part should take over once it's modeled.
 - `catalog_groups`: the catalog's codes for this part. Only needed when the part number doesn't find them: for one entry that stands for a left and a right number, or when the number is unknown. `status` matches by them, or else by the part number within the assembly's `catalog_sections`.
-- `missing`: what to measure or look up to make it better.
+- `missing`: what's wrong or unknown, and what to measure or look up to make it better. A `rough` part has to say it.
 - `motion` and `removal`: below.
 
 ## Grades
 
-How true a part's 3D shape is, and what it takes to claim it. When in doubt, take the lower one. The place in the car isn't part of the grade: write doubts about it in `missing`.
+How true a part's 3D shape is, and what it takes to claim it. When in doubt, take the lower one. The place in the car isn't part of the grade: that has `place`, and doubts about it go into `missing`.
 
 - **`exact`**: within 0.5 mm all over. Everything follows from a standard, a maker's drawing, or measuring or scanning the real part. Bolts, bearings, plugs.
-- **`sized`**: its main sizes are `published` or `measured`, good to 1 mm, and they're enough to fix the shape. Details in between are within about 3 mm. A brake disc with a maker's diameter, thickness, and height.
+- **`sized`**: its main sizes are `published` or `measured`, good to 1 mm, and they're enough to fix the shape. Details in between are within about 3 mm. A brake disc with a maker's diameter, thickness, and height. **`check` refuses `sized` and `exact` without a `published`, `measured`, or `standard` size**: in the entry, as a `fastener`, or in `factory/shapes.json` for the same number.
 - **`shaped`**: the outline follows photos that were fitted together, or one published size plus photos. Within about 10 mm, less for small parts: 5% of its length.
 - **`rough`**: the right kind of thing, about the right size and place, by eye. It may be off by several centimeters or 20%.
 - **`show`**: nobody can check it, such as the inside of a sealed unit. It only explains how it works.
 - **`none`**: not modeled.
+
+## What `status` counts
+
+The catalog's named parts on this car, in five numbers that add up to all that are in the model: own shape at a place with a reason, place not written down, place guessed, place only where there was room, and no shape of their own. **The first one is the number to report.** A part of ours with fewer nodes than names shows only as many names as it has nodes. The others share its shape, such as a seat's foam and frame inside its skin.
 
 ## Motion
 

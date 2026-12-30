@@ -37,6 +37,7 @@
           },
           "facts": {"volume": {"value": 45, "unit": "l", "source": "toyota-uk-2020"}},
           "nodes": ["fuel-tank"],
+          "place": {"basis": "photo", "why": "assemblies/fuel/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its height: one number from a real tank settles it", "How much thinner it gets toward both ends"]
         },
@@ -50,6 +51,7 @@
           "part_number": {"value": "77001-47250", "source": "catalog"},
           "catalog_groups": [],
           "nodes": ["fuel-tank-breather"],
+          "place": {"basis": "neighbor", "to": "fuel-tank"},
           "accuracy": "rough",
           "missing": ["Its height above the tank"]
         },
@@ -64,6 +66,7 @@
           "catalog_groups": ["77651A", "77652A"],
           "removal": {"after": ["fuel-tank"], "out": [0, 0.05, 0], "how": "They’re glued on. New ones each time.", "source": "reasoning catalog-drawings"},
           "nodes": ["fuel-tank-pad-1", "fuel-tank-pad-2", "fuel-tank-pad-3", "fuel-tank-pad-4"],
+          "place": {"basis": "neighbor", "to": "fuel-tank"},
           "accuracy": "shaped"
         },
         {
@@ -83,6 +86,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["fuel-tank-band-left"],
+          "place": {"basis": "photo", "why": "assemblies/fuel/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Where its ends are bolted: ± 40 mm"]
         },
@@ -96,7 +100,9 @@
           "part_number": {"value": "77681-47030", "source": "catalog"},
           "catalog_groups": ["77682"],
           "nodes": ["fuel-tank-band-left-strip"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "fuel-tank-band-left"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-tank-band-left-bolt",
@@ -124,6 +130,7 @@
             }
           ],
           "nodes": ["fuel-tank-band-left-bolt-1", "fuel-tank-band-left-bolt-2"],
+          "place": {"basis": "neighbor", "to": "fuel-tank-band-left"},
           "accuracy": "sized"
         },
         {
@@ -143,6 +150,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["fuel-tank-band-right"],
+          "place": {"basis": "photo", "why": "assemblies/fuel/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Where its ends are bolted: ± 40 mm"]
         },
@@ -156,7 +164,9 @@
           "part_number": {"value": "77681-21010", "source": "catalog"},
           "catalog_groups": ["77681"],
           "nodes": ["fuel-tank-band-right-strip"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "fuel-tank-band-right"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-tank-band-right-bolt",
@@ -184,6 +194,7 @@
             }
           ],
           "nodes": ["fuel-tank-band-right-bolt-1", "fuel-tank-band-right-bolt-2"],
+          "place": {"basis": "neighbor", "to": "fuel-tank-band-right"},
           "accuracy": "sized"
         },
         {
@@ -204,6 +215,7 @@
           },
           "facts": {"same": {"value": "The same number is under the American Prius v, whose photos it’s built from", "source": "toyotapartsdeal"}},
           "nodes": ["fuel-tank-shield"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped"
         },
         {
@@ -225,7 +237,9 @@
             }
           ],
           "nodes": ["fuel-tank-shield-clip-1", "fuel-tank-shield-clip-2", "fuel-tank-shield-clip-3", "fuel-tank-shield-clip-4"],
-          "accuracy": "rough"
+          "place": {"basis": "photo", "why": "assemblies/fuel/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-tank-ring",
@@ -254,6 +268,7 @@
           },
           "sizes": {"opening": {"value": 128, "unit": "mm", "source": "fuel-tank-photos", "basis": "measured", "why": "± 8, from above, by the tank’s width"}},
           "nodes": ["fuel-tank-ring"],
+          "place": {"basis": "neighbor", "to": "fuel-tank"},
           "accuracy": "shaped"
         },
         {
@@ -267,7 +282,9 @@
           "catalog_groups": ["77169A"],
           "removal": {"after": ["fuel-pump-plate"], "out": [0, 0.1, 0], "how": "A new one each time.", "source": "reasoning catalog-drawings"},
           "nodes": ["fuel-tank-gasket"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "fuel-tank"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-pump-plate",
@@ -294,6 +311,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["fuel-pump-plate"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["A photo of this module: its inside follows a drawing"]
         },
@@ -311,6 +329,7 @@
           "part_number": {"value": "77024-47110", "source": "reasoning catalog-drawings"},
           "catalog_groups": [],
           "nodes": ["fuel-canister"],
+          "place": {"basis": "neighbor", "to": "fuel-pump-plate"},
           "accuracy": "show",
           "missing": ["Proof that it’s in there, and its size"]
         },
@@ -325,7 +344,9 @@
           "catalog_groups": [],
           "removal": {"after": ["fuel-pump-cup"], "out": [0, -0.1, 0], "source": "reasoning catalog-drawings"},
           "nodes": ["fuel-filter"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "fuel-pump-plate"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-pump",
@@ -338,6 +359,7 @@
           "catalog_groups": ["23220A"],
           "removal": {"after": ["fuel-pump-cup"], "out": [0, -0.12, 0], "source": "reasoning catalog-drawings"},
           "nodes": ["fuel-pump"],
+          "place": {"basis": "neighbor", "to": "fuel-pump-plate"},
           "accuracy": "rough",
           "missing": ["Its diameter from a maker"]
         },
@@ -352,7 +374,9 @@
           "catalog_groups": ["23225A"],
           "removal": {"after": ["fuel-pump"], "out": [0, -0.08, 0], "source": "reasoning catalog-drawings"},
           "nodes": ["fuel-pump-spacer"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "fuel-pump-plate"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-pump-o-ring",
@@ -364,7 +388,9 @@
           "part_number": {"value": "90301-08020", "source": "catalog-drawings"},
           "removal": {"after": ["fuel-pump-spacer"], "out": [0, -0.06, 0], "how": "A new one each time.", "source": "reasoning catalog-drawings"},
           "nodes": ["fuel-pump-o-ring"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "fuel-pump-plate"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-pressure-regulator",
@@ -377,7 +403,9 @@
           "catalog_groups": ["23280J"],
           "removal": {"after": ["fuel-pump-cup"], "out": [0.03, -0.06, -0.03], "source": "reasoning catalog-drawings"},
           "nodes": ["fuel-pressure-regulator"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "fuel-pump-plate"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-suction-support",
@@ -389,7 +417,9 @@
           "part_number": {"value": "77174-75010", "source": "catalog"},
           "catalog_groups": ["77174"],
           "nodes": ["fuel-suction-support"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "fuel-pump-plate"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-pump-cup",
@@ -402,7 +432,9 @@
           "catalog_groups": [],
           "removal": {"after": ["fuel-pump-plate"], "out": [0, -0.2, 0], "source": "reasoning catalog-drawings"},
           "nodes": ["fuel-pump-cup"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "fuel-pump-plate"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-level-sender",
@@ -415,7 +447,9 @@
           "catalog_groups": ["83320"],
           "removal": {"after": ["fuel-pump-plate"], "out": [0.06, 0, 0], "source": "reasoning catalog-drawings"},
           "nodes": ["fuel-level-sender"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "fuel-pump-plate"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-level-arm",
@@ -443,6 +477,7 @@
             }
           ],
           "nodes": ["fuel-level-arm"],
+          "place": {"basis": "neighbor", "to": "fuel-level-sender"},
           "accuracy": "rough",
           "missing": ["Its angles and the ohms at empty and full"]
         },
@@ -456,7 +491,9 @@
           "part_number": {"value": "77785-12010", "source": "catalog"},
           "catalog_groups": ["77785"],
           "nodes": ["fuel-pump-harness"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "fuel-pump-plate"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-filler-hose",
@@ -470,7 +507,9 @@
           "removal": {"undo": ["fuel-filler-hose-clamp"], "out": [0.05, -0.08, -0.02], "source": "reasoning catalog-drawings"},
           "sizes": {"inside": {"value": 38, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "Its clamp’s number has a 46, likely the hose’s outside"}},
           "nodes": ["fuel-filler-hose"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"]
         },
         {
           "id": "fuel-filler-hose-clamp",
@@ -482,7 +521,9 @@
           "part_number": {"value": "90460-46005", "source": "catalog"},
           "catalog_groups": ["77211B"],
           "nodes": ["fuel-filler-hose-clamp-1", "fuel-filler-hose-clamp-2"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "fuel-filler-hose"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-filler-pipe",
@@ -500,6 +541,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["fuel-filler-pipe"],
+          "place": {"basis": "guess", "why": "assemblies/fuel/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its way between the axle and the lid. A photo of a loose one would do"]
         },
@@ -514,7 +556,9 @@
           "catalog_groups": ["77226A"],
           "removal": {"after": ["fuel-breather-holder"], "out": [0.05, -0.2, -0.1], "source": "reasoning catalog-drawings"},
           "nodes": ["fuel-breather-thin"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-canister-hose",
@@ -527,7 +571,9 @@
           "catalog_groups": ["77754B"],
           "removal": {"out": [0, 0.08, 0], "source": "reasoning catalog-drawings"},
           "nodes": ["fuel-canister-hose"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-breather-clamp",
@@ -538,7 +584,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
           "part_number": {"value": "90460-22002", "source": "catalog-drawings"},
           "nodes": ["fuel-breather-clamp"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-cap",
@@ -561,6 +609,7 @@
           ],
           "removal": {"out": [0.12, 0.03, 0], "how": "Slowly: the tank may be under pressure. It stays on its cord.", "source": "om-eu"},
           "nodes": ["fuel-cap"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped"
         },
         {
@@ -573,7 +622,9 @@
           "part_number": {"value": "77316-75020", "source": "catalog"},
           "catalog_groups": ["77316"],
           "nodes": ["fuel-cap-gasket"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "fuel-cap"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-cap-tether",
@@ -585,7 +636,9 @@
           "part_number": {"value": "77300-48020", "source": "catalog"},
           "catalog_groups": [],
           "nodes": ["fuel-cap-tether"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-filler-shield",
@@ -598,7 +651,9 @@
           "catalog_groups": ["77291A"],
           "removal": {"after": ["fuel-cap"], "undo": ["fuel-filler-shield-ring"], "out": [0.1, 0.03, 0], "source": "reasoning catalog-drawings"},
           "nodes": ["fuel-filler-shield"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-filler-shield-ring",
@@ -610,7 +665,9 @@
           "part_number": {"value": "77391-12020", "source": "catalog"},
           "catalog_groups": ["77391", "77391A"],
           "nodes": ["fuel-filler-shield-ring-1", "fuel-filler-shield-ring-2"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "fuel-filler-shield"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-filler-clamp",
@@ -622,7 +679,9 @@
           "part_number": {"value": "77281-72010", "source": "catalog"},
           "catalog_groups": ["77281A"],
           "nodes": ["fuel-filler-clamp"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-breather-holder",
@@ -634,7 +693,9 @@
           "part_number": {"value": "77229-12070", "source": "catalog"},
           "catalog_groups": ["77229C", "77229E"],
           "nodes": ["fuel-breather-holder"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-filler-support-lower",
@@ -646,7 +707,9 @@
           "part_number": {"value": "77217-47120", "source": "catalog"},
           "catalog_groups": ["77217A"],
           "nodes": ["fuel-filler-support-lower"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-filler-support-upper",
@@ -658,7 +721,9 @@
           "part_number": {"value": "77218-47060", "source": "catalog"},
           "catalog_groups": ["77218A"],
           "nodes": ["fuel-filler-support-upper"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-filler-protector",
@@ -671,7 +736,9 @@
           "catalog_groups": ["77277R"],
           "removal": {"out": [0.02, -0.05, 0.15], "source": "reasoning catalog-drawings"},
           "nodes": ["fuel-filler-protector"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-tank-tube",
@@ -684,7 +751,9 @@
           "catalog_groups": ["77209F"],
           "removal": {"after": ["fuel-tube-clip"], "out": [0, 0.1, 0], "how": "Let the pressure off first.", "source": "reasoning catalog-drawings"},
           "nodes": ["fuel-tank-tube"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-tank-tube-lock",
@@ -696,7 +765,9 @@
           "part_number": {"value": "77209-47110", "source": "catalog"},
           "catalog_groups": [],
           "nodes": ["fuel-tank-tube-lock"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-tube-clip",
@@ -709,6 +780,7 @@
           "catalog_groups": ["77241W"],
           "removal": {"out": [0, 0.06, 0], "how": "Pull it up, then the tube off.", "source": "reasoning catalog-drawings"},
           "nodes": ["fuel-tube-clip"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["The catalog ends it in 2021-07 and has it for this car’s time"]
         },
@@ -723,7 +795,9 @@
           "catalog_groups": ["77026A"],
           "removal": {"out": [0, 0.1, 0], "source": "reasoning catalog-drawings"},
           "nodes": ["fuel-tank-vapor-tube"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-main-line",
@@ -736,6 +810,7 @@
           "catalog_groups": ["77251B"],
           "removal": {"after": ["fuel-tank-tube-lock", "fuel-line-holder"], "out": [0, -0.1, 0], "source": "reasoning catalog-drawings"},
           "nodes": ["fuel-main-line"],
+          "place": {"basis": "photo", "why": "assemblies/fuel/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its way up behind the engine"]
         },
@@ -750,6 +825,7 @@
           "catalog_groups": ["77261D"],
           "removal": {"after": ["fuel-line-holder"], "out": [0, -0.1, 0], "source": "reasoning catalog-drawings"},
           "nodes": ["fuel-vapor-line"],
+          "place": {"basis": "photo", "why": "assemblies/fuel/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its way up behind the engine"]
         },
@@ -763,6 +839,7 @@
           "part_number": {"value": "77298-52070", "source": "catalog"},
           "catalog_groups": ["77298B"],
           "nodes": ["fuel-line-holder-1", "fuel-line-holder-2", "fuel-line-holder-3"],
+          "place": {"basis": "photo", "why": "assemblies/fuel/CLAUDE.md"},
           "accuracy": "shaped"
         },
         {
@@ -775,7 +852,9 @@
           "part_number": {"value": "77298-68010", "source": "catalog"},
           "catalog_groups": ["77298C"],
           "nodes": ["fuel-line-holder-front"],
-          "accuracy": "rough"
+          "place": {"basis": "photo", "why": "assemblies/fuel/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-line-holder-rear",
@@ -787,7 +866,9 @@
           "part_number": {"value": "77298-12120", "source": "catalog"},
           "catalog_groups": ["77298A"],
           "nodes": ["fuel-line-holder-rear"],
-          "accuracy": "rough"
+          "place": {"basis": "photo", "why": "assemblies/fuel/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-line-holder-bay",
@@ -799,7 +880,9 @@
           "part_number": {"value": "77286-12120", "source": "catalog"},
           "catalog_groups": ["77286D"],
           "nodes": ["fuel-line-holder-bay-1", "fuel-line-holder-bay-2"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-lid-lever",
@@ -820,6 +903,7 @@
             }
           ],
           "nodes": ["fuel-lid-lever"],
+          "place": {"basis": "guess", "why": "assemblies/fuel/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its place: ± 100 mm"]
         },
@@ -842,7 +926,9 @@
             }
           ],
           "nodes": ["fuel-lid-pin"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "fuel-lid"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-lid-retainer",
@@ -854,7 +940,9 @@
           "part_number": {"value": "77377-75010", "source": "catalog"},
           "catalog_groups": ["77377"],
           "nodes": ["fuel-lid-retainer"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-lid-cable",
@@ -866,6 +954,7 @@
           "part_number": {"value": "77035-47081", "source": "catalog"},
           "catalog_groups": ["77035"],
           "nodes": ["fuel-lid-cable"],
+          "place": {"basis": "guess", "why": "assemblies/fuel/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its way inside the car"]
         }

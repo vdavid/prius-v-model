@@ -55,6 +55,7 @@
             "place": {"value": "In the center console, between the front seats", "source": "toyota-eu-2012", "basis": "published"}
           },
           "nodes": ["battery"],
+          "place": {"basis": "photo", "why": "assemblies/hybrid-battery/CLAUDE.md"},
           "accuracy": "shaped",
           "look": {
             "grade": "plain",
@@ -138,6 +139,7 @@
             "cell-8-6",
             "cell-8-7"
           ],
+          "place": {"basis": "neighbor", "to": "hybrid-battery-pack"},
           "accuracy": "shaped",
           "look": {"without": {"bolt": "held by the frames", "casting": "a drawn can", "plug": "terminals only", "sticker": "no photo of a bare cell"}},
           "missing": ["A photo of a bare cell: its lid, terminals, and vent are guessed", "Which block sits where"]
@@ -151,6 +153,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G3834-48010", "source": "catalog"},
           "nodes": ["service-plug"],
+          "place": {"basis": "neighbor", "to": "hybrid-battery-pack"},
           "accuracy": "rough",
           "look": {
             "grade": "plain",
@@ -172,6 +175,7 @@
           "quantity": {"value": 1, "source": "reasoning", "why": "One of each, from what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["service-plug-handle"],
+          "place": {"basis": "neighbor", "to": "service-plug"},
           "accuracy": "rough",
           "look": {
             "grade": "plain",
@@ -203,7 +207,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G92Z0-47030", "source": "catalog"},
           "nodes": ["relays"],
+          "place": {"basis": "neighbor", "to": "hybrid-battery-pack"},
           "accuracy": "rough",
+          "missing": ["Its sizes: none is written down"],
           "look": {
             "grade": "plain",
             "by": "review",
@@ -223,7 +229,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "89806-47010", "source": "catalog"},
           "nodes": ["ecu"],
+          "place": {"basis": "neighbor", "to": "hybrid-battery-pack"},
           "accuracy": "rough",
+          "missing": ["Its sizes: none is written down"],
           "look": {
             "grade": "plain",
             "by": "review",
@@ -242,6 +250,7 @@
           "quantity": {"value": 3, "source": "reasoning", "why": "A guess: other Toyota batteries of the time have three"},
           "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that the catalog fits to this car"},
           "nodes": ["temperature-sensors"],
+          "place": {"basis": "neighbor", "to": "hybrid-battery-pack"},
           "accuracy": "rough",
           "missing": ["How many there are, where, and what they look like"]
         },
@@ -254,6 +263,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G92X2-47031", "source": "catalog"},
           "nodes": ["wiring"],
+          "place": {"basis": "neighbor", "to": "hybrid-battery-pack"},
           "accuracy": "rough",
           "look": {
             "grade": "plain",
@@ -275,6 +285,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G920Q-47030", "source": "catalog"},
           "nodes": ["case-front"],
+          "place": {"basis": "neighbor", "to": "hybrid-battery-pack"},
           "accuracy": "shaped",
           "look": {
             "grade": "plain",
@@ -294,6 +305,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "One in the catalog’s drawing"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G920R-47010", "source": "catalog"},
+          "place": {"basis": "neighbor", "to": "hybrid-battery-pack"},
           "accuracy": "shaped",
           "nodes": ["case-nose-right"]
         },
@@ -305,6 +317,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "One in the catalog’s drawing"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G92Q7-47010", "source": "catalog"},
+          "place": {"basis": "neighbor", "to": "hybrid-battery-pack"},
           "accuracy": "rough",
           "nodes": ["plug-cover"],
           "missing": ["A photo: only the catalog’s drawing shows it"],
@@ -318,6 +331,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "One in the catalog’s drawing"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G92N2-47020", "source": "catalog"},
+          "place": {"basis": "neighbor", "to": "hybrid-battery-pack"},
           "accuracy": "shaped",
           "nodes": ["case-nose-left"],
           "look": {"without": {"molding": "pressed steel, by the photos", "ribs": "steps in the sheet stand for them"}}
@@ -330,6 +344,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "One in the catalog’s drawing"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G92PA-47010", "source": "catalog"},
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "nodes": ["battery-guide-front"],
           "missing": ["Its place below the floor is read off a dashed line"],
@@ -343,6 +358,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "One in the catalog’s drawing"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G92PB-47010", "source": "catalog"},
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "nodes": ["battery-guide-rear"],
           "missing": ["Its place below the floor is read off a dashed line"],
@@ -356,6 +372,7 @@
           "quantity": {"value": 1, "source": "reasoning", "why": "One of each, from what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G9230-47060", "source": "catalog"},
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["battery-blower"],
           "missing": ["Its size and exact place"]
@@ -368,6 +385,7 @@
           "quantity": {"value": 1, "source": "reasoning", "why": "One wheel, one motor"},
           "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that the catalog fits to this car"},
           "nodes": ["battery-blower-motor"],
+          "place": {"basis": "neighbor", "to": "battery-blower"},
           "accuracy": "rough",
           "missing": ["A photo of it"],
           "look": {"without": {"casting": "a drawn steel can", "plug": "its wires go through the housing", "sticker": "hidden in the hub"}}
@@ -380,6 +398,7 @@
           "quantity": {"value": 1, "source": "photos", "why": "Seen in a film of the job"},
           "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that the catalog fits to this car"},
           "nodes": ["battery-blower-wheel"],
+          "place": {"basis": "neighbor", "to": "battery-blower-motor"},
           "accuracy": "rough",
           "motion": [
             {
@@ -407,6 +426,7 @@
           "quantity": {"value": 1, "source": "reasoning", "why": "One of each, from what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G923B-47020", "source": "catalog"},
+          "place": {"basis": "neighbor", "to": "battery-blower", "why": "assemblies/battery-cooling/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["battery-blower-bracket"],
           "missing": ["Its feet: what they stand on isn’t in any photo"]
@@ -419,6 +439,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "One in the catalog’s drawing"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G92D1-47050", "source": "catalog"},
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["battery-intake-duct-1"],
           "missing": ["Sizes: the drawing gives its shape, a film its look"],
@@ -432,6 +453,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "One in the catalog’s drawing"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G92D2-47050", "source": "catalog"},
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["battery-intake-duct-2"],
           "missing": ["Its way under the seat’s rail"]
@@ -445,6 +467,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G92D4-47030", "source": "catalog"},
           "nodes": ["duct-right"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["How low its foot reaches"]
         },
@@ -457,6 +480,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G92F1-47020", "source": "catalog"},
           "nodes": ["duct-left"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "look": {
             "grade": "plain",

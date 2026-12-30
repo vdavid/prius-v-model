@@ -22,6 +22,7 @@
             "hex": {"value": 14, "unit": "mm", "source": "denso-plug", "basis": "published"}
           },
           "facts": {"gap": {"value": 1.1, "unit": "mm", "source": "denso-plug rm-spark-plugs", "basis": "published"}},
+          "place": {"basis": "photo", "why": "assemblies/spark-plug-area/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": [
             "Overall length and the insulator’s diameter: measured off a picture of the NGK plug with the same thread",
@@ -58,6 +59,7 @@
           "quantity": {"value": 4, "source": "toyota-uk-2020 reasoning", "why": "One per cylinder"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90919-02258", "source": "catalog"},
+          "place": {"basis": "photo", "why": "assemblies/spark-plug-area/CLAUDE.md"},
           "accuracy": "shaped",
           "motion": [
             {
@@ -110,6 +112,7 @@
             "torque_source": "rm-spark-plugs",
             "why": "Read from the number, which the drawing shows. The pitch is Toyota’s only one for M6"
           },
+          "place": {"basis": "neighbor", "to": "ignition-coil"},
           "accuracy": "sized",
           "nodes": ["ignition-coil-bolt-1", "ignition-coil-bolt-2", "ignition-coil-bolt-3", "ignition-coil-bolt-4"],
           "motion": [
@@ -136,6 +139,7 @@
           "parent": "spark-plug-area",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "this-car", "why": "Seen on the car"},
+          "place": {"basis": "photo", "why": "assemblies/spark-plug-area/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its underside, and the three rubber cushions"],
           "removal": {
@@ -162,6 +166,7 @@
           "part_number": {"value": "11291-37060", "source": "catalog"},
           "catalog_groups": ["11291B"],
           "nodes": ["engine-cover-badge"],
+          "place": {"basis": "neighbor", "to": "engine-cover", "why": "assemblies/spark-plug-area/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["The plate's size, measured: its height is by the photo's proportions", "The emblem's own number"]
         },
@@ -190,6 +195,7 @@
             }
           ],
           "nodes": ["engine-cover-stud-1", "engine-cover-stud-2", "engine-cover-stud-3"],
+          "place": {"basis": "neighbor", "to": "engine-cover"},
           "accuracy": "rough",
           "missing": ["Its sizes"]
         },
@@ -203,7 +209,9 @@
           "part_number": {"value": "90480-07008", "source": "catalog"},
           "catalog_groups": ["11212A"],
           "nodes": ["engine-cover-cushion-1", "engine-cover-cushion-2", "engine-cover-cushion-3"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "engine-cover"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         }
       ]
     },
@@ -238,6 +246,7 @@
               "why": "In NHTSA’s photo of a 2013 Prius v from below, which has the older filter in the same place"
             }
           },
+          "place": {"basis": "photo", "why": "assemblies/oil/CLAUDE.md"},
           "accuracy": "sized",
           "motion": [
             {
@@ -275,6 +284,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "It comes with the screw-on filter, from 2017-09"},
           "part_number": {"value": "90904-04006", "source": "catalog"},
           "facts": {"thread": {"value": "3/4\"-16 UNF", "source": "biltema-oil-filter", "basis": "published", "why": "The filter’s"}},
+          "place": {"basis": "neighbor", "to": "oil-filter"},
           "accuracy": "shaped",
           "nodes": ["oil-filter-union"],
           "missing": ["Its length"]
@@ -286,6 +296,7 @@
           "parent": "oil-and-filter",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "toyotaepc", "why": "The lookup by chassis number names it"},
+          "place": {"basis": "photo", "why": "assemblies/oil/CLAUDE.md"},
           "accuracy": "rough",
           "catalog_groups": ["15609"],
           "note": "Four bolts hold it.",
@@ -301,6 +312,7 @@
           "quantity": {"value": 4, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91551-F0835", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "oil-filter-bracket"},
           "accuracy": "sized",
           "nodes": ["oil-filter-bracket-bolt-1", "oil-filter-bracket-bolt-2", "oil-filter-bracket-bolt-3", "oil-filter-bracket-bolt-4"],
           "fastener": {"thread": "M8x1.25", "length_mm": 35, "wrench_mm": 12, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -324,6 +336,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "96723-24020", "source": "catalog"},
           "catalog_groups": ["15609H"],
+          "place": {"basis": "neighbor", "to": "oil-filter-bracket"},
           "accuracy": "rough",
           "nodes": ["oil-filter-bracket-rings"],
           "missing": ["Both are one node"]
@@ -337,7 +350,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90341-20002", "source": "catalog"},
           "catalog_groups": ["15609D"],
+          "place": {"basis": "neighbor", "to": "oil-filter-bracket"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "nodes": ["oil-filter-bracket-plug-1", "oil-filter-bracket-plug-2"]
         },
         {
@@ -356,6 +371,7 @@
             "torque_source": "rm-oil",
             "why": "M12 from the number. 1.25 is Toyota’s usual pitch for M12, and not confirmed for this plug"
           },
+          "place": {"basis": "neighbor", "to": "oil-pan", "why": "assemblies/oil/CLAUDE.md"},
           "accuracy": "shaped",
           "motion": [
             {
@@ -381,6 +397,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90430-12031", "source": "catalog"},
+          "place": {"basis": "unknown"},
           "accuracy": "sized",
           "nodes": ["oil-drain-gasket"],
           "sizes": {
@@ -397,6 +414,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "15301-37010", "source": "catalog"},
+          "place": {"basis": "scan", "why": "assemblies/oil/CLAUDE.md"},
           "accuracy": "shaped",
           "motion": [
             {
@@ -425,6 +443,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "11409-37010", "source": "catalog"},
+          "place": {"basis": "guess", "why": "assemblies/oil/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["oil-dipstick-tube"],
           "missing": ["Its way: only the handle’s place is measured. The bends are by photos of used ones, and where it enters the engine is a guess"],
@@ -438,6 +457,7 @@
           "quantity": {"value": 2, "source": "engine-bay-photos"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91551-80616", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "oil-dipstick-tube"},
           "accuracy": "sized",
           "nodes": ["oil-dipstick-tube-bolt-1", "oil-dipstick-tube-bolt-2"],
           "fastener": {"thread": "M6x1.0", "length_mm": 16, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -473,6 +493,7 @@
               "why": "The CAD counts the rim's bent edge. 12102-37010 is the same number in both cars"
             }
           },
+          "place": {"basis": "neighbor", "to": "cylinder-block-casting", "why": "assemblies/engine-core/CLAUDE.md"},
           "accuracy": "shaped",
           "nodes": ["oil-pan"],
           "missing": ["Bolt holes, the drain plug’s seat, and the small pressed fields"]
@@ -487,7 +508,9 @@
           "part_number": {"value": "96741-19005", "source": "catalog"},
           "catalog_groups": ["15301A"],
           "nodes": ["oil-dipstick-ring"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "oil-dipstick"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "oil-dipstick-tube-ring",
@@ -499,7 +522,9 @@
           "part_number": {"value": "96721-19010", "source": "catalog"},
           "catalog_groups": ["11452B"],
           "nodes": ["oil-dipstick-tube-ring"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "oil-dipstick-tube"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         }
       ]
     },
@@ -517,6 +542,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "toyotaepc this-car", "why": "The lookup says so. This car’s own was replaced in 2023, by an unknown maker"},
           "part_number": {"value": "16400-37290", "source": "catalog"},
+          "place": {"basis": "photo"},
           "accuracy": "shaped",
           "missing": ["Its height: ± 50 mm. Along and across the car it’s ± 12, by a photo from below"],
           "nodes": ["radiator"],
@@ -548,6 +574,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "16417-21280", "source": "catalog"},
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "motion": [
             {
@@ -573,6 +600,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "toyotaepc", "why": "The lookup says one, and the catalog marks it for one kind of label on the old radiator"},
           "part_number": {"value": "16711-37040", "source": "catalog"},
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "nodes": ["radiator-fan-shroud"],
           "sizes": {"fan_opening": {"value": 304, "unit": "mm", "source": "engine-bay-photos", "basis": "estimated", "why": "From one photo, scaled by the radiator’s width. ± 8"}},
@@ -588,7 +616,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "16712-37050", "source": "catalog"},
           "catalog_groups": ["16712"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "nodes": ["radiator-top-bar"],
           "removal": {"undo": ["radiator-hanger-bolt"], "out": [0, 0.15, 0.05], "how": "After the cover over it.", "source": "reasoning catalog-drawings"}
         },
@@ -600,6 +630,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "16361-37010", "source": "catalog"},
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "missing": ["How many blades it has, and which way it turns"],
           "motion": [
@@ -630,7 +661,9 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "16363-37050", "source": "catalog"},
+          "place": {"basis": "neighbor", "to": "radiator"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "catalog_groups": ["16363"],
           "nodes": ["radiator-fan-motor-1"],
           "removal": {"after": ["radiator-fan-1"], "undo": ["radiator-fan-motor-screw"], "out": [0, 0, -0.1], "how": "Unplug it.", "source": "reasoning catalog-drawings"}
@@ -643,6 +676,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "16361-37020", "source": "catalog"},
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "missing": ["How many blades it has, and which way it turns"],
           "motion": [
@@ -673,7 +707,9 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "16363-37020", "source": "catalog"},
+          "place": {"basis": "neighbor", "to": "radiator"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "catalog_groups": ["16363A"],
           "nodes": ["radiator-fan-motor-2"],
           "removal": {"after": ["radiator-fan-2"], "undo": ["radiator-fan-motor-screw"], "out": [0, 0, -0.1], "how": "Unplug it.", "source": "reasoning catalog-drawings"}
@@ -686,6 +722,7 @@
           "quantity": {"value": 6, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "93560-14012", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "radiator-fan-motor-1"},
           "accuracy": "rough",
           "nodes": [
             "radiator-fan-motor-screw-1",
@@ -723,6 +760,7 @@
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "94151-80600", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "radiator-fan-1"},
           "accuracy": "sized",
           "nodes": ["radiator-fan-nut-1", "radiator-fan-nut-2"],
           "fastener": {"thread": "M6x1.0", "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -746,6 +784,7 @@
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["16533D", "16534A"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["radiator-hanger-right", "radiator-hanger-left"],
           "missing": ["Numbers 16533-28051 and 16534-37010. Drawn by eye"]
@@ -758,6 +797,7 @@
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91673-A0820", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "radiator"},
           "accuracy": "sized",
           "nodes": ["radiator-hanger-bolt-1", "radiator-hanger-bolt-2"],
           "fastener": {"thread": "M8x1.25", "length_mm": 20, "wrench_mm": 12, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -781,7 +821,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "16523-21050", "source": "catalog"},
           "catalog_groups": ["16523A"],
+          "place": {"basis": "neighbor", "to": "radiator"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "nodes": ["radiator-cushion-upper-right", "radiator-cushion-upper-left"]
         },
         {
@@ -793,7 +835,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "16535-20030", "source": "catalog"},
           "catalog_groups": ["16535"],
+          "place": {"basis": "neighbor", "to": "radiator"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "nodes": ["radiator-cushion-lower-right", "radiator-cushion-lower-left"]
         },
         {
@@ -805,6 +849,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "16480-28080", "source": "catalog"},
           "color": {"value": "pink coolant in a see-through white tank", "source": "this-car"},
+          "place": {"basis": "photo", "why": "assemblies/cooling/CLAUDE.md"},
           "accuracy": "shaped",
           "nodes": ["coolant-tank", "coolant-in-tank"],
           "sizes": {
@@ -828,6 +873,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "16475-28140", "source": "catalog"},
+          "place": {"basis": "photo", "why": "assemblies/cooling/CLAUDE.md"},
           "accuracy": "shaped",
           "nodes": ["coolant-tank-cap"],
           "sizes": {"diameter": {"value": 46, "unit": "mm", "source": "scan-prius-under-bonnet", "basis": "measured", "why": "The hybrid tank has the same cap"}},
@@ -852,6 +898,7 @@
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91673-80616", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "coolant-tank"},
           "accuracy": "sized",
           "nodes": ["coolant-tank-bolt-1", "coolant-tank-bolt-2"],
           "fastener": {"thread": "M6x1.0", "length_mm": 16, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -874,6 +921,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "16571-37140", "source": "catalog"},
+          "place": {"basis": "photo"},
           "accuracy": "shaped",
           "motion": [{"id": "radiator-hose-1-flex", "node": "radiator-hose-1", "joint": "flex", "to": "radiator", "also_to": "radiator-pipe"}],
           "nodes": ["radiator-hose-1"],
@@ -894,6 +942,7 @@
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "96136-44301", "source": "catalog"},
+          "place": {"basis": "neighbor", "to": "radiator-hose-1"},
           "accuracy": "rough",
           "nodes": ["radiator-hose-1-clamp-1", "radiator-hose-1-clamp-2"],
           "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
@@ -906,6 +955,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "16572-37120", "source": "catalog"},
+          "place": {"basis": "photo"},
           "accuracy": "shaped",
           "motion": [{"id": "radiator-hose-2-flex", "node": "radiator-hose-2", "joint": "flex", "to": "radiator", "also_to": "water-inlet-with-thermostat"}],
           "nodes": ["radiator-hose-2"],
@@ -926,6 +976,7 @@
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "96136-44301", "source": "catalog"},
+          "place": {"basis": "neighbor", "to": "radiator-hose-2"},
           "accuracy": "rough",
           "nodes": ["radiator-hose-2-clamp-1", "radiator-hose-2-clamp-2"],
           "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
@@ -938,6 +989,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "16573-37050", "source": "catalog"},
+          "place": {"basis": "photo"},
           "accuracy": "shaped",
           "motion": [{"id": "radiator-hose-3-flex", "node": "radiator-hose-3", "joint": "flex", "to": "cylinder-head-casting", "also_to": "radiator-pipe"}],
           "nodes": ["radiator-hose-3"],
@@ -958,6 +1010,7 @@
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "96136-43901", "source": "catalog"},
+          "place": {"basis": "neighbor", "to": "radiator-hose-3"},
           "accuracy": "rough",
           "nodes": ["radiator-hose-3-clamp-1", "radiator-hose-3-clamp-2"],
           "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
@@ -970,6 +1023,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "16577-37020", "source": "catalog"},
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "nodes": ["coolant-pipe"],
           "missing": ["Its way: only its two ends and its shape in the drawing are known"],
@@ -989,6 +1043,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91671-A0816", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "radiator-pipe"},
           "accuracy": "sized",
           "nodes": ["coolant-pipe-bolt"],
           "fastener": {"thread": "M8x1.25", "length_mm": 16, "wrench_mm": 12, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -1011,6 +1066,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91671-A0816", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "radiator-pipe"},
           "accuracy": "sized",
           "nodes": ["coolant-pipe-top-bolt"],
           "fastener": {"thread": "M8x1.25", "length_mm": 16, "wrench_mm": 12, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -1033,6 +1089,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "16264-37170", "source": "catalog"},
+          "place": {"basis": "photo"},
           "accuracy": "shaped",
           "nodes": ["coolant-tank-hose-upper"],
           "sizes": {"outer": {"value": 22, "unit": "mm", "source": "engine-bay-photos", "basis": "fitted"}},
@@ -1053,6 +1110,7 @@
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "96136-42101", "source": "catalog"},
+          "place": {"basis": "neighbor", "to": "coolant-tank-hose-upper"},
           "accuracy": "rough",
           "nodes": ["coolant-tank-hose-upper-clamp-1", "coolant-tank-hose-upper-clamp-2"],
           "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
@@ -1066,6 +1124,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "16261-37170", "source": "catalog"},
           "catalog_groups": ["16261G"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["coolant-tank-hose-lower"],
           "sizes": {"outer": {"value": 24, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp’s number, less the clamp"}},
@@ -1086,6 +1145,7 @@
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "96136-42501", "source": "catalog"},
+          "place": {"basis": "neighbor", "to": "coolant-tank-hose-lower"},
           "accuracy": "rough",
           "nodes": ["coolant-tank-hose-lower-clamp-1", "coolant-tank-hose-lower-clamp-2"],
           "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
@@ -1098,6 +1158,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "16281-37030", "source": "catalog"},
+          "place": {"basis": "photo"},
           "accuracy": "shaped",
           "nodes": ["coolant-bleed-hose-long"],
           "sizes": {"outer": {"value": 19, "unit": "mm", "source": "engine-bay-photos", "basis": "fitted"}},
@@ -1118,6 +1179,7 @@
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "96136-41901", "source": "catalog"},
+          "place": {"basis": "neighbor", "to": "coolant-bleed-hose-long"},
           "accuracy": "rough",
           "nodes": ["coolant-bleed-hose-long-clamp-1", "coolant-bleed-hose-long-clamp-2"],
           "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
@@ -1131,6 +1193,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "16267-37110", "source": "catalog"},
           "catalog_groups": ["16267K"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["coolant-bleed-hose-radiator"],
           "sizes": {"outer": {"value": 16, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp’s number, less the clamp"}},
@@ -1151,6 +1214,7 @@
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "96136-41901", "source": "catalog"},
+          "place": {"basis": "neighbor", "to": "coolant-bleed-hose-radiator"},
           "accuracy": "rough",
           "nodes": ["coolant-bleed-hose-radiator-clamp-1", "coolant-bleed-hose-radiator-clamp-2"],
           "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
@@ -1162,6 +1226,7 @@
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["coolant-tee"],
           "missing": ["It’s part of the hose 16264-37170 in the drawing"]
@@ -1175,6 +1240,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "16581-37140", "source": "catalog"},
           "catalog_groups": ["16581"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "nodes": ["coolant-clip"],
           "missing": ["Its foot, below what the photo shows"]
@@ -1187,6 +1253,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91551-80616", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "coolant-clip"},
           "accuracy": "sized",
           "nodes": ["coolant-clip-bolt"],
           "fastener": {"thread": "M6x1.0", "length_mm": 16, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -1211,6 +1278,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "16267-37050", "source": "catalog"},
           "catalog_groups": ["16267"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["coolant-hose-egr"],
           "sizes": {"outer": {"value": 27, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp’s number, less the clamp"}},
@@ -1231,6 +1299,7 @@
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "96136-42501", "source": "catalog"},
+          "place": {"basis": "neighbor", "to": "coolant-hose-egr"},
           "accuracy": "rough",
           "nodes": ["coolant-hose-egr-clamp-1", "coolant-hose-egr-clamp-2"],
           "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
@@ -1243,6 +1312,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "161A0-29015", "source": "catalog"},
+          "place": {"basis": "guess", "why": "assemblies/cooling/CLAUDE.md"},
           "accuracy": "rough",
           "catalog_groups": ["16100"],
           "nodes": ["water-pump"],
@@ -1261,6 +1331,7 @@
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "ws-autoteile", "why": "febi: a plastic impeller with 8 vanes"},
+          "place": {"basis": "neighbor", "to": "water-pump"},
           "accuracy": "show",
           "nodes": ["water-pump-impeller"],
           "motion": [
@@ -1282,7 +1353,9 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "16271-37020", "source": "catalog"},
+          "place": {"basis": "neighbor", "to": "water-pump"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "nodes": ["water-pump-gasket"]
         },
         {
@@ -1293,6 +1366,7 @@
           "quantity": {"value": 3, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91551-80830", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "water-pump"},
           "accuracy": "sized",
           "nodes": ["water-pump-bolt-1", "water-pump-bolt-2", "water-pump-bolt-3"],
           "fastener": {"thread": "M8x1.25", "length_mm": 30, "wrench_mm": 12, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -1315,6 +1389,7 @@
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91551-F0855", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "water-pump"},
           "accuracy": "sized",
           "nodes": ["water-pump-long-bolt-1", "water-pump-long-bolt-2"],
           "fastener": {"thread": "M8x1.25", "length_mm": 55, "wrench_mm": 12, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -1338,6 +1413,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "16031-37010", "source": "catalog"},
+          "place": {"basis": "guess", "why": "assemblies/cooling/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Where it sits: ± 25 mm"],
           "note": "The catalog sells the thermostat only with its housing.",
@@ -1358,7 +1434,9 @@
           "parent": "engine-coolant-system",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "engine-bay-photos", "why": "One looks into it in photos of a used housing"},
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"],
           "nodes": ["thermostat-valve"],
           "sizes": {"diameter": {"value": 36, "unit": "mm", "source": "ws-autoteile", "basis": "published", "why": "By febi"}},
           "motion": [
@@ -1388,7 +1466,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "16326-37020", "source": "catalog"},
           "catalog_groups": ["16326"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "nodes": ["water-inlet-gasket"]
         },
         {
@@ -1399,6 +1479,7 @@
           "quantity": {"value": 3, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91551-80620", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "water-inlet-with-thermostat"},
           "accuracy": "sized",
           "nodes": ["water-inlet-bolt-1", "water-inlet-bolt-2", "water-inlet-bolt-3"],
           "fastener": {"thread": "M6x1.0", "length_mm": 20, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -1424,6 +1505,7 @@
           "part_number": {"value": "16261-37081", "source": "catalog"},
           "catalog_groups": ["16261"],
           "nodes": ["throttle-water-hose-1"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": [
             "Its way: found by route.mjs. Its nozzles are closed in our model, so no coolant runs through it",
@@ -1440,7 +1522,9 @@
           "part_number": {"value": "96137-41501", "source": "catalog"},
           "catalog_groups": ["16261A"],
           "nodes": ["throttle-water-hose-1-clamp-1", "throttle-water-hose-1-clamp-2"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "throttle-water-hose-1"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "throttle-water-hose-2",
@@ -1452,6 +1536,7 @@
           "part_number": {"value": "16264-37050", "source": "catalog"},
           "catalog_groups": ["16264"],
           "nodes": ["throttle-water-hose-2"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its way: found by route.mjs"]
         },
@@ -1465,7 +1550,9 @@
           "part_number": {"value": "96137-41501", "source": "catalog"},
           "catalog_groups": ["16264A"],
           "nodes": ["throttle-water-hose-2-clamp-1", "throttle-water-hose-2-clamp-2"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "throttle-water-hose-2"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "radiator-drain-ring",
@@ -1477,7 +1564,9 @@
           "part_number": {"value": "16492-21050", "source": "catalog"},
           "catalog_groups": ["16400F"],
           "nodes": ["radiator-drain-ring"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "radiator"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "coolant-tank-grommet",
@@ -1489,6 +1578,7 @@
           "part_number": {"value": "90480-18010", "source": "catalog"},
           "catalog_groups": ["16470M"],
           "nodes": ["coolant-tank-grommet"],
+          "place": {"basis": "neighbor", "to": "coolant-tank"},
           "accuracy": "rough",
           "missing": ["Where below the tank"]
         },
@@ -1502,6 +1592,7 @@
           "part_number": {"value": "16561-37031", "source": "catalog"},
           "catalog_groups": ["16561"],
           "nodes": ["radiator-foam-1", "radiator-foam-2", "radiator-foam-3", "radiator-foam-4"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Their sizes: the drawing 166330I shows four, each on another side"]
         }
@@ -1526,6 +1617,7 @@
             "pin_diameter": {"value": 44, "unit": "mm", "source": "maxpeedingrods-2zr", "basis": "estimated", "why": "The rod’s hole of 47 less two shells of 1.5"}
           },
           "nodes": ["crankshaft"],
+          "place": {"basis": "neighbor", "to": "cylinder-block-casting", "why": "assemblies/engine-core/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["The weights’ shape and radius", "How long its nose is"],
           "motion": [
@@ -1554,6 +1646,7 @@
             "wall": {"value": 1.997, "unit": "mm", "source": "taiho-2zr-main", "basis": "published"}
           },
           "nodes": ["main-bearing-1", "main-bearing-2", "main-bearing-3", "main-bearing-4", "main-bearing-5"],
+          "place": {"basis": "unknown"},
           "accuracy": "sized",
           "catalog_groups": ["11711"]
         },
@@ -1565,7 +1658,9 @@
           "quantity": {"value": 5, "source": "engine-photos"},
           "applies": {"value": "yes", "source": "engine-photos", "why": "Five of them show in photos of a taken-apart 2ZR-FXE"},
           "nodes": ["main-bearing-cap-1", "main-bearing-cap-2", "main-bearing-cap-3", "main-bearing-cap-4", "main-bearing-cap-5"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "main-bearing"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "main-bearing-cap-bolt",
@@ -1576,6 +1671,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90910-02163", "source": "catalog"},
           "nodes": ["main-bearing-cap-bolts-1", "main-bearing-cap-bolts-2", "main-bearing-cap-bolts-3", "main-bearing-cap-bolts-4", "main-bearing-cap-bolts-5"],
+          "place": {"basis": "neighbor", "to": "main-bearing-cap"},
           "accuracy": "rough",
           "missing": ["A node for each one, to undo them"]
         },
@@ -1608,6 +1704,7 @@
             }
           },
           "nodes": ["piston-1", "piston-2", "piston-3", "piston-4"],
+          "place": {"basis": "neighbor", "to": "cylinder-block-casting", "why": "assemblies/engine-core/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["The crown’s exact shape", "How thick its rings are"],
           "motion": [
@@ -1669,6 +1766,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "13011-37270", "source": "catalog"},
           "nodes": ["piston-rings-1", "piston-rings-2", "piston-rings-3", "piston-rings-4"],
+          "place": {"basis": "neighbor", "to": "piston"},
           "accuracy": "rough",
           "missing": ["Their thickness"]
         },
@@ -1681,6 +1779,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "sizes": {"diameter": {"value": 20, "unit": "mm", "source": "maxpeedingrods-2zr", "basis": "published", "why": "The rod’s small hole"}},
           "nodes": ["piston-pin-1", "piston-pin-2", "piston-pin-3", "piston-pin-4"],
+          "place": {"basis": "neighbor", "to": "piston"},
           "accuracy": "shaped",
           "missing": ["Its length: drawn with 50", "How wide its hole is"],
           "note": "It comes with the piston."
@@ -1709,6 +1808,7 @@
             "small_end_bore": {"value": 20, "unit": "mm", "source": "maxpeedingrods-2zr", "basis": "published"}
           },
           "nodes": ["connecting-rod-1", "connecting-rod-2", "connecting-rod-3", "connecting-rod-4"],
+          "place": {"basis": "neighbor", "to": "cylinder-block-casting", "why": "assemblies/engine-core/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["The shape of its beam"],
           "motion": [
@@ -1755,6 +1855,7 @@
           "quantity": {"value": 4, "source": "reasoning", "why": "One per rod"},
           "applies": {"value": "yes", "source": "catalog", "why": "Part of the rod"},
           "nodes": ["connecting-rod-cap-1", "connecting-rod-cap-2", "connecting-rod-cap-3", "connecting-rod-cap-4"],
+          "place": {"basis": "neighbor", "to": "connecting-rod"},
           "accuracy": "rough",
           "missing": ["Bolts as nodes of their own (13265-22040)"]
         },
@@ -1766,6 +1867,7 @@
           "quantity": {"value": 4, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "There are four. The number says the thickness grade and where it was made"},
           "nodes": ["rod-bearing-1", "rod-bearing-2", "rod-bearing-3", "rod-bearing-4"],
+          "place": {"basis": "neighbor", "to": "connecting-rod"},
           "accuracy": "rough",
           "missing": ["Width"],
           "catalog_groups": ["13041"]
@@ -1779,6 +1881,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "13451-37080", "source": "catalog"},
           "nodes": ["flywheel"],
+          "place": {"basis": "neighbor", "to": "crankshaft"},
           "accuracy": "rough",
           "missing": ["Diameters, spokes, and the damper’s bolt circle: by eye and off the transaxle’s section"]
         },
@@ -1791,6 +1894,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90913-01027", "source": "catalog"},
           "nodes": ["flywheel-bolts"],
+          "place": {"basis": "neighbor", "to": "flywheel"},
           "accuracy": "rough",
           "missing": ["A node for each one, to undo them"]
         },
@@ -1803,6 +1907,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "13470-37060", "source": "catalog"},
           "nodes": ["crank-pulley"],
+          "place": {"basis": "neighbor", "to": "crankshaft"},
           "accuracy": "rough",
           "missing": ["Diameter and width"],
           "note": "The hybrid drives nothing with a belt. It’s there as a damper, and for the timing mark."
@@ -1816,7 +1921,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90119-14106", "source": "catalog"},
           "nodes": ["crank-pulley-bolt"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "crank-pulley"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "crank-sprocket",
@@ -1827,6 +1934,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "There is one, with a number for each place it was made"},
           "facts": {"teeth": {"value": 18, "source": "engine-photos", "basis": "estimated", "why": "Half of the camshafts’ 36"}},
           "nodes": ["crank-sprocket"],
+          "place": {"basis": "neighbor", "to": "crankshaft"},
           "accuracy": "shaped",
           "catalog_groups": ["13521"]
         },
@@ -1840,7 +1948,9 @@
           "part_number": {"value": "13519-37010", "source": "catalog"},
           "facts": {"teeth": {"value": 26, "source": "engine-photos", "basis": "estimated", "why": "With 24 at the pump, 52 links put the pump where photos have it"}},
           "nodes": ["oil-pump-drive-gear"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "crankshaft"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "crank-sensor-plate",
@@ -1852,6 +1962,7 @@
           "part_number": {"value": "19315-37020", "source": "catalog"},
           "facts": {"teeth": {"value": "36 less 2", "source": "catalog-drawings", "basis": "estimated", "why": "Usual, and the drawing looks like it"}},
           "nodes": ["crank-sensor-plate"],
+          "place": {"basis": "neighbor", "to": "crankshaft"},
           "accuracy": "rough",
           "missing": ["Teeth"]
         },
@@ -1863,7 +1974,8 @@
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version. The number differs by where it was made"},
           "part_number": {"value": "13506-37070", "source": "catalog"},
-          "facts": {"pitch": {"value": 8, "source": "toyota-club-zr", "basis": "published"}, "links": {"value": 140, "source": "asumi-2zr-chain", "basis": "published"}},
+          "sizes": {"pitch": {"value": 8, "unit": "mm", "source": "toyota-club-zr", "basis": "published"}},
+          "facts": {"links": {"value": 140, "source": "asumi-2zr-chain", "basis": "published"}},
           "nodes": [
             "timing-chain-link-1",
             "timing-chain-link-2",
@@ -2006,6 +2118,7 @@
             "timing-chain-link-139",
             "timing-chain-link-140"
           ],
+          "place": {"basis": "unknown"},
           "accuracy": "sized",
           "motion": [
             {
@@ -2551,7 +2664,9 @@
             "oil-pump-chain-link-51",
             "oil-pump-chain-link-52"
           ],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "oil-pump-chain-run",
@@ -2740,6 +2855,7 @@
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "There is one, with a number for each place it was made"},
           "nodes": ["chain-slipper"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its shape: it follows our chain, whose bow is 58 mm deep. In a photo it looks like 45"],
           "catalog_groups": ["13559"]
@@ -2752,7 +2868,9 @@
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "There is one, with a number for each place it was made"},
           "nodes": ["chain-guide-front"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "catalog_groups": ["13561"]
         },
         {
@@ -2764,7 +2882,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "13562-37020", "source": "catalog"},
           "nodes": ["chain-guide-top"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "chain-tensioner",
@@ -2774,6 +2894,7 @@
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "There is one, with a number for each place it was made"},
           "nodes": ["chain-tensioner"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Only its plunger is drawn, and no housing"],
           "catalog_groups": ["13540"]
@@ -2787,6 +2908,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "13549-37020", "source": "catalog"},
           "nodes": ["oil-pump-chain-guide"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its shape and spring"]
         },
@@ -2800,6 +2922,7 @@
           "part_number": {"value": "11791-22020", "source": "catalog"},
           "catalog_groups": ["11791"],
           "nodes": ["crank-thrust-washers"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its size: only the grade is in the catalog"]
         },
@@ -2814,7 +2937,9 @@
           "catalog_groups": ["13101A"],
           "sizes": {"fits": {"value": 20, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "The number's 20 is the pin's diameter"}},
           "nodes": ["piston-pin-rings-1", "piston-pin-rings-2", "piston-pin-rings-3", "piston-pin-rings-4"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "piston-pin"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"]
         },
         {
           "id": "connecting-rod-bush",
@@ -2826,7 +2951,9 @@
           "part_number": {"value": "90999-73151", "source": "catalog"},
           "catalog_groups": ["13201A"],
           "nodes": ["connecting-rod-bush-1", "connecting-rod-bush-2", "connecting-rod-bush-3", "connecting-rod-bush-4"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "connecting-rod"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "connecting-rod-bolt",
@@ -2838,6 +2965,7 @@
           "part_number": {"value": "13265-22040", "source": "catalog"},
           "catalog_groups": ["13265"],
           "nodes": ["connecting-rod-bolts-1", "connecting-rod-bolts-2", "connecting-rod-bolts-3", "connecting-rod-bolts-4"],
+          "place": {"basis": "neighbor", "to": "connecting-rod"},
           "accuracy": "rough",
           "missing": ["Its thread and length"]
         },
@@ -2851,7 +2979,9 @@
           "part_number": {"value": "90280-04003", "source": "catalog"},
           "catalog_groups": ["13521A"],
           "nodes": ["crank-keys"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "flywheel-pin",
@@ -2867,6 +2997,7 @@
             "length": {"value": 18, "unit": "mm", "source": "catalog", "basis": "published", "why": "The catalog's note"}
           },
           "nodes": ["flywheel-pin"],
+          "place": {"basis": "neighbor", "to": "flywheel"},
           "accuracy": "exact",
           "missing": ["Where between the bolts: a guess"]
         },
@@ -2881,6 +3012,7 @@
           "catalog_groups": ["11434M"],
           "sizes": {"diameter": {"value": 10, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the number"}},
           "nodes": ["chain-slipper-pin"],
+          "place": {"basis": "neighbor", "to": "chain-slipper"},
           "accuracy": "rough",
           "missing": ["Its length, and whether it sits in the block or in the cover"]
         }
@@ -2914,6 +3046,7 @@
             }
           },
           "nodes": ["camshaft-intake"],
+          "place": {"basis": "drawing", "why": "assemblies/engine-core/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["How long it opens the valves, and when"],
           "motion": [
@@ -2950,6 +3083,7 @@
           },
           "facts": {"open_for": {"value": 234, "unit": "deg", "source": "motorreviewer-2zr", "basis": "estimated", "why": "Of the crank. The ordinary 2ZR-FE’s"}},
           "nodes": ["camshaft-exhaust"],
+          "place": {"basis": "drawing", "why": "assemblies/engine-core/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["When it opens the valves"],
           "motion": [
@@ -2974,6 +3108,7 @@
           "part_number": {"value": "13523-22020", "source": "catalog"},
           "facts": {"teeth": {"value": 36, "source": "engine-photos", "basis": "estimated", "why": "About 19 show on a bit more than half of it"}},
           "nodes": ["camshaft-exhaust-sprocket"],
+          "place": {"basis": "neighbor", "to": "camshaft-exhaust"},
           "accuracy": "shaped"
         },
         {
@@ -2986,6 +3121,7 @@
           "part_number": {"value": "13050-37040", "source": "catalog"},
           "facts": {"teeth": {"value": 36, "source": "engine-photos", "basis": "estimated", "why": "About 19 show on a bit more than half of it"}},
           "nodes": ["camshaft-timing-gear"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "missing": ["Its inside"],
           "motion": [
@@ -3007,6 +3143,7 @@
           "quantity": {"value": 5, "source": "engine-photos"},
           "applies": {"value": "yes", "source": "engine-photos", "why": "Five of them show in a photo of an open 2ZR-FXE"},
           "nodes": ["camshaft-cap-1", "camshaft-cap-2", "camshaft-cap-3", "camshaft-cap-4", "camshaft-cap-5"],
+          "place": {"basis": "drawing", "why": "assemblies/engine-core/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its shape and bolts"]
         },
@@ -3030,6 +3167,7 @@
             }
           },
           "nodes": ["valve-intake-1a", "valve-intake-1b", "valve-intake-2a", "valve-intake-2b", "valve-intake-3a", "valve-intake-3b", "valve-intake-4a", "valve-intake-4b"],
+          "place": {"basis": "drawing", "why": "assemblies/engine-core/CLAUDE.md"},
           "accuracy": "sized",
           "motion": [
             {
@@ -3114,6 +3252,7 @@
             "valve-spring-intake-4a",
             "valve-spring-intake-4b"
           ],
+          "place": {"basis": "drawing", "why": "assemblies/engine-core/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Wire, turns, and how long it is when built in"],
           "motion": [
@@ -3187,6 +3326,7 @@
           "quantity": {"value": 8, "source": "toyota-uk-2020", "why": "One per valve"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["rocker-intake-1a", "rocker-intake-1b", "rocker-intake-2a", "rocker-intake-2b", "rocker-intake-3a", "rocker-intake-3b", "rocker-intake-4a", "rocker-intake-4b"],
+          "place": {"basis": "drawing", "why": "assemblies/engine-core/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its shape. Its three points come off the section"],
           "motion": [
@@ -3242,6 +3382,7 @@
             "lash-adjuster-intake-4a",
             "lash-adjuster-intake-4b"
           ],
+          "place": {"basis": "drawing", "why": "assemblies/engine-core/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Diameter and length"],
           "catalog_groups": ["13750"]
@@ -3266,6 +3407,7 @@
             }
           },
           "nodes": ["valve-exhaust-1a", "valve-exhaust-1b", "valve-exhaust-2a", "valve-exhaust-2b", "valve-exhaust-3a", "valve-exhaust-3b", "valve-exhaust-4a", "valve-exhaust-4b"],
+          "place": {"basis": "drawing", "why": "assemblies/engine-core/CLAUDE.md"},
           "accuracy": "sized",
           "motion": [
             {
@@ -3350,6 +3492,7 @@
             "valve-spring-exhaust-4a",
             "valve-spring-exhaust-4b"
           ],
+          "place": {"basis": "drawing", "why": "assemblies/engine-core/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Wire, turns, and how long it is when built in"],
           "motion": [
@@ -3432,6 +3575,7 @@
             "rocker-exhaust-4a",
             "rocker-exhaust-4b"
           ],
+          "place": {"basis": "drawing", "why": "assemblies/engine-core/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its shape. Its three points come off the section"],
           "motion": [
@@ -3487,6 +3631,7 @@
             "lash-adjuster-exhaust-4a",
             "lash-adjuster-exhaust-4b"
           ],
+          "place": {"basis": "drawing", "why": "assemblies/engine-core/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Diameter and length"],
           "catalog_groups": ["13750"]
@@ -3527,7 +3672,9 @@
             "valve-retainer-exhaust-4a",
             "valve-retainer-exhaust-4b"
           ],
-          "accuracy": "rough"
+          "place": {"basis": "drawing", "why": "assemblies/engine-core/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"]
         },
         {
           "id": "camshaft-bearing-upper",
@@ -3539,6 +3686,7 @@
           "part_number": {"value": "11811-37010", "source": "catalog"},
           "catalog_groups": ["11811"],
           "nodes": ["camshaft-bearing-upper-intake", "camshaft-bearing-upper-exhaust"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["How thick it is"]
         },
@@ -3552,6 +3700,7 @@
           "part_number": {"value": "11821-37010", "source": "catalog"},
           "catalog_groups": ["11821"],
           "nodes": ["camshaft-bearing-lower-intake", "camshaft-bearing-lower-exhaust"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["How thick it is"]
         }
@@ -3573,6 +3722,7 @@
           "part_number": {"value": "11101-39725", "source": "catalog"},
           "catalog_groups": ["11101", "11103"],
           "nodes": ["cylinder-head"],
+          "place": {"basis": "photo", "why": "assemblies/engine-core/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["How its water runs", "Bosses and threads outside"]
         },
@@ -3585,6 +3735,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "11115-37061", "source": "catalog"},
           "nodes": ["head-gasket"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Thickness when pressed: drawn with 0.6", "Its holes for oil and water"]
         },
@@ -3597,6 +3748,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90910-02166", "source": "catalog"},
           "nodes": ["cylinder-head-bolts"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["A node for each one, to undo them", "Their length"]
         },
@@ -3608,7 +3760,9 @@
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "toyota-club-zr", "why": "Every ZR engine has it, says Toyota-Club"},
           "nodes": ["camshaft-housing"],
-          "accuracy": "rough"
+          "place": {"basis": "drawing", "why": "assemblies/engine-core/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "head-cover",
@@ -3637,6 +3791,7 @@
             }
           },
           "nodes": ["head-cover"],
+          "place": {"basis": "photo", "why": "assemblies/spark-plug-area/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Brackets for the wires, and ribs"]
         },
@@ -3692,6 +3847,7 @@
             "head-cover-bolt-11",
             "head-cover-bolt-12"
           ],
+          "place": {"basis": "neighbor", "to": "head-cover"},
           "accuracy": "sized"
         },
         {
@@ -3720,6 +3876,7 @@
             }
           ],
           "nodes": ["head-cover-long-bolt"],
+          "place": {"basis": "neighbor", "to": "head-cover"},
           "accuracy": "sized",
           "missing": ["Its seal washer"]
         },
@@ -3748,6 +3905,7 @@
             }
           ],
           "nodes": ["oil-filler-cap"],
+          "place": {"basis": "photo", "why": "assemblies/spark-plug-area/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its thread or catch"]
         },
@@ -3770,6 +3928,7 @@
             "valve-intake-seat-4a",
             "valve-intake-seat-4b"
           ],
+          "place": {"basis": "drawing", "why": "assemblies/engine-core/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its height and outside"]
         },
@@ -3792,6 +3951,7 @@
             "valve-exhaust-seat-4a",
             "valve-exhaust-seat-4b"
           ],
+          "place": {"basis": "drawing", "why": "assemblies/engine-core/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its height and outside"]
         },
@@ -3815,6 +3975,7 @@
             "valve-intake-guide-4a",
             "valve-intake-guide-4b"
           ],
+          "place": {"basis": "drawing", "why": "assemblies/engine-core/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its length and outside"]
         },
@@ -3838,6 +3999,7 @@
             "valve-exhaust-guide-4a",
             "valve-exhaust-guide-4b"
           ],
+          "place": {"basis": "drawing", "why": "assemblies/engine-core/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its length and outside"]
         },
@@ -3855,6 +4017,7 @@
             "length": {"value": 14, "unit": "mm", "source": "catalog", "basis": "published", "why": "The catalog's note"}
           },
           "nodes": ["camshaft-housing-pins"],
+          "place": {"basis": "unknown"},
           "accuracy": "exact",
           "missing": ["Their places"]
         },
@@ -3872,6 +4035,7 @@
             "length": {"value": 12.5, "unit": "mm", "source": "catalog", "basis": "published", "why": "The catalog's note"}
           },
           "nodes": ["camshaft-cap-dowels"],
+          "place": {"basis": "unknown"},
           "accuracy": "sized"
         },
         {
@@ -3885,7 +4049,9 @@
           "catalog_groups": ["11155A"],
           "sizes": {"diameter": {"value": 12, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the number"}},
           "nodes": ["camshaft-housing-dowel"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"]
         },
         {
           "id": "camshaft-cap-bolt",
@@ -3909,6 +4075,7 @@
             "camshaft-cap-bolt-9",
             "camshaft-cap-bolt-10"
           ],
+          "place": {"basis": "neighbor", "to": "camshaft-cap"},
           "accuracy": "rough",
           "missing": ["Its length"],
           "motion": [
@@ -3943,6 +4110,7 @@
           "part_number": {"value": "11159-37010", "source": "catalog"},
           "catalog_groups": ["11159H"],
           "nodes": ["camshaft-cap-gasket"],
+          "place": {"basis": "neighbor", "to": "camshaft-cap"},
           "accuracy": "rough",
           "missing": ["Its size, and the exact place"]
         },
@@ -3956,6 +4124,7 @@
           "part_number": {"value": "15678-37010", "source": "catalog"},
           "catalog_groups": ["15678A"],
           "nodes": ["timing-valve-filter"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["It stands in a bore in the cap that we don't draw"]
         },
@@ -3970,7 +4139,9 @@
           "catalog_groups": ["11101B"],
           "sizes": {"fits": {"value": 10, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the number"}},
           "nodes": ["cylinder-head-bolt-washers"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "cylinder-head-bolt"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"]
         },
         {
           "id": "head-water-plug",
@@ -3982,6 +4153,7 @@
           "part_number": {"value": "90341-20002", "source": "catalog"},
           "catalog_groups": ["11117B"],
           "nodes": ["head-water-plug"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its thread, and where on the floor"],
           "motion": [
@@ -4006,7 +4178,9 @@
           "catalog_groups": ["11117H"],
           "sizes": {"inner": {"value": 20, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the number"}},
           "nodes": ["head-water-plug-gasket"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "head-water-plug"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"]
         },
         {
           "id": "cam-position-sensor",
@@ -4019,6 +4193,7 @@
           "catalog_groups": ["11101E"],
           "facts": {"photos": {"value": "private/photos/by-number/90919-05060", "source": "engine-part-photos"}},
           "nodes": ["cam-position-sensor"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["How high the cover's seat is"],
           "removal": {
@@ -4038,6 +4213,7 @@
           "part_number": {"value": "90210-06013", "source": "catalog"},
           "catalog_groups": ["11201B"],
           "nodes": ["head-cover-bolt-washer"],
+          "place": {"basis": "neighbor", "to": "head-cover-bolt"},
           "accuracy": "rough",
           "missing": ["The catalog has two types: a ring with rubber, and a molded one"]
         },
@@ -4054,7 +4230,9 @@
             "inner": {"value": 35, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the number. Ours is drawn wider, by the cap in the photo"}
           },
           "nodes": ["oil-filler-cap-gasket"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "oil-filler-cap"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"]
         },
         {
           "id": "engine-hanger",
@@ -4066,6 +4244,7 @@
           "part_number": {"value": "12281-37021", "source": "catalog"},
           "catalog_groups": ["12281A"],
           "nodes": ["engine-hanger"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its shape is by the drawing 119256C, and its height is cut to the room below the engine cover"]
         },
@@ -4079,6 +4258,7 @@
           "part_number": {"value": "91552-81050", "source": "catalog"},
           "fastener": {"thread": "M10x1.25", "wrench_mm": 14, "source": "toyota-bolt-numbers", "why": "Read from the number", "length_mm": 50},
           "nodes": ["engine-hanger-bolt"],
+          "place": {"basis": "neighbor", "to": "engine-hanger"},
           "accuracy": "sized",
           "motion": [
             {
@@ -4129,6 +4309,7 @@
             }
           },
           "missing": ["Oil and water ways", "Bosses, brackets, and ribs outside"],
+          "place": {"basis": "scan", "why": "assemblies/engine-core/CLAUDE.md"},
           "accuracy": "shaped",
           "nodes": ["cylinder-block"]
         },
@@ -4143,6 +4324,7 @@
           "sizes": {
             "height": {"value": 159.3, "unit": "mm", "source": "corolla-engine-cad", "basis": "estimated", "why": "Measured in the sibling engine's CAD. Same family, so likely"}
           },
+          "place": {"basis": "neighbor", "to": "cylinder-block-casting", "why": "assemblies/engine-core/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["crankcase-lower"],
           "missing": ["Its inside: oil ways, strainer’s seat", "Ribs and bosses outside"]
@@ -4156,6 +4338,7 @@
           "applies": {"value": "yes", "source": "toyotaepc", "why": "By chassis number, for the time this car was built"},
           "part_number": {"value": "11310-37062", "source": "toyotaepc"},
           "missing": ["Its water pump side", "Ribs and bosses"],
+          "place": {"basis": "neighbor", "to": "cylinder-block-casting", "why": "assemblies/engine-core/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["timing-cover"]
         },
@@ -4167,6 +4350,7 @@
           "quantity": {"value": null, "why": "The drawing shows several kinds, and photos about 20"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "Drawn for this version"},
           "nodes": ["timing-cover-bolts"],
+          "place": {"basis": "neighbor", "to": "timing-cover"},
           "accuracy": "rough",
           "missing": ["How many, where, and which"]
         },
@@ -4184,6 +4368,7 @@
             "height": {"value": 6, "unit": "mm", "source": "elring-135140", "basis": "published"}
           },
           "nodes": ["crank-front-seal"],
+          "place": {"basis": "neighbor", "to": "timing-cover"},
           "accuracy": "sized",
           "catalog_groups": ["11302A"]
         },
@@ -4195,6 +4380,7 @@
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "reasoning", "why": "Every engine has one there"},
           "nodes": ["crank-rear-seal"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its sizes"]
         },
@@ -4209,7 +4395,9 @@
           "catalog_groups": ["11434J"],
           "sizes": {"diameter": {"value": 13, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the number"}},
           "nodes": ["head-dowels"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"]
         },
         {
           "id": "transaxle-dowel",
@@ -4225,6 +4413,7 @@
             "length": {"value": 22, "unit": "mm", "source": "catalog", "basis": "published", "why": "The catalog's note"}
           },
           "nodes": ["transaxle-dowels"],
+          "place": {"basis": "drawing"},
           "accuracy": "exact",
           "missing": ["Their places: read off the drawing 119268, ± 6 mm"]
         },
@@ -4242,6 +4431,7 @@
             "length": {"value": 12, "unit": "mm", "source": "catalog", "basis": "published", "why": "The catalog's note"}
           },
           "nodes": ["timing-cover-dowels"],
+          "place": {"basis": "unknown"},
           "accuracy": "exact",
           "missing": ["Their places on the cover's edge"]
         },
@@ -4259,6 +4449,7 @@
             "length": {"value": 12, "unit": "mm", "source": "catalog", "basis": "published", "why": "The catalog's note"}
           },
           "nodes": ["timing-cover-dowel-low"],
+          "place": {"basis": "guess"},
           "accuracy": "exact",
           "missing": ["The catalog calls it one for the head, and draws it low on the block. Its place is a guess"]
         },
@@ -4276,6 +4467,7 @@
             "length": {"value": 18, "unit": "mm", "source": "catalog", "basis": "published", "why": "The catalog's note"}
           },
           "nodes": ["crankcase-dowels"],
+          "place": {"basis": "drawing"},
           "accuracy": "exact",
           "missing": ["Their places: read off the drawing 119268, ± 6 mm"]
         },
@@ -4289,6 +4481,7 @@
           "part_number": {"value": "90345-53006", "source": "catalog"},
           "catalog_groups": ["11432A"],
           "nodes": ["block-plug-1", "block-plug-2"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "missing": ["Its size. The places are read off the drawing 119268, ± 6 mm"],
           "motion": [
@@ -4312,6 +4505,7 @@
           "part_number": {"value": "96723-24020", "source": "catalog"},
           "catalog_groups": ["11444A"],
           "nodes": ["oil-way-ring"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["The number may mean 24 mm: ours fits the way as it's drawn"]
         },
@@ -4326,6 +4520,7 @@
           "catalog_groups": ["11401G"],
           "facts": {"photos": {"value": "private/photos/by-number/90919-05070", "source": "engine-part-photos"}},
           "nodes": ["crank-position-sensor"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "missing": ["Its place and slant: the drawing has it low at the rear, beside the chain. Our oil way and filter bracket leave less room than the real ones"],
           "removal": {
@@ -4344,6 +4539,7 @@
           "part_number": {"value": "15708-37012", "source": "catalog"},
           "catalog_groups": ["15708"],
           "nodes": ["oil-jet-1", "oil-jet-2", "oil-jet-3", "oil-jet-4"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its shape is by the small drawing 119267D"]
         },
@@ -4357,7 +4553,9 @@
           "part_number": {"value": "90110-06040", "source": "catalog"},
           "fastener": {"thread": "M6x1.0", "wrench_mm": 5, "source": "toyota-bolt-numbers", "why": "Thread and wrench as usual for this place. The number doesn't say its length"},
           "nodes": ["oil-jet-bolt-1", "oil-jet-bolt-2", "oil-jet-bolt-3", "oil-jet-bolt-4"],
+          "place": {"basis": "neighbor", "to": "oil-jet"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"],
           "motion": [
             {
               "id": "oil-jet-bolt-screw",
@@ -4380,6 +4578,7 @@
           "catalog_groups": ["11421"],
           "sizes": {"thread": {"value": 6, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the number"}},
           "nodes": ["oil-pan-studs"],
+          "place": {"basis": "neighbor", "to": "oil-pan"},
           "accuracy": "rough",
           "missing": ["Which two of the twelve places"]
         },
@@ -4393,7 +4592,9 @@
           "part_number": {"value": "90179-06326", "source": "catalog"},
           "fastener": {"thread": "M6x1.0", "wrench_mm": 10, "source": "toyota-bolt-numbers", "why": "Thread and wrench as usual for this place. The number doesn't say its length"},
           "nodes": ["oil-pan-nut-1", "oil-pan-nut-2"],
+          "place": {"basis": "neighbor", "to": "oil-pan"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"],
           "motion": [
             {
               "id": "oil-pan-nut-screw",
@@ -4426,6 +4627,7 @@
             "oil-pan-bolt-9",
             "oil-pan-bolt-10"
           ],
+          "place": {"basis": "neighbor", "to": "oil-pan"},
           "accuracy": "rough",
           "missing": ["Their exact places along the rim"],
           "motion": [
@@ -4460,6 +4662,7 @@
           "part_number": {"value": "28193-21010", "source": "catalog"},
           "catalog_groups": ["28193"],
           "nodes": ["starter-hole-cover"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its place at the flange, and the hole behind it: the casting is closed here"]
         },
@@ -4473,6 +4676,7 @@
           "part_number": {"value": "91612-61035", "source": "catalog"},
           "fastener": {"thread": "M10x1.25", "wrench_mm": 14, "source": "toyota-bolt-numbers", "why": "Read from the number", "length_mm": 35},
           "nodes": ["starter-hole-cover-bolt-1", "starter-hole-cover-bolt-2"],
+          "place": {"basis": "neighbor", "to": "starter-hole-cover"},
           "accuracy": "rough",
           "missing": ["Ours is drawn 14 mm long, since the flange has no more metal"],
           "motion": [
@@ -4496,6 +4700,7 @@
           "part_number": {"value": "11361-21011", "source": "catalog"},
           "catalog_groups": ["11361J"],
           "nodes": ["flywheel-housing-under-cover"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its size and place"]
         },
@@ -4509,6 +4714,7 @@
           "part_number": {"value": "11363-21010", "source": "catalog"},
           "catalog_groups": ["11363A"],
           "nodes": ["flywheel-housing-side-cover"],
+          "place": {"basis": "neighbor", "to": "flywheel"},
           "accuracy": "rough",
           "missing": ["Which side, and which of the two types"]
         }
@@ -4528,6 +4734,7 @@
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has its parts for this version"},
           "nodes": ["oil-pump"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its shape, rotors, and valve: drawn as a plain housing"]
         },
@@ -4540,7 +4747,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has the pump for this version"},
           "facts": {"teeth": {"value": 24, "source": "engine-photos", "basis": "estimated", "why": "See the crankshaft’s 26"}},
           "nodes": ["oil-pump-gear"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "oil-pump-gear-turn",
@@ -4561,6 +4770,7 @@
           "part_number": {"value": "15131-0A040", "source": "catalog"},
           "catalog_groups": ["15131"],
           "nodes": ["oil-pump-relief-valve"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["How far it moves, and where the drawn bore really is"]
         },
@@ -4574,6 +4784,7 @@
           "part_number": {"value": "15132-46060", "source": "catalog"},
           "catalog_groups": ["15132"],
           "nodes": ["oil-pump-relief-spring"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Wire, turns, and length"]
         },
@@ -4587,6 +4798,7 @@
           "part_number": {"value": "15133-28020", "source": "catalog"},
           "catalog_groups": ["15133"],
           "nodes": ["oil-pump-relief-plug"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its thread"]
         }
@@ -4611,6 +4823,7 @@
             "bolt_to_bolt": {"value": 27, "unit": "mm", "source": "this-car", "basis": "measured", "why": "Between its nut and its front bolt, in the photo of this car's bay"}
           },
           "nodes": ["engine-mount-right"],
+          "place": {"basis": "photo", "why": "assemblies/engine-mounts/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its three legs and where they stand on the body: photos of the 2010 Prius' 12305-37160 show the kind, not the place"],
           "removal": {
@@ -4630,6 +4843,7 @@
           "part_number": {"value": "12315-37030", "source": "catalog"},
           "catalog_groups": ["12315A"],
           "nodes": ["engine-mount-right-bracket"],
+          "place": {"basis": "neighbor", "to": "engine-mount-right"},
           "accuracy": "shaped",
           "missing": ["Its skin between the ribs", "Two of its bolts' places on the cover"],
           "removal": {
@@ -4650,7 +4864,9 @@
           "part_number": {"value": "90116-12053", "source": "catalog"},
           "sizes": {"thread": {"value": 12, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the number"}},
           "nodes": ["engine-mount-right-stud"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "engine-mount-right"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"]
         },
         {
           "id": "engine-mount-right-nut",
@@ -4662,6 +4878,7 @@
           "part_number": {"value": "94151-21241", "source": "catalog"},
           "fastener": {"thread": "M12x1.25", "wrench_mm": 17, "source": "toyota-bolt-numbers", "why": "Read from the number", "length_mm": 12},
           "nodes": ["engine-mount-right-nut"],
+          "place": {"basis": "neighbor", "to": "engine-mount-right"},
           "accuracy": "sized",
           "motion": [
             {
@@ -4684,6 +4901,7 @@
           "part_number": {"value": "91552-L1255", "source": "catalog"},
           "fastener": {"thread": "M12x1.25", "wrench_mm": 17, "source": "toyota-bolt-numbers", "why": "Read from the number", "length_mm": 55},
           "nodes": ["engine-mount-right-arm-bolt"],
+          "place": {"basis": "neighbor", "to": "engine-mount-right"},
           "accuracy": "sized",
           "motion": [
             {
@@ -4706,6 +4924,7 @@
           "part_number": {"value": "91552-L1230", "source": "catalog"},
           "fastener": {"thread": "M12x1.25", "wrench_mm": 17, "source": "toyota-bolt-numbers", "why": "Read from the number", "length_mm": 30},
           "nodes": ["engine-mount-right-foot-bolt-1", "engine-mount-right-foot-bolt-2", "engine-mount-right-foot-bolt-3"],
+          "place": {"basis": "neighbor", "to": "engine-mount-right"},
           "accuracy": "sized",
           "motion": [
             {
@@ -4728,6 +4947,7 @@
           "part_number": {"value": "91552-81080", "source": "catalog"},
           "fastener": {"thread": "M10x1.25", "wrench_mm": 14, "source": "toyota-bolt-numbers", "why": "Read from the number", "length_mm": 80},
           "nodes": ["engine-mount-right-bracket-bolt-1", "engine-mount-right-bracket-bolt-2", "engine-mount-right-bracket-bolt-3"],
+          "place": {"basis": "neighbor", "to": "engine-mount-right-bracket"},
           "accuracy": "sized",
           "motion": [
             {
@@ -4750,6 +4970,7 @@
           "part_number": {"value": "12372-37200", "source": "catalog"},
           "catalog_groups": ["12372A"],
           "nodes": ["engine-mount-left"],
+          "place": {"basis": "room"},
           "accuracy": "shaped",
           "missing": [
             "Its place: photos of a used transaxle show its bracket on top, near the left end, maybe 50 mm further to the left than ours. Ours is the free room between transaxle and inverter, ± 50 mm",
@@ -4766,6 +4987,7 @@
           "part_number": {"value": "12325-37070", "source": "catalog"},
           "catalog_groups": ["12325A"],
           "nodes": ["engine-mount-left-bracket"],
+          "place": {"basis": "guess", "why": "assemblies/engine-mounts/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its place on the transaxle, and its real outline"]
         },
@@ -4784,7 +5006,9 @@
             "why": "Thread and wrench as usual for this place. The number doesn't say its length"
           },
           "nodes": ["engine-mount-left-bolt"],
+          "place": {"basis": "neighbor", "to": "engine-mount-left"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"],
           "motion": [
             {
               "id": "engine-mount-left-bolt-screw",
@@ -4811,6 +5035,7 @@
             "why": "Thread and wrench as usual for this place. The number doesn't say its length"
           },
           "nodes": ["engine-mount-left-bracket-bolt-1", "engine-mount-left-bracket-bolt-2", "engine-mount-left-bracket-bolt-3"],
+          "place": {"basis": "neighbor", "to": "engine-mount-left-bracket"},
           "accuracy": "rough",
           "missing": ["Its length"],
           "motion": [
@@ -4834,6 +5059,7 @@
           "part_number": {"value": "91553-L1230", "source": "catalog"},
           "fastener": {"thread": "M12x1.25", "wrench_mm": 17, "source": "toyota-bolt-numbers", "why": "Read from the number", "length_mm": 30},
           "nodes": ["engine-mount-left-foot-bolt-1", "engine-mount-left-foot-bolt-2", "engine-mount-left-foot-bolt-3", "engine-mount-left-foot-bolt-4"],
+          "place": {"basis": "neighbor", "to": "engine-mount-left"},
           "accuracy": "sized",
           "motion": [
             {
@@ -4861,6 +5087,7 @@
             "between_bolts": {"value": 95, "unit": "mm", "source": "engine-gasket-makers", "basis": "published", "why": "For the older one"}
           },
           "nodes": ["engine-mount-front"],
+          "place": {"basis": "guess", "why": "assemblies/engine-mounts/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its place along the car: ± 40 mm"],
           "removal": {
@@ -4881,6 +5108,7 @@
           "part_number": {"value": "12311-37090", "source": "catalog"},
           "catalog_groups": ["12311A"],
           "nodes": ["engine-mount-front-bracket"],
+          "place": {"basis": "neighbor", "to": "engine-mount-front"},
           "accuracy": "rough",
           "missing": ["Its three bolts' places"]
         },
@@ -4894,7 +5122,9 @@
           "part_number": {"value": "90105-14174", "source": "catalog"},
           "fastener": {"thread": "M14x1.5", "wrench_mm": 19, "source": "toyota-bolt-numbers", "why": "Thread and wrench as usual for this place. The number doesn't say its length"},
           "nodes": ["engine-mount-front-bolt"],
+          "place": {"basis": "neighbor", "to": "engine-mount-front"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"],
           "motion": [
             {
               "id": "engine-mount-front-bolt-screw",
@@ -4916,6 +5146,7 @@
           "part_number": {"value": "91672-L1230", "source": "catalog"},
           "fastener": {"thread": "M12x1.25", "wrench_mm": 17, "source": "toyota-bolt-numbers", "why": "Read from the number", "length_mm": 30},
           "nodes": ["engine-mount-front-foot-bolt-1", "engine-mount-front-foot-bolt-2"],
+          "place": {"basis": "neighbor", "to": "engine-mount-front"},
           "accuracy": "sized",
           "motion": [
             {
@@ -4943,6 +5174,7 @@
             "why": "Thread and wrench as usual for this place. The number doesn't say its length"
           },
           "nodes": ["engine-mount-front-bracket-bolt-1", "engine-mount-front-bracket-bolt-2", "engine-mount-front-bracket-bolt-3"],
+          "place": {"basis": "neighbor", "to": "engine-mount-front-bracket"},
           "accuracy": "rough",
           "missing": ["Its length: 25 mm drawn"],
           "motion": [
@@ -4966,6 +5198,7 @@
           "part_number": {"value": "12371-37260", "source": "catalog"},
           "catalog_groups": ["12371A"],
           "nodes": ["engine-mount-rear"],
+          "place": {"basis": "photo"},
           "accuracy": "shaped",
           "missing": [
             "Its feet and its bushing's height agree within 10 mm with a photo of a used one on its transaxle (private/photos/by-number/30900-47073). Its sheet is simpler than the real one"
@@ -4981,6 +5214,7 @@
           "part_number": {"value": "12321-37060", "source": "catalog"},
           "catalog_groups": ["12321A"],
           "nodes": ["engine-mount-rear-bracket"],
+          "place": {"basis": "neighbor", "to": "engine-mount-rear"},
           "accuracy": "rough",
           "missing": ["Its four bolts' places"]
         },
@@ -4994,6 +5228,7 @@
           "part_number": {"value": "12351-23010", "source": "catalog"},
           "catalog_groups": ["12351B"],
           "nodes": ["engine-mount-rear-damper"],
+          "place": {"basis": "neighbor", "to": "engine-mount-rear"},
           "accuracy": "rough",
           "missing": ["Its size, and which side of the bracket"]
         },
@@ -5012,7 +5247,9 @@
             "why": "Thread and wrench as usual for this place. The number doesn't say its length"
           },
           "nodes": ["engine-mount-rear-bolt"],
+          "place": {"basis": "neighbor", "to": "engine-mount-rear"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"],
           "motion": [
             {
               "id": "engine-mount-rear-bolt-screw",
@@ -5034,6 +5271,7 @@
           "part_number": {"value": "91552-K1025", "source": "catalog"},
           "fastener": {"thread": "M10x1.25", "wrench_mm": 14, "source": "toyota-bolt-numbers", "why": "Read from the number", "length_mm": 25},
           "nodes": ["engine-mount-rear-bracket-bolt-1", "engine-mount-rear-bracket-bolt-2", "engine-mount-rear-bracket-bolt-3", "engine-mount-rear-bracket-bolt-4"],
+          "place": {"basis": "neighbor", "to": "engine-mount-rear-bracket"},
           "accuracy": "sized",
           "motion": [
             {
@@ -5061,7 +5299,9 @@
             "why": "Thread and wrench as usual for this place. The number doesn't say its length"
           },
           "nodes": ["engine-mount-rear-foot-bolt-1", "engine-mount-rear-foot-bolt-2"],
+          "place": {"basis": "neighbor", "to": "engine-mount-rear"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"],
           "motion": [
             {
               "id": "engine-mount-rear-foot-bolt-screw",
@@ -5083,6 +5323,7 @@
           "part_number": {"value": "94151-21241", "source": "catalog"},
           "fastener": {"thread": "M12x1.25", "wrench_mm": 17, "source": "toyota-bolt-numbers", "why": "Read from the number", "length_mm": 12},
           "nodes": ["engine-mount-rear-foot-nut-1", "engine-mount-rear-foot-nut-2"],
+          "place": {"basis": "neighbor", "to": "engine-mount-rear"},
           "accuracy": "sized",
           "motion": [
             {
@@ -5112,6 +5353,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "12262-37041", "source": "catalog"},
           "catalog_groups": ["12262"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "nodes": ["crankcase-hose"],
           "motion": [{"id": "crankcase-hose-flex", "node": "crankcase-hose", "joint": "flex", "to": "air-hose-elbow", "also_to": "head-cover"}],
@@ -5126,6 +5368,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90467-21004", "source": "catalog"},
           "catalog_groups": ["12262A", "12262D"],
+          "place": {"basis": "neighbor", "to": "crankcase-hose"},
           "accuracy": "rough",
           "nodes": ["crankcase-hose-clamp-1", "crankcase-hose-clamp-2"],
           "missing": ["Its shape: a spring clamp of about the right size"]
@@ -5140,6 +5383,7 @@
           "part_number": {"value": "25860-37040", "source": "catalog"},
           "catalog_groups": ["17650"],
           "nodes": ["vapor-valve"],
+          "place": {"basis": "drawing", "why": "assemblies/engine-outside/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its place at the manifold's end: ± 30 mm", "Its real pipes: photos of three used ones are in private/photos/by-number/25860-37040"]
         },
@@ -5153,7 +5397,9 @@
           "part_number": {"value": "25861-37020", "source": "catalog"},
           "catalog_groups": ["25861"],
           "nodes": ["vapor-valve-bracket"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "vapor-valve"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "vapor-pipe",
@@ -5165,6 +5411,7 @@
           "part_number": {"value": "23818-37020", "source": "catalog"},
           "catalog_groups": ["23818"],
           "nodes": ["vapor-pipe"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its way and its bracket"]
         },
@@ -5178,6 +5425,7 @@
           "part_number": {"value": "91671-80820", "source": "catalog"},
           "fastener": {"thread": "M8x1.25", "wrench_mm": 12, "source": "toyota-bolt-numbers", "why": "Read from the number", "length_mm": 20},
           "nodes": ["vapor-pipe-bolt"],
+          "place": {"basis": "neighbor", "to": "vapor-pipe"},
           "accuracy": "sized",
           "motion": [
             {
@@ -5200,6 +5448,7 @@
           "part_number": {"value": "23826-37140", "source": "catalog"},
           "catalog_groups": ["23826"],
           "nodes": ["vapor-hose-front"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its way: found by route.mjs"]
         },
@@ -5213,7 +5462,9 @@
           "part_number": {"value": "96133-41300", "source": "catalog"},
           "catalog_groups": ["23826A"],
           "nodes": ["vapor-hose-front-clamp-1", "vapor-hose-front-clamp-2"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "vapor-hose-front"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "vapor-hose-rear",
@@ -5224,6 +5475,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "23826-37200", "source": "catalog"},
           "nodes": ["vapor-hose-rear"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its way: found by route.mjs"]
         },
@@ -5236,7 +5488,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "96132-51100", "source": "catalog"},
           "nodes": ["vapor-hose-rear-clamp-1", "vapor-hose-rear-clamp-2"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "vapor-hose-rear"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "vapor-hose-manifold",
@@ -5248,6 +5502,7 @@
           "part_number": {"value": "23827-37050", "source": "catalog"},
           "catalog_groups": ["23827A"],
           "nodes": ["vapor-hose-manifold"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its way: found by route.mjs. The nozzle on the manifold is closed in our model"]
         },
@@ -5260,7 +5515,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "96133-41300", "source": "catalog"},
           "nodes": ["vapor-hose-manifold-clamp-1", "vapor-hose-manifold-clamp-2"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "vapor-hose-manifold"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "crankcase-valve",
@@ -5272,6 +5529,7 @@
           "part_number": {"value": "12204-37010", "source": "catalog"},
           "catalog_groups": ["12204"],
           "nodes": ["crankcase-valve"],
+          "place": {"basis": "drawing", "why": "assemblies/engine-outside/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its thread, and the cone inside"],
           "motion": [
@@ -5301,6 +5559,7 @@
           "part_number": {"value": "12261-37060", "source": "catalog"},
           "catalog_groups": ["12261"],
           "nodes": ["crankcase-valve-hose"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its way. The nozzle on the manifold is closed in our model"]
         },
@@ -5314,7 +5573,9 @@
           "part_number": {"value": "90467-15120", "source": "catalog"},
           "catalog_groups": ["12261A"],
           "nodes": ["crankcase-valve-hose-clamp-1", "crankcase-valve-hose-clamp-2"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "crankcase-valve-hose"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "crankcase-separator-cover",
@@ -5325,6 +5586,7 @@
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this engine shows it. Which number depends on where the engine's part was made"},
           "catalog_groups": ["12211"],
           "nodes": ["crankcase-separator-cover"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "missing": ["Its place and outline: by the drawing 121130A. The room behind it isn't cut into the block"]
         },
@@ -5346,6 +5608,7 @@
             "crankcase-separator-cover-bolt-6",
             "crankcase-separator-cover-bolt-7"
           ],
+          "place": {"basis": "neighbor", "to": "crankcase-separator-cover"},
           "accuracy": "sized",
           "missing": ["The drawing has eight, two of them maybe studs"],
           "motion": [
@@ -5383,6 +5646,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "17701-37170", "source": "catalog"},
+          "place": {"basis": "scan", "why": "assemblies/intake/CLAUDE.md"},
           "accuracy": "shaped",
           "nodes": ["air-box-case"],
           "sizes": {
@@ -5406,6 +5670,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "17705-37121", "source": "catalog"},
+          "place": {"basis": "scan", "why": "assemblies/intake/CLAUDE.md"},
           "accuracy": "shaped",
           "nodes": ["air-box-lid"],
           "sizes": {"outlet": {"value": 63, "unit": "mm", "source": "scan-prius-under-bonnet", "basis": "measured", "why": "Across. ± 3"}},
@@ -5440,6 +5705,7 @@
           "parent": "intake",
           "quantity": {"value": 2, "source": "engine-bay-photos"},
           "applies": {"value": "yes", "source": "engine-bay-photos", "why": "One on each side, near the front, in a photo of a Prius v and on used ones"},
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "nodes": ["air-box-clip-left", "air-box-clip-right"],
           "motion": [
@@ -5469,6 +5735,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "17801-37021", "source": "catalog"},
+          "place": {"basis": "unknown"},
           "accuracy": "sized",
           "nodes": ["air-filter"],
           "sizes": {
@@ -5493,6 +5760,7 @@
           "quantity": {"value": 3, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91551-80625", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "air-box-case"},
           "accuracy": "sized",
           "nodes": ["air-box-bolt-1", "air-box-bolt-2", "air-box-bolt-3"],
           "fastener": {"thread": "M6x1.0", "length_mm": 25, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -5517,6 +5785,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "22204-28010", "source": "catalog"},
           "catalog_groups": ["22204"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "nodes": ["air-flow-sensor"],
           "removal": {
@@ -5534,6 +5803,7 @@
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "93560-14010", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "air-flow-sensor"},
           "accuracy": "rough",
           "nodes": ["air-flow-sensor-bolt-1", "air-flow-sensor-bolt-2"],
           "fastener": {"thread": "M4x1.0", "length_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -5558,6 +5828,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "17881-37120", "source": "catalog"},
           "catalog_groups": ["17881"],
+          "place": {"basis": "scan", "why": "assemblies/intake/CLAUDE.md"},
           "accuracy": "shaped",
           "nodes": ["air-hose-elbow"],
           "motion": [{"id": "air-hose-elbow-flex", "node": "air-hose-elbow", "joint": "flex", "to": "air-box-lid", "also_to": "air-silencer-small"}],
@@ -5577,6 +5848,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "17894-37010", "source": "catalog"},
           "catalog_groups": ["17894A"],
+          "place": {"basis": "scan", "why": "assemblies/intake/CLAUDE.md"},
           "accuracy": "shaped",
           "nodes": ["air-silencer-small"],
           "sizes": {
@@ -5594,6 +5866,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "17882-37040", "source": "catalog"},
           "catalog_groups": ["17882"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["air-hose-lower"],
           "motion": [{"id": "air-hose-lower-flex", "node": "air-hose-lower", "joint": "flex", "to": "air-silencer-small", "also_to": "throttle-body"}],
@@ -5608,6 +5881,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "96111-10650", "source": "catalog"},
           "catalog_groups": ["17881A"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "nodes": ["air-hose-clamp-lid"],
           "removal": {"out": [0, 0.05, 0], "how": "Loosen its screw.", "source": "reasoning catalog-drawings"}
@@ -5621,6 +5895,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "96111-10750", "source": "catalog"},
           "catalog_groups": ["17880A"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "nodes": ["air-hose-clamp-elbow"],
           "removal": {"out": [0, 0.05, 0.02], "how": "Loosen its screw.", "source": "reasoning catalog-drawings"}
@@ -5634,7 +5909,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "96111-10750", "source": "catalog"},
           "catalog_groups": ["17880A"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "nodes": ["air-hose-clamp-upper"]
         },
         {
@@ -5646,7 +5923,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90466-62002", "source": "catalog"},
           "catalog_groups": ["17882A"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "nodes": ["air-hose-clamp-throttle"]
         },
         {
@@ -5658,6 +5937,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "17750-37070", "source": "catalog"},
           "catalog_groups": ["17750A"],
+          "place": {"basis": "scan", "why": "assemblies/intake/CLAUDE.md"},
           "accuracy": "shaped",
           "nodes": ["air-inlet"],
           "sizes": {
@@ -5676,6 +5956,7 @@
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91551-80625", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "air-inlet"},
           "accuracy": "sized",
           "nodes": ["air-inlet-bolt-1", "air-inlet-bolt-2"],
           "fastener": {"thread": "M6x1.0", "length_mm": 25, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -5704,6 +5985,7 @@
           },
           "part_number": {"value": "22030-37060", "source": "catalog"},
           "catalog_groups": ["22030"],
+          "place": {"basis": "guess", "why": "assemblies/intake/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["throttle-body"],
           "removal": {
@@ -5729,7 +6011,9 @@
           "parent": "intake",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "engine-bay-photos", "why": "One sees it in photos of a used throttle body"},
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "nodes": ["throttle-plate"],
           "motion": [
             {
@@ -5762,6 +6046,7 @@
           "quantity": {"value": 4, "source": "engine-bay-photos"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91671-80650", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "throttle-body"},
           "accuracy": "sized",
           "nodes": ["throttle-body-bolt-1", "throttle-body-bolt-2", "throttle-body-bolt-3", "throttle-body-bolt-4"],
           "fastener": {"thread": "M6x1.0", "length_mm": 50, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -5786,6 +6071,7 @@
           "applies": {"value": "yes", "source": "toyotaepc", "why": "The lookup by chassis number gives the one from Japan"},
           "part_number": {"value": "17120-37054", "source": "catalog"},
           "catalog_groups": ["17111"],
+          "place": {"basis": "guess", "why": "assemblies/intake/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["intake-manifold"],
           "removal": {
@@ -5806,6 +6092,7 @@
           "applies": {"value": "yes", "source": "toyotaepc reasoning", "why": "It goes with the manifold from Japan"},
           "part_number": {"value": "17177-37030", "source": "catalog"},
           "catalog_groups": ["17177"],
+          "place": {"basis": "neighbor", "to": "intake-manifold"},
           "accuracy": "rough",
           "nodes": ["intake-manifold-seal"],
           "missing": ["The drawing shows four rings under one number"]
@@ -5818,6 +6105,7 @@
           "quantity": {"value": 5, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91551-80835", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "intake-manifold"},
           "accuracy": "sized",
           "nodes": ["intake-manifold-bolt-1", "intake-manifold-bolt-2", "intake-manifold-bolt-3", "intake-manifold-bolt-4", "intake-manifold-bolt-5"],
           "fastener": {"thread": "M8x1.25", "length_mm": 35, "wrench_mm": 12, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -5843,7 +6131,9 @@
           "part_number": {"value": "90904-06008", "source": "catalog"},
           "catalog_groups": ["17881D"],
           "nodes": ["air-hose-union"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         }
       ]
     },
@@ -5876,6 +6166,7 @@
           },
           "facts": {"catalyst": {"value": "None inside: it weighs 3.3 kg, and both catalysts are in the front pipe", "source": "toyotapartsdeal reasoning"}},
           "nodes": ["exhaust-manifold"],
+          "place": {"basis": "neighbor", "to": "cylinder-head-casting", "why": "assemblies/exhaust/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["A photo of a loose one: its pipes are by eye from a drawing", "Where its lower flange is: ± 40 mm"]
         },
@@ -5890,7 +6181,9 @@
           "catalog_groups": ["17173"],
           "removal": {"after": ["exhaust-manifold"], "out": [0, 0, -0.05], "how": "A new one each time.", "source": "reasoning catalog-drawings"},
           "nodes": ["exhaust-manifold-gasket"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "exhaust-manifold"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "exhaust-manifold-nut",
@@ -5917,6 +6210,7 @@
             }
           ],
           "nodes": ["exhaust-manifold-nut-1", "exhaust-manifold-nut-2", "exhaust-manifold-nut-3", "exhaust-manifold-nut-4", "exhaust-manifold-nut-5"],
+          "place": {"basis": "neighbor", "to": "exhaust-manifold"},
           "accuracy": "sized"
         },
         {
@@ -5929,7 +6223,9 @@
           "part_number": {"value": "90126-08052", "source": "catalog"},
           "catalog_groups": ["17159"],
           "nodes": ["exhaust-manifold-stud"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "exhaust-manifold"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "exhaust-manifold-shield-upper",
@@ -5942,7 +6238,9 @@
           "catalog_groups": ["17167"],
           "removal": {"undo": ["exhaust-manifold-shield-upper-bolt"], "out": [0, 0.05, -0.15], "source": "reasoning catalog-drawings"},
           "nodes": ["exhaust-manifold-shield-upper"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "exhaust-manifold-shield-upper-bolt",
@@ -5970,6 +6268,7 @@
             }
           ],
           "nodes": ["exhaust-manifold-shield-upper-bolt-1", "exhaust-manifold-shield-upper-bolt-2", "exhaust-manifold-shield-upper-bolt-3"],
+          "place": {"basis": "neighbor", "to": "exhaust-manifold-shield-upper"},
           "accuracy": "sized"
         },
         {
@@ -5983,7 +6282,9 @@
           "catalog_groups": ["17168"],
           "removal": {"undo": ["exhaust-manifold-shield-lower-bolt"], "out": [0, -0.08, -0.05], "source": "reasoning catalog-drawings"},
           "nodes": ["exhaust-manifold-shield-lower"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "exhaust-manifold-shield-lower-bolt",
@@ -6005,6 +6306,7 @@
             }
           ],
           "nodes": ["exhaust-manifold-shield-lower-bolt-1", "exhaust-manifold-shield-lower-bolt-2", "exhaust-manifold-shield-lower-bolt-3"],
+          "place": {"basis": "neighbor", "to": "exhaust-manifold-shield-lower"},
           "accuracy": "sized"
         },
         {
@@ -6018,7 +6320,9 @@
           "catalog_groups": ["17118"],
           "removal": {"undo": ["exhaust-manifold-stay-bolt"], "out": [-0.1, 0, -0.05], "source": "reasoning catalog-drawings"},
           "nodes": ["exhaust-manifold-stay"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "exhaust-manifold-stay-bolt",
@@ -6046,6 +6350,7 @@
             }
           ],
           "nodes": ["exhaust-manifold-stay-bolt-1", "exhaust-manifold-stay-bolt-2", "exhaust-manifold-stay-bolt-3"],
+          "place": {"basis": "neighbor", "to": "exhaust-manifold-stay"},
           "accuracy": "sized"
         },
         {
@@ -6059,7 +6364,9 @@
           "catalog_groups": ["17451"],
           "removal": {"after": ["front-pipe"], "out": [0, -0.05, -0.05], "how": "A new one each time.", "source": "reasoning catalog-drawings"},
           "nodes": ["front-pipe-gasket"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "front-pipe"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "front-pipe",
@@ -6094,6 +6401,7 @@
             "heat_recovery": {"value": "Yes: warm exhaust gas heats the coolant after a cold start. So the engine’s coolant is 6.9 l", "source": "toyotaepc catalog"}
           },
           "nodes": ["front-pipe"],
+          "place": {"basis": "photo", "why": "assemblies/exhaust/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Whether the big can has a second catalyst or only damps sound", "The part before the first bend, which no photo shows"]
         },
@@ -6117,7 +6425,9 @@
             }
           ],
           "nodes": ["front-pipe-bolt-1", "front-pipe-bolt-2"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "front-pipe"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"]
         },
         {
           "id": "front-pipe-bolt-spring",
@@ -6129,7 +6439,9 @@
           "part_number": {"value": "90501-35037", "source": "catalog-drawings"},
           "sizes": {"wire": {"value": 3.5, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "35 in the number, as in other springs"}},
           "nodes": ["front-pipe-bolt-spring-1", "front-pipe-bolt-spring-2"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "front-pipe-bolt"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"]
         },
         {
           "id": "front-pipe-shield",
@@ -6142,6 +6454,7 @@
           "catalog_groups": ["17551"],
           "removal": {"undo": ["front-pipe-shield-bolt"], "out": [0, -0.1, 0], "source": "reasoning catalog-drawings"},
           "nodes": ["front-pipe-shield"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["The photos show American cars without it, so its shape follows the drawing"]
         },
@@ -6171,6 +6484,7 @@
             }
           ],
           "nodes": ["front-pipe-shield-bolt-1", "front-pipe-shield-bolt-2", "front-pipe-shield-bolt-3", "front-pipe-shield-bolt-4"],
+          "place": {"basis": "neighbor", "to": "front-pipe-shield"},
           "accuracy": "sized"
         },
         {
@@ -6184,6 +6498,7 @@
           "catalog_groups": ["17046"],
           "removal": {"after": ["front-pipe", "heat-recovery-shield"], "undo": ["heat-recovery-actuator-bolt"], "out": [0, 0.08, 0], "source": "reasoning catalog-drawings"},
           "nodes": ["heat-recovery-actuator"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["How it moves: likely a wax capsule, so nothing is animated"]
         },
@@ -6198,7 +6513,9 @@
           "catalog_groups": ["17499"],
           "removal": {"after": ["heat-recovery-actuator"], "out": [0, 0.03, 0], "source": "reasoning catalog-drawings"},
           "nodes": ["heat-recovery-actuator-gasket"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "heat-recovery-actuator"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "heat-recovery-actuator-bolt",
@@ -6220,7 +6537,9 @@
             }
           ],
           "nodes": ["heat-recovery-actuator-bolt-1", "heat-recovery-actuator-bolt-2", "heat-recovery-actuator-bolt-3"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "heat-recovery-actuator"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"]
         },
         {
           "id": "heat-recovery-pipe",
@@ -6233,6 +6552,7 @@
           "catalog_groups": ["17146B"],
           "removal": {"after": ["front-pipe"], "out": [0.03, 0.05, 0.05], "source": "reasoning catalog-drawings"},
           "nodes": ["heat-recovery-pipe"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its two bolts, 91551-80814"]
         },
@@ -6247,7 +6567,9 @@
           "catalog_groups": ["17499"],
           "removal": {"after": ["heat-recovery-pipe"], "out": [0, 0.03, 0], "source": "reasoning catalog-drawings"},
           "nodes": ["heat-recovery-pipe-gasket"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "heat-recovery-pipe"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "heat-recovery-shield",
@@ -6260,7 +6582,9 @@
           "catalog_groups": ["17552"],
           "removal": {"after": ["front-pipe"], "out": [0, 0.08, 0], "source": "reasoning catalog-drawings"},
           "nodes": ["heat-recovery-shield"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "tail-pipe-gasket",
@@ -6273,7 +6597,9 @@
           "catalog_groups": ["17451A"],
           "removal": {"after": ["tail-pipe"], "out": [0, -0.05, 0.05], "how": "A new one each time.", "source": "reasoning catalog-drawings"},
           "nodes": ["tail-pipe-gasket"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "tail-pipe"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "tail-pipe",
@@ -6298,6 +6624,7 @@
           },
           "facts": {"same": {"value": "The same number is on the American Prius v, whose photos it’s built from", "source": "toyotapartsdeal"}},
           "nodes": ["tail-pipe"],
+          "place": {"basis": "photo", "why": "assemblies/exhaust/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its height over the beam"]
         },
@@ -6321,7 +6648,9 @@
             }
           ],
           "nodes": ["tail-pipe-bolt-1", "tail-pipe-bolt-2"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "front-pipe"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"]
         },
         {
           "id": "tail-pipe-bolt-spring",
@@ -6332,7 +6661,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this version and the time this car was built"},
           "part_number": {"value": "90501-35035", "source": "catalog-drawings"},
           "nodes": ["tail-pipe-bolt-spring-1", "tail-pipe-bolt-spring-2"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "tail-pipe-bolt"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "exhaust-hanger-front",
@@ -6345,6 +6676,7 @@
           "catalog_groups": ["17565A"],
           "removal": {"out": [0, 0, 0.05], "how": "Spray the rod, then lever the rubber off.", "source": "reasoning catalog-drawings"},
           "nodes": ["exhaust-hanger-front-1", "exhaust-hanger-front-2"],
+          "place": {"basis": "neighbor", "to": "front-pipe"},
           "accuracy": "rough",
           "missing": ["Its size from a maker"]
         },
@@ -6359,6 +6691,7 @@
           "catalog_groups": ["17564"],
           "removal": {"out": [0, 0, 0.05], "how": "Spray the rod, then lever the rubber off.", "source": "reasoning catalog-drawings"},
           "nodes": ["exhaust-hanger-middle"],
+          "place": {"basis": "neighbor", "to": "front-pipe"},
           "accuracy": "rough",
           "missing": ["Its size from a maker"]
         },
@@ -6373,6 +6706,7 @@
           "catalog_groups": ["17565"],
           "removal": {"out": [0, 0, 0.05], "how": "Spray the rod, then lever the rubber off.", "source": "reasoning catalog-drawings"},
           "nodes": ["exhaust-hanger-rear-1", "exhaust-hanger-rear-2"],
+          "place": {"basis": "neighbor", "to": "tail-pipe"},
           "accuracy": "rough",
           "missing": ["Its size from a maker"]
         }
@@ -6406,6 +6740,7 @@
             }
           },
           "nodes": ["fuel-injector-1", "fuel-injector-2", "fuel-injector-3", "fuel-injector-4"],
+          "place": {"basis": "photo", "why": "assemblies/engine-outside/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its length: ± 5 mm", "Its plug's slant"],
           "removal": {
@@ -6426,7 +6761,9 @@
           "catalog_groups": ["23250B"],
           "sizes": {"inner": {"value": 7, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the number"}},
           "nodes": ["fuel-injector-ring-1", "fuel-injector-ring-2", "fuel-injector-ring-3", "fuel-injector-ring-4"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "fuel-injector"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"]
         },
         {
           "id": "fuel-injector-seat",
@@ -6439,6 +6776,7 @@
           "catalog_groups": ["23291"],
           "sizes": {"outer": {"value": 16, "unit": "mm", "source": "febest", "basis": "published", "why": "The box around Febest's, which is the part itself here"}},
           "nodes": ["fuel-injector-seat-1", "fuel-injector-seat-2", "fuel-injector-seat-3", "fuel-injector-seat-4"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["The catalog has two types, and nothing says which one is in this car"]
         },
@@ -6453,6 +6791,7 @@
           "catalog_groups": ["23807"],
           "sizes": {"length": {"value": 303, "unit": "mm", "source": "engine-part-photos", "basis": "measured", "why": "By the 87.5 mm between its holes, ± 6"}},
           "nodes": ["fuel-rail"],
+          "place": {"basis": "photo", "why": "assemblies/engine-outside/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["The end of its pipe: how it runs behind the exhaust gas pipe is a guess"],
           "removal": {
@@ -6473,6 +6812,7 @@
           "part_number": {"value": "23891-37010", "source": "catalog"},
           "catalog_groups": ["23807V"],
           "nodes": ["fuel-rail-spacer-1", "fuel-rail-spacer-2"],
+          "place": {"basis": "neighbor", "to": "fuel-rail"},
           "accuracy": "rough",
           "missing": ["Its length: 22 mm by our geometry"]
         },
@@ -6486,6 +6826,7 @@
           "part_number": {"value": "91551-L0845", "source": "catalog"},
           "fastener": {"thread": "M8x1.25", "wrench_mm": 12, "source": "toyota-bolt-numbers", "why": "Read from the number", "length_mm": 45},
           "nodes": ["fuel-rail-bolt-1", "fuel-rail-bolt-2"],
+          "place": {"basis": "neighbor", "to": "fuel-rail"},
           "accuracy": "sized",
           "motion": [
             {
@@ -6508,6 +6849,7 @@
           "part_number": {"value": "23901-37180", "source": "catalog"},
           "catalog_groups": ["23901"],
           "nodes": ["fuel-hose"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its way: route.mjs found it, clear of all that's there. Only its ends are known"],
           "removal": {
@@ -6527,7 +6869,9 @@
           "part_number": {"value": "23841-37090", "source": "catalog"},
           "catalog_groups": ["23841B"],
           "nodes": ["fuel-hose-lock-rear"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-hose-lock-front",
@@ -6539,7 +6883,9 @@
           "part_number": {"value": "23842-28010", "source": "catalog"},
           "catalog_groups": ["23842A"],
           "nodes": ["fuel-hose-lock-front"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "fuel-hose-sleeve-front",
@@ -6551,6 +6897,7 @@
           "part_number": {"value": "77267-47030", "source": "catalog"},
           "catalog_groups": ["77267B"],
           "nodes": ["fuel-hose-sleeve-front"],
+          "place": {"basis": "neighbor", "to": "fuel-hose"},
           "accuracy": "rough",
           "missing": ["Which stretch it covers"]
         },
@@ -6564,6 +6911,7 @@
           "part_number": {"value": "77266-47020", "source": "catalog"},
           "catalog_groups": ["77266D"],
           "nodes": ["fuel-hose-sleeve-rear"],
+          "place": {"basis": "neighbor", "to": "fuel-hose"},
           "accuracy": "rough",
           "missing": ["Its shape: the drawing 223038F shows a clip-on half shell"]
         },
@@ -6577,6 +6925,7 @@
           "part_number": {"value": "89421-47010", "source": "catalog"},
           "catalog_groups": ["89421"],
           "nodes": ["manifold-pressure-sensor"],
+          "place": {"basis": "guess"},
           "accuracy": "rough",
           "missing": [
             "Its place on the manifold: a guess. The drawing 84F644A shows only that it's low in front",
@@ -6593,6 +6942,7 @@
           "part_number": {"value": "91551-80616", "source": "catalog"},
           "fastener": {"thread": "M6x1.0", "wrench_mm": 10, "source": "toyota-bolt-numbers", "why": "Read from the number", "length_mm": 16},
           "nodes": ["manifold-pressure-sensor-bolt"],
+          "place": {"basis": "neighbor", "to": "manifold-pressure-sensor"},
           "accuracy": "sized",
           "motion": [
             {
@@ -6615,6 +6965,7 @@
           "part_number": {"value": "89422-33030", "source": "catalog"},
           "catalog_groups": ["89422"],
           "nodes": ["coolant-temperature-sensor"],
+          "place": {"basis": "drawing", "why": "assemblies/engine-outside/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its thread, and where on the head's end: ± 20 mm"],
           "motion": [
@@ -6638,7 +6989,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90430-12221", "source": "catalog"},
           "nodes": ["coolant-temperature-sensor-gasket"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "coolant-temperature-sensor"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "engine-computer-bracket",
@@ -6650,6 +7003,7 @@
           "part_number": {"value": "89669-47070", "source": "catalog"},
           "catalog_groups": ["89669"],
           "nodes": ["engine-computer-bracket"],
+          "place": {"basis": "guess", "why": "assemblies/engine-outside/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its place: ± 100 mm. The computer itself isn't modeled"]
         }
@@ -6669,6 +7023,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "25620-37120", "source": "catalog"},
+          "place": {"basis": "photo"},
           "accuracy": "rough",
           "nodes": ["egr-valve"],
           "removal": {"after": ["egr-pipe"], "out": [0.1, 0.1, 0], "how": "Unplug it. Three nuts and two bolts.", "source": "reasoning catalog-drawings"},
@@ -6683,6 +7038,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "25601-37010", "source": "catalog"},
           "catalog_groups": ["25601L"],
+          "place": {"basis": "neighbor", "to": "egr-valve", "why": "assemblies/intake/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["egr-cooler"],
           "removal": {"after": ["egr-valve", "coolant-hose-egr"], "out": [0.1, 0.1, -0.1], "how": "Coolant runs out: drain it first.", "source": "reasoning catalog-drawings"},
@@ -6696,6 +7052,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "25610-37012", "source": "catalog"},
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["egr-pipe"],
           "removal": {"undo": ["egr-pipe-bolt", "egr-valve-bolt"], "out": [0.05, 0.05, 0.05], "how": "Four bolts.", "source": "reasoning catalog-drawings"},
@@ -6709,6 +7066,7 @@
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91551-80616", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "egr-pipe"},
           "accuracy": "sized",
           "nodes": ["egr-pipe-bolt-1", "egr-pipe-bolt-2"],
           "fastener": {"thread": "M6x1.0", "length_mm": 16, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -6731,6 +7089,7 @@
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91551-80616", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "egr-pipe"},
           "accuracy": "sized",
           "nodes": ["egr-valve-bolt-1", "egr-valve-bolt-2"],
           "fastener": {"thread": "M6x1.0", "length_mm": 16, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -6756,6 +7115,7 @@
           "catalog_groups": ["25627"],
           "sizes": {"hole": {"value": 34, "unit": "mm", "source": "engine-gasket-makers", "basis": "published", "why": "Blue Print. febi says 33.5"}},
           "nodes": ["egr-valve-gasket"],
+          "place": {"basis": "neighbor", "to": "egr-valve"},
           "accuracy": "shaped"
         },
         {
@@ -6772,6 +7132,7 @@
             "length": {"value": 57, "unit": "mm", "source": "engine-gasket-makers", "basis": "published", "why": "febi and Ajusa"}
           },
           "nodes": ["egr-pipe-gasket"],
+          "place": {"basis": "neighbor", "to": "egr-pipe"},
           "accuracy": "shaped"
         },
         {
@@ -6788,6 +7149,7 @@
             "thickness": {"value": 0.5, "unit": "mm", "source": "engine-gasket-makers", "basis": "published", "why": "Ajusa"}
           },
           "nodes": ["egr-cooler-gasket"],
+          "place": {"basis": "neighbor", "to": "egr-cooler"},
           "accuracy": "shaped"
         },
         {
@@ -6804,6 +7166,7 @@
             "outer": {"value": 28.5, "unit": "mm", "source": "engine-gasket-makers", "basis": "published", "why": "febi"}
           },
           "nodes": ["egr-inlet-gasket"],
+          "place": {"basis": "unknown"},
           "accuracy": "sized"
         }
       ]

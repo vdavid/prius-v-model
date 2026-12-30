@@ -32,7 +32,7 @@ func TestAGoodListHasNoProblems(t *testing.T) {
 	if got := all.Check(list, nil, ""); len(got) > 0 {
 		t.Errorf("%v", got)
 	}
-	if c := all.Count(); c.Parts != 2 || c.NotOurs != 1 || c.Unfinished != 2 || c.Grades["sized"] != 1 {
+	if c := all.Count(list); c.Parts != 2 || c.NotOurs != 1 || c.Unfinished != 2 || c.Grades["sized"] != 1 {
 		t.Errorf("%+v", c)
 	}
 	all.Lend(list)

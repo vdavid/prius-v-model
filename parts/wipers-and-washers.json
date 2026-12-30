@@ -39,6 +39,7 @@
             "source": "rm-spark-plugs"
           },
           "nodes": ["wiper-link", "wiper-link-frame"],
+          "place": {"basis": "photo", "why": "assemblies/spark-plug-area/CLAUDE.md"},
           "accuracy": "shaped"
         },
         {
@@ -51,6 +52,7 @@
           "part_number": {"value": "85110-47220", "source": "catalog"},
           "sizes": {"length": {"value": 178, "unit": "mm", "source": "spark-area-photos", "basis": "estimated", "why": "From the plug to the end of the can, beside a ruler"}},
           "nodes": ["wiper-motor"],
+          "place": {"basis": "neighbor", "to": "wiper-link"},
           "accuracy": "rough",
           "missing": ["Its outline was read off one photo with a ruler: about 5 mm"],
           "catalog_groups": ["85110"],
@@ -72,7 +74,9 @@
           "part_number": {"value": "85152-47010", "source": "catalog"},
           "catalog_groups": ["85169"],
           "nodes": ["wiper-motor-clamp"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "wiper-link"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "wiper-crank",
@@ -93,6 +97,7 @@
             }
           ],
           "nodes": ["wiper-crank"],
+          "place": {"basis": "neighbor", "to": "wiper-link"},
           "accuracy": "shaped",
           "missing": ["Its spring, which seems to change its length when the motor turns back, to park the wipers lower. Not drawn"],
           "catalog_groups": ["85012A"]
@@ -115,6 +120,7 @@
             }
           ],
           "nodes": ["wiper-crank-rod"],
+          "place": {"basis": "neighbor", "to": "wiper-link"},
           "accuracy": "shaped"
         },
         {
@@ -142,6 +148,7 @@
             }
           ],
           "nodes": ["wiper-spindle-left"],
+          "place": {"basis": "neighbor", "to": "wiper-link"},
           "accuracy": "shaped"
         },
         {
@@ -162,6 +169,7 @@
             }
           ],
           "nodes": ["wiper-tie-rod"],
+          "place": {"basis": "neighbor", "to": "wiper-link"},
           "accuracy": "shaped"
         },
         {
@@ -189,6 +197,7 @@
             }
           ],
           "nodes": ["wiper-spindle-right"],
+          "place": {"basis": "neighbor", "to": "wiper-link"},
           "accuracy": "shaped"
         },
         {
@@ -222,6 +231,7 @@
             }
           ],
           "nodes": ["wiper-link-bolt-1", "wiper-link-bolt-2"],
+          "place": {"basis": "neighbor", "to": "wiper-link"},
           "accuracy": "rough",
           "missing": ["Its length"]
         },
@@ -235,7 +245,9 @@
           "part_number": {"value": "85292-13010", "source": "catalog"},
           "removal": {"out": [0, 0.05, 0.02], "how": "Pry it off with a small flat screwdriver.", "source": "rm-spark-plugs"},
           "nodes": ["wiper-arm-cap-left", "wiper-arm-cap-right"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "catalog_groups": ["85292B"]
         },
         {
@@ -266,6 +278,7 @@
             }
           ],
           "nodes": ["wiper-arm-nut-left", "wiper-arm-nut-right"],
+          "place": {"basis": "neighbor", "to": "wiper-arm-left"},
           "accuracy": "rough",
           "missing": ["Its height and pitch"]
         },
@@ -318,6 +331,7 @@
             "source": "rm-spark-plugs"
           },
           "nodes": ["wiper-arm-left", "wiper-arm-left-press", "wiper-arm-left-outer"],
+          "place": {"basis": "photo", "why": "assemblies/spark-plug-area/CLAUDE.md"},
           "accuracy": "shaped",
           "catalog_groups": ["85221B"],
           "look": {
@@ -346,6 +360,7 @@
             "wiper-strips-left-heel",
             "wiper-strips-left-tip"
           ],
+          "place": {"basis": "neighbor", "to": "wiper-arm-left"},
           "accuracy": "rough",
           "missing": ["Its shape: drawn as a plain one with a spoiler"],
           "motion": [
@@ -407,6 +422,7 @@
           "part_number": {"value": "85214-47150", "source": "catalog"},
           "catalog_groups": ["85214B"],
           "nodes": ["wiper-rubber-left-heel", "wiper-rubber-left-tip"],
+          "place": {"basis": "neighbor", "to": "wiper-blade-left"},
           "accuracy": "rough",
           "missing": ["Its profile, by eye", "The lip leans over at each turn, which isn’t modeled"]
         },
@@ -467,6 +483,7 @@
             "source": "rm-spark-plugs"
           },
           "nodes": ["wiper-arm-right", "wiper-arm-right-press", "wiper-arm-right-outer"],
+          "place": {"basis": "photo", "why": "assemblies/spark-plug-area/CLAUDE.md"},
           "accuracy": "shaped",
           "catalog_groups": ["85211B"]
         },
@@ -488,6 +505,7 @@
             "wiper-strips-right-heel",
             "wiper-strips-right-tip"
           ],
+          "place": {"basis": "neighbor", "to": "wiper-arm-right"},
           "accuracy": "rough",
           "missing": ["Its shape: drawn as a plain one with a spoiler"],
           "motion": [
@@ -549,6 +567,7 @@
           "part_number": {"value": "85214-47160", "source": "catalog"},
           "catalog_groups": ["85214A"],
           "nodes": ["wiper-rubber-right-heel", "wiper-rubber-right-tip"],
+          "place": {"basis": "neighbor", "to": "wiper-blade-right"},
           "accuracy": "rough",
           "missing": ["Its profile, by eye", "The lip leans over at each turn, which isn’t modeled"]
         },
@@ -562,6 +581,7 @@
           "part_number": {"value": "89941-52010", "source": "catalog"},
           "catalog_groups": ["89941"],
           "nodes": ["rain-sensor"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "missing": ["Its place and shape: only a small drawing shows it"]
         },
@@ -575,6 +595,7 @@
           "part_number": {"value": "89943-47030", "source": "catalog"},
           "catalog_groups": ["89943"],
           "nodes": ["rain-sensor-cover"],
+          "place": {"basis": "neighbor", "to": "rain-sensor", "why": "assemblies/washer-lines/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its place and shape: only a small drawing shows it"]
         },
@@ -588,6 +609,7 @@
           "part_number": {"value": "89944-42010", "source": "catalog"},
           "catalog_groups": ["89944"],
           "nodes": ["rain-sensor-tape"],
+          "place": {"basis": "neighbor", "to": "rain-sensor", "why": "assemblies/washer-lines/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its place and shape: only a small drawing shows it"]
         }
@@ -609,6 +631,7 @@
           "part_number": {"value": "85130-47080", "source": "catalog"},
           "catalog_groups": ["85110R"],
           "nodes": ["rear-wiper-motor", "rear-wiper-motor-bracket"],
+          "place": {"basis": "photo"},
           "accuracy": "shaped",
           "look": {
             "grade": "plain",
@@ -629,6 +652,7 @@
           "part_number": {"value": "85143-72010", "source": "catalog"},
           "catalog_groups": ["85143R"],
           "nodes": ["rear-wiper-grommet"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["A photo of it"]
         },
@@ -682,6 +706,7 @@
             }
           ],
           "nodes": ["rear-wiper-arm", "rear-wiper-shaft", "rear-wiper-arm-press", "rear-wiper-arm-outer"],
+          "place": {"basis": "photo", "why": "assemblies/rear-wiper/CLAUDE.md"},
           "accuracy": "shaped",
           "look": {"grade": "plain", "by": "builder", "photo": "by-number/85241-42060/a-1.jpg", "view": [184, 8, 0], "triangles": 2374, "why": "Drawn too small in the look check to compare details. Same outline and cap, but a flatter back than the real one"},
           "missing": ["How far it sweeps"],
@@ -696,7 +721,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90179-06158", "source": "catalog"},
           "nodes": ["rear-wiper-nut"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "rear-wiper-cap",
@@ -708,6 +735,7 @@
           "part_number": {"value": "85292-42010", "source": "catalog"},
           "catalog_groups": ["85292A"],
           "nodes": ["rear-wiper-cap"],
+          "place": {"basis": "neighbor", "to": "rear-wiper-arm"},
           "accuracy": "shaped",
           "removal": {"out": [0, 0.05, -0.08], "how": "Pry it up with a small flat screwdriver.", "source": "reasoning"}
         },
@@ -721,6 +749,7 @@
           "part_number": {"value": "85242-12090", "source": "catalog"},
           "catalog_groups": ["85220R"],
           "nodes": ["rear-wiper-blade", "rear-wiper-heel", "rear-wiper-tip"],
+          "place": {"basis": "neighbor", "to": "rear-wiper-arm"},
           "accuracy": "rough",
           "missing": ["A photo of this number. Its shape follows the drawing"],
           "motion": [
@@ -781,6 +810,7 @@
           "part_number": {"value": "85214-12310", "source": "catalog"},
           "catalog_groups": ["85214R"],
           "nodes": ["rear-wiper-rubber-heel", "rear-wiper-rubber-tip"],
+          "place": {"basis": "neighbor", "to": "rear-wiper-blade"},
           "accuracy": "rough",
           "missing": ["Its profile, by eye"]
         }
@@ -801,6 +831,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "85315-47221", "source": "toyotaepc"},
           "catalog_groups": ["85330"],
+          "place": {"basis": "guess", "why": "assemblies/bay-electrics-and-fluids/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["washer-tank", "washer-fluid"],
           "removal": {
@@ -821,6 +852,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "85319-47220", "source": "catalog"},
           "catalog_groups": ["85319A"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["washer-filler"],
           "removal": {"out": [0, 0.15, 0], "how": "Pull it up and out of the tank.", "source": "reasoning catalog-drawings"},
@@ -835,6 +867,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "85316-47220", "source": "catalog"},
           "catalog_groups": ["85332"],
+          "place": {"basis": "scan", "why": "assemblies/bay-electrics-and-fluids/CLAUDE.md"},
           "accuracy": "shaped",
           "nodes": ["washer-cap"],
           "sizes": {"diameter": {"value": 69, "unit": "mm", "source": "scan-prius-under-bonnet", "basis": "measured", "why": "± 3"}},
@@ -863,6 +896,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "85330-47010", "source": "catalog"},
           "catalog_groups": ["85310"],
+          "place": {"basis": "neighbor", "to": "washer-tank", "why": "assemblies/bay-electrics-and-fluids/CLAUDE.md"},
           "accuracy": "shaped",
           "nodes": ["washer-pump-front"],
           "removal": {"out": [-0.03, 0, -0.08], "how": "Pull it out of its rubber. The tank runs empty.", "source": "reasoning catalog-drawings"},
@@ -877,6 +911,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "85330-60180", "source": "catalog"},
           "catalog_groups": ["85330F"],
+          "place": {"basis": "neighbor", "to": "washer-tank", "why": "assemblies/bay-electrics-and-fluids/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["washer-pump-rear"],
           "removal": {"out": [-0.03, 0, -0.08], "how": "Pull it out of its rubber. The tank runs empty.", "source": "reasoning catalog-drawings"},
@@ -890,6 +925,7 @@
           "quantity": {"value": 3, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91551-80616", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "washer-tank"},
           "accuracy": "sized",
           "nodes": ["washer-tank-bolt-1", "washer-tank-bolt-2", "washer-tank-bolt-3"],
           "fastener": {"thread": "M6x1.0", "length_mm": 16, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -915,7 +951,9 @@
           "part_number": {"value": "85336-60300", "source": "catalog"},
           "catalog_groups": ["85330A"],
           "nodes": ["washer-pump-rubber-front"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "washer-tank"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "washer-pump-rubber-rear",
@@ -927,7 +965,9 @@
           "part_number": {"value": "85336-60300", "source": "catalog"},
           "catalog_groups": ["85330S"],
           "nodes": ["washer-pump-rubber-rear"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "washer-tank"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "washer-filler-seal",
@@ -939,7 +979,9 @@
           "part_number": {"value": "85336-30160", "source": "catalog"},
           "catalog_groups": ["85336D"],
           "nodes": ["washer-filler-seal"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "washer-tank"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "washer-level-stick",
@@ -951,7 +993,9 @@
           "part_number": {"value": "85318-47110", "source": "catalog"},
           "catalog_groups": ["85336G"],
           "nodes": ["washer-level-stick"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "washer-cap"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "washer-hose-pump-front",
@@ -963,6 +1007,7 @@
           "part_number": {"value": "90099-62096", "source": "catalog"},
           "catalog_groups": ["85371"],
           "nodes": ["washer-hose-front-1"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "sizes": {"length": {"value": 430, "unit": "mm", "source": "catalog", "basis": "published", "why": "L= in the catalog’s notes: Toyota cuts it from a longer piece"}},
           "missing": ["Its way: the drawing says what it connects, and a photo of this car where it enters the hood"]
@@ -977,6 +1022,7 @@
           "part_number": {"value": "90099-33080", "source": "catalog"},
           "catalog_groups": ["85372"],
           "nodes": ["washer-hose-front-2", "washer-hose-front-bend", "washer-hose-front-3"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "sizes": {"length": {"value": 1360, "unit": "mm", "source": "catalog", "basis": "published", "why": "L= in the catalog’s notes: Toyota cuts it from a longer piece"}},
           "missing": ["Its way: the drawing says what it connects, and a photo of this car where it enters the hood"]
@@ -991,6 +1037,7 @@
           "part_number": {"value": "90099-33080", "source": "catalog"},
           "catalog_groups": ["85372B"],
           "nodes": ["washer-hose-front-4"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "sizes": {"length": {"value": 300, "unit": "mm", "source": "catalog", "basis": "published", "why": "L= in the catalog’s notes: Toyota cuts it from a longer piece"}},
           "missing": ["Its way: the drawing says what it connects, and a photo of this car where it enters the hood"]
@@ -1005,6 +1052,7 @@
           "part_number": {"value": "90099-33080", "source": "catalog"},
           "catalog_groups": ["85372H"],
           "nodes": ["washer-hose-front-6"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "sizes": {"length": {"value": 810, "unit": "mm", "source": "catalog", "basis": "published", "why": "L= in the catalog’s notes: Toyota cuts it from a longer piece"}},
           "missing": ["Its way: the drawing says what it connects, and a photo of this car where it enters the hood"]
@@ -1019,6 +1067,7 @@
           "part_number": {"value": "90099-33080", "source": "catalog"},
           "catalog_groups": ["85373"],
           "nodes": ["washer-hose-front-5", "washer-hose-front-7"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "sizes": {"length": {"value": 250, "unit": "mm", "source": "catalog", "basis": "published", "why": "L= in the catalog’s notes: Toyota cuts it from a longer piece"}},
           "missing": ["Its way: the drawing says what it connects, and a photo of this car where it enters the hood"]
@@ -1033,7 +1082,9 @@
           "part_number": {"value": "85349-89122", "source": "catalog"},
           "catalog_groups": ["85348"],
           "nodes": ["washer-joint-front"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "washer-elbow-front-right",
@@ -1045,7 +1096,9 @@
           "part_number": {"value": "85355-20200", "source": "catalog"},
           "catalog_groups": ["85348D"],
           "nodes": ["washer-elbow-front-right"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "washer-elbow-front-left",
@@ -1057,7 +1110,9 @@
           "part_number": {"value": "85355-20200", "source": "catalog"},
           "catalog_groups": ["85348E"],
           "nodes": ["washer-elbow-front-left"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "washer-valve",
@@ -1069,6 +1124,7 @@
           "part_number": {"value": "85321-28020", "source": "catalog"},
           "catalog_groups": ["85355"],
           "nodes": ["washer-valve"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["What’s inside: drawn as an open way, without the valve’s flap"]
         },
@@ -1082,6 +1138,7 @@
           "part_number": {"value": "85381-12330", "source": "catalog"},
           "catalog_groups": ["85035"],
           "nodes": ["washer-nozzle-right", "washer-nozzle-left"],
+          "place": {"basis": "photo", "why": "assemblies/washer-lines/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Which of three angles (−2, 0, +2 degrees) this car has"]
         },
@@ -1095,7 +1152,9 @@
           "part_number": {"value": "82711-2C160", "source": "catalog"},
           "catalog_groups": ["85387"],
           "nodes": ["washer-clip-hood-1", "washer-clip-hood-2", "washer-clip-hood-3"],
-          "accuracy": "rough"
+          "place": {"basis": "guess", "why": "assemblies/washer-lines/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "washer-clip-2",
@@ -1107,7 +1166,9 @@
           "part_number": {"value": "82711-2C170", "source": "catalog"},
           "catalog_groups": ["85387A"],
           "nodes": ["washer-clip-hood-4"],
-          "accuracy": "rough"
+          "place": {"basis": "guess", "why": "assemblies/washer-lines/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "washer-clip-3",
@@ -1119,7 +1180,9 @@
           "part_number": {"value": "82711-52090", "source": "catalog"},
           "catalog_groups": ["85387B"],
           "nodes": ["washer-clip-hood-5"],
-          "accuracy": "rough"
+          "place": {"basis": "guess", "why": "assemblies/washer-lines/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "washer-clip-hood-loop",
@@ -1131,7 +1194,9 @@
           "part_number": {"value": "85387-47180", "source": "catalog"},
           "catalog_groups": ["85388"],
           "nodes": ["washer-clip-hood-6"],
-          "accuracy": "rough"
+          "place": {"basis": "guess", "why": "assemblies/washer-lines/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "washer-hose-pump-rear",
@@ -1143,6 +1208,7 @@
           "part_number": {"value": "90099-62122", "source": "catalog"},
           "catalog_groups": ["85371R"],
           "nodes": ["washer-hose-rear-1"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "sizes": {"length": {"value": 370, "unit": "mm", "source": "catalog", "basis": "published", "why": "L= in the catalog’s notes: Toyota cuts it from a longer piece"}},
           "missing": ["Its way: the drawing says what it connects, and a photo of this car where it enters the hood"]
@@ -1157,6 +1223,7 @@
           "part_number": {"value": "90099-62095", "source": "catalog"},
           "catalog_groups": ["85372N"],
           "nodes": ["washer-hose-rear-2"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "sizes": {"length": {"value": 720, "unit": "mm", "source": "catalog", "basis": "published", "why": "L= in the catalog’s notes: Toyota cuts it from a longer piece"}},
           "missing": ["Its way: the drawing says what it connects, and a photo of this car where it enters the hood"]
@@ -1171,6 +1238,7 @@
           "part_number": {"value": "90099-33589", "source": "catalog"},
           "catalog_groups": ["85372P"],
           "nodes": ["washer-hose-rear-3"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "sizes": {"length": {"value": 2950, "unit": "mm", "source": "catalog", "basis": "published", "why": "L= in the catalog’s notes: Toyota cuts it from a longer piece"}},
           "missing": ["Its way: the drawing says what it connects, and a photo of this car where it enters the hood"]
@@ -1185,7 +1253,9 @@
           "part_number": {"value": "90099-33080", "source": "catalog"},
           "catalog_groups": ["85372Q"],
           "nodes": ["washer-hose-rear-4"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"],
           "sizes": {"length": {"value": 40, "unit": "mm", "source": "catalog", "basis": "published", "why": "L= in the catalog’s notes: Toyota cuts it from a longer piece"}}
         },
         {
@@ -1198,6 +1268,7 @@
           "part_number": {"value": "90099-33589", "source": "catalog"},
           "catalog_groups": ["85372S"],
           "nodes": ["washer-hose-rear-5", "washer-hose-rear-bend", "washer-hose-rear-6-start"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "sizes": {"length": {"value": 1870, "unit": "mm", "source": "catalog", "basis": "published", "why": "L= in the catalog’s notes: Toyota cuts it from a longer piece"}},
           "missing": ["Its way: ours is 0.5 m shorter than the real one, which must make a loop somewhere"]
@@ -1212,7 +1283,9 @@
           "part_number": {"value": "85355-20200", "source": "catalog"},
           "catalog_groups": ["85348S"],
           "nodes": ["washer-elbow-rear"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "washer-hose-rear-gate",
@@ -1224,6 +1297,7 @@
           "part_number": {"value": "90446-07001", "source": "catalog"},
           "catalog_groups": ["85372W"],
           "nodes": ["washer-hose-rear-6"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "sizes": {"length": {"value": 450, "unit": "mm", "source": "catalog", "basis": "published", "why": "L= in the catalog’s notes: Toyota cuts it from a longer piece"}},
           "missing": ["Its way: the drawing says what it connects, and a photo of this car where it enters the hood"]
@@ -1238,6 +1312,7 @@
           "part_number": {"value": "90099-33080", "source": "catalog"},
           "catalog_groups": ["85373R"],
           "nodes": ["washer-hose-rear-7"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "sizes": {"length": {"value": 290, "unit": "mm", "source": "catalog", "basis": "published", "why": "L= in the catalog’s notes: Toyota cuts it from a longer piece"}},
           "missing": ["Its way: the drawing says what it connects, and a photo of this car where it enters the hood"]
@@ -1252,7 +1327,9 @@
           "part_number": {"value": "85349-89122", "source": "catalog"},
           "catalog_groups": ["85348R"],
           "nodes": ["washer-joint-rear-1"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "washer-joint-rear-2",
@@ -1264,7 +1341,9 @@
           "part_number": {"value": "85349-89122", "source": "catalog"},
           "catalog_groups": ["85348T"],
           "nodes": ["washer-joint-rear-2"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "washer-joint-rear-3",
@@ -1276,7 +1355,9 @@
           "part_number": {"value": "85349-89122", "source": "catalog"},
           "catalog_groups": ["85348U"],
           "nodes": ["washer-joint-rear-3"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "washer-joint-rear-4",
@@ -1288,7 +1369,9 @@
           "part_number": {"value": "85349-89122", "source": "catalog"},
           "catalog_groups": ["85348V"],
           "nodes": ["washer-joint-rear-4"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "washer-joint-rear-5",
@@ -1300,7 +1383,9 @@
           "part_number": {"value": "85349-89122", "source": "catalog"},
           "catalog_groups": ["85348Y"],
           "nodes": ["washer-joint-rear-5"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "washer-rubber-cowl",
@@ -1312,7 +1397,9 @@
           "part_number": {"value": "85379-12850", "source": "catalog"},
           "catalog_groups": ["85379B"],
           "nodes": ["washer-rubber-cowl"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "washer-rubber-gate",
@@ -1324,7 +1411,9 @@
           "part_number": {"value": "85373-44010", "source": "catalog"},
           "catalog_groups": ["85372T"],
           "nodes": ["washer-rubber-gate"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "washer-clip-cowl",
@@ -1336,7 +1425,9 @@
           "part_number": {"value": "53614-47030", "source": "catalog"},
           "catalog_groups": ["85371N"],
           "nodes": ["washer-clip-cowl"],
-          "accuracy": "rough"
+          "place": {"basis": "guess", "why": "assemblies/washer-lines/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "washer-clip-rear",
@@ -1347,6 +1438,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82711-1E450", "source": "catalog"},
           "nodes": ["washer-clip-pillar-1", "washer-clip-pillar-2", "washer-clip-gate-1", "washer-clip-gate-2"],
+          "place": {"basis": "guess", "why": "assemblies/washer-lines/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Four numbers are drawn, each a bit different. Ours all look the same"]
         },
@@ -1360,6 +1452,7 @@
           "part_number": {"value": "85391-47030", "source": "catalog"},
           "catalog_groups": ["85345R"],
           "nodes": ["washer-nozzle-rear"],
+          "place": {"basis": "guess", "why": "assemblies/washer-lines/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Where in the spoiler it is, and what it looks like"]
         }

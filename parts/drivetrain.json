@@ -19,6 +19,7 @@
           "part_number": {"value": "31270-47060", "source": "catalog"},
           "sizes": {"outer_diameter": {"value": 258, "unit": "mm", "source": "toyota-evs24-p410", "basis": "estimated", "why": "Read off the cross section in Toyota’s paper, ± 2"}},
           "nodes": ["input-damper"],
+          "place": {"basis": "drawing", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its bolt circle, and its springs’ size"],
           "motion": [
@@ -43,6 +44,7 @@
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "Drawn for this version, with its number"},
           "part_number": {"value": "91551-10818", "source": "catalog-drawings", "basis": "published"},
           "nodes": ["input-damper-bolts"],
+          "place": {"basis": "drawing", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["A node for each one, to undo them"]
         },
@@ -64,6 +66,7 @@
             }
           },
           "nodes": ["power-split-carrier"],
+          "place": {"basis": "drawing", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Splines"],
           "motion": [
@@ -88,6 +91,7 @@
           "part_number": {"value": "35719-47040", "source": "catalog"},
           "facts": {"teeth": {"value": 30, "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"}},
           "nodes": ["power-split-sun"],
+          "place": {"basis": "drawing", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Tooth width, helix, and module as Toyota made them: ours fit the shaft distances"],
           "motion": [
@@ -110,6 +114,7 @@
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
           "facts": {"teeth": {"value": 23, "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"}},
           "nodes": ["power-split-planet-1", "power-split-planet-2", "power-split-planet-3", "power-split-planet-4"],
+          "place": {"basis": "neighbor", "to": "power-split-carrier"},
           "accuracy": "shaped",
           "missing": ["Tooth width, helix, and module as Toyota made them: ours fit the shaft distances"],
           "motion": [
@@ -141,6 +146,7 @@
             "teeth_parking": {"value": null, "why": "Nobody published it. Drawn with 18"}
           },
           "nodes": ["ring-gear"],
+          "place": {"basis": "drawing", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Tooth width, helix, and module as Toyota made them: ours fit the shaft distances", "Teeth of the parking gear"],
           "motion": [
@@ -166,6 +172,7 @@
             "teeth": {"value": 22, "source": "ornl-2010-prius toyota-ttr57-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"}
           },
           "nodes": ["motor-sun"],
+          "place": {"basis": "drawing", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Tooth width, helix, and module as Toyota made them: ours fit the shaft distances"],
           "motion": [
@@ -189,6 +196,7 @@
           "part_number": {"value": "35760-47040", "source": "catalog"},
           "sizes": {"orbit_radius": {"value": 35, "unit": "mm", "source": "toyota-evs24-p410", "basis": "estimated", "why": "Read off the cross section in Toyota’s paper, ± 2"}},
           "nodes": ["reduction-carrier"],
+          "place": {"basis": "drawing", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "shaped"
         },
         {
@@ -202,6 +210,7 @@
             "teeth": {"value": 18, "source": "ornl-2010-prius toyota-ttr57-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"}
           },
           "nodes": ["motor-planet-1", "motor-planet-2", "motor-planet-3", "motor-planet-4", "motor-planet-5"],
+          "place": {"basis": "neighbor", "to": "reduction-carrier"},
           "accuracy": "shaped",
           "missing": ["Tooth width, helix, and module as Toyota made them: ours fit the shaft distances"],
           "motion": [
@@ -241,6 +250,7 @@
             }
           },
           "nodes": ["counter-gear"],
+          "place": {"basis": "drawing", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Tooth width, helix, and module as Toyota made them: ours fit the shaft distances", "A counted final drive"],
           "motion": [
@@ -272,6 +282,7 @@
           },
           "facts": {"teeth": {"value": 80, "source": "reasoning toyota-uk-2020", "basis": "estimated", "why": "See the counter shaft"}},
           "nodes": ["differential"],
+          "place": {"basis": "photo", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["How many bolts hold the final gear: drawn with 10"],
           "motion": [
@@ -294,6 +305,7 @@
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
           "facts": {"teeth": {"value": 10, "source": "reasoning", "basis": "estimated", "why": "Usual for this size. Nobody published it"}},
           "nodes": ["differential-pinion-upper", "differential-pinion-lower"],
+          "place": {"basis": "neighbor", "to": "differential"},
           "accuracy": "rough",
           "missing": ["Teeth"],
           "motion": [
@@ -332,6 +344,7 @@
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
           "facts": {"teeth": {"value": 14, "source": "reasoning", "basis": "estimated", "why": "Usual for this size. Nobody published it"}},
           "nodes": ["side-gear-left", "side-gear-right"],
+          "place": {"basis": "drawing", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Teeth", "Splines for the drive shafts"],
           "motion": [
@@ -366,6 +379,7 @@
             "length": {"value": 27, "unit": "mm", "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"}
           },
           "nodes": ["generator-rotor"],
+          "place": {"basis": "neighbor", "to": "power-split-sun"},
           "accuracy": "sized",
           "missing": ["Where its magnets lie: drawn like the motor’s"]
         },
@@ -383,6 +397,7 @@
           },
           "facts": {"teeth": {"value": 12, "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"}},
           "nodes": ["generator-stator"],
+          "place": {"basis": "drawing", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "sized",
           "missing": ["Its wires: shaped, and not counted"]
         },
@@ -400,6 +415,7 @@
           },
           "facts": {"poles": {"value": 8, "source": "toyota-evs24-p410", "basis": "published"}},
           "nodes": ["motor-rotor"],
+          "place": {"basis": "neighbor", "to": "motor-sun"},
           "accuracy": "sized"
         },
         {
@@ -416,6 +432,7 @@
           },
           "facts": {"slots": {"value": 48, "source": "ornl-2010-prius", "basis": "published", "why": "From the 2010 Prius, whose transaxle is of the same family"}},
           "nodes": ["motor-stator"],
+          "place": {"basis": "drawing", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "sized",
           "missing": ["Its wires: shaped, and not counted"]
         },
@@ -427,6 +444,7 @@
           "quantity": {"value": null, "why": "The section shows one in each. Drawn with three each"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
           "nodes": ["generator-stator-bolts", "motor-stator-bolts"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["How many"]
         },
@@ -440,6 +458,7 @@
           "part_number": {"value": "90363-30082", "source": "catalog"},
           "sizes": {"bore": {"value": 30, "unit": "mm", "source": "catalog", "basis": "estimated", "why": "Toyota’s bearing numbers usually carry the bore"}},
           "nodes": ["bearing-counter-right"],
+          "place": {"basis": "drawing", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Outer diameter and width"],
           "catalog_groups": ["35783K"]
@@ -454,6 +473,7 @@
           "part_number": {"value": "90363-34005", "source": "catalog"},
           "sizes": {"bore": {"value": 34, "unit": "mm", "source": "catalog", "basis": "estimated", "why": "Toyota’s bearing numbers usually carry the bore"}},
           "nodes": ["bearing-counter-left"],
+          "place": {"basis": "drawing", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Outer diameter and width"],
           "catalog_groups": ["35783L"]
@@ -466,6 +486,7 @@
           "quantity": {"value": 1, "source": "toyota-evs24-p410"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
           "nodes": ["bearing-generator-right"],
+          "place": {"basis": "drawing", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its sizes: read off the section, ± 2"]
         },
@@ -477,6 +498,7 @@
           "quantity": {"value": 1, "source": "toyota-evs24-p410"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
           "nodes": ["bearing-generator-left"],
+          "place": {"basis": "drawing", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its sizes: read off the section, ± 2"]
         },
@@ -488,6 +510,7 @@
           "quantity": {"value": 1, "source": "toyota-evs24-p410"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
           "nodes": ["bearing-ring-right"],
+          "place": {"basis": "drawing", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its sizes: read off the section, ± 2"]
         },
@@ -499,6 +522,7 @@
           "quantity": {"value": 1, "source": "toyota-evs24-p410"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
           "nodes": ["bearing-ring-left"],
+          "place": {"basis": "drawing", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its sizes: read off the section, ± 2"]
         },
@@ -510,6 +534,7 @@
           "quantity": {"value": 1, "source": "toyota-evs24-p410"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
           "nodes": ["bearing-motor-right"],
+          "place": {"basis": "drawing", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its sizes: read off the section, ± 2"]
         },
@@ -521,6 +546,7 @@
           "quantity": {"value": 1, "source": "toyota-evs24-p410"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
           "nodes": ["bearing-motor-left"],
+          "place": {"basis": "drawing", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its sizes: read off the section, ± 2"]
         },
@@ -532,6 +558,7 @@
           "quantity": {"value": 1, "source": "toyota-evs24-p410"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
           "nodes": ["bearing-differential-right"],
+          "place": {"basis": "drawing", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its sizes: read off the section, ± 2"]
         },
@@ -543,6 +570,7 @@
           "quantity": {"value": 1, "source": "toyota-evs24-p410"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
           "nodes": ["bearing-differential-left"],
+          "place": {"basis": "drawing", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its sizes: read off the section, ± 2"]
         },
@@ -555,7 +583,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "35371-47040", "source": "catalog"},
           "nodes": ["oil-pump-shaft"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "oil-pump-shaft-turn",
@@ -576,6 +606,7 @@
           "part_number": {"value": "35351-47040", "source": "catalog"},
           "facts": {"lobes": {"value": 9, "source": "catalog-drawings", "basis": "estimated", "why": "By eye"}},
           "nodes": ["oil-pump-rotor-inner"],
+          "place": {"basis": "neighbor", "to": "oil-pump-shaft"},
           "accuracy": "rough",
           "missing": ["Lobes and sizes"]
         },
@@ -588,6 +619,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "35352-47020", "source": "catalog"},
           "nodes": ["oil-pump-rotor-outer"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Lobes and sizes"],
           "motion": [
@@ -609,7 +641,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "35308-47040", "source": "catalog"},
           "nodes": ["oil-pump-cover"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "parking-pawl",
@@ -620,6 +654,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "35557-47030", "source": "catalog"},
           "nodes": ["parking-pawl"],
+          "place": {"basis": "guess", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its shape and its place around the shaft: the section doesn't show it"],
           "motion": [
@@ -641,7 +676,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "35556-48010", "source": "catalog"},
           "nodes": ["parking-pawl-shaft"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "transaxle-housing",
@@ -651,6 +688,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
           "nodes": ["transaxle-housing"],
+          "place": {"basis": "neighbor", "to": "cylinder-block-casting", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Outline from the side, bolts to the engine, and ribs"]
         },
@@ -663,6 +701,7 @@
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
           "sizes": {"overall_length": {"value": 372, "unit": "mm", "source": "toyota-evs24-p410", "basis": "published", "why": "2009 Prius"}},
           "nodes": ["transaxle-case", "transaxle-rear-cover"],
+          "place": {"basis": "neighbor", "to": "cylinder-block-casting", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Outline from the side, water jackets, mounts, ribs, and plugs"]
         },
@@ -674,6 +713,7 @@
           "quantity": {"value": null, "why": "The drawings show them without a full count"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
           "nodes": ["transaxle-case-bolts", "transaxle-cover-bolts"],
+          "place": {"basis": "neighbor", "to": "transaxle-case"},
           "accuracy": "rough",
           "missing": ["How many, and where"]
         },
@@ -686,6 +726,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G1020-47010", "source": "catalog"},
           "nodes": ["transaxle-coolant-cover-lower"],
+          "place": {"basis": "photo", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "rough",
           "facts": {"place": {"value": "Under the housing. The drain plug of the hybrid system’s coolant sits in it", "source": "catalog-drawings"}},
           "missing": ["Outline, and its two rear bolts"],
@@ -704,6 +745,7 @@
           "quantity": {"value": 6, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91551-80820", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "transaxle-coolant-cover-lower"},
           "accuracy": "sized",
           "nodes": [
             "transaxle-coolant-cover-lower-bolt-1",
@@ -741,6 +783,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G1020-47020", "source": "catalog"},
           "nodes": ["transaxle-coolant-cover-generator"],
+          "place": {"basis": "photo", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "rough",
           "facts": {"place": {"value": "Coolant from the pump comes in at its upper pipe, and leaves at the lower one for the motor’s side", "source": "catalog-drawings"}},
           "missing": ["Height of both pipes, ± 40 mm. Across and along they’re ± 20, from a photo from below"],
@@ -759,6 +802,7 @@
           "quantity": {"value": 6, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91551-80820", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "transaxle-coolant-cover-generator"},
           "accuracy": "sized",
           "nodes": [
             "transaxle-coolant-cover-generator-bolt-1",
@@ -796,6 +840,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G1020-47040", "source": "catalog"},
           "nodes": ["transaxle-coolant-cover-motor"],
+          "place": {"basis": "photo", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "rough",
           "facts": {"place": {"value": "Coolant comes in at its lower pipe, and leaves at the upper one for the small radiator", "source": "catalog-drawings"}},
           "missing": ["Height of both pipes, ± 40 mm, and the upper pipe’s place across, ± 30"],
@@ -814,6 +859,7 @@
           "quantity": {"value": 10, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91551-80820", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "transaxle-coolant-cover-motor"},
           "accuracy": "sized",
           "nodes": [
             "transaxle-coolant-cover-motor-bolt-1",
@@ -859,6 +905,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90311-21003", "source": "catalog"},
           "nodes": ["input-shaft-seal"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Outer diameter and width"],
           "catalog_groups": ["35710A"]
@@ -871,6 +918,7 @@
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "toyota-eu-2012", "why": "Part of the hybrid transaxle"},
           "nodes": ["differential-seal-left", "differential-seal-right"],
+          "place": {"basis": "neighbor", "to": "differential"},
           "accuracy": "rough",
           "missing": ["Sizes"],
           "catalog_groups": ["43410M", "43420H"]
@@ -894,6 +942,7 @@
             "transaxle-engine-bolt-6",
             "transaxle-engine-bolt-7"
           ],
+          "place": {"basis": "drawing", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "sized",
           "missing": ["Places read off the drawing 390218H, ± 6 mm. Two heads sit in metal, where the real block has pockets"],
           "motion": [
@@ -924,6 +973,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "sizes": {"thread": {"value": 18, "unit": "mm", "source": "febest", "basis": "estimated", "why": "Its gasket fits 18 mm"}},
           "nodes": ["transaxle-drain-plug"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "missing": ["Its place: the drawing shows it at the lower edge, ± 40 mm"],
           "motion": [
@@ -958,6 +1008,7 @@
             "thickness": {"value": 2, "unit": "mm", "source": "febest", "basis": "published"}
           },
           "nodes": ["transaxle-drain-gasket"],
+          "place": {"basis": "unknown"},
           "accuracy": "exact"
         },
         {
@@ -969,6 +1020,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "sizes": {"thread": {"value": 18, "unit": "mm", "source": "febest", "basis": "estimated", "why": "Its gasket fits 18 mm"}},
           "nodes": ["transaxle-filler-plug"],
+          "place": {"basis": "photo"},
           "accuracy": "rough",
           "missing": ["Its place: beside the seal by two photos, ± 10 mm. Its height hangs on the differential's, ± 30"],
           "motion": [
@@ -997,6 +1049,7 @@
             "thickness": {"value": 2, "unit": "mm", "source": "febest", "basis": "published"}
           },
           "nodes": ["transaxle-filler-gasket"],
+          "place": {"basis": "unknown"},
           "accuracy": "exact"
         },
         {
@@ -1009,6 +1062,7 @@
           "part_number": {"value": "90341-18060", "source": "catalog"},
           "catalog_groups": ["30900H"],
           "nodes": ["transaxle-top-plug"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["What it's for, and its place on top"],
           "motion": [
@@ -1037,6 +1091,7 @@
             "thickness": {"value": 2, "unit": "mm", "source": "febest", "basis": "published"}
           },
           "nodes": ["transaxle-top-gasket"],
+          "place": {"basis": "unknown"},
           "accuracy": "exact"
         },
         {
@@ -1054,6 +1109,7 @@
             "thickness": {"value": 2, "unit": "mm", "source": "febest", "basis": "published"}
           },
           "nodes": ["transaxle-coolant-drain-gasket"],
+          "place": {"basis": "unknown"},
           "accuracy": "exact"
         },
         {
@@ -1066,6 +1122,7 @@
           "part_number": {"value": "90930-03201", "source": "catalog"},
           "catalog_groups": ["30900N"],
           "nodes": ["transaxle-breather"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its place on top"]
         },
@@ -1079,6 +1136,7 @@
           "part_number": {"value": "33449-12020", "source": "catalog"},
           "catalog_groups": ["33449F"],
           "nodes": ["transaxle-magnet"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its size"]
         },
@@ -1092,6 +1150,7 @@
           "part_number": {"value": "35174-47010", "source": "catalog"},
           "catalog_groups": ["35174A"],
           "nodes": ["transaxle-oil-separator"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its real outline and place"]
         },
@@ -1105,6 +1164,7 @@
           "part_number": {"value": "35395-47040", "source": "catalog"},
           "catalog_groups": ["35395D"],
           "nodes": ["transaxle-strainer"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its shape by the drawing 390521A. The way from it to the pump isn't cut into the case"]
         },
@@ -1118,6 +1178,7 @@
           "part_number": {"value": "90301-11019", "source": "catalog"},
           "catalog_groups": ["35395E"],
           "nodes": ["transaxle-strainer-ring"],
+          "place": {"basis": "neighbor", "to": "transaxle-strainer"},
           "accuracy": "rough",
           "missing": ["Its size: the number says 11, and ours fits the pipe as drawn"]
         },
@@ -1131,6 +1192,7 @@
           "part_number": {"value": "90301-51005", "source": "catalog"},
           "catalog_groups": ["35308G"],
           "nodes": ["oil-pump-cover-seal"],
+          "place": {"basis": "neighbor", "to": "oil-pump-cover"},
           "accuracy": "rough",
           "missing": ["The real one follows the cover's shape, like a horseshoe"]
         },
@@ -1145,7 +1207,9 @@
           "catalog_groups": ["35308H"],
           "sizes": {"thread": {"value": 8, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the number"}},
           "nodes": ["oil-pump-cover-plug"],
+          "place": {"basis": "neighbor", "to": "oil-pump-cover"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"],
           "motion": [
             {
               "id": "oil-pump-cover-plug-screw",
@@ -1168,7 +1232,9 @@
           "catalog_groups": ["35308F"],
           "sizes": {"inner": {"value": 6, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the number"}},
           "nodes": ["oil-pump-cover-plug-ring"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "oil-pump-cover-plug"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"]
         },
         {
           "id": "motor-shaft-ring",
@@ -1180,6 +1246,7 @@
           "part_number": {"value": "90520-22026", "source": "catalog"},
           "catalog_groups": ["35715E"],
           "nodes": ["motor-shaft-ring"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["The number may mean 22 mm. Our shaft is thicker there, so it may sit elsewhere"]
         },
@@ -1202,7 +1269,9 @@
             }
           },
           "nodes": ["generator-shaft-ring"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"]
         },
         {
           "id": "sun-thrust-race",
@@ -1214,6 +1283,7 @@
           "part_number": {"value": "35786-49005", "source": "catalog"},
           "catalog_groups": ["35786C"],
           "nodes": ["sun-thrust-race"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["The drawing has three pieces: two rings and needles. We draw one"]
         },
@@ -1228,7 +1298,9 @@
           "catalog_groups": ["35783J"],
           "sizes": {"thickness": {"value": 2.0, "unit": "mm", "source": "catalog", "basis": "published", "why": "The first of 13 thicknesses"}},
           "nodes": ["counter-gear-shim"],
-          "accuracy": "rough"
+          "place": {"basis": "drawing", "why": "assemblies/transaxle/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"]
         },
         {
           "id": "differential-shim",
@@ -1241,7 +1313,9 @@
           "catalog_groups": ["G2100A"],
           "sizes": {"thickness": {"value": 2.05, "unit": "mm", "source": "catalog", "basis": "published", "why": "From the middle of the row, 1.70 to 2.45"}},
           "nodes": ["differential-shim"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "differential"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"]
         },
         {
           "id": "parking-motor",
@@ -1253,6 +1327,7 @@
           "part_number": {"value": "35580-47030", "source": "catalog"},
           "catalog_groups": ["35580"],
           "nodes": ["parking-motor"],
+          "place": {"basis": "photo", "why": "assemblies/transaxle/CLAUDE.md"},
           "accuracy": "rough",
           "sizes": {"can": {"value": 84, "unit": "mm", "source": "transaxle-photos", "basis": "fitted", "why": "Across its round part, ± 4"}, "from_engine": {"value": 252, "unit": "mm", "source": "transaxle-photos", "basis": "fitted", "why": "Its middle, to the left of the engine's face, ± 4"}, "below_input_shaft": {"value": 79, "unit": "mm", "source": "transaxle-photos", "basis": "fitted", "why": "Its middle, ± 5"}},
           "missing": ["What's inside", "The steel plate below it, with the holders for cables"]
@@ -1267,6 +1342,7 @@
           "part_number": {"value": "35513-47010", "source": "catalog"},
           "catalog_groups": ["35513"],
           "nodes": ["parking-motor-bolt-1", "parking-motor-bolt-2", "parking-motor-bolt-3"],
+          "place": {"basis": "neighbor", "to": "parking-motor"},
           "accuracy": "rough",
           "missing": ["Its size and thread"],
           "motion": [
@@ -1290,7 +1366,9 @@
           "part_number": {"value": "35514-47010", "source": "catalog"},
           "catalog_groups": ["35514"],
           "nodes": ["parking-motor-bolt-cap-1", "parking-motor-bolt-cap-2", "parking-motor-bolt-cap-3"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "parking-motor-bolt"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "parking-motor-seal",
@@ -1302,7 +1380,9 @@
           "part_number": {"value": "35563-75010", "source": "catalog"},
           "catalog_groups": ["35563"],
           "nodes": ["parking-motor-seal"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "parking-motor"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "parking-lock-lever",
@@ -1314,6 +1394,7 @@
           "part_number": {"value": "35505-79005", "source": "catalog"},
           "catalog_groups": ["35505K"],
           "nodes": ["parking-lock-lever"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its shape and lengths"],
           "motion": [
@@ -1341,6 +1422,7 @@
           "quantity": {"value": 1, "source": "reasoning", "why": "The sleeve has to sit on one. The catalog has it with the lever"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["parking-rod"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its shape, and its spring"],
           "motion": [
@@ -1363,7 +1445,9 @@
           "part_number": {"value": "35598-47020", "source": "catalog"},
           "catalog_groups": ["35598A"],
           "nodes": ["parking-rod-sleeve"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "parking-rod"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "parking-stopper",
@@ -1375,7 +1459,9 @@
           "part_number": {"value": "35596-48010", "source": "catalog"},
           "catalog_groups": ["35596B"],
           "nodes": ["parking-stopper"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "parking-detent-spring",
@@ -1387,6 +1473,7 @@
           "part_number": {"value": "35409-75010", "source": "catalog"},
           "catalog_groups": ["35409C"],
           "nodes": ["parking-detent-spring"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its shape and place"]
         },
@@ -1400,7 +1487,9 @@
           "part_number": {"value": "90949-03134", "source": "catalog"},
           "catalog_groups": ["35556M"],
           "nodes": ["parking-pawl-spring"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "parking-pawl"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "parking-shaft-spacer",
@@ -1412,7 +1501,9 @@
           "part_number": {"value": "90560-20006", "source": "catalog"},
           "catalog_groups": ["35556L"],
           "nodes": ["parking-shaft-spacer"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "parking-shaft-clip",
@@ -1424,7 +1515,9 @@
           "part_number": {"value": "90524-09003", "source": "catalog"},
           "catalog_groups": ["35556K"],
           "nodes": ["parking-shaft-clip"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "transaxle-cable-bracket-1",
@@ -1436,6 +1529,7 @@
           "part_number": {"value": "G1143-47020", "source": "catalog"},
           "catalog_groups": ["G1143"],
           "nodes": ["transaxle-cable-bracket-1"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "missing": ["Its shape and place: by the drawing 390218H"]
         },
@@ -1448,6 +1542,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G1143-47030", "source": "catalog"},
           "nodes": ["transaxle-cable-bracket-2"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its shape and place"]
         },
@@ -1461,6 +1556,7 @@
           "part_number": {"value": "G114D-47021", "source": "catalog"},
           "catalog_groups": ["G114D"],
           "nodes": ["generator-cable-cap", "motor-cable-cap"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["The real one closes the hole that the screws are reached through"]
         }
@@ -1490,6 +1586,7 @@
             }
           },
           "nodes": ["drive-shaft-left-plunge", "drive-shaft-left-swing", "drive-shaft-left-tilt", "drive-shaft-left", "look-drive-shaft-left"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "missing": ["Its thickness along the way"],
           "motion": [
@@ -1549,6 +1646,7 @@
           },
           "facts": {"teeth_outside": {"value": 24, "source": "febest", "basis": "published"}, "teeth_inside": {"value": 25, "source": "febest", "basis": "published"}},
           "nodes": ["drive-shaft-left-inner", "look-drive-shaft-left-inner", "drive-shaft-left-rollers"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "motion": [
             {
@@ -1586,6 +1684,7 @@
             "teeth_inside": {"value": 23, "source": "febest ws-autoteile", "basis": "published"}
           },
           "nodes": ["drive-shaft-left-outer", "look-drive-shaft-left-outer"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "missing": ["Its stub’s length"],
           "motion": [
@@ -1614,6 +1713,7 @@
             "large_end": {"value": 80, "unit": "mm", "source": "febest", "basis": "published", "why": "It sits on a joint of 86, so it’s stretched, or measured inside a groove"}
           },
           "nodes": ["drive-shaft-left-inner-boot"],
+          "place": {"basis": "neighbor", "to": "drive-shaft-left"},
           "accuracy": "sized",
           "motion": [
             {"id": "drive-shaft-left-inner-boot-bend", "node": "drive-shaft-left-inner-boot", "joint": "flex", "to": "drive-shaft-left-inner-joint", "also_to": "drive-shaft-left"}
@@ -1634,6 +1734,7 @@
             "large_end": {"value": 88, "unit": "mm", "source": "febest", "basis": "published"}
           },
           "nodes": ["drive-shaft-left-outer-boot"],
+          "place": {"basis": "neighbor", "to": "drive-shaft-left"},
           "accuracy": "sized",
           "motion": [
             {"id": "drive-shaft-left-outer-boot-bend", "node": "drive-shaft-left-outer-boot", "joint": "flex", "to": "drive-shaft-left", "also_to": "drive-shaft-left-outer-joint"}
@@ -1650,7 +1751,9 @@
           "part_number": {"value": "43474-12160", "source": "catalog"},
           "material": {"value": "rubber around iron", "source": "axle-photos"},
           "nodes": ["drive-shaft-left-damper"],
+          "place": {"basis": "neighbor", "to": "drive-shaft-left"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "catalog_groups": ["43474E"]
         },
         {
@@ -1662,7 +1765,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "41336-28020", "source": "catalog"},
           "nodes": ["drive-shaft-left-dust-ring"],
+          "place": {"basis": "neighbor", "to": "drive-shaft-left"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "catalog_groups": ["41336E"]
         },
         {
@@ -1677,6 +1782,7 @@
             "joint_to_joint": {"value": 719, "unit": "mm", "source": "axle-photos nhtsa-underbody", "basis": "measured", "why": "± 25. Between the joints’ places in the car"}
           },
           "nodes": ["drive-shaft-right-plunge", "drive-shaft-right-swing", "drive-shaft-right-tilt", "drive-shaft-right", "look-drive-shaft-right"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "missing": ["Its thickness along the way"],
           "motion": [
@@ -1736,6 +1842,7 @@
           },
           "facts": {"teeth_outside": {"value": 24, "source": "febest", "basis": "published"}, "teeth_inside": {"value": 25, "source": "febest", "basis": "published"}},
           "nodes": ["drive-shaft-right-inner", "look-drive-shaft-right-inner", "drive-shaft-right-rollers"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "motion": [
             {
@@ -1773,6 +1880,7 @@
             "teeth_inside": {"value": 23, "source": "febest ws-autoteile", "basis": "published"}
           },
           "nodes": ["drive-shaft-right-outer", "look-drive-shaft-right-outer"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "missing": ["Its stub’s length"],
           "motion": [
@@ -1801,6 +1909,7 @@
             "large_end": {"value": 80, "unit": "mm", "source": "febest", "basis": "published", "why": "It sits on a joint of 86, so it’s stretched, or measured inside a groove"}
           },
           "nodes": ["drive-shaft-right-inner-boot"],
+          "place": {"basis": "neighbor", "to": "drive-shaft-right"},
           "accuracy": "sized",
           "motion": [
             {
@@ -1826,6 +1935,7 @@
             "large_end": {"value": 88, "unit": "mm", "source": "febest", "basis": "published"}
           },
           "nodes": ["drive-shaft-right-outer-boot"],
+          "place": {"basis": "neighbor", "to": "drive-shaft-right"},
           "accuracy": "sized",
           "motion": [
             {
@@ -1848,7 +1958,9 @@
           "part_number": {"value": "43474-47020", "source": "catalog"},
           "material": {"value": "rubber around iron", "source": "axle-photos"},
           "nodes": ["drive-shaft-right-damper"],
+          "place": {"basis": "neighbor", "to": "drive-shaft-right"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "catalog_groups": ["43474D"]
         },
         {
@@ -1860,7 +1972,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "41336-12020", "source": "catalog"},
           "nodes": ["drive-shaft-right-dust-ring"],
+          "place": {"basis": "neighbor", "to": "drive-shaft-right"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "catalog_groups": ["41336D"]
         },
         {
@@ -1873,6 +1987,7 @@
           "part_number": {"value": "42345-12230", "source": "catalog"},
           "catalog_groups": ["43448F"],
           "nodes": ["drive-shaft-left-clamp-1"],
+          "place": {"basis": "neighbor", "to": "drive-shaft-left"},
           "accuracy": "rough",
           "missing": ["Which of two numbers is the big one: by the order in the catalog"]
         },
@@ -1886,6 +2001,7 @@
           "part_number": {"value": "42345-12180", "source": "catalog"},
           "catalog_groups": ["43448G"],
           "nodes": ["drive-shaft-left-clamp-2"],
+          "place": {"basis": "neighbor", "to": "drive-shaft-left"},
           "accuracy": "rough",
           "missing": ["Which of two numbers is the big one: by the order in the catalog"]
         },
@@ -1899,6 +2015,7 @@
           "part_number": {"value": "42345-12240", "source": "catalog"},
           "catalog_groups": ["43447F"],
           "nodes": ["drive-shaft-left-clamp-3"],
+          "place": {"basis": "neighbor", "to": "drive-shaft-left"},
           "accuracy": "rough",
           "missing": ["Which of two numbers is the big one: by the order in the catalog"]
         },
@@ -1912,6 +2029,7 @@
           "part_number": {"value": "42345-12230", "source": "catalog"},
           "catalog_groups": ["43447E"],
           "nodes": ["drive-shaft-left-clamp-4"],
+          "place": {"basis": "neighbor", "to": "drive-shaft-left"},
           "accuracy": "rough",
           "missing": ["Which of two numbers is the big one: by the order in the catalog"]
         },
@@ -1925,7 +2043,9 @@
           "part_number": {"value": "42345-12090", "source": "catalog"},
           "catalog_groups": ["43474G"],
           "nodes": ["drive-shaft-left-damper-clamps"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "drive-shaft-left-damper"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "drive-shaft-left-inner-stop-ring",
@@ -1937,6 +2057,7 @@
           "part_number": {"value": "90521-33002", "source": "catalog"},
           "catalog_groups": ["43040B"],
           "nodes": ["drive-shaft-left-inner-stop-ring"],
+          "place": {"basis": "neighbor", "to": "drive-shaft-left"},
           "accuracy": "rough",
           "missing": ["Its shape"]
         },
@@ -1950,7 +2071,9 @@
           "part_number": {"value": "43425-12070", "source": "catalog"},
           "catalog_groups": ["43412B"],
           "nodes": ["drive-shaft-left-snap-ring"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "drive-shaft-left"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "drive-shaft-right-clamp-1",
@@ -1962,6 +2085,7 @@
           "part_number": {"value": "42345-12230", "source": "catalog"},
           "catalog_groups": ["43448C"],
           "nodes": ["drive-shaft-right-clamp-1"],
+          "place": {"basis": "neighbor", "to": "drive-shaft-right"},
           "accuracy": "rough",
           "missing": ["Which of two numbers is the big one: by the order in the catalog"]
         },
@@ -1975,6 +2099,7 @@
           "part_number": {"value": "42345-12180", "source": "catalog"},
           "catalog_groups": ["43448E"],
           "nodes": ["drive-shaft-right-clamp-2"],
+          "place": {"basis": "neighbor", "to": "drive-shaft-right"},
           "accuracy": "rough",
           "missing": ["Which of two numbers is the big one: by the order in the catalog"]
         },
@@ -1988,6 +2113,7 @@
           "part_number": {"value": "42345-12240", "source": "catalog"},
           "catalog_groups": ["43447D"],
           "nodes": ["drive-shaft-right-clamp-3"],
+          "place": {"basis": "neighbor", "to": "drive-shaft-right"},
           "accuracy": "rough",
           "missing": ["Which of two numbers is the big one: by the order in the catalog"]
         },
@@ -2001,6 +2127,7 @@
           "part_number": {"value": "42345-12230", "source": "catalog"},
           "catalog_groups": ["43447C"],
           "nodes": ["drive-shaft-right-clamp-4"],
+          "place": {"basis": "neighbor", "to": "drive-shaft-right"},
           "accuracy": "rough",
           "missing": ["Which of two numbers is the big one: by the order in the catalog"]
         },
@@ -2014,7 +2141,9 @@
           "part_number": {"value": "42345-12100", "source": "catalog"},
           "catalog_groups": ["43474F"],
           "nodes": ["drive-shaft-right-damper-clamps"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "drive-shaft-right-damper"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "drive-shaft-right-inner-stop-ring",
@@ -2026,6 +2155,7 @@
           "part_number": {"value": "90521-33002", "source": "catalog"},
           "catalog_groups": ["43030B"],
           "nodes": ["drive-shaft-right-inner-stop-ring"],
+          "place": {"basis": "neighbor", "to": "drive-shaft-right"},
           "accuracy": "rough",
           "missing": ["Its shape"]
         },
@@ -2039,7 +2169,9 @@
           "part_number": {"value": "43425-12070", "source": "catalog"},
           "catalog_groups": ["43411E"],
           "nodes": ["drive-shaft-right-snap-ring"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "drive-shaft-right"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         }
       ]
     },
@@ -2077,6 +2209,7 @@
               "why": "On this car's own unit, in David's photo of 2026-12-30, and on the unit of a 2020 Prius Plus that a seller also lists as G9200-29015. So the label names the unit inside the assembly, and the catalog's number is the assembly's"
             }
           },
+          "place": {"basis": "scan", "why": "assemblies/inverter/CLAUDE.md"},
           "accuracy": "sized",
           "missing": ["What's inside is only shown: nobody can check it"],
           "nodes": ["inverter-housing", "inverter-cooler"],
@@ -2096,6 +2229,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G9140-47010", "source": "catalog"},
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "nodes": ["inverter-guard"],
           "removal": {"out": [0, 0.1, 0.05], "how": "It clips on. Pull it up at the rear first.", "source": "reasoning inverter-photos"},
@@ -2109,6 +2243,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G9022-47041", "source": "catalog"},
+          "place": {"basis": "scan", "why": "assemblies/inverter/CLAUDE.md"},
           "accuracy": "sized",
           "nodes": ["inverter-lid"],
           "removal": {
@@ -2131,6 +2266,7 @@
           "quantity": {"value": 9, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91673-80622", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "inverter-lid"},
           "accuracy": "sized",
           "nodes": [
             "inverter-lid-bolt-1",
@@ -2174,6 +2310,7 @@
           "quantity": {"value": 11, "source": "inverter-scan"},
           "applies": {"value": "yes", "source": "inverter-scan inverter-photos", "why": "Counted in the scan and in photos of our number"},
           "part_number": {"value": "91673-80622", "source": "catalog-drawings"},
+          "place": {"basis": "unknown"},
           "accuracy": "sized",
           "nodes": [
             "inverter-seam-bolt-1",
@@ -2220,6 +2357,7 @@
           "parent": "inverter",
           "quantity": {"value": 1, "source": "inverter-scan"},
           "applies": {"value": "yes", "source": "inverter-photos", "why": "On the used inverter with our number"},
+          "place": {"basis": "unknown"},
           "accuracy": "sized",
           "nodes": ["inverter-pan"],
           "missing": ["It has no part number of its own"],
@@ -2237,6 +2375,7 @@
           "quantity": {"value": 10, "source": "inverter-scan"},
           "applies": {"value": "yes", "source": "inverter-scan inverter-photos", "why": "Counted in the scan and in photos of our number"},
           "part_number": {"value": "91673-80616", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "inverter-pan"},
           "accuracy": "sized",
           "nodes": [
             "inverter-pan-bolt-1",
@@ -2282,6 +2421,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G9214-47060", "source": "catalog"},
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "nodes": ["inverter-front-bracket"],
           "removal": {"undo": ["inverter-front-bracket-bolt"], "out": [0, 0.08, 0.08], "how": "Two bolts.", "source": "reasoning catalog-drawings"}
@@ -2294,6 +2434,7 @@
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91673-80622", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "inverter-front-bracket"},
           "accuracy": "sized",
           "nodes": ["inverter-front-bracket-bolt-1", "inverter-front-bracket-bolt-2"],
           "fastener": {"thread": "M6x1.0", "length_mm": 22, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -2317,6 +2458,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G922L-47010", "source": "catalog"},
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "nodes": ["inverter-control-plug"],
           "missing": ["Its pins: their number is made up"],
@@ -2340,6 +2482,7 @@
           "quantity": {"value": 4, "source": "inverter-scan"},
           "applies": {"value": "yes", "source": "inverter-scan inverter-photos", "why": "Counted in the scan and in photos of our number"},
           "part_number": {"value": "91673-80622", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "inverter-control-plug"},
           "accuracy": "sized",
           "nodes": ["inverter-control-plug-bolt-1", "inverter-control-plug-bolt-2", "inverter-control-plug-bolt-3", "inverter-control-plug-bolt-4"],
           "fastener": {"thread": "M6x1.0", "length_mm": 22, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -2362,6 +2505,7 @@
           "parent": "inverter",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "reasoning", "why": "Something has to go into the socket"},
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["inverter-control-connectors"],
           "missing": ["No photo shows them"]
@@ -2375,6 +2519,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82164-47161", "source": "catalog"},
           "catalog_groups": ["82164"],
+          "place": {"basis": "photo"},
           "accuracy": "shaped",
           "nodes": ["high-voltage-cable"],
           "removal": {
@@ -2395,6 +2540,7 @@
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91673-80622", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "high-voltage-cable"},
           "accuracy": "sized",
           "nodes": ["high-voltage-cable-bolt-1", "high-voltage-cable-bolt-2"],
           "fastener": {"thread": "M6x1.0", "length_mm": 22, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -2417,6 +2563,7 @@
           "parent": "inverter",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "this-car engine-bay-photos", "why": "Seen in a photo of this car"},
+          "place": {"basis": "photo", "why": "assemblies/inverter/CLAUDE.md"},
           "accuracy": "shaped",
           "nodes": ["generator-cable"],
           "sizes": {"sleeve": {"value": 23, "unit": "mm", "source": "scan-prius-under-bonnet", "basis": "measured", "why": "Its orange sleeve"}},
@@ -2439,6 +2586,7 @@
           "parent": "inverter",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "this-car engine-bay-photos", "why": "Seen in a photo of this car"},
+          "place": {"basis": "guess"},
           "accuracy": "shaped",
           "nodes": ["motor-cable"],
           "sizes": {"sleeve": {"value": 23, "unit": "mm", "source": "scan-prius-under-bonnet", "basis": "measured", "why": "Its orange sleeve"}},
@@ -2462,6 +2610,7 @@
           "quantity": {"value": 4, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91673-80622", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "generator-cable"},
           "accuracy": "sized",
           "nodes": ["motor-cable-bolt-1", "motor-cable-bolt-2", "motor-cable-bolt-3", "motor-cable-bolt-4"],
           "fastener": {"thread": "M6x1.0", "length_mm": 22, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -2486,6 +2635,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82112-47030", "source": "catalog"},
           "catalog_groups": ["82112"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["inverter-power-output"],
           "missing": ["Where its cable goes"],
@@ -2504,6 +2654,7 @@
           "applies": {"value": "yes", "source": "this-car catalog", "why": "Seen in a photo of this car. The number is the one for cold areas"},
           "part_number": {"value": "82111-47W40", "source": "catalog"},
           "catalog_groups": ["82111"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "nodes": ["inverter-harness"],
           "sizes": {"diameter": {"value": 24, "unit": "mm", "source": "engine-bay-photos scan-prius-under-bonnet", "basis": "fitted", "why": "± 2"}},
@@ -2517,6 +2668,7 @@
           "parent": "inverter",
           "quantity": {"value": 1, "source": "engine-bay-photos"},
           "applies": {"value": "yes", "source": "this-car engine-bay-photos", "why": "Seen in a photo of this car"},
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["inverter-harness-guard"],
           "missing": ["Its part number"]
@@ -2529,6 +2681,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G9110-47030", "source": "catalog"},
+          "place": {"basis": "photo", "why": "assemblies/inverter/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["inverter-tray"],
           "missing": ["Its shape: one photo of a used one, and it isn’t fitted", "Where it’s bolted to the body"],
@@ -2547,6 +2700,7 @@
           "quantity": {"value": 3, "source": "inverter-scan"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91671-80820", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "inverter-unit"},
           "accuracy": "sized",
           "nodes": ["inverter-tray-bolt-1", "inverter-tray-bolt-2", "inverter-tray-bolt-3"],
           "fastener": {"thread": "M8x1.25", "length_mm": 20, "wrench_mm": 12, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -2572,6 +2726,7 @@
           "part_number": {"value": "04899-47070", "source": "catalog"},
           "catalog_groups": ["04899G"],
           "nodes": ["inverter-power-module"],
+          "place": {"basis": "drawing", "why": "assemblies/inverter/CLAUDE.md"},
           "accuracy": "show",
           "missing": ["Nobody can check it: it shows how such an inverter is built"]
         },
@@ -2585,6 +2740,7 @@
           "part_number": {"value": "G920H-47040", "source": "catalog"},
           "catalog_groups": ["G920H"],
           "nodes": ["inverter-motor-computer"],
+          "place": {"basis": "drawing", "why": "assemblies/inverter/CLAUDE.md"},
           "accuracy": "show",
           "missing": ["Nobody can check it: it shows how such an inverter is built"]
         },
@@ -2598,6 +2754,7 @@
           "part_number": {"value": "G920J-52010", "source": "catalog"},
           "catalog_groups": ["G920J"],
           "nodes": ["inverter-current-sensor"],
+          "place": {"basis": "drawing", "why": "assemblies/inverter/CLAUDE.md"},
           "accuracy": "show",
           "missing": ["Nobody can check it: it shows how such an inverter is built"]
         },
@@ -2611,6 +2768,7 @@
           "part_number": {"value": "G9208-47090", "source": "catalog"},
           "catalog_groups": ["G9208A"],
           "nodes": ["inverter-sensor-wire"],
+          "place": {"basis": "drawing", "why": "assemblies/inverter/CLAUDE.md"},
           "accuracy": "show",
           "missing": ["Nobody can check it: it shows how such an inverter is built"]
         },
@@ -2624,6 +2782,7 @@
           "part_number": {"value": "90982-11050", "source": "catalog"},
           "catalog_groups": ["86210G"],
           "nodes": ["inverter-compressor-fuse"],
+          "place": {"basis": "drawing", "why": "assemblies/inverter/CLAUDE.md"},
           "accuracy": "show",
           "missing": ["Nobody can check it: it shows how such an inverter is built"]
         }
@@ -2643,6 +2802,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G92A0-47011", "source": "catalog"},
+          "place": {"basis": "photo", "why": "assemblies/inverter/CLAUDE.md"},
           "accuracy": "shaped",
           "nodes": ["inverter-coolant-tank", "inverter-coolant"],
           "sizes": {
@@ -2671,6 +2831,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "16475-28140", "source": "catalog"},
+          "place": {"basis": "photo", "why": "assemblies/inverter/CLAUDE.md"},
           "accuracy": "shaped",
           "nodes": ["inverter-coolant-cap"],
           "sizes": {"diameter": {"value": 46, "unit": "mm", "source": "scan-prius-under-bonnet", "basis": "measured"}},
@@ -2696,6 +2857,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91673-80622", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "inverter-coolant-tank"},
           "accuracy": "sized",
           "nodes": ["inverter-tank-bolt"],
           "fastener": {"thread": "M6x1.0", "length_mm": 22, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -2718,6 +2880,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91673-80622", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "inverter-coolant-tank"},
           "accuracy": "sized",
           "nodes": ["inverter-tank-foot-bolt"],
           "fastener": {"thread": "M6x1.0", "length_mm": 22, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -2740,6 +2903,7 @@
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G922K-47011", "source": "catalog"},
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["inverter-hose-connector-right", "inverter-hose-connector-left"],
           "missing": ["Its catch, and which way it points"],
@@ -2753,6 +2917,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G9010-47050", "source": "catalog"},
+          "place": {"basis": "drawing"},
           "accuracy": "shaped",
           "nodes": ["inverter-radiator"],
           "sizes": {
@@ -2785,7 +2950,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "16716-37010", "source": "catalog"},
           "catalog_groups": ["G9010B"],
+          "place": {"basis": "neighbor", "to": "inverter-radiator"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "nodes": ["inverter-radiator-cushion-right", "inverter-radiator-cushion-left"]
         },
         {
@@ -2796,6 +2963,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G9040-52010", "source": "catalog"},
+          "place": {"basis": "photo"},
           "accuracy": "rough",
           "nodes": ["inverter-pump"],
           "removal": {
@@ -2814,6 +2982,7 @@
           "parent": "inverter-cooling",
           "quantity": {"value": 1, "source": "reasoning", "why": "One, by what it is"},
           "applies": {"value": "yes", "source": "reasoning", "why": "A pump has one"},
+          "place": {"basis": "neighbor", "to": "inverter-pump"},
           "accuracy": "show",
           "nodes": ["inverter-pump-impeller"],
           "motion": [
@@ -2835,6 +3004,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G9031-47010", "source": "catalog"},
+          "place": {"basis": "neighbor", "to": "inverter-pump"},
           "accuracy": "rough",
           "nodes": ["inverter-pump-bracket"],
           "missing": ["By eye, from the drawing"]
@@ -2847,6 +3017,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G9142-47010", "source": "catalog"},
+          "place": {"basis": "neighbor", "to": "inverter-pump"},
           "accuracy": "rough",
           "nodes": ["inverter-pump-strap"],
           "missing": ["By eye, from the drawing"]
@@ -2859,6 +3030,7 @@
           "quantity": {"value": 3, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91671-80635", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "inverter-pump"},
           "accuracy": "sized",
           "nodes": ["inverter-pump-bolt-1", "inverter-pump-bolt-2", "inverter-pump-bolt-3"],
           "fastener": {"thread": "M6x1.0", "length_mm": 35, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -2881,6 +3053,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G9225-47021", "source": "catalog"},
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["inverter-hose-1"],
           "sizes": {"outer": {"value": 26, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp’s number, less the clamp"}},
@@ -2901,6 +3074,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G9226-47020", "source": "catalog"},
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["inverter-hose-2"],
           "sizes": {"outer": {"value": 26, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp’s number, less the clamp"}},
@@ -2921,6 +3095,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G9227-47030", "source": "catalog"},
+          "place": {"basis": "guess", "why": "assemblies/cooling/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["inverter-hose-3"],
           "sizes": {"outer": {"value": 26, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp’s number, less the clamp"}},
@@ -2941,6 +3116,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings nhtsa-underbody", "why": "The drawing for this car shows it, and so does a photo of a Prius v from below"},
           "part_number": {"value": "G9228-47041", "source": "catalog"},
+          "place": {"basis": "photo"},
           "accuracy": "shaped",
           "nodes": ["inverter-hose-4"],
           "sizes": {"outer": {"value": 26, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp’s number, less the clamp"}},
@@ -2964,6 +3140,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G9229-47030", "source": "catalog"},
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["inverter-hose-5"],
           "sizes": {"outer": {"value": 26, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "From its clamp’s number, less the clamp"}},
@@ -2984,6 +3161,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "G9236-47031", "source": "catalog"},
+          "place": {"basis": "photo"},
           "accuracy": "shaped",
           "nodes": ["inverter-hose-6"],
           "sizes": {"outer": {"value": 29, "unit": "mm", "source": "engine-bay-photos", "basis": "fitted"}},
@@ -3004,6 +3182,7 @@
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "96138-42501", "source": "catalog"},
+          "place": {"basis": "neighbor", "to": "inverter-hose-1"},
           "accuracy": "rough",
           "nodes": ["inverter-hose-1-clamp-1", "inverter-hose-1-clamp-2"],
           "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
@@ -3016,6 +3195,7 @@
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "96138-42501", "source": "catalog"},
+          "place": {"basis": "neighbor", "to": "inverter-hose-2"},
           "accuracy": "rough",
           "nodes": ["inverter-hose-2-clamp-1", "inverter-hose-2-clamp-2"],
           "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
@@ -3028,6 +3208,7 @@
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "96138-42501", "source": "catalog"},
+          "place": {"basis": "neighbor", "to": "inverter-hose-3"},
           "accuracy": "rough",
           "nodes": ["inverter-hose-3-clamp-1", "inverter-hose-3-clamp-2"],
           "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
@@ -3040,6 +3221,7 @@
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "96136-42501", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "inverter-hose-4"},
           "accuracy": "rough",
           "nodes": ["inverter-hose-4-clamp-1", "inverter-hose-4-clamp-2"],
           "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
@@ -3052,6 +3234,7 @@
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "96138-42501", "source": "catalog"},
+          "place": {"basis": "neighbor", "to": "inverter-hose-5"},
           "accuracy": "rough",
           "nodes": ["inverter-hose-5-clamp-1", "inverter-hose-5-clamp-2"],
           "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
@@ -3064,6 +3247,7 @@
           "quantity": {"value": 2, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "96138-42501", "source": "catalog"},
+          "place": {"basis": "neighbor", "to": "inverter-hose-6"},
           "accuracy": "rough",
           "nodes": ["inverter-hose-6-clamp-1", "inverter-hose-6-clamp-2"],
           "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
@@ -3085,6 +3269,7 @@
             "also": [{"value": "90341-18060", "source": "catalog"}],
             "why": "The drawing has 90341-18016 in the lower cover of the coolant room. 90341-18060 is the plug on top of the case"
           },
+          "place": {"basis": "photo"},
           "accuracy": "rough",
           "nodes": ["inverter-coolant-drain-plug"],
           "fastener": {
@@ -3117,6 +3302,7 @@
           "part_number": {"value": "G9208-47080", "source": "catalog"},
           "catalog_groups": ["G9208"],
           "nodes": ["inverter-pump-wire"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "missing": ["Its way and its second plug: by the small drawing 84B989D"]
         }

@@ -26,6 +26,7 @@
             "center_hole": {"value": 60.1, "unit": "mm", "source": "ankusi-wheels", "basis": "published"}
           },
           "nodes": ["wheel-summer-front", "wheel-summer-rear", "rim-summer-front", "rim-summer-rear"],
+          "place": {"basis": "published", "why": "assemblies/brakes-and-wheels/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["How deep the spokes and the hub are: photos show the front well, and the depth less so"],
           "removal": {
@@ -47,6 +48,7 @@
           "part_number": {"value": "42602-47090", "source": "catalog"},
           "color": {"value": "silver", "source": "this-car"},
           "nodes": ["wheel-cover-front", "wheel-cover-rear"],
+          "place": {"basis": "neighbor", "to": "wheel-summer"},
           "accuracy": "shaped",
           "look": {"photo": "brakes-and-wheels/wheel-cover-toyota.webp", "view": [90, 0, 0]},
           "missing": ["Its depth, and the clips on its back"],
@@ -82,6 +84,7 @@
             "tread_depth": {"value": 7.1, "unit": "mm", "source": "bridgestone-t005", "basis": "published", "why": "9/32 inch, new"}
           },
           "nodes": ["tire-summer-front", "tire-summer-rear"],
+          "place": {"basis": "neighbor", "to": "wheel-summer"},
           "accuracy": "shaped",
           "look": {"without": {"casting": "rubber: its tread and lettering are its details", "machined": "rubber"}},
           "missing": ["The tread: its rows and cuts follow a photo of another size, and their number around the tire is a guess"]
@@ -102,6 +105,7 @@
             "offset": {"value": null, "why": "Not known. Drawn like the summer wheel’s"}
           },
           "nodes": ["wheel-winter-front", "wheel-winter-rear", "rim-winter-front", "rim-winter-rear"],
+          "place": {"basis": "published", "why": "assemblies/brakes-and-wheels/CLAUDE.md"},
           "accuracy": "shaped",
           "look": {"grade": "good", "by": "builder", "photo": "this-car/outside-4.jpg", "view": [88, 22, 0], "crop": [230, 150, 640, 590], "triangles": 62912, "why": "The depth of its field and the dish at the middle are a bit softer than on the photo; dirt is left out"},
           "missing": ["The numbers cast into its back: maker, width, and offset", "How deep its barrel is"],
@@ -123,6 +127,7 @@
             "tread_depth": {"value": null, "why": "Not found for this size. Drawn with the summer tire’s"}
           },
           "nodes": ["tire-winter-front", "tire-winter-rear"],
+          "place": {"basis": "neighbor", "to": "wheel-winter"},
           "accuracy": "shaped",
           "look": {"without": {"casting": "rubber: its tread and lettering are its details", "machined": "rubber"}},
           "missing": ["The maker’s sizes", "Whether it rolls one way only, as its V-shaped tread suggests"]
@@ -159,6 +164,7 @@
             "wheel-nut-rear-4",
             "wheel-nut-rear-5"
           ],
+          "place": {"basis": "neighbor", "to": "wheel-summer"},
           "accuracy": "sized",
           "motion": [
             {
@@ -205,6 +211,7 @@
             "hub-bolt-rear-4",
             "hub-bolt-rear-5"
           ],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "missing": ["Its head and splines"],
           "facts": {"new_each_time": {"value": true, "source": "catalog-drawings", "basis": "published"}}
@@ -225,6 +232,7 @@
             "spline_diameter": {"value": 28, "unit": "mm", "source": "ws-autoteile", "basis": "published"}
           },
           "nodes": ["front-hub", "look-front-hub", "front-hub-body"],
+          "place": {"basis": "published", "why": "assemblies/brakes-and-wheels/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its depth: the flange’s place follows from the disc, whose hat we guess to be 7 mm thick"],
           "motion": [
@@ -257,7 +265,8 @@
             }
           },
           "nodes": ["front-hub-body-bolt-1", "front-hub-body-bolt-2", "front-hub-body-bolt-3", "front-hub-body-bolt-4"],
-          "accuracy": "sized",
+          "place": {"basis": "neighbor", "to": "front-hub"},
+          "accuracy": "shaped",
           "motion": [
             {
               "id": "front-hub-body-bolt-screw",
@@ -286,6 +295,7 @@
             "depth": {"value": 64, "unit": "mm", "source": "ws-autoteile", "basis": "published"}
           },
           "nodes": ["rear-hub", "look-rear-hub", "rear-hub-body"],
+          "place": {"basis": "published", "why": "assemblies/brakes-and-wheels/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Where its four bolts are"],
           "motion": [
@@ -310,6 +320,7 @@
           "part_number": {"value": "90105-12350", "source": "catalog"},
           "sizes": {"thread_diameter": {"value": 12, "unit": "mm", "source": "catalog toyota-bolt-numbers", "basis": "estimated", "why": "From the part number: docs/fasteners.md"}},
           "nodes": ["rear-hub-bearing-bolt-1", "rear-hub-bearing-bolt-2", "rear-hub-bearing-bolt-3", "rear-hub-bearing-bolt-4"],
+          "place": {"basis": "neighbor", "to": "rear-hub"},
           "accuracy": "rough",
           "missing": ["Pitch and length. Drawn 35 mm long, with a 17 mm head"],
           "motion": [
@@ -337,7 +348,9 @@
             "height": {"value": 22, "unit": "mm", "source": "febest", "basis": "estimated", "why": "The box of one alone"}
           },
           "nodes": ["drive-shaft-nut", "look-drive-shaft-nut"],
+          "place": {"basis": "neighbor", "to": "drive-shaft-left"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"],
           "motion": [
             {
               "id": "drive-shaft-nut-screw",
@@ -360,7 +373,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "42607-42021", "source": "catalog"},
           "nodes": ["tire-valve-front", "tire-valve-rear", "tire-valve-winter-front", "tire-valve-winter-rear"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "tire"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "tire-valve-cap",
@@ -371,7 +386,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90942-05039", "source": "catalog"},
           "nodes": ["tire-valve-cap-front", "tire-valve-cap-rear", "tire-valve-cap-winter-front", "tire-valve-cap-winter-rear"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "tire-valve"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         }
       ]
     },
@@ -447,6 +464,7 @@
             "vent_width": {"value": 13, "unit": "mm", "source": "brembo-drawings", "basis": "published", "why": "Between two plates of 7.5"}
           },
           "nodes": ["front-brake-disc"],
+          "place": {"basis": "published", "why": "assemblies/brakes-and-wheels/CLAUDE.md"},
           "accuracy": "sized",
           "missing": [
             "Whether Toyota’s own disc, which is probably on this car, has Brembo’s 58 fins, chamfers, and groove behind the face: the shape is Brembo’s 09.A417.10, made for the same number",
@@ -505,6 +523,7 @@
             "front-brake-pad-outer-press",
             "front-brake-pad-inner-press"
           ],
+          "place": {"basis": "unknown"},
           "accuracy": "sized",
           "motion": [
             {
@@ -616,6 +635,7 @@
             "cylinder_diameter": {"value": 84, "unit": "mm", "source": "caliper-photos", "basis": "fitted", "why": "± 4. The fit says 86"}
           },
           "nodes": ["front-caliper", "look-front-caliper", "front-caliper-press"],
+          "place": {"basis": "photo", "why": "assemblies/brakes-and-wheels/CLAUDE.md"},
           "accuracy": "shaped",
           "look": {"grade": "plain", "by": "builder", "photo": "by-number/47750-42091/c-1.jpg", "view": [30, 12, 90], "triangles": 16776, "why": "Bridge, ridges, and window are there, but the real ones have sharper folds, a longer window, and a step beside the cylinder"},
           "missing": ["Its casting’s details, and its angle around the axle: drawn level"],
@@ -680,6 +700,7 @@
             "length": {"value": 49, "unit": "mm", "source": "febest", "basis": "published", "why": "The box of one alone, 63 × 63 × 49 mm"}
           },
           "nodes": ["front-caliper-piston", "look-front-caliper-piston", "front-caliper-piston-press"],
+          "place": {"basis": "neighbor", "to": "front-caliper"},
           "accuracy": "sized",
           "motion": [
             {
@@ -724,7 +745,9 @@
           "part_number": {"value": "04478-33100", "source": "catalog"},
           "material": {"value": "rubber", "source": "reasoning"},
           "nodes": ["front-piston-boot"],
+          "place": {"basis": "neighbor", "to": "front-caliper"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [{"id": "front-piston-boot-flex", "joint": "flex", "to": "front-caliper", "also_to": "front-caliper-piston"}],
           "note": "The number is the kit."
         },
@@ -744,6 +767,7 @@
             "why": "The catalog prints the size, and 15 mm of it is thread. The wrench is the one that fitted at work on this car, for the slide and the bracket bolts: JIS B 1189 would have 12 for M8"
           },
           "nodes": ["front-caliper-bolt-1", "front-caliper-bolt-2"],
+          "place": {"basis": "neighbor", "to": "front-caliper"},
           "accuracy": "sized",
           "motion": [
             {
@@ -767,6 +791,7 @@
           "part_number": {"value": "47715-52190", "source": "catalog"},
           "sizes": {"length": {"value": 77, "unit": "mm", "source": "febest", "basis": "published"}},
           "nodes": ["front-slide-pin-1"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "note": "Drawn as the upper one, by the drawing."
         },
@@ -780,6 +805,7 @@
           "part_number": {"value": "47715-12A10", "source": "catalog"},
           "sizes": {"length": {"value": 70, "unit": "mm", "source": "febest", "basis": "published"}},
           "nodes": ["front-slide-pin-2"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "note": "Drawn as the lower one, by the drawing."
         },
@@ -792,7 +818,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47775-52190", "source": "catalog"},
           "nodes": ["front-slide-boot-1", "front-slide-boot-2"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "facts": {"new_each_time": {"value": true, "source": "catalog-drawings", "basis": "published"}},
           "motion": [{"id": "front-slide-boot-flex", "joint": "flex", "to": "front-caliper-bracket", "also_to": "front-slide-pin-1"}]
         },
@@ -806,6 +834,7 @@
           "part_number": {"value": "47722-42091", "source": "catalog"},
           "sizes": {"hole_spacing": {"value": 158, "unit": "mm", "source": "caliper-photos", "basis": "fitted", "why": "± 6."}},
           "nodes": ["front-caliper-bracket"],
+          "place": {"basis": "photo", "why": "assemblies/brakes-and-wheels/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its casting’s details"],
           "removal": {"after": ["front-caliper", "front-brake-pad"], "undo": ["front-bracket-bolt"], "out": [0, 0, 0.16], "source": "rm-front-brake"},
@@ -821,6 +850,7 @@
           "part_number": {"value": "90105-12208", "source": "catalog"},
           "fastener": {"thread": "M12x1.25", "length_mm": 29.5, "wrench_mm": 17, "source": "catalog this-car", "why": "The catalog prints the size. 23 mm of it is thread"},
           "nodes": ["front-bracket-bolt-1", "front-bracket-bolt-2"],
+          "place": {"basis": "neighbor", "to": "front-caliper-bracket"},
           "accuracy": "sized",
           "missing": ["Torque for this car"],
           "motion": [
@@ -844,6 +874,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47716-52191", "source": "catalog"},
           "nodes": ["front-pad-clip-inner-upper", "front-pad-clip-outer-lower"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its real shape: both kinds are drawn the same"]
         },
@@ -856,6 +887,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47717-52191", "source": "catalog"},
           "nodes": ["front-pad-clip-outer-upper", "front-pad-clip-inner-lower"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its real shape: both kinds are drawn the same"]
         },
@@ -868,7 +900,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "Part of a kit that the catalog fits to this version"},
           "part_number": {"value": "04945-42060", "source": "catalog"},
           "nodes": ["front-pad-shim-outer", "front-pad-shim-inner"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "note": "The number is the kit."
         },
         {
@@ -880,7 +914,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47771-52191", "source": "catalog"},
           "nodes": ["front-pad-wear-plate-outer", "front-pad-wear-plate-inner"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "front-bleeder",
@@ -892,6 +928,7 @@
           "part_number": {"value": "47547-20010", "source": "catalog"},
           "fastener": {"thread": "M7x1.0", "length_mm": 32, "wrench_mm": 10, "source": "febest"},
           "nodes": ["front-bleeder", "look-front-bleeder"],
+          "place": {"basis": "unknown"},
           "accuracy": "sized",
           "missing": ["Its seat and head: only length, thread, and wrench are published"],
           "motion": [
@@ -916,7 +953,9 @@
           "part_number": {"value": "31478-30010", "source": "catalog"},
           "material": {"value": "rubber", "source": "reasoning"},
           "nodes": ["front-bleeder-cap"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "front-bleeder"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "front-brake-hose",
@@ -928,6 +967,7 @@
           "part_number": {"value": null, "why": "90947-02G30 or 90947-02G31: the catalog doesn’t say which is the left one"},
           "material": {"value": "rubber", "source": "reasoning"},
           "nodes": ["front-brake-hose", "front-brake-hose-rubber"],
+          "place": {"basis": "guess"},
           "accuracy": "rough",
           "missing": ["Its way: by eye"],
           "motion": [{"id": "front-brake-hose-flex", "joint": "flex", "to": "front-caliper", "also_to": "front-caliper-bracket"}]
@@ -941,7 +981,9 @@
           "applies": {"value": "yes", "source": "toyotaepc", "why": "Listed for this car"},
           "part_number": {"value": "90401-10058", "source": "toyotaepc"},
           "nodes": ["front-hose-bolt", "look-front-hose-bolt"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "front-hose-bolt-screw",
@@ -968,6 +1010,7 @@
             "inner_diameter": {"value": 90, "unit": "mm", "source": "ws-autoteile", "basis": "published"}
           },
           "nodes": ["front-dust-shield"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "look": {"grade": "plain", "by": "builder", "photo": "steering-and-suspension/knuckle-l1.jpg", "view": [90, 5, 0], "triangles": 14696, "why": "Step, rim, beads, and windows are there; where its ends and windows are is by eye, and the real outline has corners"},
           "missing": ["Its pressed shape and its opening"],
@@ -1034,6 +1077,7 @@
             "hole_diameter": {"value": 14.55, "unit": "mm", "source": "brembo-drawings", "basis": "published"}
           },
           "nodes": ["rear-brake-disc"],
+          "place": {"basis": "published", "why": "assemblies/brakes-and-wheels/CLAUDE.md"},
           "accuracy": "sized",
           "missing": [
             "How deep the step in the adjuster’s hole is: drawn 2.8 mm, ± 0.6, off the small picture in Brembo’s drawing. All else follows from the drawing within 0.5 mm, so this is what keeps it from being exact"
@@ -1066,6 +1110,7 @@
           "part_number": {"value": "47491-22020", "source": "catalog"},
           "material": {"value": "rubber", "source": "reasoning"},
           "nodes": ["rear-disc-plug"],
+          "place": {"basis": "neighbor", "to": "rear-brake-disc"},
           "accuracy": "rough",
           "missing": ["Its real shape: only the hole that it fills is published, 18 mm wide and 10.5 behind the step"],
           "removal": {"after": ["wheel-summer"], "out": [0.05, 0, 0], "how": "Pry it out to turn the adjuster’s star wheel through the hole.", "source": "reasoning"},
@@ -1124,6 +1169,7 @@
             "rear-brake-pad-outer-press",
             "rear-brake-pad-inner-press"
           ],
+          "place": {"basis": "unknown"},
           "accuracy": "sized",
           "motion": [
             {
@@ -1229,7 +1275,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "Part of a kit that the catalog fits to this version"},
           "part_number": {"value": "04946-47120", "source": "catalog"},
           "nodes": ["rear-pad-shim-outer", "rear-pad-shim-inner"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "note": "The number is the kit."
         },
         {
@@ -1241,7 +1289,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "Part of a kit that the catalog fits to this version"},
           "part_number": {"value": "04948-30240", "source": "catalog"},
           "nodes": ["rear-pad-clip-outer-upper", "rear-pad-clip-outer-lower", "rear-pad-clip-inner-upper", "rear-pad-clip-inner-lower"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "note": "The number is the kit."
         },
         {
@@ -1259,6 +1309,7 @@
             "window_width": {"value": 36, "unit": "mm", "source": "caliper-photos", "basis": "fitted", "why": "± 3."}
           },
           "nodes": ["rear-caliper", "look-rear-caliper", "rear-caliper-press"],
+          "place": {"basis": "photo", "why": "assemblies/brakes-and-wheels/CLAUDE.md"},
           "accuracy": "shaped",
           "look": {"grade": "plain", "by": "builder", "photo": "by-number/47850-47170/c-1.jpg", "view": [150, 12, -90], "triangles": 15910, "why": "The real bridge is one smooth arch with a slope to the wheel, and its cylinder has a big boss for the hose"},
           "missing": ["Its casting’s details", "Its angle around the axle: drawn 25 degrees above level, by the backing plate’s drawing"],
@@ -1314,6 +1365,7 @@
           "part_number": {"value": "47831-30300", "source": "catalog"},
           "sizes": {"diameter": {"value": 43, "unit": "mm", "source": "brembo", "basis": "published", "why": "Of Brembo’s rebuilt caliper"}},
           "nodes": ["rear-caliper-piston", "look-rear-caliper-piston", "rear-caliper-piston-press"],
+          "place": {"basis": "neighbor", "to": "rear-caliper"},
           "accuracy": "shaped",
           "missing": ["Its length: drawn 44 mm"],
           "motion": [
@@ -1360,7 +1412,9 @@
           "part_number": {"value": "04479-47150", "source": "catalog"},
           "material": {"value": "rubber", "source": "reasoning"},
           "nodes": ["rear-piston-boot"],
+          "place": {"basis": "neighbor", "to": "rear-caliper"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [{"id": "rear-piston-boot-flex", "joint": "flex", "to": "rear-caliper", "also_to": "rear-caliper-piston"}],
           "note": "The number is the kit."
         },
@@ -1382,6 +1436,7 @@
             "why": "The catalog prints the size, and 15 mm of it is thread. The wrench is the one that fitted at work on this car, for the slide and the bracket bolts: JIS B 1189 would have 12 for M8"
           },
           "nodes": ["rear-caliper-bolt-1", "rear-caliper-bolt-2"],
+          "place": {"basis": "neighbor", "to": "rear-caliper"},
           "accuracy": "sized",
           "motion": [
             {
@@ -1404,6 +1459,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47814-47160", "source": "catalog"},
           "nodes": ["rear-slide-pin-1", "rear-slide-pin-2"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Length: drawn 66 mm"]
         },
@@ -1416,7 +1472,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47775-52190", "source": "catalog"},
           "nodes": ["rear-slide-boot-1", "rear-slide-boot-2"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "facts": {"new_each_time": {"value": true, "source": "catalog-drawings", "basis": "published"}},
           "motion": [{"id": "rear-slide-boot-flex", "joint": "flex", "to": "rear-caliper-bracket", "also_to": "rear-slide-pin"}]
         },
@@ -1430,6 +1488,7 @@
           "part_number": {"value": "47821-47160", "source": "catalog"},
           "sizes": {"hole_spacing": {"value": 112, "unit": "mm", "source": "caliper-photos", "basis": "fitted", "why": "± 8."}},
           "nodes": ["rear-caliper-bracket"],
+          "place": {"basis": "photo", "why": "assemblies/brakes-and-wheels/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its casting’s details"],
           "removal": {"after": ["rear-caliper", "rear-brake-pad"], "undo": ["rear-bracket-bolt"], "out": [0, 0, -0.16], "source": "rm-rear-brake"},
@@ -1454,6 +1513,7 @@
             }
           },
           "nodes": ["rear-bracket-bolt-1", "rear-bracket-bolt-2"],
+          "place": {"basis": "neighbor", "to": "rear-caliper-bracket"},
           "accuracy": "rough",
           "missing": ["Pitch and length"],
           "facts": {
@@ -1482,6 +1542,7 @@
           "part_number": {"value": "47547-20010", "source": "catalog"},
           "fastener": {"thread": "M7x1.0", "length_mm": 32, "wrench_mm": 10, "source": "febest"},
           "nodes": ["rear-bleeder", "look-rear-bleeder"],
+          "place": {"basis": "unknown"},
           "accuracy": "sized",
           "missing": ["Its seat and head: only length, thread, and wrench are published"],
           "motion": [
@@ -1506,7 +1567,9 @@
           "part_number": {"value": "31478-30010", "source": "catalog"},
           "material": {"value": "rubber", "source": "reasoning"},
           "nodes": ["rear-bleeder-cap"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "rear-bleeder"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "rear-brake-hose",
@@ -1518,6 +1581,7 @@
           "part_number": {"value": "90947-02F87", "source": "ws-autoteile catalog", "why": "Herth+Buss’s one for this number has a ring at one end, as the caliper needs"},
           "material": {"value": "rubber", "source": "reasoning"},
           "nodes": ["rear-brake-hose", "rear-brake-hose-rubber"],
+          "place": {"basis": "guess"},
           "accuracy": "rough",
           "missing": ["Its way: by eye"],
           "motion": [{"id": "rear-brake-hose-flex", "joint": "flex", "to": "rear-caliper", "also_to": "rear-caliper-bracket"}],
@@ -1533,7 +1597,9 @@
           "applies": {"value": "yes", "source": "toyotaepc", "why": "Listed for this car"},
           "part_number": {"value": "90401-10058", "source": "toyotaepc"},
           "nodes": ["rear-hose-bolt", "look-rear-hose-bolt"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "rear-hose-bolt-screw",
@@ -1575,6 +1641,7 @@
             "width": {"value": 37, "unit": "mm", "source": "brembo", "basis": "published"}
           },
           "nodes": ["parking-brake-shoe-front", "look-parking-brake-shoe-front"],
+          "place": {"basis": "guess", "why": "assemblies/brakes-and-wheels/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["The web’s outline"],
           "motion": [
@@ -1627,6 +1694,7 @@
             "width": {"value": 37, "unit": "mm", "source": "brembo", "basis": "published"}
           },
           "nodes": ["parking-brake-shoe-rear", "look-parking-brake-shoe-rear"],
+          "place": {"basis": "guess", "why": "assemblies/brakes-and-wheels/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["The web’s outline"],
           "motion": [
@@ -1669,7 +1737,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "46621-47030", "source": "catalog"},
           "nodes": ["parking-brake-lever", "look-parking-brake-lever"],
+          "place": {"basis": "guess", "why": "assemblies/brakes-and-wheels/CLAUDE.md"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "parking-lever-turn",
@@ -1698,7 +1768,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "46612-47020", "source": "catalog"},
           "nodes": ["parking-brake-strut"],
+          "place": {"basis": "guess", "why": "assemblies/brakes-and-wheels/CLAUDE.md"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "removal": {"after": ["parking-brake-return-spring-1", "parking-brake-return-spring-3"], "out": [0.08, 0.02, 0], "source": "reasoning"},
           "catalog_groups": ["47613E", "47614"]
         },
@@ -1711,7 +1783,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47406-30040", "source": "catalog"},
           "nodes": ["parking-brake-adjuster", "look-parking-brake-adjuster"],
+          "place": {"basis": "guess", "why": "assemblies/brakes-and-wheels/CLAUDE.md"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "parking-adjuster-screw",
@@ -1734,7 +1808,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "46504-47050", "source": "catalog"},
           "nodes": ["parking-brake-plate"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "catalog_groups": ["46503", "46504"]
         },
         {
@@ -1746,7 +1822,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "46555-47020", "source": "catalog"},
           "nodes": ["parking-brake-hold-spring-front", "parking-brake-hold-spring-rear"],
+          "place": {"basis": "guess", "why": "assemblies/brakes-and-wheels/CLAUDE.md"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "removal": {"after": ["rear-brake-disc"], "out": [0.08, 0, 0], "how": "Press it in and turn the pin by a quarter.", "source": "reasoning"}
         },
         {
@@ -1758,7 +1836,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47447-10020", "source": "catalog"},
           "nodes": ["parking-brake-hold-pin-front", "parking-brake-hold-pin-rear"],
-          "accuracy": "rough"
+          "place": {"basis": "guess", "why": "assemblies/brakes-and-wheels/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "parking-brake-return-spring-1",
@@ -1769,7 +1849,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90015-DY013", "source": "catalog"},
           "nodes": ["parking-brake-return-spring-1"],
+          "place": {"basis": "guess", "why": "assemblies/brakes-and-wheels/CLAUDE.md"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "removal": {"after": ["rear-brake-disc"], "out": [0.08, 0.02, 0], "source": "reasoning"}
         },
         {
@@ -1781,7 +1863,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90015-DY007", "source": "catalog"},
           "nodes": ["parking-brake-return-spring-2"],
+          "place": {"basis": "guess", "why": "assemblies/brakes-and-wheels/CLAUDE.md"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "removal": {"after": ["rear-brake-disc"], "out": [0.08, -0.03, 0], "source": "reasoning"},
           "note": "The lower one, above the adjuster. The other two go up to the anchor."
         },
@@ -1794,7 +1878,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90015-DY012", "source": "catalog"},
           "nodes": ["parking-brake-return-spring-3"],
+          "place": {"basis": "guess", "why": "assemblies/brakes-and-wheels/CLAUDE.md"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "removal": {"after": ["rear-brake-disc"], "out": [0.08, 0.02, 0], "source": "reasoning"}
         },
         {
@@ -1805,6 +1891,7 @@
           "quantity": {"value": 1, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "46420-47090", "source": "catalog"},
+          "place": {"basis": "photo", "why": "assemblies/brake-lines/CLAUDE.md"},
           "accuracy": "shaped",
           "motion": [{"id": "parking-cable-rear-1-flex", "joint": "flex", "to": "foot-controls", "also_to": "parking-brake-plate"}],
           "nodes": ["parking-brake-cable-rear-right"],
@@ -1822,6 +1909,7 @@
           "quantity": {"value": 1, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "46430-47090", "source": "catalog"},
+          "place": {"basis": "photo", "why": "assemblies/brake-lines/CLAUDE.md"},
           "accuracy": "shaped",
           "motion": [{"id": "parking-cable-rear-2-flex", "joint": "flex", "to": "foot-controls", "also_to": "parking-brake-plate"}],
           "nodes": ["parking-brake-cable-rear-left", "parking-cable-bend", "parking-cable-arm"],
@@ -1839,6 +1927,7 @@
           "quantity": {"value": 2, "source": "reasoning"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "note": "Part of the cable.",
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["parking-brake-rear-wire", "look-parking-brake-rear-wire"],
           "missing": ["Its end piece"],
@@ -1861,7 +1950,9 @@
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "note": "Part of the cable.",
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "nodes": ["parking-cable-spring"],
           "motion": [{"id": "parking-cable-spring-flex", "joint": "flex", "to": "parking-brake-rear-wire", "also_to": "parking-brake-plate"}]
         },
@@ -1873,6 +1964,7 @@
           "quantity": {"value": 10, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "note": "Part of the cables.",
+          "place": {"basis": "guess", "why": "assemblies/brake-lines/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": [
             "parking-cable-saddle-left-1",
@@ -1894,6 +1986,7 @@
           "parent": "parking-brake",
           "quantity": {"value": 10, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "unknown"},
           "accuracy": "sized",
           "nodes": [
             "parking-brake-cable-rear-bolt-left-1",
@@ -1936,6 +2029,7 @@
           "parent": "parking-brake",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "unknown"},
           "accuracy": "sized",
           "nodes": ["parking-cable-bolt-plate"],
           "part_number": {"value": "91611-G0612", "source": "catalog-drawings"},
@@ -1969,6 +2063,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47110-47090", "source": "catalog"},
           "note": "The catalog sells it with the pedal and its pad.",
+          "place": {"basis": "neighbor", "to": "brake-booster", "why": "assemblies/pedals/CLAUDE.md"},
           "accuracy": "rough",
           "look": {"grade": "plain", "by": "builder", "photo": "pedals/prius-3.jpg", "view": [120, 20, 0], "triangles": 5260, "why": "A channel with feet now, but the real one has more folds, a tongue that curls up at its end, and a separate arm to the cowl"},
           "nodes": ["brake-pedal-bracket"],
@@ -1988,6 +2083,7 @@
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "guess", "why": "assemblies/pedals/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["brake-pedal", "look-brake-pedal"],
           "missing": ["Its length (369 mm from the axis to the pad) and its lever ratio (4.4) are guesses"],
@@ -2010,6 +2106,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47121-42010", "source": "catalog"},
+          "place": {"basis": "neighbor", "to": "brake-pedal"},
           "accuracy": "rough",
           "nodes": ["brake-pedal-pad"],
           "missing": ["Its size: by eye"],
@@ -2023,7 +2120,9 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47148-47020", "source": "catalog"},
+          "place": {"basis": "neighbor", "to": "brake-pedal"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "nodes": ["brake-pedal-pin", "look-brake-pedal-pin"],
           "motion": [
             {
@@ -2046,7 +2145,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90468-16142", "source": "catalog-drawings"},
           "note": "A new one each time, says the drawing.",
+          "place": {"basis": "neighbor", "to": "brake-pedal-pin"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "nodes": ["brake-pedal-pin-clip"],
           "removal": {"out": [-0.03, 0, -0.02], "source": "catalog-drawings"}
         },
@@ -2058,6 +2159,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90507-14050", "source": "catalog"},
+          "place": {"basis": "neighbor", "to": "brake-pedal"},
           "accuracy": "rough",
           "nodes": ["brake-pedal-spring"],
           "missing": ["Where it hooks in"],
@@ -2073,6 +2175,7 @@
           "part_number": {"value": "89510-47050", "source": "catalog"},
           "catalog_groups": ["89510D"],
           "note": "The brakes work by wire: the computer reads this, and the booster’s valves make the pressure.",
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "look": {"grade": "good", "by": "builder", "photo": "pedals/stroke-3.jpg", "view": [90, 0, 215], "triangles": 3460, "why": "Shape, ears, sleeves, and lettering agree; the plug has more ribs, and the frame more hollows"},
           "nodes": ["brake-stroke-sensor"],
@@ -2087,6 +2190,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "note": "Part of the sensor.",
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["brake-stroke-lever", "look-brake-stroke-lever"],
           "missing": ["Whether it has the pedal’s own axis"],
@@ -2108,6 +2212,7 @@
           "parent": "foot-controls",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "neighbor", "to": "brake-stroke-sensor"},
           "accuracy": "sized",
           "nodes": ["brake-stroke-sensor-nut-1", "brake-stroke-sensor-nut-2"],
           "part_number": {"value": "94151-80600", "source": "catalog-drawings"},
@@ -2132,6 +2237,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "84340-49065", "source": "catalog"},
           "catalog_groups": ["84340"],
+          "place": {"basis": "guess"},
           "accuracy": "rough",
           "nodes": ["stop-lamp-switch"],
           "missing": ["Its size and place: by eye"]
@@ -2143,6 +2249,7 @@
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "neighbor", "to": "brake-pedal-bracket"},
           "accuracy": "rough",
           "nodes": ["brake-pedal-top-bolt"],
           "part_number": {"value": "90119-08C42", "source": "catalog-drawings"},
@@ -2174,6 +2281,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "78110-47100", "source": "catalog"},
           "catalog_groups": ["78110K"],
+          "place": {"basis": "guess", "why": "assemblies/pedals/CLAUDE.md"},
           "accuracy": "rough",
           "look": {"grade": "good", "by": "builder", "photo": "pedals/gas-2.jpg", "view": [90, 0, -15], "triangles": 5092, "why": "Outline, screws, wheel of ribs, and ears agree; the real wall flange has more ribs behind it"},
           "nodes": ["accelerator-body"],
@@ -2188,6 +2296,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "note": "Part of the housing’s number.",
+          "place": {"basis": "guess", "why": "assemblies/pedals/CLAUDE.md"},
           "accuracy": "rough",
           "look": {"photo": "pedals/gas-2.jpg", "view": [90, 0, -20]},
           "nodes": ["accelerator-pedal", "look-accelerator-pedal"],
@@ -2210,6 +2319,7 @@
           "parent": "foot-controls",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "neighbor", "to": "accelerator-body"},
           "accuracy": "sized",
           "nodes": ["accelerator-bolt-1", "accelerator-bolt-2"],
           "part_number": {"value": "91554-80622", "source": "catalog-drawings"},
@@ -2234,6 +2344,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "46200-47120", "source": "catalog"},
           "note": "The catalog sells it with pedal, front cable, and nuts.",
+          "place": {"basis": "guess"},
           "accuracy": "rough",
           "nodes": ["parking-brake-pedal-bracket"],
           "missing": ["Its shape and place: by eye from the catalog’s drawing. No shop that we may read shows one"]
@@ -2245,6 +2356,7 @@
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "toyota-uk-2020", "why": "Foot-operated"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "guess", "why": "assemblies/pedals/CLAUDE.md"},
           "accuracy": "rough",
           "motion": [
             {
@@ -2268,6 +2380,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "46252-47010", "source": "catalog"},
+          "place": {"basis": "neighbor", "to": "parking-brake-pedal"},
           "accuracy": "rough",
           "nodes": ["parking-brake-pedal-pad"],
           "missing": ["Its size: by eye"]
@@ -2280,6 +2393,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "note": "Part of the pedal’s number.",
+          "place": {"basis": "neighbor", "to": "parking-brake-pedal"},
           "accuracy": "rough",
           "nodes": ["parking-brake-pedal-spring"],
           "missing": ["Where it hooks in"],
@@ -2294,6 +2408,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "84550-47010", "source": "catalog"},
           "catalog_groups": ["84550"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["parking-brake-switch"],
           "missing": ["Its size and place"]
@@ -2305,6 +2420,7 @@
           "parent": "foot-controls",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "neighbor", "to": "parking-brake-pedal"},
           "accuracy": "sized",
           "nodes": ["parking-brake-pedal-bolt-1", "parking-brake-pedal-bolt-2"],
           "part_number": {"value": "91674-80818", "source": "catalog-drawings"},
@@ -2327,6 +2443,7 @@
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "neighbor", "to": "parking-brake-pedal"},
           "accuracy": "sized",
           "nodes": ["parking-brake-pedal-nut"],
           "part_number": {"value": "94151-80800", "source": "catalog-drawings"},
@@ -2350,6 +2467,7 @@
           "quantity": {"value": 1, "source": "toyotaepc"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "46410-47120", "source": "catalog"},
+          "place": {"basis": "photo"},
           "accuracy": "rough",
           "motion": [{"id": "parking-cable-front-fixed", "joint": "fixed"}],
           "nodes": ["parking-brake-cable-front"],
@@ -2362,6 +2480,7 @@
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["parking-brake-front-wire", "look-parking-brake-front-wire"],
           "missing": ["Its thread"],
@@ -2385,6 +2504,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "46441-12010", "source": "catalog"},
           "note": "Turn it down to take up slack.",
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["parking-brake-adjusting-nut-1", "look-parking-brake-adjusting-nut-1"],
           "missing": ["Its size"]
@@ -2397,6 +2517,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90179-06299", "source": "catalog"},
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["parking-brake-adjusting-nut-2", "look-parking-brake-adjusting-nut-2"],
           "missing": ["Its size"]
@@ -2409,6 +2530,7 @@
           "quantity": {"value": 3, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "note": "Part of the cable. The drawing shows three, with four bolts.",
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["parking-brake-cable-saddle-1", "parking-brake-cable-saddle-2", "parking-brake-cable-saddle-3"],
           "missing": ["Their places"]
@@ -2420,6 +2542,7 @@
           "parent": "foot-controls",
           "quantity": {"value": 4, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "unknown"},
           "accuracy": "sized",
           "nodes": ["parking-brake-cable-bolt-1", "parking-brake-cable-bolt-2", "parking-brake-cable-bolt-3"],
           "part_number": {"value": "91674-80818", "source": "catalog-drawings"},
@@ -2443,6 +2566,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "46411-47050", "source": "catalog"},
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["parking-brake-cable-clamp"],
           "missing": ["Its size and place"]
@@ -2456,6 +2580,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "46302-47030", "source": "catalog"},
           "note": "On the tunnel, under the plate between the front seats.",
+          "place": {"basis": "photo", "why": "assemblies/pedals/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["parking-brake-equalizer", "look-parking-brake-equalizer"],
           "missing": ["Its size"],
@@ -2477,7 +2602,9 @@
           "parent": "foot-controls",
           "quantity": {"value": 1, "source": "reasoning"},
           "applies": {"value": "unknown", "source": "reasoning", "why": "Nothing lists them. The tubes have to end in something there: probably part of the floor"},
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "nodes": ["parking-brake-tunnel-bracket"]
         }
       ]
@@ -2497,6 +2624,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47220-47080", "source": "catalog"},
           "catalog_groups": ["47220D"],
+          "place": {"basis": "photo", "why": "assemblies/bay-electrics-and-fluids/CLAUDE.md"},
           "accuracy": "shaped",
           "nodes": ["brake-fluid-tank", "brake-fluid"],
           "sizes": {
@@ -2520,6 +2648,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47230-20140", "source": "catalog"},
           "catalog_groups": ["47230"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "nodes": ["brake-fluid-cap"],
           "facts": {"on_this_car": {"value": "Replaced in 2023", "source": "this-car"}},
@@ -2544,6 +2673,7 @@
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "91631-G0612", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "brake-fluid-tank"},
           "accuracy": "sized",
           "nodes": ["brake-tank-bolt-1", "brake-tank-bolt-2"],
           "fastener": {"thread": "M6x1.0", "length_mm": 12, "wrench_mm": 10, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -2567,6 +2697,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47233-47050", "source": "catalog"},
           "catalog_groups": ["47233"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["brake-tank-bracket"],
           "missing": ["Its shape: by eye from the drawing"]
@@ -2580,6 +2711,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47050-47781", "source": "toyotaepc"},
           "catalog_groups": ["47210L"],
+          "place": {"basis": "guess"},
           "accuracy": "rough",
           "nodes": ["brake-booster"],
           "removal": {
@@ -2597,6 +2729,7 @@
           "parent": "brake-hydraulics",
           "quantity": {"value": 1, "source": "engine-bay-photos"},
           "applies": {"value": "yes", "source": "engine-bay-photos", "why": "On a used one with this number"},
+          "place": {"basis": "neighbor", "to": "brake-booster"},
           "accuracy": "rough",
           "nodes": ["brake-booster-boot"],
           "missing": ["It has no part number of its own"]
@@ -2608,7 +2741,9 @@
           "parent": "brake-hydraulics",
           "quantity": {"value": 1, "source": "engine-bay-photos"},
           "applies": {"value": "yes", "source": "engine-bay-photos", "why": "On a used one with this number"},
+          "place": {"basis": "neighbor", "to": "brake-booster"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "nodes": ["brake-booster-rod"],
           "motion": [
             {
@@ -2629,6 +2764,7 @@
           "quantity": {"value": 4, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "94151-80800", "source": "catalog-drawings"},
+          "place": {"basis": "neighbor", "to": "brake-pedal-bracket"},
           "accuracy": "sized",
           "nodes": ["brake-booster-nut-1", "brake-booster-nut-2", "brake-booster-nut-3", "brake-booster-nut-4"],
           "fastener": {"thread": "M8x1.25", "wrench_mm": 12, "source": "toyota-bolt-numbers catalog-drawings"},
@@ -2653,6 +2789,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47234-47060", "source": "catalog"},
           "catalog_groups": ["47234L"],
+          "place": {"basis": "guess"},
           "accuracy": "rough",
           "nodes": ["brake-fluid-hose-1"],
           "motion": [{"id": "brake-fluid-hose-1-flex", "node": "brake-fluid-hose-1", "joint": "flex", "to": "brake-fluid-tank", "also_to": "brake-booster"}],
@@ -2667,6 +2804,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47235-47060", "source": "catalog"},
           "catalog_groups": ["47235G"],
+          "place": {"basis": "guess"},
           "accuracy": "rough",
           "nodes": ["brake-fluid-hose-2"],
           "motion": [{"id": "brake-fluid-hose-2-flex", "node": "brake-fluid-hose-2", "joint": "flex", "to": "brake-fluid-tank", "also_to": "brake-booster"}],
@@ -2681,6 +2819,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "96137-41501", "source": "catalog"},
           "catalog_groups": ["47234U", "47235J"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["brake-fluid-hose-1-clamp-1", "brake-fluid-hose-1-clamp-2", "brake-fluid-hose-2-clamp-1", "brake-fluid-hose-2-clamp-2"],
           "missing": ["Its shape: a spring clamp of the right size, drawn by eye"]
@@ -2704,6 +2843,7 @@
           "part_number": {"value": "47313-75021", "source": "catalog"},
           "sizes": {"tube_diameter": {"value": 4.76, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The usual brake tube for M10x1 unions, 3/16 inch"}},
           "note": "Along the firewall.",
+          "place": {"basis": "guess"},
           "accuracy": "rough",
           "nodes": ["brake-tube-front-right"],
           "missing": ["Its way through the engine bay: a guess between its ends, by the line diagram"]
@@ -2717,6 +2857,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47314-47070", "source": "catalog"},
           "sizes": {"tube_diameter": {"value": 4.76, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The usual brake tube for M10x1 unions, 3/16 inch"}},
+          "place": {"basis": "guess"},
           "accuracy": "rough",
           "nodes": ["brake-tube-front-left"],
           "missing": ["Its way through the engine bay: a guess between its ends, by the line diagram"]
@@ -2731,6 +2872,7 @@
           "part_number": {"value": "47311-76020", "source": "catalog"},
           "sizes": {"tube_diameter": {"value": 4.76, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The usual brake tube for M10x1 unions, 3/16 inch"}},
           "note": "High pressure, from the pump’s tank.",
+          "place": {"basis": "guess"},
           "accuracy": "rough",
           "nodes": ["brake-tube-pump"],
           "missing": ["Its way through the engine bay: a guess between its ends, by the line diagram"]
@@ -2744,6 +2886,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47317-76020", "source": "catalog"},
           "sizes": {"tube_diameter": {"value": 4.76, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The usual brake tube for M10x1 unions, 3/16 inch"}},
+          "place": {"basis": "guess"},
           "accuracy": "rough",
           "nodes": ["brake-tube-rear-1"],
           "missing": ["Its way through the engine bay: a guess between its ends, by the line diagram", "Which of both is which"]
@@ -2757,6 +2900,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47318-76020", "source": "catalog"},
           "sizes": {"tube_diameter": {"value": 4.76, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The usual brake tube for M10x1 unions, 3/16 inch"}},
+          "place": {"basis": "guess"},
           "accuracy": "rough",
           "nodes": ["brake-tube-rear-2"],
           "missing": ["Its way through the engine bay: a guess between its ends, by the line diagram", "Which of both is which"]
@@ -2769,6 +2913,7 @@
           "quantity": {"value": 1, "source": "toyotaepc catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90412-10279", "source": "catalog"},
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["brake-line-way"],
           "missing": ["Its place and size"]
@@ -2780,6 +2925,7 @@
           "parent": "brake-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "neighbor", "to": "brake-line-way"},
           "accuracy": "sized",
           "nodes": ["brake-line-way-bolt"],
           "part_number": {"value": "91671-A0616", "source": "catalog-drawings"},
@@ -2805,6 +2951,7 @@
           "part_number": {"value": "47321-47060", "source": "catalog"},
           "sizes": {"tube_diameter": {"value": 4.76, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The usual brake tube for M10x1 unions, 3/16 inch"}},
           "note": "It crosses the tunnel in front of the fuel tank.",
+          "place": {"basis": "photo"},
           "accuracy": "rough",
           "nodes": ["brake-tube-floor-right"],
           "missing": [
@@ -2820,6 +2967,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47322-47060", "source": "catalog"},
           "sizes": {"tube_diameter": {"value": 4.76, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The usual brake tube for M10x1 unions, 3/16 inch"}},
+          "place": {"basis": "photo"},
           "accuracy": "rough",
           "nodes": ["brake-tube-floor-left"],
           "missing": [
@@ -2836,6 +2984,7 @@
           "part_number": {"value": "47324-47050", "source": "catalog"},
           "catalog_groups": ["47323", "47324"],
           "sizes": {"tube_diameter": {"value": 4.76, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The usual brake tube for M10x1 unions, 3/16 inch"}},
+          "place": {"basis": "photo", "why": "assemblies/brake-lines/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["brake-tube-arm"],
           "missing": ["Its way over the beam: only its start shows in a photo"]
@@ -2863,6 +3012,7 @@
             }
           },
           "note": "90947-02G30 on the right, says Herth+Buss.",
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["front-brake-hose-upper"],
           "missing": ["Where it’s held on strut and wheel house: a guess"],
@@ -2876,6 +3026,7 @@
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "note": "Part of the hose.",
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["front-hose-ear"],
           "missing": ["Its place on the strut"]
@@ -2887,6 +3038,7 @@
           "parent": "brake-lines",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "neighbor", "to": "front-hose-ear"},
           "accuracy": "sized",
           "nodes": ["front-hose-ear-bolt"],
           "part_number": {"value": "91551-80818", "source": "catalog-drawings"},
@@ -2910,7 +3062,9 @@
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "note": "Part of the hose.",
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "nodes": ["front-brake-union"]
         },
         {
@@ -2920,7 +3074,9 @@
           "parent": "brake-lines",
           "quantity": {"value": 2, "source": "reasoning"},
           "applies": {"value": "unknown", "source": "reasoning", "why": "Nothing lists it: probably welded to the body"},
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "nodes": ["front-hose-bracket-left", "front-hose-bracket-right"]
         },
         {
@@ -2932,6 +3088,7 @@
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "part_number": {"value": "90468-08035", "source": "catalog-drawings"},
           "note": "A new one each time, says the drawing.",
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["brake-hose-clip-front", "brake-hose-clip-body", "brake-hose-clip-arm"],
           "missing": ["The drawing counts seven, and six places are clear"]
@@ -2946,6 +3103,7 @@
           "part_number": {"value": "90947-02F86", "source": "catalog"},
           "catalog_groups": ["47318F", "47319F"],
           "note": "90947-02F85 on the right.",
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["rear-brake-hose-inner"],
           "missing": ["Its length"],
@@ -2959,7 +3117,9 @@
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "note": "Part of the hose. A photo from below shows it.",
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "nodes": ["rear-hose-strap"]
         },
         {
@@ -2969,6 +3129,7 @@
           "parent": "brake-lines",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "neighbor", "to": "rear-hose-strap"},
           "accuracy": "rough",
           "nodes": ["rear-hose-strap-bolt"],
           "part_number": {"value": "90119-08415", "source": "catalog-drawings"},
@@ -2998,7 +3159,9 @@
           "parent": "brake-lines",
           "quantity": {"value": 2, "source": "reasoning"},
           "applies": {"value": "unknown", "source": "reasoning", "why": "Nothing lists it: probably welded to the body"},
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "nodes": ["rear-hose-bracket"]
         },
         {
@@ -3010,6 +3173,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90464-00904", "source": "catalog"},
           "catalog_groups": ["47372"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["brake-tube-clip-1"],
           "missing": ["Its place"]
@@ -3023,6 +3187,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90464-00904", "source": "catalog"},
           "catalog_groups": ["47371A"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["brake-tube-clip-2"],
           "missing": ["Its place"]
@@ -3035,6 +3200,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
           "note": "Comes with the tube.",
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["brake-tube-clip-3"],
           "missing": ["Its place"]
@@ -3046,6 +3212,7 @@
           "parent": "brake-lines",
           "quantity": {"value": 3, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["brake-tube-clip-4", "brake-tube-clip-5", "brake-tube-clip-6"],
           "missing": ["Their places"]
@@ -3059,6 +3226,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47371-47060", "source": "catalog"},
           "catalog_groups": ["47371C"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["brake-tube-bracket-7"],
           "missing": ["Its shape and place: it’s drawn as a plain band"]
@@ -3072,6 +3240,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47381-75010", "source": "catalog"},
           "catalog_groups": ["47381"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["brake-tube-bracket-8"],
           "missing": ["Its shape and place: it’s drawn as a plain band"]
@@ -3085,6 +3254,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47381-75020", "source": "catalog"},
           "catalog_groups": ["47381J"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["brake-tube-bracket-9"],
           "missing": ["Its shape and place: it’s drawn as a plain band"]
@@ -3096,6 +3266,7 @@
           "parent": "brake-lines",
           "quantity": {"value": 4, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "unknown"},
           "accuracy": "sized",
           "nodes": ["brake-tube-bracket-bolt-7", "brake-tube-bracket-bolt-8", "brake-tube-bracket-bolt-9", "brake-tube-clamp-bolt-11"],
           "part_number": {"value": "91671-80614", "source": "catalog-drawings"},
@@ -3120,6 +3291,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90461-10781", "source": "catalog"},
           "catalog_groups": ["47371D"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["brake-tube-clamp-10"],
           "missing": ["Its place"]
@@ -3133,6 +3305,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90461-10840", "source": "catalog"},
           "catalog_groups": ["47373B"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["brake-tube-clamp-11"],
           "missing": ["Its place"]
@@ -3144,6 +3317,7 @@
           "parent": "brake-lines",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "unknown"},
           "accuracy": "sized",
           "nodes": ["brake-tube-clamp-bolt-10"],
           "part_number": {"value": "91671-A0616", "source": "catalog-drawings"},
@@ -3168,6 +3342,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90461-10837", "source": "catalog"},
           "catalog_groups": ["47371E"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["brake-tube-clamp-9"],
           "missing": ["Its place"]
@@ -3179,6 +3354,7 @@
           "parent": "brake-lines",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["brake-tube-clamp-nut"],
           "part_number": {"value": "90179-06274", "source": "catalog-drawings"},
@@ -3204,6 +3380,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90949-01D17", "source": "catalog"},
           "catalog_groups": ["47371F"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["brake-tube-clip-14"],
           "missing": ["Its place"]
@@ -3217,6 +3394,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90949-01E45", "source": "catalog"},
           "catalog_groups": ["47371G"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["brake-tube-clip-15-1", "brake-tube-clip-15-2", "brake-tube-clip-15-3", "brake-tube-clip-15-4", "brake-tube-clip-15-5"],
           "missing": ["Their places"]
@@ -3230,6 +3408,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "77286-75020", "source": "catalog"},
           "catalog_groups": ["47371H"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["brake-tube-clip-12"],
           "missing": ["Its place"]
@@ -3244,6 +3423,7 @@
           "part_number": {"value": "47070-12020", "source": "catalog"},
           "catalog_groups": ["47070"],
           "note": "It fills the black tank with fluid under pressure, which the booster’s valves take from.",
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "look": {"grade": "plain", "by": "builder", "photo": "pedals/pump-3.jpg", "view": [0, 89, 0], "triangles": 9028, "why": "The real block is a casting with many bosses and ports; ours is boxes"},
           "nodes": ["brake-pump"],
@@ -3258,6 +3438,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "44590-47050", "source": "catalog"},
           "catalog_groups": ["44590"],
+          "place": {"basis": "guess"},
           "accuracy": "rough",
           "nodes": ["brake-pump-bracket"],
           "missing": ["Its shape and place: by eye from the drawing"]
@@ -3271,6 +3452,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "44595-47010", "source": "catalog"},
           "catalog_groups": ["44595"],
+          "place": {"basis": "guess"},
           "accuracy": "rough",
           "nodes": ["brake-pump-strap"],
           "missing": ["Its shape and place: by eye from the drawing"]
@@ -3284,6 +3466,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47965-30010", "source": "catalog"},
           "catalog_groups": ["47965", "47999A"],
+          "place": {"basis": "neighbor", "to": "brake-pump"},
           "accuracy": "rough",
           "nodes": ["brake-pump-bush-1", "brake-pump-bush-2"],
           "missing": ["Its size"]
@@ -3297,6 +3480,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47962-60090", "source": "catalog"},
           "catalog_groups": ["47962"],
+          "place": {"basis": "neighbor", "to": "brake-pump"},
           "accuracy": "rough",
           "nodes": ["brake-pump-collar-1", "brake-pump-collar-2"],
           "missing": ["Its size. The drawing also has 44521-47010, a collar on the other side of the sheet"]
@@ -3310,6 +3494,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "47131-47070", "source": "catalog"},
           "catalog_groups": ["44547B"],
+          "place": {"basis": "neighbor", "to": "brake-pump"},
           "accuracy": "rough",
           "nodes": ["brake-pump-cushion-1", "brake-pump-cushion-2"],
           "missing": ["Its size"]
@@ -3321,6 +3506,7 @@
           "parent": "brake-lines",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "neighbor", "to": "brake-pump"},
           "accuracy": "rough",
           "nodes": ["brake-pump-nut-1", "brake-pump-nut-2"],
           "part_number": {"value": "94151-80600", "source": "catalog-drawings"},
@@ -3349,6 +3535,7 @@
           "parent": "brake-lines",
           "quantity": {"value": 3, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "neighbor", "to": "brake-pump-bracket"},
           "accuracy": "rough",
           "nodes": ["brake-pump-bracket-nut-1", "brake-pump-bracket-nut-2"],
           "part_number": {"value": "90179-08200", "source": "catalog-drawings"},
@@ -3377,6 +3564,7 @@
           "parent": "brake-lines",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "neighbor", "to": "brake-pump-strap"},
           "accuracy": "rough",
           "nodes": ["brake-pump-strap-nut"],
           "part_number": {"value": "90178-06008", "source": "catalog-drawings"},
@@ -3407,6 +3595,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "44571-47050", "source": "catalog"},
           "catalog_groups": ["44571"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "look": {"without": {"clamp": "its two spring clamps are parts of their own"}},
           "nodes": ["brake-pump-hose"],
@@ -3421,7 +3610,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "96137-41501", "source": "catalog"},
           "catalog_groups": ["44515A"],
+          "place": {"basis": "neighbor", "to": "brake-pump-hose"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "nodes": ["brake-pump-hose-clamp-1", "brake-pump-hose-clamp-2"]
         }
       ]
@@ -3442,6 +3633,7 @@
           "part_number": {"value": "89543-12080", "source": "catalog"},
           "catalog_groups": ["89542", "89543"],
           "note": "89542-12080 on the right.",
+          "place": {"basis": "guess"},
           "accuracy": "rough",
           "look": {"without": {"plug": "its plug is at the far end of its wire, a part of its own"}},
           "nodes": ["front-speed-sensor"],
@@ -3466,6 +3658,7 @@
               "why": "febi’s. It includes no word on where they measure from"
             }
           },
+          "place": {"basis": "guess"},
           "accuracy": "rough",
           "nodes": ["front-speed-wire-low", "front-speed-wire-bend", "front-speed-wire-body"],
           "missing": ["Its place on the knuckle, and the cable’s way: by eye from the drawing"],
@@ -3478,6 +3671,7 @@
           "parent": "abs",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "neighbor", "to": "front-speed-sensor"},
           "accuracy": "sized",
           "nodes": ["front-speed-sensor-bolt"],
           "part_number": {"value": "91671-A0616", "source": "catalog-drawings"},
@@ -3500,6 +3694,7 @@
           "parent": "abs",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "neighbor", "to": "front-speed-wire"},
           "accuracy": "sized",
           "nodes": ["front-speed-wire-bolt"],
           "part_number": {"value": "91671-A0616", "source": "catalog-drawings"},
@@ -3525,6 +3720,7 @@
           "part_number": {"value": "89516-47100", "source": "catalog"},
           "catalog_groups": ["89516C", "89516D"],
           "note": "89516-47090 on the right. The sensor itself is inside the hub.",
+          "place": {"basis": "guess"},
           "accuracy": "rough",
           "nodes": ["rear-speed-wire-arm", "rear-speed-wire-bend", "rear-speed-wire-body"],
           "missing": ["Its way: by eye from the drawing"],
@@ -3537,6 +3733,7 @@
           "parent": "abs",
           "quantity": {"value": 4, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog-drawings", "why": "The drawing for this car shows it"},
+          "place": {"basis": "neighbor", "to": "rear-speed-wire"},
           "accuracy": "sized",
           "nodes": ["rear-speed-wire-nut-1", "rear-speed-wire-nut-2"],
           "part_number": {"value": "94150-10641", "source": "catalog-drawings"},

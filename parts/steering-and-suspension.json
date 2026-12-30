@@ -19,6 +19,7 @@
           "material": {"value": "leather", "source": "this-car"},
           "sizes": {"diameter": {"value": 385, "unit": "mm", "source": "cabin-photos", "basis": "fitted", "why": "Across, by a photo with a fitted camera, ± 12. It is 347 high"}},
           "nodes": ["steering-wheel", "look-steering-wheel"],
+          "place": {"basis": "published", "why": "assemblies/steering-and-suspension/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its thickness. Spokes, keys, and the airbag are parts of their own: steering-wheel-trim in interior.json"],
           "motion": [
@@ -41,6 +42,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "45250-47310", "source": "catalog"},
           "nodes": ["steering-column"],
+          "place": {"basis": "guess", "why": "assemblies/steering-and-suspension/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its length and its slant: both follow from the wheel’s published place and a guess of 21 degrees"],
           "catalog_groups": ["45250"]
@@ -53,7 +55,9 @@
           "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["steering-column-motor"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "note": "Comes with the column. It sits on its gearbox, below the instruments."
         },
         {
@@ -64,6 +68,7 @@
           "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["steering-column-lever"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its motion, and how far the wheel can be set"]
         },
@@ -75,7 +80,9 @@
           "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["steering-column-shaft"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "note": "Turns with the wheel."
         },
         {
@@ -87,6 +94,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "45260-12761", "source": "catalog"},
           "nodes": ["intermediate-shaft", "look-intermediate-shaft"],
+          "place": {"basis": "guess", "why": "assemblies/steering-and-suspension/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its length: only the ends are known, and the lower one is a guess"],
           "motion": [
@@ -109,6 +117,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "45221-12330", "source": "catalog"},
           "nodes": ["steering-lower-shaft"],
+          "place": {"basis": "guess", "why": "assemblies/steering-and-suspension/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its length"],
           "removal": {"out": [0, 0.1, -0.05], "how": "Mark how it sits on the pinion.", "source": "reasoning"},
@@ -133,6 +142,7 @@
           "material": {"value": "cast aluminum", "source": "catalog-drawings"},
           "sizes": {"bolts_apart": {"value": 514, "unit": "mm", "source": "nhtsa-underbody", "basis": "fitted", "why": "± 24"}},
           "nodes": ["steering-rack-housing"],
+          "place": {"basis": "photo", "why": "assemblies/steering-and-suspension/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["No used one is for sale with a photo, so it follows the drawing by eye"],
           "removal": {
@@ -161,6 +171,7 @@
             }
           },
           "nodes": ["steering-rack", "look-steering-rack", "steering-rack-end", "look-steering-rack-end"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Teeth, diameter, and its real travel"],
           "motion": [
@@ -190,6 +201,7 @@
           "quantity": {"value": 1, "source": "reasoning", "why": "One in the car"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["steering-pinion", "look-steering-pinion"],
+          "place": {"basis": "unknown"},
           "accuracy": "show",
           "missing": ["Its place, slant, and teeth"],
           "motion": [
@@ -216,6 +228,7 @@
             "length": {"value": 150, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "Through the rack and the subframe"}
           },
           "nodes": ["steering-rack-bolt"],
+          "place": {"basis": "neighbor", "to": "steering-gear-housing"},
           "accuracy": "rough",
           "missing": ["Its real length and wrench: no maker lists it", "Torque for this car"],
           "motion": [
@@ -240,6 +253,7 @@
           "part_number": {"value": "90179-14068", "source": "catalog-drawings"},
           "sizes": {"thread_diameter": {"value": 14, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"}},
           "nodes": ["steering-rack-nut"],
+          "place": {"basis": "neighbor", "to": "steering-rack"},
           "accuracy": "rough",
           "missing": ["Its real height and wrench: no maker lists it", "Torque for this car"],
           "motion": [
@@ -266,6 +280,7 @@
             "length_between_joints": {"value": 353, "unit": "mm", "source": "axle-photos", "basis": "fitted", "why": "± 25. With its outer end"}
           },
           "nodes": ["front-tie-rod-swing", "front-tie-rod", "look-front-tie-rod"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "motion": [
             {
@@ -300,6 +315,7 @@
             "stud_thread": {"value": 12, "unit": "mm", "source": "febest", "basis": "published", "why": "M12x1.25"}
           },
           "nodes": ["front-tie-rod-end", "front-tie-rod-end-boot", "front-tie-rod-pin"],
+          "place": {"basis": "photo", "why": "assemblies/steering-and-suspension/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its bend: by eye, from one photo"],
           "removal": {
@@ -321,6 +337,7 @@
           "part_number": {"value": "90171-12028", "source": "catalog"},
           "sizes": {"thread_diameter": {"value": 12, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"}},
           "nodes": ["front-tie-rod-castle-nut"],
+          "place": {"basis": "neighbor", "to": "front-tie-rod-end"},
           "accuracy": "rough",
           "missing": ["Its real height and wrench: no maker lists it", "Torque for this car"],
           "catalog_groups": ["45046A"],
@@ -346,6 +363,7 @@
           "part_number": {"value": "90179-15006", "source": "catalog-drawings"},
           "sizes": {"thread_diameter": {"value": 15, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"}},
           "nodes": ["front-tie-rod-lock-nut"],
+          "place": {"basis": "neighbor", "to": "front-tie-rod"},
           "accuracy": "rough",
           "missing": ["Its real height and wrench: no maker lists it", "Torque for this car"],
           "motion": [
@@ -389,6 +407,7 @@
             }
           },
           "nodes": ["steering-rack-boot"],
+          "place": {"basis": "neighbor", "to": "steering-rack"},
           "accuracy": "shaped",
           "motion": [{"id": "steering-rack-boot-bend", "node": "steering-rack-boot", "joint": "flex", "to": "steering-gear-housing", "also_to": "front-tie-rod"}],
           "catalog_groups": ["45535", "45536"],
@@ -403,7 +422,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "45538-47010", "source": "catalog"},
           "nodes": ["steering-rack-boot-clamp"],
+          "place": {"basis": "neighbor", "to": "steering-rack-boot"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "catalog_groups": ["45535D", "45536A"]
         },
         {
@@ -415,7 +436,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90467-19021", "source": "catalog"},
           "nodes": ["steering-rack-boot-clip"],
+          "place": {"basis": "neighbor", "to": "steering-rack-boot"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "catalog_groups": ["45535B"]
         }
       ]
@@ -441,6 +464,7 @@
             "thickness": {"value": 30, "unit": "mm", "source": "axle-photos", "basis": "estimated", "why": "By eye, off three photos"}
           },
           "nodes": ["front-lower-arm", "look-front-lower-arm"],
+          "place": {"basis": "photo", "why": "assemblies/steering-and-suspension/CLAUDE.md"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -490,6 +514,7 @@
             "inner_diameter": {"value": 16.3, "unit": "mm", "source": "ws-autoteile", "basis": "published"}
           },
           "nodes": ["front-lower-arm-front-bushing"],
+          "place": {"basis": "neighbor", "to": "front-lower-arm"},
           "accuracy": "sized",
           "note": "Comes with the arm at Toyota. Others sell it alone."
         },
@@ -506,6 +531,7 @@
             "inner_diameter": {"value": 16, "unit": "mm", "source": "ws-autoteile", "basis": "published"}
           },
           "nodes": ["front-lower-arm-rear-bushing"],
+          "place": {"basis": "neighbor", "to": "front-lower-arm"},
           "accuracy": "sized",
           "note": "Comes with the arm at Toyota. Others sell it alone."
         },
@@ -522,6 +548,7 @@
             "length": {"value": 122, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "What the parts it holds need"}
           },
           "nodes": ["front-lower-arm-front-bolt"],
+          "place": {"basis": "neighbor", "to": "front-lower-arm"},
           "accuracy": "rough",
           "missing": ["Its real length and wrench: no maker lists it", "Torque for this car"],
           "catalog_groups": ["48068H", "48069D"],
@@ -550,6 +577,7 @@
             "length": {"value": 100, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The same number as the front one, so one of the two lengths is wrong"}
           },
           "nodes": ["front-lower-arm-rear-bolt"],
+          "place": {"basis": "neighbor", "to": "front-lower-arm"},
           "accuracy": "rough",
           "missing": ["Its real length and wrench: no maker lists it", "Torque for this car"],
           "catalog_groups": ["48068M", "48069H"],
@@ -575,6 +603,7 @@
           "part_number": {"value": "90178-16006", "source": "catalog"},
           "sizes": {"thread_diameter": {"value": 16, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"}},
           "nodes": ["front-lower-arm-rear-nut"],
+          "place": {"basis": "neighbor", "to": "front-lower-arm"},
           "accuracy": "rough",
           "missing": ["Its real height and wrench: no maker lists it", "Torque for this car"],
           "catalog_groups": ["48068K", "48069F"],
@@ -606,6 +635,7 @@
             "box_depth": {"value": 87, "unit": "mm", "source": "febest", "basis": "published"}
           },
           "nodes": ["front-ball-joint", "front-ball-joint-boot", "front-ball-joint-pin"],
+          "place": {"basis": "photo", "why": "assemblies/steering-and-suspension/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["How deep the ball sits in its cup"],
           "removal": {"after": ["front-lower-arm"], "undo": ["front-ball-joint-castle-nut"], "out": [0, -0.1, 0], "source": "reasoning"},
@@ -624,6 +654,7 @@
             "length": {"value": 38, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "What the parts it holds need"}
           },
           "nodes": ["front-ball-joint-bolt"],
+          "place": {"basis": "neighbor", "to": "front-lower-arm"},
           "accuracy": "rough",
           "missing": ["Its real length and wrench: no maker lists it", "Torque for this car"],
           "catalog_groups": ["43330M", "43340C"],
@@ -649,6 +680,7 @@
           "part_number": {"value": "90178-12019", "source": "catalog"},
           "sizes": {"thread_diameter": {"value": 12, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"}},
           "nodes": ["front-ball-joint-nut-1", "front-ball-joint-nut-2"],
+          "place": {"basis": "neighbor", "to": "front-lower-arm"},
           "accuracy": "rough",
           "missing": ["Its real height and wrench: no maker lists it", "Torque for this car"],
           "catalog_groups": ["43330S", "43340G"],
@@ -674,6 +706,7 @@
           "part_number": {"value": "90171-14003", "source": "catalog"},
           "sizes": {"thread_diameter": {"value": 14, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"}},
           "nodes": ["front-ball-joint-castle-nut"],
+          "place": {"basis": "neighbor", "to": "front-ball-joint"},
           "accuracy": "rough",
           "missing": ["Its real height and wrench: no maker lists it", "Torque for this car"],
           "catalog_groups": ["43330L", "43340B"],
@@ -707,6 +740,7 @@
             "box": {"value": 295, "unit": "mm", "source": "febest", "basis": "published", "why": "The longest side of its box"}
           },
           "nodes": ["front-knuckle", "look-front-knuckle"],
+          "place": {"basis": "photo", "why": "assemblies/steering-and-suspension/CLAUDE.md"},
           "accuracy": "shaped",
           "look": {
             "grade": "plain",
@@ -733,6 +767,7 @@
             "length": {"value": 62, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "What the parts it holds need"}
           },
           "nodes": ["front-knuckle-bolt-1", "front-knuckle-bolt-2"],
+          "place": {"basis": "neighbor", "to": "front-knuckle"},
           "accuracy": "rough",
           "missing": ["Its real length and wrench: no maker lists it", "Torque for this car"],
           "catalog_groups": ["43211K", "43212D"],
@@ -758,6 +793,7 @@
           "part_number": {"value": "90178-17002", "source": "catalog"},
           "sizes": {"thread_diameter": {"value": 17, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"}},
           "nodes": ["front-knuckle-nut-1", "front-knuckle-nut-2"],
+          "place": {"basis": "neighbor", "to": "front-knuckle"},
           "accuracy": "rough",
           "missing": ["Its real height and wrench: no maker lists it", "Torque for this car"],
           "catalog_groups": ["43211L", "43212E"],
@@ -787,6 +823,7 @@
             "length_pulled_out": {"value": 445, "unit": "mm", "source": "axle-photos", "basis": "measured", "why": "± 12. From the upper knuckle bolt to its bearing, hanging free"}
           },
           "nodes": ["front-strut-rake", "front-strut-lean", "front-strut-turn", "front-strut", "look-front-strut"],
+          "place": {"basis": "photo", "why": "assemblies/steering-and-suspension/CLAUDE.md"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -849,7 +886,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "sizes": {"diameter": {"value": 22, "unit": "mm", "source": "axle-photos", "basis": "estimated", "why": "By eye, usual for such a strut"}},
           "nodes": ["front-strut-rod"],
+          "place": {"basis": "neighbor", "to": "front-strut"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"],
           "note": "A piece of the strut. It doesn’t turn: its nut holds it in the upper mount."
         },
         {
@@ -862,6 +901,7 @@
           "part_number": {"value": "90177-14005", "source": "catalog"},
           "sizes": {"thread_diameter": {"value": 14, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"}},
           "nodes": ["front-strut-rod-nut"],
+          "place": {"basis": "neighbor", "to": "front-spring"},
           "accuracy": "rough",
           "missing": ["Its real height and wrench: no maker lists it", "Torque for this car"],
           "catalog_groups": ["48603D", "48609E"],
@@ -886,6 +926,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "48609-47040", "source": "catalog"},
           "nodes": ["front-strut-mount"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its thickness and the distance between its studs"],
           "catalog_groups": ["48603", "48609"]
@@ -900,6 +941,7 @@
           "part_number": {"value": "90178-10030", "source": "catalog"},
           "sizes": {"thread_diameter": {"value": 10, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"}},
           "nodes": ["front-strut-mount-nut-1", "front-strut-mount-nut-2", "front-strut-mount-nut-3"],
+          "place": {"basis": "neighbor", "to": "front-strut"},
           "accuracy": "rough",
           "missing": ["Its real height and wrench: no maker lists it", "Torque for this car"],
           "catalog_groups": ["48603A"],
@@ -930,6 +972,7 @@
             "height": {"value": 13.8, "unit": "mm", "source": "ws-autoteile", "basis": "published"}
           },
           "nodes": ["front-strut-bearing"],
+          "place": {"basis": "neighbor", "to": "front-strut"},
           "accuracy": "sized",
           "catalog_groups": ["48619", "48619A"]
         },
@@ -942,6 +985,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "48045-47020", "source": "catalog"},
           "nodes": ["front-spring-seat", "front-strut-boot"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "motion": [{"id": "front-strut-boot-bend", "node": "front-strut-boot", "joint": "flex", "to": "front-strut-bearing", "also_to": "front-strut"}],
           "catalog_groups": ["48045", "48045A"]
@@ -981,6 +1025,7 @@
             }
           },
           "nodes": ["front-spring"],
+          "place": {"basis": "neighbor", "to": "front-strut", "why": "assemblies/steering-and-suspension/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its number of turns: 4.4 is counted on photos"],
           "motion": [{"id": "front-spring-squeeze", "node": "front-spring", "joint": "flex", "to": "front-spring-seat", "also_to": "front-strut"}],
@@ -996,7 +1041,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "48158-58010", "source": "catalog"},
           "nodes": ["front-spring-pad"],
+          "place": {"basis": "neighbor", "to": "front-spring"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "catalog_groups": ["48158B", "48158C"]
         },
         {
@@ -1013,6 +1060,7 @@
             "box_diameter": {"value": 59, "unit": "mm", "source": "febest", "basis": "published"}
           },
           "nodes": ["front-bump-stop"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "catalog_groups": ["48331B", "48331C"],
           "missing": ["Its real size: the published one is of its box"]
@@ -1027,6 +1075,7 @@
           "part_number": {"value": "48811-12A40", "source": "catalog"},
           "sizes": {"diameter": {"value": 23, "unit": "mm", "source": "ws-autoteile", "basis": "published", "why": "Its bushing’s hole"}},
           "nodes": ["front-stabilizer-bar", "look-front-stabilizer-bar"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "missing": ["Its bends: from one photo, and from its ends in the photo from below"],
           "motion": [
@@ -1055,6 +1104,7 @@
             "length": {"value": 60, "unit": "mm", "source": "ws-autoteile", "basis": "published"}
           },
           "nodes": ["front-stabilizer-bushing"],
+          "place": {"basis": "unknown"},
           "accuracy": "sized",
           "catalog_groups": ["48815D", "48815E"]
         },
@@ -1072,6 +1122,7 @@
             "thread": {"value": 12, "unit": "mm", "source": "ws-autoteile", "basis": "published", "why": "M12x1.25"}
           },
           "nodes": ["front-stabilizer-link-swing", "front-stabilizer-link", "look-front-stabilizer-link", "front-stabilizer-link-pins"],
+          "place": {"basis": "unknown"},
           "accuracy": "sized",
           "motion": [
             {
@@ -1104,6 +1155,7 @@
           "part_number": {"value": "90179-12151", "source": "catalog"},
           "sizes": {"thread_diameter": {"value": 12, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"}},
           "nodes": ["front-stabilizer-link-nut-1", "front-stabilizer-link-nut-2"],
+          "place": {"basis": "neighbor", "to": "front-strut"},
           "accuracy": "rough",
           "missing": ["Its real height and wrench: no maker lists it", "Torque for this car"],
           "catalog_groups": ["48820A"],
@@ -1143,6 +1195,7 @@
             "beam_width": {"value": 82, "unit": "mm", "source": "nhtsa-underbody", "basis": "fitted", "why": "± 8. The U between the arms, as seen from below"}
           },
           "nodes": ["rear-axle-arm", "look-rear-axle-arm", "rear-axle-middle", "rear-axle-beam"],
+          "place": {"basis": "photo", "why": "assemblies/steering-and-suspension/CLAUDE.md"},
           "accuracy": "shaped",
           "look": {
             "grade": "plain",
@@ -1194,6 +1247,7 @@
             "box_diameter": {"value": 79, "unit": "mm", "source": "febest", "basis": "published"}
           },
           "nodes": ["rear-axle-bushing"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["How slanted it is: 19 degrees by eye"],
           "catalog_groups": ["48725F", "48725G"]
@@ -1211,6 +1265,7 @@
             "length": {"value": 96, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "What the parts it holds need"}
           },
           "nodes": ["rear-axle-bolt"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its real length and wrench: no maker lists it", "Torque for this car"],
           "motion": [
@@ -1266,6 +1321,7 @@
           },
           "facts": {"turns": {"value": 6.8, "source": "ws-autoteile", "basis": "published"}},
           "nodes": ["rear-spring"],
+          "place": {"basis": "photo", "why": "assemblies/steering-and-suspension/CLAUDE.md"},
           "accuracy": "shaped",
           "motion": [{"id": "rear-spring-squeeze", "node": "rear-spring", "joint": "flex", "to": "rear-axle-beam", "also_to": "rear-spring-upper-pad"}],
           "removal": {"after": ["rear-damper"], "out": [0.05, -0.25, 0], "how": "Hold the beam up with a jack, and let it down slowly.", "source": "reasoning"},
@@ -1285,6 +1341,7 @@
             "box_height": {"value": 15, "unit": "mm", "source": "febest", "basis": "published"}
           },
           "nodes": ["rear-spring-lower-pad"],
+          "place": {"basis": "neighbor", "to": "rear-spring"},
           "accuracy": "shaped",
           "catalog_groups": ["48258B", "48258C"],
           "missing": ["Its real size: the published one is of its box"]
@@ -1303,6 +1360,7 @@
             "inner_diameter": {"value": 53, "unit": "mm", "source": "febest", "basis": "published"}
           },
           "nodes": ["rear-spring-upper-pad"],
+          "place": {"basis": "neighbor", "to": "rear-spring"},
           "accuracy": "shaped",
           "catalog_groups": ["48257C", "48259A"],
           "missing": ["Its real height: the published one is of its box"]
@@ -1316,6 +1374,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "48530-80746", "source": "catalog"},
           "nodes": ["rear-damper-swing", "rear-damper-lean", "rear-damper", "look-rear-damper", "rear-damper-rod"],
+          "place": {"basis": "photo", "why": "assemblies/steering-and-suspension/CLAUDE.md"},
           "accuracy": "rough",
           "look": {
             "grade": "good",
@@ -1370,7 +1429,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "48341-47040", "source": "catalog"},
           "nodes": ["rear-damper-cover"],
+          "place": {"basis": "neighbor", "to": "rear-damper"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "catalog_groups": ["48341A", "48341B"]
         },
         {
@@ -1382,7 +1443,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "48755-47040", "source": "catalog"},
           "nodes": ["rear-damper-mount"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "catalog_groups": ["48755"]
         },
         {
@@ -1395,6 +1458,7 @@
           "part_number": {"value": "94130-61200", "source": "catalog-drawings"},
           "sizes": {"thread_diameter": {"value": 10, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"}},
           "nodes": ["rear-damper-nut"],
+          "place": {"basis": "neighbor", "to": "rear-damper"},
           "accuracy": "rough",
           "missing": ["Its real height and wrench: no maker lists it", "Torque for this car"],
           "motion": [
@@ -1422,6 +1486,7 @@
             "length": {"value": 66, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "What the parts it holds need"}
           },
           "nodes": ["rear-damper-bolt"],
+          "place": {"basis": "neighbor", "to": "rear-damper"},
           "accuracy": "rough",
           "missing": ["Its real length and wrench: no maker lists it", "Torque for this car"],
           "motion": [
@@ -1446,6 +1511,7 @@
           "part_number": {"value": "90178-12009", "source": "catalog-drawings"},
           "sizes": {"thread_diameter": {"value": 12, "unit": "mm", "source": "toyota-bolt-numbers", "basis": "estimated", "why": "From the part number"}},
           "nodes": ["rear-damper-lower-nut"],
+          "place": {"basis": "neighbor", "to": "rear-damper"},
           "accuracy": "rough",
           "missing": ["Its real height and wrench: no maker lists it", "Torque for this car"],
           "motion": [
@@ -1483,6 +1549,7 @@
             "front_mounts_apart": {"value": 894, "unit": "mm", "source": "nhtsa-underbody", "basis": "fitted", "why": "± 36"}
           },
           "nodes": ["front-subframe"],
+          "place": {"basis": "photo", "why": "assemblies/steering-and-suspension/CLAUDE.md"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -1507,6 +1574,7 @@
             "length": {"value": 118, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "What the parts it holds need"}
           },
           "nodes": ["subframe-front-bolt"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its real length and wrench: no maker lists it", "Torque for this car"],
           "motion": [
@@ -1534,6 +1602,7 @@
             "length": {"value": 95, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "What the parts it holds need"}
           },
           "nodes": ["subframe-rear-bolt"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its real length and wrench: no maker lists it", "Torque for this car"],
           "motion": [
@@ -1557,6 +1626,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "52256-12010", "source": "catalog"},
           "nodes": ["front-subframe-brace"],
+          "place": {"basis": "photo", "why": "assemblies/steering-and-suspension/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its beads"],
           "catalog_groups": ["52255", "52256"]
@@ -1569,7 +1639,9 @@
           "quantity": {"value": 2, "source": "reasoning", "why": "Left and right"},
           "applies": {"value": "unknown", "source": "catalog-drawings", "why": "The drawing shows the bushing and no clamp. Something has to hold it down"},
           "nodes": ["front-stabilizer-clamp"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "subframe-brace-bolt",
@@ -1584,6 +1656,7 @@
             "length": {"value": 28, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "What the parts it holds need"}
           },
           "nodes": ["subframe-brace-bolt-1", "subframe-brace-bolt-2", "subframe-brace-bolt-3"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its real length and wrench: no maker lists it", "Torque for this car"],
           "motion": [
@@ -1615,6 +1688,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["front-crossmember"],
+          "place": {"basis": "photo", "why": "assemblies/steering-and-suspension/CLAUDE.md"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -1643,6 +1717,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["front-side-rail"],
+          "place": {"basis": "photo", "why": "assemblies/steering-and-suspension/CLAUDE.md"},
           "accuracy": "shaped",
           "look": {"grade": "plain", "by": "builder", "photo": "by-number/51108-12010/b-2.jpg", "view": [90, -80, 0], "triangles": 5056, "why": "The real one is a deeper channel with folded side walls, and small holes in its flange"},
           "missing": ["Which holes the left and the right one don't share: the left one is drawn, and mirrored"]
@@ -1664,6 +1739,7 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["engine-lower-bar"],
+          "place": {"basis": "photo", "why": "assemblies/steering-and-suspension/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Any photo of a loose one"]
         },
@@ -1680,6 +1756,7 @@
             "length": {"value": 28, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "What the parts it holds need"}
           },
           "nodes": ["front-side-rail-bolt-1", "front-side-rail-bolt-2", "front-side-rail-bolt-3", "front-side-rail-bolt-4"],
+          "place": {"basis": "neighbor", "to": "front-crossmember"},
           "accuracy": "rough",
           "missing": ["Its real length and wrench: no maker lists it", "Torque for this car"],
           "motion": [
@@ -1707,6 +1784,7 @@
             "length": {"value": 24, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "What the parts it holds need"}
           },
           "nodes": ["engine-lower-bar-bolt-1", "engine-lower-bar-bolt-2"],
+          "place": {"basis": "neighbor", "to": "front-crossmember"},
           "accuracy": "rough",
           "missing": ["Its real length and wrench: no maker lists it", "Torque for this car"],
           "motion": [

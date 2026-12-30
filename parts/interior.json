@@ -18,6 +18,7 @@
           "part_number": {"value": "55302-47100-C0", "source": "catalog"},
           "catalog_groups": ["55301", "55302A", "55312A"],
           "nodes": ["dash-pad"],
+          "place": {"basis": "photo", "why": "assemblies/dashboard/CLAUDE.md"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -44,6 +45,7 @@
           "part_number": {"value": "55303-47060-C1", "source": "catalog"},
           "catalog_groups": ["55303B"],
           "nodes": ["dash-lower-frame"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Only its rails and posts are drawn, by the catalog’s drawing"]
         },
@@ -57,6 +59,7 @@
           "part_number": {"value": "55330-47135", "source": "catalog"},
           "catalog_groups": ["55330B"],
           "nodes": ["dash-beam"],
+          "place": {"basis": "room", "why": "assemblies/dashboard/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its diameter, bends, and place: ± 40 mm"],
           "removal": {
@@ -74,6 +77,7 @@
           "quantity": {"value": 6, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["dash-beam-bolt-1", "dash-beam-bolt-2", "dash-beam-bolt-3", "dash-beam-bolt-right-1", "dash-beam-bolt-right-2", "dash-beam-bolt-right-3"],
+          "place": {"basis": "neighbor", "to": "dash-beam"},
           "accuracy": "rough",
           "missing": ["How many there are, and their size"]
         },
@@ -87,7 +91,9 @@
           "part_number": {"value": "55306-47091", "source": "catalog"},
           "catalog_groups": ["55306A"],
           "nodes": ["dash-leg-driver"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "dash-leg-passenger",
@@ -99,7 +105,9 @@
           "part_number": {"value": "55307-47040", "source": "catalog"},
           "catalog_groups": ["55307C"],
           "nodes": ["dash-leg-passenger"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "dash-leg-strut",
@@ -111,7 +119,9 @@
           "part_number": {"value": "55309-47020", "source": "catalog"},
           "catalog_groups": ["55309C"],
           "nodes": ["dash-leg-strut"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "dash-stay",
@@ -122,7 +132,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["55326A", "55327A"],
           "nodes": ["dash-stay-left", "dash-stay-right"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "dash-brace-cowl",
@@ -134,7 +146,9 @@
           "part_number": {"value": "55343-47030", "source": "catalog"},
           "catalog_groups": ["55343B"],
           "nodes": ["dash-brace-cowl"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "dash-pad-retainer",
@@ -146,7 +160,9 @@
           "part_number": {"value": "55466-47040", "source": "catalog"},
           "catalog_groups": ["55466A"],
           "nodes": ["dash-pad-retainer"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "dash-meter-hood",
@@ -158,6 +174,7 @@
           "part_number": {"value": "55404-47040", "source": "catalog"},
           "catalog_groups": ["55404D"],
           "nodes": ["dash-meter-hood"],
+          "place": {"basis": "photo", "why": "assemblies/dashboard/CLAUDE.md"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -179,6 +196,7 @@
           "part_number": {"value": "55406-47110", "source": "catalog"},
           "catalog_groups": ["55406B"],
           "nodes": ["dash-meter-shelf"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "missing": ["Its edges are read off photos with fitted cameras. How it curves in between, and all behind it, is by eye"]
         },
@@ -191,6 +209,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["83800"],
           "nodes": ["dash-meter"],
+          "place": {"basis": "photo", "why": "assemblies/dashboard/CLAUDE.md"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -211,6 +230,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["55670A", "55660"],
           "nodes": ["dash-vent-center"],
+          "place": {"basis": "photo", "why": "assemblies/dashboard/CLAUDE.md"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -232,7 +252,9 @@
           "part_number": {"value": "55061-47080", "source": "catalog"},
           "catalog_groups": ["55061A"],
           "nodes": ["dash-vent-blades-left", "dash-vent-blades-right"],
+          "place": {"basis": "neighbor", "to": "dash-vent-center"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "dash-vent-blades-left-tilt",
@@ -259,6 +281,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["55412A", "55661A", "55662A"],
           "nodes": ["dash-end-bezel-left", "dash-end-bezel-right"],
+          "place": {"basis": "photo", "why": "assemblies/dashboard/CLAUDE.md"},
           "accuracy": "shaped",
           "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-1.jpg", "triangles": 5736, "why": "Outline lies on the photo. The skin has no fine lines"},
           "missing": ["Its edges are read off photos with fitted cameras. How it curves in between, and all behind it, is by eye"],
@@ -278,6 +301,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["55061", "55652", "55062"],
           "nodes": ["dash-side-vent-left", "dash-side-vent-right"],
+          "place": {"basis": "photo", "why": "assemblies/dashboard/CLAUDE.md"},
           "accuracy": "shaped",
           "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-1.jpg", "triangles": 1552, "why": "Outline lies on the photo. The skin has no fine lines"}
         },
@@ -289,7 +313,9 @@
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["dash-vent-blades-side-left", "dash-vent-blades-side-right"],
+          "place": {"basis": "neighbor", "to": "dash-side-vent"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "dash-side-vent-left-turn",
@@ -316,7 +342,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["55686"],
           "nodes": ["dash-demister-left", "dash-demister-right"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "dash-hole-cover",
@@ -329,6 +357,7 @@
           "catalog_groups": ["55549B"],
           "note": "The catalog draws it only for cars without a head-up display, so this car has none",
           "nodes": ["dash-hole-cover"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped"
         },
         {
@@ -339,7 +368,9 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["dash-cup-holder-case"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "dash-cup-holder",
@@ -351,7 +382,9 @@
           "part_number": {"value": "55620-47071-C0", "source": "catalog"},
           "catalog_groups": ["55620C"],
           "nodes": ["dash-cup-holder"],
+          "place": {"basis": "neighbor", "to": "dash-cup-holder-case"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "dash-cup-holder-pull",
@@ -371,7 +404,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["55435A", "55436A"],
           "nodes": ["dash-end-cover-left", "dash-end-cover-right"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "removal": {"out": [0.1, 0, 0], "how": "Open the door and pull it off sideways.", "source": "catalog-drawings reasoning"}
         },
         {
@@ -383,6 +418,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["55408F", "55409F"],
           "nodes": ["dash-speaker-lid-left", "dash-speaker-lid-right"],
+          "place": {"basis": "neighbor", "to": "dash-speaker"},
           "accuracy": "shaped",
           "removal": {"out": [0, 0.1, 0], "how": "Pull it up.", "source": "catalog-drawings reasoning"}
         },
@@ -396,7 +432,9 @@
           "part_number": {"value": "86160-47070", "source": "catalog"},
           "catalog_groups": ["86160P"],
           "nodes": ["dash-speaker-left", "dash-speaker-right"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "removal": {"after": ["dash-speaker-lid"], "out": [0, 0.1, 0], "how": "Two screws and a plug.", "source": "catalog-drawings reasoning"}
         },
         {
@@ -407,6 +445,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["dash-sun-sensor"],
+          "place": {"basis": "photo", "why": "assemblies/dashboard/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its part number: it belongs to the climate control. On the photo of a used dashboard it sits on the passenger’s side"]
         },
@@ -420,6 +459,7 @@
           "part_number": {"value": "55446-47110", "source": "catalog"},
           "catalog_groups": ["55406D", "55446A"],
           "nodes": ["dash-switch-panel"],
+          "place": {"basis": "photo", "why": "assemblies/dashboard/CLAUDE.md"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -441,6 +481,7 @@
           "part_number": {"value": "84330-47040", "source": "catalog"},
           "catalog_groups": ["84330"],
           "nodes": ["hazard-switch"],
+          "place": {"basis": "neighbor", "to": "dash-switch-panel"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -468,7 +509,9 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["hazard-switch-case"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "dash-switch-panel"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "trip-switch",
@@ -478,6 +521,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["trip-switch"],
+          "place": {"basis": "neighbor", "to": "dash-switch-panel"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -505,7 +549,9 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["trip-switch-case"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "dash-switch-panel"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "power-switch",
@@ -517,6 +563,7 @@
           "part_number": {"value": "89611-33023", "source": "catalog"},
           "catalog_groups": ["89611"],
           "nodes": ["power-switch"],
+          "place": {"basis": "neighbor", "to": "dash-switch-panel"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -544,7 +591,9 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["power-switch-case"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "dash-switch-panel"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "park-switch",
@@ -556,6 +605,7 @@
           "part_number": {"value": "84718-47041", "source": "catalog"},
           "catalog_groups": ["84718"],
           "nodes": ["park-switch"],
+          "place": {"basis": "neighbor", "to": "dash-switch-panel"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -583,7 +633,9 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["park-switch-case"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "dash-switch-panel"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "shift-unit",
@@ -595,6 +647,7 @@
           "part_number": {"value": "33550-47122-B0", "source": "catalog"},
           "catalog_groups": ["33560"],
           "nodes": ["shift-unit"],
+          "place": {"basis": "photo", "why": "assemblies/dashboard/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its real shape: the drawing shows a cast box with three nuts"],
           "removal": {"after": ["dash-switch-panel", "dash-low-center"], "out": [0.03, -0.02, -0.15], "how": "Three nuts and a plug.", "source": "catalog-drawings reasoning"}
@@ -608,7 +661,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "note": "It always springs back to the middle",
           "nodes": ["shift-lever-side", "shift-lever"],
+          "place": {"basis": "neighbor", "to": "shift-unit"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "shift-lever-left",
@@ -643,6 +698,7 @@
           "part_number": {"value": "33504-49055-B0", "source": "catalog"},
           "catalog_groups": ["33504F"],
           "nodes": ["shift-knob"],
+          "place": {"basis": "neighbor", "to": "shift-lever"},
           "accuracy": "shaped",
           "look": {
             "grade": "plain",
@@ -671,6 +727,7 @@
             }
           },
           "nodes": ["dash-radio"],
+          "place": {"basis": "photo", "why": "assemblies/dashboard/CLAUDE.md"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -693,6 +750,7 @@
           "part_number": {"value": "90010-24176", "source": "catalog"},
           "catalog_groups": ["86140B"],
           "nodes": ["dash-radio-knob-left", "dash-radio-knob-right"],
+          "place": {"basis": "neighbor", "to": "dash-radio"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -728,7 +786,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["86211J", "86212C"],
           "nodes": ["dash-radio-bracket-left", "dash-radio-bracket-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "dash-radio"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "dash-climate-panel",
@@ -740,6 +800,7 @@
           "part_number": {"value": "55900-47270", "source": "catalog"},
           "catalog_groups": ["55900"],
           "nodes": ["dash-climate-panel"],
+          "place": {"basis": "photo", "why": "assemblies/dashboard/CLAUDE.md"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -758,6 +819,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["dash-climate-dial-ring"],
+          "place": {"basis": "neighbor", "to": "dash-climate-panel"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -776,6 +838,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["dash-climate-dial"],
+          "place": {"basis": "neighbor", "to": "dash-climate-panel"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -805,6 +868,7 @@
           "part_number": {"value": "55432-47080-C0", "source": "catalog"},
           "catalog_groups": ["55432B", "55434D"],
           "nodes": ["dash-low-center"],
+          "place": {"basis": "photo", "why": "assemblies/dashboard/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its edges are read off photos with fitted cameras. How it curves in between, and all behind it, is by eye"],
           "removal": {"out": [0, -0.03, -0.15], "how": "Pull it out of its clips.", "source": "catalog-drawings reasoning"}
@@ -819,6 +883,7 @@
           "part_number": {"value": "84751-47031", "source": "catalog"},
           "catalog_groups": ["84751"],
           "nodes": ["seat-heater-switch"],
+          "place": {"basis": "neighbor", "to": "dash-low-center"},
           "accuracy": "shaped"
         },
         {
@@ -831,6 +896,7 @@
           "part_number": {"value": "85530-42010", "source": "catalog"},
           "catalog_groups": ["85530E"],
           "nodes": ["dash-socket"],
+          "place": {"basis": "neighbor", "to": "dash-low-center"},
           "accuracy": "shaped"
         },
         {
@@ -842,7 +908,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["85535E"],
           "nodes": ["dash-socket-lid"],
+          "place": {"basis": "neighbor", "to": "dash-socket"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "dash-socket-lid-lift",
@@ -863,6 +931,7 @@
           "part_number": {"value": "86190-42040", "source": "catalog"},
           "catalog_groups": ["86190C"],
           "nodes": ["dash-usb-socket"],
+          "place": {"basis": "neighbor", "to": "dash-low-center"},
           "accuracy": "shaped"
         },
         {
@@ -875,6 +944,7 @@
           "part_number": {"value": "55440-47020-C0", "source": "catalog"},
           "catalog_groups": ["55440D"],
           "nodes": ["glove-box-upper"],
+          "place": {"basis": "photo", "why": "assemblies/dashboard/CLAUDE.md"},
           "accuracy": "rough",
           "look": {
             "grade": "good",
@@ -894,6 +964,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["glove-lid-upper"],
+          "place": {"basis": "neighbor", "to": "glove-box-upper"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -930,7 +1001,9 @@
           "part_number": {"value": "58959-60060", "source": "catalog"},
           "catalog_groups": ["55441B"],
           "nodes": ["glove-cushion-upper-1", "glove-cushion-upper-2"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "glove-box-upper"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "glove-door-lower",
@@ -942,6 +1015,7 @@
           "part_number": {"value": "55550-47121-C0", "source": "catalog"},
           "catalog_groups": ["55550"],
           "nodes": ["glove-door-lower"],
+          "place": {"basis": "photo", "why": "assemblies/dashboard/CLAUDE.md"},
           "accuracy": "shaped",
           "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-1.jpg", "triangles": 5436, "why": "Outline lies on the photo. The skin has no fine lines"},
           "missing": ["Its depth, and where it turns"],
@@ -970,6 +1044,7 @@
           "part_number": {"value": "55459-47010-C0", "source": "catalog"},
           "catalog_groups": ["55458B"],
           "nodes": ["glove-filter-lid"],
+          "place": {"basis": "neighbor", "to": "glove-door-lower"},
           "accuracy": "rough",
           "missing": ["That it is there for the filter follows from where it sits: no document of ours says so"],
           "removal": {"out": [0, 0.02, -0.15], "how": "Open the glove box, and pull the bowed grip.", "source": "catalog-drawings reasoning"}
@@ -984,7 +1059,9 @@
           "part_number": {"value": "55557-60050", "source": "catalog"},
           "catalog_groups": ["55557A"],
           "nodes": ["glove-stopper-1", "glove-stopper-2"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "glove-door-lower"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "glove-damper",
@@ -996,7 +1073,9 @@
           "part_number": {"value": "55054-47010", "source": "catalog"},
           "catalog_groups": ["55054"],
           "nodes": ["glove-damper"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "dash-driver-panel",
@@ -1008,6 +1087,7 @@
           "part_number": {"value": "55044-47080-C0", "source": "catalog"},
           "catalog_groups": ["55044B"],
           "nodes": ["dash-driver-panel"],
+          "place": {"basis": "photo", "why": "assemblies/dashboard/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its opening is hidden behind the steering wheel in every photo"],
           "removal": {
@@ -1027,7 +1107,9 @@
           "part_number": {"value": "55418-47050", "source": "catalog"},
           "catalog_groups": ["55418B"],
           "nodes": ["dash-driver-spacer"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "dash-driver-low-panel",
@@ -1039,7 +1121,9 @@
           "part_number": {"value": "55480-47081-C0", "source": "catalog"},
           "catalog_groups": ["55458E", "55480D"],
           "nodes": ["dash-driver-low-panel"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "removal": {"out": [0.02, -0.03, -0.15], "how": "Pull it out of its clips.", "source": "catalog-drawings reasoning"}
         },
         {
@@ -1052,6 +1136,7 @@
           "part_number": {"value": "84010-47460", "source": "catalog"},
           "catalog_groups": ["84010D"],
           "nodes": ["dash-driver-switch-1", "dash-driver-switch-2"],
+          "place": {"basis": "neighbor", "to": "dash-driver-low-panel"},
           "accuracy": "rough",
           "missing": ["The catalog has one unit with three fields. Which fields this car has: its photo shows AUTO and lane warning beside a blank"]
         },
@@ -1065,6 +1150,7 @@
           "part_number": {"value": "55539-47070", "source": "catalog"},
           "catalog_groups": ["55539", "55539B"],
           "nodes": ["dash-driver-blank-1", "dash-driver-blank-2"],
+          "place": {"basis": "neighbor", "to": "dash-driver-low-panel"},
           "accuracy": "rough",
           "missing": ["How many this car has"]
         },
@@ -1078,7 +1164,9 @@
           "part_number": {"value": "73900-47031-C0", "source": "catalog"},
           "catalog_groups": ["73900"],
           "nodes": ["knee-airbag"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "removal": {
             "after": ["dash-driver-low-panel"],
             "out": [0, -0.03, -0.2],
@@ -1096,7 +1184,9 @@
           "part_number": {"value": "73960-47080", "source": "catalog"},
           "catalog_groups": ["73960A"],
           "nodes": ["passenger-airbag"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "removal": {
             "after": ["dash-pad"],
             "out": [0, 0.15, 0.05],
@@ -1114,7 +1204,9 @@
           "part_number": {"value": "55606-47040", "source": "catalog"},
           "catalog_groups": ["55606"],
           "nodes": ["dash-under-cover-driver"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "removal": {"out": [0, -0.1, -0.05], "how": "Two clips, then pull it to the rear.", "source": "catalog-drawings reasoning"}
         },
         {
@@ -1127,7 +1219,9 @@
           "part_number": {"value": "55607-47060", "source": "catalog"},
           "catalog_groups": ["55607"],
           "nodes": ["dash-under-cover-passenger"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "removal": {"out": [0, -0.1, -0.05], "how": "Two clips, then pull it to the rear.", "source": "catalog-drawings reasoning"}
         },
         {
@@ -1139,7 +1233,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["55349A", "55355"],
           "nodes": ["dash-cushion-front"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "dash-cushion-end",
@@ -1151,7 +1247,9 @@
           "part_number": {"value": "55448-47080", "source": "catalog"},
           "catalog_groups": ["55448A"],
           "nodes": ["dash-cushion-end-left", "dash-cushion-end-right"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "dash-felt",
@@ -1162,6 +1260,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["55356C", "55357B", "55358K"],
           "nodes": ["dash-felt-1", "dash-felt-2", "dash-felt-3"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Where each lies, and its outline"]
         },
@@ -1174,6 +1273,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["55376", "55377A"],
           "nodes": ["dash-leg-foot-driver", "dash-leg-foot-passenger"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["The two differ on the car, and ours don’t"]
         }
@@ -1195,6 +1295,7 @@
           "part_number": {"value": "45130-47100-C0", "source": "catalog"},
           "catalog_groups": ["45130"],
           "nodes": ["wheel-airbag"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-1.jpg", "triangles": 8137, "why": "Outline lies on the photo. The skin has no fine lines"},
           "missing": ["Its crown, and what is behind it"],
@@ -1214,6 +1315,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["84244B", "84247A"],
           "nodes": ["wheel-spoke-switches-left", "wheel-spoke-switches-right"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-1.jpg", "triangles": 7000, "why": "Outline lies on the photo. The skin has no fine lines"},
           "missing": ["Which signs are on this car’s keys: read off a British car of 2015"],
@@ -1227,6 +1329,7 @@
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["wheel-key-round-left", "wheel-key-round-right"],
+          "place": {"basis": "neighbor", "to": "wheel-spoke-switches"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -1261,6 +1364,7 @@
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["wheel-key-upper-left", "wheel-key-upper-right"],
+          "place": {"basis": "neighbor", "to": "wheel-spoke-switches"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -1295,6 +1399,7 @@
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["wheel-key-lower-left", "wheel-key-lower-right"],
+          "place": {"basis": "neighbor", "to": "wheel-spoke-switches"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -1331,7 +1436,9 @@
           "part_number": {"value": "45184-47010-C0", "source": "catalog"},
           "catalog_groups": ["45184"],
           "nodes": ["wheel-rear-cover"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "wheel-hole-cover",
@@ -1342,7 +1449,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["45186", "45187"],
           "nodes": ["wheel-hole-cover-1", "wheel-hole-cover-2"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "removal": {"out": [0.05, 0, 0.02], "how": "Pry it off with a small screwdriver.", "source": "catalog-drawings reasoning"}
         },
         {
@@ -1355,7 +1464,9 @@
           "part_number": {"value": "90179-12071", "source": "catalog"},
           "catalog_groups": ["45201P"],
           "nodes": ["steering-wheel-nut"],
+          "place": {"basis": "neighbor", "to": "steering-wheel"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"],
           "motion": [
             {
               "id": "steering-wheel-nut-screw",
@@ -1379,7 +1490,9 @@
           "part_number": {"value": "45713-47030", "source": "catalog"},
           "catalog_groups": ["45713A"],
           "nodes": ["wheel-damper"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "removal": {"after": ["wheel-airbag"], "out": [0, 0.1, -0.1], "how": "Two screws.", "source": "catalog-drawings reasoning"}
         },
         {
@@ -1392,6 +1505,7 @@
           "part_number": {"value": "45286-12993-C0", "source": "catalog"},
           "catalog_groups": ["45286"],
           "nodes": ["column-cover-upper", "column-cover-lower"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Hidden behind the wheel in every photo. The catalog lists both halves as one"],
           "removal": {"out": [0, -0.1, -0.03], "how": "Turn the wheel to reach the screws, then part the halves.", "source": "catalog-drawings reasoning"}
@@ -1405,7 +1519,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["84307", "84310"],
           "nodes": ["column-switches"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "stalk-lights",
@@ -1417,7 +1533,9 @@
           "part_number": {"value": "84140-42111", "source": "catalog"},
           "catalog_groups": ["84140"],
           "nodes": ["stalk-lights"],
+          "place": {"basis": "neighbor", "to": "column-switches"},
           "accuracy": "rough",
+          "missing": ["Its sizes: none is written down"],
           "look": {
             "grade": "plain",
             "by": "builder",
@@ -1446,7 +1564,9 @@
           "part_number": {"value": "84652-52290", "source": "catalog"},
           "catalog_groups": ["84650"],
           "nodes": ["stalk-wipers"],
+          "place": {"basis": "neighbor", "to": "column-switches"},
           "accuracy": "rough",
+          "missing": ["Its sizes: none is written down"],
           "look": {
             "grade": "plain",
             "by": "builder",
@@ -1475,7 +1595,9 @@
           "part_number": {"value": "84632-47010", "source": "catalog"},
           "catalog_groups": ["84632"],
           "nodes": ["stalk-cruise"],
+          "place": {"basis": "neighbor", "to": "column-switches"},
           "accuracy": "rough",
+          "missing": ["Its sizes: none is written down"],
           "look": {
             "grade": "plain",
             "by": "builder",
@@ -1512,6 +1634,7 @@
           "part_number": {"value": "58804-47100-C0", "source": "catalog"},
           "catalog_groups": ["58804A"],
           "nodes": ["console-top"],
+          "place": {"basis": "photo", "why": "assemblies/console/CLAUDE.md"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -1531,6 +1654,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["console-cup-ring-front"],
+          "place": {"basis": "neighbor", "to": "console-top"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -1549,6 +1673,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["console-mode-panel"],
+          "place": {"basis": "neighbor", "to": "console-top"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -1566,6 +1691,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["console-mode-switch"],
+          "place": {"basis": "neighbor", "to": "console-top"},
           "accuracy": "rough",
           "missing": ["Its part number: no line of the catalog names it"],
           "catalog_groups": ["84970"]
@@ -1578,6 +1704,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["console-key-ev"],
+          "place": {"basis": "neighbor", "to": "console-mode-switch"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -1605,6 +1732,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["console-key-eco"],
+          "place": {"basis": "neighbor", "to": "console-mode-switch"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -1632,6 +1760,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["console-key-pwr"],
+          "place": {"basis": "neighbor", "to": "console-mode-switch"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -1661,6 +1790,7 @@
           "part_number": {"value": "58905-47230-C1", "source": "catalog"},
           "catalog_groups": ["58905"],
           "nodes": ["console-lid"],
+          "place": {"basis": "photo", "why": "assemblies/console/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its hinge, and how the latch works"],
           "motion": [
@@ -1683,6 +1813,7 @@
           "part_number": {"value": "58810-47100-C1", "source": "catalog"},
           "catalog_groups": ["58810J"],
           "nodes": ["console-bin"],
+          "place": {"basis": "photo", "why": "assemblies/console/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["How deep it is: by the drawing"],
           "removal": {"after": ["console-top"], "undo": ["console-bolt"], "out": [0, 0.12, 0], "how": "Four bolts at its bottom.", "source": "catalog-drawings reasoning"}
@@ -1697,7 +1828,9 @@
           "part_number": {"value": "58817-47030-C0", "source": "catalog"},
           "catalog_groups": ["58817A"],
           "nodes": ["console-bin-mat"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "console-bin"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "console-frame",
@@ -1709,7 +1842,9 @@
           "part_number": {"value": "58821-47030-C0", "source": "catalog"},
           "catalog_groups": ["58821C"],
           "nodes": ["console-frame"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "console-support",
@@ -1721,7 +1856,9 @@
           "part_number": {"value": "58861-47020-C0", "source": "catalog"},
           "catalog_groups": ["58861A"],
           "nodes": ["console-support"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "console-side",
@@ -1732,6 +1869,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["58811H", "58812C"],
           "nodes": ["console-side-left", "console-side-right"],
+          "place": {"basis": "photo", "why": "assemblies/console/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its line below the dashboard is dark in every photo"],
           "removal": {
@@ -1751,7 +1889,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["58910D", "58811D"],
           "nodes": ["console-push-clip-left-1", "console-push-clip-left-2", "console-push-clip-right-1", "console-push-clip-right-2"],
+          "place": {"basis": "neighbor", "to": "console-side"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "part_number": {"value": "90467-07212-C0", "source": "catalog"}
         },
         {
@@ -1764,6 +1904,7 @@
           "part_number": {"value": "58923-47060-C0", "source": "catalog"},
           "catalog_groups": ["58923A"],
           "nodes": ["console-rear"],
+          "place": {"basis": "photo", "why": "assemblies/console/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["One photo shows it, from the second row"],
           "removal": {"out": [0, 0.02, -0.15], "how": "Pull it to the rear out of its clips.", "source": "catalog-drawings reasoning"}
@@ -1778,7 +1919,9 @@
           "part_number": {"value": "58933-47010", "source": "catalog"},
           "catalog_groups": ["58933"],
           "nodes": ["console-cup-ring-rear"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "console-rear"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "console-tunnel-cover",
@@ -1789,7 +1932,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["58533F", "58534H"],
           "nodes": ["console-tunnel-cover-left", "console-tunnel-cover-right"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "removal": {"out": [0.1, 0, 0], "how": "Pull it off sideways.", "source": "catalog-drawings reasoning"}
         },
         {
@@ -1801,7 +1946,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["55388C", "55389A"],
           "nodes": ["console-bracket-left", "console-bracket-right"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "console-bolt",
@@ -1812,6 +1959,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90119-06480", "source": "catalog"},
           "nodes": ["console-bolt-1", "console-bolt-2", "console-bolt-3", "console-bolt-4"],
+          "place": {"basis": "neighbor", "to": "console-bin"},
           "accuracy": "rough",
           "missing": ["Its length"],
           "fastener": {"thread": "M6x1.0", "source": "catalog reasoning", "why": "The diameter follows from the number. Pitch, length, and head are guesses"}
@@ -1832,6 +1980,7 @@
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "One set per seat. Part of the cushion’s frame in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["front-seat-left-rails", "front-seat-right-rails"],
+          "place": {"basis": "guess", "why": "assemblies/front-seats/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Where the feet are bolted down: frame/points.json has no source for it"]
         },
@@ -1854,6 +2003,7 @@
             "front-seat-right-bolt-3",
             "front-seat-right-bolt-4"
           ],
+          "place": {"basis": "neighbor", "to": "front-seat"},
           "accuracy": "rough",
           "missing": ["Its length, and its head"]
         },
@@ -1873,6 +2023,7 @@
             }
           },
           "nodes": ["front-seat-left", "front-seat-right"],
+          "place": {"basis": "drawing", "why": "assemblies/front-seats/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Where in its travel the seat stands when Toyota measures 965 mm to the second row"],
           "motion": [
@@ -1920,6 +2071,7 @@
           "quantity": {"value": 4, "source": "reasoning", "why": "Two pairs per seat, by how such a frame works. The passenger’s are fixed"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["front-seat-left-arm-rear", "front-seat-left-arm-front", "front-seat-right-arm-rear", "front-seat-right-arm-front"],
+          "place": {"basis": "guess", "why": "assemblies/front-seats/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["The arms’ real length and pivots"],
           "motion": [
@@ -1958,6 +2110,7 @@
             "width": {"value": 520, "unit": "mm", "source": "toyota-de-prius-plus-rescue seat-photos", "basis": "estimated", "why": "The top view of the rescue sheet, ± 15"}
           },
           "nodes": ["front-seat-left-cushion", "front-seat-right-cushion"],
+          "place": {"basis": "neighbor", "to": "front-seat"},
           "accuracy": "shaped",
           "look": {
             "grade": "plain",
@@ -1992,6 +2145,7 @@
             "width": {"value": 516, "unit": "mm", "source": "toyota-de-prius-plus-rescue seat-photos", "basis": "estimated", "why": "The top view of the rescue sheet, ± 15"}
           },
           "nodes": ["front-seat-left-back", "front-seat-right-back"],
+          "place": {"basis": "neighbor", "to": "front-seat-cushion"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -2043,6 +2197,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "71910-47341-C4", "source": "catalog"},
           "nodes": ["front-headrest-left", "front-headrest-right"],
+          "place": {"basis": "neighbor", "to": "front-seat-back"},
           "accuracy": "shaped",
           "look": {
             "grade": "plain",
@@ -2081,6 +2236,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "84922-60180", "source": "catalog"},
           "nodes": ["front-seat-power-switch"],
+          "place": {"basis": "neighbor", "to": "front-seat-cushion"},
           "accuracy": "rough",
           "missing": ["How its two knobs move"]
         },
@@ -2093,7 +2249,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "84920-60090-C0", "source": "catalog"},
           "nodes": ["front-seat-lumbar-switch"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "front-seat-cushion"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "front-seat-recline-lever",
@@ -2104,7 +2262,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["72525A"],
           "nodes": ["front-seat-recline-lever"],
+          "place": {"basis": "neighbor", "to": "front-seat-cushion"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "front-seat-recline-lever-turn",
@@ -2124,7 +2284,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["72211", "72211C"],
           "nodes": ["front-seat-slide-bar"],
+          "place": {"basis": "neighbor", "to": "front-seat"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "front-seat-slide-bar-turn",
@@ -2144,6 +2306,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["71630S", "71640S"],
           "nodes": ["front-seat-left-back-frame", "front-seat-right-back-frame"],
+          "place": {"basis": "neighbor", "to": "front-seat-back"},
           "accuracy": "rough",
           "missing": ["Drawn from the catalog’s drawing: two side plates, a bent tube, and wires. The motor and its brackets aren’t"]
         },
@@ -2156,6 +2319,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["73910A", "73920A"],
           "nodes": ["front-seat-left-airbag", "front-seat-right-airbag"],
+          "place": {"basis": "neighbor", "to": "front-seat-back"},
           "accuracy": "rough",
           "missing": ["Its size: by eye, off the catalog’s drawing"]
         },
@@ -2168,6 +2332,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["71861", "71862", "71861B", "71862B"],
           "nodes": ["front-seat-left-inner-shield", "front-seat-right-inner-shield"],
+          "place": {"basis": "neighbor", "to": "front-seat-cushion"},
           "accuracy": "rough",
           "missing": ["The driver’s seat has a longer strip of its own (71868A)"]
         },
@@ -2180,7 +2345,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["71848A", "71849"],
           "nodes": ["front-seat-left-hinge-cap", "front-seat-right-hinge-cap"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "front-seat-cushion"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "front-seat-track-cover",
@@ -2200,6 +2367,7 @@
             "front-seat-right-track-cover-3",
             "front-seat-right-track-cover-4"
           ],
+          "place": {"basis": "neighbor", "to": "front-seat-rails"},
           "accuracy": "rough",
           "missing": ["All four are drawn alike, and the real ones differ a bit"]
         },
@@ -2212,7 +2380,9 @@
           "applies": {"value": "unknown", "source": "catalog", "why": "The catalog has several versions, and its note doesn’t settle which one this car has"},
           "catalog_groups": ["71931"],
           "nodes": ["front-seat-left-headrest-support", "front-seat-right-headrest-support"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "front-seat-back"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         }
       ]
     },
@@ -2230,6 +2400,7 @@
           "quantity": {"value": 3, "source": "catalog-drawings", "why": "One set per seat. Part of the cushion’s frame in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["middle-seat-left-rails", "middle-seat-right-rails", "middle-seat-center-rails"],
+          "place": {"basis": "guess", "why": "assemblies/middle-row/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Where the feet are bolted down"]
         },
@@ -2256,6 +2427,7 @@
             "middle-seat-center-bolt-3",
             "middle-seat-center-bolt-4"
           ],
+          "place": {"basis": "neighbor", "to": "middle-seat"},
           "accuracy": "rough",
           "missing": ["Its length, and its head"]
         },
@@ -2299,6 +2471,7 @@
             "width_middle": {"value": 410, "unit": "mm", "source": "toyota-de-prius-plus-rescue seat-photos", "basis": "estimated", "why": "The top view of the rescue sheet, ± 15"}
           },
           "nodes": ["middle-seat-left", "middle-seat-right", "middle-seat-center"],
+          "place": {"basis": "drawing", "why": "assemblies/middle-row/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its height above the floor: the side view is good to 45 mm"],
           "motion": [
@@ -2356,7 +2529,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["72173", "72173A", "72173B"],
           "nodes": ["middle-seat-left-slide-bar", "middle-seat-right-slide-bar", "middle-seat-center-slide-bar"],
+          "place": {"basis": "neighbor", "to": "middle-seat"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "middle-seat-left-slide-bar-turn",
@@ -2389,6 +2564,7 @@
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "One per outer seat. Part of the back’s frame in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["middle-seat-left-tilt", "middle-seat-right-tilt"],
+          "place": {"basis": "neighbor", "to": "middle-seat"},
           "accuracy": "rough",
           "missing": ["Whether the back really has two hinges. The manual’s two steps say so"],
           "motion": [
@@ -2431,6 +2607,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["71017", "71018", "79109D", "79013", "79014", "71095S", "71651S", "71652S", "71667C", "71881", "71882A", "71703B"],
           "nodes": ["middle-seat-left-back", "middle-seat-right-back", "middle-seat-center-back"],
+          "place": {"basis": "neighbor", "to": "middle-seat"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -2498,7 +2675,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["72663"],
           "nodes": ["middle-seat-left-lever", "middle-seat-right-lever", "middle-seat-center-lever"],
+          "place": {"basis": "neighbor", "to": "middle-seat-back"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "middle-seat-left-lever-turn",
@@ -2532,7 +2711,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["72573B", "72574A"],
           "nodes": ["middle-seat-left-side-lever", "middle-seat-right-side-lever"],
+          "place": {"basis": "neighbor", "to": "middle-seat"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "middle-seat-left-side-lever-turn",
@@ -2559,7 +2740,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["72525C", "72526B"],
           "nodes": ["middle-seat-left-fold-button", "middle-seat-right-fold-button"],
+          "place": {"basis": "neighbor", "to": "middle-seat"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "middle-seat-left-fold-button-press",
@@ -2586,6 +2769,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "71940-47451-C4", "source": "catalog"},
           "nodes": ["middle-headrest-left", "middle-headrest-right", "middle-headrest-center"],
+          "place": {"basis": "neighbor", "to": "middle-seat-back"},
           "accuracy": "shaped",
           "motion": [
             {
@@ -2644,6 +2828,7 @@
           "part_number": {"value": "79205-47020", "source": "catalog"},
           "catalog_groups": ["79205"],
           "nodes": ["third-seat-base"],
+          "place": {"basis": "guess", "why": "assemblies/rear-row/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Where it is bolted down"]
         },
@@ -2657,6 +2842,7 @@
           "part_number": {"value": "90119-10409", "source": "catalog"},
           "fastener": {"thread": "M10x1.25", "source": "catalog reasoning", "why": "The diameter follows from the number. Pitch, length, and head are guesses"},
           "nodes": ["third-seat-bolt-1", "third-seat-bolt-2", "third-seat-bolt-3", "third-seat-bolt-4", "third-seat-bolt-5", "third-seat-bolt-6"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its length, and its head"]
         },
@@ -2678,6 +2864,7 @@
             }
           },
           "nodes": ["third-seat-left-back", "third-seat-right-back"],
+          "place": {"basis": "neighbor", "to": "third-seat-base"},
           "accuracy": "shaped",
           "motion": [
             {
@@ -2720,6 +2907,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["79201B", "79202", "79021", "79022", "79235D", "79245C"],
           "nodes": ["third-seat-left-cushion", "third-seat-right-cushion"],
+          "place": {"basis": "neighbor", "to": "third-seat-back"},
           "accuracy": "shaped",
           "missing": ["The real pins. A photo of a used frame (79201-47010) from the side would give them"],
           "motion": [
@@ -2761,7 +2949,9 @@
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "A pair on each seat, drawn as one. Part of the cushion’s frame in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["third-seat-left-arm", "third-seat-right-arm"],
+          "place": {"basis": "neighbor", "to": "third-seat-base"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "third-seat-left-arm-turn",
@@ -2802,7 +2992,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["72690"],
           "nodes": ["third-seat-left-lever", "third-seat-right-lever"],
+          "place": {"basis": "neighbor", "to": "third-seat-back"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "third-seat-left-lever-turn",
@@ -2829,7 +3021,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["71349E", "71811J", "71812E", "71833E", "71834C"],
           "nodes": ["third-seat-left-hinge-cover", "third-seat-right-hinge-cover"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "third-seat-base"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "third-headrest",
@@ -2840,6 +3034,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "71940-47481-C4", "source": "catalog"},
           "nodes": ["third-headrest-left", "third-headrest-right"],
+          "place": {"basis": "neighbor", "to": "third-seat-back"},
           "accuracy": "shaped",
           "motion": [
             {
@@ -2883,7 +3078,9 @@
           "applies": {"value": "unknown", "source": "catalog", "why": "The catalog has several versions, and its note doesn’t settle which one this car has"},
           "catalog_groups": ["71931B"],
           "nodes": ["middle-seat-left-headrest-support", "middle-seat-right-headrest-support", "middle-seat-center-headrest-support"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "middle-seat-back"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "third-headrest-support",
@@ -2894,7 +3091,9 @@
           "applies": {"value": "unknown", "source": "catalog", "why": "The catalog has several versions, and its note doesn’t settle which one this car has"},
           "catalog_groups": ["71931E"],
           "nodes": ["third-seat-left-headrest-support", "third-seat-right-headrest-support"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "third-seat-back"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "middle-seat-hinge-cover",
@@ -2923,6 +3122,7 @@
             "71849D"
           ],
           "nodes": ["middle-seat-left-hinge-cover", "middle-seat-right-hinge-cover", "middle-seat-center-hinge-cover"],
+          "place": {"basis": "neighbor", "to": "middle-seat"},
           "accuracy": "rough",
           "missing": ["The catalog has up to three pieces per side. We draw them as one"]
         },
@@ -2948,6 +3148,7 @@
             "middle-seat-center-track-cover-3",
             "middle-seat-center-track-cover-4"
           ],
+          "place": {"basis": "neighbor", "to": "middle-seat-rails"},
           "accuracy": "rough",
           "missing": ["All are drawn alike"]
         },
@@ -2960,7 +3161,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["72597B", "72598C"],
           "nodes": ["middle-seat-left-lever-frame", "middle-seat-right-lever-frame", "middle-seat-center-lever-frame"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "middle-seat-back"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         }
       ]
     },
@@ -2985,6 +3188,7 @@
             "front-belt-right-reel-spool",
             "front-belt-right-reel-pawl"
           ],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Where in the pillar it sits"],
           "motion": [
@@ -3065,6 +3269,7 @@
             "front-belt-right-upper",
             "front-belt-right-lower"
           ],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its path when worn isn’t modeled"],
           "motion": [
@@ -3219,6 +3424,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["73023", "73024"],
           "nodes": ["front-belt-left-guide", "front-belt-right-guide"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["The catalog has an adjuster for its height (73200-12070). Its steps are unknown"]
         },
@@ -3231,7 +3437,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["73230", "73240"],
           "nodes": ["front-buckle-left", "front-buckle-right", "front-buckle-left-button", "front-buckle-right-button"],
+          "place": {"basis": "neighbor", "to": "front-seat-cushion"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "front-buckle-button-press",
@@ -3257,6 +3465,7 @@
             "middle-belt-right-reel-spool",
             "middle-belt-right-reel-pawl"
           ],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its place"],
           "motion": [
@@ -3336,7 +3545,9 @@
             "middle-belt-right-low",
             "middle-belt-right-end"
           ],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "middle-belt-left-pull",
@@ -3488,7 +3699,9 @@
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "One on each side"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["middle-belt-left-guide", "middle-belt-right-guide"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "middle-belt-center-reel",
@@ -3498,6 +3711,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "One. In the catalog it is one part with the belt"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["middle-belt-roof-reel", "middle-belt-roof-reel-spool", "middle-belt-roof-reel-pawl"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its place in the roof"],
           "motion": [
@@ -3544,6 +3758,7 @@
             "middle-belt-center-low",
             "middle-belt-center-end"
           ],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its place in the roof. Unhook it before that seat folds"],
           "motion": [
@@ -3614,7 +3829,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["73380", "73390", "73380D"],
           "nodes": ["middle-buckle-left", "middle-buckle-right", "middle-buckle-center", "middle-buckle-left-button", "middle-buckle-right-button", "middle-buckle-center-button"],
+          "place": {"basis": "neighbor", "to": "middle-seat"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "middle-buckle-button-press",
@@ -3634,7 +3851,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["73350C"],
           "nodes": ["middle-buckle-center-hook", "middle-buckle-center-hook-button"],
+          "place": {"basis": "neighbor", "to": "middle-seat"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "middle-buckle-hook-button-press",
@@ -3660,6 +3879,7 @@
             "third-belt-right-reel-spool",
             "third-belt-right-reel-pawl"
           ],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its place"],
           "motion": [
@@ -3739,6 +3959,7 @@
             "third-belt-right-low",
             "third-belt-right-end"
           ],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its path over the wheel arch, which photos show only from the front"],
           "motion": [
@@ -3892,7 +4113,9 @@
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "One on each side"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["third-belt-left-guide", "third-belt-right-guide"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "third-buckle",
@@ -3903,7 +4126,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["73580", "73590"],
           "nodes": ["third-buckle-left", "third-buckle-right", "third-buckle-left-button", "third-buckle-right-button"],
+          "place": {"basis": "neighbor", "to": "third-seat-base"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "third-buckle-left-stow",
@@ -3952,6 +4177,7 @@
           "part_number": {"value": "73200-12070", "source": "catalog"},
           "catalog_groups": ["73200A"],
           "nodes": ["front-belt-left-adjuster", "front-belt-right-adjuster"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["How many steps it has. We drew six holes"]
         },
@@ -3965,7 +4191,9 @@
           "part_number": {"value": "73233-60020-C1", "source": "catalog"},
           "catalog_groups": ["73233"],
           "nodes": ["front-belt-left-end-cover", "front-belt-right-end-cover"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "front-seat-cushion"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "middle-belt-hanger",
@@ -3977,7 +4205,9 @@
           "part_number": {"value": "73371-42010-C0", "source": "catalog"},
           "catalog_groups": ["73371A"],
           "nodes": ["middle-belt-left-hanger", "middle-belt-right-hanger"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "third-belt-hanger",
@@ -3989,7 +4219,9 @@
           "part_number": {"value": "73371-48020-C0", "source": "catalog"},
           "catalog_groups": ["73371H"],
           "nodes": ["third-belt-left-hanger", "third-belt-right-hanger"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "middle-belt-center-cover",
@@ -4001,6 +4233,7 @@
           "part_number": {"value": "73139-47010-B0", "source": "catalog"},
           "catalog_groups": ["73139A"],
           "nodes": ["middle-belt-center-cover"],
+          "place": {"basis": "guess"},
           "accuracy": "rough",
           "missing": ["Its size and exact place: by eye"]
         }
@@ -4023,6 +4256,7 @@
             "floor_to_roof_lining": {"value": 1220, "unit": "mm", "source": "carblo-prius-alpha", "basis": "published", "why": "So the front floor is about 333 above the ground"}
           },
           "nodes": ["cabin-carpet"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["How high it lies: ± 40 mm. Its folds around the seats’ feet"],
           "catalog_groups": ["58510D"]
@@ -4047,6 +4281,7 @@
             }
           },
           "nodes": ["headlining"],
+          "place": {"basis": "photo", "why": "assemblies/cabin-trim/CLAUDE.md"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -4073,7 +4308,9 @@
           "part_number": {"value": "90467-05164-B0", "source": "catalog"},
           "catalog_groups": ["63311F"],
           "nodes": ["headlining-clip-1", "headlining-clip-2", "headlining-clip-3", "headlining-clip-4", "headlining-clip-5"],
+          "place": {"basis": "neighbor", "to": "headlining"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "removal": {"out": [0, -0.05, 0], "how": "Pry out its middle, then pull.", "source": "catalog-drawings reasoning"}
         },
         {
@@ -4086,7 +4323,9 @@
           "part_number": {"value": "63342-47090", "source": "catalog"},
           "catalog_groups": ["63341D"],
           "nodes": ["roof-pad-front"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "roof-pad-center",
@@ -4098,7 +4337,9 @@
           "part_number": {"value": "63343-47070", "source": "catalog"},
           "catalog_groups": ["63345D"],
           "nodes": ["roof-pad-center"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "roof-pad-rear",
@@ -4110,7 +4351,9 @@
           "part_number": {"value": "63344-47020", "source": "catalog"},
           "catalog_groups": ["63343B"],
           "nodes": ["roof-pad-rear"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "visor-arm",
@@ -4120,7 +4363,9 @@
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["visor-arm-left", "visor-arm-right"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "visor-left-swing",
@@ -4147,6 +4392,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["74310", "74320"],
           "nodes": ["visor-left", "visor-right"],
+          "place": {"basis": "neighbor", "to": "visor-arm"},
           "accuracy": "rough",
           "missing": ["Its outline: only an edge of it shows in the photos"],
           "motion": [
@@ -4175,7 +4421,9 @@
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "As drawn in the catalog, with one on each side where it has a left and a right number"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["visor-mirror-lid-left", "visor-mirror-lid-right"],
+          "place": {"basis": "neighbor", "to": "visor"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "visor-left-mirror-lid-slide",
@@ -4203,7 +4451,9 @@
           "part_number": {"value": "74348-33040-B1", "source": "catalog"},
           "catalog_groups": ["74348"],
           "nodes": ["visor-holder-left", "visor-holder-right"],
+          "place": {"basis": "neighbor", "to": "visor"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "removal": {"out": [0, -0.05, 0], "how": "One screw.", "source": "catalog-drawings reasoning"}
         },
         {
@@ -4216,6 +4466,7 @@
           "part_number": {"value": "81340-30110", "source": "catalog"},
           "catalog_groups": ["81340"],
           "nodes": ["vanity-lamp-left", "vanity-lamp-right"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its place"]
         },
@@ -4229,6 +4480,7 @@
           "part_number": {"value": "81260-47230-B0", "source": "catalog"},
           "catalog_groups": ["81260A"],
           "nodes": ["map-lamp"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "missing": ["Laid out by the catalog’s drawing. Its front edge is measured in two photos"],
           "removal": {"out": [0, -0.1, 0], "how": "Pull it out of four clips, then its plug.", "source": "catalog-drawings reasoning"}
@@ -4242,7 +4494,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["81265C", "81266D"],
           "nodes": ["map-lamp-lens-left", "map-lamp-lens-right"],
+          "place": {"basis": "neighbor", "to": "map-lamp"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "map-lamp-lens-left-press",
@@ -4268,7 +4522,9 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["map-lamp-glasses-box"],
+          "place": {"basis": "neighbor", "to": "map-lamp"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "map-lamp-glasses-box-open",
@@ -4289,6 +4545,7 @@
           "part_number": {"value": "81240-60060-B0", "source": "catalog"},
           "catalog_groups": ["81240"],
           "nodes": ["room-lamp"],
+          "place": {"basis": "photo"},
           "accuracy": "rough",
           "missing": ["Its shape. Its place is measured in one photo"],
           "removal": {"out": [0, -0.1, 0], "how": "Pry off its lens, then two screws.", "source": "catalog-drawings reasoning"}
@@ -4301,7 +4558,9 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["room-lamp-switch"],
+          "place": {"basis": "neighbor", "to": "room-lamp"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "room-lamp-switch-slide",
@@ -4321,6 +4580,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["74610S", "74620B"],
           "nodes": ["grip-front-left", "grip-front-right", "grip-rear-left", "grip-rear-right"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -4381,7 +4641,9 @@
             "grip-foot-rear-right-a",
             "grip-foot-rear-right-b"
           ],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "grip"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "coat-hook",
@@ -4391,7 +4653,9 @@
           "quantity": {"value": 2, "source": "cabin-photos", "why": "One shows in a photo, on the right. On the left it’s assumed"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["coat-hook-left", "coat-hook-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "grip"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "pillar-front",
@@ -4402,6 +4666,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["62211", "62211T", "62212", "62217G"],
           "nodes": ["pillar-front-left", "pillar-front-right"],
+          "place": {"basis": "neighbor", "to": "body-shell-frame", "why": "assemblies/cabin-trim/CLAUDE.md"},
           "accuracy": "rough",
           "look": {"grade": "plain", "by": "builder", "photo": "seats/uk-13.jpg", "triangles": 4952, "why": "The right kind of shape, without the folds of the real ones"},
           "missing": ["Its edges follow the door openings’ flanges. How it bulges is by eye"],
@@ -4420,7 +4685,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "note": "One piece with the cover on the real car. Two here",
           "nodes": ["pillar-front-leg-left", "pillar-front-leg-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "pillar-front"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "pillar-front-ledge",
@@ -4431,7 +4698,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["62225A", "62226"],
           "nodes": ["pillar-front-ledge-left", "pillar-front-ledge-right"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "removal": {"after": ["pillar-front"], "out": [-0.05, 0.05, 0], "how": "Pull it up.", "source": "catalog-drawings reasoning"}
         },
         {
@@ -4443,6 +4712,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["62401A", "62411", "62412", "62597D"],
           "nodes": ["pillar-center-upper-left", "pillar-center-upper-right"],
+          "place": {"basis": "neighbor", "to": "body-shell-frame", "why": "assemblies/cabin-trim/CLAUDE.md"},
           "accuracy": "rough",
           "look": {"grade": "plain", "by": "builder", "photo": "seats/uk-13.jpg", "triangles": 4368, "why": "The right kind of shape, without the folds of the real ones"},
           "missing": ["Its edges follow the door openings’ flanges. How it bulges is by eye"],
@@ -4462,6 +4732,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["62413A", "62413C", "62414A"],
           "nodes": ["pillar-center-lower-left", "pillar-center-lower-right"],
+          "place": {"basis": "neighbor", "to": "body-shell-frame", "why": "assemblies/cabin-trim/CLAUDE.md"},
           "accuracy": "rough",
           "look": {"grade": "plain", "by": "builder", "photo": "seats/uk-13.jpg", "triangles": 7560, "why": "The right kind of shape, without the folds of the real ones"},
           "missing": ["Its edges follow the door openings’ flanges. How it bulges is by eye"],
@@ -4476,6 +4747,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["62471A", "62471J", "62480A", "62638B"],
           "nodes": ["quarter-trim-left", "quarter-trim-right"],
+          "place": {"basis": "neighbor", "to": "body-shell-frame", "why": "assemblies/cabin-trim/CLAUDE.md"},
           "accuracy": "rough",
           "look": {"grade": "plain", "by": "builder", "photo": "seats/uk-13.jpg", "triangles": 11884, "why": "The right kind of shape, without the folds of the real ones"},
           "missing": ["The third belt’s guide, and how it meets the tailgate"],
@@ -4490,7 +4762,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["62451C", "62452C", "62472G"],
           "nodes": ["quarter-rail-left", "quarter-rail-right"],
+          "place": {"basis": "neighbor", "to": "body-shell-frame", "why": "assemblies/cabin-trim/CLAUDE.md"},
           "accuracy": "rough",
+          "missing": ["Its sizes: none is written down"],
           "look": {"grade": "plain", "by": "builder", "photo": "seats/uk-13.jpg", "triangles": 5808, "why": "The right kind of shape, without the folds of the real ones"},
           "removal": {"out": [-0.05, -0.08, 0], "how": "Pull it down.", "source": "catalog-drawings reasoning"}
         },
@@ -4503,6 +4777,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["67913", "67914", "67923A"],
           "nodes": ["sill-plate-front-left", "sill-plate-front-right"],
+          "place": {"basis": "neighbor", "to": "body-shell-frame", "why": "assemblies/cabin-trim/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its height above the sill"],
           "removal": {"out": [0, 0.08, 0], "how": "Pull it up out of its clips.", "source": "catalog-drawings reasoning"}
@@ -4517,7 +4792,9 @@
           "part_number": {"value": "67911-47050", "source": "catalog"},
           "catalog_groups": ["67911B", "67912A"],
           "nodes": ["sill-plate-outside-front-left", "sill-plate-outside-front-right"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "sill-plate-rear",
@@ -4528,6 +4805,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["62566B", "67771H", "67917A", "67918A"],
           "nodes": ["sill-plate-rear-left", "sill-plate-rear-right"],
+          "place": {"basis": "neighbor", "to": "body-shell-frame", "why": "assemblies/cabin-trim/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["The rear one’s step toward the wheel arch is drawn in the catalog, and not here"],
           "removal": {"out": [0, 0.08, 0], "how": "Pull it up out of its clips.", "source": "catalog-drawings reasoning"}
@@ -4542,7 +4820,9 @@
           "part_number": {"value": "67915-47050", "source": "catalog"},
           "catalog_groups": ["67915", "67916"],
           "nodes": ["sill-plate-outside-rear-left", "sill-plate-outside-rear-right"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "kick-panel",
@@ -4553,7 +4833,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["62111B", "62111C", "62112A", "62117B"],
           "nodes": ["kick-panel-left", "kick-panel-right"],
+          "place": {"basis": "neighbor", "to": "body-shell-frame", "why": "assemblies/cabin-trim/CLAUDE.md"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "removal": {"after": ["sill-plate-front"], "out": [-0.08, 0, -0.05], "how": "One nut, then pull it off its clips.", "source": "catalog-drawings reasoning"}
         },
         {
@@ -4565,6 +4847,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["62170A", "62170B", "62180A"],
           "nodes": ["curtain-airbag-left", "curtain-airbag-right"],
+          "place": {"basis": "guess", "why": "assemblies/cabin-trim/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["How it runs behind the lining: by the drawing"],
           "removal": {
@@ -4582,7 +4865,9 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["inner-mirror-foot"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "inner-mirror",
@@ -4595,6 +4880,7 @@
           "catalog_groups": ["87810"],
           "sizes": {"width": {"value": 276, "unit": "mm", "source": "cabin-photos", "basis": "fitted", "why": "Two photos agree within 3 mm. ± 8 for their scale"}},
           "nodes": ["inner-mirror"],
+          "place": {"basis": "neighbor", "to": "inner-mirror-foot"},
           "accuracy": "shaped",
           "look": {
             "grade": "good",
@@ -4623,6 +4909,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["windshield-camera"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its part number, and its shape: a photo of this car shows only that it’s there"],
           "catalog_groups": ["86466D"]
@@ -4636,6 +4923,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["58511", "58512J"],
           "nodes": ["floor-pad-front-left", "floor-pad-front-right"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its outline. The catalog’s drawing has steps and holes"]
         },
@@ -4648,6 +4936,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["58514G", "58515F"],
           "nodes": ["floor-pad-rear-left", "floor-pad-rear-right"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its outline"]
         },
@@ -4659,6 +4948,7 @@
           "quantity": {"value": 2, "source": "this-car", "why": "A photo of this car shows them"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["floor-mat-front-left", "floor-mat-front-right"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Maker, and the pattern: by eye"]
         },
@@ -4671,7 +4961,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["58694B", "58698C"],
           "nodes": ["floor-mat-hook-1", "floor-mat-hook-2"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "carpet-clip",
@@ -4682,6 +4974,7 @@
           "applies": {"value": "unknown", "source": "catalog", "why": "The catalog has several versions, and its note doesn’t settle which one this car has"},
           "catalog_groups": ["58520C", "58530B"],
           "nodes": ["carpet-clip-1", "carpet-clip-2", "carpet-clip-3", "carpet-clip-4"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["How many there are, and where"]
         },
@@ -4694,6 +4987,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["62221P", "62231B"],
           "nodes": ["pillar-front-spacer-left", "pillar-front-spacer-right"],
+          "place": {"basis": "guess"},
           "accuracy": "rough",
           "missing": ["Its size and place: by eye"]
         },
@@ -4707,6 +5001,7 @@
           "part_number": {"value": "58569-12010-C0", "source": "catalog"},
           "catalog_groups": ["58569D"],
           "nodes": ["floor-number-lid"],
+          "place": {"basis": "published", "why": "assemblies/load-floor/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its exact place. The manual (p541) says below the right front seat"]
         }
@@ -4731,6 +5026,7 @@
             "width": {"value": 956, "unit": "mm", "source": "toyota-de-prius-plus-rescue seat-photos", "basis": "estimated", "why": "By the space between the wheel arches, 995"}
           },
           "nodes": ["deck-board"],
+          "place": {"basis": "unknown"},
           "accuracy": "shaped",
           "motion": [
             {
@@ -4760,7 +5056,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["58411A", "58412A"],
           "nodes": ["deck-side-board-left", "deck-side-board-right"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "removal": {"after": ["deck-board"], "out": [0, 0.3, 0], "how": "Lift it at the front end first, or it hits the hook.", "source": "toyota-eu-om47821e"}
         },
         {
@@ -4781,6 +5079,7 @@
             }
           },
           "nodes": ["deck-tray"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its length and width"],
           "removal": {"after": ["deck-board", "deck-side-board", "luggage-cover"], "out": [0, 0.4, 0], "how": "Lift it out.", "source": "catalog-drawings"},
@@ -4795,6 +5094,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "64995-47010", "source": "catalog"},
           "nodes": ["deck-side-box"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its size"],
           "catalog_groups": ["64995"]
@@ -4812,6 +5112,7 @@
             "widest": {"value": 1580, "unit": "mm", "source": "toyota-uk-prius-plus-2020", "basis": "published"}
           },
           "nodes": ["deck-trim-left", "deck-trim-right"],
+          "place": {"basis": "guess"},
           "accuracy": "rough",
           "missing": ["Its height over the arch. By eye"]
         },
@@ -4824,7 +5125,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["64342A", "67935A"],
           "nodes": ["tailgate-sill-plate"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "cargo-hook",
@@ -4835,7 +5138,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["58460D"],
           "nodes": ["cargo-hook-left-rear", "cargo-hook-left-front", "cargo-hook-right-rear", "cargo-hook-right-front"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "cargo-ring",
@@ -4845,7 +5150,9 @@
           "quantity": {"value": 4, "source": "toyota-eu-om47821e", "why": "Four in the manual’s picture"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["cargo-ring-left-rear", "cargo-ring-left-front", "cargo-ring-right-rear", "cargo-ring-right-front"],
+          "place": {"basis": "neighbor", "to": "cargo-hook"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "cargo-ring-rear-turn",
@@ -4872,6 +5179,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "64910-47040-B0", "source": "catalog"},
           "nodes": ["luggage-cover", "luggage-cover-flap"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its size and holders: by eye, off the manual’s drawings. This car was sold with one, by the brochure, and no photo of the car shows it"],
           "removal": {"after": ["deck-board", "deck-side-board"], "out": [0, 0.4, 0], "how": "Lift the middle board, and take out the side boards.", "source": "toyota-eu-om47821e"},
@@ -4908,6 +5216,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["luggage-cover-roller"],
+          "place": {"basis": "neighbor", "to": "luggage-cover"},
           "accuracy": "rough",
           "missing": ["Its spring"],
           "motion": [
@@ -4935,7 +5244,9 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["luggage-cover-bar"],
+          "place": {"basis": "neighbor", "to": "luggage-cover"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [
             {
               "id": "luggage-cover-pull",
@@ -4954,7 +5265,9 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["luggage-cover-sheet"],
+          "place": {"basis": "neighbor", "to": "luggage-cover"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "motion": [{"id": "luggage-cover-sheet-flex", "joint": "flex", "node": "luggage-cover-sheet", "to": "luggage-cover", "also_to": "luggage-cover-bar"}]
         },
         {
@@ -4966,7 +5279,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["64938", "64946"],
           "nodes": ["luggage-cover-bracket-left", "luggage-cover-bracket-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "luggage-cover"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "deck-cup-holder",
@@ -4978,6 +5293,7 @@
           "part_number": {"value": "66991-47010-C0", "source": "catalog"},
           "catalog_groups": ["55548C"],
           "nodes": ["deck-cup-holder-left", "deck-cup-holder-right"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["The right one also has the lid of a 12 V outlet, which isn’t drawn"]
         },
@@ -4990,6 +5306,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["64745", "64746"],
           "nodes": ["lamp-service-lid-left", "lamp-service-lid-right"],
+          "place": {"basis": "guess"},
           "accuracy": "rough",
           "missing": ["Its place and size: by eye, off the catalog’s drawing"]
         },
@@ -5003,6 +5320,7 @@
           "part_number": {"value": "64777-47070", "source": "catalog"},
           "catalog_groups": ["64777J"],
           "nodes": ["tool-holder"],
+          "place": {"basis": "guess"},
           "accuracy": "rough",
           "missing": ["Its shape and place: off two drawings in the manual, by eye"]
         },
@@ -5014,6 +5332,7 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["trunk-outlet-lid"],
+          "place": {"basis": "neighbor", "to": "deck-cup-holder"},
           "accuracy": "rough",
           "missing": ["The outlet below it"]
         },
@@ -5026,6 +5345,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["64712F", "64713F", "64714C", "64715C", "64721G"],
           "nodes": ["deck-trim-cap-left-1", "deck-trim-cap-left-2", "deck-trim-cap-right-1", "deck-trim-cap-right-2"],
+          "place": {"basis": "neighbor", "to": "deck-trim"},
           "accuracy": "rough",
           "missing": ["Six in the catalog, in three shapes. We draw four alike"]
         }

@@ -18,6 +18,7 @@
           "part_number": {"value": "81070-47680", "source": "catalog"},
           "catalog_groups": ["81135", "81175"],
           "nodes": ["headlamp-cover-left", "headlamp-cover-right"],
+          "place": {"basis": "photo", "why": "assemblies/lamps/CLAUDE.md"},
           "accuracy": "shaped"
         },
         {
@@ -28,6 +29,7 @@
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
           "nodes": ["headlamp-housing-left", "headlamp-housing-right"],
+          "place": {"basis": "photo", "why": "assemblies/lamps/CLAUDE.md"},
           "accuracy": "show"
         },
         {
@@ -38,7 +40,9 @@
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
           "nodes": ["headlamp-projector-left", "headlamp-projector-right"],
-          "accuracy": "rough"
+          "place": {"basis": "photo", "why": "assemblies/lamps/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "headlamp-light-guide",
@@ -48,7 +52,9 @@
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
           "nodes": ["headlamp-light-guide-left", "headlamp-light-guide-right"],
-          "accuracy": "rough"
+          "place": {"basis": "photo", "why": "assemblies/lamps/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "headlamp-reflector",
@@ -58,6 +64,7 @@
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
           "nodes": ["headlamp-reflector-left", "headlamp-reflector-right"],
+          "place": {"basis": "photo", "why": "assemblies/lamps/CLAUDE.md"},
           "accuracy": "show"
         },
         {
@@ -68,7 +75,9 @@
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
           "nodes": ["front-turn-signal-left", "front-turn-signal-right"],
-          "accuracy": "rough"
+          "place": {"basis": "photo", "why": "assemblies/lamps/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "front-fog-lamp",
@@ -81,6 +90,7 @@
           "catalog_groups": ["81210A", "81220", "81211C", "81221C"],
           "sizes": {"diameter": {"value": 78, "unit": "mm", "source": "body-photos", "basis": "fitted", "why": "± 5"}},
           "nodes": ["front-fog-lamp-left", "front-fog-lamp-right"],
+          "place": {"basis": "photo", "why": "assemblies/lamps/CLAUDE.md"},
           "accuracy": "shaped"
         },
         {
@@ -91,6 +101,7 @@
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
           "nodes": ["front-fog-lamp-inside-left", "front-fog-lamp-inside-right"],
+          "place": {"basis": "photo", "why": "assemblies/lamps/CLAUDE.md"},
           "accuracy": "show"
         },
         {
@@ -103,7 +114,9 @@
           "part_number": {"value": "81440-47050", "source": "catalog"},
           "catalog_groups": ["81430C", "81440B"],
           "nodes": ["daytime-lamp-cover-left", "daytime-lamp-cover-right"],
-          "accuracy": "rough"
+          "place": {"basis": "photo", "why": "assemblies/lamps/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "daytime-lamp-leds",
@@ -113,6 +126,7 @@
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
           "nodes": ["daytime-lamp-left", "daytime-lamp-right"],
+          "place": {"basis": "photo", "why": "assemblies/lamps/CLAUDE.md"},
           "accuracy": "show"
         },
         {
@@ -124,6 +138,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90981-15021", "source": "catalog"},
           "catalog_groups": ["81510C"],
+          "place": {"basis": "room", "why": "assemblies/small-lamps/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["turn-signal-bulb-left", "turn-signal-bulb-right"],
           "missing": ["Its size: the usual one of its kind, by the watts in the catalog"]
@@ -137,6 +152,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "81125-47660", "source": "catalog"},
           "catalog_groups": ["81125"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["headlamp-cord-left", "headlamp-cord-right"],
           "missing": ["No photo of this number: drawn as its kind looks", "Its place: behind the lamp by the drawing, where there’s room. ± 60"]
@@ -150,6 +166,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "81112-47380", "source": "catalog"},
           "catalog_groups": ["81112B"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["headlamp-cap-left", "headlamp-cap-right"],
           "missing": ["No photo of this number: drawn as its kind looks", "Its place: behind the lamp by the drawing, where there’s room. ± 60"]
@@ -163,6 +180,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "85661-12020", "source": "catalog"},
           "catalog_groups": ["85661", "85662"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["headlamp-level-motor-left", "headlamp-level-motor-right"],
           "missing": ["Its size: by eye from photos", "Its place: behind the lamp by the drawing, where there’s room. ± 60"]
@@ -176,6 +194,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90075-99120", "source": "catalog"},
           "catalog_groups": ["85669"],
+          "place": {"basis": "room", "why": "assemblies/small-lamps/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["headlamp-level-seal-left", "headlamp-level-seal-right"],
           "missing": ["Its size"]
@@ -189,6 +208,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "52125-47010", "source": "catalog"},
           "catalog_groups": ["52125E", "52126E"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["headlamp-foot-left", "headlamp-foot-right"],
           "missing": ["No photo of this number: drawn as its kind looks", "Its place: behind the lamp by the drawing, where there’s room. ± 60"]
@@ -202,6 +222,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90075-02065", "source": "catalog"},
           "catalog_groups": ["81195"],
+          "place": {"basis": "room", "why": "assemblies/small-lamps/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["headlamp-foot-screw-left", "headlamp-foot-screw-right"],
           "missing": ["Its size, and how many there are"]
@@ -215,6 +236,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90981-13090", "source": "catalog"},
           "catalog_groups": ["81210B"],
+          "place": {"basis": "room", "why": "assemblies/small-lamps/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["front-fog-lamp-bulb-left", "front-fog-lamp-bulb-right"],
           "missing": ["Its size: the usual one of its kind, by the watts in the catalog"]
@@ -228,6 +250,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "81193-47050", "source": "catalog"},
           "catalog_groups": ["81193", "81194"],
+          "place": {"basis": "room", "why": "assemblies/small-lamps/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["headlamp-mount-inner-left", "headlamp-mount-inner-right"],
           "missing": [
@@ -245,6 +268,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "81193-47090", "source": "catalog"},
           "catalog_groups": ["81193C", "81194D"],
+          "place": {"basis": "room", "why": "assemblies/small-lamps/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["headlamp-mount-upper-left", "headlamp-mount-upper-right"],
           "missing": [
@@ -262,6 +286,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "81193-47060", "source": "catalog"},
           "catalog_groups": ["81193B", "81194B"],
+          "place": {"basis": "room", "why": "assemblies/small-lamps/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["headlamp-mount-rear-left", "headlamp-mount-rear-right"],
           "missing": [
@@ -279,6 +304,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "81195-47050", "source": "catalog"},
           "catalog_groups": ["81195A", "81196A"],
+          "place": {"basis": "room", "why": "assemblies/small-lamps/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["headlamp-mount-lower-left", "headlamp-mount-lower-right"],
           "missing": [
@@ -296,6 +322,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "81195-47130", "source": "catalog"},
           "catalog_groups": ["81195D", "81196D"],
+          "place": {"basis": "room", "why": "assemblies/small-lamps/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["headlamp-mount-outer-left", "headlamp-mount-outer-right"],
           "missing": [
@@ -322,6 +349,7 @@
           "part_number": {"value": "81561-47262", "source": "catalog"},
           "catalog_groups": ["81551D", "81561D"],
           "nodes": ["tail-lamp-red-cover-left", "tail-lamp-red-cover-right"],
+          "place": {"basis": "photo", "why": "assemblies/lamps/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its depth: ± 25 mm"]
         },
@@ -333,6 +361,7 @@
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
           "nodes": ["tail-lamp-clear-cover-left", "tail-lamp-clear-cover-right"],
+          "place": {"basis": "photo", "why": "assemblies/lamps/CLAUDE.md"},
           "accuracy": "shaped"
         },
         {
@@ -343,6 +372,7 @@
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
           "nodes": ["tail-lamp-inside-left", "tail-lamp-inside-right"],
+          "place": {"basis": "photo", "why": "assemblies/lamps/CLAUDE.md"},
           "accuracy": "show"
         },
         {
@@ -353,6 +383,7 @@
           "quantity": {"value": 1, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
           "nodes": ["rear-fog-lamp"],
+          "place": {"basis": "photo", "why": "assemblies/lamps/CLAUDE.md"},
           "accuracy": "shaped"
         },
         {
@@ -363,6 +394,7 @@
           "quantity": {"value": 1, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
           "nodes": ["reversing-lamp"],
+          "place": {"basis": "photo", "why": "assemblies/lamps/CLAUDE.md"},
           "accuracy": "shaped"
         },
         {
@@ -375,7 +407,9 @@
           "part_number": {"value": "81570-47051", "source": "catalog"},
           "catalog_groups": ["81570"],
           "nodes": ["high-stop-lamp"],
-          "accuracy": "rough"
+          "place": {"basis": "photo", "why": "assemblies/lamps/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "rear-reflector",
@@ -387,6 +421,7 @@
           "part_number": {"value": "81920-47010", "source": "catalog"},
           "catalog_groups": ["81910", "81920"],
           "nodes": ["rear-reflector-left", "rear-reflector-right"],
+          "place": {"basis": "photo", "why": "assemblies/lamps/CLAUDE.md"},
           "accuracy": "shaped"
         },
         {
@@ -398,6 +433,7 @@
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
           "catalog_groups": ["81271"],
           "nodes": ["license-plate-lamps"],
+          "place": {"basis": "guess"},
           "accuracy": "rough",
           "missing": ["Their places, by eye"]
         },
@@ -410,6 +446,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "81555-47251", "source": "catalog"},
           "catalog_groups": ["81555", "81565"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["tail-bulb-board-left", "tail-bulb-board-right"],
           "missing": ["No photo of this number: drawn as its kind looks", "Its place: behind the lamp by the drawing, where there’s room. ± 60"]
@@ -423,6 +460,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "81552-47250", "source": "catalog"},
           "catalog_groups": ["81552A", "81562A"],
+          "place": {"basis": "room", "why": "assemblies/small-lamps/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["tail-bulb-seal-left", "tail-bulb-seal-right"],
           "missing": ["Its shape follows the board as drawn"]
@@ -436,6 +474,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90981-15011", "source": "catalog"},
           "catalog_groups": ["81550L"],
+          "place": {"basis": "room", "why": "assemblies/small-lamps/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["tail-bulb-turn-left", "tail-bulb-turn-right"],
           "missing": ["Its size: the usual one of its kind, by the watts in the catalog"]
@@ -449,6 +488,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90981-13043", "source": "catalog"},
           "catalog_groups": ["81550Q"],
+          "place": {"basis": "room", "why": "assemblies/small-lamps/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["tail-bulb-fog"],
           "missing": ["Its size: the usual one of its kind, by the watts in the catalog"]
@@ -462,6 +502,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90981-13043", "source": "catalog"},
           "catalog_groups": ["81550N"],
+          "place": {"basis": "room", "why": "assemblies/small-lamps/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["tail-bulb-reverse"],
           "missing": ["Its size: the usual one of its kind, by the watts in the catalog"]
@@ -475,6 +516,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "81554-47110", "source": "catalog"},
           "catalog_groups": ["81554", "81564"],
+          "place": {"basis": "room", "why": "assemblies/small-lamps/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["tail-lamp-stud-seal-left", "tail-lamp-stud-seal-right"],
           "missing": ["Its size, and where the studs are"]
@@ -488,6 +530,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "81496-21010", "source": "catalog"},
           "catalog_groups": ["81496"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["tail-lamp-guide-upper-left", "tail-lamp-guide-upper-right"],
           "missing": ["Its place: ± 40"]
@@ -501,6 +544,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "81496-52020", "source": "catalog"},
           "catalog_groups": ["81496B"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "nodes": ["tail-lamp-guide-lower-left", "tail-lamp-guide-lower-right"],
           "missing": ["Its place: ± 40"]
@@ -514,6 +558,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90075-99011", "source": "catalog"},
           "catalog_groups": ["81275B"],
+          "place": {"basis": "room", "why": "assemblies/small-lamps/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["plate-lamp-socket-left", "plate-lamp-socket-right"],
           "missing": ["No photo of this number: drawn as its kind looks"]
@@ -527,6 +572,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "99132-12050", "source": "catalog"},
           "catalog_groups": ["81270B"],
+          "place": {"basis": "room", "why": "assemblies/small-lamps/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["plate-lamp-bulb-left", "plate-lamp-bulb-right"],
           "missing": ["Its size: the usual one of its kind, by the watts in the catalog", "This car has the doors’ bulbs in there since 2024"]
@@ -549,7 +595,9 @@
           "part_number": {"value": "81740-52040", "source": "catalog"},
           "catalog_groups": ["81730", "81740"],
           "nodes": ["mirror-turn-signal-left", "mirror-turn-signal-right"],
-          "accuracy": "rough"
+          "place": {"basis": "photo", "why": "assemblies/lamps/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         }
       ]
     },
@@ -568,6 +616,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "81080-52050", "source": "catalog"},
           "catalog_groups": ["81080L"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "nodes": ["foot-lamp-left"],
           "missing": ["No photo of this number: drawn as its kind looks", "Its place: under the dashboard, by the drawing. The cover’s hole isn’t drawn"]
@@ -581,6 +630,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "81080-52050", "source": "catalog"},
           "catalog_groups": ["81080H"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "nodes": ["foot-lamp-right"],
           "missing": ["No photo of this number: drawn as its kind looks", "Its place: under the dashboard, by the drawing. The cover’s hole isn’t drawn"]
@@ -594,6 +644,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "81080-52050", "source": "catalog"},
           "catalog_groups": ["81260"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["glove-box-lamp"],
           "missing": ["No photo of this number: drawn as its kind looks", "Its place: over the lower box, where there’s room"]
@@ -607,6 +658,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "81330-58010", "source": "catalog"},
           "catalog_groups": ["81250"],
+          "place": {"basis": "drawing"},
           "accuracy": "rough",
           "nodes": ["trunk-lamp"],
           "missing": ["No photo of this number: drawn as its kind looks", "Its place: the drawing puts it at the rear, and not if it’s in the roof or the tailgate"]
@@ -620,6 +672,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "99132-12050", "source": "catalog"},
           "catalog_groups": ["81250B"],
+          "place": {"basis": "room", "why": "assemblies/small-lamps/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["trunk-lamp-bulb"],
           "missing": ["Its size: the usual one of its kind, by the watts in the catalog"]
@@ -633,6 +686,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "99132-12050", "source": "catalog"},
           "catalog_groups": ["81260C"],
+          "place": {"basis": "room", "why": "assemblies/small-lamps/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["map-lamp-bulb-left", "map-lamp-bulb-right"],
           "missing": ["Its size: the usual one of its kind, by the watts in the catalog"]
@@ -646,6 +700,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90981-14011", "source": "catalog"},
           "catalog_groups": ["81240B"],
+          "place": {"basis": "room", "why": "assemblies/small-lamps/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["room-lamp-bulb"],
           "missing": ["Its size: the usual one of its kind, by the watts in the catalog"]
@@ -659,6 +714,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90981-11062", "source": "catalog"},
           "catalog_groups": ["81340B"],
+          "place": {"basis": "room", "why": "assemblies/small-lamps/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["vanity-lamp-bulb-left", "vanity-lamp-bulb-right"],
           "missing": ["Its size: the usual one of its kind, by the watts in the catalog"]
@@ -672,6 +728,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90981-12010", "source": "catalog"},
           "catalog_groups": ["81230B"],
+          "place": {"basis": "room", "why": "assemblies/small-lamps/CLAUDE.md"},
           "accuracy": "rough",
           "nodes": ["courtesy-lamp-bulb-left", "courtesy-lamp-bulb-right"],
           "missing": ["Its size: the usual one of its kind, by the watts in the catalog"]

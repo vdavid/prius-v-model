@@ -61,6 +61,7 @@
             "height": {"value": 168, "unit": "mm", "source": "this-car", "basis": "estimated", "why": "As the width. The photo gives 2.75 times the width"}
           },
           "nodes": ["tire-pressure-label"],
+          "place": {"basis": "photo", "why": "assemblies/door-labels/CLAUDE.md"},
           "accuracy": "shaped",
           "facts": {"drawing": {"value": "labels/tire-pressure.svg", "source": "this-car", "why": "All of it read off a photo of this car's own label"}},
           "missing": ["Its width with a ruler", "Its height on the pillar, ± 50 mm"]
@@ -78,6 +79,7 @@
             "height": {"value": 117, "unit": "mm", "source": "this-car", "basis": "estimated", "why": "As the width. The photo gives 2.13 times the width"}
           },
           "nodes": ["maker-plate"],
+          "place": {"basis": "photo", "why": "assemblies/door-labels/CLAUDE.md"},
           "accuracy": "shaped",
           "facts": {"drawing": {"value": "labels/maker-plate.svg", "source": "this-car", "why": "All of it read off a photo of this car's own plate"}},
           "missing": ["Its width with a ruler", "Its height on the pillar, ± 50 mm", "What its 15 and 080 mean"]
@@ -135,6 +137,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "09111-50080", "source": "catalog"},
           "catalog_groups": ["09110"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its shape and size: by eye, off the manual’s drawing (p495)"],
           "nodes": ["jack"]
@@ -148,6 +151,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "09113-52031", "source": "catalog"},
           "catalog_groups": ["09113"],
+          "place": {"basis": "neighbor", "to": "jack"},
           "accuracy": "rough",
           "missing": ["Its shape and size: by eye, off the manual’s drawing (p495)"],
           "nodes": ["jack-handle"]
@@ -161,6 +165,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "09150-40010", "source": "catalog"},
           "catalog_groups": ["09150"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its shape and size: by eye, off the manual’s drawing (p495)"],
           "nodes": ["wheel-nut-wrench"]
@@ -174,6 +179,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "51961-47020", "source": "catalog"},
           "catalog_groups": ["51960"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its shape and size: by eye, off the manual’s drawing (p495)"],
           "nodes": ["towing-eyelet"]
@@ -187,6 +193,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "44890-52021", "source": "catalog"},
           "catalog_groups": ["44890D"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its shape and size: by eye, off the manual’s drawing (p495)"],
           "nodes": ["tire-repair-compressor"]
@@ -215,6 +222,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "C6048-47070", "source": "catalog"},
           "catalog_groups": ["C6048A"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its shape and size: by eye, off the manual’s drawing (p495)"],
           "nodes": ["tire-sealant"]

@@ -32,6 +32,7 @@
             }
           ],
           "nodes": ["front-door-left", "front-door-right"],
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its hinges: ± 30 mm"]
         },
@@ -54,6 +55,7 @@
             }
           ],
           "nodes": ["front-door-window-left", "front-door-window-right"],
+          "place": {"basis": "photo", "why": "assemblies/glass/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its curve: up to 12 mm off the door’s skin, from the need to stay inside the door"]
         },
@@ -76,6 +78,7 @@
             }
           ],
           "nodes": ["front-door-handle-left", "front-door-handle-right"],
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its lock cover isn’t a piece of its own"]
         },
@@ -87,6 +90,7 @@
           "quantity": {"value": 2, "source": "door-photos"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
           "nodes": ["front-door-inner-frame-left", "front-door-inner-frame-right"],
+          "place": {"basis": "drawing", "why": "assemblies/doors/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its depth: by eye", "Its holes: off a drawing only, ± 30 mm. No photo of this very door was found"]
         },
@@ -102,6 +106,7 @@
             "why": "Toyota Europe says that the doors have them, of hot-pressed steel in front. The catalog has none, since it only comes with the door"
           },
           "nodes": ["front-door-impact-beam-left", "front-door-impact-beam-right"],
+          "place": {"basis": "guess"},
           "accuracy": "show",
           "missing": ["Its shape and place: by eye, from how such beams run"]
         },
@@ -115,7 +120,9 @@
           "part_number": {"value": "67832-47090", "source": "catalog"},
           "catalog_groups": ["67831", "67832"],
           "nodes": ["front-door-film-left", "front-door-film-right"],
+          "place": {"basis": "neighbor", "to": "front-door"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "removal": {
             "after": ["front-door-lining"],
             "out": [-0.25, 0, 0],
@@ -133,8 +140,9 @@
           "part_number": {"value": "69802-21010", "source": "catalog"},
           "catalog_groups": ["69801", "69802"],
           "nodes": ["front-door-lifter-base-left", "front-door-lifter-base-right"],
-          "accuracy": "shaped",
-          "missing": ["Where it sits: carried over from the rear door, ± 50 mm"],
+          "place": {"basis": "guess", "why": "assemblies/doors/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Where it sits: carried over from the rear door, ± 50 mm", "Its shape: ours is a flat plate, and the real one is a stamped bracket"],
           "removal": {
             "after": ["front-door-film"],
             "out": [-0.2, -0.1, 0],
@@ -159,6 +167,7 @@
             }
           ],
           "nodes": ["front-door-lifter-arm-left", "front-door-lifter-arm-right"],
+          "place": {"basis": "neighbor", "to": "front-door-lifter"},
           "accuracy": "shaped"
         },
         {
@@ -178,6 +187,7 @@
             }
           ],
           "nodes": ["front-door-lifter-cross-arm-left", "front-door-lifter-cross-arm-right"],
+          "place": {"basis": "neighbor", "to": "front-door-lifter-arm"},
           "accuracy": "shaped"
         },
         {
@@ -188,6 +198,7 @@
           "quantity": {"value": 2, "source": "door-photos"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
           "nodes": ["front-door-lifter-rail-left", "front-door-lifter-rail-right"],
+          "place": {"basis": "neighbor", "to": "front-door-window"},
           "accuracy": "shaped",
           "missing": ["Its clamps: only seen from a distance"]
         },
@@ -199,6 +210,7 @@
           "quantity": {"value": 2, "source": "door-photos"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
           "nodes": ["front-door-lifter-fixed-rail-left", "front-door-lifter-fixed-rail-right"],
+          "place": {"basis": "neighbor", "to": "front-door-lifter"},
           "accuracy": "shaped"
         },
         {
@@ -218,6 +230,7 @@
             }
           ],
           "nodes": ["front-door-lifter-pinion-left", "front-door-lifter-pinion-right"],
+          "place": {"basis": "neighbor", "to": "front-door-window-motor"},
           "accuracy": "show",
           "missing": ["How many teeth: nobody publishes it"]
         },
@@ -231,7 +244,9 @@
           "part_number": {"value": "85720-62010", "source": "catalog"},
           "catalog_groups": ["85710E", "85720D"],
           "nodes": ["front-door-window-motor-left", "front-door-window-motor-right"],
+          "place": {"basis": "neighbor", "to": "front-door-lifter"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "removal": {
             "after": ["front-door-film"],
             "out": [-0.2, 0, 0],
@@ -249,6 +264,7 @@
           "part_number": {"value": "68151-47042", "source": "catalog"},
           "catalog_groups": ["68141C", "68151D"],
           "nodes": ["front-door-glass-run-left", "front-door-glass-run-right"],
+          "place": {"basis": "neighbor", "to": "front-door"},
           "accuracy": "rough",
           "missing": ["Its section: by eye"]
         },
@@ -262,7 +278,9 @@
           "part_number": {"value": "67404-47040", "source": "catalog"},
           "catalog_groups": ["67403F", "67404F"],
           "nodes": ["front-door-glass-guide-rear-left", "front-door-glass-guide-rear-right", "front-door-glass-guide-front-left", "front-door-glass-guide-front-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "front-door"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "front-door-belt-seal",
@@ -274,7 +292,9 @@
           "part_number": {"value": "68172-47080", "source": "catalog"},
           "catalog_groups": ["68171B", "68172A"],
           "nodes": ["front-door-belt-seal-left", "front-door-belt-seal-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "front-door-lining"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "front-door-seal",
@@ -286,6 +306,7 @@
           "part_number": {"value": "67862-47040", "source": "catalog"},
           "catalog_groups": ["67861", "67862"],
           "nodes": ["front-door-seal-left", "front-door-seal-right"],
+          "place": {"basis": "neighbor", "to": "front-door"},
           "accuracy": "rough",
           "missing": ["Its section: by eye", "At the hinges the body has no edge for it to press on yet"]
         },
@@ -299,7 +320,9 @@
           "part_number": {"value": "62312-47040-C0", "source": "catalog"},
           "catalog_groups": ["62311B", "62312B"],
           "nodes": ["front-door-opening-seal-left", "front-door-opening-seal-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "front-door"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "front-door-hinge-upper",
@@ -316,6 +339,7 @@
             "front-door-hinge-upper-door-half-left",
             "front-door-hinge-upper-door-half-right"
           ],
+          "place": {"basis": "guess", "why": "assemblies/doors/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its place: ± 30 mm along the car, ± 40 in height"]
         },
@@ -334,6 +358,7 @@
             "front-door-hinge-lower-door-half-left",
             "front-door-hinge-lower-door-half-right"
           ],
+          "place": {"basis": "guess", "why": "assemblies/doors/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its place: ± 30 mm along the car, ± 40 in height"]
         },
@@ -356,7 +381,9 @@
             "front-door-hinge-body-bolt-left-lower-2",
             "front-door-hinge-body-bolt-right-lower-2"
           ],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "front-door"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"]
         },
         {
           "id": "front-door-hinge-door-bolt",
@@ -377,7 +404,9 @@
             "front-door-hinge-door-bolt-left-lower-2",
             "front-door-hinge-door-bolt-right-lower-2"
           ],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "front-door"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"]
         },
         {
           "id": "front-door-check-strap",
@@ -399,6 +428,7 @@
             }
           ],
           "nodes": ["front-door-check-strap-left", "front-door-check-strap-right"],
+          "place": {"basis": "guess", "why": "assemblies/doors/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its pivot on the body and how far it runs: guesses. How it’s built is off photos of this very part"]
         },
@@ -410,6 +440,7 @@
           "quantity": {"value": 2, "source": "door-photos"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
           "nodes": ["front-door-check-strap-box-left", "front-door-check-strap-box-right"],
+          "place": {"basis": "neighbor", "to": "front-door"},
           "accuracy": "shaped"
         },
         {
@@ -420,7 +451,9 @@
           "quantity": {"value": 2, "source": "door-photos"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
           "nodes": ["front-door-check-strap-bracket-left", "front-door-check-strap-bracket-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "front-door-check-strap"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "front-door-striker",
@@ -432,7 +465,9 @@
           "part_number": {"value": "69410-33010", "source": "catalog"},
           "catalog_groups": ["69410"],
           "nodes": ["front-door-striker-left", "front-door-striker-right"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "front-door-lock",
@@ -444,8 +479,9 @@
           "part_number": {"value": "69040-53140", "source": "catalog"},
           "catalog_groups": ["69310", "69320"],
           "nodes": ["front-door-lock-left", "front-door-lock-right"],
-          "accuracy": "shaped",
-          "missing": ["Its height: a guess, ± 50 mm", "Its levers and motor aren’t shown"],
+          "place": {"basis": "guess"},
+          "accuracy": "rough",
+          "missing": ["Its height: a guess, ± 50 mm", "Its levers and motor aren’t shown", "Its shape: ours is two boxes"],
           "removal": {
             "after": ["front-door-film"],
             "out": [-0.2, -0.1, 0.05],
@@ -470,7 +506,9 @@
             }
           ],
           "nodes": ["front-door-lock-fork-left", "front-door-lock-fork-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "front-door-lock"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "front-door-lock-pawl",
@@ -489,6 +527,7 @@
             }
           ],
           "nodes": ["front-door-lock-pawl-left", "front-door-lock-pawl-right"],
+          "place": {"basis": "neighbor", "to": "front-door-lock"},
           "accuracy": "show"
         },
         {
@@ -508,6 +547,7 @@
             }
           ],
           "nodes": ["front-door-lock-release-lever-left", "front-door-lock-release-lever-right"],
+          "place": {"basis": "neighbor", "to": "front-door-lock"},
           "accuracy": "show"
         },
         {
@@ -520,7 +560,9 @@
           "part_number": {"value": "69202-30061", "source": "catalog"},
           "catalog_groups": ["69201A", "69202A"],
           "nodes": ["front-door-handle-frame-left", "front-door-handle-frame-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "front-door"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "front-door-handle-lever",
@@ -539,7 +581,9 @@
             }
           ],
           "nodes": ["front-door-handle-lever-left", "front-door-handle-lever-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "front-door-handle-frame"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "front-door-lock-rod",
@@ -560,7 +604,9 @@
             }
           ],
           "nodes": ["front-door-lock-rod-left", "front-door-lock-rod-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "front-door"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "front-door-inner-handle",
@@ -581,6 +627,7 @@
             }
           ],
           "nodes": ["front-door-inner-handle-left", "front-door-inner-handle-right"],
+          "place": {"basis": "neighbor", "to": "front-door-lining"},
           "accuracy": "shaped"
         },
         {
@@ -600,7 +647,9 @@
             }
           ],
           "nodes": ["front-door-inner-lock-knob-left", "front-door-inner-lock-knob-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "front-door-inner-handle-bowl"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "front-door-inner-handle-bowl",
@@ -612,6 +661,7 @@
           "part_number": {"value": "69284-47010-C0", "source": "catalog"},
           "catalog_groups": ["69283", "69284C"],
           "nodes": ["front-door-inner-handle-bowl-left", "front-door-inner-handle-bowl-right"],
+          "place": {"basis": "neighbor", "to": "front-door-lining"},
           "accuracy": "shaped",
           "missing": ["The plug over its screw isn’t a piece of its own"]
         },
@@ -625,6 +675,7 @@
           "part_number": {"value": "69710-47050", "source": "catalog"},
           "catalog_groups": ["69710B", "69720B"],
           "nodes": ["front-door-cable-left", "front-door-cable-right"],
+          "place": {"basis": "neighbor", "to": "front-door"},
           "accuracy": "rough",
           "missing": ["Its route: by eye"]
         },
@@ -638,6 +689,7 @@
           "part_number": {"value": "69750-47061", "source": "catalog"},
           "catalog_groups": ["69750C", "69760C"],
           "nodes": ["front-door-lock-cable-left", "front-door-lock-cable-right"],
+          "place": {"basis": "neighbor", "to": "front-door"},
           "accuracy": "rough",
           "missing": ["Its route: by eye"]
         },
@@ -651,8 +703,9 @@
           "part_number": {"value": "67620-47880-C0", "source": "catalog"},
           "catalog_groups": ["67601", "67602"],
           "nodes": ["front-door-lining-left", "front-door-lining-right"],
-          "accuracy": "shaped",
-          "missing": ["Its depth: by eye"],
+          "place": {"basis": "photo", "why": "assemblies/doors/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its depth: by eye", "Its lower corners: ours are square, and the photos have big round ones", "Its armrest and the field above it: ours are flat"],
           "removal": {
             "undo": ["front-door-lining-screw"],
             "out": [-0.3, 0.06, 0],
@@ -689,6 +742,7 @@
             "front-door-lining-clip-right-8",
             "front-door-lining-clip-right-9"
           ],
+          "place": {"basis": "neighbor", "to": "front-door"},
           "accuracy": "sized"
         },
         {
@@ -711,6 +765,7 @@
             }
           ],
           "nodes": ["front-door-lining-screw-left-1", "front-door-lining-screw-left-2", "front-door-lining-screw-right-1", "front-door-lining-screw-right-2"],
+          "place": {"basis": "neighbor", "to": "front-door-lining"},
           "accuracy": "sized"
         },
         {
@@ -723,7 +778,9 @@
           "part_number": {"value": "74232-47240", "source": "catalog"},
           "catalog_groups": ["74230A", "74240A"],
           "nodes": ["front-door-armrest-plate-left", "front-door-armrest-plate-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "front-door-lining"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "front-door-speaker",
@@ -735,6 +792,7 @@
           "part_number": {"value": "86160-58240", "source": "catalog"},
           "catalog_groups": ["86160"],
           "nodes": ["front-door-speaker-left", "front-door-speaker-right"],
+          "place": {"basis": "neighbor", "to": "front-door"},
           "accuracy": "rough",
           "missing": ["Its shape: an oval by the drawing"],
           "removal": {
@@ -752,6 +810,7 @@
           "quantity": {"value": 2, "source": "lining-photos"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
           "nodes": ["front-door-speaker-grille-left", "front-door-speaker-grille-right"],
+          "place": {"basis": "neighbor", "to": "front-door-lining"},
           "accuracy": "shaped"
         },
         {
@@ -764,7 +823,9 @@
           "part_number": {"value": "84040-60160", "source": "catalog"},
           "catalog_groups": ["84040"],
           "nodes": ["front-door-window-switch-left"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "front-door-lining"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "front-door-passenger-window-switch",
@@ -776,7 +837,9 @@
           "part_number": {"value": "84810-33120", "source": "catalog"},
           "catalog_groups": ["84810"],
           "nodes": ["front-door-window-switch-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "front-door-lining"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "front-door-courtesy-lamp",
@@ -788,6 +851,7 @@
           "part_number": {"value": "81230-30200", "source": "catalog"},
           "catalog_groups": ["81230"],
           "nodes": ["front-door-courtesy-lamp-left", "front-door-courtesy-lamp-right"],
+          "place": {"basis": "neighbor", "to": "front-door-lining"},
           "accuracy": "shaped"
         },
         {
@@ -813,7 +877,9 @@
             }
           ],
           "nodes": ["front-door-window-key-left-1", "front-door-window-key-left-2", "front-door-window-key-left-3", "front-door-window-key-left-4", "front-door-window-key-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "front-door-lining"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "front-door-frame-trim",
@@ -825,6 +891,7 @@
           "part_number": {"value": "67663-48010", "source": "catalog"},
           "catalog_groups": ["67663D", "67664C"],
           "nodes": ["front-door-frame-trim-left", "front-door-frame-trim-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -838,6 +905,7 @@
           "part_number": {"value": "75921-47030", "source": "catalog"},
           "catalog_groups": ["75921C", "75922M"],
           "nodes": ["front-door-dark-tape-left", "front-door-dark-tape-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -851,6 +919,7 @@
           "part_number": {"value": "67837-47030", "source": "catalog"},
           "catalog_groups": ["67837A", "67838A"],
           "nodes": ["front-door-corner-foam-left", "front-door-corner-foam-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -864,6 +933,7 @@
           "part_number": {"value": "67837-48050", "source": "catalog"},
           "catalog_groups": ["67837B"],
           "nodes": ["front-door-dust-seal-left", "front-door-dust-seal-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -877,6 +947,7 @@
           "part_number": {"value": "67855-47040", "source": "catalog"},
           "catalog_groups": ["67855D", "67856D"],
           "nodes": ["front-door-edge-film-left", "front-door-edge-film-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -890,6 +961,7 @@
           "part_number": {"value": "90541-09138", "source": "catalog"},
           "catalog_groups": ["67001A"],
           "nodes": ["front-door-edge-cushion-left", "front-door-edge-cushion-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -903,6 +975,7 @@
           "part_number": {"value": "67625-47030", "source": "catalog"},
           "catalog_groups": ["67625", "67626"],
           "nodes": ["front-door-trim-bracket-left", "front-door-trim-bracket-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -916,6 +989,7 @@
           "part_number": {"value": "87963-47020", "source": "catalog"},
           "catalog_groups": ["87963", "87964"],
           "nodes": ["front-door-mirror-corner-left", "front-door-mirror-corner-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -929,6 +1003,7 @@
           "part_number": {"value": "69035-30010", "source": "catalog"},
           "catalog_groups": ["69035A", "69036A"],
           "nodes": ["front-door-lock-cover-left", "front-door-lock-cover-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -942,6 +1017,7 @@
           "part_number": {"value": "69217-74010-C2", "source": "catalog"},
           "catalog_groups": ["69217D"],
           "nodes": ["front-door-handle-cap-left", "front-door-handle-cap-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -955,6 +1031,7 @@
           "part_number": {"value": "69241-30111", "source": "catalog"},
           "catalog_groups": ["69241H", "69242E"],
           "nodes": ["front-door-handle-pad-1", "front-door-handle-pad-2", "front-door-handle-pad-3", "front-door-handle-pad-4"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -968,6 +1045,7 @@
           "part_number": {"value": "67867-12150", "source": "catalog"},
           "catalog_groups": ["67867C", "67868C"],
           "nodes": ["front-door-weatherstrip-holder-left", "front-door-weatherstrip-holder-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -988,6 +1066,7 @@
             "front-door-weatherstrip-clip-5",
             "front-door-weatherstrip-clip-6"
           ],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         }
@@ -1023,6 +1102,7 @@
             }
           ],
           "nodes": ["rear-door-left", "rear-door-right"],
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its hinges: ± 30 mm"]
         },
@@ -1052,6 +1132,7 @@
             }
           ],
           "nodes": ["rear-door-window-left", "rear-door-window-right"],
+          "place": {"basis": "photo", "why": "assemblies/glass/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its curve: up to 12 mm off the door’s skin, from the need to stay inside the door"]
         },
@@ -1074,6 +1155,7 @@
             }
           ],
           "nodes": ["rear-door-handle-left", "rear-door-handle-right"],
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its lock cover isn’t a piece of its own"]
         },
@@ -1085,6 +1167,7 @@
           "quantity": {"value": 2, "source": "door-photos"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
           "nodes": ["rear-door-inner-frame-left", "rear-door-inner-frame-right"],
+          "place": {"basis": "photo", "why": "assemblies/doors/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its depth: by eye"]
         },
@@ -1100,6 +1183,7 @@
             "why": "Toyota Europe says that the doors have them, of hot-pressed steel in front. The catalog has none, since it only comes with the door"
           },
           "nodes": ["rear-door-impact-beam-left", "rear-door-impact-beam-right"],
+          "place": {"basis": "guess"},
           "accuracy": "show",
           "missing": ["Its shape and place: by eye, from how such beams run"]
         },
@@ -1113,7 +1197,9 @@
           "part_number": {"value": "67842-47090", "source": "catalog"},
           "catalog_groups": ["67841E", "67842E"],
           "nodes": ["rear-door-film-left", "rear-door-film-right"],
+          "place": {"basis": "neighbor", "to": "rear-door"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "removal": {
             "after": ["rear-door-lining"],
             "out": [-0.25, 0, 0],
@@ -1131,8 +1217,9 @@
           "part_number": {"value": "69802-21010", "source": "catalog"},
           "catalog_groups": ["69803", "69804"],
           "nodes": ["rear-door-lifter-base-left", "rear-door-lifter-base-right"],
-          "accuracy": "shaped",
-          "missing": ["Where it sits: off a photo of this very door, ± 15 mm"],
+          "place": {"basis": "photo"},
+          "accuracy": "rough",
+          "missing": ["Where it sits: off a photo of this very door, ± 15 mm", "Its shape: ours is the front one’s, a flat plate, and the real one is a stamped bracket"],
           "removal": {
             "after": ["rear-door-film"],
             "out": [-0.2, -0.1, 0],
@@ -1157,6 +1244,7 @@
             }
           ],
           "nodes": ["rear-door-lifter-arm-left", "rear-door-lifter-arm-right"],
+          "place": {"basis": "neighbor", "to": "rear-door-lifter"},
           "accuracy": "shaped"
         },
         {
@@ -1176,6 +1264,7 @@
             }
           ],
           "nodes": ["rear-door-lifter-cross-arm-left", "rear-door-lifter-cross-arm-right"],
+          "place": {"basis": "neighbor", "to": "rear-door-lifter-arm"},
           "accuracy": "shaped"
         },
         {
@@ -1186,6 +1275,7 @@
           "quantity": {"value": 2, "source": "door-photos"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
           "nodes": ["rear-door-lifter-rail-left", "rear-door-lifter-rail-right"],
+          "place": {"basis": "neighbor", "to": "rear-door-window"},
           "accuracy": "shaped",
           "missing": ["Its clamps: only seen from a distance"]
         },
@@ -1197,6 +1287,7 @@
           "quantity": {"value": 2, "source": "door-photos"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
           "nodes": ["rear-door-lifter-fixed-rail-left", "rear-door-lifter-fixed-rail-right"],
+          "place": {"basis": "neighbor", "to": "rear-door-lifter"},
           "accuracy": "shaped"
         },
         {
@@ -1216,6 +1307,7 @@
             }
           ],
           "nodes": ["rear-door-lifter-pinion-left", "rear-door-lifter-pinion-right"],
+          "place": {"basis": "neighbor", "to": "rear-door-window-motor"},
           "accuracy": "show",
           "missing": ["How many teeth: nobody publishes it"]
         },
@@ -1229,7 +1321,9 @@
           "part_number": {"value": "85720-47170", "source": "catalog"},
           "catalog_groups": ["85710F", "85720E"],
           "nodes": ["rear-door-window-motor-left", "rear-door-window-motor-right"],
+          "place": {"basis": "neighbor", "to": "rear-door-lifter"},
           "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"],
           "removal": {
             "after": ["rear-door-film"],
             "out": [-0.2, 0, 0],
@@ -1247,6 +1341,7 @@
           "part_number": {"value": "68152-47042", "source": "catalog"},
           "catalog_groups": ["68142C", "68152C"],
           "nodes": ["rear-door-glass-run-left", "rear-door-glass-run-right"],
+          "place": {"basis": "neighbor", "to": "rear-door"},
           "accuracy": "rough",
           "missing": ["Its section: by eye"]
         },
@@ -1260,7 +1355,9 @@
           "part_number": {"value": "67408-47040", "source": "catalog"},
           "catalog_groups": ["67407D", "67408D"],
           "nodes": ["rear-door-glass-guide-rear-left", "rear-door-glass-guide-rear-right", "rear-door-glass-guide-front-left", "rear-door-glass-guide-front-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "rear-door"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "rear-door-belt-seal",
@@ -1272,7 +1369,9 @@
           "part_number": {"value": "68174-47050", "source": "catalog"},
           "catalog_groups": ["68173B", "68174A"],
           "nodes": ["rear-door-belt-seal-left", "rear-door-belt-seal-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "rear-door-lining"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "rear-door-seal",
@@ -1284,6 +1383,7 @@
           "part_number": {"value": "67872-47040", "source": "catalog"},
           "catalog_groups": ["67871", "67872"],
           "nodes": ["rear-door-seal-left", "rear-door-seal-right"],
+          "place": {"basis": "neighbor", "to": "rear-door"},
           "accuracy": "rough",
           "missing": ["Its section: by eye", "At the hinges the body has no edge for it to press on yet"]
         },
@@ -1297,7 +1397,9 @@
           "part_number": {"value": "62332-47040-C0", "source": "catalog"},
           "catalog_groups": ["62331A", "62332A"],
           "nodes": ["rear-door-opening-seal-left", "rear-door-opening-seal-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "rear-door"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "rear-door-hinge-upper",
@@ -1314,6 +1416,7 @@
             "rear-door-hinge-upper-door-half-left",
             "rear-door-hinge-upper-door-half-right"
           ],
+          "place": {"basis": "guess", "why": "assemblies/doors/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its place: ± 30 mm along the car, ± 40 in height"]
         },
@@ -1332,6 +1435,7 @@
             "rear-door-hinge-lower-door-half-left",
             "rear-door-hinge-lower-door-half-right"
           ],
+          "place": {"basis": "guess", "why": "assemblies/doors/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its place: ± 30 mm along the car, ± 40 in height"]
         },
@@ -1354,7 +1458,9 @@
             "rear-door-hinge-body-bolt-left-lower-2",
             "rear-door-hinge-body-bolt-right-lower-2"
           ],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "rear-door"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"]
         },
         {
           "id": "rear-door-hinge-door-bolt",
@@ -1375,7 +1481,9 @@
             "rear-door-hinge-door-bolt-left-lower-2",
             "rear-door-hinge-door-bolt-right-lower-2"
           ],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "rear-door"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet"]
         },
         {
           "id": "rear-door-check-strap",
@@ -1397,6 +1505,7 @@
             }
           ],
           "nodes": ["rear-door-check-strap-left", "rear-door-check-strap-right"],
+          "place": {"basis": "guess", "why": "assemblies/doors/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its pivot on the body and how far it runs: guesses. How it’s built is off photos of this very part"]
         },
@@ -1408,6 +1517,7 @@
           "quantity": {"value": 2, "source": "door-photos"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
           "nodes": ["rear-door-check-strap-box-left", "rear-door-check-strap-box-right"],
+          "place": {"basis": "neighbor", "to": "rear-door"},
           "accuracy": "shaped"
         },
         {
@@ -1418,7 +1528,9 @@
           "quantity": {"value": 2, "source": "door-photos"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
           "nodes": ["rear-door-check-strap-bracket-left", "rear-door-check-strap-bracket-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "rear-door-check-strap"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "rear-door-striker",
@@ -1430,7 +1542,9 @@
           "part_number": {"value": "69410-33010", "source": "catalog"},
           "catalog_groups": ["69410B"],
           "nodes": ["rear-door-striker-left", "rear-door-striker-right"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "rear-door-lock",
@@ -1442,8 +1556,9 @@
           "part_number": {"value": "69060-48060", "source": "catalog"},
           "catalog_groups": ["69050A", "69060A"],
           "nodes": ["rear-door-lock-left", "rear-door-lock-right"],
-          "accuracy": "shaped",
-          "missing": ["Its height: by the slot in a photo of this very door", "Its levers and motor aren’t shown"],
+          "place": {"basis": "photo"},
+          "accuracy": "rough",
+          "missing": ["Its height: by the slot in a photo of this very door", "Its levers and motor aren’t shown", "Its shape: ours is drawn like the front one, as two boxes"],
           "removal": {
             "after": ["rear-door-film"],
             "out": [-0.2, -0.1, 0.05],
@@ -1468,7 +1583,9 @@
             }
           ],
           "nodes": ["rear-door-lock-fork-left", "rear-door-lock-fork-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "rear-door-lock"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "rear-door-lock-pawl",
@@ -1487,6 +1604,7 @@
             }
           ],
           "nodes": ["rear-door-lock-pawl-left", "rear-door-lock-pawl-right"],
+          "place": {"basis": "neighbor", "to": "rear-door-lock"},
           "accuracy": "show"
         },
         {
@@ -1506,6 +1624,7 @@
             }
           ],
           "nodes": ["rear-door-lock-release-lever-left", "rear-door-lock-release-lever-right"],
+          "place": {"basis": "neighbor", "to": "rear-door-lock"},
           "accuracy": "show"
         },
         {
@@ -1518,7 +1637,9 @@
           "part_number": {"value": "69204-47020", "source": "catalog"},
           "catalog_groups": ["69203A", "69204A"],
           "nodes": ["rear-door-handle-frame-left", "rear-door-handle-frame-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "rear-door"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "rear-door-handle-lever",
@@ -1537,7 +1658,9 @@
             }
           ],
           "nodes": ["rear-door-handle-lever-left", "rear-door-handle-lever-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "rear-door-handle-frame"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "rear-door-inner-handle",
@@ -1558,6 +1681,7 @@
             }
           ],
           "nodes": ["rear-door-inner-handle-left", "rear-door-inner-handle-right"],
+          "place": {"basis": "photo", "why": "assemblies/doors/CLAUDE.md"},
           "accuracy": "shaped"
         },
         {
@@ -1577,7 +1701,9 @@
             }
           ],
           "nodes": ["rear-door-inner-lock-knob-left", "rear-door-inner-lock-knob-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "rear-door-inner-handle-bowl"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "rear-door-inner-handle-bowl",
@@ -1589,6 +1715,7 @@
           "part_number": {"value": "69284-47010-C0", "source": "catalog"},
           "catalog_groups": ["69283A", "69284D"],
           "nodes": ["rear-door-inner-handle-bowl-left", "rear-door-inner-handle-bowl-right"],
+          "place": {"basis": "neighbor", "to": "rear-door-lining"},
           "accuracy": "shaped",
           "missing": ["The plug over its screw isn’t a piece of its own"]
         },
@@ -1602,6 +1729,7 @@
           "part_number": {"value": "69730-47070", "source": "catalog"},
           "catalog_groups": ["69730D", "69740D"],
           "nodes": ["rear-door-cable-left", "rear-door-cable-right"],
+          "place": {"basis": "neighbor", "to": "rear-door"},
           "accuracy": "rough",
           "missing": ["Its route: by eye"]
         },
@@ -1615,6 +1743,7 @@
           "part_number": {"value": "69770-47091", "source": "catalog"},
           "catalog_groups": ["69770B", "69780B"],
           "nodes": ["rear-door-lock-cable-left", "rear-door-lock-cable-right"],
+          "place": {"basis": "neighbor", "to": "rear-door"},
           "accuracy": "rough",
           "missing": ["Its route: by eye"]
         },
@@ -1628,6 +1757,7 @@
           "part_number": {"value": "67640-47A90-C1", "source": "catalog"},
           "catalog_groups": ["67603", "67604"],
           "nodes": ["rear-door-lining-left", "rear-door-lining-right"],
+          "place": {"basis": "neighbor", "to": "rear-door"},
           "accuracy": "rough",
           "missing": ["Its depth: by eye", "Its fields: off a drawing only"],
           "removal": {
@@ -1666,6 +1796,7 @@
             "rear-door-lining-clip-right-8",
             "rear-door-lining-clip-right-9"
           ],
+          "place": {"basis": "photo", "why": "assemblies/doors/CLAUDE.md"},
           "accuracy": "sized"
         },
         {
@@ -1688,6 +1819,7 @@
             }
           ],
           "nodes": ["rear-door-lining-screw-left-1", "rear-door-lining-screw-left-2", "rear-door-lining-screw-right-1", "rear-door-lining-screw-right-2"],
+          "place": {"basis": "neighbor", "to": "rear-door-lining"},
           "accuracy": "sized"
         },
         {
@@ -1700,7 +1832,9 @@
           "part_number": {"value": "74272-47140", "source": "catalog"},
           "catalog_groups": ["74270", "74280"],
           "nodes": ["rear-door-armrest-plate-left", "rear-door-armrest-plate-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "rear-door-lining"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "rear-door-speaker",
@@ -1712,6 +1846,7 @@
           "part_number": {"value": "86160-52331", "source": "catalog"},
           "catalog_groups": ["86160B"],
           "nodes": ["rear-door-speaker-left", "rear-door-speaker-right"],
+          "place": {"basis": "photo", "why": "assemblies/doors/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its depth: by eye"],
           "removal": {
@@ -1729,7 +1864,9 @@
           "quantity": {"value": 2, "source": "lining-photos"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
           "nodes": ["rear-door-speaker-grille-left", "rear-door-speaker-grille-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "rear-door-lining"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "rear-door-window-switch",
@@ -1741,7 +1878,9 @@
           "part_number": {"value": "84810-33120", "source": "catalog"},
           "catalog_groups": ["84810D"],
           "nodes": ["rear-door-window-switch-left", "rear-door-window-switch-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "rear-door-lining"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "rear-door-sunshade",
@@ -1753,6 +1892,7 @@
           "part_number": {"value": "65908-47010", "source": "catalog"},
           "catalog_groups": ["65907E", "65908D"],
           "nodes": ["rear-door-sunshade-case-left", "rear-door-sunshade-case-right", "rear-door-sunshade-pull-left", "rear-door-sunshade-pull-right"],
+          "place": {"basis": "neighbor", "to": "rear-door-lining"},
           "accuracy": "rough",
           "missing": ["It can’t be pulled out yet"]
         },
@@ -1773,7 +1913,9 @@
             }
           ],
           "nodes": ["rear-door-window-key-left", "rear-door-window-key-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "rear-door-lining"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "rear-door-frame-trim",
@@ -1785,6 +1927,7 @@
           "part_number": {"value": "67673-47010", "source": "catalog"},
           "catalog_groups": ["67673A", "67674A"],
           "nodes": ["rear-door-frame-trim-left", "rear-door-frame-trim-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1798,6 +1941,7 @@
           "part_number": {"value": "75923-47030", "source": "catalog"},
           "catalog_groups": ["75923", "75924"],
           "nodes": ["rear-door-dark-tape-left", "rear-door-dark-tape-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1811,6 +1955,7 @@
           "part_number": {"value": "67487-47051", "source": "catalog"},
           "catalog_groups": ["67487C", "67488C"],
           "nodes": ["rear-door-corner-trim-left", "rear-door-corner-trim-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1824,6 +1969,7 @@
           "part_number": {"value": "67837-48050", "source": "catalog"},
           "catalog_groups": ["67837C"],
           "nodes": ["rear-door-dust-seal-left", "rear-door-dust-seal-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1837,6 +1983,7 @@
           "part_number": {"value": "90541-09138", "source": "catalog"},
           "catalog_groups": ["67003C"],
           "nodes": ["rear-door-edge-cushion-left", "rear-door-edge-cushion-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1850,6 +1997,7 @@
           "part_number": {"value": "67627-47020", "source": "catalog"},
           "catalog_groups": ["67627", "67628"],
           "nodes": ["rear-door-trim-bracket-left", "rear-door-trim-bracket-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1863,6 +2011,7 @@
           "part_number": {"value": "69037-30010", "source": "catalog"},
           "catalog_groups": ["69037", "69038A"],
           "nodes": ["rear-door-lock-cover-left", "rear-door-lock-cover-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1876,6 +2025,7 @@
           "part_number": {"value": "69227-47010-C1", "source": "catalog"},
           "catalog_groups": ["69227J", "69227L"],
           "nodes": ["rear-door-handle-cap-left", "rear-door-handle-cap-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1889,6 +2039,7 @@
           "part_number": {"value": "69241-30111", "source": "catalog"},
           "catalog_groups": ["69241G", "69242G"],
           "nodes": ["rear-door-handle-pad-1", "rear-door-handle-pad-2", "rear-door-handle-pad-3", "rear-door-handle-pad-4"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -1902,6 +2053,7 @@
           "part_number": {"value": "67867-12150", "source": "catalog"},
           "catalog_groups": ["67867D", "67868D"],
           "nodes": ["rear-door-weatherstrip-holder-left", "rear-door-weatherstrip-holder-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         }
@@ -1939,6 +2091,7 @@
             }
           ],
           "nodes": ["tailgate"],
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its hinges: ± 25 mm, from the struts’ published lengths and two photos"]
         },
@@ -1952,6 +2105,7 @@
           "part_number": {"value": "68105-47200", "source": "catalog"},
           "catalog_groups": ["68131"],
           "nodes": ["rear-window"],
+          "place": {"basis": "photo", "why": "assemblies/glass/CLAUDE.md"},
           "accuracy": "shaped"
         },
         {
@@ -1962,6 +2116,7 @@
           "quantity": {"value": 1, "source": "door-photos"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
           "nodes": ["tailgate-inner-frame"],
+          "place": {"basis": "photo", "why": "assemblies/tailgate/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["Its depth: by eye"]
         },
@@ -1975,6 +2130,7 @@
           "part_number": {"value": "68810-21050", "source": "catalog"},
           "catalog_groups": ["68810C", "68820C"],
           "nodes": ["tailgate-hinge-gate-half-left", "tailgate-hinge-gate-half-right", "tailgate-hinge-body-half-left", "tailgate-hinge-body-half-right"],
+          "place": {"basis": "photo"},
           "accuracy": "rough",
           "missing": ["Its place: ± 25 mm, from the struts’ published lengths and two photos"]
         },
@@ -1990,8 +2146,7 @@
           "sizes": {
             "length": {"value": 615.5, "unit": "mm", "source": "strut-makers", "basis": "published", "why": "Stretched out. Others say 615 and 616"},
             "stroke": {"value": 165.5, "unit": "mm", "source": "strut-makers", "basis": "published"},
-            "tube": {"value": 18.5, "unit": "mm", "source": "strut-makers", "basis": "published"},
-            "rod": {"value": 8, "unit": "mm", "source": "strut-makers", "basis": "published"}
+            "tube": {"value": 18.5, "unit": "mm", "source": "strut-makers", "basis": "published"}
           },
           "motion": [
             {
@@ -2003,6 +2158,7 @@
             }
           ],
           "nodes": ["tailgate-strut-left", "tailgate-strut-right"],
+          "place": {"basis": "photo", "why": "assemblies/tailgate/CLAUDE.md"},
           "accuracy": "sized",
           "missing": ["Where its ends sit: ± 20 mm on the tailgate, ± 30 on the body", "Its end pieces: by eye"],
           "removal": {
@@ -2019,6 +2175,7 @@
           "parent": "tailgate-strut",
           "quantity": {"value": 2, "source": "strut-makers"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog has it for this car’s months and version"},
+          "sizes": {"diameter": {"value": 8, "unit": "mm", "source": "strut-makers", "basis": "published"}},
           "motion": [
             {
               "id": "tailgate-strut-rod-slide",
@@ -2029,6 +2186,7 @@
             }
           ],
           "nodes": ["tailgate-strut-rod-left", "tailgate-strut-rod-right"],
+          "place": {"basis": "neighbor", "to": "tailgate-strut"},
           "accuracy": "sized"
         },
         {
@@ -2041,7 +2199,9 @@
           "part_number": {"value": "68961-20140", "source": "catalog"},
           "catalog_groups": ["68961"],
           "nodes": ["tailgate-strut-stud-left", "tailgate-strut-stud-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "tailgate-panel"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "tailgate-strut-bracket",
@@ -2053,7 +2213,9 @@
           "part_number": {"value": "68946-47020", "source": "catalog"},
           "catalog_groups": ["68945", "68946"],
           "nodes": ["tailgate-strut-bracket-left", "tailgate-strut-bracket-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "tailgate-strut"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "tailgate-lock",
@@ -2065,6 +2227,7 @@
           "part_number": {"value": "69350-28151", "source": "catalog"},
           "catalog_groups": ["69350P"],
           "nodes": ["tailgate-lock"],
+          "place": {"basis": "guess", "why": "assemblies/tailgate/CLAUDE.md"},
           "accuracy": "rough",
           "missing": ["Its place: ± 25 mm", "Its motor isn’t shown"],
           "removal": {"after": ["tailgate-lining"], "out": [0, 0, 0.15], "how": "Unplug it, and undo three bolts.", "source": "catalog-drawings"}
@@ -2086,7 +2249,9 @@
             }
           ],
           "nodes": ["tailgate-lock-fork"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "tailgate-lock"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "tailgate-lock-pawl",
@@ -2105,6 +2270,7 @@
             }
           ],
           "nodes": ["tailgate-lock-pawl"],
+          "place": {"basis": "neighbor", "to": "tailgate-lock"},
           "accuracy": "show"
         },
         {
@@ -2117,7 +2283,9 @@
           "part_number": {"value": "69430-28050", "source": "catalog"},
           "catalog_groups": ["69430C"],
           "nodes": ["tailgate-striker"],
-          "accuracy": "rough"
+          "place": {"basis": "unknown"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "tailgate-opener",
@@ -2138,6 +2306,7 @@
             }
           ],
           "nodes": ["tailgate-opener"],
+          "place": {"basis": "photo"},
           "accuracy": "rough",
           "missing": ["Its place: on the right, off the opening for it in a photo"]
         },
@@ -2151,6 +2320,7 @@
           "part_number": {"value": "67372-47030", "source": "catalog"},
           "catalog_groups": ["67372A"],
           "nodes": ["tailgate-weight"],
+          "place": {"basis": "photo", "why": "assemblies/tailgate/CLAUDE.md"},
           "accuracy": "shaped",
           "missing": ["How thick it is"]
         },
@@ -2164,6 +2334,7 @@
           "part_number": {"value": "67881-47040", "source": "catalog"},
           "catalog_groups": ["67881A"],
           "nodes": ["tailgate-seal"],
+          "place": {"basis": "unknown"},
           "accuracy": "rough",
           "missing": ["Its section: by eye"]
         },
@@ -2177,7 +2348,9 @@
           "part_number": {"value": "90541-09125", "source": "catalog"},
           "catalog_groups": ["67005B"],
           "nodes": ["tailgate-stop-upper-left", "tailgate-stop-upper-right", "tailgate-stop-lower-left", "tailgate-stop-lower-right"],
-          "accuracy": "rough"
+          "place": {"basis": "photo", "why": "assemblies/tailgate/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "tailgate-lining",
@@ -2189,6 +2362,7 @@
           "part_number": {"value": "67750-47050-C0", "source": "catalog"},
           "catalog_groups": ["67750"],
           "nodes": ["tailgate-lining"],
+          "place": {"basis": "neighbor", "to": "tailgate-panel"},
           "accuracy": "rough",
           "missing": ["No photo of it was found: its outline follows the clips’ holes and a drawing"],
           "removal": {"after": [], "out": [0, 0, 0.25], "how": "Pull it off its clips, from the window’s edge down.", "source": "catalog-drawings"}
@@ -2203,7 +2377,9 @@
           "part_number": {"value": "67847-47020-C0", "source": "catalog"},
           "catalog_groups": ["67847", "67848"],
           "nodes": ["tailgate-lining-lid-left", "tailgate-lining-lid-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "tailgate-lining"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "tailgate-grip",
@@ -2215,6 +2391,7 @@
           "part_number": {"value": "74811-13010-C2", "source": "catalog"},
           "catalog_groups": ["74811B"],
           "nodes": ["tailgate-grip"],
+          "place": {"basis": "guess"},
           "accuracy": "rough",
           "missing": ["Its place: in the middle by eye. The drawing has it nearer to one side"]
         },
@@ -2228,7 +2405,9 @@
           "part_number": {"value": "67939-47010-B0", "source": "catalog"},
           "catalog_groups": ["67939B"],
           "nodes": ["tailgate-garnish-top"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "tailgate-panel"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "tailgate-garnish-side",
@@ -2240,7 +2419,9 @@
           "part_number": {"value": "67938-47051-B0", "source": "catalog"},
           "catalog_groups": ["67937B", "67938A"],
           "nodes": ["tailgate-garnish-side-left", "tailgate-garnish-side-right"],
-          "accuracy": "rough"
+          "place": {"basis": "neighbor", "to": "tailgate-panel"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "tailgate-lining-clip",
@@ -2267,6 +2448,7 @@
             "tailgate-lining-clip-13",
             "tailgate-lining-clip-14"
           ],
+          "place": {"basis": "neighbor", "to": "tailgate-panel"},
           "accuracy": "sized"
         },
         {
@@ -2279,6 +2461,7 @@
           "part_number": {"value": "75573-47100", "source": "catalog"},
           "catalog_groups": ["75573G", "75574C"],
           "nodes": ["rear-window-side-molding-left", "rear-window-side-molding-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -2292,6 +2475,7 @@
           "part_number": {"value": "75575-47040", "source": "catalog"},
           "catalog_groups": ["75575D"],
           "nodes": ["rear-window-low-molding"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -2305,6 +2489,7 @@
           "part_number": {"value": "64818-47070", "source": "catalog"},
           "catalog_groups": ["64818C", "64819"],
           "nodes": ["rear-window-spacer-1", "rear-window-spacer-2", "rear-window-spacer-3", "rear-window-spacer-4"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -2318,6 +2503,7 @@
           "part_number": {"value": "67754-47010-C0", "source": "catalog"},
           "catalog_groups": ["67754A"],
           "nodes": ["tailgate-hole-cover-left", "tailgate-hole-cover-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -2331,6 +2517,7 @@
           "part_number": {"value": "68838-32010", "source": "catalog"},
           "catalog_groups": ["68838"],
           "nodes": ["tailgate-hinge-pad-left", "tailgate-hinge-pad-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },
@@ -2344,6 +2531,7 @@
           "part_number": {"value": "90950-06125", "source": "catalog"},
           "catalog_groups": ["67395"],
           "nodes": ["tailgate-guard-left", "tailgate-guard-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         }
@@ -2376,7 +2564,9 @@
             }
           ],
           "nodes": ["mirror-left", "mirror-right"],
-          "accuracy": "rough"
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "door-mirror-foot",
@@ -2386,7 +2576,9 @@
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
           "nodes": ["mirror-foot-left", "mirror-foot-right"],
-          "accuracy": "rough"
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "door-mirror-cover",
@@ -2398,7 +2590,9 @@
           "part_number": {"value": "87945-74010-C2", "source": "catalog"},
           "catalog_groups": ["87915", "87945"],
           "nodes": ["mirror-housing-left", "mirror-housing-right"],
-          "accuracy": "rough"
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "door-mirror-glass",
@@ -2418,7 +2612,9 @@
             }
           ],
           "nodes": ["mirror-glass-left", "mirror-glass-right"],
-          "accuracy": "rough"
+          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "mirror-fold-motor",
@@ -2430,6 +2626,7 @@
           "part_number": {"value": "87946-47160", "source": "catalog"},
           "catalog_groups": ["87946", "87966"],
           "nodes": ["mirror-fold-motor-left", "mirror-fold-motor-right"],
+          "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         }

@@ -75,7 +75,7 @@ func runStatus(args []string) error {
 		return err
 	}
 	borrowed.Lend(list)
-	count := borrowed.Count()
+	count := borrowed.Count(list)
 	count.Placed = list.Status(groups, made).Modeled.Count - status.Modeled.Count
 	if *asJSON {
 		enc := json.NewEncoder(os.Stdout)
