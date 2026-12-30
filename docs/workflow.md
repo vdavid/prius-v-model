@@ -52,6 +52,8 @@ Bolts, nuts, clips, and seals may already have a shape: `go run ./cmd/factory sh
 - **Grade by what's drawn, and not by what's in the list**: a published free length doesn't make a built-in spring `sized`, and a box's size isn't the part's.
 - **An owner's photo of the bay places what no other source does.** Fit its camera to ten things that the model has (ten lines of least squares, or `photos.mjs`), then read a place where the line of sight meets a known height. A thing of known length gives the height, too: the fuel rail did. Phones use very wide lenses up close, so leave the lens free.
 - **A photo of a part with its neighbors still on it** beats a loose one: a used transaxle with both mounts settled their height and distance in one look.
+- **Two things want the same place? Look for the one that nobody measured.** The brake pump was a guess of ± 150 mm, and stood where eight photos have the drive motor's cable. A recall's instructions had drawings of the pump in place.
+- **Photos of a loose part place its neighbors**: fit it by what's known on it (the manifold by its ports, the transaxle by its bolts), and everything else on it follows. A good sign is something that the fit wasn't told: the throttle's nozzle stands in the gap between two pipes.
 - **`unknown` is a result.** Write why, so nobody looks in the same place twice.
 - **The catalog's "2017-12" is only its label**: it has changes up to 2021.
 - **`applies` is worked out, not printed**: from months, conditions, and notes, in `internal/catalog/applies.go`. If a kind of note turns up often, teach it there.

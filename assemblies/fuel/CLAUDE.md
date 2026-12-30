@@ -9,6 +9,7 @@ Tank with pump, level sender, and vapor canister inside, bands, heat shield, fil
 ## How sure it is
 
 - **The tank's outline: ± 15 mm.** Used Prius Plus tanks and the American one have the same, and the same heat shield number.
+- **Fuel and vapor run through it** (`node blender/leaks.mjs fuel fuel-vapor`): from the neck into the tank, through the pump and its filter to all four injectors, and from the canister to the manifold. The lines' middles go into `ways.json` for that. The way inside of pump, filter, lid, and canister is plausible, not known.
 - **The tank's height isn't settled.** 173 mm is chosen so that it holds the published 45 l and 15% of air, so the volume proves nothing. A fit of three photos (`photos.mjs`) says 235 ± 28. Likely both are half right: a taller tank that's hollowed out more than ours. One measured number would settle it.
 - **The canister is likely inside the tank**, under the pump's lid. The catalog has no canister of its own for Europe, but a hose called "canister outlet" that starts at that lid. American cars have a big one behind the axle: we left it out.
 - **Bands, line holders, shield clips**: ± 15 mm across and along, from photos. Heights ± 30.

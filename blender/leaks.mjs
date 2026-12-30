@@ -33,6 +33,9 @@ export const down = ([pitch = 0, roll = 0] = []) => { const [p, r] = [pitch, rol
 export async function gridOf(system, voxel = system.voxel) {
 	const { parts } = await scene(system.assemblies, { wants: wanted(system.parts) });
 	const things = whole(parts(system.joints).filter(({ name, material }) => !material.startsWith('fluid-') && !system.without?.includes(name) && !system.ignore?.includes(material)));
+	// The right side of what's in the files only once, on the left.
+	const both = wanted(system.mirrored ?? []);
+	for (const one of things.filter(({ name }) => both(name))) things.push({ ...one, name: `${one.name}@right`, points: Float64Array.from(one.points, (v, k) => (k % 3 ? v : -v)), index: Uint32Array.from(one.index, (_, k) => one.index[k % 3 ? k + (k % 3 === 1 ? 1 : -1) : k]) });
 	const boxes = new Map(things.map((one) => [one.name, bounds(one.points)]));
 	const margin = (system.open ?? 20) + 3 * voxel;
 	const low = [0, 1, 2].map((k) => Math.min(...[...boxes.values()].map(([lo]) => lo[k])) - margin), high = [0, 1, 2].map((k) => Math.max(...[...boxes.values()].map(([, hi]) => hi[k])) + margin);
@@ -76,6 +79,45 @@ function insideOut(points, index) {
 		if (a !== b) { const key = Math.min(a, b) * 4e6 + Math.max(a, b); edges.set(key, (edges.get(key) ?? 0) + (a < b ? 1 : -1)); }
 	}
 	return edges.values().every((sum) => sum === 0);
+}
+
+/** Whether a skin is closed all around: each edge is there once in each direction. */
+const tight = new WeakMap();
+function closedSkin(one) {
+	if (tight.has(one)) return tight.get(one);
+	const { points, index } = one, edges = new Map(), ids = new Map();
+	const id = (i) => { const key = [0, 1, 2].map((k) => Math.round(points[i * 3 + k] * 20)).join(); if (!ids.has(key)) ids.set(key, ids.size); return ids.get(key); };
+	for (let t = 0; t < index.length; t++) {
+		const [a, b] = [id(index[t]), id(index[t % 3 === 2 ? t - 2 : t + 1])];
+		if (a !== b) { const key = Math.min(a, b) * 4e6 + Math.max(a, b); edges.set(key, (edges.get(key) ?? 0) + (a < b ? 1 : -1)); }
+	}
+	tight.set(one, edges.values().every((sum) => sum === 0));
+	return tight.get(one);
+}
+
+/** Whether a place lies in the metal of a part whose skin is closed: by how often a slanted line from there crosses it. */
+function inMetal(things, boxes, at) {
+	const way = [0.0137, 1, 0.0171], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+	return things.some((one) => {
+		const { name, points, index } = one, [lo, hi] = boxes.get(name);
+		if (at.some((v, k) => v < lo[k] || v > hi[k])) return false;
+		let crossed = 0;
+		for (let t = 0; t < index.length; t += 3) {
+			const [i, j, k] = [index[t] * 3, index[t + 1] * 3, index[t + 2] * 3];
+			// Far beside the line: most of them.
+			const reach = Math.max(points[i + 1], points[j + 1], points[k + 1]) - at[1];
+			if (reach < 0) continue;
+			const [x, z] = [at[0] + way[0] * reach, at[2] + way[2] * reach];
+			if (Math.min(points[i], points[j], points[k]) > x || Math.max(points[i], points[j], points[k]) < at[0] || Math.min(points[i + 2], points[j + 2], points[k + 2]) > z || Math.max(points[i + 2], points[j + 2], points[k + 2]) < at[2]) continue;
+			const [p, q, r] = [i, j, k].map((n) => [points[n] - at[0], points[n + 1] - at[1], points[n + 2] - at[2]]);
+			const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+			const [u, w, v] = [dot(way, cross(q, r)), dot(way, cross(r, p)), dot(way, cross(p, q))];
+			if ((u > 0) !== (w > 0) || (w > 0) !== (v > 0)) continue;
+			const n = cross(q.map((c, a) => c - p[a]), r.map((c, a) => c - p[a])), down = dot(n, way);
+			if (down && dot(n, p) / down > 0) crossed += Math.sign(down);
+		}
+		return crossed !== 0 && closedSkin(one);
+	});
 }
 
 /** A finer grid around one place, with skins only: a solid's inside takes more than what's nearby. */
@@ -165,14 +207,17 @@ function slits(grid, things, boxes, rooms, cubes, most = 60, but = new Set()) {
 		}
 		if (!inside.length || !small.flood(inside, marks, 1).some((i) => outside[i])) return null;
 		const hole = small.escape(inside[0], small.clearance(20), outside) ?? small.escape(inside.at(-1), small.clearance(20), outside);
-		return hole && { at: hole.at, wide: hole.wide, between: small.around(hole.at, hole.wide / 2 + 3 * fine).slice(0, 3), spots: [hole.at], slit: true };
+		return hole && { at: hole.at, wide: hole.wide, between: small.around(hole.at, hole.wide / 2 + 3 * fine).slice(0, 3), spots: [hole.at], slit: true, way: [...hole.inside, ...hole.outside].filter((_, k) => !(k % 4)).map((i) => small.middle(i)) };
 	};
 	const fine = Math.min(h / 5, 0.5);
 	for (let n = 0; n < spots.length; n += every) {
-		// Three times, with other cubes: a line can slip through between two triangles that only meet at a point, but hardly ever at the same place again. Twice
-		// wasn't enough: with cubes of 2.4, 2.5, and 2.6 mm, the coolant had slits of 1 mm at seven places, and never the same one again.
+		// Twice, with other cubes: a line can slip through between two triangles that only meet at a point, but hardly ever at the same place again.
+		// And never through a part's metal: then a big cube's middle was on the wrong side of a thin wall. With cubes of 2.4, 2.5,
+		// and 2.6 mm, the coolant had seven such slits of 1 mm, each at another place.
 		const hole = look(spots[Math.floor(n)], fine);
-		if (hole && look(spots[Math.floor(n)].map((v) => v + 0.31), fine * 0.87) && look(spots[Math.floor(n)].map((v) => v - 0.23), fine * 0.79)) found.push(hole);
+		if (!hole || hole.way.some((at) => inMetal(things, boxes, at))) continue;
+		const again = look(spots[Math.floor(n)].map((v) => v + 0.31), fine * 0.87);
+		if (again && !again.way.some((at) => inMetal(things, boxes, at))) found.push({ ...hole, way: undefined });
 	}
 	return { looked: Math.ceil(spots.length / every), of: spots.length, found };
 }
@@ -324,7 +369,7 @@ export async function run(id, { voxel, fill, tilt, mesh = true } = {}) {
 		const { order, away } = flowing(grid, places, system.flow, over);
 		const share = new Map(order.map((i, k) => [i, k / order.length]));
 		flow = { mesh: skin(grid, order), share, away };
-		report.flow = { drains: system.flow.drains ?? [], liters: system.partly ? order.length * grid.h ** 3 / 1e6 : holds.find(({ room }) => room === places[[system.flow.from].flat()[0]].room).liters - above, reached: Object.entries(places).filter(([, { cube }]) => share.has(cube)).map(([name, { cube }]) => ({ name, at: mm(share.get(cube) * 1000) / 1000 })).sort((a, b) => a.at - b.at) };
+		report.flow = { drains: system.flow.drains ?? [], liters: system.partly || system.flow.drains ? order.length * grid.h ** 3 / 1e6 : holds.find(({ room }) => room === places[[system.flow.from].flat()[0]].room).liters - above, reached: Object.entries(places).filter(([, { cube }]) => share.has(cube)).map(([name, { cube }]) => ({ name, at: mm(share.get(cube) * 1000) / 1000 })).sort((a, b) => a.at - b.at) };
 	}
 	report.seconds = [loaded - began, performance.now() - loaded].map((v) => mm(v / 1000));
 	mkdirSync(out, { recursive: true });

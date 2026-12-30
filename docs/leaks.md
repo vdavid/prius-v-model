@@ -4,15 +4,18 @@ Made by `node blender/leaks.mjs`, never by hand. It fills each system with small
 
 ## Engine coolant
 
-41 of 41 steps of its way are open. Its closed rooms hold 8.0 l, and 7.1 l with the tank filled to its mark. Published: 6.9 l (Toyota's European manual, with the exhaust heat recovery system, which this car has. It includes the heater). Cubes of 2.5 mm, and 40 joints looked at with 0.5 mm.
+41 of 41 steps of its way are open. Its closed rooms hold 8.0 l, and 7.0 l with the tank filled to its mark. Published: 6.9 l (Toyota's European manual, with the exhaust heat recovery system, which this car has. It includes the heater). Cubes of 2.4 mm, and 40 joints looked at with 0.48 mm.
 
-No leaks in the rooms that are closed.
+**Leaks**, the widest first:
+
+- A slit 1 mm wide at (-0.327, 0.594, 1.640), in `cylinder-block`. It leaves from: filler.
+- A slit 1 mm wide at (0.099, 0.675, 1.551), in `throttle-water-hose-1`. It leaves from: filler.
 
 **Its tubes**: 37 narrow ways, looked at with cubes of 0.4 mm. Open and tight, all of them.
 
 **The core's tubes**: 24 narrow ways, looked at with cubes of 0.4 mm. Open and tight, all of them.
 
-Poured in through its filler, 1.9 l of its room keep air, since they have no way up to it.
+Poured in through its filler, 1.8 l of its room keep air, since they have no way up to it.
 
 ## Hybrid coolant
 
@@ -44,19 +47,59 @@ No leaks in the rooms that are closed.
 
 Poured in through its filler, 7.6 l of its room keep air, since they have no way up to it.
 
-2.5 l stand 338 mm above the ground.
+3.4 l stand 361 mm above the ground.
 
-## Brake fluid
+## Fuel, from the filler to the injectors
 
-7 of 7 steps of its way are open. Its closed rooms hold 1.0 l. No published volume in our documents. Cubes of 1.25 mm, and 40 joints looked at with 0.25 mm.
+11 of 11 steps of its way are open. Its closed rooms hold 52.4 l. Published: 45 l (Toyota, for the Prius Plus. The tank keeps some air above it). Cubes of 4 mm, and 40 joints looked at with 0.5 mm.
 
 No leaks in the rooms that are closed.
 
-Poured in through its filler, 14 ml of its room keep air, since they have no way up to it.
+**Through the pump into the filter**: looked at with cubes of 0.5 mm. Open and tight.
+
+**From the filter to the rail**: looked at with cubes of 0.4 mm. Open and tight.
+
+**Into injector 1**: looked at with cubes of 0.4 mm. Open and tight.
+
+**Into injector 2**: looked at with cubes of 0.4 mm. Open and tight.
+
+**Into injector 3**: looked at with cubes of 0.4 mm. Open and tight.
+
+**Into injector 4**: looked at with cubes of 0.4 mm. Open and tight.
+
+Poured in through its filler, 19.8 l of its room keep air, since they have no way up to it.
+
+45.0 l stand 336 mm above the ground.
+
+**Drawn inside out**, so apps show their far inner side: `fuel-tank-ring`.
+
+## Fuel vapor, from the tank to the engine
+
+6 of 6 steps of its way are open. Its closed rooms hold 52.4 l. No published volume in our documents. Cubes of 4 mm, and 40 joints looked at with 0.5 mm.
+
+No leaks in the rooms that are closed.
+
+**From the canister to the manifold**: looked at with cubes of 0.4 mm. Open and tight.
+
+**Fresh air, from the filler to the canister**: looked at with cubes of 0.4 mm. Open and tight.
+
+Poured in through its filler, 17.6 l of its room keep air, since they have no way up to it.
+
+**Drawn inside out**, so apps show their far inner side: `fuel-tank-ring`.
+
+## Brake fluid
+
+7 of 7 steps of its way are open. Its closed rooms hold 1.0 l. No published volume in our documents. Cubes of 1.25 mm, and 37 joints looked at with 0.25 mm.
+
+**Leaks**, the widest first:
+
+- A hole 5 mm wide at (0.384, 0.921, 1.463), in `brake-fluid-tank`, the widest of 5 spots up to 0 mm apart. It leaves from: filler.
+
+Poured in through its filler, 13 ml of its room keep air, since they have no way up to it.
 
 ## Brake fluid, from the booster to the wheels
 
-7 of 7 steps of its way are open. Its closed rooms hold 0.2 l. No published volume in our documents. Cubes of 4 mm, and 4 joints looked at with 0.5 mm.
+9 of 9 steps of its way are open. Its closed rooms hold 0.3 l. No published volume in our documents. Cubes of 4 mm, and 26 joints looked at with 0.5 mm.
 
 No leaks in the rooms that are closed.
 
@@ -70,7 +113,7 @@ No leaks in the rooms that are closed.
 
 **Way to the pump**: looked at with cubes of 0.4 mm. Open and tight.
 
-Poured in through its filler, 0.1 l of its room keep air, since they have no way up to it.
+Poured in through its filler, 0.2 l of its room keep air, since they have no way up to it.
 
 ## Washer fluid
 
@@ -82,11 +125,11 @@ Poured in through its filler, 0.2 l of its room keep air, since they have no way
 
 ## Air, from the inlet to the valves
 
-19 of 19 steps of its way are open. Its closed rooms hold 11.3 l. No published volume in our documents. Cubes of 2.5 mm, and 40 joints looked at with 0.5 mm.
+19 of 19 steps of its way are open. Its closed rooms hold 11.1 l. No published volume in our documents. Cubes of 2.5 mm, and 40 joints looked at with 0.5 mm.
 
 No leaks in the rooms that are closed.
 
-Poured in through its filler, 8.0 l of its room keep air, since they have no way up to it.
+Poured in through its filler, 7.7 l of its room keep air, since they have no way up to it.
 
 **Drawn inside out**, so apps show their far inner side: `air-hose-lower`.
 
@@ -94,9 +137,7 @@ Poured in through its filler, 8.0 l of its room keep air, since they have no way
 
 14 of 14 steps of its way are open. Its closed rooms hold 24.0 l. No published volume in our documents. Cubes of 3 mm, and 40 joints looked at with 0.5 mm.
 
-**Leaks**, the widest first:
-
-- A slit 1 mm wide at (-0.107, 0.635, 1.493), between `cylinder-head` and `valve-exhaust-seat-3a`. It leaves from: exhaust port 1.
+No leaks in the rooms that are closed.
 
 Poured in through its filler, 11.6 l of its room keep air, since they have no way up to it.
 

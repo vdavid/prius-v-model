@@ -6,6 +6,7 @@ the engine, and what unlocks the lid.
 
 In the car's millimeters: x to its left, y up from the ground, z to the front from between the axles. The tank's shape is in tank.py.
 """
+import json
 import math
 import os
 import sys
@@ -19,8 +20,8 @@ sys.path.insert(0, os.path.join(HERE, '../../blender'))
 import bay  # noqa: E402
 import field  # noqa: E402
 import tank  # noqa: E402
-from bay import bolts, clamps, drum, hose, inside_out, part, pillow, plug, screwed, stack, toward  # noqa: E402
-from kit import Geo, begin, box, circle, fastener, fillet, finish, lathe, loft, node, rect, revolve, size, slab, spline, tube  # noqa: E402
+from bay import bolts, clamps, drum, hose, inside_out, neck, part, pillow, plug, rod, screwed, stack, toward, vessel  # noqa: E402
+from kit import Geo, begin, box, carve, circle, fastener, fillet, finish, lathe, loft, node, rect, revolve, shrink, size, slab, spline, tube  # noqa: E402
 
 V = Vector
 UP = (0, 1, 0)
@@ -44,9 +45,14 @@ BREATHER = size([(318, 393, -1120), (322, 400, -1185), (327, 402, -1262), (355, 
 THIN = size([(287, 419, -1100), (291, 417, -1185), (298, 409, -1262), (326, 409, -1420), (366, 420, -1590), (424, 508, -1702), (500, 640, -1716), (596, 790, -1694), (700, 902, -1656), (768, 926, -1590)], 'guessed')
 NECK = V((770, 874, -1609))
 OUT = V((0.965, 0.262, 0)).normalized()
+# The three pipe ends on the pump's lid: from the pump's middle to the left and to the front, their way, and their radius outside and inside.
+_y = TOP + 13 + 16
+PORTS = {'fuel': ((9, 11), V((1, 0, 0.6)).normalized(), 3.6, 2.2), 'vapor': ((12, -10), V((1, 0, 0.05)).normalized(), 4.1, 2.6), 'air': ((-10, -30), V((0.5, 0, -1)).normalized(), 4.0, 2.6)}
+_from = lambda name, d: V((PX + PORTS[name][0][0], _y, PZ + PORTS[name][0][1])) + PORTS[name][1] * d
+PORT_FUEL, PORT_VAPOR = [tuple(_from('fuel', d)) for d in (14, 46)], [tuple(_from('vapor', d)) for d in (14, 54)]
 # Both lines: left, up, front. The straight middle and its three holders are in NHTSA's photos (± 12). What's before and behind follows Toyota's drawing.
-MAIN = size([(-14, 397, -625), (31, 392, -570), (90, 384, -560), (300, 382, -560), (440, 366, -556), (489, 330, -482), (468, 280, -446), (392, 240, -392), (326, 233, -330), (326, 233, -180), (324, 233, 200), (322, 233, 676), (322, 236, 850), (326, 258, 940), (326, 280, 1040), (322, 336, 1126), (312, 560, 1132), (252, 640, 1142)], 'measured')
-VAPOR = size([(16, 397, -668), (60, 392, -652), (150, 386, -640), (330, 385, -622), (471, 364, -590), (540, 300, -486), (470, 246, -416), (398, 233, -372), (338, 233, -318), (338, 233, -180), (336, 233, 200), (334, 233, 676), (334, 236, 850), (338, 258, 940), (338, 280, 1040), (334, 336, 1126), (330, 560, 1132), (352, 650, 1142)], 'measured')
+MAIN = size([*PORT_FUEL, (90, 384, -560), (300, 382, -560), (440, 366, -556), (489, 330, -482), (468, 280, -446), (392, 240, -392), (326, 233, -330), (326, 233, -180), (324, 233, 200), (322, 233, 676), (322, 236, 850), (326, 258, 940), (326, 280, 1040), (322, 336, 1126), (312, 560, 1132), (252, 640, 1142)], 'measured')
+VAPOR = size([*PORT_VAPOR, (150, 386, -640), (330, 385, -622), (471, 364, -590), (540, 300, -486), (470, 246, -416), (398, 233, -372), (338, 233, -318), (338, 233, -180), (336, 233, 200), (334, 233, 676), (334, 236, 850), (338, 258, 940), (338, 280, 1040), (334, 336, 1126), (330, 560, 1132), (352, 650, 1142)], 'measured')
 CLIPS = size([850, 676, 202, -181, -300], 'measured', 'the middle three: ± 15')
 SHIELD = size([(24, -397), (20, -485), (-35, -574), (-60, -712), (-50, -828), (0, -862), (12, -978), (-214, -978), (-212, -861), (-208, -684), (-240, -636), (-252, -588), (-236, -493), (-238, -384)], 'measured', 'the heat shield, in two photos: ± 12')
 PUSH = size([(-29, -496), (-231, -562), (-179, -855), (-36, -890)], 'measured', 'its four clips, near and far view together: ± 12')
@@ -65,28 +71,49 @@ def ring_at(p, way=UP):
 # ---------------------------------------------------------------- Tank
 
 
-def shell():
-    """Both halves of the molding, with its inner faces, so that one can look in through the opening."""
+def between(line, under, over, step, rim):
+    """A closed body between two heights over an outline."""
+    points, faces = field.mesh(line, (), step, rim)
+    n, m = len(points), len(line)
+    a, b = under(points), over(points)
     g = Geo()
-    m = 'plastic-tank' if False else DARK
-    hole = field.disc(PX, PZ, HOLE, 40)
-    points, faces = field.mesh(tank.LINE, [hole], 4.5, (1, 3, 6, 11, 18, 27, 38, 52, 66, 84, 104))
-    field.lay(g, m, points, faces, high)
-    whole, all_ = field.mesh(tank.LINE, (), 4.5, (1, 3, 6, 11, 18, 27, 38, 52, 66, 84, 104))
-    field.lay(g, m, whole, all_, low, False)
+    verts = [V((x, y, z)) for (x, z), y in zip(points, a)] + [V((x, y, z)) for (x, z), y in zip(points, b)]
+    skin = [[int(v) for v in f] for f in faces] + [[int(v) + n for v in f][::-1] for f in faces]
+    side = [[k, (k + 1) % m, (k + 1) % m + n, k + n] for k in range(m)]
+    # Which way around: the side's first edge has to run against the skin's.
+    has_ = {(f[k], f[(k + 1) % 3]) for f in skin[:len(faces)] for k in range(3)}
+    if (0, 1) in has_:
+        side = [f[::-1] for f in side]
+    g.add(verts, [*skin, *side], DARK, sharp=50)
+    return g
+
+
+def shell():
+    """The blow-molded tank: a hollow body with a wall, open at the pump, at the filler's stub, and at the breather's valve."""
+    g = Geo()
     w = tank.WALL
-    middle = lambda p: (high(p) + low(p)) / 2
-    field.lay(g, m, points, faces, lambda p: np.maximum(high(p) - w, middle(p)), False)
-    field.lay(g, m, whole, all_, lambda p: np.minimum(low(p) + w, middle(p)), True)
-    # The threaded collar, the seam's flat edge, the filler's stub, and the valve for the breather.
+    rim = (1, 3, 6, 11, 18, 27, 38, 52, 66, 84, 104)
+    inner = np.array([[p.x, p.y] for p in shrink([V(p) for p in tank.LINE], w)])
+    outside = between(tank.LINE, low, high, 6, rim)
+    # On its slopes, a wall straight down would be too thin: so the room keeps away from what's around, too.
+    around = [np.array([w * math.cos(t), w * math.sin(t)]) for t in (math.pi * k / 4 for k in range(8))]
+    floor_ = lambda p: np.maximum(low(p) + w, np.max([low(p + d) for d in around], 0) + w * 0.6)
+    roof = lambda p: np.minimum(high(p) - w, np.min([high(p + d) for d in around], 0) - w * 0.6)
+    middle = lambda p: (floor_(p) + roof(p)) / 2
+    room = between(inner, lambda p: np.minimum(floor_(p), middle(p) - 0.5), lambda p: np.maximum(roof(p), middle(p) + 0.5), 6, (3, 8, 15, 25, 40, 60, 85))
+    up = toward((PX, 0, PZ), UP)
     y = at_high(PX + HOLE + 1, PZ)
-    rows = [(HOLE, y - 6), (HOLE + 7, y - 6), *[(HOLE + 7 + (1.6 if k % 2 else 0), y + 1 + k * 1.7) for k in range(9)], (HOLE + 6, TOP + 11), (HOLE, TOP + 11)]
-    revolve(g, m, rows, toward((PX, 0, PZ), UP), 64)
-    way = STUB[1] - STUB[0]
-    revolve(g, 'plastic-gray', [(18, -14), (36, -14), (36, 2), (30, 5), (21, 8), (21, 40), (22.5, 43), (21, 47), (18, 47)], toward(STUB[0], way), 32)
+    collar = [(0, y - 20), (HOLE + 7, y - 20), *[(HOLE + 7 + (1.6 if k % 2 else 0), y + 1 + k * 1.7) for k in range(9)], (HOLE + 6, TOP + 11), (0, TOP + 11)]
+    way = (STUB[1] - STUB[0]).normalized()
+    stub = [(0, -14), (36, -14), (36, 2), (30, 5), (21, 8), (21, 40), (22.5, 43), (21, 47), (0, 47)]
     x, z = tank.VENT
-    lathe(g, 'plastic-gray', [(27, at_high(x, z) - 3), (27, at_high(x, z) + 3), (17, at_high(x, z) + 6), (17, TOP + 7), (14, TOP + 9)], toward((x, 0, z), UP), 28)
-    drum(g, 'plastic-gray', (x, TOP + 1, z - 8), (0.1, 0.05, -1), 9, 26)
+    top = at_high(x, z)
+    valve = [(0, top - 12), (27, top - 12), (27, top + 3), (17, top + 6), (17, TOP + 7), (14, TOP + 9), (0, TOP + 9)]
+    out = V((0.1, 0.05, -1)).normalized()
+    pipe = V((x, TOP + 1, z)) + out * 6
+    vessel(g, DARK, [outside, revolve(Geo(), DARK, collar, up, 64), revolve(Geo(), DARK, stub, toward(STUB[0], way), 32), revolve(Geo(), DARK, valve, toward((x, 0, z), UP), 28)],
+           [room, revolve(Geo(), DARK, [(0, y - 30), (HOLE, y - 30), (HOLE, TOP + 12), (0, TOP + 12)], up, 64), revolve(Geo(), DARK, [(0, -46), (18, -46), (18, 48), (0, 48)], toward(STUB[0], way), 32),
+            revolve(Geo(), DARK, [(0, top - 20), (11, top - 20), (11, TOP + 5), (0, TOP + 5)], toward((x, 0, z), UP), 24)], [neck(pipe, out, 14, 10, 30, 0.8, inward=2)])
     return g
 
 
@@ -95,7 +122,7 @@ def breather():
     g = Geo()
     x, z = tank.VENT
     line = [(x + 1, TOP + 2, z - 26), (x + 6, TOP + 3, z - 90), (60, TOP + 6, -1000), (150, TOP + 14, -1052), (232, 388, -1084), (268, 391, -1097)]
-    hose(g, line, 17, 2, DARK, 6, 16, ridge=1.8, pitch=5)
+    hose(g, line, 19, 2.9, DARK, 6, 16, ridge=1.8, pitch=5)
     hose(g, [(258, 390, -1093), (290, 392, -1106), (330, 393, -1125)], 24, 3, 'plastic-orange' if False else RUBBER)
     return g
 
@@ -160,16 +187,26 @@ def lock_ring():
     return g
 
 
+def port(name, r, low_):
+    """A bore or a bar from `low_` up through one of the lid's pipe ends and out along it."""
+    p = _from(name, 0)
+    return [rod([V((p.x, low_, p.z)), V((p.x, p.y - 3, p.z))], 2 * r, 5, 16, 3), rod([p - PORTS[name][1] * 2, p + PORTS[name][1] * 29], 2 * r, 5, 16, 1.5)]
+
+
 def plate():
     """The lid of the opening, with three pipe ends and the plug, and the two halves of a frame below it."""
     g = Geo()
     f = toward((PX, 0, PZ), UP, (1, 0, 0))
-    revolve(g, DARK, [(0, FLANGE), (HOLE + 1.5, FLANGE), (HOLE + 1.5, FLANGE + 2.5), (HOLE - 5, FLANGE + 2.6), (HOLE - 6, FLANGE + 6), (0, FLANGE + 6)], f, 56)
-    y = FLANGE + 16
-    for spot, way, r in (((-14 - PX - 14, 11), (1, 0, 0.6), 4), ((12, -10), (1, 0, 0.05), 4), ((-10, -30), (0.5, 0, -1), 5)):
-        p = V((PX + spot[0], y, PZ + spot[1]))
-        drum(g, DARK, p - V((0, 12, 0)), UP, r + 4, 18)
-        drum(g, DARK, p, way, r, 30)
+    disc = revolve(Geo(), DARK, [(0, FLANGE), (HOLE + 1.5, FLANGE), (HOLE + 1.5, FLANGE + 2.5), (HOLE - 5, FLANGE + 2.6), (HOLE - 6, FLANGE + 6.4), (0, FLANGE + 6.4)], f, 56)
+    solids, bores = [disc], []
+    for name, (_, way, r, inside) in PORTS.items():
+        p = _from(name, 0)
+        solids += [revolve(Geo(), DARK, [(0, -11), (r + 4, -11), (r + 4, 6), (0, 6)], toward(p, UP), 24), revolve(Geo(), DARK, [(0, 0), (r, 0), (r, 30), (0, 30)], toward(p, way), 24)]
+        bores += port(name, inside, FLANGE + 5 if name == 'fuel' else FLANGE - 2)
+    # The fuel comes up in the middle, out of the filter, and goes over to its pipe end inside the lid.
+    p = _from('fuel', 0)
+    bores += [rod([V((PX, FLANGE, PZ)), V((PX, FLANGE + 3, PZ))], 4.6, 2, 16, 1), rod([V((PX, FLANGE + 3, PZ)), V((p.x, FLANGE + 3, p.z))], 4.4, 4, 16, 1.5)]
+    carve(g, DARK, solids, bores)
     plug(g, (PX - 22, FLANGE + 6, PZ + 22), UP, (0, 0, 1), 26, 14, 16)
     for t in (-0.8, 0.4, 1.1):
         c, s = math.cos(t), math.sin(t)
@@ -178,10 +215,18 @@ def plate():
 
 
 def canister():
-    """The chamber with activated carbon, a crescent around the filter. The catalog's drawing shows it as a ribbed drum under the lid."""
+    """The chamber with activated carbon: a crescent around the filter, and a flat room under the lid that both of its pipe ends come down into. The catalog's drawing shows it as a ribbed drum under the lid."""
     g = Geo()
     f = toward((PX, 0, PZ), UP, (1, 0, 0))
-    revolve(g, DARK, [(IN['filter'] + 4, 306), (56, 306), (56, FLANGE - 8), (IN['filter'] + 4, FLANGE - 8)], f, 40, 95, 285)
+    r0, r1, y0, y1 = IN['filter'] + 4, 56, 306, FLANGE - 8
+    crescent = lambda by, a, b, up_: loft(Geo(), DARK, [[f @ V((r * math.cos(t), r * math.sin(t), y)) for r, y in ((r0 + by, y0 + by), (r1 - by, y0 + by), (r1 - by, up_), (r0 + by, up_))] for t in [math.radians(a + (b - a) * k / 40) for k in range(41)]])
+    flat_ = lambda by: revolve(Geo(), DARK, [(11 + by, 356 + by), (47 - by, 356 + by), (47 - by, y1 - by), (11 + by, y1 - by)], f, 48)
+    pipes = [revolve(Geo(), DARK, [(0, y1 - 4), (PORTS[one][3] + 1.8, y1 - 4), (PORTS[one][3] + 1.8, FLANGE + 0.6), (0, FLANGE + 0.6)], toward((_from(one, 0).x, 0, _from(one, 0).z), UP), 20) for one in ('vapor', 'air')]
+    bores = [revolve(Geo(), DARK, [(0, y1 - 6), (PORTS[one][3], y1 - 6), (PORTS[one][3], FLANGE + 2), (0, FLANGE + 2)], toward((_from(one, 0).x, 0, _from(one, 0).z), UP), 20) for one in ('vapor', 'air')]
+    # The tank's vapor comes in below.
+    t = math.radians(190)
+    spot = f @ V(((r0 + r1) / 2 * math.cos(t), (r0 + r1) / 2 * math.sin(t), 0))
+    carve(g, DARK, [crescent(0, 95, 285, y1 - 1), flat_(0), *pipes], [crescent(1.6, 98, 282, y1 - 3), flat_(1.6), *bores, revolve(Geo(), DARK, [(0, y0 - 2), (4.4, y0 - 2), (4.4, y0 + 4), (0, y0 + 4)], toward((spot.x, 0, spot.z), UP), 18)])
     for t in range(100, 285, 14):
         a = math.radians(t)
         p = f @ V((56 * math.cos(a), 56 * math.sin(a), 0))
@@ -190,19 +235,25 @@ def canister():
 
 
 def filter_():
+    """A round box with folded paper in it. The fuel comes in from the pump below, and leaves through the middle of the lid."""
     r = IN['filter']
     f = toward((PX, 0, PZ), UP)
-    g = lathe(Geo(), WHITE, [(0.01, 262), (r - 4, 262), (r, 266), (r, 340), (r + 1.5, 342), (r + 1.5, 350), (r - 3, 354), (0.01, 354)], f, 40)
-    return drum(g, WHITE, (PX, 353, PZ), UP, 7, FLANGE - 354)
+    solids = [revolve(Geo(), WHITE, [(0, 262), (r - 4, 262), (r, 266), (r, 340), (r + 1.5, 342), (r + 1.5, 350), (r - 3, 354), (0, 354)], f, 40), revolve(Geo(), WHITE, [(0, 350), (7, 350), (7, FLANGE + 0.5), (0, FLANGE + 0.5)], f, 24)]
+    g = carve(Geo(), WHITE, solids, [revolve(Geo(), WHITE, [(0, 264.4), (r - 5, 264.4), (r - 2.4, 267), (r - 2.4, 349), (r - 5, 351.6), (0, 351.6)], f, 40), revolve(Geo(), WHITE, [(0, 258), (4.8, 258), (4.8, 266), (0, 266)], f, 24), revolve(Geo(), WHITE, [(0, 350), (2.6, 350), (2.6, FLANGE + 2), (0, FLANGE + 2)], f, 20)])
+    # The paper, in folds.
+    folds = [V((q * math.cos(math.pi * k / 24), q * math.sin(math.pi * k / 24))) for k in range(48) for q in ((r - 5,) if k % 2 else (r - 16,))]
+    slab(g, 'paper-filter', folds, 74, f @ Matrix.Translation((0, 0, 270)), [circle(0, 0, r - 18, 32)], 0.1)
+    return g
 
 
 def pump():
-    p = V((PX, 0, PZ))
-    f = toward(p, UP)
-    g = lathe(Geo(), 'steel-bare', [(0.01, 220), (17, 220), (19, 222), (19, 246), (17, 248), (0.01, 248)], f, 36)
-    lathe(g, DARK, [(0.01, 247), (17, 247), (17, 252), (9, 253), (5, 254), (5, 259), (0.01, 259)], f, 28)
+    """The electric pump, with a way through its middle: past its wheel and its motor, as such pumps have it."""
+    f = toward((PX, 0, PZ), UP)
+    bore = lambda: revolve(Geo(), DARK, [(0, 200), (3, 200), (3, 275), (0, 275)], f, 20)
+    g = carve(Geo(), 'steel-bare', [revolve(Geo(), 'steel-bare', [(0, 220), (17, 220), (19, 222), (19, 246), (17, 248), (0, 248)], f, 36)], [bore()])
+    carve(g, DARK, [revolve(Geo(), DARK, [(0, 247), (17, 247), (17, 252), (9, 253), (5, 254), (5, 268), (0, 268)], f, 28)], [bore()])
     pillow(g, 'paper-filter', toward((PX, 214.5, PZ), UP), rect(-30, 30, -22, 22, 14), 0, 5, 2, 2)
-    return drum(g, DARK, (PX, 218.5, PZ), UP, 10, 3)
+    return carve(g, DARK, [revolve(Geo(), DARK, [(0, 218.5), (10, 218.5), (10, 221.5), (0, 221.5)], f, 24)], [bore()])
 
 
 def cup():
@@ -239,11 +290,18 @@ def regulator():
 # ---------------------------------------------------------------- Filler
 
 
+# On the neck's upper side: where the breather's thick pipe ends in it, and the stub for the thin one.
+_over = (V((0, 1, 0)) - OUT * OUT.y).normalized()
+THIN_IN = NECK - OUT * 4 + _over * 19 + V((0, 0, 6))  # below the cap
+
+
 def filler_pipe():
+    """Steel: the pipe with its wide neck, and the breather beside it, which ends in the neck."""
     g = Geo()
-    hose(g, PIPE, 38, 1.4, 'paint-black', 8, 28)
-    revolve(g, 'paint-black', [(17.6, -3), (19, -3), (27, 6), (31, 9), (31, 17), (33, 17.5), (33, 20), (25, 20), (25, 10), (17.6, 0)], toward(NECK, OUT), 40)
-    hose(g, BREATHER, 19, 1.2, 'paint-black', 8, 18)
+    f = toward(NECK, OUT)
+    air = [*[V(p) for p in BREATHER[:-1]], V(BREATHER[-1]).lerp(NECK, 0.12), NECK + OUT * 7 + _over * 12]
+    vessel(g, 'paint-black', [rod([V(p) for p in PIPE], 38, 8, 28), rod(air, 19, 8, 20), revolve(Geo(), DARK, [(0, -14), (20, -14), (20, -3), (27, 6), (31, 9), (31, 17), (33, 17.5), (33, 20), (0, 20)], f, 40)],
+           [rod([V(p) for p in PIPE], 35.2, 8, 28, 2), rod(air, 16.6, 8, 20, 1), revolve(Geo(), DARK, [(0, -8), (17.6, -8), (17.6, 0), (25, 9), (25, 21), (0, 21)], f, 40)], [neck(THIN_IN, _over, 6.6, 4.4, 22, 0.5, inward=4, deep=8)])
     for k in (2, 4, 7):
         a, b = V(PIPE[k]), V(BREATHER[k])
         box(g, 'steel-bare', *sorted((a.x - 8, b.x + 8)), min(a.y, b.y) - 1, min(a.y, b.y) + 1, a.z - 8, a.z + 8, 0.3)
@@ -318,6 +376,24 @@ def build():
         draw()
 
 
+def joined(points, k, into=0.0):
+    """A line cut in two at its k-th point, both straight there. The second one starts `into` mm inside the first."""
+    p, d = V(points[k]), (V(points[k + 1]) - V(points[k - 1])).normalized()
+    return [*points[:k], p - d * 26, p - d * 10, p], [p - d * into, p + d * 10, p + d * 24, *points[k + 1:]]
+
+
+def vapor_line():
+    return joined(VAPOR, 6, 14)[1]
+
+
+def fresh_line():
+    return [_from('air', 13), _from('air', 24), _from('air', 40), V((0, TOP + 30, -760)), V((60, TOP + 32, -900)), V((190, TOP + 38, -1010)), V((262, 414, -1062)), V((287, 419, -1100)), V((291, 418.5, -1118))]
+
+
+def thin_line():
+    return [*[V(p) for p in THIN[:-2]], THIN_IN + _over * 40 + V((-34, 0, -10)), THIN_IN + _over * 34 + V((-8, 0, -2)), THIN_IN + _over * 18, THIN_IN + _over * 7]
+
+
 def draw():
     root = 'fuel'
     node(root)
@@ -338,7 +414,7 @@ def draw():
         part(f'fuel-tank-shield-clip-{k}', root, (x, float(height(np.array([[x, z]]))[0]), z), push_nut((x, float(height(np.array([[x, z]]))[0]) - 0.6, z)), moves=True, out=[0, -0.24, 0])
     # The pump and all that comes out with it.
     screwed('fuel-tank-ring', root, RING, UP, lock_ring(), out=[0, 0.34, 0])
-    part('fuel-tank-gasket', root, (PX, FLANGE - 2, PZ), revolve(Geo(), RUBBER, [(HOLE - 1, FLANGE - 2), (HOLE + 6, FLANGE - 2), (HOLE + 6, FLANGE - 0.1), (HOLE - 1, FLANGE - 0.1)], toward((PX, 0, PZ), UP), 48), out=[0, 0.1, 0])
+    part('fuel-tank-gasket', root, (PX, FLANGE - 2, PZ), revolve(Geo(), RUBBER, [(HOLE - 1, FLANGE - 2.4), (HOLE + 6, FLANGE - 2.4), (HOLE + 6, FLANGE + 0.3), (HOLE - 1, FLANGE + 0.3)], toward((PX, 0, PZ), UP), 48), out=[0, 0.1, 0])
     part('fuel-pump-plate', root, (PX, FLANGE, PZ), plate(), moves=True, out=[0, 0.3, 0])
     on = 'fuel-pump-plate'
     part('fuel-canister', on, (PX, 340, PZ), canister(), out=[-0.09, 0, 0])
@@ -356,19 +432,21 @@ def draw():
     tube(harness, 'wire-brown', [(PX + 20, FLANGE - 1, PZ - 47), (PX + 41, 335, PZ - 35), (PX + 30, 285, PZ - 33), (PX + 27, 254, PZ - 29), (PX + 5, 253, PZ - 12)], 1.4)
     part('fuel-pump-harness', on, (PX + 40, 330, PZ + 30), harness, out=[0.04, 0, 0.09])
     # The filler.
-    part('fuel-filler-hose', root, HOSE[1], hose(Geo(), HOSE, 46, 4), out=[0.04, -0.06, -0.02])
+    part('fuel-filler-hose', root, HOSE[1], hose(Geo(), HOSE, 46, 4.4), out=[0.04, -0.06, -0.02])
     for k, (p, way) in enumerate(bay.ends(HOSE), 1):
         geo = revolve(Geo(), ZINC, [(23.2, -5), (24, -5), (24, 5), (23.2, 5)], toward(p + way * 14, way), 40)
         spot = toward(p + way * 14, way) @ V((26, 0, 0))
         drum(geo, ZINC, spot - V((0, 9, 0)), UP, 3.4, 18, 0.5, 10)
         part(f'fuel-filler-hose-clamp-{k}', root, p + way * 14, geo, out=[0.06, -0.06, -0.02])
     part('fuel-filler-pipe', root, PIPE[4], filler_pipe(), out=[0.12, 0.05, -0.1])
-    part('fuel-breather-thin', root, THIN[3], hose(Geo(), THIN, 8, 1, 'paint-black', 6, 10), out=[0.1, 0.09, -0.12])
-    part('fuel-canister-hose', root, (100, TOP + 14, -760), hose(Geo(), [(PX + 3, FLANGE + 16, PZ - 58), (0, TOP + 30, -760), (60, TOP + 32, -900), (190, TOP + 38, -1010), (262, 414, -1062), (287, 419, -1106)], 13, 2.5), out=[0, 0.12, 0])
+    thin = thin_line()
+    part('fuel-breather-thin', root, THIN[3], hose(Geo(), thin, 8, 1, 'paint-black', 6, 10), out=[0.1, 0.09, -0.12])
+    fresh = fresh_line()
+    part('fuel-canister-hose', root, (100, TOP + 14, -760), hose(Geo(), fresh, 13, 2.8), out=[0, 0.12, 0])
     clamp = lambda p, r: revolve(Geo(), ZINC, [(r, -4), (r + 0.9, -4), (r + 0.9, 4), (r, 4)], toward(p, (0.5, 0, -0.85)), 24)
     part('fuel-breather-clamp', root, (322, 392.6, -1121), clamp((322, 392.6, -1121), 12.2), out=[0.04, 0.05, 0])
     screwed('fuel-cap', root, CAP, OUT, cap(), out=[0.24, 0.06, 0])
-    part('fuel-cap-gasket', 'fuel-cap', CAP, revolve(Geo(), RUBBER, [(24, -3.5), (28.5, -3.5), (28.5, -0.2), (24, -0.2)], toward(CAP, OUT), 40), out=[0, -0.02, 0])
+    part('fuel-cap-gasket', 'fuel-cap', CAP, revolve(Geo(), RUBBER, [(24, -3.5), (28.5, -3.5), (28.5, 0.5), (24, 0.5)], toward(CAP, OUT), 40), out=[0, -0.02, 0])
     part('fuel-cap-tether', root, CAP, tether(), out=[0.2, 0.05, 0])
     part('fuel-filler-shield', root, NECK, rubber_cup(), out=[0.15, 0.04, 0])
     part('fuel-filler-shield-ring-1', root, NECK, wire_ring(35.3, 6), out=[0.11, 0.03, 0])
@@ -383,15 +461,16 @@ def draw():
     part('fuel-filler-support-upper', root, s2, slab(Geo(), STEEL, flat([(-24, -26), (26, -18), (30, 40), (-14, 44)], 6), 2, toward(s2, (0.75, 0.1, 0.65)), [circle(4, -8, 3.4)]), out=[-0.02, 0.04, 0.13])
     part('fuel-filler-protector', root, (530, 520, -1640), pillow(Geo(), DARK, toward((526, 561, -1632), (0.55, 0.1, 0.83)), fillet([(-46, -60), (52, -70), (62, 66), (-30, 74)], 12), 0, 5, 1.5, 1), out=[0.02, 0, 0.18])
     # Lines to the engine.
-    part('fuel-tank-tube', root, MAIN[3], hose(Geo(), MAIN[:6], 9, 1.2, DARK, 6, 12), out=[0, 0.1, 0])
-    joint = drum(Geo(), WHITE, V(MAIN[5]) - (V(MAIN[6]) - V(MAIN[4])).normalized() * 14, V(MAIN[6]) - V(MAIN[4]), 8.5, 30, 1.5)
+    part('fuel-tank-tube', root, MAIN[3], hose(Geo(), joined(MAIN, 5)[0], 9, 1.2, DARK, 6, 12), out=[0, 0.1, 0])
+    way = (V(MAIN[6]) - V(MAIN[4])).normalized()
+    joint = revolve(Geo(), WHITE, [(4.35, -14), (7, -14), (8.5, -12.5), (8.5, 14.5), (7, 16), (3.85, 16), (3.85, 0), (4.35, 0)], toward(MAIN[5], way), 24)
     part('fuel-tank-tube-lock', root, MAIN[5], joint, out=[0.03, 0.03, 0])
     clip = box(Geo(), WHITE, PX + 18, PX + 42, FLANGE + 19, FLANGE + 21, PZ + 14, PZ + 36, 0.6)
-    box(clip, WHITE, PX + 18, PX + 20, FLANGE + 8, FLANGE + 20, PZ + 14, PZ + 36, 0.4)
+    box(clip, WHITE, PX + 18, PX + 20, FLANGE + 8, FLANGE + 20, PZ + 22.4, PZ + 36, 0.4)  # beside the tube
     part('fuel-tube-clip', root, (PX + 30, FLANGE + 19, PZ + 25), clip, out=[0, 0.42, 0])
-    part('fuel-tank-vapor-tube', root, VAPOR[2], hose(Geo(), VAPOR[:7], 10.5, 1.5, DARK, 6, 12), out=[0, 0.12, 0])
-    part('fuel-main-line', root, MAIN[10], hose(Geo(), MAIN[5:], 8, 1, 'plastic-gray', 8, 12), out=[0, -0.08, 0])
-    part('fuel-vapor-line', root, VAPOR[10], hose(Geo(), VAPOR[6:], 8, 1, 'plastic-gray', 8, 12), out=[0, -0.08, 0])
+    part('fuel-tank-vapor-tube', root, VAPOR[2], hose(Geo(), joined(VAPOR, 6)[0], 10.5, 1.5, DARK, 6, 12), out=[0, 0.12, 0])
+    part('fuel-main-line', root, MAIN[10], hose(Geo(), joined(MAIN, 5)[1], 8, 1, 'plastic-gray', 8, 12), out=[0, -0.08, 0])
+    part('fuel-vapor-line', root, VAPOR[10], hose(Geo(), vapor_line(), 8, 1, 'plastic-gray', 8, 12), out=[0, -0.08, 0])
     for name, spots in (('fuel-line-holder-front', [CLIPS[0]]), ('fuel-line-holder', CLIPS[1:4]), ('fuel-line-holder-rear', [CLIPS[4]])):
         for k, z in enumerate(spots, 1):
             (p, way), (q, _) = on_line(MAIN, z), on_line(VAPOR, z)
@@ -418,4 +497,10 @@ MEANT = [('fuel-tank', 'fuel-tank-pad'), ('fuel-tank', 'fuel-tank-band'), ('fuel
 
 if __name__ == '__main__':
     build()
+    # The lines' middles, for the test in blender/leak-systems.mjs.
+    up = lambda name: [V((_from(name, 0).x, FLANGE - 14, _from(name, 0).z)), _from(name, 0) - V((0, 3, 0)), _from(name, 0) + PORTS[name][1] * 4]
+    ways = {'fuel': [V((PX, 340, PZ)), V((PX, FLANGE + 3, PZ)), V((_from('fuel', 0).x, FLANGE + 3, _from('fuel', 0).z)), *up('fuel')[1:], *spline(joined(MAIN, 5)[0], 6)], 'fuel-line': spline(joined(MAIN, 5)[1], 8), 'vapor': [*up('vapor'), *spline(joined(VAPOR, 6)[0], 6)], 'vapor-line': spline(vapor_line(), 8), 'air': [*up('air'), *(p for p in spline(fresh_line(), 10) if p.z > -1094)], 'thin': spline(thin_line(), 4)}
+    with open(os.path.join(HERE, 'ways.json'), 'w', encoding='utf8') as out_:
+        json.dump({name: [[round(c, 1) for c in p] for p in way] for name, way in ways.items()}, out_, separators=(',', ':'))
+        out_.write('\n')
     finish(os.path.join(HERE, 'fuel.glb'))

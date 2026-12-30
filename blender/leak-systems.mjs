@@ -14,6 +14,7 @@
  * - `full`: how high the fluid stands in its tank, by the drawn fluid's surface. The published volume goes to there.
  * - `narrow`: ways that are narrower than the cubes: `{ name, in, line, voxel, r }`. `line` runs along the middle and ends in the rooms at both ends. They're looked at with smaller cubes, `r` mm around the line. `mouth`: how near its ends the opened row isn't walled in, when the rooms there are shallow. `inRoom`: how far from its ends the line still runs in a wide room.
  * - `without`: parts of `parts` that are the fluid itself.
+ * - `mirrored`: parts that the files have on the left only. The test gets a second one on the right, `<name>@right`.
  * - `ignore`: materials that let the fluid through, such as a filter's paper.
  */
 import { readFileSync } from 'node:fs';
@@ -41,7 +42,9 @@ const tubes = (part, [, my, mz], high, pitch) => { const n = Math.round(high / p
 const BATTERY = JSON.parse(readFileSync(join(import.meta.dirname, '../frame/points.json'), 'utf8')).points.find(({ id }) => id === 'hybrid-battery-floor').at;
 
 /** The brake tubes' and hoses' middles, from the booster outward, as their builds write them down. */
-const WAYS = Object.assign({}, ...['brake-lines', 'brakes-and-wheels', 'oil'].map((name) => JSON.parse(readFileSync(join(import.meta.dirname, `../assemblies/${name}/ways.json`), 'utf8'))));
+const WAYS = Object.assign({}, ...['brake-lines', 'brakes-and-wheels', 'oil', 'engine-outside'].map((name) => JSON.parse(readFileSync(join(import.meta.dirname, `../assemblies/${name}/ways.json`), 'utf8'))));
+// The right corners' hoses are the left ones, mirrored.
+for (const [name, way] of Object.entries(WAYS)) if (/hose|tube-arm/.test(name)) WAYS[`${name}@right`] = way.map(([x, y, z]) => [-x, y, z]);
 const PORTS = ['front-right', 'rear-1', 'front-left', 'rear-2', 'pump'].map((name) => WAYS[`brake-tube-${name}`][0].slice(1));
 const brakeWay = (names) => {
 	const line = [];
@@ -54,6 +57,17 @@ const brakeWay = (names) => {
 	const [, y, z] = line[0];
 	return [[353, y, z], ...line];
 };
+
+/** The fuel's ways, as assemblies/fuel writes them down: from the pump's lid outward. */
+const FUEL = JSON.parse(readFileSync(join(import.meta.dirname, '../assemblies/fuel/ways.json'), 'utf8'));
+/** Lines that follow each other as one, each turned around when that's shorter. Where one is pushed onto the other, it goes on from the place that's nearest. */
+const chain = (...lines) => lines.reduce((line, next) => {
+	const far = (p) => Math.hypot(...p.map((v, k) => v - line.at(-1)[k]));
+	const way = far(next[0]) > far(next.at(-1)) ? next.toReversed() : next, near = way.map(far);
+	return [...line, ...way.slice(near.indexOf(Math.min(...near)) + 1)];
+});
+const [PX, PZ] = [FUEL.fuel[0][0], FUEL.fuel[0][2]];
+const IN_TANK = [[PX + 95, 330, PZ], [PX + 60, 315, PZ], [PX + 40.6, 306, PZ], [PX + 40.6, 245, PZ], [PX + 27, 236, PZ], [PX + 27, 215.3, PZ], [PX, 215.3, PZ], [PX, 262, PZ], [PX, 268, PZ]];
 
 export const SYSTEMS = {
 	'engine-coolant': {
@@ -195,6 +209,8 @@ export const SYSTEMS = {
 		color: '#b5533c',
 		assemblies: ['transaxle', 'inverter'],
 		parts: ['transaxle-housing', 'transaxle-case', 'transaxle-rear-cover', 'transaxle-coolant-cover-*', 'transaxle-drain-*', 'transaxle-filler-*', 'transaxle-top-*', 'transaxle-breather', 'transaxle-strainer*', 'transaxle-magnet', 'transaxle-oil-separator', 'transaxle-case-bolts', 'transaxle-cover-bolts', 'input-shaft-seal', 'differential*', 'side-gear-*', 'counter-*', 'power-split-*', 'motor-*', 'generator-*', 'ring-gear', 'reduction-carrier', 'bearing-*', 'oil-pump-*', 'parking-*', 'sun-thrust-race', 'motor-cable', 'motor-cable-cap'],
+		standing: 'Stands at the bottom of the case',
+		flow: { from: 'sump with the strainer' },
 		published: { liters: 3.4, why: 'Toyota\'s American manual for the Prius v. It fills only the lower part of the room: the rest is air' },
 		partly: true,
 		voxel: 2.5,
@@ -215,6 +231,70 @@ export const SYSTEMS = {
 		links: [['filler plug', 'room of the final gear'], ['room of the final gear', 'above the drain plug'], ['room of the final gear', 'room of the counter gears'], ['room of the counter gears', 'catch tank on top'], ['room of the counter gears', 'below the ring gear'], ['below the ring gear', 'generator\'s room'], ['below the ring gear', 'drive motor\'s room'], ['below the ring gear', 'room of the parking lock\'s lever'], ['drive motor\'s room', 'room of the motor cable\'s ends'], ['above the drain plug', 'sump with the strainer']],
 		ends: [{ name: 'the left drive shaft', at: transaxle(-84.4, -198.8, 197), r: 27 }, { name: 'the right drive shaft', at: transaxle(-84.4, -198.8, 30), r: 24 }, { name: 'the input shaft\'s bore', at: transaxle(0, 0, 12), r: 8 }],
 		view: { from: [1.7, 0.95, 2.9], at: [0.25, 0.4, 1.48], fov: 18 }
+	},
+	fuel: {
+		name: 'Fuel, from the filler to the injectors',
+		color: '#d8a93a',
+		assemblies: ['fuel', 'engine-outside'],
+		parts: ['fuel-*'],
+		ignore: ['paper-filter', 'foam'],
+		standing: 'Stands in the tank',
+		// Shown from the tank's lid on: the filter holds more than all lines together, and would take most of the film.
+		flow: { from: 'tube on the tank', gates: [{ at: FUEL.fuel[4], r: 7 }], drains: ['filter', 'filler', 'filler\'s hose', 'tank', 'tank, far left', 'tank, far right', 'breather'] },
+		published: { liters: 45, why: 'Toyota, for the Prius Plus. The tank keeps some air above it' },
+		partly: true,
+		voxel: 4,
+		pour: 'filler',
+		ends: [{ name: 'the vapor line', at: FUEL['vapor-line'].at(-1), r: 7 }],
+		narrow: [
+			{ name: 'Through the pump into the filter', in: ['fuel-pump', 'fuel-pump-*', 'fuel-filter', 'fuel-suction-support'], voxel: 0.5, r: 9, inRoom: 130, line: IN_TANK },
+			{ name: 'From the filter to the rail', in: ['fuel-*'], voxel: 0.4, r: 15, inRoom: 110, line: [[PX + 14, 300, PZ], ...chain(FUEL.fuel, FUEL['fuel-line'], WAYS['fuel-hose'], WAYS['fuel-rail-pipe'])] },
+			...[1, 2, 3, 4].map((k) => ({ name: `Into injector ${k}`, in: ['fuel-rail', 'fuel-injector-*'], voxel: 0.4, r: 9, inRoom: 14, line: WAYS[`injector-${k}`] }))
+		],
+		places: {
+			filler: { at: [700, 806, -1638], in: 'fuel-filler-pipe', what: 'the filler\'s neck' },
+			'filler\'s hose': { at: [348, 325, -1055], in: 'fuel-filler-hose' },
+			tank: { at: [0, 300, -690], in: 'fuel-tank' },
+			'tank, far left': { at: [430, 290, -700], in: 'fuel-tank' },
+			'tank, far right': { at: [-430, 290, -760], in: 'fuel-tank' },
+			breather: { at: [150, 382, -1052], in: 'fuel-tank-breather' },
+			filter: { at: [PX + 14, 300, PZ], in: 'fuel-filter' },
+			'tube on the tank': { at: FUEL.fuel[8], in: 'fuel-tank-tube' },
+			'line below the floor': { at: [326, 233, 0], in: 'fuel-main-line' },
+			'hose at the engine': { at: WAYS['fuel-hose'][12], in: 'fuel-hose' },
+			rail: { at: WAYS['fuel-rail-pipe'][0], in: 'fuel-rail' }
+		},
+		links: [['filler', 'filler\'s hose'], ['filler\'s hose', 'tank'], ['tank', 'tank, far left'], ['tank', 'tank, far right'], ['tank', 'breather'], ['breather', 'filler'], ['tank', 'filter'], ['filter', 'tube on the tank'], ['tube on the tank', 'line below the floor'], ['line below the floor', 'hose at the engine'], ['hose at the engine', 'rail']],
+		view: { from: [2.6, 2.4, -3.4], at: [0.12, 0.45, -0.25], fov: 25, aside: [140, 40] }
+	},
+	'fuel-vapor': {
+		name: 'Fuel vapor, from the tank to the engine',
+		color: '#a9c7d8',
+		gas: true,
+		assemblies: ['fuel', 'engine-outside'],
+		parts: ['fuel-*', 'vapor-hose-*', 'vapor-pipe', 'vapor-valve'],
+		ignore: ['paper-filter', 'foam'],
+		published: null,
+		voxel: 4,
+		pour: 'tank',
+		// The engine sucks the canister empty. What comes in from the tank and from outside isn't shown moving.
+		flow: { from: 'canister, below the lid', gates: [{ at: [PX - 48.3, 306, PZ + 8.5], r: 6.5 }, { at: FUEL.thin[4], r: 7 }], drains: ['tank', 'filler\'s neck'] },
+		ends: [{ name: 'the manifold\'s nozzle', at: WAYS['vapor-hose-manifold'].at(-1), r: 7 }],
+		narrow: [
+			{ name: 'From the canister to the manifold', in: ['fuel-*', 'vapor-*'], voxel: 0.4, r: 12, inRoom: 20, line: chain(FUEL.vapor, FUEL['vapor-line'], WAYS['vapor-hose-rear'], WAYS['vapor-pipe'], WAYS['vapor-hose-front'], WAYS['vapor-valve'], WAYS['vapor-hose-manifold'].slice(0, -2)) },
+			{ name: 'Fresh air, from the filler to the canister', in: ['fuel-*'], voxel: 0.4, r: 12, inRoom: 45, line: [...chain(FUEL.air, FUEL.thin), [762.6, 885.5, -1603], [764, 879, -1605], [757, 870, -1611], [742, 863, -1620]] }
+		],
+		places: {
+			tank: { at: [0, 300, -690], in: 'fuel-tank' },
+			'canister, from below': { at: [PX - 49, 335, PZ - 5], in: 'fuel-canister' },
+			'canister, below the lid': { at: [PX + 32, 364, PZ], in: 'fuel-canister' },
+			'filler\'s neck': { at: [740, 860, -1620], in: 'fuel-filler-pipe' },
+			'line below the floor': { at: [337, 233, 0], in: 'fuel-vapor-line' },
+			'valve at the engine': { at: WAYS['vapor-valve'][6], in: 'vapor-valve' },
+			'hose to the manifold': { at: WAYS['vapor-hose-manifold'][5], in: 'vapor-hose-manifold' }
+		},
+		links: [['tank', 'canister, from below'], ['canister, from below', 'canister, below the lid'], ['canister, below the lid', 'filler\'s neck'], ['canister, below the lid', 'line below the floor'], ['line below the floor', 'valve at the engine'], ['valve at the engine', 'hose to the manifold']],
+		view: { from: [2.6, 2.4, -3.4], at: [0.12, 0.45, -0.25], fov: 25, aside: [140, 40] }
 	},
 	'brake-fluid': {
 		name: 'Brake fluid',
@@ -242,22 +322,25 @@ export const SYSTEMS = {
 		name: 'Brake fluid, from the booster to the wheels',
 		color: '#d9a92e',
 		assemblies: ['bay-electrics-and-fluids', 'brake-lines', 'brakes-and-wheels'],
-		parts: ['brake-booster', 'brake-pump', 'brake-tube-front-*', 'brake-tube-rear-*', 'brake-tube-floor-*', 'brake-tube-arm', 'brake-tube-pump', 'brake-line-way', 'front-brake-union', 'front-brake-hose*', 'rear-brake-hose*', 'front-caliper', 'front-caliper-piston', 'rear-caliper', 'rear-caliper-piston', 'front-hose-bolt', 'rear-hose-bolt'],
+		parts: ['brake-booster', 'brake-pump', 'brake-tube-front-*', 'brake-tube-rear-*', 'brake-tube-floor-*', 'brake-tube-arm', 'brake-tube-pump', 'brake-line-way', 'front-brake-union', 'front-brake-hose*', 'rear-brake-hose*', 'front-caliper', 'front-caliper-piston', 'rear-caliper', 'rear-caliper-piston', 'front-hose-bolt', 'rear-hose-bolt', 'front-bleeder*', 'rear-bleeder*'],
+		mirrored: ['front-brake-union', 'front-brake-hose*', 'rear-brake-hose*', 'brake-tube-arm', 'front-caliper', 'front-caliper-piston', 'rear-caliper', 'rear-caliper-piston', 'front-hose-bolt', 'rear-hose-bolt', 'front-bleeder*', 'rear-bleeder*'],
 		published: null,
 		voxel: 4,
 		pour: 'front block of the booster',
 		first: 'front block of the booster',
 		flow: { from: 'front block of the booster' },
 		narrow: Object.entries({
-			'front-left': ['brake-tube-front-left', 'front-brake-hose-upper', 'front-brake-hose-rubber'], 'front-right': ['brake-tube-front-right'], 'rear-left': ['brake-tube-rear-2', 'brake-tube-floor-left', 'rear-brake-hose-inner', 'brake-tube-arm', 'rear-brake-hose-rubber'], 'rear-right': ['brake-tube-rear-1', 'brake-tube-floor-right'], pump: ['brake-tube-pump']
+			'front-left': ['brake-tube-front-left', 'front-brake-hose-upper', 'front-brake-hose-rubber'], 'front-right': ['brake-tube-front-right', 'front-brake-hose-upper@right', 'front-brake-hose-rubber@right'], 'rear-left': ['brake-tube-rear-2', 'brake-tube-floor-left', 'rear-brake-hose-inner', 'brake-tube-arm', 'rear-brake-hose-rubber'], 'rear-right': ['brake-tube-rear-1', 'brake-tube-floor-right', 'rear-brake-hose-inner@right', 'brake-tube-arm@right', 'rear-brake-hose-rubber@right'], pump: ['brake-tube-pump']
 		}).map(([name, ways]) => ({ name: `Way to the ${name}${name === 'pump' ? '' : ' wheel'}`, in: ['brake-*', 'front-*', 'rear-*'], voxel: 0.4, r: 7, inRoom: 30, line: brakeWay(ways) })),
 		places: {
 			'front block of the booster': { at: bay(356, 742, 31), in: 'brake-booster' },
 			...Object.fromEntries([['front left', 'brake-tube-front-left'], ['front right', 'brake-tube-front-right'], ['rear left', 'brake-tube-floor-left'], ['rear right', 'brake-tube-floor-right'], ['pump', 'brake-tube-pump']].map(([name, part]) => [`tube to the ${name}`, { at: WAYS[part][20], in: part }])),
 			'front left caliper': { at: WAYS['front-brake-hose-rubber'][0], in: 'front-caliper' },
-			'rear left caliper': { at: WAYS['rear-brake-hose-rubber'][0], in: 'rear-caliper' }
+			'front right caliper': { at: WAYS['front-brake-hose-rubber@right'][0], in: 'front-caliper@right' },
+			'rear left caliper': { at: WAYS['rear-brake-hose-rubber'][0], in: 'rear-caliper' },
+			'rear right caliper': { at: WAYS['rear-brake-hose-rubber@right'][0], in: 'rear-caliper@right' }
 		},
-		links: [...['front left', 'front right', 'rear left', 'rear right', 'pump'].map((name) => ['front block of the booster', `tube to the ${name}`]), ['tube to the front left', 'front left caliper'], ['tube to the rear left', 'rear left caliper']],
+		links: [...['front left', 'front right', 'rear left', 'rear right', 'pump'].map((name) => ['front block of the booster', `tube to the ${name}`]), ['tube to the front left', 'front left caliper'], ['tube to the rear left', 'rear left caliper'], ['tube to the front right', 'front right caliper'], ['tube to the rear right', 'rear right caliper']],
 		view: { from: [2.9, 2.5, 2.9], at: [0.05, 0.45, 0.1], fov: 33, aside: [120, 60] }
 	},
 	'washer-fluid': {

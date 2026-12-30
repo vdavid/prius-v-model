@@ -8,6 +8,7 @@ import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
 import { merged } from './bay.mjs';
 import { SYSTEMS } from './leak-systems.mjs';
 import { out, wanted } from './leaks.mjs';
+import { scene, whole as joined } from './scene.mjs';
 import { stills } from './stills.mjs';
 
 const read = (id) => JSON.parse(readFileSync(join(out, `${id}.json`), 'utf8'));
@@ -59,13 +60,15 @@ export async function drawn(id) {
 		const one = whole.createPrimitive().setAttribute('POSITION', accessor('VEC3', mesh.points)).setAttribute('NORMAL', accessor('VEC3', normals(mesh))).setAttribute('TEXCOORD_0', mesh.uv ? accessor('VEC2', mesh.uv) : null).setIndices(accessor('SCALAR', mesh.index)).setMaterial(whole.createMaterial(material).setDoubleSided(true));
 		whole.getRoot().listScenes()[0].addChild(whole.createNode(name).setMesh(whole.createMesh(name).addPrimitive(one)));
 	};
+	// The right side of what the files have on the left only.
+	if (system.mirrored) for (const { name, points, index } of joined((await scene(system.assemblies, { wants: wanted(system.mirrored) })).parts())) put(`${name}@right`, { points: Float32Array.from(points, (v, k) => (k % 3 ? v : -v) / 1000), index: Uint32Array.from(index, (_, k) => index[k % 3 ? k + (k % 3 === 1 ? 1 : -1) : k]) }, 'steel-galvanized');
 	const rooms = report.rooms.map(({ room }) => room);
 	rooms.forEach((room) => put(`leak-room-${room}`, meshOf(id, room), 'fluid-coolant'));
 	if (report.flow) put('leak-flow', meshOf(id, 'flow'), 'fluid-coolant');
 	report.leaks.forEach(({ at, wide }, k) => put(`leak-spot-${k}`, ball(at, Math.max(6, wide * 0.7)), 'label-red'));
 	await io.write(file, whole);
 	const every = whole.getRoot().listNodes().filter((node) => node.getMesh()).map((node) => { while (!node.getName()) node = node.getParentNode(); return node.getName(); });
-	const ours = wanted(system.parts), plain = (name) => name.replace(/^look-/, '');
+	const ours = wanted(system.parts), plain = (name) => name.replace(/^look-|@right$/g, '');
 	const blocks = new Set(report.links.flatMap(({ by }) => by.filter(({ mm }) => mm >= 4).map(({ part }) => part)));
 	const show = [...new Set(every)].filter((name) => !name.startsWith('leak-'));
 	const fluids = show.filter((name) => root.listNodes().some((node) => node.getName() === name && node.getMesh()?.listPrimitives().some((one) => one.getMaterial()?.getName().startsWith('fluid-'))));

@@ -7,6 +7,7 @@ that lead the tank's vapor into the engine, the crankcase's ventilation, the thr
 In the bay's millimeters (blender/bay.py), or in the engine's axes with `under=ENGINE`. The rail's place is from a photo of this car's bay. The
 hoses' ends are at their ports, and `blender/route.mjs` found the ways between: see `ROUTES`, and CLAUDE.md beside this.
 """
+import json
 import math
 import os
 import sys
@@ -57,7 +58,8 @@ def rail():
         ear = [Vector((x - 13, up * (h - 2))), Vector((x + 13, up * (h - 2))), *[Vector((x + 9 * math.cos(a), up * (RAIL['out'] + 9 * math.sin(a)))) for a in (0.2, 0.9, 1.57, 2.24, 2.94)]]
         slab(g, m, ear if up > 0 else ear[::-1], 3, place @ I(0, 0, 0.6), [circle(x, up * RAIL['out'], 4.4, 18)], 0.5)
     # The seam where its two halves are welded, and the pipe's foot.
-    loft(g, m, [[place @ Vector((p.x, p.y, z)) for p in rect(x0 - 0.9, x1 + 0.9, -h - 0.9, h + 0.9, 6)] for z in (7.4, 9)])
+    ring = lambda by, z: [place @ Vector((p.x, p.y, z)) for p in rect(x0 - by, x1 + by, -h - by, h + by, 5 + by)]
+    loft(g, m, [ring(0.9, 7.4), ring(0.9, 9), ring(-1, 9), ring(-1, 7.4), ring(0.9, 7.4)], (False, False))
     at = PIPE[-2]
     revolve(g, m, [(3.9, -1), (5.6, -0.4), (5.6, 0.4), (3.9, 1)], toward(PIPE[-1] + Vector((0, 9, 1.2)), (0, -1, -0.15)), 20)
     slab(g, m, fillet([Vector(p) for p in ((-7, -4), (22, -7), (22, 9), (-7, 5))], 4, 2), 2, toward((108, 640, 236), (0, 0, 1), (-1, 0, 0)), [circle(15, 1, 4.2, 16)], 0.4)
@@ -95,7 +97,7 @@ def injector():
     way = ENGINE.to_3x3() @ (ACROSS * 0.7 + OUT * 0.8)
     at = place @ Vector((0, 0, 24))
     socket = toward(at, way, (1, 0, 0))
-    slab(g, TAN, fillet([Vector(p) for p in ((-7.5, -6), (7.5, -6), (7.5, 6), (-7.5, 6))], 3, 3), 25, socket, (), 0.6)
+    carve(g, TAN, [slab(Geo(), TAN, fillet([Vector(p) for p in ((-7.5, -6), (7.5, -6), (7.5, 6), (-7.5, 6))], 3, 3), 25, socket, (), 0.6)], [revolve(Geo(), TAN, [(0, -9), (2.1, -9), (2.1, 90), (0, 90)], place, 28)])  # the fuel's way stays free
     pillow(g, 'plastic-gray', socket, rect(-8.6, 8.6, -7.2, 7.2, 3), 19, 39, edge=2)
     for s in (1, -1):
         c = socket @ Vector((s * 3, 0, 36))
@@ -120,12 +122,12 @@ def rail_spacer():
     return revolve(Geo(), BLACK, [(4.4, 0), (8, 0), (8.6, 0.6), (8.6, 21.4), (8, 22), (4.4, 22)], place, 24)
 
 
-FUEL = P((110, 603, 232.6), (110, 592, 231), (115, 575, 200), (125, 576, 157), (137, 578, 113), (148, 580, 70), (160, 584, 26), (171, 589, -17), (182, 597, -61), (194, 606, -103), (207, 617, -146), (220, 629, -188), (237, 632, -224), (252, 615, -228))
+FUEL = P((110, 616, 235.6), (110, 603, 232.6), (110, 592, 231), (115, 575, 200), (125, 576, 157), (137, 578, 113), (148, 580, 70), (160, 584, 26), (171, 589, -17), (182, 597, -61), (194, 606, -103), (207, 617, -146), (220, 629, -188), (237, 632, -224), (252, 615, -228), (261.5, 602.3, -229.6))
 
 
 def fuel_hose():
     """A nylon tube in a rubber sleeve, with a plug-in joint at each end."""
-    g = hose(Geo(), FUEL, 15, 5, RUB, 6, 18)
+    g = hose(Geo(), FUEL, 15, 3.8, RUB, 6, 18)
     for at, way in ((FUEL[0], FUEL[0] - FUEL[1]), (FUEL[-1], FUEL[-1] - FUEL[-2])):
         revolve(g, BLACK, [(4.4, -16), (8, -16), (9.4, -14), (9.4, 0), (11, 1), (11, 13), (9.6, 14), (4.4, 14)], toward(at, way), 24)
     g.details.update(['hose'])
@@ -155,14 +157,20 @@ def sleeve(line, r):
 VALVE = size(Vector((66, 662, 352)), 'guessed', 'at the manifold\'s left end, where the drawing 178449C bolts it on')
 
 
+VALVE_WAY = [VALVE + Vector(p) for p in ((0, -39, 0), (0, -20, 0), (0, -2, 0), (2, 7, 0), (8, 12.6, 0), (16, 14, 0), (38, 14, 0))]
+
+
 def purge_valve():
     """A coil that opens a small gate: a molded body with a light lid, a pipe below, one at its side, and its plug."""
     g = Geo()
     place = toward(VALVE, (0, -1, 0), (1, 0, 0))
-    pillow(g, BLACK, place, fillet([Vector(p) for p in ((-15, -17), (15, -17), (17, 0), (15, 17), (-15, 17), (-17, 0))], 5, 3), -20, 14, edge=2, foot=2)
-    slab(g, 'plastic-gray', fillet([Vector(p) for p in ((-17, -20), (17, -20), (20, 0), (17, 20), (-17, 20), (-20, 0))], 6, 3), 4, place @ I(0, 0, 12), (), 0.8)
-    for at, way, mat in ((VALVE + Vector((0, -15, 0)), (0, -1, 0), 'plastic-gray'), (VALVE + Vector((14, 14, 0)), (1, 0, 0), BLACK)):
-        revolve(g, mat, [(3, 0), (4.6, 0), (4.6, 12), (5.4, 14), (5.4, 16), (4.4, 21), (3, 21)], toward(at, way), 20)
+    # Its way is open, as when the coil has lifted the gate.
+    outline = lambda pts, r: fillet([Vector(p) for p in pts], r, 3)
+    low, side = VALVE + Vector((0, -15, 0)), VALVE + Vector((14, 14, 0))
+    pipe = lambda at, way: revolve(Geo(), BLACK, [(0, -4), (4.6, -4), (4.6, 12), (5.4, 14), (5.4, 16), (4.4, 21), (0, 21)], toward(at, way), 20)
+    carve(g, BLACK, [pillow(Geo(), BLACK, place, outline(((-15, -17), (15, -17), (17, 0), (15, 17), (-15, 17), (-17, 0)), 5), -20, 14, edge=2, foot=2), pipe(low, (0, -1, 0)), pipe(side, (1, 0, 0))],
+          [_bar(spline(VALVE_WAY, 2), 3, 1)])
+    slab(g, 'plastic-gray', outline(((-17, -20), (17, -20), (20, 0), (17, 20), (-17, 20), (-20, 0)), 6), 4, place @ I(0, 0, 14), [circle(0, 0, 4.3, 20)], 0.8)
     socket = toward(VALVE + Vector((0, 8, 15)), (0, 0.35, 1), (1, 0, 0))
     slab(g, BLACK, rect(-10, 10, -7.5, 7.5, 3, 3), 20, socket, [rect(-8, 8, -5.5, 5.5, 2, 3)], 0.6)
     g.details.update(['plug', 'molding'])
@@ -197,10 +205,10 @@ def vapor_pipe():
 
 ROUTES = {
     'vapor-hose-front': (P((83, 676, 352), (100, 676, 352), (117, 707, 338), (121, 747, 316), (121, 772, 290), (115, 792, 264), (112, 808, 244), (112, 816, 228)), 15, 3.2, 'spring-clamp-9613341300'),
-    'vapor-hose-rear': (P((112, 827.6, 44), (112, 827, 22), (132, 813, -14), (161, 791, -43), (191, 770, -72), (221, 748, -101), (251, 727, -129), (282, 705, -158), (312, 684, -186), (343, 663, -214), (358, 650, -227), (354, 634, -228), (350, 616, -228.4)), 15, 3.4, 'spring-clamp-9613251100'),
-    'vapor-hose-manifold': (P((66, 643, 352), (66, 632, 352), (40, 600, 361), (4, 566, 362), (-31, 532, 363), (-62, 494, 364), (-88, 476, 364), (-106, 474.9, 363.9), (-118, 474.9, 363.9)), 15, 3.2, 'spring-clamp-9613341300'),
+    'vapor-hose-rear': (P((112, 827.6, 44), (112, 827, 22), (132, 813, -14), (161, 791, -43), (191, 770, -72), (221, 748, -101), (251, 727, -129), (282, 705, -158), (312, 684, -186), (343, 663, -214), (358, 650, -227), (354, 634, -228), (350, 616, -228.4)), 15, 3.7, 'spring-clamp-9613251100'),
+    'vapor-hose-manifold': (P((66, 645, 352), (66, 634, 352), (66, 620, 352), (58, 607, 355), (38, 592, 360), (4, 566, 362), (-31, 532, 363), (-62, 494, 364), (-88, 476, 364), (-106, 474.9, 363.9), (-118, 474.9, 363.9)), 15, 3.2, 'spring-clamp-9613341300'),
     'crankcase-valve-hose': (P((-100.2, 555.5, 269.8), (-100.2, 560.8, 281.7), (-97, 562, 296), (-86, 550, 314), (-72, 531, 324), (-61, 524, 319), (-58, 535, 312), (-58, 550, 311), (-58, 563, 311)), 18, 3.8, 'spring-clamp-9613641501'),
-    'throttle-water-hose-1': (P((-103, 541.7, 334), (-94, 541.7, 334), (-84, 542, 336), (-66, 545, 346), (-46, 549, 344), (-14, 552, 328), (20, 558, 308), (48, 578, 294), (70, 604, 280), (98, 606, 270), (123, 618, 250), (128, 633, 218), (120, 648, 193), (92, 653, 188), (74, 653, 188)), 15, 3.3, 'spring-clamp-9613741501'),
+    'throttle-water-hose-1': (P((-103, 541.7, 334), (-94, 541.7, 334), (-84, 542, 336), (-66, 545, 346), (-46, 549, 344), (-14, 552, 328), (20, 558, 308), (48, 578, 294), (70, 604, 280), (100, 602, 274), (131, 612, 258), (142, 632, 220), (128, 650, 194), (92, 653, 188), (74, 653, 188)), 15, 3.3, 'spring-clamp-9613741501'),
     'throttle-water-hose-2': (P((-137, 573, 344.2), (-137, 579.7, 346.4), (-137, 592.1, 350.4), (-137, 604.5, 354.5), (-130, 614, 358), (-90, 607, 356), (-56, 607, 354), (-8, 608, 352), (34, 613, 341), (61, 631, 310), (87, 650, 279), (112, 662, 246), (119, 665, 203), (124, 671, 162), (129, 682, 120), (126, 687, 96), (114, 686, 88), (100, 686, 88)), 15, 3.3, 'spring-clamp-9613741501'),
 }
 
@@ -387,4 +395,12 @@ MEANT = [
 
 if __name__ == '__main__':
     build()
+    from engine import PLACE  # noqa: E402
+    # The middles of the hoses that carry fuel and vapor, in the car's millimeters, for the test in blender/leak-systems.mjs.
+    car = lambda points: [[round(p.x, 1), round(p.y + PLACE['lift'], 1), round(p.z - PLACE['axle'] - PLACE.get('back', 0), 1)] for p in points]
+    ways = {**{f'injector-{k}': car([ENGINE @ on_axis(8, x), ENGINE @ on_axis(-20, x), ENGINE @ on_axis(-68, x)]) for k, x in enumerate(CYL, 1)}, 'fuel-hose': car(spline(FUEL, 10)), 'fuel-rail-pipe': car(spline([ENGINE @ Vector((RAIL['x'][1] - 20, *on_axis(9)[1:])), *PIPE], 6)), 'vapor-pipe': car(spline(VAPOR_PIPE, 10)),
+            'vapor-valve': car(spline(VALVE_WAY[::-1], 4)), **{name: car(spline(ROUTES[name][0], 4)) for name in ('vapor-hose-front', 'vapor-hose-rear', 'vapor-hose-manifold')}}
+    with open(os.path.join(HERE, 'ways.json'), 'w', encoding='utf8') as out:
+        json.dump(ways, out, separators=(',', ':'))
+        out.write('\n')
     finish(os.path.join(HERE, 'engine-outside.glb'))
