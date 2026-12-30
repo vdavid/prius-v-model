@@ -59,7 +59,7 @@ CHANNEL = size((59, 82), 'guessed', "the air channels beside the cells: inner an
 END_PLATE = size(768, 'guessed', 'X of the pressed plates behind the stacks')
 CELL_LOOK = size('plain aluminum, vent in the middle of the lid', 'guessed', 'no photo of a bare cell from this pack')
 RELAY_BLOCK = size((8, 176, -48, 82, 12, 88), 'guessed', 'black junction block: X, Y, Z from and to')
-HOOD = size((-30, -16, 58, 22, 92), 'guessed', 'steel sleeve for the cables: front, Y from, Y to, Z from, Z to')
+HOOD = size((-30, -20, 64, 22, 96), 'guessed', 'steel sleeve for the cables: front, Y from, Y to, Z from, Z to')
 
 # Which block sits where isn't published, so this table is ASSUMED: 1 to 4 in the lower stack from front to rear, and
 # 5 to 8 in the upper one, back to the front. (stack, place from the front, whether cell 1 is the front one)
@@ -162,7 +162,7 @@ def case_top():
     for x in LID_BRACKETS:
         top = TOTAL_HEIGHT - 1.4
         low = LID + 3
-        hat = Profile([(-82, low), (-66, low), (-60, low + 17), (-50, top), (50, top), (60, low + 17), (66, low), (82, low)], [0, 5, 6, 7, 7, 6, 5, 0], 2, -1)
+        hat = Profile([(-82, low), (-71, low), (-66, top), (-46, top), (-39, low + 8), (39, low + 8), (46, top), (66, top), (71, low), (82, low)], [0, 4, 4, 5, 5, 5, 5, 4, 4, 0], 2, -1)
         outline = fillet([(x - 20, 0), (x + 20, 0), (x + 20, hat.length), (x - 20, hat.length)], 6, 3)
         middle = hat.length / 2
         ridge = [Press(rect(x - 11, x + 11, middle - 42, middle + 42, 7, 3), 2.6, 5)]
@@ -185,10 +185,12 @@ def case_front():
     on = lambda x: bend.where(0, x, 150)
     hole = fillet([(c, on(a)), (d, on(a)), (d, on(b)), (c + 14, on(b)), (c + 14, on(b) - 12), (c, on(b) - 12)], 5, 3)
     presses = [
-        Press(rect(-74, -12, on(22), on(70), 10), 2.5, 7),
+        # The half with the plug lies lower, and a ridge runs down the front.
+        Press(rect(-6, 82, on(18), on(160), [6, 6, 12, 12]), -4, 7),
+        Press(fillet([(-42, 12), (-22, 12), (-28, 118), (-34, 118)], 3, 3), 5, 5),
         Press(rect(-34, 40, bend.where(1, 214, 150), bend.where(1, 316, 150), 12), -3, 7),
     ]
-    sheet(geo, 'steel-galvanized', rect(-half, half, 0, bend.length), lambda u, p, q: (p, u, q), presses, [hole], bend, (-half, half, 9))
+    sheet(geo, 'steel-galvanized', fillet([(-half, 26), (-half + 12, 26), (-half + 12, 0.5), (half, 0.5), (half, bend.length), (-half, bend.length)], [0, 0, 0, 0, 0, 0], 1), lambda u, p, q: (p, u, q), presses, [hole], bend, (-half, half, 9))
     # Its cheeks.
     for side in (-1, 1):
         shape = fillet([(foot + 7, NOSE_TOP - 12), (neck + 8.5, 286), (shoulder + 4, top - 8.6), (end, top - 8.6), (end, 300), (250, 262), (244, 216), (214, 200), (204, NOSE_TOP - 12)], [4, 14, 9, 0, 6, 12, 12, 10, 4], 3)
@@ -202,8 +204,13 @@ def case_front():
     m = len(arch)
     faces = [(k * m + i, k * m + i + 1, (k + 1) * m + i + 1, (k + 1) * m + i) for k in range(3) for i in range(m - 1)]
     geo.add([v for one in rows for v in one], [f[::-1] for f in faces], 'steel-galvanized')
+    # The brown sensor on its bracket, with the white plug on its side.
+    slope = facing((neck - 2.4, 36, 226), (-1, 0, 0.12), (0, 1, 0))
+    sheet(geo, 'steel-zinc-plated', fillet([(-26, -14), (26, -14), (26, 36), (10, 36), (6, 22), (-6, 22), (-10, 36), (-26, 36)], [4, 4, 7, 7, 4, 4, 7, 7], 3), lambda u, v, h: slope @ Vector((u, v, 2 + h)), [Press(rect(-20, 20, -9, 15, 5, 3), 4, 4)], [circle(k * 18, 28, 3, 10) for k in (-1, 1)])
+    molded(geo, slope, rect(-46, 38, -10, 12, 2, 2), 6, 20, 'wire-brown', edge=1.5, lip=0, clips=2)
+    plug(geo, slope @ Vector((-42, 1, 13)), slope.to_3x3() @ Vector((-1, 0, 0)), (-1, 0, 0), 14, 10, 20, 'plastic-white', ways=0)
     # Holders for the wiring that passes by, each on its small bracket.
-    for (x, y, z), way, up in (((152, -52, NOSE_TOP + 2), (1, 0, 0), (0, 0, 1)), ((neck - 1, -42, 241), (0, 1, 0), (-1, 0, 0.12))):
+    for (x, y, z), way, up in (((152, -52, NOSE_TOP + 2), (1, 0, 0), (0, 0, 1)), ((neck + 2, -50, 262), (0, 1, 0), (-1, 0, 0.12))):
         holder = facing((x, y, z), up, way)
         sheet(geo, 'steel-zinc-plated', fillet([(-30, -8), (14, -8), (14, 8), (-30, 8)], 7, 3), lambda u, v, h: holder @ Vector((u, v, 1.6 + h)), [Press(rect(-12, 10, -5, 5, 4, 3), 1.5, 3)], [circle(-22, 0, 3, 10)])
         body = Geo()
@@ -384,11 +391,11 @@ def duct(side):
     back = CASE_LENGTH + DUCT_DEPTH
     front = CASE_LENGTH + 2
     # Height, front, rear, and inner and outer edge. The left one ends wider.
-    flare = 9 if side < 0 else 3
+    flare = -7 if side < 0 else -5
     levels = [
         (foot, front - 2, back + 4 + flare, 42 - flare, 96), (foot + 12, front - 2, back + 5 + flare, 42 - flare, 96),
         (58, front, back + 5, 46, 95), (112, front, back + 2, 47, 94), (138, front, back - 5, 48, 93), (170, front, back - 6, 48, 93),
-        (196, front, back - 2, 48, 93), (250, front, back - 4, 48, 93), (284, front, back - 8, 49, 92), (301, front + 1, back - 17, 51, 90), (309, front + 5, back - 27, 55, 86),
+        (196, front, back - 2, 48, 93), (250, front, back - 4, 48, 93), (278, front, back - 8, 49, 92), (290, front, back - 14, 50, 91), (312, front, back - 38, 51, 90), (317, front + 2, back - 45, 54, 87),
     ]  # fmt: skip
     loft(geo, 'plastic-black', [[(p.x, side * p.y, z) for p in rect(a, b, c, d, min(12, (b - a) / 2.3), 3)] for z, a, b, c, d in levels], (True, True))
     # Blow-molded in two halves: the seam runs down its middle, front and rear, and its name stands on it.
@@ -397,7 +404,7 @@ def duct(side):
         for (xa, ya, za), (xb, yb, zb) in zip(ends, ends[1:]):
             loft(geo, 'plastic-black', [[(x + w * (1 if k else -1), y + t, z) for w, t in ((-0.6, -0.8), (0.5, -0.4), (0.5, 0.4), (-0.6, 0.8))] for x, y, z in ((xa, ya, za), (xb, yb, zb))], (False, False))
     outer = frame((front + (back - front) / 2 - 2, side * 93.3, 226), (-side, 0, 0), (0, 0, 1))
-    raised(geo, 'plastic-black', outer, 'LH' if side < 0 else 'RH', 11, 0.9)
+    raised(geo, 'plastic-black', outer, 'LH' if side < 0 else 'RH', 14, 1.4)
     raised(geo, 'plastic-black', outer @ Matrix.Translation((0, -20, 0)), '>PE-HD<', 5, 0.8)
     has(geo, 'molding', 'parting-line')
     # The tongue that bolts it to the case.
@@ -422,9 +429,13 @@ def ecu():
     for x in (x0 + 12, x1 - 12):
         bolt(geo, (x, -83, z1 + 7), (0, 1, 0), stud=13)
         slab(geo, 'aluminum-cast', rect(z1 - 8, z1 + 15, x - 10, x + 10, 6, 3), 3, up, (), 0.6)
-    # Five orange plugs side by side take the cells' sense wires, the white one goes to the car.
-    for k in range(5):
-        plug(geo, (107 + k * 13.6, -73, z1 - 9), (0, 0, 1), (0, 1, 0), 12.4, 13, 18, 'plastic-orange', ways=6, wire=1.3, tail=16)
+    # One long orange connector takes the cells' sense wires, the white one goes to the car.
+    plug(geo, (134.5, -73, z1 - 9), (0, 0, 1), (0, 1, 0), 68, 14, 19, 'plastic-orange', ways=26, wire=1.3, tail=10)
+    for k in range(4):
+        rib(geo, 'plastic-orange', frame((114.2 + k * 13.6, -66.2, z1 - 8), (0, 0, 1), (-1, 0, 0)), (0, 0), (16, 0), 1.6, 1.8)
+    for k in range(3):
+        x = x0 + 32 + k * 42
+        loft(geo, 'aluminum-cast', [[(p.x, -88.5 - h, p.y) for p in rect(x - 15 + by, x + 15 - by, z0 + 13 + by, z0 + 40 - by, 11 - by, 4)] for by, h in ((0, -0.4), (0.6, 1), (2.5, 2.2))], (False, True))
     plug(geo, (72, -73, z1 - 9), (0, 0, 1), (0, 1, 0), 31, 14, 17, 'plastic-white', ways=9, wire=1.5, tail=16)
     return has(geo, 'casting', 'machined')
 
@@ -452,14 +463,19 @@ def relays():
         black(x0 + 2, x0 + 34, y - 3, y + 3, z0 + 18, z0 + 38)
     # The service plug's black socket on its orange base: open on top, with ribs around it.
     a, b, c, d = WINDOW
-    base = rect(a + 4, b - 4, c + 6, d - 4, 3, 2)
-    molded(geo, flat, base, z1 - 42, z1 + 14, 'plastic-orange', edge=2, wall=2, lip=2, clips=4, draft=0.4)
-    for x in (a + 14, a + 34, b - 30, b - 12):
-        rib(geo, 'plastic-orange', frame((x, d - 4.2, z1 - 38), (0, 0, 1), (-1, 0, 0)), (0, 0), (46, 0), 2, 1.6)
-    ring = lambda z, grow: [(p.x, p.y, z) for p in rect(a + 6 - grow, b - 6 + grow, c + 7 - grow, d - 7 + grow, 4 + grow, 2)]
-    loft(geo, 'plastic-black', [ring(z1 + 12, 0), ring(NOSE_TOP - 9, 0), ring(NOSE_TOP - 8, -1), ring(NOSE_TOP - 8, -2.5), ring(z1 + 24, -3)], (False, True))
-    for x in (a + 18, a + 38, b - 22):
-        rib(geo, 'plastic-black', frame((x, d - 7.1, z1 + 14), (0, 0, 1), (-1, 0, 0)), (0, 0), (NOSE_TOP - z1 - 25, 0), 1.4, 1.6)
+    # By the photo from the front right: a big relay carries a thin orange frame, and the wide socket stands in that.
+    low = z1 + 10
+    black(a - 6, b + 14, c - 4, d + 3, z0 + 32, low, clips=4, lip=2)
+    sticker(geo, frame(((a + b) / 2, c - 4.4, (z0 + 32 + low) / 2), (1, 0, 0), (0, 0, 1)), 52, 26, 'text', seed=9)
+    molded(geo, flat, rect(a + 2, b - 2, c + 3, d - 3, 3, 2), low - 1, low + 9, 'plastic-orange', edge=1, wall=2, lip=3, clips=0, draft=0.4)
+    for x in (a + 12, b - 28):
+        for y, way in ((c + 2.4, -1), (d - 2.4, 1)):
+            slab(geo, 'plastic-orange', rect(-8, 8, 0, 34, 2, 2), 2.4, frame((x + 8, y, low - 2), (-way, 0, 0), (0, 0, 1)), [rect(-3, 3, 8, 26, 1, 1)], 0.4)
+    ring = lambda z, grow: [(p.x, p.y, z) for p in rect(a + 2 - grow, b - 2 + grow, c + 4 - grow, d - 4 + grow, 4 + grow, 2)]
+    loft(geo, 'plastic-black', [ring(low + 8, 0), ring(NOSE_TOP - 9, 0), ring(NOSE_TOP - 8, -1), ring(NOSE_TOP - 8, -2.5), ring(low + 14, -3)], (False, True))
+    for x in (a + 18, a + 43, b - 18):
+        for y, way in ((c + 4.1, -1), (d - 4.1, 1)):
+            rib(geo, 'plastic-black', frame((x, y, low + 12), (0, 0, 1), (-way, 0, 0)), (0, 0), (NOSE_TOP - low - 23, 0), 1.4, 1.8)
     return has(geo, 'molding', 'plug')
 
 
@@ -479,12 +495,12 @@ def service_plug():
         loft(geo, 'plastic-orange', [ring(NOSE_TOP - 30, 2.2), ring(NOSE_TOP - 44, 2.2), ring(NOSE_TOP - 44, 0.3), ring(NOSE_TOP - 43.5, 0), ring(NOSE_TOP - 2, 0)][::-1], (False, True))
         for y, way in ((y0 + 2, -1), (y1 - 2, 1)):
             for x in (low + 5, high - 5):
-                rib(geo, 'plastic-orange', frame((x, y, NOSE_TOP - 43), (0, 0, 1), (-way, 0, 0)), (0, 0), (38, 0), 1.6, 1.4)
+                rib(geo, 'plastic-orange', frame((x, y, NOSE_TOP - 43), (0, 0, 1), (-way, 0, 0)), (0, 0), (38, 0), 3, 2)
     # Between the lever's arms: the step, its thumb plate, and the word on it.
     molded(geo, here, rect(x0 + 6, x0 + 44, y0 + 3, y1 - 3, 2, 2), top - 0.5, top + 3, 'plastic-orange', edge=1.2, wall=1, lip=0, clips=0)
-    raised(geo, 'plastic-orange', frame((x0 + 25, (y0 + y1) / 2, top + 3), (0, 1, 0), (-1, 0, 0)), 'UNLOCK', 5, 0.5)
+    raised(geo, 'plastic-orange', frame((x1 - 9, (y0 + y1) / 2, top), (0, 1, 0), (-1, 0, 0)), 'UNLOCK', 6, 0.5)
     plug(geo, (x1 - 22, y0 - 4, top - 6), (1, 0, 0), (0, 0, 1), 13, 13, 20, 'plastic-orange', ways=0, lock='top')
-    sticker(geo, frame((x1 - 9, (y0 + y1) / 2, top + 0.05), (0, 1, 0), (-1, 0, 0)), 22, 13, 'warning', 'plastic-orange', seed=6)
+    sticker(geo, frame((x0 + 25, (y0 + y1) / 2, top + 3.05), (0, 1, 0), (-1, 0, 0)), y1 - y0 - 8, 34, 'warning', 'plastic-orange', seed=6)
     # The pins that the lever's arms turn on.
     for y, way in ((y0, -1), (y1, 1)):
         lathe(geo, 'plastic-orange', [(5, -1), (5, 3), (4.4, 3.6)], frame((PLUG_HINGE[0], y, PLUG_HINGE[2] - 8), (1, 0, 0), (0, 0, -way)), 16)
@@ -502,12 +518,12 @@ def plug_handle():
         place = frame((0, y + side * wide + (0 if side < 0 else 3.4), 0), (1, 0, 0), (0, 0, 1))
         slab(geo, 'plastic-orange', arm, 3.4, place, [slot], 0.5)
         lathe(geo, 'plastic-orange', [(5.6, 0), (5.6, 1.6), (4.8, 2.4)], frame((x, y + side * (wide + (3.2 if side < 0 else 3.2)), z), (1, 0, 0), (0, 0, -side)), 16)
-    outline = fillet([(x + 38, y - wide - 1), (x + 74, y - wide + 2), (x + 74, y + wide - 2), (x + 38, y + wide + 1)], [3, 19, 19, 3], 7)
-    window = fillet([(x + 45, y - wide + 6), (x + 67, y - wide + 8), (x + 67, y + wide - 8), (x + 45, y + wide - 6)], [3, 13, 13, 3], 6)
-    slab(geo, 'plastic-orange', outline, 7, frame((0, 0, z - 2), (1, 0, 0), (0, 1, 0)), [window], 2)
+    outline = fillet([(x + 38, y - wide - 1), (x + 84, y - wide + 1), (x + 84, y + wide - 1), (x + 38, y + wide + 1)], [3, 20, 20, 3], 8)
+    window = fillet([(x + 48, y - wide + 3.5), (x + 79, y - wide + 5.5), (x + 79, y + wide - 5.5), (x + 48, y + wide - 3.5)], [3, 15.5, 15.5, 3], 8)
+    slab(geo, 'plastic-orange', outline, 11, frame((0, 0, z - 5), (1, 0, 0), (0, 1, 0)), [window], 0.8)
     # The rib around the loop's rim, and the bar that joins the arms.
     box(geo, 'plastic-orange', x + 38, x + 42, y - wide, y + wide, z - 5, z + 5, 1)
-    box(geo, 'plastic-orange', x + 72, x + 76, y - 2.5, y + 2.5, z - 0.5, z + 3.5, 0.8)
+    box(geo, 'plastic-orange', x + 83, x + 87, y - 2.5, y + 2.5, z - 1.5, z + 2.5, 0.8)
     return has(geo, 'molding', 'holes')
 
 
@@ -517,12 +533,12 @@ def wiring():
     top = STACK_FLOOR[1] + CELL[2] + 12
     # From the junction block up to the upper stack, down to the lower one, and from the service plug to both.
     loom(geo, [(150, 30, 80), (178, 34, 104), (200, 34, 150), (214, 30, 220), (232, 24, 276), (262, 12, top + 4), (300, 6, top + 6)], 13)
-    loom(geo, [(168, 58, 70), (196, 62, 104), (212, 59, 122)], 11.6)
-    loom(geo, [(213, 58, 162), (224, 44, 226), (236, 30, 282), (262, 33, top + 4)], 11.6)
+    loom(geo, [(168, 58, 70), (196, 62, 100), (212, 59, 119)], 11.6)
+    loom(geo, [(213, 58, 172), (224, 44, 226), (236, 30, 282), (262, 33, top + 4)], 11.6)
     loom(geo, [(160, 6, 62), (192, 4, 74), (222, 14, 104), (240, 30, 132), (262, 35, 146)], 11.6)
     # The plug in the middle of one, both halves.
-    plug(geo, (212.5, 58.5, 142), (0.02, -0.04, 1), (-1, 0, 0), 21, 17, 24, 'plastic-orange', ways=0, mate=4)
-    plug(geo, (212.5, 58.5, 142), (0, 0, -1), (-1, 0, 0), 18, 14, 24, 'plastic-orange', ways=0, lock=None)
+    plug(geo, (212.5, 58.5, 142), (0.02, -0.04, 1), (-1, 0, 0), 30, 23, 34, 'plastic-orange', ways=0, mate=6)
+    plug(geo, (212.5, 58.5, 142), (0, 0, -1), (-1, 0, 0), 26, 19, 26, 'plastic-orange', ways=0, lock=None)
     # The long cable over the upper stack, between its two rows of covers.
     loom(geo, [(300, 6, top + 6), (360, 2, top + 5), (460, -1, top + 4), (565, 0, top + 4)], 12, near=False)
     # The sense wires: in a sleeve from both stacks, and open just before the ECU's connector.

@@ -50,7 +50,7 @@
           },
           "nodes": ["battery"],
           "accuracy": "shaped",
-          "look": {"photo": "hybrid-battery/06-left-side.jpg", "crop": [80, 360, 1520, 740], "without": {"plug": "its plugs are parts of their own"}},
+          "look": {"grade": "plain", "by": "review", "photo": "hybrid-battery/06-left-side.jpg", "crop": [80, 360, 1520, 740], "without": {"plug": "its plugs are parts of their own"}, "triangles": 99664, "why": "The top brackets still stand up as tall smooth hats at each end, the real ones are low, stepped strips with ears and holes. The nose's side panel is one shallow groove, the real one is a separate, deeply stepped plate with an uneven edge over the case. The long field and the beads along the edges are thin and sharp, the real ones wide, soft, and deeper."},
           "missing": ["Where it sits in the car, against the floor and the seats"]
         },
         {
@@ -138,7 +138,7 @@
           "part_number": {"value": "G3834-48010", "source": "catalog"},
           "nodes": ["service-plug"],
           "accuracy": "rough",
-          "look": {"photo": "by-number/G3834-48010/c-1.jpg", "view": [200, 40, 0], "without": {"bolt": "it snaps in, photos of three used ones"}},
+          "look": {"grade": "plain", "by": "review", "photo": "by-number/G3834-48010/c-1.jpg", "view": [285, 50, -15], "without": {"bolt": "it snaps in, photos of three used ones"}, "triangles": 2660, "why": "The label is white with a small red field, the real one is mostly orange with a black frame, stepped corners, and covers more of the top. The legs are smooth boxes without the guide rails and stepped edges. UNLOCK is hidden under the lever's crossbar from the photo's side, where the real one shows it in big dark letters."},
           "missing": ["How far it slides before it comes out"],
           "note": "It cuts the high voltage. The real one slides a bit forward before it pulls out, which isn’t modeled."
         },
@@ -151,7 +151,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["service-plug-handle"],
           "accuracy": "rough",
-          "look": {"photo": "by-number/G3834-48010/c-2.jpg", "view": [110, -25, 0]},
+          "look": {"grade": "plain", "by": "review", "photo": "by-number/G3834-48010/c-1.jpg", "view": [285, 50, -15], "crop": [200, 130, 1350, 900], "triangles": 1428, "why": "The square plug box on the outside of one arm is missing. The arms start behind the crossbar as thin plates, the real ones run on from the loop as wide, rimmed rails with hooks that reach in over the label. They have one bent slot, the real ones a curved track, a second slot, and a hole."},
           "missing": ["How far it turns"],
           "motion": [
             {
@@ -174,7 +174,7 @@
           "part_number": {"value": "G92Z0-47030", "source": "catalog"},
           "nodes": ["relays"],
           "accuracy": "rough",
-          "look": {"photo": "hybrid-battery/12-front-open-right.jpg", "view": [330, 25, 0], "crop": [560, 320, 330, 420]}
+          "look": {"grade": "plain", "by": "review", "photo": "hybrid-battery/12-front-open-right.jpg", "view": [330, 30, 0], "crop": [560, 320, 330, 420], "triangles": 9476, "why": "The order of the pieces is right now, but the black socket is a tall, nearly square tube, the real one is long and narrow, with ribs and walls inside. The base is a rectangular tray with a flat terminal shelf, the real one has a rounded, stepped outline with a screw foot and slanted terminal seats. The orange holder is a thin rim with small loops, the real one a deep bracket with one big latch at its end."}
         },
         {
           "id": "battery-voltage-sensor",
@@ -186,7 +186,7 @@
           "part_number": {"value": "89806-47010", "source": "catalog"},
           "nodes": ["ecu"],
           "accuracy": "rough",
-          "look": {"photo": "hybrid-battery/11-front-open-left.jpg", "view": [70, 25, 0], "crop": [80, 430, 460, 260]}
+          "look": {"grade": "plain", "by": "review", "photo": "hybrid-battery/12-front-open-right.jpg", "view": [300, 30, 0], "crop": [600, 280, 290, 330], "triangles": 7128, "why": "The second white plug, low on the case's edge, is missing. The case is held by two ears that stand up with big studs, the real one has flat corners with small screws sunk into the case's outline. The orange connector is a smooth bar with one lock, the real one is an open frame of several fields. The case's grain is too strong at the edges."}
         },
         {
           "id": "battery-pack-wire",
@@ -198,7 +198,7 @@
           "part_number": {"value": "G92X2-47031", "source": "catalog"},
           "nodes": ["wiring"],
           "accuracy": "rough",
-          "look": {"photo": "hybrid-battery/11-front-open-left.jpg", "view": [65, 25, 0], "crop": [260, 110, 520, 400]},
+          "look": {"grade": "plain", "by": "review", "photo": "hybrid-battery/11-front-open-left.jpg", "view": [65, 25, 0], "crop": [260, 110, 520, 400], "triangles": 41272, "why": "The thick orange trunk with its fan of sense wires, clamps, and tag is missing. The two-part orange connector is still far smaller beside its cables than the real one, without its long ribs, and mostly hidden behind a cable. There's one short black branch, the real one has several ribbed black sleeves with plugs, and tight orange loops."},
           "missing": ["Where the cables go below the upper stack"]
         },
         {
@@ -211,7 +211,7 @@
           "part_number": {"value": "G920Q-47030", "source": "catalog"},
           "nodes": ["case-front"],
           "accuracy": "shaped",
-          "look": {"photo": "hybrid-battery/08-top-front.jpg", "view": [0, 50, 0], "crop": [540, 640, 400, 520]}
+          "look": {"grade": "plain", "by": "review", "photo": "hybrid-battery/08-top-front.jpg", "view": [0, 50, 0], "crop": [540, 640, 400, 520], "triangles": 5830, "why": "The duct's mouth is a short, thin, open arch, the real one is a wide, long hood. The brown sensor sits on the slope without its visible two-eared bracket and is too light, and the front clip's bracket is missing. The ridge down the front is a thin spike, the real one is a step across the whole corner, with an arched cutout below it where ours has a small square notch."}
         },
         {
           "id": "battery-shield-2",
@@ -334,7 +334,7 @@
           "part_number": {"value": "G92F1-47020", "source": "catalog"},
           "nodes": ["duct-left"],
           "accuracy": "rough",
-          "look": {"photo": "hybrid-battery/10-rear-ducts.jpg", "view": [140, 25, 0], "crop": [700, 300, 190, 440]},
+          "look": {"grade": "plain", "by": "review", "photo": "hybrid-battery/10-rear-ducts.jpg", "view": [140, 25, 0], "crop": [700, 300, 190, 440], "triangles": 1372, "why": "The real one has a clear waist above a narrower foot, ours runs down almost straight. The strap with a screw that joins the two ducts in the middle is missing. The top is a slanted cap beside a flat tab, the real one folds into a wedge that runs up to its ear. The letters are faint and in one place, the real ones stand in several."},
           "missing": ["Whether it’s really the left one"]
         }
       ]

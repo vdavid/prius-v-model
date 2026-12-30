@@ -137,7 +137,7 @@ async function main() {
 		for (const [file, shots] of Object.entries(jobs)) await stills(file, shots, out);
 		if (!rows.length) return;
 		const path = join(out, `${names.join('-')}${angles ? '-angles' : ''}.webp`);
-		await withPage(page, files, async (tab) => writeFileSync(path, Buffer.from(await tab.evaluate((r, w, t) => window.sheet(r, w, t), rows, angles ? 330 : 620, angles ? 250 : 460), 'base64')));
+		await withPage(page, files, async (tab) => writeFileSync(path, Buffer.from(await tab.evaluate((r, w, t) => window.sheet(r, w, t), rows, angles ? 330 : 900, angles ? 250 : 660), 'base64')));
 		console.log(path);
 	} finally {
 		for (const one of [...drawn, ...temporary]) rmSync(one, { force: true });

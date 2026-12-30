@@ -33,6 +33,7 @@ A part can have the right size and still look like a toy: a cable without ribs, 
 
 - Write the photo down: `go run ./cmd/parts looks -set service-plug -photo by-number/G3834-48010/c-1.jpg -view 200,40,0`. `view` is where the photo was taken from: degrees around from the car's front to its left, degrees up, and roll. `node blender/look.mjs <part> --angles` draws 16 sides to pick from.
 - A photo whose points or camera are in the assembly's `photos.mjs` needs no `view`.
+- **Check the angle before you judge the part.** A wrong `view` makes a good part look wrong, and a photo of the whole can stand for a part of it, with a `crop`.
 - `-crop left,top,width,height` cuts the part out of a photo that shows more.
 
 ## The grade
@@ -42,7 +43,7 @@ A part can have the right size and still look like a toy: a cable without ribs, 
 - **`like-photo`**: beside a photo of this part number or its twin, the shape and every detail over 1% of the part's length are there. One has to search for differences.
 - **`good`**: the right shape, with all details of its kind. What differs is small, and `why` names it.
 - **`plain`**: one sees what it is, but it's simpler than the real one, or a clear feature is missing or in the wrong place.
-- **`wrong`**: it doesn't look like the photo.
+- **`wrong`**: the outline itself is off, so one wouldn't take it for the same part. A missing feature on the right outline is `plain`.
 - No grade: nobody compared it.
 
 `like-photo` and `good` need a photo. **Whoever built a part may only give a first grade (`-by builder`), never `like-photo`, and it isn't final.** `parts looks` says when a model changed after it was graded.
@@ -69,4 +70,5 @@ You didn't build it. You look for what's wrong, and when in doubt, you take the 
 - **Coarse is worse than smooth.** Its first sleeve had ribs twice as far apart as real ones and hardly any depth, so it looked like a mistake. Count ribs in a photo.
 - **A grain that shows from 1 m is too strong.** Die-cast lids are nearly smooth.
 - **Flat light hides details.** The studio is even and gray, a garage has dark and bright sides. So a photo always has more contrast, and that's no reason to change a color.
-- What it costs: 59,000 to 179,000 triangles, and 304 to 954 KB. A quarter of that are sleeves near the eye: use `near=False` for what's long or hidden.
+- **The first review by a second agent gave seven `plain` and one `wrong`**, where the builder saw a finished battery. Its list of differences was worth more than any detail: a tall tower that is a wide socket in a thin frame, five plugs that are one. So get the review early.
+- What it costs: 59,000 to 180,000 triangles, and 304 to 969 KB. A quarter of that are sleeves near the eye: use `near=False` for what's long or hidden.

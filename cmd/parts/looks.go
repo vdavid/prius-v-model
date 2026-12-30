@@ -243,6 +243,9 @@ func runLooks(args []string) error {
 		if f.Stale {
 			note += "  changed since it was graded"
 		}
+		if look := f.Part.Look; look != nil && look.Grade != "" {
+			note += "  " + look.Grade + " by " + look.By
+		}
 		if len(wanted) > 0 || *all {
 			fmt.Printf("%-34s %-28s lacks: %s. has: %s%s\n", f.Part.ID, f.Part.Kind, strings.Join(f.Missing, ", "), strings.Join(f.Has, " "), note)
 		}
