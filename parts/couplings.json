@@ -1649,5 +1649,13 @@
     "input": "third-seat-right-fold",
     "output": "third-seat-right-cushion-sink",
     "like": "third-seat-left-cushion-by-fold"
+  },
+  {
+    "id": "right-wheel",
+    "type": "linear",
+    "why": "The right drive shaft turns the right front wheel, which only an app has: it mirrors the left one",
+    "input": "side-gear-right-turn",
+    "output": "front-hub-turn@right",
+    "ratio": {"value": 1, "source": "reasoning", "basis": "standard", "why": "The joints only bend. They gear nothing"}
   }
 ]
