@@ -10,6 +10,7 @@ import { Worker, isMainThread, parentPort } from 'node:worker_threads';
 import { LAYERS, layerOfFile, type LayerId } from '../src/car/layers.ts';
 import type { CarFile, Manifest } from '../src/facts.ts';
 import { course, motionData, partFacts, progress } from './facts.ts';
+import { lab } from './lab.ts';
 import { assemblies, joins, json, parts, web } from './repo.ts';
 import type { Made } from './shapes.ts';
 
@@ -131,6 +132,7 @@ async function main() {
 	write('manifest', manifest);
 	write('course', course());
 	write('progress', progress(list, facts));
+	write('lab', await lab(put, list));
 
 	// Old results pile up otherwise.
 	const wanted = new Set(files.map(({ key }) => key));

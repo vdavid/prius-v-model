@@ -2,6 +2,7 @@ node_modules/
 dist/
 .wrangler/
 .cache/
+.cache-lab/
 .shots/
 /public/car/
 /src/generated/
