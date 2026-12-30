@@ -361,7 +361,7 @@ def tank_cap():
 PUMP = size((-92, -372, 188), 'guessed', 'where the timing cover\'s housing is in the drawing, and where the sibling engine has its inlet')
 W = toward(PUMP, (-1, 0, 0), (0, 0, 1))  # z out to the car's right, x to the front
 SHAPE = [(-14, 78), (12, 80), (44, 62), (64, 34), (66, 4), (52, -30), (40, -66), (-6, -70), (-22, -46), (-56, -40), (-62, -8), (-58, 26), (-44, 56)]
-PUMP_BOLTS = size([(-26, 78), (-64, 40), (-62, -34), (62, 52), (54, -52)], 'measured', 'two photos of a used pump: ± 8')
+PUMP_BOLTS = size([(-58, 42), (7, 80), (62, 21), (42, -38), (-51, -28)], 'measured', 'two straight photos of used pumps, one from each side, by the hybrid\'s scale: ± 4')
 
 
 def flat(points):
