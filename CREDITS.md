@@ -7,6 +7,14 @@ Whose things are in this repo, besides our own.
 - **Fonts** in `labels/fonts/`: Arimo, Michroma, Noto Sans JP, Noto Sans SC, and Noto Naskh Arabic, all under the SIL Open Font License, which is beside them.
 - Shapes by others have their records in `imports/`, with who shared them and under what license.
 
+## The site
+
+`web/` ships these, and lists them on its credits page (`web/src/credits.ts`), with their licenses:
+
+- [three.js](https://threejs.org), [Svelte](https://svelte.dev), and [meshoptimizer](https://meshoptimizer.org): MIT
+- [Tabler Icons](https://tabler.io/icons): MIT
+- [Hanken Grotesk](https://fonts.google.com/specimen/Hanken+Grotesk): SIL Open Font License 1.1
+
 ## The outside of the car
 
 ["2012 Toyota Prius V"](https://sketchfab.com/3d-models/2012-toyota-prius-v-5fe40140c80a44c2a14a2c7d2028cc22) by [Nieve5677](https://sketchfab.com/niev) (also credited as iori308408), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Record: `sketchfab-prius-v`.

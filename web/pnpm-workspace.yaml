@@ -1,0 +1,4 @@
+# Their install scripts only check for a binary that is there already.
+allowBuilds:
+  esbuild: false
+  workerd: false

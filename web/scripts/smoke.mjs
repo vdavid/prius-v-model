@@ -1,0 +1,166 @@
+/**
+ * Opens the built site in headless Chromium, loads the whole car, and uses it: `pnpm build && pnpm smoke`. Fails on any error in the console and on
+ * any request to elsewhere. Pictures go to .shots/. It also says how long a frame takes, on this machine.
+ */
+import { mkdirSync, readdirSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+import { chromium } from 'playwright-core';
+import { preview } from 'vite';
+
+function browserPath() {
+	if (process.env.CHROME) return process.env.CHROME;
+	const cache = join(homedir(), 'Library/Caches/ms-playwright');
+	const newest = readdirSync(cache)
+		.filter((name) => name.startsWith('chromium_headless_shell-'))
+		.sort((a, b) => a.split('-')[1] - b.split('-')[1])
+		.at(-1);
+	const inner = readdirSync(join(cache, newest)).find((name) => name.startsWith('chrome'));
+	return join(
+		cache,
+		newest,
+		inner,
+		readdirSync(join(cache, newest, inner)).find((name) =>
+			/^(chrome-)?headless[-_]shell$/.test(name)
+		)
+	);
+}
+
+const out = join(import.meta.dirname, '../.shots');
+mkdirSync(out, { recursive: true });
+const server = await preview({ logLevel: 'error' });
+const site = server.resolvedUrls.local[0].replace(/\/$/, '');
+const browser = await chromium.launch({
+	executablePath: browserPath(),
+	args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist']
+});
+const problems = [];
+
+async function open(viewport, more = {}) {
+	const context = await browser.newContext({ viewport, reducedMotion: 'reduce', ...more });
+	const page = await context.newPage();
+	page.on('pageerror', (error) => problems.push(String(error)));
+	page.on(
+		'console',
+		(message) =>
+			['error', 'warning'].includes(message.type()) &&
+			!/GPU stall|swiftshader/i.test(message.text()) &&
+			problems.push(message.text())
+	);
+	page.on(
+		'request',
+		(request) =>
+			!/^(blob:|data:)/.test(request.url()) &&
+			!request.url().startsWith(site) &&
+			problems.push(`Left the site: ${request.url()}`)
+	);
+	page.on('requestfailed', (request) =>
+		problems.push(`${request.url()}: ${request.failure()?.errorText}`)
+	);
+	return page;
+}
+const shot = (page, name) =>
+	page.screenshot({ path: join(out, `${name}.jpg`), type: 'jpeg', quality: 82 });
+const settle = (page, ms = 350) => page.waitForTimeout(ms);
+
+for (const [name, viewport, more] of [
+	['desktop', { width: 1440, height: 860 }, { deviceScaleFactor: 1 }],
+	['phone', { width: 412, height: 892 }, { deviceScaleFactor: 2, isMobile: true, hasTouch: true }]
+]) {
+	const page = await open(viewport, more);
+	const start = performance.now();
+	await page.goto(site);
+	await page.waitForSelector('.load');
+	await page.waitForFunction(
+		() => document.querySelectorAll('.layers .wait').length < 15 && window.car,
+		null,
+		{ timeout: 60000 }
+	);
+	await page.waitForFunction(
+		() => !document.querySelector('.load') && !document.querySelector('.wait'),
+		null,
+		{ timeout: 90000 }
+	);
+	console.log(`${name}: whole car after ${((performance.now() - start) / 1000).toFixed(1)} s`);
+	await settle(page);
+	await shot(page, `${name}-car`);
+	console.log(`  ${JSON.stringify(await page.evaluate(() => window.car.measure()))}`);
+
+	const phone = name === 'phone';
+	const panel = async (to) =>
+		phone &&
+		(await page.locator('aside .handle').getAttribute('aria-expanded')) !== String(to) &&
+		(await page.click('aside .handle'), await settle(page));
+	await page.click('[aria-label="See-through body"]');
+	await settle(page);
+	await shot(page, `${name}-through`);
+	console.log(`  see-through ${JSON.stringify(await page.evaluate(() => window.car.measure()))}`);
+	await page.click('[aria-label="See-through body"]');
+	await page.locator('#apart').fill('1');
+	await settle(page);
+	await shot(page, `${name}-apart`);
+	await page.locator('#apart').fill('0');
+
+	await panel(true);
+	await page.click('role=tab[name="Move"]');
+	for (const one of ['Driver’s door', 'Rear left door', 'Hood', 'Tailgate'])
+		await page.click(`role=switch[name="${one}"]`);
+	await page.locator('#steer').fill('400');
+	await panel(false);
+	await settle(page, 500);
+	await shot(page, `${name}-open`);
+	await panel(true);
+	await page.click('text=Engine helps, 50 km/h');
+	await settle(page, 700);
+	await page.click('text=Engine helps, 50 km/h');
+	await page.click('role=tab[name="Layers"]');
+	await panel(false);
+	await page.click('[aria-label="Put it all back"]');
+	await settle(page);
+
+	await panel(true);
+	await page.click('role=button[name="Only Hybrid drive"]');
+	await panel(false);
+	await settle(page);
+	await shot(page, `${name}-hybrid`);
+	await page.click('[aria-label="Put it all back"]');
+	await settle(page);
+
+	await page.fill('#find', 'front caliper');
+	await page.keyboard.press('Enter');
+	await page.waitForSelector('section[aria-label="Front caliper"]');
+	await settle(page);
+	await shot(page, `${name}-part`);
+	await page.click('[aria-label="Close"]');
+	await page.click('[aria-label="Put it all back"]');
+	await settle(page);
+	// A tap on the hood finds a part.
+	const stage = await page.locator('canvas').boundingBox();
+	await page.mouse.click(stage.x + stage.width * 0.5, stage.y + stage.height * 0.52);
+	const tapped = await page.locator('main > section h2').textContent({ timeout: 5000 });
+	console.log(`  tapped in the middle: ${tapped}`);
+
+	for (const path of ['course', 'films', 'progress', 'credits', 'nowhere']) {
+		await page.goto(`${site}/${path}`);
+		await page.waitForSelector('main h1:not(.unseen)');
+		await settle(page);
+		const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+		if (wide > 0) problems.push(`/${path} is ${wide} px too wide on a ${name}`);
+		await shot(page, `${name}-${path}`);
+	}
+	await page.goto(`${site}/course/generator`);
+	await page.click('text=It turns backward, fast');
+	await page.waitForFunction(() => !document.querySelector('.stage .wait'));
+	await page.click('text=50, engine off');
+	const said = await page.locator('.big').textContent();
+	if (!said.includes('−4,044'))
+		problems.push(`The generator turns at ${said}, and the lesson says −4,044`);
+	await page.locator('.try').scrollIntoViewIfNeeded();
+	await settle(page, 1200);
+	await shot(page, `${name}-lesson`);
+	await page.context().close();
+}
+await browser.close();
+await server.close();
+for (const one of new Set(problems)) console.error(`Problem: ${one}`);
+process.exit(problems.length ? 1 : 0);

@@ -25,7 +25,7 @@ Bolts, nuts, clips, and seals may already have a shape: `go run ./cmd/factory sh
 9. **`go run ./cmd/parts check`**, then commit, before you model. Changed the list by script? `go run ./cmd/parts fmt parts/<system>.json` lays it out as before.
 10. **Place it by [the frame](../frame/CLAUDE.md)**: `go run ./cmd/frame list <region>`. Add the points you need, and better ones that you find. Then **model it** by [modeling.md](modeling.md). Set `nodes`, an honest `accuracy`, and the `place`: how you know where it sits ([format.md](format.md), "Part"). `room`, `guess`, and `unknown` are fine answers, and don't count.
 11. **How real does it look?** `go run ./cmd/parts looks <assembly>` lists what your parts lack, and `node blender/look.mjs <assembly>` puts photos beside them. [looks.md](looks.md). What to redo first on the whole car: [redo.md](redo.md).
-12. **`node blender/cross.mjs`** has to end with 0. Then **`check` and `status` again**, commit, push, and report the numbers before and after, the honest one first.
+12. **`node blender/cross.mjs`** has to end with 0. Then **`check` and `status` again**, `pnpm -C web progress` when they changed (the site shows them, and can't count by itself), commit, push, and report the numbers before and after, the honest one first.
 13. **After every two or three assemblies, a second agent reviews their looks**, one that built none of them: [looks.md](looks.md), "For the one who reviews". It writes its grades with `-by review`, and until then nothing counts as finished. Builders' own `good` was too high for three of 25 parts. Then run `node blender/seen.mjs`, so that the next one starts from what people see.
 
 ## What to watch for

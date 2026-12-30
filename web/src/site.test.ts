@@ -1,0 +1,97 @@
+/** What `prepare/` made of the repo, and that the site can use it. Needs `pnpm prepare-data` first, as `pnpm build` does. */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { gunzipSync } from 'node:zlib';
+import { expect, test } from 'vitest';
+import { course as readCourse } from '../prepare/facts.ts';
+import { assemblies, root } from '../prepare/repo.ts';
+import { LAYERS, ORDER } from './car/layers';
+import { Motion, type Joint } from './car/motion';
+import { WHEEL_RPM } from './car/rpm';
+import type { Manifest, PartFacts, Progress } from './facts';
+import course from './generated/course.json';
+import manifestJson from './generated/manifest.json';
+import progressJson from './generated/progress.json';
+import { PLACE, search, SHAPE, SURE } from './words';
+
+const manifest = manifestJson as unknown as Manifest;
+const progress = progressJson as Progress;
+const open = <T>(url: string) =>
+	JSON.parse(gunzipSync(readFileSync(join(root, 'web/public', url))).toString()) as T;
+const parts = open<PartFacts[]>(manifest.facts);
+const motion = new Motion(open<{ joints: Joint[]; couplings: never[] }>(manifest.motion));
+
+test('every assembly is there, and small enough for Cloudflare', () => {
+	expect(manifest.files.map(({ name }) => name)).toEqual(assemblies().map(([name]) => name));
+	for (const { name, bytes } of manifest.files) expect(bytes, name).toBeLessThan(25 * 1024 * 1024);
+	for (const name of ORDER.flat()) expect(manifest.files.map((one) => one.name)).toContain(name);
+});
+test('every layer has parts and files', () => {
+	for (const { id } of LAYERS) {
+		expect(
+			parts.some(({ layer }) => layer === id),
+			id
+		).toBe(true);
+		expect(
+			manifest.files.some(({ layers }) => layers.includes(id)),
+			id
+		).toBe(true);
+	}
+});
+test('the site has words for all that the parts list says', () => {
+	for (const { id, shape, place, purpose, features } of parts) {
+		expect(SHAPE[shape], `${id}: ${shape}`).toBeDefined();
+		expect(PLACE[place], `${id}: ${place}`).toBeDefined();
+		for (const { sure } of [...(purpose ? [purpose] : []), ...features])
+			expect(SURE[sure], `${id}: ${sure}`).toBeDefined();
+	}
+});
+test('the numbers add up', () => {
+	const { snapshot } = progress;
+	expect(progress.modeled).toBe(parts.length);
+	expect(snapshot.systems.reduce((sum, { named }) => sum + named, 0)).toBe(snapshot.named);
+	const placed = Object.values(snapshot.placed).reduce((sum, one) => sum + one, 0);
+	expect(snapshot.systems.reduce((sum, { modeled }) => sum + modeled, 0)).toBe(placed);
+	expect(placed).toBeLessThanOrEqual(snapshot.named);
+	for (const { id } of snapshot.systems) expect(progress.systems[id], id).toBeDefined();
+});
+test('the course has its units, and the lesson that the site plays', () => {
+	expect(course).toHaveLength(readCourse().length);
+	const units = course.flatMap((one) => one.units);
+	for (const { name, lessons } of units) expect(lessons.length, name).toBeGreaterThan(0);
+	expect(units.find(({ id }) => id === 'u2')?.lessons.map(({ name }) => name)).toContain(
+		'The generator that runs backward'
+	);
+});
+test('the lesson’s numbers come out of the car’s own gears', () => {
+	const at = (kmh: number, rpm: number) =>
+		motion.follow({ 'differential-turn': kmh * WHEEL_RPM, 'crankshaft-turn': rpm }, true);
+	expect(at(50, 0)['power-split-sun-turn']).toBeCloseTo(-4044, -0.5);
+	expect(at(50, 0)['ring-gear-turn']).toBeCloseTo(1556, -0.5);
+	expect(at(0, 1000)['power-split-sun-turn']).toBeCloseTo(3600);
+	expect(at(50, 1123)['power-split-sun-turn']).toBeCloseTo(0, -1.5);
+	expect(Math.round(at(90, 1800)['power-split-sun-turn'] / 100)).toBe(-8);
+});
+test('what the Move tab opens exists, and one door moves alone', () => {
+	for (const id of [
+		'front-door-turn',
+		'rear-door-turn',
+		'hood-turn',
+		'hood-prop-rod-turn',
+		'tailgate-turn',
+		'steering-wheel-turn',
+		'wiper-crank-turn',
+		'front-hub-turn',
+		'rear-hub-turn'
+	])
+		expect(motion.joints.has(id), id).toBe(true);
+	for (const id of ['front-door-turn', 'rear-door-turn', 'hood-turn', 'tailgate-turn'])
+		expect(motion.joints.get(id)!.limits!.max, id).toBeGreaterThan(30);
+	const pose = motion.pose({ 'front-door-turn/front-door-left': 40 });
+	expect(pose.get('front-door-left')?.turn).toBe(40);
+	expect(pose.get('front-door-right')?.turn ?? 0).toBe(0);
+});
+test('search finds the plain name first', () => {
+	expect(search(parts, 'front caliper')[0].id).toBe('front-caliper');
+	expect(search(parts, 'zzz')).toEqual([]);
+});

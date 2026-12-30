@@ -1,0 +1,8 @@
+/car/*
+  Cache-Control: private, max-age=31536000, immutable
+/assets/*
+  Cache-Control: private, max-age=31536000, immutable
+/*
+  X-Robots-Tag: noindex
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer

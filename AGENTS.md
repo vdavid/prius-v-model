@@ -13,6 +13,7 @@ A parts list and a 3D model of a 2019 Toyota Prius Plus (ZVW40, seven seats, lit
 - `factory/`, `cmd/factory`: shapes from part numbers, and places from what parts touch. [docs/factory.md](docs/factory.md)
 - `cmd/parts`: `import`, `query`, `check`, `fmt`, `status` (`-missing engine` lists what a system lacks), `sizes`, and `why <part>`, which prints all that we know about one part. `cmd/source`: technical documents. `cmd/epc`: a question about this very car's parts. `cmd/scan`: measures in phone scans, whose picked points are in `scans/`. Go, no framework.
 - `hybrid/`: castings and molded parts with their surface from a photo and their holes and sizes from us. `blender/make.sh` puts them into the models by itself. [docs/hybrid.md](docs/hybrid.md)
+- `web/`: the site at https://prius.veszelovszki.com, for David only: the car in 3D, the course, the films, and our progress. A push to main that changes a model, `parts/`, or `why/` deploys it. [web/CLAUDE.md](web/CLAUDE.md)
 - `private/`: everything from others. Never in git.
 
 **Read [docs/workflow.md](docs/workflow.md) before you build an assembly.** Then what you need of:

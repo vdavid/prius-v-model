@@ -1,0 +1,72 @@
+# The site
+
+https://prius.veszelovszki.com, for David only: the car in 3D, the course, the films, and our progress. Svelte, TypeScript, three.js, and no server: static files on a Cloudflare Worker.
+
+```
+pnpm install
+pnpm dev                    # http://127.0.0.1:23417, after making the data
+pnpm build && pnpm smoke    # the whole site in headless Chromium, both sizes: errors, requests to elsewhere, frame times, pictures in .shots/
+pnpm check && pnpm test     # types, and the data that the build made
+pnpm progress               # counts against the private catalog, into progress.json. After `parts status` changed
+pnpm films [id]             # web copies of private/videos/. Git keeps each version, so not for every small change
+pnpm icons                  # after adding a name in scripts/icons.mjs
+```
+
+## Who may see it
+
+- **Cloudflare Access guards the whole host**: infra repo, `cloudflare/access-apps.tf`, app `prius`. `workers_dev` and `preview_urls` in `wrangler.jsonc` stay off, since those addresses would go around it.
+- After a change to either: without a login, `curl -sI` of `/`, one `/car/….pack`, and a made-up path must all answer 302 to `cloudflareaccess.com`.
+- **Nothing comes from elsewhere at runtime.** The policy in `vite.config.ts` forbids it, and `pnpm smoke` fails on it.
+- Only what's in git gets here. Others' photos, drawings, and borrowed shapes stay in `private/`.
+
+## Deploys
+
+`.github/workflows/site.yml` runs on each push to main that changes what the site shows. One run at a time, and of those waiting only the newest. Its `paths` have to name all that `prepare/` reads. By hand: `pnpm build && CLOUDFLARE_API_TOKEN=$(secret CLOUDFLARE_API_TOKEN) pnpm run deploy`.
+
+## The data: `prepare/`
+
+`pnpm build` and `pnpm dev` begin with it. It writes `public/car/` and `src/generated/`, neither in git, and takes seconds. What didn't change comes from `.cache/`.
+
+- **`shapes.ts`**: each assembly's .glb, with up to three versions of every shape, off by at most 0.1, 1, and 4 mm. Paint and glass get 0.02 mm and no coarser ones, since a dent shows in a reflection first. Names, pivots, and extras stay. `.pack` is that file gzipped, which the page unpacks itself: so its bytes can be counted, and Cloudflare needn't know the type.
+- **`facts.ts`**: parts, reasons (through `cmd/site`, the same reader as `parts why`), published weights, the course from `docs/course.md`, and progress. **Never type a fact or a number into a page.** The film texts and the lesson are the only words about the car that live here.
+- **`progress.json`** is a snapshot with its date, since the catalog isn't in git. The rest of that page is counted at build time.
+- A new system or assembly in `parts/` needs a layer: `src/car/layers.ts`. The build stops at a system without one.
+- A node that the parts list names and no file has: the build warns and goes on, since others may be in the middle of a change.
+
+## The car: `src/car/`
+
+Modules that know nothing of the pages, for any section to use:
+
+- `scene.ts`: camera, light, loading, doors, driving. `CarScene` is what the car page talks to.
+- `car.ts`: the whole car, without a camera: `add` files, `setJoints`, `setApart`, `setHidden`, `partAt`. **For another scene with the car in it, use `Car` and add its `group`**, call `choose(camera, height in pixels)` before each frame, and load with `loadPack` and `parse`.
+- `batches.ts`: draws all of it, material by material.
+- `motion.ts`: joints and what follows. The rules are `blender/couplings.mjs` and `motions.mjs` themselves, never a second set. `vite.config.ts` gives them a stand-in for files (`no-files.ts`).
+- `layers.ts`, `apart.ts`, `materials.ts`, `studio.ts` (light and floor), `pack.ts`, and `gears.ts` (the lesson's power split).
+
+How it hangs together, as in `blender/seen.mjs`: joins.json, then `right.mjs` for the right wheels, and bolts from `hardware.glb` by `extras.shape`.
+
+## Add a section
+
+1. A page in `src/pages/`, with `<main class="page">` for text, or its own full-height layout.
+2. An entry in `src/sections.ts`: path, name, `load: () => import(…)`, and an icon if it belongs in the menu. Everything else follows from there: route, title, and a chunk of its own. Without an icon it's only reachable by links.
+3. Heavy code goes behind an `import()` in the page, as in `Lesson.svelte`. Free the WebGL context on leaving (`dispose`), or the browser runs out of them.
+4. Add it to `scripts/smoke.mjs`.
+
+**Files that can't be in git** (pictures with others' photos in them): the build can't have them. They'd go into a private R2 bucket. For that, `wrangler.jsonc` gets a `main` script with the bucket's binding, `assets.binding`, and `assets.run_worker_first: ["/media/*"]`, so that the script answers only there. It's on the same host, so the same login guards it. Never make the bucket public, and don't give it a domain.
+
+## Rules
+
+- Sentence case, short, friendly texts, and the site never says "I". A guess is called one.
+- Dark only. Colors and font are the car app's (car-logger, `ui/src/app.css`). Violet (`--point`) means "this one" and nothing else.
+- Icons come from Tabler, never drawn by us. **What ships needs a line in `src/credits.ts` and in [CREDITS.md](../CREDITS.md).** The car's outside is CC BY, so its credit stays on the credits page.
+
+## Traps
+
+- **Draw on change**: whatever changes the picture calls `invalidate()`.
+- **Black paint is drawn by its reflections**: change `studio.ts`, not the paint. Chrome isn't a full metal here, or the badges mirror the dark room and vanish.
+- **Black times any color is black**, so a marked part gets light of its own (`lightable` in `materials.ts`).
+- **A thin shape has no triangles left at 1 mm** (the badges' letters), so it keeps its finer version.
+- **Mirrored shapes are inside out**: they have batches of their own, which are mirrored too.
+- **`measure` draws ten frames before it waits** for the graphics chip. After each single one, the waiting counts more than the drawing.
+- When frames take over 22 ms, the picture gets fewer pixels while it moves, and full sharpness once it rests.
+- `*.html` and pictures are ignored in this repo, so a new one here needs its line in the root's `.gitignore`.

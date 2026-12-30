@@ -1,0 +1,136 @@
+/* Free, and close to the car app's look, which has the same one. Cut down to the letters of Europe's languages. */
+@font-face {
+	font-family: 'Hanken Grotesk';
+	src: url('./fonts/HankenGrotesk.woff2') format('woff2');
+	font-weight: 100 900;
+	font-display: block;
+}
+:root {
+	--page: #0b0d10;
+	--ink: #f3f5f6;
+	--quiet: #a1aab2;
+	--line: #252a30;
+	--raised: #14181d;
+	--lifted: #1e242a;
+	--glass: rgb(16 19 23 / 0.82);
+	--charge: #4fd1a1;
+	--use: #7db4f5;
+	--fuel: #ffb547;
+	--warn: #ff8a70;
+	--soon: #f7e08c;
+	/** “This one”: the part one tapped. The same in the picture. */
+	--point: #c3adff;
+	--head: 60px;
+	color-scheme: dark;
+	background: var(--page);
+	color: var(--ink);
+	font-family: 'Hanken Grotesk', system-ui, sans-serif;
+	font-size: 16px;
+	line-height: 1.45;
+	font-variant-numeric: tabular-nums;
+	-webkit-tap-highlight-color: transparent;
+	scrollbar-color: #39414a transparent;
+}
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+body {
+	margin: 0;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+ul,
+ol,
+dl,
+dd,
+figure {
+	margin: 0;
+	padding: 0;
+	font-size: inherit;
+}
+ul,
+ol {
+	list-style: none;
+}
+h1,
+h2,
+h3,
+h4 {
+	font-weight: 650;
+	line-height: 1.15;
+	text-wrap: balance;
+}
+p {
+	text-wrap: pretty;
+}
+a {
+	color: inherit;
+	text-underline-offset: 0.2em;
+	text-decoration-color: #5a646e;
+}
+button {
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+input[type='range'] {
+	width: 100%;
+	height: 32px;
+	margin: 0;
+	accent-color: var(--ink);
+	cursor: pointer;
+}
+:focus-visible {
+	outline: 2px solid var(--use);
+	outline-offset: 2px;
+}
+.page {
+	max-width: 1080px;
+	margin: 0 auto;
+	padding: calc(var(--head) + clamp(32px, 7vw, 88px)) clamp(20px, 5vw, 48px) 120px;
+}
+.page h1 {
+	font-size: clamp(34px, 5.4vw, 60px);
+	letter-spacing: -0.022em;
+}
+.page .lead {
+	max-width: 40em;
+	margin-top: 16px;
+	color: var(--quiet);
+	font-size: clamp(17px, 1.6vw, 20px);
+}
+.pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	padding: 0 18px;
+	border-radius: 999px;
+	background: var(--lifted);
+	font-weight: 600;
+	text-decoration: none;
+	transition: background 0.15s;
+}
+.pill:hover {
+	background: #2a323a;
+}
+.pill.main {
+	background: var(--ink);
+	color: var(--page);
+}
+.pill.main:hover {
+	background: #d6dade;
+}
+@media (prefers-reduced-motion: reduce) {
+	* {
+		transition: none !important;
+		animation: none !important;
+	}
+}

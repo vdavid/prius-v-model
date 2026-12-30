@@ -1,0 +1,42 @@
+{
+	"name": "prius-v-model-web",
+	"private": true,
+	"version": "0.0.1",
+	"type": "module",
+	"packageManager": "pnpm@11.1.2",
+	"scripts": {
+		"prepare-data": "node --no-warnings prepare/index.ts",
+		"dev": "pnpm prepare-data && vite",
+		"build": "pnpm prepare-data && vite build",
+		"check": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+		"test": "vitest run",
+		"smoke": "node scripts/smoke.mjs",
+		"format": "prettier --write src prepare scripts index.html vite.config.ts",
+		"progress": "node prepare/progress.ts",
+		"films": "node scripts/films.mjs",
+		"icons": "node scripts/icons.mjs",
+		"deploy": "wrangler deploy"
+	},
+	"dependencies": {
+		"three": "0.188.0"
+	},
+	"devDependencies": {
+		"@gltf-transform/core": "4.5.1",
+		"@gltf-transform/extensions": "4.5.1",
+		"@gltf-transform/functions": "4.5.1",
+		"@sveltejs/ts-content-mapper": "0.2.2",
+		"@sveltejs/vite-plugin-svelte": "7.4.0",
+		"@types/node": "^26.0.0",
+		"@types/three": "0.188.0",
+		"meshoptimizer": "1.3.0",
+		"playwright-core": "1.66.1",
+		"prettier": "3.10.3",
+		"prettier-plugin-svelte": "4.2.0",
+		"svelte": "5.63.0",
+		"svelte-check": "4.8.2",
+		"typescript": "7.1.2",
+		"vite": "8.4.6",
+		"vitest": "5.1.2",
+		"wrangler": "4.177.0"
+	}
+}

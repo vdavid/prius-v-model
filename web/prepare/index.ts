@@ -1,0 +1,146 @@
+/**
+ * Everything the site needs from the rest of the repo: the car's shapes into `public/car/`, and its data into `src/generated/`. Neither is in
+ * git. A shape that didn't change since the last run comes from `.cache/`, so a run takes seconds. Fails when the lists and the files disagree.
+ */
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { availableParallelism } from 'node:os';
+import { join } from 'node:path';
+import { Worker, isMainThread, parentPort } from 'node:worker_threads';
+import { LAYERS, layerOfFile, type LayerId } from '../src/car/layers.ts';
+import type { CarFile, Manifest } from '../src/facts.ts';
+import { course, motionData, partFacts, progress } from './facts.ts';
+import { assemblies, joins, json, parts, web } from './repo.ts';
+import type { Made } from './shapes.ts';
+
+const hash = (...data: (string | Buffer)[]) => {
+	const sum = createHash('sha256');
+	for (const one of data) sum.update(one);
+	return sum.digest('hex').slice(0, 12);
+};
+const cache = join(web, '.cache');
+
+if (!isMainThread) {
+	const { thin } = await import('./shapes.ts');
+	parentPort!.on('message', async ({ file, key }: { file: string; key: string }) => {
+		const { bytes, ...rest } = await thin(file);
+		writeFileSync(join(cache, `${key}.pack`), bytes);
+		writeFileSync(join(cache, `${key}.json`), JSON.stringify(rest));
+		parentPort!.postMessage(key);
+	});
+} else await main();
+
+async function main() {
+	const start = performance.now();
+	mkdirSync(cache, { recursive: true });
+	const recipe =
+		readFileSync(join(import.meta.dirname, 'shapes.ts')) +
+		readFileSync(join(web, 'pnpm-lock.yaml'), 'utf8');
+	const files = assemblies().map(([name, file]) => ({
+		name,
+		file,
+		key: `${name}-${hash(recipe, readFileSync(file))}`
+	}));
+
+	const todo = files.filter(({ key }) => !existsSync(join(cache, `${key}.json`)));
+	const queue = [...todo];
+	await Promise.all(
+		Array.from(
+			{ length: Math.min(queue.length, availableParallelism()) },
+			() =>
+				new Promise<void>((done, fail) => {
+					const worker = new Worker(import.meta.filename);
+					const next = () => {
+						const one = queue.shift();
+						if (one) worker.postMessage(one);
+						else void worker.terminate().then(() => done());
+					};
+					worker.on('message', next);
+					worker.on('error', fail);
+					next();
+				})
+		)
+	);
+
+	const list = parts();
+	const facts = partFacts(list);
+	const made = new Map(
+		files.map(({ name, key }) => [
+			name,
+			JSON.parse(readFileSync(join(cache, `${key}.json`), 'utf8')) as Omit<Made, 'bytes'>
+		])
+	);
+	const layerOf = new Map<string, LayerId>(
+		facts.flatMap(({ nodes, layer }) => nodes.map((node) => [node, layer] as const))
+	);
+	const nodes = new Set([...made.values()].flatMap((one) => one.nodes));
+	const problems = [
+		...facts.flatMap((part) =>
+			part.nodes
+				.filter((node) => !nodes.has(node))
+				.map((node) => `${part.id} has a node ${node} that's in no .glb`)
+		),
+		...joins()
+			.flat()
+			.filter((node) => !nodes.has(node))
+			.map((node) => `joins.json names ${node}, which is in no .glb`)
+	];
+	// Others may be in the middle of a change. The site shows the rest, and says so here.
+	for (const one of problems) console.warn(`Careful: ${one}`);
+
+	const out = join(web, 'public/car');
+	rmSync(out, { recursive: true, force: true });
+	mkdirSync(out, { recursive: true });
+	/** `.pack` is a gzipped file that nobody unpacks on the way, so the page can count its bytes. */
+	const put = (name: string, data: Buffer) => {
+		const url = `/car/${name}-${hash(data)}.pack`;
+		writeFileSync(join(web, 'public', url), data);
+		return url;
+	};
+	const { gzipSync } = await import('node:zlib');
+	const pack = (name: string, data: unknown) =>
+		put(name, gzipSync(JSON.stringify(data), { level: 9 }));
+
+	const carFiles: CarFile[] = files.map(({ name, key }) => {
+		const bytes = readFileSync(join(cache, `${key}.pack`));
+		const { raw, nodes } = made.get(name)!;
+		const found = new Set(nodes.flatMap((node) => layerOf.get(node) ?? []));
+		found.add(layerOfFile(name));
+		return {
+			name,
+			url: put(name, bytes),
+			bytes: bytes.length,
+			raw,
+			layers: LAYERS.map(({ id }) => id).filter((id) => found.has(id))
+		};
+	});
+	const battery = json<{ points: { id: string; at: number[] }[] }>('frame/points.json').points.find(
+		({ id }) => id === 'hybrid-battery-floor'
+	)!;
+	const manifest: Manifest = {
+		files: carFiles,
+		facts: pack('facts', facts),
+		motion: pack('motion', motionData(list)),
+		joins: joins(),
+		battery: battery.at.map((v) => v / 1000) as Manifest['battery']
+	};
+	const generated = join(web, 'src/generated');
+	mkdirSync(generated, { recursive: true });
+	const write = (name: string, data: unknown) =>
+		writeFileSync(join(generated, `${name}.json`), JSON.stringify(data));
+	write('manifest', manifest);
+	write('course', course());
+	write('progress', progress(list, facts));
+
+	// Old results pile up otherwise.
+	const wanted = new Set(files.map(({ key }) => key));
+	for (const file of readdirSync(cache))
+		if (!wanted.has(file.replace(/\.\w+$/, ''))) rmSync(join(cache, file));
+
+	const sum = (pick: (one: Omit<Made, 'bytes'>) => number) =>
+		([...made.values()].reduce((all, one) => all + pick(one), 0) / 1e6).toFixed(2);
+	const loaded = carFiles.reduce((all, one) => all + one.bytes, 0) / 1e6;
+	console.log(
+		`${files.length} files (${todo.length} made anew), ${loaded.toFixed(1)} MB to load. Triangles in millions: ${sum((one) => one.triangles.ours)} ours, ${[0, 1, 2].map((level) => sum((one) => one.triangles.levels[level])).join(', ')} in the three versions. ${((performance.now() - start) / 1000).toFixed(1)} s`
+	);
+}

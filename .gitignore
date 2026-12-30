@@ -16,6 +16,8 @@
 !/renders/**
 !/labels/made/*.webp
 !/docs/marker-sheet.pdf
+!/web/index.html
+!/web/public/films/*.webp
 
 .DS_Store
 .env*

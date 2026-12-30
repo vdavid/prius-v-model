@@ -1,0 +1,16 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	// Static assets only: `dist/` served from Cloudflare's edge, no Worker script.
+	"name": "prius",
+	"account_id": "6a4433bf11c3cf86feda057f76f47991",
+	"compatibility_date": "2026-12-01",
+	"assets": {
+		"directory": "./dist",
+		"not_found_handling": "single-page-application"
+	},
+	// Cloudflare Access guards this hostname (infra repo, cloudflare/access-apps.tf, app `prius`, David only).
+	// The workers.dev and preview URLs would skip Access, so they stay off.
+	"routes": [{ "pattern": "prius.veszelovszki.com", "custom_domain": true }],
+	"workers_dev": false,
+	"preview_urls": false
+}

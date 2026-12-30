@@ -1,0 +1,83 @@
+{
+	"date": "2026-12-30",
+	"named": 1761,
+	"placed": {
+		"reason": 619,
+		"unwritten": 447,
+		"guessed": 138,
+		"room": 262,
+		"shared": 128
+	},
+	"systems": [
+		{
+			"id": "interior",
+			"named": 379,
+			"modeled": 331
+		},
+		{
+			"id": "doors",
+			"named": 208,
+			"modeled": 181
+		},
+		{
+			"id": "body",
+			"named": 207,
+			"modeled": 169
+		},
+		{
+			"id": "engine",
+			"named": 196,
+			"modeled": 191
+		},
+		{
+			"id": "electrics",
+			"named": 182,
+			"modeled": 168
+		},
+		{
+			"id": "brakes-and-wheels",
+			"named": 148,
+			"modeled": 138
+		},
+		{
+			"id": "drivetrain",
+			"named": 116,
+			"modeled": 112
+		},
+		{
+			"id": "steering-and-suspension",
+			"named": 81,
+			"modeled": 75
+		},
+		{
+			"id": "climate",
+			"named": 64,
+			"modeled": 62
+		},
+		{
+			"id": "fuel",
+			"named": 51,
+			"modeled": 46
+		},
+		{
+			"id": "wipers-and-washers",
+			"named": 50,
+			"modeled": 50
+		},
+		{
+			"id": "lights",
+			"named": 48,
+			"modeled": 47
+		},
+		{
+			"id": "hybrid-battery",
+			"named": 17,
+			"modeled": 17
+		},
+		{
+			"id": "labels-and-tools",
+			"named": 14,
+			"modeled": 7
+		}
+	]
+}
