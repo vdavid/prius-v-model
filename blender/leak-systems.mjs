@@ -9,6 +9,8 @@
  * - `gas`: it doesn't drip.
  * - `ends`: openings that are meant to be open, closed by a ball of radius `r` for the test.
  * - `skins`: parts drawn as one closed skin that are hollow in the car. See-through tanks (`plastic-tank`) count as such by themselves.
+ * - `walled`: see-through tanks that have a real inner wall.
+ * - `narrow`: ways that are narrower than the cubes: `{ name, in, line, voxel, r }`. `line` runs along the middle and ends in the rooms at both ends. They're looked at with smaller cubes, `r` mm around the line.
  * - `without`: parts of `parts` that are the fluid itself.
  * - `ignore`: materials that let the fluid through, such as a filter's paper.
  */
@@ -28,20 +30,25 @@ export const engine = leaning(lean, [x, y, z], -1);
 const inverter = leaning(18, [337, 680, 400]);
 const air = leaning(16, [24, 773.5, 415]);
 const DECK = -163.9;
+/** A radiator's flat tubes, as assemblies/cooling draws them. */
+const tubes = (part, [, my, mz], high, pitch) => { const n = Math.round(high / pitch); return Array.from({ length: n + 1 }, (_, k) => ({ name: 'Its tubes', in: part, voxel: 0.4, r: 9.5, line: [bay(-322, my - high / 2 + (high / n) * k, mz), bay(322, my - high / 2 + (high / n) * k, mz)] })); };
 
 export const SYSTEMS = {
 	'engine-coolant': {
 		name: 'Engine coolant',
 		assemblies: ['cooling', 'engine-core', 'intake'],
 		parts: ['coolant-*', 'radiator', 'radiator-hose-*', 'radiator-drain-cock', 'water-*', 'thermostat*', 'cylinder-block', 'cylinder-head', 'head-gasket', 'timing-cover', 'egr-cooler'],
-		published: { liters: 6.5, why: 'Toyota\'s European manual. 6.9 with the exhaust heat recovery system, and which one this car has is unknown' },
+		published: { liters: 6.9, why: 'Toyota\'s European manual, with the exhaust heat recovery system, which this car has. It includes the heater' },
 		voxel: 2.5,
+		walled: ['coolant-tank'],
+		narrow: tubes('radiator', [0, 425, 617], 360, 10),
+		joints: { 'thermostat-valve-slide': 9 },
 		pour: 'filler',
 		places: {
-			filler: { at: bay(-583, 830, 156), in: 'coolant-tank', what: 'the filler neck' },
+			filler: { at: bay(-583, 818, 156), in: 'coolant-tank', what: 'the filler neck' },
 			tank: { at: bay(-600, 730, 240), in: 'coolant-tank' },
 			'lower tank hose': { at: bay(-420, 594, 530), in: 'coolant-tank-hose-lower' },
-			'radiator, right tank': { at: bay(-330, 440, 621), in: 'radiator' },
+			'radiator, right tank': { at: bay(-330, 440, 617), in: 'radiator' },
 			'radiator, lower hose': { at: bay(-284, 326, 484), in: 'radiator-hose-2' },
 			'thermostat housing': { at: engine(66, -372, 178), in: 'water-inlet-with-thermostat' },
 			'pump chamber': { at: engine(-78, -354, 190), in: 'water-pump-impeller' },
@@ -50,7 +57,7 @@ export const SYSTEMS = {
 			'hose at the head': { at: bay(140, 700, 194), in: 'radiator-hose-3' },
 			'steel pipe': { at: bay(176, 618, 258), in: 'coolant-pipe' },
 			'radiator, upper hose': { at: bay(206, 424, 446), in: 'radiator-hose-1' },
-			'radiator, left tank': { at: bay(330, 440, 621), in: 'radiator' },
+			'radiator, left tank': { at: bay(330, 440, 617), in: 'radiator' },
 			'radiator\'s tubes': { at: bay(0, 425, 617), in: 'radiator' },
 			'hose to the exhaust gas cooler': { at: bay(-20, 520, 346), in: 'coolant-hose-egr' },
 			'exhaust gas cooler': { at: bay(129, 709, -18), in: 'egr-cooler' },
@@ -74,23 +81,25 @@ export const SYSTEMS = {
 		parts: ['inverter-coolant-*', 'inverter-hose-*', 'inverter-pump', 'inverter-pump-impeller', 'inverter-radiator', 'inverter-port-*', 'inverter-cooler', 'inverter-housing', 'inverter-pan', 'transaxle-housing', 'transaxle-case', 'transaxle-rear-cover', 'transaxle-coolant-*'],
 		published: { liters: 2.7, why: 'Toyota\'s American manual' },
 		voxel: 2.5,
+		walled: ['inverter-coolant-tank'],
+		narrow: tubes('inverter-radiator', [0, 566, 663], 94, 9.4),
 		pour: 'filler',
 		places: {
-			filler: { at: bay(345, 868, 173), in: 'inverter-coolant-tank', what: 'the filler neck' },
+			filler: { at: bay(345, 866, 173), in: 'inverter-coolant-tank', what: 'the filler neck' },
 			tank: { at: bay(376, 760, 160), in: 'inverter-coolant-tank' },
 			'hose from the tank to the pump': { at: bay(572, 556, 330), in: 'inverter-hose-2' },
 			pump: { at: bay(386, 416, 468), in: 'inverter-pump' },
 			'hose from the pump to the transaxle': { at: bay(226, 332, 416), in: 'inverter-hose-3' },
-			'water room at the generator': { at: 'middle', in: 'transaxle-coolant-cover-generator' },
+			'water room at the generator': { at: bay(165, 280, 342), in: 'transaxle-coolant-cover-generator' },
 			'hose from the generator to the motor': { at: bay(246, 272, 421), in: 'inverter-hose-4' },
-			'water room at the motor': { at: 'middle', in: 'transaxle-coolant-cover-motor' },
+			'water room at the motor': { at: bay(365, 340, 348), in: 'transaxle-coolant-cover-motor' },
 			'hose from the transaxle to the radiator': { at: bay(-60, 194, 590), in: 'inverter-hose-5' },
-			'radiator, right tank': { at: bay(-321, 566, 653), in: 'inverter-radiator' },
-			'radiator\'s tubes': { at: bay(0, 566, 653), in: 'inverter-radiator' },
-			'radiator, left tank': { at: bay(321, 566, 653), in: 'inverter-radiator' },
+			'radiator, right tank': { at: bay(-321, 566, 663), in: 'inverter-radiator' },
+			'radiator\'s tubes': { at: bay(0, 566, 663), in: 'inverter-radiator' },
+			'radiator, left tank': { at: bay(321, 566, 663), in: 'inverter-radiator' },
 			'hose from the radiator to the inverter': { at: bay(240, 512, 532), in: 'inverter-hose-1' },
 			'inverter, right port': { at: inverter(-190, -86, -24), in: 'inverter-port-right' },
-			'water plate of the inverter': { at: inverter(0, -20, -24), in: 'inverter-cooler' },
+			'water plate of the inverter': { at: inverter(112, -20, -13.5), in: 'inverter-housing' },
 			'inverter, left port': { at: inverter(190, 46, -20.6), in: 'inverter-port-left' },
 			'hose from the inverter to the tank': { at: bay(490, 704, 298), in: 'inverter-hose-6' }
 		},

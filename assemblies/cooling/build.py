@@ -17,8 +17,8 @@ from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
-from bay import ENGINE, bolts, clamps, drum, hose, knurled, part, pillow, plug, screwed, spout, stack, tab, toward
-from kit import Geo, begin, box, cast, circle, fillet, finish, lathe, loft, node, rect, revolve, shrink, size, slab, spline
+from bay import ENGINE, bolts, clamps, drum, hose, knurled, neck, part, pillow, plug, rod, screwed, stack, tab, toward, vessel
+from kit import Geo, begin, box, carve, cast, circle, fillet, finish, lathe, loft, node, rect, revolve, shrink, size, slab, spline
 
 _spec = importlib.util.spec_from_file_location('inverter_build', os.path.join(HERE, '../inverter/build.py'))
 _inverter = importlib.util.module_from_spec(_spec)
@@ -52,21 +52,45 @@ TANK = size({'x': (-660, -541), 'z': (128, 331), 'top': 802}, 'measured', 'the s
 TANK_CAP = size((-583, 822, 156), 'measured', 'one photo and the scan')
 
 
-def core(g, middle, wide, high, deep, pitch=10):
-    """Flat tubes with folded fins between them, and a header on both ends."""
-    x, y, z = middle
+TUBE = size(1.8, 'guessed', 'how high a flat tube is outside. Makers use 1.8 to 2 mm at this depth')
+SHEET = size(0.25, 'guessed', 'a tube\'s wall. Makers use 0.2 to 0.3 mm')
+
+
+def block(x0, x1, y0, y1, z0, z1):
+    """A plain closed box, for `carve`."""
+    return box(Geo(), ALU, x0, x1, y0, y1, z0, z1, 0)
+
+
+def tubes(middle, high, pitch):
+    """How high each flat tube lies."""
     n = round(high / pitch)
-    step = high / n
-    for k in range(n + 1):
-        at = y - high / 2 + step * k
-        box(g, ALU, x - wide / 2, x + wide / 2, at - 0.9, at + 0.9, z - deep / 2, z + deep / 2, 0.4)
+    return [middle[1] - high / 2 + high / n * k for k in range(n + 1)]
+
+
+def core(g, middle, wide, high, deep, pitch=10, over=0.0):
+    """Flat tubes with folded fins between them. The tubes are hollow, and stick `over` mm out of the fins at both ends, through their headers."""
+    x, y, z = middle
+    rows = tubes(middle, high, pitch)
+    step = rows[1] - rows[0]
+    half, a, b = wide / 2 + over, TUBE / 2, TUBE / 2 - SHEET
+    for at in rows:
+        ring = lambda side, high, deep: [Vector((x + side, at + v, z + u)) for u, v in ((-deep, -high * 0.5), (-deep + 0.45, -high), (deep - 0.45, -high), (deep, -high * 0.5), (deep, high * 0.5), (deep - 0.45, high), (-deep + 0.45, high), (-deep, high * 0.5))]
+        out, bore = [ring(s * half, a, deep / 2) for s in (-1, 1)], [ring(s * half, b, deep / 2 - SHEET) for s in (1, -1)]
+        loft(g, ALU, [*out, *bore, out[0]], (False, False))
     folds = int(wide / 5)
-    for k in range(n):
-        low, top = y - high / 2 + step * k + 0.9, y - high / 2 + step * (k + 1) - 0.9
+    for low, top in zip(rows, rows[1:]):
+        low, top = low + a, top - a
         points = [(x - wide / 2 + wide * i / folds, top if i % 2 else low) for i in range(folds + 1)]
         verts = [Vector((a, b, c)) for a, b in points for c in (z - deep / 2 + 0.8, z + deep / 2 - 0.8)]
         g.add(verts, [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(folds)], 'steel-galvanized', sharp=10)
     return g
+
+
+def header(g, plate, middle, high, deep, pitch):
+    """The plate that the tubes are brazed into: a bit tighter than they are, so that nothing leaks beside them."""
+    x0, x1 = min(p.x for p in plate.verts) - 1, max(p.x for p in plate.verts) + 1
+    slot = lambda at: block(x0, x1, at - TUBE / 2 + 0.05, at + TUBE / 2 - 0.05, middle[2] - deep / 2 + 0.05, middle[2] + deep / 2 - 0.05)
+    return carve(g, ALU, [plate], [slot(at) for at in tubes(middle, high, pitch)])
 
 
 def radiator():
@@ -74,26 +98,26 @@ def radiator():
     g = Geo()
     x, y, z = MID
     w, h = CORE['wide'] / 2, CORE['high'] / 2
-    core(g, MID, CORE['wide'] - 8, CORE['high'] - 10, CORE['deep'])
+    core(g, MID, CORE['wide'] - 8, CORE['high'] - 10, CORE['deep'], over=16)
     for s in (h - 2, -h - 1):
         box(g, ALU, -w, w, y + s, y + s + 3, z - 11, z + 11, 0.5)
+    necks = {
+        1: [neck((w + 30, y - 66, z - 18), (0, 0, -1), 34, 29, 42), neck((w + 26, y + h - 26, z - 16), (0, 0, -1), 11, 7, 30, 0.9, inward=3), neck((w + 26, y - h + 8, z - 14), (0, 0, -1), 21, 14, 16, 0.4, inward=2)],
+        -1: [neck((-w - 30, y - 162, z - 14), (0, 0, -1), 34, 29, 46, inward=3), neck((-w - 26, y + h - 26, z - 16), (0, 0, -1), 17, 13, 30, 0.9, inward=3)],
+    }
     for side in (1, -1):
-        stack(g, ALU, UP, [(y - h - 4, *sorted((side * (w - 4), side * (w + 10))), -z - 17, -z + 17, 3), (y + h + 4, *sorted((side * (w - 4), side * (w + 10))), -z - 17, -z + 17, 3)])
+        header(g, stack(Geo(), ALU, UP, [(y - h - 4, *sorted((side * (w - 4), side * (w + 10))), -z - 17, -z + 19.5, 3), (y + h + 4, *sorted((side * (w - 4), side * (w + 10))), -z - 17, -z + 19.5, 3)]), MID, CORE['high'] - 10, CORE['deep'], 10)
+        tabs = []
         for k in range(24):
             at = y - h + (k + 0.5) * 2 * h / 24
-            box(g, ALU, *sorted((side * (w + 9), side * (w + 13))), at - 5, at + 5, z - 17.6, z + 17.6, 0.6)
-        stack(g, BLACK, UP, [(y - h - 6, *sorted((side * (w + 8), side * (w + 46))), -z - 15, -z + 15, 6), (y - h + 6, *sorted((side * (w + 8), side * (w + 54))), -z - 16, -z + 20, 9), (y + h - 6, *sorted((side * (w + 8), side * (w + 54))), -z - 16, -z + 20, 9), (y + h + 6, *sorted((side * (w + 8), side * (w + 46))), -z - 15, -z + 15, 6)], 4)
-        for k in range(7):
-            at = y - h + 25 + k * (2 * h - 50) / 6
-            box(g, BLACK, *sorted((side * (w + 12), side * (w + 56))), at - 1.2, at + 1.2, z - 21, z + 17, 0.5)
-        drum(g, BLACK, (side * (w + 30), y - h - 22, z), (0, 1, 0), 9, 20)
-        drum(g, BLACK, (side * (w + 30), y + h + 2, z), (0, 1, 0), 8, 20)
-    spout(g, BLACK, (w + 30, y - 66, z - 18), (0, 0, -1), 34, 29, 42)
-    spout(g, BLACK, (-w - 30, y - 162, z - 14), (0, 0, -1), 34, 29, 46)
-    spout(g, BLACK, (w + 26, y + h - 26, z - 16), (0, 0, -1), 11, 7, 30, 0.9)
-    spout(g, BLACK, (-w - 26, y + h - 26, z - 16), (0, 0, -1), 17, 13, 30, 0.9)
-    # Where the drain screws in.
-    spout(g, BLACK, (w + 26, y - h + 8, z - 14), (0, 0, -1), 21, 14, 16, 0.4)
+            tabs.append(box(Geo(), ALU, *sorted((side * (w + 9), side * (w + 13))), at - 5, at + 5, z - 17.6, z + 17.6, 0.6))
+        shell = stack(Geo(), BLACK, UP, [(y - h - 6, *sorted((side * (w + 8), side * (w + 46))), -z - 15, -z + 15, 6), (y - h + 6, *sorted((side * (w + 8), side * (w + 54))), -z - 16, -z + 20, 9), (y + h - 6, *sorted((side * (w + 8), side * (w + 54))), -z - 16, -z + 20, 9), (y + h + 6, *sorted((side * (w + 8), side * (w + 46))), -z - 15, -z + 15, 6)], 4)
+        room = stack(Geo(), BLACK, UP, [(y - h - 3, *sorted((side * (w + 5), side * (w + 43))), -z - 12.5, -z + 12.5, 4), (y - h + 7, *sorted((side * (w + 5), side * (w + 51))), -z - 13, -z + 17, 7), (y + h - 7, *sorted((side * (w + 5), side * (w + 51))), -z - 13, -z + 17, 7), (y + h + 3, *sorted((side * (w + 5), side * (w + 43))), -z - 12.5, -z + 12.5, 4)], 4)
+        ribs = [box(Geo(), BLACK, *sorted((side * (w + 12), side * (w + 56))), at - 1.2, at + 1.2, z - 21, z + 17, 0.5) for at in (y - h + 25 + k * (2 * h - 50) / 6 for k in range(7))]
+        vessel(g, BLACK, [shell, *ribs], [room], necks[side])
+        carve(g, ALU, tabs, [room])
+        drum(g, BLACK, (side * (w + 30), y - h - 22, z), (0, 1, 0), 9, 18)
+        drum(g, BLACK, (side * (w + 30), y + h + 4, z), (0, 1, 0), 8, 18)
     return g
 
 
@@ -101,7 +125,9 @@ def drain():
     """The drain cock: a plastic screw with two wings, and its outlet."""
     g = Geo()
     place = toward((CORE['wide'] / 2 + 26, MID[1] - CORE['high'] / 2 + 8, MID[2] - 31), (0, 0, -1), (1, 0, 0))
-    lathe(g, 'plastic-white', [(6.6, -14), (6.8, 0), (11, 0), (11.5, 1), (11.5, 6), (6, 8), (6, 20), (4.5, 21)], place, 20)
+    lathe(g, 'plastic-white', [(6.4, -14), (6.8, 0), (11, 0), (11.5, 1), (11.5, 6), (6, 8), (6, 20), (4.5, 21)], place, 20)
+    # The rubber ring that seals it.
+    revolve(g, RUB, [(6.2, -8), (7.1, -8), (7.1, -5), (6.2, -5)], place, 24)
     box(wing := Geo(), 'plastic-white', -15, 15, -2, 2, 6, 18, 1.5, 2)
     g.put(wing, place)
     return g
@@ -112,15 +138,15 @@ def small_radiator():
     g = Geo()
     x, y, z = SMALL_AT
     w, h = SMALL['wide'] / 2, SMALL['high'] / 2
-    core(g, SMALL_AT, SMALL['wide'] - 8, SMALL['high'] - 8, SMALL['deep'] - 4, 9.4)
+    core(g, SMALL_AT, SMALL['wide'] - 8, SMALL['high'] - 8, SMALL['deep'] - 4, 9.4, over=16)
+    necks = {1: [neck((w + 30, y + 14, z - 6), (0.94, 0.1, -0.32), 20, 15, 36, inward=7)], -1: [neck((-w - 30, y + 6, z - 6), (-0.94, 0, -0.32), 20, 15, 36, inward=7)]}
     for side in (1, -1):
-        box(g, ALU, *sorted((side * (w - 4), side * (w + 9))), y - h - 3, y + h + 3, z - 14, z + 14, 1)
-        stack(g, BLACK, UP, [(y - h - 8, *sorted((side * (w + 7), side * (w + 32))), -z - 12, -z + 12, 5), (y - h, *sorted((side * (w + 7), side * (w + 36))), -z - 14, -z + 14, 7), (y + h, *sorted((side * (w + 7), side * (w + 36))), -z - 14, -z + 14, 7), (y + h + 8, *sorted((side * (w + 7), side * (w + 32))), -z - 12, -z + 12, 5)], 4)
+        header(g, box(Geo(), ALU, *sorted((side * (w - 4), side * (w + 9))), y - h - 3, y + h + 3, z - 14, z + 14, 1), SMALL_AT, SMALL['high'] - 8, SMALL['deep'] - 4, 9.4)
+        rows = lambda a, by, up: [(y - h - 8 + up, *sorted((side * a, side * (w + 32 - by))), -z - 12 + by, -z + 12 - by, 5 - by), (y - h, *sorted((side * a, side * (w + 36 - by))), -z - 14 + by, -z + 14 - by, 7 - by), (y + h, *sorted((side * a, side * (w + 36 - by))), -z - 14 + by, -z + 14 - by, 7 - by), (y + h + 8 - up, *sorted((side * a, side * (w + 32 - by))), -z - 12 + by, -z + 12 - by, 5 - by)]
+        vessel(g, BLACK, [stack(Geo(), BLACK, UP, rows(w + 7, 0, 0), 4)], [stack(Geo(), BLACK, UP, rows(w + 4, 2.5, 6), 4)], necks[side])
         drum(g, BLACK, (side * (w + 21), y + h + 6, z), (0, 1, 0), 7, 18)
     for s in (h - 1, -h - 1.5):
         box(g, ALU, -w, w, y + s, y + s + 2.5, z - 12, z + 12, 0.5)
-    spout(g, BLACK, (w + 30, y + 14, z - 6), (0.94, 0.1, -0.32), 17, 13, 36)
-    spout(g, BLACK, (-w - 30, y + 6, z - 6), (-0.94, 0, -0.32), 17, 13, 36)
     # The foot on the left tank, with two bolt holes.
     slab(g, BLACK, rect(-34, 0, -26, 14, 4), 4, toward((w + 66, y - 26, z + 2), (0, 0, 1), (1, 0, 0)), [circle(-10, -14, 4), circle(-10, 4, 4)], bevel=0.6)
     return g
@@ -259,6 +285,7 @@ def motor_screws(at):
 # ---------------------------------------------------------------- The engine's tank
 
 LOW = 640
+WALL = size(2.4, 'guessed', 'how thick a blow-molded tank is')
 
 
 def tank_outline(by=0):
@@ -266,8 +293,8 @@ def tank_outline(by=0):
     x0, x1 = TANK['x']
     z0, z1 = TANK['z']
     p = [(x0, -z1), (x1, -z1), (x1, -z0 - 34), (x1 - 22, -z0), (x0 + 16, -z0), (x0, -z0 - 24)]
-    line = fillet(p, [22, 18, 20, 18, 18, 18], 4)
-    return shrink(line, by) if by else line
+    # Shrunk before its corners are rounded: small radii would fold over.
+    return fillet(shrink([Vector(one) for one in p], by) if by else p, [max(0.5, r - by) for r in (22, 18, 20, 18, 18, 18)], 4)
 
 
 def tank_rows(by, top=None):
@@ -279,9 +306,9 @@ def tank_rows(by, top=None):
     rows = []
     for inset, share, down in ((16, 0, 0), (7, 0, 4), (2, 0, 14), (3, 0.55, 0), (0, 0.8, 0), (0, 0.86, 0), (3, 0.93, 0), (9, 0.985, 0), (18, 1, 0)):
         ring = []
-        for p in shrink(line, inset + by) if inset + by else line:
+        for p in tank_outline(inset + by):
             f = foot(-p.y) + (by if share == 0 else 0)
-            slope = high - 7 * max(0, (-p.y - 200) / 130)
+            slope = high - by - 7 * (-p.y - TANK['z'][0]) / 203
             y = f + down if share == 0 else f + (slope - f) * share
             ring.append(Vector((p.x, min(y, top) if top else y, -p.y)))
         rows.append(ring)
@@ -291,14 +318,13 @@ def tank_rows(by, top=None):
 def tank():
     g = Geo()
     m = 'plastic-tank'
-    loft(g, m, tank_rows(0))
-    # The weld, a little below the top.
-    ring = lambda by, y: [Vector((p.x, y - 6 * max(0, (-p.y - 200) / 130), -p.y)) for p in (shrink(tank_outline(), by) if by else tank_outline())]
-    loft(g, m, [ring(1, 771), ring(-5, 771.5), ring(-5, 775), ring(1, 775.5)], (False, False))
     x, y, z = TANK_CAP
-    revolve(g, m, [(17, -24), (20, -24), (20, 12), (17, 12)], UP @ I(x, -z, y), 28)
-    spout(g, m, (-549, 766, 318), (0.35, 0.1, 0.9), 17, 13, 30)
-    spout(g, m, (-575, 664, 322), (0.1, -0.1, 1), 21, 16, 34)
+    round_ = lambda r, low, high: revolve(Geo(), m, [(0, low), (r, low), (r, high), (0, high)], UP @ I(x, -z, y), 28)
+    necks = [neck((-549, 766, 318), (0.35, 0.1, 0.9), 17, 13, 30, inward=4), neck((-575, 664, 322), (0.1, -0.1, 1), 21, 16, 34, inward=4)]
+    vessel(g, m, [loft(Geo(), m, tank_rows(0)), round_(20, -24, 12)], [loft(Geo(), m, tank_rows(WALL)), round_(17, -40, 13)], necks)
+    # The weld, a little below the top.
+    ring = lambda by, y: [Vector((p.x, y - 6 * (-p.y - TANK['z'][0]) / 203, -p.y)) for p in (shrink(tank_outline(), by) if by else tank_outline())]
+    loft(g, m, [ring(1, 771), ring(-5, 771.5), ring(-5, 775), ring(1, 775.5), ring(1, 771)], (False, False))
     drum(g, m, (x + 14, y + 6, z - 14), (0.6, 0.1, -0.8), 5, 18)
     # Two ears with steel bushings, and the pin below that stands in a grommet.
     tab(g, m, (-622, 776, 352), (0, 1, 0), (0, 0, -1), 26, 24, 6, 7, 15)
@@ -313,7 +339,9 @@ def tank_cap():
     g = Geo()
     x, y, z = TANK_CAP
     place = UP @ I(x, -z, y)
-    knurled(g, BLACK, place, 23, 0, 20)
+    carve(g, BLACK, [knurled(Geo(), BLACK, place, 23, 0, 20)], [revolve(Geo(), BLACK, [(0, -1), (20.4, -1), (20.4, 13), (0, 13)], place, 28)])
+    # The rubber that sits on the neck's edge.
+    revolve(g, RUB, [(0, 11.9), (20.2, 11.9), (20.2, 13.2), (0, 13.2)], place, 28)
     slab(g, 'label-yellow', circle(0, 0, 18.5, 36), 0.4, place @ I(0, 0, 20), bevel=0.1)
     revolve(g, 'paint-black', [(9, 20.3), (10.5, 20.3), (10.5, 20.8), (9, 20.8)], place, 28)
     slab(g, 'paint-black', rect(-9.6, 9.6, -0.8, 0.8), 0.4, place @ I(0, 0, 20.4) @ Matrix.Rotation(-0.8, 4, 'Z'), bevel=0.05)
@@ -391,15 +419,15 @@ def inlet():
     """The black housing of the thermostat, with its two pipes. A cup that's open to the engine."""
     g = Geo()
     flange = fillet([(-13, 52), (13, 52), (52, -17), (42, -36), (-42, -36), (-52, -17)], 9)
-    slab(g, BLACK, [(x, y * _up) for x, y in flange], 7, N, [circle(0, 0, 29.5, 32), *[circle(x, y, 3.5, 12) for x, y in EARS]], bevel=0.8)
-    revolve(g, BLACK, [(29, 0), (33, 0.4), (33, 26), (31, 33), (25, 41), (14, 46), (0, 47), (0, 43.5), (13, 43), (22, 38.5), (28, 31), (29, 25)], N, 36)
     # The big pipe, to the radiator, leaves to the front, and the small one upward, to the engine's own round.
-    big = N @ Vector((14, 0, 27))
-    spout(g, BLACK, big, (0.12, -0.12, 1), 34, 28.5, 74, 1.4)
-    revolve(g, BLACK, [(14.4, 0), (18.6, 0), (18.6, 32), (17, 34), (14.4, 34)], toward(big, (0.12, -0.12, 1)), 24)
-    small = N @ Vector((-14, 22 * _up, 26))
-    spout(g, BLACK, small, (0.9, 0.45, 0), 21, 16, 62, 1.2)
-    lathe(g, BLACK, [(12.5, 0), (12.5, 22), (10.5, 24)], toward(small, (0.9, 0.45, 0)), 20)
+    big, way = N @ Vector((14, 0, 27)), (0.12, -0.12, 1)
+    small, rise = N @ Vector((-14, 22 * _up, 26)), (0.9, 0.45, 0)
+    solids = [
+        slab(Geo(), BLACK, [(x, y * _up) for x, y in flange], 7, N, [circle(x, y, 3.5, 12) for x, y in EARS], bevel=0.8), revolve(Geo(), BLACK, [(0, 0.4), (33, 0.4), (33, 26), (31, 33), (25, 41), (14, 46), (0, 47)], N, 36),
+        revolve(Geo(), BLACK, [(0, 0), (18.6, 0), (18.6, 32), (17, 34), (0, 34)], toward(big, way), 24), revolve(Geo(), BLACK, [(0, 0), (12.5, 0), (12.5, 22), (10.5, 24), (0, 24)], toward(small, rise), 20)
+    ]
+    cup = revolve(Geo(), BLACK, [(0, -1), (29.5, -1), (29.5, 6), (29, 7), (29, 25), (28, 31), (22, 38.5), (13, 43), (0, 43.5)], N, 36)
+    vessel(g, BLACK, solids, [cup], [neck(big, way, 34, 28.5, 74, 1.4, deep=2), neck(small, rise, 21, 16, 62, deep=2)])
     for k in range(6):
         t = 2 * math.pi * k / 6 + 0.3
         box(rib := Geo(), BLACK, 31, 37, -1, 1, 6, 20, 0.4)
@@ -446,14 +474,15 @@ def electric_pump():
         r = 34 / max(abs(math.cos(t)), abs(math.sin(t))) if abs(math.cos(2 * t)) > 0.3 else 41
         box(rib := Geo(), m, r - 2, r + 1.5, -1.5, 1.5, -54, -26, 0.4)
         g.put(rib, E @ Matrix.Rotation(t, 4, 'Z'))
-    revolve(g, m, [(0, -10), (42, -10), (44, -8), (44, 0), (42, 2), (42, 6), (36, 14), (20, 22), (12, 30), (0, 30)], E, 40)
     for k in range(9):
         box(rib := Geo(), m, 22, 42, -1, 1, 5, 14, 0.4)
         g.put(rib, E @ Matrix.Rotation(2 * math.pi * k / 9, 4, 'Z'))
-    spout(g, m, E @ Vector((0, 0, 24)), (0, 1, 0), 20, 15, 48)
     side = Vector(PUMP_OUT).normalized()
     across = Vector((side.z, 0, -side.x))
-    spout(g, m, Vector(ELECTRIC) + across * 26 + side * 12, side, 20, 15, 68)
+    shell = revolve(Geo(), m, [(0, -10), (42, -10), (44, -8), (44, 0), (42, 2), (42, 6), (36, 14), (20, 22), (12, 30), (0, 30)], E, 40)
+    # The room that its wheel turns in. Its inside is a guess, with room for the wheel as drawn.
+    room = revolve(Geo(), m, [(0, -6), (37, -6), (38, -5), (38, 4), (33, 11), (18, 17), (8, 21), (0, 21)], E, 40)
+    vessel(g, m, [shell], [room], [neck(E @ Vector((0, 0, 24)), (0, 1, 0), 20, 15, 48), neck(Vector(ELECTRIC) + across * 26 + side * 12, side, 20, 15, 68)])
     for k in range(3):
         t = math.radians(90 + 120 * k)
         spot = E @ Vector((57 * math.cos(t), 57 * math.sin(t), -24))
@@ -471,7 +500,7 @@ EAR = [E @ Vector((57 * math.cos(t), 57 * math.sin(t), -24)) for t in (math.radi
 
 def electric_impeller():
     g = Geo()
-    lathe(g, 'plastic-gray', [(22, 1), (22, 2.5), (8, 4), (6, 12), (4, 13)], E, 24)
+    lathe(g, 'plastic-gray', [(22, 1), (22, 2.5), (8, 4), (5, 10), (3, 11)], E, 24)
     for k in range(6):
         box(blade := Geo(), 'plastic-gray', 6, 21, -0.7, 0.7, 2, 8, 0.2)
         g.put(blade, E @ Matrix.Rotation(2 * math.pi * k / 6, 4, 'Z'))
@@ -548,33 +577,33 @@ def P(*points):
 # seen in a photo from below, so x and z are good to 20, and its height is a guess. `ends`: only where it starts and stops
 # is known, and the way between is the shortest that clears the rest: blender/route.mjs found it.
 ROUTES = {
-    'radiator-hose-1': (P((_w + 30, 359, 577), (_w + 28, 361, 548), (318, 372, 506), (268, 392, 474), (206, 424, 446), (176, 442, 430), (158, 453, 423)), 42, 4.5, 'spring-clamp-9613644301', 'below'),
+    'radiator-hose-1': (P((_w + 30, 359, 577), (_w + 28, 361, 548), (318, 372, 506), (268, 392, 474), (212, 420, 440), (182, 437.5, 422.3), (158, 453.7, 421)), 42, 5.4, 'spring-clamp-9613644301', 'below'),
     'radiator-hose-2': (P(_big + _bigWay * 46, _big + _bigWay * 72, (-244, 372, 486), (-284, 326, 484), (-322, 288, 500), (-331, 267, 532), (-330, 263, 577)), 42, 4.5, 'spring-clamp-9613644301', 'below'),
     'radiator-hose-3': (P((84, 699, 193), (140, 700, 194), (200, 700, 195)), 41, 4.5, 'spring-clamp-9613643901', 'photo'),
     'coolant-tank-hose-lower': (P((-572, 661, 340), (-570, 656, 354), (-552, 643, 384), (-518, 633, 412), (-482, 625, 440), (-446, 616, 467), (-410, 607, 494), (-373, 598, 519), (-336, 589, 545), (-326, 584, 579)), 24, 3.5, 'spring-clamp-9613642501', 'ends'),
     'coolant-tank-hose-upper': (P((-541, 768, 340), (-536, 763, 362), (-524, 756, 390), (-500, 744, 414), (-466, 738, 423), (-434, 737, 438), (-414, 741, 462), (-398, 745, 482), (-372, 745, 488), (-344, 745, 488)), 22, 3.2, 'spring-clamp-9613642101', 'photo'),
-    'coolant-bleed-hose-long': (P((-300, 745, 488), (-285, 744, 490), (-248, 746, 498), (-202, 744, 496), (-159, 745, 504), (-120, 735, 526), (-81, 726, 548), (-39, 712, 559), (5, 700, 565), (40, 681, 555), (58, 652, 527), (75, 622, 499), (93, 593, 471), (115, 583, 436), (117, 563, 408)), 19, 3, 'spring-clamp-9613641901', 'photo'),
+    'coolant-bleed-hose-long': (P((-300, 745, 488), (-285, 744, 490), (-248, 746, 498), (-202, 744, 496), (-159, 745, 504), (-120, 735, 526), (-81, 726, 548), (-39, 712, 559), (5, 700, 565), (40, 681, 555), (58, 652, 527), (75, 622, 499), (93, 593, 471), (115, 583, 436), (117, 565, 409), (115.3, 555, 394)), 19, 3, 'spring-clamp-9613641901', 'photo'),
     'coolant-bleed-hose-radiator': (P((-322, 741, 510), (-320, 737, 524), (-299, 724, 551), (-264, 704, 574), (-223, 695, 590), (-175, 695, 591), (-128, 694, 591), (-80, 694, 591), (-32, 693, 592), (16, 692, 592), (63, 691, 592), (110, 689, 590), (152, 684, 578), (194, 680, 566), (236, 675, 553), (269, 652, 539), (299, 618, 539), (325, 585, 548), (326, 584, 579)), 16, 2.8, 'spring-clamp-9613641901', 'ends'),
-    'coolant-hose-egr': (P(_small + _smallWay * 34, _small + _smallWay * 50, (-128, 510, 330), (-94, 533, 316), (-59, 556, 302), (-23, 578, 289), (12, 600, 276), (48, 620, 263), (74, 630, 236), (84, 636, 193), (94, 660, 132)), 27, 3.5, 'spring-clamp-9613642501', 'ends'),
+    'coolant-hose-egr': (P(_small + _smallWay * 34, _small + _smallWay * 50, _small + _smallWay * 64, (-128, 510, 330), (-94, 533, 316), (-59, 556, 302), (-23, 578, 289), (12, 600, 276), (48, 620, 263), (74, 630, 236), (84, 636, 193), (94, 660, 132)), 27, 3.5, 'spring-clamp-9613642501', 'ends'),
     'inverter-hose-1': (P(_right + _r * 14, _right + _r * 28, (127, 573, 463), (163, 577, 448), (199, 567, 471), (237, 559, 491), (280, 553, 505), (322, 546, 519), (359, 552, 540), (386, 562, 570), (397, 573, 602), (392, 583, 630), (372, 585, 643), Vector((330, 580, SMALL_AT[2] - 6)) + Vector((0.94, 0.1, -0.32)) * 14), 26, 3.5, 'spring-clamp-9613842501', 'ends'),
     'inverter-hose-2': (P(_tankLow + _tankLowWay * 20, _tankLow + _tankLowWay * 32, (450, 692, 232), (480, 658, 234), (504, 628, 257), (528, 600, 286), (552, 572, 315), (538, 552, 344), (504, 538, 369), (469, 525, 394), (435, 513, 418), (400, 500, 442), (386, 475, 467), (386, 450, 468)), 26, 3.5, 'spring-clamp-9613842501', 'ends'),
     'inverter-hose-3': (P(_out + Vector(PUMP_OUT).normalized() * 42, _out + Vector(PUMP_OUT).normalized() * 56, (284, 398, 428), (250, 368, 419), (217, 338, 411), (183, 308, 403), _on('in')), 26, 3.5, 'spring-clamp-9613842501', 'ends'),
-    'inverter-hose-4': (P(_on('to-motor'), _on('to-motor', 16), (161, 245, 417), (206, 252, 416), (246, 272, 421), (285, 294, 428), (321, 320, 417), (355, 349, 402), _on('from-generator')), 26, 3.5, 'spring-clamp-9613642501', 'below'),
-    'inverter-hose-5': (P(_on('out'), _on('out', 16), (317, 403, 408), (290, 368, 419), (263, 332, 430), (240, 294, 442), (233, 253, 459), (223, 216, 482), (188, 207, 510), (153, 198, 537), (117, 190, 564), (73, 185, 574), (33, 185, 574), (-47, 186, 575), (-127, 187, 576), (-167, 188, 576), (-211, 185, 567), (-258, 186, 565), (-305, 187, 564), (-352, 193, 562), (-386, 216, 562), (-398, 260, 565), (-402, 306, 568), (-400, 350, 579), (-399, 393, 590), (-396, 437, 601), (-393, 481, 611), (-390, 525, 622), (-385, 568, 633), Vector((-330, 572, SMALL_AT[2] - 6)) + Vector((-0.94, 0, -0.32)) * 14), 26, 3.5, 'spring-clamp-9613842501', 'ends'),
-    'inverter-hose-6': (P(_tank + _tankWay * 26, _tank + _tankWay * 40, (462, 724, 238), (488, 708, 268), (524, 696, 292), (560, 692, 304), _left + _l * 42, _left + _l * 16), 29, 4, 'spring-clamp-9613842501', 'photo'),
+    'inverter-hose-4': (P(_on('to-motor'), _on('to-motor', 14), _on('to-motor', 28), (161, 245, 417), (206, 252, 416), (246, 272, 421), (285, 294, 428), (321, 320, 417), (355, 349, 402), _on('from-generator')), 26, 3.5, 'spring-clamp-9613642501', 'below'),
+    'inverter-hose-5': (P(_on('out'), _on('out', 14), _on('out', 28), (317, 403, 408), (290, 368, 419), (263, 332, 430), (240, 294, 442), (233, 253, 459), (223, 216, 482), (188, 207, 510), (153, 198, 537), (117, 190, 564), (73, 185, 574), (33, 185, 574), (-47, 186, 575), (-127, 187, 576), (-167, 188, 576), (-211, 185, 567), (-258, 186, 565), (-305, 187, 564), (-352, 193, 562), (-386, 216, 562), (-398, 260, 565), (-402, 306, 568), (-400, 350, 579), (-399, 393, 590), (-396, 437, 601), (-393, 481, 611), (-390, 525, 622), (-385, 568, 633), Vector((-330, 572, SMALL_AT[2] - 6)) + Vector((-0.94, 0, -0.32)) * 14), 26, 3.5, 'spring-clamp-9613842501', 'ends'),
+    'inverter-hose-6': (P(_tank + _tankWay * 26, _tank + _tankWay * 40, (462, 724, 238), (488, 708, 268), (524, 696, 292), (560, 692, 304), _left + _l * 42, _left + _l * 16), 29, 5, 'spring-clamp-9613842501', 'photo'),
 }
-PIPE = P((186, 700, 195), (212, 699, 197), (227, 688, 212), (216, 650, 238), (176, 618, 258), (134, 597, 300), (112, 560, 372), (120, 502, 412), (140, 466, 420), (178, 440, 422))
+PIPE = P((186, 700, 195), (212, 700, 197), (234, 686, 211), (230, 659, 231), (200, 632, 250), (166, 612, 272), (134, 595, 304), (112, 560, 372), (120, 502, 412), (140, 466, 420), (178, 440, 422))
 
 
 def metal_pipe():
     """The steel pipe from the head to the radiator's upper hose, with its two feet and the nozzle for the bleed hose."""
     g = Geo()
-    hose(g, PIPE, 33, 1.6, 'steel-galvanized', 5, 24)
+    at, way = Vector((114, 548, 384)), Vector((0.1, 0.55, 0.8))
+    vessel(g, 'steel-galvanized', [rod(PIPE, 33, 5, 24)], [rod(PIPE, 33 - 3.2, 5, 24, 1)], [neck(at, way, 13.4, 10.5, 30, 0.8, deep=6)])
     line = spline(PIPE, 5)
     for at in (line[1], line[-2]):
         way = Vector((1, 0, 0)) if at is line[1] else (line[-1] - line[-4]).normalized()
         revolve(g, 'steel-galvanized', [(16, -1.5), (17.8, 0), (16, 1.5)], toward(at, way), 24)
-    spout(g, 'steel-galvanized', (114, 548, 384), (0.1, 0.55, 0.8), 12.5, 10, 30, 0.8)
     tab(g, 'steel-galvanized', (150, 640, 270), (0, 1, 0), (0.3, 0, -0.3), 26, 22, 3, 8.5)
     tab(g, 'steel-galvanized', (96, 520, 372), (1, 0, 0), (0.1, 0, 0.3), 26, 22, 3, 8.5)
     return g
@@ -583,10 +612,10 @@ def metal_pipe():
 def tee():
     """The plastic branch in the bleed hoses, in the clip that shows in front of the air inlet."""
     g = Geo()
-    drum(g, BLACK, (-364, 745, 488), (1, 0, 0), 8, 36, 0.8, 18)
-    drum(g, BLACK, (-330, 745, 488), (1, 0, 0), 7, 42, 0.8, 18)
-    drum(g, BLACK, (-322, 745, 488), (0, -0.12, 1), 6, 34, 0.8, 16)
-    drum(g, BLACK, (-329, 745, 488), (1, 0, 0), 9.5, 14, 1, 18)
+    x, bar = (1, 0, 0), lambda at, way, r, long, edge=0.8: revolve(Geo(), BLACK, [(0, 0), (r - edge, 0), (r, edge), (r, long - edge), (r - edge, long), (0, long)], toward(at, way), 20)
+    side = Vector((0, -0.12, 1)).normalized()
+    solids = [bar((-364, 745, 488), x, 8, 36), bar((-330, 745, 488), x, 7, 42), bar((-322, 745, 488), side, 6, 34), bar((-329, 745, 488), x, 9.5, 14, 1)]
+    carve(g, BLACK, solids, [bar((-365, 745, 488), x, 6.2, 43, 0.1), bar((-323, 745, 488), x, 5.3, 36, 0.1), bar((-322, 745, 488), side, 4.4, 35, 0.1)])
     return g
 
 
@@ -594,7 +623,7 @@ def clip_plate():
     g = Geo()
     m = 'steel-galvanized'
     slab(g, m, rect(-14, 14, -14, 14, 2), 1.8, toward((-322, 758, 488), (0, 1, 0), (1, 0, 0)), bevel=0.3)
-    slab(g, m, rect(-14, 14, -24, 1, 1), 1.8, toward((-322, 758, 502), (0, 0, 1), (1, 0, 0)), bevel=0.3)
+    slab(g, m, rect(-14, 14, -24, 1, 1), 1.8, toward((-322, 758, 502), (0, 0, 1), (1, 0, 0)), [circle(0, -14.7, 6.6, 20)], bevel=0.3)
     slab(g, m, rect(-9, 9, -26, 1, 1), 1.8, toward((-322, 758, 474), (0, 0, -1), (-1, 0, 0)), [circle(0, -16, 3.4, 12)], bevel=0.3)
     return g
 

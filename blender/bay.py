@@ -13,7 +13,7 @@ from contextlib import contextmanager
 from mathutils import Matrix, Vector
 
 import kit
-from kit import Geo, area, box, circle, fillet, frame, lathe, loft, node, rect, revolve, shrink, slab, spline
+from kit import Geo, area, box, carve, circle, fillet, frame, lathe, loft, node, rect, revolve, shrink, slab, spline
 
 with open(os.path.join(kit.HERE, '../assemblies/spark-plug-area/layout.json'), encoding='utf8') as _file:
     LAYOUT = json.load(_file)
@@ -169,6 +169,39 @@ def spout(geo, mat, at, way, outer, bore, length, bead=1.2, n=24):
     geo.details.update(['pipe'])
     r, b = outer / 2, bore / 2
     return revolve(geo, mat, [(b, 0), (r, 0), (r, length - 9), (r + bead, length - 7), (r + bead, length - 5), (r, length - 2), (r - 0.7, length), (b, length)], toward(at, way), n)
+
+
+def rod(points, outer, step=5, n=20, over=0.0):
+    """A closed round bar along a curve, for `carve`: a pipe's outside, or its bore with `over` mm more at both ends."""
+    line = spline(points, step)
+    if over:
+        line = [line[0] + (line[0] - line[1]).normalized() * over, *line, line[-1] + (line[-1] - line[-2]).normalized() * over]
+    side, rings = None, []
+    for i, p in enumerate(line):
+        way = (line[min(i + 1, len(line) - 1)] - line[max(i - 1, 0)]).normalized()
+        side = way.orthogonal() if side is None else side
+        side = (side - way * side.dot(way)).normalized()
+        up = way.cross(side)
+        rings.append([p + (side * math.cos(2 * math.pi * k / n) + up * math.sin(2 * math.pi * k / n)) * outer / 2 for k in range(n)])
+    return loft(Geo(), 'plastic-black', rings)
+
+
+def neck(at, way, outer, bore, length, bead=1.2, n=24, inward=0.0, deep=None):
+    """
+    A `spout` for `carve`: its solid pipe end, and the bore that opens it into the room behind. `inward`: how far the pipe itself goes back
+    from `at`, so that it's one with a slanted wall. `deep`: how far back the bore goes, 6 mm more than that by itself.
+    """
+    r = outer / 2
+    place = toward(at, way)
+    solid = revolve(Geo(), 'plastic-black', [(0, -inward), (r, -inward), (r, length - 9), (r + bead, length - 7), (r + bead, length - 5), (r, length - 2), (r - 0.7, length), (0, length)], place, n)
+    deep = inward + 6 if deep is None else deep
+    return solid, revolve(Geo(), 'plastic-black', [(0, -deep), (bore / 2, -deep), (bore / 2, length + 1), (0, length + 1)], place, n)
+
+
+def vessel(geo, mat, solids, room, necks=(), cuts=(), sharp=40):
+    """A tank or housing that holds something: `solids` joined with its pipe ends, and `room` (closed shapes) and their bores taken out. `necks`: from `neck`."""
+    geo.details.update(['pipe'] if necks else [])
+    return carve(geo, mat, [*solids, *(solid for solid, _ in necks)], [*room, *cuts, *(bore for _, bore in necks)], sharp)
 
 
 def tab(geo, mat, at, normal, along, length, width, thick, hole=0, boss=0):

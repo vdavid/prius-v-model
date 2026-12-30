@@ -560,6 +560,51 @@ def cast(geo, mat, shapes, triangles, cuts=(), voxel=1.5, soften=5):
     return geo
 
 
+def carve(geo, mat, solids, cuts=(), sharp=40):
+    """
+    One skin out of closed shapes: `solids` joined, and `cuts` taken away for real. For what has to be hollow or drilled, such as a tank with
+    its pipe ends or a pump's room, with exact edges. `cast` does the same for rough castings, with soft corners. It says so when a shape
+    isn't closed, since the result would have holes.
+    """
+    def thing(name, parts):
+        mesh = bpy.data.meshes.new(name)
+        verts, faces = [], []
+        for part in parts:
+            base = len(verts)
+            verts += part.verts
+            faces += [[base + v for v in face] for face in part.faces]
+        mesh.from_pydata(verts, [], faces)
+        bm = bmesh.new()
+        bm.from_mesh(mesh)
+        bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-4)
+        bmesh.ops.dissolve_degenerate(bm, edges=bm.edges[:], dist=1e-4)
+        bmesh.ops.triangulate(bm, faces=bm.faces[:])
+        loose = [e for e in bm.edges if len(e.link_faces) != 2]
+        if loose:
+            raise ValueError(f'carve: {name} is not closed, at {[tuple(round(c, 1) for c in e.verts[0].co) for e in loose[:4]]}')
+        if bm.calc_volume(signed=True) < 0:
+            bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
+        bm.to_mesh(mesh)
+        bm.free()
+        new = bpy.data.objects.new(name, mesh)
+        bpy.context.scene.collection.objects.link(new)
+        return new
+
+    made = [thing('its first solid', [solids[0]])]
+    for operation, shapes in (('UNION', solids[1:]), ('DIFFERENCE', cuts)):
+        for k, shape in enumerate(shapes, 1):
+            made.append(thing(f'{"solid" if operation == "UNION" else "cut"} {k}', [shape]))
+            step = made[0].modifiers.new(f'{operation}-{k}', 'BOOLEAN')
+            step.operation, step.object, step.solver = operation, made[-1], 'MANIFOLD'
+    mesh = bpy.data.meshes.new_from_object(made[0].evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    if not mesh.polygons:
+        raise ValueError('carve: nothing is left')
+    geo.add([v.co.copy() for v in mesh.vertices], [p.vertices[:] for p in mesh.polygons], mat, sharp=sharp)
+    for one in made:
+        bpy.data.objects.remove(one)
+    return geo
+
+
 def fastener(geo, place, wrench, head, shank, length, flange=0, tip=1.0, mat='steel-zinc-plated'):
     """A hex bolt by its real sizes, head up: z = 0 is where it presses on the metal, and the shank goes down from there."""
     if flange:

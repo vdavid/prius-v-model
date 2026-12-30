@@ -38,7 +38,7 @@ export async function gridOf(system, voxel = system.voxel) {
 	const grid = new Grid(low, high, voxel);
 	const thin = [], turned = [];
 	for (const { name, materials, points, index } of things) {
-		const hollow = system.skins?.includes(name) || materials.has('plastic-tank');
+		const hollow = system.skins?.includes(name) || (materials.has('plastic-tank') && !system.walled?.includes(name));
 		if (hollow) thin.push(name);
 		if (insideOut(points, index)) turned.push(name);
 		grid.add(name, points, index, { skin: hollow });
@@ -168,12 +168,51 @@ function slits(grid, things, boxes, rooms, cubes, most = 60) {
 	return { looked: Math.ceil(spots.length / every), of: spots.length, found };
 }
 
+/**
+ * A way that's narrower than the cubes, such as a radiator's tube or an oil way: looked at in small pieces with cubes of `voxel`, from one end of
+ * `line` to the other. When it's open and tight, a row of big cubes is opened along it, walled in, so that the rest of the test runs through it.
+ * `extra` is what the row holds too much or too little, in liters.
+ */
+function narrow(grid, things, boxes, { in: part, line, voxel, r = 8 }) {
+	const wanted = things.filter(({ name }) => [part].flat().some((one) => (one.endsWith('*') ? name.startsWith(one.slice(0, -1)) : name === one)));
+	const spots = [], steps = Math.max(8, r * 1.5);
+	line.slice(1).forEach((b, k) => { const a = line[k], n = Math.max(1, Math.ceil(Math.hypot(...b.map((v, i) => v - a[i])) / steps)); for (let i = k ? 1 : 0; i <= n; i++) spots.push(a.map((v, j) => v + ((b[j] - v) * i) / n)); });
+	let extra = 0;
+	for (let k = 1; k < spots.length; k++) {
+		const [a, b] = [spots[k - 1], spots[k]];
+		const at = a.map((v, i) => (v + b[i]) / 2), long = Math.hypot(...b.map((v, i) => v - a[i])), way = b.map((v, i) => (v - a[i]) / long);
+		const small = zoom(wanted, boxes, at, long / 2 + r, voxel);
+		const [from, to] = [small.free(a, r / 2), small.free(b, r / 2)];
+		if (from < 0 || to < 0) return { stuck: from < 0 ? a : b };
+		const off = (i) => { const d = small.middle(i).map((v, j) => v - at[j]), t = d.reduce((sum, v, j) => sum + v * way[j], 0); return [t, Math.hypot(...d.map((v, j) => v - way[j] * t))]; };
+		const marks = new Uint8Array(small.size), wet = small.flood([from], marks, 1, (i) => !small.kind[i] && Math.abs(off(i)[0]) < long / 2 + voxel * 2);
+		if (!marks[to]) return { stuck: at };
+		// Both ends open into rooms, so only in between has it to stay close to its line.
+		if (k > 1 && k < spots.length - 1 && wet.some((i) => off(i)[1] > r)) return { leak: at };
+		if (k > 1 && k < spots.length - 1) extra += (wet.length * voxel ** 3 * (long / (long + 4 * voxel))) / 1e6 - (long * grid.h ** 2) / 1e6;
+	}
+	const row = new Set(), ends = [spots[0], spots.at(-1)];
+	for (let k = 1; k < spots.length; k++) {
+		// Stairs through faces, never through corners.
+		let c = grid.cell(spots[k - 1]);
+		const goal = grid.cell(spots[k]);
+		row.add(grid.index(...c));
+		while (c.some((v, i) => v !== goal[i])) { const i = c.map((v, j) => Math.abs(goal[j] - v) / (Math.abs(goal[j] - grid.cell(spots[k - 1])[j]) || 1)).reduce((best, v, j, all) => (v > all[best] ? j : best), 0); c[i] += Math.sign(goal[i] - c[i]); row.add(grid.index(...c)); }
+	}
+	const id = grid.name([part].flat()[0].replace('*', ''));
+	for (const i of row) { grid.kind[i] = 0; const m = grid.middle(i); if (ends.every((one) => Math.hypot(...one.map((v, j) => v - m[j])) > 2.5 * grid.h + r / 2)) for (const j of grid.next(i)) if (j >= 0 && !grid.kind[j] && !row.has(j)) (grid.kind[j] = KIND.WALL), (grid.part[j] = id); }
+	return { extra, row };
+}
+
 export async function run(id, { voxel, fill, tilt, mesh = true } = {}) {
 	const system = SYSTEMS[id];
 	const began = performance.now();
 	const { grid, things, boxes, thin, turned } = await gridOf(system, voxel);
 	const loaded = performance.now();
 	for (const { at, r, name } of system.ends ?? []) grid.plug(at, r, name);
+	// The narrow ways first: some rooms only meet through them. A row that was opened stays open when a later one passes by.
+	const thinWays = (system.narrow ?? []).map((one) => ({ name: one.name, line: one.line, voxel: one.voxel, ...narrow(grid, things, boxes, one) }));
+	for (const { row } of thinWays) for (const i of row ?? []) grid.kind[i] = 0;
 	const far = grid.clearance((system.open ?? 20) / grid.h);
 	const open = grid.air(far);
 	const rooms = new Uint8Array(grid.size);
@@ -228,8 +267,9 @@ export async function run(id, { voxel, fill, tilt, mesh = true } = {}) {
 			else tight.push({ ...one, from: Object.keys(places).find((name) => places[name].room === room) });
 		}
 	}
-	const holds = [...lists].map(([room, cubes]) => ({ room, places: Object.keys(places).filter((name) => places[name].room === room), liters: grid.liters(cubes, rooms, room) }));
-	const report = { id, name: system.name, voxel: grid.h, cubes: grid.size, thin, turned, places, links, leaks: [...leaks, ...tight].map(({ spots, ...one }) => ({ ...one, at: one.at.map(Math.round), wide: mm(one.wide), spots: spots.map((at) => at.map(Math.round)) })), looked, rooms: holds, liters: holds.reduce((sum, one) => sum + one.liters, 0), published: system.published };
+	const holds = [...lists].map(([room, cubes]) => ({ room, places: Object.keys(places).filter((name) => places[name].room === room), liters: grid.liters(cubes, rooms, room) + thinWays.reduce((sum, { row, extra }) => sum + (row && rooms[row.values().next().value] === room ? extra : 0), 0) }));
+	const narrowed = thinWays.map(({ row, extra, ...one }) => ({ ...one, open: !!row }));
+	const report = { id, narrow: narrowed, name: system.name, voxel: grid.h, cubes: grid.size, thin, turned, places, links, leaks: [...leaks, ...tight].map(({ spots, ...one }) => ({ ...one, at: one.at.map(Math.round), wide: mm(one.wide), spots: spots.map((at) => at.map(Math.round)) })), looked, rooms: holds, liters: holds.reduce((sum, one) => sum + one.liters, 0), published: system.published };
 	const way = down(tilt);
 	const gravity = (report.gravity = []);
 	// When its filler is closed, it still shows how the fluid would stand in the room below.
@@ -332,6 +372,10 @@ function words(one) {
 	if (blocked.length) lines.push('**Has to be hollow or connected**, in order of use:', '', ...blocked.map(({ from, to, state, by, what }, k) => `${k + 1}. ${from} > ${to}: ${state === 'missing' ? what : `${one.places[from].state === 'open' || one.places[to].state === 'open' ? 'both in the open, or ' : ''}blocked by ${blockers(by) || 'a thin wall'}${by[0] ? `, first at ${spot(by[0].at)}` : ''}`}`), '');
 	if (one.leaks.length) lines.push('**Leaks**, the widest first:', '', ...one.leaks.toSorted((a, b) => b.wide - a.wide).map(({ from, at, wide, between, spots, slit }) => `- ${slit ? 'A slit' : 'A hole'} ${wide} mm wide at ${spot(at)}, ${between.length === 1 ? 'in' : 'between'} ${between.map((name) => `\`${name}\``).join(' and ') || 'nothing'}${spots.length > 1 ? `, the widest of ${spots.length} spots up to ${far(spots)} mm apart` : ''}. It leaves from: ${from}.`), '');
 	else lines.push('No leaks in the rooms that are closed.', '');
+	for (const [name, some] of Map.groupBy(one.narrow ?? [], (way) => way.name)) {
+		const shut = some.filter((way) => !way.open);
+		lines.push(`${name}: ${some.length === 1 ? '' : `${some.length} narrow ways, `}looked at with cubes of ${some[0].voxel} mm. ${shut.length ? `${shut.length === some.length ? 'Blocked or leaking' : `${shut.length} blocked or leaking`}, first at ${spot(shut[0].stuck ?? shut[0].leak)}${shut[0].leak ? ', where it leaks' : ''}.` : `Open and tight${some.length > 1 ? ', all of them' : ''}.`}`, '');
+	}
 	const open = Object.entries(one.places).filter(([, { state }]) => state === 'open').map(([name]) => name);
 	if (open.length) lines.push(`Not closed at all, so not measured: ${open.join(', ')}.`, '');
 	for (const { share, liters, surface, air, tilt } of one.gravity) {

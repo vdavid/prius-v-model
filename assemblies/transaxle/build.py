@@ -20,9 +20,9 @@ from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
 import kit
-from kit import Geo, begin, box, cast, circle, drilled, fastener, finish, lathe, node, rect, revolve, size, slab, tube
+from kit import Geo, begin, box, carve, cast, circle, drilled, fastener, finish, lathe, node, rect, revolve, shrink, size, slab, tube
 from engine import CRANK, REAR, in_car
-from bay import LAYOUT, bolts, part, spout, toward
+from bay import LAYOUT, bolts, neck, part, toward, vessel
 from gears import Gear, across, bevel, helical, helix_for, shifts
 
 with open(os.path.join(HERE, 'layout.json'), encoding='utf8') as file:
@@ -572,28 +572,60 @@ FRONT_BOLTS = [(136, 218), (194, 224), (194, 271), (194, 318), (136, 290), (154,
 SIDE_BOLTS = [(344, 294), (386, 294), (386, 330), (386, 385), (384, 431), (347, 435), (291, 434), (290, 400), (328, 356), (344, 325)]
 
 
+# Where the coolant runs in the castings, in the bay's millimeters: x, y, and z from and to. Nobody shows them open, so they're a guess that fits:
+# between the covers' bolts, as deep as the wall around the stators lets them, and with one way from the lower room up to the generator's.
+WATER = size([((146, 228, 246), (184, 303, 341)), ((129, 180, 182), (178, 197, 286)), ((146, 190, 250), (176, 230, 284)), ((354, 304, 290), (376, 428, 345))], 'guessed', 'see above')
+BULGE = size(10, 'guessed', 'how far the covers bulge over their rooms, for the water')
+
+
+def _own(low, high, edge=4):
+    """A box in the bay's millimeters, in the transaxle's own frame."""
+    own = lambda x, y, z: (y + BAY_UP - FACE[1], z + BAY_BACK - FACE[2], x - FACE[0])
+    (a, c, e), (b, d, f) = own(*low), own(*high)
+    return box(Geo(), 'aluminum-cast', a, b, c, d, e, f, edge)
+
+
 def pads():
     """What the case has behind those covers."""
-    own = lambda x, y, z: (y + BAY_UP - FACE[1], z + BAY_BACK - FACE[2], x - FACE[0])
-    out = []
-    for (x0, y0, z0), (x1, y1, z1) in (((126, 208, 230), (204, 328, 338)), ((334, 284, 280), (396, 445, 342)), ((280, 392, 280), (396, 445, 342)), ((113, 182, 160), (199, 206, 304))):
-        (a, c, e), (b, d, f) = own(x0, y0, z0), own(x1, y1, z1)
-        out.append(box(Geo(), 'aluminum-cast', a, b, c, d, e, f, 4))
-    return out
+    return [_own(*one) for one in (((126, 208, 230), (204, 328, 338)), ((334, 284, 280), (396, 445, 342)), ((280, 392, 280), (396, 445, 342)), ((113, 182, 160), (199, 206, 304)), ((126, 200, 230), (199, 214, 304)))]
 
 
-def cover_front(outline, holes, face, pipes, raised=()):
-    """One of the covers that look to the front, with its two pipes."""
+def water():
+    """The coolant's rooms, 9 mm away from the generator's and the motor's."""
+    keep = solid(147, 0, 400)
+    return [carve(Geo(), 'aluminum-cast', [_own(*one, 0)], [keep]) for one in WATER]
+
+
+# Where the two front covers bulge: clear of their bolts.
+FRONT_ROOM = [(141, 223), (189, 223), (189, 313), (163, 313), (141, 293)]
+SIDE_ROOM = [(349, 299), (381, 299), (381, 430), (295, 430), (295, 407), (349, 407)]
+
+
+def ledge(outline, inset, low, high, place):
+    return slab(Geo(), 'aluminum-cast', shrink([Vector(p) for p in outline], inset), high - low, place @ Matrix.Translation((0, 0, low)), bevel=1)
+
+
+def seal_bead(g, outline, inset, place, high=6):
+    """The liquid gasket between a cover and the casting: it fills what the rough casting leaves. `place`: its z looks away from the casting."""
+    outline = [Vector(p) for p in outline]
+    return slab(g, 'rubber', shrink(outline, inset - 5), high, place @ Matrix.Translation((0, 0, 0.3 - high)), [shrink(outline, inset)], bevel=0.3)
+
+
+def cover_front(outline, bulging, holes, face, pipes):
+    """One of the covers that look to the front, with its two pipes. It bulges over the water."""
     g, m = Geo(), 'aluminum-cast'
     place = toward((0, 0, face - 7), (0, 0, 1), (1, 0, 0))
-    slab(g, m, outline, 7, place, [circle(x, y, 4.5, 14) for x, y in holes], bevel=0.8)
-    for x0, x1, y0, y1, high in raised:
-        box(g, m, x0, x1, y0, y1, face - 1, face + high, 4)
-    for name in pipes:
-        x, y, z = PIPES[name]
-        lathe(g, m, [(15, -1), (15, 4), (11, 8), (10, 9)], toward((x, y, z), (0, 0, 1)), 28)
-        spout(g, m, (x, y, z), (0, 0, 1), 20, 15, PIPE_LONG)
-    return g
+    outline = [Vector(p) for p in outline]
+    heads = [solid_at(10.5, 7, 40, x, y, place) for x, y in holes]
+    bulge = carve(Geo(), m, [ledge(bulging, 0, 3, 7 + BULGE, place)], heads)
+    room = carve(Geo(), m, [ledge(bulging, 4, -2, 3 + BULGE, place)], [solid_at(14, 3.5, 40, x, y, place) for x, y in holes])
+    foot = [revolve(Geo(), m, [(0, 0), (15, 0), (15, BULGE + 2), (11, BULGE + 5), (10, BULGE + 6), (0, BULGE + 6)], toward((*PIPES[name][:2], face - 1), (0, 0, 1)), 28) for name in pipes]
+    vessel(g, m, [slab(Geo(), m, outline, 7, place, [circle(x, y, 4.5, 14) for x, y in holes], bevel=0.8), bulge, *foot], [room], [neck(PIPES[name], (0, 0, 1), 20, 15, PIPE_LONG) for name in pipes])
+    return seal_bead(g, bulging, 4, place)
+
+
+def solid_at(r, z0, z1, x, y, place):
+    return revolve(Geo(), 'aluminum-cast', [(0, z0), (r, z0), (r, z1), (0, z1)], place @ Matrix.Translation((x, y, 0)), 24)
 
 
 def cover_lower():
@@ -604,6 +636,8 @@ def cover_lower():
     flat = lambda x, z: (x, z if (place.to_3x3() @ Vector((0, 1, 0))).z > 0 else -z)
     x, z = LOWER['plug']
     slab(g, m, [flat(*p) for p in ((112, 160), (198, 160), (202, 230), (194, 306), (120, 306), (110, 230))], 7, place, [circle(*flat(*p), 4.5, 14) for p in LOWER['bolts']] + [circle(*flat(x, z), 9.3, 28)], bevel=0.8)
+    (x0, _, z0), (x1, _, z1) = WATER[1]
+    seal_bead(g, [flat(*p) for p in ((x0, z0), (x1, z0), (x1, z1), (x0, z1))], 0, place)
     revolve(g, m, [(9.3, 6), (17, 6), (17, 12), (9.3, 12)], toward((x, y, z), (0, -1, 0)), 28)
     return g
 
@@ -648,6 +682,7 @@ def case():
     rooms.append(sump)
     arm = PAWL['spot'] * (86 / 96) + Vector((PAWL['spot'].y, -PAWL['spot'].x, 0)).normalized() * 22
     rooms.append(solid(42, 163, 187, arm))
+    rooms += water()
     # Holes for the bolts of the stators come with the ears' rooms.
     ears = lambda z0, z1, r, start: [solid(15, z0, z1, (r * math.cos(2 * math.pi * k / 3 + start), r * math.sin(2 * math.pi * k / 3 + start)), None, 20) for k in range(3)]
     outside += ears(60, 122, 131, 0.2) + ears(245, 338, 140, 0.5)
@@ -780,8 +815,8 @@ def build():
     node('differential-seal-left', top, shaft(FINAL, 210).translation, seal(FINAL, 206, 36, 60, 9), out=out(0.75))
 
     part('transaxle-coolant-cover-lower', top, (LOWER['plug'][0], LOWER['at'], LOWER['plug'][1]), cover_lower(), out=[0, -0.12, 0])
-    part('transaxle-coolant-cover-generator', top, PIPES['in'], cover_front(FRONT, FRONT_BOLTS, 345, ('in', 'to-motor'), [(132, 170, 222, 262, 14)]), out=[0, 0, 0.12])
-    part('transaxle-coolant-cover-motor', top, PIPES['out'], cover_front(SIDE, SIDE_BOLTS, 349, ('from-generator', 'out')), out=[0, 0, 0.12])
+    part('transaxle-coolant-cover-generator', top, PIPES['in'], cover_front(FRONT, FRONT_ROOM, FRONT_BOLTS, 345, ('in', 'to-motor')), out=[0, 0, 0.12])
+    part('transaxle-coolant-cover-motor', top, PIPES['out'], cover_front(SIDE, SIDE_ROOM, SIDE_BOLTS, 349, ('from-generator', 'out')), out=[0, 0, 0.12])
     bolts('transaxle-coolant-cover-lower-bolt', top, [(x, LOWER['at'] - 7, z) for x, z in LOWER['bolts']], (0, -1, 0), 'bolt-9155180820', way=[0, -0.16, 0])
     bolts('transaxle-coolant-cover-generator-bolt', top, [(x, y, 345) for x, y in FRONT_BOLTS], (0, 0, 1), 'bolt-9155180820', way=[0, 0, 0.2])
     bolts('transaxle-coolant-cover-motor-bolt', top, [(x, y, 349) for x, y in SIDE_BOLTS], (0, 0, 1), 'bolt-9155180820', way=[0, 0, 0.2])
