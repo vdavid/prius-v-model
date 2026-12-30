@@ -101,7 +101,7 @@ VISOR_Z, VISOR_X = (282, 430), (150, 515)
 def headlining():
     L = LINING.long
     nose = lambda x: 492 - 46 * (abs(x) / 560) ** 2.2
-    tail = lambda x: -1800 + 26 * (abs(x) / 540) ** 2
+    tail = lambda x: -1776 + 2 * (abs(x) / 540) ** 2
     xs = np.linspace(-0.985, 0.985, 41)
     outline = []
     for z in np.linspace(tail(540), nose(560), 90):
@@ -122,7 +122,7 @@ def headlining():
     lathe(pin, GRAY, [(3, -16), (4.4, -10), (3, -3), (3, 0)], Matrix.Identity(4), 12)
     more.has(pin, 'clips')
     for k, x in enumerate((-440, -220, 0, 220, 440)):
-        at = LINING.spot(-1772, LINING.find(-1772, x, 0), 0, up=(0, 0, 1))
+        at = LINING.spot(-1752, LINING.find(-1752, x, 0), 0, up=(0, 0, 1))
         node(f'headlining-clip-{k + 1}', ROOT, at.translation, Geo().put(pin, at), out=[0, -0.45, -0.05])
     # What lies between lining and roof: felt that stops its drumming.
     for name, z0, z1, half in (('front', -40, 270, 400), ('center', -540, -110, 420), ('rear', -1580, -620, 400)):

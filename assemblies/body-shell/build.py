@@ -30,8 +30,8 @@ MEANT = [('body-shell', name) for name in ('front-belt-left-adjuster', 'front-be
                                            'parking-brake-cable', 'parking-brake-equalizer', 'parking-brake-tunnel-bracket', 'brake-tube-clip', 'rear-speed-wire-bend', 'exhaust-hanger', 'brake-booster', 'brake-pedal-bracket', 'roof-pad', 'engine-side-cover', 'tailgate-sill-plate', 'brake-tube-floor', 'air-duct-end', 'middle-belt', 'kick-panel', 'headlining', 'tailgate-garnish', 'cabin-carpet')]
 
 
-def band(geo, skin_, loop, rows, open_ends=False, flips=(1, -1), more=lambda uv: 0.0, wide=lambda uv: np.zeros(len(uv)), closes=False, face=None):
-    """A frame around an opening: rows of (inset, depth) from the skin's edge inward. `more(uv)`: how much deeper it lies at a place, and `wide(uv)`: how much further in it ends."""
+def band(geo, skin_, loop, rows, open_ends=False, flips=(1, -1), more=lambda uv: 0.0, wide=lambda uv: np.zeros(len(uv)), closes=False, face=None, push=None):
+    """A frame around an opening: rows of (inset, depth) from the skin's edge inward. `more(uv)`: how much deeper it lies at a place, `wide(uv)`: how much further in it ends, and `push(uv)`: how much further out of the car its deep outer side stands."""
     loop = even(rounded(loop, 18), 14, not open_ends)
     lines = []
     if closes:
@@ -47,7 +47,7 @@ def band(geo, skin_, loop, rows, open_ends=False, flips=(1, -1), more=lambda uv:
         if face:
             # A deep, flat side: `face(uv)` mm more between the frame's outer edge and its step.
             down = down + np.reshape(face(loop), (-1, 1)) * min(1, max(0, (deep - 26) / 31))
-        lines.append(p - n * (deep + down))
+        lines.append(p - n * (deep + down) + (np.outer(push(loop), [1, 0, 0]) if push and deep < 60 else 0))
     n = len(loop)
     for flip in flips:
         verts = [car(q * [flip, 1, 1]) for line in lines for q in line]
@@ -90,7 +90,7 @@ def openings(geo):
         geo.add([car(q * [flip, 1, 1]) for q in (p[1], up_[0], up_[1], p[2])], [(0, 1, 2, 3)[::flip]], LINER)
     # Around the tailgate: from the glass's upper edge down to the bumper, across the middle.
     whole = sk.join(on('tailgate-bottom', gate, True), on('tailgate-side', gate, True), on('taillamp-inner', gate)[2:22], on('rear-glass-side', gate)[1:], [[545, 1438], [505, 1458], [0, 1476]])
-    edge = band(geo, gate, whole[::-1], [(4, 30), (8, 50), (13, 58), (28, 59), (39, 62), (42, 62), (43, 106)], open_ends=True, closes=True, more=lambda uv: (100 * gutter(uv[:, 1]) + 58 * np.clip((uv[:, 1] - 1180) / 70, 0, 1)) * np.clip((uv[:, 0] - 440) / 60, 0, 1), wide=lambda uv: 22 * np.clip((uv[:, 1] - 740) / 60, 0, 1) + 26 * gutter(uv[:, 1]) * np.clip((uv[:, 0] - 440) / 60, 0, 1))
+    edge = band(geo, gate, whole[::-1], [(4, 30), (8, 50), (13, 58), (28, 59), (39, 62), (42, 62), (43, 106)], open_ends=True, closes=True, more=lambda uv: (100 * gutter(uv[:, 1]) + 58 * np.clip((uv[:, 1] - 1180) / 70, 0, 1)) * np.clip((uv[:, 0] - 440) / 60, 0, 1), push=lambda uv: (32 + 21 * np.clip((uv[:, 1] - 1290) / 60, 0, 1)) * (1 - 0.6 * np.clip((uv[:, 1] - 1380) / 25, 0, 1)) * np.clip((uv[:, 1] - 1080) / 90, 0, 1) * np.clip((uv[:, 0] - 455) / 60, 0, 1), wide=lambda uv: 22 * np.clip((uv[:, 1] - 740) / 60, 0, 1) + 26 * gutter(uv[:, 1]) * np.clip((uv[:, 0] - 440) / 60, 0, 1))
     # Between it and the roof's end, under the hinges: the gutter that leads rain to both sides.
     top = edge[(edge[:, 1] > 1405) & (edge[:, 0] >= -1)]
     top = top[np.argsort(top[:, 0])]

@@ -34,8 +34,8 @@ H = np.array(doors.HINGE['tailgate'], float)
 
 RIM, DEEP, LINING = size((42, 84, 101), 'guessed', 'depth behind the outer skin: the inner frame at its rim and in its field, and the lining')
 STRUT = size({'open': 615.5, 'stroke': 165.5, 'tube': 18.5, 'rod': 8}, 'published', 'gas strut: Stabilus, Magneti Marelli, and others')
-STUD = size([596, 1020, -2105], 'measured', 'the strut’s ball on the tailgate: its hole in a photo of this very part, ± 20, at the end where the strut’s lengths fit')
-FOOT_WAY = size([-27, 345, 289], 'measured', 'which way the strut goes up to its ball on the body: a photo of an open car, ± 30. Its closed length is published')
+STUD = size([593, 1020, -2101], 'measured', 'the strut’s ball on the tailgate: its hole in a photo of this very part, ± 20, at the end where the strut’s lengths fit')
+FOOT_WAY = size([-36, 345, 289], 'measured', 'which way the strut goes up to its ball on the body: a photo of an open car, ± 30. Its closed length is published')
 HINGE_X = size(340, 'measured', 'hinges: half their distance, the same in two photos')
 LATCH = size([0, 746, -2163], 'guessed', 'where the lock holds the striker: its middle and height off a photo, ± 25')
 
@@ -148,12 +148,14 @@ def hinges():
         geo = Geo()
         for z in (-38, 26):
             lathe(geo, ZINC, [(6, z), (6.5, z + 0.5), (6.5, z + 11.5), (6, z + 12)], f, 20)
-            bar(geo, ZINC, f, (-20, -2), (-15, 2), (z, z + 12), 1)
+            bar(geo, ZINC, f, (-3, 7), (-46, 0), (z, z + 12), 1)
         lathe(geo, STEEL, [(4, -42), (4, 40), (6, 40), (6, 43)], f, 14)
-        # Low enough for the spoiler, which dips over it as the tailgate opens.
-        bar(geo, ZINC, f, (-52, -14), (-17, -13), (-50, 50), 1)
-        for z in (-36, 36):
-            bolt(geo, f @ Vector((-38, -17, z)), f.to_3x3() @ Vector((0, -1, 0)))
+        # It stands on the rear slope of the gutter under the roof's end, below and behind the way of the spoiler's front edge, which dips in there.
+        slope, out = np.array([-0.69, -0.72]), np.array([-0.72, 0.69])
+        mid = np.array([1.0, -49.0]) + out * 3
+        loft(geo, ZINC, [[f @ Vector((*(mid + slope * a + out * t), z)) for t, z in ((0, -54), (0, 54), (4, 54), (4, -54))] for a in (-17, 17)])
+        for z in (-14, 14):
+            bolt(geo, f @ Vector((*(mid + slope * 3 + out * 4), z)), f.to_3x3() @ Vector((*out, 0)))
         node(f'tailgate-hinge-body-half-{hand}', 'tailgate-on-body', at_, geo)
 
 
@@ -168,7 +170,11 @@ def struts():
         c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
         return np.array([b[0] * c + b[1] * s, b[1] * c - b[0] * s]) - g
 
-    far = lambda t: float(np.linalg.norm(seen(t)))
+    # The ball on the body stands further in than the other one, so the strut leans, and less so the longer it gets.
+    lean = abs(foot[0] - top[0])
+    flat = lambda t: float(np.linalg.norm(seen(t)))
+    far = lambda t: math.hypot(flat(t), lean)
+    tip = lambda t: math.degrees(math.atan2(lean, flat(t)))
     low, high = 10.0, 100.0
     for _ in range(50):
         mid = (low + high) / 2
@@ -180,22 +186,27 @@ def struts():
     MOTION.update({
         'opens': round(low, 1),
         'tube': [[round(float(t), 2), round((angle(t) - angle(0) + 180) % 360 - 180, 3)] for t in steps],
+        'lean': [[round(float(t), 2), round(tip(t) - tip(0), 3)] for t in steps],
         'rod': [[round(float(t), 2), round(max(0, min(far(t) - long_, STRUT['stroke'])), 2)] for t in steps],
     })
     for hand, s in (('left', 1), ('right', -1)):
         a, c, out = car(top * [s, 1, 1]), car(foot * [s, 1, 1]), car([s, 0, 0])
         run = (c - a).normalized()
         # z along the strut, from the tailgate's ball to the body's.
-        along = frame_(a, out, run.cross(out))
+        across = (out - run * out.dot(run)).normalized()
+        along = frame_(a, across, run.cross(across))
         r = STRUT['tube'] / 2
         geo = lathe(Geo(), 'paint-black', [(6, 14), (r - 1, 24), (r, 26), (r, long_ - 62), (r - 1.5, long_ - 58), (4.6, long_ - 57)], along, 28)
         lathe(geo, BLACK, [(4, -10), (9, -7), (9.5, 0), (9, 8), (7, 22), (6, 26)], along, 20)
         node(f'tailgate-strut-{hand}', 'tailgate-insides', a)
-        node(f'look-tailgate-strut-{hand}', f'tailgate-strut-{hand}', a, geo)
+        upright = (run - out * run.dot(out)).normalized()
+        node(f'mount-tailgate-strut-lean-{hand}', f'tailgate-strut-{hand}', a, aim=out.cross(upright))
+        node(f'tailgate-strut-lean-{hand}', f'mount-tailgate-strut-lean-{hand}', a)
+        node(f'look-tailgate-strut-{hand}', f'tailgate-strut-lean-{hand}', a, mesh=mesh_of(f'tailgate-strut-{hand}', geo, a, aimed[f'tailgate-strut-lean-{hand}']))
         geo = lathe(Geo(), 'chrome', [(3.6, 40), (STRUT['rod'] / 2, 41), (STRUT['rod'] / 2, long_ - 14)], along, 20)
         lathe(geo, BLACK, [(5, long_ - 26), (7, long_ - 22), (9, long_ - 8), (9.5, long_), (9, long_ + 7), (4, long_ + 10)], along, 20)
         rod = f'tailgate-strut-rod-{hand}'
-        node(f'mount-{rod}', f'tailgate-strut-{hand}', c, aim=run)
+        node(f'mount-{rod}', f'tailgate-strut-lean-{hand}', c, aim=run)
         node(rod, f'mount-{rod}', c)
         node(f'look-{rod}', rod, c, mesh=mesh_of(rod, geo, c, aimed[rod]))
         # Ball studs: one in the tailgate, one on a bracket of the body, both along the car's width.

@@ -339,7 +339,12 @@ def aprons(tailgate):
     y = lambda x, z: roof(np.array([[x, z]]))[0][0][1]
     pts = [V((x, y(x, z) - 14, z - 14)) for x, z in end[:-1]]
     pts[0].x = 6
-    put('spoiler-strip', D.has(tube(Geo(), RUBBER, pts, 2.6, step=14, n=8), 'lip'), pts[2], tailgate, out=(0, 0.05, 0))
+    # With gaps where it dips onto the hinges' two arms when the tailgate is open, and an end before the harness's holder.
+    along = lambda x: V([np.interp(x, [p.x for p in pts], [p[k] for p in pts]) for k in range(3)])
+    g = Geo()
+    for a, b in ((6, 292), (324, 356), (388, 422)):
+        tube(g, RUBBER, [along(x) for x in np.linspace(a, b, 5)], 2.6, step=14, n=8)
+    put('spoiler-strip', D.has(g, 'lip'), pts[2], tailgate, out=(0, 0.05, 0))
     c = V((430, 1444, -1880))
     put('spoiler-seal', lathe(Geo(), FOAM, [(6, -2.5), (12, -2.5), (12, 2.5), (6, 2.5), (6, -2.5)], facing(c, 'up'), 24), c, tailgate, out=(0, 0.05, 0))
 
@@ -587,8 +592,9 @@ def tailgate_things(tailgate):
     q, m, *_ = gate(np.array([[520, 860]], float))
     c = q[0] - m[0] * 88
     put('tailgate-hole-cover', D.has(D.body(Geo(), GRAIN, facing(c, 'front'), rect(-26, 26, -20, 20, 5, 4), 0, 4, 1.4, wall=1.4), 'molding', 'ribs', 'clips'), c, tailgate, out=(0, 0, 0.05))
-    c = (340, 1462, -1800)
-    put('tailgate-hinge-pad', block(RUBBER, c, (40, 34, 2.4), 0.8, 'up'), c, out=(0, 0.04, 0))
+    # Under the hinge's foot, on the slope of the gutter below the roof's end.
+    c = (340, 1431.4, -1827)
+    put('tailgate-hinge-pad', D.body(Geo(), RUBBER, facing(c, 'up') @ Matrix.Rotation(math.radians(46), 4, 'X'), rect(-52, 52, -15, 15, 3, 4), -1.2, 1.2, 0.8), c, out=(0, 0.04, 0))
     q, m, *_ = gate(np.array([[400, 672]], float))
     c = q[0] - m[0] * 13 + [0, 0, 0]
     put('tailgate-guard', block(RUBBER, c, (26, 10, 8), 1.6, 'up'), c, tailgate, out=(0, -0.05, 0))

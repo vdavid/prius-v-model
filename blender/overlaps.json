@@ -1,6 +1,22 @@
 [
 	{
 		"pair": [
+			"spoiler$",
+			"tailgate-hinge-"
+		],
+		"most": 2.5,
+		"why": "The hinges’ barrels stand in pockets under the spoiler that aren’t drawn"
+	},
+	{
+		"pair": [
+			"look-tailgate$",
+			"tailgate-inner-frame"
+		],
+		"most": 1.5,
+		"why": "Welded to it all around, in the fold of the skin’s edge"
+	},
+	{
+		"pair": [
 			"front-door-switch",
 			"body-shell"
 		],
@@ -1921,22 +1937,6 @@
 	},
 	{
 		"pair": [
-			"body-shell",
-			"tailgate-strut"
-		],
-		"most": 7.9,
-		"why": "Open: the gutter for the strut and the strut’s ends are ± 20 mm"
-	},
-	{
-		"pair": [
-			"body-shell",
-			"tailgate-strut-rod"
-		],
-		"most": 8.8,
-		"why": "Open: the gutter for the strut and the strut’s ends are ± 20 mm"
-	},
-	{
-		"pair": [
 			"headlining",
 			"vanity-lamp"
 		],
@@ -2094,22 +2094,6 @@
 		],
 		"most": 4.4,
 		"why": "Lies on it"
-	},
-	{
-		"pair": [
-			"side-panel-left$",
-			"tailgate-strut-rod"
-		],
-		"most": 3.7,
-		"why": "Open: the gutter for the strut and the strut’s ends are ± 20 mm"
-	},
-	{
-		"pair": [
-			"side-panel-right$",
-			"tailgate-strut-rod"
-		],
-		"most": 3.7,
-		"why": "Open: the gutter for the strut and the strut’s ends are ± 20 mm"
 	},
 	{
 		"pair": [
@@ -2598,14 +2582,6 @@
 		],
 		"most": 2,
 		"why": "The hose has to pass between the engine's front mount and the fans' shroud, and the mount's place along the car is only known to 40 mm"
-	},
-	{
-		"pair": [
-			"spoiler",
-			"tailgate-hinge-"
-		],
-		"most": 2.5,
-		"why": "The hinges stand in pockets under the spoiler that aren’t drawn"
 	},
 	{
 		"pair": [

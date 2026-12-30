@@ -38,6 +38,8 @@ for (const which of ['front', 'rear']) {
 }
 points('tailgate-strut-by-tailgate', gate.tube);
 points('tailgate-strut-rod-by-tailgate', gate.rod);
+points('tailgate-strut-lean-by-tailgate', gate.lean);
+limits('tailgate-strut-lean', { min: Math.min(...gate.lean.map(([, turn]) => turn)) });
 points('tailgate-lock-fork-by-tailgate', gate.fork);
 limits('tailgate-turn', { max: gate.opens });
 limits('tailgate-strut-turn', { max: round(Math.max(...gate.tube.map(([, turn]) => turn))) });
