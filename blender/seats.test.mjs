@@ -39,3 +39,17 @@ export async function seats(file, assemblies) {
 		}
 	};
 }
+
+/** Whether each belt's tongue ends up in its buckle, and whether the parts list says the same as the build's belts.json. */
+export function buckles(it, folder, pairs) {
+	const belts = JSON.parse(readFileSync(join(folder, 'belts.json'), 'utf8'));
+	const couplings = new Map(JSON.parse(readFileSync(join(root, 'parts/couplings.json'), 'utf8')).map((one) => [one.id, one]));
+	for (const [name, belt] of Object.entries(belts)) for (const what of ['round', 'tongue', 'lap', 'spool']) if (belt[what]) assert.deepEqual(couplings.get(`${name}-${what}-by-pull`)?.points.value, belt[what], `${name}: run node blender/belts.mjs`);
+	for (const [name, buckle] of pairs) {
+		it.pose({ [`${name}-pull`]: belts[name.replace('right', 'left')].far });
+		const [tongue, box] = [it.box(`look-${name}-tongue`), it.box(`look-${buckle}-button`)];
+		const gap = Math.hypot(...[0, 1, 2].map((k) => Math.max(0, tongue.min[k] - box.max[k], box.min[k] - tongue.max[k])));
+		assert.ok(gap < 1, `${name} ends ${gap.toFixed(0)} mm from its buckle`);
+	}
+	it.pose({});
+}

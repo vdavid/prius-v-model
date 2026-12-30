@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { ROWS, seats } from '../../blender/seats.test.mjs';
+import { buckles, ROWS, seats } from '../../blender/seats.test.mjs';
 
 const it = await seats(join(import.meta.dirname, 'middle-row.glb'), ['rear-seats', 'seat-belts']);
 const near = (value, wanted, within, what) => assert.ok(Math.abs(value - wanted) <= within, `${what}: ${value.toFixed(1)}, not ${wanted}`);
@@ -25,3 +25,5 @@ test('the load space behind them is 985 mm long with the seats all the way back,
 	const at = back(behind / cos + ((ROWS.floor.top - ROWS.middle.hinge[0]) * sin) / cos);
 	near(at + slide[0] - ROWS.floor.tail, 985, 15, 'length');
 });
+
+test('each belt reaches its buckle', () => buckles(it, import.meta.dirname, [['middle-belt-left', 'middle-buckle-left'], ['middle-belt-right', 'middle-buckle-right'], ['middle-belt-center', 'middle-buckle-center']]));

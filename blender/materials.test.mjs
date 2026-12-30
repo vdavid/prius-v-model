@@ -27,7 +27,7 @@ test('no two materials look the same', () => {
 test('the libraries have them all, and stay small', () => {
 	for (const { materials } of [full, light]) assert.deepEqual(materials.map(({ name }) => name), entries.map(([name]) => name));
 	assert.deepEqual(light.extensionsUsed ?? [], []);
-	assert.ok(statSync(join(folder, 'full.glb')).size < 100 * 1024);
+	assert.ok(statSync(join(folder, 'full.glb')).size < 200 * 1024);
 	assert.ok(statSync(join(folder, 'light.glb')).size < 15 * 1024);
 	assert.deepEqual(light.materials.map(({ pbrMetallicRoughness: { baseColorFactor = [] } }) => baseColorFactor.slice(0, 3)), entries.map(([, one]) => (one.light?.color ?? one.color)), 'run `node blender/materials.mjs`');
 });

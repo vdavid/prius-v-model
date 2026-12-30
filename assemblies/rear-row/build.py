@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.join(FOLDER, '../body'))
 sys.path.insert(0, os.path.join(FOLDER, '../../blender'))
 from kit import *  # noqa: E402, F403
 from seats import *  # noqa: E402, F403
+import details as more  # noqa: E402
 import shape  # noqa: E402
 
 T = ROWS['third']
@@ -23,7 +24,7 @@ UP = Back((HY, HZ), T['lean'])
 BEHIND = T['top'] - HY
 BASE = 449  # the body's floor under this row, and a bit
 ARM = HALF - 42
-MEANT = [('look-third-headrest', 'look-third-seat'), ('third-belt', 'third-belt'), ('third-seat-base', 'third-seat-bolt'), ('look-third-seat-left-back', 'look-third-seat-left-lever'), ('look-third-seat-right-back', 'look-third-seat-right-lever')]
+MEANT = [('third-seat-left-headrest-support', 'look-third-seat-left-back'), ('third-seat-right-headrest-support', 'look-third-seat-right-back'), ('look-third-headrest', 'third-seat'), ('look-third-buckle', 'look-third-buckle'), ('look-third-belt', 'look-third-buckle'), ('third-belt-left-low', 'look-third-seat-left-cushion'), ('third-belt-right-low', 'look-third-seat-right-cushion'), ('look-third-seat-left-arm', 'third-seat-base'), ('look-third-seat-right-arm', 'third-seat-base'), ('look-third-headrest', 'look-third-seat'), ('third-belt', 'third-belt'), ('third-seat-base', 'third-seat-bolt'), ('look-third-seat-left-back', 'look-third-seat-left-lever'), ('look-third-seat-right-back', 'look-third-seat-right-lever')]
 
 
 def link(geo, x, a, b, wide=11, thick=4, mat=STEEL):
@@ -36,8 +37,9 @@ def link(geo, x, a, b, wide=11, thick=4, mat=STEEL):
 
 
 def back(geo):
-    on = pad(geo, SKIN, UP, [(-62, -14), (-20, 8), (150, 20), (330, 20), (465, 2)], [(-62, -BEHIND + 6), (0, -BEHIND + 4), (465, -BEHIND + 4)], [(-62, HALF - 26), (70, HALF - 24), (130, HALF + 2), (330, HALF + 2), (465, HALF - 10)], X, wing=5, round_=22)
-    seams(geo, on, 10, 420, 0.56, smile=300)
+    on = Pad(geo, UP, [(-62, -18), (-20, 2), (150, 15), (330, 15), (430, 6), (465, -4)], [(-62, -BEHIND + 6), (0, -BEHIND + 4), (465, -BEHIND + 4)], [(-62, HALF - 26), (70, HALF - 24), (130, HALF + 2), (330, HALF + 2), (420, HALF - 6), (465, HALF - 26)],
+             seams=[(-62, 0.5), (60, 0.46), (180, 0.42), (280, 0.46), (360, 0.58), (465, 0.68)], crosses=[(285, 36, 0.47)], bolster=[(-62, 2), (100, 7), (280, 9), (465, 0)], puff=3.5, x=X, round_=22, power=5)
+    on.dress(-52, 458)
     slab(geo, CARPET, fillet([(-HALF + 24, -66), (HALF - 24, -66), (HALF - 24, 84), (HALF + 2, 100), (HALF + 2, 452), (-HALF - 2, 452), (-HALF - 2, 100), (-HALF + 24, 84)], [14, 14, 6, 6, 14, 14, 6, 6]), 4, frame(UP(X, 0, -BEHIND), C(-1, 0, 0), UP.way), bevel=1.5)
     # The strap that pulls it up again from the boot, near its outer edge.
     strip(geo, BELT, [(X + HALF - 62, *UP.at(up, out)) for up, out in ((250, -BEHIND - 2), (262, -BEHIND - 7), (320, -BEHIND - 9), (378, -BEHIND - 7), (390, -BEHIND - 2))], 24, 2, (1, 0, 0))
@@ -49,8 +51,9 @@ def back(geo):
 
 def cushion(geo):
     seat = Flat((HY, HZ))
-    on = pad(geo, SKIN, seat, [(46, 2), (150, 0), (300, 14), (430, 38), (512, 18)], [(46, -76), (250, -72), (400, -44), (512, -8)], [(46, HALF - 28), (120, HALF - 12), (380, HALF - 7), (512, HALF - 12)], X, wing=5, round_=28)
-    seams(geo, on, 54, 480, 0.56, smile=300)
+    on = Pad(geo, seat, [(46, -2), (150, -4), (300, 10), (430, 34), (512, 12)], [(46, -76), (250, -72), (400, -44), (512, -8)], [(46, HALF - 28), (120, HALF - 12), (380, HALF - 7), (460, HALF - 16), (512, HALF - 44)],
+             seams=[(46, 0.46), (200, 0.46), (360, 0.52), (512, 0.62)], crosses=[(262, 26, 0.48)], bolster=[(46, 1), (250, 5), (430, 4), (512, 0)], puff=3.5, x=X, round_=28, power=4.6)
+    on.dress(54, 498)
     for hand in (-1, 1):
         x = X + hand * (ARM + 15)
         link(geo, x, EAR, (EAR[0] - 78, EAR[1] + 30), 10, 3)
@@ -90,13 +93,25 @@ def seat():
     moving(f'{name}-arm', f'{name}-group', (X, *FOOT), geo)
     geo = Geo()
     lever = (X + HALF - 52, *UP.at(470, -30))
-    block(geo, PLASTIC, lever, (0, UP.c, -UP.s), (1, 0, 0), (46, 34, 7), 2.5)
+    m = upright(lever, (0, UP.c, -UP.s), (1, 0, 0))
+    more.body(geo, PLASTIC, m, rect(-23, 23, -17, 17, 6, 5), -4, 4, 2.5, steps=4)
+    for k in range(4):
+        more.rib(geo, PLASTIC, m, (-16, -9 + 5 * k), (16, -9 + 5 * k), 0.8, 1.4, z=4)
+    more.has(geo, 'molding', 'bosses')
     moving(f'{name}-lever', f'{name}-back', (X + HALF - 52, *UP.at(466, -46)), geo)
+    geo = Geo()
+    sleeves(geo, UP, (468, -24), X - 24, 52)
+    node(f'{name}-headrest-support', f'{name}-back', UP(X - 24, 468, -24), geo)
     headrest('third-headrest-left', f'{name}-back', UP, (468, -24), X - 24, [(4, 74), (30, 78), (52, 62)], [(4, -26), (30, -28), (52, -14)], [(4, 118), (30, 122), (52, 112)], posts=52, long_=130, round_=18,
              flap=([(-84, 62), (-40, 74), (14, 76)], [(-84, 40), (-40, 50), (14, 50)], [(-84, 108), (-40, 118), (14, 120)]))
     # The cover around its outer hinge.
     geo = Geo()
-    slab(geo, PLASTIC, fillet([(-52, -150), (-58, 20), (-40, 58), (0, 72), (40, 58), (54, 10), (60, -150)], [8, 30, 30, 40, 30, 30, 8]), 10, frame(C(X + HALF + 9, HY, HZ), C(0, 0, 1), C(0, 1, 0)), bevel=3)
+    m = more.facing(C(X + HALF + 4, HY, HZ), C(1, 0, 0), C(0, 0, 1))
+    up = 1 if (m.to_3x3() @ Vector((0, 1, 0))).z > 0 else -1
+    outline = [(-52, -150), (-58, 20), (-40, 58), (0, 72), (40, 58), (54, 10), (60, -150)]
+    more.body(geo, PLASTIC, m, fillet([Vector((a, b * up)) for a, b in (outline if up < 0 else outline[::-1])], [8, 30, 30, 40, 30, 30, 8], 6), 0, 10, 5, draft=3, steps=4)
+    lathe(geo, PLASTIC, [(20, 9), (20, 11.5), (17, 13), (0.1, 13)], m, 28)
+    more.has(geo, 'clips', 'ribs')
     node(f'{name}-hinge-cover', f'{name}-group', C(X + HALF + 6, HY, HZ), geo)
     buckle('third-buckle-left', 'rear-row', (9.3, HY - 92, HZ + 120), (9.3, HY + 66, HZ + 104), turn=True)
 
@@ -109,20 +124,26 @@ def belts():
     high, z = 1300, -1660
     inner = wall(high, z, 92)
     low = (HALF + X + 7, 560, HZ + 190)
+    over = (inner, high, z)
     geo = Geo()
-    block(geo, 'plastic-black', (inner, high, z), (0, 1, 0), (0, 0, 1), (72, 18, 44), 6)
-    node('third-belt-left-guide', 'rear-row', C(inner, high, z), geo)
+    guide(geo, over, (-1, 0, 0))
+    node('third-belt-left-guide', 'rear-row', C(*over), geo)
+    at = (inner + 30, 1010, z + 70)
+    reel('third-belt-left-reel', 'rear-row', at, (0, 1, 0), (0, 0, 1))
     geo = Geo()
-    reel = (inner + 30, 1010, z + 70)
-    block(geo, 'plastic-black', reel, (0, 1, 0), (0, 0, 1), (62, 46, 84), 6)
-    node('third-belt-left-reel', 'rear-row', C(*reel), geo)
+    strip(geo, BELT, [(at[0] - 21, 1010, at[2]), (at[0] - 20, 1056, at[2]), (inner + 18, 1180, z + 34), (inner + 3, high - 5, z - 1), over])
+    node('third-belt-left', 'rear-row', C(inner, 1150, z), geo)
+    # It hangs beside the seat, held to the trim by its clip.
+    stow = (HALF + X + 6, 945, HZ + 128)
     geo = Geo()
-    strip(geo, BELT, [(reel[0] - 6, 1052, reel[2]), (inner + 18, 1180, z + 34), (inner, high - 6, z)])
-    # Held against the trim by its hanger, then down over the wheel arch to the floor.
-    strip(geo, BELT, [(inner - 14, high - 8, z + 4), (inner - 26, 1160, z + 36), (600, 1035, HZ + 90), (518, 952, HZ + 130), (low[0], 890, HZ + 150), (low[0], 740, HZ + 176), low])
-    tongue(geo, (600, 1035, HZ + 90), (0.45, 0.85, -0.25))
-    block(geo, 'steel-bare', (low[0], low[1] - 8, low[2]), (0, 1, 0), (0, 0, 1), (32, 4, 34), 1)
-    node('third-belt-left', 'rear-row', C(inner, 1000, z), geo)
+    m = more.facing(C(stow[0] - 3, 985, HZ + 118), C(-1, 0, 0), C(0, 0, 1))
+    more.body(geo, 'plastic-black', m, rect(-30, 30, -9, 9, 4, 4), -9, -4, 1.5)
+    more.body(geo, 'plastic-black', m, rect(-30, -26, -9, 9, 1, 2), -6, 8, 1)
+    more.body(geo, 'plastic-black', m, rect(-30, 8, -9, 9, 3, 3), 6, 9, 1)
+    more.has(geo, 'clips', 'ribs')
+    node('third-belt-left-hanger', 'rear-row', C(stow[0], 985, HZ + 118), geo)
+    foot, top = Vector((9.3, HY - 92, HZ + 120)), Vector((9.3, HY + 66, HZ + 104))
+    worn('third-belt-left', 'rear-row', over, stow, (top, top - foot), low, bow=84, chest=22, twist=(50, 85), hump=(0, 40, 130))
 
 
 def build():
@@ -135,7 +156,8 @@ def build():
     seat()
     belts()
     mirrored('rear-row-mirror', bpy.data.objects['third-seat-left-group'], ('left', 'right'), 'rear-row')
-    for one in ('third-buckle-left', 'third-belt-left-guide', 'third-belt-left-reel', 'third-belt-left'):
+    pulled = [f'third-belt-left-{one}' for one in ('shoulder', 'low', 'end', 'hanger')] + ['mount-third-belt-left-pull', 'mount-third-belt-left-chest']
+    for one in ('third-buckle-left', 'third-belt-left-guide', 'third-belt-left-reel', 'third-belt-left', *pulled):
         mirrored(f'mirror-{one}', bpy.data.objects[one], ('left', 'right'), 'rear-row')
 
 
@@ -143,4 +165,5 @@ CYCLES = {'both backs fold, buckles stowed': [{'third-seat-left-fold': by, 'thir
 
 if __name__ == '__main__':
     build()
+    write_motion(FOLDER)
     finish(os.path.join(FOLDER, 'rear-row.glb'))

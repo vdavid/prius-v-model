@@ -41,6 +41,12 @@ function cell(u, v, cells, seed) {
 const HEIGHTS = {
 	cast: (u, v) => 0.05 * layers(u, v, [[9, 1], [18, 0.7], [37, 0.45]], 11),
 	grain: (u, v) => 0.012 * ease(Math.min(1, cell(u, v, 15, 5) / 0.45)) + 0.004 * noise(u, v, 40, 9),
+	// Soft pebbles of uneven size, with shallow creases between them, as on embossed seat covers.
+	leather: (u, v) => 0.009 * ease(Math.min(1, cell(u + 0.02 * noise(u, v, 6, 71), v + 0.02 * noise(u, v, 6, 72), 21, 7) / 0.6)) + 0.012 * noise(u, v, 7, 75) + 0.0015 * noise(u, v, 60, 76),
+	// Needled fibers: short tufts that lie every which way.
+	pile: (u, v) => 0.05 * layers(u, v, [[10, 0.7], [23, 0.9], [47, 0.9]], 81) + 0.012 * ease(Math.min(1, cell(u, v, 26, 85) / 0.5)),
+	// Twill: ribs that run at a slant across a belt.
+	webbing: (u, v) => 0.012 * Math.sin(2 * Math.PI * (8 * u + 8 * v)) * (0.7 + 0.3 * Math.sin(2 * Math.PI * 16 * u)) + 0.004 * noise(u, v, 30, 91),
 	// Along v: the ribs of a sleeve, flat on top and steep beside it, and tape whose turns each end in a step.
 	loom: (u, v) => 0.036 * ease(Math.min(1, Math.max(0, 1.25 * Math.abs(wrap(v * 4, 1) - 0.5) * 2 - 0.05))),
 	tape: (u, v) => 0.016 * ease(Math.min(1, wrap(v * 2, 1) / 0.05)) * (1 - 0.35 * wrap(v * 2, 1)) + 0.006 * layers(u, v, [[5, 1], [13, 0.5]], 51),

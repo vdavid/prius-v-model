@@ -15,3 +15,5 @@ Two small seats that vanish into the floor. That's why this car is longer than t
 - `third-headrest`: goes low, so the seat fits into its hollow. (likely)
 - `third-belt-reel`, `third-belt`, `third-belt-guide`: a belt from the side wall. The hanger keeps it away from cargo. (likely)
 - `third-buckle`: holds its tongue. (likely)
+- `third-belt-hanger`: keeps the belt at the wall when nobody sits there, so that cargo doesn’t catch it. (likely)
+- `third-headrest-support`: hold the headrest’s posts. (likely)

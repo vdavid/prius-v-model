@@ -2,7 +2,7 @@
 
 `materials.json` holds every material of the car, once. Parts name one. [The board](../renders/materials.webp) shows them all: in the studio, outdoors, and in the light version.
 
-- `full.glb` (60 KB, all textures in it) and `light.glb` (7 KB) are made from it by `node blender/materials.mjs`. Never edit them.
+- `full.glb` (157 KB, all textures in it) and `light.glb` (7 KB) are made from it by `node blender/materials.mjs`. Never edit them.
 - `dress.mjs` (gives a model the full materials) and `lights.mjs` (two places) are for apps too. They need only three.js.
 
 ## Pick one
@@ -31,7 +31,7 @@ Raw casting and machined face on one part are two materials: a brake disc is `ir
 ## On a phone
 
 - **A .glb holds the light materials**: only color, metalness, and roughness, so any viewer shows it well. An app that wants more loads `full.glb` once and calls `dress(model, full)`. All parts then share one copy of the textures.
-- **Budgets**, held by the test: `full.glb` under 100 KB, `light.glb` under 15 KB. Seven textures of 256 x 256: about 2.4 MB of graphics memory in all, however many parts use them.
+- **Budgets**, held by the test: `full.glb` under 200 KB, `light.glb` under 15 KB. Ten textures of 256 x 256: about 3.5 MB of graphics memory in all, however many parts use them.
 - **Texture coordinates aren't in the files**, except for turned metal, whose grooves run around an axis, and for what follows a cable: sleeves and tape (`ownUv`). `dress` lays the others from the side that each triangle faces, once per shape. In the files they were a third of the size.
 - **Full against light, in drawing time per pixel** (`node blender/cost.mjs`, on a Mac; not measured on a phone):
     - glass and lamps: 4.4 times, and all else is drawn a second time for them. **Use light ones on a phone.** They reflect weakly, since fading the glass fades its reflections.

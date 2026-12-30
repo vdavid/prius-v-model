@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { follow } from '../../blender/couplings.mjs';
-import { ROWS, seats } from '../../blender/seats.test.mjs';
+import { buckles, ROWS, seats } from '../../blender/seats.test.mjs';
 
 const it = await seats(join(import.meta.dirname, 'front-seats.glb'), ['front-seats', 'seat-belts']);
 
@@ -25,3 +25,5 @@ test('it slides 260 mm and rises 60, as Toyota says', () => {
 	const joints = pose instanceof Map ? Object.fromEntries(pose) : pose;
 	assert.equal(joints['front-seat-left-cushion-level'], -turn);
 });
+
+test('each belt reaches its buckle', () => buckles(it, import.meta.dirname, [['front-belt-left', 'front-buckle-left'], ['front-belt-right', 'front-buckle-right']]));

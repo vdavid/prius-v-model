@@ -19,7 +19,13 @@
           "catalog_groups": ["55302A", "55301"],
           "nodes": ["dash-pad"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "triangles": 21990, "why": "Outline and gaps lie on the photo. The skin has no fine lines, and bends are a bit sharper"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "cabin/lhd-4.jpg",
+            "triangles": 21990,
+            "why": "Outline and gaps lie on the photo. The skin has no fine lines, and bends are a bit sharper"
+          },
           "missing": ["Its edges are read off photos with fitted cameras. How it curves in between, and all behind it, is by eye"],
           "removal": {
             "after": ["dash-end-bezel", "dash-meter", "dash-vent-center", "glove-box-upper", "dash-driver-panel"],
@@ -153,7 +159,13 @@
           "catalog_groups": ["55404D"],
           "nodes": ["dash-meter-hood"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "triangles": 3772, "why": "Outline and gaps lie on the photo. The skin has no fine lines, and bends are a bit sharper"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "cabin/lhd-4.jpg",
+            "triangles": 3772,
+            "why": "Outline and gaps lie on the photo. The skin has no fine lines, and bends are a bit sharper"
+          },
           "missing": ["Its edges are read off photos with fitted cameras. How it curves in between, and all behind it, is by eye"],
           "removal": {"after": ["dash-vent-center"], "out": [0, 0.05, -0.15], "how": "Pull it to the rear, out of its clips.", "source": "catalog-drawings reasoning"}
         },
@@ -180,7 +192,13 @@
           "catalog_groups": ["83800"],
           "nodes": ["dash-meter"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "triangles": 6434, "why": "Layout as in the photo, but words where the real keys have signs, and a made-up picture"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "cabin/lhd-4.jpg",
+            "triangles": 6434,
+            "why": "Layout as in the photo, but words where the real keys have signs, and a made-up picture"
+          },
           "missing": ["What it shows is laid out as in a British car of 2015"],
           "removal": {"after": ["dash-meter-hood"], "out": [0, 0.02, -0.2], "how": "Two screws, then its plug.", "source": "catalog-drawings reasoning"}
         },
@@ -194,7 +212,13 @@
           "catalog_groups": ["55670A", "55660"],
           "nodes": ["dash-vent-center"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "triangles": 5432, "why": "Outline and gaps lie on the photo. The skin has no fine lines, and bends are a bit sharper"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "cabin/lhd-4.jpg",
+            "triangles": 5432,
+            "why": "Outline and gaps lie on the photo. The skin has no fine lines, and bends are a bit sharper"
+          },
           "missing": ["Their depth behind the frame"],
           "removal": {"out": [0, 0.03, -0.15], "how": "Pull it out of six clips.", "source": "catalog-drawings reasoning"}
         },
@@ -397,7 +421,13 @@
           "catalog_groups": ["55446A"],
           "nodes": ["dash-switch-panel"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "triangles": 4470, "why": "Outline and gaps lie on the photo. The skin has no fine lines, and bends are a bit sharper"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "cabin/lhd-4.jpg",
+            "triangles": 4470,
+            "why": "Outline and gaps lie on the photo. The skin has no fine lines, and bends are a bit sharper"
+          },
           "missing": ["Its hollows are by eye"],
           "removal": {"out": [0.03, 0.03, -0.15], "how": "Pull it out of its clips. The switches come along.", "source": "catalog-drawings reasoning"}
         },
@@ -412,7 +442,14 @@
           "catalog_groups": ["84330"],
           "nodes": ["hazard-switch"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "without": {"sticker": "its sign is printed on it"}, "triangles": 348, "why": "As in the photo, a bit plainer"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "cabin/lhd-4.jpg",
+            "without": {"sticker": "its sign is printed on it"},
+            "triangles": 348,
+            "why": "As in the photo, a bit plainer"
+          },
           "motion": [
             {
               "id": "hazard-switch-press",
@@ -442,7 +479,14 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["trip-switch"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "without": {"sticker": "its sign is printed on it"}, "triangles": 356, "why": "As in the photo, a bit plainer"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "cabin/lhd-4.jpg",
+            "without": {"sticker": "its sign is printed on it"},
+            "triangles": 356,
+            "why": "As in the photo, a bit plainer"
+          },
           "motion": [
             {
               "id": "trip-switch-press",
@@ -474,7 +518,14 @@
           "catalog_groups": ["89611"],
           "nodes": ["power-switch"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "without": {"sticker": "its sign is printed on it"}, "triangles": 1180, "why": "As in the photo, a bit plainer"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "cabin/lhd-4.jpg",
+            "without": {"sticker": "its sign is printed on it"},
+            "triangles": 1180,
+            "why": "As in the photo, a bit plainer"
+          },
           "motion": [
             {
               "id": "power-switch-press",
@@ -506,7 +557,14 @@
           "catalog_groups": ["84718"],
           "nodes": ["park-switch"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "without": {"sticker": "its sign is printed on it"}, "triangles": 544, "why": "As in the photo, a bit plainer"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "cabin/lhd-4.jpg",
+            "without": {"sticker": "its sign is printed on it"},
+            "triangles": 544,
+            "why": "As in the photo, a bit plainer"
+          },
           "motion": [
             {
               "id": "park-switch-press",
@@ -586,7 +644,14 @@
           "catalog_groups": ["33504F"],
           "nodes": ["shift-knob"],
           "accuracy": "shaped",
-          "look": {"grade": "plain", "by": "builder", "photo": "cabin/lhd-4.jpg", "without": {"clips": "screwed onto the lever: the drawing shows its thread", "ribs": "nothing is molded into the side that one sees, and nobody sees the other"}, "triangles": 932, "why": "The real one is a clear cap over a printed pattern. Ours is plain blue"}
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "cabin/lhd-4.jpg",
+            "without": {"clips": "screwed onto the lever: the drawing shows its thread", "ribs": "nothing is molded into the side that one sees, and nobody sees the other"},
+            "triangles": 932,
+            "why": "The real one is a clear cap over a printed pattern. Ours is plain blue"
+          }
         },
         {
           "id": "dash-radio",
@@ -607,7 +672,14 @@
           },
           "nodes": ["dash-radio"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "without": {"bolt": "two brackets of their own hold it"}, "triangles": 9854, "why": "Layout as in the photo, but words where some keys have signs, and a made-up picture"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "cabin/lhd-4.jpg",
+            "without": {"bolt": "two brackets of their own hold it"},
+            "triangles": 9854,
+            "why": "Layout as in the photo, but words where some keys have signs, and a made-up picture"
+          },
           "missing": ["Two numbers fit this car. What the keys say on it"],
           "removal": {"after": ["dash-vent-center", "dash-climate-panel"], "out": [0, 0.03, -0.25], "how": "Four bolts and its plugs.", "source": "catalog-drawings reasoning"}
         },
@@ -622,7 +694,14 @@
           "catalog_groups": ["86140B"],
           "nodes": ["dash-radio-knob-left", "dash-radio-knob-right"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "without": {"ribs": "nothing is molded into the side that one sees, and nobody sees the other"}, "triangles": 3076, "why": "As in the photo, a bit plainer"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "cabin/lhd-4.jpg",
+            "without": {"ribs": "nothing is molded into the side that one sees, and nobody sees the other"},
+            "triangles": 3076,
+            "why": "As in the photo, a bit plainer"
+          },
           "motion": [
             {
               "id": "dash-radio-knob-left-turn",
@@ -662,7 +741,13 @@
           "catalog_groups": ["55900"],
           "nodes": ["dash-climate-panel"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "triangles": 7798, "why": "Layout as in the photo, but words where the real keys have signs, and a made-up picture"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "cabin/lhd-4.jpg",
+            "triangles": 7798,
+            "why": "Layout as in the photo, but words where the real keys have signs, and a made-up picture"
+          },
           "removal": {"after": ["dash-switch-panel"], "out": [0, 0, -0.2], "how": "Pull it out of its clips, then its plug.", "source": "catalog-drawings reasoning"}
         },
         {
@@ -674,7 +759,14 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["dash-climate-dial-ring"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "without": {"ribs": "nothing is molded into the side that one sees, and nobody sees the other"}, "triangles": 702, "why": "As in the photo, a bit plainer"}
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "cabin/lhd-4.jpg",
+            "without": {"ribs": "nothing is molded into the side that one sees, and nobody sees the other"},
+            "triangles": 702,
+            "why": "As in the photo, a bit plainer"
+          }
         },
         {
           "id": "dash-climate-dial",
@@ -685,7 +777,14 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["dash-climate-dial"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "without": {"ribs": "nothing is molded into the side that one sees, and nobody sees the other"}, "triangles": 3396, "why": "As in the photo, a bit plainer"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "cabin/lhd-4.jpg",
+            "without": {"ribs": "nothing is molded into the side that one sees, and nobody sees the other"},
+            "triangles": 3396,
+            "why": "As in the photo, a bit plainer"
+          },
           "motion": [
             {
               "id": "dash-climate-dial-turn",
@@ -777,7 +876,13 @@
           "catalog_groups": ["55440D"],
           "nodes": ["glove-box-upper"],
           "accuracy": "rough",
-          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "triangles": 2332, "why": "Outline and gaps lie on the photo. The skin has no fine lines, and bends are a bit sharper"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "cabin/lhd-4.jpg",
+            "triangles": 2332,
+            "why": "Outline and gaps lie on the photo. The skin has no fine lines, and bends are a bit sharper"
+          },
           "missing": ["Its depth: what beam and airbag leave"],
           "removal": {"out": [0, 0.02, -0.25], "how": "Open it, take out its screws, and pull it to the rear.", "source": "catalog-drawings reasoning"}
         },
@@ -790,7 +895,13 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["glove-lid-upper"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "triangles": 8444, "why": "Outline and gaps lie on the photo. The skin has no fine lines, and bends are a bit sharper"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "cabin/lhd-4.jpg",
+            "triangles": 8444,
+            "why": "Outline and gaps lie on the photo. The skin has no fine lines, and bends are a bit sharper"
+          },
           "missing": ["Where its arms turn"],
           "motion": [
             {
@@ -1070,7 +1181,14 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["wheel-key-round-left", "wheel-key-round-right"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-1.jpg", "without": {"sticker": "its sign is printed on it"}, "triangles": 2628, "why": "Words where the real ones have signs"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "cabin/lhd-1.jpg",
+            "without": {"sticker": "its sign is printed on it"},
+            "triangles": 2628,
+            "why": "Words where the real ones have signs"
+          },
           "motion": [
             {
               "id": "wheel-key-round-left-press",
@@ -1097,7 +1215,14 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["wheel-key-upper-left", "wheel-key-upper-right"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-1.jpg", "without": {"sticker": "its sign is printed on it"}, "triangles": 864, "why": "Words where the real ones have signs"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "cabin/lhd-1.jpg",
+            "without": {"sticker": "its sign is printed on it"},
+            "triangles": 864,
+            "why": "Words where the real ones have signs"
+          },
           "motion": [
             {
               "id": "wheel-key-upper-left-press",
@@ -1124,7 +1249,14 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["wheel-key-lower-left", "wheel-key-lower-right"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-1.jpg", "without": {"sticker": "its sign is printed on it"}, "triangles": 1148, "why": "Words where the real ones have signs"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "cabin/lhd-1.jpg",
+            "without": {"sticker": "its sign is printed on it"},
+            "triangles": 1148,
+            "why": "Words where the real ones have signs"
+          },
           "motion": [
             {
               "id": "wheel-key-lower-left-press",
@@ -1239,7 +1371,14 @@
           "catalog_groups": ["84140"],
           "nodes": ["stalk-lights"],
           "accuracy": "rough",
-          "look": {"grade": "plain", "by": "builder", "photo": "cabin/lhd-2.jpg", "without": {"sticker": "its words are printed on it"}, "triangles": 1268, "why": "Only their ends show in the photo"},
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "cabin/lhd-2.jpg",
+            "without": {"sticker": "its words are printed on it"},
+            "triangles": 1268,
+            "why": "Only their ends show in the photo"
+          },
           "motion": [
             {
               "id": "stalk-lights-tip",
@@ -1261,7 +1400,14 @@
           "catalog_groups": ["84650"],
           "nodes": ["stalk-wipers"],
           "accuracy": "rough",
-          "look": {"grade": "plain", "by": "builder", "photo": "cabin/lhd-2.jpg", "without": {"sticker": "its words are printed on it"}, "triangles": 1268, "why": "Only their ends show in the photo"},
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "cabin/lhd-2.jpg",
+            "without": {"sticker": "its words are printed on it"},
+            "triangles": 1268,
+            "why": "Only their ends show in the photo"
+          },
           "motion": [
             {
               "id": "stalk-wipers-tip",
@@ -1283,7 +1429,14 @@
           "catalog_groups": ["84632"],
           "nodes": ["stalk-cruise"],
           "accuracy": "rough",
-          "look": {"grade": "plain", "by": "builder", "photo": "cabin/lhd-2.jpg", "without": {"sticker": "its words are printed on it"}, "triangles": 1288, "why": "Only their ends show in the photo"},
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "cabin/lhd-2.jpg",
+            "without": {"sticker": "its words are printed on it"},
+            "triangles": 1288,
+            "why": "Only their ends show in the photo"
+          },
           "motion": [
             {
               "id": "stalk-cruise-tip",
@@ -1313,7 +1466,13 @@
           "catalog_groups": ["58804A"],
           "nodes": ["console-top"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "triangles": 4464, "why": "Outline and gaps lie on the photo. The skin has no fine lines, and bends are a bit sharper"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "cabin/lhd-4.jpg",
+            "triangles": 4464,
+            "why": "Outline and gaps lie on the photo. The skin has no fine lines, and bends are a bit sharper"
+          },
           "missing": ["Read off photos with fitted cameras on top. The rest is by eye"],
           "removal": {"out": [0, 0.12, 0], "how": "Pull it up out of six clips. The keys come along.", "source": "catalog-drawings reasoning"}
         },
@@ -1326,7 +1485,14 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["console-cup-ring-front"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "without": {"ribs": "nothing is molded into the side that one sees, and nobody sees the other"}, "triangles": 1376, "why": "As in the photo, a bit plainer"}
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "cabin/lhd-4.jpg",
+            "without": {"ribs": "nothing is molded into the side that one sees, and nobody sees the other"},
+            "triangles": 1376,
+            "why": "As in the photo, a bit plainer"
+          }
         },
         {
           "id": "console-mode-panel",
@@ -1337,7 +1503,13 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["console-mode-panel"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "triangles": 1962, "why": "Outline and gaps lie on the photo. The skin has no fine lines, and bends are a bit sharper"}
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "cabin/lhd-4.jpg",
+            "triangles": 1962,
+            "why": "Outline and gaps lie on the photo. The skin has no fine lines, and bends are a bit sharper"
+          }
         },
         {
           "id": "console-mode-switch",
@@ -1359,7 +1531,14 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["console-key-ev"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "without": {"ribs": "nothing is molded into the side that one sees, and nobody sees the other"}, "triangles": 224, "why": "As in the photo, a bit plainer"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "cabin/lhd-4.jpg",
+            "without": {"ribs": "nothing is molded into the side that one sees, and nobody sees the other"},
+            "triangles": 224,
+            "why": "As in the photo, a bit plainer"
+          },
           "motion": [
             {
               "id": "console-key-ev-press",
@@ -1379,7 +1558,14 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["console-key-eco"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "without": {"ribs": "nothing is molded into the side that one sees, and nobody sees the other"}, "triangles": 332, "why": "As in the photo, a bit plainer"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "cabin/lhd-4.jpg",
+            "without": {"ribs": "nothing is molded into the side that one sees, and nobody sees the other"},
+            "triangles": 332,
+            "why": "As in the photo, a bit plainer"
+          },
           "motion": [
             {
               "id": "console-key-eco-press",
@@ -1399,7 +1585,14 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["console-key-pwr"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "without": {"ribs": "nothing is molded into the side that one sees, and nobody sees the other"}, "triangles": 364, "why": "As in the photo, a bit plainer"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "cabin/lhd-4.jpg",
+            "without": {"ribs": "nothing is molded into the side that one sees, and nobody sees the other"},
+            "triangles": 364,
+            "why": "As in the photo, a bit plainer"
+          },
           "motion": [
             {
               "id": "console-key-pwr-press",
@@ -1718,6 +1911,7 @@
           },
           "nodes": ["front-seat-left-cushion", "front-seat-right-cushion"],
           "accuracy": "shaped",
+          "look": {"photo": "seats/us-five-12.jpg", "view": [60, 42, 0], "crop": [380, 380, 1300, 1060]},
           "missing": ["Its height above the floor: the side view is good to 45 mm"],
           "motion": [
             {
@@ -1743,6 +1937,7 @@
           },
           "nodes": ["front-seat-left-back", "front-seat-right-back"],
           "accuracy": "shaped",
+          "look": {"photo": "seats/us-front-a.jpg", "view": [62, 18, 0], "crop": [90, 0, 420, 640]},
           "motion": [
             {
               "id": "front-seat-left-recline",
@@ -1785,6 +1980,7 @@
           "part_number": {"value": "71910-47341-C4", "source": "catalog"},
           "nodes": ["front-headrest-left", "front-headrest-right"],
           "accuracy": "shaped",
+          "look": {"photo": "seats/us-five-11.jpg", "view": [30, 12, 0], "crop": [640, 0, 480, 480]},
           "motion": [
             {
               "id": "front-headrest-left-slide",
@@ -1801,7 +1997,8 @@
               "limits": {"min": 0, "max": 70, "unit": "mm", "source": "seat-photos toyota-eu-om47821e", "basis": "estimated", "why": "By eye. No source for how far"}
             }
           ],
-          "removal": {"out": [0, 0.3, -0.1], "how": "Press the button at the foot of the post, and pull.", "source": "toyota-eu-om47821e"}
+          "removal": {"out": [0, 0.3, -0.1], "how": "Press the button at the foot of the post, and pull.", "source": "toyota-eu-om47821e"},
+          "catalog_groups": ["71910A"]
         },
         {
           "id": "front-seat-power-switch",
@@ -1853,7 +2050,7 @@
           "parent": "front-seat",
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Only the passenger’s seat is adjusted by hand"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "catalog_groups": ["72211C"],
+          "catalog_groups": ["72211", "72211C"],
           "nodes": ["front-seat-slide-bar"],
           "accuracy": "rough",
           "motion": [
@@ -1865,6 +2062,85 @@
               "limits": {"min": -6, "max": 0, "unit": "deg", "source": "seat-photos toyota-eu-om47821e", "basis": "estimated", "why": "By eye: it is pulled up in front"}
             }
           ]
+        },
+        {
+          "id": "front-seat-back-frame",
+          "name": "Steel frame inside a front backrest",
+          "kind": "body-structure",
+          "parent": "front-seat-back",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["71630S", "71640S"],
+          "nodes": ["front-seat-left-back-frame", "front-seat-right-back-frame"],
+          "accuracy": "rough",
+          "missing": ["Drawn from the catalog’s drawing: two side plates, a bent tube, and wires. The motor and its brackets aren’t"]
+        },
+        {
+          "id": "front-seat-airbag",
+          "name": "Side airbag in a front backrest",
+          "kind": "sealed-units",
+          "parent": "front-seat-back",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["73910A", "73920A"],
+          "nodes": ["front-seat-left-airbag", "front-seat-right-airbag"],
+          "accuracy": "rough",
+          "missing": ["Its size: by eye, off the catalog’s drawing"]
+        },
+        {
+          "id": "front-seat-inner-shield",
+          "name": "Front seat’s inner side cover",
+          "kind": "covers-and-trims",
+          "parent": "front-seat-cushion",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["71861", "71862", "71861B", "71862B"],
+          "nodes": ["front-seat-left-inner-shield", "front-seat-right-inner-shield"],
+          "accuracy": "rough",
+          "missing": ["The driver’s seat has a longer strip of its own (71868A)"]
+        },
+        {
+          "id": "front-seat-hinge-cap",
+          "name": "Cap over a front seat’s hinge",
+          "kind": "covers-and-trims",
+          "parent": "front-seat-cushion",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["71848A", "71849"],
+          "nodes": ["front-seat-left-hinge-cap", "front-seat-right-hinge-cap"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "front-seat-track-cover",
+          "name": "Hood over a front seat rail’s foot",
+          "kind": "covers-and-trims",
+          "parent": "front-seat-rails",
+          "quantity": {"value": 8, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["72123A", "72124", "72127A", "72128A", "72137J", "72137K", "72138H", "72138J"],
+          "nodes": [
+            "front-seat-left-track-cover-1",
+            "front-seat-left-track-cover-2",
+            "front-seat-left-track-cover-3",
+            "front-seat-left-track-cover-4",
+            "front-seat-right-track-cover-1",
+            "front-seat-right-track-cover-2",
+            "front-seat-right-track-cover-3",
+            "front-seat-right-track-cover-4"
+          ],
+          "accuracy": "rough",
+          "missing": ["All four are drawn alike, and the real ones differ a bit"]
+        },
+        {
+          "id": "front-headrest-support",
+          "name": "Sockets of a front headrest’s posts",
+          "kind": "covers-and-trims",
+          "parent": "front-seat-back",
+          "quantity": {"value": 4, "source": "catalog-drawings", "why": "Two in each seat: one with the button, and one without"},
+          "applies": {"value": "unknown", "source": "catalog", "why": "The catalog has several versions, and its note doesn’t settle which one this car has"},
+          "catalog_groups": ["71931"],
+          "nodes": ["front-seat-left-headrest-support", "front-seat-right-headrest-support"],
+          "accuracy": "rough"
         }
       ]
     },
@@ -2084,6 +2360,7 @@
           "catalog_groups": ["71017", "71018", "79109D", "79013", "79014", "71095S", "71651S", "71652S", "71667C", "71881", "71882A", "71703B"],
           "nodes": ["middle-seat-left-back", "middle-seat-right-back", "middle-seat-center-back"],
           "accuracy": "shaped",
+          "look": {"photo": "seats/uk-15.jpg", "view": [-40, 38, 0], "crop": [40, 130, 460, 540]},
           "motion": [
             {
               "id": "middle-seat-left-fold",
@@ -2274,7 +2551,8 @@
               }
             }
           ],
-          "removal": {"out": [0, 0.3, -0.1], "how": "Press the button at the foot of the post, and pull.", "source": "toyota-eu-om47821e"}
+          "removal": {"out": [0, 0.3, -0.1], "how": "Press the button at the foot of the post, and pull.", "source": "toyota-eu-om47821e"},
+          "catalog_groups": ["71940A"]
         },
         {
           "id": "third-seat-base",
@@ -2372,7 +2650,7 @@
               "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
               "limits": {
                 "min": -109.1,
-                "max": 12.0,
+                "max": 12,
                 "unit": "deg",
                 "source": "linkage",
                 "basis": "estimated",
@@ -2386,7 +2664,7 @@
               "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
               "limits": {
                 "min": -109.1,
-                "max": 12.0,
+                "max": 12,
                 "unit": "deg",
                 "source": "linkage",
                 "basis": "estimated",
@@ -2469,7 +2747,7 @@
           "parent": "third-seat-base",
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "catalog_groups": ["71811J", "71812E", "71833E", "71834C"],
+          "catalog_groups": ["71349E", "71811J", "71812E", "71833E", "71834C"],
           "nodes": ["third-seat-left-hinge-cover", "third-seat-right-hinge-cover"],
           "accuracy": "rough"
         },
@@ -2513,7 +2791,96 @@
               }
             }
           ],
-          "removal": {"out": [0, 0.3, -0.1], "how": "Press the button at the foot of the post, and pull.", "source": "toyota-eu-om47821e"}
+          "removal": {"out": [0, 0.3, -0.1], "how": "Press the button at the foot of the post, and pull.", "source": "toyota-eu-om47821e"},
+          "catalog_groups": ["71940E"]
+        },
+        {
+          "id": "middle-headrest-support",
+          "name": "Sockets of a second-row headrest’s posts",
+          "kind": "covers-and-trims",
+          "parent": "middle-seat-back",
+          "quantity": {"value": 6, "source": "catalog-drawings", "why": "Two in each seat"},
+          "applies": {"value": "unknown", "source": "catalog", "why": "The catalog has several versions, and its note doesn’t settle which one this car has"},
+          "catalog_groups": ["71931B"],
+          "nodes": ["middle-seat-left-headrest-support", "middle-seat-right-headrest-support", "middle-seat-center-headrest-support"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "third-headrest-support",
+          "name": "Sockets of a third-row headrest’s posts",
+          "kind": "covers-and-trims",
+          "parent": "third-seat-back",
+          "quantity": {"value": 4, "source": "catalog-drawings", "why": "Two in each seat"},
+          "applies": {"value": "unknown", "source": "catalog", "why": "The catalog has several versions, and its note doesn’t settle which one this car has"},
+          "catalog_groups": ["71931E"],
+          "nodes": ["third-seat-left-headrest-support", "third-seat-right-headrest-support"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "middle-seat-hinge-cover",
+          "name": "Covers on both sides of a second-row seat",
+          "kind": "covers-and-trims",
+          "parent": "middle-seat",
+          "quantity": {"value": 6, "source": "catalog-drawings", "why": "One on each side of each seat"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": [
+            "71833A",
+            "71833C",
+            "71834A",
+            "71834B",
+            "71843A",
+            "71844A",
+            "71811K",
+            "71812L",
+            "71875C",
+            "71875E",
+            "71876B",
+            "71876E",
+            "71812J",
+            "71848B",
+            "71848C",
+            "71849A",
+            "71849D"
+          ],
+          "nodes": ["middle-seat-left-hinge-cover", "middle-seat-right-hinge-cover", "middle-seat-center-hinge-cover"],
+          "accuracy": "rough",
+          "missing": ["The catalog has up to three pieces per side. We draw them as one"]
+        },
+        {
+          "id": "middle-seat-track-cover",
+          "name": "Hood over a second-row rail’s foot",
+          "kind": "covers-and-trims",
+          "parent": "middle-seat-rails",
+          "quantity": {"value": 12, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["72123C", "72124C", "72127D", "72127G", "72128C", "72128G", "72157B", "72157D", "72158A", "72158B", "72159H"],
+          "nodes": [
+            "middle-seat-left-track-cover-1",
+            "middle-seat-left-track-cover-2",
+            "middle-seat-left-track-cover-3",
+            "middle-seat-left-track-cover-4",
+            "middle-seat-right-track-cover-1",
+            "middle-seat-right-track-cover-2",
+            "middle-seat-right-track-cover-3",
+            "middle-seat-right-track-cover-4",
+            "middle-seat-center-track-cover-1",
+            "middle-seat-center-track-cover-2",
+            "middle-seat-center-track-cover-3",
+            "middle-seat-center-track-cover-4"
+          ],
+          "accuracy": "rough",
+          "missing": ["All are drawn alike"]
+        },
+        {
+          "id": "middle-seat-lever-frame",
+          "name": "Frame around the shoulder lever",
+          "kind": "covers-and-trims",
+          "parent": "middle-seat-back",
+          "quantity": {"value": 3, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["72597B", "72598C"],
+          "nodes": ["middle-seat-left-lever-frame", "middle-seat-right-lever-frame", "middle-seat-center-lever-frame"],
+          "accuracy": "rough"
         }
       ]
     },
@@ -2530,9 +2897,60 @@
           "parent": "seat-belts",
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each door pillar. In the catalog it is one part with the belt"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "nodes": ["front-belt-left-reel", "front-belt-right-reel"],
+          "nodes": [
+            "front-belt-left-reel",
+            "front-belt-right-reel",
+            "front-belt-left-reel-spool",
+            "front-belt-left-reel-pawl",
+            "front-belt-right-reel-spool",
+            "front-belt-right-reel-pawl"
+          ],
           "accuracy": "rough",
-          "missing": ["Where in the pillar it sits"]
+          "missing": ["Where in the pillar it sits"],
+          "motion": [
+            {
+              "id": "front-belt-left-reel-spool-turn",
+              "joint": "turn",
+              "node": "front-belt-left-reel-spool",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -61.1, "max": 1431.2, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 600 mm"}
+            },
+            {
+              "id": "front-belt-left-reel-pawl-turn",
+              "joint": "turn",
+              "node": "front-belt-left-reel-pawl",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 14,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "It falls into the locking wheel’s teeth when the car or the belt jerks. By eye"
+              }
+            },
+            {
+              "id": "front-belt-right-reel-spool-turn",
+              "joint": "turn",
+              "node": "front-belt-right-reel-spool",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -61.1, "max": 1431.2, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 600 mm"}
+            },
+            {
+              "id": "front-belt-right-reel-pawl-turn",
+              "joint": "turn",
+              "node": "front-belt-right-reel-pawl",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 14,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "It falls into the locking wheel’s teeth when the car or the belt jerks. By eye"
+              }
+            }
+          ]
         },
         {
           "id": "front-belt",
@@ -2543,9 +2961,174 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["73210", "73220"],
           "sizes": {"webbing_width": {"value": 47, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "Car belts are 46 to 48 mm wide"}},
-          "nodes": ["front-belt-left", "front-belt-right"],
+          "nodes": [
+            "front-belt-left",
+            "front-belt-right",
+            "front-belt-left-pull",
+            "front-belt-left-round",
+            "front-belt-left-tongue",
+            "front-belt-left-chest",
+            "front-belt-left-lap",
+            "front-belt-left-shoulder",
+            "front-belt-left-low",
+            "front-belt-left-end",
+            "front-belt-right-pull",
+            "front-belt-right-round",
+            "front-belt-right-tongue",
+            "front-belt-right-chest",
+            "front-belt-right-lap",
+            "front-belt-right-shoulder",
+            "front-belt-right-low",
+            "front-belt-right-end",
+            "front-belt-left-upper",
+            "front-belt-left-lower",
+            "front-belt-right-upper",
+            "front-belt-right-lower"
+          ],
           "accuracy": "rough",
-          "missing": ["Its path when worn isn’t modeled"]
+          "missing": ["Its path when worn isn’t modeled"],
+          "motion": [
+            {
+              "id": "front-belt-left-pull",
+              "joint": "slide",
+              "node": "front-belt-left-pull",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 657.35,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "From where the tongue hangs to its buckle, in the model. Then it clicks in. Then it clicks in"
+              }
+            },
+            {
+              "id": "front-belt-left-round-slide",
+              "joint": "slide",
+              "node": "front-belt-left-round",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 174.64, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The hand leads the tongue around whoever sits there"}
+            },
+            {
+              "id": "front-belt-left-tongue-turn",
+              "joint": "turn",
+              "node": "front-belt-left-tongue",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 43.21, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
+            },
+            {
+              "id": "front-belt-left-chest-turn",
+              "joint": "turn",
+              "node": "front-belt-left-chest",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 26,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "Its upper end turns a bit, so that it lies in front of the backrest"
+              }
+            },
+            {
+              "id": "front-belt-left-upper-turn",
+              "joint": "turn",
+              "node": "front-belt-left-upper",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 55, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The belt turns flat onto the chest"}
+            },
+            {
+              "id": "front-belt-left-lower-turn",
+              "joint": "turn",
+              "node": "front-belt-left-lower",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 88, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The belt turns flat onto the chest"}
+            },
+            {
+              "id": "front-belt-left-lap-turn",
+              "joint": "turn",
+              "node": "front-belt-left-lap",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 96,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "One end of the lap belt turns, so that its middle rises over the thighs"
+              }
+            },
+            {
+              "id": "front-belt-right-pull",
+              "joint": "slide",
+              "node": "front-belt-right-pull",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 657.35,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "From where the tongue hangs to its buckle, in the model. Then it clicks in"
+              }
+            },
+            {
+              "id": "front-belt-right-round-slide",
+              "joint": "slide",
+              "node": "front-belt-right-round",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 174.64, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The hand leads the tongue around whoever sits there"}
+            },
+            {
+              "id": "front-belt-right-tongue-turn",
+              "joint": "turn",
+              "node": "front-belt-right-tongue",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 43.21, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
+            },
+            {
+              "id": "front-belt-right-chest-turn",
+              "joint": "turn",
+              "node": "front-belt-right-chest",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 26,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "Its upper end turns a bit, so that it lies in front of the backrest"
+              }
+            },
+            {
+              "id": "front-belt-right-upper-turn",
+              "joint": "turn",
+              "node": "front-belt-right-upper",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 55, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The belt turns flat onto the chest"}
+            },
+            {
+              "id": "front-belt-right-lower-turn",
+              "joint": "turn",
+              "node": "front-belt-right-lower",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 88, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The belt turns flat onto the chest"}
+            },
+            {
+              "id": "front-belt-right-lap-turn",
+              "joint": "turn",
+              "node": "front-belt-right-lap",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 96,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "One end of the lap belt turns, so that its middle rises over the thighs"
+              }
+            }
+          ]
         },
         {
           "id": "front-belt-guide",
@@ -2567,8 +3150,17 @@
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "One on each seat’s inner side"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["73230", "73240"],
-          "nodes": ["front-buckle-left", "front-buckle-right"],
-          "accuracy": "rough"
+          "nodes": ["front-buckle-left", "front-buckle-right", "front-buckle-left-button", "front-buckle-right-button"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "front-buckle-button-press",
+              "joint": "slide",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 6, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "By eye. A spring brings it back"},
+              "nodes": ["front-buckle-left-button", "front-buckle-right-button"]
+            }
+          ]
         },
         {
           "id": "middle-belt-reel",
@@ -2577,9 +3169,60 @@
           "parent": "seat-belts",
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "One on each side. In the catalog it is one part with the belt"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "nodes": ["middle-belt-left-reel", "middle-belt-right-reel"],
+          "nodes": [
+            "middle-belt-left-reel",
+            "middle-belt-right-reel",
+            "middle-belt-left-reel-spool",
+            "middle-belt-left-reel-pawl",
+            "middle-belt-right-reel-spool",
+            "middle-belt-right-reel-pawl"
+          ],
           "accuracy": "rough",
-          "missing": ["Its place"]
+          "missing": ["Its place"],
+          "motion": [
+            {
+              "id": "middle-belt-left-reel-spool-turn",
+              "joint": "turn",
+              "node": "middle-belt-left-reel-spool",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 1181.4, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 495 mm"}
+            },
+            {
+              "id": "middle-belt-left-reel-pawl-turn",
+              "joint": "turn",
+              "node": "middle-belt-left-reel-pawl",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 14,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "It falls into the locking wheel’s teeth when the car or the belt jerks. By eye"
+              }
+            },
+            {
+              "id": "middle-belt-right-reel-spool-turn",
+              "joint": "turn",
+              "node": "middle-belt-right-reel-spool",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 1181.4, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 495 mm"}
+            },
+            {
+              "id": "middle-belt-right-reel-pawl-turn",
+              "joint": "turn",
+              "node": "middle-belt-right-reel-pawl",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 14,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "It falls into the locking wheel’s teeth when the car or the belt jerks. By eye"
+              }
+            }
+          ]
         },
         {
           "id": "middle-belt",
@@ -2589,8 +3232,173 @@
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["73360C", "73370C"],
-          "nodes": ["middle-belt-left", "middle-belt-right"],
-          "accuracy": "rough"
+          "nodes": [
+            "middle-belt-left",
+            "middle-belt-right",
+            "middle-belt-left-pull",
+            "middle-belt-left-round",
+            "middle-belt-left-tongue",
+            "middle-belt-left-chest",
+            "middle-belt-left-upper",
+            "middle-belt-left-lower",
+            "middle-belt-left-lap",
+            "middle-belt-left-shoulder",
+            "middle-belt-left-low",
+            "middle-belt-left-end",
+            "middle-belt-right-pull",
+            "middle-belt-right-round",
+            "middle-belt-right-tongue",
+            "middle-belt-right-chest",
+            "middle-belt-right-upper",
+            "middle-belt-right-lower",
+            "middle-belt-right-lap",
+            "middle-belt-right-shoulder",
+            "middle-belt-right-low",
+            "middle-belt-right-end"
+          ],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "middle-belt-left-pull",
+              "joint": "slide",
+              "node": "middle-belt-left-pull",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 531.11,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "From where the tongue hangs to its buckle, in the model. Then it clicks in. Then it clicks in"
+              }
+            },
+            {
+              "id": "middle-belt-left-round-slide",
+              "joint": "slide",
+              "node": "middle-belt-left-round",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 174.64, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The hand leads the tongue around whoever sits there"}
+            },
+            {
+              "id": "middle-belt-left-tongue-turn",
+              "joint": "turn",
+              "node": "middle-belt-left-tongue",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 33, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
+            },
+            {
+              "id": "middle-belt-left-chest-turn",
+              "joint": "turn",
+              "node": "middle-belt-left-chest",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 26,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "Its upper end turns a bit, so that it lies in front of the backrest"
+              }
+            },
+            {
+              "id": "middle-belt-left-upper-turn",
+              "joint": "turn",
+              "node": "middle-belt-left-upper",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 55, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The belt turns flat onto the chest"}
+            },
+            {
+              "id": "middle-belt-left-lower-turn",
+              "joint": "turn",
+              "node": "middle-belt-left-lower",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 88, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The belt turns flat onto the chest"}
+            },
+            {
+              "id": "middle-belt-left-lap-turn",
+              "joint": "turn",
+              "node": "middle-belt-left-lap",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 96,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "One end of the lap belt turns, so that its middle rises over the thighs"
+              }
+            },
+            {
+              "id": "middle-belt-right-pull",
+              "joint": "slide",
+              "node": "middle-belt-right-pull",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 531.11,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "From where the tongue hangs to its buckle, in the model. Then it clicks in"
+              }
+            },
+            {
+              "id": "middle-belt-right-round-slide",
+              "joint": "slide",
+              "node": "middle-belt-right-round",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 174.64, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The hand leads the tongue around whoever sits there"}
+            },
+            {
+              "id": "middle-belt-right-tongue-turn",
+              "joint": "turn",
+              "node": "middle-belt-right-tongue",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 33, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
+            },
+            {
+              "id": "middle-belt-right-chest-turn",
+              "joint": "turn",
+              "node": "middle-belt-right-chest",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 26,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "Its upper end turns a bit, so that it lies in front of the backrest"
+              }
+            },
+            {
+              "id": "middle-belt-right-upper-turn",
+              "joint": "turn",
+              "node": "middle-belt-right-upper",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 55, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The belt turns flat onto the chest"}
+            },
+            {
+              "id": "middle-belt-right-lower-turn",
+              "joint": "turn",
+              "node": "middle-belt-right-lower",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 88, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The belt turns flat onto the chest"}
+            },
+            {
+              "id": "middle-belt-right-lap-turn",
+              "joint": "turn",
+              "node": "middle-belt-right-lap",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 96,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "One end of the lap belt turns, so that its middle rises over the thighs"
+              }
+            }
+          ]
         },
         {
           "id": "middle-belt-guide",
@@ -2609,9 +3417,32 @@
           "parent": "seat-belts",
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "One. In the catalog it is one part with the belt"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "nodes": ["middle-belt-roof-reel"],
+          "nodes": ["middle-belt-roof-reel", "middle-belt-roof-reel-spool", "middle-belt-roof-reel-pawl"],
           "accuracy": "rough",
-          "missing": ["Its place in the roof"]
+          "missing": ["Its place in the roof"],
+          "motion": [
+            {
+              "id": "middle-belt-roof-reel-spool-turn",
+              "joint": "turn",
+              "node": "middle-belt-roof-reel-spool",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 4179.8, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 1751 mm"}
+            },
+            {
+              "id": "middle-belt-roof-reel-pawl-turn",
+              "joint": "turn",
+              "node": "middle-belt-roof-reel-pawl",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 14,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "It falls into the locking wheel’s teeth when the car or the belt jerks. By eye"
+              }
+            }
+          ]
         },
         {
           "id": "middle-belt-center",
@@ -2621,9 +3452,78 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["73350"],
-          "nodes": ["middle-belt-center"],
+          "nodes": [
+            "middle-belt-center",
+            "middle-belt-center-pull",
+            "middle-belt-center-round",
+            "middle-belt-center-tongue",
+            "middle-belt-center-lower",
+            "middle-belt-center-hook",
+            "middle-belt-center-lap",
+            "middle-belt-center-shoulder",
+            "middle-belt-center-low",
+            "middle-belt-center-end"
+          ],
           "accuracy": "rough",
-          "missing": ["Its place in the roof. Unhook it before that seat folds"]
+          "missing": ["Its place in the roof. Unhook it before that seat folds"],
+          "motion": [
+            {
+              "id": "middle-belt-center-pull",
+              "joint": "slide",
+              "node": "middle-belt-center-pull",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 912.34,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "From where the tongue hangs to its buckle, in the model. Then it clicks in"
+              }
+            },
+            {
+              "id": "middle-belt-center-round-slide",
+              "joint": "slide",
+              "node": "middle-belt-center-round",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 150, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The hand leads the tongue around whoever sits there"}
+            },
+            {
+              "id": "middle-belt-center-tongue-turn",
+              "joint": "turn",
+              "node": "middle-belt-center-tongue",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 90, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
+            },
+            {
+              "id": "middle-belt-center-lower-turn",
+              "joint": "turn",
+              "node": "middle-belt-center-lower",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 60, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The belt turns flat onto the chest"}
+            },
+            {
+              "id": "middle-belt-center-lap-turn",
+              "joint": "turn",
+              "node": "middle-belt-center-lap",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 1,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "One end of the lap belt turns, so that its middle rises over the thighs"
+              }
+            },
+            {
+              "id": "middle-belt-center-hook-slide",
+              "joint": "slide",
+              "node": "middle-belt-center-hook",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 965.25, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The lower tongue goes into its own buckle first"}
+            }
+          ]
         },
         {
           "id": "middle-buckle",
@@ -2633,8 +3533,17 @@
           "quantity": {"value": 3, "source": "catalog-drawings", "why": "One on each seat"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["73380", "73390", "73380D"],
-          "nodes": ["middle-buckle-left", "middle-buckle-right", "middle-buckle-center"],
-          "accuracy": "rough"
+          "nodes": ["middle-buckle-left", "middle-buckle-right", "middle-buckle-center", "middle-buckle-left-button", "middle-buckle-right-button", "middle-buckle-center-button"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "middle-buckle-button-press",
+              "joint": "slide",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 6, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "By eye. A spring brings it back"},
+              "nodes": ["middle-buckle-left-button", "middle-buckle-right-button", "middle-buckle-center-button"]
+            }
+          ]
         },
         {
           "id": "middle-buckle-hook",
@@ -2644,8 +3553,17 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "One, on the seat between"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["73350C"],
-          "nodes": ["middle-buckle-center-hook"],
-          "accuracy": "rough"
+          "nodes": ["middle-buckle-center-hook", "middle-buckle-center-hook-button"],
+          "accuracy": "rough",
+          "motion": [
+            {
+              "id": "middle-buckle-hook-button-press",
+              "joint": "slide",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 6, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "By eye. A spring brings it back"},
+              "nodes": ["middle-buckle-center-hook-button"]
+            }
+          ]
         },
         {
           "id": "third-belt-reel",
@@ -2654,9 +3572,60 @@
           "parent": "seat-belts",
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "One on each side. In the catalog it is one part with the belt"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "nodes": ["third-belt-left-reel", "third-belt-right-reel"],
+          "nodes": [
+            "third-belt-left-reel",
+            "third-belt-right-reel",
+            "third-belt-left-reel-spool",
+            "third-belt-left-reel-pawl",
+            "third-belt-right-reel-spool",
+            "third-belt-right-reel-pawl"
+          ],
           "accuracy": "rough",
-          "missing": ["Its place"]
+          "missing": ["Its place"],
+          "motion": [
+            {
+              "id": "third-belt-left-reel-spool-turn",
+              "joint": "turn",
+              "node": "third-belt-left-reel-spool",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 1321.5, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 554 mm"}
+            },
+            {
+              "id": "third-belt-left-reel-pawl-turn",
+              "joint": "turn",
+              "node": "third-belt-left-reel-pawl",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 14,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "It falls into the locking wheel’s teeth when the car or the belt jerks. By eye"
+              }
+            },
+            {
+              "id": "third-belt-right-reel-spool-turn",
+              "joint": "turn",
+              "node": "third-belt-right-reel-spool",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 1321.5, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 554 mm"}
+            },
+            {
+              "id": "third-belt-right-reel-pawl-turn",
+              "joint": "turn",
+              "node": "third-belt-right-reel-pawl",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 14,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "It falls into the locking wheel’s teeth when the car or the belt jerks. By eye"
+              }
+            }
+          ]
         },
         {
           "id": "third-belt",
@@ -2666,9 +3635,174 @@
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["73560", "73570"],
-          "nodes": ["third-belt-left", "third-belt-right"],
+          "nodes": [
+            "third-belt-left",
+            "third-belt-right",
+            "third-belt-left-pull",
+            "third-belt-left-round",
+            "third-belt-left-tongue",
+            "third-belt-left-chest",
+            "third-belt-left-upper",
+            "third-belt-left-lower",
+            "third-belt-left-lap",
+            "third-belt-left-shoulder",
+            "third-belt-left-low",
+            "third-belt-left-end",
+            "third-belt-right-pull",
+            "third-belt-right-round",
+            "third-belt-right-tongue",
+            "third-belt-right-chest",
+            "third-belt-right-upper",
+            "third-belt-right-lower",
+            "third-belt-right-lap",
+            "third-belt-right-shoulder",
+            "third-belt-right-low",
+            "third-belt-right-end"
+          ],
           "accuracy": "rough",
-          "missing": ["Its path over the wheel arch, which photos show only from the front"]
+          "missing": ["Its path over the wheel arch, which photos show only from the front"],
+          "motion": [
+            {
+              "id": "third-belt-left-pull",
+              "joint": "slide",
+              "node": "third-belt-left-pull",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 530,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "From where the tongue hangs to its buckle, in the model. Then it clicks in. Then it clicks in"
+              }
+            },
+            {
+              "id": "third-belt-left-round-slide",
+              "joint": "slide",
+              "node": "third-belt-left-round",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 136.01, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The hand leads the tongue around whoever sits there"}
+            },
+            {
+              "id": "third-belt-left-tongue-turn",
+              "joint": "turn",
+              "node": "third-belt-left-tongue",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 3.37, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
+            },
+            {
+              "id": "third-belt-left-chest-turn",
+              "joint": "turn",
+              "node": "third-belt-left-chest",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 22,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "Its upper end turns a bit, so that it lies in front of the backrest"
+              }
+            },
+            {
+              "id": "third-belt-left-upper-turn",
+              "joint": "turn",
+              "node": "third-belt-left-upper",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 50, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The belt turns flat onto the chest"}
+            },
+            {
+              "id": "third-belt-left-lower-turn",
+              "joint": "turn",
+              "node": "third-belt-left-lower",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 85, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The belt turns flat onto the chest"}
+            },
+            {
+              "id": "third-belt-left-lap-turn",
+              "joint": "turn",
+              "node": "third-belt-left-lap",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 84,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "One end of the lap belt turns, so that its middle rises over the thighs"
+              }
+            },
+            {
+              "id": "third-belt-right-pull",
+              "joint": "slide",
+              "node": "third-belt-right-pull",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 530,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "From where the tongue hangs to its buckle, in the model. Then it clicks in"
+              }
+            },
+            {
+              "id": "third-belt-right-round-slide",
+              "joint": "slide",
+              "node": "third-belt-right-round",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 136.01, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The hand leads the tongue around whoever sits there"}
+            },
+            {
+              "id": "third-belt-right-tongue-turn",
+              "joint": "turn",
+              "node": "third-belt-right-tongue",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 3.37, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
+            },
+            {
+              "id": "third-belt-right-chest-turn",
+              "joint": "turn",
+              "node": "third-belt-right-chest",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 22,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "Its upper end turns a bit, so that it lies in front of the backrest"
+              }
+            },
+            {
+              "id": "third-belt-right-upper-turn",
+              "joint": "turn",
+              "node": "third-belt-right-upper",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 50, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The belt turns flat onto the chest"}
+            },
+            {
+              "id": "third-belt-right-lower-turn",
+              "joint": "turn",
+              "node": "third-belt-right-lower",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 85, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The belt turns flat onto the chest"}
+            },
+            {
+              "id": "third-belt-right-lap-turn",
+              "joint": "turn",
+              "node": "third-belt-right-lap",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {
+                "min": 0,
+                "max": 84,
+                "unit": "deg",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "One end of the lap belt turns, so that its middle rises over the thighs"
+              }
+            }
+          ]
         },
         {
           "id": "third-belt-guide",
@@ -2688,7 +3822,7 @@
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["73580", "73590"],
-          "nodes": ["third-buckle-left", "third-buckle-right"],
+          "nodes": ["third-buckle-left", "third-buckle-right", "third-buckle-left-button", "third-buckle-right-button"],
           "accuracy": "rough",
           "motion": [
             {
@@ -2718,8 +3852,77 @@
                 "basis": "estimated",
                 "why": "By eye. The manual has it stowed before the back folds"
               }
+            },
+            {
+              "id": "third-buckle-button-press",
+              "joint": "slide",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 6, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "By eye. A spring brings it back"},
+              "nodes": ["third-buckle-left-button", "third-buckle-right-button"]
             }
           ]
+        },
+        {
+          "id": "front-belt-adjuster",
+          "name": "Height rail of a front belt’s guide",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "seat-belts",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "73200-12070", "source": "catalog"},
+          "catalog_groups": ["73200A"],
+          "nodes": ["front-belt-left-adjuster", "front-belt-right-adjuster"],
+          "accuracy": "rough",
+          "missing": ["How many steps it has. We drew six holes"]
+        },
+        {
+          "id": "front-belt-end-cover",
+          "name": "Cover over the lap belt’s bolt",
+          "kind": "covers-and-trims",
+          "parent": "front-seat-cushion",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "73233-60020-C1", "source": "catalog"},
+          "catalog_groups": ["73233"],
+          "nodes": ["front-belt-left-end-cover", "front-belt-right-end-cover"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "middle-belt-hanger",
+          "name": "Clip that holds a second-row belt aside",
+          "kind": "clips-and-clamps",
+          "parent": "seat-belts",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "73371-42010-C0", "source": "catalog"},
+          "catalog_groups": ["73371A"],
+          "nodes": ["middle-belt-left-hanger", "middle-belt-right-hanger"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "third-belt-hanger",
+          "name": "Clip that holds a third-row belt aside",
+          "kind": "clips-and-clamps",
+          "parent": "seat-belts",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "73371-48020-C0", "source": "catalog"},
+          "catalog_groups": ["73371H"],
+          "nodes": ["third-belt-left-hanger", "third-belt-right-hanger"],
+          "accuracy": "rough"
+        },
+        {
+          "id": "middle-belt-center-cover",
+          "name": "Cover of the middle belt in the headlining",
+          "kind": "covers-and-trims",
+          "parent": "seat-belts",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "73139-47010-B0", "source": "catalog"},
+          "catalog_groups": ["73139A"],
+          "nodes": ["middle-belt-center-cover"],
+          "accuracy": "rough",
+          "missing": ["Its size and exact place: by eye"]
         }
       ]
     },
@@ -2764,7 +3967,13 @@
           },
           "nodes": ["headlining"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "seats/uk-13.jpg", "triangles": 21912, "why": "The curve toward the door and the handle look alike. The real cloth is darker in the shade"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "seats/uk-13.jpg",
+            "triangles": 21912,
+            "why": "The curve toward the door and the handle look alike. The real cloth is darker in the shade"
+          },
           "missing": ["Its shape toward the sides, and the wells for the visors"],
           "removal": {
             "after": ["visor", "grip", "map-lamp", "room-lamp", "pillar-front", "pillar-center-upper", "quarter-rail", "headlining-clip", "inner-mirror-foot"],
@@ -3032,7 +4241,13 @@
           "catalog_groups": ["74610S", "74620B"],
           "nodes": ["grip-front-left", "grip-front-right", "grip-rear-left", "grip-rear-right"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "seats/uk-13.jpg", "triangles": 4328, "why": "The curve toward the door and the handle look alike. The real cloth is darker in the shade"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "seats/uk-13.jpg",
+            "triangles": 4328,
+            "why": "The curve toward the door and the handle look alike. The real cloth is darker in the shade"
+          },
           "missing": ["One photo shows a rear one well"],
           "motion": [
             {
@@ -3300,7 +4515,14 @@
           "sizes": {"width": {"value": 276, "unit": "mm", "source": "cabin-photos", "basis": "fitted", "why": "Two photos agree within 3 mm. ± 8 for their scale"}},
           "nodes": ["inner-mirror"],
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "cabin/lhd-4.jpg", "without": {"sticker": "no photo from its rear"}, "triangles": 1639, "why": "Same outline. It mirrors only gray surroundings"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "cabin/lhd-4.jpg",
+            "without": {"sticker": "no photo from its rear"},
+            "triangles": 1639,
+            "why": "Same outline. It mirrors only gray surroundings"
+          },
           "missing": ["Its depth"],
           "motion": [
             {

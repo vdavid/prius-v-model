@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { follow } from '../../blender/couplings.mjs';
-import { ROWS, seats } from '../../blender/seats.test.mjs';
+import { buckles, ROWS, seats } from '../../blender/seats.test.mjs';
 import { solve } from './linkage.mjs';
 
 const it = await seats(join(import.meta.dirname, 'rear-row.glb'), ['rear-seats', 'seat-belts']);
@@ -41,3 +41,5 @@ test("the cushion's knee stays on its arm, whichever way it's reached", () => {
 		near(joints['third-seat-right-arm-turn'], wanted.arm, 0.5, `arm at ${by}`);
 	}
 });
+
+test('each belt reaches its buckle', () => buckles(it, import.meta.dirname, [['third-belt-left', 'third-buckle-left'], ['third-belt-right', 'third-buckle-right']]));

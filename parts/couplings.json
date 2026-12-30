@@ -2168,5 +2168,622 @@
       "basis": "estimated",
       "why": "Worked out from the lengths we drew: intake_arm in assemblies/climate-cabin/build.py"
     }
+  },
+  {
+    "id": "front-belt-left-round-by-pull",
+    "type": "table",
+    "why": "The hand leads the tongue around whoever sits there",
+    "input": "front-belt-left-pull",
+    "output": "front-belt-left-round-slide",
+    "points": {
+      "value": [
+        [0, 0],
+        [54.78, 59.23],
+        [109.56, 100.31],
+        [164.34, 132.35],
+        [219.12, 155.66],
+        [273.9, 169.87],
+        [328.68, 174.64],
+        [383.46, 169.87],
+        [438.24, 155.66],
+        [493.02, 132.35],
+        [547.79, 100.31],
+        [602.57, 59.23],
+        [657.35, 0]
+      ],
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "Worked out by blender/seats.py from where the belt’s ends are"
+    }
+  },
+  {
+    "id": "front-belt-left-tongue-by-pull",
+    "type": "table",
+    "why": "The tongue turns to point into its buckle",
+    "input": "front-belt-left-pull",
+    "output": "front-belt-left-tongue-turn",
+    "points": {
+      "value": [
+        [0, 0],
+        [54.78, 0.85],
+        [109.56, 3.2],
+        [164.34, 6.75],
+        [219.12, 11.2],
+        [273.9, 16.25],
+        [328.68, 21.6],
+        [383.46, 26.96],
+        [438.24, 32.01],
+        [493.02, 36.46],
+        [547.79, 40.01],
+        [602.57, 42.36],
+        [657.35, 43.21]
+      ],
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "Worked out by blender/seats.py from where the belt’s ends are"
+    }
+  },
+  {
+    "id": "front-belt-left-chest-by-pull",
+    "type": "table",
+    "why": "Its upper end turns a bit, so that it lies in front of the backrest",
+    "input": "front-belt-left-pull",
+    "output": "front-belt-left-chest-turn",
+    "points": {"value": [[0, 0], [657.35, 26]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
+  },
+  {
+    "id": "front-belt-left-upper-by-pull",
+    "type": "table",
+    "why": "The belt turns flat onto the chest",
+    "input": "front-belt-left-pull",
+    "output": "front-belt-left-upper-turn",
+    "points": {"value": [[0, 0], [657.35, 55]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
+  },
+  {
+    "id": "front-belt-left-lower-by-pull",
+    "type": "table",
+    "why": "The belt turns flat onto the chest",
+    "input": "front-belt-left-pull",
+    "output": "front-belt-left-lower-turn",
+    "points": {"value": [[0, 0], [657.35, 88]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
+  },
+  {
+    "id": "front-belt-left-lap-by-pull",
+    "type": "table",
+    "why": "One end of the lap belt turns, so that its middle rises over the thighs",
+    "input": "front-belt-left-pull",
+    "output": "front-belt-left-lap-turn",
+    "points": {"value": [[0, 0], [657.35, 96]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
+  },
+  {
+    "id": "front-belt-left-spool-by-pull",
+    "type": "table",
+    "why": "The reel gives out 600 mm",
+    "input": "front-belt-left-pull",
+    "output": "front-belt-left-reel-spool-turn",
+    "points": {
+      "value": [
+        [0, 0],
+        [54.78, -61.1],
+        [109.56, -25.4],
+        [164.34, 65.8],
+        [219.12, 190.1],
+        [273.9, 331.9],
+        [328.68, 480.9],
+        [383.46, 631.8],
+        [438.24, 783.1],
+        [493.02, 936],
+        [547.79, 1093.5],
+        [602.57, 1258.9],
+        [657.35, 1431.2]
+      ],
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "Worked out by blender/seats.py from where the belt’s ends are"
+    }
+  },
+  {
+    "id": "front-belt-right-round-by-pull",
+    "type": "table",
+    "why": "The hand leads the tongue around whoever sits there",
+    "input": "front-belt-right-pull",
+    "output": "front-belt-right-round-slide",
+    "like": "front-belt-left-round-by-pull"
+  },
+  {
+    "id": "front-belt-right-tongue-by-pull",
+    "type": "table",
+    "why": "The tongue turns to point into its buckle",
+    "input": "front-belt-right-pull",
+    "output": "front-belt-right-tongue-turn",
+    "like": "front-belt-left-tongue-by-pull"
+  },
+  {
+    "id": "front-belt-right-chest-by-pull",
+    "type": "table",
+    "why": "Its upper end turns a bit, so that it lies in front of the backrest",
+    "input": "front-belt-right-pull",
+    "output": "front-belt-right-chest-turn",
+    "like": "front-belt-left-chest-by-pull"
+  },
+  {
+    "id": "front-belt-right-upper-by-pull",
+    "type": "table",
+    "why": "The belt turns flat onto the chest",
+    "input": "front-belt-right-pull",
+    "output": "front-belt-right-upper-turn",
+    "like": "front-belt-left-upper-by-pull"
+  },
+  {
+    "id": "front-belt-right-lower-by-pull",
+    "type": "table",
+    "why": "The belt turns flat onto the chest",
+    "input": "front-belt-right-pull",
+    "output": "front-belt-right-lower-turn",
+    "like": "front-belt-left-lower-by-pull"
+  },
+  {
+    "id": "front-belt-right-lap-by-pull",
+    "type": "table",
+    "why": "One end of the lap belt turns, so that its middle rises over the thighs",
+    "input": "front-belt-right-pull",
+    "output": "front-belt-right-lap-turn",
+    "like": "front-belt-left-lap-by-pull"
+  },
+  {
+    "id": "front-belt-right-spool-by-pull",
+    "type": "table",
+    "why": "The reel gives out 600 mm",
+    "input": "front-belt-right-pull",
+    "output": "front-belt-right-reel-spool-turn",
+    "like": "front-belt-left-spool-by-pull"
+  },
+  {
+    "id": "middle-belt-left-round-by-pull",
+    "type": "table",
+    "why": "The hand leads the tongue around whoever sits there",
+    "input": "middle-belt-left-pull",
+    "output": "middle-belt-left-round-slide",
+    "points": {
+      "value": [
+        [0, 0],
+        [44.26, 59.23],
+        [88.52, 100.31],
+        [132.78, 132.35],
+        [177.04, 155.66],
+        [221.3, 169.87],
+        [265.55, 174.64],
+        [309.81, 169.87],
+        [354.07, 155.66],
+        [398.33, 132.35],
+        [442.59, 100.31],
+        [486.85, 59.23],
+        [531.11, 0]
+      ],
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "Worked out by blender/seats.py from where the belt’s ends are"
+    }
+  },
+  {
+    "id": "middle-belt-left-tongue-by-pull",
+    "type": "table",
+    "why": "The tongue turns to point into its buckle",
+    "input": "middle-belt-left-pull",
+    "output": "middle-belt-left-tongue-turn",
+    "points": {
+      "value": [
+        [0, 0],
+        [44.26, 0.65],
+        [88.52, 2.44],
+        [132.78, 5.16],
+        [177.04, 8.56],
+        [221.3, 12.41],
+        [265.55, 16.5],
+        [309.81, 20.59],
+        [354.07, 24.45],
+        [398.33, 27.85],
+        [442.59, 30.56],
+        [486.85, 32.35],
+        [531.11, 33]
+      ],
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "Worked out by blender/seats.py from where the belt’s ends are"
+    }
+  },
+  {
+    "id": "middle-belt-left-chest-by-pull",
+    "type": "table",
+    "why": "Its upper end turns a bit, so that it lies in front of the backrest",
+    "input": "middle-belt-left-pull",
+    "output": "middle-belt-left-chest-turn",
+    "points": {"value": [[0, 0], [531.11, 26]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
+  },
+  {
+    "id": "middle-belt-left-upper-by-pull",
+    "type": "table",
+    "why": "The belt turns flat onto the chest",
+    "input": "middle-belt-left-pull",
+    "output": "middle-belt-left-upper-turn",
+    "points": {"value": [[0, 0], [531.11, 55]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
+  },
+  {
+    "id": "middle-belt-left-lower-by-pull",
+    "type": "table",
+    "why": "The belt turns flat onto the chest",
+    "input": "middle-belt-left-pull",
+    "output": "middle-belt-left-lower-turn",
+    "points": {"value": [[0, 0], [531.11, 88]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
+  },
+  {
+    "id": "middle-belt-left-lap-by-pull",
+    "type": "table",
+    "why": "One end of the lap belt turns, so that its middle rises over the thighs",
+    "input": "middle-belt-left-pull",
+    "output": "middle-belt-left-lap-turn",
+    "points": {"value": [[0, 0], [531.11, 96]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
+  },
+  {
+    "id": "middle-belt-left-spool-by-pull",
+    "type": "table",
+    "why": "The reel gives out 495 mm",
+    "input": "middle-belt-left-pull",
+    "output": "middle-belt-left-reel-spool-turn",
+    "points": {
+      "value": [
+        [0, 0],
+        [44.26, 9.6],
+        [88.52, 81.9],
+        [132.78, 185.8],
+        [177.04, 304],
+        [221.3, 425.2],
+        [265.55, 542.5],
+        [309.81, 652.8],
+        [354.07, 756.6],
+        [398.33, 857],
+        [442.59, 958.6],
+        [486.85, 1066.7],
+        [531.11, 1181.4]
+      ],
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "Worked out by blender/seats.py from where the belt’s ends are"
+    }
+  },
+  {
+    "id": "middle-belt-right-round-by-pull",
+    "type": "table",
+    "why": "The hand leads the tongue around whoever sits there",
+    "input": "middle-belt-right-pull",
+    "output": "middle-belt-right-round-slide",
+    "like": "middle-belt-left-round-by-pull"
+  },
+  {
+    "id": "middle-belt-right-tongue-by-pull",
+    "type": "table",
+    "why": "The tongue turns to point into its buckle",
+    "input": "middle-belt-right-pull",
+    "output": "middle-belt-right-tongue-turn",
+    "like": "middle-belt-left-tongue-by-pull"
+  },
+  {
+    "id": "middle-belt-right-chest-by-pull",
+    "type": "table",
+    "why": "Its upper end turns a bit, so that it lies in front of the backrest",
+    "input": "middle-belt-right-pull",
+    "output": "middle-belt-right-chest-turn",
+    "like": "middle-belt-left-chest-by-pull"
+  },
+  {
+    "id": "middle-belt-right-upper-by-pull",
+    "type": "table",
+    "why": "The belt turns flat onto the chest",
+    "input": "middle-belt-right-pull",
+    "output": "middle-belt-right-upper-turn",
+    "like": "middle-belt-left-upper-by-pull"
+  },
+  {
+    "id": "middle-belt-right-lower-by-pull",
+    "type": "table",
+    "why": "The belt turns flat onto the chest",
+    "input": "middle-belt-right-pull",
+    "output": "middle-belt-right-lower-turn",
+    "like": "middle-belt-left-lower-by-pull"
+  },
+  {
+    "id": "middle-belt-right-lap-by-pull",
+    "type": "table",
+    "why": "One end of the lap belt turns, so that its middle rises over the thighs",
+    "input": "middle-belt-right-pull",
+    "output": "middle-belt-right-lap-turn",
+    "like": "middle-belt-left-lap-by-pull"
+  },
+  {
+    "id": "middle-belt-right-spool-by-pull",
+    "type": "table",
+    "why": "The reel gives out 495 mm",
+    "input": "middle-belt-right-pull",
+    "output": "middle-belt-right-reel-spool-turn",
+    "like": "middle-belt-left-spool-by-pull"
+  },
+  {
+    "id": "middle-belt-center-round-by-pull",
+    "type": "table",
+    "why": "The hand leads the tongue around whoever sits there",
+    "input": "middle-belt-center-pull",
+    "output": "middle-belt-center-round-slide",
+    "points": {
+      "value": [
+        [0, 0],
+        [76.03, 50.87],
+        [152.06, 86.15],
+        [228.09, 113.68],
+        [304.11, 133.7],
+        [380.14, 145.9],
+        [456.17, 150],
+        [532.2, 145.9],
+        [608.23, 133.7],
+        [684.26, 113.68],
+        [760.29, 86.15],
+        [836.31, 50.87],
+        [912.34, 0]
+      ],
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "Worked out by blender/seats.py from where the belt’s ends are"
+    }
+  },
+  {
+    "id": "middle-belt-center-tongue-by-pull",
+    "type": "table",
+    "why": "The tongue turns to point into its buckle",
+    "input": "middle-belt-center-pull",
+    "output": "middle-belt-center-tongue-turn",
+    "points": {
+      "value": [
+        [0, 0],
+        [76.03, 1.77],
+        [152.06, 6.67],
+        [228.09, 14.06],
+        [304.11, 23.33],
+        [380.14, 33.85],
+        [456.17, 45],
+        [532.2, 56.15],
+        [608.23, 66.67],
+        [684.26, 75.94],
+        [760.29, 83.33],
+        [836.31, 88.23],
+        [912.34, 90]
+      ],
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "Worked out by blender/seats.py from where the belt’s ends are"
+    }
+  },
+  {
+    "id": "middle-belt-center-lower-by-pull",
+    "type": "table",
+    "why": "The belt turns flat onto the chest",
+    "input": "middle-belt-center-pull",
+    "output": "middle-belt-center-lower-turn",
+    "points": {"value": [[0, 0], [912.34, 60]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
+  },
+  {
+    "id": "middle-belt-center-lap-by-pull",
+    "type": "table",
+    "why": "One end of the lap belt turns, so that its middle rises over the thighs",
+    "input": "middle-belt-center-pull",
+    "output": "middle-belt-center-lap-turn",
+    "points": {"value": [[0, 0], [912.34, 1]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
+  },
+  {
+    "id": "middle-belt-center-hook-by-pull",
+    "type": "table",
+    "why": "The lower tongue goes into its own buckle first",
+    "input": "middle-belt-center-pull",
+    "output": "middle-belt-center-hook-slide",
+    "points": {
+      "value": [[0, 0], [501.79, 965.25], [912.34, 965.25]],
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "Worked out by blender/seats.py from where the belt’s ends are"
+    }
+  },
+  {
+    "id": "middle-belt-center-spool-by-pull",
+    "type": "table",
+    "why": "The reel gives out 1751 mm",
+    "input": "middle-belt-center-pull",
+    "output": "middle-belt-roof-reel-spool-turn",
+    "points": {
+      "value": [
+        [0, 0],
+        [76.03, 370.1],
+        [152.06, 802.4],
+        [228.09, 1223.1],
+        [304.11, 1625],
+        [380.14, 2005.9],
+        [456.17, 2365.8],
+        [532.2, 2705.8],
+        [608.23, 3028.1],
+        [684.26, 3335.5],
+        [760.29, 3631],
+        [836.31, 3916.4],
+        [912.34, 4179.8]
+      ],
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "Worked out by blender/seats.py from where the belt’s ends are"
+    }
+  },
+  {
+    "id": "third-belt-left-round-by-pull",
+    "type": "table",
+    "why": "The hand leads the tongue around whoever sits there",
+    "input": "third-belt-left-pull",
+    "output": "third-belt-left-round-slide",
+    "points": {
+      "value": [
+        [0, 0],
+        [44.17, 46.13],
+        [88.33, 78.12],
+        [132.5, 103.08],
+        [176.67, 121.23],
+        [220.83, 132.29],
+        [265, 136.01],
+        [309.17, 132.29],
+        [353.33, 121.23],
+        [397.5, 103.08],
+        [441.67, 78.12],
+        [485.83, 46.13],
+        [530, 0]
+      ],
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "Worked out by blender/seats.py from where the belt’s ends are"
+    }
+  },
+  {
+    "id": "third-belt-left-tongue-by-pull",
+    "type": "table",
+    "why": "The tongue turns to point into its buckle",
+    "input": "third-belt-left-pull",
+    "output": "third-belt-left-tongue-turn",
+    "points": {
+      "value": [
+        [0, 0],
+        [44.17, 0.07],
+        [88.33, 0.25],
+        [132.5, 0.53],
+        [176.67, 0.87],
+        [220.83, 1.27],
+        [265, 1.68],
+        [309.17, 2.1],
+        [353.33, 2.5],
+        [397.5, 2.84],
+        [441.67, 3.12],
+        [485.83, 3.3],
+        [530, 3.37]
+      ],
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "Worked out by blender/seats.py from where the belt’s ends are"
+    }
+  },
+  {
+    "id": "third-belt-left-chest-by-pull",
+    "type": "table",
+    "why": "Its upper end turns a bit, so that it lies in front of the backrest",
+    "input": "third-belt-left-pull",
+    "output": "third-belt-left-chest-turn",
+    "points": {"value": [[0, 0], [530, 22]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
+  },
+  {
+    "id": "third-belt-left-upper-by-pull",
+    "type": "table",
+    "why": "The belt turns flat onto the chest",
+    "input": "third-belt-left-pull",
+    "output": "third-belt-left-upper-turn",
+    "points": {"value": [[0, 0], [530, 50]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
+  },
+  {
+    "id": "third-belt-left-lower-by-pull",
+    "type": "table",
+    "why": "The belt turns flat onto the chest",
+    "input": "third-belt-left-pull",
+    "output": "third-belt-left-lower-turn",
+    "points": {"value": [[0, 0], [530, 85]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
+  },
+  {
+    "id": "third-belt-left-lap-by-pull",
+    "type": "table",
+    "why": "One end of the lap belt turns, so that its middle rises over the thighs",
+    "input": "third-belt-left-pull",
+    "output": "third-belt-left-lap-turn",
+    "points": {"value": [[0, 0], [530, 84]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
+  },
+  {
+    "id": "third-belt-left-spool-by-pull",
+    "type": "table",
+    "why": "The reel gives out 554 mm",
+    "input": "third-belt-left-pull",
+    "output": "third-belt-left-reel-spool-turn",
+    "points": {
+      "value": [
+        [0, 0],
+        [44.17, 64.1],
+        [88.33, 145.1],
+        [132.5, 237],
+        [176.67, 334.3],
+        [220.83, 433.9],
+        [265, 534.7],
+        [309.17, 637.6],
+        [353.33, 745.5],
+        [397.5, 862.8],
+        [441.67, 994.6],
+        [485.83, 1145.4],
+        [530, 1321.5]
+      ],
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "Worked out by blender/seats.py from where the belt’s ends are"
+    }
+  },
+  {
+    "id": "third-belt-right-round-by-pull",
+    "type": "table",
+    "why": "The hand leads the tongue around whoever sits there",
+    "input": "third-belt-right-pull",
+    "output": "third-belt-right-round-slide",
+    "like": "third-belt-left-round-by-pull"
+  },
+  {
+    "id": "third-belt-right-tongue-by-pull",
+    "type": "table",
+    "why": "The tongue turns to point into its buckle",
+    "input": "third-belt-right-pull",
+    "output": "third-belt-right-tongue-turn",
+    "like": "third-belt-left-tongue-by-pull"
+  },
+  {
+    "id": "third-belt-right-chest-by-pull",
+    "type": "table",
+    "why": "Its upper end turns a bit, so that it lies in front of the backrest",
+    "input": "third-belt-right-pull",
+    "output": "third-belt-right-chest-turn",
+    "like": "third-belt-left-chest-by-pull"
+  },
+  {
+    "id": "third-belt-right-upper-by-pull",
+    "type": "table",
+    "why": "The belt turns flat onto the chest",
+    "input": "third-belt-right-pull",
+    "output": "third-belt-right-upper-turn",
+    "like": "third-belt-left-upper-by-pull"
+  },
+  {
+    "id": "third-belt-right-lower-by-pull",
+    "type": "table",
+    "why": "The belt turns flat onto the chest",
+    "input": "third-belt-right-pull",
+    "output": "third-belt-right-lower-turn",
+    "like": "third-belt-left-lower-by-pull"
+  },
+  {
+    "id": "third-belt-right-lap-by-pull",
+    "type": "table",
+    "why": "One end of the lap belt turns, so that its middle rises over the thighs",
+    "input": "third-belt-right-pull",
+    "output": "third-belt-right-lap-turn",
+    "like": "third-belt-left-lap-by-pull"
+  },
+  {
+    "id": "third-belt-right-spool-by-pull",
+    "type": "table",
+    "why": "The reel gives out 554 mm",
+    "input": "third-belt-right-pull",
+    "output": "third-belt-right-reel-spool-turn",
+    "like": "third-belt-left-spool-by-pull"
   }
 ]
