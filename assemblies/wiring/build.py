@@ -55,8 +55,8 @@ TROUGHS = [
     ('guard-cowl', 'room-cowl', 0.36, 0.56, 28, 26, (0, 0, 1)), ('guard-room-left', 'room-left', 0.52, 0.66, 26, 24, (0, 1, 0)), ('guard-room-tower', 'room-left', 0.2, 0.3, 26, 24, (0, 1, 0)),
     ('guard-room-front', 'room-front', 0.36, 0.44, 17, 16, (0, 1, 0)),
     ('guard-coils', 'engine-row', 0.42, 0.66, 26, 24, (0, 1, 0)), ('guard-engine-end', 'engine-row', 0.72, 0.94, 26, 24, (0, 1, 0)), ('guard-engine-middle', 'engine-row', 0.08, 0.28, 26, 24, (0, 1, 0)),
-    ('guard-engine-down', 'engine-down', 0.45, 0.72, 20, 19, (0, 0, 1)), ('guard-engine-low', 'engine-down', 0.78, 0.92, 20, 19, (0, 0, 1)), ('guard-computer', 'engine-to-computer', 0.66, 0.84, 23, 22, (0, 1, 0)),
-    ('guard-computer-end', 'engine-to-computer', 0.1, 0.24, 23, 22, (0, 1, 0)), ('guard-gears', 'gear-top', 0.4, 0.72, 19, 18, (0, 1, 0)),
+    ('guard-engine-down', 'engine-down', 0.45, 0.72, 20, 19, (0, 0, 1)), ('guard-engine-low', 'engine-down', 0.78, 0.92, 20, 19, (0, 0, 1)), ('guard-computer', 'engine-to-computer', 0.42, 0.6, 23, 22, (0, 1, 0)),
+    ('guard-computer-end', 'engine-to-computer', 0.12, 0.2, 23, 22, (0, 1, 0)), ('guard-gears', 'gear-top', 0.4, 0.72, 19, 18, (0, 1, 0)),
 ]
 SINGLE = [
     ('guard-cowl-left', 'room-cowl', 0.05, 0.13, 28, 26, (0, 0, 1)), ('guard-tower-right', 'room-right', 0.3, 0.42, 20, 18, (0, 1, 0)),
@@ -67,7 +67,7 @@ HOLDERS = {
     'holder-dash-left': ((587, 840, 954), 'up', 78, 58, 20, (4, 2)), 'holder-dash-middle': ((80, 970, 1086), 'front', 56, 44, 24, (3, 2)), 'holder-dash-right': ((-577, 884, 1008), 'up', 72, 54, 24, (3, 2)),
     'holder-kick-left-upper': ((706, 562, 888), 'right', 44, 66, 22, (2, 3)), 'holder-kick-right-upper': ((-708, 562, 888), 'left', 44, 66, 22, (2, 3)),
     'holder-kick-left-lower': ((706, 462, 804), 'right', 40, 56, 22, (2, 3)), 'holder-kick-right-lower': ((-708, 442, 822), 'left', 40, 56, 22, (2, 3)),
-    'holder-roof-rear': ((242, 1466, -1743), 'up', 48, 28, 22, (3, 1)), 'holder-tailgate': ((-451, 1458, -1839), 'up', 34, 20, 16, (2, 1)), 'holder-cowl': ((-6, 591, 1152), 'front', 42, 36, 24, (2, 2)),
+    'holder-roof-rear': ((242, 1466, -1743), 'up', 48, 28, 22, (3, 1)), 'holder-tailgate': ((-451, 1455, -1839), 'up', 34, 20, 16, (2, 1)), 'holder-cowl': ((-6, 591, 1152), 'front', 42, 36, 24, (2, 2)),
 }
 
 

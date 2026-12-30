@@ -174,7 +174,7 @@ def computer():
 # ---------------------------------------------------------------- Brakes
 
 NECK = size((384, 905, 70), 'measured', 'two photos: ± 6')
-FLUID = size({'low': (318, 452, 4, 112), 'high': (346, 452, 20, 110), 'y': (806, 850, 903)}, 'measured', 'front corners from two photos, the depth by used ones')
+FLUID = size({'low': (318, 452, -4, 97), 'high': (346, 452, 10, 95), 'y': (806, 850, 903)}, 'measured', 'its label’s four corners in two photos of this car with fitted cameras, ± 5: its face is at z 1461 in the car. The depth by used ones')
 
 
 def brake_rows(inset, top=None):
@@ -213,9 +213,9 @@ def brake_tank():
     loft(g, m, [ring(-0.5, y1 - 2.4), ring(4, y1 - 2), ring(4, y1 + 2), ring(-0.5, y1 + 2.4), ring(-0.5, y1 - 2.4)], (False, False))
     tab(g, m, (292, 850, 92), (0, 1, 0), (1, -0.1, 0), 40, 24, 5, 7, 14)
     tab(g, m, (474, 858, 40), (0, 1, 0), (-1, 0, 0), 32, 24, 5, 7, 14)
-    D.label(g, toward((402, 860, 109.4), (0, 0, 1), (1, 0, 0)), 'brake-danger')
+    D.label(g, toward((397, 875, 94.4), (0, 0, 1), (1, 0, 0)), 'brake-danger')
     for h in (889, 868):
-        box(g, m, 434, 447, h - 0.7, h + 0.7, 106, 109, 0.3)
+        box(g, m, 434, 447, h - 0.7, h + 0.7, 91, 94, 0.3)
     # The wire of its level switch.
     tube(g, 'rubber', [(452, 836, 60), (464, 842, 62), (482, 862, 50), (504, 868, 30), (512, 860, 12)], 2.6, 5, 8)
     plug(g, (512, 860, 12), (0.2, -0.6, -0.8), (0, 1, 0), 14, 10, 26, 0, 'plastic-gray')

@@ -58,12 +58,14 @@ WIRES = {
     'engine-wire': [
         R('engine-row', 20, [(130, 850, 1405), (20, 862, 1396), (-130, 862, 1396), (-300, 850, 1396)], clear=15),
         R('engine-down', 14, [('engine-row', 1.0), (-370, 790, 1480), (-395, 740, 1600), (-400, 640, 1700), (-330, 560, 1800)], mid(G), clear=12),
-        R('engine-to-computer', 18, [('engine-row', 0.0), (250, 905, 1480), (430, 930, 1500), (505, 950, 1540)], big(G), clear=13),
+        # Off two photos of this car with known cameras (blender/our-bay.mjs): out from under the engine's cover, and below the orange cable's wrap.
+        R('engine-to-computer', 25, [('engine-row', 0.0), (168, 842, 1484), (196, 836, 1514), (224, 821, 1535), (258, 802, 1522), (290, 806, 1482), (320, 806, 1467), (446, 806, 1467), (482, 850, 1452), (500, 905, 1470), (505, 950, 1540)], big(G), loom=True, clear=13),
         R('engine-coil-1', 6, [('engine-row', 0.85), (-223, 852, 1418)], ()),
         R('engine-coil-2', 6, [('engine-row', 0.62), (-136, 852, 1418)], ()),
         R('engine-coil-3', 6, [('engine-row', 0.4), (-48, 852, 1418)], ()),
         R('engine-coil-4', 6, [('engine-row', 0.22), (36, 870, 1500)], ()),
-        R('engine-air', 6, [('engine-row', 0.5), (-60, 930, 1540), (-73, 915, 1700)], small(G)),
+        # In front of the engine, below its cover's edge: the same photos.
+        R('engine-air', 9, [('engine-row', 0.0), (184, 800, 1600), (120, 798, 1640), (-9, 795, 1630), (-49, 809, 1645), (-96, 850, 1662), (-73, 915, 1700)], small(G), loom=True),
         R('engine-throttle', 7, [('engine-down', 0.6), (-280, 660, 1830)], small(G)),
         R('engine-egr', 6, [('engine-row', 0.05), (190, 840, 1440)], small(G)),
         R('engine-back', 9, [('engine-row', 1.0), (-350, 760, 1380), (-350, 660, 1370), (-298, 580, 1390)], ()),
