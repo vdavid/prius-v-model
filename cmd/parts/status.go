@@ -8,6 +8,7 @@ import (
 
 	"github.com/vdavid/prius-v-model/internal/catalog"
 	"github.com/vdavid/prius-v-model/internal/factory"
+	"github.com/vdavid/prius-v-model/internal/families"
 	"github.com/vdavid/prius-v-model/internal/imports"
 	"github.com/vdavid/prius-v-model/internal/partslist"
 	"github.com/vdavid/prius-v-model/internal/why"
@@ -32,9 +33,19 @@ func runStatus(args []string) error {
 	if err != nil {
 		return err
 	}
+	rules, err := families.Load()
+	if err != nil {
+		return err
+	}
+	comesOff, err := families.ComesOff()
+	if err != nil {
+		return err
+	}
 	var groups []partslist.CatalogGroup
 	for _, g := range found {
-		groups = append(groups, partslist.CatalogGroup(g))
+		group := catalogGroup(g)
+		group.Welded = rules.Welded(g.Code, families.Part{Name: g.Name, Numbers: g.Fitting, Sections: g.Sections}, comesOff)
+		groups = append(groups, group)
 	}
 	made := partslist.Made{Shapes: map[string]string{}}
 	shapes, err := factory.ReadShapes(*shapesDir)
@@ -72,4 +83,8 @@ func runStatus(args []string) error {
 	count.Print(os.Stdout)
 	fmt.Println(reasons)
 	return nil
+}
+
+func catalogGroup(g catalog.GroupInfo) partslist.CatalogGroup {
+	return partslist.CatalogGroup{Code: g.Code, Sections: g.Sections, Applies: g.Applies, Numbers: g.Numbers, Fitting: g.Fitting, Name: g.Name}
 }

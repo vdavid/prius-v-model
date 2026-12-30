@@ -16,7 +16,11 @@ type CatalogGroup struct {
 	Numbers  []string
 	Fitting  []string // the ones that fit this car
 	Name     string
+	Welded   bool // a sheet of the body that only comes off with a saw
 }
+
+// Shell is the part that stands for all welded sheets, which nobody takes apart: they count as this one.
+const Shell = "body-shell-frame"
 
 // Made is what the factory has, for Status: its shapes by part number, and the standard fasteners that the catalog only draws.
 type Made struct {
@@ -41,6 +45,7 @@ type Status struct {
 		OnCar   int `json:"on_this_car"`
 		Unknown int `json:"unknown"`
 		No      int `json:"not_on_this_car"`
+		Welded  int `json:"welded_into_the_shell"` // on this car, but in none of the counts: the shell counts as one instead
 	} `json:"named_parts"`
 	Modeled struct {
 		Count   int            `json:"count"`
@@ -125,7 +130,7 @@ func (l *List) Status(groups []CatalogGroup, made Made) Status {
 					st.Looks.add(p.Look)
 				}
 				matches := p.match(a.CatalogSections, sections, byCode, byNumber)
-				if len(matches) == 0 {
+				if len(matches) == 0 && p.ID != Shell {
 					st.List.WithoutCatalog = append(st.List.WithoutCatalog, p.ID)
 				}
 				for _, code := range matches {
@@ -169,6 +174,10 @@ func (l *List) Status(groups []CatalogGroup, made Made) Status {
 	}
 	rows[""] = &SystemStatus{ID: "(no system)"}
 	for _, g := range groups {
+		if g.Welded && g.Applies == "yes" && !modeled[g.Code] {
+			st.Named.Welded++
+			continue
+		}
 		st.Named.Total++
 		switch g.Applies {
 		case "no":
@@ -197,6 +206,9 @@ func (l *List) Status(groups []CatalogGroup, made Made) Status {
 			row.Shape++
 			st.Shapes.NamedOnly++
 		}
+	}
+	if st.Named.Welded > 0 {
+		l.countShell(&st, rows)
 	}
 	st.Shapes.Made, st.Shapes.Grades = len(made.Shapes), map[string]int{}
 	for _, grade := range made.Shapes {
@@ -240,6 +252,27 @@ func (l *List) Status(groups []CatalogGroup, made Made) Status {
 	}
 	sort.Strings(st.List.SectionsNowhere)
 	return st
+}
+
+// countShell adds the one part that stands for the welded sheets.
+func (l *List) countShell(st *Status, rows map[string]*SystemStatus) {
+	for _, s := range l.Systems {
+		for _, a := range s.Assemblies {
+			for _, p := range a.Parts {
+				if p.ID != Shell {
+					continue
+				}
+				st.Named.Total++
+				st.Named.OnCar++
+				rows[s.ID].OnCar++
+				rows[s.ID].Listed++
+				if len(p.Nodes) > 0 && p.Accuracy != "none" {
+					rows[s.ID].Modeled++
+					st.Modeled.Count++
+				}
+			}
+		}
+	}
 }
 
 // plainColor cuts off what follows a number for its color: 90467-08186-C0 has the shape of 90467-08186.
@@ -297,6 +330,9 @@ func (p Part) match(assembly, system []string, byCode map[string]CatalogGroup, b
 // Print writes the status for people.
 func (st Status) Print(w io.Writer) {
 	fmt.Fprintf(w, "Named parts in the catalog: %d. On this car: %d. Unknown: %d. Not on it: %d.\n", st.Named.Total, st.Named.OnCar, st.Named.Unknown, st.Named.No)
+	if st.Named.Welded > 0 {
+		fmt.Fprintf(w, "Left out: %d welded sheets under the skin. They never come apart, so all of them count as one part, the body shell.\n", st.Named.Welded)
+	}
 	fmt.Fprintf(w, "Placed: %d of %d named parts on this car have a shape at their place (%.1f%%). Shape only: %d more, with no place yet.\n",
 		st.Modeled.Count, st.Modeled.Of, st.Modeled.Percent, st.Shapes.NamedOnly)
 	fmt.Fprintf(w, "Fasteners that the catalog only draws: %d. With a shape: %d. Placed: %d.\n", st.Shapes.Drawn, st.Shapes.DrawnShaped, st.Shapes.DrawnPlaced)

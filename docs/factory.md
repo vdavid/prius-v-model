@@ -34,10 +34,10 @@ Nobody will scan or measure a part, so no plan may count on that.
 
 ## Families
 
-1,883 named parts on this car on 2026-12-30, and 460 more fasteners that the catalog only draws. The numbers change when more notes are read. **Best**: the grade that can be reached without scanning. "In service" are those in the catalog sections that an owner opens for maintenance.
+1,909 named parts on this car on 2026-12-30, or 1,761 as `parts status` counts them, with the 149 welded sheets as one. And 460 more fasteners that the catalog only draws. The numbers change when more notes are read. **Best**: the grade that can be reached without scanning. "In service" are those in the catalog sections that an owner opens for maintenance.
 
 - **Covers and trims**: 337, 24 in service. Best: `shaped` from photos. An agent each. Most of what one sees inside.
-- **Body structure**: 204, 9 in service. Welded sheets that only come off with a saw. Best: `rough`, or `shaped` with Toyota's body dimensions. Hidden.
+- **Body structure**: 204, 9 in service. Best: `rough`, or `shaped` with Toyota's body dimensions. Hidden. **149 are welded sheets that only come off with a saw: we draw them as one, `body-shell-frame`, and `status` counts that one.** The other 55 come off, by the bolts and clips in the catalog's drawings (`internal/families/comes-off.txt`), and stay in the count: bumper beams, crossmember, rails, braces, the wipers' tray, the dash beam, liners. A sheet that gets a node of its own counts by itself.
 - **Clips and clamps**: 176, 40 in service. Best: `sized`. **Factory**, as far as shops publish sizes.
 - **Sealed units** (computers, motors, sensors, airbags): 154, 31 in service. Best: `shaped` outside, `show` inside. A box with its plug and feet, so a generator is worth it.
 - **Mechanisms** (locks, hinges, levers, mirrors): 144, 33 in service. Best: `shaped`. An agent each, and they carry most of the motion.
@@ -59,7 +59,7 @@ Nobody will scan or measure a part, so no plan may count on that.
 
 **Outside, few parts cover nearly all**: by area in car-logger's model, without the black lower parts, 22 body panels are 43%, 11 panes 22%, wheels and tires 26%, and lamps, grille edges, and chrome 9%. So the factory's parts matter for taking the car apart, and hardly for how it looks.
 
-**Left and right**: about 370 names exist for both sides. Mirroring one makes the other, so 1,883 names are about 1,500 shapes.
+**Left and right**: about 370 names exist for both sides. Mirroring one makes the other, so 1,761 names are about 1,400 shapes.
 
 ## Getting places at scale
 

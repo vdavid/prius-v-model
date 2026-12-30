@@ -1,12 +1,12 @@
 # The plan for a whole car
 
-Written on 2026-12-30, with 81 of 1,883 named parts placed and 62 with only a shape. How a part gets made: [factory.md](factory.md). What a run does: [workflow.md](workflow.md).
+Written on 2026-12-30, with 1,191 of 1,761 named parts placed and 42 with only a shape. The runs below were estimated the same morning, with 81 placed. How a part gets made: [factory.md](factory.md). What a run does: [workflow.md](workflow.md).
 
 **A run** is one agent on one assembly, from listing to commit. Estimates rest on two finished assemblies only, so expect them to be off by half. **They're runs, never hours.**
 
 ## What we aim for
 
-- **About 1,680 of the 1,883 named parts, from about 1,300 shapes**, since right-hand parts are mirrored, plus the drawn fasteners where they're needed. Left out: 26 kits and tools, and most of the 204 welded sheets, which become one body shell with a few pieces that matter for maintenance.
+- **About 1,730 of the 1,761 named parts, from about 1,300 shapes**, since right-hand parts are mirrored, plus the drawn fasteners where they're needed. Left out: 28 kits and tools. **149 welded sheets under the skin aren't in the total**: they never come apart, so they count as one part, the body shell ([factory.md](factory.md), "Body structure").
 - **Maintenance first**: 323 named parts are in sections that an owner opens. They come before everything that's only seen.
 - **Grades by David's rule**: published sizes at once, one quick version for the rest, and no polishing. So most of the car ends up `rough` or `shaped`, and small standard parts `sized`.
 
@@ -25,7 +25,7 @@ That's about 61 runs, and 15 for reviews and repairs.
 
 - **engine**: 195 named parts, 13 assemblies, 9 runs
 - **interior**: 360, 8 assemblies. Seats, belts, and load floor are done; about 5 runs are left.
-- **body**: 338, of which about 180 become the shell: 6 runs
+- **body**: 207, with the welded shell as one: 6 runs
 - **electrics**: 200, 9 assemblies, 6 runs, once the box generator exists
 - **doors**: 190, 5 assemblies, 4 runs. Front and rear share most kinds.
 - **steering-and-suspension**: 104, 4 runs
@@ -49,7 +49,7 @@ With the frame (1) and the tools (5), that's 61.
 
 Best first, by how many parts it reaches. Prices were read on 2026-12-30.
 
-1. **A day at Toyota's own site, 20 EUR** ([toyota-tech.eu](https://toyota-tech.eu/OnlineSubscriptions.aspx), eight for two hours). Body dimensions would bring about 70 of the frame's 118 points from centimeters to 5 to 20 mm, and the 204 body parts get a source. Also torques and removal steps for all assemblies, and connector views. The prepared list: [questions-for-toyota-tech.md](questions-for-toyota-tech.md).
+1. **A day at Toyota's own site, 20 EUR** ([toyota-tech.eu](https://toyota-tech.eu/OnlineSubscriptions.aspx), eight for two hours). Body dimensions would bring about 70 of the frame's 118 points from centimeters to 5 to 20 mm, and the body shell gets a source. Also torques and removal steps for all assemblies, and connector views. The prepared list: [questions-for-toyota-tech.md](questions-for-toyota-tech.md).
 2. **toyotaepc.com's offline catalog of this car, 19 USD once** ([pricing](https://toyotaepc.com/pricing)). By chassis number: quantities, and which parts fit. It would settle the 166 named parts that are open, and which of the 460 drawn fasteners this car has. **It has no sizes**, so no grade gets better. Whether its terms let agents read the file isn't checked.
 3. **toyotaepc.com's repair manual for this car, 29 USD a year** (19 for a close match). Torques and steps, like in 1, without body dimensions as far as its page says. Only if 1 doesn't work out.
 4. **Free: makers' lists.** Three shops' lists of clips gave 24 shapes in this run. Still open: 59 special bolts (90119), 49 (90105), 34 clips, and 29 nuts (90179), whose numbers give at most a diameter.
@@ -63,7 +63,7 @@ In [questions-for-toyota-tech.md](questions-for-toyota-tech.md), ranked by what 
 ## Risks
 
 - **Parts that nobody can check.** `rough` at a guessed place looks as real as the rest. Apps have to show the grade.
-- **`applies` is worked out**, and it changes: from 1,761 to 1,883 named parts in one day. So compare counts, never only percentages.
+- **`applies` is worked out**, and it changes: by 122 named parts in one day. So compare counts, never only percentages.
 - **Estimates from two assemblies.** After the first six runs, correct this page.
 
 ## Moving the models into the tree of `why/`

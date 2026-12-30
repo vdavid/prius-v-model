@@ -128,7 +128,7 @@ Now order matters less. Take them as they come up: a noise, a job, a question.
     - Two wipers, one motor [ready]: See how bars turn a spin into two sweeps.
     - The flat belly [ready]: Say what the covers underneath do for noise, fuel, and salt.
     - Lamps [fix]: Name each light, and say who needs to see it.
-    - *Gaps*: The body shell is one simplified piece: 43 of 355 body parts are placed. The latch’s levers and motor aren’t shown.
+    - *Gaps*: The body shell is one simplified piece: 45 of 207 body parts are placed, with the shell as one. The latch’s levers and motor aren’t shown.
 13. **Seats and space** (`u13`): How do seven seats, a flat floor, and safe belts fit in one cabin?
     - Seven to two [ready]: Fold every seat, and say what has to move first.
     - Will it fit? [ready]: Predict whether a box fits, then let the model measure.

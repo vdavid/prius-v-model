@@ -1,6 +1,6 @@
 # The body under its panels
 
-One piece, as David decided, since 200 welded sheets never come apart: frames of the door and tailgate openings, sills, floor, wheel houses, sides of the engine bay, and roof bars. `blender/make.sh body-shell`.
+One piece, as David decided, since welded sheets never come apart (149 in the catalog, which `parts status` counts as this one): frames of the door and tailgate openings, sills, floor, wheel houses, sides of the engine bay, and roof bars. `blender/make.sh body-shell`.
 
 - **The wheel houses start at the arches' rolled edges**, so nobody looks past them, and leave room for the front tires at full lock. Above the front wheel they end at the strut tower.
 - **The openings follow the panels' own lines** ([shape.py](../body/shape.py)), so they fit the doors. All else is plain and by eye.

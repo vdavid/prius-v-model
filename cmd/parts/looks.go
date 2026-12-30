@@ -33,7 +33,7 @@ func kindsOf(list *partslist.List, db string) (map[string]string, error) {
 		}
 		var groups []partslist.CatalogGroup
 		for _, g := range found {
-			groups = append(groups, partslist.CatalogGroup(g))
+			groups = append(groups, catalogGroup(g))
 		}
 		known = list.CatalogNames(groups)
 	}

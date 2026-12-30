@@ -24,7 +24,7 @@ func TestStatus(t *testing.T) {
 	}
 	st := list.Status([]CatalogGroup{
 		{Code: "10001", Sections: []string{"0101"}, Applies: "yes", Numbers: []string{"10001-00010"}},
-		{Code: "10009", Sections: []string{"0909"}, Applies: "yes", Numbers: []string{"10001-00010"}}, // the same number elsewhere
+		{Code: "10009", Sections: []string{"0909"}, Applies: "yes", Numbers: []string{"10001-00010"}},    // the same number elsewhere
 		{Code: "20001", Sections: []string{"0101"}, Applies: "yes", Fitting: []string{"20001-00010-C0"}}, // the color doesn't matter
 		{Code: "20002", Sections: []string{"0101"}, Applies: "unknown"},
 		{Code: "20003", Sections: []string{"0101"}, Applies: "no", Numbers: []string{"20001-00010"}},
@@ -49,6 +49,28 @@ func TestStatus(t *testing.T) {
 	}
 	if len(st.List.WithoutCatalog) != 1 || st.List.WithoutCatalog[0] != "c" || len(st.List.SectionsNowhere) != 1 {
 		t.Errorf("list: %+v", st.List)
+	}
+}
+
+func TestWeldedSheetsCountAsOneShell(t *testing.T) {
+	part := func(id, code string) Part {
+		return Part{ID: id, Groups: []string{code}, Nodes: []string{id}, Accuracy: "rough"}
+	}
+	shell := Part{ID: Shell, Nodes: []string{"body-shell"}, Accuracy: "rough"}
+	list := &List{Systems: []System{{ID: "body", Assemblies: []Assembly{{CatalogSections: []string{"0101"}, Parts: []Part{shell, part("tray", "1")}}}}}}
+	sheet := func(code string, welded bool, applies string) CatalogGroup {
+		return CatalogGroup{Code: code, Sections: []string{"0101"}, Applies: applies, Welded: welded}
+	}
+	st := list.Status([]CatalogGroup{sheet("1", true, "yes"), sheet("2", true, "yes"), sheet("3", true, "yes"), sheet("4", false, "yes"), sheet("5", true, "no")}, Made{})
+	// The modeled sheet, the bolted part, and the shell.
+	if st.Named.Welded != 2 || st.Named.OnCar != 3 || st.Named.Total != 4 || st.Modeled.Count != 2 {
+		t.Errorf("named %+v, placed %d", st.Named, st.Modeled.Count)
+	}
+	if row := st.Modeled.Systems[0]; row != (SystemStatus{"body", 3, 2, 0, 2}) {
+		t.Errorf("system: %+v", row)
+	}
+	if len(st.List.WithoutCatalog) != 0 {
+		t.Errorf("the shell stands for its sheets: %v", st.List.WithoutCatalog)
 	}
 }
 

@@ -1,0 +1,59 @@
+# Body structure that comes off without a saw, so it counts as a part of its own. All else in that family is welded for good:
+# we draw it as one shell, the part body-shell-frame, and `parts status` counts that one instead.
+# Read off the catalog's drawings, 2026-12-30: a bolt, nut, or clip is drawn on it, or it's rubber, foam, or plastic.
+# A line: the catalog's code, then why. A part with a node of its own counts even when it isn't here.
+51107A bolted: rail beside the front subframe
+51108A bolted: rail beside the front subframe
+51201 bolted: front subframe
+51425A bolted: bar below the engine
+52255 bolted: brace of the front subframe
+52256 bolted: brace of the front subframe
+52257 bolted: brace of the front subframe
+52258A bolted: brace of the front subframe
+57104E bolted: front crossmember
+52021 bolted: bumper beam
+52171A bolted: bumper beam
+52147H bolted: bumper bracket on the hood lock's support
+52148G on that bracket
+53187A bolted: stay of the radiator's support
+53188B bolted: stay of the radiator's support
+53208A bolted, as one of its two drawings shows: support of the hood lock
+53213A bolted: upper support of the radiator
+53214A bolted: upper support of the radiator
+53289A clipped: plastic cover over the radiator
+53835D bolted: fender bracket
+53836C bolted: fender bracket
+55137A bolted: brace from the dash panel to the frame
+55138A bolted: brace from the dash panel to the frame
+53813B a plug that is pushed into the fender
+53814B a plug that is pushed into the fender
+53827L clipped: filler behind the fender
+53828K clipped: filler behind the fender
+53715G on the tray below the wipers, and comes off with it
+55701J bolted: tray below the wipers
+55736D bolted: brace over that tray
+55734A loose: water guard
+55309C bolted: strut of the dash beam
+55330B bolted: dash beam
+53605F bolted: brace between the rear wheels
+53935C plastic guard at the front end
+55129D cover on a hole
+55139B cover on a hole
+57533B bolted: brace across the tunnel
+57627A bolted: plastic cover under the floor
+58251C bolted: brace on the floor
+58252B bolted: brace on the floor
+61043A bolted: end of the sill
+61044C bolted: end of the sill
+61103A bolted: reinforcement at the cowl
+61104B bolted: reinforcement at the cowl
+61247F bolted: corner of the roof's bow
+61248F bolted: corner of the roof's bow
+58741B tape against stones
+58742B tape against stones
+62623E foam
+62624E foam
+65631D plate in the rear wheel house
+65632D plate in the rear wheel house
+65637 clipped: liner of the rear wheel house
+65638 clipped: liner of the rear wheel house

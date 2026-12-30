@@ -73,3 +73,27 @@ func (r Rules) Family(p Part) string {
 	}
 	return Rest
 }
+
+//go:embed comes-off.txt
+var comesOffText string
+
+// ComesOff has the codes of body structure that isn't welded, with why. comes-off.txt says how they were found.
+func ComesOff() (map[string]string, error) {
+	out := map[string]string{}
+	for i, line := range strings.Split(comesOffText, "\n") {
+		if line = strings.TrimSpace(line); line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		code, why, ok := strings.Cut(line, " ")
+		if !ok || out[code] != "" {
+			return nil, fmt.Errorf("comes-off.txt:%d: write each code once, and why it comes off", i+1)
+		}
+		out[code] = why
+	}
+	return out, nil
+}
+
+// Welded says whether a part is a sheet of the body that only comes off with a saw.
+func (r Rules) Welded(code string, p Part, comesOff map[string]string) bool {
+	return comesOff[code] == "" && r.Family(p) == "body-structure"
+}
