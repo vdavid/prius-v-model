@@ -99,7 +99,7 @@ def screen_place(x, y, z):
 def front_camera():
     """The camera itself, under its cover: a flat black case with a funnel in front of its eye."""
     g = Geo()
-    here = screen_place(0, 1378, 662)
+    here = screen_place(0, 1360, 674)
     outline = [(-46, 40), (-30, -34), (30, -34), (46, 40)]
     D.body(g, BLACK, here, outline[::-1], -14, 2, 1.5, 1, 2)
     slab(g, BLACK, [(-32, 30), (-12, -6), (12, -6), (32, 30)][::-1], 0.8, shifted(here, 0, 0, 2), (), 0.2)
@@ -118,7 +118,7 @@ def front_camera():
 def camera_latch():
     """The wire-like frame that presses the camera against its holder on the glass."""
     g = Geo()
-    here = screen_place(0, 1370, 656)
+    here = screen_place(0, 1352, 668)
     for a, b in (((-40, 34), (-30, -32)), ((40, 34), (30, -32)), ((-30, -32), (30, -32)), ((-40, 34), (40, 34))):
         D.rib(g, 'steel-galvanized', here, a, b, 1.6, 5, -9, 0)
     for s in (-1, 1):
@@ -130,7 +130,7 @@ def camera_latch():
 def camera_heater():
     """The funnel on the glass that keeps glare away, with heating wires so it never fogs."""
     g = Geo()
-    here = screen_place(0, 1387, 667)
+    here = screen_place(0, 1366, 678)
     slab(g, BLACK, [(-30, 28), (-10, -14), (10, -14), (30, 28)][::-1], 1, here, (), 0.2)
     for k in range(5):
         y = -8 + 8 * k

@@ -36,6 +36,7 @@ Bolts, nuts, clips, and seals may already have a shape: `go run ./cmd/factory sh
 
 - **Which side of the axle, which way up?** The bleeder of a brake caliper is always on top, and a drawing's other parts tell its direction. The list had both calipers on the wrong side of their axle.
 - **Repair guides count the American car's bolts.** Around the wipers, three counts differ. The drawing for this car wins.
+- **A drawing of the whole car is a photo with a known camera**: `uv run blender/drawing.py`. One height or side from another source turns its pixels into places. It put the roof antenna 35 mm from where photos have it, and the cable under the floor on NHTSA's line. A box's symbol on the rescue sheet is worse.
 - **Counts**: the catalog's pages have none, but a lookup by chassis number does (`cmd/epc`, [catalog-db.md](catalog-db.md)). One question for ten parts settles them in half a minute.
 - **A number from memory is wrong.** `check` compares part numbers with the catalog, and caught one that looked right on the first day.
 - **Guides on the web are about the American car or an older one.** The catalog's months and drawings, and Toyota UK's sheet of 2020, settle it. See [findings.md](findings.md), "About this car".

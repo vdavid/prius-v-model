@@ -71,3 +71,5 @@ It listens for knocking, which would break pistons, and the engine then fires la
 - `meter-lens`: spreads the light of the lower display. (guess)
 - `meter-back`: closes the instruments, and carries their board. (likely)
 - `meter-bracket-left`, `meter-bracket-right`: carry the instruments, which stand free under their hood. (likely)
+- `shift-lever-bush`, `shift-lever-insert`: keep the lever from rattling. (likely)
+- `shift-lamp-bulb`, `shift-lamp-cap`: light the lever's signs at night, in one color. (likely)

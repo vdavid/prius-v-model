@@ -114,6 +114,195 @@
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
           "nodes": ["daytime-lamp-left", "daytime-lamp-right"],
           "accuracy": "show"
+        },
+        {
+          "id": "turn-signal-bulb",
+          "name": "Bulb of the front turn signal, 21 W",
+          "kind": "glass",
+          "parent": "front-lights",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90981-15021", "source": "catalog"},
+          "catalog_groups": ["81510C"],
+          "accuracy": "rough",
+          "nodes": ["turn-signal-bulb-left", "turn-signal-bulb-right"],
+          "missing": ["Its size: the usual one of its kind, by the watts in the catalog"]
+        },
+        {
+          "id": "headlamp-cord",
+          "name": "Lead to the headlight’s turn signal",
+          "kind": "wires-and-connectors",
+          "parent": "front-lights",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "81125-47660", "source": "catalog"},
+          "catalog_groups": ["81125"],
+          "accuracy": "rough",
+          "nodes": ["headlamp-cord-left", "headlamp-cord-right"],
+          "missing": ["No photo of this number: drawn as its kind looks", "Its place: behind the lamp by the drawing, where there’s room. ± 60"]
+        },
+        {
+          "id": "headlamp-cap",
+          "name": "Round lid on the headlight’s back",
+          "kind": "covers-and-trims",
+          "parent": "front-lights",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "81112-47380", "source": "catalog"},
+          "catalog_groups": ["81112B"],
+          "accuracy": "rough",
+          "nodes": ["headlamp-cap-left", "headlamp-cap-right"],
+          "missing": ["No photo of this number: drawn as its kind looks", "Its place: behind the lamp by the drawing, where there’s room. ± 60"]
+        },
+        {
+          "id": "headlamp-level-motor",
+          "name": "Motor that tilts the headlight",
+          "kind": "sealed-units",
+          "parent": "front-lights",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "85661-12020", "source": "catalog"},
+          "catalog_groups": ["85661", "85662"],
+          "accuracy": "rough",
+          "nodes": ["headlamp-level-motor-left", "headlamp-level-motor-right"],
+          "missing": ["Its size: by eye from photos", "Its place: behind the lamp by the drawing, where there’s room. ± 60"]
+        },
+        {
+          "id": "headlamp-level-seal",
+          "name": "Seal of that motor",
+          "kind": "seals-and-gaskets",
+          "parent": "front-lights",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90075-99120", "source": "catalog"},
+          "catalog_groups": ["85669"],
+          "accuracy": "rough",
+          "nodes": ["headlamp-level-seal-left", "headlamp-level-seal-right"],
+          "missing": ["Its size"]
+        },
+        {
+          "id": "headlamp-foot",
+          "name": "Block that the headlight’s nose rests on",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "front-lights",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "52125-47010", "source": "catalog"},
+          "catalog_groups": ["52125E", "52126E"],
+          "accuracy": "rough",
+          "nodes": ["headlamp-foot-left", "headlamp-foot-right"],
+          "missing": ["No photo of this number: drawn as its kind looks", "Its place: behind the lamp by the drawing, where there’s room. ± 60"]
+        },
+        {
+          "id": "headlamp-foot-screw",
+          "name": "Screw of that block",
+          "kind": "fasteners",
+          "parent": "front-lights",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90075-02065", "source": "catalog"},
+          "catalog_groups": ["81195"],
+          "accuracy": "rough",
+          "nodes": ["headlamp-foot-screw-left", "headlamp-foot-screw-right"],
+          "missing": ["Its size, and how many there are"]
+        },
+        {
+          "id": "front-fog-lamp-bulb",
+          "name": "Bulb of the front fog lamp, 19 W",
+          "kind": "glass",
+          "parent": "front-lights",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90981-13090", "source": "catalog"},
+          "catalog_groups": ["81210B"],
+          "accuracy": "rough",
+          "nodes": ["front-fog-lamp-bulb-left", "front-fog-lamp-bulb-right"],
+          "missing": ["Its size: the usual one of its kind, by the watts in the catalog"]
+        },
+        {
+          "id": "headlamp-mount-inner",
+          "name": "Repair bracket for the headlight, upper, inner end",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "front-lights",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "81193-47050", "source": "catalog"},
+          "catalog_groups": ["81193", "81194"],
+          "accuracy": "rough",
+          "nodes": ["headlamp-mount-inner-left", "headlamp-mount-inner-right"],
+          "missing": [
+            "Only fitted when the housing’s own leg broke, so this car may have none",
+            "Its shape: by the drawing, simplified",
+            "Which corner of the headlight it belongs to: read off a small drawing"
+          ]
+        },
+        {
+          "id": "headlamp-mount-upper",
+          "name": "Repair bracket for the headlight, upper, middle",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "front-lights",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "81193-47090", "source": "catalog"},
+          "catalog_groups": ["81193C", "81194D"],
+          "accuracy": "rough",
+          "nodes": ["headlamp-mount-upper-left", "headlamp-mount-upper-right"],
+          "missing": [
+            "Only fitted when the housing’s own leg broke, so this car may have none",
+            "Its shape: by the drawing, simplified",
+            "Which corner of the headlight it belongs to: read off a small drawing"
+          ]
+        },
+        {
+          "id": "headlamp-mount-rear",
+          "name": "Repair bracket for the headlight, upper, outer end",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "front-lights",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "81193-47060", "source": "catalog"},
+          "catalog_groups": ["81193B", "81194B"],
+          "accuracy": "rough",
+          "nodes": ["headlamp-mount-rear-left", "headlamp-mount-rear-right"],
+          "missing": [
+            "Only fitted when the housing’s own leg broke, so this car may have none",
+            "Its shape: by the drawing, simplified",
+            "Which corner of the headlight it belongs to: read off a small drawing"
+          ]
+        },
+        {
+          "id": "headlamp-mount-lower",
+          "name": "Repair bracket for the headlight, lower, inner end",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "front-lights",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "81195-47050", "source": "catalog"},
+          "catalog_groups": ["81195A", "81196A"],
+          "accuracy": "rough",
+          "nodes": ["headlamp-mount-lower-left", "headlamp-mount-lower-right"],
+          "missing": [
+            "Only fitted when the housing’s own leg broke, so this car may have none",
+            "Its shape: by the drawing, simplified",
+            "Which corner of the headlight it belongs to: read off a small drawing"
+          ]
+        },
+        {
+          "id": "headlamp-mount-outer",
+          "name": "Repair bracket for the headlight, lower, outer end",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "front-lights",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "81195-47130", "source": "catalog"},
+          "catalog_groups": ["81195D", "81196D"],
+          "accuracy": "rough",
+          "nodes": ["headlamp-mount-outer-left", "headlamp-mount-outer-right"],
+          "missing": [
+            "Only fitted when the housing’s own leg broke, so this car may have none",
+            "Its shape: by the drawing, simplified",
+            "Which corner of the headlight it belongs to: read off a small drawing"
+          ]
         }
       ]
     },
@@ -211,6 +400,136 @@
           "nodes": ["license-plate-lamps"],
           "accuracy": "rough",
           "missing": ["Their places, by eye"]
+        },
+        {
+          "id": "tail-bulb-board",
+          "name": "Board with the tail lamp’s sockets and plug",
+          "kind": "lamps",
+          "parent": "rear-lights",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "81555-47251", "source": "catalog"},
+          "catalog_groups": ["81555", "81565"],
+          "accuracy": "rough",
+          "nodes": ["tail-bulb-board-left", "tail-bulb-board-right"],
+          "missing": ["No photo of this number: drawn as its kind looks", "Its place: behind the lamp by the drawing, where there’s room. ± 60"]
+        },
+        {
+          "id": "tail-bulb-seal",
+          "name": "Seal between that board and the lamp",
+          "kind": "seals-and-gaskets",
+          "parent": "rear-lights",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "81552-47250", "source": "catalog"},
+          "catalog_groups": ["81552A", "81562A"],
+          "accuracy": "rough",
+          "nodes": ["tail-bulb-seal-left", "tail-bulb-seal-right"],
+          "missing": ["Its shape follows the board as drawn"]
+        },
+        {
+          "id": "tail-bulb-turn",
+          "name": "Bulb of the rear turn signal, 21 W",
+          "kind": "glass",
+          "parent": "rear-lights",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90981-15011", "source": "catalog"},
+          "catalog_groups": ["81550L"],
+          "accuracy": "rough",
+          "nodes": ["tail-bulb-turn-left", "tail-bulb-turn-right"],
+          "missing": ["Its size: the usual one of its kind, by the watts in the catalog"]
+        },
+        {
+          "id": "tail-bulb-fog",
+          "name": "Bulb of the rear fog lamp, 21 W, left",
+          "kind": "glass",
+          "parent": "rear-lights",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90981-13043", "source": "catalog"},
+          "catalog_groups": ["81550Q"],
+          "accuracy": "rough",
+          "nodes": ["tail-bulb-fog"],
+          "missing": ["Its size: the usual one of its kind, by the watts in the catalog"]
+        },
+        {
+          "id": "tail-bulb-reverse",
+          "name": "Bulb of the reversing lamp, 21 W, right",
+          "kind": "glass",
+          "parent": "rear-lights",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90981-13043", "source": "catalog"},
+          "catalog_groups": ["81550N"],
+          "accuracy": "rough",
+          "nodes": ["tail-bulb-reverse"],
+          "missing": ["Its size: the usual one of its kind, by the watts in the catalog"]
+        },
+        {
+          "id": "tail-lamp-stud-seal",
+          "name": "Foam rings on the tail lamp’s studs",
+          "kind": "seals-and-gaskets",
+          "parent": "rear-lights",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "81554-47110", "source": "catalog"},
+          "catalog_groups": ["81554", "81564"],
+          "accuracy": "rough",
+          "nodes": ["tail-lamp-stud-seal-left", "tail-lamp-stud-seal-right"],
+          "missing": ["Its size, and where the studs are"]
+        },
+        {
+          "id": "tail-lamp-guide-upper",
+          "name": "Upper guide pin of a tail lamp",
+          "kind": "clips-and-clamps",
+          "parent": "rear-lights",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "81496-21010", "source": "catalog"},
+          "catalog_groups": ["81496"],
+          "accuracy": "rough",
+          "nodes": ["tail-lamp-guide-upper-left", "tail-lamp-guide-upper-right"],
+          "missing": ["Its place: ± 40"]
+        },
+        {
+          "id": "tail-lamp-guide-lower",
+          "name": "Lower guide pin of a tail lamp",
+          "kind": "clips-and-clamps",
+          "parent": "rear-lights",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "81496-52020", "source": "catalog"},
+          "catalog_groups": ["81496B"],
+          "accuracy": "rough",
+          "nodes": ["tail-lamp-guide-lower-left", "tail-lamp-guide-lower-right"],
+          "missing": ["Its place: ± 40"]
+        },
+        {
+          "id": "plate-lamp-socket",
+          "name": "Socket of a license plate lamp",
+          "kind": "sealed-units",
+          "parent": "rear-lights",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90075-99011", "source": "catalog"},
+          "catalog_groups": ["81275B"],
+          "accuracy": "rough",
+          "nodes": ["plate-lamp-socket-left", "plate-lamp-socket-right"],
+          "missing": ["No photo of this number: drawn as its kind looks"]
+        },
+        {
+          "id": "plate-lamp-bulb",
+          "name": "Bulb of a license plate lamp, 5 W",
+          "kind": "glass",
+          "parent": "rear-lights",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "99132-12050", "source": "catalog"},
+          "catalog_groups": ["81270B"],
+          "accuracy": "rough",
+          "nodes": ["plate-lamp-bulb-left", "plate-lamp-bulb-right"],
+          "missing": ["Its size: the usual one of its kind, by the watts in the catalog", "This car has the doors’ bulbs in there since 2024"]
         }
       ]
     },
@@ -234,6 +553,130 @@
         }
       ]
     },
-    {"id": "cabin-lights", "name": "Cabin lights", "catalog_sections": ["8121"], "status": "skeleton"}
+    {
+      "id": "cabin-lights",
+      "name": "Cabin lights",
+      "catalog_sections": ["8121"],
+      "status": "modeled",
+      "parts": [
+        {
+          "id": "foot-lamp-left",
+          "name": "Lamp over the driver’s feet",
+          "kind": "lamps",
+          "parent": "cabin-lights",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "81080-52050", "source": "catalog"},
+          "catalog_groups": ["81080L"],
+          "accuracy": "rough",
+          "nodes": ["foot-lamp-left"],
+          "missing": ["No photo of this number: drawn as its kind looks", "Its place: under the dashboard, by the drawing. The cover’s hole isn’t drawn"]
+        },
+        {
+          "id": "foot-lamp-right",
+          "name": "Lamp over the passenger’s feet",
+          "kind": "lamps",
+          "parent": "cabin-lights",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "81080-52050", "source": "catalog"},
+          "catalog_groups": ["81080H"],
+          "accuracy": "rough",
+          "nodes": ["foot-lamp-right"],
+          "missing": ["No photo of this number: drawn as its kind looks", "Its place: under the dashboard, by the drawing. The cover’s hole isn’t drawn"]
+        },
+        {
+          "id": "glove-box-lamp",
+          "name": "Lamp in the glove box",
+          "kind": "lamps",
+          "parent": "cabin-lights",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "81080-52050", "source": "catalog"},
+          "catalog_groups": ["81260"],
+          "accuracy": "rough",
+          "nodes": ["glove-box-lamp"],
+          "missing": ["No photo of this number: drawn as its kind looks", "Its place: over the lower box, where there’s room"]
+        },
+        {
+          "id": "trunk-lamp",
+          "name": "Lamp over the trunk",
+          "kind": "lamps",
+          "parent": "cabin-lights",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "81330-58010", "source": "catalog"},
+          "catalog_groups": ["81250"],
+          "accuracy": "rough",
+          "nodes": ["trunk-lamp"],
+          "missing": ["No photo of this number: drawn as its kind looks", "Its place: the drawing puts it at the rear, and not if it’s in the roof or the tailgate"]
+        },
+        {
+          "id": "trunk-lamp-bulb",
+          "name": "Bulb over the trunk, 5 W",
+          "kind": "glass",
+          "parent": "cabin-lights",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "99132-12050", "source": "catalog"},
+          "catalog_groups": ["81250B"],
+          "accuracy": "rough",
+          "nodes": ["trunk-lamp-bulb"],
+          "missing": ["Its size: the usual one of its kind, by the watts in the catalog"]
+        },
+        {
+          "id": "map-lamp-bulb",
+          "name": "Bulb behind the mirror, 5 W",
+          "kind": "glass",
+          "parent": "cabin-lights",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "99132-12050", "source": "catalog"},
+          "catalog_groups": ["81260C"],
+          "accuracy": "rough",
+          "nodes": ["map-lamp-bulb-left", "map-lamp-bulb-right"],
+          "missing": ["Its size: the usual one of its kind, by the watts in the catalog"]
+        },
+        {
+          "id": "room-lamp-bulb",
+          "name": "Bulb in the roof lamp, 8 W",
+          "kind": "glass",
+          "parent": "cabin-lights",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90981-14011", "source": "catalog"},
+          "catalog_groups": ["81240B"],
+          "accuracy": "rough",
+          "nodes": ["room-lamp-bulb"],
+          "missing": ["Its size: the usual one of its kind, by the watts in the catalog"]
+        },
+        {
+          "id": "vanity-lamp-bulb",
+          "name": "Bulb at the visor’s mirror, 8 W",
+          "kind": "glass",
+          "parent": "cabin-lights",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90981-11062", "source": "catalog"},
+          "catalog_groups": ["81340B"],
+          "accuracy": "rough",
+          "nodes": ["vanity-lamp-bulb-left", "vanity-lamp-bulb-right"],
+          "missing": ["Its size: the usual one of its kind, by the watts in the catalog"]
+        },
+        {
+          "id": "courtesy-lamp-bulb",
+          "name": "Bulb in the door’s lamp, 5 W",
+          "kind": "glass",
+          "parent": "cabin-lights",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90981-12010", "source": "catalog"},
+          "catalog_groups": ["81230B"],
+          "accuracy": "rough",
+          "nodes": ["courtesy-lamp-bulb-left", "courtesy-lamp-bulb-right"],
+          "missing": ["Its size: the usual one of its kind, by the watts in the catalog"]
+        }
+      ]
+    }
   ]
 }

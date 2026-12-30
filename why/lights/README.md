@@ -4,7 +4,7 @@ One half is for seeing, the other for being seen. White in front, red behind, or
 
 The rear lamps sit far apart, which makes the tailgate wide, and the car easy to judge (`known: toyota-eu-prius-plus-interior`).
 
-- [lamps.md](lamps.md)
+- [lamps.md](lamps.md), [small-lamps.md](small-lamps.md)
 
 ## Compared with an ordinary car
 

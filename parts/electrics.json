@@ -1988,6 +1988,58 @@
           "accuracy": "rough",
           "nodes": ["shift-lamp-wire"],
           "missing": ["Its way: by the drawing"]
+        },
+        {
+          "id": "shift-lever-bush",
+          "name": "Bush in the gear lever’s unit",
+          "kind": "bearings-pins-and-shims",
+          "parent": "switches-and-computers",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "33525-42010", "source": "catalog"},
+          "catalog_groups": ["33525"],
+          "accuracy": "rough",
+          "nodes": ["shift-lever-bush"],
+          "missing": ["Its size and place: by the drawing, beside the unit"]
+        },
+        {
+          "id": "shift-lever-insert",
+          "name": "Insert in the gear lever’s unit",
+          "kind": "bearings-pins-and-shims",
+          "parent": "switches-and-computers",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "33544-33010", "source": "catalog"},
+          "catalog_groups": ["33544"],
+          "accuracy": "rough",
+          "nodes": ["shift-lever-insert"],
+          "missing": ["Its size and place: by the drawing, beside the unit"]
+        },
+        {
+          "id": "shift-lamp-bulb",
+          "name": "Bulb in the gear lever’s unit, 2 W",
+          "kind": "glass",
+          "parent": "switches-and-computers",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "35955-20010", "source": "catalog"},
+          "catalog_groups": ["33550D"],
+          "accuracy": "rough",
+          "nodes": ["shift-lamp-bulb"],
+          "missing": ["Its size: the usual one of its kind"]
+        },
+        {
+          "id": "shift-lamp-cap",
+          "name": "Colored cap on that bulb",
+          "kind": "covers-and-trims",
+          "parent": "switches-and-computers",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "35956-75010", "source": "catalog"},
+          "catalog_groups": ["33550E"],
+          "accuracy": "rough",
+          "nodes": ["shift-lamp-cap"],
+          "missing": ["Its size and color: guessed"]
         }
       ]
     },

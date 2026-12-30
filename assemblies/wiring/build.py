@@ -66,7 +66,7 @@ HOLDERS = {
     'holder-dash-left': ((587, 840, 954), 'up', 78, 58, 20, (4, 2)), 'holder-dash-middle': ((80, 970, 1086), 'front', 56, 44, 24, (3, 2)), 'holder-dash-right': ((-577, 884, 1008), 'up', 72, 54, 24, (3, 2)),
     'holder-kick-left-upper': ((706, 562, 888), 'right', 44, 66, 22, (2, 3)), 'holder-kick-right-upper': ((-708, 562, 888), 'left', 44, 66, 22, (2, 3)),
     'holder-kick-left-lower': ((706, 462, 804), 'right', 40, 56, 22, (2, 3)), 'holder-kick-right-lower': ((-708, 442, 822), 'left', 40, 56, 22, (2, 3)),
-    'holder-roof-rear': ((240, 1462, -1806), 'up', 48, 28, 22, (3, 1)), 'holder-tailgate': ((-451, 1458, -1839), 'up', 34, 20, 16, (2, 1)), 'holder-cowl': ((-6, 591, 1152), 'front', 42, 36, 24, (2, 2)),
+    'holder-roof-rear': ((242, 1466, -1743), 'up', 48, 28, 22, (3, 1)), 'holder-tailgate': ((-451, 1458, -1839), 'up', 34, 20, 16, (2, 1)), 'holder-cowl': ((-6, 591, 1152), 'front', 42, 36, 24, (2, 2)),
 }
 
 
