@@ -326,6 +326,7 @@ def inner_frame(d):
         uv = np.array([[u, v] for v in vs for u in us])
         p, m, *_ = ring(uv, -(field(uv) - 1.8))
         geo.add([car(q) for q in p], [(k * 9 + i, k * 9 + i + 1, (k + 1) * 9 + i + 1, (k + 1) * 9 + i) for k in range(12) for i in range(8)], PAINT, sharp=50)
+    window_frame(d, geo)
     # The outer panel's hem is welded to it all around, and the hinges' plates sit on nuts.
     hem = d.inset(17, 17, -3)
     hem = even(hem[hem[:, 1] < belt(hem) - 40], 42)
@@ -334,6 +335,17 @@ def inner_frame(d):
         more.spot_welds(geo, [car(one)], car(-way), 1.0, PAINT)
     more.has(geo, 'pressing', 'beads', 'holes')
     pair(f'{d.name}-inner-frame', car(d.hinge), geo, d.on)
+
+
+def window_frame(d, geo):
+    """The bent sheet around the window, from the outer frame's edge in to where the door's seal sits. Without it, rain ran between the window's rubber and the seal into the cabin."""
+    base = even(rounded(d.seal, 70, 9), 14, True)
+    good = base[:, 1] > belt(base) + 6
+    start = int(np.flatnonzero(good & ~np.roll(good, 1))[0])
+    some = [(start + k) % len(base) for k in range(int(good.sum()))]
+    section = ((5, 9), (5.6, RIM), (31, RIM), (31, RIM + 1.2), (4.4, RIM + 1.2), (3.8, 9))
+    lines = [ring(moved(ring, base, by), -deep)[0] for by, deep in section]
+    loft(geo, PAINT, [[car(line[i]) for line in lines] for i in some])
 
 
 def impact_beam(d):

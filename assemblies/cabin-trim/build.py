@@ -385,13 +385,14 @@ def quarter():
     for s, side in HANDS:
         face = Side(s)
         c = lambda y: c_rear(y)[2]
-        outline = [at(c(y) - 14, y) for y in (1104, 1150, 1200, 1250, 1300, 1350)] + [at(-1110, 1392), at(-1180, 1408), at(-1400, 1412), at(-1600, 1408), at(-1800, 1392), at(-1880, 1370), at(-1925, 1310), at(-1965, 1230), at(-2000, 1150), at(-2016, 1104), at(-1800, 1104), at(-1500, 1104)]
+        # It ends in front of the channel that the tailgate's gas strut stands in.
+        outline = [at(c(y) - 14, y) for y in (1104, 1150, 1200, 1250, 1300, 1350)] + [at(-1110, 1392), at(-1180, 1408), at(-1400, 1412), at(-1600, 1408), at(-1700, 1395), at(-1702, 1310), at(-1722, 1240), at(-1780, 1180), at(-1822, 1140), at(-1868, 1104), at(-1800, 1104), at(-1500, 1104)]
         hole = [tuple(p) for p in shape.pane('quarter')]
         around = [tuple(p) for p in sk.moved(shape.ring, np.array(hole), -14)]
         geo = panel(Geo(), face, GRAY, outline, [(around, 22, 14, 12)], [hole], 2.8, 4, uv=True, corner=16, sunk=-74, clips=9, letters='>PP<', grid=24, step=12)
         node(f'quarter-trim-{side}', ROOT, C(s * 650, 1250, -1500), more.has(geo), out=[-s * 0.2, 0, 0])
         rows = []
-        for z in (-1085, -1200, -1350, -1500, -1650, -1790):
+        for z in (-1085, -1200, -1350, -1500, -1640, -1712):
             ex, ey = lining_edge(z)
             q = shape.ring(shape.at(z, 1416)[None], -78)[0][0]
             a, b = np.array([ex - 2, ey + 2, z]), np.array([q[0], q[1] if q[1] < ey - 6 else ey - 14, z])
