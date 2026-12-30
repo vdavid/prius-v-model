@@ -69,6 +69,8 @@
 		{ "match": [ "tire-summer*", "tire-winter*" ], "wall": 0, "why": "Its open sheets are letters and dark strips on the rubber, without a weight of their own" },
 		{ "match": [ "windshield", "rear-window", "quarter-window-*" ], "coats": [ "plastic-black" ], "why": "The black rim is baked onto the glass" },
 		{ "match": "hood", "density": 2.7, "wall": 1, "most": 3, "why": "Aluminum, as docs/oddities.md says: a magnet doesn't hold. Outer sheets of it are about 1 mm" },
+		{ "match": [ "wheel-airbag-bag", "passenger-airbag-bag", "knee-airbag-bag", "front-seat-left-airbag-bag", "front-seat-right-airbag-bag" ], "density": 0.6, "most": 60, "why": "Nylon cloth (1.14), folded tight. About half is air" },
+		{ "match": "curtain-airbag-bag-*", "density": 0.8, "most": 60, "why": "Coated cloth, rolled" },
 		{ "match": "brake-tank-cap", "material": "plastic-black" }
 	],
 	"published": [
@@ -105,9 +107,9 @@
 		{ "part": [ "radiator-fan-shroud" ], "kg": 1.09, "source": "toyotapartsdeal" },
 		{ "part": [], "kg": [ 1.55, 1.68 ], "source": "valeo toyotapartsdeal", "pieces": [ "front-door-lifter-*" ], "count": 2, "name": "front-door-lifter" },
 		{ "part": [ "roof-spoiler" ], "kg": [ 2.9, 3.1 ], "source": "toyotapartsdeal", "why": "All colors of 76085-47911" },
-		{ "part": [ "knee-airbag" ], "kg": [ 3.72, 3.99 ], "source": "toyotapartsdeal" },
-		{ "part": [ "passenger-airbag" ], "kg": 3.63, "source": "toyotapartsdeal", "why": "73960-47090, another number of the same place" },
-		{ "part": [ "curtain-airbag" ], "kg": [ 5.1, 5.4 ], "source": "toyotapartsdeal", "why": "62170-47040 and 62180-47040" },
+		{ "part": [ "knee-airbag", "knee-airbag-bag", "knee-airbag-inflator" ], "shop": "73900-47040", "kg": [ 3.72, 3.99 ], "source": "toyotapartsdeal" },
+		{ "part": [ "passenger-airbag", "passenger-airbag-bag", "passenger-airbag-inflator" ], "shop": "73960-47090", "kg": 3.63, "source": "toyotapartsdeal", "why": "73960-47090, another number of the same place" },
+		{ "part": [ "curtain-airbag", "curtain-airbag-bag", "curtain-airbag-inflator" ], "shop": "62180-47040", "kg": [ 5.1, 5.4 ], "source": "toyotapartsdeal", "why": "In a box of 2 m, likely most of it. 62170-47040 and 62180-47040" },
 		{ "part": [ "wheel-cover" ], "kg": 1.45, "source": "toyotapartsdeal" },
 		{ "part": [], "kg": [ 7.2, 8 ], "source": "toyotapartsdeal", "why": "42611-47250, another 16-inch wheel of the Prius v: 7.48", "pieces": [ "rim-summer-*" ], "count": 4, "name": "wheel-summer (its rim)" },
 		{ "part": [ "water-pump" ], "kg": 1.74, "source": "febi" },
@@ -131,7 +133,7 @@
 		"why": "What each system of a 2010 Toyota Venza weighs (1,711 kg, taken apart by FEV for the EPA; the table is in inl-14-33863, p71 to 73, the bare body in lotus-venza-slides, p49). `like` scales it to this car: 0.88, as both cars' weights without their drives, unless `expect` has something better, in kg",
 		"like": 0.88,
 		"systems": [
-			{ "name": "Bare body: frame, floor, roof, and sides", "assemblies": [ "body-shell" ], "parts": [ "roof-panel", "side-panel" ], "venza": 382.5 },
+			{ "name": "Bare body: frame, floor, roof, and sides", "assemblies": [ "body-shell" ], "parts": [ "roof-panel", "side-panel" ], "venza": 382.5, "why": "This car's own frame parts by number, where the dealer says a weight, are 200 kg or so in 136 numbers, and that's without its floor pans, rear rails, sills, and quarter panels: front rails with their reinforcements 35, rails under the floor 13, wall to the engine 13, radiator support 16, center pillars 7, front pillars 7, inner quarter panels 14, inner roof sides 9, wheel houses 5, and cross members and roof bows 19. **Ours lacks the inner sheets and reinforcements**: one skin where the real one has two or three" },
 			{ "name": "Hood, fenders, doors, and tailgate, without glass and linings", "assemblies": [ "body", "doors", "tailgate" ], "venza": 124.4, "why": "Venza: 143 with its fenders, locks, and hinges, less 13.3 for linings and 5 for locks. This hood is aluminum" },
 			{ "name": "Bumper beams, brackets, and seals outside", "assemblies": [ "outside-fittings", "license-plates", "door-labels" ], "venza": 31.2, "why": "Bumpers 17.9, trim outside 13.4" },
 			{ "name": "Glass", "assemblies": [ "glass" ], "parts": [ "front-door-window", "rear-door-window", "front-door-glass", "rear-door-glass" ], "venza": 48.0 },

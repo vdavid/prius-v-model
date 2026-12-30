@@ -29,6 +29,8 @@ It covers steel, wires, and airbags. It's also what makes the cabin quiet: soft 
 - `sill-plate-outside-front`, `sill-plate-outside-rear`: a film that saves the paint from shoes. (likely)
 - `kick-panel`: covers wires and computers beside the feet. (likely)
 - `curtain-airbag`: falls down in front of the side windows, for all rows. It stays full for longer, in case the car rolls. (likely)
+- `curtain-airbag-bag`: the cushion itself, folded so that it opens toward the body first. (likely)
+- `curtain-airbag-inflator`: burns its tablets within some hundredths of a second, and fills the bag with their gas. A long bag that has to stay full for seconds often gets cold gas from a bottle, too. (likely)
 - `inner-mirror`: dims by itself when lamps shine from behind. (likely)
 - `inner-mirror-foot`: glued to the glass, and lets go when a head hits it. (likely)
 - `windshield-camera`: sees lanes, lamps, and cars. It looks through the part that the wipers clean. (likely)

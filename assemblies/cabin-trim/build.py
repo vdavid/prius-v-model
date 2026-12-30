@@ -15,13 +15,14 @@ from kit import *  # noqa: E402, F403
 from seats import C  # noqa: E402
 from cabin import *  # noqa: E402, F403
 from cabin import more  # noqa: E402
+import airbags  # noqa: E402
 import shape  # noqa: E402
 import skin as sk  # noqa: E402
 
 ROOT = 'cabin-trim'
 CLOTH, GRAY, BLACK, GRAIN, GLOSS = 'fabric-gray', 'plastic-trim-gray', 'plastic-black', 'plastic-black-grained', 'plastic-black-gloss'
 HANDS = ((1, 'left'), (-1, 'right'))
-MEANT = [('headlining', 'visor-holder'), ('headlining', 'grip-foot'), ('headlining', 'look-grip'), ('headlining', 'map-lamp'), ('headlining', 'room-lamp'), ('headlining', 'headlining-clip'), ('headlining', 'mount-visor'), ('headlining', 'look-visor'), ('map-lamp', 'look-map'), ('grip-foot', 'look-grip'),
+MEANT = [('curtain-airbag', 'curtain-airbag-'), ('headlining', 'visor-holder'), ('headlining', 'grip-foot'), ('headlining', 'look-grip'), ('headlining', 'map-lamp'), ('headlining', 'room-lamp'), ('headlining', 'headlining-clip'), ('headlining', 'mount-visor'), ('headlining', 'look-visor'), ('map-lamp', 'look-map'), ('grip-foot', 'look-grip'),
          ('pillar-', 'pillar-'), ('look-visor', 'look-visor'), ('look-visor', 'visor-'), ('inner-mirror-foot', 'look-inner-mirror'), ('headlining', 'pillar-'), ('sill-', 'sill-'), ('sill-', 'pillar-'), ('quarter-trim', 'third-belt'), ('headlining', 'middle-belt'), ('front-belt', 'pillar-center'), ('quarter-trim', 'body-shell'), ('curtain-airbag', 'headlining'), ('curtain-airbag', 'grip-foot'), ('curtain-airbag', 'pillar-front'), ('curtain-airbag', 'quarter-trim'), ('look-coat', 'grip-foot'), ('inner-mirror-foot', 'windshield-camera')]
 UNDER = size(56, 'measured', 'headlining below the roof’s outer skin, in the middle: 55 at the map lamp and 58 at the room lamp by fitted photos, 50 by the published load height')
 
@@ -486,15 +487,24 @@ def curtain_airbags():
         for z in (600, 480, 350, 200, 50, -100, -300, -550, -800, -1000, -1200):
             ex, ey = lining_edge(min(z, 520))
             line.append(C(s * (ex + (-6 if z < 520 else 8)), ey + 33 - (max(0, z - 520) * 0.45), z))
-        geo = more.taped(Geo(), line, 21, 'tape-cloth', 0.05)
+        # The bag, rolled up and held by tape. 2 m² of coated cloth weigh 0.5 kg, and fill a roll of this size to two thirds.
+        bag = more.taped(Geo(), line, 21, 'tape-cloth', 0.05)
+        geo = Geo()
         for k in range(1, len(line) - 1):
             p = line[k]
             slab(geo, 'steel-galvanized', fillet([(-13, -9), (13, -9), (13, 24), (-13, 24)], 4), 1.6, more.facing(p + C(s * 11, 0, 0), C(s, 0, 0), C(0, 0, 1)), [circle(0, 16, 3.6, 12)])
         a, b = C(s * (lining_edge(-1230)[0] + 6), lining_edge(-1230)[1] + 32, -1230), C(s * (lining_edge(-1480)[0] - 10), lining_edge(-1480)[1] + 34, -1480)
-        lathe(geo, 'steel-galvanized', [(6, -30), (10, -10), (15, 0), (15, (b - a).length - 8), (12, (b - a).length), (0.1, (b - a).length)], more.facing(a, b - a), 24)
-        more.plug(geo, b, (b - a).normalized(), C(0, 1, 0), 14, 10, 14, 'plastic-yellow', 2)
-        more.label(geo, more.facing(a.lerp(b, 0.5) + C(-s * 15.2, 0, 0), C(-s, 0, 0)), 'unread-tag', 36)
+        gas = airbags.tube_generator(15, (b - a).length, more.facing(b, a - b), 2.5, fill=0.3)
+        more.plug(gas, b, (b - a).normalized(), C(0, 1, 0), 14, 10, 14, 'plastic-yellow', 2)
+        # Its pipe into the bag.
+        tube(gas, 'steel-galvanized', [a, a + (a - b).normalized() * 30], 6)
+        for t in (0.25, 0.75):
+            tube_ = a.lerp(b, t)
+            slab(geo, 'steel-galvanized', fillet([(-9, -17), (9, -17), (9, 32), (-9, 32)], 4), 1.6, more.facing(tube_ + C(s * 16.5, 0, 0), C(s, 0, 0), b - a), [circle(0, 24, 3.6, 12)])
+        more.label(gas, more.facing(a.lerp(b, 0.5) + C(-s * 15.2, 0, 0), C(-s, 0, 0)), 'unread-tag', 36)
         node(f'curtain-airbag-{side}', ROOT, C(s * 540, 1470, -300), more.has(geo, 'molding', 'pressing'), out=[-s * 0.1, -0.2, 0])
+        node(f'curtain-airbag-bag-{side}', f'curtain-airbag-{side}', C(s * 540, 1470, -300), bag)
+        node(f'curtain-airbag-inflator-{side}', f'curtain-airbag-{side}', a.lerp(b, 0.5), gas)
 
 
 def mirror():

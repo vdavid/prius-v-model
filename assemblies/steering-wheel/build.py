@@ -14,12 +14,13 @@ from kit import *  # noqa: E402, F403
 from seats import C  # noqa: E402
 from cabin import *  # noqa: E402, F403
 from cabin import more  # noqa: E402
+import airbags  # noqa: E402
 
 ROOT = 'steering-wheel-dress'
 BLACK, SOFT, SILVER, GRAIN = 'plastic-black', 'plastic-soft-black', 'plastic-silver', 'plastic-black-grained'
 WHEEL = C(370, 1000, 455)  # as in assemblies/steering-and-suspension
 AXIS = C(0, math.sin(math.radians(21)), -math.cos(math.radians(21)))  # up the column, to the driver
-MEANT = [('look-steering-wheel', 'wheel-hole-cover'), ('wheel-airbag', 'wheel-spoke-switches'), ('wheel-spoke-switches', 'wheel-rear-cover'), ('wheel-spoke-switches', 'look-wheel-key'), ('wheel-spoke-switches', 'look-steering-wheel'), ('wheel-rear-cover', 'look-steering-wheel'), ('wheel-airbag', 'look-steering-wheel'), ('wheel-damper', 'look-steering-wheel'),
+MEANT = [('wheel-airbag', 'wheel-airbag-'), ('wheel-airbag-bag', 'wheel-airbag-inflator'), ('look-steering-wheel', 'wheel-hole-cover'), ('wheel-airbag', 'wheel-spoke-switches'), ('wheel-spoke-switches', 'wheel-rear-cover'), ('wheel-spoke-switches', 'look-wheel-key'), ('wheel-spoke-switches', 'look-steering-wheel'), ('wheel-rear-cover', 'look-steering-wheel'), ('wheel-airbag', 'look-steering-wheel'), ('wheel-damper', 'look-steering-wheel'),
          ('steering-wheel-nut', 'look-steering-wheel'), ('steering-wheel-nut', 'steering-column-shaft'), ('column-cover', 'column-switches'), ('column-switches', 'look-stalk'), ('column-cover', 'look-stalk')]
 
 
@@ -101,9 +102,12 @@ def more_round(line):
 def airbag():
     line = more_round(AIRBAG)
     geo = Geo()
-    rows = dome(line, 30, 0.1, 80)
-    foot = [flat(4) @ Vector((x, y, 0)) for x, y in line]
-    loft(geo, SOFT, [foot, *rows], (True, True))
+    # A shell of 3 mm, which tears open along lines on its inside.
+    line = airbags.inward(line, 0)
+    room = airbags.inward(line, 9)
+    rows, inner = dome(line, 30, 0.1, 80), dome(airbags.inward(line, 3), 27, 0.1, 80)
+    foot = lambda ring: [Vector(p) + (flat(4).translation - flat(0).translation) for p in ring]
+    loft(geo, SOFT, [*inner[::-1], foot(inner[0]), foot(rows[0]), *rows], (True, True))
     # Toyota's emblem: a wide oval, a flat one in its upper half, and a narrow one that crosses both.
     lies = lambda x, y: flat(37.4 + 1.2 - 0.0011 * x * x - 0.0008 * (y - 14) ** 2, x, y).translation
     lathe(geo, BLACK, [(33, -1.4), (32, 0.2), (0.1, 1.2)], flat(36.6, 0, 14) @ Matrix.Diagonal((1, 0.66, 1, 1)), 48)
@@ -115,11 +119,15 @@ def airbag():
     text(geo, flat(36.3, 0, -48), 'AIRBAG', 5.4, BLACK)
     for line in ([(-5, -58), (-1, -58), (4, -55), (4, -63), (-1, -60), (-5, -60), (-5, -58)], [(-3.4, -60), (-3.4, -63.6), (0, -63.6), (0, -60.4)]):
         tube(geo, BLACK, [flat(36, x, y).translation for x, y in line], 0.4, 2, 6)
-    here = flat(14) @ Matrix.Rotation(math.pi, 4, 'Y')
-    more.housing(geo, here, fillet([(-48, -48), (48, -48), (52, 40), (-52, 40)], 10), 0, 15, 'steel-galvanized', 4, 6, 2, [(-52, 0), (52, 0)], 6, (0, 0), 3, '', 'steel-galvanized')
-    more.plug(geo, here @ Vector((30, 20, 15)), here.to_3x3() @ Vector((0, 0, 1)), here.to_3x3() @ Vector((0, 1, 0)), 16, 10, 9, 'plastic-yellow', 2, tail=8)
-    more.label(geo, here @ Matrix.Translation((-22, 10, 15.2)), 'unread-warning', 38)
+    # Behind it a steel can with the bag, which lies around its gas generator.
+    airbags.can(room, 4, 14, flat(), 1.2, geo=geo)
+    here = flat(4) @ Matrix.Rotation(math.pi, 4, 'Y')
+    more.label(geo, here @ Matrix.Translation((-22, 46, 0.2)), 'unread-warning', 38)
     node('wheel-airbag', ROOT, flat(20).translation, more.has(geo, 'molding'), out=[0, 0.1, -0.3])
+    node('wheel-airbag-bag', 'wheel-airbag', flat(12).translation, airbags.folded(airbags.inward(room, 2), 5.4, 26, flat(), 3.5, around=36))
+    geo = airbags.generator(33, 5.4, 30, flat(), 2.0, 0)
+    more.plug(geo, here @ Vector((23, 0, 0.2)), here.to_3x3() @ Vector((0, 0, 1)), here.to_3x3() @ Vector((0, 1, 0)), 16, 10, 9, 'plastic-yellow', 2, tail=8)
+    node('wheel-airbag-inflator', 'wheel-airbag', flat(12).translation, geo)
 
 
 def rear():

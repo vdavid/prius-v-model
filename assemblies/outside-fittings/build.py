@@ -25,7 +25,7 @@ import fittings_front as front  # noqa: E402
 import fittings_plan as plan  # noqa: E402
 from electrics import facing, shifted  # noqa: E402
 from hangs import hang  # noqa: E402
-from kit import Geo, begin, box, circle, finish, lathe, loft, node, rect, slab, tube  # noqa: E402
+from kit import Geo, begin, box, circle, finish, lathe, loft, node, rect, size, slab, tube  # noqa: E402
 from shape import *  # noqa: E402, F403
 from skin import car  # noqa: E402
 
@@ -116,6 +116,23 @@ def ribbon(mat, rows, geo=None, flat=True):
     return loft(geo or Geo(), mat, [[V(p) for p in row] for row in rows])
 
 
+def bent(mat, rows, thick, closed):
+    """A bar of bent sheet: `rows` are its outer cross sections as (x, up, front), `closed` into a box, or open where a row ends."""
+    inner = []
+    for row in rows:
+        loop = [Vector(p[1:]) for p in row]
+        less = D.grown(loop, -thick if D.area(loop) > 0 else thick)
+        if not closed:
+            for k in (0, -1):
+                less[k].y = loop[k].y
+        inner.append([(row[0][0], p.x, p.y) for p in less])
+    if closed:
+        # Out along its outside, back along its inside.
+        path = [*rows, *inner[::-1], rows[0]]
+        return loft(Geo(), mat, [[V(p) for p in row] for row in path], (False, False))
+    return ribbon(mat, [[*row, *less[::-1]] for row, less in zip(rows, inner)])
+
+
 def on_skin(mat, line, shape, skin_=ring, step=14, geo=None):
     """A strip along a (u, v) line on a skin. `shape`: its cross section as (across, out), or a function of the share along it."""
     uv = sk.even(line, step)
@@ -179,15 +196,15 @@ def strap(mat, points, wide, across, thick=2.0, bolts=()):
 # ---------------------------------------------------------------- Bumpers
 
 
+BEAM = size(1.6, 'guessed', 'wall of both bumper beams: beams of bent high-strength steel are 1.2 to 2 mm')
 BEAM_Z = lambda x: 2150 - 0.00022 * x * x
 
 
 def front_bumper():
     xs = np.linspace(-556, 556, 34)
-    g = Geo()
-    # A closed box with two hollow beads, 100 high.
+    # A closed box of bent sheet with two hollow beads, 100 high.
     hat = [(498, -34), (498, 0), (474, 2), (466, -8), (444, -8), (436, 2), (412, 0), (412, -34)]
-    ribbon(STEEL, [[(x, y, BEAM_Z(x) + d) for y, d in hat] for x in xs], g)
+    g = bent(STEEL, [[(x, y, BEAM_Z(x) + d) for y, d in hat] for x in xs], BEAM, True)
     for x in (-430, -250, 0, 250, 430):
         for s in (-1, 1):
             D.spot_welds(g, [V((x + s * 20, 455, BEAM_Z(x) - 7.6))], V((0, 0, 1)), 2.4, STEEL)
@@ -255,10 +272,9 @@ def front_bumper():
 
 
 def rear_bumper_():
-    g = Geo()
     back = lambda x: -2222 + 0.00022 * x * x
     hat = [(574, 32), (574, 2), (548, 0), (540, 9), (512, 9), (504, 0), (478, 2), (478, 32)]
-    ribbon(STEEL, [[(x, y, back(x) + d) for y, d in hat] for x in np.linspace(-545, 545, 32)], g)
+    g = bent(STEEL, [[(x, y, back(x) + d) for y, d in hat] for x in np.linspace(-545, 545, 32)], BEAM, False)
     for x in (-460, -230, 0, 230, 460):
         D.spot_welds(g, [V((x + s * 18, 526, back(x) + 8.6)) for s in (-1, 1)], V((0, 0, -1)), 2.4, STEEL)
     put('rear-bumper-beam', D.has(g, 'pressing', 'beads', 'spots', 'holes'), (0, 526, -2200), out=(0, 0, -0.3))

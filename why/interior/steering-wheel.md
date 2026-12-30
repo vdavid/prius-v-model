@@ -7,6 +7,8 @@ What's used most is where the thumbs are.
 ## The parts
 
 - `wheel-airbag`: the cushion for the driver's chest and head. The horn's switch is under it. (likely)
+- `wheel-airbag-bag`: the cushion itself, folded so that it opens toward the body first. (likely)
+- `wheel-airbag-inflator`: burns its tablets within some hundredths of a second, and fills the bag with their gas. (likely)
 - `wheel-spoke-switches`: carries the keys. (likely)
 - `wheel-key-round`, `wheel-key-upper`, `wheel-key-lower`: sound, phone, and display, without letting go. Different shapes, so the thumb knows them. (likely)
 - `wheel-rear-cover`: hides the spokes' back. (likely)

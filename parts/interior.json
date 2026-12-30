@@ -1175,6 +1175,30 @@
           }
         },
         {
+          "id": "knee-airbag-bag",
+          "name": "Folded bag of the knee airbag",
+          "kind": "sealed-units",
+          "parent": "knee-airbag",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in each airbag"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of the airbag, which this car has. The catalog has no number of its own for it"},
+          "nodes": ["knee-airbag-bag"],
+          "place": {"basis": "neighbor", "to": "knee-airbag", "why": "Inside it"},
+          "accuracy": "show",
+          "missing": ["Its size, wall, and weight: guessed from what such units usually are (blender/airbags.py)"]
+        },
+        {
+          "id": "knee-airbag-inflator",
+          "name": "Gas generator of the knee airbag",
+          "kind": "sealed-units",
+          "parent": "knee-airbag",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in each airbag"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of the airbag, which this car has. The catalog has no number of its own for it"},
+          "nodes": ["knee-airbag-inflator"],
+          "place": {"basis": "neighbor", "to": "knee-airbag", "why": "Inside it"},
+          "accuracy": "show",
+          "missing": ["Its size, wall, and weight: guessed from what such units usually are (blender/airbags.py)"]
+        },
+        {
           "id": "passenger-airbag",
           "name": "Passenger’s airbag",
           "kind": "sealed-units",
@@ -1193,6 +1217,30 @@
             "how": "Battery off, and wait 90 seconds. Then its bolts and its yellow plug.",
             "source": "catalog-drawings reasoning"
           }
+        },
+        {
+          "id": "passenger-airbag-bag",
+          "name": "Folded bag of the passenger’s airbag",
+          "kind": "sealed-units",
+          "parent": "passenger-airbag",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in each airbag"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of the airbag, which this car has. The catalog has no number of its own for it"},
+          "nodes": ["passenger-airbag-bag"],
+          "place": {"basis": "neighbor", "to": "passenger-airbag", "why": "Inside it"},
+          "accuracy": "show",
+          "missing": ["Its size, wall, and weight: guessed from what such units usually are (blender/airbags.py)"]
+        },
+        {
+          "id": "passenger-airbag-inflator",
+          "name": "Gas generator of the passenger’s airbag",
+          "kind": "sealed-units",
+          "parent": "passenger-airbag",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in each airbag"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of the airbag, which this car has. The catalog has no number of its own for it"},
+          "nodes": ["passenger-airbag-inflator"],
+          "place": {"basis": "neighbor", "to": "passenger-airbag", "why": "Inside it"},
+          "accuracy": "show",
+          "missing": ["Its size, wall, and weight: guessed from what such units usually are (blender/airbags.py)"]
         },
         {
           "id": "dash-under-cover-driver",
@@ -1305,6 +1353,30 @@
             "how": "Battery off, and wait 90 seconds. Loosen a screw behind each side cover, then pull it off, and take out its yellow plug.",
             "source": "catalog-drawings reasoning"
           }
+        },
+        {
+          "id": "wheel-airbag-bag",
+          "name": "Folded bag of the driver’s airbag",
+          "kind": "sealed-units",
+          "parent": "wheel-airbag",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in each airbag"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of the airbag, which this car has. The catalog has no number of its own for it"},
+          "nodes": ["wheel-airbag-bag"],
+          "place": {"basis": "neighbor", "to": "wheel-airbag", "why": "Inside it"},
+          "accuracy": "show",
+          "missing": ["Its size, wall, and weight: guessed from what such units usually are (blender/airbags.py)"]
+        },
+        {
+          "id": "wheel-airbag-inflator",
+          "name": "Gas generator of the driver’s airbag",
+          "kind": "sealed-units",
+          "parent": "wheel-airbag",
+          "quantity": {"value": 1, "source": "reasoning", "why": "One in each airbag"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of the airbag, which this car has. The catalog has no number of its own for it"},
+          "nodes": ["wheel-airbag-inflator"],
+          "place": {"basis": "neighbor", "to": "wheel-airbag", "why": "Inside it"},
+          "accuracy": "show",
+          "missing": ["Its size, wall, and weight: guessed from what such units usually are (blender/airbags.py)"]
         },
         {
           "id": "wheel-spoke-switches",
@@ -4856,6 +4928,30 @@
             "how": "Battery off, and wait 90 seconds. Then its bolts from the rear to the front, and its yellow plug.",
             "source": "catalog-drawings reasoning"
           }
+        },
+        {
+          "id": "curtain-airbag-bag",
+          "name": "Folded bag of the curtain airbag",
+          "kind": "sealed-units",
+          "parent": "curtain-airbag",
+          "quantity": {"value": 2, "source": "reasoning", "why": "One in each airbag"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of the airbag, which this car has. The catalog has no number of its own for it"},
+          "nodes": ["curtain-airbag-bag-left", "curtain-airbag-bag-right"],
+          "place": {"basis": "neighbor", "to": "curtain-airbag", "why": "Inside it"},
+          "accuracy": "show",
+          "missing": ["Its size, wall, and weight: guessed from what such units usually are (blender/airbags.py)"]
+        },
+        {
+          "id": "curtain-airbag-inflator",
+          "name": "Gas generator of the curtain airbag",
+          "kind": "sealed-units",
+          "parent": "curtain-airbag",
+          "quantity": {"value": 2, "source": "reasoning", "why": "One in each airbag"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of the airbag, which this car has. The catalog has no number of its own for it"},
+          "nodes": ["curtain-airbag-inflator-left", "curtain-airbag-inflator-right"],
+          "place": {"basis": "neighbor", "to": "curtain-airbag", "why": "Inside it"},
+          "accuracy": "show",
+          "missing": ["Its size, wall, and weight: guessed from what such units usually are (blender/airbags.py)"]
         },
         {
           "id": "inner-mirror-foot",

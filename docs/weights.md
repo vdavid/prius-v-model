@@ -4,61 +4,60 @@ Made by `node blender/weigh.mjs`, never by hand. Volume times density for what i
 
 ## The car
 
-- As drawn: **1337 kg**. The real one: 1,495 to 1,565 kg.
-- Best guess of what's modeled: **1244 kg, 81% of the car**. For that, parts have their published weight if there is one, what's drawn solid gets the usual wall of its material, and fluids are in. The rest isn't modeled, or its walls are thicker in the real car.
-- 251 kg of what's drawn are open sheets, whose wall we chose: ± 30%.
+- As drawn: **1273 kg**. The real one: 1,495 to 1,565 kg.
+- Best guess of what's modeled: **1241 kg, 81% of the car**. For that, parts have their published weight if there is one, what's drawn solid gets the usual wall of its material, and fluids are in. The rest isn't modeled, or its walls are thicker in the real car.
+- 250 kg of what's drawn are open sheets, whose wall we chose: ± 30%.
 
 ## The budget
 
 By system: published, computed, and what it should weigh. What each system of a 2010 Toyota Venza weighs (1,711 kg, taken apart by FEV for the EPA; the table is in inl-14-33863, p71 to 73, the bare body in lotus-venza-slides, p49). `like` scales it to this car: 0.88, as both cars' weights without their drives, unless `expect` has something better, in kg.
 
-- Bare body: frame, floor, roof, and sides: **119 kg**, of which 0.00 published and 119 computed. Should be 296 to 377. **Missing: about 218 kg**
-- Linings, carpets, and load floor: **33 kg**, of which 11 published and 22 computed. Should be 54 to 69. **Missing: about 29 kg**. Trim 65.2, sound and heat 4.5. With pads, airbags at the roof aren't in it
+- Bare body: frame, floor, roof, and sides: **119 kg**, of which 0.00 published and 119 computed. Should be 296 to 377. **Missing: about 218 kg**. This car's own frame parts by number, where the dealer says a weight, are 200 kg or so in 136 numbers, and that's without its floor pans, rear rails, sills, and quarter panels: front rails with their reinforcements 35, rails under the floor 13, wall to the engine 13, radiator support 16, center pillars 7, front pillars 7, inner quarter panels 14, inner roof sides 9, wheel houses 5, and cross members and roof bows 19. **Ours lacks the inner sheets and reinforcements**: one skin where the real one has two or three
+- Linings, carpets, and load floor: **24 kg**, of which 0.00 published and 24 computed. Should be 54 to 69. **Missing: about 37 kg**. Trim 65.2, sound and heat 4.5. With pads, airbags at the roof aren't in it
 - Hood, fenders, doors, and tailgate, without glass and linings: **134 kg**, of which 16 published and 118 computed. Should be 96 to 123. **Too much: about 25 kg**. Venza: 143 with its fenders, locks, and hinges, less 13.3 for linings and 5 for locks. This hood is aluminum
-- 12 V battery, wires, lamps, wipers, and small things: **53 kg**, of which 13 published and 40 computed. Should be 55 to 75. **Missing: about 12 kg**. Battery 13, wires 24, lamps 10, wipers and washers 6 in a Venza, steering wheel 3, and the brake booster
-- Dashboard, console, and computers: **30 kg**, of which 8.9 published and 21 computed. Should be 34 to 43. **Missing: about 8.3 kg**
+- 12 V battery, wires, lamps, wipers, and small things: **53 kg**, of which 14 published and 39 computed. Should be 55 to 75. **Missing: about 12 kg**. Battery 13, wires 24, lamps 10, wipers and washers 6 in a Venza, steering wheel 3, and the brake booster
+- Dashboard, console, and computers: **28 kg**, of which 6.2 published and 22 computed. Should be 34 to 43. **Missing: about 10 kg**
 - Exhaust: **17 kg**, of which 14 published and 2.7 computed. Should be 21 to 26. **Missing: about 6.3 kg**
+- Bumper beams, brackets, and seals outside: **32 kg**, of which 12 published and 20 computed. Should be 24 to 31. **Too much: about 5.0 kg**. Bumpers 17.9, trim outside 13.4
 - Covers below: **5.4 kg**, of which 1.4 published and 4.1 computed. Should be 6.0 to 12. **Missing: about 3.6 kg**. By eye
 - Cooling: **15 kg**, of which 11 published and 4.6 computed. Should be 11 to 14. **Too much: about 2.8 kg**
-- Bumper beams, brackets, and seals outside: **27 kg**, of which 4.6 published and 23 computed. Should be 24 to 31, fits. Bumpers 17.9, trim outside 13.4
 - Glass: **42 kg**, of which 2.4 published and 39 computed. Should be 37 to 47, fits
-- Seats: **106 kg**, of which 0.00 published and 106 computed. Should be 85 to 115, fits. Venza: 92.6 with five seats. This car has seven
+- Seats: **107 kg**, of which 0.00 published and 107 computed. Should be 85 to 115, fits. Venza: 92.6 with five seats. This car has seven
 - Climate: **25 kg**, of which 11 published and 14 computed. Should be 20 to 28, fits. Venza: 15.7 without its compressor and condenser, which weigh 5.6 and 2.5 here
 - Suspension, steering, subframe, rear axle, and drive shafts: **156 kg**, of which 106 published and 50 computed. Should be 144 to 183, fits. Venza: 24.2 steering, 43.7 subframes, 32.9 front, 23.6 rear, 42.9 struts, and 18.7 half shafts
 - Wheels, tires, and brakes: **163 kg**, of which 127 published and 36 computed. Should be 155 to 190, fits. Wheels and tires are published for this car: 74. Venza's brakes: 86.7
-- Engine with what's on it: **125 kg**, of which 117 published and 7.7 computed. Should be 105 to 130, fits. 97 for the engine by one website, and its mounts, air filter, and covers
+- Engine with what's on it: **126 kg**, of which 118 published and 7.8 computed. Should be 105 to 130, fits. 97 for the engine by one website, and its mounts, air filter, and covers
 - Transaxle: **83 kg**, of which 83 published and 0.00 computed. Should be 83 to 91, fits. 88 to 92 with 3 of fluid by Toyota and Weber
 - Hybrid battery and inverter: **49 kg**, of which 46 published and 3.2 computed. Should be 48 to 58, fits. Both are published
 - Fuel tank and lines: **13 kg**, of which 0.00 published and 13 computed. Should be 10 to 18, fits. Venza: 24.3 with a tank of steel. This one is plastic
 - Fluids: **50 kg**, of which 50 published and 0.00 computed. Should be 49 to 52, fits. Fuel, coolants, and oils, by their volumes
 
-Together 1244 kg, where the systems should have 1333 to 1682, and the car 1,495 to 1,565.
+Together 1241 kg, where the systems should have 1333 to 1682, and the car 1,495 to 1,565.
 
 By assembly, as drawn and as our best guess, in kg:
 
 - `fluids`: 0.00, 50
-- `outside-fittings`: 68, 26
-- `dashboard`: 45, 23
-- `front-seats`: 57, 40
+- `front-seats`: 58, 42
 - `engine-core`: 95, 83
-- `computers`: 15, 3.8
+- `computers`: 15, 4.7
 - `transaxle`: 92, 83
 - `middle-row`: 57, 48
 - `exhaust`: 24, 17
 - `rear-row`: 24, 17
 - `battery-12v`: 7.6, 14
 - `hybrid-battery`: 39, 33
+- `outside-fittings`: 26, 31
 - `body`: 77, 81
 - `bay-electrics-and-fluids`: 16, 12
 - `inverter`: 19, 15
-- `cabin-trim`: 14, 17
 - `doors`: 65, 62
-- `spark-plug-area`: 17, 14
+- `dashboard`: 23, 20
+- `cabin-trim`: 11, 8.7
+- `spark-plug-area`: 17, 15
 - `intake`: 7.4, 9.6
 - `cooling`: 17, 15
 - `glass`: 40, 42
 - `load-floor`: 17, 15
-- `steering-wheel`: 2.7, 1.5
 - `engine-mounts`: 14, 13
 - `climate-cabin`: 11, 10
 - `under-covers`: 4.8, 5.4
@@ -68,31 +67,31 @@ By assembly, as drawn and as our best guess, in kg:
 - `sensors`: 1.9, 1.6
 - `brake-lines`: 8.4, 8.1
 - `console`: 3.6, 3.3
-- `rear-wiper`: 1.4, 1.1
+- `steering-wheel`: 1.8, 1.5
 - `small-lamps`: 0.78, 0.52
 - `tailgate`: 16, 16
 - `steering-and-suspension`: 156, 156
 - `wiring`: 19, 19
+- `rear-wiper`: 1.4, 1.3
 - `floor-cable`: 3.5, 3.4
 - `fuel`: 13, 13
 - `climate-bay`: 12, 12
 - `lamps`: 4.4, 4.4
 - `engine-outside`: 2.0, 2.0
-- `oil`: 1.4, 1.4
+- `oil`: 1.5, 1.4
 - `washer-lines`: 0.37, 0.37
 - `battery-cooling`: 1.3, 1.3
 - `body-shell`: 94, 94
 - `door-labels`: 0.00, 0.00
 - `license-plates`: 1.0, 1.0
 
-## Off from a published weight: 68
+## Off from a published weight: 70
 
 By how much of the car it is. Shops may weigh the box too.
 
 **Too heavy: solid, or walls too thick**
 
 - `engine-core + oil + spark-plug-area + intake`: 118 kg, published 97 (motorreviewer.com). One website's number for the whole 2ZR family, without saying what's on it. Weak. **+21 kg**
-- `passenger-airbag`: 20 kg, published 3.6 (toyotapartsdeal). 73960-47090, another number of the same place. **+17 kg**
 - `motor-stator`: 21 kg, published 16 (ornl-2010-prius). Oak Ridge took a 2010 Prius's apart. **+5.3 kg**
 - `engine-mount-front`: 6.7 kg, published 1.5 (toyotapartsdeal, 12361-37150). **+5.2 kg**
 - `front-pipe`: 10 kg, published 5.5 to 5.7 (toyotapartsdeal). 17410-37550 and -37551, which this car's -37553 replaces. **+4.7 kg**
@@ -102,9 +101,9 @@ By how much of the car it is. Shops may weigh the box too.
 - `crankcase-lower`: 8.1 kg, published 6.4 (toyotapartsdeal, 11420-37010). **+1.7 kg**
 - `rear-damper`: 3.5 kg, published 2.8 to 2.9 (toyotapartsdeal). Each of 2. Two other numbers of this car family. **+1.2 kg**
 - `heater-core`: 2.1 kg, published 0.57 to 0.90 (febi mahle valeo). **+1.2 kg**
-- `knee-airbag`: 5.1 kg, published 3.7 to 4.0 (toyotapartsdeal). **+1.1 kg**
+- `head-cover`: 3.5 kg, published 2.5 (toyotapartsdeal, 11201-37040). **+1.1 kg**
+- `windshield-molding`: 1.4 kg, published 0.32 (toyotapartsdeal, 75533-47060). **+1.1 kg**
 - `tailgate-seal`: 2.1 kg, published 1.1 (toyotapartsdeal, 67881-47040). **+1.1 kg**
-- `head-cover`: 3.4 kg, published 2.5 (toyotapartsdeal, 11201-37040). **+0.99 kg**
 - `front-caliper`: 2.2 kg, published 1.7 (toyotapartsdeal, 47750-42091). Each of 2. **+0.96 kg**
 - `front-stabilizer-bar`: 4.5 kg, published 3.5 (toyotapartsdeal, 48811-12A40). **+0.95 kg**
 - `steering-intermediate-shaft`: 2.4 kg, published 1.4 (toyotapartsdeal, 45260-12761). **+0.93 kg**
@@ -113,6 +112,7 @@ By how much of the car it is. Shops may weigh the box too.
 - `tailgate-weight`: 1.3 kg, published 0.59 (toyotapartsdeal, 67372-47030). **+0.75 kg**
 - `tailgate-lining`: 1.6 kg, published 0.91 (toyotapartsdeal, 67750-47050-C0). **+0.67 kg**
 - `brake-fluid-tank`: 0.93 kg, published 0.27 (toyotapartsdeal, 47220-47080). **+0.66 kg**
+- `map-lamp`: 1.1 kg, published 0.45 (toyotapartsdeal, 81260-47230-B0). **+0.64 kg**
 - `front-wheel-liner`: 1.2 kg, published 0.95 (toyotapartsdeal, 53875-47061). Each of 2. **+0.58 kg**
 - `water-pump`: 2.3 kg, published 1.7 (febi). **+0.57 kg**
 - `radiator-fan-motor-1`: 1.5 kg, published 1.0 (toyotapartsdeal, 16363-37050). **+0.55 kg**
@@ -132,7 +132,7 @@ By how much of the car it is. Shops may weigh the box too.
 **Too light: something inside isn't drawn, or walls are too thin**
 
 - `battery-12v`: 6.6 kg, published 13 (ws-autoteile yuasa-s46b24r). **-6.1 kg**
-- `curtain-airbag`: 2.1 kg, published 5.1 to 5.4 (toyotapartsdeal). Each of 2. 62170-47040 and 62180-47040. **-6.1 kg**
+- `rocker-molding`: 2.1 kg, published 3.7 (toyotapartsdeal, 75850-47020-C1). Each of 2. **-3.2 kg**
 - `front-lower-panel`: 2.8 kg, published 5.8 (toyotapartsdeal, 53102-47180). **-3.0 kg**
 - `generator-stator`: 5.6 kg, published 8.6 (ornl-2010-prius). **-3.0 kg**
 - `wheel-cover`: 0.77 kg, published 1.4 (toyotapartsdeal). Each of 4. **-2.7 kg**
@@ -148,6 +148,7 @@ By how much of the car it is. Shops may weigh the box too.
 - `front-side-rail`: 0.52 kg, published 1.1 (toyotapartsdeal, 51108-12010). Each of 2. **-1.1 kg**
 - `front-beam-foot`: 0.57 kg, published 1.1 (toyotapartsdeal, 57013-47030). Each of 2. **-1.1 kg**
 - `blower-motor`: 0.33 kg, published 1.4 (febi blue-print). **-1.1 kg**
+- `passenger-airbag + passenger-airbag-bag + passenger-airbag-inflator`: 2.6 kg, published 3.6 (toyotapartsdeal, 73960-47090). 73960-47090, another number of the same place. **-1.0 kg**
 - `engine-mount-rear-bracket`: 0.58 kg, published 1.4 (toyotapartsdeal, 12321-37060). **-0.87 kg**
 - `engine-mount-right-bracket`: 0.74 kg, published 1.6 (toyotapartsdeal, 12315-37030). **-0.85 kg**
 - `engine-mount-left`: 0.83 kg, published 1.7 (toyotapartsdeal, 12372-37200). **-0.85 kg**
@@ -158,44 +159,58 @@ By how much of the car it is. Shops may weigh the box too.
 - `front-stabilizer-link`: 0.31 kg, published 0.63 (febest). Each of 2. **-0.62 kg**
 - `engine-mount-rear`: 0.92 kg, published 1.5 (toyotapartsdeal, 12371-37260). **-0.58 kg**
 - `glove-door-lower`: 0.84 kg, published 1.4 (toyotapartsdeal, 55550-47121-C0). **-0.57 kg**
+- `wiper-motor`: 0.98 kg, published 1.5 (toyotapartsdeal, 85110-47220). **-0.56 kg**
 - `engine-mount-left-bracket`: 0.50 kg, published 1.0 (toyotapartsdeal, 12325-37070). **-0.54 kg**
 - `air-box-case`: 0.48 kg, published 1.0 (toyotapartsdeal, 17701-37170). **-0.52 kg**
 - `rear-axle-bushing`: 0.58 kg, published 0.78 (febest). Each of 2. **-0.40 kg**
 - `brake-pump-bracket`: 0.73 kg, published 1.0 (toyotapartsdeal, 44590-47050). **-0.31 kg**
 
-## A shop and we are far apart: 25
+## A shop and we are far apart: 38
 
 More than 2.5 times. A shop is plainly wrong now and then, so these prove nothing yet. Compare with a photo or another shop, then put the right one into `published` or fix the part.
 
+- `curtain-airbag + curtain-airbag-bag + curtain-airbag-inflator`: 1.1 kg, published 5.1 to 5.4 (toyotapartsdeal, 62180-47040). Each of 2. In a box of 2 m, likely most of it. 62170-47040 and 62180-47040
 - `radiator-support-side`: 0.05 kg, published 3.4 (toyotapartsdeal, 53213-47040). Each of 2
 - `radiator-fan-1`: 0.23 kg, published 6.2 (toyotapartsdeal, 16361-37010)
 - `parking-motor`: 0.30 kg, published 6.2 (toyotapartsdeal, 35580-47030)
 - `radiator-fan-motor-2`: 1.5 kg, published 6.6 (toyotapartsdeal, 16363-37020)
 - `front-bumper-tray`: 0.53 kg, published 5.6 (toyotapartsdeal, 52618-47060)
+- `fuel-tank-shield-clip`: 0.00 kg, published 1.1 (toyotapartsdeal, 77512-35140). Each of 4
+- `rear-door-wire`: 0.16 kg, published 2.1 (toyotapartsdeal, 82153-47350). Each of 2
+- `dash-wire-top`: 0.25 kg, published 3.9 (toyotapartsdeal, 82142-47300)
 - `timing-cover`: 4.5 kg, published 1.1 (toyotapartsdeal, 11310-37062)
 - `dash-lower-frame`: 1.2 kg, published 4.6 (toyotapartsdeal, 55303-47060-C1)
+- `tail-lamp-guide-lower`: 0.00 kg, published 1.3 (toyotapartsdeal, 81496-52020). Each of 2
+- `knee-airbag + knee-airbag-bag + knee-airbag-inflator`: 1.2 kg, published 3.7 to 4.0 (toyotapartsdeal, 73900-47040)
+- `tail-lamp-guide-upper`: 0.00 kg, published 1.1 (toyotapartsdeal, 81496-21010). Each of 2
 - `front-door-opening-seal`: 0.52 kg, published 1.6 (toyotapartsdeal, 62312-47040-C0). Each of 2
+- `front-door-courtesy-lamp`: 0.04 kg, published 1.1 (toyotapartsdeal, 81230-30200). Each of 2
 - `tailgate-lining-lid`: 0.02 kg, published 1.0 (toyotapartsdeal, 67847-47020-C0). Each of 2
 - `front-air-duct`: 0.07 kg, published 1.1 (toyotapartsdeal, 52821-47020). Each of 2
+- `tailgate-wire`: 0.54 kg, published 2.3 (toyotapartsdeal, 82184-47440)
+- `rear-lower-panel`: 1.0 kg, published 2.8 (toyotapartsdeal, 76891-47040)
 - `oil-filter-bracket`: 0.77 kg, published 2.5 (toyotapartsdeal, 15609-37060)
 - `jack`: 0.87 kg, published 2.5 (toyotapartsdeal, 09111-50080)
+- `park-switch`: 0.01 kg, published 1.4 (toyotapartsdeal, 84718-47041)
 - `front-pipe-shield`: 0.19 kg, published 1.5 (toyotapartsdeal, 17055-37010)
 - `dash-brace-cowl`: 0.03 kg, published 1.3 (toyotapartsdeal, 55343-47030)
 - `glove-box-upper`: 0.25 kg, published 1.4 (toyotapartsdeal, 55440-47020-C0)
 - `front-air-frame`: 0.48 kg, published 1.6 (toyotapartsdeal, 53113-47060)
 - `parking-brake-pedal-bracket`: 0.65 kg, published 1.6 (toyotapartsdeal, 46200-47120)
 - `deck-side-box`: 0.12 kg, published 1.1 (toyotapartsdeal, 64995-47010)
-- `air-hose-elbow`: 0.15 kg, published 1.0 (toyotapartsdeal, 17881-37120)
+- `air-hose-elbow`: 0.13 kg, published 1.0 (toyotapartsdeal, 17881-37120)
 - `parking-brake-cable-rear-right`: 0.16 kg, published 1.0 (toyotapartsdeal, 46420-47090)
 - `towing-eyelet`: 0.12 kg, published 1.0 (toyotapartsdeal, 51961-47020)
 - `radiator-fan-2`: 0.25 kg, published 1.0 (toyotapartsdeal, 16361-37020)
 - `wheel-nut-wrench`: 0.33 kg, published 1.1 (toyotapartsdeal, 09150-40010)
 - `exhaust-manifold-shield-upper`: 0.36 kg, published 1.1 (toyotapartsdeal, 17167-37080)
 - `parking-brake-cable-rear-left`: 0.35 kg, published 1.0 (toyotapartsdeal, 46430-47090)
+- `tailgate-garnish`: 0.36 kg, published 1.0 (toyotapartsdeal, 76801-47140-C0)
+- `accelerator-body`: 0.40 kg, published 1.0 (toyotapartsdeal, 78110-47100)
 
-## Within 20% of a published weight: 39 of 132
+## Within 20% of a published weight: 41 of 149
 
-25% for a shop's, since it has the box in it. 312 more are lighter than a shop's weight under 1 kg, which is mostly box and says no more.
+25% for a shop's, since it has the box in it. 500 more are lighter than a shop's weight under 1 kg, which is mostly box and says no more.
 
 - `tire`: 9.0 kg, published 9.1 to 9.8 (tiresize-t005 check24-t005). Each of 4. Bridgestone Turanza T005 205/60R16 92H: 20 lb, and 9.823 kg
 - `tail-pipe`: 5.3 kg, published 5.5 (toyotapartsdeal)
@@ -229,6 +244,7 @@ More than 2.5 times. A shop is plainly wrong now and then, so these prove nothin
 - `drive-shaft-left-inner-joint`: 2.1 kg, published 2.2 (toyotapartsdeal, 43040-47030)
 - `drive-shaft-left-outer-joint`: 2.0 kg, published 2.1 (toyotapartsdeal, 43470-80406)
 - `drive-shaft-right-inner-joint`: 2.1 kg, published 2.1 (toyotapartsdeal, 43040-47010)
+- `junction-block`: 1.2 kg, published 1.2 (toyotapartsdeal, 82730-47550)
 - `coolant-tank`: 1.6 kg, published 1.4 (toyotapartsdeal, 16480-28080)
 - `flywheel`: 4.6 kg, published 5.8 (toyotapartsdeal, 13451-37080)
 - `camshaft-exhaust`: 2.4 kg, published 2.2 (toyotapartsdeal, 13502-37080)
@@ -236,14 +252,12 @@ More than 2.5 times. A shop is plainly wrong now and then, so these prove nothin
 - `egr-cooler`: 1.6 kg, published 2.1 (toyotapartsdeal, 25601-37010)
 - `front-subframe`: 23 kg, published 21 (toyotapartsdeal, 51201-12442)
 - `front-crossmember`: 8.5 kg, published 8.9 (toyotapartsdeal, 57104-47020)
+- `rear-wiper-motor`: 1.2 kg, published 1.1 (toyotapartsdeal, 85130-47080)
 
-## Drawn solid: 81 parts
+## Drawn solid: 75 parts
 
 Closed bodies with a wall that nobody makes of that material. In brackets: what it would weigh with the usual wall. Some are blocks on purpose, since nobody opens them (motors, computers). Those need a comment and no change.
 
-- `front-bumper-beam` (outside-fittings): 24 kg (1.8), 21 mm thick on average, steel-galvanized
-- `rear-bumper-beam` (outside-fittings): 23 kg (1.8), 20 mm thick on average, steel-galvanized
-- `passenger-airbag` (dashboard): 20 kg (1.9), 21 mm thick on average, steel-galvanized. Also above
 - `transaxle-housing` (transaxle): 18 kg (8.3), 15 mm thick on average, aluminum-cast
 - `cylinder-block` (engine-core): 22 kg (13), 10 mm thick on average, aluminum-cast. Also above
 - `steering-computer` (computers): 7.8 kg (1.2), 14 mm thick on average, steel-galvanized
@@ -256,7 +270,6 @@ Closed bodies with a wall that nobody makes of that material. In brackets: what 
 - `front-seat-left` (front-seats): 5.8 kg (1.6), 13 mm thick on average, paint-black
 - `front-seat-right` (front-seats): 5.8 kg (1.6), 13 mm thick on average, paint-black
 - `brake-booster` (bay-electrics-and-fluids): 6.4 kg (2.5), 17 mm thick on average, aluminum-cast
-- `knee-airbag` (dashboard): 5.1 kg (1.2), 6 mm thick on average, steel-galvanized. Also above
 - `crankcase-lower` (engine-core): 8.1 kg (4.3), 13 mm thick on average, aluminum-cast. Also above
 - `brake-pump` (brake-lines): 4.7 kg (0.90), 21 mm thick on average, paint-black
 - `front-strut` (steering-and-suspension): 5.8 kg (2.9), 6 mm thick on average, paint-black. Also above
@@ -265,8 +278,8 @@ Closed bodies with a wall that nobody makes of that material. In brackets: what 
 - `compressor` (climate-bay): 4.6 kg (2.1), 13 mm thick on average, aluminum-cast
 - `rear-damper` (steering-and-suspension): 3.2 kg (0.77), 15 mm thick on average, paint-black. Also above
 - `rear-damper@right` (steering-and-suspension): 3.2 kg (0.77), 15 mm thick on average, paint-black. Also above
-- `front-seat-left-cushion` (front-seats): 6.1 kg (3.9), 45 mm thick on average, paint-black
-- `front-seat-right-cushion` (front-seats): 6.1 kg (3.9), 45 mm thick on average, paint-black
+- `front-seat-left-cushion` (front-seats): 6.8 kg (4.5), 58 mm thick on average, leather-black
+- `front-seat-right-cushion` (front-seats): 6.8 kg (4.5), 58 mm thick on average, leather-black
 - `middle-seat-center` (middle-row): 6.4 kg (4.3), 49 mm thick on average, paint-black
 - `middle-seat-right` (middle-row): 6.6 kg (4.5), 51 mm thick on average, paint-black
 - `middle-seat-left` (middle-row): 6.6 kg (4.5), 51 mm thick on average, paint-black
@@ -274,18 +287,15 @@ Closed bodies with a wall that nobody makes of that material. In brackets: what 
 - `windshield-camera` (cabin-trim): 1.9 kg (0.28), 30 mm thick on average, plastic-black
 - `radiator-fan-motor-2` (cooling): 1.5 kg (0.16), 14 mm thick on average, steel-galvanized
 - `radiator-fan-motor-1` (cooling): 1.5 kg (0.16), 14 mm thick on average, steel-galvanized. Also above
-- `curtain-airbag-left` (cabin-trim): 2.1 kg (0.80), 10 mm thick on average, steel-galvanized. Also above
-- `curtain-airbag-right` (cabin-trim): 2.1 kg (0.80), 10 mm thick on average, steel-galvanized. Also above
 - `front-seat-left-back-frame` (front-seats): 3.6 kg (2.4), 5 mm thick on average, paint-black
 - `front-seat-right-back-frame` (front-seats): 3.6 kg (2.4), 5 mm thick on average, paint-black
 - `wiper-link-frame` (spark-plug-area): 2.0 kg (0.77), 7 mm thick on average, steel-galvanized. Also above
 - `dash-meter` (dashboard): 1.3 kg (0.31), 14 mm thick on average, plastic-black
 - `junction-block` (computers): 1.2 kg (0.26), 19 mm thick on average, plastic-gray
 - `steering-column` (steering-and-suspension): 2.8 kg (1.9), 8 mm thick on average, aluminum-cast
-- `wheel-airbag` (steering-wheel): 1.6 kg (0.66), 14 mm thick on average, steel-galvanized
 - `tire-repair-compressor` (load-floor): 1.1 kg (0.17), 25 mm thick on average, plastic-black
 - `front-lower-grille` (body): 1.9 kg (1.1), 10 mm thick on average, plastic-black-grained. Also above
-- `map-lamp` (cabin-trim): 1.1 kg (0.29), 15 mm thick on average, plastic-trim-gray
+- `map-lamp` (cabin-trim): 1.1 kg (0.29), 15 mm thick on average, plastic-trim-gray. Also above
 - `hybrid-computer` (computers): 1.1 kg (0.29), 18 mm thick on average, plastic-black
 - `driving-support-computer` (computers): 0.84 kg (0.25), 16 mm thick on average, plastic-black
 - `middle-seat-right-hinge-cover` (middle-row): 1.1 kg (0.55), 10 mm thick on average, plastic-black-grained
@@ -301,3 +311,10 @@ Closed bodies with a wall that nobody makes of that material. In brackets: what 
 - `motor-cable` (inverter): 1.3 kg (1.00), 5 mm thick on average, aluminum-cast. Also above
 - `tire-sealant` (load-floor): 0.39 kg (0.08), 22 mm thick on average, plastic-white
 - `dash-lower-frame` (dashboard): 1.2 kg (0.95), 5 mm thick on average, plastic-black-grained
+- `egr-valve` (intake): 0.64 kg (0.37), 11 mm thick on average, aluminum-cast. Also above
+- `console-lid` (console): 0.55 kg (0.28), 9 mm thick on average, plastic-black-grained
+- `rear-wiper-motor` (rear-wiper): 0.99 kg (0.72), 12 mm thick on average, steel-zinc-plated
+- `accelerator-body` (pedals): 0.40 kg (0.17), 9 mm thick on average, plastic-black
+- `transmission-computer` (computers): 0.36 kg (0.13), 12 mm thick on average, plastic-black
+- `climate-computer` (climate-cabin): 0.31 kg (0.09), 14 mm thick on average, plastic-black
+- `front-seat-left-airbag` (front-seats): 0.30 kg (0.09), 15 mm thick on average, plastic-black

@@ -16,6 +16,7 @@ from kit import inside, shrink  # noqa: E402
 from seats import C, bar, bolts, moving  # noqa: E402
 from cabin import *  # noqa: E402, F403
 from cabin import more  # noqa: E402
+import airbags  # noqa: E402
 
 ROOT = 'dashboard'
 SOFT, BLACK, GLOSS, SILVER, GRAIN = 'plastic-soft-black', 'plastic-black', 'plastic-black-gloss', 'plastic-silver', 'plastic-black-grained'
@@ -47,7 +48,7 @@ def pressed(geo, mat, outline, place, **how):
 
 
 # What clips, screws, or slides into its neighbor.
-MEANT = [('look-shift-lever', 'shift-'), ('dash-climate-dial-ring', 'dash-climate-panel'), ('dash-climate-dial-ring', 'look-dash-climate-dial'), ('dash-pad', 'dash-sun-sensor'), ('dash-pad', 'dash-speaker-lid'), ('dash-beam', 'dash-beam-bolt'),
+MEANT = [('passenger-airbag', 'passenger-airbag-'), ('passenger-airbag-bag', 'passenger-airbag-inflator'), ('knee-airbag', 'knee-airbag-'), ('look-shift-lever', 'shift-'), ('dash-climate-dial-ring', 'dash-climate-panel'), ('dash-climate-dial-ring', 'look-dash-climate-dial'), ('dash-pad', 'dash-sun-sensor'), ('dash-pad', 'dash-speaker-lid'), ('dash-beam', 'dash-beam-bolt'),
          ('dash-meter', 'dash-meter-hood'), ('dash-meter-shelf', 'dash-'), ('dash-lower-frame', 'dash-'), ('dash-switch-panel', 'look-'), ('dash-radio', 'dash-radio-bracket'), ('dash-low-center', 'dash-'), ('dash-low-center', 'seat-heater-switch')]
 
 
@@ -665,11 +666,15 @@ def driver_side():
         node(f'dash-driver-{"switch" if label else "blank"}-{k % 2 + 1}', ROOT, at.translation, more.has(geo, 'molding'), out=[0.08, -0.05, -0.28])
     outline = [(446, 840), (140, 840), (136, 780), (148, 700), (152, 622), (464, 622), (462, 700), (450, 780)]
     geo = panel(Geo(), FACE, GRAIN, outline, [([(420, 796), (172, 796), (164, 712), (440, 712)], -3, 10, 14)], [[(x, 824), (x - 2.4, 824), (x - 2.4, 806), (x, 806)] for x in range(162, 186, 5)], 3.5, 4, part=SEAM, corner=14, clips=4, letters='>TPO<')
-    here = more.facing(C(296, 752, 734), C(0, 0.1, 1), C(1, 0, 0))
-    more.housing(geo, here, fillet([(-120, -40), (120, -40), (120, 40), (-120, 40)], 6), -14, 16, STEEL, 5, 10, 2, [(-126, 0), (126, 0)], 6, (0, 0), 3, '', STEEL)
-    more.plug(geo, here @ Vector((90, 0, 16)), here.to_3x3() @ Vector((0, 0, 1)), here.to_3x3() @ Vector((0, 1, 0)), 20, 12, 18, 'plastic-yellow', 2)
-    more.label(geo, here @ Matrix.Translation((-40, 0, 16.2)), 'unread-warning')
+    # A flat steel can behind it, open toward the knees: the gas generator lies along its upper edge, and the bag below that.
+    here = more.facing(C(296, 752, 734), C(0, -0.1, -1), C(-1, 0, 0))
+    airbags.can(rect(-120, 120, -40, 40, 6), -16, 14, here, 1.2, 10, [(-126, 0), (126, 0)], geo=geo)
+    more.label(geo, here @ Matrix.Translation((40, 0, -16.2)) @ Matrix.Rotation(math.pi, 4, 'Y'), 'unread-warning')
     node('knee-airbag', ROOT, C(306, 766, 710), more.has(geo), out=[0, -0.05, -0.26])
+    node('knee-airbag-bag', 'knee-airbag', C(296, 740, 734), airbags.folded(rect(-112, 112, -37, 8, 5), -14, 13, here, 4.5))
+    geo = airbags.tube_generator(13, 190, here @ Matrix.Translation((-110, 24, 0)) @ Matrix.Rotation(math.pi / 2, 4, 'Y'), 2.5)
+    more.plug(geo, here @ Vector((82, 24, 0)), here.to_3x3() @ Vector((1, 0, 0)), here.to_3x3() @ Vector((0, 0, 1)), 14, 10, 14, 'plastic-yellow', 2)
+    node('knee-airbag-inflator', 'knee-airbag', C(296, 776, 734), geo)
     # What closes the driver's end strip below the vent, where cars with a head-up display have its switches.
     face = [(617, 923), (704, 923), (709, 897), (621, 893)]
     geo = panel(Geo(), FACE, GRAIN, face, (), (), 2.5, 1.5, part=SEAM, corner=3, clips=2, letters='>ABS<')
@@ -771,15 +776,20 @@ def feet():
 
 
 def passenger_airbag():
-    """In front of the upper box, under the pad: a steel can with the folded bag and its round gas generator, on two feet."""
-    geo = Geo()
-    here = more.facing(C(-400, 1000, 905), C(0, -0.8, -0.0) if False else C(0, -1, 0), C(1, 0, 0))
-    more.housing(geo, here, fillet([(-140, -62), (140, -62), (140, 62), (-140, 62)], 10), -28, 44, STEEL, 5, 10, 2, [(-146, -40), (146, -40), (146, 40), (-146, 40)], 8, (0, 0), 3, '', STEEL)
-    lathe(geo, 'aluminum-machined', [(40, 42), (40, 52), (36, 58), (12, 60), (0.1, 60)], here, 40)
-    more.plug(geo, here @ Vector((0, 0, 60)), here.to_3x3() @ Vector((0, 0, 1)), here.to_3x3() @ Vector((0, 1, 0)), 20, 14, 16, 'plastic-yellow', 2)
-    more.body(geo, 'plastic-white', here @ Matrix.Rotation(math.pi, 4, 'Y'), rect(-130, 130, -52, 52, 14), 26, 46, 8)
-    more.label(geo, here @ Matrix.Translation((90, 0, 44.2)), 'unread-warning', 66)
+    """In front of the upper box, under the pad: a steel can on two feet, with the folded bag above its round gas generator."""
+    here = more.facing(C(-400, 1000, 905), C(0, 1, 0), C(1, 0, 0))
+    room = fillet([(-140, -62), (140, -62), (140, 62), (-140, 62)], 10)
+    geo = airbags.can(room, -44, 28, here, 1.5, 10, [(-146, -40), (146, -40), (146, 40), (-146, 40)])
+    more.label(geo, here @ Matrix.Translation((90, 0, -44.2)) @ Matrix.Rotation(math.pi, 4, 'Y'), 'unread-warning', 66)
+    # The feet that carry it on the dashboard's beam.
+    for s in (-1, 1):
+        slab(geo, STEEL, fillet([(-20, -30), (20, -30), (20, 30), (-20, 30)], 5), 2, here @ Matrix.Translation((s * 100, -63.5, -20)) @ Matrix.Rotation(math.pi / 2, 4, 'X'), [circle(0, -18, 4, 12)])
     node('passenger-airbag', ROOT, C(-400, 1000, 905), more.has(geo), out=[-0.05, 0.2, 0.1])
+    # 120 l or so take 2.3 m² of cloth.
+    node('passenger-airbag-bag', 'passenger-airbag', C(-400, 1014, 905), airbags.folded(airbags.inward(room, 4), 0, 27, here, 4.5))
+    geo = airbags.generator(46, -56, -4, here, 2.5, 7)
+    more.plug(geo, here @ Vector((0, 0, -56)), here.to_3x3() @ Vector((0, 0, -1)), here.to_3x3() @ Vector((0, 1, 0)), 20, 14, 16, 'plastic-yellow', 2)
+    node('passenger-airbag-inflator', 'passenger-airbag', C(-400, 970, 905), geo)
 
 
 def lower_frame():
