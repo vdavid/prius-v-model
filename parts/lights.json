@@ -351,11 +351,18 @@
           "nodes": ["tail-lamp-red-cover-left", "tail-lamp-red-cover-right"],
           "place": {"basis": "photo", "why": "assemblies/lamps/CLAUDE.md"},
           "accuracy": "shaped",
-          "missing": ["Its depth: ± 25 mm"]
+          "missing": ["Its depth: ± 25 mm"],
+          "removal": {
+            "undo": ["tail-lamp-nut"],
+            "after": ["tail-bulb-board"],
+            "out": [0.02, 0, -0.15],
+            "how": "Open the lid in the boot's side wall, turn both sockets out, undo three nuts, and pull the lamp straight to the rear: two pins at its front edge snap out of the body.",
+            "source": "catalog-drawings used-lamps"
+          }
         },
         {
           "id": "tail-lamp-clear-field",
-          "name": "The clear lower field of the tail lamp",
+          "name": "Window of the rear turn signal",
           "kind": "lamps",
           "parent": "tail-lamp",
           "quantity": {"value": 2, "source": "body-photos"},
@@ -365,15 +372,70 @@
           "accuracy": "shaped"
         },
         {
+          "id": "tail-lamp-corner",
+          "name": "The clear corner of the tail lamp, with its red reflector",
+          "kind": "lamps",
+          "parent": "tail-lamp",
+          "quantity": {"value": 2, "source": "body-photos"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "nodes": ["tail-lamp-corner-cover-left", "tail-lamp-corner-cover-right"],
+          "place": {"basis": "photo", "why": "assemblies/lamps/CLAUDE.md"},
+          "accuracy": "shaped"
+        },
+        {
           "id": "tail-lamp-inside",
-          "name": "What’s behind the tail lamp’s cover",
+          "name": "Chrome frame and light bars of the tail lamp",
           "kind": "lamps",
           "parent": "tail-lamp",
           "quantity": {"value": 2, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
           "nodes": ["tail-lamp-inside-left", "tail-lamp-inside-right"],
           "place": {"basis": "photo", "why": "assemblies/lamps/CLAUDE.md"},
-          "accuracy": "show"
+          "accuracy": "rough",
+          "missing": ["Its depth behind the cover, by eye"]
+        },
+        {
+          "id": "tail-lamp-housing",
+          "name": "Housing of the tail lamp",
+          "kind": "lamps",
+          "parent": "tail-lamp",
+          "quantity": {"value": 2, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "It's inside of a part that the catalog fits to this version"},
+          "nodes": ["tail-lamp-housing-left", "tail-lamp-housing-right"],
+          "place": {
+            "basis": "photo",
+            "why": "assemblies/lamps/CLAUDE.md, \"Tail lamps\": how far along the lamp is off a photo of a used one, and how deep is by the body around it"
+          },
+          "accuracy": "rough",
+          "missing": ["Depth and the rest of its back, by eye: the photo is of the lamp before the facelift, ± 15", "Its screws and small towers"]
+        },
+        {
+          "id": "tail-lamp-bowl",
+          "name": "Bowls in front of the tail lamp’s two bulbs",
+          "kind": "lamps",
+          "parent": "tail-lamp",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One piece in each lamp, with both bowls"},
+          "applies": {"value": "yes", "source": "catalog", "why": "It's inside of a part that the catalog fits to this version"},
+          "nodes": ["tail-lamp-bowl-left", "tail-lamp-bowl-right"],
+          "place": {"basis": "neighbor", "to": "tail-lamp-housing", "why": "From the field's edge down to the bulb's hole"},
+          "accuracy": "rough",
+          "missing": ["The shape of its mirrors: only what one sees through the cover"]
+        },
+        {
+          "id": "tail-lamp-leds",
+          "name": "LED boards of the tail and stop light",
+          "kind": "electronics",
+          "parent": "tail-lamp",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Three strips in each lamp, on one lead"},
+          "applies": {
+            "value": "yes",
+            "source": "catalog body-photos",
+            "why": "The catalog has bulbs for turn, fog, and reversing only, and the drawing's middle plug leads into the lamp"
+          },
+          "nodes": ["tail-lamp-leds-left", "tail-lamp-leds-right"],
+          "place": {"basis": "neighbor", "to": "tail-lamp-inside", "why": "Behind the light bars"},
+          "accuracy": "show",
+          "missing": ["How many LEDs, and where their driver sits"]
         },
         {
           "id": "rear-fog-lamp",
@@ -390,7 +452,7 @@
           "id": "reversing-lamp",
           "name": "Reversing lamp, on the right only",
           "kind": "lamps",
-          "parent": "tail-lamp",
+          "parent": "rear-lights",
           "quantity": {"value": 1, "source": "body-photos"},
           "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
           "nodes": ["reversing-lamp"],
@@ -439,59 +501,68 @@
         },
         {
           "id": "tail-bulb-board",
-          "name": "Board with the tail lamp’s sockets and plug",
+          "name": "Lead with the tail lamp’s two sockets and its plug",
           "kind": "lamps",
-          "parent": "rear-lights",
+          "parent": "tail-lamp",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "81555-47251", "source": "catalog"},
           "catalog_groups": ["81555", "81565"],
-          "place": {"basis": "room"},
+          "place": {"basis": "neighbor", "to": "tail-lamp-housing", "why": "Both sockets are locked in its holes"},
           "accuracy": "rough",
           "nodes": ["tail-bulb-board-left", "tail-bulb-board-right"],
-          "missing": ["No photo of this number: drawn as its kind looks", "Its place: behind the lamp by the drawing, where there’s room. ± 60"]
+          "missing": ["No photo of this number: sockets as in a photo of the lamp before the facelift", "The lead's way"],
+          "removal": {
+            "after": ["lamp-service-lid"],
+            "out": [0, 0, 0.1],
+            "how": "Through the lid in the boot's wall: turn each socket by an eighth and pull it out, with its bulb.",
+            "source": "used-lamps"
+          }
         },
         {
           "id": "tail-bulb-seal",
-          "name": "Seal between that board and the lamp",
+          "name": "Seal between the tail lamp and the body",
           "kind": "seals-and-gaskets",
-          "parent": "rear-lights",
+          "parent": "tail-lamp",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "81552-47250", "source": "catalog"},
           "catalog_groups": ["81552A", "81562A"],
-          "place": {"basis": "room", "why": "assemblies/small-lamps/CLAUDE.md"},
+          "place": {"basis": "neighbor", "to": "tail-lamp-housing", "why": "Glued to its flat back, around both sockets"},
           "accuracy": "rough",
           "nodes": ["tail-bulb-seal-left", "tail-bulb-seal-right"],
-          "missing": ["Its shape follows the board as drawn"]
+          "missing": ["Its outline within 10 mm, off a photo and the drawing"],
+          "removal": {"after": ["tail-lamp"], "out": [0, 0, 0.05], "how": "It's glued on, and new each time.", "source": "catalog-drawings"}
         },
         {
           "id": "tail-bulb-turn",
           "name": "Bulb of the rear turn signal, 21 W",
           "kind": "glass",
-          "parent": "rear-lights",
+          "parent": "tail-bulb-board",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90981-15011", "source": "catalog"},
           "catalog_groups": ["81550L"],
-          "place": {"basis": "room", "why": "assemblies/small-lamps/CLAUDE.md"},
+          "place": {"basis": "neighbor", "to": "tail-bulb-board", "why": "In its upper socket, in the middle of the field that it lights"},
           "accuracy": "rough",
           "nodes": ["tail-bulb-turn-left", "tail-bulb-turn-right"],
-          "missing": ["Its size: the usual one of its kind, by the watts in the catalog"]
+          "missing": ["Its size: the usual one of its kind, by the watts in the catalog"],
+          "removal": {"after": ["tail-bulb-board"], "out": [0, 0, 0.08], "how": "Pull it straight out of its socket.", "source": "used-lamps"}
         },
         {
           "id": "tail-bulb-fog",
           "name": "Bulb of the rear fog lamp, 21 W, left",
           "kind": "glass",
-          "parent": "rear-lights",
+          "parent": "tail-bulb-board",
           "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90981-13043", "source": "catalog"},
           "catalog_groups": ["81550Q"],
-          "place": {"basis": "room", "why": "assemblies/small-lamps/CLAUDE.md"},
+          "place": {"basis": "neighbor", "to": "tail-bulb-board", "why": "In its lower socket, in the middle of the field that it lights"},
           "accuracy": "rough",
           "nodes": ["tail-bulb-fog"],
-          "missing": ["Its size: the usual one of its kind, by the watts in the catalog"]
+          "missing": ["Its size: the usual one of its kind, by the watts in the catalog"],
+          "removal": {"after": ["tail-bulb-board"], "out": [0, 0, 0.08], "how": "Pull it straight out of its socket.", "source": "used-lamps"}
         },
         {
           "id": "tail-bulb-reverse",
@@ -502,52 +573,70 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90981-13043", "source": "catalog"},
           "catalog_groups": ["81550N"],
-          "place": {"basis": "room", "why": "assemblies/small-lamps/CLAUDE.md"},
+          "place": {"basis": "neighbor", "to": "tail-bulb-board", "why": "In its lower socket, in the middle of the field that it lights"},
           "accuracy": "rough",
           "nodes": ["tail-bulb-reverse"],
-          "missing": ["Its size: the usual one of its kind, by the watts in the catalog"]
+          "missing": ["Its size: the usual one of its kind, by the watts in the catalog"],
+          "removal": {"after": ["tail-bulb-board"], "out": [0, 0, 0.08], "how": "Pull it straight out of its socket.", "source": "used-lamps"}
         },
         {
           "id": "tail-lamp-stud-seal",
           "name": "Foam rings on the tail lamp’s studs",
           "kind": "seals-and-gaskets",
-          "parent": "rear-lights",
+          "parent": "tail-lamp",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "81554-47110", "source": "catalog"},
           "catalog_groups": ["81554", "81564"],
-          "place": {"basis": "room", "why": "assemblies/small-lamps/CLAUDE.md"},
+          "place": {"basis": "neighbor", "to": "tail-lamp-housing", "why": "On its studs"},
           "accuracy": "rough",
           "nodes": ["tail-lamp-stud-seal-left", "tail-lamp-stud-seal-right"],
-          "missing": ["Its size, and where the studs are"]
+          "missing": ["Its size, by eye"],
+          "removal": {"after": ["tail-lamp"], "out": [0, 0, 0.04], "how": "Pull them off the studs. New each time.", "source": "catalog-drawings"}
+        },
+        {
+          "id": "tail-lamp-nut",
+          "name": "Nuts that hold a tail lamp",
+          "kind": "fasteners",
+          "parent": "tail-lamp",
+          "quantity": {"value": 6, "source": "catalog-drawings", "why": "The drawing says 4 and 2 for both sides: two on the studs with rings, and one through the seal's corner"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90179-05011", "source": "catalog"},
+          "nodes": ["tail-lamp-nut-1-left", "tail-lamp-nut-2-left", "tail-lamp-nut-3-left", "tail-lamp-nut-1-right", "tail-lamp-nut-2-right", "tail-lamp-nut-3-right"],
+          "place": {"basis": "neighbor", "to": "tail-lamp-housing", "why": "On its studs"},
+          "accuracy": "rough",
+          "removal": {"after": ["tail-bulb-board"], "out": [0, 0, 0.1], "how": "From inside the boot. An 8 mm socket is a guess.", "source": "catalog-drawings"},
+          "missing": ["Its sizes: M5 by its number, the rest as usual"]
         },
         {
           "id": "tail-lamp-guide-upper",
           "name": "Upper guide pin of a tail lamp",
           "kind": "clips-and-clamps",
-          "parent": "rear-lights",
+          "parent": "tail-lamp",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "81496-21010", "source": "catalog"},
           "catalog_groups": ["81496"],
-          "place": {"basis": "unknown"},
+          "place": {"basis": "drawing", "why": "817211B: at the lamp's front edge, above and in the middle"},
           "accuracy": "rough",
           "nodes": ["tail-lamp-guide-upper-left", "tail-lamp-guide-upper-right"],
-          "missing": ["Its place: ± 40"]
+          "missing": ["Its place along that edge: ± 30"],
+          "removal": {"after": ["tail-lamp"], "out": [0, 0, 0.05], "how": "Pull it out of the lamp's edge.", "source": "catalog-drawings"}
         },
         {
           "id": "tail-lamp-guide-lower",
           "name": "Lower guide pin of a tail lamp",
           "kind": "clips-and-clamps",
-          "parent": "rear-lights",
+          "parent": "tail-lamp",
           "quantity": {"value": 2, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "81496-52020", "source": "catalog"},
           "catalog_groups": ["81496B"],
-          "place": {"basis": "unknown"},
+          "place": {"basis": "drawing", "why": "817211B: at the lamp's front edge, above and in the middle"},
           "accuracy": "rough",
           "nodes": ["tail-lamp-guide-lower-left", "tail-lamp-guide-lower-right"],
-          "missing": ["Its place: ± 40"]
+          "missing": ["Its place along that edge: ± 30"],
+          "removal": {"after": ["tail-lamp"], "out": [0, 0, 0.05], "how": "Pull it out of the lamp's edge.", "source": "catalog-drawings"}
         },
         {
           "id": "plate-lamp-socket",

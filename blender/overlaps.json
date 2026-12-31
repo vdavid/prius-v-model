@@ -1065,14 +1065,6 @@
 	},
 	{
 		"pair": [
-			"deck-trim",
-			"tail-lamp-inside"
-		],
-		"most": 4,
-		"why": "A trim that lies on it. Both are ± 10 mm"
-	},
-	{
-		"pair": [
 			"rear-door-lifter-arm",
 			"rear-door-lifter-rail"
 		],

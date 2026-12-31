@@ -3,7 +3,7 @@ Builds the lamps with their insides, with Blender. Covers are cut from the body'
 behind them was placed by the press photos' fitted cameras. How deep things sit is by eye. Run by blender/make.sh.
 
 Places are [left, up, front] in mm from the ground midway between the axles. The left side is drawn; the right one is its mirror
-picture below `lamps-right`, but for the two lowest tail lamp fields, which differ: fog lamp left, reversing lamp right.
+picture below `lamps-right`, but for the two lowest tail lamp fields, which differ: fog lamp left, reversing lamp right. tail.py has the tail lamps.
 """
 import math
 import os
@@ -15,13 +15,15 @@ sys.dont_write_bytecode = True
 FOLDER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(FOLDER, '../body'))
 sys.path.insert(0, os.path.join(FOLDER, '../../blender'))
+sys.path.insert(0, FOLDER)
 from kit import *  # noqa: E402, F403
 from shape import *  # noqa: E402, F403
 from skin import car, even, inside, moved, panel, rounded  # noqa: E402
 import skin as sk  # noqa: E402
+import tail  # noqa: E402
 
 # What's built into one lamp.
-MEANT = [('headlamp-housing', 'headlamp-'), ('headlamp-housing', 'front-turn-signal'), ('high-stop-lamp', 'spoiler'), ('license-plate-lamps', 'tailgate-garnish')]
+MEANT = [*tail.MEANT, ('headlamp-housing', 'headlamp-'), ('headlamp-housing', 'front-turn-signal'), ('high-stop-lamp', 'spoiler'), ('license-plate-lamps', 'tailgate-garnish')]
 BLACK, CHROME = 'plastic-black', 'chrome'
 # Reflectors that aren't mirrors, and dark shiny fields.
 SATIN, GLOSS = 'aluminum-machined', 'plastic-black-gloss'
@@ -29,11 +31,11 @@ FRONT = ((3350, 2150), 0.78947)
 REAR = ((3650, 1950), 0.86842)
 
 
-def pair(name, geo, at_, parent='lamps', both=True):
+def pair(name, geo, at_, parent='lamps', both=True, **extras):
     mesh = mesh_of(name, geo, car(at_))
     for hand in ('left', 'right') if both else ('left',):
         above = parent if parent != 'lamps' else ('lamps' if hand == 'left' else 'lamps-right')
-        node(f'{name}-{hand}', above if parent == 'lamps' else f'{parent}-{hand}', car(at_), mesh=mesh)
+        node(f'{name}-{hand}', above if parent == 'lamps' else f'{parent}-{hand}', car(at_), mesh=mesh, **extras)
 
 
 def seen_front(points, start=(620, 740, 2020)):
@@ -183,79 +185,7 @@ def low_lamps():
 # ---------------------------------------------------------------- Rear
 
 
-def tail_lamp():
-    inner = ring.onto(L['taillamp-inner'])
-    outline = sk.join(on('taillamp-front'), on('taillamp-bottom'), inner)
-    # Beside the rear window the tailgate's skin and this one touch: the cover stays off it.
-    near = np.min(((outline[:, None] - inner[None]) ** 2).sum(2), 1) < 4
-    outline[near, 0] -= 7 * np.clip((outline[near, 1] - 1040) / 60, 0, 1)
-    outline = rounded(outline, 6)
-    # The black seal around it, in the gap to the paint.
-    geo = Geo()
-    seal = even(outline, 9, True)
-    loops = [ring(moved(ring, seal, by), h)[0] for by, h in ((-2.2, -7), (-2.0, -0.6), (2.6, -0.4), (3.0, -7))]
-    n = len(seal)
-    geo.add([car(q) for one in loops for q in one], [f for k in range(3) for i in range(n) for f in [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i)]], 'rubber')
-    seal_geo = geo
-    # Every field ends where the photo shows its edge. Together they cover the lamp.
-    cut_y = lambda uv: uv[:, 1]
-    split = seen_rear([[100, 770], [300, 772], [488, 778]])
-    line = np.poly1d(np.polyfit(split[:, 0], split[:, 1], 1))
-    dense = even(outline, 6, True)
-    above = dense[:, 1] > line(dense[:, 0])
-
-    def part(keep):
-        """The piece of the lamp on one side of the split."""
-        n = len(dense)
-        first = next(i for i in range(n) if keep[i] and not keep[i - 1])
-        run = []
-        for i in range(n):
-            j = (first + i) % n
-            if not keep[j]:
-                break
-            run.append(dense[j])
-        return np.array(run)
-
-    red, clear = part(above), part(~above)
-    geo = Geo()
-    panel(geo, ring, 'lamp-red', red, gap=4.4, edge=1.6, flange=6, grid=13, step=7, corner=2)
-    pair('tail-lamp-red-cover', geo, [770, 1100, -1990])
-    patch = seen_rear([[165, 805], [225, 803], [262, 815], [275, 845], [282, 910], [215, 910]])
-    last = seen_rear([[365, 918], [505, 912], [519, 1040], [508, 1060], [390, 1052], [368, 1035]])
-    geo = Geo()
-    # The red fields are red themselves, and not red things behind a clear cover.
-    panel(geo, ring, 'lamp-clear', clear, holes=[patch, last], gap=0.6, edge=1.2, flange=6, grid=13, step=7, corner=2)
-    panel(geo, ring, 'lamp-red', patch, gap=0.6, edge=1.2, flange=10, grid=12, step=6, corner=3)
-    pair('tail-lamp-clear-cover', geo, [770, 940, -2030])
-    geo = Geo()
-    panel(geo, ring, CHROME, clear, gap=22, edge=1, flange=2, lift=-30, grid=24, corner=2)
-    panel(geo, ring, BLACK, red, gap=26, edge=1, flange=2, lift=-40, grid=24, corner=2)
-    # Three light bars: the tail light.
-    for v, h in ((570, 26), (650, 22), (715, 26)):
-        row = seen_rear([[130 + (740 - v) * 0.95, v + 8], [320, v], [470 - (740 - v) * 0.12, v + 4]])
-        row = even(row, 12)
-        row = row[inside(moved(ring, even(outline, 14, True), 12), row)]
-        along(row, -16, h * 0.72, 9, geo, 'label-red')
-    turn = seen_rear([[362, 790], [488, 788], [500, 905], [362, 908]])
-    low, high = turn.min(0), turn.max(0)
-    for v in np.linspace(low[1], high[1], 9)[1:-1]:
-        run = np.array([[u, v] for u in np.linspace(low[0], high[0], 20)])
-        run = run[inside(turn, run)]
-        if len(run) > 3:
-            along(run, -30, 9, 9, geo, CHROME)
-    geo.put(seal_geo, Matrix.Identity(4))
-    pair('tail-lamp-inside', geo, [770, 1000, -2000])
-    geo = Geo()
-    panel(geo, ring, 'lamp-red', last, gap=0.6, edge=1.2, flange=10, grid=12, step=7, corner=6)
-    node('rear-fog-lamp', 'lamps', car([730, 880, -2100]), geo)
-    geo = Geo()
-    panel(geo, ring, 'lamp-clear', last, gap=0.6, edge=1.2, flange=10, grid=12, step=7, corner=6)
-    for u in np.linspace(last.min(0)[0], last.max(0)[0], 8)[1:-1]:
-        run = np.array([[u, v] for v in np.linspace(last.min(0)[1], last.max(0)[1], 16)])
-        run = run[inside(last, run)]
-        if len(run) > 3:
-            along(run, -28, 9, 8, geo, CHROME)
-    node('reversing-lamp', 'lamps-right', car([730, 880, -2100]), geo)
+def reflector():
     geo = Geo()
     a, b = on('reflector-outer')[0], on('reflector-outer')[-1]
     panel(geo, ring, 'lamp-red', np.array([a, b, b + [22, 0], a + [22, 0]]), gap=0, edge=1.5, flange=5, lift=-4, grid=12, step=8, corner=3)
@@ -295,7 +225,8 @@ def build():
     node('lamps-right').scale = (-1, 1, 1)
     headlamp()
     low_lamps()
-    tail_lamp()
+    tail.build(sys.modules[__name__])
+    reflector()
     rest(body.HINGE)
 
 

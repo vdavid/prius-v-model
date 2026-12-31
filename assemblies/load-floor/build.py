@@ -9,11 +9,13 @@ import sys
 sys.dont_write_bytecode = True
 FOLDER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(FOLDER, '../body'))
+sys.path.insert(0, os.path.join(FOLDER, '../lamps'))
 sys.path.insert(0, os.path.join(FOLDER, '../../blender'))
 from kit import *  # noqa: E402, F403
 from seats import *  # noqa: E402, F403
 import details as more  # noqa: E402
 import shape  # noqa: E402
+from tail_shape import room as tail_room  # noqa: E402
 
 G = ROWS['floor']
 TOP, TAIL, LOW, HIGH = G['top'], G['tail'], G['carpet'], G['rear_carpet']
@@ -371,8 +373,8 @@ def side_wall(geo, left):
         at = np.linspace(0, run[-1], 46)
         xs, ys = np.interp(at, run, [p.x for p in line]), np.interp(at, run, [p.y for p in line])
         if z < -1780:
-            # Inside of the body's skin, which it came through behind the wheel, and of the tail lamp. The published 1,580 mm of width are here.
-            xs = [min(x, wall(y, z, 2.5 + 30 * ease((-2010 - z) / 40))) for x, y in zip(xs, ys)]
+            # Inside of the body's skin, which it came through behind the wheel, and before the panel behind the tail lamp. The published 1,580 mm of width are here.
+            xs = [min(x, wall(y, z, 2.5), tail_room(y, z)) for x, y in zip(xs, ys)]
         rows.append(list(zip(xs, ys)))
     verts = [C(x, y, leaned(y, z)) for z, row in zip(zs, rows) for x, y in row]
     n = len(rows[0])
@@ -427,9 +429,10 @@ def trims():
 
     # The lid in the side wall that leads to the tail lamp's bulbs, with its finger hole.
     geo = Geo()
-    z, y = -2022, 822
-    x = inner(z) + 6
-    m = more.facing(C(x, y, z), C(-1, 0, 0), C(0, 0, 1))
+    # In the wall before the tail lamp, right in front of its two sockets.
+    x, y = 684, 880
+    z = next(z for z in np.arange(-2060, -1900, 0.5) if tail_room(y, z) > x)
+    m = more.facing(C(x, y, z), C(0, 0, 1), C(1, 0, 0))
     more.body(geo, PLASTIC, m, rect(-30, 30, -18, 18, 7, 5), -1, 3, 1.6, steps=3)
     for k in range(5):
         more.rib(geo, PLASTIC, m, (-20, -10 + 4 * k - 2), (20, -10 + 4 * k - 2), 1.2, 2.2, z=3)

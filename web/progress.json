@@ -2,10 +2,10 @@
 	"date": "2026-12-31",
 	"named": 1761,
 	"placed": {
-		"reason": 627,
-		"unwritten": 443,
+		"reason": 635,
+		"unwritten": 441,
 		"guessed": 136,
-		"room": 260,
+		"room": 254,
 		"shared": 128
 	},
 	"systems": [

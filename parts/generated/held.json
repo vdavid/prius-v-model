@@ -72,15 +72,6 @@
 		},
 		{
 			"parts": [
-				"battery-fuse-block"
-			],
-			"drawings": [
-				"84D226E",
-				"84F688D"
-			]
-		},
-		{
-			"parts": [
 				"coolant-tank-grommet"
 			],
 			"drawings": [

@@ -9,6 +9,8 @@ What makes the shell stiff: the inner sheets, reinforcements, rails, cross membe
 Places are [left, up, front] in mm from the ground midway between the axles, as in build.py. Rows run along a part, and each row across it.
 """
 import math
+import os
+import sys
 
 import numpy as np
 
@@ -17,6 +19,9 @@ from relief import Along, Relief, relief
 from shape import *  # noqa: F403
 from skin import car, even, moved, rounded
 import skin as sk
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../lamps'))
+import tail_shape as tail
 
 PAINT = 'paint-car'
 T = size({'rail': 1.8, 'rear rail': 1.6, 'sill': 1.4, 'pillar': 1.6, 'inner': 0.8, 'cross': 1.2, 'bow': 0.7, 'wall': 0.8, 'wheel house': 0.8, 'tower': 2.0, 'quarter': 0.7, 'second': 1.2, 'gusset': 1.6, 'plate': 2.0, 'apron': 0.8}, 'guessed',
@@ -308,32 +313,52 @@ FRAME = []
 
 
 def strut_channels(geo):
-    """The front wall of the channel for the tailgate's gas strut, from the frame of the opening out to the skin. It keeps rain from the roof's end out of the cabin."""
+    """
+    The panel behind the tail lamp (61031 and 61032), one sheet with the front wall of the channel for the tailgate's gas strut above it: from the frame of the
+    tailgate's opening out to the skin. It keeps rain from the roof's end out of the cabin. Beside the channel it comes back to the lamp, whose seal and nuts it holds, with
+    an opening for the bulbs' sockets. Its lines are shared: assemblies/lamps/tail_shape.py.
+    """
+    given = np.array(((694, 740, -2075), (690, 780, -2074), (676, 820, -2072), (664, 850, -2069), (642, 880, -2069), (610, 912, -2060), (598, 950, -2040), (590, 992, -2010), (582, 1040, -1975), (575, 1090, -1905), (565, 1141, -1841), (561, 1183, -1807), (550, 1232, -1766), (528, 1270, -1737), (486, 1300, -1724), (477, 1334, -1748), (462, 1375, -1757), (446, 1416, -1757), (446, 1486, -1757)), float)
+    # Close together where the frame bends, and wherever the lamp's back does.
+    ys = sorted({*given[:, 1], *((given[1:, 1] + given[:-1, 1]) / 2)[given[:-1, 1] < 1300], 1060.0, 1110.0, 1150.0, 1200.0})
     rows = []
-    given = np.array(((593, 894, -2063), (592, 912, -2056), (588, 950, -2032), (588, 992, -2002), (582, 1040, -1975), (575, 1090, -1905), (565, 1141, -1841), (561, 1183, -1807), (550, 1232, -1766), (528, 1270, -1737), (486, 1300, -1724), (477, 1334, -1748), (462, 1375, -1757), (446, 1416, -1757), (446, 1486, -1757)), float)
-    # Close together where the frame bends.
-    for a in [given[k] + (given[k + 1] - given[k]) * t for k in range(len(given) - 1) for t in ((0, 0.5) if given[k][1] < 1300 else (0,))] + [given[-1]]:
-        # In front of the tail lamp, which reaches in beside the channel.
-        z = a[2] + float(np.interp(a[1], [912, 992, 1060, 1185, 1230], [0, 0, 42, 40, 0]))
+    for a in (np.array([np.interp(y, given[:, 1], given[:, k]) for k in range(3)]) for y in ys):
+        y = a[1]
+        # The channel's front wall.
+        z = a[2] + float(np.interp(y, [992, 1060, 1185, 1230], [0, 42, 40, 0]))
         u = float(U(z))
         for _ in range(4):
             # The skin leans, so its place at that height is further in front.
-            u += float(ring(np.array([[u, min(a[1], 1500)]], float))[0][0][2]) - z
-        out = lambda deep: (lambda p, n, *_: (p - n * deep)[0])(*ring(np.array([[u, min(a[1], 1500)]], float)))
+            u += float(ring(np.array([[u, min(y, 1500)]], float))[0][0][2]) - z
+        out = lambda deep: (lambda p, n, *_: (p - n * deep)[0])(*ring(np.array([[u, min(y, 1500)]], float)))
         # From the frame's edge, wherever that is farthest in front at this height.
-        near = [p + (q - p) * (a[1] - p[1]) / (q[1] - p[1]) for line in FRAME for p, q in zip(line[:-1], line[1:]) if p[0] > 400 and min(p[1], q[1]) <= a[1] < max(p[1], q[1])]
-        edge = max(near, key=lambda q: q[2]) + [0, 0, 0.6] if near and a[1] < 1300 else np.array(a, float)
-        a, b = np.array([a[0], a[1], z]), out(3.6)
-        if a[1] < 1030 and any(q[0] > 565 for q in near):
-            # The board stands inside of the frame's outer bend.
-            edge = max((q for q in near if q[0] > 565), key=lambda q: q[2]) + [0, 0, 0.6]
-        # First to the front, past the board with the tail lamp's bulbs, whose seal lies on it from inside.
-        flat = float(np.interp(a[1], [1017, 1034], [1, 0]))
-        first = np.array([edge[0] + 1, a[1], edge[2] + 1]) * (1 - flat) + np.array([577, a[1], -2034]) * flat
-        second = (a + [0, 0, 0.5]) * (1 - flat) + np.array([577, a[1], -1973]) * flat
-        around = a * (1 - flat) + np.array([602, a[1], -1973]) * flat
-        rows.append([edge, first, second, around, a + (b - a) * 0.15 + [0, 0, 0.6 * (b - a)[2]], a + (b - a) * 0.5 + [0, 0, 0.5 * (b - a)[2] + 6], b, out(3.2) + [0, 0, 14]])
-    sheet(geo, rows, T['inner'], [(1.1, 1.5, 12), (4.95, 1.5, 12)], side=1, r=0)
+        near = [p + (q - p) * (y - p[1]) / (q[1] - p[1]) for line in FRAME for p, q in zip(line[:-1], line[1:]) if p[0] > 400 and min(p[1], q[1]) <= y < max(p[1], q[1])]
+        low = [q for q in near if q[0] > 565] if y < 1030 else near
+        edge = max(low, key=lambda q: q[2]) + [0, 0, 0.6] if low and y < 1300 else a
+        a, b = np.array([a[0], y, z]), out(3.6)
+        if y < 1225:
+            (x0, near_), (x1, _), (xc, zc), (x2, front) = tail.panel_line(max(y, 760))
+            # Under the lamp the frame's edge and this panel are welded to each other.
+            x0 = max(x0, edge[0] + 6)
+            if y < 1034:
+                step = [edge + (np.array([x0, y, near_]) - edge) * t for t in (0.3, 0.6)]
+            else:
+                step = [a, np.array([606.0, y, z])]
+            rows.append([edge, *step, np.array([x0, y, near_]), np.array([x1, y, near_]), np.array([xc, y, zc]), np.array([x2, y, front]), np.array([x2 - 1, y, front + 14])])
+        else:
+            rows.append([edge, a, a + (b - a) * 0.15 + [0, 0, 0.6 * (b - a)[2]], a + (b - a) * 0.4 + [0, 0, 0.5 * (b - a)[2] + 6], a + (b - a) * 0.6 + [0, 0, 0.4 * (b - a)[2] + 5], a + (b - a) * 0.8 + [0, 0, 0.2 * (b - a)[2] + 3], b, out(3.2) + [0, 0, 14]])
+    from kit import carve, circle, frame, slab
+    from mathutils import Matrix, Vector
+    one = Geo_()
+    sheet(one, rows, T['inner'], flips=(1,), side=1, r=0)
+    tall = math.hypot(1, tail.SLOPE)
+    place = frame(car(tail.on_flat(0, 0, tail.FOAM - 15)[0]), car((1, 0, 0)), car((0, 1, tail.SLOPE)))
+    cuts = [slab(Geo_(), PAINT, [Vector((x, y * tall)) for x, y in tail.opening(3)], 30, place, bevel=0)]
+    for x, y in tail.STUDS:
+        cuts.append(slab(Geo_(), PAINT, circle(0, 0, 3.6, 14), 24, frame(car((x, y, float(tail.flat(y)) + tail.FOAM - 12)), car((1, 0, 0)), car((0, 1, 0))), bevel=0))
+    both = carve(Geo_(), PAINT, [one], cuts, sharp=35)
+    for hand in (1, -1):
+        geo.put(both, Matrix.Scale(hand, 4, (0, 1, 0)))
     # Its inner corner, between the roof's gutter and the opening's frame.
     sheet(geo, [[(446, 1418, -1757), (446, 1414, -1806), (446, 1444, -1850)], [(462, 1375, -1757), (452, 1372, -1806), (446, 1378, -1868)], [(477, 1334, -1748), (462, 1340, -1800), (452, 1338, -1846)]], T['inner'], side=1, r=0)
 

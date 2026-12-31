@@ -1,6 +1,6 @@
 # Small lamps, and all bulbs
 
-Footwells, glove box, trunk, and what stands behind the big lamps of `lamps`: bulbs, sockets, seals, leveling motors, and repair brackets. `blender/make.sh small-lamps`.
+Footwells, glove box, trunk, and what stands behind the headlamps of `lamps`: bulbs, sockets, seals, leveling motors, and repair brackets. The tail lamps' bulbs are in `lamps`. `blender/make.sh small-lamps`.
 
 - **Only the leveling motor follows a photo.** The rest is drawn as its kind looks, and bulbs have the usual size for their watts. Everything is `rough`.
 - **Places**: behind or in its lamp by the catalog's drawings, at the nearest spot with room.

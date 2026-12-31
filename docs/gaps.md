@@ -44,7 +44,6 @@ By how visible it is, whether it's wrong or only plain, and whether something el
 
 ## Lamps
 
-- **tail-bulb-board**, **tail-bulb-turn**, **tail-bulb-fog**, **tail-bulb-reverse** · loose · the board with its bulbs stands beside the lamp, 3 cm further in, and the bulbs are about 8 cm from the fog and reversing fields. The lamp has no chambers and no hole for them. Seen: apart. Breaks: light comes from a place without a bulb. From: 817211B. Effort: medium
 - **headlamp-housing** · missing · an open tray without its deep back, its bosses, and its openings. Seen: hood. From: 817181D. Effort: medium
 - **headlamp-level-motor** · loose · hangs several cm away from the housing and tilts nothing. Seen: apart. From: 817181D. Effort: small, with the housing
 - **headlamp-cap** · loose · about 5 cm from the housing, and its edge is in the fuse box. Seen: hood. From: 817181D. Effort: small, with the housing
@@ -115,7 +114,7 @@ By how visible it is, whether it's wrong or only plain, and whether something el
 
 ## Doors and tailgate
 
-- **rain on the front floor** · missing · 5.9 l stand in the footwells after the whole-car rain. It gets in behind the tail lamps, where panels 61031 and 61032 are missing, and past the right front door's seal. The rain test still says that the cabin stays dry, because it doesn't look at the footwells: count them first, then close the ways. Seen: apart. Breaks: rain. From: the shell's figures, `assemblies/body-shell/CLAUDE.md`. Effort: medium
+- **rain on the front floor** · missing · 5.9 l stand in the footwells after the whole-car rain. It gets in past the right front door's seal, and maybe elsewhere: the panels behind the tail lamps are there now, and changed nothing. The rain test still says that the cabin stays dry, because it doesn't look at the footwells: count them first, then close the ways. Seen: apart. Breaks: rain. From: the shell's figures, `assemblies/body-shell/CLAUDE.md`. Effort: medium
 - **front-door-lock**, **rear-door-lock** · lump · two boxes, with fork, pawl, and one lever. Motor, levers, foam, and rain cover are missing. Seen: apart. Breaks: the way from handle to pawl can't be followed. From: 677410B, 678422A, doors/lock-1 to -3, lock-a-1 to -3. Effort: medium
 - **front-door-lifter**, **rear-door-lifter** · shape · a flat plate. The real one is a pressed bracket with arms to its bolts. The scissor arms are right. Seen: apart. From: 676755B, doors/reg-1 to -3, reg-a-1 to -3. Effort: small
 - **front-door-hinge-upper**, **-lower**, **rear-door-hinge-upper**, **-lower** · lump · a plate with a cylinder on it, the same for all four. The drawing has two leaves and a pin, and upper and lower differ. Seen: outside, with a door open. From: 676755B, 676756B. Effort: small

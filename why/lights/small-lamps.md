@@ -12,9 +12,10 @@ It tilts the headlight down when the trunk is full, so that it doesn't blind oth
 
 ## `tail-bulb-board`
 
-All bulbs of a tail lamp sit on one board that comes out toward the inside. (likely)
+Two sockets and a plug on one lead. Tail and stop light are LEDs inside of the lamp, so only turn signal, fog, and reversing light have a bulb to change. (likely)
 
-- **One plug and no wires between the bulbs**: strips of metal in the board lead the current. (likely; in the model)
+- **Each socket turns out by itself, through a lid in the boot's wall**: one changes a bulb by hand, and the lamp stays on the car. (likely; in the model)
+- **A plug between them**: it feeds both sockets and the LEDs, so the lamp comes off with one plug. (likely; in the model)
 
 ## The small parts
 

@@ -170,56 +170,7 @@ def fog_bulb():
     return D.has(g, 'molding')
 
 
-# ---------------------------------------------------------------- Behind the tail lamps
-
-BOARD_X = 566
-
-
-def bulb_board():
-    """The gray board that carries the tail lamp's bulbs: it unscrews from inside, with its contacts and plug."""
-    g = Geo()
-    here = facing((BOARD_X, 936, -2004), 'left')
-    outline = [(-22, -54), (18, -54), (24, -20), (16, 8), (20, 54), (-14, 54), (-20, 14), (-26, -20)]
-    D.body(g, GRAY, here, outline, 0, 6, 1.2, 0.5, 1)
-    D.ribs(g, GRAY, here @ Matrix.Rotation(math.pi, 4, 'Y'), -16, 16, -44, 44, 3, 5, 1, -0.1, 1.6)
-    for y in (-32, 0, 34):
-        lathe(g, GRAY, [(14, 5), (14, 9), (11.6, 9), (11.6, 5)], shifted(here, 0, y), 24)
-        slab(g, 'copper', rect(-10, 10, y - 2, y + 2, 1, 2), 0.6, shifted(here, 0, 0, 6), (), 0.1)
-    rot = here.to_3x3()
-    D.plug(g, here @ V((0, 18, -1)), rot @ V((0, 0, -1)), rot @ V((0, 1, 0)), 24, 13, 15, WHITE, ways=6, tail=10)
-    return D.has(g, 'molding')
-
-
-def board_bulb(y, mat):
-    return wedge((BOARD_X + 8, 936 + y, -2004), (1, 0, 0), (17, 22, 14), mat, socket=False)
-
-
-def board_seal():
-    """The foam ring between that board and the lamp."""
-    g = Geo()
-    here = facing((BOARD_X + 6.4, 936, -2004), 'left')
-    outline = [V(p) for p in ((-22, -54), (18, -54), (24, -20), (16, 8), (20, 54), (-14, 54), (-20, 14), (-26, -20))]
-    slab(g, 'foam', D.grown(outline, 0.5), 2, here, [D.grown(outline, -4)], 0.3)
-    return g
-
-
-def stud_seal():
-    """A foam ring on a stud of the tail lamp, where that goes through the body."""
-    g = Geo()
-    for at in ((612, 1102, -1950), (612, 880, -2120)):
-        here = facing(at, 'left')
-        slab(g, 'foam', [V(p) for p in circle(0, 0, 9, 20)], 5, here, [[V(p) for p in circle(0, 0, 3.4, 14)]], 0.6)
-    return g
-
-
-def lamp_guide(at, long):
-    """The pin that guides the tail lamp into its hole in the body, in a snap sleeve."""
-    g = Geo()
-    here = facing(at, 'rear')
-    lathe(g, WHITE, [(0.05, -long / 2), (2.4, -long / 2), (4.6, -long / 2 + 5), (4.6, 0), (6.6, 0.4), (6.6, 2.4), (4, 3), (4, long / 2), (0.05, long / 2)], here, 18)
-    for a in range(4):
-        D.rib(g, WHITE, here @ Matrix.Rotation(math.pi / 2 * a, 4, 'Z'), (3.6, 0), (6, 0), 5, 1.2, -5)
-    return D.has(g, 'clips')
+# ---------------------------------------------------------------- At the rear
 
 
 def plate_socket():
@@ -256,7 +207,7 @@ def lever_bulb_cap():
 
 
 # Meant: bulbs stand in their boards, seals lie on them, and a cap sits on its bulb.
-MEANT = [('tail-bulb-', 'tail-bulb-'), ('headlamp-level-', 'headlamp-level-'), ('headlamp-foot', 'headlamp-foot'), ('shift-lamp-', 'shift-lamp-'), ('trunk-lamp', 'trunk-lamp'), ('plate-lamp-', 'plate-lamp-')]
+MEANT = [('headlamp-level-', 'headlamp-level-'), ('headlamp-foot', 'headlamp-foot'), ('shift-lamp-', 'shift-lamp-'), ('trunk-lamp', 'trunk-lamp'), ('plate-lamp-', 'plate-lamp-')]
 
 
 def build():
@@ -285,14 +236,6 @@ def build():
         for name, at, face, turn in (('inner', (598, 800, 1900), 'up', 90), ('upper', (641, 847, 1809), 'up', 90), ('rear', (713, 873, 1647), 'up', 90), ('lower', (563, 752, 1983), 'down', 0), ('outer', (701, 832, 1696), 'down', 90)):
             twice(f'headlamp-mount-{name}', root, at, mount(at, face, turn, 1), out=[0, 0.05 if face == 'up' else -0.05, 0])
         twice('front-fog-lamp-bulb', root, (527, 361, 2157), fog_bulb(), out=[0, 0, -0.08])
-        twice('tail-bulb-board', root, (BOARD_X, 936, -2004), bulb_board(), out=[-0.1, 0, 0])
-        twice('tail-bulb-seal', root, (BOARD_X + 7, 936, -2004), board_seal(), out=[-0.05, 0, 0])
-        twice('tail-bulb-turn', root, (BOARD_X + 8, 970, -2004), board_bulb(34, 'plastic-orange'), out=[-0.06, 0, 0])
-        part('tail-bulb-fog', root, (BOARD_X + 8, 904, -2004), board_bulb(-32, 'glass-clear'), out=[-0.06, 0, 0])
-        part('tail-bulb-reverse', root, (-BOARD_X - 8, 904, -2004), Geo().put(board_bulb(-32, 'glass-clear'), FLIP), out=[0.06, 0, 0])
-        twice('tail-lamp-stud-seal', root, (612, 1102, -1950), stud_seal(), out=[0.03, 0, 0])
-        twice('tail-lamp-guide-upper', root, (617, 1177, -1890), lamp_guide((617, 1177, -1890), 22), out=[0, 0, -0.04])
-        twice('tail-lamp-guide-lower', root, (618, 865, -2106), lamp_guide((618, 865, -2104), 20), out=[0, 0, -0.04])
         twice('plate-lamp-socket', gate, (167, 954, -2172), plate_socket(), out=[0, 0.04, 0])
         twice('plate-lamp-bulb', gate, (167, 946, -2172), wedge((167, 955, -2171), (0, -1, 0), (9, 12, 8), socket=False), out=[0, -0.04, 0])
         part('shift-lever-bush', root, (65, 895, 663), lever_bush((65, 895, 663), 7), out=[0, 0.04, 0])
