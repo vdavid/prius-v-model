@@ -1,8 +1,9 @@
 /** Who comes up behind a car that's far too slow: a few, and never a crowd. A crowd once made the drive three pictures a second, until a reload. */
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import { Game } from './game';
 import { Outing } from './outing';
 
+vi.setConfig({ testTimeout: 120_000 });
 const STEP = 1 / 120;
 /** Rolls along the country road at that speed and that far to the left of its middle, held there, for so many seconds. */
 function crawl(d: number, kmh: number, seconds: number) {

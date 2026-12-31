@@ -45,7 +45,7 @@ export const SILENT: Heard = {
 	inside: 0
 };
 /** Four cylinders aren't quite alike. In the order in which they burn: 1, 3, 4, 2. */
-const EACH = [1, 0.93, 1.05, 0.96];
+const EACH = [1, 0.97, 1.02, 0.985];
 /**
  * What hums per turn of a rotor: the motor's magnets and slots (8 poles, 48 slots: 24 per turn, and 48), and its sun gear's 22 teeth. The generator
  * has 8 poles and 12 coils: 24. The final drive's pinion has 22 teeth.
@@ -60,6 +60,10 @@ const smooth = (a: number, b: number, x: number) => {
 	return t * t * (3 - 2 * t);
 };
 
+/** How loud the exhaust is. Set so that all of the engine is as loud to the ear as David wanted: a tenth less than before. */
+const EXHAUST = 0.68;
+/** And how loud tires are on tarmac: less than on snow. */
+const HUSH = 0.14;
 /** Lets one band through. */
 class Band {
 	#low = 0;
@@ -75,6 +79,10 @@ class Band {
 	get low() {
 		return this.#low;
 	}
+	/** What's above, right after a `step` with the same `x` and `narrow`. */
+	high(x: number, narrow: number) {
+		return x - this.#low - narrow * this.#band;
+	}
 }
 
 export class Voice {
@@ -83,13 +91,16 @@ export class Voice {
 	/** Turns, of two for a whole cycle. */
 	#crank = 0;
 	readonly #turns = { motor: 0, generator: 0, wheels: 0, switches: 0, wobble: 0 };
+	readonly #box: Band;
 	readonly #pipe: Band;
 	readonly #muffler: Band;
 	readonly #boom: Band;
 	readonly #intake: Band;
+	readonly #filter: Band;
 	readonly #ticks: Band;
 	readonly #shakes: Band;
 	readonly #road: Band;
+	readonly #far: Band;
 	readonly #soft: Band;
 	readonly #wind: Band;
 	readonly #gusts: Band;
@@ -102,13 +113,16 @@ export class Voice {
 	#slows = 0;
 	constructor(private readonly rate: number) {
 		const band = () => new Band(rate);
+		this.#box = band();
 		this.#pipe = band();
 		this.#muffler = band();
 		this.#boom = band();
 		this.#intake = band();
+		this.#filter = band();
 		this.#ticks = band();
 		this.#shakes = band();
 		this.#road = band();
+		this.#far = band();
 		this.#soft = band();
 		this.#wind = band();
 		this.#gusts = band();
@@ -156,13 +170,20 @@ export class Voice {
 				const wide = 0.16 - 0.07 * load;
 				const push = force * (x / wide) * exp(1 - x / wide) - force * wide * 2.7;
 				const turning = smooth(60, 420, rpm);
-				// The long pipe rings low, and the muffler takes what's high.
-				const pipe = this.#pipe.step(push, 92 + revs * 0.7, 0.55);
-				this.#muffler.step(push * 0.55 + pipe * 0.9, 260 + 420 * load + 330 * (1 - inside), 1.1);
+				// The muffler's chambers take most of the deep thump of each burn, or it would sound like a broken exhaust. So its second to fourth
+				// harmonic carry it, which the pipe rings with, and the lining takes what's high.
+				const fire = revs * 2;
+				this.#box.step(push, fire * 1.45, 1.1);
+				const soft = this.#box.high(push, 1.1);
+				const pipe = this.#pipe.step(soft, fire * 2.6, 0.8);
+				this.#muffler.step(soft * 0.5 + pipe * 0.9, 300 + 330 * load + 200 * (1 - inside), 1.1);
 				const exhaust = this.#muffler.low;
-				const breath =
-					this.#intake.step(noise * (0.25 + 1.6 * Math.max(push, 0)), 340 + revs * 6, 0.6) *
-					(0.06 + 0.5 * load);
+				this.#filter.step(
+					this.#intake.step(noise * (0.25 + 1.6 * Math.max(push, 0)), 420 + revs * 6, 0.6),
+					900 + revs * 8,
+					1.2
+				);
+				const breath = this.#filter.low * (0.03 + 0.24 * load);
 				// Injectors and valves, far away.
 				const tick = x < 0.06 || (x > 0.5 && x < 0.54) ? noise : 0;
 				const ticks = this.#ticks.step(tick, 2600, 0.5) * 0.05 * (1 - 0.7 * inside);
@@ -172,11 +193,11 @@ export class Voice {
 				const boom = this.#boom.step(push, 74, 0.5) * inside;
 				engine =
 					turning *
-						(exhaust * (0.62 - 0.12 * inside) +
+						(exhaust * (EXHAUST - 0.14 * inside) * (1 - 0.2 * load) +
 							breath * (1 - 0.55 * inside) +
 							ticks +
-							boom * 0.16) +
-					shakes * 0.2;
+							boom * 0.05) +
+					shakes * 0.12;
 			}
 
 			// ---- Motors and gears: thin tones that rise with speed, louder the harder they work.
@@ -206,12 +227,14 @@ export class Voice {
 			turns.wheels = (turns.wheels + now.wheels / rate) % 1;
 			const tarmac = 1 - Math.max(now.snow, now.loose);
 			const hum = sin(angle * TREAD * turns.wheels) * 0.05 * smooth(3, 12, speed);
-			const hiss = this.#road.step(noise, 480 + 260 * fast + 260 * (1 - inside), 1.1);
+			// A low, broad hush, most of it between 500 and 1,300 Hz. One band alone lets so much through above that it's a radio's static.
+			this.#far.step(this.#road.step(noise, 620 + 240 * fast, 1), 950 + 250 * fast, 1.2);
+			const hush = this.#far.low;
 			this.#soft.step(noise, 210 + 60 * fast, 1);
 			const rolls = smooth(0, 14, speed) * 0.35 + 0.65 * fast ** 1.5;
 			const tires =
 				rolls *
-				(tarmac * (hiss * 0.34 + hum * 0.6) + now.snow * this.#soft.low * 0.62) *
+				(tarmac * (hush * HUSH + hum * 0.16) + now.snow * this.#soft.low * 0.62) *
 				(0.72 - 0.14 * inside);
 			// Snow that breaks and stones that jump: single grains, more of them the faster it goes.
 			const crumbs = Math.max(now.loose, now.snow * 0.45);
@@ -230,7 +253,7 @@ export class Voice {
 			turns.wobble = (turns.wobble + 0.23 / rate) % 1;
 			const gust = 1 + 0.16 * sin(angle * turns.wobble) + 0.1 * this.#gusts.step(noise, 0.9, 1);
 			this.#wind.step(noise, 170 + 520 * fast, 1.2);
-			const wind = this.#wind.low * fast ** 2.6 * gust * (0.34 - 0.1 * inside);
+			const wind = this.#wind.low * fast ** 2.6 * gust * (0.26 - 0.03 * inside);
 
 			// ---- The brakes' last bit: the pads stick and let go, over and over, until the car stands.
 			const eases = goal.speed < now.speed - 1e-5 ? 1 : 0;

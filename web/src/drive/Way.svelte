@@ -77,7 +77,8 @@
 		position: absolute;
 		top: calc(var(--head) + 6px);
 		left: clamp(12px, 2.4vw, 28px);
-		width: min(400px, calc(100% - 215px));
+		/* While one drives, there are five buttons beside it. */
+		width: min(400px, calc(100% - 268px));
 		pointer-events: none;
 		text-shadow: 0 1px 8px rgb(11 13 16 / 0.8);
 	}
@@ -141,7 +142,7 @@
 	}
 	@media (max-width: 760px) and (min-height: 521px) {
 		.way {
-			width: calc(100% - 204px);
+			width: calc(100% - 250px);
 		}
 		p {
 			gap: 6px;

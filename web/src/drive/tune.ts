@@ -122,6 +122,11 @@ export const TUNE = {
 		/** How much it looks where the car goes in a slide, and not where its nose points. */
 		slide: 0.45
 	},
+	/**
+	 * In the driver's seat, eyes look straight ahead, whatever the steering wheel does. Of the body's lean on its springs, the head takes that share, and
+	 * only within so many seconds, so that a quick turn of the wheel doesn't tilt the world. With the ground's own `slope`, all of it, and sooner.
+	 */
+	seat: { leans: 0.35, takes: 0.9, slope: 0.3 },
 	/** How hard the snow shakes the picture, in meters. */
 	shake: 0.035,
 	light: {

@@ -25,6 +25,7 @@ import { Pace, type Quality } from '../../car/pace';
 import type { Manifest, PartFacts } from '../../facts';
 import { Clock } from '../clock';
 import { Energy, type EnergyState } from '../energy';
+import { speeding } from '../limit';
 import { Game, type End, type Lights, type Phase } from '../game';
 import type { AirbagWords } from '../airbags';
 import type { Hit } from '../hits';
@@ -98,6 +99,9 @@ export interface State {
 	charge: number;
 	/** The engine's coolant, in °C. */
 	water: number;
+	/** What the last sign allows, in km/h, and whether that's less than one drives: just as the car's own display has it. */
+	limit: number;
+	fast: boolean;
 	/** Meters. */
 	distance: number;
 	/** l/100 km since the start, and right now. */
@@ -288,6 +292,9 @@ export class DriveScene {
 	#loud = false;
 	#inside = false;
 	#swing = 0;
+	/** How far the driver's head leans because of the springs, and with the ground, in radians. */
+	#leans = 0;
+	#slope = 0;
 	#high = 0;
 	#wiper = 0;
 	/** 0 to 1: how far the camera has gone to a flat tire, to look at it. */
@@ -758,6 +765,11 @@ export class DriveScene {
 		if (this.#paused || !this.#game.punctures.change()) return;
 		this.#tell();
 	}
+	get #fast() {
+		return speeding(this.#game.car.kmh, this.#game.posted);
+	}
+	/** What the page was told of the last sign. It changes there and on the car's display at once. */
+	#sign = '';
 	#tell() {
 		const { phase, car, distance, trip, end, punctures, airbags } = this.#game;
 		const { state, engine, battery } = this.#energy;
@@ -766,6 +778,7 @@ export class DriveScene {
 			this.#outing.open((Date.now() / 1000) % 60);
 		this.#phase = phase;
 		this.#toldAt = this.#time;
+		this.#sign = `${this.#game.posted}${this.#fast}`;
 		const { meters, liters } = trip;
 		this.#odometer.add(meters - this.#counted.meters, liters - this.#counted.liters);
 		this.#counted = { meters, liters };
@@ -779,6 +792,8 @@ export class DriveScene {
 			battery,
 			charge: car.hybrid.charge,
 			water: car.hybrid.water,
+			limit: this.#game.posted,
+			fast: this.#fast,
 			distance,
 			average: trip.average,
 			now: trip.now,
@@ -899,6 +914,10 @@ export class DriveScene {
 		const off = behind - this.#swing;
 		this.#swing +=
 			Math.atan2(Math.sin(off), Math.cos(off)) * (1 - Math.exp(-dt / this.#rate / lag));
+		const { leans, takes, slope } = TUNE.seat;
+		const after = (seconds: number) => 1 - Math.exp(-dt / this.#rate / seconds);
+		this.#leans += (car.lean * leans - this.#leans) * after(takes);
+		this.#slope += (this.#tilt - car.lean - this.#slope) * after(slope);
 		// Wipers go as long as it snows, and then on to where they park.
 		if (game.snowing > 0.05 || this.#wiper % 360 > 1) this.#wiper += dt * 270;
 		else this.#wiper = 0;
@@ -908,9 +927,19 @@ export class DriveScene {
 			this.#unlocks = Infinity;
 			if (this.#loud) this.#sound?.unlock();
 		}
-		if (this.#phase !== game.phase || this.#time - this.#toldAt > 0.1) this.#tell();
+		if (
+			this.#phase !== game.phase ||
+			this.#time - this.#toldAt > 0.1 ||
+			this.#sign !== `${game.posted}${this.#fast}`
+		)
+			this.#tell();
 	}
 
+	/** How far the car's body leans to its right, in radians, with the road below it. */
+	get #tilt() {
+		const [x, y, z, w] = this.#game.car.pose.turn;
+		return Math.asin(clamp(2 * (x * y + z * w), -1, 1));
+	}
 	/** Puts the picture where the game is. */
 	#show() {
 		const game = this.#game;
@@ -972,7 +1001,7 @@ export class DriveScene {
 			minutes: trip.minutes,
 			eco: PARTS.map((part) => eco.bars(part)),
 			score: eco.total,
-			limit: this.#game.limit(this.#game.s),
+			limit: this.#game.posted,
 			lights: this.#lights !== 'off',
 			speed: trip.seconds ? (trip.meters / trip.seconds) * 3.6 : 0,
 			// From a usual number, until the drive has one of its own.
@@ -1101,13 +1130,10 @@ export class DriveScene {
 			camera.fov = clamp((2 * Math.atan(wide / aspect)) / deg, SEES.least, SEES.most);
 			const side = Math.atan(Math.tan((camera.fov / 2) * deg) * aspect);
 			const right = Math.max(SEES.side * deg - side, 0);
-			// Into the bend, as eyes go.
-			const look = to.set(
-				EYES.x + Math.tan(clamp(car.wheels * 1.1, -0.28, 0.28) - right) * 12,
-				EYES.y - 0.6,
-				EYES.z + 12
-			);
+			// Always the same way in the car. Eyes that went with the wheels made the whole view swing with each touch of the steering.
+			const look = to.set(EYES.x - Math.tan(right) * 12, EYES.y - 0.6, EYES.z + 12);
 			camera.lookAt(look.applyMatrix4(this.#car.group.matrixWorld));
+			camera.rotateZ(this.#tilt - this.#slope - this.#leans);
 			camera.near = 0.08;
 		} else {
 			// After a hit it goes up and back a bit, to see where the car lies.
@@ -1365,6 +1391,7 @@ export class DriveScene {
 		game.d = d;
 		game.car.place(x, game.under(x, z).y, z, heading + turned, forward, sideways);
 		game.step(1 / 120, { gas: 0, brake: 0, steer: 0 });
+		game.remember();
 		this.#swing = game.car.heading;
 		this.#high = game.car.y;
 		this.#world!.step(true);
@@ -1434,6 +1461,19 @@ export class DriveScene {
 			snow: this.#game.snowing,
 			police: this.#game.patrol.word,
 			things: things.map(({ kind, s: at }) => [kind, Math.round(at - s)])
+		};
+	}
+	/** Where the driver looks, in degrees: to the left of where the car points, and how far the horizon leans. And how far the steering has the wheels turned. */
+	gaze() {
+		const { car } = this.#game;
+		const { x, z } = this.#camera.getWorldDirection(new Vector3());
+		const off = Math.atan2(x, z) - car.heading;
+		const right = new Vector3().setFromMatrixColumn(this.#camera.matrixWorld, 0);
+		return {
+			left: (Math.atan2(Math.sin(off), Math.cos(off)) * 180) / Math.PI,
+			leans: (Math.asin(right.y) * 180) / Math.PI,
+			body: (this.#tilt * 180) / Math.PI,
+			wheels: (car.wheels * 180) / Math.PI
 		};
 	}
 	/** Where the car's displays and the steering wheel are in the picture, for `pnpm smoke`: nothing of the page may lie on them. */

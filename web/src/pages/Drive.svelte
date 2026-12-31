@@ -310,9 +310,21 @@
 		{/if}
 
 		<section class="dash" aria-label={t.dash}>
-			<p class="speed">
-				{Math.round(now?.kmh ?? 0)}<small>km/h{now?.backward ? `, ${t.backward}` : ''}</small>
-			</p>
+			<div class="pace">
+				<p class="speed">
+					{Math.round(now?.kmh ?? 0)}<small>km/h{now?.backward ? `, ${t.backward}` : ''}</small>
+				</p>
+				{#if now?.limit}
+					<b
+						class={['limit', { fast: now.fast }]}
+						role="img"
+						aria-label={now.fast ? t.limitFast(now.limit) : t.limit(now.limit)}
+						title={t.limit(now.limit)}
+					>
+						{now.limit}
+					</b>
+				{/if}
+			</div>
 			<div class="flow">
 				<p>
 					<b class={tone}>{t.energy[now?.state ?? 'standing']}</b>
@@ -798,7 +810,7 @@
 		bottom: clamp(14px, 3vh, 28px);
 		left: 50%;
 		display: grid;
-		grid-template-columns: 128px minmax(0, 1fr) auto;
+		grid-template-columns: 206px minmax(0, 1fr) auto;
 		align-items: center;
 		gap: 26px;
 		width: min(1000px, calc(100% - 32px));
@@ -822,6 +834,35 @@
 		letter-spacing: -0.03em;
 		line-height: 1;
 		white-space: nowrap;
+	}
+	.pace {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+	}
+	/* The last sign, as Sweden has it. Too fast, it turns over, as on the car's own display. */
+	.limit {
+		--size: 54px;
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: var(--size);
+		height: var(--size);
+		border: calc(var(--size) * 0.12) solid #c4161c;
+		border-radius: 50%;
+		background: #f3c112;
+		color: #111;
+		font-size: calc(var(--size) * 0.42);
+		font-weight: 700;
+		letter-spacing: -0.03em;
+		line-height: 1;
+	}
+	.limit.fast {
+		border-width: calc(var(--size) * 0.05);
+		border-color: #f2ece2;
+		background: #c8323c;
+		color: #f6f1e6;
 	}
 	.flow p {
 		display: flex;
@@ -1018,6 +1059,12 @@
 		.speed {
 			font-size: 46px;
 		}
+		.pace {
+			justify-content: start;
+		}
+		.limit {
+			--size: 44px;
+		}
 		.dash dl {
 			grid-template-columns: auto 52px;
 		}
@@ -1193,6 +1240,9 @@
 		.speed {
 			font-size: 36px;
 		}
+		.limit {
+			--size: 36px;
+		}
 		.dash dl {
 			grid-template-columns: auto 40px 52px;
 			gap: 10px;
@@ -1273,6 +1323,9 @@
 		.inside .speed {
 			font-size: 28px;
 		}
+		.inside .limit {
+			--size: 30px;
+		}
 		.inside .flow p {
 			display: none;
 		}
@@ -1312,6 +1365,41 @@
 		}
 		main.inside .steer {
 			bottom: 24px;
+		}
+	}
+	/* On a small one, the words need the room more than the engine's temperature. */
+	@media (max-height: 520px) and (max-width: 800px) {
+		.dash dl {
+			grid-template-columns: auto 40px;
+		}
+		.dash dl .heat {
+			display: none;
+		}
+	}
+	/* The smallest phones, held upright or on their side: the number and the sign say enough without the unit. */
+	@media (max-width: 400px), (max-height: 520px) and (max-width: 700px) {
+		.speed small {
+			display: none;
+		}
+	}
+	@media (max-width: 400px) {
+		.speed {
+			font-size: 40px;
+		}
+		.limit {
+			--size: 38px;
+		}
+		.flow p {
+			gap: 10px;
+			font-size: 16px;
+		}
+	}
+	@media (max-height: 520px) and (max-width: 700px) {
+		.flow p .charge {
+			display: none;
+		}
+		.inside .dash {
+			right: max(calc(50% - 32vh), 232px);
 		}
 	}
 </style>

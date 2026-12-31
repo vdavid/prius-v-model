@@ -6,6 +6,7 @@ import { bump, meet, touch, type Box, type Hit, type Shove } from './hits';
 import { height, plot, POCKETS, pocketAt, pocket, TILE, type Plot, EDGE, shore } from './land';
 import { Patrol } from './patrol';
 import { Airbags } from './airbags';
+import { allows } from './limit';
 import { parking } from './parking';
 import { Punctures } from './punctures';
 import { clamp, mix, noise, random, smooth, toward } from './random';
@@ -186,6 +187,8 @@ export class Game {
 	/** Seconds since the start, and since the hit. */
 	time = 0;
 	since = 0;
+	/** What the last sign that the car passed allows, in km/h: this is what the car shows. At the start, it's what holds there. */
+	posted = 0;
 	/** How far to the left of the road's middle the car is. */
 	d = 0;
 	/** Meters, only what's driven forward along the road. */
@@ -234,6 +237,7 @@ export class Game {
 		if (this.route) this.#planned = this.#oncoming = 0;
 		this.car.hybrid.warm = REAL.starts;
 		this.#plan();
+		this.remember();
 	}
 	get road() {
 		return this.here.road;
@@ -332,7 +336,20 @@ export class Game {
 		this.version++;
 		return thing;
 	}
-	/** How fast one may drive there, in km/h. */
+	/** Looks for the last limit behind the car, after it was put somewhere. */
+	remember() {
+		const signs = this.route?.signs ?? this.signs;
+		const last = signs.findLast(({ kind, s }) => allows(kind) && s <= this.s + REAL.wheelbase);
+		this.posted = (last && allows(last.kind)) ?? this.limit(this.s);
+	}
+	/** Reads the signs that the front axle has passed since it was at `from`. */
+	#read(from: number, to: number) {
+		if (to <= from) return;
+		for (const { kind, s } of this.signs)
+			if (s > from + REAL.wheelbase && s <= to + REAL.wheelbase)
+				this.posted = allows(kind) ?? this.posted;
+	}
+	/** How fast one may drive there, in km/h. For what the car knows of it, ask `posted`. */
 	limit(s: number) {
 		if (this.#slow.some(([from, to]) => s > from && s < to)) return 50;
 		return this.route?.limit(s) ?? 80;
@@ -889,7 +906,8 @@ export class Game {
 		this.#slow = [];
 		this.#bend = this.#pocket = this.#oncoming = 0;
 		this.#parked = false;
-		this.#limit = 60;
+		// A road of its own has a sign soon after one comes onto it.
+		this.#limit = s + 60;
 		this.#planned = s + 160;
 		this.version++;
 	}
@@ -938,6 +956,7 @@ export class Game {
 			const [along, a] = [this.s - ENTRY, gate.heading];
 			const s = home.road.find(gate.x + Math.sin(a) * along, gate.z + Math.cos(a) * along).s;
 			go(home, entry(beyond!), gate, s, lane - this.d);
+			this.remember();
 		}
 	}
 	/** The way off the route on which the car is, if it's on one. */
@@ -990,6 +1009,7 @@ export class Game {
 		this.car.place(x, y, z, heading);
 		[this.s, this.d] = [to, d];
 		this.#plan();
+		this.remember();
 		this.things = this.things.filter(({ s, main }) => main || s < to - 12 || s > to + 70);
 		this.punctures.all.splice(
 			0,
@@ -1051,6 +1071,7 @@ export class Game {
 		const snow =
 			car.corners.reduce((sum, { load, under }) => sum + (load ? under.loose : 0), 0) / 4;
 		this.#stray(dt, s, d, snow);
+		this.#read(this.s, s);
 		this.s = s;
 		this.d = d;
 		const [sin, cos] = [Math.sin(heading), Math.cos(heading)];

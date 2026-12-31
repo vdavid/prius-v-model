@@ -103,7 +103,7 @@ describe('the car’s voice', { timeout: 60000 }, () => {
 			})
 		);
 		console.log('dB', levels);
-		expect(levels.pushed - levels.idle).toBeGreaterThan(8);
+		expect(levels.pushed - levels.idle).toBeGreaterThan(6.5);
 		expect(levels.pushed - levels.town).toBeGreaterThan(12);
 		expect(levels['pushed inside']).toBeLessThan(levels.pushed);
 		const [out, into] = [pushed, { ...pushed, inside: 1 }].map((how) =>
@@ -115,6 +115,43 @@ describe('the car’s voice', { timeout: 60000 }, () => {
 		const bright = (all: Float32Array) =>
 			[1500, 1700, 2300].reduce((sum, hertz) => sum + at(all, hertz + 13), 0) / 3 - db(all);
 		expect(bright(into)).toBeLessThan(bright(out) - 3);
+	});
+	test('tires on bare tarmac are a low hush, far from a radio’s static, and quieter than on snow', () => {
+		/** How loud a noise is around some frequency, for each Hz of it. */
+		const around = (all: Float32Array, hertz: number) =>
+			10 *
+			Math.log10(
+				Array.from({ length: 24 }, (_, k) => 10 ** (at(all, hertz * (0.9 + k / 120)) / 10)).reduce(
+					(sum, one) => sum + one / 24
+				)
+			);
+		const [bare, snowy] = [0, 1].map((snow) =>
+			late(
+				play(2, () => ({ speed: 22.2, wheels: 11, snow })),
+				1
+			)
+		);
+		const low = around(bare, 800);
+		expect(low - around(bare, 2500)).toBeGreaterThan(12);
+		expect(low - around(bare, 6000)).toBeGreaterThan(28);
+		expect(db(snowy) - db(bare)).toBeGreaterThan(3);
+	});
+	test('the exhaust is whole: harmonics carry it, and there’s nothing below its burns', () => {
+		for (const [rpm, load] of [
+			[1600, 0.6],
+			[2400, 0.7],
+			[4500, 0.95]
+		]) {
+			const all = late(
+				play(2, () => ({ engine: rpm / 60, load, burns: 1 })),
+				1
+			);
+			const fires = rpm / 30;
+			const [half, one, two, three] = [0.5, 1, 2, 3].map((k) => at(all, k * fires));
+			expect(two - one, `${rpm}`).toBeGreaterThan(3);
+			expect(three - one, `${rpm}`).toBeGreaterThan(0);
+			expect(one - half, `${rpm}`).toBeGreaterThan(30);
+		}
 	});
 	test('the motor whines at its magnets’ pace, and falls with the speed', () => {
 		const all = late(

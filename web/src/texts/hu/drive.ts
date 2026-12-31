@@ -30,6 +30,8 @@ const drive: Texts['drive'] = {
 	},
 	noStability: 'A menetstabilizáló ki van kapcsolva',
 	dash: 'Sebesség, teljesítmény és fogyasztás',
+	limit: (kmh) => `Megengedett sebesség: ${kmh} km/h`,
+	limitFast: (kmh) => `Megengedett sebesség: ${kmh} km/h. Ennél gyorsabban mész.`,
 	backward: 'tolatsz',
 	engineHeat: 'A motor hőmérséklete',
 	average: 'Eddigi átlag',

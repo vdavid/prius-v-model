@@ -593,6 +593,21 @@ async function school(page, name) {
 		await shot(page, `${name}-trip-seat-${size.width}`);
 	}
 	await page.setViewportSize(before);
+	// The steering turns the car, and never the driver's eyes in it.
+	const gazes = await page.evaluate(() =>
+		[0, 0.3, -0.3].map((steer) => {
+			window.drive.auto(false);
+			window.drive.run(0.4, { gas: 0.1, brake: 0, steer });
+			return window.drive.gaze();
+		})
+	);
+	await page.evaluate(() => window.drive.auto(true, 100, 0.45));
+	const lefts = gazes.map(({ left }) => left);
+	if (
+		Math.max(...lefts) - Math.min(...lefts) > 0.5 ||
+		gazes.some(({ leans }) => Math.abs(leans) > 2)
+	)
+		problems.push(`The driver’s view goes with the steering: ${JSON.stringify(gazes)}`);
 	await page.click('[aria-label="Look from behind"]');
 	const back = await drive(1e9);
 	if (back.stage !== 'home') problems.push(`On the way home: ${back.end} at ${back.s} m`);
@@ -630,6 +645,9 @@ async function covered(page, what = '', still = false) {
 			);
 			if (bar.right > tools.left && bar.top < tools.bottom && tools.top < bar.bottom)
 				return ['the bar lies on the buttons'];
+			const way = document.querySelector('.way')?.getBoundingClientRect();
+			if (way && way.right > tools.left && way.top < tools.bottom)
+				return ['the trip’s bar lies on the buttons'];
 			return window.drive
 				.spots()
 				.filter(({ name }) => !upright || name === 'look-inner-mirror')

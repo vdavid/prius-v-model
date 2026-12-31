@@ -10,6 +10,7 @@
  * **Guessed**: the color of the energy monitor's arrows and how they move, since none is in any photo or film (their shapes and places are the
  * manual's); how a road sign looks while one keeps to it, and that the indicator's page has it too; and the colors of `minutes` and `range`.
  */
+import { speeding } from '../limit';
 import { ARROWS, type Arrow, type EnergyState } from '../energy';
 import { AREAS, reach } from '../eco';
 import { clamp } from '../random';
@@ -730,7 +731,7 @@ function indicator(pen: Pen, { power, charge, engine }: Shown) {
  * What the last sign allows. Driving faster turns it over: David's photo has it red with white numbers, at 35 where 30 was allowed. Before that
  * it's a plain sign, which is a guess. The car says nothing else about it, and neither does this.
  */
-const over = ({ limit, kmh }: Shown) => Math.round(kmh) > limit;
+const over = ({ limit, kmh }: Shown) => speeding(kmh, limit);
 function sign(pen: Pen, shown: Shown) {
 	if (!shown.limit) return;
 	const [x, y] = [1449, 179];

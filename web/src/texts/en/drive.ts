@@ -37,6 +37,8 @@ export default {
 	},
 	noStability: 'Stability control is off',
 	dash: 'Speed, power, and consumption',
+	limit: (kmh: number) => `Speed limit: ${kmh} km/h`,
+	limitFast: (kmh: number) => `Speed limit: ${kmh} km/h. You’re going faster.`,
 	backward: 'in reverse',
 	engineHeat: 'Engine temperature',
 	average: 'Average so far',
