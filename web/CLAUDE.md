@@ -200,6 +200,7 @@ All pictures and films that we made, for him to go through. Its page is static l
 - **Never make the bucket public, and give it no domain.** `pnpm gallery` refuses to upload if it has one, or if the site answers without a login.
 - **What we say about private pictures is private too**: `private/gallery/texts.mjs` in the main clone. `scripts/gallery-texts.mjs` is for our own renders.
 - The menu has it only in a browser that got in once (`known` in `src/gallery.svelte.ts`). What David saw and noted stays there too.
+- **The films' paths (`/films/*`) get to the same script, before its lock**: it hands the static files out in pieces, so that one can jump in a film. It asks only `ASSETS`, and never the bucket. Keep it so.
 - `pnpm dev` and `pnpm smoke` show what the last `pnpm gallery` made, from `web/.cache-gallery/` in the main clone. After a change to the Worker: `pnpm test`, and then `pnpm locked`, which asks the site in all the ways that must stay shut.
 
 ## Rules

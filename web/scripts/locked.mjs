@@ -85,6 +85,15 @@ export function checkLocked(file = 'index.json', site = SITE, quick = false) {
 			'/gallery/files/index.json?x=1',
 			'/gallery\\files\\index.json'
 		],
+		// The films' paths get to the same script, and past its lock.
+		...[
+			'/films/../gallery/files/index.json',
+			'/films/%2e%2e/gallery/files/index.json',
+			'/films/..%2Fgallery%2Ffiles%2Findex.json',
+			'/films/gallery/files/index.json',
+			'/films//gallery/files/index.json',
+			'/films/index.json'
+		],
 		...['/index.json', '/files/index.json', '/gallery.html', '/gallery/index.html']
 	];
 	const ways = {

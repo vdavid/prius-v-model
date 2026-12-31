@@ -1,6 +1,6 @@
 /** Who gets at the gallery's files: only a token that Access signed, for this app, for the one person. */
 import { beforeAll, expect, test, vi } from 'vitest';
-import worker, { allowed, type Env } from './index.ts';
+import worker, { allowed, pieceOf, type Env } from './index.ts';
 
 const team = 'https://team.example';
 const now = Date.now();
@@ -97,4 +97,50 @@ test('the bucket isn’t even asked without a token', async () => {
 	const response = await ask('/gallery/files/a.webp', token);
 	expect([response.status, await response.text()]).toEqual([200, 'secret']);
 	expect((await ask('/gallery/files/../a', token)).status).toBe(404);
+});
+test('a film comes in pieces, for everybody', async () => {
+	const film = (headers: Record<string, string> = {}, method = 'GET') => {
+		const assets = {
+			// As Cloudflare's static files do it: all of the file, whatever `Range` says.
+			fetch: async () =>
+				new Response('0123456789', { headers: { 'Content-Type': 'video/mp4', ETag: '"f"' } })
+		};
+		const request = new Request('https://site.example/films/egr.mp4', { headers, method });
+		return worker.fetch(request, { ...env, ASSETS: assets });
+	};
+	const cases: [string, number, string, string | null][] = [
+		['bytes=2-4', 206, '234', 'bytes 2-4/10'],
+		['bytes=0-', 206, '0123456789', 'bytes 0-9/10'],
+		['bytes=-3', 206, '789', 'bytes 7-9/10'],
+		['bytes=8-99', 206, '89', 'bytes 8-9/10'],
+		['bytes=10-', 416, '', 'bytes */10'],
+		['bytes=4-2', 200, '0123456789', null],
+		['bytes=0-1,4-5', 200, '0123456789', null],
+		['lines=1-2', 200, '0123456789', null]
+	];
+	for (const [Range, status, body, part] of cases) {
+		const response = await film({ Range });
+		expect(
+			[response.status, await response.text(), response.headers.get('Content-Range')],
+			Range
+		).toEqual([status, body, part]);
+	}
+	const whole = await film();
+	expect([whole.status, whole.headers.get('Accept-Ranges')]).toEqual([200, 'bytes']);
+	expect((await film({ Range: 'bytes=0-1', 'If-Range': '"f"' })).status).toBe(206);
+	expect((await film({ Range: 'bytes=0-1', 'If-Range': '"old"' })).status).toBe(200);
+	expect((await film({ Range: 'bytes=0-1' }, 'HEAD')).status).toBe(200);
+	expect(pieceOf('bytes=-0', 10)).toBe('none');
+});
+test('no spelling of a film’s path gets at the gallery', async () => {
+	get.mockClear();
+	const ask = async (path: string) => {
+		const response = await worker.fetch(new Request(`https://site.example${path}`), env);
+		return `${response.status} ${await response.text()}`;
+	};
+	for (const path of ['/films/../gallery/files/a.webp', '/films/%2e%2e/gallery/files/a.webp'])
+		expect(await ask(path), path).toBe('403 This needs a login.');
+	for (const path of ['/films/..%2Fgallery%2Ffiles%2Fa.webp', '/films/gallery/files/a.webp'])
+		expect(await ask(path), path).toBe('200 page');
+	expect(get).not.toHaveBeenCalled();
 });

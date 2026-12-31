@@ -1,5 +1,7 @@
 /**
- * Serves the gallery's files from a private bucket, and nothing else: all other paths are static files that never get here. Cloudflare Access
+ * Serves the gallery's files from a private bucket, and the public films in pieces. All other paths are static files that never get here.
+ *
+ * The gallery: Cloudflare Access
  * guards /gallery on its own. This checks its token once more, so the files stay shut even if somebody removes that rule, or gets a request
  * past it: signature, audience, issuer, time, and whose it is. Anything missing or odd is a no.
  */
@@ -92,8 +94,48 @@ const say = (status: number) =>
 		headers: { ...HEADERS, 'Cache-Control': 'no-store' }
 	});
 
+/** One piece of a file, as `Range` asks for it: from, and up to but without. Nothing if it asks for none, or for something odd. */
+export function pieceOf(asked: string | null, size: number): [number, number] | 'none' | undefined {
+	const [, first, last] = asked?.match(/^bytes=(\d*)-(\d*)$/) ?? [];
+	if (!first && !last) return undefined;
+	if (first && last && +last < +first) return undefined;
+	const from = first ? +first : Math.max(0, size - +last);
+	const to = first && last ? Math.min(+last + 1, size) : size;
+	return from < to ? [from, to] : 'none';
+}
+/**
+ * The public films, by pieces. The static files answer a `Range` with all of the file, so nobody could jump in a film, and Safari may refuse to
+ * play it. Only ever asks the static files, which have nothing private in them.
+ */
+async function film(request: Request, env: Env): Promise<Response> {
+	const plain = new Request(request);
+	plain.headers.delete('Range');
+	const whole = await env.ASSETS.fetch(plain);
+	if (whole.status !== 200 || !whole.headers.get('Content-Type')?.startsWith('video/'))
+		return whole;
+	const headers = new Headers(whole.headers);
+	headers.set('Accept-Ranges', 'bytes');
+	const since = request.headers.get('If-Range');
+	const asked = request.method === 'GET' && (!since || since === headers.get('ETag'));
+	if (!asked || !request.headers.has('Range'))
+		return new Response(whole.body, { status: 200, headers });
+	const all = await whole.arrayBuffer();
+	const piece = pieceOf(request.headers.get('Range'), all.byteLength);
+	if (piece === undefined) return new Response(all, { status: 200, headers });
+	if (piece === 'none') {
+		headers.set('Content-Range', `bytes */${all.byteLength}`);
+		headers.delete('Content-Length');
+		return new Response(null, { status: 416, headers });
+	}
+	const [from, to] = piece;
+	headers.set('Content-Range', `bytes ${from}-${to - 1}/${all.byteLength}`);
+	headers.set('Content-Length', String(to - from));
+	return new Response(all.slice(from, to), { status: 206, headers });
+}
+
 export default {
 	async fetch(request: Request, env: Env): Promise<Response> {
+		if (new URL(request.url).pathname.startsWith('/films/')) return film(request, env);
 		if (!(await allowed(request.headers.get('Cf-Access-Jwt-Assertion'), env))) return say(403);
 		const { pathname } = new URL(request.url);
 		// The page itself is one of the static ones, and has nothing private in it.
