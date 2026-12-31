@@ -153,13 +153,68 @@ describe('the car’s voice', { timeout: 60000 }, () => {
 			expect(one - half, `${rpm}`).toBeGreaterThan(30);
 		}
 	});
-	test('the motor whines at its magnets’ pace, and falls with the speed', () => {
+	/** Pulling away on electricity, at 7 km/h. */
+	const pulls = { speed: 2, wheels: 1, motor: 9.8, drives: 0.3 };
+	/** The loudest single line, and how far it is above all else around it, in dB. */
+	const stands = (all: Float32Array, from: number, to: number) => {
+		const levels: number[] = [];
+		for (let hertz = from; hertz < to; hertz += 4) levels.push(10 ** (at(all, hertz) / 10));
+		const most = Math.max(...levels);
+		const rest = levels.reduce((sum, one) => sum + one, 0) - most;
+		return 10 * Math.log10(most / rest);
+	};
+	test('the inverter buzzes around 5 kHz at any speed, and nothing there glides', () => {
+		for (const [speed, motor] of [
+			[1, 4.9],
+			[2, 9.8],
+			[4, 19.6]
+		]) {
+			const all = late(
+				play(2, () => ({ speed, motor, drives: 0.3 })),
+				0.5
+			);
+			let [sum, weight] = [0, 0];
+			for (let hertz = 4200; hertz < 5800; hertz += 4) {
+				const power = 10 ** (at(all, hertz) / 10);
+				sum += power;
+				weight += power * hertz;
+			}
+			expect(Math.abs(weight / sum - 5000), `${speed} m/s`).toBeLessThan(60);
+		}
+	});
+	test('the motor is a rough hum of many lines, and no clean tone', () => {
 		const all = late(
-			play(2, () => town),
-			1
+			play(2, () => pulls),
+			0.5
 		);
-		expect(at(all, 41 * 24) - at(all, 41 * 24 + 60)).toBeGreaterThan(10);
-		expect(at(all, 41 * 24)).toBeLessThan(-38);
+		expect(stands(all, 60, 1200)).toBeLessThan(0);
+		expect(stands(all, 4200, 5800)).toBeLessThan(0);
+	});
+	test('from the seat, the buzz is far duller than from outside', () => {
+		const [out, into] = [0, 1].map((inside) => {
+			const all = late(
+				play(2, () => ({ ...pulls, inside })),
+				0.5
+			);
+			let sum = 0;
+			for (let hertz = 4800; hertz < 5200; hertz += 4) sum += 10 ** (at(all, hertz) / 10);
+			return 10 * Math.log10(sum);
+		});
+		expect(into).toBeLessThan(out - 10);
+	});
+	test('the motor is heard by its torque: nothing without, and in town the road covers it', () => {
+		const alone = (how: Partial<Heard>) =>
+			db(
+				late(
+					play(2, () => how),
+					0.5
+				)
+			);
+		expect(alone(pulls) - alone({ ...pulls, drives: 0 })).toBeGreaterThan(8);
+		expect(alone({ motor: 20 })).toBeLessThan(-90);
+		const only = alone({ speed: 0, motor: 41, drives: 0 });
+		expect(only).toBeLessThan(-90);
+		expect(alone(town) - alone({ ...town, drives: 0 })).toBeLessThan(1.5);
 	});
 	test('starting, stopping, and all changes go without a click', () => {
 		const start = play(4, (t) => {

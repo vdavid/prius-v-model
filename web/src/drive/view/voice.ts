@@ -4,8 +4,10 @@
  * numbers: frequencies, levels, clicks. `voice.worklet.ts` plays it.
  *
  * Which frequencies there are follows from the machine. How loud each is, is by ear of what people say about this car, so a guess: quiet, a drone when
- * it's pushed, and silence with a faint whine in town.
+ * it's pushed, and near silence in town. Motors and gears are in `motors.ts`.
  */
+import { Motors } from './motors';
+
 export interface Heard {
 	/** Turns per second: engine, generator, drive motor, and front wheels. */
 	engine: number;
@@ -46,12 +48,6 @@ export const SILENT: Heard = {
 };
 /** Four cylinders aren't quite alike. In the order in which they burn: 1, 3, 4, 2. */
 const EACH = [1, 0.97, 1.02, 0.985];
-/**
- * What hums per turn of a rotor: the motor's magnets and slots (8 poles, 48 slots: 24 per turn, and 48), and its sun gear's 22 teeth. The generator
- * has 8 poles and 12 coils: 24. The final drive's pinion has 22 teeth.
- */
-const MOTOR = { ripple: 24, teeth: 22 };
-const GENERATOR = { ripple: 24 };
 /** Blocks around a tire's tread. */
 const TREAD = 68;
 const { exp, PI, sin, tanh } = Math;
@@ -90,7 +86,8 @@ export class Voice {
 	#goal: Heard = SILENT;
 	/** Turns, of two for a whole cycle. */
 	#crank = 0;
-	readonly #turns = { motor: 0, generator: 0, wheels: 0, switches: 0, wobble: 0 };
+	readonly #turns = { wheels: 0, wobble: 0 };
+	readonly #motors: Motors;
 	readonly #box: Band;
 	readonly #pipe: Band;
 	readonly #muffler: Band;
@@ -112,6 +109,7 @@ export class Voice {
 	/** The last speed of the wheels' last bit, so that the crunch comes as the car stops, and not as it starts. */
 	#slows = 0;
 	constructor(private readonly rate: number) {
+		this.#motors = new Motors(rate);
 		const band = () => new Band(rate);
 		this.#box = band();
 		this.#pipe = band();
@@ -200,28 +198,9 @@ export class Voice {
 					shakes * 0.12;
 			}
 
-			// ---- Motors and gears: thin tones that rise with speed, louder the harder they work.
-			turns.motor = (turns.motor + now.motor / rate) % 1;
-			turns.generator = (turns.generator + now.generator / rate) % 1;
-			turns.switches = (turns.switches + 5000 / rate) % 1;
-			const [motor, generator] = [Math.abs(now.motor), Math.abs(now.generator)];
-			// What's higher than some 5 kHz, nobody notices, and it can't be drawn cleanly.
-			const heard = (hertz: number) => smooth(90, 420, hertz) * (1 - smooth(2600, 5200, hertz));
-			const angle = 2 * PI;
-			const whine =
-				now.drives *
-					(heard(motor * MOTOR.ripple) * sin(angle * MOTOR.ripple * turns.motor) +
-						0.55 * heard(motor * MOTOR.teeth) * sin(angle * MOTOR.teeth * turns.motor)) +
-				now.generates *
-					0.8 *
-					heard(generator * GENERATOR.ripple) *
-					sin(angle * GENERATOR.ripple * turns.generator);
-			// The inverter's own tone, at a crawl, when all else is silent.
-			const crawls =
-				now.drives * (1 - smooth(1.5, 5, speed)) * smooth(0.02, 0.4, speed + now.drives);
-			const switches = sin(angle * turns.switches) * sin(angle * 4 * turns.motor) * crawls;
-			const electric = whine * (0.02 - 0.008 * inside) + switches * 0.004;
+			const electric = this.#motors.step(now);
 
+			const angle = 2 * PI;
 			// ---- Tires, by what they roll on, and air.
 			const fast = speed / 28;
 			turns.wheels = (turns.wheels + now.wheels / rate) % 1;
