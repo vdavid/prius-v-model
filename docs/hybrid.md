@@ -60,7 +60,7 @@ A cast or molded part whose free surface comes from a photo, by an image-to-3D m
     - EGR cooler: its lean isn't known.
     - Left engine mount: thin sheets came out molten. Right one: the photos are of the 2010 Prius' mount, with other legs. Rear one: no photo by our number, only of 12371-37200.
     - Transaxle case: 36 photos in `private/photos/by-number/30900-47060`, `-47073`, and `-47084`, but its cables hide parts of it in most, and it's hollow with a lot inside.
-- **Next**: EGR valve (`egr-valve.intake-egrvalve-a-2` is made, and rich in detail): its drawing has the motor and the outlet where they belong now, so it can be fused. `private/photos/engine-bay/this-car-engine-bay-from-above-2026-12-30.jpg` is this very car, straight from above.
+- **Next**: EGR valve (`egr-valve.intake-egrvalve-a-2` is made, and rich in detail). **Don't fuse it onto today's drawing: turn the cooler's flange first.** By the published gasket (34 mm hole) it's 170 mm to a unit, and then: the motor is 34 to 40 mm thick where we draw 48, and the outlet's flange looks 28 degrees down from straight ahead. Its two studs stand in line with the outlet's arm (26 mm to the left for 50 down), and ours lie across it, 90 degrees around. So either the arm, or the ears of valve, gasket, and cooler are turned wrong here, and the photos of the cooler (`private/photos/intake/egrcooler-*`) have to say which. Points on the made shape: the flange's opening [0.11, -0.17, 0.165], studs [-0.03, -0.10, 0.27] and [0.265, -0.22, 0.17], the motor's end [0.05, 0.225, -0.31], the outlet's flange [-0.42, 0, 0.03]. `private/photos/engine-bay/this-car-engine-bay-from-above-2026-12-30.jpg` is this very car, straight from above.
 
 ## What we learned
 
