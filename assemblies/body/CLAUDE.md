@@ -69,8 +69,22 @@ No panel is drawn by eye. Run these after changing what they read, in this order
 - Length, width, and height are tested against the published ones, within 25 and 12 mm.
 - **Depth**: ± 10 to 15 mm on doors, fenders, and glass. ± 25 at the tail.
 - **The hood's rear edge**: ± 14 mm along the car, ± 4 at its corner. Its middle between the V's folds is a guess.
-- **Read off photos of this car, ± 10 mm**: the spoiler with its winglets, the slot and running light, the headlamp's fields.
+- **Read off photos of this car, ± 10 mm**: the slot and running light, the headlamp's fields.
+- **The spoiler** ([body_spoiler.py](body_spoiler.py)): its own section below.
 - **By eye**: how high the hood's and the front bumper's folds stand, grille bars, the letters' font. **Hinges are guesses** (doors ± 30 mm, hood ± 60), but for the tailgate's, which its struts settle.
 - **This car's own**: no rod on the roof's antenna, a small fin that isn't Toyota's, PRIUS+ on the left and HYBRID on the right of the tailgate. Seen in `private/photos/this-car/outside/`.
-- **The tailgate opens to 90 degrees.** Its hinge lies 40 mm behind the spoiler's front edge, which dips under the roof as it opens. Farther in front, it would cut into the roof.
-- **Not here**: bumper beams, hood lock, liners, clips, and trims are in [outside-fittings](../outside-fittings/CLAUDE.md). This car has no glass roof, and parking sensors are open.
+- **The tailgate opens to 90 degrees.** Its hinge lies under the roof's end, 60 mm in front of the gap. From there the spoiler's front edge lifts over the roof and clears it by 2 mm. In the last 20 degrees its boxes, pin, and strip come up against the roof's end by 2 to 3 mm (`overlaps.json`), and how far it opens is ± 10 degrees.
+
+## The spoiler, and the roof's end
+
+- **One plate from the roof to the lip, a winglet at each side whose edge stands 13 mm higher, and a panel below that slants in to the glass.** Between that panel and the plate's front edge it's open, and there it sits on the painted sheet above the window (`upper_panel`), by four studs, two clips, and a pin.
+- **`fit/spoiler.py` finds its edges in space**: 13 photos at once, four of the car with their known cameras, David's two of 2025 with the tailgate ajar, and seven of three loose ones with this car's number (76085-47911), whose cameras it finds along the way. `spoiler-seen.json` has what was read off. It takes two runs of a minute. **A flat part looks the same tipped either way**, so it tries five heights for each camera.
+- **`fit/spoiler_check.py` says how far the drawn one is from the car's four photos**: 5 mm in half of 180 places, under 17 in nine of ten. Across and up it's ± 5, along the car ± 15: the crash lab's side photo has it 15 to 30 mm further forward than the others.
+- **What was wrong until 2026-12-31**: it was 334 mm long in the middle and is 180. The roof ended 110 mm too early, and lay 20 to 30 mm too low there, with a dent beside the seam. A guess of the roof's end had been taken for measured, since all photos see that gap edge on. **The loose part's photos settled it.**
+- **The roof's rear third is raised by `crown` in `fit/form.py`** after the fit. The cabin's lining still hangs below the old skin, `S['roof-low']`.
+- **Guessed**: how thick it is, its boxes inside, and at which height on the tailgate it's held. **Missing**: its ribs, and the two feet that reach forward under the roof's corners.
+- The antenna's foot and this car's extra fin have their outlines off David's photo, and their places are good to 13 mm.
+
+## Not here
+
+- Bumper beams, hood lock, liners, clips, and trims are in [outside-fittings](../outside-fittings/CLAUDE.md). This car has no glass roof, and parking sensors are open.

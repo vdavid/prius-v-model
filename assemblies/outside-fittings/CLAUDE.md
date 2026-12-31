@@ -1,6 +1,6 @@
 # What holds, seals, and finishes the outside
 
-113 small and hidden parts of the body and the doors: both bumper beams with foam and arms, trays, air guides, hood hinge, lock, and cable, wheel liners, sill covers, black door trims, moldings, and all their clips. `blender/make.sh outside-fittings`.
+117 small and hidden parts of the body and the doors: both bumper beams with foam and arms, trays, air guides, hood hinge, lock, and cable, wheel liners, sill covers, black door trims, moldings, and all their clips. `blender/make.sh outside-fittings`.
 
 - **`fittings_plan.py` is the list**: name, kind, catalog groups, number, how many, and what for. `build.py` draws each, and fails when one is missing. `write.py` puts new ones into `parts/` and writes `why/body/outside-fittings.md`.
 - **It hangs on the body** by `assemblies/body/joins.json`: what's on hood, tailgate, and doors moves with them.
@@ -9,5 +9,7 @@
 - **The lock's beam** is drawn by body-shell's function, but as a part of its own: it's bolted, not welded.
 - **What one sees with the hood open is measured**, and lives in `fittings_front.py`: the cover over the radiators with its two labels, its rubber, the hood's stops, its lock, and its mat. Off three photos of this car with fitted cameras (`node blender/our-bay.mjs`), 5 mm in the middle and 12 at the cover's ends. **Check there before you move one.**
 - **How sure, for the rest**: which parts there are, and what each is fixed to, is the catalog's. Shapes are its drawings by eye, depths are where there's room, and counts of clips are by eye. No photo of any of these numbers yet, so all are `rough`.
+- **What's under the spoiler** is placed by `body_spoiler.py`, off photos of three loose ones.
+- **`write.py` only adds** what `parts/` and `why/` don't have yet. Both pages are edited by hand since.
 - **One node never stands for two catalog parts that differ.** What's still missing on the car: `go run ./cmd/parts status -missing body`.
 - **The air's way behind the front bumper** ([front_air.py](front_air.py)): lower grille > tray with two walls that turn in > walls beside the radiators > their foam on the radiators' side posts. The walls are off photos of used ones (`private/photos/by-number/53294-47030`), whose notch around the beam gave scale and place. Our beam is higher than that notch by some 15 mm, so the notch is drawn bigger. Tray, corner ducts, and crash boxes are the drawing's by eye. **The beam below the headlamps passes under their leveling motors.** `cross.mjs --only lamps` doesn't take this assembly along by itself: name both.

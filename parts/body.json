@@ -1963,9 +1963,13 @@
           "part_number": {"value": "76085-47911-C1", "source": "catalog"},
           "catalog_groups": ["76085"],
           "nodes": ["spoiler"],
-          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
+          "place": {"basis": "photo", "why": "Off photos of four cars and three loose ones, by assemblies/body/fit/spoiler.py: ± 5 mm across and up, ± 15 along the car"},
           "accuracy": "rough",
-          "missing": ["Its shape between its edges is by eye"]
+          "look": {"grade": "plain", "by": "builder", "photo": "by-number/76085-47911/b-2.jpg", "view": [180, -40, 0], "triangles": 47436, "why": "The outline, winglets, lamp, and notch are the real one's. Inside, its ribs and the two feet at the front are missing"},
+          "missing": [
+            "What its inside looks like: boxes around studs and clips are simpler than the real ones, and the ribs aren’t drawn",
+            "Its two feet, which reach forward under the roof’s corners"
+          ]
         },
         {
           "id": "front-lip",
@@ -2019,23 +2023,79 @@
           "part_number": {"value": "76872-47020", "source": "catalog"},
           "catalog_groups": ["76872"],
           "nodes": ["spoiler-strip-left", "spoiler-strip-right"],
-          "place": {"basis": "room"},
+          "place": {"basis": "photo", "why": "Across the car within 6 mm, off three loose ones. It lies along the spoiler’s front edge"},
           "accuracy": "rough",
-          "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
+          "missing": ["Its cross section: by eye"]
         },
         {
           "id": "spoiler-seal",
-          "name": "Seal around the spoiler’s bolt",
+          "name": "Seal around the spoiler’s cable",
           "kind": "seals-and-gaskets",
           "parent": "mudguards-and-spoiler",
-          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As the drawing has it"},
+          "quantity": {"value": 1, "source": "spoiler-photos", "why": "One ring around the cable in all photos"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "76889-47030", "source": "catalog"},
           "catalog_groups": ["76889B"],
-          "nodes": ["spoiler-seal-left", "spoiler-seal-right"],
-          "place": {"basis": "room"},
+          "nodes": ["spoiler-seal"],
+          "place": {"basis": "photo", "why": "Across the car within 6 mm, off three loose ones. How deep is by the tailgate’s frame"},
           "accuracy": "rough",
-          "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
+          "missing": ["Its thickness, and the hole for it in the tailgate"]
+        },
+        {
+          "id": "spoiler-nut",
+          "name": "Nut on the spoiler’s stud",
+          "kind": "fasteners",
+          "parent": "mudguards-and-spoiler",
+          "quantity": {"value": 4, "source": "catalog-drawings", "why": "The drawing says (4)"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90179-06007", "source": "catalog"},
+          "catalog_groups": [],
+          "nodes": ["spoiler-nut-1", "spoiler-nut-2", "spoiler-nut-3", "spoiler-nut-4"],
+          "place": {"basis": "photo", "why": "Across the car within 6 mm, off three loose ones. How deep is by the tailgate’s frame"},
+          "accuracy": "rough",
+          "missing": ["Its shape: a plain flange nut. The size, M6, is by its number"]
+        },
+        {
+          "id": "spoiler-clip",
+          "name": "Clip of the spoiler",
+          "kind": "clips-and-clamps",
+          "parent": "mudguards-and-spoiler",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "The drawing says (2)"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90467-09203", "source": "catalog"},
+          "catalog_groups": [],
+          "nodes": ["spoiler-clip-left", "spoiler-clip-right"],
+          "place": {"basis": "photo", "why": "Across the car within 6 mm, off three loose ones. How deep is by the tailgate’s frame"},
+          "accuracy": "rough",
+          "missing": ["Its shape below the head"]
+        },
+        {
+          "id": "spoiler-pin",
+          "name": "Pin in the spoiler’s middle",
+          "kind": "clips-and-clamps",
+          "parent": "mudguards-and-spoiler",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "As the drawing has it"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90249-06132", "source": "catalog"},
+          "catalog_groups": [],
+          "nodes": ["spoiler-pin"],
+          "place": {"basis": "photo", "why": "Across the car within 6 mm, off three loose ones. How deep is by the tailgate’s frame"},
+          "accuracy": "rough",
+          "missing": ["Its shape: by eye"]
+        },
+        {
+          "id": "spoiler-pin-clip",
+          "name": "Clip that takes the spoiler’s pin",
+          "kind": "clips-and-clamps",
+          "parent": "mudguards-and-spoiler",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "As the drawing has it"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90467-09075", "source": "catalog"},
+          "catalog_groups": [],
+          "nodes": ["spoiler-pin-clip"],
+          "place": {"basis": "photo", "why": "Across the car within 6 mm, off three loose ones. How deep is by the tailgate’s frame"},
+          "accuracy": "rough",
+          "missing": ["Its shape: by eye"]
         }
       ]
     },

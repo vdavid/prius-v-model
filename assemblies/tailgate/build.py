@@ -28,7 +28,7 @@ from skin import Both, car, even, moved, rounded  # noqa: E402
 SEEN, PAINT, ZINC, BLACK, GRAIN, STEEL, V = doors.SEEN, doors.PAINT, doors.ZINC, doors.BLACK, doors.GRAIN, doors.STEEL, doors.V
 bar, shift, turn = doors.bar, doors.shift, doors.turn
 # What presses on another part, or is bolted to it.
-MEANT = [('tailgate-hinge', 'tailgate-hinge'), ('tailgate-hinge', 'tailgate-inner-frame'), ('tailgate-inner-frame', 'tailgate-stop'), ('tailgate-inner-frame', 'tailgate-weight'), ('tailgate-inner-frame', 'tailgate-strut-stud'), ('look-tailgate-strut', 'tailgate-strut-stud'), ('look-tailgate-strut-rod', 'tailgate-strut-bracket'), ('look-tailgate-strut-left', 'look-tailgate-strut-rod-left'), ('look-tailgate-strut-right', 'look-tailgate-strut-rod-right'), ('tailgate-lock', 'look-tailgate-lock'), ('tailgate-lock', 'tailgate-striker'), ('look-tailgate-opener', 'tailgate-garnish'), ('tailgate-seal', 'tailgate-inner-frame'), ('tailgate-seal', 'tailgate-lining'), ('tailgate-seal', 'tailgate-sill-plate'), ('tailgate-striker', 'tailgate-sill-plate'), ('tailgate-lining-lid', 'tailgate-lining'), ('tailgate-inner-frame', 'tailgate-sill-plate'), ('tailgate-garnish-side', 'tailgate-inner-frame'), ('tailgate-garnish-side', 'rear-window'), ('tailgate-seal', 'tailgate-garnish')]
+MEANT = [('tailgate-stop-lower', 'tailgate-seal'), ('tailgate-hinge', 'tailgate-hinge'), ('tailgate-hinge', 'tailgate-inner-frame'), ('tailgate-inner-frame', 'tailgate-stop'), ('tailgate-inner-frame', 'tailgate-weight'), ('tailgate-inner-frame', 'tailgate-strut-stud'), ('look-tailgate-strut', 'tailgate-strut-stud'), ('look-tailgate-strut-rod', 'tailgate-strut-bracket'), ('look-tailgate-strut-left', 'look-tailgate-strut-rod-left'), ('look-tailgate-strut-right', 'look-tailgate-strut-rod-right'), ('tailgate-lock', 'look-tailgate-lock'), ('tailgate-lock', 'tailgate-striker'), ('look-tailgate-opener', 'tailgate-garnish'), ('tailgate-seal', 'tailgate-inner-frame'), ('tailgate-seal', 'tailgate-lining'), ('tailgate-seal', 'tailgate-sill-plate'), ('tailgate-striker', 'tailgate-sill-plate'), ('tailgate-lining-lid', 'tailgate-lining'), ('tailgate-inner-frame', 'tailgate-sill-plate'), ('tailgate-garnish-side', 'tailgate-inner-frame'), ('tailgate-garnish-side', 'rear-window'), ('tailgate-seal', 'tailgate-garnish')]
 MOTION = {}
 H = np.array(doors.HINGE['tailgate'], float)
 
@@ -133,27 +133,28 @@ def inner_frame():
 
 
 def hinges():
+    """Painted with the body, as hinges that are bolted on before the paint are."""
     for hand, s in (('left', 1), ('right', -1)):
         # x to the rear, y up, z to the left.
         f = doors.upright([s * HINGE_X, *H[1:]])
         at_ = f.translation.copy()
-        geo = lathe(Geo(), ZINC, [(6, -24), (6.5, -23.5), (6.5, 23.5), (6, 24)], f, 20)
-        bar(geo, ZINC, f, (2, 14), (-17, -5), (-24, 24), 1)
+        geo = lathe(Geo(), PAINT, [(6, -24), (6.5, -23.5), (6.5, 23.5), (6, 24)], f, 20)
+        bar(geo, PAINT, f, (2, 14), (-17, -5), (-24, 24), 1)
         # Its plate lies on the inner frame's upper edge.
         x, y = -(G(HINGE_X, 1466, 12) - H)[2], (G(HINGE_X, 1466, 12) - H)[1]
-        loft(geo, ZINC, [[f @ Vector((a, b + t, z)) for t, z in ((0, -52), (0, 52), (4, 52), (4, -52))] for a, b in ((10, -20), (x - 26, y + 3), (x + 22, y - 5))])
-        for z in (-42, 42):
+        loft(geo, PAINT, [[f @ Vector((a, b + t, z)) for t, z in ((0, -40), (0, 40), (4, 40), (4, -40))] for a, b in ((10, -20), (x - 26, y + 3), (x + 6, y - 1))])
+        for z in (-30, 30):
             bolt(geo, f @ Vector((x, y - 1, z)), f.to_3x3() @ Vector((0, -1, 0)))
         node(f'tailgate-hinge-gate-half-{hand}', 'tailgate-insides', at_, geo)
         geo = Geo()
         for z in (-38, 26):
-            lathe(geo, ZINC, [(6, z), (6.5, z + 0.5), (6.5, z + 11.5), (6, z + 12)], f, 20)
-            bar(geo, ZINC, f, (-3, 7), (-46, 0), (z, z + 12), 1)
+            lathe(geo, PAINT, [(6, z), (6.5, z + 0.5), (6.5, z + 11.5), (6, z + 12)], f, 20)
+            bar(geo, PAINT, f, (-3, 7), (-46, 0), (z, z + 12), 1)
         lathe(geo, STEEL, [(4, -42), (4, 40), (6, 40), (6, 43)], f, 14)
         # It stands on the rear slope of the gutter under the roof's end, below and behind the way of the spoiler's front edge, which dips in there.
         slope, out = np.array([-0.69, -0.72]), np.array([-0.72, 0.69])
         mid = np.array([1.0, -49.0]) + out * 3
-        loft(geo, ZINC, [[f @ Vector((*(mid + slope * a + out * t), z)) for t, z in ((0, -54), (0, 54), (4, 54), (4, -54))] for a in (-17, 17)])
+        loft(geo, PAINT, [[f @ Vector((*(mid + slope * a + out * t), z)) for t, z in ((0, -54), (0, 54), (4, 54), (4, -54))] for a in (-17, 17)])
         for z in (-14, 14):
             bolt(geo, f @ Vector((*(mid + slope * 3 + out * 4), z)), f.to_3x3() @ Vector((*out, 0)))
         node(f'tailgate-hinge-body-half-{hand}', 'tailgate-on-body', at_, geo)
@@ -271,7 +272,7 @@ def rubber():
     p = gate(even(rounded(inset(33, lambda v, u: 25 * np.clip((v - 740) / 60, 0, 1) + 26 * gutter(v) * np.clip((u - 440) / 60, 0, 1)), 60, axis=0.0), 14), -49.5)[0]
     p = p[: len(p)]
     loop = [car(q) for q in p] + [car(q * [-1, 1, 1]) for q in p[::-1] if q[0] > 1]
-    node('tailgate-seal', 'tailgate-on-body', car([0, 1000, -2150]), tube(Geo(), 'rubber', [*loop, loop[0]], 11.5, step=14, n=12))
+    node('tailgate-seal', 'tailgate-on-body', car([0, 1000, -2150]), tube(Geo(), 'rubber', [*loop, loop[0]], 12.4, step=14, n=12))
     for name, one, r, long_ in (('upper', SEEN['tailgate buffers-high'][0], 13, 16), ('lower', SEEN['tailgate buffers-low'][0] + [-25, 14, 0], 11, 18)):
         q, n, *_ = gate(np.array([one[:2]]), -RIM - 2)
         for hand, s in (('left', 1), ('right', -1)):

@@ -130,7 +130,20 @@ def pane(which):
 
 
 # Where the spoiler's side meets the body: from the rear window's upper corner around to the roof, read off a photo of this car.
-BOW = pixels('this-car-rear', ring, [(2737, 833), (2700, 836), (2680, 820), (2664, 790), (2655, 755), (2655, 720)], ring.onto([[540, 1430, -1850]])[0])
+def _bow():
+    """One soft curve through what was read off: straight pieces between six places showed as corners in the gap."""
+    seen = np.array([(2700, 835), (2681, 821), (2665, 797), (2656, 763), (2654, 728), (2659, 704)], float)
+    far = np.r_[0, np.cumsum(np.linalg.norm(np.diff(seen, axis=0), axis=1))]
+    way = np.gradient(seen, far, axis=0)
+    t = np.linspace(0, far[-1], 34)
+    k = np.clip(np.searchsorted(far, t, 'right') - 1, 0, len(far) - 2)
+    h = (far[k + 1] - far[k])[:, None]
+    q = ((t - far[k]) / h[:, 0])[:, None]
+    line = (2 * q**3 - 3 * q**2 + 1) * seen[k] + (q**3 - 2 * q**2 + q) * h * way[k] + (3 * q**2 - 2 * q**3) * seen[k + 1] + (q**3 - q**2) * h * way[k + 1]
+    return pixels('this-car-rear', ring, line, ring.onto([[540, 1430, -1850]])[0])
+
+
+BOW = _bow()
 
 
 def side():
@@ -149,9 +162,12 @@ DITCH_LINE = L['seam']
 
 
 def roof_end():
-    """The roof's rear edge, in front of the spoiler, from the middle out: (x, z). It bends back at the sides."""
+    """
+    The roof's rear edge, in front of the spoiler, from the middle out: (x, z). Nearly straight, and at the sides it comes forward to the corner. Off four photos of
+    cars and three of a loose spoiler (fit/spoiler.py), +- 15 mm along the car.
+    """
     x, _, z = DITCH_LINE[-1]
-    return np.array([[0, -1772], [180, -1773], [300, -1777], [390, -1788], [x - 34, z + 14], [x - 4, z]])
+    return np.array([[0, -1883], [60, -1882.7], [120, -1881.5], [180, -1879.5], [240, -1876.5], [300, -1871.5], [350, -1864], [392, -1854], [425, -1842], [455, -1828], [476, -1819], [x - 4, z]])
 
 
 def front_bumper():

@@ -155,7 +155,7 @@ def build():
     line = even(rounded(rear_glass(), 24, axis=0.0), 14)
     line[[0, -1], 0] = 0
     rows = []
-    for by, deep in ((29, 4.6), (17, 4.6), (17, 34), (29, 34)):
+    for by, deep in ((29, 4.6), (17, 4.6), (17, 40), (29, 40)):
         new = moved(gate, np.vstack([line, line[::-1][1:-1] * [-1, 1]]), by)[: len(line)]
         new[[0, -1], 0] = 0
         # Below the shaft it makes way.

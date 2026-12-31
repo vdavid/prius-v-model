@@ -114,6 +114,10 @@ By how visible it is, whether it's wrong or only plain, and whether something el
 - **front-door-trim-bracket** · loose · two plates that touch neither door nor lining. Seen: apart. From: 676782E. Effort: small
 - **front-door-wire**, **rear-door-wire** · missing · the folded rubber tube between door and pillar. Seen: outside, with a door open. From: 827438. Effort: small
 - **tailgate-lining-lid** · shape · one flat plate with 12 triangles. The drawing has two frames with clips. Seen: cabin. From: 676781A. Effort: small
+- **tailgate** · shape · the painted sheet above the rear window is flat, and half as high as in photos of three bare tailgates, where it has a pressed field around each hole of the spoiler, a round hole for the cable, and a star-shaped one for the washer's hose (`private/photos/doors/gate-1.jpg`). Seen: never, under the spoiler. From: photos. Effort: medium
+- **roof-spoiler** · pieces · its ribs, and the two feet that reach forward under the roof's corners. Seen: open tailgate. From: `private/photos/by-number/76085-47911`. Effort: small
+- **roof-molding** · shape · its rear end is wavy, and so is the side panel's upper edge beside it, which shows from above. Seen: outside. From: David's photos. Effort: small
+- **rear-window-glue** · rain · since the roof's gap is where the real one is, 0.6 l stand between glass and frame at the window's upper left corner. The real tailgate must lead it out at the sides. Seen: never. Effort: small
 
 ## Seats and belts
 

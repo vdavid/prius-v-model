@@ -37,7 +37,11 @@ PARTS = [
     ('rear-wheel-deflector', 'Deflector in front of the rear wheel', C, 'mudguards-and-spoiler', ['65631D', '65632D'], '65631-47060', 2, 2, 'it turns the air around the wheel, which would brake the car otherwise'),
     ('rear-wheel-deflector-clip', 'Clip of the deflector', F, 'mudguards-and-spoiler', ['76625E'], '75867-33050', 2, 2, 'it holds the deflector'),
     ('spoiler-strip', 'Strip under the spoiler’s front edge', W, 'mudguards-and-spoiler', ['76872'], '76872-47020', 2, 2, 'it lies between spoiler and tailgate, so that nothing rattles or scratches'),
-    ('spoiler-seal', 'Seal around the spoiler’s bolt', S, 'mudguards-and-spoiler', ['76889B'], '76889-47030', 2, 2, 'it keeps rain out of the bolt’s hole'),
+    ('spoiler-seal', 'Seal around the spoiler’s cable', S, 'mudguards-and-spoiler', ['76889B'], '76889-47030', 1, 1, 'it keeps rain out of the hole in the tailgate where the stop lamp’s cable goes in'),
+    ('spoiler-nut', 'Nut on the spoiler’s stud', 'fasteners', 'mudguards-and-spoiler', [], '90179-06007', 4, '4', 'it holds the spoiler from inside the tailgate, so that nobody can take it off from outside'),
+    ('spoiler-clip', 'Clip of the spoiler', F, 'mudguards-and-spoiler', [], '90467-09203', 2, 2, 'it holds the spoiler in place while the nuts go on, and its long edge down after that'),
+    ('spoiler-pin', 'Pin in the spoiler’s middle', F, 'mudguards-and-spoiler', [], '90249-06132', 1, 1, 'it puts the spoiler in the middle of the tailgate before the nuts are tight'),
+    ('spoiler-pin-clip', 'Clip that takes the spoiler’s pin', F, 'mudguards-and-spoiler', [], '90467-09075', 1, 1, 'it sits in the tailgate and grips the pin'),
     # ---- hood and fenders
     ('hood-insulator', 'Mat under the hood', 'soft-trim', 'hood-and-fenders', ['53341B'], '53341-47030', 1, 1, 'it swallows the engine’s noise, and keeps its heat off the paint'),
     ('hood-insulator-clip', 'Clip of the mat under the hood', F, 'hood-and-fenders', ['53341C'], '90467-09050', 7, '7', 'it holds the mat'),

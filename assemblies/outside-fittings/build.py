@@ -23,6 +23,7 @@ import details as D  # noqa: E402
 import electrics as E  # noqa: E402
 import fittings_front as front  # noqa: E402
 import fittings_plan as plan  # noqa: E402
+import body_spoiler as SP  # noqa: E402
 import front_air  # noqa: E402
 import liners  # noqa: E402
 from electrics import facing, shifted  # noqa: E402
@@ -39,7 +40,7 @@ FLIP = Matrix.Scale(-1, 4, (1, 0, 0))
 WHAT = {one[0]: one for one in plan.PARTS}
 MADE = set()
 # Clips sit in what they hold, foam and rubber are pressed, and trims lie on what they cover.
-MEANT = [('front-bumper-beam', 'front-'), ('hood-lock-beam', 'hood-lock'), ('hood-lock-beam', 'hood-stop'), ('hood-lock-beam', 'radiator-support-'), ('hood-lock-beam', 'front-'), ('hood-lock', 'hood-lock-cable'),
+MEANT = [('spoiler-pin', 'spoiler-pin-clip'), ('front-bumper-beam', 'front-'), ('hood-lock-beam', 'hood-lock'), ('hood-lock-beam', 'hood-stop'), ('hood-lock-beam', 'radiator-support-'), ('hood-lock-beam', 'front-'), ('hood-lock', 'hood-lock-cable'),
          ('hood-insulator', 'hood-insulator-clip'), ('hood-hinge', 'hood-hinge-pad'), ('front-top-cover', 'front-top-cover-rivet'), ('front-wheel-liner', 'front-'), ('rear-wheel-liner', 'rear-wheel-liner-clip'), ('rear-bumper-beam', 'rear-beam-arm'), ('front-door-', 'front-door-'), ('rear-door-', 'rear-door-'),
          ('rocker-molding', 'rocker-molding-'), ('front-bumper-tray', 'front-'), ('front-air-', 'front-'), ('radiator-side-deflector', 'radiator-support-stay'), ('rear-bumper-corner', 'rear-'), ('rear-wheel-deflector', 'rear-wheel-')]
 
@@ -319,18 +320,28 @@ def aprons(tailgate):
     D.boss(g, BLACK, facing((735, 268, -992), 'down'), 0, 0, 6, 4)
     put('rear-wheel-deflector', D.has(g, 'molding', 'ribs', 'clips'), c, out=(0, -0.1, 0.02))
     put('rear-wheel-deflector-clip', rivet((790, 268.6, -992), (0, -1, 0)), (790, 268, -992), out=(0, -0.05, 0))
-    end = roof_end()
-    y = lambda x, z: roof(np.array([[x, z]]))[0][0][1]
-    pts = [V((x, y(x, z) - 14, z - 14)) for x, z in end[:-1]]
-    pts[0].x = 6
-    # With gaps where it dips onto the hinges' two arms when the tailgate is open, and an end before the harness's holder.
-    along = lambda x: V([np.interp(x, [p.x for p in pts], [p[k] for p in pts]) for k in range(3)])
-    g = Geo()
-    for a, b in ((6, 292), (324, 356), (388, 422)):
-        tube(g, RUBBER, [along(x) for x in np.linspace(a, b, 5)], 2.6, step=14, n=8)
-    put('spoiler-strip', D.has(g, 'lip'), pts[2], tailgate, out=(0, 0.05, 0))
-    c = V((430, 1444, -1880))
-    put('spoiler-seal', lathe(Geo(), FOAM, [(6, -2.5), (12, -2.5), (12, 2.5), (6, 2.5), (6, -2.5)], facing(c, 'up'), 24), c, tailgate, out=(0, 0.05, 0))
+    under_spoiler(tailgate)
+
+
+def under_spoiler(tailgate):
+    """What seals and holds it. Where each is across the car is off photos of three loose ones (assemblies/body/body_spoiler.py), the shapes are by eye."""
+    shape = SP.Shape()
+    # Glued below the plate's front edge. The real one goes on down onto the spoiler's foot, which isn't drawn.
+    t = np.linspace(0.06, 6.1, 56)
+    line = [V(p) for p in shape.front(t) + [0, -SP.WALL - 2.2, -5]]
+    put('spoiler-strip', D.has(ribbon(RUBBER, [[np.array(p) + [0, a, b] for a, b in ((2.0, 3.4), (2.0, -3.4), (-1.2, -3.0), (-2.4, 0), (-1.2, 3.0))] for p in line]), 'lip'), line[0], tailgate, out=(0, 0.05, 0))
+    spot = lambda name, deep, hand=1: (lambda p, n: (V(p + n * deep), n))(*SP.hold(name, hand))
+    c, n = spot('seal', -1.6)
+    put('spoiler-seal', lathe(Geo(), FOAM, [(0, -3), (14, -3), (14, 3), (4, 3), (4, 1), (0, 1)], D.facing(c, tuple(n)), 28), c, tailgate, out=(0, 0.05, 0))
+    nut = lambda at, way: D.hexhead(Geo(), D.facing(at, way), 10, 6, 15)
+    many('spoiler-nut', nut, [(p, tuple(-n)) for p, n in (spot(name, -9.4, hand) for name in ('stud-out', 'stud-in') for hand in (1, -1))], tailgate)
+    c, n = spot('clip', -1.6)
+    fir = lambda g, f: lathe(g, BLACK, [(0, 5.4), (6, 5.4), (6, 0), (3.6, -0.6), (3.6, -9), (5.4, -13), (3, -20), (0, -21)], f, 16)
+    put('spoiler-clip', D.has(fir(Geo(), D.facing(c, tuple(n))), 'clips'), c, tailgate, out=(0, 0.04, 0))
+    c, n = spot('pin', -1.6)
+    put('spoiler-pin', lathe(Geo(), 'plastic-white', [(0, 5.4), (6, 5.4), (6, 2.4), (3, 2.4), (3, -17), (1.6, -20), (0, -20)], D.facing(c, tuple(n)), 16), c, tailgate, out=(0, 0.05, 0))
+    c, n = spot('pin', -7.4)
+    put('spoiler-pin-clip', lathe(Geo(), BLACK, [(3.2, 1.6), (8, 1.6), (8, 0), (4.6, -0.4), (4.6, -8), (5.8, -10), (4.2, -14), (3.2, -14), (3.2, 1.6)], D.facing(c, tuple(n)), 18), c, tailgate, out=(0, 0.03, 0))
 
 
 # ---------------------------------------------------------------- Hood and fenders

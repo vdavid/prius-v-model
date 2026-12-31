@@ -56,7 +56,7 @@ b_rear = lambda y: edge(REAR, 1, y, lambda p: -240 < p[2] and 350 < p[1] < 1400)
 c_rear = lambda y: edge(REAR, 1, y, lambda p: p[2] < -900 and p[1] < 1400)
 sill_f = lambda z: edge(FRONT, 2, z, lambda p: p[1] < 372)
 sill_r = lambda z: edge(REAR, 2, z, lambda p: p[1] < 372)
-roof_y = lambda z, x=0: float(shape.roof(np.array([[abs(x), z]], float))[0][0][1])
+roof_y = lambda z, x=0: float(shape.S['roof-low'](np.array([[abs(x), z]], float))[0][0][1])
 
 
 def lining_edge(z):

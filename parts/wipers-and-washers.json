@@ -1461,7 +1461,7 @@
           "nodes": ["washer-nozzle-rear"],
           "place": {"basis": "guess", "why": "assemblies/washer-lines/CLAUDE.md"},
           "accuracy": "rough",
-          "missing": ["Where in the spoiler it is, and what it looks like"]
+          "missing": ["What it looks like. It sits in the notch of the spoiler’s lower panel, 84 mm left of the middle: a guess, since the notch has no other use that we know"]
         }
       ]
     }

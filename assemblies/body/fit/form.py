@@ -416,7 +416,32 @@ def make():
     return skins, carried
 
 
+def crown(at, c):
+    """
+    How much to raise the roof's rear end, for the coefficients of its skin: the source's is nearly flat there, with a dent of 12 mm beside the seam. Its middle
+    at the end is what the sky's edge in four photos and the gap in front of the spoiler agree on, within 10 mm (spoiler.py). The seam stays.
+    """
+    from scipy.interpolate import PchipInterpolator
+
+    u0, u1, nu, v0, v1, nv = at
+    u, v = u0 + (np.arange(c.shape[0]) - 1) * (u1 - u0) / nu, v0 + (np.arange(c.shape[1]) - 1) * (v1 - v0) / nv
+    middle = PchipInterpolator([-1960, -1906, -1800, -1700, -1600, -1500, -1400, -1300], [1518, 1525, 1534, 1541, 1548, 1554.5, 1561, 1567])
+    out = c.copy()
+    for k in np.flatnonzero(v < -1000):
+        z = max(v[k], -1960.0)
+        edge = np.interp(max(z, -1800.0), v, c[int(np.argmin(np.abs(u - 495)))]) + 0.06 * min(0.0, z + 1800)
+        top = middle(min(z, -1300.0)) + max(0.0, z + 1300) * 0.05
+        t = np.clip(-(z + 1050) / 450, 0, 1)
+        out[:, k] += t * t * (3 - 2 * t) * np.where(u < 495, edge + (top - edge) * (1 - np.clip(np.abs(u) / 495, 0, 1) ** 2.6) - c[:, k], np.clip((560 - u) / 65, 0, 1) * (edge - c[int(np.argmin(np.abs(u - 495))), k]))
+    return out
+
+
 if __name__ == '__main__':
     skins, carried = make()
     sf.write(skins, sf.HERE / 'laid.json', sf.HERE / 'skins.npz')
     np.savez_compressed(sf.HERE / 'pieces.npz', **carried)
+    stored = dict(np.load(sf.HERE / 'skins.npz'))
+    # The cabin's lining was fitted below the roof as it was, and hangs there still.
+    stored['roof-low_at'], stored['roof-low_c'] = stored['roof_at'], stored['roof_c']
+    stored['roof_c'] = crown(stored['roof_at'], stored['roof_c'].astype(float)).astype(stored['roof_c'].dtype)
+    np.savez_compressed(sf.HERE / 'skins.npz', **stored)

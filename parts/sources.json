@@ -133,7 +133,10 @@
     "url": "https://openinverter.org/forum/viewtopic.php?p=89252#p89252",
     "note": "The same casting as ours: see imports/files.json and docs/imports.md."
   },
-  "used-lamps": {"title": "Photos of used lamps of the Prius Plus at autoparts-24.com by Toyota number: tail lamp 81551-47200 and headlamps 81185-47610 and 81145-47610 from before the facelift, and fog lamp 81211-47010, which is this car's", "url": "https://www.autoparts-24.com/oem/81551-47200/"},
+  "used-lamps": {
+    "title": "Photos of used lamps of the Prius Plus at autoparts-24.com by Toyota number: tail lamp 81551-47200 and headlamps 81185-47610 and 81145-47610 from before the facelift, and fog lamp 81211-47010, which is this car's",
+    "url": "https://www.autoparts-24.com/oem/81551-47200/"
+  },
   "inverter-photos": {"title": "Six photos of a used inverter from a 2020 Prius Plus", "url": "https://autoparts24.at/item/D_0036_1156640"},
   "oil-pan-shops": {
     "title": "Shops’ sizes for oil pan 12102-37010",
@@ -164,6 +167,11 @@
     "title": "Team MHO, service data of the Prius α ZVW40W, quoted from Toyota's Japanese manuals",
     "url": "https://team-mho.com/data/toyota/m-7ovhus/zvw40w",
     "note": "Washer tank 4.5 l. Seen in a search engine's excerpt of the page, and not checked in the manual itself."
+  },
+  "spoiler-photos": {
+    "title": "Ten photos of three used roof spoilers of the Prius Plus, 76085-47911",
+    "url": "https://www.autoparts-24.com/item/D_0036_1133182/",
+    "note": "From above, below, and behind. Fitted with photos of four cars by assemblies/body/fit/spoiler.py. Kept in private/photos/by-number/76085-47911."
   },
   "body-photos": {
     "title": "Eleven photos of the car from outside: three of Toyota's press pictures of the 2015 facelift, three of owners' cars of 2016 and 2017 on Wikimedia Commons, a brochure's side view, and two of a US crash lab",

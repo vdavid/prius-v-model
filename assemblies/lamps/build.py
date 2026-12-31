@@ -21,6 +21,7 @@ from shape import *  # noqa: E402, F403
 from kit import frame as place_of  # noqa: E402
 from skin import car, even, inside, moved, panel, rounded  # noqa: E402
 import skin as sk  # noqa: E402
+import body_spoiler as SP  # noqa: E402
 import details as D  # noqa: E402
 import fog  # noqa: E402
 import headlamp  # noqa: E402
@@ -99,34 +100,76 @@ def reflector():
     pair('rear-reflector', geo, [790, 543, -2190])
 
 
+def high_stop():
+    """
+    The stop lamp in the spoiler's lower panel (assemblies/body/body_spoiler.py says where): a clear cover that lies flush with the panel, two smooth ends with a screw
+    in each, and between them ribs in front of eight LEDs. Places and count are off this car's photos of 2025, what's behind the cover is by eye.
+    """
+    shape = SP.Shape()
+    wide, up, low = SP.LAMP
+    end = SP.station(shape, wide)
+    places = lambda x, s: shape.below(np.array([SP.station(shape, abs(x), s=s)]), np.array([s]))[0] * [math.copysign(1, x), 1, 1]
+    # The panel's own axes at a place: down along it, and in.
+    def at_(x, s, deep=0.0, table={}):
+        key = (round(x, 2), round(s, 4))
+        if key not in table:
+            p = places(x, s)
+            down = places(x, s + 0.01) - places(x, s - 0.01)
+            n = np.cross(down, [1, 0, 0])
+            table[key] = p, n / np.linalg.norm(n) * (1 if n[1] > 0 else -1)
+        p, n = table[key]
+        return car(p + n * deep)
+
+    long_ = float(np.linalg.norm(places(0, low) - places(0, up)))
+    half = wide - 1.2
+    r = 9.0
+    # Its corners are round: a column near an end is shorter.
+    def span(x):
+        q = max(0.0, abs(x) - (half - r))
+        cut = (r - math.sqrt(max(0.0, r * r - q * q))) / long_ * (low - up)
+        return up + 0.008 + cut, low - 0.008 - cut
+
+    xs = [*np.linspace(-half, -half + r, 8)[:-1], *np.linspace(-half + r, half - r, 30), *np.linspace(half - r, half, 8)[1:]]
+    geo, back = Geo(), Geo()
+    k = np.linspace(0, 1, 9)
+    out = lambda x, d, grow=0.0: [at_(x, a + (b - a) * q, d) for a, b in [span(x)] for q in k]
+    loft(geo, 'lamp-clear', [[*out(x, -0.7), *out(x, 1.5)[::-1]] for x in xs])
+    c = at_(0, (up + low) / 2)
+    node('high-stop-lamp', 'lamps-on-tailgate', c, geo)
+    # The box behind it: black, with a gray floor where the cover has no ribs.
+    loft(back, BLACK, [[*out(x, 2.2), *out(x, 15 if abs(x) < 104 else 6)[::-1]] for x in xs])
+    split = 0.52
+    band_ = lambda x, a, b, d: [at_(x, up + (low - up) * q, d) for q in (a, b)]
+    field = lambda mat, x0, x1, a, b, d, n=2, thick=0.35: loft(back, mat, [[*band_(x, a, b, d), *band_(x, a, b, d + thick)[::-1]] for x in np.linspace(x0, x1, n)])
+    field('plastic-gray', -half + 6, half - 6, split + 0.04, 0.95, 1.75, 24)
+    for s in (-1, 1):
+        x0, x1 = sorted((s * 93, s * (half - 5)))
+        field('plastic-gray', x0, x1, 0.12, split, 1.75, 4)
+        field(BLACK, s * 91.6 - 0.6, s * 91.6 + 0.6, 0.05, split + 0.02, 1.6)
+    for x in (-81, -53, -38, -9, 7, 35, 50, 79):
+        field('lamp-frosted', x - 11, x + 11, 0.10, split - 0.03, 1.8, 3)
+        for q in (0.17, 0.26, 0.35):
+            field('chrome', x - 5, x + 5, q, q + 0.05, 1.5)
+        field('lamp-red', x - 1.6, x + 1.6, 0.255, 0.31, 1.35)
+    for s in (-1, 1):
+        lathe(back, BLACK, [(5.2, 0), (5.2, 4), (6.6, 4), (6.6, 0), (5.2, 0)], D.facing(at_(s * 108, up + (low - up) * 0.72, 1.62), at_(s * 108, up + (low - up) * 0.72, 5) - at_(s * 108, up + (low - up) * 0.72, 1)), 24)
+        lathe(back, BLACK, [(5.2, 0.05), (0, 0.05)], D.facing(at_(s * 108, up + (low - up) * 0.72, 1.62), at_(s * 108, up + (low - up) * 0.72, -5) - at_(s * 108, up + (low - up) * 0.72, 1)), 24)
+    a, b = at_(-60, 0.2, 15), at_(-74, 0.24, 22)
+    D.taped(back, [a, b, b + car((-16, -5, 12)), b + car((-36, -9, 26))], 5, n=8)
+    D.plug(back, b + car((-48, -10, 34)), car((1, 0, -0.3)), car((0, 1, 0)), 14, 11, 14, 'plastic-white', ways=0)
+    node('high-stop-lamp-housing', 'lamps-on-tailgate', at_(0, (up + low) / 2, 8), D.has(back, 'molding', 'wires', 'plug'))
+    for k_, s in enumerate((1, -1), 1):
+        p = at_(s * 108, up + (low - up) * 0.72, 5.5)
+        way = (at_(s * 108, up + (low - up) * 0.72, -5) - p).normalized()
+        # The screws sit in wells behind the cover.
+        node(f'high-stop-lamp-screw-{k_}', 'lamps-on-tailgate', p, D.hexhead(Geo(), D.facing(p, way), 7, 2.2, 9, '4T'), out=[0, -0.05, 0])
+
+
 def rest(hinge):
     p = car(hinge['tailgate'])
     node('lamps-on-tailgate', 'lamps', p)
     geo = Geo()
-    # Under the spoiler's lip, 285 wide at its top and leaning in: clear, with a row of lights behind, as in this car's photos.
-    y, z = 1451, -2086
-    row = lambda half, h, d: [car([x, y + h, z + d + 7 * (x / 143) ** 2]) for x in np.linspace(-half, half, 24)]
-    face = [row(143, 9.5, -12.5), row(137, -9, 5)]
-    back = [row(143, 9.5, 2), row(137, -9, 14)]
-    loft(geo, 'lamp-clear', [[face[0][i], face[1][i], back[1][i], back[0][i]] for i in range(24)])
-    node('high-stop-lamp', 'lamps-on-tailgate', car([0, y, z]), geo)
-    # The trough behind it with its LEDs, an ear at each end, and the lead to the tailgate's harness.
-    geo = Geo()
-    line = lambda x, h, d: car([x, y + h, z + d + 7 * (x / 143) ** 2])
-    trough = [(-10.5, 15), (10.5, 3), (12.5, 3), (12.5, 22), (-11.5, 26), (-11.5, 15)]
-    loft(geo, BLACK, [[line(x, h, d) for h, d in trough] for x in np.linspace(-146, 146, 24)])
-    for x in np.linspace(-126, 126, 13):
-        c = line(x, 0.5, 8.6)
-        box(geo, 'plastic-white', c.x - 1, c.x + 1.4, c.y - 2.6, c.y + 2.6, c.z - 2, c.z + 2, 0.4)
-        slab(geo, 'lamp-red', rect(-1.7, 1.7, -1.3, 1.3, 0.4, 2), 0.4, place_of(c + car((0, 0, -1.6)), car((-1, 0, 0)), car((0, 1, 0))), bevel=0)
-    for s in (-1, 1):
-        slab(geo, BLACK, [Vector(p) for p in ((-9, -8), (7, -8), (7, 8), (-9, 8))], 3, place_of(line(s * 153, -10, 16), car((1, 0, 0)), car((0, 0, 1))), [circle(0, 0, 2.4, 14)], 0.4)
-    D.taped(geo, [line(-60, 4, 25), line(-60, 6, 36), line(-74, 8, 48), line(-92, 8, 58)], 5, n=8)
-    D.plug(geo, line(-104, 8, 62), car((1, 0, -0.3)), car((0, 1, 0)), 14, 11, 14, 'plastic-white', ways=0)
-    node('high-stop-lamp-housing', 'lamps-on-tailgate', car([0, y, z + 14]), D.has(geo, 'molding', 'wires', 'plug'))
-    for k, s in enumerate((1, -1), 1):
-        at_ = line(s * 153, -11.4, 16)
-        node(f'high-stop-lamp-screw-{k}', 'lamps-on-tailgate', at_, D.hexhead(Geo(), D.facing(at_, car((0, -1, 0))), 7, 3, 9, '4T'), out=[0, -0.05, 0])
+    high_stop()
     # A wedge of clear plastic below the garnish's edge, and its small black housing above that, with the bulb lying in it: there are only 15 mm before the painted skin.
     geo = Geo()
     for x in (-162, 162):

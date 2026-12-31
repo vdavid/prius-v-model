@@ -24,6 +24,7 @@ from kit import aimed  # noqa: E402
 from shape import *  # noqa: E402, F403
 from skin import car, even, inside, moved, panel, rounded  # noqa: E402
 import skin as sk  # noqa: E402
+import body_spoiler  # noqa: E402
 
 HERE = HERE_
 
@@ -42,7 +43,7 @@ HINGE = {
     'front-door': size([832, 640, 893], 'guessed', 'front door hinges: behind the shut line, so that its edge clears the fender'),
     'rear-door': size([819, 640, -178], 'guessed', 'rear door hinges: 22 mm inside the skin, so that their plates stay behind it'),
     'hood': size([0, 1008, 1276], 'guessed', 'hood hinges'),
-    'tailgate': size([0, 1481, -1826], 'measured', 'tailgate hinges: just under the spoiler, 40 mm behind its front edge. Further in front, that edge would run into the roof when the tailgate opens; and here the struts fit at their published lengths'),
+    'tailgate': size([0, 1481, -1826], 'measured', 'tailgate hinges: under the roof’s end, 60 mm in front of the gap. From there the spoiler’s front edge lifts over the roof as the tailgate opens, and clears it by 2 mm; and here the struts fit at their published lengths'),
     'fuel-lid': size([831, 881, -1541], 'measured', 'fuel lid: its front edge'),
 }
 
@@ -348,6 +349,18 @@ def lower_panel():
 # ---------------------------------------------------------------- What sits on the tailgate
 
 
+def upper_panel(geo):
+    """
+    The painted sheet above the rear window, under the spoiler, which sits on it: photos of three bare tailgates show it. Rain that falls through the gap behind the
+    roof lands here and runs over the glass. The real one is higher, with a pressed field around each hole. Its holes are where the spoiler's studs, clips, and cable are.
+    """
+    half = np.array([[0, 1475], [250, 1474], [420, 1467], [500, 1458], [525, 1446], [530, 1426], [495, 1425], [0, 1427]], float)
+    whole = np.vstack([half, half[1:-1][::-1] * [-1, 1]])
+    ring_ = lambda x, y, r: np.array([x, y]) + r * np.stack([np.cos(t := np.linspace(0, 2 * np.pi, 16, endpoint=False)), 0.72 * np.sin(t)], 1)
+    holes = [ring_(hand * x, y, {'seal': 9, 'clip': 5, 'pin': 6}.get(name, 4.5)) for name, (x, y) in body_spoiler.HOLDS.items() for hand in ((1, -1) if name in ('stud-out', 'stud-in', 'clip') else (1,))]
+    panel(geo, sk.Both(gate), PAINT, whole, holes=holes, gap=0, edge=0.5, flange=1.5, lift=-5.6, grid=16, corner=6)
+
+
 def tail():
     p = car(HINGE['tailgate'])
     geo = Geo()
@@ -357,6 +370,7 @@ def tail():
     low = low[np.argsort(low[:, 0])]
     slots = [[x * s, np.interp(x, *low.T)] for x in DRAINS['tailgate'] for s in (1,)]
     panel(geo, gate, PAINT, line, gap=GAP, mirror=True, grid=12, bump=sk.press(gate, recess), flange=8.4, hem={'wide': 14, 'long': 26, 'slots': slots})
+    upper_panel(geo)
     node('look-tailgate', 'tailgate', p, geo)
     geo = Geo()
     kink, low = gate.onto(L['rear-glass-low'])[14], [402, 953]
@@ -365,7 +379,7 @@ def tail():
     bar = sk.join(top[::-1] + [0, -2], [low, [330, 941], [90, 938], [55, 934], [0, 932]])
     panel(geo, gate, PAINT, bar, gap=0, mirror=True, lift=11, edge=5, flange=9, grid=14, corner=10)
     node('tailgate-garnish', 'tailgate', car([0, 1000, -2250]), geo)
-    spoiler()
+    node('spoiler', 'tailgate', car([0, 1490, -1900]), body_spoiler.draw())
 
 
 def smooth(t):
@@ -373,89 +387,49 @@ def smooth(t):
     return t * t * (3 - 2 * t)
 
 
-# From three to five photos each, two of them of this car: ± 10 mm. Its trailing edge from the middle out: a thin lip with the stop lamp under it, a step up
-# to the winglet, whose edge falls to the foot beside the rear window.
-SPOILER = size([(0, 1466, -2106), (100, 1465, -2104), (170, 1463, -2098), (240, 1464, -2080), (296, 1466, -2052), (306, 1468, -2047), (330, 1480, -2034), (344, 1483, -2026), (380, 1477, -2002), (430, 1464, -1968), (480, 1447, -1934), (520, 1431, -1908), (548, 1419, -1892)], 'measured', 'roof spoiler: its rear edge')
-
-
-NOZZLE = size((58, -2038, 17), 'guessed', 'hole for the rear washer nozzle: where the washers’ lines have it, and its radius')
-
-
-def spoiler():
-    """One skin from the roof's edge back to the lip, around it, and in under it to the glass. Its sides come down to the window's corners."""
-    x, _, z = DITCH_LINE[-1]
-    n = 90
-    back = np.array(SPOILER, float)
-    # Its front edge: along the roof's, then down the bow beside the window.
-    end = roof_end()
-    top = np.array([[a, roof(np.array([[a, b]]))[0][0][1], b] for a, b in end - [0, 5]])
-    side_ = ring(sk.moved(ring, side(), -4)[[int(np.argmin(np.linalg.norm(side() - p, axis=1))) for p in BOW[1:]]])[0][::-1]
-    front = np.vstack([top[:-1], side_])
-    along = lambda line, t: np.stack([np.interp(t, np.r_[0, np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))] / np.linalg.norm(np.diff(line, axis=0), axis=1).sum(), line[:, k]) for k in range(3)], 1)
-    # Stations: the roof's corner belongs to the winglet's peak, where the crease runs.
-    corner = np.linalg.norm(np.diff(top[:-1], axis=0), axis=1).sum() / np.linalg.norm(np.diff(front, axis=0), axis=1).sum()
-    peak = np.linalg.norm(np.diff(back[:8], axis=0), axis=1).sum() / np.linalg.norm(np.diff(back, axis=0), axis=1).sum()
-    t = np.r_[np.linspace(0, 0.62, 26)[:-1], np.linspace(0.62, 1, 40)]
-    m = 0.80
-    A = along(front, np.interp(t, [0, m, 1], [0, corner, 1]))
-    B = along(back, np.interp(t, [0, m, 1], [0, peak, 1]))
-    rows = []
-    slope = lambda p: (roof(np.array([[min(abs(p[0]), 470), p[2] + 8]]))[0][0][1] - roof(np.array([[min(abs(p[0]), 470), p[2]]]))[0][0][1]) / 8
-    for i, (a, b) in enumerate(zip(A, B)):
-        flat = np.clip((m - t[i]) / 0.06, 0, 1)
-        far = np.linalg.norm(b - a)
-        # Leaves the roof along its slope, and ends nearly level. Beside the crease it's straight.
-        da = np.array([0, -slope(a), -1.0]) * abs(b[2] - a[2])
-        db = np.array([0, -0.10, -1.0]) * abs(b[2] - a[2])
-        run = []
-        for s in np.linspace(0, 1, 16):
-            straight = a + (b - a) * s
-            h = (2 * s**3 - 3 * s**2 + 1) * a + (s**3 - 2 * s**2 + s) * da + (3 * s**2 - 2 * s**3) * b + (s**3 - s**2) * db
-            run.append(straight * (1 - flat) + h * flat)
-        # Behind the edge: a band that leans in, then the dark underside to the glass.
-        band = 30 * min(1, far / 90)
-        # Where the winglet stands up, its band goes on down to the lip's line.
-        low = b[1] - band - np.interp(b[0], [296, 330, 480, 548], [0, 12, 8, 0])
-        deep = min(1, far / 120)
-        # Its front edge is thin over the hinges, and over the ceiling that it dips toward as the tailgate opens.
-        run = [a + [0, -(1 if 275 < a[0] < 405 else 6) * deep, 0], *run, b + [0, -2.5, 0.5], [b[0], (b[1] + low) / 2, b[2] + 9 * deep], [b[0], low, b[2] + 22 * deep]]
-        c = np.array([b[0], min(low - 6 * deep, 1428)])
-        g = gate(c[None])[0][0]
-        end = np.array([c[0], c[1], max(g[2] - 3, b[2] + 2)] if g[2] - 3 > b[2] + 22 * deep else [c[0], c[1], b[2] + 24 * deep])
-        run += [run[-1] + (end - run[-1]) * s for s in (0.25, 0.5, 0.75, 1)]
-        rows.append(run)
-    count = len(rows[0])
-    geo = Geo()
-    for flip in (1, -1):
-        # The rear window's washer looks out through a hole in its underside.
-        open_ = lambda i, k: flip > 0 and k > 18 and np.hypot(*(np.mean([rows[a][b] for a in (i, i + 1) for b in (k, k + 1)], 0) - [NOZZLE[0], 0, NOZZLE[1]])[[0, 2]]) < NOZZLE[2]
-        faces = [(i * count + k, i * count + k + 1, (i + 1) * count + k + 1, (i + 1) * count + k)[::flip] for i in range(len(rows) - 1) for k in range(count - 1) if not open_(i, k)]
-        geo.add([car(np.asarray(q) * [flip, 1, 1]) for row in rows for q in row], faces, PAINT, sharp=32)
-    node('spoiler', 'tailgate', car([0, 1490, -1900]), geo)
+# The spoiler is in body_spoiler.py.
 
 
 # ---------------------------------------------------------------- Antenna, emblems
 
 
+# Where each foot begins and ends, off two photos of this car that agree within 13 mm.
+ANTENNA, FIN = size((-1602, -1740), 'measured', 'antenna’s foot'), size((-1494, -1592), 'measured', 'the small fin in front of it')
+
+
+def antennas():
+    """The antenna's foot without its rod, and in front of it a small fin that isn't Toyota's: this car was a taxi. Their outlines from the side are off a photo of this car."""
+    top = lambda z: roof(np.array([[0, z]]))[0][0][1]
+
+    def foot(geo, mat, span, heights, wide):
+        rows = []
+        for u in np.r_[0.004, 0.02, np.linspace(0.05, 0.95, 28), 0.98, 0.996]:
+            z = span[0] + (span[1] - span[0]) * u
+            h, w = np.interp(u, *zip(*heights)), wide * min(1, (1 - (1 - min(u / 0.45, 1)) ** 2) ** 0.5) * min(1, (1 - (1 - min((1 - u) / 0.12, 1)) ** 2) ** 0.5)
+            rows.append([car([w * np.sign(math.cos(a)) * abs(math.cos(a)) ** 0.75, top(z) - 1.5 + (h + 1.5) * math.sin(a) ** 0.7, z]) for a in np.linspace(0, math.pi, 22)])
+        loft(geo, mat, rows)
+
+    def blade(geo, mat, span, steps):
+        """What stands on a foot: (height, its front and rear end as shares of the foot's length, half its width)."""
+        rows = []
+        for h, a, b, w in steps:
+            za, zb = (span[0] + (span[1] - span[0]) * u for u in (a, b))
+            y = top(sum(span) / 2)
+            rows.append([car([w * math.sin(t) * (1 - 0.35 * math.cos(t)), y + h, (za + zb) / 2 + (za - zb) / 2 * math.cos(t)]) for t in np.linspace(0, 2 * math.pi, 26, endpoint=False)])
+        loft(geo, mat, rows)
+
+    geo = Geo()
+    foot(geo, GLOSS, ANTENNA, [(0, 0), (0.05, 5), (0.12, 9.5), (0.25, 15), (0.5, 20), (0.8, 21), (0.93, 18.5), (0.98, 13), (1, 3)], 29)
+    blade(geo, GLOSS, ANTENNA, [(14, 0.42, 0.9, 13), (21, 0.52, 0.85, 10.5), (28, 0.63, 0.83, 8.5), (35, 0.70, 0.82, 7), (38.5, 0.725, 0.812, 5.8), (40, 0.75, 0.80, 3)])
+    node('antenna', 'body', car([0, top(-1640), -1640]), geo)
+    geo = Geo()
+    foot(geo, BLACK, FIN, [(0, 0), (0.05, 9), (0.12, 15), (0.25, 21), (0.45, 22), (0.75, 21), (0.92, 12), (1, 2)], 22)
+    blade(geo, BLACK, FIN, [(14, 0.36, 0.97, 10), (21, 0.45, 0.945, 7), (28, 0.51, 0.935, 5), (45, 0.62, 0.935, 3.6), (60, 0.72, 0.945, 2.8), (64, 0.77, 0.95, 2.4), (65.5, 0.82, 0.93, 1.2)])
+    node('antenna-fin', 'body', car([0, top(-1533), -1533]), geo)
+
+
 def small():
-    geo = Geo()
-    base = np.array([0, roof(np.array([[0, -1640]]))[0][0][1], -1640])
-    rows = []
-    for t in np.linspace(0, 1, 14):
-        w, l = 26 * (1 - t) ** 0.7 + 5, 62 * (1 - t) ** 0.8 + 7
-        rows.append([car(base + [w * math.cos(a), 34 * t - 1, -l * math.sin(a) - 12 * t]) for a in np.linspace(0, 2 * math.pi, 24, endpoint=False)])
-    loft(geo, BLACK, rows)
-    node('antenna', 'body', car(base), geo)
-    # This car's has no rod, and a small fin in front of it that isn't Toyota's: it was a taxi.
-    geo = Geo()
-    foot = np.array([0, roof(np.array([[0, -1533]]))[0][0][1], -1533])
-    rows = []
-    for t in np.linspace(0, 1, 16):
-        # Wide and long at its foot, a thin blade that leans back above.
-        w, l = 24 * (1 - t) ** 2.4 + 2.2 * (1 - 0.6 * t), 48 * (1 - t) ** 1.5 + 11
-        rows.append([car(foot + [w * math.cos(a), 62 * t - 1.5, -l * math.sin(a) - 26 * t**1.5]) for a in np.linspace(0, 2 * math.pi, 28, endpoint=False)])
-    loft(geo, GLOSS, rows)
-    node('antenna-fin', 'body', car(foot), geo)
+    antennas()
     emblem('front-emblem', 'body', ring, [0, 723], 80, 55, 12)
     emblem('rear-emblem', 'tailgate', gate, [0, 1020], 66, 45, 11)
     letters('hybrid-badge', ring, at(1010, 842), 105, 15, 'HYBRID', pair=True)

@@ -50,6 +50,7 @@ Read online, with nothing kept:
 
 `go run ./cmd/source images <page>` lists a page's pictures, `photo <assembly> <name> <picture> [page]` fetches one, and `photos <assembly> <name> <page> <part of the address>` all big ones of one thing for sale. All of them only if robots.txt allows it.
 
+- **Roof spoilers by number, from above, below, and behind**: `autoparts-24.com` under 76085-47911, ten photos of three. 76085-47900 there is the older Prius'.
 - **`autoparts-24.com`**: used parts of European cars, by Toyota number (`/oem/47730-42091/`), often with four sides. The best for castings, and for covers, trays, and linkages too. An item's pictures all have its number in their address: `photos spark-plug-area motor-a https://www.autoparts-24.com/item/D_0122_3013090/ D/0122/3013090/`.
 - **The car from outside** (`private/photos/body/`): Toyota's press pictures of the 2015 facelift from three sides, 7,000 px wide, at <https://www.toyotanews.eu/sk/modely-sk/prius-p/fotografie-prius/7-prius-2015> (the links that end in `hires=1`). Details at <https://media.toyota.co.uk/images/prius-detail-2015-current/>. Owners' cars at <https://commons.wikimedia.org/wiki/Category:Toyota_Prius%2B>. **All have fitted cameras** in `assemblies/body/fit/cameras.json`, so whatever shows in one can be placed.
 - **NHTSA's photos of tests 8106 and 8108** are in `private/sources/`: a 2013 Prius v from straight ahead, behind, both sides, and below. Good for doors, glass, and roof, not for nose and lamps.

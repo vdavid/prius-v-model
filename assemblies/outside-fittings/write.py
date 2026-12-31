@@ -42,20 +42,17 @@ for name, data in LISTS.items():
     with open(f'{ROOT}/{path}', 'w', encoding='utf8') as file:
         json.dump(data, file, ensure_ascii=False, indent=1)
     subprocess.run(['go', 'run', './cmd/parts', 'fmt', path], cwd=ROOT, check=True)
-with open(f'{ROOT}/why/body/outside-fittings.md', 'w', encoding='utf8') as file:
-    file.write(f"""# What holds, seals, and finishes the outside
-
-Written by `python3 assemblies/outside-fittings/write.py`, from `fittings_plan.py` beside it.
-
-Behind the soft skin of a bumper is a beam, and between both is foam: three steps from soft to hard. Around that, most parts are there for the air: it should go through the radiators, or smoothly past, and nowhere else. A door is a wet place with a dry side, and most of its small parts keep water, wind, or noise from crossing over. The black ones make steel look like glass.
-
-- **Compared, standard**: Nearly every car has these, in about the same places. (likely)
-
-## The parts of the body
-
-{chr(10).join(lines['body'])}
-
-## The parts of doors and tailgate
-
-{chr(10).join(lines['doors'])}
-""")
+# The page is written by hand since: only what it doesn't have yet goes in, after its assembly's last line there.
+page = f'{ROOT}/why/body/outside-fittings.md'
+with open(page, encoding='utf8') as file:
+    text = file.read()
+for all_ in lines.values():
+    last = None
+    for line in all_:
+        start = line.split(':')[0]
+        if start not in text and last:
+            at = text.index('\n- ', text.index(last)) if '\n- ' in text[text.index(last) :] else len(text.rstrip())
+            text = text[:at] + '\n' + line + text[at:]
+        last = start
+with open(page, 'w', encoding='utf8') as file:
+    file.write(text)

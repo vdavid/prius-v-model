@@ -34,5 +34,5 @@ Headlamps, fog lamps, running lights, tail lamps, stop lamp, reflectors, and pla
 
 ## The rest
 
-- **The running light in the bumper** is one frosted block, gray while it's off. The stop lamp in the spoiler is clear, with a black trough and LEDs behind it. Toyota's photos show a dearer version.
+- **The running light in the bumper** is one frosted block, gray while it's off. The stop lamp lies flush in the spoiler's lower panel, 246 mm wide: a clear cover with a round-cornered end and a screw at each side, and ribs before eight LEDs, all off David's photos of 2025. Its place comes from `body_spoiler.py`, and what's behind the cover is by eye.
 - **Plate lamps**: a wedge below the garnish's edge. The bulb lies on its side, since only 15 mm are left before the painted skin.

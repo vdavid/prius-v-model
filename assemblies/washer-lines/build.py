@@ -142,7 +142,7 @@ def rear_nozzle():
     """The rear one comes down through the spoiler, and sprays onto the glass below."""
     g = Geo()
     end, way = LINE['rear-7'][-1], ways('rear-7')[1]
-    foot = V((end.x + way.x * 6, 1419.6, end.z + way.z * 6))
+    foot = V((83.5, 1434.4, -1985.6))  # below the floor of the notch in the spoiler's lower panel: `nozzle` in assemblies/body/body_spoiler.py
     line = [end - way * 11, end - way * 4, end + way * 2, foot + V((0, 17, 0))]
     down = toward(foot, (0, -1, 0), (1, 0, 0))
     solids = [rod(line, PIPE['thin'][0], 3, 16), revolve(Geo(), 'plastic-black', [(0, -21), (4.6, -21), (4.6, 0), (9.5, 0), (9, 2.4), (6, 5), (0, 5)], down, 28)]

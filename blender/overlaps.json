@@ -2,10 +2,162 @@
 	{
 		"pair": [
 			"spoiler$",
-			"tailgate-hinge-"
+			"spoiler-nut-"
 		],
-		"most": 2.5,
-		"why": "The hinges’ barrels stand in pockets under the spoiler that aren’t drawn"
+		"most": 3.2,
+		"why": "Nuts are screwed onto its studs, clips and pin sit in its boxes, and the strip is glued below its edge"
+	},
+	{
+		"pair": [
+			"spoiler$",
+			"spoiler-clip-"
+		],
+		"most": 3.2,
+		"why": "Nuts are screwed onto its studs, clips and pin sit in its boxes, and the strip is glued below its edge"
+	},
+	{
+		"pair": [
+			"spoiler$",
+			"spoiler-strip-"
+		],
+		"most": 3.2,
+		"why": "Nuts are screwed onto its studs, clips and pin sit in its boxes, and the strip is glued below its edge"
+	},
+	{
+		"pair": [
+			"spoiler$",
+			"spoiler-pin$"
+		],
+		"most": 3.2,
+		"why": "Nuts are screwed onto its studs, clips and pin sit in its boxes, and the strip is glued below its edge"
+	},
+	{
+		"pair": [
+			"spoiler$",
+			"tailgate-inner-frame"
+		],
+		"most": 4.6,
+		"why": "It goes through a hole of the frame that isn’t drawn"
+	},
+	{
+		"pair": [
+			"spoiler-clip-",
+			"tailgate-inner-frame"
+		],
+		"most": 4.6,
+		"why": "It goes through a hole of the frame that isn’t drawn"
+	},
+	{
+		"pair": [
+			"spoiler-pin",
+			"tailgate-inner-frame"
+		],
+		"most": 4.6,
+		"why": "It goes through a hole of the frame that isn’t drawn"
+	},
+	{
+		"pair": [
+			"spoiler$",
+			"roof$"
+		],
+		"most": 2.9,
+		"why": "Open: only when the tailgate is nearly all the way up do boxes and pin come up against the roof’s end from below. How far it opens is ± 10 degrees"
+	},
+	{
+		"pair": [
+			"spoiler-pin",
+			"roof$"
+		],
+		"most": 2.9,
+		"why": "Open: only when the tailgate is nearly all the way up do boxes and pin come up against the roof’s end from below. How far it opens is ± 10 degrees"
+	},
+	{
+		"pair": [
+			"look-tailgate$",
+			"rear-window-glue"
+		],
+		"most": 3.2,
+		"why": "The glass is glued onto the sheet above it, too"
+	},
+	{
+		"pair": [
+			"look-tailgate$",
+			"spoiler$"
+		],
+		"most": 2.6,
+		"why": "The spoiler stands on that sheet, and what holds it goes through its holes"
+	},
+	{
+		"pair": [
+			"look-tailgate$",
+			"spoiler-clip-"
+		],
+		"most": 2.2,
+		"why": "The spoiler stands on that sheet, and what holds it goes through its holes"
+	},
+	{
+		"pair": [
+			"look-tailgate$",
+			"spoiler-pin"
+		],
+		"most": 2.2,
+		"why": "The spoiler stands on that sheet, and what holds it goes through its holes"
+	},
+	{
+		"pair": [
+			"look-tailgate$",
+			"spoiler-nut-"
+		],
+		"most": 2.2,
+		"why": "The spoiler stands on that sheet, and what holds it goes through its holes"
+	},
+	{
+		"pair": [
+			"look-tailgate$",
+			"tailgate-wire"
+		],
+		"most": 2.9,
+		"why": "The harness comes into the tailgate there, through a hole that isn’t drawn"
+	},
+	{
+		"pair": [
+			"look-tailgate$",
+			"tailgate-hinge-gate-half-"
+		],
+		"most": 1.5,
+		"why": "Bolted on below that sheet, whose height is by eye"
+	},
+	{
+		"pair": [
+			"spoiler-seal$",
+			"roof$"
+		],
+		"most": 3.6,
+		"why": "Open: only when the tailgate is nearly all the way up, and how far it opens is ± 10 degrees"
+	},
+	{
+		"pair": [
+			"spoiler-strip-",
+			"roof$"
+		],
+		"most": 2.2,
+		"why": "Open: only when the tailgate is nearly all the way up, and how far it opens is ± 10 degrees"
+	},
+	{
+		"pair": [
+			"tailgate-hinge-gate-half-",
+			"roof$"
+		],
+		"most": 2.2,
+		"why": "Open: only when the tailgate is nearly all the way up, and how far it opens is ± 10 degrees"
+	},
+	{
+		"pair": [
+			"spoiler$",
+			"side-panel-"
+		],
+		"most": 1.6,
+		"why": "Open: only when the tailgate is nearly all the way up, and how far it opens is ± 10 degrees"
 	},
 	{
 		"pair": [

@@ -582,7 +582,7 @@
           "nodes": ["high-stop-lamp"],
           "place": {"basis": "photo", "why": "assemblies/lamps/CLAUDE.md"},
           "accuracy": "rough",
-          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
+          "missing": ["What’s behind its cover: by eye"]
         },
         {
           "id": "high-stop-lamp-housing",
@@ -595,7 +595,7 @@
           "nodes": ["high-stop-lamp-housing"],
           "place": {"basis": "neighbor", "to": "high-stop-lamp", "why": "Behind its lens, as in 815613B"},
           "accuracy": "rough",
-          "missing": ["How many LEDs, and where the lead runs"]
+          "missing": ["Where the lead runs. Eight LEDs are what shows in photos of the lamp while it’s off"]
         },
         {
           "id": "high-stop-lamp-screw",

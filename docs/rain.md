@@ -24,7 +24,7 @@ Stands nowhere.
 
 **Stays dry**: the cabin.
 
-**Runs out below** at 2 places: (791, 285, -525), 26 × 874 mm; (821, 285, -493), 18 × 810 mm
+**Runs out below** at 2 places: (791, 285, -525), 26 × 874 mm; (821, 285, -496), 18 × 816 mm
 
 - Slots in the door's lowest edge (as in the front door): 2 holes, 34 mm at (805, 329, -789), 28 mm at (807, 319, -498). Else its edge is shut
 
@@ -42,7 +42,7 @@ Stands nowhere.
 
 **Stays dry**: the cabin at the rear door.
 
-**Runs out below** at 4 places: (865, 251, -163), 76 × 2316 mm; (731, 251, -497), 152 × 1512 mm; (765, 251, 917), 124 × 156 mm; (821, 251, -151), 4 × 12 mm
+**Runs out below** at 4 places: (867, 251, -163), 72 × 2316 mm; (731, 251, -497), 152 × 1512 mm; (765, 251, 917), 124 × 156 mm; (821, 251, -151), 4 × 12 mm
 
 ## Rain on the windshield and the cowl
 
@@ -66,16 +66,17 @@ Stands nowhere.
 
 `tailgate`, cubes of 3 mm.
 
-**Stands in 2 places**, the biggest first. Water leaves such a place only over its rim, so the real one is either drained at its lowest place, or not as deep:
+**Stands in 3 places**, the biggest first. Water leaves such a place only over its rim, so the real one is either drained at its lowest place, or not as deep:
 
+- 620 ml, up to 36 mm deep. Lowest at (517, 1386, -1873), on `tailgate-inner-frame` and `rear-window-glue`. Spills at (148, 1422, -1882)
 - 108 ml, up to 27 mm deep. Lowest at (439, 759, -2119), on `tailgate-lining` and `tailgate-inner-frame`. Spills at (250, 786, -2119)
-- 97 ml, up to 27 mm deep. Lowest at (-437, 759, -2119), on `tailgate-lining` and `tailgate-inner-frame`. Spills at (-251, 786, -2119)
+- 97 ml, up to 27 mm deep. Lowest at (-437, 759, -2119), on `tailgate-lining` and `tailgate-inner-frame`. Spills at (-248, 786, -2119)
 
 **Stays dry**: the luggage room.
 
 **Runs out below** at 8 places: (1, 600, -2275), 1443 × 111 mm; (1, 600, -2136), 1443 × 264 mm; (0, 600, -2170), 996 × 27 mm; (-692, 600, -1827), 21 × 180 mm; (691, 600, -1827), 21 × 180 mm; (478, 600, -1749), 9 × 12 mm
 
-- Holes in the tailgate's lowest edge (as in the doors): 5 holes, 33 mm at (-467, 669, -2203), 30 mm at (-213, 666, -2218), 69 mm at (-2, 675, -2194), 27 mm at (214, 660, -2230), 30 mm at (468, 666, -2215). Else its edge is shut
+- Holes in the tailgate's lowest edge (as in the doors): 5 holes, 33 mm at (-467, 669, -2203), 30 mm at (-213, 666, -2218), 27 mm at (1, 666, -2218), 27 mm at (214, 660, -2230), 30 mm at (468, 666, -2215). Else its edge is shut
 
 ## Water that the evaporator takes out of the air
 
@@ -93,19 +94,19 @@ Stands nowhere.
 
 `car`, cubes of 8 mm.
 
-**Stands in 12 places**, the biggest first. Water leaves such a place only over its rim, so the real one is either drained at its lowest place, or not as deep:
+**Stands in 14 places**, the biggest first. Water leaves such a place only over its rim, so the real one is either drained at its lowest place, or not as deep:
 
 - 4.9 l, up to 16 mm deep. Lowest at (691, 264, 7), on `body-shell`. Spills at (691, 280, -73)
+- 490 ml, up to 32 mm deep. Lowest at (523, 1392, -1873), on `tailgate-inner-frame` and `rear-window-glue`. Spills at (499, 1424, -1913)
 - 208 ml, up to 24 mm deep. Lowest at (-789, 320, 783), on `front-door-inner-frame-right` and `front-door-seal-right`. Spills at (-805, 344, 855)
-- 52 ml, up to 40 mm deep. Lowest at (555, 672, -2185), on `tailgate-inner-frame` and `tailgate`. Spills at (531, 712, -2193)
-- 50 ml, up to 40 mm deep. Lowest at (-557, 672, -2185), on `tailgate` and `tailgate-inner-frame`. Spills at (-533, 712, -2193)
+- 49 ml, up to 40 mm deep. Lowest at (555, 672, -2185), on `tailgate-inner-frame` and `tailgate`. Spills at (531, 712, -2193)
+- 49 ml, up to 40 mm deep. Lowest at (-557, 672, -2185), on `tailgate` and `tailgate-inner-frame`. Spills at (-533, 712, -2193)
 - 34 ml, up to 16 mm deep. Lowest at (475, 464, 1199), on `body-shell`. Spills at (499, 480, 1231)
 - 34 ml, up to 16 mm deep. Lowest at (-477, 464, 1199), on `body-shell`. Spills at (-501, 480, 1231)
 - 28 ml, up to 16 mm deep. Lowest at (147, 552, 1519), on `transaxle-housing` and `generator-stator`. Spills at (155, 568, 1495)
-- 26 ml, up to 16 mm deep. Lowest at (155, 552, 1607), on `transaxle-housing` and `generator-stator`. Spills at (155, 568, 1639)
 
 **Stays dry**: the front of the cabin.
 
 **Stays dry**: the rear of the cabin.
 
-**Runs out below** at 68 places: (3, 176, -1), 1928 × 4680 mm; (-1, 176, 935), 832 × 808 mm; (-21, 176, -2097), 1352 × 296 mm; (-181, 176, 1431), 168 × 184 mm; (123, 176, 1443), 248 × 192 mm; (295, 176, 1783), 192 × 136 mm
+**Runs out below** at 69 places: (3, 176, -1), 1928 × 4680 mm; (-1, 176, 935), 832 × 808 mm; (-1, 176, -2097), 1392 × 296 mm; (-181, 176, 1431), 168 × 184 mm; (123, 176, 1443), 248 × 192 mm; (295, 176, 1783), 192 × 136 mm
