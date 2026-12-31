@@ -46,11 +46,25 @@ export const REAL = {
 	wheelRpm: WHEEL_RPM,
 
 	// Guesses from here on. They were set so that driving takes what owners of this model log (`trip.test.ts` has the numbers).
-	/** Air: drag times front area, in m². */
+	/**
+	 * Air: drag times front area, in m². With `rolling` it's what the US authority's test car list has for the Prius v (12-ZW2H: 34.558 lbf,
+	 * −0.34633 per mph, 0.027725 per mph²), to 3% from 50 to 100 km/h with a `rolling` of 0.0095. The rest of that is winter tires.
+	 */
 	air: 0.72,
 	/** The same from the side: some 3.9 m² that catch the wind like a box. */
 	sideAir: 3.9,
 	rolling: 0.0115,
+	/**
+	 * With no foot on the pedals the car charges its battery a little, and that holds it back by so many N at the wheels: in D, and in B, where the
+	 * engine turns without fuel and takes what's more than `eased` kW. Drivers' logs of the third generation and its siblings have 10 to 21 A in D,
+	 * and 30 A and 2,400 turns in B (priuschat.com, threads 128697 and 45888). In D that makes about 1 km/h per second below 40.
+	 */
+	eases: { D: 190, B: 690 },
+	eased: 6.5,
+	/** It fades out from the second to the first, in km/h, and below the third the engine rests in B, too. The first two are guesses. */
+	easesFrom: [4, 14, 22],
+	/** Up to that much of the pedal takes it away bit by bit, before the car gets pushed. */
+	easesOff: 0.06,
 	/** What's left of the power on its way to the wheels. */
 	gears: 0.88,
 	/** Petrol for turning the engine at all, in kW, and what's left of each further kW. Together 0.38 at best, as published. */

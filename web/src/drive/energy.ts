@@ -13,6 +13,7 @@ export type EnergyState =
 	| 'both'
 	| 'braking'
 	| 'coasting'
+	| 'coasting-charging'
 	| 'warming-up'
 	| 'standing-charging';
 export type Tone = 'fuel' | 'out' | 'in' | 'quiet';
@@ -30,6 +31,7 @@ export const WORDS: Record<EnergyState, { title: string; tone: Tone }> = {
 	both: { title: 'Engine and battery drive', tone: 'out' },
 	braking: { title: 'Braking charges battery', tone: 'in' },
 	coasting: { title: 'Coasting', tone: 'quiet' },
+	'coasting-charging': { title: 'Coasting charges battery', tone: 'in' },
 	'warming-up': { title: 'Engine is warming up', tone: 'fuel' },
 	'standing-charging': { title: 'Engine charges battery', tone: 'in' }
 };
@@ -69,7 +71,7 @@ export class Energy {
 		if (flow.mode === 'braking') return 'braking';
 		if (this.#gives) return into ? 'engine-charging' : out ? 'both' : 'engine';
 		if (this.engine) return 'warming-up';
-		return into ? 'braking' : out && flow.wheels > 0.5 ? 'electric' : 'coasting';
+		return into ? 'coasting-charging' : out && flow.wheels > 0.5 ? 'electric' : 'coasting';
 	}
 }
 
@@ -88,6 +90,7 @@ export type Arrow =
 export const ARROWS: Record<EnergyState, readonly Arrow[]> = {
 	standing: [],
 	coasting: [],
+	'coasting-charging': ['wheels-motor', 'motor-battery'],
 	'warming-up': [],
 	electric: ['battery-motor', 'motor-wheels'],
 	both: ['battery-motor', 'motor-wheels', 'engine-wheels'],

@@ -96,6 +96,7 @@ const usual = {
 	limit: 80,
 	kmh: 0,
 	backward: false,
+	low: false,
 	lights: true,
 	burnt: 0,
 	// It's on in his photos.

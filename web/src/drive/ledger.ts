@@ -73,8 +73,8 @@ export class Ledger {
 		this.seconds += dt;
 		// The others get the same pedals.
 		const want = flow.wheels;
-		this.#without.step(dt, fast * 3.6, want, flow.slows);
-		this.#warm.step(dt, fast * 3.6, want, flow.slows);
+		for (const other of [this.#without, this.#warm])
+			other.step(dt, fast * 3.6, want, flow.slows, flow.eases, flow.low);
 		const air = (v: number) => (0.65 * REAL.air * v ** 3) / 1000;
 		this.#air += air(fast) * hours;
 		const may = limit / 3.6;
@@ -83,8 +83,9 @@ export class Ledger {
 		if (limit > EASY && most * 3.6 > EASY)
 			this.quick += litersOf((air(most) - air(EASY / 3.6) * ((most * 3.6) / EASY)) * hours);
 		this.#pushed += flow.wheels * hours;
-		this.#slowed += flow.slows * hours;
-		this.#returned += flow.returns * hours;
+		// Rolling with no foot on the pedals gives most of it back, too, but not all.
+		this.#slowed += (flow.slows + flow.eases) * hours;
+		this.#returned += (flow.returns + flow.regains) * hours;
 		this.#aside += this.own.aside * hours;
 		this.#climbed += (this.mass * 9.81 * (y - (this.#high ?? y))) / 3.6e6;
 		this.#high = y;

@@ -47,6 +47,13 @@
 			act: () => scene?.setStability()
 		},
 		{
+			name: 'Gear',
+			is: now?.low ? 'B: slows down more without gas, for long ways down' : 'D: the usual one',
+			icon: 'automatic-gearbox',
+			key: 'B',
+			act: () => scene?.shift()
+		},
+		{
 			name: 'The car’s display',
 			is: large ? 'large' : 'in the car',
 			icon: large ? 'zoom-out' : 'zoom-in',

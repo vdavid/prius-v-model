@@ -130,6 +130,8 @@ export class Driving {
 	/** Which helper works right now. */
 	works: 'abs' | 'stability' | undefined;
 	stability = true;
+	/** Whether it's in B, which holds the car back more once the foot is off the pedal. */
+	low = false;
 	/** How the air moves over the ground, in m/s. */
 	wind: V = [0, 0, 0];
 	/** What it weighs with all that's in it, in kg. */
@@ -384,8 +386,23 @@ export class Driving {
 			if (pull > spare * 1.05 && drives) works = 'stability';
 			pull = spare;
 		}
+		// With the foot off the pedal the car holds itself back, and the first bit of the pedal only takes that away.
+		let eases =
+			drives && !this.backward && this.speed > 0
+				? Math.min(REAL.eases[this.low ? 'B' : 'D'], 0.3 * (holds[0] + holds[1])) *
+					smooth(REAL.easesFrom[0], REAL.easesFrom[1], this.kmh) *
+					clamp(1 - pedal / REAL.easesOff, 0, 1)
+				: 0;
+		[pull, eases] = [Math.max(pull - eases, 0), Math.max(eases - pull, 0)];
 		const want = (pull * fast) / 1000;
-		const flow = this.hybrid.step(H, this.kmh, want, (this.#held4 * fast) / 1000);
+		const flow = this.hybrid.step(
+			H,
+			this.kmh,
+			want,
+			(this.#held4 * fast) / 1000,
+			(eases * fast) / 1000,
+			this.low
+		);
 		// The engine needs a moment, and until then there's less.
 		if (want > 1) pull *= clamp(flow.wheels / want, 0, 1);
 
@@ -466,7 +483,7 @@ export class Driving {
 			const goes = dot(moves, along);
 			const drifts = dot(moves, across);
 			const holdsNow = load * under.grip * rubber;
-			const half = forward && drives ? (way * pull) / 2 : 0;
+			const half = forward && drives ? (way * pull - eases) / 2 : 0;
 			// Spinning in the air or on ice, it turns faster than the car rolls.
 			const spins = clamp(Math.abs(half) / Math.max(holdsNow, 400) - 1, 0, 4);
 			wheel.rolled += (goes + way * spins * 5) * H;

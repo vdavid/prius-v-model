@@ -538,6 +538,10 @@ async function wheel(page, name) {
 	await page.keyboard.press('l');
 	await page.keyboard.press('l');
 	await page.waitForSelector('[aria-label="Lights: low beams"]');
+	await page.click('[aria-label^="Gear: D"]');
+	await page.waitForSelector('[aria-label^="Gear: B"]');
+	await page.keyboard.press('b');
+	await page.waitForSelector('[aria-label^="Gear: D"]');
 	await shot(page, `${name}-drive-controls`);
 	await page.click('[role=dialog] [aria-label="Close"]');
 	await page.keyboard.press('t');

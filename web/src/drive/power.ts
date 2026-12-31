@@ -22,6 +22,11 @@ export interface Flow {
 	/** All that braking takes from the wheels, and what of it reaches the battery. */
 	slows: number;
 	returns: number;
+	/** The same for rolling with no foot on the pedals. The engine turns the rest into heat, without fuel. */
+	eases: number;
+	regains: number;
+	/** Whether it's in B. */
+	low: boolean;
 	/** What the petrol going in is worth. About a third of it gets out as `engine`. */
 	petrol: number;
 }
@@ -54,6 +59,9 @@ export class Hybrid {
 		discs: 0,
 		slows: 0,
 		returns: 0,
+		eases: 0,
+		regains: 0,
+		low: false,
 		turns: false,
 		rpm: 0,
 		petrol: 0
@@ -61,9 +69,13 @@ export class Hybrid {
 	#on = false;
 	#ran = 0;
 	#engine = 0;
+	#drags = 0;
 
-	/** `want` and `slow` are what the driver asks for at the wheels: to push, and to brake. */
-	step(dt: number, kmh: number, want: number, slow: number): Flow {
+	/**
+	 * `want` and `slow` are what the driver asks for at the wheels: to push, and to brake. `eases` is what the car itself takes there with no foot
+	 * on the pedals, and `low` says that it's in B.
+	 */
+	step(dt: number, kmh: number, want: number, slow: number, eases = 0, low = false): Flow {
 		const asked = Math.min(want / REAL.gears, REAL.system);
 		/** More than about 20 kW isn't for the battery alone, and less when it's low. */
 		const alone = 20 * smooth(LOW, 0.55, this.charge);
@@ -100,10 +112,17 @@ export class Hybrid {
 		let battery = clamp(asked - this.#engine, least, most);
 		const wheels = (this.#engine + battery) * REAL.gears;
 
+		// Rolling charges the battery a little. What it can't take, or what's too much for it in B, turns the engine.
+		const takes = low && kmh > REAL.easesFrom[2] ? REAL.eased : TAKES;
+		const regains = Math.min(eases * REAL.gears, takes, battery - least);
+		battery -= regains;
+		const drags = eases * REAL.gears - regains;
+		this.#drags = toward(this.#drags, drags, dt * 10);
+
 		let [discs, returns] = [0, 0];
 		if (slow > 0) {
 			// Below walking pace only the discs hold the car.
-			const back = Math.min(slow * REAL.gears * smooth(3, 12, kmh), -least);
+			const back = Math.min(slow * REAL.gears * smooth(3, 12, kmh), battery - least);
 			battery -= back;
 			discs = slow - back / REAL.gears;
 			returns = back;
@@ -121,7 +140,7 @@ export class Hybrid {
 		const heats = petrol - this.cabin / REAL.winter.coolant;
 		this.warm = clamp(this.warm + heats * dt * REAL.warms, 0, 1);
 
-		const turns = this.#on || fast;
+		const turns = this.#on || fast || this.#drags > 0.3;
 		const mode: Mode =
 			slow > 0 && kmh > 1
 				? battery < -0.5
@@ -148,8 +167,14 @@ export class Hybrid {
 			discs,
 			slows: slow,
 			returns,
+			eases,
+			regains,
+			low,
 			turns,
-			rpm: turns ? 1000 + (4200 * this.#engine) / REAL.engine : 0,
+			// Without fuel, it holds the car back by turning faster: some 2,400 turns in B, and up to 4,600 with a full battery.
+			rpm: turns
+				? 1000 + Math.max((4200 * this.#engine) / REAL.engine, Math.min(250 * this.#drags, 3600))
+				: 0,
 			petrol
 		});
 	}

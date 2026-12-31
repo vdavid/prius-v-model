@@ -304,7 +304,8 @@ export class Outing {
 			});
 		}
 		const { length } = this.#brakings.filter(({ liters }) => liters > 0.0015);
-		const braked = all.shares.brakes - (worst?.liters ?? 0);
+		const braked =
+			this.#brakings.reduce((sum, { liters }) => sum + liters, 0) - (worst?.liters ?? 0);
 		if (length > 3 && braked > 0.012)
 			tips.push({
 				liters: braked * 0.6,

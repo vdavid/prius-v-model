@@ -258,6 +258,8 @@ function widen(sheet: Mesh) {
 
 export interface Looks extends Shown {
 	backward: boolean;
+	/** Whether it's in B. */
+	low: boolean;
 	/** Whether its lamps are on, at least the small ones. */
 	lights: boolean;
 	/** Liters that all drives so far took. */
@@ -390,10 +392,10 @@ export class Screens {
 		});
 	}
 	/** Speed, shift position, and fuel. */
-	#dial({ kmh, backward, burnt }: Looks) {
+	#dial({ kmh, backward, low, burnt }: Looks) {
 		const lit = bars(kmh);
 		const fuel = fuelBars(burnt);
-		this.#speed?.show(`${lit.join()}|${backward}|${fuel}`, (pen) => {
+		this.#speed?.show(`${lit.join()}|${backward}|${low}|${fuel}`, (pen) => {
 			pen.fillStyle = GROUND;
 			pen.fillRect(0, 0, 122, 62);
 			pen.scale(1 / FINE, 1 / FINE);
@@ -409,7 +411,7 @@ export class Screens {
 			// The hundreds have only room for a 1.
 			lit.forEach((on, k) => large(pen, on, SPEED.left + (k - 1) * SPEED.step + (k ? 0 : 12), LIT));
 			write(pen, 'km/h', [441, 618], 563, 56, LIT, { leans: 0.2 });
-			this.#shift(pen, backward);
+			this.#shift(pen, backward, low);
 
 			// Fuel, from R as in reserve to 1/1.
 			FUEL.forEach(([x, y], k) => {
@@ -448,13 +450,14 @@ export class Screens {
 			pen.scale(FINE, FINE);
 		});
 	}
-	/** The one that's on stands in a thick frame, which is orange for R. B only shows once it goes forward. */
-	#shift(pen: CanvasRenderingContext2D, backward: boolean) {
+	/** The one that's on stands in a thick frame, which is orange for R. B only shows once it goes forward. How B looks when it's on is a guess. */
+	#shift(pen: CanvasRenderingContext2D, backward: boolean, low: boolean) {
 		const high = backward ? 289 : 470;
 		pen.fillStyle = backward ? ORANGE : LIT;
-		pen.fillRect(702, high, 112, 86);
+		const from = low && !backward ? 843 : 702;
+		pen.fillRect(from, high, 112, 86);
 		pen.fillStyle = GROUND;
-		pen.fillRect(723, high + 14, 68, 59);
+		pen.fillRect(from + 21, high + 14, 68, 59);
 		for (const [one, x, y] of [
 			['R', 730, 360],
 			['N', 731, 450],

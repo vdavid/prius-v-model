@@ -22,7 +22,7 @@ const drive = (seconds: number, how: (car: Driving, t: number) => Partial<Input>
 			STEP,
 			Math.abs(car.speed) * STEP,
 			car.hybrid.fuel - burnt,
-			mode === 'braking' ? -battery : 0
+			mode === 'braking' || mode === 'rolling' ? Math.max(-battery, 0) : 0
 		);
 	}
 	return { trip, car };

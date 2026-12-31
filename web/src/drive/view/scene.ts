@@ -92,6 +92,8 @@ export interface State {
 	lights: Lights;
 	/** Whether stability control is on, and which of the car's helpers works right now. */
 	stability: boolean;
+	/** Whether it's in B, and not in D. */
+	low: boolean;
 	works: 'abs' | 'stability' | undefined;
 	police?: Word;
 	/** The tire that got punctured, with whether its spare can go on now. */
@@ -223,6 +225,7 @@ export class DriveScene {
 	/** What the driver chose. It stays for the next run. */
 	#lights: Lights = 'low';
 	#stability = true;
+	#low = false;
 	#car?: Car;
 	#sound?: Sound;
 	#screens?: Screens;
@@ -580,6 +583,7 @@ export class DriveScene {
 		this.#scene.add(this.#world.group, this.#things.group);
 		this.#game.lights = this.#lights;
 		this.#game.car.stability = this.#stability;
+		this.#game.car.low = this.#low;
 		this.#game.onhit = (hit) => {
 			if (this.#loud) this.#sound?.thud(hit.hard);
 			if (this.#game.phase === 'driving') this.#outing?.crash(hit.speed);
@@ -674,6 +678,7 @@ export class DriveScene {
 			this.#signal = this.#signal?.side === what ? undefined : { side: what, since: this.#time };
 		else if (what === 'lights') this.turnLights();
 		else if (what === 'stability') this.setStability(!this.#stability);
+		else if (what === 'low') this.shift();
 		else if (what === 'spare') this.changeWheel();
 		else if (what === 'page') this.page();
 		else if (what === 'trip') this.trip();
@@ -686,6 +691,11 @@ export class DriveScene {
 	}
 	setStability(on = !this.#stability) {
 		this.#game.car.stability = this.#stability = on;
+		this.#tell();
+	}
+	/** From D to B, or back. */
+	shift(low = !this.#low) {
+		this.#game.car.low = this.#low = low;
 		this.#tell();
 	}
 	/** The kids are in their seats, or not. */
@@ -731,6 +741,7 @@ export class DriveScene {
 			signal: this.#signal?.side,
 			lights: this.#lights,
 			stability: this.#stability,
+			low: this.#low,
 			works: phase === 'driving' ? car.works : undefined,
 			police: this.#game.patrol.word,
 			tire: punctures.tire && { ...punctures.tire, ready: punctures.ready },
@@ -896,7 +907,9 @@ export class DriveScene {
 			page: this.#page,
 			state: this.#energy.state,
 			engine: this.#energy.engine,
-			power: this.#energy.state === 'braking' ? this.#energy.battery : flow.wheels / REAL.gears,
+			power: /^(braking|coasting-charging)$/.test(this.#energy.state)
+				? this.#energy.battery
+				: flow.wheels / REAL.gears,
 			charge,
 			average: trip.average,
 			now: trip.now,
@@ -913,6 +926,7 @@ export class DriveScene {
 			range: (left / clamp(trip.average ?? 6, 3, 15)) * 100,
 			kmh: car.kmh,
 			backward: car.backward,
+			low: car.low,
 			burnt: liters,
 			flat: this.#game.punctures.lamp,
 			airbags: this.#game.airbags.open.size > 0

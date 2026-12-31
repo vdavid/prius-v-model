@@ -11,6 +11,7 @@ export type Press =
 	| 'again'
 	| 'lights'
 	| 'stability'
+	| 'low'
 	| 'page'
 	| 'trip'
 	| 'large'
@@ -35,6 +36,7 @@ const PRESSES: Record<string, Press> = {
 	KeyC: 'view',
 	KeyL: 'lights',
 	KeyT: 'stability',
+	KeyB: 'low',
 	KeyM: 'sound',
 	KeyI: 'page',
 	KeyO: 'trip',

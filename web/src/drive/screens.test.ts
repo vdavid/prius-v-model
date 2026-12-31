@@ -27,10 +27,17 @@ test('the indicator goes from CHG over ECO to PWR', () => {
 	expect([barsOf(0.2), barsOf(0.6), barsOf(0.8)]).toEqual([1, 4, 8]);
 });
 test('the arrows and the words follow what the drive does', () => {
-	const after = (kmh: number, want: number, slow = 0, set: Partial<Hybrid> = {}): EnergyState => {
+	const after = (
+		kmh: number,
+		want: number,
+		slow = 0,
+		set: Partial<Hybrid> = {},
+		eases = 0
+	): EnergyState => {
 		const drive = Object.assign(new Hybrid(), set);
 		const energy = new Energy();
-		for (let t = 0; t < 3; t += 0.01) energy.step(0.01, kmh, drive.step(0.01, kmh, want, slow));
+		for (let t = 0; t < 3; t += 0.01)
+			energy.step(0.01, kmh, drive.step(0.01, kmh, want, slow, eases));
 		return energy.state;
 	};
 	expect(after(0, 0)).toBe('standing');
@@ -40,6 +47,7 @@ test('the arrows and the words follow what the drive does', () => {
 	expect(after(80, 12, 0, { charge: 0.45 })).toBe('engine-charging');
 	expect(after(60, 0, 15)).toBe('braking');
 	expect(after(60, 0)).toBe('coasting');
+	expect(after(60, 0, 0, {}, 3.2)).toBe('coasting-charging');
 	expect(after(0, 0, 0, { warm: REAL.starts })).toMatch(/warming-up|standing-charging/);
 	for (const state of Object.keys(WORDS) as EnergyState[]) {
 		// Nothing flows out of a part that gets nothing, or into the battery and out of it at once.
@@ -57,6 +65,9 @@ const flow = (set: Partial<Flow>): Flow => ({
 	discs: 0,
 	slows: 0,
 	returns: 0,
+	eases: 0,
+	regains: 0,
+	low: false,
 	turns: false,
 	rpm: 0,
 	petrol: 0,

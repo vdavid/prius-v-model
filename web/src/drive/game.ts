@@ -1019,7 +1019,7 @@ export class Game {
 		// The trip ends with a hit.
 		if (!ending) {
 			const { mode, battery } = car.hybrid.flow;
-			const braked = mode === 'braking' ? Math.max(-battery, 0) : 0;
+			const braked = mode === 'braking' || mode === 'rolling' ? Math.max(-battery, 0) : 0;
 			this.trip.step(dt, Math.abs(car.speed) * dt, car.hybrid.fuel - burnt, braked);
 			this.eco.step(dt, car.kmh, car.hybrid.flow);
 			// Whoever waits for something ahead, or has a flat tire, doesn't hold anybody up.
