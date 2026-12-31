@@ -1,6 +1,6 @@
 # The car in the Android app
 
-[car-logger](https://github.com/vdavid/car-logger)'s app shows this model live: doors, windows, lamps, seats, wipers, the hybrid system, the turning shafts, and the steps of the maintenance guides. **That repo is public and MIT, and this one is proprietary**, so whatever knows the model is here: no shape, no code of the site, and no name of a part, joint, or file may be committed there.
+[car-logger](https://github.com/vdavid/car-logger)'s app shows this model live: doors, windows, lamps, seats, wipers, the hybrid system, the turning shafts, and the steps of the maintenance guides. **That repo is public, and this one isn't meant to be**, so whatever knows the model is here: no shape, no code of the site, and no name of a part, joint, or file may be committed there.
 
 ## How it gets there
 
