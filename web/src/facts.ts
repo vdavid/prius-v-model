@@ -90,6 +90,8 @@ export interface Manifest {
 	files: CarFile[];
 	facts: string;
 	motion: string;
+	/** What people call things, and what's in them: src/car/things.ts. */
+	things: string;
 	/** How the airbags open: assemblies/airbags/open.bin. */
 	airbags: { url: string; bytes: number };
 	joins: [string, string][];

@@ -3,18 +3,19 @@
  * told what happened, and knows nothing of three.js.
  */
 import {
+	Box3,
 	DirectionalLight,
 	NeutralToneMapping,
 	PerspectiveCamera,
 	Raycaster,
 	Scene,
-	Sphere,
 	Vector2,
 	Vector3,
 	WebGLRenderer
 } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import type { Manifest, PartFacts } from '../facts';
+import type { Axis } from './apart';
 import { Car, parse } from './car';
 import { ORDER, type LayerId } from './layers';
 import { Motion, type Joint, type Joints } from './motion';
@@ -22,16 +23,22 @@ import { loadJson, loadPack } from './pack';
 import { WHEEL_RPM } from './rpm';
 import type { Season } from './season';
 import { floor, studio } from './studio';
+import type { ThingsData } from './things';
 
 export interface Told {
 	/** Bytes that have come, of all, and which layers are whole. */
 	onload(loaded: number, all: number, ready: ReadonlySet<LayerId>): void;
-	onparts(parts: PartFacts[]): void;
-	/** Something was tapped, or nothing. */
-	onpick(part: PartFacts | undefined): void;
+	onparts(parts: PartFacts[], things: ThingsData): void;
+	/** A node was tapped, by its name, or nothing. */
+	onpick(node: string | undefined): void;
 	onfail(why: string): void;
 	/** Somebody took the camera, so it doesn't turn by itself any more. */
 	ongrab(): void;
+}
+/** Pieces of the car: their nodes' names, and the files that they come from. */
+export interface Which {
+	nodes: ReadonlySet<string>;
+	files: ReadonlySet<string>;
 }
 /** What the driver does. Doors are 0 to 1, the rest in real units. */
 export interface Moves {
@@ -61,6 +68,12 @@ const FOV = 28;
 const NARROW = 40;
 /** How much farther away the car is seen, and how much higher, once it's all apart. */
 const APART = { far: 0.85, up: 1.05 };
+/** From where a thing by itself is seen, by the axis along which it comes apart. */
+const SIDES = {
+	x: [0.42, 0.3, 0.86],
+	y: [0.62, 0.26, 0.78],
+	z: [0.84, 0.32, 0.45]
+} as const;
 const ease = (t: number) => t * t * (3 - 2 * t);
 
 export class CarScene {
@@ -98,10 +111,16 @@ export class CarScene {
 	#run = { wheels: 0, engine: 0, wiper: 0 };
 	#apart = { now: 0, goal: 0 };
 	#wanted: LayerId[] = [];
+	/** Files that have arrived. */
+	readonly #done = new Set<string>();
+	/** What the camera goes to as soon as it's here. */
+	#waiting?: { which: Which; alone: boolean };
+	#only?: Which;
+	#back = false;
 	/** Pixels that the picture's middle moves right and down, away from what lies over it. */
 	#aside = [0, 0];
 	#placed = false;
-	#whole = { body: true, alone: false };
+	#body = true;
 	/** Milliseconds of the last frames, for `measure`. */
 	readonly times: number[] = [];
 
@@ -138,7 +157,7 @@ export class CarScene {
 		controls.zoomToCursor = true;
 		controls.addEventListener('change', this.invalidate);
 		controls.addEventListener('start', () => {
-			this.#flight = undefined;
+			this.#flight = this.#waiting = undefined;
 			if (this.#turning) told.ongrab();
 		});
 		this.#listen(canvas);
@@ -186,7 +205,7 @@ export class CarScene {
 				),
 				this.#camera
 			);
-			this.#told.onpick(this.#car?.partAt(caster.ray));
+			this.#told.onpick(this.#car?.hitAt(caster.ray)?.node);
 		};
 		const cancel = () => (fingers = 0);
 		canvas.addEventListener('pointerdown', down);
@@ -220,8 +239,9 @@ export class CarScene {
 			);
 			return { name, scene: await parse(await response.arrayBuffer()) };
 		};
-		const [parts, motion, library] = await Promise.all([
+		const [parts, things, motion, library] = await Promise.all([
 			loadJson<PartFacts[]>(this.#manifest.facts, signal),
+			loadJson<ThingsData>(this.#manifest.things, signal),
 			loadJson<{ joints: Joint[]; couplings: never[] }>(this.#manifest.motion, signal),
 			get('hardware')
 		]);
@@ -231,7 +251,8 @@ export class CarScene {
 		this.#car = car;
 		if (this.#season) car.setSeason(this.#season);
 		this.#scene.add(car.group);
-		this.#told.onparts(parts);
+		// It may ask for something at once, by the page's address.
+		this.#told.onparts(parts, things);
 
 		const known = new Set(files.map(({ name }) => name));
 		const grouped = new Set(ORDER.flat());
@@ -244,17 +265,21 @@ export class CarScene {
 		]
 			.map((names) => names.filter((name) => known.has(name)))
 			.filter((names) => names.length);
-		const done = new Set(['hardware']);
+		const done = this.#done.add('hardware');
 		const hold = () => new Promise<void>((go) => setTimeout(go));
 		/** What somebody asked for goes first. */
 		const next = () => {
-			const at = steps.findIndex((names) =>
-				names.some((name) =>
-					files
-						.find((one) => one.name === name)!
-						.layers.some((layer) => this.#wanted.includes(layer))
-				)
+			let at = steps.findIndex((names) =>
+				names.some((name) => this.#waiting?.which.files.has(name) || this.#only?.files.has(name))
 			);
+			if (at < 0)
+				at = steps.findIndex((names) =>
+					names.some((name) =>
+						files
+							.find((one) => one.name === name)!
+							.layers.some((layer) => this.#wanted.includes(layer))
+					)
+				);
 			return steps.splice(Math.max(at, 0), 1)[0];
 		};
 		// Two on the way, one being unpacked.
@@ -278,6 +303,9 @@ export class CarScene {
 					if (files.every((one) => !one.layers.includes(layer) || done.has(one.name)))
 						ready.add(layer);
 			tell();
+			const { which, alone } = this.#waiting ?? {};
+			if (which && this.#here(which)) this.#frameNow(which, alone!, false);
+			this.#shade();
 			this.invalidate();
 		}
 		this.#loading = false;
@@ -321,10 +349,33 @@ export class CarScene {
 		return HOME.from.clone().sub(HOME.at).multiplyScalar(far).add(HOME.at);
 	}
 	#shade() {
-		const { body, alone } = this.#whole;
-		this.#floor.set(body && !alone ? Math.max(0, 1 - this.#apart.now * 4) : 0);
+		const reach = this.#only && this.#car?.reach();
+		const together = Math.max(0, 1 - this.#apart.now * 4);
+		if (this.#only) {
+			this.#floor.group.visible = !!reach;
+			if (reach) {
+				// A small thing gets a small pool of light, right below it, also when it comes apart.
+				const { near, far } = reach;
+				const size = near.getSize(new Vector3());
+				const low = near.min.y + (Math.min(far.min.y, near.min.y) - near.min.y) * this.#apart.now;
+				near.getCenter(this.#floor.group.position).setY(low - size.length() * 0.015);
+				const least = size.length() * 0.14;
+				this.#floor.group.scale.set(
+					Math.max(size.x / 1.9, least),
+					1,
+					Math.max(size.z / 4.6, least)
+				);
+				this.#floor.set(0.75 * together);
+			}
+		} else {
+			this.#floor.group.visible = true;
+			this.#floor.group.position.setScalar(0);
+			this.#floor.group.scale.setScalar(1);
+			this.#floor.set(this.#body ? together : 0);
+		}
 		// Closed, the car is black on black, as it should be. Its insides are there to be seen.
-		this.#scene.environmentIntensity = body && !alone ? 1 + 0.9 * this.#apart.now : 1.5;
+		this.#scene.environmentIntensity =
+			this.#body && !this.#only ? 1 + 0.9 * this.#apart.now : this.#only ? 2 : 1.5;
 	}
 	#resize() {
 		this.#renderer.setPixelRatio(Math.min(devicePixelRatio, 2) * (this.#rough ? this.#sharp : 1));
@@ -333,7 +384,7 @@ export class CarScene {
 	setHidden(layers: ReadonlySet<LayerId>, wanted: LayerId[]) {
 		this.#wanted = wanted;
 		this.#car?.setHidden(layers);
-		this.#whole.body = !layers.has('body');
+		this.#body = !layers.has('body');
 		this.#shade();
 		this.invalidate();
 	}
@@ -341,20 +392,24 @@ export class CarScene {
 	setSeason(season: Season) {
 		this.#season = season;
 		this.#car?.setSeason(season);
+		this.#shade();
 		this.invalidate();
-	}
-	/** Which wheels a part belongs to, if only one set has it. */
-	seasonOf(part: string) {
-		return this.#car?.seasonOf(part);
 	}
 	setThrough(through: boolean) {
 		this.#car?.setThrough(through);
 		this.invalidate();
 	}
-	setAlone(part: string | undefined) {
-		this.#car?.setAlone(part);
-		this.#whole.alone = part !== undefined;
+	/** Shows only these, or the car again. `axis`: along which they come apart. `back`: their face is to the rear. */
+	setOnly(which: Which | undefined, { axis, back }: { axis?: Axis; back?: true } = {}) {
+		this.#only = which;
+		this.#back = !!back;
+		this.#car?.setOnly(which?.nodes, axis);
 		this.#shade();
+		this.invalidate();
+	}
+	/** Takes pieces off, one by one. */
+	setGone(nodes: ReadonlySet<string>) {
+		this.#car?.setGone(nodes);
 		this.invalidate();
 	}
 	setApart(by: number) {
@@ -370,48 +425,98 @@ export class CarScene {
 		if (!this.#turning) this.#spin = 0;
 		this.invalidate();
 	}
-	mark(part: string | undefined) {
-		this.#car?.mark(part);
+	mark(which: Which | undefined) {
+		this.#car?.mark(which?.nodes);
 		this.invalidate();
 	}
-	has(part: string) {
-		return this.#car?.has(part) ?? false;
+	has({ nodes }: Which) {
+		return this.#car?.has(nodes) ?? false;
+	}
+	#here({ files }: Which) {
+		return [...files].every((name) => this.#done.has(name));
 	}
 
-	/** Goes to a part, from the side one is on. */
-	goTo(part: string) {
-		const box = this.#car?.boxOf(part, this.#camera.position);
-		if (box) this.#look(box.getBoundingSphere(new Sphere()), 2.4);
+	/**
+	 * Goes to a part or a thing, or waits for it to load. Within the car, it's seen from the side that one is on, and of several the nearest.
+	 * `alone`: from its own best side, since nothing is in the way, and closer.
+	 */
+	goTo(which: Which, alone = false) {
+		this.#waiting = undefined;
+		if (this.#here(which)) this.#frameNow(which, alone, true);
+		else this.#waiting = { which, alone };
+	}
+	#frameNow({ nodes }: Which, alone: boolean, fly: boolean) {
+		this.#waiting = undefined;
+		const car = this.#car;
+		if (!car) return;
+		// It's framed as it will be, not on its way there.
+		if (alone && this.#apart.now !== this.#apart.goal) {
+			this.#apart.now = this.#apart.goal;
+			car.setApart(this.#apart.now);
+			this.#shade();
+		}
+		const many = !alone && nodes.size > 1 && nodes.size < 20;
+		const all = car.boxOf(nodes);
+		if (!all) return;
+		// Bolts all over the car, or a left one and a right one.
+		const wide = all.getSize(new Vector3()).length() > 1.2;
+		const box = (many && wide && car.boxOfNearest(nodes, this.#camera.position)) || all;
+		if (!alone) return this.#look(box, 2, fly);
+		const center = box.getCenter(new Vector3());
+		// Across the row that it makes when it comes apart.
+		const way = new Vector3(...SIDES[car.along]);
+		if (center.x < -0.2) way.x *= -1;
+		if (center.z < -1.6 || this.#back) way.z *= -1;
+		this.#look(box, 1.3, fly, way.normalize());
 	}
 	goToLayer(layer: LayerId) {
+		this.#waiting = undefined;
 		const box = this.#car?.boxOfLayer(layer);
-		if (box) this.#look(box.getBoundingSphere(new Sphere()), 1.02);
+		if (box) this.#look(box, 1.12);
 	}
-	#look({ center, radius }: Sphere, room: number) {
-		const narrow = Math.min(1, this.#camera.aspect);
-		const far = Math.max(
-			(Math.max(radius, 0.05) * room) / Math.sin((this.#camera.fov * Math.PI) / 360) / narrow,
-			0.25
-		);
-		const way = this.#camera.position.clone().sub(this.#controls.target).normalize();
+	/** So far away that the box fills what's free of the picture, times `room`. */
+	#look(box: Box3, room: number, fly = true, given?: Vector3) {
+		const way = given ?? this.#camera.position.clone().sub(this.#controls.target).normalize();
 		if (way.y < 0.15) way.setY(0.15).normalize();
-		this.#fly(center.clone().addScaledVector(way, Math.min(far, 16)), center);
+		const right = new Vector3(0, 1, 0).cross(way).normalize();
+		const up = way.clone().cross(right);
+		const half = box.getSize(new Vector3()).multiplyScalar(0.5);
+		/** How far the box reaches in a direction, from its middle. */
+		const reach = ({ x, y, z }: Vector3) =>
+			Math.max(Math.abs(x) * half.x + Math.abs(y) * half.y + Math.abs(z) * half.z, 0.012);
+		const { width, height } = this.#size;
+		const [x, y] = this.#aside.map(Math.abs);
+		const tall = Math.tan((this.#camera.fov * Math.PI) / 360);
+		const far = Math.max(
+			(reach(up) * room) / (tall * Math.max(0.3, 1 - (2 * y) / height)),
+			(reach(right) * room) / (tall * this.#camera.aspect * Math.max(0.3, 1 - (2 * x) / width))
+		);
+		const center = box.getCenter(new Vector3());
+		const away = Math.min(Math.max(far + reach(way) * 0.6, 0.2), 20);
+		this.#fly(center.clone().addScaledVector(way, away), center, fly);
 	}
 	goHome() {
+		this.#waiting = undefined;
 		const { from, at } = this.#spread(this.#home(), HOME.at.clone(), 0, this.#apart.goal);
 		this.#fly(from, at);
 	}
 	/** Where a camera goes so that a car that's coming apart stays in the picture. */
 	#spread(from: Vector3, at: Vector3, before: number, now: number) {
-		const more = (1 + APART.far * now) / (1 + APART.far * before);
-		const up = APART.up * (now - before);
+		const reach = this.#only && this.#car?.reach();
+		const size = (box: Box3) => box.getSize(new Vector3()).length();
+		const { far, up: rise } = reach
+			? { far: Math.max(0, 1.12 * (size(reach.far) / size(reach.near) - 1)), up: 0 }
+			: APART;
+		const more = (1 + far * now) / (1 + far * before);
+		const up = rise * (now - before);
 		from.sub(at).multiplyScalar(more).add(at);
 		from.y += up;
 		at.y += up;
 		return { from, at };
 	}
-	#fly(from: Vector3, at: Vector3) {
-		if (this.#still) {
+	#fly(from: Vector3, at: Vector3, slowly = true) {
+		if (this.#still || !slowly) {
+			this.#flight = undefined;
 			this.#camera.position.copy(from);
 			this.#controls.target.copy(at);
 			this.#controls.update();

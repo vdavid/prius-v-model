@@ -5,6 +5,7 @@
  */
 import {
 	BatchedMesh,
+	Box3,
 	BufferAttribute,
 	BufferGeometry,
 	Color,
@@ -54,6 +55,8 @@ interface Instance {
 	coarse: BufferGeometry;
 	radius: number;
 	middle: Vector3;
+	/** Around it, by itself. */
+	box: Box3;
 	/** In the car, as posed and moved apart. */
 	matrix: Matrix4;
 	center: Vector3;
@@ -168,6 +171,7 @@ export class Batches {
 		batch.mesh.setVisibleAt(id, false);
 		const coarse = this.#plainOf(levels[1] ?? near, glossy);
 		if (!near.boundingSphere) near.computeBoundingSphere();
+		if (!near.boundingBox) near.computeBoundingBox();
 		const { center, radius } = near.boundingSphere!;
 		this.instances.push({
 			batch,
@@ -176,6 +180,7 @@ export class Batches {
 			coarse,
 			radius,
 			middle: center,
+			box: near.boundingBox!,
 			matrix: new Matrix4(),
 			center: new Vector3(),
 			reach: 0,

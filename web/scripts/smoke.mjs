@@ -525,11 +525,90 @@ for (const [name, viewport, more] of [
 	await page.click('[aria-label="Close"]');
 	await page.click('[aria-label="Put it all back"]');
 	await settle(page);
-	// A tap on the hood finds a part.
+	// One thing alone, by its chip, and taken apart. Back shows the car again.
+	const now = () => page.evaluate(() => location.search);
+	const says = async (what, want) => {
+		await settle(page, 450);
+		const is = await now();
+		if (is !== want) problems.push(`${name}, ${what}: the address says ${is}, and not ${want}`);
+	};
+	await panel(true);
+	await page.click('.chips >> text=Left mirror');
+	await says('left mirror', '?show=left-mirror');
+	if (!(await page.title()).startsWith('Left mirror'))
+		problems.push('The title has no left mirror');
+	await shot(page, `${name}-mirror`);
+	await page.locator('#apart').fill('1');
+	await says('left mirror, apart', '?show=left-mirror&apart=1');
+	await shot(page, `${name}-mirror-apart`);
+	await page.goBack();
+	await says('back', '');
+	await page.goForward();
+	await says('forward', '?show=left-mirror&apart=1');
+	await page.click('text=Show the whole car');
+	if (await page.locator('.now p').count()) problems.push('Something is still alone or hidden');
+	await page.click('[aria-label="Put it all back"]');
+	// Its glass: the card has its place, hiding takes it off, and undo and keys put it back.
+	await page.goto(`${site}/?pick=door-mirror-glass@left-mirror`);
+	await page.waitForFunction(() => window.car && !document.querySelector('.load'), null, {
+		timeout: 90000
+	});
+	const steps = await page.locator('main > section nav li').allTextContents();
+	if (steps.join() !== 'Car,Driver’s door,Left mirror') problems.push(`The path is ${steps}`);
+	await settle(page);
+	await shot(page, `${name}-path`);
+	await page.click('main > section nav >> text=Left mirror');
+	await page.click('main > section .do >> text=Hide');
+	await page.waitForSelector('text=36 parts hidden');
+	await says('hidden', '?hide=left-mirror');
+	await shot(page, `${name}-hidden`);
+	await page.click('.now >> text=Undo');
+	await says('undone', '');
+	if (!phone) {
+		await page.keyboard.press('l');
+		await says('all layers off', '?layers=none');
+		await page.keyboard.press('l');
+		await page.keyboard.press('?');
+		await page.waitForSelector('dialog[open]');
+		await shot(page, `${name}-keys`);
+		await page.keyboard.press('Escape');
+		await page.waitForSelector('dialog', { state: 'detached' });
+		await page.keyboard.press('/');
+		await page.keyboard.type('steering wheel');
+		await page.keyboard.press('Enter');
+		await page.keyboard.press('o');
+		await says('steering wheel', '?show=steering-wheel');
+		await page.keyboard.press('Backspace');
+		await says('steering wheel, hidden', '?hide=steering-wheel');
+		await page.keyboard.press('z');
+		await says('steering wheel, back', '');
+	}
+	await panel(true);
+	await page.click('text=Hide all');
+	await page.click('role=switch[name="Engine"]');
+	await says('engine only', '?layers=engine');
+	await shot(page, `${name}-panel`);
+	await page.fill('#find', 'side mirror');
+	await settle(page);
+	await shot(page, `${name}-find`);
+	await page.fill('#find', '');
+	await page.click('text=Show all');
+	await panel(false);
+	await page.goto(`${site}/?show=nonsense`);
+	await page.waitForSelector('text=There’s no “nonsense” here');
+	await page.goto(site);
+	await page.waitForFunction(() => window.car && !document.querySelector('.load'), null, {
+		timeout: 90000
+	});
+	await settle(page);
+	// A tap on the hood finds a part, and a key the thing around it.
 	const stage = await page.locator('canvas').boundingBox();
 	await page.mouse.click(stage.x + stage.width * 0.5, stage.y + stage.height * 0.52);
 	const tapped = await page.locator('main > section h2').textContent({ timeout: 5000 });
 	console.log(`  tapped in the middle: ${tapped}`);
+	await page.keyboard.press('b');
+	const around = await page.locator('main > section h2').textContent();
+	if (!/hood|fender/i.test(around)) problems.push(`The thing around ${tapped} is ${around}`);
 
 	for (const path of ['course', 'films', 'progress', 'credits', 'nowhere']) {
 		await page.goto(`${site}/${path}`);

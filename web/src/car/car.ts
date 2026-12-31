@@ -23,11 +23,12 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { addRight } from '../../../blender/right.mjs';
 import type { Manifest, PartFacts } from '../facts';
-import { way } from './apart';
+import { spread, stacked, way, type Axis } from './apart';
 import { Batches, type Shape } from './batches';
 import { layerOfFile, SKIN, type LayerId } from './layers';
 import { Materials } from './materials';
 import type { Joints, Motion } from './motion';
+import { CORNERS, homeOf, listOf, seasonOf, shown } from './pieces';
 import { seasonOn, type Season } from './season';
 
 /** What moves as one when the car comes apart. */
@@ -64,12 +65,13 @@ const CLUSTERS = new Set([
 	'tailgate',
 	'hood'
 ]);
-const CORNERS = ['front-left-side', 'rear-left-side'];
 
 const mirror = new Matrix4().makeScale(-1, 1, 1);
 const spot = new Matrix4();
 const step = new Vector3();
-const bare = (name: string) => name.replace(/@right$/, '').replace(/^look-/, '');
+const corner = new Box3();
+/** So many marked shapes at most shine through the others. */
+const GLOWS = 90;
 
 export class Car {
 	readonly group = new Group();
@@ -99,12 +101,20 @@ export class Car {
 	#joints: Joints = {};
 	#apart = 0;
 	#hidden: ReadonlySet<LayerId> = new Set();
-	#alone: number | undefined;
+	/** The only ones that show, by number, and where each goes when they come apart. */
+	#only: ReadonlySet<number> | undefined;
+	#ways: ReadonlyMap<number, Vector3> | undefined;
+	#names: ReadonlySet<string> | undefined;
+	#axis?: Axis;
+	/** Along which that is. */
+	along: Axis = 'y';
 	#through = false;
 	#gone: ReadonlySet<string> = new Set();
 	/** Shapes that are off, by number. */
 	#off: ReadonlySet<number> = new Set();
 	#marked: number[] = [];
+	/** What was asked to be marked: some of it may not have arrived yet, or be hidden. */
+	#lit?: ReadonlySet<string>;
 	/** The marked part once more, over everything, so that it shows behind others too. */
 	readonly #glow = new Map<number, Mesh>();
 	readonly #glowing = new MeshBasicMaterial({
@@ -232,17 +242,9 @@ export class Car {
 	}
 
 	#pieceFor(node: Object3D): number {
-		let at: Object3D | null = node;
-		let part = -1;
-		while (at && at !== this.#tree) {
-			const known = this.#pieceOf.get(at);
-			if (known !== undefined) return known;
-			part =
-				this.#partOf.get(at.name.replace(/@right$/, '')) ?? this.#partOf.get(bare(at.name)) ?? -1;
-			if (part >= 0) break;
-			at = at.parent;
-		}
-		const home = part >= 0 && at ? at : node;
+		const { home, part = -1 } = homeOf(node, this.#partOf, this.#tree);
+		const known = this.#pieceOf.get(home);
+		if (known !== undefined) return known;
 		let cluster = String(node.userData.file);
 		for (let up: Object3D | null = home; up; up = up.parent) {
 			const side = CORNERS.find(
@@ -267,17 +269,8 @@ export class Car {
 			spot.copy(node.matrixWorld);
 			if (own) spot.multiply(own);
 			if (nth !== undefined) {
-				const { middle, radius } = this.#batches.instances[nth];
-				step.copy(middle).applyMatrix4(spot);
-				box.setFromCenterAndSize(
-					step,
-					step.clone().setScalar(radius * 1.3 * spot.getMaxScaleOnAxis())
-				);
-			} else if (mesh instanceof SkinnedMesh)
-				box.setFromCenterAndSize(
-					step.setFromMatrixPosition(mesh.skeleton.bones[0].matrixWorld),
-					new Vector3()
-				);
+				box.copy(this.#batches.instances[nth].box).applyMatrix4(spot);
+			} else if (mesh instanceof SkinnedMesh) box.copy(bent(mesh));
 			else {
 				mesh!.geometry.computeBoundingBox();
 				box.copy(mesh!.geometry.boundingBox!).applyMatrix4(spot);
@@ -296,12 +289,13 @@ export class Car {
 				one.layer
 			);
 		}
+		if (this.#names) this.#choose();
 		for (let k = 0; k < this.#hung.length; k++) this.#put(k);
 	}
 
 	#put(k: number) {
 		const { node, own, piece, nth, mesh, bolt } = this.#hung[k];
-		step.copy(this.#pieces[piece].way).multiplyScalar(this.#apart);
+		step.copy(this.#ways?.get(piece) ?? this.#pieces[piece].way).multiplyScalar(this.#apart);
 		if (mesh instanceof SkinnedMesh) spot.identity();
 		else spot.copy(node.matrixWorld);
 		if (bolt && spot.determinant() < 0) spot.multiply(mirror);
@@ -375,24 +369,43 @@ export class Car {
 		this.#hidden = layers;
 		this.#show();
 	}
-	/** Only this part, or everything again. */
-	setAlone(part: string | undefined) {
-		this.#alone = part === undefined ? undefined : this.#parts.findIndex(({ id }) => id === part);
+	/** Only these pieces, by their nodes' names, or everything again. They come apart by themselves then, along `axis` if there's one. */
+	setOnly(names: ReadonlySet<string> | undefined, axis?: Axis) {
+		this.#names = names;
+		this.#axis = axis;
+		this.#choose();
+		for (let k = 0; k < this.#hung.length; k++) this.#put(k);
 		this.#show();
+	}
+	/** Finds the pieces of `#names`, and where they go. */
+	#choose() {
+		if (!this.#names) {
+			this.#only = this.#ways = undefined;
+			return;
+		}
+		const all = [...this.#pieces.keys()].filter((k) => this.#names!.has(this.#pieces[k].node.name));
+		this.#only = new Set(all);
+		// The wheels that aren't on need no room.
+		const worn = all.filter(
+			(k) => (seasonOf(this.#pieces[k].node) ?? this.#season) === this.#season
+		);
+		const boxes = worn.map((k) => this.#pieces[k].box);
+		this.along = this.#axis ?? stacked(boxes);
+		const ways = spread(boxes, this.along);
+		this.#ways = new Map(worn.map((k, i) => [k, ways[i]]));
 	}
 	/** Changes the wheels. */
 	setSeason(season: Season) {
 		this.#season = season;
+		if (this.#names) {
+			this.#choose();
+			for (let k = 0; k < this.#hung.length; k++) this.#put(k);
+		}
 		this.#show();
 	}
-	/** The season of a part that only one set of wheels has. */
-	seasonOf(id: string): Season | undefined {
-		const all = new Set(
-			this.#hung
-				.filter(({ piece }) => this.#parts[this.#pieces[piece].part]?.id === id)
-				.map(({ season }) => season)
-		);
-		return all.size === 1 ? [...all][0] : undefined;
+	/** The shapes of these pieces. */
+	#of(names: ReadonlySet<string>): Hung[] {
+		return this.#hung.filter(({ piece }) => names.has(this.#pieces[piece].node.name));
 	}
 	/** Takes parts off, by their nodes' names. */
 	setGone(nodes: ReadonlySet<string>) {
@@ -416,33 +429,37 @@ export class Car {
 	}
 	#show() {
 		for (const [k, { piece, nth, mesh, season }] of this.#hung.entries()) {
-			const { part, layer, node } = this.#pieces[piece];
+			const { layer, node } = this.#pieces[piece];
 			const wanted =
 				(season ?? this.#season) === this.#season &&
-				(this.#alone === undefined ? !this.#hidden.has(layer) : part === this.#alone) &&
+				(this.#only ? this.#only.has(piece) : !this.#hidden.has(layer)) &&
 				!this.#gone.has(node.name) &&
 				!this.#off.has(k);
 			if (nth !== undefined) this.#batches.want(nth, wanted);
-			else
-				mesh!.visible = wanted && !(this.#through && SKIN.has(layer) && this.#alone === undefined);
+			else mesh!.visible = wanted && !(this.#through && SKIN.has(layer) && !this.#only);
 		}
+		if (this.#lit) this.mark(this.#lit);
 	}
 
-	/** Lights a part up. */
-	mark(id: string | undefined) {
+	/** Lights pieces up, by their nodes' names. */
+	mark(names: ReadonlySet<string> | undefined) {
+		this.#lit = names;
 		const plain = new Color(1, 1, 1);
 		const lit = new Color(1.3, 1.16, 1.62);
 		for (const nth of this.#marked) this.#batches.color(nth, plain);
 		this.#marked = [];
 		for (const one of this.#glow.values()) one.removeFromParent();
 		this.#glow.clear();
-		if (id === undefined) return;
-		for (const { piece, nth, season } of this.#hung) {
-			const { part } = this.#pieces[piece];
-			if ((season ?? this.#season) !== this.#season) continue;
-			if (nth === undefined || part < 0 || this.#parts[part].id !== id) continue;
+		if (!names) return;
+		for (const { nth, season } of this.#of(names)) {
+			if ((season ?? this.#season) !== this.#season || nth === undefined) continue;
 			this.#batches.color(nth, lit);
 			this.#marked.push(nth);
+		}
+		// Each is a draw of its own. A whole engine is seen well enough without.
+		if (this.#marked.length > GLOWS) return;
+		for (const nth of this.#marked) {
+			if (!this.#batches.instances[nth].wanted) continue;
 			const { coarse, matrix } = this.#batches.instances[nth];
 			const glow = new Mesh(coarse, this.#glowing);
 			glow.matrixAutoUpdate = false;
@@ -517,46 +534,57 @@ export class Car {
 		this.#hung.forEach(({ nth, piece }) => nth !== undefined && owner.set(nth, piece));
 		const layerOf = (nth: number) => this.#pieces[owner.get(nth)!];
 		const skinless = (nth: number) =>
-			!(this.#through && SKIN.has(layerOf(nth).layer) && this.#alone === undefined);
+			!(this.#through && SKIN.has(layerOf(nth).layer) && !this.#only);
 		const hit = this.#batches.hit(ray, skinless);
 		if (!hit) return undefined;
 		const { part, node } = layerOf(hit.nth);
 		return { part: part >= 0 ? this.#parts[part] : undefined, node: node.name, at: hit.at };
 	}
 
-	/** Where a part is now, as a box, for the camera. Of a left and a right one, the nearer to `eye`. */
-	boxOf(id: string, eye: Vector3): Box3 | undefined {
-		const far = ({ node }: Piece) => eye.distanceTo(step.setFromMatrixPosition(node.matrixWorld));
-		const all = this.#pieces
-			.filter(({ part }) => part >= 0 && this.#parts[part].id === id)
-			.sort((a, b) => far(a) - far(b));
+	/** Where these pieces are now, as a box, for the camera. */
+	boxOf(names: ReadonlySet<string>): Box3 | undefined {
+		return this.#around(
+			this.#of(names).filter(({ season }) => (season ?? this.#season) === this.#season)
+		);
+	}
+	/** The same for only the one that's nearest to `eye`, such as the left one of a pair. */
+	boxOfNearest(names: ReadonlySet<string>, eye: Vector3): Box3 | undefined {
+		const boxes = [...names].flatMap((name) => this.boxOf(new Set([name])) ?? []);
+		return boxes.sort((a, b) => a.distanceToPoint(eye) - b.distanceToPoint(eye))[0];
+	}
+	/** Where what's shown alone reaches when it's together, and when it's all apart. */
+	reach(): { near: Box3; far: Box3 } | undefined {
+		if (!this.#ways?.size) return undefined;
+		const [near, far] = [new Box3(), new Box3()];
+		for (const [k, away] of this.#ways) {
+			near.union(this.#pieces[k].box);
+			far.union(this.#pieces[k].box.clone().translate(away));
+		}
+		return { near, far };
+	}
+	#around(hung: Hung[]): Box3 | undefined {
 		const box = new Box3();
-		for (const { node, part } of all) {
-			if (!box.isEmpty()) break;
-			for (const k of this.#under(node)) {
-				const { nth } = this.#hung[k];
-				if (nth === undefined || this.#pieces[this.#hung[k].piece].part !== part) continue;
-				const { center, reach } = this.#batches.instances[nth];
-				box.union(new Box3().setFromCenterAndSize(center, new Vector3().setScalar(reach * 1.4)));
+		for (const { nth, mesh } of hung) {
+			if (nth !== undefined) {
+				const one = this.#batches.instances[nth];
+				box.union(corner.copy(one.box).applyMatrix4(one.matrix));
+			} else if (mesh instanceof SkinnedMesh) {
+				// Its own matrix only says how far it moved away.
+				box.union(corner.copy(bent(mesh)).applyMatrix4(mesh.matrix));
+			} else {
+				if (!mesh!.geometry.boundingBox) mesh!.geometry.computeBoundingBox();
+				box.union(corner.copy(mesh!.geometry.boundingBox!).applyMatrix4(mesh!.matrix));
 			}
 		}
 		return box.isEmpty() ? undefined : box;
 	}
 	/** The same for what a layer has. */
 	boxOfLayer(layer: LayerId): Box3 | undefined {
-		const box = new Box3();
-		for (const { piece, nth } of this.#hung) {
-			if (nth === undefined || this.#pieces[piece].layer !== layer) continue;
-			const { center, reach } = this.#batches.instances[nth];
-			box
-				.expandByPoint(step.copy(center).addScalar(reach * 0.5))
-				.expandByPoint(step.copy(center).subScalar(reach * 0.5));
-		}
-		return box.isEmpty() ? undefined : box;
+		return this.#around(this.#hung.filter(({ piece }) => this.#pieces[piece].layer === layer));
 	}
 
-	/** Whether a part's shape has arrived. */
-	has = (id: string) => this.#pieces.some(({ part }) => part >= 0 && this.#parts[part].id === id);
+	/** Whether any of these has arrived. */
+	has = (names: ReadonlySet<string>) => this.#pieces.some(({ node }) => names.has(node.name));
 	get count() {
 		return { ...this.#batches.count, singles: this.#hung.filter(({ mesh }) => mesh).length };
 	}
@@ -568,15 +596,11 @@ export class Car {
 	}
 }
 
-const seasonOf = (node: Object3D): Season | undefined => {
-	for (let one: Object3D | null = node; one; one = one.parent)
-		if (one.userData.season) return one.userData.season;
-	return undefined;
-};
-const shown = (node: Object3D) => {
-	for (let one: Object3D | null = node; one; one = one.parent) if (!one.visible) return false;
-	return true;
-};
+/** Around what bends, such as a hose, as its bones stand now. */
+function bent(mesh: SkinnedMesh): Box3 {
+	mesh.computeBoundingBox();
+	return mesh.boundingBox!;
+}
 /**
  * The node that a mesh belongs to: itself, or the group that three.js makes for a mesh with several materials or versions. Its members have no
  * names and no place of their own.
@@ -616,8 +640,3 @@ function pairs(meshes: Mesh[]): Shape[] {
 		out.get(geometry.userData.shape)!.levels[geometry.userData.level] = geometry;
 	return [...out.values()];
 }
-const listOf = (root: Object3D) => {
-	const out: Object3D[] = [];
-	root.traverse((node) => out.push(node));
-	return out;
-};

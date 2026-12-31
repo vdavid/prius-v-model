@@ -13,6 +13,7 @@ import { childrensTrack, course, motionData, partFacts, progress } from './facts
 import { lab } from './lab.ts';
 import { assemblies, joins, json, parts, root, web } from './repo.ts';
 import type { Made } from './shapes.ts';
+import { findThings } from './things.ts';
 
 const hash = (...data: (string | Buffer)[]) => {
 	const sum = createHash('sha256');
@@ -75,7 +76,9 @@ async function main() {
 		facts.flatMap(({ nodes, layer }) => nodes.map((node) => [node, layer] as const))
 	);
 	const nodes = new Set([...made.values()].flatMap((one) => one.nodes));
+	const things = findThings(list);
 	const problems = [
+		...things.problems.map((one) => `prepare/things-list.ts, ${one}`),
 		...facts.flatMap((part) =>
 			part.nodes
 				.filter((node) => !nodes.has(node))
@@ -122,6 +125,7 @@ async function main() {
 	const manifest: Manifest = {
 		files: carFiles,
 		facts: pack('facts', facts),
+		things: pack('things', things.data),
 		motion: pack('motion', motionData(list)),
 		airbags: { url: put('airbags', bags), bytes: bags.length },
 		joins: joins(),

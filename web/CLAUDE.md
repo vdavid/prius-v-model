@@ -49,9 +49,25 @@ Modules that know nothing of the pages, for any section to use:
 - `season.ts`: which wheels the car wears: winter ones from November to March. `Car.setSeason` changes them.
 - `batches.ts`: draws all of it, material by material.
 - `motion.ts`: joints and what follows. The rules are `blender/couplings.mjs` and `motions.mjs` themselves, never a second set. `vite.config.ts` gives them a stand-in for files (`no-files.ts`).
-- `layers.ts`, `apart.ts`, `materials.ts`, `studio.ts` (light and floor), `pack.ts`, `gears.ts` (the lesson's power split), and `shaft-colors.ts`.
+- `pieces.ts`: what counts as one piece, for the site and the build alike.
+- `apart.ts`: where pieces go when it comes apart: the whole car by layers (`way`), and one thing by itself in a row, like a parts drawing (`spread`).
+- `layers.ts`, `materials.ts`, `studio.ts` (light and floor), `pack.ts`, `gears.ts` (the lesson's power split), and `shaft-colors.ts`.
 
 How it hangs together, as in `blender/seen.mjs`: joins.json, then `right.mjs` for the right wheels, and bolts from `hardware.glb` by `extras.shape`.
+
+### Things: a door, a seat, the exhaust
+
+What people call a thing, between a part and a layer. The search, the card's path, "Only this", and links use them.
+
+- **`prepare/things-list.ts` is the list, kept by hand.** Its top says how to write a rule. `prepare/things.ts` finds the pieces, by the parts list and by what hangs on what (`tree.ts` builds that from the .glb files, joined and mirrored by the site's own rules).
+- **After a model or an id changed**, a line that finds nothing makes the build warn and `pnpm test` fail. Fix the line there. A new assembly probably belongs into a thing.
+- **An `id` is an address that people share.** Rename one only with its old id in `was`.
+- `src/car/things.ts` answers questions about them, without three.js. A `Ref` is a string: `left-mirror`, `front-caliper`, `door-mirror-glass@left-mirror` (a part, as far as it's in a thing), or `part:hood` where a thing has the same id.
+- `src/car/looking.svelte.ts`: what's picked, alone, and hidden, with undo. `src/car/address.ts`: the same as an address: `show`, `pick`, `hide`, `layers` or `without`, `apart`, `through`.
+- Going to a thing and back is a step in the browser's history. All else only replaces the address.
+- **Umami never learns which part somebody looks at**: `data-exclude-search` in `index.html` drops what's after the `?`, so it's one page, and `plainVisit` in `main.ts` drops the part from the title.
+- Links have no preview of their own, since that needs a server.
+- The keys are in `Car.svelte` (`key`) and listed for people in `Keys.svelte`. Change both.
 
 ## The drive: `src/drive/`
 

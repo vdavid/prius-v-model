@@ -17,7 +17,8 @@
 	]);
 	$effect(() => {
 		if (path === '/') opened = true;
-		document.title = section ? `${section.name} · Prius Plus` : 'Prius Plus';
+		const name = section?.name ?? (path === '/' ? route.about : '');
+		document.title = name ? `${name} · Prius Plus` : 'Prius Plus';
 		document.documentElement.lang = section?.lang ?? 'en';
 	});
 </script>
