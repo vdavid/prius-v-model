@@ -11,7 +11,7 @@ State: 2026-12-31, after commit d8bbb89.
 - **The machine is mostly real, and the things around it are mostly not.** Engine, transaxle, brakes, suspension, belts, and the hybrid battery come apart into the pieces that the drawings show. The weak spots are the seats' frames, the backs of the lamps, everything behind the bumpers, the boot's trim, and small body parts.
 - **The mirrors weren't the only case of a light in the wrong place.** The tail lamps' bulbs sit beside the lamp, about 8 cm from the fields that they should light, and the headlamp's leveling motor hangs free below it.
 - **Compared**: 1,288 of our 1,679 parts with a shape are named on 191 of the 205 drawings on disk, and were looked at beside them, small. Some 190 of them were then looked at bigger or measured. The other 14 drawings are tables, plugs, or name nothing that we have as a part.
-- **On this list**: 100 entries. 20 lack pieces, 10 are lumps where the real thing is an assembly, 20 are held by nothing or run through a neighbor, and 50 have a shape that has little to do with the drawing. 56 of them show without taking anything apart. 15 break something that works. By effort: 60 small, 34 medium, 6 large.
+- **On this list**: 98 entries. 20 lack pieces, 10 are lumps where the real thing is an assembly, 18 are held by nothing or run through a neighbor, and 50 have a shape that has little to do with the drawing. 54 of them show without taking anything apart. 14 break something that works. By effort: 58 small, 34 medium, 6 large.
 - **Counted by program for the whole car**: 167 of the catalog's 1,761 names for this car aren't in the model (9 need no shape). 128 more only share another part's shape. 262 have a shape that stands where there was room.
 - 29 parts or small groups touch nothing at all, not counting the mirrors. 18 pairs run through each other without an explanation, 9 of them at the fuse box.
 
@@ -21,7 +21,7 @@ By how visible it is, whether it's wrong or only plain, and whether something el
 
 1. **Tail lamps: bulbs outside the lamp.** The same mistake as in the mirrors: in the model, these bulbs can't light their fields.
 2. **Headlamps: no back.** The housing is a flat tray. Leveling motor and cap have nothing to sit on, and all five repair brackets are one invented shape.
-3. **Fuse box: things run through it.** The hood's cable goes 8 mm deep through its fuses and relays, and a fender guard through its lid. One sees it with the hood open. Its eleven relays are plain blocks in one piece.
+3. **Fuse box: its eleven relays are plain blocks in one piece.** The hood's cable and a fender guard no longer run through it.
 4. **Wheel liners.** Two smooth arches, in view behind every wheel. The real ones are deep, ribbed shells with some 20 clips, and they close the way for water into the bay.
 5. **Behind the front bumper: what leads the air.** The tray behind the grille is a flat loop, the corner ducts are strips that touch nothing, and the walls beside the radiators are flat. Every bracket around them is a stand-in, too. The way of the air to the radiators is a story that the real shapes tell and ours don't.
 6. **Front seats: rails and a back frame, and nothing under the cushion.** The real seat pan with its lifting gear is missing, and the cushion is one solid block that weighs 2 kg too much. The seats are among the biggest things that one sees in the cabin.
@@ -58,9 +58,7 @@ By how visible it is, whether it's wrong or only plain, and whether something el
 
 ## Under the hood
 
-- **fuse-box** · loose · the hood's cable runs up to 8 mm deep through box, fuses, and relays. `front-fender-top-guard` goes 9 mm into its lid. Seen: hood. Breaks: `cross.mjs` over the whole car no longer ends clean. From: 84L536, bay-electrics-and-fluids/fusebox-a-1 to -3. Effort: small
 - **fuse-box-relay** · lump · blocks for eleven names, all in one piece of the model, without their sockets. Seen: hood, with the lid off. From: 84L536, fusebox-a-1 to -3. Effort: medium
-- **engine-computer** · loose · its corner is 7 mm inside the fuse box's main link and its block. Seen: hood. From: 84F644A, 84L536. Effort: small
 - **high-voltage-cable-floor** · loose · meets the other half 11 mm too deep, where 4 are meant. Seen: hood. From: 827441C. Effort: small
 - **brake-booster** · lump · a few boxes and cylinders. The real one is a valve block with a computer, a dozen ports, and a pressure tank. Seen: hood. From: 477492D, bay-electrics-and-fluids/booster-a-1 to -4. Effort: medium
 - **brake-tank-bracket** · shape · a thin bent strip. The real one is a wide pressed plate with two feet. Seen: hood. From: 477492D. Effort: small
