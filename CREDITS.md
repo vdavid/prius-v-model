@@ -29,4 +29,4 @@ Changes:
 - Cut into panels along our own gaps, so that doors, hood, tailgate, and fuel lid open
 - Everything inside is ours: glass that slides, frames, locks, hinges, and struts
 
-If you reuse those files, give the same credit.
+The original stays under CC BY 4.0. Our changes to it are under this repo's [LICENSE](LICENSE), which allows no reuse without permission.

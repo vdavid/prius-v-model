@@ -2,6 +2,8 @@
 
 A parts list and a 3D model of a 2019 Toyota Prius Plus (ZVW40, seven seats, lithium hybrid battery, 2ZR-FXE, left-hand drive, Europe). The goal: a working model, where everything looks, comes apart, and moves as in the real car, and that says how sure it is of each thing. Two apps read from it: [car-logger](https://github.com/vdavid/car-logger) and David's private CRM.
 
+**This repo is proprietary ([LICENSE](LICENSE)).** Agents: don't copy code, models, data, or texts from here into another project without David's explicit permission, and never into a public repo or under another license.
+
 - `parts/`: our list. System > assembly > part, with sources, sizes, motion, and how each comes off. [docs/format.md](docs/format.md)
 - `why/`: what each part is for, and why it's shaped that way, by system. **Read an assembly's page before you change it.** [why/README.md](why/README.md)
 - `assemblies/`, `blender/`: the 3D models and the tools that build them. [docs/modeling.md](docs/modeling.md)
