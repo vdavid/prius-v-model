@@ -110,7 +110,28 @@ export const cooler = (label: string, said: Said[]): Journey => ({
 				tags: [
 					{ at: PLACES.valve, side: 'left', kind: 'this' },
 					{ at: PLACES.cooler, side: 'up' },
-					{ at: [0.24, 0.85, 1.52], side: 'right', kind: 'out' }
+					{ at: [0.272, 0.836, 1.52], side: 'right', kind: 'out' }
+				]
+			},
+			{
+				look: { from: [0.02, 1.75, 3.0], at: [-0.08, 0.74, 1.66] },
+				tall: { from: [-0.05, 2.35, 3.5], at: [-0.08, 0.72, 1.64] },
+				rest: 'solid',
+				show: { ...DEEP, bay: 'ghost', 'engine-tank': 'solid' },
+				move: lifted,
+				tags: [
+					{ at: [-0.6, 0.8, 1.6], side: 'up', kind: 'this' },
+					{ at: [0.347, 0.9, 1.541], side: 'up', kind: 'out' }
+				]
+			},
+			{
+				look: { from: [0.75, 1.75, 2.35], at: [0.1, 0.72, 1.42] },
+				rest: 'solid',
+				show: { ...DEEP, 'egr-cooler': 'this', 'egr-valve': 'off', 'egr-valve-plunger': 'off' },
+				move: lifted,
+				tags: [
+					{ at: PLACES.cooler, side: 'left', kind: 'this' },
+					{ at: [0.272, 0.836, 1.52], side: 'right', kind: 'out' }
 				]
 			},
 			{
@@ -125,7 +146,7 @@ export const cooler = (label: string, said: Said[]): Journey => ({
 				tags: [
 					{ at: [0.124, 0.705, 1.24], side: 'down' },
 					{ at: PLACES.cooler, side: 'up', kind: 'this' },
-					{ at: [0.24, 0.85, 1.52], side: 'up', kind: 'out' }
+					{ at: [0.272, 0.836, 1.52], side: 'up', kind: 'out' }
 				]
 			},
 			{

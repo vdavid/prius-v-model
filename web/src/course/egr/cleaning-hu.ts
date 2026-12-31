@@ -12,14 +12,15 @@ const lesson: Lesson = {
 					careful:
 						'**Narancssárga kábelhez, dugóhoz ne nyúlj.** Ne húzd, ne feszítsd, ne támaszkodj rá. Akár 650 V is lehet bennük.'
 				},
+				{ text: 'Ebben a sorrendben:' },
 				{
 					list: [
-						'**A motor magától is beindulhat**, amíg a kocsi be van kapcsolva. Kapcsold ki: se a READY, se a bekapcsológomb lámpája ne világítson.',
-						'**A kulcs legyen legalább 5 méterre.** És ne nyomd meg a gombot „csak ellenőrzésképp”, mert lehet, hogy azzal kapcsolod be.',
+						'**Hűljön ki a motor.** A legjobb reggel nekiállni. Hűtővizes sapkát melegen soha ne nyiss ki, mert kispriccel, és megéget.',
+						'**Kapcsold ki a kocsit.** Se a READY, se a bekapcsológomb lámpája ne világítson. Amíg be van kapcsolva, a motor magától is beindulhat.',
+						'**Vidd a kulcsot legalább 5 méterre.** És ne nyomd meg a gombot „csak ellenőrzésképp”, mert lehet, hogy azzal kapcsolod be.',
 						'**Vedd le a 12 voltos akku mínuszát.** Hátul van, a csomagtérben, jobb oldalt. A csomagtérajtót hagyd nyitva, mert áram nélkül nem nyílik.',
 						'**Várj 10 percet.** Ennyi ideig maradhat nagyfeszültség a rendszerben.',
-						'**Hideg motoron dolgozz**, a legjobb reggel. A hűtővíz sapkáját melegen soha ne nyisd ki, mert kispriccel, és megéget.',
-						'Védőszemüveg és kesztyű.'
+						'**Szemüveg, kesztyű.** Ha a kocsi alá is be kell nyúlnod, bakokon álljon, ne emelőn.'
 					]
 				},
 				{ text: '**Ezt inkább bízd műhelyre:**' },
@@ -27,7 +28,7 @@ const lesson: Lesson = {
 					list: [
 						'ha fogy a hűtővíz, vagy hidegen zörögve indul: előbb hengerfejtömítés-teszt kell,',
 						'ha hibridrendszer-hiba is van,',
-						'ha a hűtő alsó anyáját csak a narancssárga kábelek nyomkodásával érnéd el,',
+						'ha a hűtő alsó anyáját csak a narancssárga kábelek félrenyomásával érnéd el,',
 						'ha beletört egy csavar, vagy nem vagy biztos a légtelenítésben,',
 						'ha másnap reggel mindenképp kell az autó.'
 					]
@@ -60,7 +61,7 @@ const lesson: Lesson = {
 					text: 'A fojtószelep tömítése (22271-37010, brit motoron 22271-0T030) a rajzon nincs egyszer használatosnak jelölve. Nézd meg, és ha kemény vagy lapos, cseréld.'
 				},
 				{
-					text: '**Szerszám**: 10-es és 12-es dugókulcs, hosszabbítók, 10-es és 12-es csillagkulcs, csőbilincsfogó, mágnes, lámpa, keskeny kefék. A hűtőhöz 14-es kulcs is kell a törlőkhöz, meg egy rövid E8-as torx dugókulcs. Fotózz le mindent, mielőtt leveszed.'
+					text: '**Szerszám**: 10-es és 12-es dugókulcs, hosszabbítók, 10-es és 12-es csillagkulcs, csőbilincsfogó, mágnes, lámpa, keskeny kefék. A hűtőhöz 14-es kulcs is kell a törlőkhöz, meg egy rövid E8-as torx dugókulcs, négy csőelszorító, egy lapos tálca, egy tiszta edény, két bak és új hűtővíz (Toyota Super Long Life, előre kevert). Fotózz le mindent, mielőtt leveszed.'
 				}
 			]
 		},
@@ -79,22 +80,22 @@ const lesson: Lesson = {
 					journey: manifold('A motortér felülről, és ami sorban lekerül róla.', [
 						{
 							name: 'Burkolat és légszűrő',
-							text: 'Le a motorburkolat, le a légszűrő doboza a csöveivel együtt. 10-es csavarok, az egyik a burkolat alatt bújik meg. Előtte húzd le a légmennyiségmérő dugóját. Az ablaktörlő és a műanyag alatta maradhat.',
+							text: 'Le a motorburkolat. Aztán **húzd le a légmennyiségmérő dugóját**, és csak utána vedd ki a légszűrő dobozát a csöveivel együtt. 10-es csavarok, az egyik a burkolat alatt bújik meg. Az ablaktörlőt és az alatta lévő műanyagot ehhez a munkához nem kell levenni.',
 							tags: ['Motorburkolat', 'Légszűrő']
 						},
 						{
 							name: 'Fojtószelep félre',
-							text: 'Két csavar, két anya, mind 10-es. A hűtővizes csöveit hagyd rajta, és kösd félre az egészet: így nem kell hűtővízhez nyúlni. A nyílásba tegyél tiszta rongyot.',
+							text: 'Húzd le a dugóját, aztán két csavar és két anya, mind 10-es. **A két vékony vízcsövét hagyd rajta**, és kösd félre az egészet: így nem kell a hűtővízhez nyúlni. A nyílásba tegyél tiszta rongyot.',
 							tags: ['Fojtószelep']
 						},
 						{
 							name: 'EGR-cső, a szelepnél',
-							text: 'Két 10-es csavar. **Kapd el a fémtömítést**, mert könnyen leesik. A cső másik vége maradhat a szívósoron, együtt jönnek ki.',
+							text: 'Két 10-es csavar. Mellette az inverternél narancssárga kábelek vannak, azokhoz ne érj. **Kapd el a fémtömítést**, mert könnyen leesik. A cső másik vége maradhat a szívósoron, együtt jönnek ki.',
 							tags: ['Itt a két csavar', 'Szívósor']
 						},
 						{
 							name: 'És kijön a szívósor',
-							text: 'Előbb le a kábelek, a nyomásérzékelő dugója, a kis gumicsövek és a nívópálca csöve (12-es). Aztán három csavar és két anya, mind 12-es. A hengerfej nyitott lyukait azonnal takard le.',
+							text: '**Előbb húzz zacskót a klímakompresszor dugójára**, odalent. Egy tulajdonosnál víz ment bele, és hibridhiba lett belőle. Aztán le a kábelek, a nyomásérzékelő dugója, a kis gumicsövek és a nívópálca csöve, végül három csavar és két anya, mind 12-es. A hengerfej nyitott lyukait azonnal takard le.',
 							tags: ['Szívósor', 'EGR-cső']
 						}
 					])
@@ -105,8 +106,7 @@ const lesson: Lesson = {
 						'Vedd le róla a nyomásérzékelőt és a kis szelepet, mielőtt víz éri.',
 						'Zsíroldó és meleg víz, jó sokáig áztatva. Keskeny kefével menj végig a hosszú gázjáraton és a négy kis nyíláson. Azok a lényeg.',
 						'Öblítsd ki, fújd ki, és **teljesen száradjon meg**. Ami benne marad, azt a motor szívja be.',
-						'A hengerfej nyílásait csak törölgesd, magad felé. Folyadék oda ne menjen.',
-						'Lent van a klímakompresszor dugója, arra húzz zacskót. Egy tulajdonosnál víz ment bele, és hibridhiba lett belőle.'
+						'A hengerfej nyílásait csak törölgesd, magad felé. Folyadék oda ne menjen.'
 					]
 				},
 				{
@@ -119,10 +119,10 @@ const lesson: Lesson = {
 			name: 'Ami a szelephez és a hűtőhöz még útban van',
 			blocks: [
 				{
-					text: 'Mindkettőhöz előbb ki kell venni a szívósort, úgy, mint fent. Utána jön ez.'
+					text: 'Mindkettőhöz előbb ki kell venni a szívósort, úgy, mint fent. Utána jön ez, pont ebben a sorrendben. **Ha csak a szelepet veszed ki, a második képnél megállhatsz**: a hűtő és a vízcsövei a helyükön maradnak. A hűtőnél a víz az első, és csak utána a csövek.'
 				},
 				{
-					journey: cooler('A motortér hátulja: ablaktörlők, szelep, hűtő.', [
+					journey: cooler('A motortér hátulja: ablaktörlők, szelep, a két hűtővíztartály, hűtő.', [
 						{
 							name: 'Törlők és a tálca',
 							text: 'Le a két törlőkar (14-es anya), a műanyag rács, a törlőmotor, végül a fémtálca. **A motornál óvatosan**: gumiba van beszorítva, és aki erővel feszegeti, betörheti a szélvédőt. A rács alul a szélvédőt is fogja: lefelé csúsztasd, ne felfelé tépd.',
@@ -130,12 +130,25 @@ const lesson: Lesson = {
 						},
 						{
 							name: 'A szelep',
-							text: 'Dugó le, aztán három 12-es anya: kettő a hűtőnél, egy a hengerfejbe menő hosszú csavaron. **Mellette ott a narancssárga kábel.** Ne arra támaszkodj.',
+							text: 'Dugó le, aztán három 12-es anya: kettő a hűtőnél, egy a hengerfejbe csavart tőcsavaron. **Mellette ott a narancssárga kábel.** Ne arra támaszkodj.',
 							tags: ['EGR-szelep', 'EGR-hűtő', 'Nagyfeszültség: ne érj hozzá']
 						},
 						{
-							name: 'A hűtő, hátulról nézve',
-							text: 'Két anya a kipufogónál, egy csavar felül, és egy anya alul, nehezen látható helyen, a narancssárga kábelek közelében. Ez a legrosszabb. Négy vízcső is megy rá: kettő elöl, kettő hátul.',
+							name: 'A hűtőhöz: melyik víz a motoré?',
+							text: 'Két tartály van, és mindkettőben ugyanolyan rózsaszín hűtővíz. **A motoré** az, amelyik balra van, ha a kocsi előtt állsz. Neked ez kell. **Az inverteré** jobbra van, az inverter mögött. Azt végig hagyd zárva: ha levegő megy bele, a hibridrendszer hűtése áll le.',
+							tags: ['A motoré: ez kell', 'Az inverteré: ne nyisd ki']
+						},
+						{
+							name: 'Előbb a víz, aztán a csövek',
+							text: [
+								'**Még egy csövet se húzz le.** Hideg a motor? Akkor tegyél alá tálcát, és nyisd ki a motor tartályának sapkáját. A hűtőradiátor alján, a leeresztőnél engedj le úgy 2 litert, tiszta edénybe. (A váltó alján lévő leeresztő az inverteré, ahhoz ne nyúlj.) A másik mód: mind a négy csövet elszorítod, közel a hűtőhöz.',
+								'Csak most jöhetnek le a csövek: kettő elöl, kettő hátul. Egy kevés így is kifolyik, a tálca ezért van ott.'
+							],
+							tags: ['Négy vízcső megy ide', 'Nagyfeszültség: ne érj hozzá']
+						},
+						{
+							name: 'A hűtő anyái, hátulról nézve',
+							text: 'Két anya a kipufogónál, egy csavar felül, és egy anya alul, eldugva. **Az alsó mellett narancssárga kábelek mennek: akár 650 V.** Ne nyomd félre őket, és ne feszíts rajtuk a kulccsal. Nézd meg lámpával, mielőtt bármelyiket meglazítod. Ha nem férsz hozzá a kábelek nélkül, itt állj meg, és bízd műhelyre.',
 							tags: ['Két anya itt', 'EGR-hűtő', 'Nagyfeszültség: ne érj hozzá']
 						},
 						{
@@ -195,16 +208,8 @@ const lesson: Lesson = {
 						'A járatok ferdék, úgyhogy egyszerre sose látsz át az egészen. Az a jó jel, ha a víz mindenhol szabadon átfolyik.'
 					]
 				},
-				{ text: '**A hűtővíz.**' },
 				{
-					list: [
-						'**Fajta**: Toyota Super Long Life, előre kevert. A motor körébe összesen 6,5 liter megy, kipufogógáz-hőcserélővel 6,9.',
-						'**Az inverternek külön hűtővize van.** Annak a tartályát hagyd zárva.',
-						'Van, aki csak elszorítja a csöveket, és ami kifolyik, azt felfogja. Mások előbb leengednek úgy 2 litert a hűtőradiátorból, tiszta edénybe. Az a tisztább munka.',
-						'**Visszatöltés**: lassan, hogy ne maradjon benne levegő. A 2012 utáni Priusokon állítólag már nincs légtelenítő a hűtő felett, ezért sokan a legfelső csövet addig nyitva hagyják, amíg víz nem jön. Hogy a Pluson van-e, azt nem tudjuk: nézd meg.',
-						'**Légtelenítés**: a motornak addig kell járnia, amíg be nem kapcsol a ventilátor, forróra állított fűtéssel. A hibrid közben leállítaná, ezért kell hozzá a karbantartó mód. **Abban a módban ne vezess.** Szabadban csináld, és a kezed, a hajad, az ujjad maradjon távol a ventilátortól.',
-						'A hűtővíz mérgező, gyerektől, állattól tartsd távol.'
-					]
+					text: '**Vissza** fordított sorrendben, új tömítésekkel. Előbb legyen a helyén mind a négy vízcső és a bilincsük, és csak utána jöhet a hűtővíz. A feltöltés [lejjebb van](#utana).'
 				},
 				{
 					text: 'A leírások egy dologban nagyon eltérnek: többen az alsó anyát végleg kihagyják, mert nem fértek hozzá. Olyat a Toyota sehol se ír, úgyhogy ha nem megy vissza, az inkább műhelyes munka.'
@@ -215,10 +220,33 @@ const lesson: Lesson = {
 			id: 'utana',
 			name: 'Utána',
 			blocks: [
+				{ text: '**Mielőtt beindítod.** Ebben a sorrendben:' },
 				{
 					list: [
-						'Számold meg a csavarokat és a rongyokat. Minden dugó a helyén?',
-						'Akku vissza, indítás. Csöpög, sziszeg valami? Érzel kipufogószagot?',
+						'Számold meg a csavarokat és a rongyokat. Minden dugó, cső és bilincs a helyén?',
+						'**Ha a hűtő is kint volt, töltsd vissza a hűtővizet**, a motor tartályán át, lassan, hogy ne maradjon benne levegő. A 2012 utáni Priusokon állítólag már nincs légtelenítő a hűtő felett, ezért sokan a legfelső csövet addig nyitva hagyják, amíg víz nem jön belőle. Hogy a Pluson van-e, azt nem tudjuk: nézd meg.',
+						'Toyota Super Long Life kell bele, előre kevert. A motor körébe összesen 6,5 liter megy, kipufogógáz-hőcserélővel 6,9. Neked annyi, amennyi kijött.',
+						'Sapka vissza, és csak most az akku mínusza.'
+					]
+				},
+				{ text: '**Az első indítás.** Szabadban, vízszintes helyen, behúzott rögzítőfékkel.' },
+				{
+					list: [
+						'Ha a hűtővízhez nem nyúltál, indítsd el, mint máskor.',
+						'**Ha igen, légteleníteni kell**: a motornak addig kell járnia, amíg be nem kapcsol a ventilátor, forróra állított fűtéssel. A hibrid közben leállítaná a motort. A **karbantartó mód** arra jó, hogy ne tegye.',
+						'**Így kapcsolod be**, egy percen belül: fék nélkül kétszer megnyomod a bekapcsológombot (világít a műszerfal, de nincs READY). P-ben kétszer padlóig nyomod a gázt. Fékkel N-be váltasz, és megint kétszer a gázt. Vissza P-be, és még kétszer. A kijelzőre kiírja, hogy MAINTENANCE MODE. Most fék, gomb, és a motor jár, amíg ki nem kapcsolod a kocsit.',
+						'Csöpög, sziszeg valami? Érzel kipufogószagot? Kapcsold ki. Akkor is, ha a hűtővíz hőfokára figyelmeztet.',
+						'A kezed, a hajad, az ujjad maradjon távol a ventilátortól és a szíjtárcsától.',
+						'Kapcsold ki, hagyd **teljesen kihűlni**, és csak akkor nyisd ki a sapkát, és töltsd fel a FULL vonalig.'
+					]
+				},
+				{
+					careful:
+						'**Karbantartó módban ne indulj el.** A Toyota szerint tönkremehet tőle a hajtómű. Előbb kapcsold ki a kocsit, azzal a mód is kikapcsol. A hűtővíz pedig mérgező: gyerektől, állattól tartsd távol, és ami kifolyt, mosd le.'
+				},
+				{ text: '**És aztán:**' },
+				{
+					list: [
 						'Olvasd ki a hibakódokat.',
 						'Menj egyet melegen, 60–70 km/h-ról hosszan gurulva, és nézd meg az EGR-tesztet. Aztán még párszor, a következő hetekben.',
 						'Másnap reggel, hideg motornál nézd meg a hűtővíz szintjét, és egy hét múlva újra.'
@@ -238,8 +266,9 @@ const lesson: Lesson = {
 			blocks: [
 				{
 					list: [
-						'**A Toyota közölte**: a biztonsági szabályok, a hűtővíz fajtája és mennyisége, az egyszer használatos tömítések, és hogy rángatásra új szívósort ír elő. Az 5 méter és a 10 perc az amerikai, ötüléses Prius v mentési útmutatójából való.',
-						'**Három vagy több leírás egyezik**: a szétszedés sorrendje, a kulcsméretek, és hogy a szívósorhoz nem kell levenni a törlőket.',
+						'**A Toyota közölte**: a biztonsági szabályok, a hűtővíz fajtája és mennyisége, a két külön tartály, a karbantartó mód, az egyszer használatos tömítések, és hogy rángatásra új szívósort ír elő. Az 5 méter és a 10 perc az amerikai, ötüléses Prius v mentési útmutatójából való.',
+						'**Három vagy több leírás egyezik**: a szétszedés sorrendje, és a kulcsméretek.',
+						'**A törlők a szívósornál**: két videóban is Prius v-ről szerelik le a szívósort úgy, hogy a törlők a helyükön maradnak (2013-as és 2014-es kocsi). A Plus ugyanez az autó, de Európában készült leírást nem találtunk hozzá. A szelephez és a hűtőhöz a Toyota is leszedeti őket.',
 						'**Egy-két ember mondja**: melyik tisztító a legjobb, és mennyi ideig ázzon.',
 						'**A mi véleményünk**: mikor bízd műhelyre, és hogy ne dugj drótot a hűtőbe.',
 						'**Nem tudjuk**: a nyomatékokat, és hogy a hűtő miből van egészen.',
@@ -254,6 +283,7 @@ const lesson: Lesson = {
 						'JimsGarageToys, 2010-es Prius: [négyféle tisztító összehasonlítva](https://www.youtube.com/watch?v=WYfPsAfurlE)',
 						'Auto Vision Services, 2014-es Prius v: [csak a szívósor](https://www.youtube.com/watch?v=MV9JZYscsow)',
 						'Atomic Auto, hibrides műhely: [miért nem tisztítják tünet nélkül](https://atomicauto.com/articles/prius-egr-cleaning)',
+						'Toyota USA, szerelői tananyag: [a karbantartó mód](https://static.nhtsa.gov/odi/inv/2021/INRD-PE21005-16940.pdf) (az első oldal; ott Inspection Mode a neve)',
 						'Toyota USA: [a rángatásról és az új szívósorról](https://static.nhtsa.gov/odi/tsbs/2016/SB-10084369-5448.pdf)'
 					]
 				}

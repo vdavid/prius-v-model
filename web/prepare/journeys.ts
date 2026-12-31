@@ -24,6 +24,7 @@ interface Lump {
 export interface BakedGroup {
 	id: string;
 	order: number;
+	like?: string;
 	/** What it turns around, in the car's meters. */
 	pivot?: number[];
 	/** Around it: from, to. */
@@ -183,7 +184,7 @@ export async function bake(groups: Group[], fileOf: (name: string) => string): P
 	);
 	let triangles = 0;
 	const made: BakedGroup[] = [];
-	for (const { id, order, pivot } of groups) {
+	for (const { id, order, like, pivot } of groups) {
 		if (!seen.has(id))
 			throw new Error(`Journey group ${id} finds nothing: src/course/journey/groups.ts`);
 		const home = out.createNode(id);
@@ -216,6 +217,7 @@ export async function bake(groups: Group[], fileOf: (name: string) => string): P
 		made.push({
 			id,
 			order,
+			like,
 			pivot: pivot ? round(pivots.get(pivot)!) : undefined,
 			box: [round(low), round(high)]
 		});

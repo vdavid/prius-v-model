@@ -17,6 +17,8 @@ export interface Group {
 	pivot?: string;
 	/** Its stickers and plates come along, with their pictures. */
 	labels?: true;
+	/** Another group that it goes with, wherever a stop doesn't name it. */
+	like?: string;
 	/** From inside to outside: what's see-through is drawn in this order. */
 	order: number;
 }
@@ -70,10 +72,27 @@ const bay: Group[] = [
 		labels: true,
 		order: 7
 	},
+	// Two tanks with the same pink coolant, apart so that a stop can say which is which.
+	{
+		id: 'engine-tank',
+		from: ['cooling'],
+		of: /^coolant-(tank|tank-cap|in-tank)$/,
+		error: 0.001,
+		like: 'bay',
+		order: 6
+	},
+	{
+		id: 'inverter-tank',
+		from: ['inverter'],
+		of: /^inverter-coolant(-tank|-cap)?$/,
+		error: 0.001,
+		like: 'inverter',
+		order: 6
+	},
 	{
 		id: 'inverter',
 		from: ['inverter'],
-		of: /^(inverter-(lid|housing|cooler|pan|coolant-tank|guard)|motor-cable|generator-cable|high-voltage-cable)/,
+		of: /^(inverter-(lid|housing|cooler|pan|guard)|motor-cable|generator-cable|high-voltage-cable)/,
 		error: 0.002,
 		order: 6
 	},
@@ -88,7 +107,7 @@ const bay: Group[] = [
 	{
 		id: 'bay',
 		from: ['bay-electrics-and-fluids', 'cooling'],
-		of: /^(brake-booster|brake-fluid-tank|fuse-box|washer|coolant-tank|radiator|inverter-radiator)/,
+		of: /^(brake-booster|brake-fluid-tank|fuse-box|washer|coolant-tank-hose|radiator|inverter-radiator)/,
 		but: /bolt|nut|clamp|cushion|fuses|relays/,
 		error: FAR,
 		order: 6
@@ -172,7 +191,16 @@ export const JOURNEYS: Record<string, Group[]> = {
 	transaxle: [
 		...gears,
 		...only(engine, 'block', 'air-box', 'intake-manifold'),
-		...only(bay, 'engine-cover', 'inverter', 'transaxle', 'bay', 'cowl'),
+		...only(
+			bay,
+			'engine-cover',
+			'engine-tank',
+			'inverter-tank',
+			'inverter',
+			'transaxle',
+			'bay',
+			'cowl'
+		),
 		...skin
 	]
 };

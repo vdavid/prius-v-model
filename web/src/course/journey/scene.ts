@@ -38,7 +38,13 @@ import type { Dirt, Scenery, Show, Stream } from '../types';
 export interface JourneyFile {
 	url: string;
 	bytes: number;
-	groups: { id: string; order: number; pivot?: number[]; box: [number[], number[]] }[];
+	groups: {
+		id: string;
+		order: number;
+		like?: string;
+		pivot?: number[];
+		box: [number[], number[]];
+	}[];
 }
 /** How solid each way of showing is, how much of an outline it has, and the color that it's in. */
 const LOOKS: Record<Show, { solid: number; ghost: number; tint?: string; by?: number }> = {
@@ -64,6 +70,7 @@ interface Part {
 	uniforms: Record<'solid' | 'ghost' | 'by', { value: number }> & { tint: { value: Color } };
 	skins: { mesh: Mesh; before: Mesh; clear: boolean }[];
 	order: number;
+	like: string;
 	move: Vector3;
 	turn: number;
 }
@@ -166,7 +173,7 @@ export class JourneyScene {
 		this.#paint(0, true);
 		this.invalidate();
 	}
-	#add({ id, order, pivot }: JourneyFile['groups'][number], from: Object3D) {
+	#add({ id, order, like = id, pivot }: JourneyFile['groups'][number], from: Object3D) {
 		const home = new Group();
 		const part: Part = {
 			home,
@@ -179,6 +186,7 @@ export class JourneyScene {
 			},
 			skins: [],
 			order,
+			like,
 			move: new Vector3(),
 			turn: 0
 		};
@@ -348,13 +356,13 @@ export class JourneyScene {
 			return next;
 		};
 		for (const [id, part] of this.#parts) {
-			const want = LOOKS[show[id] ?? rest];
+			const want = LOOKS[show[id] ?? show[part.like] ?? rest];
 			const { solid, ghost, tint, by: tinted } = part.uniforms;
 			solid.value = near(solid.value, want.solid);
 			ghost.value = near(ghost.value, want.ghost);
 			if (want.tint) tint.value.lerp(new Color(want.tint), tinted.value < 0.02 ? 1 : by);
 			tinted.value = near(tinted.value, want.by ?? 0);
-			const [x, y, z] = move[id] ?? [0, 0, 0];
+			const [x, y, z] = move[id] ?? move[part.like] ?? [0, 0, 0];
 			part.move.set(near(part.move.x, x), near(part.move.y, y), near(part.move.z, z));
 			part.turn = near(part.turn, turn[id] ?? 0);
 			part.home.position.copy(part.pivot).add(part.move);

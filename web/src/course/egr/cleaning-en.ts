@@ -13,14 +13,15 @@ const lesson: Lesson = {
 					careful:
 						'**Never touch orange cables or their plugs.** Don’t pull them, pry on them, or lean on them. They can have up to 650 V in them.'
 				},
+				{ text: 'In this order:' },
 				{
 					list: [
-						'**The engine can start by itself** while the car is on. Switch it off: neither READY nor the power button’s light may be lit.',
-						'**Keep the key at least 5 meters away.** And don’t press the button “only to check”, since that may switch the car on.',
+						'**Let the engine cool down.** Best start in the morning. Never open a coolant cap while it’s hot: it sprays, and burns you.',
+						'**Switch the car off.** Neither READY nor the power button’s light may be lit. While it’s on, the engine can start by itself.',
+						'**Take the key at least 5 meters away.** And don’t press the button “only to check”, since that may switch the car on.',
 						'**Take the negative cable off the 12 V battery.** It’s in the back, on the right side of the trunk. Leave the tailgate open, since it won’t open without power.',
 						'**Wait 10 minutes.** That’s how long high voltage can stay in the system.',
-						'**Work on a cold engine**, best in the morning. Never open the coolant cap while it’s hot: it sprays, and burns you.',
-						'Safety glasses and gloves.'
+						'**Glasses and gloves.** If you have to reach below the car, it stands on axle stands, and never on a jack.'
 					]
 				},
 				{ text: '**Leave it to a workshop:**' },
@@ -28,7 +29,7 @@ const lesson: Lesson = {
 					list: [
 						'if the coolant drops, or it rattles at a cold start: that needs a head gasket test first,',
 						'if there’s a hybrid system fault too,',
-						'if you can only reach the cooler’s lowest nut by pushing on the orange cables,',
+						'if you can only reach the cooler’s lowest nut by pushing the orange cables aside,',
 						'if a bolt broke off, or you aren’t sure about bleeding the coolant,',
 						'if you need the car the next morning.'
 					]
@@ -66,7 +67,7 @@ const lesson: Lesson = {
 					text: 'The throttle’s seal (22271-37010, on British engines 22271-0T030) isn’t marked that way. Look at it, and change it if it’s hard or flat.'
 				},
 				{
-					text: '**Tools**: 10 and 12 mm sockets, extensions, 10 and 12 mm ring wrenches, hose clamp pliers, a magnet, a lamp, and narrow brushes. For the cooler also 14 mm for the wipers, and a short E8 Torx socket. Take photos of everything before you take it off.'
+					text: '**Tools**: 10 and 12 mm sockets, extensions, 10 and 12 mm ring wrenches, hose clamp pliers, a magnet, a lamp, and narrow brushes. For the cooler also 14 mm for the wipers, a short E8 Torx socket, four hose pinchers, a flat tray, a clean pan, two axle stands, and new coolant (Toyota Super Long Life, premixed). Take photos of everything before you take it off.'
 				}
 			]
 		},
@@ -86,22 +87,22 @@ const lesson: Lesson = {
 					journey: manifold('The engine bay from above, and what comes off in order.', [
 						{
 							name: 'Cover and air filter',
-							text: 'Off with the engine cover, and the air filter’s box with its hoses. 10 mm bolts, one of them hidden under the cover. Pull the air flow sensor’s plug first. The wipers and the plastic below them can stay.',
+							text: 'Off with the engine cover. Then **pull the air flow sensor’s plug**, and only after that take out the air filter’s box with its hoses. 10 mm bolts, one of them hidden under the cover. For this job, the wipers and the plastic below them don’t have to come off.',
 							tags: ['Engine cover', 'Air filter']
 						},
 						{
 							name: 'Throttle aside',
-							text: 'Two bolts and two nuts, all 10 mm. Leave its coolant hoses on, and tie it aside: that way you don’t have to touch the coolant. Put a clean rag into the opening.',
+							text: 'Unplug it, and then two bolts and two nuts, all 10 mm. **Leave its two thin coolant hoses on**, and tie it aside: that way you don’t have to touch the coolant. Put a clean rag into the opening.',
 							tags: ['Throttle']
 						},
 						{
 							name: 'EGR pipe, at the valve',
-							text: 'Two 10 mm bolts. **Catch the metal gasket**, since it falls down easily. The pipe’s other end can stay on the manifold, and they come out together.',
+							text: 'Two 10 mm bolts. There are orange cables beside it, at the inverter: don’t touch them. **Catch the metal gasket**, since it falls down easily. The pipe’s other end can stay on the manifold, and they come out together.',
 							tags: ['The two bolts are here', 'Intake manifold']
 						},
 						{
 							name: 'And out comes the manifold',
-							text: 'First the wiring, the pressure sensor’s plug, the small hoses, and the dipstick’s tube (12 mm). Then three bolts and two nuts, all 12 mm. Cover the open holes in the cylinder head at once.',
+							text: '**First put a bag over the A/C compressor’s plug**, down there. One owner got water into it, and a hybrid fault. Then off with the wiring, the pressure sensor’s plug, the small hoses, and the dipstick’s tube, and at last three bolts and two nuts, all 12 mm. Cover the open holes in the cylinder head at once.',
 							tags: ['Intake manifold', 'EGR pipe']
 						}
 					])
@@ -112,8 +113,7 @@ const lesson: Lesson = {
 						'Take off the pressure sensor and the small valve before it gets wet.',
 						'Degreaser and warm water, and a long soak. Go through the long gas way and the four small openings with a narrow brush. They’re what this is about.',
 						'Rinse it, blow it out, and **let it dry fully**. The engine sucks in whatever stays inside.',
-						'Only wipe the openings of the cylinder head, toward yourself. No liquid may get in there.',
-						'The A/C compressor’s plug is down there: put a bag over it. One owner got water into it, and a hybrid fault.'
+						'Only wipe the openings of the cylinder head, toward yourself. No liquid may get in there.'
 					]
 				},
 				{
@@ -126,30 +126,48 @@ const lesson: Lesson = {
 			at: 'way-in',
 			name: 'What else is in the way of the valve and the cooler',
 			blocks: [
-				{ text: 'For both, the intake manifold has to come out first, as above. Then this:' },
 				{
-					journey: cooler('The back of the engine bay: wipers, valve, cooler.', [
-						{
-							name: 'Wipers and the tray',
-							text: 'Off with both wiper arms (14 mm nuts), the plastic grille, the wiper motor, and then the metal tray. **Careful with the motor**: it sits tight in rubber, and whoever forces it can break the windshield. The grille holds the windshield’s lower edge too: slide it down, and don’t pull it up.',
-							tags: ['Wipers, grille, tray', 'The EGR is below here']
-						},
-						{
-							name: 'The valve',
-							text: 'Unplug it, and then three 12 mm nuts: two at the cooler, and one on a long stud into the cylinder head. **The orange cable is right beside it.** Don’t lean on that.',
-							tags: ['EGR valve', 'EGR cooler', 'High voltage: don’t touch']
-						},
-						{
-							name: 'The cooler, seen from behind',
-							text: 'Two nuts at the exhaust, one bolt on top, and one nut below, hard to see and close to the orange cables. That’s the worst one. Four coolant hoses go to it as well: two in front, two at the back.',
-							tags: ['Two nuts here', 'EGR cooler', 'High voltage: don’t touch']
-						},
-						{
-							name: 'Lift the cooler out',
-							text: 'Keep it level, since a few spoons of coolant stay in it. Catch the rear gasket. Cover both open ends, so that nothing falls in.',
-							tags: ['EGR cooler']
-						}
-					])
+					text: 'For both, the intake manifold has to come out first, as above. Then this, in exactly this order. **If you only take out the valve, you can stop at the second picture**: the cooler and its coolant hoses stay where they are. For the cooler, the coolant comes first, and only then the hoses.'
+				},
+				{
+					journey: cooler(
+						'The back of the engine bay: wipers, valve, the two coolant tanks, cooler.',
+						[
+							{
+								name: 'Wipers and the tray',
+								text: 'Off with both wiper arms (14 mm nuts), the plastic grille, the wiper motor, and then the metal tray. **Careful with the motor**: it sits tight in rubber, and whoever forces it can break the windshield. The grille holds the windshield’s lower edge too: slide it down, and don’t pull it up.',
+								tags: ['Wipers, grille, tray', 'The EGR is below here']
+							},
+							{
+								name: 'The valve',
+								text: 'Unplug it, and then three 12 mm nuts: two at the cooler, and one on a long stud into the cylinder head. **The orange cable is right beside it.** Don’t lean on that.',
+								tags: ['EGR valve', 'EGR cooler', 'High voltage: don’t touch']
+							},
+							{
+								name: 'For the cooler: which coolant is the engine’s?',
+								text: 'There are two tanks, with the same pink coolant in both. **The engine’s** is the one on your left when you stand in front of the car. That’s the one you need. **The inverter’s** is on your right, behind the inverter. Leave that closed all the way through: with air in it, the hybrid system loses its cooling.',
+								tags: ['The engine’s: this one', 'The inverter’s: keep it shut']
+							},
+							{
+								name: 'First the coolant, then the hoses',
+								text: [
+									'**Don’t pull off any hose yet.** Is the engine cold? Then put a tray below, and open the cap of the engine’s tank. Let about 2 liters out at the radiator’s drain, low down, into a clean pan. (The drain below the transaxle is the inverter’s: don’t touch it.) The other way: pinch all four hoses, close to the cooler.',
+									'Only now may the hoses come off: two in front, two at the back. A little still runs out, and that’s what the tray is for.'
+								],
+								tags: ['Four coolant hoses go here', 'High voltage: don’t touch']
+							},
+							{
+								name: 'The cooler’s nuts, seen from behind',
+								text: 'Two nuts at the exhaust, one bolt on top, and one nut below, hidden. **Orange cables run beside that lowest one: up to 650 V.** Don’t push them aside, and don’t pry on them with the wrench. Look at it with a lamp before you loosen any of them. If you can’t reach it without the cables, stop here, and leave it to a workshop.',
+								tags: ['Two nuts here', 'EGR cooler', 'High voltage: don’t touch']
+							},
+							{
+								name: 'Lift the cooler out',
+								text: 'Keep it level, since a few spoons of coolant stay in it. Catch the rear gasket. Cover both open ends, so that nothing falls in.',
+								tags: ['EGR cooler']
+							}
+						]
+					)
 				},
 				{
 					text: 'The model knows only roughly where the bolts are, so go by your own car, and not by the picture.',
@@ -203,16 +221,8 @@ const lesson: Lesson = {
 						'The ways are slanted, so you never see through all of it at once. The good sign is water running through everywhere.'
 					]
 				},
-				{ text: '**The coolant.**' },
 				{
-					list: [
-						'**Which**: Toyota Super Long Life, premixed. The engine’s loop holds 6.5 liters, or 6.9 with exhaust heat recovery.',
-						'**The inverter has a coolant of its own.** Leave its tank closed.',
-						'Some only clamp the hoses, and catch what runs out. Others first drain about 2 liters from the radiator into a clean pan. That’s the cleaner way.',
-						'**Refilling**: slowly, so that no air stays in. Priuses since 2012 are said to have no bleed valve above the cooler anymore, so many leave the topmost hose off until coolant comes. Whether the Plus has one, we don’t know: look.',
-						'**Bleeding**: the engine has to run until the fan comes on, with the heater on hot. The hybrid would stop it, so this takes the maintenance mode. **Don’t drive in that mode.** Do it outdoors, and keep hands, hair, and sleeves away from the fan.',
-						'Coolant is poisonous. Keep it from children and animals.'
-					]
+					text: '**Back together** in reverse, with new gaskets. All four coolant hoses and their clamps have to be on before any coolant goes in. How to fill it is [further down](#after).'
 				},
 				{
 					text: 'The guides differ a lot on one thing: several people leave the lowest nut out for good, since they couldn’t reach it. Toyota says that nowhere, so if it won’t go back on, it’s a job for a workshop.'
@@ -224,10 +234,33 @@ const lesson: Lesson = {
 			at: 'after',
 			name: 'Afterwards',
 			blocks: [
+				{ text: '**Before you start it.** In this order:' },
 				{
 					list: [
-						'Count the bolts and the rags. Is every plug back in?',
-						'Battery on, and start it. Does anything drip or hiss? Do you smell exhaust?',
+						'Count the bolts and the rags. Is every plug, hose, and clamp back on?',
+						'**If the cooler was out, refill the coolant**, through the engine’s tank, slowly, so that no air stays in. Priuses since 2012 are said to have no bleed valve above the cooler anymore, so many leave the topmost hose off until coolant comes out of it. Whether the Plus has one, we don’t know: look.',
+						'It takes Toyota Super Long Life, premixed. The engine’s loop holds 6.5 liters, or 6.9 with exhaust heat recovery. You need as much as came out.',
+						'Cap on, and only now the battery’s negative cable.'
+					]
+				},
+				{ text: '**The first start.** Outdoors, on level ground, with the parking brake on.' },
+				{
+					list: [
+						'If you didn’t touch the coolant, start it as always.',
+						'**If you did, it needs bleeding**: the engine has to run until the fan comes on, with the heater on hot. The hybrid would stop the engine meanwhile. The **maintenance mode** is there to keep it running.',
+						'**How to switch it on**, within a minute: press the power button twice without the brake (the dash lights up, but no READY). In P, press the gas pedal to the floor twice. With the brake, shift to N, and press the gas twice again. Back to P, and twice more. The display says MAINTENANCE MODE. Now brake, button, and the engine runs until you switch the car off.',
+						'Does anything drip or hiss? Do you smell exhaust? Switch it off. The same if it warns of hot coolant.',
+						'Keep hands, hair, and sleeves away from the fan and the pulley.',
+						'Switch it off, let it cool down **fully**, and only then open the cap and fill it up to the FULL line.'
+					]
+				},
+				{
+					careful:
+						'**Don’t drive off in maintenance mode.** Toyota says that it may damage the transaxle. Switch the car off first, which ends the mode too. And coolant is poisonous: keep it from children and animals, and wash off what ran out.'
+				},
+				{ text: '**And then:**' },
+				{
+					list: [
 						'Read the codes.',
 						'Drive it warm, let it roll for long from 60 to 70 km/h, and look at the EGR test. Then a few more times over the next weeks.',
 						'The next morning, with a cold engine, check the coolant’s level, and again after a week.'
@@ -247,8 +280,9 @@ const lesson: Lesson = {
 			blocks: [
 				{
 					list: [
-						'**Published by Toyota**: the safety rules, the coolant’s kind and amount, the gaskets that can’t be used again, and that jerking is fixed with a new manifold. The 5 meters and the 10 minutes are from the rescue guide of the American five-seat Prius v.',
-						'**Three or more guides agree**: the order of taking it apart, the sizes of the wrenches, and that the wipers can stay for the manifold.',
+						'**Published by Toyota**: the safety rules, the coolant’s kind and amount, the two separate tanks, the maintenance mode, the gaskets that can’t be used again, and that jerking is fixed with a new manifold. The 5 meters and the 10 minutes are from the rescue guide of the American five-seat Prius v.',
+						'**Three or more guides agree**: the order of taking it apart, and the sizes of the wrenches.',
+						'**The wipers and the manifold**: two videos take the manifold off a Prius v with the wipers in place (a 2013 and a 2014 car). The Plus is the same car, but we found no guide made on a European one. For the valve and the cooler, Toyota takes them off too.',
 						'**One or two people say**: which cleaner works best, and how long to soak.',
 						'**Our opinion**: when to leave it to a workshop, and not to push wire into the cooler.',
 						'**Not known**: the torques, and what all of the cooler is made of.',
@@ -265,6 +299,7 @@ const lesson: Lesson = {
 						'JimsGarageToys, 2010 Prius: [four cleaners compared](https://www.youtube.com/watch?v=WYfPsAfurlE)',
 						'Auto Vision Services, 2014 Prius v: [the manifold only](https://www.youtube.com/watch?v=MV9JZYscsow)',
 						'Atomic Auto, a hybrid workshop: [why they don’t clean without symptoms](https://atomicauto.com/articles/prius-egr-cleaning)',
+						'Toyota USA, training for mechanics: [the maintenance mode](https://static.nhtsa.gov/odi/inv/2021/INRD-PE21005-16940.pdf) (its first page, where it’s called Inspection Mode)',
 						'Toyota USA: [on the jerking and the new manifold](https://static.nhtsa.gov/odi/tsbs/2016/SB-10084369-5448.pdf)'
 					]
 				}
