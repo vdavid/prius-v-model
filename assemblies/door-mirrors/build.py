@@ -31,7 +31,7 @@ BLACK, GRAIN, PAINT, CAST, STEEL, ZINC, WHITE, CLEAR = 'plastic-black', 'plastic
 TO_KIT = Matrix(((0, 0, -1, 0), (-1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
 
 PIVOT = size([858, 998, 880], 'guessed', 'the axis it folds around, and the height of the ring it stands on: in the middle of the foot, under the housing')
-GLASS = size([916, 1075, 811], 'measured', "the glass's middle, off three photos from behind: 171 x 121 mm, ± 5")
+GLASS = size([916, 1075, 811], 'measured', "the glass's middle, off three photos from behind: 167 x 123 mm, ± 5")
 YAW = size(3, 'guessed', 'how far the glass looks to the car at rest, in degrees, as its rim does')
 BALL = size([916, 1075, 821], 'guessed', 'the ball it tilts on: behind its middle')
 RODS = size({'tilt': [916, 1051], 'swing': [892, 1075]}, 'guessed', "where the adjuster's two rods push: below and beside the ball, 24 mm away")
@@ -149,8 +149,8 @@ def cover():
         p, q = H.place(x, float(H.edge(x)) + 0.10, -WALL), H.place(x, float(H.edge(x)) + 0.10, -WALL - 8)
         inward = V(q - p).normalized()
         here = toward(p, inward, V((-math.sin(x), math.cos(x), 0)))
-        box(claw := Geo(), PAINT, -4, 4, -0.9, 0.9, -0.6, 6.5, 0.3)
-        box(claw, PAINT, -4, 4, -2.2, 0.9, 5, 6.5, 0.3)
+        box(claw := Geo(), PAINT, -4, 4, -0.9, 0.9, -0.6, 3.6, 0.3)
+        box(claw, PAINT, -4, 4, -1.9, 0.9, 2.4, 3.6, 0.3)
         h.put(claw, here)
     g.put(kitted(h), Matrix.Identity(4))
     return D.has(g, 'molding', 'clips', 'parting-line')
@@ -176,7 +176,7 @@ def holes_in_wall(p, column):
     x, y, z = p
     if y < 1015 and math.hypot(x - PIVOT[0], z - PIVOT[2]) < 34:
         return True  # the post comes up here
-    if column < 16:
+    if column < 18:
         return False  # the rim and the outside
     if x < 909 and y < 1066:
         return True  # the folding motor reaches through here
@@ -203,11 +203,12 @@ def housing():
         rim = H.place(x, o, 0, fold=False)
         mid = np.array([*GLASS[:2], 0])
         deep = lambda by, z: np.array([*(mid + (rim - mid) * by)[:2], z])
-        row = [deep(0.88, rim[2] + 27), deep(1.0, rim[2] + 19), deep(1.015, rim[2] + 16), deep(1.013, rim[2] + 9), deep(1.004, rim[2] + 1.2), rim + [0, 0, 0.0]]
+        row = [deep(0.6, max(826.5, rim[2] + 27)), deep(0.8, max(826.5, rim[2] + 27)), deep(1.0, rim[2] + 25), deep(1.025, rim[2] + 20), deep(1.035, rim[2] + 15), deep(1.03, rim[2] + 7), deep(1.008, rim[2] + 1.2), rim + [0, 0, 0.0]]
         row += [H.place(x, o + (top - o) * k, 0, fold=False) for k in (0.05, 0.12, 0.25, 0.4, 0.55, 0.7, 0.85, 1)]
-        row += [H.place(x, top + 0.004, -4 if not lamp else -15, fold=False)]
+        deep_in = 15 - 9 * min(1, max(0, (x + 0.85) / 0.35))  # less at the tip, where the glass comes near
+        row += [H.place(x, top + 0.004, -4 if not lamp else -deep_in, fold=False)]
         if lamp:
-            row += [H.place(x, top + (e - top) * 0.5 + 0.004, -16, fold=False), H.place(x, e + 0.03, -15, fold=False)]
+            row += [H.place(x, top + (e - top) * 0.5 + 0.004, -deep_in - 1, fold=False), H.place(x, e + 0.03, -deep_in, fold=False)]
         else:
             row += [H.place(x, top + 0.03, -7, fold=False), H.place(x, top + 0.05, -8.4, fold=False)]
         s = e + 0.09
@@ -236,7 +237,7 @@ def housing():
         revolve(h, BLACK, [(1.7, z + 4.2), (4.2, z + 4.2), (4.8, far), (1.7, far)], Matrix.Translation((x, y, 0)), 18)
     for x, y in LAMP_SCREWS:
         z = wall_at(x, y, 12)
-        revolve(h, BLACK, [(1.6, z - 9), (3.9, z - 9), (3.6, z), (1.6, z)], Matrix.Translation((x, y, 0)), 16)
+        revolve(h, BLACK, [(1.6, z - 5), (3.9, z - 5), (3.6, z), (1.6, z)], Matrix.Translation((x, y, 0)), 16)
     # The ring that it turns on, around the motor's foot.
     here = toward((PIVOT[0], PIVOT[1], PIVOT[2]), (0, 1, 0))
     revolve(h, BLACK, [(21.6, 5.5), (28, 5.5), (28, 7.5), (21.6, 7.5)], here, 40)
@@ -249,7 +250,7 @@ def housing():
 
 def lamp_top(a):
     """The lens's upper edge: as far from the cover's rim where that climbs as where it's level."""
-    return min(float(H.edge(a + 0.036 * math.sin(k))) - 0.03 * math.cos(k) for k in np.linspace(-1.5, 1.5, 13))
+    return min(float(H.edge(a + 0.036 * math.sin(k))) - 0.038 * math.cos(k) for k in np.linspace(-1.5, 1.5, 13))
 
 
 LAMP_FROM = next(a for a in np.linspace(*H.LAMP, 400) if lamp_top(a) > float(H.low(a)) + 0.02)
@@ -263,36 +264,37 @@ def lamp_rows(n, out, start=0.0, stop=0.0, up=0.0, down=0.0):
         yield a, lo, max(hi, lo + 0.005)
 
 
+def lens_at(a, lo, hi, k, out):
+    return H.lens(a, k, out, lo, hi)
+
+
 def lens():
-    rows = []
-    for a, lo, hi in lamp_rows(60, 0):
-        row = [H.place(a, lo + 0.012, -5, fold=False), H.place(a, lo, -1, fold=False)]
-        row += [H.place(a, lo + (hi - lo) * k, 1.6 * min(1, 6 * k, 6 * (1 - k)), fold=False) for k in np.linspace(0.02, 0.98, 12)]
-        row += [H.place(a, hi - 0.006, -1, fold=False), H.place(a, hi - 0.012 * min(1, (hi - lo) / 0.05), -5, fold=False)]
-        rows.append(row)
-    g = walled(Geo(), CLEAR, rows, 1.8, normals=False, sharp=42)
+    """Clear and smooth outside. Inside it has long steps, which one sees as fine lines."""
+    rows = [[lens_at(a, lo, hi, k, out) for k, out in ((0.03, -6), (0, -1), (0.02, -0.2), *((k, 0) for k in np.linspace(0.06, 0.94, 9)), (0.98, -0.2), (1, -1), (0.97, -6))] for a, lo, hi in lamp_rows(90, 0)]
+    g = walled(Geo(), CLEAR, rows, 1.6, normals=False, sharp=42)
     h = Geo()
-    # The outer end has upright ribs in the lens, for light to the side.
+    for k in (0.2, 0.36, 0.52, 0.68, 0.84):
+        loft(h, CLEAR, [[V(lens_at(a, lo, hi, k + s, d)) for s, d in ((-0.02, -1.4), (0.02, -1.4), (0.02, -2.4), (-0.02, -1.9))] for a, lo, hi in lamp_rows(60, 0, start=0.05, stop=0.17)])
+    # The outer end has upright ribs, for light to the side.
     for a, lo, hi in list(lamp_rows(26, 0, start=0.84, stop=0.02))[::2]:
-        tube(h, CLEAR, [V(H.place(a, lo + (hi - lo) * k, 1.7, fold=False)) for k in (0.14, 0.4, 0.65, 0.88)], 0.55, 4, 5)
+        tube(h, CLEAR, [V(lens_at(a, lo, hi, k, -1.8)) for k in (0.1, 0.4, 0.65, 0.9)], 0.5, 4, 5)
     g.put(kitted(h), Matrix.Identity(4))
     return D.has(g, 'molding', 'ribs', 'lens')
 
 
 def lamp_body():
-    """What carries the lens: a gray tub with a bright inside, two long light bars, and ears for its screws."""
-    rows = []
-    for a, lo, hi in lamp_rows(44, 0, start=0.01, stop=0.02, up=0.02, down=0.02):
-        rows.append([H.place(a, f, d, fold=False) for f, d in ((lo, -3.2), (lo + 0.01, -8.6), (lo + (hi - lo) * 0.5, -9.2), (hi - 0.01, -8.6), (hi, -3.2))])
-    g = walled(Geo(), 'plastic-gray', rows, -1.2, normals=False, sharp=30, inner='chrome')
+    """What carries the lens: a gray tub with a white reflector in four long steps, and ears for its screws."""
+    rows = [[lens_at(a, lo, hi, k, d) for k, d in ((0.0, -2.6), (0.03, -6.2), (0.25, -6.6), (0.27, -5.4), (0.48, -6), (0.5, -4.8), (0.73, -5.4), (0.75, -4.2), (0.97, -4.8), (1.0, -2.6))] for a, lo, hi in lamp_rows(70, 0, start=0.01, stop=0.02, up=0.012, down=0.012)]
+    g = walled(Geo(), 'plastic-gray', rows, -1, normals=False, sharp=25, inner='plastic-white')
     h = Geo()
-    for k in (0.36, 0.66):
-        tube(h, 'chrome', [V(H.place(a, lo + (hi - lo) * k, -4.4, fold=False)) for a, lo, hi in lamp_rows(24, 0, start=0.08, stop=0.12)], 1.5, 5, 8)
-    # The bulbs' board at its inner end: three amber lamps behind the bars.
-    for k in (0.3, 0.5, 0.7):
+    # The steps' edges, which one sees through the lens as fine lines.
+    for k, d in ((0.26, -5.2), (0.49, -4.6), (0.74, -4)):
+        tube(h, 'plastic-gray', [V(lens_at(a, lo, hi, k, d)) for a, lo, hi in lamp_rows(50, 0, start=0.03, stop=0.16, up=0.012, down=0.012)], 0.45, 5, 5)
+    # What gives the light sits behind the reflector's inner end, where one can't see it.
+    for k in (0.2, 0.3, 0.4):
         a, lo, hi = list(lamp_rows(11, 0))[int(k * 10)]
-        p = H.place(a, (lo + hi) / 2, -8, fold=False)
-        lathe(h, 'plastic-yellow', [(2.2, -2), (2.2, 1), (1.4, 2.4), (0.05, 2.8)], toward(p, V(p - H.MIDDLE)), 12)
+        p = lens_at(a, lo, hi, 0.5, -7.6)
+        lathe(h, 'plastic-yellow', [(1.8, -2), (1.8, 0), (1.2, 0.8), (0.05, 1)], toward(p, V(H.way(a, (lo + hi) / 2))), 12)
     for x, y in LAMP_SCREWS:
         z = wall_at(x, y, 12)
         low = H.place(math.atan2(y - H.MIDDLE[1], x - H.MIDDLE[0]), float(H.edge(math.atan2(y - H.MIDDLE[1], x - H.MIDDLE[0]))) - 0.03, -12, fold=False)
@@ -362,7 +364,7 @@ def plate(geo, mat, line, z0, z1, sag=1400.0, rings=6, holes=()):
 
 
 def glass():
-    g = plate(Geo(), 'chrome', round_line(GLASS_LINE, 1.0, 2.6), 0, 2.0)
+    g = plate(Geo(), 'chrome', round_line(GLASS_LINE, 1.0, 1.4), 0, 2.0)
     # Outside this line the glass bulges more, and shows more.
     a, b = V((972 - GLASS[0], 1106 - GLASS[1])), V((957 - GLASS[0], 1018 - GLASS[1]))
     side = (b - a).normalized().orthogonal() * 0.25
@@ -376,7 +378,7 @@ def glass():
 
 def holder():
     """The black plate that the glass is glued into, with the heater between them, its two terminals, and the frame that snaps onto the adjuster."""
-    line = round_line(GLASS_LINE, 1.0, 2.1)
+    line = round_line(GLASS_LINE, 1.0, 0.9)
     g = plate(Geo(), BLACK, line, 2.05, 4.0)
     bend = lambda x, y: (x * x + y * y) / 2800
     n = len(line)
@@ -576,12 +578,12 @@ def ring_at(points, n=48, soft=1.4):
 
 
 # Where the foot ends below the housing, in the same order as BASE: from the inner rear corner's front, forward along the cover, around, and back.
-TOP = [(811, 996, 884), (826, 993.6, 899), (850, 995, 904), (866, 994, 900), (876, 990, 890), (881, 989.5, 876), (877, 991, 860), (864, 990.4, 850), (845, 990.6, 846), (826, 995.6, 846), (815, 997, 852), (809, 998.5, 868)]
+TOP = [(801, 1008, 884), (822, 999.4, 903), (850, 998.8, 911), (872, 999, 904), (883, 993, 892), (888, 992.5, 876), (883, 990, 858), (866, 990, 846), (845, 991.5, 841), (824, 994.6, 842), (810, 1000.5, 850), (802, 1006, 867)]
 
 
 def foot():
     """The black cover of the foot: from the flat side on the door it bends up and out to the ring below the housing."""
-    low, high = ring_at(BASE, soft=0.8) + np.array(OUT) * 1.3, ring_at(TOP) - np.array([0, 2.8, 0])
+    low, high = ring_at(BASE, soft=0.8) + np.array(OUT) * 1.3, ring_at(TOP) - np.array([0, 1.9, 0])
     # Lined up where both rings are nearest to the front.
     rows = []
     out, up = np.array(OUT), np.array([0.25, 0.97, 0.0])
@@ -594,9 +596,14 @@ def foot():
     if probe @ (grid[10, 7] - grid[:, 7].mean(0)) < 0:
         grid = grid[::-1]
     g = walled(Geo(), GRAIN, grid, WALL, closed=True, normals=False, sharp=36, inner=BLACK)
-    # A collar around the cast neck, so that nobody sees metal in the slit below the housing.
-    revolve(collar := Geo(), BLACK, [(19.4, -9), (22.5, -9), (22.5, -7.2), (19.4, -7.2)], UP, 40)
-    revolve(collar, BLACK, [(19.4, -8), (20.6, -8), (20.6, 4.9), (19.4, 4.9)], UP, 40)
+    # A lid with a collar around the cast neck, so that nobody sees metal in the slit below the housing.
+    collar = Geo()
+    lid = []
+    for x, y, z in [*high, high[0]]:
+        d = V((x - PIVOT[0], z - PIVOT[2])).normalized()
+        lid.append([V((x, y - 2.6, z)), V((PIVOT[0] + d.x * 20.4, PIVOT[1] - 10, PIVOT[2] + d.y * 20.4)), V((PIVOT[0] + d.x * 20.4, PIVOT[1] - 12, PIVOT[2] + d.y * 20.4)), V((x, y - 4.6, z))])
+    loft(collar, GRAIN, lid, (False, False))
+    revolve(collar, GRAIN, [(19.4, -10), (20.6, -10), (20.6, 4.9), (19.4, 4.9)], UP, 40)
     g.put(kitted(collar), Matrix.Identity(4))
     return D.has(g, 'molding', 'clips', 'parting-line')
 
@@ -769,7 +776,7 @@ def build():
     pair('mirror-lamp-foam', (965, 1035, 860), foam(), on='mirror-lamp-body', **out(0, 0.035, 0.02))
     for k, (x, y) in enumerate(LAMP_SCREWS, 1):
         z = wall_at(x, y, 12) + 2.2
-        pair(f'mirror-lamp-screw-{k}', (x, y, z), screw((x, y, z), (0, 0, 1), 8, 1.5, 3.5), on='mirror', **out(0.04, -0.03, 0.12))
+        pair(f'mirror-lamp-screw-{k}', (x, y, z), screw((x, y, z), (0, 0, 1), 6, 1.5, 3.5), on='mirror', **out(0.04, -0.03, 0.12))
     pair('mirror-wires', PIVOT, wires(), on='mirror', **out(0.02, 0.17, 0.02))
 
 

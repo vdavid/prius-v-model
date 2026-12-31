@@ -76,12 +76,12 @@ def scan(d):
 DIRS, KNOT = fib(POINTS), fib(KNOTS)
 B = np.exp((DIRS @ KNOT.T - 1) / WIDTH**2)
 # The scan's hull has flat faces, which black paint would show. So the start is a smooth skin through it, and all that follows stays smooth.
-FINE, FINE_WIDTH = fib(520), 0.24
+FINE, FINE_WIDTH = fib(90), 0.55
 fine = lambda d: jnp.exp((d @ FINE.T - 1) / FINE_WIDTH**2)
 _s = scan(DIRS)
 _g = np.asarray(fine(DIRS))
 MEAN = float(_s.mean())
-SMOOTH = np.linalg.solve(_g.T @ _g + 0.02 * np.eye(len(FINE)), _g.T @ (_s - MEAN))
+SMOOTH = np.linalg.solve(_g.T @ _g + 0.05 * np.eye(len(FINE)), _g.T @ (_s - MEAN))
 R0 = MEAN + _g @ SMOOTH
 NAMES = list(READ)
 LOOSE = [k for k in NAMES if 'camera' not in READ[k]]
@@ -95,12 +95,7 @@ LIFT = {'light-tip': 2.0, 'light-in': 1.0, 'light-corner': 1.0}
 WEIGHT = lambda m: 0.35 if m in ('light-corner', 'rim-low', 'cover-in') or m.startswith('glass') else 0.7
 
 
-def looking(at, frm):
-    d = np.array(at, float) - frm
-    return [*frm, np.arctan2(d[0], d[2]), np.arcsin(d[1] / np.linalg.norm(d)), 0.0]
-
-
-start_cams = np.array([looking(MIDDLE, READ[k]['from']) for k in LOOSE])
+start_cams = np.array([READ[k]['from'] for k in LOOSE], float)
 START_AT = {'tongue': [900, 1010, 900], 'light-in': [925, 1005, 915], 'light-corner': [945, 1032, 925], 'light-tip': [1070, 1035, 860], 'cover-in': [860, 1025, 850], 'rim-low': [1040, 1006, 790]}
 marks0 = np.array([(np.array(START_AT[m]) - MIDDLE) / np.linalg.norm(np.array(START_AT[m]) - MIDDLE) for m in MARKS])
 UNIT = np.array([100, 100, 100, 0.1, 0.1, 0.1])
@@ -188,10 +183,11 @@ def residuals(v):
     spots = MIDDLE + d * (far + jnp.array([LIFT.get(m, 0) for m in MARKS]))[:, None]
     feet = v[-3 * len(FOOT):].reshape(-1, 3) * 5
     spots = jnp.concatenate([spots, jnp.array(list(FOOT.values()), float) + feet])
-    out = [w * 0.05, (feet / SURE).ravel(), (slid / jnp.array([6.0, 6, 25])).ravel(), jnp.array([(skin[:, 0].max() - TIP) / 0.3]), marks.ravel() * 0.01]
+    out = [w * 0.05, v[n1:n1 + n2] * 3,  # a loose photo's camera stays near its start, or a turned one fits a dented head as well
+            (feet / SURE).ravel(), (slid / jnp.array([6.0, 6, 25])).ravel(), jnp.array([(skin[:, 0].max() - TIP) / 0.3]), marks.ravel() * 0.01]
     b = bends(w)
     out.append(jnp.minimum(b - 0.3, 0) * 2)
-    out.append((b[PAIRS[:, 0]] - b[PAIRS[:, 1]]) * 0.35)
+    out.append((b[PAIRS[:, 0]] - b[PAIRS[:, 1]]) * 1.4)
     rim = jnp.array(RIM, float) - MIDDLE
     out.append((reach(v, rim)[0] - jnp.linalg.norm(rim, axis=1)) / 3)
     lamp = jnp.array(LAMP, float) - MIDDLE
@@ -275,7 +271,7 @@ def main():
     print('head from', skin.min(0).round(1), 'to', skin.max(0).round(1))
     print('foot on the door', (np.asarray(v[-3 * len(FOOT):]) * 5).round(1))
     print('car photos slid by', np.asarray(slid).round(1).tolist())
-    e = np.asarray(residuals(v))[n1 + n3 + 1 + 3 * len(ALL) + len(BENT) + len(PAIRS) + len(RIM) + len(LAMP):]
+    e = np.asarray(residuals(v))[n1 + n2 + n3 + 1 + 3 * len(ALL) + len(BENT) + len(PAIRS) + len(RIM) + len(LAMP):]
     at = 0
     for name in NAMES:
         one = READ[name]

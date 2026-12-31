@@ -22,7 +22,8 @@ import fit as F  # noqa: E402
 import mirror_head as H  # noqa: E402
 
 a = np.linspace(*H.LAMP, 300)
-LINES = {'light-top': H.place(a, H.edge(a), 0.8, fold=False), 'light-low': H.place(a, H.low(a), 0.8, fold=False)}
+LINES = {'light-top': H.lens(a, 1.0), 'light-low': H.lens(a, 0.0)}
+LINES['light-low'] = np.vstack([LINES['light-low'], H.lens(np.full(20, a[-1]), np.linspace(0, 1, 20))])
 b = np.linspace(-np.pi, H.LAMP[0], 300)
 LINES['cover-low'] = H.place(b, H.edge(b))
 SKIN = H.place(*np.meshgrid(np.linspace(-np.pi, np.pi, 361), np.linspace(-1.55, 1.55, 181)), fold=False).reshape(-1, 3)
