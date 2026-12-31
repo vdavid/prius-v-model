@@ -645,8 +645,9 @@ def latch(face):
     plate = fillet(V([(-13, 40), (14, 40), (20, 32), (20, 8), (5, 8), (5, -8), (20, -8), (20, -32), (14, -38), (-13, -38)]), [6, 6, 6, 2, 2, 2, 2, 6, 6, 6])
     slab(geo, ZINC, plate, 2, shift(face, 0, 0, 14), bevel=0.4)
     slab(geo, ZINC, plate, 1.6, shift(face, 0, 0, -9), bevel=0.4)
-    for x, v in ((-7, 34), (-7, -32), (14, 28)):
-        lathe(geo, ZINC, [(4.5, -8), (4.5, 14.5), (3, 15)], shift(face, x, v), 14)
+    # The upper one stands clear of the fork's tail, which passes it when the door opens.
+    for x, v, r in ((-7.8, 36.2, 3.8), (-7, -32, 4.5), (14, 28, 4.5)):
+        lathe(geo, ZINC, [(r, -8), (r, 14.5), (r - 1.5, 15)], shift(face, x, v), 14)
     for x, v in ((0, arm), PAWL):
         lathe(geo, STEEL, [(4, -9), (4, 16.5), (3, 17)], shift(face, x, v), 14)
     line = [(4.8, -arm + 1), (4.8, -26), (12, -24), (20, -16), (21, -4), (13, 6), (6, 13), (-6, 13), (-14, 6), (-17, -4), (-15, -19), (-10, -25), (-4.8, -26), (-4.8, -arm + 1), (-3.4, -arm + 4.4), (0, -arm + 5.4), (3.4, -arm + 4.4)]
@@ -772,8 +773,8 @@ def lock(d):
     tube(geo, 'foam', [face @ Vector((p.x, p.y, 13)) for p in rim], 1.8, step=5, n=8)
     # Both springs: one throws the fork open, one keeps the pawl against it.
     coils = Geo()
-    for (x, v), r, z0 in (((0, FORK['arm']), 6, 6.4), (PAWL, 4.7, 5.4)):
-        tube(coils, ZINC, [face @ Vector((x + r * math.cos(t), v + r * math.sin(t), z0 + 3.4 * t / 19)) for t in np.linspace(0, 19, 50)] + [face @ Vector((x + (7 if v > 0 else -5), v + 4, z0 + 3.4))], 0.7, step=2, n=6)
+    for (x, v), r, z0 in (((0, FORK['arm']), 6, 6.4), (PAWL, 4.9, -4.4)):
+        tube(coils, ZINC, [face @ Vector((x + r * math.cos(t), v + r * math.sin(t), z0 + 3.4 * t / 19)) for t in np.linspace(0, 19, 50)] + [face @ Vector((x + (7 if v > 0 else 1), v + (4 if v > 0 else 7), z0 + 3.4))], 0.7, step=2, n=6)
     pair(f'{d.name}-lock-springs', face @ Vector((4, 0, 9)), coils, d.on)
     inner = lambda x, y, z=0: m.to_3x3() @ Vector((x, y, z))
     more.plug(geo, m @ Vector((-100, -58, o - 32)), inner(0, -1), inner(0, 0, 1), 30, 14, 26, ways=8)
