@@ -8,3 +8,4 @@ What thinks and switches in the cabin, and the big fuses at both ends of the 12 
 - **Guessed without a drawing**: smart key and immobilizer computers.
 - **The airbag computer** stands 5 cm behind where the rescue sheet has its symbol (z 832): farther in front, the fork of the rear air duct and the orange cable's plate are in its way, and both are drawn by other sources.
 - The fuse box's own relays are in `bay-electrics-and-fluids`.
+- **The fuse box's big fuses** (`BIG_FUSES`) sit below the engine computer, where the bay has room. That's a guess: the computer's place is by three photos, so they had to go.
