@@ -21,6 +21,8 @@ export interface LessonInfo {
 	number: number;
 	minutes: number;
 	in: { en: Told; hu?: Told } | { en?: Told; hu: Told };
+	/** How to do something, instead of why it is so: it needs no guess, and its steps are its own. */
+	guide?: true;
 	/** A page of its own instead of the eight steps. */
 	page?: () => Promise<{ default: Component }>;
 }
@@ -67,17 +69,38 @@ export const LESSONS: LessonInfo[] = [
 		plan: 'Breathing its own exhaust',
 		unit: 'u7',
 		number: 4,
-		minutes: 10,
+		minutes: 12,
 		in: {
 			en: {
-				name: 'The engine that breathes its own exhaust',
-				question: 'A Prius’ engine takes some of its exhaust back in. What’s that good for?',
+				name: 'EGR: the engine that breathes its own exhaust',
+				question: 'Where is it, what does it link, what is it for, and when does it need cleaning?',
 				load: () => import('./egr/en')
 			},
 			hu: {
-				name: 'A motor, amelyik visszaszívja a kipufogógázát',
-				question: 'Mire jó az EGR a Priusban, mitől tömődik el, és mit lehet tenni ellene?',
+				name: 'EGR: a motor, amelyik visszaszívja a kipufogógázát',
+				question: 'Hol van, mit köt össze, mire jó, és mikor kell tisztítani?',
 				load: () => import('./egr/hu')
+			}
+		}
+	},
+	{
+		slug: 'egr-cleaning',
+		plan: 'Cleaning the EGR',
+		unit: 'u6',
+		number: 7,
+		minutes: 12,
+		guide: true,
+		in: {
+			en: {
+				name: 'How to clean the EGR',
+				question:
+					'Three jobs, from the easier one to the hard one. What’s in the way, and where do you stop?',
+				load: () => import('./egr/cleaning-en')
+			},
+			hu: {
+				name: 'Hogyan kell kitisztítani az EGR-t?',
+				question: 'Három munka, a könnyebbtől a nehézig. Mi van útban, és hol állj meg?',
+				load: () => import('./egr/cleaning-hu')
 			}
 		}
 	}

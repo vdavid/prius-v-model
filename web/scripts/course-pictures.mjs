@@ -151,6 +151,11 @@ const PICTURES = {
 	},
 	pedals: { files: ['pedals'], part: 'brake-pedal-pad', from: [0.15, 0.55, -1], far: 3.6 }
 };
+/** The first stops of the lessons' journeys, which stand there until the car has loaded: beside the words, and above them on a phone. */
+for (const [name, lesson] of [['egr', '/src/course/egr/en.ts']]) {
+	PICTURES[name] = { lesson, size: [980, 780] };
+	PICTURES[`${name}-tall`] = { lesson, size: [390, 422] };
+}
 const out = join(import.meta.dirname, '../public/course');
 const raw = join(import.meta.dirname, '../.shots/course');
 for (const one of [out, raw]) mkdirSync(one, { recursive: true });
@@ -184,6 +189,17 @@ for (const [name, one] of Object.entries(PICTURES)) {
 					window.stage = new GearScene(canvas, manifest, done, fail);
 				});
 				window.stage.setSize(height);
+				return;
+			}
+			if (one.lesson) {
+				const { JourneyScene } = await import('/src/course/journey/scene.ts');
+				const files = (await import('/src/generated/journeys.json')).default;
+				const { steps } = (await import(one.lesson)).default;
+				const { journey } = steps.flatMap(({ blocks }) => blocks).find((block) => block.journey);
+				window.stage = new JourneyScene(canvas, true);
+				await window.stage.load(files[journey.map]);
+				window.stage.go(journey.stops[0]);
+				window.stage.setSize(width, height);
 				return;
 			}
 			const { Stage } = await import('/src/lab/stage.ts');
@@ -227,7 +243,7 @@ for (const [name, one] of Object.entries(PICTURES)) {
 	console.log(`${name}: ${Math.round(statSync(webp).size / 1000)} kB`);
 	await page.evaluate(() => window.stage.dispose());
 }
-const sheet = Object.keys(PICTURES).filter((name) => name !== 'car');
+const sheet = Object.keys(PICTURES).filter((name) => name !== 'car' && !PICTURES[name].lesson);
 await page.setViewportSize({ width: 1500, height: 1000 });
 await page.setContent(
 	`<body style="margin:0;background:#333;color:#fff;font:14px sans-serif;display:grid;grid-template-columns:repeat(5,1fr);gap:6px">${sheet

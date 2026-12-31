@@ -5,22 +5,26 @@ export const LANGS: Record<Lang, string> = { en: 'English', hu: 'Magyar' };
 
 export const STEP: Record<Lang, Record<StepId, string>> = {
 	en: {
+		where: 'Where is it?',
 		remember: 'Remember',
 		predict: 'Predict',
 		turn: 'Turn it',
 		rule: 'Name the rule',
 		break: 'Break it',
 		check: 'Check it on your car',
+		clean: 'What to do about it',
 		sure: 'How sure is this?',
 		keep: 'Keep it'
 	},
 	hu: {
+		where: 'Hol van?',
 		remember: 'Idézd fel',
 		predict: 'Tippelj',
 		turn: 'Forgasd meg',
 		rule: 'Mondd ki a szabályt',
 		break: 'Tedd próbára',
 		check: 'Nézd meg a saját autódon',
+		clean: 'Mit tegyél?',
 		sure: 'Mennyire biztos ez?',
 		keep: 'Jegyezd meg'
 	}
@@ -43,7 +47,14 @@ const EN = {
 	closer: 'Closer',
 	farther: 'Farther away',
 	later: 'Ask yourself these again in a few weeks:',
-	other: 'Read it in English'
+	other: 'Read it in English',
+	parts: 'On this page',
+	from: 'comes from',
+	to: 'goes to',
+	back: 'One stop back',
+	next: 'Next stop',
+	front: 'front',
+	map: 'The car from above: where you stand, and where you look'
 };
 export const WORDS: Record<Lang, typeof EN> = {
 	en: EN,
@@ -65,7 +76,14 @@ export const WORDS: Record<Lang, typeof EN> = {
 		closer: 'Közelebb',
 		farther: 'Távolabb',
 		later: 'Pár hét múlva kérdezd meg magadtól újra:',
-		other: 'Olvasd magyarul'
+		other: 'Olvasd magyarul',
+		parts: 'Ezen az oldalon',
+		from: 'innen jön',
+		to: 'ide megy',
+		back: 'Vissza egyet',
+		next: 'Tovább',
+		front: 'eleje',
+		map: 'Az autó felülről: hol állsz, és merre nézel'
 	}
 };
 

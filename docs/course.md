@@ -87,6 +87,7 @@ This is the part you use with your own hands.
     - Down to the spark plugs [ready, 20 min]: Take eight layers off in the right order, and know why each is there.
     - The 12 V battery [ready, 15 min]: Take it out safely: which cable first, and why.
     - Where you stop [fix, 15 min]: Sort the jobs into yours, a friend’s, and the shop’s, with the reason for each.
+    - Cleaning the EGR [ready, 12 min]: Decide whether it’s needed, and say what comes off, in which order, and where you’d stop.
     - *In the model*: Do each job once here before you do it in the cold. The order is in the parts list already.
     - *On your car*: All of it. This unit gives the why. Steps, torques, and warnings are in the guides for each job.
     - *Gaps*: The oil’s ways inside the block are plausible, and nobody shows the real ones. The drain plug for the hybrid coolant is only good to about 2 cm. “Where you stop” needs its list of jobs with a reason for each, and no more parts.

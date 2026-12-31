@@ -7,9 +7,11 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { availableParallelism } from 'node:os';
 import { join } from 'node:path';
 import { Worker, isMainThread, parentPort } from 'node:worker_threads';
+import { JOURNEYS } from '../src/course/journey/groups.ts';
 import { LAYERS, layerOfFile, type LayerId } from '../src/car/layers.ts';
 import type { CarFile, Manifest } from '../src/facts.ts';
 import { childrensTrack, course, motionData, partFacts, progress } from './facts.ts';
+import { bake, type Baked } from './journeys.ts';
 import { lab } from './lab.ts';
 import { assemblies, joins, json, parts, root, web } from './repo.ts';
 import type { Made } from './shapes.ts';
@@ -118,6 +120,32 @@ async function main() {
 			layers: LAYERS.map(({ id }) => id).filter((id) => found.has(id))
 		};
 	});
+	// The lessons' journeys: many files' parts in one small one. A second or two each, so they're kept as well.
+	const journeyRecipe = ['journeys.ts', '../src/course/journey/groups.ts'].map((file) =>
+		readFileSync(join(import.meta.dirname, file))
+	);
+	const journeyKeys: string[] = [];
+	const journeys: [string, unknown][] = [];
+	for (const [name, groups] of Object.entries(JOURNEYS)) {
+		const used = ['hardware', ...new Set(groups.flatMap(({ from }) => from))];
+		const key = `journey-${name}-${hash(recipe, ...journeyRecipe, ...used.map((one) => files.find((file) => file.name === one)!.key))}`;
+		journeyKeys.push(key);
+		const [shape, about] = [join(cache, `${key}.pack`), join(cache, `${key}.json`)];
+		if (!existsSync(about)) {
+			const { bytes, ...rest }: Baked = await bake(
+				groups,
+				(one) => files.find((file) => file.name === one)!.file
+			);
+			writeFileSync(shape, bytes);
+			writeFileSync(about, JSON.stringify(rest));
+		}
+		const bytes = readFileSync(shape);
+		const { groups: baked } = JSON.parse(readFileSync(about, 'utf8')) as Baked;
+		journeys.push([
+			name,
+			{ url: put(`journey-${name}`, bytes), bytes: bytes.length, groups: baked }
+		]);
+	}
 	const bags = readFileSync(join(root, 'assemblies/airbags/open.bin'));
 	const battery = json<{ points: { id: string; at: number[] }[] }>('frame/points.json').points.find(
 		({ id }) => id === 'hybrid-battery-floor'
@@ -135,13 +163,14 @@ async function main() {
 	mkdirSync(generated, { recursive: true });
 	const write = (name: string, data: unknown) =>
 		writeFileSync(join(generated, `${name}.json`), JSON.stringify(data));
+	write('journeys', Object.fromEntries(journeys));
 	write('manifest', manifest);
 	write('course', { groups: course(), children: childrensTrack() });
 	write('progress', progress(list, facts));
 	write('lab', await lab(put, list));
 
 	// Old results pile up otherwise.
-	const wanted = new Set(files.map(({ key }) => key));
+	const wanted = new Set([...files.map(({ key }) => key), ...journeyKeys]);
 	for (const file of readdirSync(cache))
 		if (!wanted.has(file.replace(/\.\w+$/, ''))) rmSync(join(cache, file));
 

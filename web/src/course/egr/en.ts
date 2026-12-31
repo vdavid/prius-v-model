@@ -1,23 +1,85 @@
 import type { Lesson } from '../types';
-import { figure } from './gas';
-import { model } from './parts';
+import { clogs } from './clogs';
+import { heat, soot, straw } from './figures';
+import { where } from './where';
 
 const lesson: Lesson = {
-	goal: 'At the end you know what the EGR does, what clogs it, and what’s worth checking on a Prius.',
+	goal: 'The EGR is a small detour on the engine: it takes some of the exhaust gas back in. See where it is in your car, what it’s for, and when it needs you.',
 	steps: [
 		{
-			id: 'remember',
+			id: 'where',
+			name: 'Where is it, and what connects to what?',
 			blocks: [
-				{ text: 'Two questions to warm up. If nothing comes to mind, look at the answer.' },
 				{
-					ask: 'What does a petrol engine’s cylinder need for a burn?',
-					answer:
-						'Air, petrol, and a spark. What leaves through the exhaust has hardly any oxygen left, so it can’t burn again.'
-				},
-				{
-					ask: 'What does the throttle do when you barely press the pedal?',
-					answer:
-						'It nearly closes, so that little air gets in. The engine then sucks like you do through a pinched straw. That takes effort too, and so petrol.'
+					journey: where(
+						'A Prius Plus with its engine and the EGR.',
+						['exhaust', 'EGR cooler', 'EGR valve', 'pipe', 'intake manifold', '4 cylinders'],
+						[
+							{
+								name: 'Here’s the EGR',
+								text: 'In front, under the hood, beside the engine. Scroll, and we’ll go there step by step. Drag the picture to turn it.',
+								tags: ['EGR']
+							},
+							{
+								name: 'Open the hood',
+								text: 'This is what you see when you stand in front of the car. The engine is under the silver cover, the black box before it is the air filter’s, and on the right is the inverter. You can hardly see any of the EGR from here.',
+								tags: ['Engine cover', 'Air filter box', 'Inverter']
+							},
+							{
+								name: 'It hides behind them',
+								text: 'Take the cover and the air filter off in your mind. There’s the EGR, in violet: at the engine’s end, on the inverter’s side, reaching back below the windshield. That’s why it’s so hard to get at.',
+								tags: ['EGR', 'Engine', 'Inverter']
+							},
+							{
+								name: 'The front breathes in',
+								text: 'To see what the EGR links, look at how the engine breathes. Air (blue) comes from outside, goes through the filter, and the **intake manifold** splits it in four, so that each cylinder gets some.',
+								tags: ['Air', 'Air filter', '4 cylinders']
+							},
+							{
+								name: 'The back breathes out',
+								text: 'In the cylinders, the petrol burns with the air. What’s left is **exhaust gas** (orange). It leaves at the back of the engine, and goes all the way below the car to the tailpipe. Two separate ways: in at the front, out at the back.',
+								tags: ['In', 'It burns here', 'Out']
+							},
+							{
+								name: 'The EGR links the two',
+								text: 'Most of the gas leaves at the back. But a little turns off, goes around the engine’s end, and gets back into the intake manifold in front. **That’s the EGR**, short for exhaust gas recirculation.',
+								tags: ['Intake manifold', 'EGR', 'Exhaust']
+							},
+							{
+								name: '1. It takes the gas from here',
+								text: 'The pipes from the four cylinders meet behind the engine, and a thinner pipe branches off there. That’s still in front of the catalyst, so the gas is dirty.',
+								tags: ['4 cylinders', 'Branch on the exhaust', 'EGR cooler']
+							},
+							{
+								name: '2. The cooler cools it',
+								text: 'A long metal box with thin ways inside. The gas goes through them, and the engine’s coolant around them. It has to, since hot gas would heat the fresh air too, and that makes an engine knock more easily.',
+								tags: ['Exhaust', 'EGR cooler', 'EGR valve']
+							},
+							{
+								name: '3. The valve doses it',
+								text: 'It’s like a tap, only that a small electric motor turns it. The engine computer tells it when, and how far.',
+								tags: ['EGR cooler', 'EGR valve', 'Pipe']
+							},
+							{
+								name: '4. The pipe takes it to the front',
+								text: 'Here the gas gets from the back of the engine to its front, right beside the inverter.',
+								tags: ['EGR valve', 'Pipe', 'Intake manifold']
+							},
+							{
+								name: '5. The manifold shares it out',
+								text: 'The intake manifold has a small way of its own for the gas. It splits in two, and in two again, and mixes into the air through four small openings. So each of the four cylinders gets some.',
+								tags: ['Pipe', 'Intake manifold', '4 cylinders']
+							},
+							{
+								name: 'All of it at once',
+								text: [
+									'Exhaust, cooler, valve, pipe, intake manifold, and back to the cylinders. When you stand in front of the car, it’s all at the engine’s right edge, behind the cover.',
+									'You can look at it alone, and take it apart, [in the 3D car](/?show=egr).'
+								],
+								tags: ['In', 'EGR', 'Out']
+							}
+						]
+					)
 				}
 			]
 		},
@@ -27,7 +89,7 @@ const lesson: Lesson = {
 				{
 					guess: {
 						question:
-							'A Prius’ engine sometimes breathes in some of its own exhaust. What do you think that’s good for?',
+							'Now you know where it goes. But why take something back in that has already burned? What do you think?',
 						options: [
 							'The petrol left in it burns too',
 							'The burn gets cooler, and the engine sucks more easily',
@@ -44,61 +106,59 @@ const lesson: Lesson = {
 		},
 		{
 			id: 'turn',
-			name: 'Follow it',
+			at: 'what-for',
+			name: 'What’s it good for?',
 			blocks: [
 				{
-					text: 'EGR stands for exhaust gas recirculation. It’s only a few parts: from the exhaust an **EGR cooler**, then the **EGR valve**, a pipe, and thin ways in the **intake manifold**.'
+					text: 'Exhaust gas has hardly any oxygen left, so it can’t burn again. It only takes up room, and heat. That’s the good thing about it, for two reasons.'
 				},
 				{
-					model: model({
-						label: 'The EGR’s parts from the exhaust to the intake manifold.',
-						names: ['All of it', 'EGR cooler', 'EGR valve', 'Intake manifold'],
+					text: '**The first: a cooler burn.** Heat more water on the same flame, and it won’t get as hot. The same here: the same petrol burns, but more gas shares its heat.'
+				},
+				{
+					figure: heat({
+						slider: 'Exhaust gas in the cylinder',
 						says: [
-							'The exhaust is on the right, the black plastic intake manifold on the left. The gas goes back between them.',
-							'Cut open. The gas goes through flat tubes with fins, and the engine’s coolant flows between the tubes.',
-							'Cut open. A step motor turns, and pushes the disc off its seat. Move the slider to open it.',
-							'Here the gas is shared out: in two, and in two again, so that all four cylinders get the same. The newer manifold is like this.'
+							'**Only air and petrol.** The burn is very hot. When the engine works hard, it easily starts to knock.',
+							'**With a little gas.** The same petrol, but its heat already spreads over more.',
+							'**The most it ever gets.** The burn is cooler, the engine doesn’t knock, and the spark can come when it’s worth the most.'
 						],
-						move: 'EGR valve',
-						ends: ['shut', 'open']
+						note: 'A simplified picture. The 15% is from Toyota’s paper.'
 					})
 				},
-				{ text: 'Now run the engine. Make it work, cool it down, and then clog it a little.' },
 				{
-					figure: figure({
-						unit: 'percent exhaust gas in the cylinder',
-						sliders: ['How hard the engine works', 'Coolant', 'Clogged'],
-						cases: ['Cold start', 'Idling', 'Easy cruising', 'Uphill', 'Uphill, with soot'],
-						cold: '**The valve is shut.** In a cold engine, exhaust gas would make the burn stumble, so it warms up first.',
-						idle: '**The valve is shut.** Idling takes so little mixture that exhaust gas would make the engine shake.',
-						light:
-							'**The valve opens.** Exhaust gas fills up the room, so the engine doesn’t have to suck as hard.',
-						hard: '**Open.** The cooled gas holds back the heat of the burn, so the engine doesn’t knock, and the spark can come at the best moment.',
-						some: '**It has to open farther** to get the same gas past the soot. You feel nothing of this while driving yet.',
-						clogged:
-							'**Open for nothing**: hardly any gas gets through. The burn is hotter, and the engine knocks more easily.',
-						note: 'A simplified picture. The 15% is from Toyota’s paper, and what’s between is our estimate. The real gas is much faster.'
+					text: '**The second: easier breathing.** When you barely press the pedal, the throttle nearly closes, so that little air gets in. The engine then sucks like you do through a pinched straw. That takes effort, and so petrol.'
+				},
+				{
+					figure: straw({
+						slider: 'Exhaust gas in the cylinder',
+						says: [
+							'**Barely open.** It needs little air, so the engine sucks through a narrow gap.',
+							'**A bit farther open.** The same air, but the gas fills some of the room.',
+							'**Much farther open.** The same air gets in, and the engine doesn’t have to suck as hard.'
+						],
+						note: 'Simplified as well: it’s about the direction, and not about the angles.'
 					})
 				},
-				{ film: 'egr', caption: 'The same as a film, in a minute.' }
+				{ text: 'So it doesn’t work all the time. The valve is:' },
+				{
+					list: [
+						'**shut in a cold engine**, since exhaust gas would make the burn stumble,',
+						'**shut when idling**, since there’s so little mixture that the engine would shake,',
+						'**open when it’s warm and you drive**: at an easy pace for the easier breathing, and uphill for the cooler burn.'
+					]
+				}
 			]
 		},
 		{
 			id: 'rule',
-			name: 'What’s it good for?',
+			name: 'Why in a Prius?',
 			blocks: [
 				{
-					list: [
-						'**A cooler burn.** Exhaust gas doesn’t burn anymore, and only takes up some of the heat. So the engine knocks less, and the spark can come when it’s worth the most.',
-						'**Easier breathing.** At light throttle the exhaust gas takes up room, so the throttle can open farther. The straw again: now you don’t pinch it as much.',
-						'**A cooler exhaust.** On the motorway, many engines cool themselves with extra petrol to save their catalyst. This one doesn’t need that, since the gas let back in does it.'
-					]
+					text: 'Its engine runs an **Atkinson cycle**: it shuts the intake valve late, and lets some air back out. That’s thrifty but weaker, so it has to work harder for the same speed. That’s when the EGR helps. Toyota says that it makes the engine 1.7 percent more efficient, on top of what the Atkinson cycle brings.'
 				},
 				{
-					text: 'It goes through the cooler first, since hot gas would heat the mixture, and that makes an engine knock more. Cold gas also takes less room, so more of it fits in.'
-				},
-				{
-					text: 'In a Prius it’s worth extra, because its engine runs an **Atkinson cycle**: it shuts the intake valve late, and lets some air back out. That’s thrifty but weaker, so it has to work harder for the same speed. That’s when the EGR helps. Toyota says that it makes the engine 1.7 percent more efficient, on top of what the Atkinson cycle brings.'
+					text: 'On the motorway there’s one more. Many engines cool themselves with extra petrol there, to save their catalyst. This one doesn’t need that, since the gas let back in does it.'
 				},
 				{
 					ask: 'Is that standard, or special?',
@@ -109,40 +169,147 @@ const lesson: Lesson = {
 		},
 		{
 			id: 'break',
-			name: 'And when it clogs?',
+			at: 'clogging',
+			name: 'What clogs, and why do you notice so late?',
 			blocks: [
 				{
+					journey: clogs('The EGR cut open, with soot in it.', [
+						{
+							name: 'Three narrow places',
+							text: 'The gas brings soot along, and the little oil and water that go around in any engine. It settles where the way is narrow: in the cooler, at the valve, and at the intake manifold’s small openings.',
+							tags: ['EGR cooler', 'EGR valve', 'Four small openings']
+						},
+						{
+							name: 'The cooler’s thin ways',
+							text: 'Cut open. The gas goes through flat, thin ways with fins in them. It’s like a comb, and soot easily gets stuck in it.',
+							tags: ['Inside the EGR cooler']
+						},
+						{
+							name: 'The valve’s disc',
+							text: 'With soot on it, it moves less easily, or doesn’t shut well.',
+							tags: ['The valve’s disc']
+						},
+						{
+							name: 'The manifold’s four small openings',
+							text: 'Here it’s not only that less gets through. When one opening clogs, the other cylinders get its gas, and the engine runs unevenly.',
+							tags: ['Four small openings']
+						}
+					])
+				},
+				{
+					text: '**Why doesn’t it tell you sooner?** Because the valve hides the trouble for a while. Move the slider, and watch the valve and the number.'
+				},
+				{
+					figure: soot({
+						slider: 'Soot in the way',
+						unit: 'percent exhaust gas in the cylinder',
+						says: {
+							free: '**Clean.** The valve isn’t even fully open, so it has some reserve.',
+							hidden:
+								'**It gets narrower, and you feel nothing.** The valve opens farther, and the same gas gets through.',
+							less: '**The reserve is gone.** The valve is wide open, and still less and less gets through.',
+							shut: '**Open for nothing.** Hardly any gas gets through, the burn is hotter, and the engine knocks more easily.'
+						},
+						note: 'A simplified picture. The clean 15% is from Toyota, and with soot it’s our estimate.'
+					})
+				},
+				{ text: 'What you may notice in the end:' },
+				{
 					list: [
-						'**With what?** Soot, and the little oil and water that go around in any engine. Many short, cold trips add to it: moisture settles, and soot sticks to it.',
-						'**Where?** In the thin ways of the EGR cooler, at the valve, and in the small openings of the intake manifold.',
-						'**Why this engine?** It takes the gas in front of the catalyst, where it’s dirtier. The fourth Prius, from 2016, takes it from behind, and has far fewer complaints.'
+						'rough, shaky running, or jerks when you accelerate gently,',
+						'the engine light. **P0401** means that too little gas gets back, and P0300 to P0304 that a cylinder misfires.'
 					]
 				},
 				{
-					ask: 'How would you notice?',
+					text: 'But a spark plug, an ignition coil, or the head gasket can cause the same. So this alone doesn’t tell what’s wrong.'
+				},
+				{
+					ask: 'Why do so many complain about this engine?',
 					answer:
-						'A rough, shaky cold start. Jerks when you accelerate gently. Or the engine light: P0401 means that too little exhaust gas gets back, and P0300 to P0304 that a cylinder misfires. But a spark plug, an ignition coil, or the head gasket can cause the same, so this alone doesn’t tell what’s wrong.'
+						'It takes the gas in front of the catalyst, where it’s dirtier. The fourth Prius, from 2016, takes it from behind, and has far fewer complaints.'
 				},
 				{
 					ask: 'Is this really what ruins the head gasket?',
 					answer:
-						'We don’t know. Head gaskets are a known trouble of the third Prius’ engine, and many suspect a clogged EGR: with less gas, or not the same in each cylinder, the burn is hotter and less even. That sounds logical, but **there’s no proof**. An American hybrid workshop writes that on most of the cars with a bad gasket the EGR wasn’t very clogged, and that they blame the old gasket itself. Toyota has redesigned it more than once since.'
+						'We don’t know. Head gaskets are a known trouble of the third Prius’ engine, and many suspect a clogged EGR: with less gas, or not the same in each cylinder, the burn is hotter and less even. That sounds logical, but **there’s no proof**. An American hybrid workshop writes that on most of the cars with a bad gasket the EGR wasn’t very clogged, and that four cars lost the gasket after a full EGR cleaning. They blame the old gasket itself. Toyota has redesigned it more than once since.'
 				}
 			]
 		},
 		{
 			id: 'check',
+			at: 'when',
+			name: 'When does it need cleaning?',
 			blocks: [
 				{
+					text: '**Go by a measurement, and not by the km.** While you drive, the car tests by itself how much gas gets through: it opens the valve, and looks at how much the pressure in the intake manifold rises. With an OBD plug and an app, you can read the result.'
+				},
+				{
 					list: [
-						'**Measure before anyone takes it apart.** While you drive, the car tests by itself how much gas gets through. Better OBD apps show it as “Mode 6”. Owners report 20 to 22 kPa after cleaning, and far less when it’s clogged. The P0401 code only comes at about 1 kPa, so the light is very late.',
-						'**Look at the coolant now and then**, on the tank, with a cold engine. If it drops and you can’t see where it goes, don’t wait, and show it to a mechanic.',
-						'**The intake manifold** can come off and be cleaned at home, if you’re used to such work: about an afternoon. It’s worth it, since the test can’t see its four small openings one by one.',
-						'**The EGR cooler and the valve** are a bigger job: the coolant has to come out, there’s little room, and the bolts are hard to reach. That’s better left to a workshop that knows hybrids.'
+						'**With what?** With an app that shows the “Mode 6” tests. In Car Scanner they’re under “noncontinuous monitors”, and Toyota’s own Techstream has them too. Look for test $BD of monitor $31, in kPa. (Car Scanner showed one owner a wrong unit.)',
+						'**When does it run?** With a warm engine, above about 40 km/h, when you lift your foot and let the car roll. After you clear the codes, you have to wait for it again.',
+						'**One reading is none.** The same car has shown 10 once, and then 16 to 17. Look at least three times, on different drives.'
 					]
 				},
 				{
-					text: 'At how many km? We found no official number. Hybrid workshops tend to suggest it at 80,000 to 120,000 km for the first time, and others only touch it when something’s wrong.'
+					head: ['Reading', 'What people found then'],
+					rows: [
+						['19 to 22 kPa', 'What most get after cleaning, and on many cars in good shape.'],
+						[
+							'15 to 18 kPa',
+							'Unclear. On one car, the cooler’s end was already about 80% blocked at 16. On another, it was only 15 after a full cleaning.'
+						],
+						['10 to 12 kPa', 'Much worse than new. One owner drew his line at 10.'],
+						['Below 1 kPa', 'That’s when P0401 comes. So the light is very late.']
+					]
+				},
+				{
+					text: 'These are owners’ readings, and no limits from Toyota. Nobody has shown a number below which cleaning gets urgent.',
+					quiet: true
+				},
+				{ text: 'So what do you do?' },
+				{
+					choices: [
+						{
+							when: 'A good number, and no symptoms',
+							then: '**Leave it alone.** Write down the number and the km, and measure again in about a year.'
+						},
+						{
+							when: 'A good number, but it jerks at a light foot',
+							then: '**Think of the intake manifold.** The test can’t see its four small openings one by one. Toyota’s remedy for this symptom is a new manifold.'
+						},
+						{
+							when: 'A low number several times, or P0401',
+							then: '**The cooler and the valve too.** And since it’s apart already, the manifold as well.'
+						},
+						{
+							when: 'The coolant drops, or it rattles and shakes at a cold start',
+							then: '**A workshop first, with a head gasket test.** Don’t start with the EGR.'
+						}
+					]
+				},
+				{
+					text: '**At how many km?** We found nothing from Toyota. One hybrid workshop suggests it at 100,000 to 130,000 km to prevent trouble, others at 160,000 to 190,000. A third one, which went through some 120 such repairs, doesn’t touch it at all without symptoms.'
+				},
+				{
+					text: '**Do many short, cold trips clog it?** Many say so, and we found no data. In a cold engine the valve is shut, so no gas goes through it then. What’s sure is that the test doesn’t run on such trips either.'
+				}
+			]
+		},
+		{
+			id: 'clean',
+			at: 'how',
+			name: 'How do you clean it?',
+			blocks: [
+				{ text: 'There are three separate jobs, and you don’t always need all of them:' },
+				{
+					list: [
+						'**The intake manifold**: fine at home, if you’re used to such work. Half a day to a day.',
+						'**The valve**: a day, since you have to take off nearly as much as for the cooler.',
+						'**The cooler**: the hardest. Coolant, little room, and orange cables beside it.'
+					]
+				},
+				{
+					text: '[Here it is step by step](/course/egr-cleaning), with part numbers, and with when to leave it to a workshop.'
 				}
 			]
 		},
@@ -152,10 +319,10 @@ const lesson: Lesson = {
 				{
 					list: [
 						'**Published by Toyota**: what the EGR is for in this engine, why it’s cooled, the 15%, and the 1.7%. Also that on the Prius v, as the Plus is called in America, misfires while the EGR works are fixed with a new intake manifold.',
-						'**What owners and mechanics report**: what clogs it and where, the 20 to 22 kPa, the km, and how hard each job is.',
+						'**What owners and mechanics report**: what clogs it and where, the readings in kPa, the km, and how hard each job is.',
 						'**Likely**: a Plus built since late 2014 has the revised pistons, piston rings, intake manifold, and head gasket. The parts catalog lists those for it. The EGR cooler stayed as it was.',
-						'**Not proven**: that the EGR ruins the head gasket, and that cleaning prevents it.',
-						'**Our estimates**: the sizes inside the valve, where exactly the ways lie in the manifold, and what’s between the known numbers in the picture.'
+						'**Not proven**: that the EGR ruins the head gasket, that cleaning prevents it, and that short trips clog it.',
+						'**Our estimates**: the sizes inside the valve, where exactly the ways lie in the manifold, where the soot sits in the pictures, and what’s between the known numbers in the figures.'
 					]
 				}
 			]
@@ -163,26 +330,27 @@ const lesson: Lesson = {
 		{
 			id: 'keep',
 			blocks: [
+				{ film: 'egr', caption: 'All of it as a film, in a minute.' },
 				{
 					ask: 'A new case: a January morning, two km to the kindergarten, and you switch off. Did the EGR work?',
 					answer:
-						'Almost certainly not. The engine was cold all the way, and the valve shut. But moisture settled, and had no time to dry.'
+						'Almost certainly not. The engine was cold all the way, and the valve shut. That’s why its test doesn’t run on such a trip either.'
 				},
 				{
 					cards: [
 						{
-							ask: 'What does the EGR lead back, and why is that good for the engine?',
+							ask: 'What does the EGR link, and what’s in between?',
 							answer:
-								'Cooled exhaust gas. It makes the burn cooler, so the engine doesn’t knock, and it breathes more easily.'
+								'The exhaust and the intake manifold. In between are the cooler, the valve, and a pipe.'
 						},
 						{
-							ask: 'When is the EGR valve shut?',
-							answer: 'While the engine is cold, and when it idles.'
+							ask: 'Why is cooled exhaust gas good for the engine?',
+							answer: 'The burn gets cooler, so it doesn’t knock, and it breathes more easily.'
 						},
 						{
-							ask: 'What does the code P0401 mean?',
+							ask: 'Why do you notice so late that it’s clogging?',
 							answer:
-								'That too little exhaust gas gets back into the engine. It doesn’t say whether the cooler, the valve, or the manifold is why.'
+								'The valve opens farther, and makes up for it for a while. That’s why it’s worth measuring.'
 						}
 					]
 				}

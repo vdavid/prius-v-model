@@ -4,6 +4,7 @@
 	import Head from '../course/Head.svelte';
 	import { addressAt } from '../course/lessons';
 	import Rich from '../course/Rich.svelte';
+	import type { Step, StepId } from '../course/types';
 	import { STEP, WORDS } from '../course/words';
 	import { route } from '../route.svelte';
 
@@ -12,6 +13,11 @@
 	const words = WORDS[lang];
 	const loading = told.load!();
 	let guess = $state<number>();
+	const nameOf = ({ id, name }: Step) => name ?? STEP[lang][id as StepId];
+	/** The page is empty while its content loads, so a link into it has to wait. */
+	function arrive() {
+		if (location.hash) document.getElementById(decodeURI(location.hash.slice(1)))?.scrollIntoView();
+	}
 </script>
 
 <main class="page">
@@ -21,10 +27,15 @@
 		<p class="lead">{words.minutes(lesson.minutes)}</p>
 	{:then { default: { goal, steps } }}
 		<p class="lead">{words.minutes(lesson.minutes)} <Rich text={goal} /></p>
-		<ol>
+		<nav aria-label={words.parts}>
 			{#each steps as step (step.id)}
-				<li>
-					<h2>{step.name ?? STEP[lang][step.id]}</h2>
+				<a href={`#${step.at ?? step.id}`}>{nameOf(step)}</a>
+			{/each}
+		</nav>
+		<ol {@attach arrive}>
+			{#each steps as step (step.id)}
+				<li id={step.at ?? step.id}>
+					<h2>{nameOf(step)}</h2>
 					<Blocks blocks={step.blocks} {lang} {guess} onguess={(which) => (guess = which)} />
 				</li>
 			{/each}
@@ -41,9 +52,32 @@
 	ol {
 		--indent: clamp(44px, 7vw, 76px);
 		counter-reset: step;
-		margin-top: clamp(40px, 6vw, 72px);
+		margin-top: clamp(26px, 6vw, 60px);
+	}
+	nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 18px;
+		max-width: 52em;
+		margin-top: 14px;
+	}
+	nav a {
+		padding: 6px 0;
+		color: var(--quiet);
+	}
+	/* One line on a phone, so that the first picture is on the first screen. */
+	@media (max-width: 760px) {
+		nav {
+			flex-wrap: nowrap;
+			margin: 6px -20px 0;
+			padding: 0 20px;
+			overflow-x: auto;
+			scrollbar-width: none;
+			white-space: nowrap;
+		}
 	}
 	ol > li {
+		scroll-margin-top: calc(var(--head) + 16px);
 		position: relative;
 		padding: 0 0 clamp(40px, 6vw, 64px) var(--indent);
 		counter-increment: step;

@@ -7,10 +7,12 @@ import { root } from '../../prepare/repo.ts';
 import { FILMS } from '../films';
 import manifest from '../generated/manifest.json';
 import { ADDRESSES, LESSONS } from './lessons';
-import { caseOf } from './egr/gas';
+import { clogOf } from './egr/figures';
 import { speedOf } from './generator/gears';
+import journeys from '../generated/journeys.json';
+import { settle } from './journey/names';
 import { STOP } from './stop/words';
-import { STEPS, type Block, type Lang, type Lesson } from './types';
+import { STEPS, type Block, type Lang, type Lesson, type StepId } from './types';
 import { count, tidy } from './words';
 
 const plan = course().flatMap(({ units }) => units);
@@ -19,6 +21,7 @@ const loaded = await Promise.all(
 		path,
 		lang,
 		slug: lesson.slug,
+		guide: !!lesson.guide,
 		lesson: (await told.load!()).default
 	}))
 );
@@ -43,17 +46,31 @@ test('addresses are plain, and nobody has two', () => {
 	expect(new Set(ADDRESSES.map(({ path }) => path)).size).toBe(ADDRESSES.length);
 	for (const { slug } of LESSONS) expect(slug).toMatch(/^[a-z][a-z0-9-]+$/);
 });
-test.each(loaded)('$path has its steps in order, and a guess before the reveal', ({ lesson }) => {
-	const order = lesson.steps.map(({ id }) => STEPS.indexOf(id));
-	expect(order).toEqual([...new Set(order)].sort((a, b) => a - b));
-	const gate = lesson.steps.findIndex(({ blocks }) => blocks.some((one) => 'guess' in one));
-	expect(lesson.steps[gate]?.id).toBe('predict');
-	const shows = (one: Block) => 'figure' in one || 'model' in one || 'film' in one;
-	expect(lesson.steps.slice(0, gate + 1).some(({ blocks }) => blocks.some(shows))).toBe(false);
-	expect(lesson.steps.some(({ id }) => id === 'sure')).toBe(true);
+test.each(loaded)(
+	'$path keeps its steps in order, and asks before it tells',
+	({ lesson, guide }) => {
+		expect(lesson.steps.some(({ id }) => id === 'sure')).toBe(true);
+		const marks = lesson.steps.map(({ id, at }) => at ?? id);
+		expect(new Set(marks).size).toBe(marks.length);
+		if (guide)
+			return expect(lesson.steps.every(({ id, name }) => name || id === 'sure')).toBe(true);
+		const order = lesson.steps.map(({ id }) => STEPS.indexOf(id as StepId));
+		expect(order).toEqual([...new Set(order)].sort((a, b) => a - b));
+		expect(order).not.toContain(-1);
+		const gate = lesson.steps.findIndex(({ blocks }) => blocks.some((one) => 'guess' in one));
+		expect(lesson.steps[gate]?.id).toBe('predict');
+		const shows = (one: Block) =>
+			'figure' in one || 'model' in one || 'film' in one || 'journey' in one;
+		// Where it is comes first. What it does waits for the guess.
+		const before = lesson.steps.slice(0, gate + 1).filter(({ id }) => id !== 'where');
+		expect(before.some(({ blocks }) => blocks.some(shows))).toBe(false);
+	}
+);
+test.each(loaded)('$path only has pieces that exist', ({ lesson }) => {
 	for (const one of blocksOf(lesson)) {
 		if ('guess' in one) expect(one.guess.options[one.guess.right]).toBeDefined();
 		if ('cards' in one) expect(one.cards.length).toBeLessThanOrEqual(3);
+		if ('rows' in one) for (const row of one.rows) expect(row.length).toBe(one.head.length);
 		if ('film' in one) {
 			expect(FILMS.map(({ id }) => id)).toContain(one.film);
 			expect(existsSync(join(root, `web/public/films/${one.film}.mp4`))).toBe(true);
@@ -61,7 +78,36 @@ test.each(loaded)('$path has its steps in order, and a guess before the reveal',
 		if ('model' in one)
 			for (const file of one.model.files)
 				expect(manifest.files.map(({ name }) => name)).toContain(file);
+		if ('journey' in one) {
+			const { map, stops, streams = {}, chain = [], poster } = one.journey;
+			const groups = (journeys as Record<string, { groups: { id: string }[] }>)[map].groups;
+			const known = groups.map(({ id }) => id);
+			for (const { show, move = {}, turn = {}, cut, streams: on = [], at = 0 } of stops) {
+				const named = [show, move, turn].flatMap((all) => Object.keys(all));
+				for (const id of [...named, ...(cut?.of ?? [])]) expect(known).toContain(id);
+				for (const id of on) expect(Object.keys(streams)).toContain(id);
+				expect(at).toBeLessThan(Math.max(chain.length, 1));
+			}
+			for (const end of poster ? ['', '-tall'] : [])
+				expect(existsSync(join(root, `web/public/course/${poster}${end}.webp`))).toBe(true);
+		}
 	}
+});
+test('names in a journey stay inside the picture, and off each other', () => {
+	const spots = [0, 1, 2].map((k) => ({
+		at: [380 - k, 200 + k * 4] as [number, number],
+		side: 'right' as const,
+		w: 120,
+		h: 30
+	}));
+	const [a, b, c] = settle(spots, { wide: 390, high: 420 });
+	for (const { x, y } of [a, b, c]) {
+		expect(x).toBeGreaterThanOrEqual(0);
+		expect(x + 120).toBeLessThanOrEqual(390);
+		expect(y + 30).toBeLessThanOrEqual(420);
+	}
+	expect(b.y - a.y).toBeGreaterThanOrEqual(30);
+	expect(c.y - b.y).toBeGreaterThanOrEqual(30);
 });
 test('both languages of a lesson have the same steps, made of the same pieces', () => {
 	const shape = (lesson: Lesson) =>
@@ -109,8 +155,6 @@ test('the generator’s rule gives the numbers of its lesson', () => {
 	expect(speedOf({ kmh: 50, rpm: 0 })).toBeCloseTo(-4044, -0.5);
 	expect(speedOf({ kmh: 0, rpm: 1000 })).toBe(3600);
 });
-test('the exhaust gas’s lesson says what its valve does', () => {
-	const at = (load: number, temp: number, soot = 0) => caseOf({ load, temp, soot });
-	expect([at(10, 5), at(0, 90), at(40, 90), at(90, 90)]).toEqual(['cold', 'idle', 'light', 'hard']);
-	expect([at(90, 90, 65), at(90, 90, 90)]).toEqual(['some', 'clogged']);
+test('the exhaust gas’s lesson says what soot does, as its valve does it', () => {
+	expect([0, 25, 60, 90].map(clogOf)).toEqual(['free', 'hidden', 'less', 'shut']);
 });
