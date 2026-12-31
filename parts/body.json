@@ -1965,7 +1965,14 @@
           "nodes": ["spoiler"],
           "place": {"basis": "photo", "why": "Off photos of four cars and three loose ones, by assemblies/body/fit/spoiler.py: ± 5 mm across and up, ± 15 along the car"},
           "accuracy": "rough",
-          "look": {"grade": "plain", "by": "builder", "photo": "by-number/76085-47911/b-2.jpg", "view": [180, -40, 0], "triangles": 47436, "why": "The outline, winglets, lamp, and notch are the real one's. Inside, its ribs and the two feet at the front are missing"},
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "by-number/76085-47911/b-2.jpg",
+            "view": [180, -40, 0],
+            "triangles": 47436,
+            "why": "The outline, winglets, lamp, and notch are the real one's. Inside, its ribs and the two feet at the front are missing"
+          },
           "missing": [
             "What its inside looks like: boxes around studs and clips are simpler than the real ones, and the ribs aren’t drawn",
             "Its two feet, which reach forward under the roof’s corners"

@@ -2304,34 +2304,6 @@
           "missing": ["No photo of this number: drawn as its kind looks", "It lies under the door’s lining, whose opening isn’t drawn. It doesn’t swing with the door yet"]
         },
         {
-          "id": "seat-knob-slide",
-          "name": "Knob that slides and lifts the driver’s seat",
-          "kind": "covers-and-trims",
-          "parent": "switches-and-computers",
-          "quantity": {"value": 1, "source": "catalog-drawings"},
-          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "part_number": {"value": "84921-22100-C0", "source": "catalog"},
-          "catalog_groups": ["84921B"],
-          "place": {"basis": "unknown"},
-          "accuracy": "rough",
-          "nodes": ["seat-knob-slide"],
-          "missing": ["Its shape: by the drawing"]
-        },
-        {
-          "id": "seat-knob-back",
-          "name": "Knob that tilts the driver’s backrest",
-          "kind": "covers-and-trims",
-          "parent": "switches-and-computers",
-          "quantity": {"value": 1, "source": "catalog-drawings"},
-          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "part_number": {"value": "84921-22090-C0", "source": "catalog"},
-          "catalog_groups": ["84921A"],
-          "place": {"basis": "unknown"},
-          "accuracy": "rough",
-          "nodes": ["seat-knob-back"],
-          "missing": ["Its shape: by the drawing"]
-        },
-        {
           "id": "stop-switch-sleeve",
           "name": "Sleeve that sets the brake lamp’s switch",
           "kind": "clips-and-clamps",
