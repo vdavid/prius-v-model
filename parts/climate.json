@@ -1233,7 +1233,10 @@
             "source": "reasoning catalog-drawings"
           },
           "nodes": ["liquid-pipe"],
-          "place": {"basis": "photo", "why": "The block with sensor and port, and the pipe beside the coolant tank, by two photos of this car, ± 8 (blender/our-bay.mjs). Down to the condenser and behind the engine it's only a way that's free"},
+          "place": {
+            "basis": "photo",
+            "why": "The block with sensor and port, and the pipe beside the coolant tank, by two photos of this car, ± 8 (blender/our-bay.mjs). Down to the condenser and behind the engine it's only a way that's free"
+          },
           "accuracy": "rough",
           "missing": ["Its way in front of the coolant tank and behind the engine"]
         },

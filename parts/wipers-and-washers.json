@@ -708,7 +708,14 @@
           "nodes": ["rear-wiper-arm", "rear-wiper-shaft", "rear-wiper-arm-press", "rear-wiper-arm-outer"],
           "place": {"basis": "photo", "why": "assemblies/rear-wiper/CLAUDE.md"},
           "accuracy": "shaped",
-          "look": {"grade": "plain", "by": "builder", "photo": "by-number/85241-42060/a-1.jpg", "view": [184, 8, 0], "triangles": 2374, "why": "Drawn too small in the look check to compare details. Same outline and cap, but a flatter back than the real one"},
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "by-number/85241-42060/a-1.jpg",
+            "view": [184, 8, 0],
+            "triangles": 2374,
+            "why": "Drawn too small in the look check to compare details. Same outline and cap, but a flatter back than the real one"
+          },
           "missing": ["How far it sweeps"],
           "look": {"grade": "good", "by": "builder", "photo": "by-number/85241-42060/a-1.jpg", "view": [184, 8, 0], "why": "The curve of its back is flatter than the real one's"}
         },

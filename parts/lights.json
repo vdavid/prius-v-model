@@ -597,7 +597,14 @@
           "nodes": ["mirror-turn-signal-left", "mirror-turn-signal-right"],
           "place": {"basis": "photo", "why": "assemblies/door-mirrors/CLAUDE.md: eight photos fitted together, three of them of this car"},
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "by-number/87940-47160/b-1.jpg", "view": [9, -3, -17], "triangles": 17768, "why": "Clear and smooth, white reflector in long steps, straight lower edge. The fine ribs at its tip are fewer, and the tip stands out a little more"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "by-number/87940-47160/b-1.jpg",
+            "view": [9, -3, -17],
+            "triangles": 17768,
+            "why": "Clear and smooth, white reflector in long steps, straight lower edge. The fine ribs at its tip are fewer, and the tip stands out a little more"
+          },
           "missing": ["Its edges are 1 to 5 mm off on average between photos, and up to 13 at its inner tip"],
           "removal": {
             "after": ["door-mirror-cover"],

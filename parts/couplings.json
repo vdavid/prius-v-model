@@ -3399,5 +3399,12 @@
     "output": "third-belt-right-reel-spool-turn",
     "like": "third-belt-left-spool-by-pull"
   },
-  {"id": "egr-valve-screw", "type": "linear", "why": "The rotor turns on the stem’s thread, and pushes the exhaust gas valve open", "input": "egr-valve-rotor-turn", "output": "egr-valve-plunger-lift", "ratio": {"value": 0.0138889, "source": "reasoning", "basis": "estimated", "why": "5 mm for one turn, both estimated"}}
+  {
+    "id": "egr-valve-screw",
+    "type": "linear",
+    "why": "The rotor turns on the stem’s thread, and pushes the exhaust gas valve open",
+    "input": "egr-valve-rotor-turn",
+    "output": "egr-valve-plunger-lift",
+    "ratio": {"value": 0.0138889, "source": "reasoning", "basis": "estimated", "why": "5 mm for one turn, both estimated"}
+  }
 ]

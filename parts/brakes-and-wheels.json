@@ -86,7 +86,15 @@
           "nodes": ["tire-summer-front", "tire-summer-rear"],
           "place": {"basis": "neighbor", "to": "wheel-summer"},
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "brakes-and-wheels/tire-t005-2.jpg", "view": [40, 8, 0], "without": {"casting": "rubber: its tread and lettering are its details", "machined": "rubber"}, "triangles": 104368, "why": "Grooves, slits, shoulders, teeth, and names as in the photo. Its small print is missing, and letters are a plain typeface"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "brakes-and-wheels/tire-t005-2.jpg",
+            "view": [40, 8, 0],
+            "without": {"casting": "rubber: its tread and lettering are its details", "machined": "rubber"},
+            "triangles": 104368,
+            "why": "Grooves, slits, shoulders, teeth, and names as in the photo. Its small print is missing, and letters are a plain typeface"
+          },
           "missing": ["The photo is of another size: pitches counted there, ± 4"]
         },
         {
@@ -107,7 +115,15 @@
           "nodes": ["wheel-winter-front", "wheel-winter-rear", "rim-winter-front", "rim-winter-rear"],
           "place": {"basis": "published", "why": "assemblies/brakes-and-wheels/CLAUDE.md"},
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "this-car/outside-4.jpg", "view": [88, 22, 0], "crop": [230, 150, 640, 590], "triangles": 62912, "why": "The depth of its field and the dish at the middle are a bit softer than on the photo; dirt is left out"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "this-car/outside-4.jpg",
+            "view": [88, 22, 0],
+            "crop": [230, 150, 640, 590],
+            "triangles": 62912,
+            "why": "The depth of its field and the dish at the middle are a bit softer than on the photo; dirt is left out"
+          },
           "missing": ["The numbers cast into its back: maker, width, and offset", "How deep its barrel is"],
           "removal": {"undo": ["wheel-nut"], "out": [0.3, 0, 0], "source": "om-eu"},
           "note": "Show either this or `wheel-summer`."
@@ -129,7 +145,15 @@
           "nodes": ["tire-winter-front", "tire-winter-rear"],
           "place": {"basis": "neighbor", "to": "wheel-winter"},
           "accuracy": "shaped",
-          "look": {"grade": "good", "by": "builder", "photo": "brakes-and-wheels/tire-ts870p-2.png", "view": [0, 0, 0], "without": {"casting": "rubber: its tread and lettering are its details", "machined": "rubber"}, "triangles": 308212, "why": "Rib, slanted blocks, shoulders, and sipes as in the photo, fewer sipes per block. Its small print is missing"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "brakes-and-wheels/tire-ts870p-2.png",
+            "view": [0, 0, 0],
+            "without": {"casting": "rubber: its tread and lettering are its details", "machined": "rubber"},
+            "triangles": 308212,
+            "why": "Rib, slanted blocks, shoulders, and sipes as in the photo, fewer sipes per block. Its small print is missing"
+          },
           "missing": ["The maker’s sizes"]
         },
         {
@@ -637,7 +661,14 @@
           "nodes": ["front-caliper", "look-front-caliper", "front-caliper-press"],
           "place": {"basis": "photo", "why": "assemblies/brakes-and-wheels/CLAUDE.md"},
           "accuracy": "shaped",
-          "look": {"grade": "plain", "by": "builder", "photo": "by-number/47750-42091/c-1.jpg", "view": [30, 12, 90], "triangles": 16776, "why": "Bridge, ridges, and window are there, but the real ones have sharper folds, a longer window, and a step beside the cylinder"},
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "by-number/47750-42091/c-1.jpg",
+            "view": [30, 12, 90],
+            "triangles": 16776,
+            "why": "Bridge, ridges, and window are there, but the real ones have sharper folds, a longer window, and a step beside the cylinder"
+          },
           "missing": ["Its casting’s details, and its angle around the axle: drawn level"],
           "motion": [
             {
@@ -1012,7 +1043,14 @@
           "nodes": ["front-dust-shield"],
           "place": {"basis": "unknown"},
           "accuracy": "rough",
-          "look": {"grade": "plain", "by": "builder", "photo": "steering-and-suspension/knuckle-l1.jpg", "view": [90, 5, 0], "triangles": 14696, "why": "Step, rim, beads, and windows are there; where its ends and windows are is by eye, and the real outline has corners"},
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "steering-and-suspension/knuckle-l1.jpg",
+            "view": [90, 5, 0],
+            "triangles": 14696,
+            "why": "Step, rim, beads, and windows are there; where its ends and windows are is by eye, and the real outline has corners"
+          },
           "missing": ["Its pressed shape and its opening"],
           "removal": {"after": ["front-brake-disc", "front-hub"], "out": [0.2, 0, 0], "how": "The hub’s four bolts hold it.", "source": "catalog-drawings"},
           "catalog_groups": ["47781", "47782"]
@@ -1311,7 +1349,14 @@
           "nodes": ["rear-caliper", "look-rear-caliper", "rear-caliper-press"],
           "place": {"basis": "photo", "why": "assemblies/brakes-and-wheels/CLAUDE.md"},
           "accuracy": "shaped",
-          "look": {"grade": "plain", "by": "builder", "photo": "by-number/47850-47170/c-1.jpg", "view": [150, 12, -90], "triangles": 15910, "why": "The real bridge is one smooth arch with a slope to the wheel, and its cylinder has a big boss for the hose"},
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "by-number/47850-47170/c-1.jpg",
+            "view": [150, 12, -90],
+            "triangles": 15910,
+            "why": "The real bridge is one smooth arch with a slope to the wheel, and its cylinder has a big boss for the hose"
+          },
           "missing": ["Its casting’s details", "Its angle around the axle: drawn 25 degrees above level, by the backing plate’s drawing"],
           "motion": [
             {
@@ -2065,7 +2110,14 @@
           "note": "The catalog sells it with the pedal and its pad.",
           "place": {"basis": "neighbor", "to": "brake-booster", "why": "assemblies/pedals/CLAUDE.md"},
           "accuracy": "rough",
-          "look": {"grade": "plain", "by": "builder", "photo": "pedals/prius-3.jpg", "view": [120, 20, 0], "triangles": 5260, "why": "A channel with feet now, but the real one has more folds, a tongue that curls up at its end, and a separate arm to the cowl"},
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "pedals/prius-3.jpg",
+            "view": [120, 20, 0],
+            "triangles": 5260,
+            "why": "A channel with feet now, but the real one has more folds, a tongue that curls up at its end, and a separate arm to the cowl"
+          },
           "nodes": ["brake-pedal-bracket"],
           "missing": ["Its place hangs on the booster’s: ± 50 mm", "Its sheets: by eye, from the catalog’s drawing and photos of the Auris hybrid’s and the Prius’s"],
           "removal": {
@@ -2177,7 +2229,14 @@
           "note": "The brakes work by wire: the computer reads this, and the booster’s valves make the pressure.",
           "place": {"basis": "unknown"},
           "accuracy": "rough",
-          "look": {"grade": "good", "by": "builder", "photo": "pedals/stroke-3.jpg", "view": [90, 0, 215], "triangles": 3460, "why": "Shape, ears, sleeves, and lettering agree; the plug has more ribs, and the frame more hollows"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "pedals/stroke-3.jpg",
+            "view": [90, 0, 215],
+            "triangles": 3460,
+            "why": "Shape, ears, sleeves, and lettering agree; the plug has more ribs, and the frame more hollows"
+          },
           "nodes": ["brake-stroke-sensor"],
           "missing": ["Its size: four photos of used ones with this number show its shape, without a scale"],
           "removal": {"undo": ["brake-stroke-sensor-nut"], "out": [0.06, 0, 0], "source": "catalog-drawings"}
@@ -2283,7 +2342,14 @@
           "catalog_groups": ["78110K"],
           "place": {"basis": "guess", "why": "assemblies/pedals/CLAUDE.md"},
           "accuracy": "rough",
-          "look": {"grade": "good", "by": "builder", "photo": "pedals/gas-2.jpg", "view": [90, 0, -15], "triangles": 5092, "why": "Outline, screws, wheel of ribs, and ears agree; the real wall flange has more ribs behind it"},
+          "look": {
+            "grade": "good",
+            "by": "builder",
+            "photo": "pedals/gas-2.jpg",
+            "view": [90, 0, -15],
+            "triangles": 5092,
+            "why": "Outline, screws, wheel of ribs, and ears agree; the real wall flange has more ribs behind it"
+          },
           "nodes": ["accelerator-body"],
           "missing": ["Its size and place: four photos of used ones with this number show its shape, without a scale"],
           "removal": {"undo": ["accelerator-bolt"], "out": [0, 0, -0.1], "source": "catalog-drawings"}
@@ -3425,9 +3491,19 @@
           "note": "It fills the black tank with fluid under pressure, which the booster’s valves take from.",
           "place": {"basis": "drawing"},
           "accuracy": "rough",
-          "look": {"grade": "plain", "by": "builder", "photo": "pedals/pump-3.jpg", "view": [0, 89, 0], "triangles": 9028, "why": "The real block is a casting with many bosses and ports; ours is boxes"},
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "pedals/pump-3.jpg",
+            "view": [0, 89, 0],
+            "triangles": 9028,
+            "why": "The real block is a casting with many bosses and ports; ours is boxes"
+          },
           "nodes": ["brake-pump"],
-          "missing": ["Its place: Toyota's drawings (toyota-d0h) show that it lies across the car under the booster, its cans to the left, but no distances: ± 50 mm", "Its size: four photos of used ones with this number show its shape, without a scale"]
+          "missing": [
+            "Its place: Toyota's drawings (toyota-d0h) show that it lies across the car under the booster, its cans to the left, but no distances: ± 50 mm",
+            "Its size: four photos of used ones with this number show its shape, without a scale"
+          ]
         },
         {
           "id": "brake-pump-bracket",

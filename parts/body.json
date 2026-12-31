@@ -18,7 +18,12 @@
           "nodes": ["body-shell"],
           "place": {"basis": "neighbor", "to": "side-panel", "why": "assemblies/body-shell/CLAUDE.md"},
           "accuracy": "rough",
-          "missing": ["Where its inner sheets, rails, and cross members stand: by eye, between the outer skin and what else is in the car, ± 20 mm", "How thick its sheets are: guessed by their kind", "Beads and flanges of the floor", "Toyota’s body dimensions"]
+          "missing": [
+            "Where its inner sheets, rails, and cross members stand: by eye, between the outer skin and what else is in the car, ± 20 mm",
+            "How thick its sheets are: guessed by their kind",
+            "Beads and flanges of the floor",
+            "Toyota’s body dimensions"
+          ]
         },
         {
           "id": "side-panel",
@@ -681,7 +686,14 @@
                 "basis": "estimated",
                 "why": "Nobody publishes where the hinge is. Set back so that the edge clears its neighbor"
               },
-              "limits": {"min": 0, "max": 66, "unit": "deg", "source": "this-car-bay-photo", "basis": "measured", "why": "On its rod in a photo of this car’s bay, from a fitted camera, ± 4"}
+              "limits": {
+                "min": 0,
+                "max": 66,
+                "unit": "deg",
+                "source": "this-car-bay-photo",
+                "basis": "measured",
+                "why": "On its rod in a photo of this car’s bay, from a fitted camera, ± 4"
+              }
             }
           ],
           "nodes": ["hood"],
