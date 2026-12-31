@@ -50,6 +50,36 @@
 	/** The sheet on a phone. */
 	let open = $state(false);
 	let panel = $state<HTMLElement>();
+	/** How tall somebody pulled the sheet, and how tall it is while they pull, in pixels. */
+	let tall = $state<number>();
+	let pulled = $state<number>();
+	/** The sheet's height when it only shows its top, and what it needs at least to count as open. */
+	const LOW = 170;
+	const OPEN = 230;
+	/** The handle's last press was a pull, so the click that comes after it says nothing. */
+	let pulls = false;
+	/** Takes the sheet's upper edge along. A tap still opens and closes it. */
+	function pull(event: PointerEvent & { currentTarget: HTMLElement }) {
+		if (!panel || !event.isPrimary || event.button) return;
+		const { currentTarget: handle, clientY: from, pointerId } = event;
+		const before = panel.offsetHeight;
+		pulls = false;
+		handle.setPointerCapture(pointerId);
+		const move = ({ clientY }: PointerEvent) => {
+			if (!pulls && Math.abs(clientY - from) < 5) return;
+			pulls = true;
+			pulled = Math.max(LOW / 2, Math.min(before + from - clientY, innerHeight * 0.88));
+		};
+		const end = () => {
+			handle.removeEventListener('pointermove', move);
+			if (pulled === undefined) return;
+			open = pulled > OPEN;
+			if (open) tall = pulled;
+			pulled = undefined;
+		};
+		handle.addEventListener('pointermove', move);
+		handle.addEventListener('lostpointercapture', end, { once: true });
+	}
 	// Closed, it shows its top.
 	$effect(() => {
 		if (!open) panel?.scrollTo(0, 0);
@@ -499,12 +529,22 @@
 	</div>
 	{#if help}<Keys onclose={() => (help = false)} />{/if}
 
-	<aside aria-label={t.panel} bind:this={panel}>
+	<aside
+		aria-label={t.panel}
+		bind:this={panel}
+		class={{ pulled: pulled !== undefined }}
+		style:--tall={tall && `${tall}px`}
+		style:height={pulled && `${pulled}px`}
+	>
 		<button
 			class="handle"
 			aria-expanded={open}
 			aria-label={open ? t.panelClose : t.panelOpen}
-			onclick={() => (open = !open)}
+			onpointerdown={pull}
+			onclick={() => {
+				if (!pulls) open = !open;
+				pulls = false;
+			}}
 		>
 			<i></i>
 		</button>
@@ -1038,8 +1078,12 @@
 			transition: height 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
 		}
 		.open aside {
-			height: min(62dvh, 560px);
+			height: min(var(--tall, min(62dvh, 560px)), 88dvh);
 			overflow-y: auto;
+		}
+		aside.pulled {
+			overflow: hidden;
+			transition: none;
 		}
 		.handle {
 			position: sticky;
@@ -1048,9 +1092,11 @@
 			display: grid;
 			flex: none;
 			place-items: center;
-			height: 28px;
+			height: 32px;
 			margin: 0 -20px;
 			background: var(--raised);
+			cursor: ns-resize;
+			touch-action: none;
 		}
 		.handle i {
 			width: 40px;

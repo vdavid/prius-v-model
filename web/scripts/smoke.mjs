@@ -258,7 +258,21 @@ async function words(page, name) {
 			await page.waitForSelector('main > section h2');
 		} else problems.push(`${lang}/ has no switch`);
 		await page.locator('main > section .close').click();
-		if (phone) await page.click('aside .handle');
+		if (phone) {
+			// Pulling its handle makes the sheet as tall as one likes, and a tap opens it as tall again.
+			const { x, y, width } = await page.locator('aside .handle').boundingBox();
+			const tall = () => page.evaluate(() => document.querySelector('aside').offsetHeight);
+			await page.mouse.move(x + width / 2, y + 10);
+			await page.mouse.down();
+			await page.mouse.move(x + width / 2, y - 190, { steps: 5 });
+			await page.mouse.up();
+			await settle(page);
+			if (Math.abs((await tall()) - 370) > 3)
+				problems.push(`The pulled sheet is ${await tall()} px tall`);
+			await page.click('aside .handle');
+			await settle(page);
+			await page.click('aside .handle');
+		}
 		await check(`${lang}/layers`);
 		await page.locator('[role=tab]').nth(1).click();
 		await check(`${lang}/move`);
