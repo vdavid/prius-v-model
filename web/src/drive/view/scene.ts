@@ -121,6 +121,8 @@ export interface TripState {
 	pushed?: { limit: number; motorway: boolean };
 	/** Where one goes on after a crash. */
 	resumes: string;
+	/** Off the route, on a road that leads somewhere else. */
+	astray: boolean;
 	crashes: number;
 	line?: Line;
 	there?: Result;
@@ -228,6 +230,11 @@ export class DriveScene {
 	#line: 'odo' | 'trip' = 'odo';
 	#game!: Game;
 	#world?: World;
+	/** The picture of the road beyond a gate, made while one drives up to it, and the route's, while one is there. */
+	#next?: World;
+	#route?: World;
+	/** The last picture of where one was. It fades away over where one is now. */
+	readonly #veil = document.createElement('canvas');
 	#things!: Things;
 	#frame = 0;
 	#last = 0;
@@ -300,6 +307,16 @@ export class DriveScene {
 		this.#root.add(lamp, lamp.target);
 		this.#under.add(shade(2.75, 5.8, 0.88));
 
+		Object.assign(this.#veil.style, {
+			position: 'absolute',
+			inset: '0',
+			width: '100%',
+			height: '100%',
+			opacity: '0',
+			pointerEvents: 'none'
+		});
+		this.#veil.ariaHidden = 'true';
+		canvas.after(this.#veil);
 		this.#controls = new Controls(canvas, (what) => this.#press(what));
 		this.begin(true);
 		this.#load().catch((error: unknown) => {
@@ -522,12 +539,14 @@ export class DriveScene {
 	again(seed = Math.floor(Math.random() * 1e9), leg?: Leg) {
 		this.#outing = undefined;
 		if (!leg) this.board(false);
-		this.#world?.group.removeFromParent();
-		this.#world?.dispose();
+		for (const one of [this.#world, this.#next, this.#route]) this.#forget(one);
+		this.#next = this.#route = undefined;
 		this.#things?.group.removeFromParent();
 		this.#game = new Game(seed, leg);
 		this.#turn(this.#game.route?.leg ?? 'evening');
-		this.#world = new World(this.#game, this.#forest);
+		this.#hour = this.#game.route?.leg ?? 'evening';
+		this.#world = new World(this.#game.here, this.#game.punctures, this.#forest, this.#hour);
+		this.#game.onmove = () => this.#fade();
 		this.#things = new Things(this.#game);
 		this.#scene.add(this.#world.group, this.#things.group);
 		this.#game.lights = this.#lights;
@@ -555,6 +574,55 @@ export class DriveScene {
 		this.#swing = this.#game.car.heading;
 		this.#high = this.#game.road.at(this.#game.s).y;
 		this.#tell();
+	}
+	#hour: HourName = 'evening';
+	#forget(world?: World) {
+		world?.group.removeFromParent();
+		world?.dispose();
+	}
+	/** Keeps the picture as it is, and lets it fade: what's below may change meanwhile. */
+	#fade() {
+		const { width, height: tall } = this.#size;
+		if (!this.#car || !width) return;
+		this.#draw();
+		const veil = this.#veil;
+		[veil.width, veil.height] = [width, tall];
+		veil.getContext('2d')!.drawImage(this.#renderer.domElement, 0, 0, width, tall);
+		for (const one of veil.getAnimations()) one.cancel();
+		veil.animate({ opacity: [1, 1, 0] }, { duration: 1100, easing: 'ease-in-out' });
+	}
+	/** Back on the road, from beside it or from another one. The petrol stays counted. */
+	back() {
+		if (this.#paused || !this.#game.back()) return false;
+		this.#follow(true);
+		this.#show();
+		this.#tell();
+		return true;
+	}
+	/** Shows the road where the car is now, and gets the one that it may come to next ready. */
+	#follow(jumps = false) {
+		const { here, beyond, punctures, car } = this.#game;
+		if (beyond && this.#next?.region !== beyond && here !== beyond) {
+			this.#forget(this.#next);
+			this.#next = new World(beyond, punctures, this.#forest, this.#hour, true);
+			this.#scene.add(this.#next.group);
+		}
+		if (this.#world!.region !== here) {
+			const was = this.#world!;
+			const to = here === beyond ? this.#next : this.#route;
+			if (here === beyond) this.#route = was;
+			else this.#next = was;
+			was.show(false);
+			this.#world = to ?? new World(here, punctures, this.#forest, this.#hour, true);
+			this.#scene.add(this.#world.group);
+			this.#world.show(true);
+			jumps = true;
+		} else if (here !== beyond) this.#next?.step();
+		if (!jumps) return;
+		this.#world!.step(true);
+		this.#swing = car.heading;
+		this.#high = car.y;
+		this.#tracks.clear();
 	}
 	/** Morning on the way to the preschool, and evening on the way home. */
 	#turn(name: HourName) {
@@ -665,6 +733,7 @@ export class DriveScene {
 				? { limit: this.#game.limit(s), motorway: route?.section(s).kind === 'motorway' }
 				: undefined,
 			resumes: outing.resumesAt,
+			astray: outing.astray,
 			line: this.#talk.line,
 			there: done.there,
 			back: done.back,
@@ -695,6 +764,10 @@ export class DriveScene {
 		return (this.#rate = mix(speed, 1, this.#speed ** 2));
 	}
 	#play(seconds: number) {
+		this.#moves(seconds);
+		this.#follow();
+	}
+	#moves(seconds: number) {
 		// Once parked, the car stays there.
 		const parked = this.#outing && this.#outing.stage !== 'driving';
 		const input = parked ? { gas: 0, brake: 0, steer: 0 } : this.#controls.read();
@@ -744,10 +817,10 @@ export class DriveScene {
 	/** Puts the picture where the game is. */
 	#show() {
 		const game = this.#game;
-		const { car, road } = game;
+		const { car } = game;
 		const [sin, cos] = [Math.sin(car.heading), Math.cos(car.heading)];
 		const ground = (ahead: number, left: number) =>
-			height(road, car.x + sin * ahead + cos * left, car.z + cos * ahead - sin * left);
+			game.height(car.x + sin * ahead + cos * left, car.z + cos * ahead - sin * left);
 		const half = REAL.track / 2;
 		const [fl, fr, rl, rr] = [
 			ground(REAL.wheelbase, half),
@@ -941,7 +1014,7 @@ export class DriveScene {
 				z - cos * back
 			);
 			const { x: cx, z: cz } = camera.position;
-			camera.position.y = Math.max(camera.position.y, height(this.#game.road, cx, cz) + 0.9);
+			camera.position.y = Math.max(camera.position.y, this.#game.height(cx, cz) + 0.9);
 			const ahead = at.ahead * (1 - this.#away);
 			camera.lookAt(x + sin * ahead, this.#high + at.high + this.#away * 0.5, z + cos * ahead);
 			camera.fov = mix(view, view + wider, fast) + (narrow ? 14 : 0);
@@ -1096,6 +1169,7 @@ export class DriveScene {
 		for (let t = 0; t < seconds; t += 1 / 60) {
 			this.#move(1 / 120, input ?? this.#controls.read());
 			this.#move(1 / 120, input ?? this.#controls.read());
+			this.#follow();
 			if (Math.round(t * 60) % 12 === 0) {
 				this.#show();
 				this.#draw();
@@ -1272,7 +1346,8 @@ export class DriveScene {
 		cancelAnimationFrame(this.#frame);
 		this.#controls.dispose();
 		this.#sound?.dispose();
-		this.#world?.dispose();
+		for (const one of [this.#world, this.#next, this.#route]) one?.dispose();
+		this.#veil.remove();
 		this.#odometer.keep();
 		this.#screens?.dispose();
 		this.#spare?.dispose();

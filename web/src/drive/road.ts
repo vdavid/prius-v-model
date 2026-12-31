@@ -55,7 +55,7 @@ export class Road {
 	protected readonly curves: number[] = [];
 	protected readonly xs: number[] = [0];
 	protected readonly zs: number[] = [0];
-	protected readonly ys: number[] = [hills(0, 0)];
+	protected readonly ys: number[] = [this.rise(0, 0)];
 	protected readonly headings: number[] = [0];
 	/** Lay-bys by number, for `land.ts`: `null` where there's none. */
 	readonly pockets = new Map<number, Pocket | null>();
@@ -74,7 +74,8 @@ export class Road {
 	hard(s: number) {
 		return hardness(s);
 	}
-	deck(s: number, d: number, _x?: number, _z?: number): Deck {
+	/** `high` is how high the one who asks is, for places with a road above another. */
+	deck(s: number, d: number, _x?: number, _z?: number, _high?: number): Deck {
 		const far = Math.abs(d);
 		return { y: this.at(s).y, out: far - HALF, lat: far - LANE };
 	}
@@ -84,6 +85,10 @@ export class Road {
 	}
 	/** The land away from it. */
 	land(x: number, z: number) {
+		return this.rise(x, z);
+	}
+	/** How high the road itself goes. The constructor asks for it, so it can't use anything of the object's own. */
+	protected rise(x: number, z: number) {
 		return hills(x, z);
 	}
 	/** 0 to 1: how much forest may stand there, and whether nothing at all may grow. */
@@ -128,7 +133,7 @@ export class Road {
 			const [x, z] = [this.xs[n] + Math.sin(middle) * STEP, this.zs[n] + Math.cos(middle) * STEP];
 			this.xs.push(x);
 			this.zs.push(z);
-			this.ys.push(hills(x, z));
+			this.ys.push(this.rise(x, z));
 			this.headings.push(this.headings[n] + now * STEP);
 		}
 		if (curve)
@@ -168,7 +173,7 @@ export class Road {
 		const before = Math.min(s, 0);
 		return {
 			x: mix(this.xs[k], this.xs[k + 1], t),
-			y: before ? hills(0, before) : mix(this.ys[k], this.ys[k + 1], t),
+			y: before ? this.rise(0, before) : mix(this.ys[k], this.ys[k + 1], t),
 			z: mix(this.zs[k], this.zs[k + 1], t) + before,
 			heading: mix(this.headings[k], this.headings[k + 1], t),
 			curve: this.curves[k]
@@ -214,5 +219,15 @@ export class Road {
 			if (Math.abs(along) < 0.01) break;
 		}
 		return { s, d };
+	}
+}
+/** Where one comes onto it from another road, in meters. */
+export const ENTRY = 60;
+/** The endless road that side roads and tunnels of the route lead to. It's level where one comes onto it, and has woods behind that, too. */
+export class Beyond extends Road {
+	override readonly grows: number = -500;
+	protected override rise(x: number, z: number) {
+		const level = hills(0, ENTRY);
+		return mix(level, hills(x, z), smooth(40, 240, Math.hypot(x, z - ENTRY)));
 	}
 }

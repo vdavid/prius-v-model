@@ -80,6 +80,8 @@
 		house: 'That was somebody’s house',
 		bales: 'That was hay, so at least it was soft',
 		rail: 'That was the railing, and it held',
+		wall: 'That was concrete, and it held',
+		river: 'That was the river, and it’s cold',
 		roll: 'That was the wrong way up',
 		stuck: 'That was a lot of snow',
 		flat: 'That was one tire too many'
@@ -352,6 +354,13 @@
 				<Police word={now.police} />
 			{:else if now?.tire}
 				<Tire tire={now.tire} kmh={now.kmh} change={() => scene?.changeWheel()} />
+			{:else if trip?.astray}
+				<p class="pushed astray" role="status" transition:fade={{ duration: 400 }}>
+					<span>
+						Not the way {trip.leg === 'there' ? 'to the preschool' : 'home'}, but nice here.
+					</span>
+					<button onclick={() => scene?.back()}>Take me back</button>
+				</p>
 			{:else if trip?.pushed}
 				<p class="pushed" role="status">
 					{#if trip.pushed.motorway}
@@ -547,6 +556,22 @@
 		border-radius: 12px;
 		background: var(--glass);
 		pointer-events: none;
+	}
+	.astray {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 0 16px;
+		padding: 4px 8px 4px 20px;
+		border-left: 0;
+	}
+	.astray button {
+		min-height: 44px;
+		padding: 0 14px;
+		border-radius: 12px;
+		background: var(--lifted);
+		pointer-events: auto;
 	}
 	.pushed b {
 		font-weight: 600;

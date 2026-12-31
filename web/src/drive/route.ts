@@ -74,8 +74,27 @@ export interface Standing {
 }
 /** What keeps cars on the paved part. */
 export interface Rail {
-	kind: 'wire' | 'beam' | 'bridge';
+	kind: 'wire' | 'beam' | 'bridge' | 'wall';
 	d: number;
+}
+/** Something solid across the way. `low` ones are down at the motorway, and the others on top of its tunnels. */
+export interface Wall extends Box {
+	low: boolean;
+}
+/** Where a way off the route goes over into the endless road: a side road between its woods, or the dark of a tunnel. */
+export interface Gate {
+	kind: 'arm' | 'tunnel';
+	/** Its middle on the map, and the way that leads out. */
+	x: number;
+	y: number;
+	z: number;
+	heading: number;
+	/** Half as wide as one can come through. */
+	half: number;
+	/** From how far before it one is on the way to it. */
+	near: number;
+	/** Where on the route one goes on from: before the junction that one missed. */
+	home: number;
 }
 /** One paved strip across the road, from `from` to `to` meters left of its middle. */
 export interface Strip {
@@ -83,7 +102,7 @@ export interface Strip {
 	to: number;
 	y: number;
 }
-/** A side road that isn't ours. After `long` meters nobody has plowed. */
+/** A side road that isn't ours. Before its end one is on the endless road. */
 export interface Arm {
 	/** Where it leaves the route, and which way it goes. */
 	s: number;
@@ -104,6 +123,10 @@ export const TUNNEL = 6.8;
 /** Meters from a tunnel's mouth, toward the motorway: where our lanes part, where they're down, and where they're part of it. */
 const RAMP = { parts: -130, down: 180, joins: 235, straight: 320, moved: 420, gone: 470 };
 export const RAMPS = RAMP;
+/** A tunnel's length, half its width, and how far in one is on another road. */
+export const TUBE = { long: 72, half: 9.2, out: 46 };
+/** Side roads end there, and before that they've gone over into the endless one. */
+const ARM = { long: 250, out: 110 };
 
 type Mark =
 	| 'street'
@@ -248,7 +271,9 @@ export class Route extends Road {
 	/** Parking spots at the preschool, across from `goal`'s row. */
 	readonly spots: { s: number; d: number; taken: boolean }[];
 	/** Walls and fences, for hits. */
-	readonly walls: Box[] = [];
+	readonly walls: Wall[] = [];
+	/** All ways off the route. */
+	readonly gates: Gate[] = [];
 	override readonly yards: Yard[] = [];
 	override readonly grows: number = -110;
 	readonly #at: Marks;
@@ -318,6 +343,7 @@ export class Route extends Road {
 		this.#build(at);
 		this.signs = this.#plates();
 		this.#fill(at);
+		this.#leaves();
 	}
 	/** This leg's meters as those of the way there, and the other way around. */
 	#own(s: number) {
@@ -407,18 +433,53 @@ export class Route extends Road {
 			const n = s / STEP;
 			const heading = this.headings[n] + (ahead ? 0 : Math.PI);
 			const [x, y, z] = [this.xs[n], this.ys[n], this.zs[n]];
-			this.arms.push({ s: this.#own(s), x, y, z, heading, long: 130, half });
-			for (const far of [40, 80, 120])
+			this.arms.push({ s: this.#own(s), x, y, z, heading, long: ARM.long, half });
+			for (const far of [40, 80, 120, 160, 200, 240])
 				this.#known.push({
 					x: x + Math.sin(heading) * far,
 					y,
 					z: z + Math.cos(heading) * far,
-					thin: 0.5
+					thin: far < 100 ? 0.6 : 1
 				});
 		};
 		side(at.street, false, 3);
 		side(at.village, false, 4);
 		side(at.turn, true, 4);
+	}
+
+	#leaves() {
+		for (const { s, x, y, z, heading, half } of this.arms) {
+			const [sin, cos] = [Math.sin(heading), Math.cos(heading)];
+			const { out } = ARM;
+			this.gates.push({
+				kind: 'arm',
+				x: x + sin * out,
+				y,
+				z: z + cos * out,
+				heading,
+				half: half + 2,
+				near: out - 14,
+				home: Math.max(s - 60, 8)
+			});
+		}
+		const { from, to } = this.motorway;
+		for (const [mouth, way] of [
+			[from, -1],
+			[to, 1]
+		]) {
+			const { x, z, heading } = this.place(mouth + way * TUBE.out, 0);
+			this.gates.push({
+				kind: 'tunnel',
+				x,
+				y: this.low(mouth),
+				z,
+				heading: heading + (way < 0 ? Math.PI : 0),
+				half: TUBE.half + 1,
+				near: TUBE.out + 120,
+				// Onto the ramp that one should have taken, or off the one that one came by.
+				home: way > 0 ? to - RAMP.straight + 20 : from + RAMP.down
+			});
+		}
 	}
 
 	// ---------------------------------------------------------------- Where one is
@@ -537,14 +598,22 @@ export class Route extends Road {
 	/** How far a place in or below a tunnel's mouth has to stay below everything, for the land there. */
 	sunk(s: number, d: number) {
 		const u = this.#zone(this.#own(s));
-		if (u < -48) return;
+		if (u < -TUBE.long - 8) return;
 		const { from, to } = ramp(u);
 		const far = Math.abs(d);
-		if (u < 4 ? far < Math.min(from + 1, 13) : far < to + 0.5) return this.low(s) - 1.2;
+		if (u < 4 ? far < (u < -30 ? 16 : Math.min(from + 1, 13)) : far < to + 0.5)
+			return this.low(s) - 1.2;
 	}
 	/** Meters from the nearer tunnel's mouth, toward the motorway. */
 	mouth(s: number) {
 		return this.#zone(this.#own(s));
+	}
+	/** Whether someone at that height is on the motorway's level, where our road is well above it. */
+	below(s: number, high: number) {
+		const u = this.#zone(this.#own(s));
+		if (u < -TUBE.long - 6) return false;
+		const [low, { y }] = [this.low(s), this.at(s)];
+		return y - low > 2 && high < (y + low) / 2;
 	}
 	/** Steel combs at both ends of the bridge, which stand a bit higher than the rest. */
 	#comb(s: number) {
@@ -552,13 +621,27 @@ export class Route extends Road {
 		const off = Math.min(Math.abs(s - from), Math.abs(s - to));
 		return off < 0.3 ? 0.014 * (1 - off / 0.3) : 0;
 	}
-	override deck(s: number, d: number, x?: number, z?: number): Deck {
+	override deck(s: number, d: number, x?: number, z?: number, high?: number): Deck {
+		if (high !== undefined) {
+			const u = this.#zone(this.#own(s));
+			const { from, to } = this.bridge;
+			// In a tunnel, all of it is tarmac.
+			if (u < 0 && Math.abs(d) < TUBE.half + 1.5 && this.below(s, high))
+				return {
+					y: this.low(s),
+					out: -1,
+					lat: Math.min(...LANES.map((one) => Math.abs(Math.abs(d) - one)))
+				};
+			// Below the bridge, there's only the land.
+			if (s > from - 2 && s < to + 2 && Math.abs(d) < 14 && high < this.at(s).y - 3)
+				return { y: this.at(s).y, out: 14, lat: 14 };
+		}
 		const deck = this.#strip(s, d);
 		if (deck.out < 0) deck.y += this.#comb(s);
 		if (x === undefined || z === undefined || deck.out <= 0 || deck.island) return deck;
 		for (const arm of this.arms) {
 			const [dx, dz] = [x - arm.x, z - arm.z];
-			if (dx * dx + dz * dz > 170 ** 2) continue;
+			if (dx * dx + dz * dz > (arm.long + 40) ** 2) continue;
 			const [sin, cos] = [Math.sin(arm.heading), Math.cos(arm.heading)];
 			const along = dx * sin + dz * cos;
 			if (along < -1) continue;
@@ -594,7 +677,11 @@ export class Route extends Road {
 			};
 		// The wall stands right beside the motorway.
 		const out = u >= 0 ? Math.min(from - far, far - EDGE8) : from - far;
-		return { y: u >= 0 && far < EDGE8 + 0.6 ? low : y, out, lat: 3, island: true };
+		return { y: u >= 0 && far < this.#wall(from) ? low : y, out, lat: 3, island: true };
+	}
+	/** The wall between the motorway and a ramp beside it, whose inner edge is that far from the middle. */
+	#wall(from: number) {
+		return Math.max(from - 0.75, EDGE8 + 0.02);
 	}
 	override skirt(s: number) {
 		const { from, to } = this.bridge;
@@ -618,6 +705,18 @@ export class Route extends Road {
 			}
 		}
 		return all;
+	}
+
+	/** All that's solid along it, for one on the motorway's level (`below`) or on ours. */
+	*sides(s: number, below: boolean): Generator<Rail> {
+		const u = this.#zone(this.#own(s));
+		if (u >= 0 || !below) yield* this.rails(s);
+		let wall = 0;
+		if (u < 0) wall = below ? TUBE.half : 0;
+		else if (u < RAMP.down && this.at(s).y - this.low(s) > 0.25) wall = this.#wall(ramp(u).from);
+		if (!wall) return;
+		yield { kind: 'wall', d: wall };
+		yield { kind: 'wall', d: -wall };
 	}
 
 	// ---------------------------------------------------------------- The rules
@@ -700,7 +799,7 @@ export class Route extends Road {
 		const rises = 12 * noise(x, z, 260, 1) + 5 * noise(x, z, 110, 2) - 7;
 		let y = this.#soft(x, z, 0) + rises * smooth(14, 110, far) - 0.15;
 		const wet = Math.abs(this.river(x, z));
-		if (wet < 80) y = mix(this.bridge.water - 1.4, y, smooth(38, 74, wet));
+		if (wet < 80) y = mix(this.bridge.water - 0.8, y, smooth(38, 74, wet));
 		for (const pad of this.#pads) {
 			const off = Math.hypot(x - pad.x, z - pad.z);
 			if (off < pad.r + 9) y = mix(pad.y, y, smooth(pad.r, pad.r + 9, off));
@@ -757,12 +856,21 @@ export class Route extends Road {
 		add('shelter', at.bus, -8.6, 0, [1.6, 0.7], 3);
 		add('shelter', at.crossing - 60, 8.6, Math.PI, [1.6, 0.7], 3);
 		add('preschool', at.end + 21, 3, Math.PI / 2, [13, 4.6], 24);
-		const wall = (own: number, d: number, long: number, wide: number, turn = 0) => {
+		const wall = (own: number, d: number, long: number, wide: number, low = false) => {
 			const { x, z } = place(own, d);
-			this.walls.push({ x, z, heading: heads(own) + turn, long, wide });
+			this.walls.push({ x, z, heading: heads(own) + Math.PI / 2, long, wide, low });
 		};
-		wall(at.end + 1.2, 0, 11, 0.15, Math.PI / 2);
-		for (const own of [at.mouth - 1.2, at['far-mouth'] + 1.2]) wall(own, 0, 10.2, 0.3, Math.PI / 2);
+		wall(at.end + 1.2, 0, 11, 0.15);
+		for (const [mouth, out] of [
+			[at.mouth, -1],
+			[at['far-mouth'], 1]
+		]) {
+			// What keeps one on top, what's beside the mouth, and what's at the tunnel's end.
+			wall(mouth + out * 1.2, 0, 10.2, 0.3);
+			for (const side of [1, -1])
+				wall(mouth + out * 0.35, side * (TUBE.half + 1.6), 1.6, 0.35, true);
+			wall(mouth + out * (TUBE.long - 1), 0, TUBE.half + 1, 0.5, true);
+		}
 	}
 	#plates(): Standing[] {
 		const all: Standing[] = [];

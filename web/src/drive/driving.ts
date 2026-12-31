@@ -187,6 +187,28 @@ export class Driving {
 		this.#show(1);
 		this.speed = speed;
 	}
+	/** Takes it as it is to another place on the map, turned by that much to the left: `from` goes to `to`. */
+	move(from: V, to: V, by: number) {
+		const [sin, cos] = [Math.sin(by), Math.cos(by)];
+		const [half, up] = [Math.sin(by / 2), Math.cos(by / 2)];
+		const way = ([x, y, z]: V): V => [x * cos + z * sin, y, z * cos - x * sin];
+		const turn = ([x, y, z, w]: Turn): Turn => [
+			up * x + half * z,
+			up * y + half * w,
+			up * z - half * x,
+			up * w - half * y
+		];
+		const place = (at: V) => plus(way(plus(at, from, -1)), to);
+		const { at, turn: was } = this.#before;
+		this.#before = { at: place(at), turn: turn(was) };
+		this.#at = place(this.#at);
+		this.#turn = turn(this.#turn);
+		this.#going = way(this.#going);
+		this.#spin = way(this.#spin);
+		for (const wheel of this.corners)
+			[wheel.x, wheel.y, wheel.z] = place([wheel.x, wheel.y, wheel.z]);
+		this.#show(clamp(this.#left / H, 0, 1));
+	}
 	/** Lets a tire's air out, over some seconds: front left, front right, rear left, rear right. */
 	puncture(k: number) {
 		this.corners[k].leaks = true;
@@ -505,7 +527,9 @@ export class Driving {
 				if (this.upright < 0.6) this.lies = true;
 				const moves = this.speedAt(place);
 				const into = dot(moves, normal);
-				const load = clamp(90000 * deep - 7000 * into, 0, 60000);
+				// Snow and frozen soil give way, and don't push back.
+				const back = into > 0 ? 1 - 0.8 * under.loose : 1;
+				const load = clamp(90000 * deep - 7000 * into, 0, mix(60000, 22000, under.loose)) * back;
 				const slides = plus(moves, normal, -into);
 				const quick = Math.hypot(...slides);
 				const by = plus(

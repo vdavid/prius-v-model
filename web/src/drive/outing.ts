@@ -109,6 +109,10 @@ export class Outing {
 	pushed = false;
 	/** Seconds for which one held others up, both ways. */
 	held = 0;
+	/** Whether one is somewhere else than on the way right now. */
+	astray = false;
+	/** Meters on this leg that don't lead there. */
+	#strayed = 0;
 	readonly done: Partial<Record<Leg, Result>> = {};
 	readonly #brakings: (Braking & { leg: Leg })[] = [];
 	#speeding = 0;
@@ -145,7 +149,7 @@ export class Outing {
 		this.stage = 'driving';
 		this.#way = way;
 		this.#ledger = new Ledger(car.hybrid, car.mass);
-		this.#since = this.far = this.#stood = this.#slow = 0;
+		this.#since = this.far = this.#stood = this.#slow = this.#strayed = 0;
 		this.pushed = false;
 	}
 	get way() {
@@ -180,9 +184,26 @@ export class Outing {
 	step(
 		dt: number,
 		burnt: number,
-		car: { speed: number; s: number; y: number; arrived: boolean; waits: boolean }
+		car: {
+			speed: number;
+			s: number;
+			y: number;
+			arrived: boolean;
+			waits: boolean;
+			/** Off the route: petrol and time count, and meters don't. */
+			astray?: boolean;
+		}
 	) {
 		if (this.stage !== 'driving') return;
+		this.astray = !!car.astray;
+		if (car.astray) {
+			this.seconds += dt;
+			this.#strayed += Math.abs(car.speed) * dt;
+			this.#ledger.step(dt, burnt, car.speed, this.far, car.y, 80);
+			this.pushed = false;
+			this.#slow = 0;
+			return;
+		}
 		const { speed, s, y, arrived, waits } = car;
 		const { sections, goal } = this.#way;
 		const { limit, kind } = sections.findLast(({ from }) => from <= s) ?? sections[0];
@@ -203,7 +224,9 @@ export class Outing {
 		if (this.#stood > PARKED) this.#arrive();
 	}
 	#arrive() {
-		const { meters, seconds, honest, shares, brakings, speeding, quick, charged } = this.#ledger;
+		const { seconds, honest, shares, brakings, speeding, quick, charged } = this.#ledger;
+		// A detour's petrol counts, but its easy meters don't make up for it.
+		const meters = this.#ledger.meters - this.#strayed;
 		this.done[this.leg] = {
 			meters,
 			seconds,

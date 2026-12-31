@@ -83,6 +83,13 @@ export class Punctures {
 		this.#planned = mix(260, 700, this.#next());
 	}
 
+	/** On another road, or somewhere else on this one, there are none yet. The flat tire stays. */
+	clear(s: number) {
+		this.all = [];
+		this.#were = [];
+		this.#planned = s + mix(200, 500, this.#next());
+		this.version++;
+	}
 	/** Whether the car's lamp for low pressure is on. It stays on without blinking: blinking means that the system itself is broken (owner's manual). */
 	get lamp() {
 		return this.#game.car.corners.some(({ air, spare }) => !spare && air < LOW);

@@ -20,7 +20,7 @@ import {
 	Vector3,
 	type Texture
 } from 'three';
-import type { Game } from '../game';
+import type { Region } from '../game';
 import {
 	clearing,
 	EDGE,
@@ -37,11 +37,11 @@ import {
 } from '../land';
 import { hash, mix, noise, smooth } from '../random';
 import { HALF, type Road } from '../road';
-import { OFFENDED } from '../punctures';
+import { OFFENDED, type Punctures } from '../punctures';
 import { cover } from '../surface';
 import { icePicture, PORTAL, portal, windowPicture, yard, yule, yuleLights } from './plants';
 import { box, merge, paint, picture } from './shapes';
-import { HOURS } from './sky';
+import { HOURS, type HourName } from './sky';
 import { glow, pool } from './things';
 import type { Forest } from './trees';
 import { Wayside } from './wayside';
@@ -186,7 +186,8 @@ const color = new Color();
 
 export class World {
 	readonly group = new Group();
-	readonly #game: Game;
+	readonly #punctures: Punctures;
+	readonly #hour: HourName;
 	readonly #tiles = new Map<string, Group>();
 	readonly #stretches = new Map<number, Group>();
 	readonly #textures: Texture[] = [asphalt(), shine(), grain(), windowPicture(), icePicture()];
@@ -216,8 +217,16 @@ export class World {
 		new MeshBasicMaterial()
 	);
 
-	constructor(game: Game, forest: Forest) {
-		this.#game = game;
+	/** With `later`, it's not to be seen yet, and gets made piece by piece, by `step`. */
+	constructor(
+		readonly region: Region,
+		punctures: Punctures,
+		forest: Forest,
+		hour: HourName = 'evening',
+		later = false
+	) {
+		this.#punctures = punctures;
+		this.#hour = hour;
 		this.#forest = forest;
 		const [map, rough, grains, windows, ice] = this.#textures;
 		ice.wrapS = ice.wrapT = RepeatWrapping;
@@ -240,23 +249,38 @@ export class World {
 			paint(new CylinderGeometry(0.022, 0.022, 1.5, 6).translate(0, 0.75, 0), '#96451a'),
 			box([0.052, 0.1, 0.052], [0, 1.32, 0], '#dfe6ee')
 		]);
-		if (game.route)
-			this.#wayside = new Wayside(game.route, covered, {
+		if (region.route)
+			this.#wayside = new Wayside(region.route, covered, {
 				ground: this.#ground,
 				windows: this.#windows,
 				look: (x, z, out, at) => this.#look(x, z, out + HALF, at)
 			});
-		this.#far.material.color.set(HOURS[game.route?.leg ?? 'evening'].haze);
+		this.#far.material.color.set(HOURS[this.#hour].haze);
 		this.group.add(this.#far);
+		this.group.visible = !later;
+		if (!later) this.step(true);
+	}
+	/** The woods are shared, so only the one that shows has its trees in them. */
+	show(shows: boolean) {
+		this.group.visible = shows;
+		if (!shows) return;
 		this.step(true);
+		this.#plant();
+	}
+	#plant() {
+		this.#forest.plant(
+			[...this.#tiles.keys()].map(
+				(key) => this.region.plot(...(key.split('|').map(Number) as [number, number])).trees
+			)
+		);
 	}
 
 	/** Makes what's missing: all of it at once, or one piece per frame. */
 	step(all = false) {
-		const { s, road } = this.#game;
+		const { s, road } = this.region;
 		const nth = Math.floor(s / STRETCH);
 		// Somebody back there may be in the picture's corner.
-		const back = this.#game.punctures.offended ? OFFENDED : BACK;
+		const back = this.#punctures.offended ? OFFENDED : BACK;
 		const [from, to] = [nth - Math.ceil(back / STRETCH), nth + Math.ceil(FAR / STRETCH)];
 		for (const [key, one] of this.#stretches)
 			if (key < from || key > to) this.#drop(this.#stretches, key, one);
@@ -272,11 +296,19 @@ export class World {
 		for (let k = site - 1; k <= site + 1; k++)
 			if (!this.#sites.has(k)) this.#sites.set(k, this.#site(road, k));
 		const wanted = new Set<string>();
-		for (let along = s - BACK; along < s + FAR; along += TILE / 2) {
-			const { x, z } = road.at(along);
+		const around = (x: number, z: number) => {
 			const [i, j] = [Math.floor(x / TILE), Math.floor(z / TILE)];
 			for (let u = -1; u <= 1; u++) for (let v = -1; v <= 1; v++) wanted.add(`${i + u}|${j + v}`);
+		};
+		for (let along = s - BACK; along < s + FAR; along += TILE / 2) {
+			const { x, z } = road.at(along);
+			around(x, z);
 		}
+		// Side roads, once one can see into them.
+		for (const { s: at, x, z, heading, long } of this.region.route?.arms ?? [])
+			if (at > s - BACK && at < s + FAR / 2)
+				for (let far = TILE; far <= long; far += TILE)
+					around(x + Math.sin(heading) * far, z + Math.cos(heading) * far);
 		let changed = false;
 		for (const [key, one] of this.#tiles)
 			if (!wanted.has(key)) {
@@ -290,12 +322,7 @@ export class World {
 			this.#tiles.set(key, this.#tile(i, j));
 			changed = true;
 		}
-		if (changed)
-			this.#forest.plant(
-				[...this.#tiles.keys()].map(
-					(key) => this.#game.plot(...(key.split('|').map(Number) as [number, number])).trees
-				)
-			);
+		if (changed && this.group.visible) this.#plant();
 		const here = road.at(s + 150);
 		this.#far.position.set(here.x, here.y - 16, here.z);
 	}
@@ -312,11 +339,11 @@ export class World {
 	/** The snow's color, and what looks through it. */
 	#look(x: number, z: number, d: number, at: { s: number; d: number }) {
 		const open = Math.max(
-			lane(this.#game.road, at),
+			lane(this.region.road, at),
 			clearing(x, z),
-			smooth(1.5, 1.2, shore(this.#game.road, at))
+			smooth(1.5, 1.2, shore(this.region.road, at))
 		);
-		const wood = forest(x, z) * this.#game.road.thin(x, z) * (1 - 0.8 * open);
+		const wood = forest(x, z) * this.region.road.thin(x, z) * (1 - 0.8 * open);
 		const patch = noise(x, z, 9, 11);
 		const rows = 0.5 + 0.5 * Math.sin(x * 1.3 + noise(x, z, 60, 12) * 8);
 		color.copy(SNOW).lerp(STUBBLE, (1 - wood) * smooth(0.45, 0.95, 0.6 * patch + 0.4 * rows) * 0.7);
@@ -326,7 +353,7 @@ export class World {
 		if (near < 2)
 			color.lerp(GRAVEL, (1 - smooth(0.1, 1.6, near)) * (0.45 + 0.4 * noise(x, z, 1.7, 13)));
 		// Plowed, and driven on.
-		const flat = pocket(this.#game.road, at.s, at.d);
+		const flat = pocket(this.region.road, at.s, at.d);
 		if (flat) color.lerp(GRAVEL, flat * (0.35 + 0.5 * noise(x, z, 2.2, 14)));
 		return color;
 	}
@@ -490,7 +517,7 @@ export class World {
 	}
 	/** Those along the road's edge, on both sides. */
 	#marks(road: Road, k: number, group: Group) {
-		const { route } = this.#game;
+		const { route } = this.region;
 		const start = group.position;
 		const sticks: Matrix4[] = [];
 		for (let s = Math.ceil((k * STRETCH) / 40) * 40; s < (k + 1) * STRETCH; s += 40)
@@ -540,7 +567,7 @@ export class World {
 		return group;
 	}
 	#tile(i: number, j: number): Group {
-		const { road } = this.#game;
+		const { road } = this.region;
 		const group = new Group();
 		const [x0, z0] = [i * TILE, j * TILE];
 		group.position.set(x0, 0, z0);
@@ -559,7 +586,7 @@ export class World {
 				const up = ground(road, x, z, place);
 				const wet = shore(road, place) < 2.4;
 				// The stretches have their own ground, so this one stays below it.
-				const { route } = this.#game;
+				const { route } = this.region;
 				if (route) {
 					// Below all that's paved, and close below what lies beside it.
 					const { y: paved, out, island } = road.deck(place.s, d, x, z);
@@ -611,7 +638,7 @@ export class World {
 		land.userData.own = true;
 		group.add(land);
 
-		const { yards } = this.#game.plot(i, j);
+		const { yards } = this.region.plot(i, j);
 		for (const { kind, x, y, z, turn, half } of yards) {
 			const own = this.#wayside?.building({ kind, x, y, z, turn, half });
 			const home = own ?? new Group();

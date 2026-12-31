@@ -98,13 +98,14 @@ export function pocket(road: Road, s: number, d: number) {
 	const long = smooth(26, 14, Math.abs(s - one.s));
 	return long * smooth(HALF + 5.2, HALF + 3.6, Math.abs(d));
 }
-export function height(road: Road, x: number, z: number, at = road.find(x, z)) {
+/** `high` is how high the one who asks is: in a tunnel, the ground isn't the road above it. */
+export function height(road: Road, x: number, z: number, at = road.find(x, z), high?: number) {
 	const flat = pocket(road, at.s, at.d);
 	if (flat) return mix(land(road, x, z, at), road.at(at.s).y - 0.01, flat);
-	return land(road, x, z, at);
+	return land(road, x, z, at, high);
 }
-function land(road: Road, x: number, z: number, at: { s: number; d: number }) {
-	const { y, out, island } = road.deck(at.s, at.d, x, z);
+function land(road: Road, x: number, z: number, at: { s: number; d: number }, high?: number) {
+	const { y, out, island } = road.deck(at.s, at.d, x, z, high);
 	if (island || out <= 0) return y;
 	const skirt = road.skirt(at.s);
 	const free = smooth(0, skirt, out);
@@ -332,20 +333,21 @@ export function plot(road: Road, i: number, j: number): Plot {
 			const x = left + (u + hash(a, b, 30)) * CELL;
 			const z = back + (v + hash(a, b, 31)) * CELL;
 			const at = road.find(x, z);
-			const far = Math.abs(at.d);
+			const deck = road.deck(at.s, at.d, x, z);
+			// From the nearest road, which may be a side road far from the route.
+			const far = Math.min(Math.abs(at.d), Math.max(deck.out, 0) + HALF);
 			if (far > 135 || at.s < road.grows || road.bare(x, z)) continue;
 			// Behind a lake, there are woods to look at.
 			const deep = far > 95;
 			if (deep && shore(road, at) > 4) continue;
 			if (yards.some((yard) => Math.hypot(yard.x - x, yard.z - z) < yard.half[0] + 5)) continue;
 			const chosen = grows(road, a, b, x, z, far, at);
-			const deck = road.deck(at.s, at.d, x, z);
 			if (deck.island) continue;
 			const near = deck.out + HALF;
 			if (!chosen) continue;
 			const [kind, form, low = 0.8, high = 1.15] = chosen;
 			const soft = !FORMS[kind][form];
-			if (near < (soft ? 6.2 : 8.5) || pocket(road, at.s, far * Math.sign(at.d)) > 0) continue;
+			if (near < (soft ? 6.2 : 8.5) || pocket(road, at.s, at.d) > 0) continue;
 			// Room for whoever stops in a lay-by.
 			if (!soft && far < 11 && pocket(road, at.s, 6 * Math.sign(at.d)) > 0) continue;
 			if (far > 45 && !soft && hash(a, b, 33) < 0.35) continue;
