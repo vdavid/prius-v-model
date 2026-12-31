@@ -29,6 +29,10 @@ Toyota's drawings, manuals, and parts catalog aren't ours to share. We look thin
 
 This project has nothing to do with Toyota. The names are Toyota's, and only say which car it's about.
 
+## Fixes are welcome
+
+Something's wrong, or could be better, like the car's sound in the game? Open an issue or a pull request. You're welcome to fork the repo and change it for that. For anything else, see the license below.
+
 ## License
 
 All rights reserved. This isn't open source: no part of it may be copied or reused without David Veszelovszki's explicit permission, by people or by AI agents. Would you like to work on it together, or remix it? [Reach out to David](https://veszelovszki.com/contact). The terms are in [LICENSE](LICENSE), and what belongs to others is in [CREDITS.md](CREDITS.md).
