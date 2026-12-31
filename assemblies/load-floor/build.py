@@ -38,7 +38,12 @@ THROUGH = [(-134, 134, -315, 660), (-535, -395, -168, -62)]
 
 
 # Where the carpet lies over something: a line in (left, front), how far it bulges to each side of it, and how high. By what lies there in our model.
-BULGES = [([(-135, 930), (-85, 820), (-22, 665), (-22, 540)], 46, 36), ([(-392, -600), (-396, -640), (-402, -720), (-407, -800)], 50, 20)]
+BULGES = [([(-135, 930), (-85, 820), (-22, 665), (-22, 540)], 46, 36)]
+# Under the second row the carpet lies almost as high as the rails, which run in slots of it, as in Toyota UK's photo from the side: their middles, from the car's middle.
+RAILS = (82, 347, 547)
+DECK = size(479, 'measured', 'carpet under the second row: a few mm below the cushions, so that the rails stand out by 18 mm. By the photo from the side, +- 10')
+# Where it steps up to there, in front of the sheet's own step.
+STEP = -364
 
 
 def bulge(x, z):
@@ -60,15 +65,17 @@ FOOT = size(312, 'measured', 'front footwell’s carpet: Toyota’s inside heigh
 def bare_ground(x, z):
     """How high the carpet lies: footwells between the tunnel and the sills, a slope for the feet in front, and a step before the second row."""
     a = abs(x)
-    base = LOW - 2.5 - (LOW - 2.5 - FOOT) * ease((z - 432) / 40) if z > -380 else HIGH - 1 - (HIGH - 1 - LOW) * ease((z + 398) / 24)
-    middle = float(np.interp(z, [-398, -376, 464, 482, 500, 560, 800, 1000], [HIGH - 1, LOW - 2.5, LOW - 2.5, 385, 413, 418, 425, 482]))
+    base = LOW - 2.5 - (LOW - 2.5 - FOOT) * ease((z - 432) / 40) if z > STEP + 24 else DECK - (DECK - LOW) * ease((z - STEP) / 22) - (DECK - HIGH + 1) * ease((-1040 - z) / 40)
+    middle = float(np.interp(z, [STEP, STEP + 22, 464, 482, 500, 560, 800, 1000], [DECK, LOW - 2.5, LOW - 2.5, 385, 413, 418, 425, 482]))
+    if z < STEP:
+        middle = -1e9
     # Up the toe board, softly.
     toe = 0.0 if z < 780 else 166 * ((z - 780) / 220) ** 1.95
     y = base + toe
     if middle > y:
         y += (middle - y) * (1 - ease((a - 212 + 30 * ease((z - 800) / 60)) / 26))
     # The scuff plates hold its edge down at the sills.
-    y -= (11 if z > -380 else 0) * ease((a - 636) / 40)
+    y -= (11 if z > STEP else 0) * ease((a - 636) / 40)
     # Over the battery's fan and its duct, below the right front seat.
     y += 8 * ease((x + 620) / 30) * ease((-330 - x) / 30) * ease((z + 260) / 25) * ease((60 - z) / 25)
     # The accelerator's foot hangs lowest there.
@@ -81,24 +88,36 @@ def ground(x, z):
     return bare_ground(x, z) + bulge(x, z)
 
 
+# Tufts on a molded back with felt under it. Shops that sell molded carpets give 2 to 2.5 kg a square meter, and 12 to 20 mm.
+THICK = size(14, 'guessed', 'carpet with its felt')
+
+
+
+def thick(x, z):
+    """Without its felt over the seats' bolts and over the ducts along the tunnel."""
+    bare = -346 < z < -225 or 405 < z < 475 or (abs(x) < 345 and (z > 400 or -110 < z < 20)) or (x < -128 and -240 < z < -55)
+    return 5.5 if bare else THICK
+
+
 def carpet():
     geo = Geo()
-    xs = sorted({*np.arange(-690, 691, 20).tolist(), *(h * v for h in (1, -1) for v in (212, 222, 228, 234, 240, 246, 256, 652, 676)), *(v for one in THROUGH for v in one[:2])})
-    zs = sorted({*np.arange(-1160, 1001, 24).tolist(), 1000, *np.arange(432, 474, 8).tolist(), *np.arange(-402, -368, 4).tolist(), *np.arange(412, 480, 8).tolist(), *(v for one in THROUGH for v in one[2:])})
+    xs = sorted({*np.arange(-690, 691, 20).tolist(), *(h * v for h in (1, -1) for v in (212, 222, 228, 234, 240, 246, 256, 652, 676)), *(v for one in THROUGH for v in one[:2]), *(h * r + d for h in (1, -1) for r in RAILS for d in (-25, 25))})
+    zs = sorted({*np.arange(-1160, 1001, 24).tolist(), 1000, *np.arange(432, 474, 8).tolist(), *np.arange(STEP - 4, STEP + 30, 4).tolist(), *np.arange(-1084, -1036, 8).tolist(), *np.arange(412, 480, 8).tolist(), *(v for one in THROUGH for v in one[2:])})
     index, verts, faces = {}, [], []
 
     def spot(i, k, low):
         key = (i, k, low)
         if key not in index:
             index[key] = len(verts)
-            verts.append(C(xs[i], ground(xs[i], zs[k]) - 6 * low, zs[k]))
+            verts.append(C(xs[i], ground(xs[i], zs[k]) - thick(xs[i], zs[k]) * low, zs[k]))
         return index[key]
 
+    # Slots: for the seats' rails, and where the cable to the 12 V battery comes out.
     def there(i, k):
         if not (0 <= i < len(xs) - 1 and 0 <= k < len(zs) - 1):
             return False
         x, z = (xs[i] + xs[i + 1]) / 2, (zs[k] + zs[k + 1]) / 2
-        return not any(x0 < x < x1 and z0 < z < z1 for x0, x1, z0, z1 in THROUGH) and not (abs(x) > 555 and z < -1010) and not (abs(x) > 652 and z < -380)
+        return not any(x0 < x < x1 and z0 < z < z1 for x0, x1, z0, z1 in THROUGH) and not (abs(x) > 555 and z < -1010) and not (-540 < x < -470 and z < -985) and not (abs(x) > 652 and z < STEP + 10) and not (z < STEP + 24 and any(abs(abs(x) - r) < 25 for r in RAILS))
 
     for i in range(len(xs) - 1):
         for k in range(len(zs) - 1):
@@ -124,10 +143,12 @@ def carpet():
     node('cabin-carpet', 'load-floor', C(0, LOW, 0), geo)
     # Pads of foam below it make the floor level over ducts and wires, and swallow noise.
     # The right one behind is short: the battery's fan and its duct lie in front of it.
-    for name, x0, x1, z0, z1 in (('front-left', 318, 636, 450, 740), ('front-right', -636, -318, 450, 740), ('rear-left', 318, 636, -350, -190), ('rear-right', -636, -318, -350, -236)):
+    for name, x0, x1, z0, z1 in (('front-left', 345, 636, 450, 772), ('front-right', -636, -345, 450, 772), ('rear-left', 375, 572, -350, -236), ('rear-right', -572, -375, -350, -236)):
         geo = Geo()
-        y = (FOOT if z0 > 0 else LOW) - 21
-        slab(geo, 'foam', rect(x0, x1, z0, z1, 24), 26, frame(C(0, y, 0), C(1, 0, 0), C(0, 0, 1)), bevel=3)
+        # From the sheet up to the carpet.
+        top, low = (FOOT if z0 > 0 else LOW - 3) - THICK - 2, 281 if z0 > 0 else 266
+        y, high = (top + low) / 2, top - low
+        slab(geo, 'foam', rect(x0, x1, z0, z1, 24), high, frame(C(0, top, 0), C(1, 0, 0), C(0, 0, 1)), bevel=3)
         node(f'floor-pad-{name}', 'load-floor', C((x0 + x1) / 2, y, (z0 + z1) / 2), geo)
     # The lid over the number stamped into the floor.
     geo = Geo()
@@ -192,8 +213,9 @@ def boards():
     tube(geo, 'rubber', [C(0, TOP + 0.1, TAIL + 50), C(0, TOP + 0.1, FRONT - 3)], 0.9, step=60, n=6)
     more.has(geo, 'molding', 'ribs')
     moving('deck-board', 'load-floor', (0, TOP - 14, FRONT - 4), geo)
-    # The left one reaches to the wall behind the arch, the right one goes around the 12 V battery's cover.
-    for hand, side, ends in ((1, 'left', [(774, -1878), (744, -1862), (556, -1802)]), (-1, 'right', [(776, -1994), (584, -1945), (572, -1820)])):
+    # Both reach to the wall behind the arch. The 12 V battery stands under the right one.
+    ends = [(774, -1878), (744, -1862), (556, -1802)]
+    for hand, side in ((1, 'left'), (-1, 'right')):
         geo, one = Geo(), Geo()
         flat(one, CARPET, fillet([(482, FRONT - 26), (482, TAIL + 12), (546, TAIL + 12), (552, -2076), (690, -2066), (774, -2044), *ends], [6, 6, 10, 10, 16, 16, 16, 16, 30]), TOP, 14, 3)
         geo.put(one, Matrix.Scale(hand, 4, C(1, 0, 0)))
@@ -239,9 +261,9 @@ def trays():
     more.has(geo, 'molding', 'shape')
     node('deck-tray', 'load-floor', C(0, TOP - 95, -1940), geo)
     geo = Geo()
-    tub(geo, PLASTIC, -640, -470, -2042, -1978, 600, TOP - 24, 12)
+    tub(geo, PLASTIC, -566, -470, -2042, -1978, 600, TOP - 24, 12)
     more.has(geo, 'molding', 'shape', 'ribs')
-    node('deck-side-box', 'load-floor', C(-555, 690, -2010), geo)
+    node('deck-side-box', 'load-floor', C(-518, 690, -2010), geo)
 
 
 def tools():
@@ -312,13 +334,11 @@ def tools():
     node('tire-sealant', 'load-floor', C(-140, n, b), geo)
 
 
-def inner(z, left=False):
+def inner(z):
     """How far from the middle the side trim is at the load floor's height."""
-    line = [(TAIL, 554), (-2078, 562), (-2066, 700), (-2042, WIDEST + 3), (-1998, WIDEST + 3), (-1988, 600), (-1800, 588), (-1760, ARCH + 1), (-1310, ARCH + 1), (-1292, 560), (-1282, 632)]
-    if left:
-        # The arch's box ends in a wall that faces the tailgate, and behind it the room is wide, as in Toyota UK's photo through the tailgate.
-        line = [(TAIL, 554), (-2078, 562), (-2066, 700), (-2042, WIDEST + 3), (-1868, WIDEST + 3), (-1850, 760), (-1792, 548), (-1770, ARCH + 1), (-1310, ARCH + 1), (-1292, 560), (-1282, 632)]
-    # Round where the wall turns around the arch, and sharp where the 12 V battery needs the room.
+    # The arch's box ends in a wall that faces the tailgate, and behind it the room is wide, on both sides, as in two photos through the tailgate.
+    line = [(TAIL, 554), (-2078, 562), (-2066, 700), (-2042, WIDEST + 3), (-1868, WIDEST + 3), (-1850, 760), (-1792, 548), (-1770, ARCH + 1), (-1310, ARCH + 1), (-1292, 560), (-1282, 632)]
+    # Round where the wall turns around the arch.
     soft = 26 * ease((z + 1960) / 60) * ease((-1335 - z) / 30)
     x = np.mean([np.interp(z + d, *zip(*line)) for d in np.linspace(-soft, soft, 15)])
     return min(float(x), wall(TOP, z, 26))
@@ -333,12 +353,14 @@ CUP = (ARCH + 88, -1392)  # the hole for a cup in the shelf over the wheel arch
 
 
 def side_wall(geo, left):
-    """The molded wall over the wheel arch, drawn on the car's left. The right one is another shape: the 12 V battery's pole needs room."""
+    """The molded wall over the wheel arch, drawn on the car's left. `left`: with room for the fuel filler and its lid's cable."""
     zs = sorted({round(float(z), 1) for z in [*sorted({*np.linspace(TAIL, -1755, 56).tolist(), -2078, -2066, -2042, -1990, -1955}), *np.linspace(-1740, -1310, 40), *np.linspace(-1880, -1756, 26), -1301, -1294, -1289, -1285, -1282]})
     rows = []
     for z in zs:
-        x, out = inner(z, left), wall(1000, z, 62)
-        low = HIGH + 22 if z > -1770 else TOP - 18
+        x, out = inner(z), wall(1000, z, 62) - 15 * left * (z > -1780)  # the fuel lid's cable passes behind the left one
+        low = HIGH + 24 if z > -1770 else TOP - 18
+        # On the left its foot makes room for the filler pipe's cover.
+        low += 125 * ease((z + 1710) / 30) * ease((-1530 - z) / 30) * left
         shelf = 915 if z > -1880 else 915 + (-1880 - z) * 0.1
         # At the tailgate's seal it's sharper.
         k = ease((z + 2060) / 60)
@@ -368,7 +390,7 @@ def trims():
     for line in ([(-1520, 720), (-1535, 780), (-1570, 850), (-1590, 885)], [(-1400, 720), (-1395, 750), (-1370, 768), (-1320, 772)]):
         tube(geo, 'rubber', [face(z, y) for z, y in line], 0.9, step=10, n=6)
     for z in (-1360, -1500, -1650):
-        more.clip(geo, 'plastic-white', more.facing(C(inner(z, True) + 24, 850, z), C(1, 0, 0)))
+        more.clip(geo, 'plastic-white', more.facing(C(inner(z) + 24, 850, z), C(1, 0, 0)))
     more.has(geo, 'molding', 'ribs')
     node('deck-trim-left', 'load-floor', C(ARCH, TOP, -1400), geo)
     geo, flat_ = Geo(), Geo()

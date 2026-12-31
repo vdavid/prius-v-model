@@ -8,5 +8,6 @@ Headlining, covers of the pillars and around the rear side windows, sill plates,
 - **The photo from the side** (`private/photos/cabin/lhd-13.jpg`) was fitted with the right rear window's corners. It shows the rear door's handle near z −485, where `assemblies/doors` has it at −311.
 - **What moves**: visors (they flip down, then swing to the side window), grab handles, the box for glasses, lamp lenses, the room lamp's switch, and the mirror on its ball.
 - A visor that swings to the side runs into the front grab handle unless it's flipped down.
+- **The step at the rear doors** has the wave of the real one (`rear_step`), off `cabin/uk-13-big.jpg`, ± 25 mm. Its wall can't stand closer to the seat than x 712, since our floor's rail lies there.
 - **By eye**: all covers' bulges, the visors' outline, the airbags' way behind the lining, and the camera's shape. The cover beside the windshield is two parts here, and one on the car.
 - **Over the photos, with the whole cabin**: `node blender/photos.mjs cabin-trim --draw`.

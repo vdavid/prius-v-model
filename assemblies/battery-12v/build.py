@@ -18,7 +18,9 @@ from bay import LAYOUT, axes, bolts, drum, hose, inside_out, part, pillow, screw
 from kit import Geo, begin, box, circle, fillet, finish, frame, lathe, loft, node, rect, revolve, shrink, size, slab, tube
 
 SIZE = size({'long': 238, 'wide': 129, 'case': 203, 'high': 227}, 'published', 'Yuasa S46B24R. The case\'s height is the usual one of this type')
-PLACE = size((-690, 530, -1830), 'measured', 'the frame\'s battery-12v-center, from Toyota\'s rescue sheet: ± 80, and ± 130 in height')
+# A photo through the tailgate shows the boot the same on both sides, with a level board over this corner. So all of it, with the hood on plus, stands below that board, whose
+# underside is at 699: its foot is on the floor.
+PLACE = size((-638, 451, -1850), 'measured', 'the frame\'s battery-12v-center, from Toyota\'s rescue sheet, ± 80. Its height: between the floor and the board over it, + 0 - 10')
 TURN = size(12, 'measured', 'the rescue sheet has it turned by about 12 degrees')
 _c, _s = math.cos(math.radians(TURN)), math.sin(math.radians(TURN))
 # The frame's places are the car's, and the bay counts from the front axle.
@@ -186,7 +188,7 @@ def positive():
         box(body, 'label-gray', x - 50, x - 24, y - 40 + 11 * k, y - 33 + 11 * k, H + 19, H + 22, 0.6)
     g.put(body, BAT)
     slab(g, 'copper', rect(x - 8, x + 8, y - 40, y - 6, 2), 2, BAT @ I(0, 0, H + 23.8), bevel=0.3)
-    lathe(g, 'steel-zinc-plated', [(4, 25), (4, 40), (3, 41)], BAT @ I(x, y - 30, H), 12)
+    lathe(g, 'steel-zinc-plated', [(4, 25), (4, 36), (3, 37)], BAT @ I(x, y - 30, H), 12)
     return g
 
 
@@ -209,10 +211,10 @@ def cover():
     g = Geo()
     x, y = POST['plus']
     outline = fillet([(x - 56, y - 50), (x + 28, y - 50), (x + 28, W + 24), (x - 18, W + 24), (x - 18, y + 14), (x - 56, y + 14)], 6)
-    pillow(g, 'plastic-black', BAT, outline, H + 14, H + 50, edge=6, draft=1.5, caps=(False, True))
-    g.put(inside_out(pillow(Geo(), 'plastic-black', BAT, shrink(outline, 2), H + 14.5, H + 48, edge=5, draft=1.5, caps=(False, True))), I())
+    pillow(g, 'plastic-black', BAT, outline, H + 14, H + 36, edge=6, draft=1.5, caps=(False, True))
+    g.put(inside_out(pillow(Geo(), 'plastic-black', BAT, shrink(outline, 2), H + 14.5, H + 34, edge=5, draft=1.5, caps=(False, True))), I())
     for w, h in ((9, 2), (2, 9)):
-        slab(g, 'label-red', rect(x - w, x + w, y - 18 - h, y - 18 + h), 0.6, BAT @ I(0, 0, H + 50), bevel=0.1)
+        slab(g, 'label-red', rect(x - w, x + w, y - 18 - h, y - 18 + h), 0.6, BAT @ I(0, 0, H + 36), bevel=0.1)
     return g
 
 
@@ -221,7 +223,7 @@ def vent():
     g = Geo()
     way = BAT.to_3x3()
     a = BAT @ Vector((-L - 6, -W + 26, H - 14))
-    line = [a, a + way @ Vector((-14, 0, 0)), a + way @ Vector((-26, 0, -12)), a + way @ Vector((-30, 6, -46)), a + way @ Vector((-18, 14, -96)), a + way @ Vector((-26, 20, -150)), a + way @ Vector((-30, 22, -206))]
+    line = [a, a + way @ Vector((-14, 0, 0)), a + way @ Vector((-26, 0, -12)), a + way @ Vector((-30, 6, -46)), a + way @ Vector((-18, 14, -96)), a + way @ Vector((-28, 12, -140)), a + way @ Vector((-34, 9, -188))]
     drum(g, 'plastic-black', a + way @ Vector((4, 0, 0)), way @ Vector((-1, 0, 0)), 6, 20, 1.5, 16)
     hose(g, line, 11, 2.4, step=5)
     lathe(g, 'rubber', [(6, -14), (9, -12), (16, -2), (16, 2), (11, 5), (11, 9), (14, 11), (8, 22), (6, 24)], toward(line[-1], (0, -1, 0)), 24)

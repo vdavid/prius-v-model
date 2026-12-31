@@ -404,8 +404,8 @@ def quarter():
 
 def rear_step(s, line):
     """
-    The ribbed step at a rear door, as in the photo from the side: low beside the feet and along the door, then up a slope to the floor under the second row.
-    How wide it is, and its ribs, are by eye.
+    The ribbed step at a rear door, off Toyota UK's photo from the side (cabin/uk-13-big.jpg, brightened): low along the door, high beside the seat, and between them
+    a wall in a wave, which swings from the seat's rail out to the door. In front a raised corner ends it beside the rail. Read with the seat's length as the scale, +- 25.
     """
     zs = [*np.arange(-900, -420, 16), *np.arange(-420, -360, 5), *np.arange(-360, -214, 14), -215]
     inner = size(648, 'guessed', 'rear step: its inner edge, beside the seat’s outer rail')
@@ -421,12 +421,15 @@ def rear_step(s, line):
             x = inner_ + (e[0] + 4 - inner_) * t
             out = e[0] - x
             foot = 368 + 3 * ease((x - 676) / 26)
-            up = ease((-377 - z) / 18) * ease((691 - x) / 10)
+            # The wave: the wall's foot, from the car's middle.
+            wave = float(np.interp(z, [-930, -860, -760, -680, -600, -540, -430, -400, -364], [794, 764, 730, 717, 714, 713, 712, 702, 700]))
+            up = ease((-366 - z) / 14) * ease((wave - x) / 24)
             y = foot + (466 - foot) * up
             # A round lip at the door, over the flange.
             y = max(y, e[1] + 19 - 0.03 * max(0, out - 6) ** 2 - 0.3 * max(0, 4 - out) ** 2)
-            flat = (up > 0.98 and z > -880) or (up < 0.02 and out > 24)
-            if flat and (x - inner) % 21 < 5 and x - inner > 12 and z < -232:
+            # Below, long ribs run along the door. Above, they run askew, as the wave does there.
+            low_, high = up < 0.02 and out > 22 and z < -250 and x > wave + 8, up > 0.98 and -880 < z < -620 and x - inner > 8
+            if (low_ and (e[0] - x) % 17 < 4) or (high and ((x - inner) - 0.55 * (z + 620)) % 30 < 5):
                 y += 1.8
             top.append(C(s * x, y, z))
             low.append(C(s * x, y - 2.6, z))

@@ -48,7 +48,8 @@ def frame_(geo, x, half):
     """What slides: both upper rails, the plates that carry the cushion, and the bars between them."""
     for hand in (-1, 1):
         at = x + hand * (half - 114)
-        box(geo, STEEL, -HZ - 420, -HZ + 40, -(at + 10), -(at - 10), REAR_FLOOR + 19, REAR_FLOOR + 41, 2)
+        # The upper rail: a folded sheet, open below, that rolls in the lower one.
+        loft(geo, STEEL, [[C(at + a, REAR_FLOOR + b, z) for a, b in ((-10, 19), (-10, 41), (10, 41), (10, 19), (7.6, 19), (7.6, 38.6), (-7.6, 38.6), (-7.6, 19))] for z in (HZ + 420, HZ - 40)])
         slab(geo, STEEL, [(-30, -110), (430, -110), (400, -88), (60, -90), (0, -72), (-32, -80)], 3, frame(C(at + hand * 12, HY, HZ), C(0, 0, 1), C(0, 1, 0)))
         plate = x + hand * (half - 6)
         slab(geo, STEEL, fillet([(-34, -100), (46, -100), (40, 10), (22, 30), (-22, 30), (-38, 0)], 12), 4, frame(C(plate, HY, HZ), C(0, 0, 1), C(0, 1, 0)))
@@ -72,7 +73,8 @@ def rails(geo, x, half, short=0):
 
 def covers(geo, x, half, outer):
     """Plastic along both sides. The outer one stands up around the hinges, with a hollow for its lever and one for the button."""
-    high = fillet([(-80, -100), (-84, 20), (-78, 108), (-48, 140), (-6, 138), (22, 96), (44, 34), (110, -28), (250, -46), (360, -74), (452, -70), (470, -90), (446, -117), (-60, -117)], [14, 40, 30, 22, 22, 40, 40, 70, 60, 50, 12, 12, 24, 14], 6)
+    # Its outline is read off Toyota UK's photo from the side, with the cushion's length as the scale.
+    high = fillet([(-84, -100), (-104, 40), (-108, 120), (-78, 152), (-40, 150), (-16, 110), (2, 44), (60, 28), (163, 14), (226, -8), (268, -34), (367, -34), (428, -14), (466, 22), (464, -34), (420, -96), (372, -113), (-60, -113)], [14, 40, 30, 24, 22, 40, 30, 50, 60, 30, 30, 60, 30, 4, 60, 30, 20, 14], 6)
     low = fillet([(-66, -98), (-72, 20), (-62, 90), (-34, 112), (0, 108), (18, 70), (30, 10), (80, -56), (360, -66), (372, -106), (-50, -106)], [12, 40, 26, 18, 18, 30, 30, 40, 10, 10, 10], 6)
     for hand in (-1, 1):
         tall = outer and hand > 0
@@ -82,7 +84,7 @@ def covers(geo, x, half, outer):
         more.body(geo, PLASTIC, side, turn(high if tall else low), 0, 15 if tall else 7, 7 if tall else 3.5, draft=3, steps=5)
         if tall:
             # The lip around the lever's hollow, and the round cap over the hinge.
-            hollow = fillet(turn([(66, -60), (196, -74), (214, -86), (196, -106), (90, -104), (62, -84)]), 10, 5)
+            hollow = fillet(turn([(38, -8), (47, 8), (166, -6), (232, -36), (258, -92), (244, -100), (92, -94), (62, -74)]), 12, 5)
             slab(geo, 'plastic-black', hollow, 1.2, side @ Matrix.Translation((0, 0, 17)), bevel=0.4)
             lathe(geo, PLASTIC, [(22, 16), (22, 18.5), (19, 20), (0.1, 20)], side @ Matrix.Translation((-22, 52 * up, 0)), 28)
 
@@ -131,11 +133,28 @@ def seat(name, x, half, outer):
     covers(geo, x, half, outer)
     more.has(geo, 'clips', 'ribs')
     node(f'{name}-hinge-cover', name, C(x, HY, HZ), geo)
-    # Hoods over the rails' feet, in front and behind.
+    # Hoods over the rails' ends: in front each covers the foot down to the lower floor, as in the photo from the side.
     for k, (hand, y, z) in enumerate(((1, FRONT_FLOOR, HZ + 687 - SHORT * (not outer)), (-1, FRONT_FLOOR, HZ + 687 - SHORT * (not outer)), (1, REAR_FLOOR, HZ - 104), (-1, REAR_FLOOR, HZ - 104)), 1):
         geo = Geo()
-        m = more.facing(C(x + hand * (half - 114), y, z), C(0, 1, 0), C(1, 0, 0))
-        more.body(geo, PLASTIC, m, rect(-27, 27, -24 + 6 * (k < 3 and not outer), 24 - 6 * (k < 3 and not outer), 8, 5), 9 if y == FRONT_FLOOR else 8, 27, 6, draft=8, steps=4)
+        at = x + hand * (half - 114)
+        if k < 3:
+            # From above the rail's end over its edge and down to the carpet, open below.
+            front = z - 62 + 8 * (not outer)
+            deep = -14 if outer else -7
+            way = [(front - (26 if outer else 6), REAR_FLOOR + 47), (front, REAR_FLOOR + 48), (front + 24, REAR_FLOOR + 44), (front + 40, REAR_FLOOR + 30), (front + 58, FRONT_FLOOR + 52), (front + 72, FRONT_FLOOR + 24), (front + (88 if outer else 82), FRONT_FLOOR + (6 if outer else 14))]
+            rows = []
+            for t, (a, b) in enumerate(way):
+                p, q = way[max(0, t - 1)], way[min(len(way) - 1, t + 1)]
+                nz, ny = -(q[1] - p[1]), q[0] - p[0]
+                l = math.hypot(nz, ny)
+                nz, ny = nz / l, ny / l
+                # Its sides reach back to the step's face.
+                inward = lambda d: (b + ny * d, a + nz * d) if t < 3 or d != deep else (min(b + ny * d, REAR_FLOOR + 14), -346 + 0.1 * t)
+                rows.append([C(at + s, *inward(d)) for s, d in ((-28, deep), (-28, -2), (-24, 2.5), (24, 2.5), (28, -2), (28, deep), (25.5, deep), (25.5, -1), (-25.5, -1), (-25.5, deep))])
+            loft(geo, PLASTIC, rows)
+        else:
+            m = more.facing(C(at, y, z), C(0, 1, 0), C(1, 0, 0))
+            more.body(geo, PLASTIC, m, rect(-27, 27, -24, 24, 8, 5), 8, 27, 6, draft=8, steps=4)
         more.has(geo, 'clips', 'ribs')
         node(f'{name}-track-cover-{k}', f'{name}-group', C(x + hand * (half - 114), y + 12, z), geo)
     above = name
@@ -173,7 +192,7 @@ def seat(name, x, half, outer):
         geo = Geo()
         m = more.facing(C(x + half + 18, HY - 84, HZ + 90), C(1, 0, 0), C(0, 0, 1))
         up = 1 if (m.to_3x3() @ Vector((0, 1, 0))).z > 0 else -1
-        paddle = [(-14, -18), (60, -12), (104, 2), (110, 14), (92, 20), (-8, 20)]
+        paddle = [(-46, 78), (-46, 58), (6, 12), (18, 22), (64, 26), (76, 40), (74, 72), (-28, 90)]
         more.body(geo, PLASTIC, m, fillet([Vector((a, b * up)) for a, b in (paddle if up > 0 else paddle[::-1])], 8, 5), 0, 14, 4.5, steps=4)
         more.has(geo, 'bosses')
         moving(f'{name}-side-lever', name, (x + half + 24, HY - 80, HZ + 90), geo)
@@ -184,7 +203,7 @@ def seat(name, x, half, outer):
         more.has(geo, 'bosses')
         moving(f'{name}-fold-button', name, (x + half + 14, HY + 92, HZ - 28), geo)
     geo = Geo()
-    y = REAR_FLOOR + 27
+    y = REAR_FLOOR + 36
     r = half - 149
     bar(geo, STEEL, [C(x - r, y, HZ + 270), C(x - r, y, HZ + 400), C(x - r + 30, y - 6, HZ + 484), C(x + r - 30, y - 6, HZ + 484), C(x + r, y, HZ + 400), C(x + r, y, HZ + 270)], 5.5)
     moving(f'{name}-slide-bar', name, (x, y, HZ + 270), geo)
@@ -204,7 +223,7 @@ def belts():
     geo = Geo()
     guide(geo, over, (-1, 0, 0))
     node('middle-belt-left-guide', 'middle-row', C(*over), geo)
-    at = (666, 1000, -1350)
+    at = (668, 1000, -1354)
     reel('middle-belt-left-reel', 'middle-row', at, (0, 1, 0), (0, 0, 1), wide=53)
     geo = Geo()
     strip(geo, BELT, [(at[0] - 21, 1000, at[2]), (at[0] - 20, 1050, at[2] + 4), (inner(1170, -34), 1170, -1220), (inner(high, 3), high - 3, z - 3), over])

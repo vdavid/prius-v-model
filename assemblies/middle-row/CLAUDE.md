@@ -9,4 +9,5 @@ Three seats, each on its own rails, with belts and buckles. `blender/make.sh mid
 - **Before folding**: headrest at 0, the front seat not too far back, and the middle belt unhooked, as the manual says. Nothing in the data stops you.
 - **Flat, the backs' rear is 725 above the ground**, 12 above the load floor. Photos can't tell better than ± 40.
 - **Between cushion and back is a strip of its own** (`lower_back`): it tilts, and doesn't fold.
+- **The outer side cover, its lever, and the hoods at the rails' front ends** are off Toyota UK's photo from the side (`cabin/uk-13-big.jpg`), brightened, with the cushion's length as the scale, ± 25 mm.
 - **Guesses**: the second hinge, all thicknesses, rails, feet, and both places of the middle belt in the roof.

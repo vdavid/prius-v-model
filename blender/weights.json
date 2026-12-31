@@ -74,6 +74,8 @@
 		{ "match": "battery-12v-cells", "density": 3.3, "most": 200, "why": "Lead plates of 1.5 mm, grid and paste together about 5 g/cm³, and between them 1.2 mm of glass wool full of acid, 1.25" },
 		{ "match": "motor-stator", "by": { "copper": { "density": 4.3 } }, "why": "Our copper is the whole winding with its varnish and gaps. Oak Ridge weighed 4.93 kg of copper in it, 45% of the room it takes here (ornl-2010-prius, PDF p52)" },
 		{ "match": "generator-stator", "by": { "plastic-gray": { "density": 2.4 } }, "why": "A compound full of aluminum oxide, which has 3.95 g/cm³: about half of it" },
+		{ "match": "headlining", "density": 0.22, "most": 8, "why": "Not the soft foam it's drawn with: stiff foam between mats of glass fiber, with cloth on it. Such linings have about 1.1 kg a square meter" },
+		{ "match": [ "deck-board", "deck-side-board-*" ], "density": 0.35, "most": 20, "why": "Carpet on a stiff board, wood fiber or plastic with hollows. It carries 100 kg and more, which carpet alone can't. Its density is by such boards, ± 40%" },
 		{ "match": "brake-tank-cap", "material": "plastic-black" }
 	],
 	"published": [
@@ -145,7 +147,7 @@
 			{ "name": "Glass", "assemblies": [ "glass" ], "parts": [ "front-door-window", "rear-door-window", "front-door-glass", "rear-door-glass" ], "venza": 48.0 },
 			{ "name": "Seats", "assemblies": [ "front-seats", "middle-row", "rear-row" ], "expect": [ 85, 115 ], "why": "Venza: 92.6 with five seats. This car has seven" },
 			{ "name": "Dashboard, console, and computers", "assemblies": [ "dashboard", "console", "computers" ], "venza": 43.4 },
-			{ "name": "Linings, carpets, and load floor", "assemblies": [ "cabin-trim", "load-floor" ], "venza": 69.7, "why": "Trim 65.2, sound and heat 4.5. With pads, airbags at the roof aren't in it" },
+			{ "name": "Linings, carpets, and load floor", "assemblies": [ "cabin-trim", "load-floor" ], "parts": [ "front-door-lining", "rear-door-lining", "front-door-armrest-plate", "rear-door-armrest-plate", "front-door-speaker-grille", "rear-door-speaker-grille", "rear-door-sunshade", "tailgate-lining" ], "venza": 69.7, "why": "Trim 65.2, sound and heat 4.5. With pads, airbags at the roof aren't in it" },
 			{ "name": "Climate", "assemblies": [ "climate-bay", "climate-cabin", "climate-ducts" ], "expect": [ 20, 28 ], "why": "Venza: 15.7 without its compressor and condenser, which weigh 5.6 and 2.5 here" },
 			{ "name": "Suspension, steering, subframe, rear axle, and drive shafts", "assemblies": [ "steering-and-suspension" ], "venza": 186, "why": "Venza: 24.2 steering, 43.7 subframes, 32.9 front, 23.6 rear, 42.9 struts, and 18.7 half shafts" },
 			{ "name": "Wheels, tires, and brakes", "assemblies": [ "brakes-and-wheels", "floor-cable", "pedals", "brake-lines" ], "expect": [ 155, 190 ], "why": "Wheels and tires are published for this car: 74. Venza's brakes: 86.7" },

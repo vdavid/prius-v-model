@@ -3756,7 +3756,7 @@
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
               "limits": {
                 "min": 0,
-                "max": 533.03,
+                "max": 533.05,
                 "unit": "mm",
                 "source": "reasoning",
                 "basis": "estimated",
@@ -3840,7 +3840,7 @@
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
               "limits": {
                 "min": 0,
-                "max": 533.03,
+                "max": 533.05,
                 "unit": "mm",
                 "source": "reasoning",
                 "basis": "estimated",
@@ -5234,7 +5234,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["58511", "58512J"],
           "nodes": ["floor-pad-front-left", "floor-pad-front-right"],
-          "place": {"basis": "unknown"},
+          "place": {"basis": "neighbor", "to": "cabin-carpet", "why": "It fills the room between the floor’s sheet and the carpet"},
           "accuracy": "rough",
           "missing": ["Its outline. The catalog’s drawing has steps and holes"]
         },
@@ -5247,7 +5247,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["58514G", "58515F"],
           "nodes": ["floor-pad-rear-left", "floor-pad-rear-right"],
-          "place": {"basis": "unknown"},
+          "place": {"basis": "neighbor", "to": "cabin-carpet", "why": "It fills the room between the floor’s sheet and the carpet"},
           "accuracy": "rough",
           "missing": ["Its outline"]
         },

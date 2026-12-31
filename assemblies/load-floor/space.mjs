@@ -122,7 +122,7 @@ export function fits({ low, high }, length, width, height, opening = true) {
 	return best;
 }
 
-/** The free sizes of a pose, in mm. Length and width at the floor, where Toyota measures. `volume`: to the roof, as if poured in from above. */
+/** The free sizes of a pose, in mm. Length and width at the floor, where Toyota measures. `volume`: to the roof, wherever a block of one liter gets in. */
 export function sizes({ low, high, wall }) {
 	const column = (x) => Math.floor((x - X0) / STEP);
 	const middle = column(0);
@@ -131,11 +131,22 @@ export function sizes({ low, high, wall }) {
 	const length = Math.min(long(column(-250)), long(column(250)));
 	const rows = Array.from({ length: Math.floor(length / STEP) }, (_, z) => z);
 	const tall = rows.map((z) => high[cell(middle, z)] - Math.max(FLOOR, low[cell(middle, z)]));
-	let volume = 0;
-	for (const z of rows) for (let x = 0; x < ACROSS; x++) {
-		const [floor, roof] = [Math.max(FLOOR, low[cell(x, z)]), high[cell(x, z)]];
-		if (low[cell(x, z)] > -Infinity && roof < Infinity && roof > floor) volume += (roof - floor) * STEP * STEP;
+	// Toyota fills in blocks of one liter, 200 x 100 x 50, so a corner that no block's smallest side gets into doesn't count. For each cell: the lowest floor and
+	// the highest roof that a side of 100 x 50 finds, either way around, wherever it still covers the cell. Still more than real blocks, which also leave gaps.
+	const [floors, roofs] = [new Float32Array(ACROSS * ALONG).fill(Infinity), new Float32Array(ACROSS * ALONG).fill(-Infinity)];
+	for (const [w, l] of [[10, 5], [5, 10]]) for (let z = 0; z + l <= rows.length; z++) for (let x = 0; x + w <= ACROSS; x++) {
+		let [floor, roof] = [FLOOR, Infinity];
+		for (let j = z; j < z + l && floor < roof; j++) for (let i = x; i < x + w; i++) {
+			const k = cell(i, j);
+			if (low[k] === -Infinity || high[k] === Infinity) roof = -Infinity;
+			floor = Math.max(floor, low[k]);
+			roof = Math.min(roof, high[k]);
+		}
+		if (roof - floor < 50) continue;
+		for (let j = z; j < z + l; j++) for (let i = x; i < x + w; i++) [floors[cell(i, j)], roofs[cell(i, j)]] = [Math.min(floors[cell(i, j)], floor), Math.max(roofs[cell(i, j)], roof)];
 	}
+	let volume = 0;
+	for (let k = 0; k < floors.length; k++) if (roofs[k] > floors[k]) volume += (roofs[k] - floors[k]) * STEP * STEP;
 	// Behind the arches is the wide part. In front of them, only doors are left.
 	return { length, between: wide(Math.floor((-1500 - Z0) / STEP)), widest: Math.max(...rows.filter((z) => z * STEP < 330).map(wide)), height: Math.max(...tall), volume: volume / 1e6 };
 }

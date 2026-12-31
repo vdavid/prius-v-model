@@ -2378,14 +2378,14 @@
         [88.84, 100.31],
         [133.26, 132.35],
         [177.68, 155.66],
-        [222.1, 169.87],
-        [266.52, 174.64],
-        [310.94, 169.87],
-        [355.36, 155.66],
-        [399.78, 132.35],
-        [444.2, 100.31],
-        [488.62, 59.23],
-        [533.03, 0]
+        [222.11, 169.87],
+        [266.53, 174.64],
+        [310.95, 169.87],
+        [355.37, 155.66],
+        [399.79, 132.35],
+        [444.21, 100.31],
+        [488.63, 59.23],
+        [533.05, 0]
       ],
       "source": "reasoning",
       "basis": "estimated",
@@ -2405,14 +2405,14 @@
         [88.84, 2.43],
         [133.26, 5.14],
         [177.68, 8.52],
-        [222.1, 12.36],
-        [266.52, 16.43],
-        [310.94, 20.5],
-        [355.36, 24.35],
-        [399.78, 27.73],
-        [444.2, 30.43],
-        [488.62, 32.22],
-        [533.03, 32.87]
+        [222.11, 12.36],
+        [266.53, 16.43],
+        [310.95, 20.5],
+        [355.37, 24.35],
+        [399.79, 27.73],
+        [444.21, 30.43],
+        [488.63, 32.22],
+        [533.05, 32.87]
       ],
       "source": "reasoning",
       "basis": "estimated",
@@ -2425,7 +2425,7 @@
     "why": "Its upper end turns a bit, so that it lies in front of the backrest",
     "input": "middle-belt-left-pull",
     "output": "middle-belt-left-chest-turn",
-    "points": {"value": [[0, 0], [533.03, 26]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
+    "points": {"value": [[0, 0], [533.05, 26]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
   },
   {
     "id": "middle-belt-left-upper-by-pull",
@@ -2433,7 +2433,7 @@
     "why": "The belt turns flat onto the chest",
     "input": "middle-belt-left-pull",
     "output": "middle-belt-left-upper-turn",
-    "points": {"value": [[0, 0], [533.03, 55]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
+    "points": {"value": [[0, 0], [533.05, 55]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
   },
   {
     "id": "middle-belt-left-lower-by-pull",
@@ -2441,7 +2441,7 @@
     "why": "The belt turns flat onto the chest",
     "input": "middle-belt-left-pull",
     "output": "middle-belt-left-lower-turn",
-    "points": {"value": [[0, 0], [533.03, 88]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
+    "points": {"value": [[0, 0], [533.05, 88]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
   },
   {
     "id": "middle-belt-left-lap-by-pull",
@@ -2449,7 +2449,7 @@
     "why": "One end of the lap belt turns, so that its middle rises over the thighs",
     "input": "middle-belt-left-pull",
     "output": "middle-belt-left-lap-turn",
-    "points": {"value": [[0, 0], [533.03, 96]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
+    "points": {"value": [[0, 0], [533.05, 96]], "source": "reasoning", "basis": "estimated", "why": "Worked out by blender/seats.py from where the belt’s ends are"}
   },
   {
     "id": "middle-belt-left-spool-by-pull",
@@ -2462,16 +2462,16 @@
         [0, 0],
         [44.42, 6],
         [88.84, 75.1],
-        [133.26, 176.2],
+        [133.26, 176.1],
         [177.68, 292.1],
-        [222.1, 411.4],
-        [266.52, 527],
-        [310.94, 636],
-        [355.36, 738.6],
-        [399.78, 837.8],
-        [444.2, 938.5],
-        [488.62, 1045.9],
-        [533.03, 1160]
+        [222.11, 411.4],
+        [266.53, 527],
+        [310.95, 635.9],
+        [355.37, 738.5],
+        [399.79, 837.8],
+        [444.21, 938.5],
+        [488.63, 1045.8],
+        [533.05, 1160]
       ],
       "source": "reasoning",
       "basis": "estimated",
@@ -3306,7 +3306,7 @@
     "inputs": ["middle-belt-left-pull", "middle-seat-left-slide"],
     "output": "middle-belt-left-ride-slide-slide",
     "points": {
-      "value": {"a": [0, 533.03], "b": [-30, 150], "out": [[0, 0], [-30, 150]]},
+      "value": {"a": [0, 533.05], "b": [-30, 150], "out": [[0, 0], [-30, 150]]},
       "source": "reasoning",
       "basis": "estimated",
       "why": "Worked out by blender/seats.py: the seat’s own way, times how far the belt is pulled"
@@ -3319,7 +3319,7 @@
     "inputs": ["middle-belt-right-pull", "middle-seat-right-slide"],
     "output": "middle-belt-right-ride-slide-slide",
     "points": {
-      "value": {"a": [0, 533.03], "b": [-30, 150], "out": [[0, 0], [-30, 150]]},
+      "value": {"a": [0, 533.05], "b": [-30, 150], "out": [[0, 0], [-30, 150]]},
       "source": "reasoning",
       "basis": "estimated",
       "why": "Worked out by blender/seats.py: the seat’s own way, times how far the belt is pulled"

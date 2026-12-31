@@ -22,7 +22,7 @@ X, HALF = T['x'] + 3, 232
 UP = Back((HY, HZ), T['lean'])
 # How far the back's rear lies behind its hinge, so that it ends at the load floor when it's flat.
 BEHIND = T['top'] - HY
-BASE = 454  # the body's floor under this row, and a bit
+BASE = 456  # the body's floor under this row, and a bit
 ARM = HALF - 42
 MEANT = [('look-third-seat-left-arm', 'look-third-seat-left-cushion'), ('look-third-seat-right-arm', 'look-third-seat-right-cushion'), ('third-seat-left-headrest-support', 'look-third-seat-left-back'), ('third-seat-right-headrest-support', 'look-third-seat-right-back'), ('look-third-headrest', 'third-seat'), ('look-third-buckle', 'look-third-buckle'), ('look-third-belt', 'look-third-buckle'), ('third-belt-left-low', 'look-third-seat-left-cushion'), ('third-belt-right-low', 'look-third-seat-right-cushion'), ('look-third-seat-left-arm', 'third-seat-base'), ('look-third-seat-right-arm', 'third-seat-base'), ('look-third-headrest', 'look-third-seat'), ('third-belt', 'third-belt'), ('third-seat-base', 'third-seat-bolt'), ('look-third-seat-left-back', 'look-third-seat-left-lever'), ('look-third-seat-right-back', 'look-third-seat-right-lever')]
 
@@ -65,14 +65,14 @@ def cushion(geo):
 def base(geo):
     """The frame on the floor that carries both seats."""
     for x in (-X - ARM, -X + ARM - 10, X - ARM + 10, X + ARM):
-        loft(geo, STEEL, [[C(x + a, b, z) for a, b in ((-20, BASE), (-20, BASE + 14), (20, BASE + 14), (20, BASE), (18, BASE), (18, BASE + 12), (-18, BASE + 12), (-18, BASE))] for z in (HZ - 60, FOOT[1] + 46)])
+        loft(geo, STEEL, [[C(x + a, b, z) for a, b in ((-20, BASE), (-20, BASE + 14), (20, BASE + 14), (20, BASE), (18, BASE), (18, BASE + 12), (-18, BASE + 12), (-18, BASE))] for z in (HZ - 22, FOOT[1] + 46)])
     for z in (HZ + 20, FOOT[1] - 30):
         bar(geo, STEEL, [C(-X - ARM, BASE + 8, z), C(0, BASE + 8, z), C(X + ARM, BASE + 8, z)], 7)
     for side in (-1, 1):
         for hand in (-1, 1):
             # Up to the back's hinge, beside it, and to the arm's foot.
-            x = side * X + hand * (HALF - 6 if side * hand > 0 else HALF - 14)
-            slab(geo, STEEL, fillet([(HZ - 40, BASE + 8), (HZ + 46, BASE + 8), (HZ + 24, HY + 16), (HZ - 20, HY + 16)], [4, 4, 20, 20]), 4, frame(C(x, 0, 0), C(0, 0, 1), C(0, 1, 0)))
+            x = side * X + hand * (HALF - 22 if side * hand > 0 else HALF - 14)
+            slab(geo, STEEL, fillet([(HZ + 18, BASE + 8), (HZ + 46, BASE + 8), (HZ + 14, HY + 4), (HZ - 14, HY + 4)], [4, 4, 20, 20]), 4, frame(C(x, 0, 0), C(0, 0, 1), C(0, 1, 0)))
             x = side * X + hand * (ARM - 6)
             slab(geo, STEEL, fillet([(FOOT[1] - 26, BASE + 8), (FOOT[1] + 26, BASE + 8), (FOOT[1] + 13, FOOT[0] + 12), (FOOT[1] - 13, FOOT[0] + 12)], [3, 3, 11, 11]), 4, frame(C(x, 0, 0), C(0, 0, 1), C(0, 1, 0)))
 
@@ -108,7 +108,8 @@ def seat():
     geo = Geo()
     m = more.facing(C(X + HALF + 4, HY, HZ), C(1, 0, 0), C(0, 0, 1))
     up = 1 if (m.to_3x3() @ Vector((0, 1, 0))).z > 0 else -1
-    outline = [(-52, -150), (-58, 20), (-40, 58), (0, 72), (40, 58), (54, 10), (60, -150)]
+    # It ends above the fuel filler's pipe, which passes below it.
+    outline = [(-52, -42), (-58, 20), (-40, 58), (0, 72), (40, 58), (54, 10), (58, -42)]
     more.body(geo, PLASTIC, m, fillet([Vector((a, b * up)) for a, b in (outline if up < 0 else outline[::-1])], [8, 30, 30, 40, 30, 30, 8], 6), 0, 10, 5, draft=3, steps=4)
     lathe(geo, PLASTIC, [(20, 9), (20, 11.5), (17, 13), (0.1, 13)], m, 28)
     more.has(geo, 'clips', 'ribs')
@@ -152,7 +153,7 @@ def build():
     geo = Geo()
     base(geo)
     node('third-seat-base', 'rear-row', C(0, BASE, HZ), geo)
-    bolts('third-seat-bolt', 'rear-row', [(side * (X + hand * ARM), BASE + 16, z) for side in (1, -1) for hand in (1,) for z in (FOOT[1] + 34, HZ - 48)] + [(0 + side * (X - ARM + 10), BASE + 16, FOOT[1] + 34) for side in (1, -1)])
+    bolts('third-seat-bolt', 'rear-row', [(side * (X + hand * ARM), BASE + 16, z) for side in (1, -1) for hand in (1,) for z in (FOOT[1] + 34, HZ + 4)] + [(0 + side * (X - ARM + 10), BASE + 16, FOOT[1] + 34) for side in (1, -1)])
     seat()
     belts()
     mirrored('rear-row-mirror', bpy.data.objects['third-seat-left-group'], ('left', 'right'), 'rear-row')

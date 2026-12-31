@@ -4,22 +4,22 @@ Made by `node blender/weigh.mjs`, never by hand. Volume times density for what i
 
 ## The car
 
-- As drawn: **1260 kg**. The real one: 1,495 to 1,565 kg.
-- Best guess of what's modeled: **1296 kg, 85% of the car**. For that, parts have their published weight if there is one, what's drawn solid gets the usual wall of its material, and fluids are in. The rest isn't modeled, or its walls are thicker in the real car.
-- 232 kg of what's drawn are open sheets, whose wall we chose: ± 30%.
+- As drawn: **1258 kg**. The real one: 1,495 to 1,565 kg.
+- Best guess of what's modeled: **1300 kg, 85% of the car**. For that, parts have their published weight if there is one, what's drawn solid gets the usual wall of its material, and fluids are in. The rest isn't modeled, or its walls are thicker in the real car.
+- 231 kg of what's drawn are open sheets, whose wall we chose: ± 30%.
 
 ## The budget
 
 By system: published, computed, and what it should weigh. What each system of a 2010 Toyota Venza weighs (1,711 kg, taken apart by FEV for the EPA; the table is in inl-14-33863, p71 to 73, the bare body in lotus-venza-slides, p49). `like` scales it to this car: 0.88, as both cars' weights without their drives, unless `expect` has something better, in kg.
 
-- Bare body: frame, floor, roof, and sides: **176 kg**, of which 0.00 published and 176 computed. Should be 296 to 377. **Missing: about 160 kg**. This car's own frame parts by number, where the dealer says a weight, are 200 kg or so in 136 numbers, and that's without its floor pans, rear rails, sills, and quarter panels: front rails with their reinforcements 35, rails under the floor 13, wall to the engine 13, radiator support 16, center pillars 7, front pillars 7, inner quarter panels 14, inner roof sides 9, wheel houses 5, and cross members and roof bows 19. **Ours has one inner sheet and one reinforcement at most, where the real one has two or three**, and lacks gussets, torque boxes, and the cross members at the rear axle
-- Linings, carpets, and load floor: **25 kg**, of which 0.00 published and 25 computed. Should be 54 to 69. **Missing: about 36 kg**. Trim 65.2, sound and heat 4.5. With pads, airbags at the roof aren't in it
+- Bare body: frame, floor, roof, and sides: **178 kg**, of which 0.00 published and 178 computed. Should be 296 to 377. **Missing: about 158 kg**. This car's own frame parts by number, where the dealer says a weight, are 200 kg or so in 136 numbers, and that's without its floor pans, rear rails, sills, and quarter panels: front rails with their reinforcements 35, rails under the floor 13, wall to the engine 13, radiator support 16, center pillars 7, front pillars 7, inner quarter panels 14, inner roof sides 9, wheel houses 5, and cross members and roof bows 19. **Ours has one inner sheet and one reinforcement at most, where the real one has two or three**, and lacks gussets, torque boxes, and the cross members at the rear axle
+- Linings, carpets, and load floor: **39 kg**, of which 0.00 published and 39 computed. Should be 54 to 69. **Missing: about 23 kg**. Trim 65.2, sound and heat 4.5. With pads, airbags at the roof aren't in it
 - 12 V battery, wires, lamps, wipers, and small things: **53 kg**, of which 20 published and 34 computed. Should be 55 to 75. **Missing: about 12 kg**. Battery 13, wires 24, lamps 10, wipers and washers 6 in a Venza, steering wheel 3, and the brake booster
 - Dashboard, console, and computers: **31 kg**, of which 6.2 published and 24 computed. Should be 34 to 43. **Missing: about 7.7 kg**
-- Hood, fenders, doors, and tailgate, without glass and linings: **136 kg**, of which 16 published and 120 computed. Should be 121 to 154, fits. Venza: 143 with fenders and hinges, 8.2 for seals, and 4.9 for locks and handles. This hood is aluminum
+- Hood, fenders, doors, and tailgate, without glass and linings: **126 kg**, of which 16 published and 110 computed. Should be 121 to 154, fits. Venza: 143 with fenders and hinges, 8.2 for seals, and 4.9 for locks and handles. This hood is aluminum
 - Bumper beams, brackets, and seals outside: **27 kg**, of which 4.6 published and 22 computed. Should be 24 to 31, fits. Bumpers 17.9, trim outside 13.4
 - Glass: **42 kg**, of which 2.4 published and 39 computed. Should be 37 to 47, fits
-- Seats: **99 kg**, of which 0.00 published and 99 computed. Should be 85 to 115, fits. Venza: 92.6 with five seats. This car has seven
+- Seats: **98 kg**, of which 0.00 published and 98 computed. Should be 85 to 115, fits. Venza: 92.6 with five seats. This car has seven
 - Climate: **23 kg**, of which 11 published and 12 computed. Should be 20 to 28, fits. Venza: 15.7 without its compressor and condenser, which weigh 5.6 and 2.5 here
 - Suspension, steering, subframe, rear axle, and drive shafts: **156 kg**, of which 106 published and 50 computed. Should be 144 to 183, fits. Venza: 24.2 steering, 43.7 subframes, 32.9 front, 23.6 rear, 42.9 struts, and 18.7 half shafts
 - Wheels, tires, and brakes: **163 kg**, of which 127 published and 36 computed. Should be 155 to 190, fits. Wheels and tires are published for this car: 74. Venza's brakes: 86.7
@@ -32,18 +32,17 @@ By system: published, computed, and what it should weigh. What each system of a 
 - Covers below: **5.5 kg**, of which 2.9 published and 2.7 computed. Should be 4.5 to 7.0, fits. By number, with their boxes: the engine's 1.9 for the American car's, the front floor covers 0.6 and 1.4, those of a later Prius 0.9 and 1.0, and the subframe's 0.3
 - Fluids: **50 kg**, of which 50 published and 0.00 computed. Should be 49 to 52, fits. Fuel, coolants, and oils, by their volumes
 
-Together 1296 kg, where the systems should have 1352 to 1703, and the car 1,495 to 1,565.
+Together 1300 kg, where the systems should have 1352 to 1703, and the car 1,495 to 1,565.
 
 ## What to repair first
 
 By how much of the car it is. Never by tuning a wall or a density: find the room, the wall, the material, or the size that is wrong. Details on each are further below.
 
-1. **Bare body: frame, floor, roof, and sides**: **-160 kg**. The whole system has 176 kg, and should have 296 to 377
-1. **Linings, carpets, and load floor**: **-36 kg**. The whole system has 25 kg, and should have 54 to 69
+1. **Bare body: frame, floor, roof, and sides**: **-158 kg**. The whole system has 178 kg, and should have 296 to 377
+1. **Linings, carpets, and load floor**: **-23 kg**. The whole system has 39 kg, and should have 54 to 69
 1. **12 V battery, wires, lamps, wipers, and small things**: **-12 kg**. The whole system has 53 kg, and should have 55 to 75
 1. `cylinder-block`: **+9.2 kg**. 22 kg, about 13 with a usual wall. Drawn solid (engine-core). No published weight
 1. **Dashboard, console, and computers**: **-7.7 kg**. The whole system has 31 kg, and should have 34 to 43
-1. `middle-seat`: **+4.1 kg**. 6.7 kg (each of 2), about 4.7 with a usual wall. Drawn solid (middle-row). No published weight
 1. `front-lower-panel`: **-3.0 kg**. 2.8 kg, should be 5.8. Likely something inside isn't drawn, or its size
 1. `wheel-cover`: **-2.7 kg**. 0.77 kg (each of 4), should be 1.4. Likely something inside isn't drawn, or its size
 1. `rear-damper`: **-2.5 kg**. 1.5 kg (each of 2), should be 2.8. Likely something inside isn't drawn, or its size
@@ -54,7 +53,6 @@ By how much of the car it is. Never by tuning a wall or a density: find the room
 1. `front-seat-left-cushion`: **+2.2 kg**. 6.8 kg, about 4.5 with a usual wall. Drawn solid (front-seats). No published weight
 1. `front-seat-right-cushion`: **+2.2 kg**. 6.8 kg, about 4.5 with a usual wall. Drawn solid (front-seats). No published weight
 1. `rear-hub`: **-2.1 kg**. 2.1 kg (each of 2), should be 3.3. Likely something inside isn't drawn, or its size
-1. `middle-seat-center`: **+2.1 kg**. 6.6 kg, about 4.5 with a usual wall. Drawn solid (middle-row). No published weight
 1. `front-pipe`: **+2.0 kg**. 7.7 kg, should be 5.6. Likely its size, its material, or a room inside that we fill
 1. `crankcase-lower`: **+1.7 kg**. 8.1 kg, should be 6.4. Likely drawn solid
 1. `roof-spoiler`: **-1.7 kg**. 1.2 kg, should be 3.0. Likely its wall, or sheets behind it that aren't drawn
@@ -98,13 +96,14 @@ By how much of the car it is. Never by tuning a wall or a density: find the room
 1. `front-stabilizer-link`: **-0.62 kg**. 0.31 kg (each of 2), should be 0.63. Likely something inside isn't drawn, or its size
 1. `engine-mount-rear`: **-0.58 kg**. 0.92 kg, should be 1.5. Likely something inside isn't drawn, or its size
 1. `water-pump`: **+0.57 kg**. 2.3 kg, should be 1.7. Likely drawn solid
+1. `glove-door-lower`: **-0.57 kg**. 0.84 kg, should be 1.4. Likely something inside isn't drawn, or its size
+1. `wiper-motor`: **-0.56 kg**. 0.98 kg, should be 1.5. Likely something inside isn't drawn, or its size
 
 By assembly, as drawn and as our best guess, in kg:
 
 - `fluids`: 0.00, 50
 - `transaxle`: 75, 89
 - `engine-core`: 95, 83
-- `middle-row`: 58, 49
 - `steering-and-suspension`: 148, 156
 - `front-seats`: 42, 34
 - `hybrid-battery`: 39, 33
@@ -113,18 +112,19 @@ By assembly, as drawn and as our best guess, in kg:
 - `inverter`: 19, 15
 - `exhaust`: 21, 17
 - `doors`: 69, 65
+- `middle-row`: 52, 49
 - `spark-plug-area`: 17, 15
 - `intake`: 7.4, 9.6
 - `climate-bay`: 9.6, 12
 - `outside-fittings`: 22, 24
 - `glass`: 40, 42
-- `load-floor`: 18, 17
-- `cabin-trim`: 9.4, 8.3
+- `load-floor`: 20, 18
+- `cabin-trim`: 11, 10
 - `climate-cabin`: 7.4, 8.3
 - `under-covers`: 4.8, 5.5
 - `brakes-and-wheels`: 148, 147
-- `rear-row`: 16, 16
 - `battery-12v`: 14, 14
+- `rear-row`: 15, 15
 - `pedals`: 4.3, 4.0
 - `climate-ducts`: 3.7, 3.4
 - `brake-lines`: 8.4, 8.1
@@ -137,7 +137,7 @@ By assembly, as drawn and as our best guess, in kg:
 - `cooling`: 16, 16
 - `wiring`: 18, 18
 - `rear-wiper`: 1.4, 1.3
-- `floor-cable`: 3.5, 3.4
+- `floor-cable`: 3.6, 3.5
 - `bay-electrics-and-fluids`: 14, 14
 - `fuel`: 13, 13
 - `engine-outside`: 2.0, 2.0
@@ -145,7 +145,7 @@ By assembly, as drawn and as our best guess, in kg:
 - `oil`: 1.5, 1.4
 - `washer-lines`: 0.37, 0.37
 - `battery-cooling`: 1.3, 1.3
-- `body-shell`: 151, 151
+- `body-shell`: 153, 153
 - `door-labels`: 0.00, 0.00
 - `door-mirrors`: 2.2, 2.2
 - `lamps`: 4.4, 4.4
@@ -256,8 +256,8 @@ More than 2.5 times. A shop is plainly wrong now and then, so these prove nothin
 - `dash-brace-cowl`: 0.03 kg, published 1.3 (toyotapartsdeal, 55343-47030)
 - `glove-box-upper`: 0.25 kg, published 1.4 (toyotapartsdeal, 55440-47020-C0)
 - `front-air-frame`: 0.48 kg, published 1.6 (toyotapartsdeal, 53113-47060)
+- `deck-side-box`: 0.07 kg, published 1.1 (toyotapartsdeal, 64995-47010)
 - `parking-brake-pedal-bracket`: 0.65 kg, published 1.6 (toyotapartsdeal, 46200-47120)
-- `deck-side-box`: 0.12 kg, published 1.1 (toyotapartsdeal, 64995-47010)
 - `air-hose-elbow`: 0.13 kg, published 1.0 (toyotapartsdeal, 17881-37120)
 - `parking-brake-cable-rear-right`: 0.16 kg, published 1.0 (toyotapartsdeal, 46420-47090)
 - `towing-eyelet`: 0.12 kg, published 1.0 (toyotapartsdeal, 51961-47020)
@@ -321,7 +321,7 @@ More than 2.5 times. A shop is plainly wrong now and then, so these prove nothin
 - `front-crossmember`: 8.5 kg, published 8.9 (toyotapartsdeal, 57104-47020)
 - `rear-wiper-motor`: 1.2 kg, published 1.1 (toyotapartsdeal, 85130-47080)
 
-## Drawn solid: 54 parts
+## Drawn solid: 51 parts
 
 Closed bodies with a wall that nobody makes of that material. In brackets: what it would weigh with the usual wall. Some are blocks on purpose, since nobody opens them (motors, computers). Those need a comment and no change.
 
@@ -334,9 +334,6 @@ Closed bodies with a wall that nobody makes of that material. In brackets: what 
 - `compressor` (climate-bay): 4.6 kg (2.1), 13 mm thick on average, aluminum-cast
 - `front-seat-left-cushion` (front-seats): 6.8 kg (4.5), 58 mm thick on average, leather-black
 - `front-seat-right-cushion` (front-seats): 6.8 kg (4.5), 58 mm thick on average, leather-black
-- `middle-seat-right` (middle-row): 6.7 kg (4.7), 56 mm thick on average, paint-black
-- `middle-seat-left` (middle-row): 6.7 kg (4.7), 56 mm thick on average, paint-black
-- `middle-seat-center` (middle-row): 6.6 kg (4.5), 51 mm thick on average, paint-black
 - `water-pump` (cooling): 2.3 kg (0.65), 23 mm thick on average, aluminum-cast. Also above
 - `radiator-fan-motor-2` (cooling): 1.5 kg (0.16), 14 mm thick on average, steel-galvanized. Also above
 - `radiator-fan-motor-1` (cooling): 1.5 kg (0.16), 14 mm thick on average, steel-galvanized. Also above

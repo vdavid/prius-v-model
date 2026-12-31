@@ -25,7 +25,7 @@ test('the headlining leaves the published heights', () => {
 });
 
 test('and the published volumes, within a sixth', () => {
-	// Toyota counts blocks of one liter, which leave corners empty. Ours is poured in, so the small space comes out bigger.
+	// Toyota counts blocks of one liter, which also leave gaps between them. So the small space comes out bigger.
 	for (const [free, liters] of [[seven, 232], [five, 784], [two, 1750]]) near(sizes(free).volume, liters, liters / 6, 'liters');
 });
 

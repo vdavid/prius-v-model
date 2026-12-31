@@ -9,5 +9,6 @@ In the boot, behind the right rear wheel: battery, tray, hold-down bracket, both
 
 - **The battery's size is published**, 238 x 129 x 227 mm. Its posts are thin ones (T3) by a shop's data for this battery. Another page on it says T1.
 - **The lookup by chassis number names another number**, 28800-37092, for which nobody publishes sizes.
-- **Its place comes from Toyota's rescue sheet**, where it's a symbol: ± 80, and ± 130 in height. Which way around it stands is a guess.
+- **Its place comes from Toyota's rescue sheet**, where it's a symbol: ± 80. **Its height is settled**: a photo through the tailgate (`load-floor/de-boot.jpg`) shows a level board over this corner, as on the left, so the battery and the hood on plus fit between the floor (y 441 to 456) and that board's underside (699). That leaves 10 mm. Which way around it stands is a guess.
+- **The plug of its gas hose goes through the floor**, 5 mm into the sheet, whose hole isn't cut there yet.
 - **All the rest is by eye** from the drawings, built around the battery's size.
