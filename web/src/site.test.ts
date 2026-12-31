@@ -9,6 +9,7 @@ import { assemblies, root } from '../prepare/repo.ts';
 import { LAYERS, ORDER } from './car/layers';
 import { Motion, type Joint } from './car/motion';
 import { WHEEL_RPM } from './car/rpm';
+import { speedOf } from './course/generator/gears';
 import type { Manifest, PartFacts, Progress } from './facts';
 import course from './generated/course.json';
 import manifestJson from './generated/manifest.json';
@@ -60,13 +61,10 @@ test('the numbers add up', () => {
 	expect(placed).toBeLessThanOrEqual(snapshot.named);
 	for (const { id } of snapshot.systems) expect(progress.systems[id], id).toBeDefined();
 });
-test('the course has its units, and the lesson that the site plays', () => {
+test('the course has its units', () => {
 	expect(course).toHaveLength(readCourse().length);
-	const units = course.flatMap((one) => one.units);
-	for (const { name, lessons } of units) expect(lessons.length, name).toBeGreaterThan(0);
-	expect(units.find(({ id }) => id === 'u2')?.lessons.map(({ name }) => name)).toContain(
-		'The generator that runs backward'
-	);
+	for (const { name, lessons } of course.flatMap((one) => one.units))
+		expect(lessons.length, name).toBeGreaterThan(0);
 });
 test('the lesson’s numbers come out of the car’s own gears', () => {
 	const at = (kmh: number, rpm: number) =>
@@ -76,6 +74,9 @@ test('the lesson’s numbers come out of the car’s own gears', () => {
 	expect(at(0, 1000)['power-split-sun-turn']).toBeCloseTo(3600);
 	expect(at(50, 1123)['power-split-sun-turn']).toBeCloseTo(0, -1.5);
 	expect(Math.round(at(90, 1800)['power-split-sun-turn'] / 100)).toBe(-8);
+	for (const kmh of [0, 35, 120])
+		for (const rpm of [0, 1500, 3000])
+			expect(speedOf({ kmh, rpm })).toBeCloseTo(at(kmh, rpm)['power-split-sun-turn'], -1);
 });
 test('what the Move tab opens exists, and one door moves alone', () => {
 	for (const id of [

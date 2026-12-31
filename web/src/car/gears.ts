@@ -22,15 +22,9 @@ import { parse } from './car';
 import { Motion, type Joint } from './motion';
 import { loadJson, loadPack } from './pack';
 import { WHEEL_RPM } from './rpm';
+import { COLORS } from './shaft-colors';
 import { studio } from './studio';
 
-/** One color per shaft, as in the film. */
-export const COLORS = {
-	generator: '#3d9bff',
-	engine: '#ff8a1f',
-	wheels: '#2fce7c',
-	planets: '#ffd9a6'
-};
 /** Slowed down so far that no gear seems to turn backward between two frames. */
 export const SLOWER = 200;
 

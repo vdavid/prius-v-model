@@ -7,6 +7,7 @@ import {
 	Plane,
 	Raycaster,
 	Scene,
+	Spherical,
 	Vector2,
 	Vector3,
 	WebGLRenderer
@@ -55,6 +56,7 @@ export class Stage {
 
 	readonly #renderer: WebGLRenderer;
 	readonly #floor = floor();
+	#floored = true;
 	/** The ground is never cut, so it's a picture of its own, below the others. */
 	readonly #ground = new Scene();
 	/** What the views asked for, also before there was a car. */
@@ -80,7 +82,8 @@ export class Stage {
 	#sharp = 1;
 	#slow = 0;
 
-	constructor(canvas: HTMLCanvasElement, look: Look, told: Told) {
+	/** `files`: only these assemblies, for a view that needs few of them. Then nothing stands on a floor. */
+	constructor(canvas: HTMLCanvasElement, look: Look, told: Told, files?: readonly string[]) {
 		this.#look = look;
 		const renderer = new WebGLRenderer({
 			canvas,
@@ -101,7 +104,8 @@ export class Stage {
 		this.scene.environment = light.texture;
 		this.scene.add(key, this.camera);
 		this.#ground.add(this.#floor.group);
-		this.#floor.set(1);
+		this.#floored = !files;
+		this.#floor.set(files ? 0 : 1);
 		this.controls = new OrbitControls(this.camera, canvas);
 		this.controls.enableDamping = true;
 		this.controls.dampingFactor = 0.09;
@@ -120,7 +124,7 @@ export class Stage {
 			renderer.forceContextLoss();
 		});
 		this.#frame = requestAnimationFrame(this.#tick);
-		this.#load(told).catch(() => {
+		this.#load(told, files).catch(() => {
 			if (!this.#stop.signal.aborted) told.onfail();
 		});
 	}
@@ -160,13 +164,16 @@ export class Stage {
 		);
 	}
 
-	async #load({ onload }: Told) {
+	async #load({ onload }: Told, only?: readonly string[]) {
 		const { signal } = this.#stop;
 		const manifest = manifestJson as unknown as Manifest;
-		const all = manifest.files.reduce((sum, { bytes }) => sum + bytes, 0);
+		const files = manifest.files.filter(
+			({ name }) => !only || name === 'hardware' || only.includes(name)
+		);
+		const all = files.reduce((sum, { bytes }) => sum + bytes, 0);
 		let loaded = 0;
 		const get = async (name: string) => {
-			const { url } = manifest.files.find((one) => one.name === name)!;
+			const { url } = files.find((one) => one.name === name)!;
 			const response = await loadPack(
 				url,
 				(bytes) => onload(Math.min(0.99, (loaded += bytes) / all)),
@@ -186,10 +193,10 @@ export class Stage {
 		this.scene.add(car.group);
 		this.#dress();
 		this.#settle();
-		const known = manifest.files.map(({ name }) => name).filter((name) => name !== 'hardware');
+		const known = files.map(({ name }) => name).filter((name) => name !== 'hardware');
 		const first = ORDER.map((names) => names.filter((name) => known.includes(name)));
 		const steps = [
-			...first,
+			...first.filter((names) => names.length),
 			...known.filter((name) => !ORDER.flat().includes(name)).map((one) => [one])
 		];
 		const hold = () => new Promise<void>((go) => setTimeout(go));
@@ -262,6 +269,21 @@ export class Stage {
 				.toArray() as At
 		});
 	}
+	/** Goes around what one looks at, by degrees, and nearer or farther: for keys and buttons. */
+	orbit(across: number, up: number, far = 1) {
+		const { target } = this.controls;
+		const way = new Spherical().setFromVector3(this.camera.position.clone().sub(target));
+		way.theta += (across * Math.PI) / 180;
+		way.phi = Math.min(Math.max(way.phi - (up * Math.PI) / 180, 0.05), Math.PI - 0.05);
+		way.radius = Math.min(
+			Math.max(way.radius * far, this.controls.minDistance),
+			this.controls.maxDistance
+		);
+		this.#flight = undefined;
+		this.camera.position.setFromSpherical(way).add(target);
+		this.controls.update();
+		this.invalidate();
+	}
 	cut(cut?: Cut) {
 		this.#planes = [];
 		if (cut) {
@@ -271,7 +293,7 @@ export class Stage {
 			this.#planes = [this.#plane];
 		}
 		// Half a car throws no whole shadow.
-		this.#floor.set(cut ? 0.4 : 1);
+		this.#floor.set(!this.#floored ? 0 : cut ? 0.4 : 1);
 		this.invalidate();
 	}
 	/** The same cut for shaders: what's below 0 is away. */

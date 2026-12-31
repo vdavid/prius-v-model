@@ -1,0 +1,62 @@
+/**
+ * All lessons that one can take today. The addresses, the course page, and the tests follow from here, and each lesson's own code loads when
+ * it's opened. How to add one: web/CLAUDE.md, "Add a lesson".
+ */
+import type { Component } from 'svelte';
+import type { Lang, Lesson } from './types';
+
+export interface Told {
+	name: string;
+	/** What it asks at the start, for the course page. */
+	question: string;
+	/** Its content. A lesson with a page of its own has none. */
+	load?: () => Promise<{ default: Lesson }>;
+}
+export interface LessonInfo {
+	slug: string;
+	/** Its name in docs/course.md, letter by letter. There it has to be marked `ready`: a test compares them. */
+	plan: string;
+	/** Its unit there. */
+	unit: string;
+	number: number;
+	minutes: number;
+	in: { en: Told; hu?: Told } | { en?: Told; hu: Told };
+	/** A page of its own instead of the eight steps. */
+	page?: () => Promise<{ default: Component }>;
+}
+export const LESSONS: LessonInfo[] = [
+	{
+		slug: 'generator',
+		plan: 'The generator that runs backward',
+		unit: 'u2',
+		number: 2,
+		minutes: 18,
+		in: {
+			en: {
+				name: 'The generator that runs backward',
+				question: 'You drive 50 km/h, and the engine is off. What does the generator do?',
+				load: () => import('./generator/en')
+			},
+			hu: {
+				name: 'A generátor, amelyik hátrafelé forog',
+				question: '50 km/h-val mész, és a benzinmotor áll. Mit csinál közben a generátor?',
+				load: () => import('./generator/hu')
+			}
+		}
+	}
+];
+
+export const pathOf = (slug: string, lang: Lang) =>
+	`${lang === 'en' ? '' : `/${lang}`}/course/${slug}`;
+/** Every address of a lesson, one per language that it has. */
+export const ADDRESSES = LESSONS.flatMap((lesson) =>
+	(Object.entries(lesson.in) as [Lang, Told][]).map(([lang, told]) => ({
+		path: pathOf(lesson.slug, lang),
+		lang,
+		lesson,
+		told
+	}))
+);
+export type Address = (typeof ADDRESSES)[number];
+export const addressAt = (path: string) =>
+	ADDRESSES.find((one) => one.path === path.replace(/\/$/, ''));

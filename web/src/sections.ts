@@ -3,6 +3,8 @@
  * How to add one: web/CLAUDE.md, "Add a section".
  */
 import type { Component } from 'svelte';
+import { ADDRESSES } from './course/lessons';
+import type { Lang } from './course/types';
 import type icons from './icons.json';
 
 export interface Section {
@@ -10,6 +12,8 @@ export interface Section {
 	name: string;
 	/** Only those with one are in the menu. */
 	icon?: keyof typeof icons;
+	/** What it's written in, if not English. Its path then starts with it: `/hu/course/…`. */
+	lang?: Lang;
 	/** Behind a login. The menu has it only in a browser that got in once. */
 	locked?: true;
 	load: () => Promise<{ default: Component }>;
@@ -18,11 +22,12 @@ export interface Section {
 export const HOME = { path: '/', name: 'Car', icon: 'car' } as const;
 export const SECTIONS: Section[] = [
 	{ path: '/course', name: 'Course', icon: 'school', load: () => import('./pages/Course.svelte') },
-	{
-		path: '/course/generator',
-		name: 'The generator that runs backward',
-		load: () => import('./pages/Lesson.svelte')
-	},
+	...ADDRESSES.map(({ path, lang, lesson, told }) => ({
+		path,
+		lang,
+		name: told.name,
+		load: lesson.page ?? (() => import('./pages/Lesson.svelte'))
+	})),
 	{ path: '/drive', name: 'Drive', icon: 'road', load: () => import('./pages/Drive.svelte') },
 	{ path: '/lab', name: 'Lab', icon: 'flask', load: () => import('./pages/lab/Lab.svelte') },
 	{ path: '/lab/rain', name: 'Rain', load: () => import('./pages/lab/Rain.svelte') },
@@ -51,5 +56,7 @@ export const SECTIONS: Section[] = [
 ];
 export const sectionAt = (path: string) => SECTIONS.find((one) => one.path === path);
 /** Whether a menu entry is where one is, or above it. */
-export const isIn = (entry: string, path: string) =>
-	entry === '/' ? path === '/' : path === entry || path.startsWith(`${entry}/`);
+export const isIn = (entry: string, path: string) => {
+	const plain = path.replace(/^\/hu(?=\/)/, '');
+	return entry === '/' ? plain === '/' : plain === entry || plain.startsWith(`${entry}/`);
+};

@@ -1,6 +1,6 @@
 /**
  * Opens the built site in headless Chromium, loads the whole car, and uses it: `pnpm build && pnpm smoke`. Fails on any error in the console and on
- * any request to elsewhere. `pnpm smoke lab` or `drive`: only that. Pictures go to .shots/. It also says how long a frame takes, on this machine.
+ * any request to elsewhere. `pnpm smoke lab`, `drive`, or `course`: only that. Pictures go to .shots/. It also says how long a frame takes, on this machine.
  */
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -46,6 +46,54 @@ async function open(viewport, more = {}) {
 const shot = (page, name) =>
 	page.screenshot({ path: join(out, `${name}.jpg`), type: 'jpeg', quality: 82 });
 const settle = (page, ms = 350) => page.waitForTimeout(ms);
+
+/** Every lesson that the course page links to, in each of its languages: it opens, loads its pictures, and fits. */
+async function course(page, name) {
+	const lessons = 'main a[href*="/course/"]';
+	await page.goto(`${site}/course`);
+	await page.waitForSelector(lessons);
+	await settle(page);
+	await shot(page, `${name}-course`);
+	const links = await page
+		.locator(lessons)
+		.evaluateAll((all) => all.map(({ pathname }) => pathname));
+	for (const path of new Set(links)) {
+		await page.goto(`${site}${path}`);
+		await page.waitForSelector('main h1');
+		const lang = await page.evaluate(() => document.documentElement.lang);
+		if (lang !== (path.startsWith('/hu/') ? 'hu' : 'en'))
+			problems.push(`${path} says it's in ${lang}`);
+		const guess = page.locator('[data-guess] button');
+		await page.waitForSelector('[data-guess], [data-next]');
+		if (await guess.count()) {
+			const before = await page.locator('main ol > li').count();
+			await guess.first().click();
+			if ((await page.locator('main ol > li').count()) <= before)
+				problems.push(`${path}: nothing opens after the guess`);
+		}
+		// What's in 3D loads once it comes near.
+		for (const one of await page.locator('canvas').all()) await one.scrollIntoViewIfNeeded();
+		await page.waitForFunction(() => !document.querySelector('[data-waiting]'), null, {
+			timeout: 60000
+		});
+		await settle(page, 800);
+		const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+		if (wide > 0) problems.push(`${path} is ${wide} px too wide on a ${name}`);
+		await page.screenshot({
+			path: join(out, `${name}${path.replaceAll('/', '-')}.jpg`),
+			type: 'jpeg',
+			quality: 82,
+			fullPage: true
+		});
+		console.log(`  ${path}`);
+	}
+	await page.goto(`${site}/course/generator`);
+	await page.click('text=It turns backward, fast');
+	await page.click('text=50, engine off');
+	const said = await page.locator('.big').textContent();
+	if (!said.includes('−4,044'))
+		problems.push(`The generator turns at ${said}, and the lesson says −4,044`);
+}
 
 /** Every view of the lab: it has to move, count, and stay without errors. */
 async function lab(page, name) {
@@ -320,7 +368,7 @@ for (const [name, viewport, more] of [
 	['phone', { width: 412, height: 892 }, { deviceScaleFactor: 2, isMobile: true, hasTouch: true }]
 ]) {
 	const page = await open(viewport, more);
-	const only = { lab, drive: wheel }[process.argv[2]];
+	const only = { lab, drive: wheel, course }[process.argv[2]];
 	if (only) {
 		await only(page, name);
 		await page.context().close();
@@ -422,16 +470,7 @@ for (const [name, viewport, more] of [
 		if (await page.locator('dialog').count()) problems.push('The gallery’s full view stays open');
 	} else console.log('  no gallery on this machine');
 	await lab(page, name);
-	await page.goto(`${site}/course/generator`);
-	await page.click('text=It turns backward, fast');
-	await page.waitForFunction(() => !document.querySelector('.stage .wait'));
-	await page.click('text=50, engine off');
-	const said = await page.locator('.big').textContent();
-	if (!said.includes('−4,044'))
-		problems.push(`The generator turns at ${said}, and the lesson says −4,044`);
-	await page.locator('.try').scrollIntoViewIfNeeded();
-	await settle(page, 1200);
-	await shot(page, `${name}-lesson`);
+	await course(page, name);
 
 	await wheel(page, name);
 	await page.context().close();

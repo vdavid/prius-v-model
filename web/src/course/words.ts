@@ -1,0 +1,82 @@
+/** What the lesson pages say around a lesson, and how each language writes numbers. */
+import type { Lang, StepId } from './types';
+
+export const LANGS: Record<Lang, string> = { en: 'English', hu: 'Magyar' };
+
+export const STEP: Record<Lang, Record<StepId, string>> = {
+	en: {
+		remember: 'Remember',
+		predict: 'Predict',
+		turn: 'Turn it',
+		rule: 'Name the rule',
+		break: 'Break it',
+		check: 'Check it on your car',
+		sure: 'How sure is this?',
+		keep: 'Keep it'
+	},
+	hu: {
+		remember: 'Idézd fel',
+		predict: 'Tippelj',
+		turn: 'Forgasd meg',
+		rule: 'Mondd ki a szabályt',
+		break: 'Tedd próbára',
+		check: 'Nézd meg a saját autódon',
+		sure: 'Mennyire biztos ez?',
+		keep: 'Jegyezd meg'
+	}
+};
+const EN = {
+	course: 'Course',
+	unit: (n: number) => `Unit ${n}`,
+	minutes: (n: number) => `About ${n} minutes.`,
+	show: 'Show the answer',
+	hide: 'Hide the answer',
+	first:
+		'Pick one. A guess that you’ve made is what makes the answer stick, so the rest opens after it.',
+	play: 'Play',
+	pause: 'Pause',
+	loading: 'Loading the parts',
+	failed: 'This didn’t load.',
+	reload: 'Reload the page',
+	turnable: 'Drag to turn it. With the keyboard: arrows, plus, and minus.',
+	closer: 'Closer',
+	farther: 'Farther away',
+	later: 'Ask yourself these again in a few weeks:',
+	other: 'Read it in English'
+};
+export const WORDS: Record<Lang, typeof EN> = {
+	en: EN,
+	hu: {
+		course: 'Tanfolyam',
+		unit: (n) => `${n}. fejezet`,
+		minutes: (n) => `Körülbelül ${n} perc.`,
+		show: 'Mutasd a választ',
+		hide: 'Rejtsd el a választ',
+		first:
+			'Válassz egyet! Attól marad meg a válasz, hogy előbb tippeltél, ezért a többi csak utána nyílik ki.',
+		play: 'Indítás',
+		pause: 'Megállítás',
+		loading: 'Töltöm az alkatrészeket',
+		failed: 'Ez nem töltődött be.',
+		reload: 'Töltsd újra az oldalt',
+		turnable: 'Húzással forgatható. Billentyűzettel: nyilak, plusz és mínusz.',
+		closer: 'Közelebb',
+		farther: 'Távolabb',
+		later: 'Pár hét múlva kérdezd meg magadtól újra:',
+		other: 'Olvasd magyarul'
+	}
+};
+
+const THIN = '\u00a0';
+/** Whole numbers: 4,044 in English, 4044 and 10 000 in Hungarian. */
+export function count(value: number, lang: Lang) {
+	const text = String(Math.abs(Math.round(value)));
+	const gap = lang === 'hu' ? (text.length > 4 ? THIN : '') : ',';
+	return (Math.round(value) < 0 ? '−' : '') + text.replace(/\B(?=(\d{3})+$)/g, gap);
+}
+/** Keeps a number and its unit on one line, and the groups of a long number. */
+export const tidy = (text: string) =>
+	text.replace(
+		/(\d) (?=(?:km\/h|km|cm|mm|m|kg|g|l|V|kW|A|bar|rpm|°C|%|fok|perc|liter|\d{3}(?!\d))(?![\p{L}\d]))/gu,
+		`$1${THIN}`
+	);

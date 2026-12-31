@@ -5,7 +5,7 @@ https://prius.veszelovszki.com, open to anyone with the link (search engines are
 ```
 pnpm install
 pnpm dev                    # http://127.0.0.1:23417, after making the data
-pnpm build && pnpm smoke    # the whole site in headless Chromium, both sizes: errors, requests to elsewhere, frame times, pictures in .shots/
+pnpm build && pnpm smoke    # the whole site in headless Chromium, both sizes: errors, requests to elsewhere, frame times, pictures in .shots/. `pnpm smoke course`: only the lessons
 pnpm check && pnpm test     # types, and the data that the build made
 pnpm progress               # counts against the private catalog, into progress.json. After `parts status` changed
 pnpm gallery                # fills the private gallery. After pictures were made: docs/workflow.md
@@ -34,7 +34,7 @@ pnpm icons                  # after adding a name in scripts/icons.mjs
 `pnpm build` and `pnpm dev` begin with it. It writes `public/car/` and `src/generated/`, neither in git, and takes seconds. What didn't change comes from `.cache/`.
 
 - **`shapes.ts`**: each assembly's .glb, with up to three versions of every shape, off by at most 0.1, 1, and 4 mm. Paint and glass stay as they are, since thinning frays their reflections. Names, pivots, and extras stay. `.pack` is that file gzipped, which the page unpacks itself: so its bytes can be counted, and Cloudflare needn't know the type.
-- **`facts.ts`**: parts, reasons (through `cmd/site`, the same reader as `parts why`), published weights, the course from `docs/course.md`, and progress. **Never type a fact or a number into a page.** The film texts and the lesson are the only words about the car that live here.
+- **`facts.ts`**: parts, reasons (through `cmd/site`, the same reader as `parts why`), published weights, the course from `docs/course.md`, and progress. **Never type a fact or a number into a page.** The film texts and the lessons are the only words about the car that live here.
 - **`progress.json`** is a snapshot with its date, since the catalog isn't in git. The rest of that page is counted at build time.
 - A new system or assembly in `parts/` needs a layer: `src/car/layers.ts`. The build stops at a system without one.
 - A node that the parts list names and no file has: the build warns and goes on, since others may be in the middle of a change.
@@ -48,7 +48,7 @@ Modules that know nothing of the pages, for any section to use:
 - `season.ts`: which wheels the car wears: winter ones from November to March. `Car.setSeason` changes them.
 - `batches.ts`: draws all of it, material by material.
 - `motion.ts`: joints and what follows. The rules are `blender/couplings.mjs` and `motions.mjs` themselves, never a second set. `vite.config.ts` gives them a stand-in for files (`no-files.ts`).
-- `layers.ts`, `apart.ts`, `materials.ts`, `studio.ts` (light and floor), `pack.ts`, and `gears.ts` (the lesson's power split).
+- `layers.ts`, `apart.ts`, `materials.ts`, `studio.ts` (light and floor), `pack.ts`, `gears.ts` (the lesson's power split), and `shaft-colors.ts`.
 
 How it hangs together, as in `blender/seen.mjs`: joins.json, then `right.mjs` for the right wheels, and bolts from `hardware.glb` by `extras.shape`.
 
@@ -96,11 +96,34 @@ The project's own tests to play with. Each view says what it is (`View.svelte`):
 - **`stage.ts`** is the lab's own scene around `Car`. `inside` is drawn over the car, so it shows through. `pnpm smoke lab` goes through all views alone.
 - The processor is fast enough for all of it: 80,000 drops take 6 ms a step of 20 ms, so nothing here needs WebGPU.
 
+## The course: `src/course/`
+
+Lessons are data, and `pages/Lesson.svelte` plays them. **What makes a good one is in [docs/course.md](../docs/course.md), "Rules for a lesson"**: read that first.
+
+### Add a lesson
+
+1. **Its content**: `src/course/<slug>/en.ts` and `hu.ts`, each `const lesson: Lesson = { goal, steps }; export default lesson;`. `generator/` is the one to copy. One language is enough, if that's all there is.
+2. **An entry in `src/course/lessons.ts`**: slug, minutes, its unit and number, and `plan`, its name in docs/course.md letter by letter. Address, title, `lang`, language switch, and the course page follow from it: `/course/<slug>` in English, `/hu/course/<slug>` in Hungarian.
+3. **In docs/course.md, that lesson has to be marked `ready`**, or `pnpm test` fails. If its mark was `fix` or `missing`, look first whether the model can show it now, and correct the unit's gaps.
+4. `pnpm vitest run src/course`, `pnpm build && pnpm smoke course`, and look at `.shots/{laptop,phone}-course-<slug>.jpg`.
+
+**Steps** (`types.ts`), in this order: `remember`, `predict`, `turn`, `rule`, `break`, `check`, `sure`, `keep`. Leave out what doesn't fit, but keep `predict` and `sure`: all after the guess stays shut until one has guessed. `name` gives a step another heading ("Follow it" where nothing turns).
+
+**What a step can hold**, in any number and order:
+
+- `{ text, quiet? }`, `{ list }`, `{ equation }`. Texts take `**bold**` and `[links](/lab/fluids)`.
+- `{ ask?, answer }`: a question whose answer opens with a button. `{ guess }`: the prediction, one per lesson. `{ cards }`: at most three, for the end.
+- `{ figure }`: sliders, one number, one sentence, and a picture that follows them. `read(values)` is a pure function that gives number and sentence, so a test can check it. `draw` loads a Svelte component of your own that takes `Drawn` (`values`, `run`, `says`, `lang`): an SVG with `role="img"` and `aria-label={says}` is enough. Share it between the languages, with the words as an argument, as in `generator/gears.ts`. `moves: true` adds a pause button, and `run` starts as false with reduced motion.
+- `{ model }`: the car's own parts in 3D. `files` are names from `assemblies/`, and only those load, so name few. `shots` are prepared views: camera, `layers`, nodes to take off (`without`), a part to light up (`mark`), a `cut`, joints. With several, each gets a button. `move` is a slider for joints from `parts/`. It turns by finger, mouse, and arrows, and loads when it comes near the screen.
+- `{ film, caption }`: one of `src/films.ts`, by id.
+
+**Languages**: `words.ts` has all that the pages say around a lesson, and `count` and `tidy` write numbers and keep units on one line, so type a plain space in "50 km/h". Hungarian: „így”, 3,6, 4044, 10 000, and – with spaces for asides. Tests catch the usual slips, and that both languages have the same steps. A lesson in another shape (the children's) has its own `page` in `lessons.ts`.
+
 ## Add a section
 
 1. A page in `src/pages/`, with `<main class="page">` for text, or its own full-height layout.
 2. An entry in `src/sections.ts`: path, name, `load: () => import(…)`, and an icon if it belongs in the menu. Everything else follows from there: route, title, and a chunk of its own. Without an icon it's only reachable by links.
-3. Heavy code goes behind an `import()` in the page, as in `Lesson.svelte`. Free the WebGL context on leaving (`dispose`), or the browser runs out of them.
+3. Heavy code goes behind an `import()` in the page, as in `src/course/Model.svelte`. Free the WebGL context on leaving (`dispose`), or the browser runs out of them.
 4. Add it to `scripts/smoke.mjs`.
 
 **Files that can't be in git** (pictures with others' photos in them) can't be in the build either. The gallery below shows how they get to the site.

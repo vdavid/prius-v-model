@@ -30,6 +30,7 @@
 		</span>
 		<span class="pill main"><Icon name="player-play" size={18} />Start</span>
 	</a>
+	<p class="intro"><a href="/hu/course/generator" lang="hu">Magyarul is megvan</a></p>
 
 	{#each course as { name, intro, units: list } (name)}
 		<section>
