@@ -5,7 +5,7 @@
 	let { word }: { word: Word } = $props();
 </script>
 
-<div role="status">
+<div class="note" role="status">
 	{#if word.what === 'pass'}
 		<p><b>Police behind you.</b> Keep to the right, and they’ll pass.</p>
 	{:else if word.what === 'stop'}

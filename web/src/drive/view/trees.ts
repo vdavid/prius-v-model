@@ -803,6 +803,7 @@ export class Forest {
 	readonly #materials: MeshLambertMaterial[] = [];
 	#last = new Vector3(Infinity, 0, 0);
 	#looked = new Vector3();
+	#mirrored = false;
 	#trees: Iterable<readonly Tree[]> = [];
 
 	constructor(renderer: WebGLRenderer) {
@@ -947,6 +948,11 @@ export class Forest {
 		this.#trees = trees;
 		this.#last.x = Infinity;
 	}
+	/** Whether mirrors show what's behind. */
+	set mirrored(on: boolean) {
+		if (on !== this.#mirrored) this.#last.x = Infinity;
+		this.#mirrored = on;
+	}
 	/** Sorts them anew after some meters or a turn. `look` is where the camera looks. */
 	step(eye: Vector3, look: Vector3) {
 		this.#eye.value.copy(eye);
@@ -964,7 +970,13 @@ export class Forest {
 				const [dx, dz] = [x - eye.x, z - eye.z];
 				const distance = Math.hypot(dx, dz);
 				// Nobody sees what's beside or behind them, but for its light.
-				if (distance > 25 && dx * lx + dz * lz < distance * 0.3) continue;
+				const ahead = dx * lx + dz * lz;
+				if (
+					distance > 25 &&
+					ahead < distance * 0.3 &&
+					!(this.#mirrored && ahead < distance * -0.88)
+				)
+					continue;
 				const one = this.#kinds.get(`${kind}${form}`)!;
 				if (distance < one.range.value + FADE / 2 + 4 && one.count < MOST) {
 					const [sin, cos] = [Math.sin(turn) * size * wide, Math.cos(turn) * size * wide];

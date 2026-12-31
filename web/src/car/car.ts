@@ -490,6 +490,10 @@ export class Car {
 	labelOf(name: string): MeshStandardMaterial | undefined {
 		return this.sheetOf(name)?.material as MeshStandardMaterial | undefined;
 	}
+	/** What all shapes with that material's name are drawn with. */
+	materialOf(name: string) {
+		return this.#materials.find(name);
+	}
 	/** The label itself. */
 	sheetOf(name: string): Mesh | undefined {
 		return this.#hung.find(

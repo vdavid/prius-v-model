@@ -45,6 +45,19 @@ async function open(viewport, more = {}) {
 }
 const shot = (page, name) =>
 	page.screenshot({ path: join(out, `${name}.jpg`), type: 'jpeg', quality: 82 });
+/** Sizes at which the driver's seat gets checked. */
+const SEATS = {
+	desktop: [
+		{ width: 1440, height: 860 },
+		{ width: 1728, height: 1000 },
+		{ width: 1180, height: 760 }
+	],
+	phone: [
+		{ width: 412, height: 892 },
+		{ width: 844, height: 390 },
+		{ width: 740, height: 360 }
+	]
+};
 const settle = (page, ms = 350) => page.waitForTimeout(ms);
 
 /** Every lesson that the course page links to, in each of its languages: it opens, loads its pictures, and fits. */
@@ -350,6 +363,18 @@ async function school(page, name) {
 	console.log(
 		`  the kids in view: ${JSON.stringify(await page.evaluate(() => window.drive.measure()))}`
 	);
+	// The same from the driver's seat, where a mirror and a door mirror are, at the usual sizes.
+	const before = page.viewportSize();
+	await page.click('[aria-label="Look from the driver’s seat"]');
+	for (const size of SEATS[name]) {
+		await page.setViewportSize(size);
+		if (!(await page.locator('.glimpse').count())) await page.keyboard.press('k');
+		await settle(page, 500);
+		await covered(page, ', with the kids');
+		await shot(page, `${name}-trip-seat-${size.width}`);
+	}
+	await page.setViewportSize(before);
+	await page.click('[aria-label="Look from behind"]');
 	const back = await drive(1e9);
 	if (back.stage !== 'home') problems.push(`On the way home: ${back.end} at ${back.s} m`);
 	await page.waitForSelector('text=Everyone’s home');
@@ -363,6 +388,51 @@ async function school(page, name) {
 	await page.click('text=Free drive');
 	await page.waitForSelector('text=Out into the evening');
 	await page.click('.card .main');
+}
+
+/**
+ * From the driver's seat, nothing of the page lies on the wheel, the car's displays, or the mirrors. Upright, a phone's pedals have to lie on the wheel,
+ * and only the inner mirror fits, so there it's only about that one. `still`: the car looks straight ahead, so the mirrors have to be in the picture.
+ */
+async function covered(page, what = '', still = false) {
+	const { width, height } = page.viewportSize();
+	const on = await page.evaluate(
+		([upright, straight]) => {
+			const main = document.querySelector('main').getBoundingClientRect();
+			const over = [
+				...document.querySelectorAll(
+					'.dash, .display, .pedals button, .top p, .way, .tools, .helps, .tire, .glimpse, .says, .road, .note:not(.tire)'
+				)
+			]
+				.map((one) => [one.className || one.ariaLabel, one.getBoundingClientRect()])
+				.filter(([, { width }]) => width);
+			const [bar, tools] = ['.dash', '.tools'].map((one) =>
+				document.querySelector(one).getBoundingClientRect()
+			);
+			if (bar.right > tools.left && bar.top < tools.bottom && tools.top < bar.bottom)
+				return ['the bar lies on the buttons'];
+			return window.drive
+				.spots()
+				.filter(({ name }) => !upright || name === 'look-inner-mirror')
+				.flatMap((spot) => {
+					if (!(spot.right > spot.left)) return [`${spot.name} is gone`];
+					const out = spot.left < 0 || spot.right > main.width || spot.top < 0;
+					if (straight && spot.name.includes('mirror') && out)
+						return [`${spot.name} isn’t all in the picture`];
+					return over
+						.filter(
+							([, { left, right, top, bottom }]) =>
+								left < main.left + spot.right &&
+								right > main.left + spot.left &&
+								top < main.top + spot.bottom &&
+								bottom > main.top + spot.top
+						)
+						.map(([one]) => `${one} lies on ${spot.name}`);
+				});
+		},
+		[height > width, still]
+	);
+	for (const one of on) problems.push(`${width} x ${height}, driver’s seat${what}: ${one}`);
 }
 
 /** The drive: a script drives for some minutes, and then into the woods. */
@@ -407,49 +477,30 @@ async function wheel(page, name) {
 	await page.click('[aria-label="Look from the driver’s seat"]');
 	await settle(page);
 	await shot(page, `${name}-drive-seat`);
-	// Nothing of the page lies on the wheel or the car's displays. Upright, a phone's pedals have to.
-	const clear = async (large) => {
-		const on = await page.evaluate(() => {
-			const main = document.querySelector('main').getBoundingClientRect();
-			const over = [
-				...document.querySelectorAll(
-					'.dash, .display, .pedals button, .top p, .way, .tools, .helps, .tire, .glimpse'
-				)
-			]
-				.map((one) => [one.className || one.ariaLabel, one.getBoundingClientRect()])
-				.filter(([, { width }]) => width);
-			const [bar, tools] = ['.dash', '.tools'].map((one) =>
-				document.querySelector(one).getBoundingClientRect()
-			);
-			if (bar.right > tools.left && bar.top < tools.bottom && tools.top < bar.bottom)
-				return ['the bar lies on the buttons'];
-			return window.drive
-				.spots()
-				.flatMap((spot) =>
-					spot.left === undefined
-						? [`${spot.name} is gone`]
-						: over
-								.filter(
-									([, { left, right, top, bottom }]) =>
-										left < main.left + spot.right &&
-										right > main.left + spot.left &&
-										top < main.top + spot.bottom &&
-										bottom > main.top + spot.top
-								)
-								.map(([what]) => `${what} lies on ${spot.name}`)
-				);
-		});
-		const { width, height } = page.viewportSize();
-		for (const one of on)
-			problems.push(`${width} x ${height}, driver’s seat${large ? ', large display' : ''}: ${one}`);
-	};
+	const clear = (large) => covered(page, large ? ', large display' : '');
 	const before = page.viewportSize();
-	const sizes = phone
-		? [
-				{ width: 844, height: 390 },
-				{ width: 740, height: 360 }
-			]
-		: [before, { width: 1728, height: 1000 }, { width: 1180, height: 760 }];
+	const sizes = SEATS[name].filter(({ width, height }) => width > height);
+	// Beside the road and standing, there's a way back onto it. Both mirrors show, or upright the inner one, with somebody behind.
+	await page.evaluate(() => window.drive.auto(false));
+	for (const size of SEATS[name]) {
+		await page.setViewportSize(size);
+		await page.evaluate(() => {
+			window.drive.put(300, -5, 1);
+			window.drive.follow('car', 16);
+		});
+		await drive(3, { gas: 0, brake: 0, steer: 0 });
+		await page.waitForSelector('.road');
+		await settle(page, 500);
+		await covered(page, ', beside the road', true);
+		await shot(page, `${name}-drive-lost-${size.width}`);
+		if (phone) await page.click('.road');
+		else await page.keyboard.press('r');
+		await page.waitForSelector('.road', { state: 'detached' });
+		await settle(page, 900);
+		const { d, end } = await page.evaluate(() => window.drive.where());
+		if (Math.abs(d + 1.85) > 0.3 || end) problems.push(`Back on the road, it’s at ${d}: ${end}`);
+	}
+	await page.setViewportSize(before);
 	for (const size of sizes) {
 		await page.setViewportSize(size);
 		await settle(page);
@@ -500,7 +551,7 @@ async function wheel(page, name) {
 			problems.push(`A hedgehog met a wheel, and that made ${JSON.stringify(tire)}, lamp ${lamp}`);
 		await page.waitForSelector('.tire');
 		await settle(page);
-		if (!phone || size !== before) await clear(false);
+		await clear(false);
 		await shot(page, `${name}-drive-flat-${size.width}`);
 	}
 	await page.setViewportSize(before);

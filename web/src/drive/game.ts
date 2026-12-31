@@ -122,10 +122,14 @@ const STILL: ReadonlySet<Kind> = new Set(['truck', 'board', 'digger']);
 /** How far ahead things are made, beyond what one can see. */
 const AHEAD = 460;
 const BEHIND = 60;
+/** For who drives: one still sees them in the mirrors. */
+const DRIVES = 200;
 /** After a hit, the run is over once the car rests, but no sooner and no later than that, in seconds. */
 const [SOONEST, LATEST] = [1.6, 9];
 /** Standing in the snow with a foot on the gas for that long, it's stuck. */
 const STUCK = 5;
+/** Off the road for that many seconds, and slower than that or hardly getting on, in m/s: then there's a way back onto it. */
+const LOST = { after: 2, pace: 4.2, gains: 2.5 };
 /** The wheel helps in bends, but not around the corner of a junction: there, one decides where to go. */
 const eased = (curve: number) => curve * (1 - smooth(1 / 60, 1 / 25, Math.abs(curve)));
 /** Slower than that into a rail or a fence, in m/s, the drive goes on. */
@@ -207,6 +211,9 @@ export class Game {
 	#dazzles = 0;
 	#stands = 0;
 	#rests = 0;
+	/** Seconds beside the road, and how fast one gets on along it, over the last few of them. */
+	#strays = 0;
+	#gains = 0;
 	readonly #known = new Set<unknown>();
 	/** The car's own spot, from which its wheels find theirs. */
 	readonly #land = (x: number, z: number) => this.under(x, z);
@@ -627,7 +634,9 @@ export class Game {
 	#leave() {
 		const before = this.things.length + this.signs.length;
 		const stays = (one: Thing | Sign) =>
-			one.s > this.s - (one && 'box' in one && one.main && one.wish > 0 ? 260 : BEHIND) ||
+			one.s >
+				this.s -
+					(!('box' in one) || !one.wish ? BEHIND : one.main && one.wish > 0 ? 260 : DRIVES) ||
 			('box' in one && this.patrol.owns(one) && one.s > this.s - 600);
 		const { route } = this;
 		// Gone into a tunnel, or into the woods along a side road.
@@ -848,6 +857,21 @@ export class Game {
 		}
 		for (const one of behind) one.flashes = this.time % 6 < 0.9 && this.time % 0.45 < 0.22;
 	}
+	/** The car is beside the road and doesn't get away from there, so it may want `back`. */
+	get lost() {
+		return (
+			this.phase === 'driving' &&
+			this.#strays > LOST.after &&
+			!this.punctures.changing &&
+			(this.car.pace < LOST.pace || this.#gains < LOST.gains)
+		);
+	}
+	#stray(dt: number, s: number, d: number, snow: number) {
+		const { x, y, z } = this.car;
+		const off = snow > 0.2 || (this.road.deck(s, d, x, z, y).out > 0.5 && !pocket(this.road, s, d));
+		this.#strays = off ? this.#strays + dt : 0;
+		this.#gains = mix(this.#gains, (s - this.s) / dt, 1 - Math.exp(-dt / 3));
+	}
 	/** Goes over to another road: whoever was on this one is gone, and what's ahead there gets made. */
 	#enter(region: Region, s: number) {
 		this.here = region;
@@ -938,9 +962,21 @@ export class Game {
 		this.#lifted = 0;
 		const { route } = this;
 		const s = home ?? Math.max(this.s, 8);
-		this.skip(route ? Math.min(s, route.goal.s - 22) : s);
-		this.#stands = 0;
+		const last = route ? route.goal.s - 22 : Infinity;
+		// There, or a bit before, where nobody is.
+		const spots = Array.from({ length: 16 }, (_, k) => Math.max(Math.min(s, last) - k * 5, 8));
+		this.skip(spots.find((to) => this.#clear(to)) ?? spots[0]);
+		this.#strays = this.#stands = this.#gains = 0;
 		return true;
+	}
+	/** Whether nothing is there, and nobody comes so fast from behind that they couldn't stop. */
+	#clear(to: number) {
+		const lane = -this.road.lane(to);
+		return this.things.every(({ s, d, kind, speed, box, below }) => {
+			if (below || Math.abs(d - lane) > (kind === 'elk' ? 9 : 2.6)) return true;
+			const gap = Math.abs(s - to) - box.long;
+			return gap > (s > to ? 16 : 10 + Math.max(speed, 0) ** 2 / 9);
+		});
 	}
 	/** Puts the car at the roadside there, to go on after a crash, and clears its first meters. */
 	skip(to: number) {
@@ -1007,10 +1043,11 @@ export class Game {
 			};
 			this.outing?.step(dt, car.hybrid.fuel - burnt, now);
 		}
-		this.s = s;
-		this.d = d;
 		const snow =
 			car.corners.reduce((sum, { load, under }) => sum + (load ? under.loose : 0), 0) / 4;
+		this.#stray(dt, s, d, snow);
+		this.s = s;
+		this.d = d;
 		const [sin, cos] = [Math.sin(heading), Math.cos(heading)];
 		const { route } = this;
 		// Air pushes from the side on the bridge.

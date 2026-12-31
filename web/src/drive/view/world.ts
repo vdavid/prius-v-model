@@ -48,6 +48,8 @@ import { Wayside } from './wayside';
 
 const STRETCH = 80;
 const [FAR, BACK] = [460, 90];
+/** And as far back as mirrors show it. */
+const MIRRORED = 200;
 /** The land's grid. */
 const CELL = 4;
 /** What lies beside the road, from its edge out, fine where the wheels feel it. The last one goes below the land, so that no gap shows. */
@@ -275,12 +277,14 @@ export class World {
 		);
 	}
 
+	/** Whether mirrors show the road behind the car. */
+	mirrored = false;
 	/** Makes what's missing: all of it at once, or one piece per frame. */
 	step(all = false) {
 		const { s, road } = this.region;
 		const nth = Math.floor(s / STRETCH);
 		// Somebody back there may be in the picture's corner.
-		const back = this.#punctures.offended ? OFFENDED : BACK;
+		const back = this.mirrored ? MIRRORED : this.#punctures.offended ? OFFENDED : BACK;
 		const [from, to] = [nth - Math.ceil(back / STRETCH), nth + Math.ceil(FAR / STRETCH)];
 		for (const [key, one] of this.#stretches)
 			if (key < from || key > to) this.#drop(this.#stretches, key, one);
@@ -300,7 +304,7 @@ export class World {
 			const [i, j] = [Math.floor(x / TILE), Math.floor(z / TILE)];
 			for (let u = -1; u <= 1; u++) for (let v = -1; v <= 1; v++) wanted.add(`${i + u}|${j + v}`);
 		};
-		for (let along = s - BACK; along < s + FAR; along += TILE / 2) {
+		for (let along = s - (this.mirrored ? MIRRORED : BACK); along < s + FAR; along += TILE / 2) {
 			const { x, z } = road.at(along);
 			around(x, z);
 		}

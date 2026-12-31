@@ -98,6 +98,10 @@ export class Materials {
 		this.ghost.customProgramCacheKey = () => 'ghost';
 	}
 
+	/** The one of that name, if any shape has it. */
+	find(name: string) {
+		return this.#made.get(name);
+	}
 	/** One for all shapes that name it. */
 	get(from: Material): Material {
 		const known = this.#made.get(from.name);

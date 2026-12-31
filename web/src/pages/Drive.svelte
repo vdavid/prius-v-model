@@ -130,6 +130,7 @@
 						else if (what === 'view') look();
 						else if (what === 'large') large = !large;
 						else if (what === 'kids') scene?.glance();
+						else if (what === 'road') toRoad();
 						else if (what === 'help') help = !help;
 						else if (what === 'pause') {
 							if (help) help = false;
@@ -188,6 +189,10 @@
 			scene?.goHome();
 			setTimeout(() => (turns = false), 350);
 		}, 450);
+	}
+	/** Back onto the road: from beside it, or from another one. */
+	function toRoad() {
+		if (!parked && !help && (now?.lost || trip?.astray)) scene?.back();
 	}
 	function sound() {
 		loud = !loud;
@@ -355,16 +360,16 @@
 			{:else if now?.tire}
 				<Tire tire={now.tire} kmh={now.kmh} change={() => scene?.changeWheel()} />
 			{:else if trip?.astray}
-				<p class="pushed astray" role="status" transition:fade={{ duration: 400 }}>
+				<p class="pushed astray note" role="status" transition:fade={{ duration: 400 }}>
 					<span>
 						Not the way {trip.leg === 'there' ? 'to the preschool' : 'home'}, but nice here.
 					</span>
 					<button onclick={() => scene?.back()}>Take me back</button>
 				</p>
 			{:else if trip?.parks}
-				<p class="pushed parks" role="status">{trip.parks}</p>
+				<p class="pushed parks note" role="status">{trip.parks}</p>
 			{:else if trip?.pushed}
-				<p class="pushed" role="status">
+				<p class="pushed note" role="status">
 					{#if trip.pushed.motorway}
 						<b>Too slow for the motorway.</b> Others come up fast behind you. {trip.pushed.limit} is fine
 						here.
@@ -443,6 +448,11 @@
 				<h2>Paused</h2>
 				<button class="pill main" onclick={() => (paused = false)}>Drive on <kbd>P</kbd></button>
 			</div>
+		{/if}
+		{#if now?.lost && !trip?.astray && !parked && !paused && !help}
+			<button class="road" transition:fade={{ duration: 300 }} onclick={toRoad}>
+				<Icon name="arrow-back-up" size={18} />Back to the road <kbd>R</kbd>
+			</button>
 		{/if}
 		{#if hints}
 			<p class="steer" transition:fade={{ duration: 400 }}>
@@ -616,9 +626,34 @@
 	.card .pill {
 		margin-top: 18px;
 	}
-	/* In the driver's seat, the kids are where the inner mirror is: in the middle, at the top. */
-	.inside .glimpse.kids {
+	/* In the driver's seat, what they say is on their picture, since the door mirror is below it. The inner one shows the road, and not them. */
+	main.inside {
+		--kids: clamp(150px, 22vw, 330px);
+		--below: calc(var(--head) + 58px);
+	}
+	.inside .glimpse:not(.waits) {
+		top: var(--below);
+		width: var(--kids);
+	}
+	.inside .glimpse.kids:not(.waits) {
 		display: block;
+	}
+	main.inside .says {
+		top: calc(var(--below) + var(--kids) / 1.5 - 6px);
+		left: calc(clamp(16px, 2.4vw, 28px) + 6px);
+		max-width: calc(var(--kids) - 12px);
+		padding: 5px 12px;
+		transform: translateY(-100%);
+		font-size: 15px;
+	}
+	/* Words about the police, a tire, or who's behind end where the inner mirror begins, at that part of the picture's height. */
+	@media (min-aspect-ratio: 1) {
+		main.inside :global(.note) {
+			right: calc(50% - 32vh);
+			left: auto;
+			max-width: min(540px, calc(50% + 32vh - 32px));
+			transform: none;
+		}
 	}
 	kbd {
 		display: inline-block;
@@ -681,6 +716,37 @@
 		width: 44px;
 		height: 44px;
 		filter: drop-shadow(0 1px 4px rgb(11 13 16 / 0.7));
+	}
+	/* In the middle, below the car: off the road there's nothing to see there. */
+	.road {
+		position: absolute;
+		bottom: calc(clamp(14px, 3vh, 28px) + 140px);
+		left: 50%;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 44px;
+		padding: 0 16px;
+		transform: translateX(-50%);
+		border-radius: 22px;
+		background: var(--glass);
+		color: #c6ced5;
+		font-size: 15px;
+		white-space: nowrap;
+	}
+	.helps ~ .road {
+		bottom: calc(clamp(14px, 3vh, 28px) + 184px);
+	}
+	/* On the door, off the wheel and the mirror. */
+	main.inside .road {
+		bottom: clamp(14px, 3vh, 28px);
+		left: clamp(12px, 1.8vw, 28px);
+		transform: none;
+	}
+	/* The large display is there. */
+	main.inside.large .road {
+		top: calc(var(--head) + 186px);
+		bottom: auto;
 	}
 	/* What the car's own warning lamp would say. */
 	.helps {
@@ -832,10 +898,11 @@
 	.inside .display {
 		right: auto;
 		left: clamp(12px, 1.8vw, 28px);
-		width: min(430px, calc(50vw - 27vh - 40px));
+		width: min(430px, calc(50vw - 27vh - 40px), calc(48.5vh - 100px));
 	}
 	@media (pointer: coarse) {
 		.keys,
+		.road kbd,
 		.display kbd,
 		.main kbd {
 			display: none;
@@ -951,6 +1018,9 @@
 		.inside .card {
 			top: max(24%, calc(var(--head) + 168px));
 		}
+		main.inside {
+			--below: calc(var(--head) + 150px);
+		}
 	}
 	@media (max-width: 1340px) {
 		.pushed {
@@ -983,11 +1053,16 @@
 			left: calc(50% - 105px);
 			width: 210px;
 		}
-		.inside .glimpse.kids:not(.waits) {
-			top: calc(var(--head) + 228px);
+		main.inside {
+			--kids: 120px;
+			--below: calc(var(--head) + 222px);
 		}
-		.inside .says {
-			top: calc(var(--head) + 336px);
+		main.inside .says {
+			top: var(--below);
+			left: 148px;
+			max-width: calc(100% - 164px);
+			transform: none;
+			line-height: 1.35;
 		}
 		.met {
 			top: calc(var(--head) + 232px);
@@ -995,6 +1070,28 @@
 	}
 	/* Held upright, the wheel is as wide as the picture, so the display takes the bar's place. */
 	@media (max-aspect-ratio: 1) {
+		main.inside :global(.note) {
+			top: calc(var(--head) + 213px);
+			gap: 3px;
+			padding: 4px 14px;
+			font-size: 14px;
+			line-height: 1.35;
+		}
+		/* Its button says the rest. */
+		.inside :global(.note .short) {
+			display: none;
+		}
+		/* There's room for one of them. */
+		.inside:has(:global(.note)) :is(.glimpse, .says) {
+			display: none;
+		}
+		/* Above the pedals and the hint on steering. */
+		.road,
+		.helps ~ .road {
+			bottom: 300px;
+			left: 16px;
+			transform: none;
+		}
 		.helps {
 			bottom: 214px;
 			left: 16px;
@@ -1021,6 +1118,12 @@
 	}
 	/* A phone on its side. */
 	@media (max-height: 520px) {
+		.road,
+		.helps ~ .road {
+			bottom: 96px;
+			left: 178px;
+			transform: none;
+		}
 		.glimpse.waits {
 			right: 16px;
 			left: auto;
@@ -1069,11 +1172,44 @@
 		.inside .dash {
 			--light: 24px;
 			top: calc(var(--head) + 4px);
-			right: 286px;
-			left: auto;
+			right: calc(50% - 32vh);
+			left: 88px;
 			gap: 14px;
-			width: calc(100% - 374px);
+			width: auto;
 			padding: 3px 16px;
+		}
+		main.inside {
+			--kids: 120px;
+			--below: calc(var(--head) + 76px);
+		}
+		main.inside .says {
+			top: var(--below);
+			left: 160px;
+			max-width: 230px;
+			transform: none;
+		}
+		.inside:has(:global(.note)) :is(.glimpse, .says) {
+			display: none;
+		}
+		main.inside .tools {
+			top: var(--head);
+		}
+		.inside .tools button {
+			height: 36px;
+		}
+		.inside .display button {
+			padding: 0 2px;
+			font-size: 12px;
+		}
+		/* In the bar's place, which it stands in for, above the door mirror. */
+		main.inside .display {
+			top: calc(var(--head) + 4px);
+			bottom: auto;
+			left: 104px;
+			width: calc((56vh - 124px) * 1.9 + 12px);
+		}
+		.inside.large .dash {
+			display: none;
 		}
 		.helps {
 			bottom: 92px;
@@ -1124,7 +1260,7 @@
 		main:not(.waits) .steer {
 			bottom: 100px;
 		}
-		.inside .steer {
+		main.inside .steer {
 			bottom: 24px;
 		}
 	}

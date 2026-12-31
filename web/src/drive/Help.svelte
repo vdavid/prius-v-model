@@ -101,12 +101,14 @@
 	<p class="keys">
 		Also: <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> to drive, <kbd>Q</kbd> <kbd>E</kbd> to
 		signal, <kbd>I</kbd> and <kbd>O</kbd> for the display’s pages and its trip, <kbd>P</kbd> to
-		pause, <kbd>K</kbd> to look back at the kids, and <kbd>F</kbd> to change a flat tire.
+		pause, <kbd>K</kbd> to look back at the kids, <kbd>F</kbd> to change a flat tire, and
+		<kbd>R</kbd> to get back to the road.
 	</p>
 	<p class="touch">
 		Slide a finger anywhere on the picture to steer. Stop, hold the brake again, and the car goes
 		backward.
 	</p>
+	<p>Off the road and not getting anywhere? “Back to the road” shows up after two seconds.</p>
 	<p>
 		A hedgehog or nails can puncture a tire. Stop, and put the spare on: there’s one. Liters are
 		estimates, close to what owners of this car log. So is the eco score on the car’s display.

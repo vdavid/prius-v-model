@@ -44,6 +44,7 @@ import { PARTS } from '../eco';
 import { PAGES } from './display';
 import { Guide } from './guide';
 import { Kids } from './kids';
+import { Mirrors } from './mirrors';
 import { Odometer } from './odometer';
 import { Screens } from './screens';
 import { picture } from './shapes';
@@ -99,6 +100,8 @@ export interface State {
 	airbags?: AirbagWords;
 	/** Whether there's a hedgehog that's worth a look: one that a wheel just met. */
 	offended: boolean;
+	/** The car is beside the road and doesn't get on: `back` helps. */
+	lost: boolean;
 	/** Whether the kids' picture shows. */
 	kids: boolean;
 	trip?: TripState;
@@ -148,8 +151,13 @@ export interface Told {
 
 /** Where the rear axle is in the car's own meters: the game's car turns around it. */
 const REAR = -REAL.wheelbase / 2;
-/** The driver's eyes, in the car. A guess from where the headrest is. */
+/** The driver's eyes, in the car: right before the headrest, so as if the seat were some 15 cm further back. From there one sees more of the car. */
 const EYES = new Vector3(0.375, 1.27, -0.1);
+/**
+ * How the driver looks, in degrees: at least and at most so far from top to bottom, and `side` so far to each side, where the two mirrors end. If that
+ * doesn't fit, as on a phone held upright, the eyes turn right, to the inner one.
+ */
+const SEES = { least: 62, most: 96, side: 42.3 };
 const SIDES = ['left', 'right'] as const;
 const both = (name: string) => SIDES.map((side) => `${name}-${side}`);
 const dark = new Color(1, 1, 1);
@@ -219,6 +227,7 @@ export class DriveScene {
 	#sound?: Sound;
 	#screens?: Screens;
 	#spare?: Spare;
+	#mirrors?: Mirrors;
 	#airbags?: AirbagsView;
 	/** 0 to 1: how fast time passes, since airbags open too fast to see. */
 	#speed = 1;
@@ -365,7 +374,8 @@ export class DriveScene {
 			loadJson<{ joints: Joint[]; couplings: never[] }>(this.#manifest.motion, signal),
 			get('hardware')
 		]);
-		const car = new Car(this.#manifest, parts, new Motion(motion), 'winter');
+		const moves = new Motion(motion);
+		const car = new Car(this.#manifest, parts, moves, 'winter');
 		car.setLibrary(await parse(library.data));
 		const hold = () => new Promise<void>((go) => setTimeout(go));
 		for (const step of steps) {
@@ -385,6 +395,7 @@ export class DriveScene {
 		signal.throwIfAborted();
 		this.#screens = new Screens(car);
 		this.#spare = new Spare(car);
+		this.#mirrors = new Mirrors(car, moves, EYES);
 		this.#airbags = new AirbagsView(car, await bags);
 		signal.throwIfAborted();
 		this.#screens.mirror(this.#mirror);
@@ -460,7 +471,15 @@ export class DriveScene {
 	/** Behind the car, or in the driver's seat. */
 	look() {
 		this.#inside = !this.#inside;
+		this.#reflect();
 		return this.#inside;
+	}
+	/** Mirrors only work for who sits in the car. */
+	#reflect() {
+		if (!this.#mirrors) return;
+		this.#mirrors.on = this.#inside;
+		this.#forest.mirrored = this.#mirrors.on;
+		if (this.#world) this.#world.mirrored = this.#mirrors.on;
 	}
 	/** The car's color display once more, on a canvas of the page, or none. */
 	mirror(canvas?: HTMLCanvasElement) {
@@ -557,6 +576,7 @@ export class DriveScene {
 		this.#guide = this.#game.route && new Guide(this.#game.route);
 		if (this.#guide) this.#scene.add(this.#guide.group);
 		this.#things = new Things(this.#game);
+		this.#reflect();
 		this.#scene.add(this.#world.group, this.#things.group);
 		this.#game.lights = this.#lights;
 		this.#game.car.stability = this.#stability;
@@ -604,6 +624,7 @@ export class DriveScene {
 	back() {
 		if (this.#paused || !this.#game.back()) return false;
 		this.#follow(true);
+		this.#controls.release();
 		this.#show();
 		this.#tell();
 		return true;
@@ -624,6 +645,7 @@ export class DriveScene {
 			was.show(false);
 			this.#world = to ?? new World(here, punctures, this.#forest, this.#hour, true);
 			this.#scene.add(this.#world.group);
+			this.#reflect();
 			this.#world.show(true);
 			jumps = true;
 		} else if (here !== beyond) this.#next?.step();
@@ -714,6 +736,7 @@ export class DriveScene {
 			tire: punctures.tire && { ...punctures.tire, ready: punctures.ready },
 			airbags: phase === 'over' ? airbags.words : undefined,
 			offended: !!punctures.offended,
+			lost: this.#game.lost,
 			kids: this.#kids.group.visible && (this.#glances > this.#time || !!this.#talk.line),
 			trip: this.#trip()
 		});
@@ -905,6 +928,7 @@ export class DriveScene {
 		const swing = ({ up }: Wheel, most: number) => clamp((up * 1000) / most, -14, 12);
 		const turned = ({ rolled }: Wheel) => ((rolled / AROUND) * 360) % 360000;
 		shown.setJoints({
+			...this.#mirrors?.joints,
 			'steering-wheel-turn': clamp(
 				(car.wheels * deg * REAL.steeringMost) / 36.4,
 				-REAL.steeringMost,
@@ -998,14 +1022,19 @@ export class DriveScene {
 			camera.position.copy(EYES).applyMatrix4(this.#car.group.matrixWorld);
 			camera.position.y += shakeY * 0.6;
 			camera.up.set(0, 1, 0).transformDirection(this.#car.group.matrixWorld);
+			const { aspect } = camera;
+			const deg = Math.PI / 180;
+			const wide = Math.tan(SEES.side * deg);
+			camera.fov = clamp((2 * Math.atan(wide / aspect)) / deg, SEES.least, SEES.most);
+			const side = Math.atan(Math.tan((camera.fov / 2) * deg) * aspect);
+			const right = Math.max(SEES.side * deg - side, 0);
 			// Into the bend, as eyes go.
 			const look = to.set(
-				EYES.x + Math.tan(clamp(car.wheels * 1.1, -0.5, 0.5)) * 12,
+				EYES.x + Math.tan(clamp(car.wheels * 1.1, -0.28, 0.28) - right) * 12,
 				EYES.y - 0.6,
 				EYES.z + 12
 			);
 			camera.lookAt(look.applyMatrix4(this.#car.group.matrixWorld));
-			camera.fov = narrow ? 80 : 62;
 			camera.near = 0.08;
 		} else {
 			// After a hit it goes up and back a bit, to see where the car lies.
@@ -1133,6 +1162,7 @@ export class DriveScene {
 	#draw() {
 		const camera = this.#camera;
 		camera.updateMatrixWorld();
+		this.#mirrors?.step(this.#renderer, camera, this.#behind);
 		this.#sky.mesh.position.copy(camera.position);
 		const tall = this.#size.height * this.#renderer.getPixelRatio();
 		this.#choose(camera, tall);
@@ -1152,6 +1182,15 @@ export class DriveScene {
 		this.#closeUp();
 	}
 	#drawn = 0;
+	/** What a mirror shows, without what flies around the car: it's too small there. */
+	#behind = (camera: PerspectiveCamera, tall: number) => {
+		const others = [this.#snow.mesh, this.#spray.mesh];
+		const shown = others.map(({ visible }) => visible);
+		for (const one of others) one.visible = false;
+		this.#choose(camera, tall);
+		this.#renderer.render(this.#scene, camera);
+		others.forEach((one, k) => (one.visible = shown[k]));
+	};
 	/** A device that can't keep up gets fewer pixels. */
 	#pace(ms: number) {
 		if (this.times.push(ms) > 240) this.times.shift();
@@ -1160,6 +1199,13 @@ export class DriveScene {
 		this.#slow = ms > 21 ? this.#slow + 1 : Math.max(0, this.#slow - 0.4);
 		if (this.#slow < 14 || this.#sharp <= 0.45) return;
 		this.#slow = 0;
+		// First the mirrors get their pictures less often, and before it all gets blurry, none.
+		const { every = 0 } = this.#mirrors ?? {};
+		if (this.#mirrors && this.#inside && every && (every < 4 || this.#sharp < 0.8)) {
+			this.#mirrors.every = every < 4 ? 4 : 0;
+			this.#reflect();
+			return;
+		}
 		this.#sharp -= 0.14;
 		this.#resize();
 	}
@@ -1196,6 +1242,13 @@ export class DriveScene {
 	drop(kind: SpikeKind = 'hedgehog', ahead = 25, left = -REAL.track / 2) {
 		const { s, d, punctures } = this.#game;
 		punctures.add(kind, s + REAL.wheelbase + ahead, d + left);
+	}
+	/** Lets one follow, that far behind and just as fast, to look at it in the mirrors. The police have their blue lights on. */
+	follow(kind: 'car' | 'lorry' | 'police' = 'car', back = 18) {
+		const { s, car, road } = this.#game;
+		const { speed } = car;
+		const own = { speed, wish: Math.max(speed, 1), trails: true, blue: kind === 'police' };
+		this.#game.add(kind, s - back, -road.lane(s), own);
 	}
 	/** Punctures one: front left, front right, rear left, rear right. */
 	puncture(wheel: number, by: SpikeKind = 'nails') {
@@ -1286,13 +1339,28 @@ export class DriveScene {
 		const car = this.#car!;
 		const { width, height } = this.#size;
 		car.group.updateWorldMatrix(true, true);
+		const rect = (corners: Vector3[]) => {
+			const seen = corners.map((one) => one.project(this.#camera));
+			const xs = seen.map(({ x }) => ((x + 1) / 2) * width);
+			const ys = seen.map(({ y }) => ((1 - y) / 2) * height);
+			return {
+				left: Math.min(...xs),
+				right: Math.max(...xs),
+				top: Math.min(...ys),
+				bottom: Math.max(...ys)
+			};
+		};
 		// Half as wide and as high as they are, in meters. The wheel's rim is 0.19 around its middle, and leans.
 		const all = {
 			'dash-meter': [0.222, 0.036],
 			'dash-climate-panel': [0.1, 0.03],
 			'steering-wheel': [0.13, 0.12]
 		};
-		return Object.entries(all).map(([name, [wide, high]]) => {
+		const mirrors = (this.#mirrors?.corners ?? []).map(({ name, corners }) => ({
+			name: name as string,
+			...rect(corners.map((one) => one.clone().applyMatrix4(car.group.matrixWorld)))
+		}));
+		const others = Object.entries(all).map(([name, [wide, high]]) => {
 			const at = car.placeOf(name)?.applyMatrix4(car.group.matrixWorld);
 			if (!at) return { name };
 			const side = new Vector3(wide, 0, 0)
@@ -1302,19 +1370,17 @@ export class DriveScene {
 				[-1, 1].map((v) => {
 					const one = at.clone().addScaledVector(side, u);
 					one.y += v * high;
-					return one.project(this.#camera);
+					return one;
 				})
 			);
-			const xs = corners.map(({ x }) => ((x + 1) / 2) * width);
-			const ys = corners.map(({ y }) => ((1 - y) / 2) * height);
-			return {
-				name,
-				left: Math.min(...xs),
-				right: Math.max(...xs),
-				top: Math.min(...ys),
-				bottom: Math.max(...ys)
-			};
+			return { name, ...rect(corners) };
 		});
+		return [...others, ...mirrors];
+	}
+	/** How often a mirror gets a new picture: every so many frames, or never with 0. */
+	mirrored(every: number) {
+		if (this.#mirrors) this.#mirrors.every = every;
+		this.#reflect();
 	}
 	/** How long a frame takes with the graphics chip's work in it, while driving. */
 	measure(frames = 24) {
@@ -1365,6 +1431,7 @@ export class DriveScene {
 		this.#odometer.keep();
 		this.#screens?.dispose();
 		this.#spare?.dispose();
+		this.#mirrors?.dispose();
 		this.#airbags?.dispose();
 		this.#kids.dispose();
 		this.#car?.dispose();

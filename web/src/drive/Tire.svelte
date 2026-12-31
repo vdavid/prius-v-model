@@ -14,13 +14,16 @@
 </script>
 
 {#if tire.doing === 'flat'}
-	<div class="tire" role="status">
+	<div class="tire note" role="status">
 		<p>
 			{#if tire.since > TELLS}
 				<b>Your {wheel} tire is flat.</b>
 			{:else if tire.by === 'hedgehog'}
-				<b>A hedgehog got your {wheel} tire.</b> It’s fine, only offended. It should be asleep in winter,
-				and a real one couldn’t puncture a tire.
+				<b>A hedgehog got your {wheel} tire.</b>
+				<span class="more">
+					It’s fine, only offended. It should be asleep in winter, and a real one couldn’t puncture
+					a tire.
+				</span>
 			{:else if tire.by === 'nails'}
 				<b>Nails from the roadworks got your {wheel} tire.</b>
 			{:else}
@@ -34,7 +37,7 @@
 		</button>
 	</div>
 {:else if tire.doing === 'spare' && (tire.since < TELLS || fast)}
-	<div class="tire" role="status">
+	<div class="tire note" role="status">
 		<p>
 			{#if fast}
 				<b>Too fast for the spare.</b> {REAL.spare.kmh} km/h is its limit.
@@ -97,6 +100,12 @@
 	/* The same places as the police's. */
 	:global(.inside) div {
 		top: calc(var(--head) + 186px);
+	}
+	/* In the seat of a phone's car, there's only room for what happened. */
+	@media (max-aspect-ratio: 1), (max-height: 520px) {
+		:global(.inside) .more {
+			display: none;
+		}
 	}
 	@media (max-width: 760px) and (min-height: 521px) {
 		div {
