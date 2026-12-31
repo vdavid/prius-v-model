@@ -41,7 +41,7 @@ import { PAGES } from './display';
 import { Odometer } from './odometer';
 import { Screens } from './screens';
 import { picture } from './shapes';
-import { HAZE, Sky, Snowfall } from './sky';
+import { HOURS, Sky, Snowfall, type HourName } from './sky';
 import { Sound } from './sound';
 import { Spare } from './spare';
 import { forget, glow, pool, shade, Things } from './things';
@@ -149,6 +149,9 @@ export class DriveScene {
 	readonly #renderer: WebGLRenderer;
 	readonly #scene = new Scene();
 	readonly #camera = new PerspectiveCamera(TUNE.camera.view, 1, 0.08, 1400);
+	readonly #haze = new FogExp2(HOURS.evening.haze, 0.0052);
+	readonly #day = new HemisphereLight();
+	readonly #sunlight = new DirectionalLight('#ffb48a');
 	/** The same camera as the car sees it, for which shapes to draw. */
 	readonly #seen = new PerspectiveCamera();
 	readonly #sky: Sky;
@@ -233,21 +236,16 @@ export class DriveScene {
 		});
 		this.#renderer = renderer;
 		renderer.toneMapping = NeutralToneMapping;
-		renderer.setClearColor(HAZE);
 		this.#sky = new Sky(renderer);
 		this.#forest = new Forest(renderer);
 		const scene = this.#scene;
-		scene.environment = this.#sky.light;
-		scene.fog = new FogExp2(HAZE, 0.0052);
-		const { dusk } = TUNE.light;
-		const last = new DirectionalLight('#ffb48a', 0.3 * dusk);
-		last.position.set(0.62, 0.16, 0.78);
+		scene.fog = this.#haze;
 		scene.add(
 			this.#sky.mesh,
 			this.#forest.group,
 			this.#snow.mesh,
-			new HemisphereLight('#a3b2c8', '#4a515c', 2.3 * dusk),
-			last,
+			this.#day,
+			this.#sunlight,
 			this.#root,
 			this.#under,
 			this.#tracks.mesh,
@@ -408,6 +406,7 @@ export class DriveScene {
 		this.#world?.dispose();
 		this.#things?.group.removeFromParent();
 		this.#game = new Game(seed, leg);
+		this.#turn(this.#game.route?.leg ?? 'evening');
 		this.#world = new World(this.#game, this.#forest);
 		this.#things = new Things(this.#game);
 		this.#scene.add(this.#world.group, this.#things.group);
@@ -434,6 +433,20 @@ export class DriveScene {
 		this.#swing = this.#game.car.heading;
 		this.#high = this.#game.road.at(this.#game.s).y;
 		this.#tell();
+	}
+	/** Morning on the way to the preschool, and evening on the way home. */
+	#turn(name: HourName) {
+		const hour = HOURS[name];
+		const { dusk } = TUNE.light;
+		this.#sky.hour = name;
+		this.#scene.environment = this.#sky.light;
+		this.#haze.color.set(hour.haze);
+		this.#renderer.setClearColor(hour.haze);
+		this.#day.color.set(hour.above);
+		this.#day.groundColor.set(hour.below);
+		this.#day.intensity = hour.light * dusk;
+		this.#sunlight.intensity = hour.last * dusk;
+		this.#sunlight.position.copy(hour.sun).setY(0.16);
 	}
 	#press(what: Press) {
 		if (what === 'left' || what === 'right')
@@ -949,6 +962,10 @@ export class DriveScene {
 			-speed * Math.sin(turned),
 			turned
 		);
+	}
+	/** How far from the middle one drives there. */
+	laneAt(s: number) {
+		return this.#game.road.lane(s);
 	}
 	where() {
 		/** How high the wheels' middles are above the road, in mm: they stay there while the body leans. */

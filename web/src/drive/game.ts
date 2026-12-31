@@ -111,6 +111,8 @@ const BEHIND = 60;
 const [SOONEST, LATEST] = [1.6, 9];
 /** Standing in the snow with a foot on the gas for that long, it's stuck. */
 const STUCK = 5;
+/** The wheel helps in bends, but not around the corner of a junction: there, one decides where to go. */
+const eased = (curve: number) => curve * (1 - smooth(1 / 60, 1 / 25, Math.abs(curve)));
 /** Slower than that into a rail or a fence, in m/s, the drive goes on. */
 const SCRATCH = 4;
 
@@ -797,7 +799,7 @@ export class Game {
 			snow,
 			curve:
 				snow < 0.5 && Math.cos(heading - road.at(s).heading) > 0.5
-					? road.at(s + car.speed * 0.25).curve
+					? eased(road.at(s + car.speed * 0.25).curve)
 					: 0
 		};
 		this.#plan();

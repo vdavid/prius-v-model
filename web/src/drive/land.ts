@@ -339,7 +339,9 @@ export function plot(road: Road, i: number, j: number): Plot {
 			if (deep && shore(road, at) > 4) continue;
 			if (yards.some((yard) => Math.hypot(yard.x - x, yard.z - z) < yard.half[0] + 5)) continue;
 			const chosen = grows(road, a, b, x, z, far, at);
-			const near = road.deck(at.s, at.d, x, z).out + HALF;
+			const deck = road.deck(at.s, at.d, x, z);
+			if (deck.island) continue;
+			const near = deck.out + HALF;
 			if (!chosen) continue;
 			const [kind, form, low = 0.8, high = 1.15] = chosen;
 			const soft = !FORMS[kind][form];

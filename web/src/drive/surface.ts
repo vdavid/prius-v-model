@@ -35,12 +35,14 @@ export function cover(
 	const much =
 		smooth(-0.12, 0.12, long - mix(0.72, 0.36, route ? route.white(s) * 1.6 : snowy)) *
 		(route ? 1 : smooth(bare - 80, bare, s));
+	// Salt and many wheels.
+	const salted = route && ['motorway', 'ramp'].includes(route.section(s).kind) ? 0.35 : 1;
 	const track = 1 - smooth(0.2, 0.62, Math.abs(Math.abs(lat) - TRACK));
 	const rough = noise(s, d * 5, 4, seed + 52) - 0.5;
 	const snow = smooth(
 		0.32,
 		0.62,
-		much * 1.1 - 0.42 * track * (1 - much * 0.6) + 0.3 * rough * much
+		much * salted * 1.1 - 0.42 * track * (1 - much * 0.6) + 0.3 * rough * much
 	);
 
 	let ice = 0;

@@ -11,25 +11,69 @@ import {
 	ShaderMaterial,
 	SphereGeometry,
 	Vector3,
-	type WebGLRenderer
+	type WebGLRenderer,
+	type WebGLRenderTarget
 } from 'three';
 import { random } from '../random';
 
-/** What everything far away fades into. */
-export const HAZE = '#3b4a5f';
-/** Where the sun went: to the left of where the road leads. */
-const SUNK = new Vector3(0.62, 0, 0.78).normalize();
+/** A time of the day: `haze` is what everything far away fades into, and `sun` where it is below the horizon, on the map. */
+export interface Hour {
+	haze: string;
+	middle: string;
+	high: string;
+	glow: string;
+	sun: Vector3;
+	/** 0 to 1: how many stars are left. */
+	stars: number;
+	/** What the sky throws on the land, from above and back up from the snow. */
+	above: string;
+	below: string;
+	light: number;
+	last: number;
+}
+const evening: Hour = {
+	haze: '#3b4a5f',
+	middle: '#22364f',
+	high: '#0a1322',
+	glow: '#e08a52',
+	// To the left of where the road leads.
+	sun: new Vector3(0.62, 0, 0.78).normalize(),
+	stars: 1,
+	above: '#a3b2c8',
+	below: '#4a515c',
+	light: 2.3,
+	last: 0.3
+};
+/** On the route, the sun rises ahead on the way there, and sets ahead on the way back: some 100° lie between the two in late December. */
+export const HOURS = {
+	evening,
+	there: {
+		haze: '#5d6a80',
+		middle: '#405a7c',
+		high: '#1a2d4d',
+		glow: '#f2a06c',
+		sun: new Vector3(-0.48, 0, 0.88).normalize(),
+		stars: 0.25,
+		above: '#b3c0d4',
+		below: '#565c66',
+		light: 2.65,
+		last: 0.55
+	},
+	back: { ...evening, sun: new Vector3(-0.78, 0, -0.63).normalize() }
+} satisfies Record<string, Hour>;
+export type HourName = keyof typeof HOURS;
 
-const sky = (more: number) =>
+const sky = (more: number, hour: Hour) =>
 	new ShaderMaterial({
 		side: BackSide,
 		depthWrite: false,
 		uniforms: {
-			haze: { value: new Color(HAZE) },
-			middle: { value: new Color('#22364f') },
-			high: { value: new Color('#0a1322') },
-			glow: { value: new Color('#e08a52') },
-			sunk: { value: SUNK },
+			haze: { value: new Color(hour.haze) },
+			middle: { value: new Color(hour.middle) },
+			high: { value: new Color(hour.high) },
+			glow: { value: new Color(hour.glow) },
+			sunk: { value: hour.sun },
+			stars: { value: hour.stars },
 			more: { value: more }
 		},
 		vertexShader: `varying vec3 way;
@@ -40,7 +84,7 @@ const sky = (more: number) =>
 			}`,
 		fragmentShader: `varying vec3 way;
 			uniform vec3 haze, middle, high, glow, sunk;
-			uniform float more;
+			uniform float more, stars;
 			float star(vec2 at) {
 				vec2 cell = floor(at);
 				float pick = fract(sin(dot(cell, vec2(127.1, 311.7))) * 43758.5453);
@@ -54,7 +98,7 @@ const sky = (more: number) =>
 				color = mix(color, high, smoothstep(0.2, 0.85, up));
 				float near = max(dot(normalize(vec3(to.x, 0.0001, to.z)), sunk), 0.0);
 				color += glow * pow(near, 5.0) * exp(-up * 9.0) * smoothstep(-0.02, 0.05, to.y) * 0.62;
-				color += vec3(0.75, 0.82, 0.95) * star(vec2(atan(to.x, to.z) * 40.0, to.y * 60.0)) * smoothstep(0.22, 0.6, up);
+				color += stars * vec3(0.75, 0.82, 0.95) * star(vec2(atan(to.x, to.z) * 40.0, to.y * 60.0)) * smoothstep(0.22, 0.6, up);
 				if (to.y < 0.0) color = mix(color, haze * 0.55, smoothstep(0.0, -0.25, to.y));
 				gl_FragColor = vec4(color * more, 1.0);
 				#include <tonemapping_fragment>
@@ -63,31 +107,47 @@ const sky = (more: number) =>
 	});
 
 export class Sky {
-	readonly mesh = new Mesh(new SphereGeometry(1, 48, 24), sky(1));
-	readonly #light;
+	readonly mesh = new Mesh(new SphereGeometry(1, 48, 24), sky(1, evening));
+	readonly #renderer: WebGLRenderer;
+	/** What paint mirrors, by hour. Made when it's needed first. */
+	readonly #lights = new Map<HourName, WebGLRenderTarget>();
+	#hour: HourName = 'evening';
 
 	constructor(renderer: WebGLRenderer) {
+		this.#renderer = renderer;
 		this.mesh.frustumCulled = false;
 		this.mesh.renderOrder = -100;
+	}
+	set hour(name: HourName) {
+		this.#hour = name;
+		const { uniforms } = this.mesh.material;
+		const { haze, middle, high, glow, sun, stars } = HOURS[name];
+		for (const [key, color] of Object.entries({ haze, middle, high, glow }))
+			(uniforms[key].value as Color).set(color);
+		uniforms.sunk.value = sun;
+		uniforms.stars.value = stars;
+	}
+	get light() {
+		const known = this.#lights.get(this.#hour);
+		if (known) return known.texture;
 		// The paint is black: it shows what it mirrors, so it gets a brighter evening.
 		const room = new Scene();
-		const dome = new Mesh(this.mesh.geometry, sky(1.5));
+		const dome = new Mesh(this.mesh.geometry, sky(1.5, HOURS[this.#hour]));
 		dome.scale.setScalar(50);
 		// Each direction counts, wherever the dome's middle is.
 		dome.frustumCulled = false;
 		room.add(dome);
-		const maker = new PMREMGenerator(renderer);
-		this.#light = maker.fromScene(room, 0, 0.1, 100, { size: 256 });
+		const maker = new PMREMGenerator(this.#renderer);
+		const made = maker.fromScene(room, 0, 0.1, 100, { size: 256 });
 		maker.dispose();
 		dome.material.dispose();
-	}
-	get light() {
-		return this.#light.texture;
+		this.#lights.set(this.#hour, made);
+		return made.texture;
 	}
 	dispose() {
 		this.mesh.geometry.dispose();
 		this.mesh.material.dispose();
-		this.#light.dispose();
+		for (const one of this.#lights.values()) one.dispose();
 	}
 }
 

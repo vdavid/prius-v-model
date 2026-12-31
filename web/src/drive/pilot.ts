@@ -119,7 +119,7 @@ export class Pilot {
 		const angle = Math.atan2(to.x - car.x, to.z - car.z) - car.heading;
 		const turn = (2 * Math.sin(angle)) / look;
 		const limit = Math.min(0.26, 6 / Math.max(car.speed ** 2, 1));
-		const steer = clamp((turn - road.at(s + car.speed * 0.25).curve * 0.5) / limit, -1, 1);
+		const steer = clamp((turn - game.ground.curve * 0.5) / limit, -1, 1);
 		const more = goal - car.speed;
 		return {
 			gas: more > 0 ? clamp(more * 0.6, 0.06, 0.8) : 0,

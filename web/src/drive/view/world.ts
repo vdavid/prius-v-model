@@ -36,14 +36,15 @@ import {
 	type Yard
 } from '../land';
 import { hash, mix, noise, smooth } from '../random';
-import { HALF, hills, type Road } from '../road';
+import { HALF, type Road } from '../road';
 import { OFFENDED } from '../punctures';
 import { cover } from '../surface';
 import { icePicture, PORTAL, portal, windowPicture, yard, yule, yuleLights } from './plants';
 import { box, merge, paint, picture } from './shapes';
-import { HAZE } from './sky';
+import { HOURS } from './sky';
 import { glow, pool } from './things';
 import type { Forest } from './trees';
+import { Wayside } from './wayside';
 
 const STRETCH = 80;
 const [FAR, BACK] = [460, 90];
@@ -197,6 +198,8 @@ export class World {
 	readonly #forest: Forest;
 	/** Lakes and power lines, by number. */
 	readonly #sites = new Map<number, Group>();
+	/** What only the route has. */
+	readonly #wayside?: Wayside;
 	readonly #portal = portal();
 	readonly #yule = yule();
 	readonly #lights = yuleLights();
@@ -210,7 +213,7 @@ export class World {
 	readonly #stick: BufferGeometry;
 	readonly #far = new Mesh(
 		new PlaneGeometry(2400, 2400).rotateX(-Math.PI / 2),
-		new MeshBasicMaterial({ color: HAZE })
+		new MeshBasicMaterial()
 	);
 
 	constructor(game: Game, forest: Forest) {
@@ -237,6 +240,13 @@ export class World {
 			paint(new CylinderGeometry(0.022, 0.022, 1.5, 6).translate(0, 0.75, 0), '#96451a'),
 			box([0.052, 0.1, 0.052], [0, 1.32, 0], '#dfe6ee')
 		]);
+		if (game.route)
+			this.#wayside = new Wayside(game.route, covered, {
+				ground: this.#ground,
+				windows: this.#windows,
+				look: (x, z, out, at) => this.#look(x, z, out + HALF, at)
+			});
+		this.#far.material.color.set(HOURS[game.route?.leg ?? 'evening'].haze);
 		this.group.add(this.#far);
 		this.step(true);
 	}
@@ -306,7 +316,7 @@ export class World {
 			clearing(x, z),
 			smooth(1.5, 1.2, shore(this.#game.road, at))
 		);
-		const wood = forest(x, z) * (1 - 0.8 * open);
+		const wood = forest(x, z) * this.#game.road.thin(x, z) * (1 - 0.8 * open);
 		const patch = noise(x, z, 9, 11);
 		const rows = 0.5 + 0.5 * Math.sin(x * 1.3 + noise(x, z, 60, 12) * 8);
 		color.copy(SNOW).lerp(STUBBLE, (1 - wood) * smooth(0.45, 0.95, 0.6 * patch + 0.4 * rows) * 0.7);
@@ -397,6 +407,12 @@ export class World {
 	}
 
 	#stretch(road: Road, k: number): Group {
+		if (this.#wayside) {
+			const made = this.#wayside.stretch(k);
+			this.#marks(road, k, made);
+			this.group.add(made);
+			return made;
+		}
 		const group = new Group();
 		const start = road.at(k * STRETCH);
 		group.position.set(start.x, start.y, start.z);
@@ -468,9 +484,21 @@ export class World {
 		mesh(OUT, 'ground');
 		mesh(OUT.map((d) => -d).reverse(), 'ground');
 
+		this.#marks(road, k, group);
+		this.group.add(group);
+		return group;
+	}
+	/** Those along the road's edge, on both sides. */
+	#marks(road: Road, k: number, group: Group) {
+		const { route } = this.#game;
+		const start = group.position;
 		const sticks: Matrix4[] = [];
 		for (let s = Math.ceil((k * STRETCH) / 40) * 40; s < (k + 1) * STRETCH; s += 40)
-			for (const d of [-HALF - 0.75, HALF + 0.75]) {
+			for (const side of [-1, 1]) {
+				if (route && (s < 20 || s > route.long - 60 || route.rails(s).length)) continue;
+				const d = side * (road.half(s) + 0.75);
+				const spot = road.place(s, d);
+				if (road.deck(s, d, spot.x, spot.z).out < 0.5) continue;
 				const { x, z } = road.place(s, d);
 				const lean = (hash(s, d, 60) - 0.5) * 0.16;
 				sticks.push(
@@ -479,9 +507,7 @@ export class World {
 						.setPosition(x - start.x, height(road, x, z, { s, d }) - start.y - 0.05, z - start.z)
 				);
 			}
-		group.add(this.#many(this.#stick, this.#sticks, sticks));
-		this.group.add(group);
-		return group;
+		if (sticks.length) group.add(this.#many(this.#stick, this.#sticks, sticks));
 	}
 	#many(
 		geometry: BufferGeometry,
@@ -533,11 +559,33 @@ export class World {
 				const up = ground(road, x, z, place);
 				const wet = shore(road, place) < 2.4;
 				// The stretches have their own ground, so this one stays below it.
-				at.set(
-					[u * CELL, up - (far < EDGE + 1 ? mix(2.4, 0.5, smooth(5, EDGE + 1, far)) : 0), v * CELL],
-					k * 3
-				);
-				const land = wet ? (u: number, v: number) => ground(road, u, v) : hills;
+				const { route } = this.#game;
+				if (route) {
+					// Below all that's paved, and close below what lies beside it.
+					const { y: paved, out, island } = road.deck(place.s, d, x, z);
+					const near = road.skirt(place.s) > 5 && !island;
+					let level = up;
+					if (near && out < 12) {
+						const own = road.deck(place.s, d).out < out + 0.01;
+						const free = smooth(0, 9, out);
+						level =
+							mix(paved, up, free) -
+							(own ? mix(1.6, 0.4, smooth(4, 12, out)) : mix(0.35, 0.05, free));
+					} else if (island) level = paved - 2;
+					const sunk = route.sunk(place.s, d);
+					at.set([u * CELL, Math.min(level, sunk ?? Infinity), v * CELL], k * 3);
+				} else
+					at.set(
+						[
+							u * CELL,
+							up - (far < EDGE + 1 ? mix(2.4, 0.5, smooth(5, EDGE + 1, far)) : 0),
+							v * CELL
+						],
+						k * 3
+					);
+				const land = wet
+					? (u: number, v: number) => ground(road, u, v)
+					: (u: number, v: number) => road.land(u, v);
 				const [a, b] = [
 					(land(x + 1, z) - land(x - 1, z)) / 2,
 					(land(x, z + 1) - land(x, z - 1)) / 2
@@ -564,12 +612,15 @@ export class World {
 		group.add(land);
 
 		const { yards } = this.#game.plot(i, j);
-		for (const { kind, x, y, z, turn } of yards) {
-			const { solid, lit } = this.#yards.get(kind)!;
-			const home = new Group();
-			home.add(new Mesh(solid, this.#painted));
-			if (lit) home.add(new Mesh(lit, this.#windows));
-			if (kind === 'house') home.add(this.#feast());
+		for (const { kind, x, y, z, turn, half } of yards) {
+			const own = this.#wayside?.building({ kind, x, y, z, turn, half });
+			const home = own ?? new Group();
+			if (!own) {
+				const { solid, lit } = this.#yards.get(kind)!;
+				home.add(new Mesh(solid, this.#painted));
+				if (lit) home.add(new Mesh(lit, this.#windows));
+			}
+			if (kind === 'house' || (kind === 'villa' && hash(x, z, 52) < 0.6)) home.add(this.#feast());
 			home.position.set(x - x0, y, z - z0);
 			home.rotation.y = turn;
 			group.add(home);
@@ -594,6 +645,7 @@ export class World {
 			this.#far.material
 		])
 			one.dispose();
+		this.#wayside?.dispose();
 		this.#portal.dispose();
 		this.#yule.dispose();
 		this.#lights.dispose();

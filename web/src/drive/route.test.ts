@@ -156,3 +156,34 @@ describe('a careful driver', { timeout: 120000 }, () => {
 		console.log(told.map((one) => JSON.stringify(one)).join('\n'));
 	});
 });
+
+describe('wrong ways', { timeout: 60000 }, () => {
+	/** Puts the car there, turned by that much to the left, and lets it go on. */
+	const go = (leg: Leg, s: number, d: number, speed: number, turned: number, seconds: number) => {
+		const game = new Game(1, leg);
+		const { x, z, heading } = game.road.place(s, d);
+		game.phase = 'driving';
+		[game.s, game.d] = [s, d];
+		game.car.place(x, game.under(x, z).y, z, heading + turned, speed);
+		for (let t = 0; t < seconds; t += STEP)
+			game.step(STEP, { gas: game.car.speed < speed ? 0.2 : 0, brake: 0, steer: 0 });
+		return game;
+	};
+	test('straight on into a side road, nothing happens', () => {
+		const { to } = new Route(1).major;
+		const game = go('there', to - 4, -1.85, 9, 0, 9);
+		expect(game.end).toBeUndefined();
+		expect(game.car.kmh).toBeGreaterThan(20);
+		const { x, z } = game.car;
+		expect(game.road.deck(game.s, game.d, x, z).out).toBeLessThan(0);
+	});
+	test('a railing holds: along it the car only scratches, and a hard hit ends the drive', () => {
+		const { from } = new Route(1).bridge;
+		const soft = go('there', from + 20, -2.6, 14, -0.08, 5);
+		expect(soft.end).toBeUndefined();
+		expect(Math.abs(soft.d)).toBeLessThan(soft.road.half(soft.s));
+		const hard = go('there', from + 20, 1, 16, -0.9, 6);
+		expect(hard.end).toBe('rail');
+		expect(Math.abs(hard.d)).toBeLessThan(hard.road.half(hard.s) + 0.5);
+	});
+});

@@ -534,8 +534,27 @@ export class Route extends Road {
 					: undefined;
 		return [{ from, to, y }, middle, { from: -to, to: -from, y }];
 	}
+	/** How far a place in or below a tunnel's mouth has to stay below everything, for the land there. */
+	sunk(s: number, d: number) {
+		const u = this.#zone(this.#own(s));
+		if (u < -48) return;
+		const { from, to } = ramp(u);
+		const far = Math.abs(d);
+		if (u < 4 ? far < Math.min(from + 1, 13) : far < to + 0.5) return this.low(s) - 1.2;
+	}
+	/** Meters from the nearer tunnel's mouth, toward the motorway. */
+	mouth(s: number) {
+		return this.#zone(this.#own(s));
+	}
+	/** Steel combs at both ends of the bridge, which stand a bit higher than the rest. */
+	#comb(s: number) {
+		const { from, to } = this.bridge;
+		const off = Math.min(Math.abs(s - from), Math.abs(s - to));
+		return off < 0.3 ? 0.014 * (1 - off / 0.3) : 0;
+	}
 	override deck(s: number, d: number, x?: number, z?: number): Deck {
 		const deck = this.#strip(s, d);
+		if (deck.out < 0) deck.y += this.#comb(s);
 		if (x === undefined || z === undefined || deck.out <= 0 || deck.island) return deck;
 		for (const arm of this.arms) {
 			const [dx, dz] = [x - arm.x, z - arm.z];

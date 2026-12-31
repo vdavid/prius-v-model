@@ -22,10 +22,11 @@ import {
 import type { ElkForm, Game, Sign, SignKind, Thing } from '../game';
 import { height } from '../land';
 import type { Spike } from '../punctures';
-import type { RouteSign } from '../route';
+import type { Leg, RouteSign } from '../route';
 import { Elk, elkShape, fur, shines } from './elk';
 import { AXLES, estatePicture, estateShape, WHEEL } from './estate';
 import { Hedgehog, hedgehogParts, nails, plank } from './hedgehog';
+import { plateOf } from './plates';
 import { box, faces, merge, paint, picture, spot } from './shapes';
 
 // ---------------------------------------------------------------- Cars
@@ -836,8 +837,36 @@ function arrow(way: 1 | -1) {
 			]);
 		});
 }
-function sign(kind: SignKind): Object3D {
+function sign(kind: SignKind, leg?: Leg): Object3D {
 	const root = new Group();
+	const own = leg && plateOf(kind, leg);
+	if (own) {
+		const { wide, high, up, draw } = own;
+		const plate = new Mesh(
+			once(`sign-${wide}-${high}`, () => new PlaneGeometry(wide, high).rotateY(Math.PI)),
+			reflecting(`${kind}-${leg}`, draw)
+		);
+		plate.position.set(0, up, -0.05);
+		const back = box([wide - 0.04, high - 0.04, 0.02], [0, up, -0.03], '#7d858d');
+		root.add(
+			plate,
+			new Mesh(
+				once(`poles-${kind}-${leg}`, () =>
+					merge([
+						...(kind === 'give-way' || kind === 'exit' || high === wide ? [] : [back]),
+						...(wide > 1.3 ? [-wide * 0.3, wide * 0.3] : [0]).map((x) =>
+							paint(
+								new CylinderGeometry(0.035, 0.035, up + 0.5, 7).translate(x, up / 2 - 0.25, 0),
+								'#6b737b'
+							)
+						)
+					])
+				),
+				solid
+			)
+		);
+		return root;
+	}
 	const low = kind.startsWith('arrow');
 	const small = kind === 'triangle';
 	const size = small ? 0.5 : low ? 0.6 : 0.95;
@@ -984,7 +1013,7 @@ export class Things {
 		}
 	}
 	#plant({ id, kind, s, d }: Sign) {
-		const root = sign(kind);
+		const root = sign(kind, this.#game.route?.leg);
 		const { road } = this.#game;
 		const { x, z, heading } = road.place(s, d);
 		root.position.set(x, height(road, x, z, { s, d }), z);
@@ -1012,6 +1041,8 @@ export class Things {
 		for (const kind of ['hedgehog', 'nails', 'plank'] as const)
 			all.add(spike({ kind, look: 0 }).root);
 		for (const kind of Object.keys(PLATES) as SignKind[]) all.add(sign(kind));
+		for (const { kind } of this.#game.route?.signs ?? [])
+			all.add(sign(kind, this.#game.route!.leg));
 		return all;
 	}
 }

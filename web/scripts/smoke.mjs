@@ -293,6 +293,22 @@ async function wheel(page, name) {
 		problems.push(`The drive ended after ${Math.round(far.distance)} m: ${far.end}`);
 	console.log(`  drove ${(far.distance / 1000).toFixed(1)} km`);
 	console.log(`  ${JSON.stringify(await page.evaluate(() => window.drive.measure()))}`);
+	// The way to the preschool and back: a short part of each. All of it is driven by `route.test.ts`, without a picture.
+	for (const [leg, seconds, least] of [
+		['there', 75, 520],
+		['back', 45, 280]
+	]) {
+		await page.evaluate((one) => (window.drive.again(5, one), window.drive.auto(true, 100)), leg);
+		await page.evaluate(() => window.drive.run(0.2, { gas: 0.2, brake: 0, steer: 0 }));
+		const now = await drive(seconds);
+		if (now.end || now.distance < least)
+			problems.push(
+				`On the way ${leg}, the drive got ${Math.round(now.distance)} m far: ${now.end}`
+			);
+		await shot(page, `${name}-drive-${leg}`);
+	}
+	await page.evaluate(() => window.drive.again(5));
+	await drive(100);
 	await page.click('[aria-label="Look from the driver’s seat"]');
 	await settle(page);
 	await shot(page, `${name}-drive-seat`);
