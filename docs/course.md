@@ -103,7 +103,6 @@ This is the part you use with your own hands.
     - Down to the spark plugs [ready, 20 min]: Take eight layers off in the right order, and know why each is there.
     - The 12 V battery [ready, 15 min]: Take it out safely: which cable first, and why.
     - Where you stop [fix, 15 min]: Sort the jobs into yours, a friend’s, and the shop’s, with the reason for each.
-    - Cleaning the EGR [ready, 12 min]: Decide whether it’s needed, and say what comes off, in which order, and where you’d stop.
     - *In the model*: Do each job once here before you do it in the cold. The order is in the parts list already.
     - *On your car*: All of it. This unit gives the why. Steps, torques, and warnings are in the guides for each job.
     - *Gaps*: The oil’s ways inside the block are plausible, and nobody shows the real ones. The drain plug for the hybrid coolant is only good to about 2 cm. “Where you stop” needs its list of jobs with a reason for each, and no more parts.
@@ -117,6 +116,7 @@ Your own game, with real numbers. It comes after the first two layers, since it 
     - The valve that closes late [fix, 20 min]: Explain why letting some air back out saves fuel, and what it costs in power.
     - Chain, cams, rockers [ready, 15 min]: Follow the crank’s turn up to a valve that lifts 8 mm.
     - Breathing its own exhaust [ready, 12 min]: Point at the EGR in your own car, say what it links and what for, and decide by a measurement whether to clean it.
+    - Cleaning the EGR [ready, 12 min]: Decide whether it’s needed, and say what comes off, in which order, and where you’d stop.
     - On, off, on again [ready, 15 min]: Say when the engine starts by itself, who turns it, and why it can rest at 50 km/h.
     - *In the model*: Turn the crank by hand, cut across cylinder 1, take off the chain’s cover.
     - *On your car*: Engine rpm on a logged drive: note when it starts and stops, afterwards.

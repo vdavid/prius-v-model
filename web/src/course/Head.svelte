@@ -15,6 +15,7 @@
 		<a href="/course">{WORDS[lang].course}</a><span>
 			{lesson.unit === 'kids' ? WORDS[lang].kids : WORDS[lang].unit(+lesson.unit.slice(1))}
 		</span>
+		{#if lesson.of}<span><a href={pathOf(lesson.of, lang)}>{WORDS[lang].home}</a></span>{/if}
 	</p>
 	{#each others as one (one)}
 		<a href={pathOf(lesson.slug, one)} hreflang={one} lang={one} title={WORDS[one].other}>
@@ -36,5 +37,6 @@
 	}
 	span {
 		margin-left: 6px;
+		white-space: nowrap;
 	}
 </style>

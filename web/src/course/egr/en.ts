@@ -96,10 +96,11 @@ const lesson: Lesson = {
 							'The engine warms up sooner'
 						],
 						right: 1,
-						replies: {
-							right: 'All right, let’s see what happens in the cylinder.',
-							wrong: 'All right. Let’s see what happens in the cylinder, and find out.'
-						}
+						replies: [
+							'Good thinking, but that’s not it: exhaust gas has hardly any petrol or oxygen left, so there’s nothing in it to burn.',
+							'You got it! Let’s see what happens in the cylinder.',
+							'Good thinking, but that’s not it: in a cold engine the valve is shut, so it can’t warm anything up.'
+						]
 					}
 				}
 			]
@@ -155,10 +156,10 @@ const lesson: Lesson = {
 			name: 'Why in a Prius?',
 			blocks: [
 				{
-					text: 'Its engine runs an **Atkinson cycle**: it shuts the intake valve late, and lets some air back out. That’s thrifty but weaker, so it has to work harder for the same speed. That’s when the EGR helps. Toyota says that it makes the engine 1.7 percent more efficient, on top of what the Atkinson cycle brings.'
+					text: 'Its engine runs an **Atkinson cycle** (after a British engineer of the 19th century): it shuts the intake valve late, and lets some air back out. That’s thrifty but weaker, so it has to work harder for the same speed. That’s when the EGR helps. Toyota says that it makes the engine 1.7 percent more efficient, on top of what the Atkinson cycle brings.'
 				},
 				{
-					text: 'On the motorway there’s one more. Many engines cool themselves with extra petrol there, to save their catalyst. This one doesn’t need that, since the gas let back in does it.'
+					text: 'On the motorway it has one more advantage. Many engines cool themselves with extra petrol there, so that their catalyst doesn’t overheat. This one doesn’t need that, since the gas let back in does it.'
 				},
 				{
 					ask: 'Is that standard, or special?',
@@ -197,7 +198,7 @@ const lesson: Lesson = {
 					])
 				},
 				{
-					text: '**Why doesn’t it tell you sooner?** Because the valve hides the trouble for a while. Move the slider, and watch the valve and the number.'
+					text: '**Why doesn’t it tell you sooner?** Because the valve hides the trouble for a while. Move the slider, and watch the violet valve and the number.'
 				},
 				{
 					figure: soot({
@@ -210,7 +211,7 @@ const lesson: Lesson = {
 							less: '**The reserve is gone.** The valve is wide open, and still less and less gets through.',
 							shut: '**Open for nothing.** Hardly any gas gets through, the burn is hotter, and the engine knocks more easily.'
 						},
-						note: 'A simplified picture. The clean 15% is from Toyota, and with soot it’s our estimate.'
+						note: 'A simplified picture. The clean 15% is from Toyota, with soot it’s our estimate, and the valve moves much farther here than in the car.'
 					})
 				},
 				{ text: 'What you may notice in the end:' },
@@ -221,7 +222,7 @@ const lesson: Lesson = {
 					]
 				},
 				{
-					text: 'But a spark plug, an ignition coil, or the head gasket can cause the same. So this alone doesn’t tell what’s wrong.'
+					text: 'But a spark plug, an ignition coil (it makes the spark’s high voltage out of 12 V), or the head gasket can cause the same. So this alone doesn’t tell what’s wrong.'
 				},
 				{
 					ask: 'Why do so many complain about this engine?',
@@ -241,25 +242,37 @@ const lesson: Lesson = {
 			name: 'When does it need cleaning?',
 			blocks: [
 				{
-					text: '**Go by a measurement, and not by the km.** While you drive, the car tests by itself how much gas gets through: it opens the valve, and looks at how much the pressure in the intake manifold rises. With an OBD plug and an app, you can read the result.'
+					text: '**Go by a measurement, and not by the km.** While you drive, the car tests by itself how much gas gets through: it opens the valve, and looks at how much the pressure in the intake manifold rises. The result is a single number, in **kPa**. That’s the unit of pressure, kilopascal: the air around us has about 100. With a small OBD plug and an app on your phone, you can read it.'
 				},
 				{
 					list: [
-						'**With what?** With an app that shows the “Mode 6” tests. In Car Scanner they’re under “noncontinuous monitors”, and Toyota’s own Techstream has them too. Look for test $BD of monitor $31, in kPa. (Car Scanner showed one owner a wrong unit.)',
 						'**When does it run?** With a warm engine, above about 40 km/h, when you lift your foot and let the car roll. After you clear the codes, you have to wait for it again.',
 						'**One reading is none.** The same car has shown 10 once, and then 16 to 17. Look at least three times, on different drives.'
 					]
 				},
 				{
-					head: ['Reading', 'What people found then'],
+					aside: {
+						name: 'Where to find it in the app',
+						list: [
+							'**Plug**: an OBD adapter of the ELM327 kind, for the socket below the steering wheel. An iPhone needs one with Bluetooth LE or Wi-Fi. Veepeak is one, and its own guide suggests Car Scanner.',
+							'**App**: “Noncontinuous Monitors” in Car Scanner’s main menu. Toyota’s own Techstream shows it too. Elsewhere it may be called “Mode 6” or “Mode $06”.',
+							'**The line**: $31 (EGR), and in there test $BD.',
+							'**An odd number?** Some programs show it raw. Then divide it by a hundred: 1950 is 19.5 kPa. The unit may be wrong as well, as it was for one owner in Car Scanner.',
+							'We drew this picture, so yours will look a bit different.'
+						],
+						draw: () => import('./Reading.svelte')
+					}
+				},
+				{
+					head: ['Reading, kPa', 'What people found then'],
 					rows: [
-						['19 to 22 kPa', 'What most get after cleaning, and on many cars in good shape.'],
+						['19 or more', 'Most get 19 to 22 after cleaning, and on many cars in good shape.'],
 						[
-							'15 to 18 kPa',
+							'Between 15 and 19',
 							'Unclear. On one car, the cooler’s end was already about 80% blocked at 16. On another, it was only 15 after a full cleaning.'
 						],
-						['10 to 12 kPa', 'Much worse than new. One owner drew his line at 10.'],
-						['Below 1 kPa', 'That’s when P0401 comes. So the light is very late.']
+						['Between 1 and 15', 'Much worse than new. One owner cleans at 10.'],
+						['Below 1', 'That’s when P0401 comes. So the light is very late.']
 					]
 				},
 				{
@@ -270,15 +283,19 @@ const lesson: Lesson = {
 				{
 					choices: [
 						{
-							when: 'A good number, and no symptoms',
+							when: '19 or more, and no symptoms',
 							then: '**Leave it alone.** Write down the number and the km, and measure again in about a year.'
 						},
 						{
-							when: 'A good number, but it jerks at a light foot',
+							when: '19 or more, but it jerks at a light foot',
 							then: '**Think of the intake manifold.** The test can’t see its four small openings one by one. Toyota’s remedy for this symptom is a new manifold.'
 						},
 						{
-							when: 'A low number several times, or P0401',
+							when: 'Between 15 and 19',
+							then: '**Don’t take it apart yet, but watch it.** Write it down, and measure again after some 10,000 km. If it dropped further, it’s time for the cooler and the valve. If it jerks as well, begin with the manifold. That’s our advice, and no rule of Toyota’s.'
+						},
+						{
+							when: 'Below 15 several times, or P0401',
 							then: '**The cooler and the valve too.** And since it’s apart already, the manifold as well.'
 						},
 						{

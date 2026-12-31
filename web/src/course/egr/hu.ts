@@ -53,7 +53,7 @@ const lesson: Lesson = {
 							},
 							{
 								name: '2. A hűtő lehűti',
-								text: 'Hosszúkás fémdoboz, vékony járatokkal. Bennük megy a gáz, körülöttük a motor hűtővize. Kell is, mert a forró gáz a friss levegőt is felmelegítené, és attól a motor könnyebben kopogna.',
+								text: 'Hosszúkás fémdoboz, vékony járatokkal. Bennük megy a gáz, körülöttük a motor hűtővize. Kell is, mert a forró gáz a friss levegőt is felmelegítené, és attól hajlamosabb lenne kopogni a motor.',
 								tags: ['Kipufogó', 'EGR-hűtő', 'EGR-szelep']
 							},
 							{
@@ -97,10 +97,11 @@ const lesson: Lesson = {
 							'Hamarabb bemelegszik tőle a motor'
 						],
 						right: 1,
-						replies: {
-							right: 'Rendben, nézzük meg, mi történik közben a hengerben!',
-							wrong: 'Rendben. Nézzük meg, mi történik közben a hengerben, és kiderül!'
-						}
+						replies: [
+							'Jó gondolat, de nem ez az: a kipufogógázban szinte se benzin, se oxigén nincs már, úgyhogy nincs mi elégjen.',
+							'Eltaláltad! Nézzük meg, mi történik közben a hengerben.',
+							'Jó gondolat, de nem ez az: hideg motornál a szelep zárva van, tehát bemelegíteni nem tud.'
+						]
 					}
 				}
 			]
@@ -145,7 +146,7 @@ const lesson: Lesson = {
 				{
 					list: [
 						'**hideg motornál zárva van**, mert a kipufogógáztól akadozna az égés,',
-						'**alapjáraton is zárva**, mert ott olyan kevés a keverék, hogy rángatna tőle a motor,',
+						'**alapjáraton is zárva**, mert ott olyan kevés a keverék, hogy a kipufogógáztól rángatna a motor,',
 						'**meleg motornál, menet közben nyit**: nyugodt tempónál a könnyebb szívás miatt, emelkedőn a hűvösebb égés miatt.'
 					]
 				}
@@ -156,10 +157,10 @@ const lesson: Lesson = {
 			name: 'Miért pont a Priusban?',
 			blocks: [
 				{
-					text: 'A Prius motorja **Atkinson-ciklusú**: későn zárja a szívószelepet, és a levegő egy részét visszaengedi. Ettől takarékos, viszont gyengébb, tehát ugyanahhoz a tempóhoz jobban meg kell dolgoznia. Az EGR épp ilyenkor segít. A Toyota szerint 1,7 százalékot javít a motor hatásfokán, azon felül, amit az Atkinson hoz.'
+					text: 'A Prius motorja **Atkinson-ciklusú** (egy 19. századi brit mérnökről nevezték el): későn zárja a szívószelepet, és a levegő egy részét visszaengedi. Ettől takarékos, viszont gyengébb, tehát ugyanahhoz a tempóhoz jobban meg kell dolgoznia. Az EGR épp ilyenkor segít. A Toyota szerint 1,7 százalékot javít a motor hatásfokán, azon felül, amit az Atkinson hoz.'
 				},
 				{
-					text: 'Autópályán még egyet nyersz vele. Sok motor ilyenkor plusz benzinnel hűti magát, hogy ne égjen le a katalizátor. Ennek erre nincs szüksége, mert a visszavezetett gáz hűti.'
+					text: 'Autópályán még egy előnye van. Sok motor ilyenkor plusz benzinnel hűti magát, nehogy túlhevüljön a katalizátor. Ennek erre nincs szüksége, mert a visszavezetett gáz hűti.'
 				},
 				{
 					ask: 'Szokásos dolog ez, vagy különleges?',
@@ -198,7 +199,7 @@ const lesson: Lesson = {
 					])
 				},
 				{
-					text: '**Miért nem szól előbb?** Mert a szelep egy darabig elrejti a bajt. Húzd a csúszkát, és figyeld a szelepet meg a számot.'
+					text: '**Miért nem szól előbb?** Mert a szelep egy darabig elrejti a bajt. Húzd a csúszkát, és figyeld a lila szelepet meg a számot.'
 				},
 				{
 					figure: soot({
@@ -211,7 +212,7 @@ const lesson: Lesson = {
 							less: '**Elfogyott a tartalék.** A szelep teljesen nyitva van, mégis egyre kevesebb jut át.',
 							shut: '**Hiába van nyitva.** Alig jut át valami, forróbb az égés, és könnyebben kopog a motor.'
 						},
-						note: 'Egyszerűsített ábra. A tiszta 15% a Toyotától van, a kormos értékeket mi becsültük.'
+						note: 'Egyszerűsített ábra. A tiszta 15% a Toyotától van, a kormos értékeket mi becsültük, a szelep mozgását pedig felnagyítottuk.'
 					})
 				},
 				{ text: 'Amiből végül észreveheted:' },
@@ -222,7 +223,7 @@ const lesson: Lesson = {
 					]
 				},
 				{
-					text: 'Csak hát ugyanezt okozhatja egy gyertya, egy trafó vagy a hengerfejtömítés is. Úgyhogy ebből még nem derül ki, mi a baj.'
+					text: 'Csak hát ugyanezt okozhatja egy gyertya, egy gyújtótrafó (az csinál 12 voltból elég nagy feszültséget a szikrához) vagy a hengerfejtömítés is. Úgyhogy ebből még nem derül ki, mi a baj.'
 				},
 				{
 					ask: 'Miért pont ennél a motornál ennyi a panasz?',
@@ -242,25 +243,37 @@ const lesson: Lesson = {
 			name: 'Mikor kell tisztítani?',
 			blocks: [
 				{
-					text: '**Ne a kilométer döntsön, hanem a mérés.** Az autó menet közben magától teszteli, mennyi gáz jut át: kinyitja a szelepet, és megnézi, mennyivel nő a nyomás a szívósorban. Az eredményt egy OBD-dugóval és egy alkalmazással ki tudod olvasni.'
+					text: '**Ne a kilométer döntsön, hanem a mérés.** Az autó menet közben magától teszteli, mennyi gáz jut át: kinyitja a szelepet, és megnézi, mennyivel nő a nyomás a szívósorban. Az eredmény egyetlen szám, **kPa-ban**. Ez a nyomás mértékegysége, kilopascal: körülöttünk a levegőé nagyjából 100. Egy kis OBD-dugóval és egy telefonos alkalmazással ki tudod olvasni.'
 				},
 				{
 					list: [
-						'**Mivel?** Olyan alkalmazás kell, amelyik a „Mode 6” teszteket is mutatja. A Car Scannerben a „noncontinuous monitors” alatt van, a Toyota saját programjában, a Techstreamben is benne van. A $31-es monitor $BD tesztjét keresd, kPa-ban. (A Car Scanner egy tulajdonosnál rossz mértékegységet írt ki.)',
 						'**Mikor fut le?** Meleg motornál, nagyjából 40 km/h felett, amikor elveszed a gázt, és hagyod gurulni. Hibakódtörlés után újra meg kell várni.',
 						'**Egy mérés nem mérés.** Ugyanannál az autónál volt már 10, aztán 16–17 is. Nézd meg legalább háromszor, külön utakon.'
 					]
 				},
 				{
-					head: ['Mért érték', 'Mit láttak ilyenkor'],
+					aside: {
+						name: 'Hol találod az alkalmazásban?',
+						list: [
+							'**Dugó**: OBD-adapter, ELM327-es fajta, a kormány alatti csatlakozóba. iPhone-hoz Bluetooth LE vagy wifi kell. Ilyen például a Veepeak, a saját leírása is a Car Scannert ajánlja hozzá.',
+							'**Alkalmazás**: a Car Scanner főmenüjében a „Noncontinuous Monitors”. A Toyota saját programja, a Techstream is tudja. Máshol „Mode 6” vagy „Mode $06” a neve.',
+							'**A sor**: a $31-es (EGR), azon belül a $BD teszt.',
+							'**Furcsa szám?** Van program, amelyik nyersen írja ki. Olyankor százzal kell osztani: az 1950 az 19,5 kPa. A mértékegységet is elronthatja, a Car Scannerrel járt már így valaki.',
+							'A kép a mi rajzunk, a tiéd kicsit másképp fog kinézni.'
+						],
+						draw: () => import('./Reading.svelte')
+					}
+				},
+				{
+					head: ['Mért érték, kPa', 'Mit láttak ilyenkor'],
 					rows: [
-						['19–22 kPa', 'Tisztítás után, és sok jó állapotú autónál is ennyi jön ki.'],
+						['19 vagy több', 'Tisztítás után, és sok jó állapotú autónál is 19–22 jön ki.'],
 						[
-							'15–18 kPa',
+							'15 és 19 között',
 							'Bizonytalan. Az egyiknél 16-nál a hűtő vége már nagyjából 80%-ban eltömődött, egy másiknál viszont a teljes tisztítás után is csak 15 lett.'
 						],
-						['10–12 kPa', 'Sokat romlott. Van, aki 10-nél húzta meg magának a határt.'],
-						['1 kPa alatt', 'Ekkor jön a P0401. A lámpa tehát nagyon későn szól.']
+						['1 és 15 között', 'Sokat romlott az újhoz képest. Van, aki 10-nél már tisztít.'],
+						['1 alatt', 'Ekkor jön a P0401. A lámpa tehát nagyon későn szól.']
 					]
 				},
 				{
@@ -271,15 +284,19 @@ const lesson: Lesson = {
 				{
 					choices: [
 						{
-							when: 'Jó a szám, és nincs semmi tünet',
+							when: '19 vagy több, és nincs semmi tünet',
 							then: '**Hagyd békén.** Írd fel a számot és a kilométert, és mérd meg újra úgy évente.'
 						},
 						{
-							when: 'Jó a szám, de finom gázadásnál rángat',
-							then: '**A szívósor jön szóba.** A négy kis nyílását a teszt nem látja külön-külön. A Toyota erre a tünetre új szívósort ír elő.'
+							when: '19 vagy több, de finom gázadásnál rángat',
+							then: '**A szívósorra gyanakodj.** A négy kis nyílását a teszt nem látja külön-külön. A Toyota erre a tünetre új szívósort ír elő.'
 						},
 						{
-							when: 'Többször is alacsony a szám, vagy P0401 van',
+							when: '15 és 19 között',
+							then: '**Még ne szedd szét, de figyeld.** Írd fel, és mérd meg újra úgy 10 ezer km múlva. Ha tovább csökkent, jöhet a hűtő és a szelep. Ha közben rángat is, a szívósorral kezdd. Ez a mi tanácsunk, gyári szabály nincs rá.'
+						},
+						{
+							when: 'Többször is 15 alatt, vagy P0401 van',
 							then: '**A hűtő és a szelep is.** És ha már szét van szedve, a szívósor is.'
 						},
 						{
@@ -321,7 +338,7 @@ const lesson: Lesson = {
 			blocks: [
 				{
 					list: [
-						'**A Toyota közölte**: mire jó az EGR ebben a motorban, miért hűtik, a 15% és az 1,7%. Az is, hogy a Prius v-re (így hívják a Plust Amerikában) új szívósort ír elő, ha kimarad az égés, miközben dolgozik az EGR.',
+						'**A Toyota közölte**: mire jó az EGR ebben a motorban, miért hűtik, a 15% és az 1,7%. Az is, hogy a Prius v-re (így hívják a Prius Plust Amerikában) új szívósort ír elő, ha kimarad az égés, miközben dolgozik az EGR.',
 						'**Tulajdonosok és szerelők tapasztalata**: mitől és hol tömődik el, a mért kPa-értékek, a kilométerek, és hogy melyik munka mennyire nehéz.',
 						'**Valószínű**: a 2014 vége óta gyártott Plusokban már az átdolgozott dugattyúk, dugattyúgyűrűk, szívósor és hengerfejtömítés van. Az alkatrész-katalógus ezeket adja hozzájuk. Az EGR-hűtő viszont maradt a régi.',
 						'**Nem bizonyított**: hogy az EGR miatt menne tönkre a hengerfejtömítés, hogy a tisztítás megelőzi, és hogy a rövid utaktól tömődik el.',

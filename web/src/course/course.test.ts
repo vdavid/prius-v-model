@@ -68,7 +68,10 @@ test.each(loaded)(
 );
 test.each(loaded)('$path only has pieces that exist', ({ lesson }) => {
 	for (const one of blocksOf(lesson)) {
-		if ('guess' in one) expect(one.guess.options[one.guess.right]).toBeDefined();
+		if ('guess' in one) {
+			expect(one.guess.options[one.guess.right]).toBeDefined();
+			expect(one.guess.replies.length).toBe(one.guess.options.length);
+		}
 		if ('cards' in one) expect(one.cards.length).toBeLessThanOrEqual(3);
 		if ('rows' in one) for (const row of one.rows) expect(row.length).toBe(one.head.length);
 		if ('film' in one) {

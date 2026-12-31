@@ -65,6 +65,9 @@ A page of its own, `/hu/course/egr-cleaning`, for the few who need it. The lesso
 
 - **Who**: has done brakes at home, isn't a mechanic. **End**: can say which of the three jobs is needed, what comes off in which order, and where they'd stop.
 - **Order**: what can hurt you, when to leave it, what to buy, then the jobs from easy to hard. Each says time, difficulty, and what it brings before any step.
+- **The order is what keeps one safe**: cold, off, key away, 12 V off, wait. For the cooler: coolant drained or hoses pinched, tray below, then the hoses. On the way back: hoses and clamps, coolant, cap, and only then the battery. The two pink tanks have a picture of their own, since only the engine's may be opened (engine's on one's left in front of the car, the inverter's on the right behind the inverter).
+- **The wipers stay for the manifold only.** Two videos show it on a Prius v (2013 and 2014). For the valve and the cooler, Toyota's own order for the Prius v takes them off first, and drains the coolant before the cooler comes out.
+- **The maintenance mode** is Toyota's (training for mechanics of 2009, and the same in an owner's quote of the manual for this engine). Only for bleeding, never to drive.
 - **What we don't know stands there as such**: torques, whether this car has a bleed valve, what the cooler is made of. The model's bolts are roughly placed, so names point at parts, and hardly ever at bolts.
 - Six accounts were compared, and three facts of the first lesson changed by that: clean is mostly 19 to 22 kPa and not 20 to 22, one reading says little, and that short cold trips clog it is unproven.
 

@@ -23,6 +23,8 @@ export interface LessonInfo {
 	in: { en: Told; hu?: Told } | { en?: Told; hu: Told };
 	/** How to do something, instead of why it is so: it needs no guess, and its steps are its own. */
 	guide?: true;
+	/** The lesson that a guide belongs to, by its slug: the way back at its top goes there. */
+	of?: string;
 	/** A page of its own instead of the eight steps. */
 	page?: () => Promise<{ default: Component }>;
 }
@@ -86,10 +88,11 @@ export const LESSONS: LessonInfo[] = [
 	{
 		slug: 'egr-cleaning',
 		plan: 'Cleaning the EGR',
-		unit: 'u6',
-		number: 7,
+		unit: 'u7',
+		number: 5,
 		minutes: 12,
 		guide: true,
+		of: 'egr',
 		in: {
 			en: {
 				name: 'How to clean the EGR',

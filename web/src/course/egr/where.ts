@@ -134,11 +134,13 @@ const SEEN: Seen[] = [
 	},
 	{
 		look: { from: [0.3, 1.2, 2.55], at: [-0.1, 0.67, 1.62] },
+		// The streams are drawn over everything, so the manifold may stand there in full.
 		show: engine({
+			block: 'faint',
 			'egr-cooler': 'ghost',
 			'egr-valve': 'ghost',
-			'egr-pipe': 'solid',
-			'intake-manifold': 'ghost'
+			'egr-pipe': 'plain',
+			'intake-manifold': 'this'
 		}),
 		streams: ['egr', 'shared'],
 		at: 4,

@@ -61,10 +61,11 @@ const lesson: Lesson = {
 							'You drive 50 km/h, and the engine is off. What does the generator do? Say to yourself how sure you are, too.',
 						options: ['It stands still', 'It turns forward, slowly', 'It turns backward, fast'],
 						right: 2,
-						replies: {
-							right: 'Noted. How fast, do you think? Now turn it, and see.',
-							wrong: 'Noted. Now turn it, and see if it agrees.'
-						}
+						replies: [
+							'Noted. Now turn it, and see if it agrees.',
+							'Noted. Now turn it, and see if it agrees.',
+							'Noted. How fast, do you think? Now turn it, and see.'
+						]
 					}
 				}
 			]

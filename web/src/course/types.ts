@@ -51,6 +51,8 @@ export type Block =
 	| { choices: { when: string; then: string }[] }
 	/** Few columns, of which the first names the row. */
 	| { rows: string[][]; head: string[] }
+	/** A box for what only some need, such as where to find something in an app, with a picture of its own. */
+	| { aside: Aside }
 	/** A line that stands out, for what may hurt somebody. */
 	| { careful: string };
 
@@ -58,9 +60,15 @@ export type Block =
 export interface Guess {
 	question: string;
 	options: string[];
-	/** Which one is true, from 0. The reply never says it before one has seen it. */
+	/** Which one is true, from 0. */
 	right: number;
-	replies: { right: string; wrong: string };
+	/** One per option, in their order. A wrong one says so, kindly, and why in one sentence. */
+	replies: string[];
+}
+export interface Aside {
+	name: string;
+	list: string[];
+	draw?: () => Promise<{ default: Component<{ lang: Lang }> }>;
 }
 /** To keep it: at most three a lesson, and only about what isn't a guess. */
 export interface Card {
@@ -139,8 +147,8 @@ export interface Tag {
 	/** `from` and `to` are the neighbors of `this`. `in` and `out` have the colors of air and exhaust gas. */
 	kind?: 'from' | 'to' | 'this' | 'in' | 'out';
 }
-/** How a group shows: as it is, see-through, barely there, or in a color that means something. */
-export type Show = 'solid' | 'ghost' | 'faint' | 'off' | 'in' | 'out' | 'this';
+/** How a group shows: as it is, light gray without shine (for what's cut open or lies in the dark), see-through, barely there, or in a color that means something. */
+export type Show = 'solid' | 'plain' | 'ghost' | 'faint' | 'off' | 'in' | 'out' | 'this';
 /** What the picture of a stop is made of. */
 export interface Scenery {
 	look: Look;

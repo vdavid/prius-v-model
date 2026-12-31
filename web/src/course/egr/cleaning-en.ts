@@ -80,7 +80,7 @@ const lesson: Lesson = {
 					list: [
 						'**Time**: half a day to a day at home, the first time. Toyota counts one and a half hours to change it.',
 						'**Difficulty**: medium. The hidden wiring clips are the annoying part.',
-						'**What it brings**: the four cylinders get the same gas again. If that’s why it jerked at a light foot, it stops. The reading in kPa probably won’t change much.'
+						'**What it brings**: the four cylinders get the same gas again. If that’s why it jerked at a light foot, it stops. The pressure in the test (kPa) probably won’t change much.'
 					]
 				},
 				{

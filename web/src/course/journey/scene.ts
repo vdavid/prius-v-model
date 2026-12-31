@@ -47,8 +47,13 @@ export interface JourneyFile {
 	}[];
 }
 /** How solid each way of showing is, how much of an outline it has, and the color that it's in. */
-const LOOKS: Record<Show, { solid: number; ghost: number; tint?: string; by?: number }> = {
+const LOOKS: Record<
+	Show,
+	{ solid: number; ghost: number; tint?: string; by?: number; matte?: number }
+> = {
 	solid: { solid: 1, ghost: 0 },
+	// Bare metal mirrors the dark around it, so cut open it's black on black.
+	plain: { solid: 1, ghost: 0, tint: '#aab4bd', by: 0.8, matte: 1 },
 	ghost: { solid: 0, ghost: 1 },
 	faint: { solid: 0, ghost: 0.35 },
 	off: { solid: 0, ghost: 0 },
@@ -67,7 +72,9 @@ const TALL = 1.25;
 interface Part {
 	home: Group;
 	pivot: Vector3;
-	uniforms: Record<'solid' | 'ghost' | 'by', { value: number }> & { tint: { value: Color } };
+	uniforms: Record<'solid' | 'ghost' | 'by' | 'matte', { value: number }> & {
+		tint: { value: Color };
+	};
 	skins: { mesh: Mesh; before: Mesh; clear: boolean }[];
 	order: number;
 	like: string;
@@ -182,7 +189,8 @@ export class JourneyScene {
 				solid: { value: 1 },
 				ghost: { value: 0 },
 				tint: { value: new Color() },
-				by: { value: 0 }
+				by: { value: 0 },
+				matte: { value: 0 }
 			},
 			skins: [],
 			order,
@@ -219,14 +227,19 @@ export class JourneyScene {
 			shader.uniforms.uGhost = uniforms.ghost;
 			shader.uniforms.uTint = uniforms.tint;
 			shader.uniforms.uBy = uniforms.by;
+			shader.uniforms.uMatte = uniforms.matte;
 			shader.fragmentShader = shader.fragmentShader
 				.replace(
 					'void main() {',
-					'uniform float uSolid, uGhost, uBy;\nuniform vec3 uTint;\nvoid main() {'
+					'uniform float uSolid, uGhost, uBy, uMatte;\nuniform vec3 uTint;\nvoid main() {'
 				)
 				.replace(
 					'#include <color_fragment>',
 					'#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, uTint, uBy * 0.8);'
+				)
+				.replace(
+					'#include <metalnessmap_fragment>',
+					'#include <metalnessmap_fragment>\nmetalnessFactor *= 1.0 - uMatte;\nroughnessFactor = mix(roughnessFactor, 0.75, uMatte);'
 				)
 				.replace(
 					'#include <emissivemap_fragment>',
@@ -288,7 +301,7 @@ export class JourneyScene {
 		const curve = new CatmullRomCurve3(way.map((at) => new Vector3(...at)));
 		const dirt = new InstancedMesh(
 			new SphereGeometry(0.0021, 8, 6),
-			new MeshBasicMaterial({ color: '#66412a' }),
+			new MeshBasicMaterial({ color: '#9a5f38' }),
 			many
 		);
 		const spot = new Matrix4();
@@ -357,11 +370,12 @@ export class JourneyScene {
 		};
 		for (const [id, part] of this.#parts) {
 			const want = LOOKS[show[id] ?? show[part.like] ?? rest];
-			const { solid, ghost, tint, by: tinted } = part.uniforms;
+			const { solid, ghost, tint, by: tinted, matte } = part.uniforms;
 			solid.value = near(solid.value, want.solid);
 			ghost.value = near(ghost.value, want.ghost);
 			if (want.tint) tint.value.lerp(new Color(want.tint), tinted.value < 0.02 ? 1 : by);
 			tinted.value = near(tinted.value, want.by ?? 0);
+			matte.value = near(matte.value, want.matte ?? 0);
 			const [x, y, z] = move[id] ?? move[part.like] ?? [0, 0, 0];
 			part.move.set(near(part.move.x, x), near(part.move.y, y), near(part.move.z, z));
 			part.turn = near(part.turn, turn[id] ?? 0);

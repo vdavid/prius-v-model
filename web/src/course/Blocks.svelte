@@ -36,10 +36,8 @@
 				<button class="pill" aria-pressed={guess === k} onclick={() => onguess(k)}>{text}</button>
 			{/each}
 		</div>
-		<p class="narrow quiet" aria-live="polite">
-			{guess === undefined
-				? WORDS[lang].first
-				: block.guess.replies[guess === block.guess.right ? 'right' : 'wrong']}
+		<p class={{ narrow: true, quiet: guess === undefined }} aria-live="polite">
+			{guess === undefined ? WORDS[lang].first : block.guess.replies[guess]}
 		</p>
 	{:else if 'figure' in block}
 		<div class="wide"><Figure figure={block.figure} {lang} /></div>
@@ -64,6 +62,18 @@
 			></video>
 			{#if block.caption}<figcaption><Rich text={block.caption} /></figcaption>{/if}
 		</figure>
+	{:else if 'aside' in block}
+		<aside>
+			<div>
+				<h3>{block.aside.name}</h3>
+				<ul class="narrow">
+					{#each block.aside.list as text (text)}<li><Rich {text} /></li>{/each}
+				</ul>
+			</div>
+			{#if block.aside.draw}
+				{#await block.aside.draw() then { default: Picture }}<Picture {lang} />{/await}
+			{/if}
+		</aside>
 	{:else if 'careful' in block}
 		<p class="narrow careful"><Rich text={block.careful} /></p>
 	{:else if 'choices' in block}
@@ -161,6 +171,21 @@
 		border-radius: 4px 14px 14px 4px;
 		background: var(--raised);
 	}
+	aside {
+		display: grid;
+		grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+		gap: 18px 28px;
+		align-items: center;
+		max-width: 860px;
+		margin-top: 20px;
+		padding: 18px 20px;
+		border: 1px solid var(--line);
+		border-radius: 14px;
+		font-size: 15px;
+	}
+	h3 {
+		font-size: 17px;
+	}
 	.choices {
 		display: grid;
 		gap: 10px;
@@ -214,7 +239,8 @@
 		background: var(--raised);
 	}
 	@media (max-width: 760px) {
-		.choices li {
+		.choices li,
+		aside {
 			grid-template-columns: minmax(0, 1fr);
 		}
 		.wide,

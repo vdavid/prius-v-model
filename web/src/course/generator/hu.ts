@@ -61,10 +61,11 @@ const lesson: Lesson = {
 							'50 km/h-val mész, és a benzinmotor áll. Mit csinál közben a generátor? Azt is mondd meg magadnak, mennyire vagy biztos benne.',
 						options: ['Áll', 'Lassan forog előre', 'Gyorsan forog hátrafelé'],
 						right: 2,
-						replies: {
-							right: 'Rendben. Szerinted milyen gyorsan? Most forgasd meg, és kiderül!',
-							wrong: 'Rendben. Most forgasd meg, és kiderül, így van-e!'
-						}
+						replies: [
+							'Rendben. Most forgasd meg, és kiderül, így van-e!',
+							'Rendben. Most forgasd meg, és kiderül, így van-e!',
+							'Rendben. Szerinted milyen gyorsan? Most forgasd meg, és kiderül!'
+						]
 					}
 				}
 			]

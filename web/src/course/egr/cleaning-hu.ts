@@ -73,7 +73,7 @@ const lesson: Lesson = {
 					list: [
 						'**Idő**: otthon, először fél nap vagy egy nap. A Toyota másfél órát számol a cseréjére.',
 						'**Nehézség**: közepes. Leginkább az eldugott kábelpatentek idegesítőek.',
-						'**Mit hoz?** Újra egyformán kap gázt a négy henger. Ha ettől rángatott kis gáznál, elmúlik. A mért kPa ettől valószínűleg nem sokat változik.'
+						'**Mit hoz?** Újra egyformán kap gázt a négy henger. Ha ettől rángatott kis gáznál, elmúlik. A teszten mért nyomás (kPa) ettől valószínűleg nem sokat változik.'
 					]
 				},
 				{
@@ -253,7 +253,7 @@ const lesson: Lesson = {
 					]
 				},
 				{
-					text: '**Kell tanítani?** Szívósornál a Toyota csak a kódok törlését kéri. A szelep a tulajdonosok szerint magától megtalálja a zárt állását. Hogy a mi motorunkra van-e külön előírás, azt nem tudjuk.'
+					text: '**Be kell tanítani?** Szívósornál a Toyota csak a kódok törlését kéri. A szelep a tulajdonosok szerint magától megtalálja a zárt állását. Hogy a mi motorunkra van-e külön előírás, azt nem tudjuk.'
 				},
 				{
 					careful:

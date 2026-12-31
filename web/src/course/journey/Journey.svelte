@@ -342,7 +342,7 @@
 	@media (min-width: 900px) {
 		.journey {
 			display: grid;
-			grid-template-columns: minmax(0, 330px) minmax(0, 1fr);
+			grid-template-columns: minmax(0, clamp(330px, 29vw, 430px)) minmax(0, 1fr);
 			gap: 40px;
 		}
 		.picture {
@@ -355,6 +355,23 @@
 			min-height: 62vh;
 			opacity: 0.35;
 			transition: opacity 0.3s;
+		}
+		h3 {
+			font-size: 27px;
+			line-height: 1.2;
+		}
+		section p {
+			font-size: 19px;
+			line-height: 1.5;
+		}
+		section .chain {
+			font-size: 16px;
+		}
+		.tags span {
+			font-size: 17px;
+		}
+		small {
+			font-size: 14px;
 		}
 		section:first-child {
 			padding-top: 12vh;
