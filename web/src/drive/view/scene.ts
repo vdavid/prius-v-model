@@ -805,7 +805,7 @@ export class DriveScene {
 		this.#high = car.y;
 		this.#tracks.clear();
 	}
-	/** Morning on the way to the preschool, and evening on the way home. */
+	/** A low sun on the way to the preschool, and dusk on the way home. */
 	#turn(name: HourName) {
 		const hour = HOURS[name];
 		const { dusk } = TUNE.light;

@@ -44,20 +44,20 @@ const evening: Hour = {
 	light: 2.3,
 	last: 0.3
 };
-/** On the route, the sun rises ahead on the way there, and sets ahead on the way back: some 100° lie between the two in late December. */
+/** The route is one short afternoon in late December: a low sun on the way there, and dusk on the way back, some 12° further to the west. */
 export const HOURS = {
 	evening,
 	there: {
-		haze: '#5d6a80',
-		middle: '#405a7c',
-		high: '#1a2d4d',
-		glow: '#f2a06c',
-		sun: new Vector3(-0.48, 0, 0.88).normalize(),
-		stars: 0.25,
-		above: '#b3c0d4',
-		below: '#565c66',
-		light: 2.65,
-		last: 0.55
+		haze: '#93a3b8',
+		middle: '#6c8db5',
+		high: '#36598c',
+		glow: '#ffc58a',
+		sun: new Vector3(-0.89, 0, -0.45).normalize(),
+		stars: 0,
+		above: '#d2d9e2',
+		below: '#7f838a',
+		light: 3.1,
+		last: 2.8
 	},
 	back: { ...evening, sun: new Vector3(-0.78, 0, -0.63).normalize() }
 } satisfies Record<string, Hour>;

@@ -92,8 +92,8 @@ const drive: Texts['drive'] = {
 		]
 	},
 	policeTalk: (kmh, limit) => [
-		`„Jó estét! ${kmh} km/h-val jött, itt pedig ${limit} a megengedett.`,
-		'Ma este jávorszarvasok járnak erre, úgyhogy csak óvatosan. Jó utat!”'
+		`„Jó napot! ${kmh} km/h-val jött, itt pedig ${limit} a megengedett.`,
+		'Ma jávorszarvasok járnak erre, úgyhogy csak óvatosan. Jó utat!”'
 	],
 	wheels: ['bal első', 'jobb első', 'bal hátsó', 'jobb hátsó'],
 	tire: {

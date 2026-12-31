@@ -98,8 +98,8 @@ export default {
 		gone: ['The police got another call and turned off.', 'You were lucky, so take it easy now.']
 	},
 	policeTalk: (kmh: number, limit: number) => [
-		`“Good evening! You were going ${kmh}, and the limit here is ${limit}.`,
-		'There are elk about tonight, so please take it easy. Have a nice drive!”'
+		`“Hello there! You were going ${kmh}, and the limit here is ${limit}.`,
+		'There are elk about today, so please take it easy. Have a nice drive!”'
 	],
 	wheels: ['front left', 'front right', 'rear left', 'rear right'],
 	tire: {
