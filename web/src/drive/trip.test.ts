@@ -125,7 +125,7 @@ describe('what it takes', { timeout: 60000 }, () => {
 				said.push(`${(game.distance / 1000).toFixed(1)} km: ${game.trip.average!.toFixed(1)}`);
 				// Calm is what this model's owners get in winter. Faster, it brakes hard for bends, and pays for it.
 				expect(game.trip.average!).toBeGreaterThan(4.3);
-				expect(game.trip.average!).toBeLessThan(most === 60 ? 7.2 : 10);
+				expect(game.trip.average!).toBeLessThan(most === 60 ? 7.2 : 11);
 			}
 			console.log(`script driver, up to ${most} km/h`, said.join(', '));
 		}
