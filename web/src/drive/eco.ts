@@ -19,7 +19,7 @@ export function reach(kw: number) {
 	if (kw < 0) return AREAS.charge * (1 - clamp(-kw / 25, 0, 1) ** 0.6);
 	const steps = [
 		[0, AREAS.charge],
-		[20, AREAS.half],
+		[11, AREAS.half],
 		[60, AREAS.eco],
 		[REAL.system, 1]
 	];

@@ -326,7 +326,7 @@
 				</div>
 			</div>
 			<dl
-				title="Estimates: worked out from a simplified engine, and checked against what owners log"
+				title="Estimates: worked out from a model of the engine, both motors, and the battery, and checked against what owners log"
 			>
 				<div>
 					<dt>Average since start</dt>

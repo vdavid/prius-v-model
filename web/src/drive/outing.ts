@@ -54,7 +54,7 @@ export const WAY = 50;
  * `trip.test.ts`; 6.7 over 39,752 km on one car's winter tires), the ADAC measured 5.4 in mixed driving in 2015, and the US energy department says that
  * hybrids get 25 to 45% fewer miles out of a gallon on short trips at −7 °C. `all` gives full points, and `none` none.
  */
-export const REALLY = { usual: 7, all: 5.6, none: 8.4 };
+export const REALLY = { usual: 7.3, all: 5.7, none: 8.9 };
 export const pointsOf = (per100: number) =>
 	(100 - WAY) * clamp((REALLY.none - per100) / (REALLY.none - REALLY.all), 0, 1);
 

@@ -48,12 +48,12 @@ export const REAL = {
 	// Guesses from here on. They were set so that driving takes what owners of this model log (`trip.test.ts` has the numbers).
 	/**
 	 * Air: drag times front area, in m². With `rolling` it's what the US authority's test car list has for the Prius v (12-ZW2H: 34.558 lbf,
-	 * −0.34633 per mph, 0.027725 per mph²), to 3% from 50 to 100 km/h with a `rolling` of 0.0095. The rest of that is winter tires.
+	 * −0.34633 per mph, 0.027725 per mph²), to 3% from 50 to 100 km/h with 0.0095. Of that, gears and motor take some 0.003 (`dragAt` in `machines.ts`), and winter tires add 0.002.
 	 */
 	air: 0.72,
 	/** The same from the side: some 3.9 m² that catch the wind like a box. */
 	sideAir: 3.9,
-	rolling: 0.0115,
+	rolling: 0.0085,
 	/**
 	 * With no foot on the pedals the car charges its battery a little, and that holds it back by so many N at the wheels: in D, and in B, where the
 	 * engine turns without fuel and takes what's more than `eased` kW. Drivers' logs of the third generation and its siblings have 10 to 21 A in D,
@@ -65,11 +65,24 @@ export const REAL = {
 	easesFrom: [4, 14, 22],
 	/** Up to that much of the pedal takes it away bit by bit, before the car gets pushed. */
 	easesOff: 0.06,
+	/** How hard a wheel with its tire and disc is to turn, in kg m². Usual for this size. */
+	wheelTurns: 1,
 	/** What's left of the power on its way to the wheels. */
 	gears: 0.88,
-	/** Petrol for turning the engine at all, in kW, and what's left of each further kW. Together 0.38 at best, as published. */
+	/** What an engine at a usual load burns, for the trip's own sums (`ledger.ts`): petrol for turning at all, in kW, and what's left of each further kW. */
 	idle: 4,
 	burn: 0.405,
+	/**
+	 * The battery. It's kept around `aim`, and always `within`. `takes`: kW at most. `alone`: with more kW than that the engine has to help, at a low,
+	 * a usual, and a full charge. Argonne found 4, 8, and 11 at the wheels, which is a bit less, in a 2010 Prius, with an `aim` of 0.6 for its nickel battery
+	 * (energy.gov, vss127, 2014, p. 9). That this lithium one is kept lower is fitted to a real one's drives. What it takes is a guess.
+	 */
+	battery: { aim: 0.5, within: [0.38, 0.8], takes: 25, alone: [4.5, 9.5, 12.5] },
+	/** Turns per minute of an engine that has little to do, not yet warm and warm (Argonne, p. 10), and the least seconds that it runs for, a guess. */
+	idles: { cold: 1300, warm: 1000 },
+	runsLeast: 5,
+	/** kW that it gives at least once it helps, since less would be dear. It fits the turns and the torque of a real one in town. */
+	gentle: 8,
 	/** How much more a stone-cold engine takes. */
 	colder: 0.8,
 	/**
@@ -83,19 +96,19 @@ export const REAL = {
 		rests: 57,
 		runs: 53,
 		hot: 86,
-		share: 0.34,
-		stores: 38,
+		share: 0.42,
+		stores: 44,
 		loses: [0.03, 0.00035],
 		blows: [35, 65],
 		opens: 82,
-		radiator: 0.5
+		radiator: 0.9
 	},
 	/**
 	 * A short trip on a winter evening (`outing.ts`), beyond what the free drive has. `cabin`: heat from the engine's water, in kW, from the same fit as
-	 * `water`. Electric cars take 2 to keep a cabin warm at that temperature. `aside`: lights and computers with the blower, the rear
+	 * `water`. Electric cars take some 2 to keep a cabin warm at that temperature. `aside`: lights and computers with the blower, the rear
 	 * window, and a seat heater, in kW. `stiff`: how much harder cold winter tires roll, as rubber takes some 1% more per degree.
 	 */
-	winter: { cabin: 2, aside: 0.9, stiff: 1.25 },
+	winter: { cabin: 1.6, aside: 0.9, stiff: 1.25 },
 	/** Two small kids and their seats, in kg. */
 	kids: 55,
 	/** It starts half warm, at some 41 °C: this car has an engine block heater. */
@@ -104,12 +117,12 @@ export const REAL = {
 	outside: -3,
 	/** Liters. docs/measurements/car.md */
 	tank: 45,
-	/** The most push at the wheels from standing, in N. */
-	launch: 4700,
+	/** The most push at the wheels from standing, in N. With it, 0 to 100 km/h comes near the published 11.3 s. */
+	launch: 5300,
 	/** Lights, fans, and computers, in kW. */
 	aside: 0.6,
-	/** What's left of electricity on its way into the battery, or out of it. */
-	battery: 0.93,
+	/** What's left of electricity on its way into the battery, or out of it, for the trip's own sums. */
+	keeps: 0.93,
 	/** Above that speed the car runs straighter than its wheels point, in m/s. */
 	understeer: 30,
 	/** How hard it is to turn, in kg m²: nose up or down, around, and onto its side. Usual for a car of this weight and size. */

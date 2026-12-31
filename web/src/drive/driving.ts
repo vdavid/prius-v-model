@@ -5,6 +5,8 @@
  *
  * It moves in fixed steps, whatever time it's given, and its place is where it's between two of them.
  */
+import { Brake } from './brakes';
+import { dragAt, TIRE } from './machines';
 import { Hybrid } from './power';
 import { clamp, mix, smooth, toward } from './random';
 import { REAL } from './real';
@@ -155,6 +157,8 @@ export class Driving {
 		spare: false
 	}));
 	readonly hybrid = new Hybrid();
+	/** In the order of the corners. */
+	readonly discs = [true, true, false, false].map((front) => new Brake(front));
 	/** The weight's middle, its speed, and how fast it turns, around the world's axes. */
 	#at: V = [0, massHigh, AHEAD + wheelbase / 2];
 	#going: V = [0, 0, 0];
@@ -168,8 +172,11 @@ export class Driving {
 	#worked = 0;
 	/** How fast it should turn for how it's steered. */
 	#wants = 0;
-	/** What the brakes and the engine did in the last step, in N. */
-	#held4 = 0;
+	/** How fast the front wheels turn, in m/s where they touch the road, and how much of that each one spins. */
+	#rolling = 0;
+	readonly #spun = [0, 0];
+	/** What the discs turned into heat in the last step, in kW. */
+	#burns = 0;
 	/** What each tire's own rolling held back in the last step, in N. */
 	readonly #rolls = [0, 0, 0, 0];
 
@@ -186,6 +193,9 @@ export class Driving {
 		this.#spin = [0, 0, 0];
 		this.#before = { at: this.#at, turn: this.#turn };
 		this.#left = 0;
+		this.#rolling = speed;
+		this.#spun.fill(0);
+		this.hybrid.place(speed / TIRE);
 		this.#show(1);
 		this.speed = speed;
 	}
@@ -389,22 +399,35 @@ export class Driving {
 		// With the foot off the pedal the car holds itself back, and the first bit of the pedal only takes that away.
 		let eases =
 			drives && !this.backward && this.speed > 0
-				? Math.min(REAL.eases[this.low ? 'B' : 'D'], 0.3 * (holds[0] + holds[1])) *
-					smooth(REAL.easesFrom[0], REAL.easesFrom[1], this.kmh) *
-					clamp(1 - pedal / REAL.easesOff, 0, 1)
+				? Math.min(
+						REAL.eases[this.low ? 'B' : 'D'] *
+							smooth(REAL.easesFrom[0], REAL.easesFrom[1], this.kmh) +
+							dragAt(this.speed),
+						0.3 * (holds[0] + holds[1])
+					) * clamp(1 - pedal / REAL.easesOff, 0, 1)
 				: 0;
 		[pull, eases] = [Math.max(pull - eases, 0), Math.max(eases - pull, 0)];
-		const want = (pull * fast) / 1000;
-		const flow = this.hybrid.step(
-			H,
-			this.kmh,
-			want,
-			(this.#held4 * fast) / 1000,
-			(eases * fast) / 1000,
-			this.low
+		// Braking is the drive motor's, as far as it can and the front tires hold it. The discs have the rest.
+		const asks = this.corners.map(({ load }, k) =>
+			loads
+				? this.#pressed * hardest * G * mass * (load / loads) * (k < 2 ? 1 : TUNE.brakes.rear)
+				: 0
 		);
-		// The engine needs a moment, and until then there's less.
-		if (want > 1) pull *= clamp(flow.wheels / want, 0, 1);
+		const [ahead, behind] = [asks[0] + asks[1], asks[2] + asks[3]];
+		const helps = drives && this.speed > 0 && this.works !== 'abs';
+		const held = this.hybrid.turn(H, this.#rolling / TIRE, {
+			push: way * pull,
+			brake: helps ? Math.min(ahead + behind, 0.35 * (holds[0] + holds[1])) : 0,
+			ease: eases,
+			low: this.low
+		});
+		const lessens = [Math.min(held / (ahead || 1), 1), Math.max(held - ahead, 0) / (behind || 1)];
+		/** What the half shafts really give at the road, in N. */
+		const shove = this.hybrid.torques.shafts / TIRE;
+		const { flow } = this.hybrid;
+		flow.slows = (held * fast) / 1000 + this.#burns;
+		flow.discs = this.#burns;
+		this.#burns = 0;
 
 		// ---- Standing still: nothing creeps.
 		const slope = front[1];
@@ -414,7 +437,7 @@ export class Driving {
 			Math.hypot(...this.#spin) < 0.05 &&
 			drives &&
 			loads > mass * G * 0.8 &&
-			Math.abs(pull * way - mass * G * slope) <
+			Math.abs((drives ? shove : 0) - mass * G * slope) <
 				mass * G * (this.#pressed * hardest + REAL.rolling * this.stiff + 0.004)
 		) {
 			this.#going = [0, this.#going[1], 0];
@@ -437,7 +460,7 @@ export class Driving {
 		}
 
 		this.slides = false;
-		this.#held4 = 0;
+		let rolling2 = 0;
 		const ups = this.corners.map(({ up: one }) => one);
 		this.corners.forEach((wheel, k) => {
 			const forward = k < 2;
@@ -483,21 +506,37 @@ export class Driving {
 			const goes = dot(moves, along);
 			const drifts = dot(moves, across);
 			const holdsNow = load * under.grip * rubber;
-			const half = forward && drives ? (way * pull - eases) / 2 : 0;
-			// Spinning in the air or on ice, it turns faster than the car rolls.
-			const spins = clamp(Math.abs(half) / Math.max(holdsNow, 400) - 1, 0, 4);
-			wheel.rolled += (goes + way * spins * 5) * H;
+			let push = forward && drives ? shove / 2 : 0;
+			// What the tire can't hold spins its wheel, and once there's less push than it holds, that stops again.
+			let spins = 0;
+			if (forward) {
+				const was = this.#spun[k];
+				if (was || Math.abs(push) > holdsNow) {
+					const way = Math.sign(was || push);
+					spins = was + ((push - way * holdsNow) * TIRE * TIRE * H) / REAL.wheelTurns;
+					spins = spins * way < 0 ? 0 : clamp(spins, -40, 40);
+					if (spins) push = way * holdsNow;
+				}
+				this.#spun[k] = spins;
+				rolling2 += (goes + spins) / 2;
+			}
+			wheel.rolled += (goes + spins) * H;
 			this.#rolls[k] = 0;
-			if (!load) return;
+			if (!load) {
+				this.discs[k].step(H, 0);
+				return;
+			}
 
 			// Brakes only hold: they never push the car back.
-			const share4 = loads ? load / loads : 0.25;
 			const still = (mass / 4 / H) * 0.4 * goes;
-			const stops =
-				this.#pressed * hardest * G * mass * share4 * (forward ? 1 : TUNE.brakes.rear) + cuts[k];
-			if (stops > holdsNow && Math.abs(goes) > 2 && holdsNow > 300) works ??= 'abs';
-			const braked = clamp(-still, -Math.min(stops, holdsNow), Math.min(stops, holdsNow));
-			this.#held4 += Math.abs(braked);
+			const disc = this.discs[k];
+			const needs = asks[k] * (1 - lessens[forward ? 0 : 1]) + cuts[k];
+			if (needs > holdsNow && Math.abs(goes) > 2 && holdsNow > 300) works ??= 'abs';
+			// The ABS lets out as much pressure as the tire can't hold.
+			const stops = Math.min(disc.step(H, Math.min(needs, holdsNow)), holdsNow);
+			const braked = clamp(-still, -stops, stops);
+			disc.heat(H, Math.abs(braked), Math.abs(goes));
+			this.#burns += Math.abs(braked * goes) / 1000;
 			const drags = rolls * this.stiff * load;
 			const rolling = clamp(-still, -drags, drags);
 			this.#rolls[k] = -rolling;
@@ -511,13 +550,13 @@ export class Driving {
 				-Math.sign(slip) *
 				(size < 1 ? size * (1.5 - 0.5 * size * size) : 1 - (1 - sliding) * smooth(1, 4, size));
 			// What's asked along and across comes out of the same grip.
-			const ahead = holdsNow ? (half + braked) / holdsNow : 0;
+			const ahead = holdsNow ? (push + braked) / holdsNow : 0;
 			const all = Math.max(Math.hypot(ahead, side), 1);
 			const tail = forward ? 1 : TUNE.tires.tail;
 			let [fx, fy] = [(ahead / all) * holdsNow + rolling, (side / all) * holdsNow * tail];
-			if (size > 1.15 || (all > 1.1 && size > 0.6) || Math.abs(ahead) > 1.15) {
+			if (size > 1.15 || (all > 1.1 && size > 0.6) || Math.abs(spins) > 0.3) {
 				this.slides = true;
-				wheel.slides = Math.abs(drifts) + (Math.abs(ahead) > 1.15 ? spins * 3 : 0);
+				wheel.slides = Math.abs(drifts) + Math.abs(spins);
 			}
 			// Loose snow has to be pushed aside, and more so where it rises before the wheel.
 			if (under.loose) {
@@ -531,6 +570,8 @@ export class Driving {
 			}
 			add(touch, plus(plus(normal.map((one) => one * load) as V, along, fx), across, fy));
 		});
+
+		this.#rolling = rolling2;
 
 		// ---- The body on the ground.
 		this.lies = false;

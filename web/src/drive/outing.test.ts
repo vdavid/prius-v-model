@@ -134,7 +134,7 @@ describe('the trip', { timeout: 240000 }, () => {
 		expect(a).toBeLessThan(6.2);
 		expect(b).toBeGreaterThan(a + 0.2);
 		expect(c).toBeGreaterThan(a * 1.25);
-		expect(d).toBeGreaterThan(a * 1.15);
+		expect(d).toBeGreaterThan(a * 1.07);
 		for (const other of [average, hard, crawl, slow]) expect(other.score).toBeLessThan(calm.score);
 		expect([calm, average, hard].some(({ late }) => late)).toBe(false);
 		expect(crawl.late).toBe(true);

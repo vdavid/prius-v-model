@@ -18,7 +18,7 @@ export interface Braking {
 	/** Liters that it took to get up to that speed, and that didn't come back. */
 	liters: number;
 }
-const { battery: keeps, gears, petrolKwh, burn, idle, batteryKwh } = REAL;
+const { keeps, gears, petrolKwh, burn, idle, batteryKwh } = REAL;
 /**
  * A kWh of the battery's charge, in liters: what the engine burns to put it there. One that's missing at the end counts at the usual load, and one
  * too many a bit less, by the engine's best: else charging it on purpose would pay off.
@@ -72,9 +72,7 @@ export class Ledger {
 		this.meters += fast * dt;
 		this.seconds += dt;
 		// The others get the same pedals.
-		const want = flow.wheels;
-		for (const other of [this.#without, this.#warm])
-			other.step(dt, fast * 3.6, want, flow.slows, flow.eases, flow.low);
+		for (const other of [this.#without, this.#warm]) other.follow(dt, this.own);
 		const air = (v: number) => (0.65 * REAL.air * v ** 3) / 1000;
 		this.#air += air(fast) * hours;
 		const may = limit / 3.6;

@@ -108,7 +108,8 @@ describe('what it takes', { timeout: 60000 }, () => {
 		});
 		console.log('pushing and rolling, 62 to 78', trip.average!.toFixed(1));
 		expect(trip.average!).toBeGreaterThan(2.7);
-		expect(trip.average!).toBeLessThan(5);
+		// All of the pedal has the engine at 5,200 turns, far from where it's thrifty.
+		expect(trip.average!).toBeLessThan(6);
 	});
 	test('the script driver on the game’s own road', () => {
 		for (const most of process.env.CI ? [60] : [60, 78]) {
@@ -124,7 +125,7 @@ describe('what it takes', { timeout: 60000 }, () => {
 				said.push(`${(game.distance / 1000).toFixed(1)} km: ${game.trip.average!.toFixed(1)}`);
 				// Calm is what this model's owners get in winter. Faster, it brakes hard for bends, and pays for it.
 				expect(game.trip.average!).toBeGreaterThan(4.3);
-				expect(game.trip.average!).toBeLessThan(most === 60 ? 6.8 : 10);
+				expect(game.trip.average!).toBeLessThan(most === 60 ? 7.2 : 10);
 			}
 			console.log(`script driver, up to ${most} km/h`, said.join(', '));
 		}

@@ -9,6 +9,7 @@ import { cover, gripOf } from './surface';
 
 export class Pilot {
 	#out = false;
+	#brakes = false;
 	/** What it saw of the road ahead, once per meter. */
 	#looked = { at: -Infinity, goal: 0, least: 0 };
 	/** `ease` is how softly it slows down for bends and limits, in m/s²: less looks farther ahead, and saves petrol. */
@@ -46,8 +47,11 @@ export class Pilot {
 		const { least } = this.#looked;
 		let goal = Math.min(this.most / 3.6, this.#looked.goal);
 		const slows = clamp(least * 0.5, 1, 3);
-		const stopFor = (gap: number, speed = 0, near = 7) =>
-			(goal = Math.min(goal, Math.max(speed, 0) + Math.sqrt(2 * slows * Math.max(gap - near, 0))));
+		let stops = Infinity;
+		const stopFor = (gap: number, speed = 0, near = 7) => {
+			stops = Math.min(stops, Math.max(speed, 0) + Math.sqrt(2 * slows * Math.max(gap - near, 0)));
+			goal = Math.min(goal, stops);
+		};
 		const down = route ? s - route.motorway.from : 0;
 		const joins = down > RAMPS.down && down < RAMPS.moved;
 		// What stands or crawls in the right lane.
@@ -76,11 +80,23 @@ export class Pilot {
 			const room = needs * (car.speed + 26) * (this.#out ? 0.7 : 1) + (this.#out ? 0 : 25);
 			// On the motorway, one stays behind.
 			const passes = !route || route.section(s).kind === 'country';
+			// Whoever comes from behind with blue lights goes first.
+			const hurries = things.some(
+				(one) =>
+					one.blue &&
+					one.wish >= 0 &&
+					one.s > s - 90 &&
+					one.s < s + 12 &&
+					(one.d > 0 || one.speed > car.speed + 3)
+			);
 			const free =
-				passes && things.every((one) => one.wish >= 0 || one.s < s - 3 || one.s - s > room);
-			// Once beside it, there's no way back.
-			if (free || (this.#out && gap < 9)) this.#out = true;
-			else if (gap >= 9) this.#out = false;
+				passes &&
+				!(hurries && !this.#out) &&
+				things.every((one) => one.wish >= 0 || one.s < s - 3 || one.s - s > room);
+			// Once beside it, there's no way back. Behind one that drives, there is until the end.
+			const late = gap < (next.every((one) => one.speed > 3) ? 1 : 9);
+			if (free || (this.#out && late)) this.#out = true;
+			else if (!late) this.#out = false;
 			if (this.#out) {
 				lane = side - 0.15;
 				goal = Math.min(goal, 62 / 3.6);
@@ -132,9 +148,13 @@ export class Pilot {
 		const limit = Math.min(0.26, 6 / Math.max(car.speed ** 2, 1));
 		const steer = clamp((turn - game.ground.curve * 0.5) / limit, -1, 1);
 		const more = goal - car.speed;
+		// It holds the car where it stopped: pressed anew, the pedal would mean backward.
+		this.#brakes = (more < -0.4 || goal < 0.1) && (car.speed > 0.1 || (this.#brakes && goal < 0.1));
 		return {
 			gas: more > 0 ? clamp(more * 0.6, 0.06, 0.8) : 0,
-			brake: (more < -0.4 || goal < 0.1) && car.speed > 0.1 ? clamp(-more * 0.35, 0, 1) : 0,
+			brake: this.#brakes
+				? clamp(-more * (stops <= goal ? 0.7 : 0.35), car.speed > 0.1 ? 0 : 0.2, 1)
+				: 0,
 			steer
 		};
 	}

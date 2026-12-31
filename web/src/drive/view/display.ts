@@ -623,7 +623,7 @@ function arrow(pen: Pen, which: Arrow, time: number) {
 }
 
 /** Of eight. The car keeps its battery between about 40 and 80%, and shows that as nearly empty to full. A guess. */
-export const barsOf = (charge: number) => clamp(Math.round(((charge - 0.35) / 0.45) * 8), 1, 8);
+export const barsOf = (charge: number) => clamp(Math.round(((charge - 0.3) / 0.4) * 8), 1, 8);
 
 function energy(pen: Pen, { state, charge }: Shown, time: number) {
 	const lit = barsOf(charge);
