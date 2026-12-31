@@ -78,7 +78,10 @@
 	],
 	"published": [
 		{ "part": [ "tire" ], "kg": [ 9.07, 9.82 ], "source": "tiresize-t005 check24-t005", "why": "Bridgestone Turanza T005 205/60R16 92H: 20 lb, and 9.823 kg" },
-		{ "part": [ "front-pipe" ], "kg": [ 5.5, 5.7 ], "source": "toyotapartsdeal", "why": "17410-37550 and -37551, which this car's -37553 replaces" },
+		{ "part": [ "front-pipe" ], "kg": [ 5.5, 5.7 ], "source": "toyotapartsdeal", "why": "17410-37550 to -37553: 12.2 to 12.6 lb" },
+		{ "part": [ "brake-booster" ], "kg": [ 5.5, 6 ], "source": "toyotapartsdeal", "why": "With its box, 47050-47140 and -47180 of the Prius ZVW30: the same unit with other software. A third one, -47210, is listed with 11.4, twice of that" },
+		{ "part": [ "radiator-fan-motor-2" ], "kg": 1, "source": "toyotapartsdeal", "why": "By its neighbor 16363-37050, a motor of the same size. For its own number the shop says 6.6, which can't be" },
+		{ "part": [ "engine-under-cover" ], "kg": [ 1.1, 1.9 ], "source": "toyotapartsdeal", "why": "51410-12105, the American car's: 4.2 lb with its box there, and 2.4 at another shop" },
 		{ "part": [ "tail-pipe" ], "kg": 5.49, "source": "toyotapartsdeal" },
 		{ "part": [ "exhaust-manifold" ], "kg": 3.31, "source": "toyotapartsdeal" },
 		{ "part": [ "front-lower-arm" ], "kg": [ 1.7, 4.9 ], "source": "febest toyotapartsdeal", "why": "FEBEST 4.0. The shop has 1.7 for this number and 4.9 for the one before it" },
@@ -147,13 +150,13 @@
 			{ "name": "Suspension, steering, subframe, rear axle, and drive shafts", "assemblies": [ "steering-and-suspension" ], "venza": 186, "why": "Venza: 24.2 steering, 43.7 subframes, 32.9 front, 23.6 rear, 42.9 struts, and 18.7 half shafts" },
 			{ "name": "Wheels, tires, and brakes", "assemblies": [ "brakes-and-wheels", "floor-cable", "pedals", "brake-lines" ], "expect": [ 155, 190 ], "why": "Wheels and tires are published for this car: 74. Venza's brakes: 86.7" },
 			{ "name": "Engine with what's on it", "assemblies": [ "engine-core", "engine-outside", "oil", "spark-plug-area", "intake", "sensors", "engine-mounts" ], "expect": [ 105, 130 ], "why": "97 for the engine by one website, and its mounts, air filter, and covers" },
-			{ "name": "Cooling", "assemblies": [ "cooling" ], "venza": 14.1 },
+			{ "name": "Cooling", "assemblies": [ "cooling" ], "expect": [ 13.5, 17 ], "why": "Venza: 14.1, or 12.4 at this car's size, with one loop. The hybrid system's own loop comes on top: radiator 1.3, pump 0.5, six hoses 1, and bracket and clamps" },
 			{ "name": "Transaxle", "assemblies": [ "transaxle" ], "expect": [ 83, 91 ], "why": "88 to 92 with 3 of fluid by Toyota and Weber" },
 			{ "name": "Hybrid battery and inverter", "assemblies": [ "hybrid-battery", "battery-cooling", "inverter" ], "expect": [ 48, 58 ], "why": "Both are published" },
-			{ "name": "Exhaust", "assemblies": [ "exhaust" ], "venza": 26.6 },
+			{ "name": "Exhaust", "assemblies": [ "exhaust" ], "expect": [ 14.5, 18 ], "why": "By number: front pipe 5.5 to 5.7 (all four versions, the regular Prius' 5.3, and a copy by HottExhaust 5.4), tail pipe 5.5, and manifold 3.3, plus shields, hangers, and springs. The Venza's 26.6 is for an engine of 2.7 l and a longer car. The shields on the floor, 1 to 2 kg, belong to the floor here, and aren't drawn" },
 			{ "name": "Fuel tank and lines", "assemblies": [ "fuel" ], "expect": [ 10, 18 ], "why": "Venza: 24.3 with a tank of steel. This one is plastic" },
 			{ "name": "12 V battery, wires, lamps, wipers, and small things", "assemblies": [ "battery-12v", "wiring", "bay-electrics-and-fluids", "lamps", "small-lamps", "rear-wiper", "washer-lines", "steering-wheel" ], "expect": [ 55, 75 ], "why": "Battery 13, wires 24, lamps 10, wipers and washers 6 in a Venza, steering wheel 3, and the brake booster" },
-			{ "name": "Covers below", "assemblies": [ "under-covers" ], "expect": [ 6, 12 ], "why": "By eye" },
+			{ "name": "Covers below", "assemblies": [ "under-covers" ], "expect": [ 4.5, 7 ], "why": "By number, with their boxes: the engine's 1.9 for the American car's, the front floor covers 0.6 and 1.4, those of a later Prius 0.9 and 1.0, and the subframe's 0.3" },
 			{ "name": "Fluids", "assemblies": [ "fluids" ], "expect": [ 49, 52 ], "why": "Fuel, coolants, and oils, by their volumes" }
 		]
 	},
