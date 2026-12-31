@@ -4,7 +4,7 @@ Made by `node blender/leaks.mjs`, never by hand. It fills each system with small
 
 ## Engine coolant
 
-41 of 41 steps of its way are open. Its closed rooms hold 8.0 l, and 7.1 l with the tank filled to its mark. Published: 6.9 l (Toyota's European manual, with the exhaust heat recovery system, which this car has. It includes the heater). Cubes of 2.5 mm, and 40 joints looked at with 0.5 mm.
+41 of 41 steps of its way are open. Its closed rooms hold 7.9 l, and 6.9 l with the tank filled to its mark. Published: 6.9 l (Toyota's European manual, with the exhaust heat recovery system, which this car has. It includes the heater). Cubes of 2.5 mm, and 40 joints looked at with 0.5 mm.
 
 No leaks in the rooms that are closed.
 
@@ -12,7 +12,7 @@ No leaks in the rooms that are closed.
 
 **The core's tubes**: 24 narrow ways, looked at with cubes of 0.4 mm. Open and tight, all of them.
 
-Poured in through its filler, 1.9 l of its room keep air, since they have no way up to it.
+Poured in through its filler, 1.8 l of its room keep air, since they have no way up to it.
 
 ## Hybrid coolant
 
@@ -130,11 +130,19 @@ Poured in through its filler, 7.7 l of its room keep air, since they have no way
 
 ## Exhaust, from the valves to the tailpipe
 
-14 of 14 steps of its way are open. Its closed rooms hold 24.0 l. No published volume in our documents. Cubes of 3 mm, and 40 joints looked at with 0.5 mm.
+13 of 13 steps of its way are open. Its closed rooms hold 24.0 l. No published volume in our documents. Cubes of 3 mm, and 40 joints looked at with 0.5 mm.
 
 No leaks in the rooms that are closed.
 
 Poured in through its filler, 11.6 l of its room keep air, since they have no way up to it.
+
+## Exhaust gas, back to the cylinders
+
+10 of 10 steps of its way are open. Its closed rooms hold 4.3 l. No published volume in our documents. Cubes of 2 mm, and 40 joints looked at with 0.4 mm.
+
+No leaks in the rooms that are closed.
+
+Poured in through its filler, 3.6 l of its room keep air, since they have no way up to it.
 
 ## Refrigerant
 

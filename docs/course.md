@@ -87,9 +87,9 @@ Your own game, with real numbers. It comes after the first two layers, since it 
     - Two turns, four strokes [ready]: Turn the crank and say what each cylinder is doing at any moment.
     - The valve that closes late [fix]: Explain why letting some air back out saves fuel, and what it costs in power.
     - Chain, cams, rockers [ready]: Follow the crank’s turn up to a valve that lifts 8 mm.
-    - Breathing its own exhaust [fix]: Say what cooled exhaust gas does in the cylinder, and what soot does to that path.
+    - Breathing its own exhaust [ready]: Say what cooled exhaust gas does in the cylinder, and what soot does to that path.
     - On, off, on again [ready]: Say when the engine starts by itself, who turns it, and why it can rest at 50 km/h.
-    - *Gaps*: The valves’ timing is a guess in the model, so that lesson can show the idea, and must not show degrees. The exhaust gas valve has no moving part inside.
+    - *Gaps*: The valves’ timing is a guess in the model, so that lesson can show the idea, and must not show degrees.
 8. **Heat** (`u8`): Why does a cold engine drink so much, and who warms it?
     - Two loops that never meet [ready]: Trace both coolant loops, and say why the electric side wants to stay cooler.
     - The thermostat [ready]: Say what a thermostat stuck open does to the temperature, the heater, and the fuel.

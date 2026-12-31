@@ -26,3 +26,16 @@ test('the lid’s hinge is at the rear, and the throttle turns in the middle of 
 	const [plate, body] = [it.at('throttle-plate'), it.at('throttle-body')];
 	assert.equal(plate[0].toFixed(1), body[0].toFixed(1));
 });
+
+test('the exhaust gas valve’s disc covers its hole when shut, and opens toward the cooler, away from its motor', () => {
+	const [disc, valve, gasket] = ['look-egr-valve-plunger', 'egr-valve', 'egr-valve-gasket'].map((name) => it.box(name));
+	const wide = disc.max[0] - disc.min[0];
+	assert.ok(wide > 24 && wide < 34, `the disc is ${wide} mm wide, for a hole of 22 in a bore of 34`);
+	assert.ok(disc.min[2] > gasket.min[2] && disc.min[2] < valve.max[2], 'it sits between the cooler and the motor');
+});
+
+test('the bolts between exhaust gas valve and cooler stand in line with the valve’s arm', () => {
+	// By the drawing and three used ones: the lower one more to the car's left.
+	const { min, max } = it.box('egr-valve-gasket');
+	assert.ok(max[1] - min[1] > max[0] - min[0], 'more upright than flat');
+});

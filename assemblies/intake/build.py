@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.join(HERE, '../../blender'))
 from bay import ENGINE, bolts, clamps, drum, hose, inside_out, mount, neck, part, pillow, plug, rod, spout, stack, tab, toward, turned_out, vessel
 from kit import Geo, begin, box, carve, cast, circle, fillet, finish, frame, lathe, loft, node, rect, revolve, shrink, size, slab, spline, tube
 
-BLACK, GRAIN, ALU = 'plastic-black', 'plastic-black-grained', 'aluminum-cast'
+BLACK, GRAIN, ALU, FIN = 'plastic-black', 'plastic-black-grained', 'aluminum-cast', 'steel-zinc-plated'
 
 
 def I(x=0, y=0, z=0):
@@ -386,6 +386,27 @@ VAPOR_IN = tuple(THROTTLE_AT - OUT * 23 + Vector((38, 0, 0))), (1, 0, 0)
 GAS = (706, 306)  # up and to the front: where the exhaust gas comes in, and runs along all four pipes
 
 
+def gas_ways():
+    """
+    How the exhaust gas gets to each cylinder: one way splits in two, and each half again, so that all four are equally long. Owners who opened the
+    newer manifold (17120-37054, which the catalog gives this car) describe it so. The old one had one straight way with four holes, and its first
+    cylinders got less when it clogged. Where the ways lie in the plastic is ours: below the four pipes, where photos show a long box.
+    """
+    xs = [(FACE @ Vector((x, 0, 10))).x for x in CYL]
+    mid, halves = (xs[1] + xs[2]) / 2, ((xs[0] + xs[1]) / 2, (xs[2] + xs[3]) / 2)
+    a, b, c = (660, 295), (662, 307.5), (676, 300)
+    at = lambda x, p: Vector((x, *p))
+    run = lambda points, r: rod(points, 2 * r, 5, 16)
+    first = [at(54.8, (707.5, GAS[1])), at(54.8, (694, 304.5)), at(54.5, (674, 299)), at(47, a), at(30, a), at(mid - 4, a)]
+    rooms = [run([at(63, GAS), at(51, GAS)], 6.5), run(first, 4.3), run([at(mid, (a[0], a[1] - 2)), at(mid, (661, 301)), at(mid, (b[0], b[1] + 1))], 4.6), run([at(halves[0] - 3.5, b), at(halves[1] + 3.5, b)], 4)]
+    for k, half in enumerate(halves):
+        two = xs[2 * k : 2 * k + 2]
+        rooms += [run([at(half, (b[0] - 1, b[1])), at(half, (669, 304)), at(half, (c[0] + 1, c[1]))], 4), run([at(two[0] - 3, c), at(two[1] + 3, c)], 4)]
+        rooms += [run([at(x, (c[0] - 1, c[1])), at(x, (686, 302)), at(x, (699, 306))], 3.2) for x in two]
+    solids = [box(Geo(), BLACK, xs[0] - 12, 50, 650, 688, 287, 314, 4, 2), run([at(53, (704, 305)), at(53, (690, 304)), at(52, (672, 299)), at(45, a), at(30, a)], 9.5)]
+    return solids, rooms
+
+
 def manifold():
     """One hollow piece: the big room, four pipes over the top of it, and the arm to the throttle. Its inside follows the outside, which photos show."""
     g = Geo()
@@ -441,11 +462,12 @@ def manifold():
     up = SEAT @ toward((0, 0, 0), (0, 1, 0), (1, 0, 0))
     solids += [revolve(Geo(), m, [(0, -44), (24, -44), (36, -36), (40, -20), (38, -5), (0, -5)], up, 32), slab(Geo(), m, fillet([(-48, -44), (48, -44), (48, 44), (-48, 44)], 13), 11, up @ I(0, 0, -11.5), [circle(a, -b, 3.6, 12) for a, b in THROTTLE_BOLTS], bevel=1)]
     rooms.append(revolve(Geo(), m, [(0, -40.5), (22, -40.5), (33, -34), (36.5, -20), (28.5, -12), (28.5, 1), (0, 1)], up, 32))
-    # The flange for the exhaust gas on its left end, and the way that spreads it over all four pipes. That way is plausible, and shows in no photo.
+    # The flange for the exhaust gas on its left end, and the ways that spread it over all four pipes.
     y, z = GAS
-    bar = lambda x, r, long: revolve(Geo(), m, [(0, 0), (r, 0), (r, long), (0, long)], toward((x, y, z), (1, 0, 0)), 20)
-    solids += [slab(Geo(), m, fillet([(-24, -14), (24, -14), (24, 14), (-24, 14)], 9), 12, toward(EGR[0] - Vector((12, 0, 0)), (1, 0, 0), (0, 0, 1)), bevel=0.8), box(Geo(), m, EGR[0].x - 46, EGR[0].x - 11, y - 13, y + 13, z - 14, z + 14, 4, 2), bar(-272, 9.5, 300)]
-    rooms += [bar(-262, 6.4, 300), revolve(Geo(), m, [(0, -8), (8, -8), (8, 1), (0, 1)], toward(EGR[0], (1, 0, 0)), 20)]
+    solids += [slab(Geo(), m, fillet([(-24, -14), (24, -14), (24, 14), (-24, 14)], 9), 12, toward(EGR[0] - Vector((12, 0, 0)), (1, 0, 0), (0, 0, 1)), bevel=0.8), box(Geo(), m, EGR[0].x - 46, EGR[0].x - 11, y - 13, y + 13, z - 14, z + 14, 4, 2)]
+    more_solid, more_room = gas_ways()
+    solids += more_solid
+    rooms += more_room
     # A nozzle on top for the brakes, which this car leaves closed.
     blind, _ = neck((-235, 618, 335), (0, 0.6, 0.8), 14, 10, 30, inward=6)
     # Two more for hoses: the crankcase's gas comes in below, and the tank's vapor from the left, right below the throttle.
@@ -468,9 +490,16 @@ def port_seals():
 
 # From the manifold, below the head's water hose, to the valve's outlet. That hangs 90 mm below the motor's axis and looks to the front: the drawing
 # 250482E, and three photos of used valves for how far, ± 10.
-EGR = [Vector(p) for p in ((62, 706, 306), (80, 707, 305), (104, 699, 296), (124, 677, 274), (137, 656, 244), (141, 648, 214), (142, 647, 188))]
+EGR = [Vector(p) for p in ((62, 706, 306), (80, 707, 305), (104, 699, 296), (124, 677, 274), (145, 656, 244), (152, 648, 214), (154, 647, 188))]
 EGR_WAY, EGR_EARS = Vector((0.08, 0, -1)), (0.25, 1, 0.02)
 VALVE = size((130, 752, 140.5), 'measured', 'by the motor\'s left screw, which shows in a photo of this car with a known camera: ± 8, and its depth ± 15')
+# The two bolts between cooler and valve stand in line with the valve's lower arm: 26 to the left for 50 down, by photos of three used valves. The
+# drawing has the same, and the two at the exhaust manifold one above the other.
+VALVE_EARS, HOT_EARS = Vector((0.46, -0.89, 0)), Vector((0, 1, 0))
+# The cooler's wide faces lean to the car's left at the top: by its slats against the flange in two owners' photos, ± 12 degrees.
+COOLER_LEAN = size(28, 'guessed', 'see above')
+STROKE = size(5, 'guessed', 'how far the plunger opens. Its ring then lets as much through as the pipe behind it: a hole of 22 mm has 345 mm² around it at 5 mm, and the pipe 302')
+SEAT_AT = -28  # the plunger's seat, along the motor's axis from VALVE
 COOLER = size([(134, 742, 92), (124.2, 677.1, -124.3)], 'guessed', 'behind the valve, toward the exhaust. Its length is by photos, its lean isn\'t known')
 
 
@@ -498,7 +527,7 @@ def egr_valve():
         drum(Geo(), ALU, c - d * 48, d, 24, 54), drum(Geo(), ALU, c - d * 4, d, 26.5, 34), box(Geo(), ALU, c.x - 24, c.x + 24, c.y - 22, c.y + 18, c.z - 28, c.z + 18, 0),
         rod([c, c.lerp(knee, 0.5), knee], 29, 4, 20), rod([knee - Vector((0, 0, 12)), knee, end + Vector((0, 0, -4))], 32, 4, 20), drum(Geo(), ALU, knee - Vector((0, 16, 0)), (0, 1, 0), 17, 34),
         pillow(Geo(), ALU, toward(end - EGR_WAY.normalized() * -9, -EGR_WAY, EGR_EARS), fillet([(-28, -9), (-12, -15), (12, -15), (28, -9), (28, 9), (12, 15), (-12, 15), (-28, 9)], 7), 0, 9, edge=0),
-        pillow(Geo(), ALU, toward(COOLER[0], (0, 0.28, 0.96), (1, 0.6, 0)), fillet([(-34, -12), (-14, -24), (14, -24), (34, -12), (34, 12), (14, 24), (-14, 24), (-34, 12)], 8), 0, 9, edge=0),
+        pillow(Geo(), ALU, toward(COOLER[0], (0, 0.28, 0.96), VALVE_EARS), fillet([(-34, -12), (-14, -24), (14, -24), (34, -12), (34, 12), (14, 24), (-14, 24), (-34, 12)], 8), 0, 9, edge=0),
         # The motor's seat, with an ear for each screw.
         pillow(Geo(), ALU, toward(c + d * 22, d, (1, 0, 0)), fillet([(-34, -7), (-20, -20), (20, -20), (34, -7), (34, 7), (20, 20), (-20, 20), (-34, 7)], 6), 0, 8, edge=0)
     ]
@@ -507,9 +536,17 @@ def egr_valve():
     for at, way in ((c + Vector((30, -12, 2)), (0.3, 0.6, 0.7)), (c + Vector((-14, 20, -6)), (0, 1, 0)), (c + Vector((16, 20, -14)), (0, 1, 0))):
         shapes.append(drum(Geo(), ALU, Vector(at) - Vector(way).normalized() * 9, way, 9, 18))
         cuts.append(drum(Geo(), ALU, Vector(at) - Vector(way).normalized() * 4, way, 3.8, 20))
-    # The gas's way from the cooler down to the pipe. The valve's plunger isn't drawn: it closes this way at idle.
-    way = [Vector(COOLER[0]) - d * 6, Vector(COOLER[0]) + d * 10, c + Vector((0, -4, 0)), c.lerp(knee, 0.6), knee, end + EGR_WAY.normalized() * -6]
-    g = cast(Geo(), ALU, shapes, 9000, [rod(way, 17, 4, 20), *cuts], voxel=1.4, soften=3)
+    # The gas's way: in from the cooler, through the seat's ring into the room behind it, and down the arm to the pipe.
+    seat = c + d * SEAT_AT
+    cuts += [drum(Geo(), ALU, c - d * 54, d, 17, 54 + SEAT_AT, 0), drum(Geo(), ALU, seat - d, d, 15.5, 30, 2), rod([c - d * 8, c.lerp(knee, 0.6), knee, end + EGR_WAY.normalized() * -6], 17, 4, 20)]
+    g = cast(Geo(), ALU, shapes, 9000, cuts, voxel=1.4, soften=3)
+    on = toward(seat, d, (1, 0, 0))
+    revolve(g, 'steel-bare', [(11, 0), (18.5, 0), (18.5, 3.5), (12, 3.5)], on, 40)
+    # The stem's guide, a spring that pulls it shut, and the motor's windings around its rotor.
+    revolve(g, 'steel-bare', [(3.6, 26), (7, 26), (7, 40), (3.6, 40)], on, 24)
+    coil = [on @ Vector((8.6 * math.cos(t), 8.6 * math.sin(t), 52 + 9 * t / (2 * math.pi * 4))) for t in (2 * math.pi * 4 * k / 96 for k in range(97))]
+    tube(g, 'steel-bare', coil, 0.8, 8)
+    revolve(g, 'copper', [(15.5, 67), (21.5, 67), (21.5, 86), (15.5, 86)], on, 32)
     place = toward(c + d * 30, d, (1, 0, 0))
     lathe(g, BLACK, [(27, 0), (27, 4), (23.5, 6), (23.5, 32), (20, 36), (9, 36), (9, 38), (0.01, 38)], place, 32)
     slab(g, BLACK, fillet([(-35, -5), (-22, -20), (22, -20), (35, -5), (35, 5), (22, 20), (-22, 20), (-35, 5)], 6), 4, place, bevel=0.6)
@@ -523,6 +560,29 @@ def egr_valve():
     plug(g, place @ Vector((20 * math.cos(turn), 20 * math.sin(turn), 20)), out, d, 26, 18, 24, 6, 'plastic-gray')
     # The black strap on its rear: it goes to the head.
     slab(g, BLACK, fillet([(-12, -10), (46, -10), (52, 4), (30, 10), (-12, 10)], 5), 2.4, toward(c + Vector((-22, 12, -30)), (-1, 0.3, 0), (0, 0.6, -1)), [circle(0, 0, 4, 12), circle(42, -2, 3.6, 12)], bevel=0.4)
+    return g
+
+
+def plunger():
+    """A disc on a long stem. Its rotor turns on the stem's thread and pushes it open, toward the cooler. Owners who took theirs apart describe it. Sizes by the hole."""
+    d = MOTOR_WAY.normalized()
+    on = toward(Vector(VALVE) + d * SEAT_AT, d, (1, 0, 0))
+    g = lathe(Geo(), 'steel-bare', [(0.01, -4.5), (9, -4.5), (13.2, -2.6), (13.2, -1.2), (10.4, 1.6), (4.6, 4.5), (3, 9), (3, 60), (2.6, 61), (0.01, 61)], on, 40)
+    # Its thread, which the rotor turns on.
+    for k in range(14):
+        revolve(g, 'steel-bare', [(2.6, 62 + 1.6 * k), (3.6, 62.8 + 1.6 * k), (2.6, 63.6 + 1.6 * k)], on, 16)
+    lathe(g, 'steel-bare', [(0.01, 61), (2.7, 61), (2.7, 85), (0.01, 85)], on, 16)
+    return g
+
+
+def rotor():
+    """The step motor's magnet, with a plastic middle on the stem's thread."""
+    d = MOTOR_WAY.normalized()
+    on = toward(Vector(VALVE) + d * SEAT_AT, d, (1, 0, 0))
+    g = revolve(Geo(), 'iron-cast', [(8, 68), (14.6, 68), (14.6, 85), (8, 85)], on, 32)
+    revolve(g, 'plastic-white', [(3.9, 66), (8, 66), (8, 87), (3.9, 87)], on, 24)
+    # The little ramp that stops it when the valve is shut.
+    slab(g, 'plastic-white', [(4.2, -2), (8, -2), (8, 2), (4.2, 2)], 2.4, on @ I(0, 0, 87), bevel=0.3)
     return g
 
 
@@ -542,8 +602,8 @@ def egr_gasket(which):
         outline = [(-half, -7), (-11, -14), (11, -14), (half, -7), (half, 7), (11, 14), (-11, 14), (-half, 7)]
         bolts_at = 19
     else:
-        place = (toward(a, way, (1, 0, 0)) @ I(0, 0, 0.3) if which == 'valve' else toward(b, way, (1, 0, 0))) @ Matrix.Rotation(math.radians(35), 4, 'Z')
-        bead, bolts_at = (9, 16.5, 2.4) if which == 'valve' else (15, 18, 0.5), 29 if which == 'valve' else 37
+        place = toward(a, way, VALVE_EARS) @ I(0, 0, 0.3) if which == 'valve' else toward(b, way, HOT_EARS)
+        bead, bolts_at = (17.2, 19.5, 2.4) if which == 'valve' else (15, 18, 0.5), 29 if which == 'valve' else 37
         outline = [(-half, -8), (-14, -23), (14, -23), (half, -8), (half, 8), (14, 23), (-14, 23), (-half, 8)]
     slab(g, 'steel-bare', fillet([Vector(p) for p in outline], 5, 3), 0.5, place @ I(0, 0, -0.25), [circle(0, 0, bead[1] - 0.4, 32), *(circle(s * bolts_at * (0.86 if which == 'valve' else 1), 0, 3.4, 14) for s in (1, -1))], bevel=0.05)
     revolve(g, 'steel-bare', [(bead[0], -bead[2]), (bead[1], -bead[2]), (bead[1], bead[2]), (bead[0], bead[2])], place, 32)
@@ -554,37 +614,48 @@ PORTS_AT = lambda long: (58, long - 58)  # along the cooler, where the heater's 
 
 
 def egr_cooler():
-    """The exhaust gas cooler: a flat steel box between two flanges, with four water pipes."""
+    """The exhaust gas cooler: a flat steel box between two flanges, with flat gas tubes full of fins inside, water around them, and four water pipes."""
     g = Geo()
     m = 'steel-bare'
     a, b = (Vector(p) for p in COOLER)
     way = (b - a).normalized()
     long = (b - a).length
-    place = toward(a, way, (1, 0, 0))
-    ROWS = ((8, 17, 17, 16), (14, 19, 18, 14), (34, 33, 22, 6), (92, 33, 22, 6), (98, 35, 24, 6), (124, 35, 24, 6), (130, 33, 22, 6), (long - 36, 33, 22, 6), (long - 14, 19, 18, 14), (long - 8, 17, 17, 16))
+    lean = math.radians(COOLER_LEAN)
+    # x across the box, from one wide face to the other, and y along them, up.
+    place = toward(a, way, (math.cos(lean), -math.sin(lean), 0))
+    ROWS = ((8, 17, 17, 16), (14, 18, 19, 14), (34, 22, 33, 6), (92, 22, 33, 6), (98, 24, 35, 6), (124, 24, 35, 6), (130, 22, 33, 6), (long - 36, 22, 33, 6), (long - 14, 18, 19, 14), (long - 8, 17, 17, 16))
     skin = lambda rows: loft(Geo(), m, [[place @ Vector((p.x, p.y, z)) for p in rect(-w, w, -h, h, r, 5)] for z, w, h, r in rows])
-    up = (place.to_3x3() @ Vector((0, 1, 0))).normalized()
+    up = way.cross(Vector((1, 0, 0))).normalized()
     up = up if up.y > 0 else -up
-    # Inside, as such coolers are built: a room for the gas at both ends, tubes between them, and water around the tubes. No photo shows it.
+    # Inside: a room for the gas at both ends, flat tubes between them, and water around the tubes. Owners' photos through the flange show slats with
+    # fins between them, about six. Four of them here, so that both the gas and the water get through on the test's cubes.
     low, high = 34, long - 36
-    gas = [skin([(2, 14.5, 14.5, 14), (13, 16, 15.5, 12), (low - 2, 29, 19, 5)]), skin([(high + 2, 29, 19, 5), (long - 13, 16, 15.5, 12), (long - 2, 14.5, 14.5, 14)])]
-    room = skin([(low + 2, 31, 20, 5), (high - 2, 31, 20, 5)])
-    spots = [(x, y) for x in (-24, -12, 0, 12, 24) for y in (-10, 10)]
-    hole = lambda x, y, z: revolve(Geo(), m, [(0, z - 4), (4.9, z - 4), (4.9, z + 4), (0, z + 4)], place @ I(x, y, 0), 16)
-    ends = [neck(a + way * z + up * 20, up, 20, 17, 40, 0.8, inward=2) for z in PORTS_AT(long)]
+    gas = [skin([(2, 14.5, 14.5, 14), (13, 15.5, 16, 12), (low - 2, 19, 29, 5)]), skin([(high + 2, 19, 29, 5), (long - 13, 15.5, 16, 12), (long - 2, 14.5, 14.5, 14)])]
+    room = skin([(low + 2, 20, 31, 5), (high - 2, 20, 31, 5)])
+    FLAT, TALL, SPOTS = 2.9, 27, (-14.7, -4.9, 4.9, 14.7)
+    ends = [neck(a + way * z + up * 20, up, 20, 17, 40, 0.8, inward=8) for z in PORTS_AT(long)]
     # The thermostat's hose comes to its side.
     side = a + way * 52 + Vector((-32, 0, 0))
-    pipe = [side + Vector((8, 1, 0)), side + Vector((-4, -2, 2)), (87, 714, 52), (86, 698, 68), (90, 684, 92), (94, 671, 116), (94, 658, 134)]
+    pipe = [side + Vector((17, 1, 0)), side + Vector((-4, -2, 2)), (87, 714, 52), (86, 698, 68), (90, 684, 92), (94, 671, 116), (94, 658, 134)]
     # A small nozzle on that pipe, for the throttle's water.
     small = neck((94, 686, 88), (1, 0, 0), 9, 6, 28, 0.7, inward=6, deep=12)
-    vessel(g, m, [skin(ROWS), rod(pipe, 21, 4, 20)], [*gas, room, rod(pipe, 17.6, 4, 20, 2)], [*ends, small], [hole(x, y, z) for x, y in spots for z in (low, high)])
-    for x, y in spots:
-        revolve(g, m, [(4.4, low - 4), (5.2, low - 4), (5.2, high + 4), (4.4, high + 4)], place @ I(x, y, 0), 16)
+    slot = lambda x, z: loft(Geo(), m, [[place @ Vector((x + p.x, p.y, h)) for p in rect(-FLAT, FLAT, -TALL, TALL, 1.5, 2)] for h in (z - 4, z + 4)])
+    vessel(g, m, [skin(ROWS), rod(pipe, 21, 4, 20)], [*gas, room, rod(pipe, 17.6, 4, 20, 2)], [*ends, small], [slot(x, z) for x in SPOTS for z in (low, high)])
+    for x in SPOTS:
+        ring = lambda by, z: [place @ Vector((x + p.x, p.y, z)) for p in rect(-FLAT - by, FLAT + by, -TALL - by, TALL + by, 1.5 + by, 2)]
+        loft(g, m, [ring(-0.15, low - 4), ring(0.35, low - 4), ring(0.35, high + 4), ring(-0.15, high + 4), ring(-0.15, low - 4)], (False, False))
+        # The fins: one thin sheet, folded to and fro between both walls.
+        fold = [(x + (FLAT - 0.3) * (-1) ** k, -TALL + 1 + k * (2 * TALL - 2) / 12) for k in range(13)]
+        for (x0, y0), (x1, y1) in zip(fold, fold[1:]):
+            loft(g, FIN, [[place @ Vector((px + dx, py + dy, z)) for px, py, dx, dy in ((x0, y0, 0, 0), (x1, y1, 0, 0), (x1, y1, 0, 0.3), (x0, y0, 0, 0.3))] for z in (low, high)])
     flange = fillet([(-38, -11), (-14, -26), (14, -26), (38, -11), (38, 11), (14, 26), (-14, 26), (-38, 11)], 8)
-    for z in (0.6, long - 8):
-        slab(g, m, flange, 7.5, place @ I(0, 0, z) @ Matrix.Rotation(math.radians(35), 4, 'Z'), [circle(0, 0, 16, 24), circle(-29, 0, 4.4, 12), circle(29, 0, 4.4, 12)], bevel=0.8)
-    for k in range(6):
-        drum(g, m, a + way * (50 + 24 * k) + Vector((33, 0, 0)), (1, 0, 0), 3.4, 1.2, 0.4, 10)
+    slab(g, m, flange, 7.5, toward(a, way, VALVE_EARS) @ I(0, 0, 0.6), [circle(0, 0, 16, 24), circle(-29, 0, 4.4, 12), circle(29, 0, 4.4, 12)], bevel=0.8)
+    hot = fillet([(-46, -9), (-16, -22), (16, -22), (46, -9), (46, 9), (16, 22), (-16, 22), (-46, 9)], 8)
+    slab(g, m, hot, 7.5, toward(a, way, HOT_EARS) @ I(0, 0, long - 8), [circle(0, 0, 16, 24), circle(-37, 0, 4.4, 12), circle(37, 0, 4.4, 12)], bevel=0.8)
+    # Its dimples: they hold the sheet off the tubes.
+    for x, y, z in ((1, 16, 48), (1, -16, 48), (1, 0, 66), (1, 16, 84), (1, -16, 84)):
+        out = (place.to_3x3() @ Vector((x, 0, 0))).normalized()
+        drum(g, m, place @ Vector((21.8 * x, y, z)), out, 3.4, 1.2, 0.4, 10)
     tab(g, m, a + way * 120 + Vector((52, 22, 0)), (0, 1, 0), (-1, -0.2, 0), 26, 22, 3, 8.6)
     return g
 
@@ -596,7 +667,7 @@ VENT = [Vector(p) for p in ((-178.1, 839, 328), (-179, 847.5, 313), (-180, 851, 
 # Meant: hoses over their pipes, bolts in their threads, the filter between both halves, and the sensor in its tube.
 MEANT = [('egr-valve-gasket', 'egr-'), ('egr-pipe-gasket', 'egr-'), ('egr-cooler-gasket', 'egr-cooler$'), ('egr-inlet-gasket', 'intake-manifold$'), ('egr-inlet-gasket', 'egr-pipe$'), ('air-hose-union', 'air-hose-elbow$'), ('air-hose-union', 'crankcase-hose$'), ('air-hose-elbow', 'look-air-box-lid'), ('air-hose-elbow', 'air-silencer-small$'), ('air-hose-elbow', 'crankcase-hose$'), ('air-hose-lower', 'air-silencer-small$'), ('air-hose-lower', 'throttle-body$'), ('air-hose-clamp-', 'air-hose-'), ('air-hose-clamp-', 'air-silencer-small$'), ('air-hose-clamp-throttle', 'throttle-body$'), ('air-hose-clamp-lid', 'look-air-box-lid'), ('air-hose-clamp-lid', 'air-flow-sensor$'),
          ('air-inlet', 'air-box-case'), ('intake-manifold$', 'throttle-body$'), ('air-filter', 'air-box-case'), ('air-filter', 'look-air-box-lid'), ('air-flow-sensor$', 'look-air-box-lid'), ('air-flow-sensor$', 'air-hose-elbow'), ('air-flow-sensor-bolt', ''), ('air-box-clip', ''), ('look-air-box-clip', ''), ('look-throttle-plate', 'throttle'), ('look-air-box-lid', 'air-box-case'), ('crankcase-hose$', 'look-air-box-lid'), ('crankcase-hose$', 'head-cover$'), ('crankcase-hose-clamp', ''), ('crankcase-hose-clamp', 'head-cover$'),
-         ('intake-manifold-seal', ''), ('egr-pipe', 'egr-valve'), ('egr-pipe', 'intake-manifold$'), ('egr-cooler', 'egr-valve'), *((f'{one}-bolt', '') for one in ('air-box', 'air-inlet', 'intake-manifold', 'throttle-body', 'air-flow-sensor', 'egr-pipe', 'egr-valve'))]
+         ('intake-manifold-seal', ''), ('egr-pipe', 'egr-valve'), ('look-egr-valve-plunger', 'egr-valve'), ('look-egr-valve-plunger', 'egr-cooler$'), ('look-egr-valve-rotor', 'egr-valve'), ('egr-pipe', 'intake-manifold$'), ('egr-cooler', 'egr-valve'), *((f'{one}-bolt', '') for one in ('air-box', 'air-inlet', 'intake-manifold', 'throttle-body', 'air-flow-sensor', 'egr-pipe', 'egr-valve'))]
 
 
 def build():
@@ -638,6 +709,10 @@ def build():
     bolts('throttle-body-bolt', root, [SEAT @ Vector((a, EAR, b)) for a, b in THROTTLE_BOLTS], OUT, 'bolt-9167180650', way=[-0.02, 0.12, 0.06])
 
     part('egr-valve', root, VALVE, egr_valve(), out=[0.12, 0.1, 0])
+    # Its axis is the motor's: [0, 1, 0] below this mount.
+    inside = mount('mount-egr-valve', 'egr-valve', VALVE, MOTOR_WAY)
+    part('egr-valve-plunger', inside, VALVE, plunger(), moves=True, out=[0, -0.07, 0])
+    part('egr-valve-rotor', inside, VALVE, rotor(), moves=True, out=[0, 0.07, 0])
     for name, which, at, out in (('egr-valve-gasket', 'valve', COOLER[0], [0.12, 0.08, -0.05]), ('egr-pipe-gasket', 'pipe', EGR[-1], [0.1, 0.08, 0.03]), ('egr-cooler-gasket', 'cooler', COOLER[1], [0.12, 0.02, -0.18]), ('egr-inlet-gasket', 'inlet', EGR[0], [0.04, 0.03, 0.05])):
         part(name, root, at, egr_gasket(which), out=out)
     part('egr-pipe', root, EGR[2], egr_pipe(), out=[0.08, 0.05, 0.05])

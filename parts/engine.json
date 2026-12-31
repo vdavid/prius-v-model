@@ -7027,7 +7027,73 @@
           "accuracy": "rough",
           "nodes": ["egr-valve"],
           "removal": {"after": ["egr-pipe"], "out": [0.1, 0.1, 0], "how": "Unplug it. Three nuts and two bolts.", "source": "reasoning catalog-drawings"},
-          "missing": ["Its body: by a drawing and photos that nobody fitted. Its place along the car: ± 15 mm", "The moving valve inside isn’t modeled"]
+          "missing": [
+            "Its body: by a drawing and photos that nobody fitted. Its place along the car: ± 15 mm",
+            "How long its lower arm is, and that it’s bolted on as a piece of its own"
+          ]
+        },
+        {
+          "id": "egr-valve-plunger",
+          "name": "Plunger of the exhaust gas valve",
+          "kind": "castings-and-machined",
+          "parent": "egr-valve",
+          "quantity": {"value": 1, "source": "priuschat-egr"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "It’s inside this car’s valve, and isn’t sold alone"},
+          "place": {"basis": "neighbor", "to": "egr-valve", "why": "On the motor’s axis, which photos show"},
+          "accuracy": "rough",
+          "missing": ["Its shape and size: owners describe it, and the hole that it closes is our estimate"],
+          "nodes": ["egr-valve-plunger"],
+          "motion": [
+            {
+              "id": "egr-valve-plunger-lift",
+              "node": "egr-valve-plunger",
+              "joint": "slide",
+              "to": "egr-valve",
+              "axis": {
+                "value": [0, -1, 0],
+                "source": "priuschat-egr",
+                "basis": "estimated",
+                "why": "Along the motor’s axis. The rotor pushes the stem out to open it, so toward the cooler"
+              },
+              "limits": {
+                "min": 0,
+                "max": 5,
+                "unit": "mm",
+                "source": "reasoning",
+                "basis": "estimated",
+                "why": "0 is shut. At 5 mm the ring around the disc lets as much through as the pipe behind it"
+              }
+            }
+          ]
+        },
+        {
+          "id": "egr-valve-rotor",
+          "name": "Rotor of the exhaust gas valve’s step motor",
+          "kind": "sealed-units",
+          "parent": "egr-valve",
+          "quantity": {"value": 1, "source": "priuschat-egr"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "It’s inside this car’s valve, and isn’t sold alone"},
+          "place": {"basis": "neighbor", "to": "egr-valve", "why": "In the motor’s black cover"},
+          "accuracy": "rough",
+          "missing": ["Its shape and size: owners describe it, with a plastic ramp that stops it when the valve is shut"],
+          "nodes": ["egr-valve-rotor"],
+          "motion": [
+            {
+              "id": "egr-valve-rotor-turn",
+              "node": "egr-valve-rotor",
+              "joint": "turn",
+              "to": "egr-valve",
+              "axis": {"value": [0, 1, 0], "source": "priuschat-egr", "basis": "estimated", "why": "The motor’s axis. It opens the valve by turning counterclockwise"},
+              "limits": {
+                "min": 0,
+                "max": 360,
+                "unit": "deg",
+                "source": "priuschat-egr",
+                "basis": "estimated",
+                "why": "About one turn from shut to open, says an owner who took one apart. Toyota counts 110 steps"
+              }
+            }
+          ]
         },
         {
           "id": "egr-cooler",
@@ -7042,7 +7108,12 @@
           "accuracy": "rough",
           "nodes": ["egr-cooler"],
           "removal": {"after": ["egr-valve", "coolant-hose-egr"], "out": [0.1, 0.1, -0.1], "how": "Coolant runs out: drain it first.", "source": "reasoning catalog-drawings"},
-          "missing": ["Its place and lean: only its front end is known, by the valve. ± 40 mm at the rear", "Its length, 230 mm: from photos without a scale"]
+          "missing": [
+            "Its place and lean: only its front end is known, by the valve. ± 40 mm at the rear",
+            "Its length, 230 mm: from photos without a scale",
+            "Its inside: owners’ photos show about six flat gas ways with fins, and ours has four",
+            "Its two studs and the nuts at both ends"
+          ]
         },
         {
           "id": "egr-pipe",

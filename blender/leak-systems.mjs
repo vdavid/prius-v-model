@@ -100,7 +100,7 @@ export const SYSTEMS = {
 			'hose to the exhaust gas cooler': { at: bay(-20, 520, 346), in: 'coolant-hose-egr' },
 			'hose from the head to the throttle': { at: bay(48, 578, 294), in: 'throttle-water-hose-1' },
 			'hose from the throttle to the cooler': { at: bay(-8, 608, 352), in: 'throttle-water-hose-2' },
-			'exhaust gas cooler': { at: bay(129, 709, -18), in: 'egr-cooler' },
+			'exhaust gas cooler': { at: bay(143.9, 745.3, 12.2), in: 'egr-cooler' },
 			'upper tank hose': { at: bay(-466, 746, 420), in: 'coolant-tank-hose-upper' },
 			'branch of the bleed hoses': { at: bay(-316, 754, 520), in: 'coolant-tee' },
 			'long bleed hose': { at: bay(30, 690, 568), in: 'coolant-bleed-hose-long' },
@@ -379,7 +379,7 @@ export const SYSTEMS = {
 		open: 45,
 		flow: { from: 'mouth of the inlet' },
 		pour: 'mouth of the inlet',
-		ends: [{ name: 'the inlet\'s mouth', at: bay(-562, 686, 414), r: 41 }, { name: 'the hose to the crankcase', at: bay(-182, 813, 226), r: 12 }, { name: 'the crankcase valve\'s hose', at: bay(-58, 541, 311), r: 6 }, { name: 'the vapor\'s hose', at: bay(-103, 475, 364), r: 5 }],
+		ends: [{ name: 'the inlet\'s mouth', at: bay(-562, 686, 414), r: 41 }, { name: 'the hose to the crankcase', at: bay(-182, 813, 226), r: 12 }, { name: 'the crankcase valve\'s hose', at: bay(-58, 541, 311), r: 6 }, { name: 'the vapor\'s hose', at: bay(-103, 475, 364), r: 5 }, { name: 'the exhaust gas valve', at: bay(154, 647, 189), r: 11 }],
 		places: {
 			'mouth of the inlet': { at: bay(-490, 685.5, 442), in: 'air-inlet' },
 			'inlet pipe': { at: bay(-270, 691, 511), in: 'air-inlet' },
@@ -407,14 +407,16 @@ export const SYSTEMS = {
 		color: '#d8b25a',
 		gas: true,
 		assemblies: ['engine-core', 'exhaust', 'intake'],
-		parts: ['cylinder-head', 'valve-exhaust-*', 'exhaust-manifold', 'exhaust-manifold-gasket', 'exhaust-manifold-stud', 'front-pipe', 'front-pipe-gasket', 'tail-pipe', 'tail-pipe-gasket', 'heat-recovery-pipe*', 'egr-cooler', 'egr-valve', 'egr-pipe', 'egr-valve-gasket', 'egr-pipe-gasket', 'egr-cooler-gasket'],
+		parts: ['cylinder-head', 'valve-exhaust-*', 'exhaust-manifold', 'exhaust-manifold-gasket', 'exhaust-manifold-stud', 'front-pipe', 'front-pipe-gasket', 'tail-pipe', 'tail-pipe-gasket', 'heat-recovery-pipe*', 'egr-cooler', 'egr-valve', 'egr-valve-plunger', 'egr-pipe', 'egr-valve-gasket', 'egr-pipe-gasket', 'egr-cooler-gasket'],
+		// With the exhaust gas valve shut, so this also tests that it shuts. `exhaust-gas-back` has it open.
+		ignore: ['steel-zinc-plated'],
 		published: null,
 		voxel: 3,
 		open: 45,
 		flow: { from: ['exhaust port 1', 'exhaust port 2', 'exhaust port 3', 'exhaust port 4'] },
 		pour: 'where the four pipes meet',
 		first: 'where the four pipes meet',
-		ends: [{ name: 'the tailpipe\'s end', at: [-459, 338, -2146], r: 28 }, { name: 'the manifold of the intake', at: bay(56, 706, 306), r: 12 }],
+		ends: [{ name: 'the tailpipe\'s end', at: [-459, 338, -2146], r: 28 }],
 		places: {
 			...Object.fromEntries([1, 2, 3, 4].map((k) => [`exhaust port ${k}`, { at: engine(87.5 * (k - 1), -137, -76), in: 'cylinder-head' }])),
 			'where the four pipes meet': { at: [22, 508, 1316], in: 'exhaust-manifold' },
@@ -426,14 +428,44 @@ export const SYSTEMS = {
 			'pipe over the axle': { at: [-226, 376, -1122], in: 'tail-pipe' },
 			'rear silencer': { at: [-445, 345, -1700], in: 'tail-pipe' },
 			'tailpipe\'s end': { at: [-460, 343, -2060], in: 'tail-pipe' },
-			'exhaust gas cooler': { at: bay(124.8, 681, -111), in: 'egr-cooler' },
-			'pipe to the intake': { at: bay(137, 656, 244), in: 'egr-pipe' }
+			'exhaust gas cooler': { at: bay(124.8, 681, -111), in: 'egr-cooler' }
 		},
 		links: [
 			...[1, 2, 3, 4].map((k) => [`exhaust port ${k}`, 'where the four pipes meet']), ['where the four pipes meet', 'first can'], ['first can', 'second can'], ['second can', 'heat recovery'], ['heat recovery', 'middle silencer'], ['middle silencer', 'middle pipe'],
-			['middle pipe', 'pipe over the axle'], ['pipe over the axle', 'rear silencer'], ['rear silencer', 'tailpipe\'s end'], ['where the four pipes meet', 'exhaust gas cooler'], ['exhaust gas cooler', 'pipe to the intake']
+			['middle pipe', 'pipe over the axle'], ['pipe over the axle', 'rear silencer'], ['rear silencer', 'tailpipe\'s end'], ['where the four pipes meet', 'exhaust gas cooler']
 		],
 		view: { from: [3.6, 2.0, 1.3], at: [-0.15, 0.4, -0.35], fov: 32, aside: [60, 40] }
+	},
+	'exhaust-gas-back': {
+		name: 'Exhaust gas, back to the cylinders',
+		color: '#e07a3c',
+		gas: true,
+		assemblies: ['engine-core', 'exhaust', 'intake', 'engine-outside'],
+		parts: ['cylinder-head', 'valve-*', 'exhaust-manifold', 'exhaust-manifold-gasket', 'exhaust-manifold-stud', 'egr-*', 'intake-manifold*', 'manifold-pressure-sensor', 'fuel-injector-*'],
+		// Open, as while driving. The cooler's fins are thinner than the cubes, and leave ways between them.
+		joints: { 'egr-valve-rotor-turn': 360 },
+		ignore: ['steel-zinc-plated'],
+		published: null,
+		voxel: 2,
+		open: 45,
+		flow: { from: 'where the four pipes meet' },
+		pour: 'where the four pipes meet',
+		ends: [{ name: 'the front pipe', at: [18, 464, 1262], r: 36 }, { name: 'the throttle', at: bay(-168, 495, 370), r: 34 }, { name: 'the crankcase valve\'s hose', at: bay(-58, 541, 311), r: 6 }, { name: 'the vapor\'s hose', at: bay(-103, 475, 364), r: 5 }],
+		places: {
+			'where the four pipes meet': { at: [22, 508, 1316], in: 'exhaust-manifold' },
+			'cooler, hot end': { at: bay(124.8, 681, -111), in: 'egr-cooler' },
+			'cooler, cold end': { at: bay(133, 736, 74), in: 'egr-cooler' },
+			'in front of the valve\'s disc': { at: bay(133, 741, 101), in: 'egr-valve' },
+			'behind the disc': { at: bay(132, 738, 137), in: 'egr-valve' },
+			'pipe to the intake': { at: bay(145, 656, 244), in: 'egr-pipe' },
+			'manifold, where the ways part': { at: bay(-110, 661, 301), in: 'intake-manifold' },
+			...Object.fromEntries([1, 2, 3, 4].map((k) => [`pipe to cylinder ${k}`, { at: bay(-240.5 + 87.5 * (k - 1), 700, 330), in: 'intake-manifold' }]))
+		},
+		links: [
+			['where the four pipes meet', 'cooler, hot end'], ['cooler, hot end', 'cooler, cold end'], ['cooler, cold end', 'in front of the valve\'s disc'], ['in front of the valve\'s disc', 'behind the disc'], ['behind the disc', 'pipe to the intake'], ['pipe to the intake', 'manifold, where the ways part'],
+			...[1, 2, 3, 4].map((k) => ['manifold, where the ways part', `pipe to cylinder ${k}`])
+		],
+		view: { from: [1.7, 1.5, 2.9], at: [0.0, 0.72, 1.45], fov: 22 }
 	},
 	refrigerant: {
 		name: 'Refrigerant',

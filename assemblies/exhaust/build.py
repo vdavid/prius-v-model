@@ -136,14 +136,14 @@ def manifold():
     shapes.append(closed_can(CUP - LEAN * 26, JOINT - LEAN * 6, whole, n=32))
     cuts.append(closed_can(CUP - LEAN * 20, JOINT - LEAN * 6, [(26, 0), (32, 0.1), (33.5, 0.3), (31, 0.6), (26, 0.85), (26, 1)], 0, 0, 32))
     cuts.append(closed_can(JOINT - LEAN * 10, JOINT + LEAN * 8, [(26, 0), (26, 1)], 0, 0, 32))
-    # The branch that leads exhaust gas back, and lugs for the shields and the stay.
-    branch = [CUP - LEAN * 2 + V((14, 0, 0)), CUP + V((66, 40, -8)), CUP + V((92, 104, -4)), RECIRC - TO_COOLER * 24 + V((0, -8, 0)), RECIRC - TO_COOLER * 8, RECIRC - TO_COOLER * 1.6]
+    # The branch that leads exhaust gas back: it comes from behind, past the flange's lower ear, and lugs for the shields and the stay.
+    branch = [CUP - LEAN * 2 + V((14, 0, 0)), CUP + V((66, 40, -14)), CUP + V((96, 92, -32)), RECIRC - TO_COOLER * 42 + V((0, -20, 0)), RECIRC - TO_COOLER * 26, RECIRC - TO_COOLER * 8, RECIRC - TO_COOLER * 1.6]
     shapes.append(rod(branch, 24, 6, 20))
     cuts.append(rod(branch, 17, 6, 20, 3))
     for spot, way in LUGS:
         shapes.append(drum(Geo(), IRON, V(spot) - V(way) * 30, way, 8.5, 29.5, 1, 14))
     cast(g, IRON, shapes, 26000, cuts, 1.8, 3)
-    slab(g, IRON, fillet([(-30, -9), (-13, -17), (13, -17), (30, -9), (30, 9), (13, 17), (-13, 17), (-30, 9)], 6), 8, toward(RECIRC, TO_COOLER, ALONG) @ Matrix.Translation((0, 0, -8.4)), [circle(0, 0, 10, 20), circle(20, 0, 4.4, 12), circle(-20, 0, 4.4, 12)], 0.8)
+    slab(g, IRON, fillet([(-46, -9), (-16, -22), (16, -22), (46, -9), (46, 9), (16, 22), (-16, 22), (-46, 9)], 8), 8, toward(RECIRC, TO_COOLER, UP) @ Matrix.Translation((0, 0, -8.4)), [circle(0, 0, 10, 20), circle(37, 0, 4.4, 12), circle(-37, 0, 4.4, 12)], 0.8)
     # The machined seat for the exhaust gas cooler's gasket, which is a part of its own in assemblies/intake.
     revolve(g, 'iron-machined', [(9, -3), (19, -3), (19, -0.25), (9, -0.25)], toward(RECIRC, TO_COOLER, ALONG), 28)
     ears(g, IRON, JOINT - LEAN * 9, LEAN, ALONG, 27, 47, 9)

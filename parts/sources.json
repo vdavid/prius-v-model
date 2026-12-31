@@ -377,5 +377,10 @@
     "title": "ADAC's car database: Toyota Prius+ 1.8 Hybrid Comfort",
     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/toyota/priusplus/xw3-4-facelift/300844",
     "note": "2,050 mm wide with both mirrors. Its own test of 2012 says 2,055."
-  }
+  },
+  "priuschat-egr": {"title": "PriusChat: owners who took the exhaust gas valve, cooler, and manifold apart, with photos", "url": "https://priuschat.com/threads/still-p0401-after-cleaning-egr-should-we-drive-it.224204/", "note": "Also https://priuschat.com/threads/techstream-egr-valve-blockage-data.206024/ for the ways inside the manifold"},
+  "toyota-tsb-0116-15": {"title": "Toyota USA, bulletin T-SB-0116-15: Misfire While Driving With EGR Active", "url": "https://static.nhtsa.gov/odi/tsbs/2016/SB-10084369-5448.pdf", "note": "Prius v 2012 to 2016 too. The remedy is a new intake manifold"},
+  "atomic-head-gaskets": {"title": "Atomic Auto, a hybrid workshop: head gaskets of the third Prius", "url": "https://atomicauto.com/reports/gen3-head-gaskets", "note": "They don’t believe that a clogged exhaust gas path is the cause, and say why"},
+  "egr-review-2012": {"title": "Gasoline engine exhaust gas recirculation, a review. Applied Energy 2012", "url": "https://doi.org/10.1016/j.apenergy.2012.05.011"},
+  "epa-egr-2018": {"title": "SAE 2018-01-1423, by the US EPA: valve overlap and cooled exhaust gas on a petrol engine", "url": "https://epa.gov/sites/default/files/2018-10/documents/sae-paper-2018-01-1423.pdf"}
 }

@@ -3398,5 +3398,6 @@
     "output": "door-mirror-rod-wheel-swing-turn",
     "ratio": {"value": 225, "source": "reasoning", "basis": "estimated", "why": "One turn for 1.6 mm of thread, a guess"},
     "why": "The wheel is the nut on the rod’s thread"
-  }
+  },
+  {"id": "egr-valve-screw", "type": "linear", "why": "The rotor turns on the stem’s thread, and pushes the exhaust gas valve open", "input": "egr-valve-rotor-turn", "output": "egr-valve-plunger-lift", "ratio": {"value": 0.0138889, "source": "reasoning", "basis": "estimated", "why": "5 mm for one turn, both estimated"}}
 ]
