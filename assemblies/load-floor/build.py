@@ -39,6 +39,8 @@ def flat(geo, mat, outline, top, thick, bevel=1.5):
 THROUGH = [(-113, 113, -315, 660), (-142, -113, -315, -150), (-535, -395, -168, -62)]
 
 
+# Openings for the front seats' feet, below their hoods: their middles from the car's middle, and from where to where.
+FEET, FEET_Z = (170, 580), ((372, 462), (-282, -198))
 # Where the carpet lies over something: a line in (left, front), how far it bulges to each side of it, and how high. By what lies there in our model.
 BULGES = [([(-135, 930), (-85, 820), (-22, 665), (-22, 540)], 46, 36)]
 # Under the second row the carpet lies almost as high as the rails, which run in slots of it, as in Toyota UK's photo from the side: their middles, from the car's middle.
@@ -68,16 +70,22 @@ def bare_ground(x, z):
     """How high the carpet lies: footwells between the tunnel and the sills, a slope for the feet in front, and a step before the second row."""
     a = abs(x)
     base = LOW - 2.5 - (LOW - 2.5 - FOOT) * ease((z - 432) / 40) if z > STEP + 24 else DECK - (DECK - LOW) * ease((z - STEP) / 22) - (DECK - HIGH + 1) * ease((-1040 - z) / 40)
-    middle = float(np.interp(z, [STEP, STEP + 22, 464, 482, 500, 560, 800, 1000], [DECK, LOW - 2.5, LOW - 2.5, 385, 413, 418, 425, 482]))
+    middle = float(np.interp(z, [STEP, STEP + 22, 514, 532, 550, 580, 800, 1000], [DECK, LOW - 2.5, LOW - 2.5, 385, 413, 418, 425, 482]))
     if z < STEP:
         middle = -1e9
     # Up the toe board, softly.
-    toe = 0.0 if z < 780 else 166 * ((z - 780) / 220) ** 1.95
+    toe = 0.0 if z < 780 else 166 * ((min(z, 1000) - 780) / 220) ** 1.95 + max(0, z - 1000) * 1.5
     y = base + toe
     if middle > y:
         y += (middle - y) * (1 - ease((a - 212 + 30 * ease((z - 800) / 60)) / 26))
     # The scuff plates hold its edge down at the sills.
     y -= (11 if z > STEP else 0) * ease((a - 636) / 40)
+    # At the kick panels it climbs up the car's side, and behind the front seats' feet and before the second row it's pressed down into wells.
+    y += 74 * ease((a - 648) / 34) * ease((z - 700) / 90)
+    y -= 7 * ease((a - 300) / 24) * ease((610 - a) / 24) * ease((z + 352) / 16) * ease((-292 - z) / 14)
+    # Under the second row it's stamped into fields, which keep the sheet from drumming.
+    if z < STEP - 20:
+        y -= 3 * max(ease((a - c + w) / 7) * ease((c + w - a) / 7) for c, w in ((0, 48), (212, 96), (447, 60))) * ease((z + 960) / 10) * ease((STEP - 40 - z) / 10) * (z > -690 or x > 0)
     # Over the battery's fan and its duct, below the right front seat.
     y += 8 * ease((x + 620) / 30) * ease((-330 - x) / 30) * ease((z + 260) / 25) * ease((60 - z) / 25)
     # The accelerator's foot hangs lowest there.
@@ -97,14 +105,14 @@ THICK = size(14, 'guessed', 'carpet with its felt')
 
 def thick(x, z):
     """Without its felt over the seats' bolts and over the ducts along the tunnel."""
-    bare = -346 < z < -225 or 405 < z < 475 or (abs(x) < 345 and (z > 400 or -110 < z < 20)) or (x < -128 and -240 < z < -55)
+    bare = (-560 < x < -370 and z < -600) or -346 < z < -225 or 405 < z < 475 or (abs(x) < 345 and (z > 400 or -110 < z < 20)) or (x < -110 and -240 < z < -55)
     return 5.5 if bare else THICK
 
 
 def carpet():
     geo = Geo()
-    xs = sorted({*np.arange(-690, 691, 20).tolist(), *(h * v for h in (1, -1) for v in (212, 222, 228, 234, 240, 246, 256, 652, 676)), *(v for one in THROUGH for v in one[:2]), *(h * r + d for h in (1, -1) for r in RAILS for d in (-25, 25))})
-    zs = sorted({*np.arange(-1160, 1001, 24).tolist(), 1000, *np.arange(432, 474, 8).tolist(), *np.arange(STEP - 4, STEP + 30, 4).tolist(), *np.arange(-1084, -1036, 8).tolist(), *np.arange(412, 480, 8).tolist(), *(v for one in THROUGH for v in one[2:])})
+    xs = sorted({*np.arange(-690, 691, 11.5).round(1).tolist(), 690.0, *(h * v for h in (1, -1) for v in (212, 222, 228, 234, 240, 246, 256, 652, 676)), *(v for one in THROUGH for v in one[:2]), *(h * f + d for h in (1, -1) for f in FEET for d in (-28, 28)), 330, 545, -385, -640, *(h * r + d for h in (1, -1) for r in RAILS for d in (-25, 25))})
+    zs = sorted({*np.arange(-1160, 1080, 13).tolist(), 1080, *np.arange(432, 474, 8).tolist(), *np.arange(STEP - 4, STEP + 30, 4).tolist(), *np.arange(-1084, -1036, 8).tolist(), *np.arange(412, 480, 8).tolist(), *(v for one in THROUGH for v in one[2:]), *(v for one in FEET_Z for v in one)})
     index, verts, faces = {}, [], []
 
     def spot(i, k, low):
@@ -114,12 +122,17 @@ def carpet():
             verts.append(C(xs[i], ground(xs[i], zs[k]) - thick(xs[i], zs[k]) * low, zs[k]))
         return index[key]
 
-    # Slots: for the seats' rails, and where the cable to the 12 V battery comes out.
+    # Slots: for the feet of the front seats, the rails behind, and where the cable to the 12 V battery comes out.
     def there(i, k):
         if not (0 <= i < len(xs) - 1 and 0 <= k < len(zs) - 1):
             return False
         x, z = (xs[i] + xs[i + 1]) / 2, (zs[k] + zs[k + 1]) / 2
-        return not any(x0 < x < x1 and z0 < z < z1 for x0, x1, z0, z1 in THROUGH) and not (abs(x) > 555 and z < -1010) and not (-540 < x < -440 and z < -905) and not (abs(x) > 652 and z < STEP + 10) and not (z < STEP + 24 and any(abs(abs(x) - r) < 25 for r in RAILS))
+        # Up the front wall it goes only where neither pedals nor the heater are in the way.
+        if z > 1000 and not (330 < x < 545 or -640 < x < -385 and z < 1052):
+            return False
+        if z > 945 and abs(x) < 160:
+            return False
+        return not any(x0 < x < x1 and z0 < z < z1 for x0, x1, z0, z1 in THROUGH) and not any(abs(abs(x) - f) < 28 and z0 < z < z1 for f in FEET for z0, z1 in FEET_Z) and not (abs(x) > 555 and z < -1010) and not (-540 < x < -440 and z < -905) and not (abs(x) > 652 and z < STEP + 10) and not (z < STEP + 24 and any(abs(abs(x) - r) < 25 for r in RAILS))
 
     for i in range(len(xs) - 1):
         for k in range(len(zs) - 1):
@@ -143,15 +156,7 @@ def carpet():
         loft(geo, mat, [[pad(x0, z, 0), pad(x0 + 1.5, z, up - 1.5), pad(x0 + 3, z, up), pad(x1 - 3, z, up), pad(x1 - 1.5, z, up - 1.5), pad(x1, z, 0)][::1 if inset == 0 else 1] for z in zs_])
     more.has(geo, 'ribs')
     node('cabin-carpet', 'load-floor', C(0, LOW, 0), geo)
-    # Pads of foam below it make the floor level over ducts and wires, and swallow noise.
-    # The right one behind is short: the battery's fan and its duct lie in front of it.
-    for name, x0, x1, z0, z1 in (('front-left', 345, 636, 450, 772), ('front-right', -636, -345, 450, 772), ('rear-left', 375, 572, -350, -236), ('rear-right', -572, -375, -350, -236)):
-        geo = Geo()
-        # From the sheet up to the carpet.
-        top, low = (FOOT if z0 > 0 else LOW - 3) - THICK - 2, 281 if z0 > 0 else 266
-        y, high = (top + low) / 2, top - low
-        slab(geo, 'foam', rect(x0, x1, z0, z1, 24), high, frame(C(0, top, 0), C(1, 0, 0), C(0, 0, 1)), bevel=3)
-        node(f'floor-pad-{name}', 'load-floor', C((x0 + x1) / 2, y, (z0 + z1) / 2), geo)
+    pads()
     # The lid over the number stamped into the floor.
     geo = Geo()
     m = more.facing(C(-500, ground(-500, 330) + 0.5, 330), C(0, 1, 0), C(1, 0, 0))
@@ -162,6 +167,73 @@ def carpet():
         lathe(geo, 'plastic-black', [(11, 0), (10.6, 1.4), (7, 2.6), (0.1, 2.8)], more.facing(C(x, ground(x, z) + 0.2, z), C(0, 1, 0)), 24)
         lathe(geo, 'plastic-black', [(3, -9), (4.4, -6), (3.2, -3), (3.2, 0)], more.facing(C(x, ground(x, z), z), C(0, 1, 0)), 12)
         node(f'carpet-clip-{k}', 'load-floor', C(x, LOW, z), more.has(geo, 'clips'))
+
+
+def under(x, z):
+    """The carpet's underside."""
+    return ground(x, z) - thick(x, z)
+
+
+def sheet_below(x, z):
+    """The body's floor: flat in the footwells, up the toe board, and higher below the second row (assemblies/body-shell)."""
+    if z < STEP:
+        return 442.0
+    return 257.0 + max(0, z - 902) * 0.37 + (3.6 if abs(abs(x) - 460) < 200 else 0)
+
+
+def pad(name, outline, low, high, steps=(), holes=(), mat='foam', step=9.0):
+    """
+    A pad of felt or foam: all of `outline` (left, front) between two heights over the floor. `steps`: (x0, x1, z0, z1, mm lower on top), for what
+    lies on it.
+    """
+    from kit import depth_in
+    loop = fillet([Vector(p) for p in outline], 14, 4)
+    x0, x1, z0, z1 = min(p.x for p in loop), max(p.x for p in loop), min(p.y for p in loop), max(p.y for p in loop)
+    xs, zs = np.linspace(x0, x1, max(4, round((x1 - x0) / step))), np.linspace(z0, z1, max(4, round((z1 - z0) / step)))
+    inside_ = lambda x, z: depth_in(loop, x, z) > -step * 0.45 and not any(a < x < b and c < z < d for a, b, c, d in holes)
+
+    def top(x, z):
+        y = high(x, z)
+        for a, b, c, d, down in steps:
+            y -= down * ease((x - a) / 6) * ease((b - x) / 6) * ease((z - c) / 6) * ease((d - z) / 6)
+        # Its edge is pressed thin.
+        return max(low(x, z) + 3, y - 5 * (1 - ease((depth_in(loop, x, z) + 2) / 12)))
+
+    grid = np.array([[tuple(C(x, top(x, z), z)) for x in xs] for z in zs])
+    floor = np.array([[tuple(C(x, low(x, z), z)) for x in xs] for z in zs])
+    skip = np.array([[not inside_(x, z) for x in xs] for z in zs])
+    geo = shell(Geo(), mat, grid, 5, skip, around=False, sharp=50, low=floor)
+    more.has(geo, 'molding')
+    node(name, 'load-floor', C((x0 + x1) / 2, float(np.mean([low(x0, z0), high(x0, z0)])), (z0 + z1) / 2), geo)
+
+
+def pads():
+    """
+    Eight pads below the carpet, by the drawing. They make the floor level over ducts, wires, and beads, and swallow noise: each fills what's left
+    between sheet and carpet where it lies.
+    """
+    low, high = lambda x, z: sheet_below(x, z) + 1.5, lambda x, z: under(x, z) - 1.5
+    for name, hand in (('left', 1), ('right', -1)):
+        flip = lambda pts, hand=hand: [(x * hand, z) for x, z in pts][:: hand]
+        cut = lambda *all_, hand=hand: [(min(a * hand, b * hand), max(a * hand, b * hand), c, d, *rest) for a, b, c, d, *rest in all_]
+        # In front: a plate with two sunken fields, and an arm up beside the tunnel.
+        pad(f'floor-pad-front-{name}', flip([(348, 478), (632, 478), (636, 640), (620, 800), (470, 800), (352, 790)]), lambda x, z: 276.0 + max(0, z - 902) * 0.37, high, cut((380, 500, 520, 640, 7), (520, 610, 560, 760, 5)))
+        # Behind the front seats: a plate with a bar across it, and two tongues between the seat's feet.
+        pad(f'floor-pad-rear-{name}', flip([(372, -348), (610, -348), (610, -292), (566, -290), (566, -236), (516, -236), (516, -288), (440, -288), (440, -236), (376, -236)]) if hand > 0 else flip([(396, -348), (610, -348), (610, -292), (546, -290), (546, -262), (500, -262), (500, -288), (440, -288), (396, -288)]),
+            lambda x, z: 266.0, high, cut((400, 590, -330, -300, 6)))
+    # Below the seat in the middle, on the raised floor.
+    pad('floor-pad-center', [(-62, -640), (62, -640), (62, -420), (-62, -420)], low, high, [(-30, 80, -560, -470, 6)])
+    # Three thick ones carry the carpet where the floor slopes up to the front wall. The driver's side has two, with a gap for the pedals' cables.
+    pad('front-wall-pad-driver', [(352, 872), (488, 872), (488, 1062), (352, 1062)], low, high, [(372, 450, 900, 1010, 12)])
+    pad('front-wall-pad-rest', [(574, 850), (644, 850), (644, 950), (574, 950)], low, high, [(588, 630, 870, 930, 8)])
+    pad('front-wall-pad-passenger', [(-606, 866), (-352, 866), (-352, 1030), (-536, 1030), (-606, 950)], low, high, [(-580, -490, 890, 980, 10), (-460, -372, 910, 1000, 10)])
+    # A felt mantle over the hybrid battery's nose, below the console: it keeps the fan's and the relays' noise in.
+    line = [(328, 702), (352, 697), (368, 686), (382, 668), (404, 628), (424, 598), (442, 577), (560, 574), (586, 568), (596, 540)]
+    rows = []
+    for z, y in line:
+        rows.append([tuple(C(a, y - d, z)) for a, d in ((-92, 7), (-88, 1.5), (-80, 0), (-40, 1), (0, 0), (40, 1), (80, 0), (88, 1.5), (92, 7))])
+    geo = shell(Geo(), 'foam', np.array(rows), 3, around=False, sharp=60)
+    node('console-silencer', 'load-floor', C(0, 574, 460), more.has(geo, 'molding'))
 
 
 def mats():

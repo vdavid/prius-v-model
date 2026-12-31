@@ -117,7 +117,7 @@ By assembly, as drawn and as our best guess, in kg:
 - `intake`: 7.8, 9.7
 - `outside-fittings`: 21, 23
 - `glass`: 40, 42
-- `load-floor`: 20, 18
+- `load-floor`: 20, 19
 - `cabin-trim`: 11, 10
 - `climate-cabin`: 7.4, 8.3
 - `under-covers`: 4.8, 5.5

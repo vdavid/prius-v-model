@@ -2,17 +2,17 @@
 	"date": "2026-12-31",
 	"named": 1761,
 	"placed": {
-		"reason": 730,
-		"unwritten": 439,
+		"reason": 745,
+		"unwritten": 434,
 		"guessed": 134,
-		"room": 232,
+		"room": 227,
 		"shared": 76
 	},
 	"systems": [
 		{
 			"id": "interior",
 			"named": 379,
-			"modeled": 347
+			"modeled": 352
 		},
 		{
 			"id": "doors",

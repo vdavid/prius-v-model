@@ -11,15 +11,14 @@ State: 2026-12-31, after the lamps, the fuse box, the wheel liners, the air's wa
 - **The machine is mostly real, and the things around it are mostly not.** Engine, transaxle, brakes, suspension, belts, and the hybrid battery come apart into the pieces that the drawings show. The weak spots are the rear seats' frames, what's behind the rear bumper, the boot's trim, and small body parts.
 - **The mirrors weren't the only case of a light in the wrong place.** Tail lamps, headlamps, and fog lamps had the same fault, and are done: each bulb stands behind its field, in a lamp with a back.
 - **Compared**: 1,288 of our 1,679 parts with a shape are named on 191 of the 205 drawings on disk, and were looked at beside them, small. Some 190 of them were then looked at bigger or measured. The other 14 drawings are tables, plugs, or name nothing that we have as a part.
-- **On this list**: 80 entries. 15 lack pieces, 8 are lumps where the real thing is an assembly, 14 are held by nothing or run through a neighbor, and 43 have a shape that has little to do with the drawing. 40 of them show without taking anything apart. 11 break something that works. By effort: 48 small, 29 medium, 3 large.
+- **On this list**: 78 entries. 15 lack pieces, 8 are lumps where the real thing is an assembly, 14 are held by nothing or run through a neighbor, and 41 have a shape that has little to do with the drawing. 39 of them show without taking anything apart. 11 break something that works. By effort: 48 small, 27 medium, 3 large.
 - **Counted by program for the whole car**: 167 of the catalog's 1,761 names for this car aren't in the model (9 need no shape). 128 more only share another part's shape. 262 have a shape that stands where there was room.
-- 29 parts or small groups touch nothing at all, not counting the mirrors. 18 pairs run through each other without an explanation, 9 of them at the fuse box.
+- 22 parts or small groups touch nothing at all. In 10 places a part stands in a neighbor without an opening (`go run ./cmd/parts check`).
 
 ## The ten that would matter most
 
 By how visible it is, whether it's wrong or only plain, and whether something else depends on it.
 
-1. **Carpet and the pads under it.** One bent sheet over two plain slabs. The real carpet is pressed into the footwells and over the tunnel, and seven different pads lie under it.
 2. **Boot side trim.** Folded planes instead of a molded wall with pockets, lids, and the belt's way out. It's what one sees with the tailgate open.
 3. **Door locks.** Two boxes with a fork and a pawl. The real one is the best mechanism in the door, everything that opens a door ends in it, and we have six photos.
 4. **Rain on the front floor.** 5.9 l stand in the footwells after the whole-car rain, and the test still says that the cabin is dry.
@@ -123,8 +122,6 @@ By how visible it is, whether it's wrong or only plain, and whether something el
 
 ## Cabin
 
-- **cabin-carpet** · shape · a bent sheet with straight cuts. The real one is pressed over tunnel, sills, and seat feet. Seen: cabin. From: 584481D, cabin/lhd-13, lhd-2. Effort: medium
-- **floor-pad-front**, **floor-pad-rear** · shape · two slabs. The drawing has seven stepped pads and a big mat over the tunnel. Seen: apart. From: 584481D. Effort: medium
 - **deck-trim** · shape · folded planes. The real one is a molded wall with pockets, lids, and holes for hooks. Seen: cabin, boot. From: 643085A, load-floor/de-boot, seats/uk-13. Effort: medium
 - **quarter-trim** · shape · a crumpled sheet instead of a panel with a window's frame. Seen: cabin. From: 643063D, seats/uk-13. Effort: medium
 - **tool-holder** · shape · a bar with bumps. The real one is a foam tray for jack and tools. Seen: boot, below the floor. From: 643085A, by-number/09111-50080. Effort: small

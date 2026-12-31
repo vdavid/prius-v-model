@@ -5234,7 +5234,10 @@
             "floor_to_roof_lining": {"value": 1220, "unit": "mm", "source": "carblo-prius-alpha", "basis": "published", "why": "So the front floor is about 333 above the ground"}
           },
           "nodes": ["cabin-carpet"],
-          "place": {"basis": "unknown"},
+          "place": {
+            "basis": "drawing",
+            "why": "Drawing 584481D: footwells, tunnel, openings for the seats' feet, the raised part behind. Its height: assemblies/load-floor/CLAUDE.md"
+          },
           "accuracy": "rough",
           "look": {
             "grade": "plain",
@@ -5245,11 +5248,7 @@
             "triangles": 39648,
             "why": "Footwell, tunnel's side, and toe board are there. The real one's edge is bound and it has a pile that one sees"
           },
-          "missing": [
-            "In front 312 mm high, ± 20: the published inside height gives 310 to 333, depending on where the lining is. Under the front seats and behind them ± 40",
-            "Its folds around the seats’ feet",
-            "The foot rest is by eye"
-          ],
+          "missing": ["Its height, ± 15 in front and ± 40 under the seats. The stamped fields under the second row are by eye"],
           "catalog_groups": ["58510D"]
         },
         {
@@ -5954,9 +5953,9 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["58511", "58512J"],
           "nodes": ["floor-pad-front-left", "floor-pad-front-right"],
-          "place": {"basis": "neighbor", "to": "cabin-carpet", "why": "It fills the room between the floor’s sheet and the carpet"},
+          "place": {"basis": "drawing", "why": "Drawing 584481D lays it below the carpet there"},
           "accuracy": "rough",
-          "missing": ["Its outline. The catalog’s drawing has steps and holes"]
+          "missing": ["Its steps are by eye. Its height is what sheet and carpet leave"]
         },
         {
           "id": "floor-pad-rear",
@@ -5967,9 +5966,48 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["58514G", "58515F"],
           "nodes": ["floor-pad-rear-left", "floor-pad-rear-right"],
-          "place": {"basis": "neighbor", "to": "cabin-carpet", "why": "It fills the room between the floor’s sheet and the carpet"},
+          "place": {"basis": "drawing", "why": "Drawing 584481D lays it below the carpet there"},
           "accuracy": "rough",
-          "missing": ["Its outline"]
+          "missing": ["Its steps are by eye. Its height is what sheet and carpet leave"]
+        },
+        {
+          "id": "floor-pad-center",
+          "name": "Pad below the carpet under the middle seat",
+          "kind": "seals-and-gaskets",
+          "parent": "cabin-carpet",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["58573C"],
+          "nodes": ["floor-pad-center"],
+          "place": {"basis": "drawing", "why": "Drawing 584481D lays it below the carpet there"},
+          "accuracy": "rough",
+          "missing": ["Its outline by eye, and its height is what sheet and carpet leave"]
+        },
+        {
+          "id": "front-wall-pad",
+          "name": "Thick pad that carries the carpet up the front wall",
+          "kind": "seals-and-gaskets",
+          "parent": "cabin-carpet",
+          "quantity": {"value": 3, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["55213B", "55214C", "55215D"],
+          "nodes": ["front-wall-pad-driver", "front-wall-pad-rest", "front-wall-pad-passenger"],
+          "place": {"basis": "drawing", "why": "Drawing 584481D lays it below the carpet there"},
+          "accuracy": "rough",
+          "missing": ["Its outline by eye, and its height is what sheet and carpet leave"]
+        },
+        {
+          "id": "console-silencer",
+          "name": "Felt mantle over the hybrid battery’s nose",
+          "kind": "seals-and-gaskets",
+          "parent": "cabin-trim",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["58621J"],
+          "nodes": ["console-silencer"],
+          "place": {"basis": "room", "why": "Between battery and console. The drawing has it on the tunnel, and only for cars from May 2016 on"},
+          "accuracy": "rough",
+          "missing": ["It’s much larger on the drawing: it also covers both sides, where our console leaves 3 mm"]
         },
         {
           "id": "floor-mat-front",

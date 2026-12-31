@@ -398,12 +398,12 @@ def seat(name, x, half, outer):
             loft(geo, PLASTIC, rows)
         else:
             # The rear one is flat: a frame around the slot in the carpet, open to the front, that lets the seat pass.
-            m = frame(C(at, REAR_FLOOR + 24, z), C(1, 0, 0), C(0, 0, 1))
+            m = frame(C(at, REAR_FLOOR + 25.8, z), C(1, 0, 0), C(0, 0, 1))
             ring = fillet([(-37, -24), (37, -24), (37, 90), (26, 90), (26, 12), (-26, 12), (-26, 90), (-37, 90)], [12, 12, 5, 5, 8, 8, 5, 5], 4)
             down = -1 if (m.to_3x3() @ Vector((0, 0, 1))).z > 0 else 1
             slab(geo, PLASTIC, ring, 2.4, m)
             rim = more.grown(ring, -1.2)
-            loft(geo, PLASTIC, [[m @ Vector((p.x, p.y, h * down)) for p in one] for one, h in ((ring, 0.2), (ring, 5), (rim, 5), (rim, 0.2))], (False, False))
+            loft(geo, PLASTIC, [[m @ Vector((p.x, p.y, h * down)) for p in one] for one, h in ((ring, 0.2), (ring, 1.4), (rim, 1.4), (rim, 0.2))], (False, False))
         more.has(geo, 'molding', 'clips', 'ribs')
         node(f'{name}-track-cover-{k}', f'{name}-group', C(x + hand * (half - 114), y + 12, z), geo)
     above = name
