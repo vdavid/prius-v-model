@@ -87,7 +87,8 @@ export default {
 	],
 	runNote:
 		'Here you can watch the wheels, gears, pistons, and valves turn together. Their speeds have the same ratios as in the real car, but everything runs 60 times slower, so that you can follow it. To see the gears, tap “Only” next to “Hybrid drive” under “Layers”.',
-	credits: 'Credits',
+	rights: '© 2026 David Veszelovszki. All rights reserved.',
+	credits: 'Credits, and how to ask',
 
 	// The card
 	where: 'Where it is',

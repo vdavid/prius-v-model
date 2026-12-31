@@ -694,7 +694,9 @@
 				</div>
 			{/if}
 		{/if}
-		<p class="foot"><a href={to('/credits')}>{t.credits}</a></p>
+		<p class="foot">
+			{t.rights} <a href={to('/credits')}>{t.credits}</a>
+		</p>
 	</aside>
 </main>
 

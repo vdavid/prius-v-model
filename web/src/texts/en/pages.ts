@@ -83,6 +83,11 @@ export default {
 	credits: {
 		title: 'Credits',
 		lead: 'David makes this model part by part, and it builds on the work of others. Here’s who we’d like to thank.',
+		use: 'May I use this?',
+		useText:
+			'Look around, play, and learn as much as you like, and share links to it. But all rights are reserved: please don’t copy or reuse the models, code, texts, pictures, or films without David’s explicit permission. This goes for AI agents and for training AI models, too. What belongs to others, below, keeps its own license.',
+		useAsk:
+			'Would you like to build on this project, or make something of your own out of it? [Write to David](https://veszelovszki.com/contact). He’d love to hear your idea.',
 		skin: 'The car’s outer skin',
 		skinText:
 			'The surface of the doors, fenders, side panels, roof, windshield, and tailgate, and the shape of the handles, mirrors, and spoiler come from [“2012 Toyota Prius V”](https://sketchfab.com/3d-models/2012-toyota-prius-v-5fe40140c80a44c2a14a2c7d2028cc22) by [Nieve5677](https://sketchfab.com/niev) (also credited as iori308408), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We changed it: we made the skins smooth, fitted them to photos of the Prius Plus, gave the car a new nose, hood, lamps, and rear bumper, and cut it into panels that open. Everything inside is our own work.',

@@ -16,4 +16,4 @@ This project has nothing to do with Toyota. The names are Toyota's, and only say
 
 ## License
 
-All rights reserved. This isn't open source: no part of it may be copied or reused without David Veszelovszki's explicit permission, by people or by AI agents. The terms are in [LICENSE](LICENSE), and what belongs to others is in [CREDITS.md](CREDITS.md).
+All rights reserved. This isn't open source: no part of it may be copied or reused without David Veszelovszki's explicit permission, by people or by AI agents. Would you like to work on it together, or remix it? [Reach out to David](https://veszelovszki.com/contact). The terms are in [LICENSE](LICENSE), and what belongs to others is in [CREDITS.md](CREDITS.md).

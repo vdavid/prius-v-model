@@ -98,6 +98,11 @@ const pages: Pick<Texts, 'films' | 'progress' | 'credits' | 'course'> = {
 	credits: {
 		title: 'Köszönet',
 		lead: 'A modellt David készíti, alkatrészről alkatrészre, de mások munkájára is épít. Nekik jár a köszönet.',
+		use: 'Felhasználhatom?',
+		useText:
+			'Nézz körül, játssz, tanulj belőle, amennyit csak szeretnél, és nyugodtan oszd meg a linkjét. De minden jog fenntartva: kérlek, David kifejezett engedélye nélkül ne másold és ne használd fel a modelleket, a kódot, a szövegeket, a képeket és a filmeket. Ez az AI-ügynökökre és az AI-modellek tanítására is vonatkozik. Ami másoké, annak lentebb ott a saját licence.',
+		useAsk:
+			'Szívesen dolgoznál rajta te is, vagy csinálnál belőle valami sajátot? [Írj Davidnek](https://veszelovszki.com/contact), kíváncsi az ötletedre!',
 		skin: 'Az autó külseje',
 		skinText:
 			'Az ajtók, a sárvédők, az oldalfalak, a tető, a szélvédő és a csomagtérajtó felülete, meg a kilincsek, a tükrök és a légterelő formája a [„2012 Toyota Prius V”](https://sketchfab.com/3d-models/2012-toyota-prius-v-5fe40140c80a44c2a14a2c7d2028cc22) című modellből való. [Nieve5677](https://sketchfab.com/niev) készítette (iori308408 néven is szerepel), a licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Mi változtattunk rajta: kisimítottuk a felületeket, a Prius Plus fotóihoz igazítottuk őket, új orrot, motorháztetőt, lámpákat és hátsó lökhárítót kapott az autó, és nyitható elemekre vágtuk. Ami belül van, az mind a saját munkánk.',

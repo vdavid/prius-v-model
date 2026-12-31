@@ -83,7 +83,8 @@ const car: Texts['car'] = {
 	runs: ['Árammal, 50 km/h', 'Benzinmotorral, 50 km/h', 'Áll, jár a motor', '110 km/h'],
 	runNote:
 		'Itt megnézheted, hogyan forognak együtt a kerekek, a fogaskerekek, a dugattyúk és a szelepek. Az arányaik ugyanazok, mint az igazi autóban, csak minden 60-szor lassabb, hogy követni tudd. Ha a fogaskerekeket is látni szeretnéd, a „Rétegek” alatt a „Hibrid hajtás” mellett nyomd meg a „Csak ez” gombot.',
-	credits: 'Köszönet',
+	rights: '© 2026 David Veszelovszki. Minden jog fenntartva.',
+	credits: 'Köszönet, és kihez fordulhatsz',
 
 	where: 'Hol van az autóban',
 	car: 'Autó',

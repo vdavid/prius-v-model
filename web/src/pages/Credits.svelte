@@ -10,6 +10,11 @@
 	<h1>{t.title}</h1>
 	<p class="lead">{t.lead}</p>
 
+	<section id="use">
+		<h2>{t.use}</h2>
+		<p>{t.useText}</p>
+		<p><Rich text={t.useAsk} /></p>
+	</section>
 	<section>
 		<h2>{t.skin}</h2>
 		<p><Rich text={t.skinText} /></p>
@@ -45,6 +50,9 @@
 	h2 {
 		margin-bottom: 10px;
 		font-size: 22px;
+	}
+	#use p + p {
+		margin-top: 10px;
 	}
 	li {
 		border-top: 1px solid var(--line);
