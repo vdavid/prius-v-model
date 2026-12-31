@@ -385,14 +385,6 @@
 	},
 	{
 		"pair": [
-			"egr-cooler$",
-			"exhaust-manifold$"
-		],
-		"most": 2,
-		"why": "The gasket between both flanges, drawn as a part of the manifold, is pressed into the cooler's"
-	},
-	{
-		"pair": [
 			"front-camera",
 			"windshield-camera$"
 		],
