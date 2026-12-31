@@ -71,8 +71,8 @@ const LINES: Record<When, [who: 0 | 1, text: string][]> = {
 		[BIG, 'That was good driving. You may have half of my raisin.']
 	]
 };
-/** How long one stays, and at least that long between two, in seconds. */
-const [STAYS, RESTS] = [5.5, 32];
+/** How long one stays, at least that long between two, and how much longer before a word about nothing, in seconds. So what they see comes first. */
+const [STAYS, RESTS, MUSES] = [5.5, 49, 16];
 
 /** A word that was said already may come again on the next trip, but not on this one. */
 export class Talk {
@@ -80,7 +80,6 @@ export class Talk {
 	on = true;
 	#since = 0;
 	#next = 9;
-	#any = 0;
 	readonly #said = new Set<string>();
 	/** `pick` is 0 to 1. */
 	constructor(private readonly pick: () => number = Math.random) {}
@@ -115,8 +114,7 @@ export class Talk {
 		if (kind === 'bridge') return 'bridge';
 		if (kind === 'motorway' && s > from + 250) return 'motorway';
 		if (route!.goal.s - s < 500) return 'last';
-		// Nothing to see: a word of their own, now and then.
-		this.#any = this.#any > 0 ? this.#any - 1 : 1500;
-		return this.#any ? undefined : 'any';
+		// Nothing to see for a while: a word of their own.
+		return this.#next < -MUSES ? 'any' : undefined;
 	}
 }
