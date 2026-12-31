@@ -59,9 +59,9 @@
 		"fluid-brake": { "density": 1.05, "wall": 0 }
 	},
 	"parts": [
-		{ "match": [ "front-bumper", "rear-bumper", "tailgate-garnish", "spoiler", "roof-spoiler", "rocker-molding-*", "mirror-housing-*", "front-door-handle-*", "rear-door-handle-*" ], "density": 0.95, "wall": 2.8, "most": 6, "why": "Painted plastic (PP)" },
+		{ "match": [ "front-bumper", "rear-bumper", "tailgate-garnish", "spoiler", "roof-spoiler", "rocker-molding-*", "mirror-cover-*", "front-door-handle-*", "rear-door-handle-*" ], "density": 0.95, "wall": 2.8, "most": 6, "why": "Painted plastic (PP)" },
 		{ "match": [ "headlamp-reflector-*", "front-fog-lamp-*", "front-emblem", "rear-emblem", "hybrid-badge*", "tailgate-badge*", "tail-lamp-inside-*", "front-turn-signal-*", "mirror-turn-signal-*", "console-cup-ring-*", "front-door-inner-handle-*", "rear-door-inner-handle-*" ], "density": 1.15, "wall": 2.5, "most": 6, "why": "Plastic with a metal skin" },
-		{ "match": [ "mirror-glass-*", "inner-mirror" ], "density": 2.5, "wall": 2, "why": "Glass" },
+		{ "match": [ "mirror-glass-left", "mirror-glass-right", "inner-mirror" ], "density": 2.5, "wall": 2, "why": "Glass" },
 		{ "match": ["front-caliper*", "rear-caliper*", "front-stabilizer-bar", "drive-shaft-*", "front-strut-rod", "engine-computer"], "most": 60, "why": "Solid by nature" },
 		{ "match": ["radiator", "condenser", "evaporator", "heater-core", "inverter-radiator"], "by": { "steel-galvanized": { "density": 2.7, "wall": 0.08 }, "aluminum-machined": { "wall": 0.3 } }, "why": "The fins look like zinc, and are aluminum foil of 0.06 to 0.1 mm. Tubes are 0.2 to 0.4" },
 		{ "match": "cell-*", "density": 2.1, "why": "A lithium cell with its inside, not solid aluminum" },
@@ -141,7 +141,7 @@
 		"systems": [
 			{ "name": "Bare body: frame, floor, roof, and sides", "assemblies": [ "body-shell" ], "parts": [ "roof-panel", "side-panel" ], "venza": 382.5, "why": "This car's own frame parts by number, where the dealer says a weight, are 200 kg or so in 136 numbers, and that's without its floor pans, rear rails, sills, and quarter panels: front rails with their reinforcements 35, rails under the floor 13, wall to the engine 13, radiator support 16, center pillars 7, front pillars 7, inner quarter panels 14, inner roof sides 9, wheel houses 5, and cross members and roof bows 19. **Ours has one inner sheet and one reinforcement at most, where the real one has two or three**, and lacks gussets, torque boxes, and the cross members at the rear axle" },
 			{ "name": "Hood, fenders, doors, and tailgate, without glass and linings", "assemblies": [ "body", "doors", "tailgate" ], "venza": 156, "why": "Venza: 143 with fenders and hinges, 8.2 for seals, and 4.9 for locks and handles. This hood is aluminum" },
-			{ "name": "Bumper beams, brackets, and seals outside", "assemblies": [ "outside-fittings", "license-plates", "door-labels" ], "venza": 31.2, "why": "Bumpers 17.9, trim outside 13.4" },
+			{ "name": "Bumper beams, brackets, and seals outside", "assemblies": [ "outside-fittings", "door-mirrors", "license-plates", "door-labels" ], "venza": 31.2, "why": "Bumpers 17.9, trim outside 13.4" },
 			{ "name": "Glass", "assemblies": [ "glass" ], "parts": [ "front-door-window", "rear-door-window", "front-door-glass", "rear-door-glass" ], "venza": 48.0 },
 			{ "name": "Seats", "assemblies": [ "front-seats", "middle-row", "rear-row" ], "expect": [ 85, 115 ], "why": "Venza: 92.6 with five seats. This car has seven" },
 			{ "name": "Dashboard, console, and computers", "assemblies": [ "dashboard", "console", "computers" ], "venza": 43.4 },

@@ -33,7 +33,7 @@ test('every node of the parts list is in a file, on both sides, and mirrored', (
 	const lists = ['body', 'doors', 'lights'].flatMap((name) => JSON.parse(readFileSync(join(root, `parts/${name}.json`), 'utf8')).assemblies.filter(({ id }) => id !== 'cowl').flatMap((one) => one.parts ?? []));
 	assert.deepEqual(lists.flatMap((part) => part.nodes ?? []).filter((name) => !all.has(name)), []);
 	for (const part of parts().values()) for (const motion of part.motion ?? []) if (nodesOf(motion).some((name) => all.has(name))) assert.ok(nodesOf(motion).every((name) => all.has(name)), motion.id);
-	for (const name of ['front-door', 'rear-door', 'mirror']) {
+	for (const name of ['front-door', 'rear-door']) {
 		const [left, right] = ['left', 'right'].map((hand) => body.nodes.get(`${name}-${hand}`).getWorldTranslation());
 		near((left[0] + right[0]) * 1000, 0, 0.1, name);
 	}

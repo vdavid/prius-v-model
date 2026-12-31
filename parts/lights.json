@@ -587,7 +587,7 @@
       "parts": [
         {
           "id": "mirror-turn-signal",
-          "name": "Turn signal in the door mirror",
+          "name": "Lens of the mirror’s turn signal",
           "kind": "lamps",
           "parent": "side-lights",
           "quantity": {"value": 2, "source": "body-photos"},
@@ -595,9 +595,52 @@
           "part_number": {"value": "81740-52040", "source": "catalog"},
           "catalog_groups": ["81730", "81740"],
           "nodes": ["mirror-turn-signal-left", "mirror-turn-signal-right"],
-          "place": {"basis": "photo", "why": "assemblies/lamps/CLAUDE.md"},
+          "place": {"basis": "photo", "why": "assemblies/door-mirrors/CLAUDE.md: eight photos fitted together, three of them of this car"},
+          "accuracy": "shaped",
+          "missing": ["Its edges are 1 to 5 mm off on average between photos, and up to 13 at its inner tip"],
+          "removal": {
+            "after": ["door-mirror-cover"],
+            "undo": ["mirror-lamp-screw"],
+            "out": [0.02, -0.04, 0.12],
+            "how": "With the cover off, undo two screws, pull the plug, and take the whole unit out to the front.",
+            "source": "catalog-drawings mirror-teardown"
+          }
+        },
+        {
+          "id": "mirror-lamp-body",
+          "name": "Body of the mirror’s turn signal",
+          "kind": "lamps",
+          "parent": "mirror-turn-signal",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "nodes": ["mirror-lamp-body-left", "mirror-lamp-body-right"],
+          "place": {"basis": "neighbor", "to": "mirror-turn-signal", "why": "It sits on it in the drawing 87C875C or in the teardown's photos"},
           "accuracy": "rough",
-          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
+          "missing": ["What gives the light inside: LEDs, by eye", "It comes with the lens"]
+        },
+        {
+          "id": "mirror-lamp-foam",
+          "name": "Foam strip above the lens",
+          "kind": "seals-and-gaskets",
+          "parent": "mirror-turn-signal",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "nodes": ["mirror-lamp-foam-left", "mirror-lamp-foam-right"],
+          "place": {"basis": "neighbor", "to": "mirror-turn-signal", "why": "It sits on it in the drawing 87C875C or in the teardown's photos"},
+          "accuracy": "rough",
+          "missing": ["Its sizes: by eye, from the drawing and a sibling's teardown"]
+        },
+        {
+          "id": "mirror-lamp-screw",
+          "name": "Screw of the mirror’s turn signal",
+          "kind": "fasteners",
+          "parent": "mirror-turn-signal",
+          "quantity": {"value": 4, "source": "catalog-drawings", "why": "2 in each mirror, as in the teardown of a sibling’s"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "nodes": ["mirror-lamp-screw-1-left", "mirror-lamp-screw-2-left", "mirror-lamp-screw-1-right", "mirror-lamp-screw-2-right"],
+          "place": {"basis": "neighbor", "to": "mirror-lamp-body", "why": "It sits on it in the drawing 87C875C or in the teardown's photos"},
+          "accuracy": "rough",
+          "missing": ["Its sizes: by eye, from the drawing and a sibling's teardown"]
         }
       ]
     },

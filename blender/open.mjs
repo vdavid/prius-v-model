@@ -14,7 +14,7 @@ import { spawn } from 'node:child_process';
 import { cross } from './cross.mjs';
 import { motions } from './motions.mjs';
 
-const OUTSIDE = ['body', 'body-shell', 'outside-fittings', 'glass', 'lamps', 'small-lamps', 'license-plates', 'door-labels'];
+const OUTSIDE = ['body', 'body-shell', 'outside-fittings', 'door-mirrors', 'glass', 'lamps', 'small-lamps', 'license-plates', 'door-labels'];
 const CABIN = ['doors', 'cabin-trim', 'middle-row', 'front-seats', 'dashboard', 'climate-cabin'];
 const REAR = ['tailgate', 'rear-wiper', 'washer-lines', 'cabin-trim', 'load-floor', 'rear-row', 'sensors', 'wiring'];
 const BAY = ['spark-plug-area', 'cooling', 'intake', 'inverter', 'bay-electrics-and-fluids', 'battery-12v', 'washer-lines', 'steering-and-suspension', 'engine-outside', 'glass'];

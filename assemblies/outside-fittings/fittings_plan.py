@@ -128,6 +128,4 @@ PARTS = [
     ('tailgate-hole-cover', 'Cover of a hole in the tailgate', C, 'tailgate', ['67754A'], '67754-47010-C0', 2, 2, 'through the hole one reaches a lamp’s nut'),
     ('tailgate-hinge-pad', 'Pad of the tailgate’s hinge', S, 'tailgate', ['68838'], '68838-32010', 2, 2, 'it keeps hinge and paint apart, and water out of the bolts’ holes'),
     ('tailgate-guard', 'Guard at the tailgate’s lower edge', S, 'tailgate', ['67395'], '90950-06125', 2, 2, 'it keeps the edge from hitting the bumper'),
-    # ---- mirrors
-    ('mirror-fold-motor', 'Motor that folds the mirror', 'sealed-units', 'mirrors', ['87946', '87966'], '87946-47160', 2, 2, 'it folds the mirror for narrow places, at the push of a switch'),
 ]

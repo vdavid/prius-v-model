@@ -362,5 +362,20 @@
   "toyota-nz-prius-v-safety": {
     "title": "Toyota New Zealand on the Prius v's safety, 2012: seven airbags, belts with pretensioners and force limiters",
     "url": "https://toyota.co.nz/about-toyota/toyota-news/2012/june/comprehensive-safety-package-for-prius-v"
+  },
+  "mirror-photos": {
+    "title": "Sellers' photos of this car's mirror, 87940-47160, its glass, and its adjuster, fitted together with photos of the car",
+    "url": "https://www.autoparts-24.com",
+    "note": "Read by assemblies/door-mirrors/fit/fit.py. Photos stay in private/."
+  },
+  "mirror-teardown": {
+    "title": "A power folding mirror of the 2009 Prius and the Wish, taken apart step by step, 2013",
+    "url": "https://blog.machanon.net/2013/05/13",
+    "note": "A sibling, and not the same part: its cover, base, and numbers differ. It shows how the pieces go together."
+  },
+  "adac": {
+    "title": "ADAC's car database: Toyota Prius+ 1.8 Hybrid Comfort",
+    "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/toyota/priusplus/xw3-4-facelift/300844",
+    "note": "2,050 mm wide with both mirrors. Its own test of 2012 says 2,055."
   }
 }

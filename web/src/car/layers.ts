@@ -105,7 +105,7 @@ export const ORDER = [
 	['body', 'glass'],
 	// The wheels hang on the suspension, and the right side is a mirrored copy of the left.
 	['steering-and-suspension', 'brakes-and-wheels', 'brake-lines'],
-	['lamps', 'outside-fittings', 'license-plates'],
+	['lamps', 'door-mirrors', 'outside-fittings', 'license-plates'],
 	['doors', 'door-labels', 'tailgate'],
 	['body-shell', 'dashboard', 'steering-wheel', 'front-seats'],
 	['cabin-trim', 'middle-row', 'rear-row', 'console'],

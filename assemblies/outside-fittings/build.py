@@ -366,11 +366,11 @@ def hood_things(lid):
     put('hood-hinge', D.has(g, 'pressing', 'bolt', 'rivets'), c + V((0, -26, -40)), out=(0, 0.1, 0))
     put('hood-hinge-pad', lathe(Geo(), RUBBER, [(5, 0), (12, 0), (12, 2), (5, 2), (5, 0)], facing(c + V((0, 6.4, 52)), 'up'), 20), c + V((0, 6, 52)), out=(0, 0.05, 0))
     front.lock(sys.modules[__name__])
-    way = [V(p) for p in ((72, 789, 1935), (150, 794, 1932), (260, 789, 1929), (380, 784, 1933), (470, 776, 1940), (566, 752, 1925), (662, 752, 1812), (686, 764, 1700), (690, 790, 1560), (688, 916, 1420), (686, 942, 1290), (664, 916, 1180), (628, 838, 1128), (620, 800, 1112), (622, 770, 1086), (606, 660, 1020), (590, 604, 950))]
+    way = [V(p) for p in ((72, 789, 1935), (150, 794, 1932), (260, 789, 1929), (380, 784, 1933), (470, 776, 1940), (566, 752, 1925), (662, 752, 1812), (686, 740, 1715), (704, 737, 1665), (714, 738, 1620), (714, 738, 1540), (704, 744, 1475), (690, 772, 1434), (690, 832, 1418), (689, 906, 1392), (686, 942, 1300), (664, 916, 1180), (628, 838, 1128), (620, 800, 1112), (622, 770, 1086), (606, 660, 1020), (590, 604, 950))]
     g = tube(Geo(), 'loom-black', way, 3.2, step=16, n=8)
     lathe(g, 'plastic-black', [(5, 0), (6, 4), (6, 22), (4, 26)], bay.toward(way[0], way[1] - way[0]), 14)
     put('hood-lock-cable', D.has(g, 'sleeve', 'ends'), way[5], out=(0.06, 0.05, 0))
-    many('hood-lock-cable-clip', snap, [((330, 781, 1931), (0, -1, 0)), ((680, 764, 1702), (-1, 0, 0)), ((678, 944, 1292), (-1, 0, 0))])
+    many('hood-lock-cable-clip', snap, [((330, 781, 1931), (0, -1, 0)), ((680, 740, 1708), (-1, 0, 0)), ((678, 944, 1292), (-1, 0, 0))])
     c = V((590, 588, 930))
     g = D.body(Geo(), BLACK, facing(c, 'rear'), rect(-26, 26, -20, 20, 4, 4), 0, 26, 2)
     loft(g, BLACK, [[c + V((x, y - 8, -26 - d)) for x, y in ((-20, -4), (20, -4), (20, 4), (-20, 4))] for d in (0, 14, 22)])
@@ -402,7 +402,7 @@ def fenders(shell):
     a = side_[4]
     put('front-fender-cowl-seal', block(FOAM, a + [2, -30, 0], (16, 60, 22), 3, 'up'), a + [2, -30, 0], out=(0, 0.06, 0))
     b = side_[-6]
-    put('front-fender-top-guard', D.has(block(BLACK, b + [0, -74, -70], (18, 50, 30), 3, 'up'), 'molding', 'ribs', 'clips'), b + [0, -74, -70], out=(0, 0.08, 0))
+    put('front-fender-top-guard', D.has(block(BLACK, b + [25, -74, -70], (18, 50, 30), 3, 'up'), 'molding', 'ribs', 'clips'), b + [25, -74, -70], out=(0, 0.08, 0))
     q, m, *_ = ring(np.array([[u_at(935, 800), 905]]))
     c = q[0] - m[0] * 14
     put('front-fender-plug', rivet(c, tuple(m[0]), 11), c, out=(0.05, 0, 0))
@@ -437,7 +437,7 @@ def front_end(shell):
     put('front-bumper-stay', strap(STEEL, [V((230, 756, 2062)), V((230, 763, 2082)), V((230, a[1] - 30, a[2] - 46)), V((230, a[1] - 30, a[2] - 22))], 40, (1, 0, 0), 2, [(0, 0.5), (2, 0.5)]), (230, 763, 2082), out=(0, 0.1, 0.1))
     put('front-bumper-bracket', strap(STEEL, [V((88, 765, 2050)), V((88, 768, 2076)), V((88, 786, 2100)), V((88, 786, 2126))], 34, (1, 0, 0), 2, [(0, 0.5), (2, 0.5)]), (88, 768, 2076), out=(0, 0.1, 0.1))
     put('front-fender-bracket', strap(STEEL, [V((690, 733, 1700)), V((712, 733, 1700)), V((716, 792, 1700)), V((740, 806, 1700))], 46, (0, 0, 1), 1.8, [(0, 0.5), (2, 0.5)]), (712, 733, 1700), out=(0.06, 0.08, 0))
-    put('dash-frame-brace', strap(STEEL, [V((520, 330, 1122)), V((520, 292, 1118)), V((520, 243, 1060)), V((520, 243, 1010))], 60, (1, 0, 0), 2.6, [(0, 0.5), (2, 0.5)]), (520, 292, 1118), out=(0, -0.12, 0.05))
+    put('dash-frame-brace', strap(STEEL, [V((400, 330, 1122)), V((400, 292, 1118)), V((400, 243, 1060)), V((400, 243, 1010))], 30, (1, 0, 0), 2.6, [(0, 0.5), (2, 0.5)]), (400, 292, 1118), out=(0, -0.12, 0.05))
 
 
 def shell_things():
@@ -473,7 +473,7 @@ def shell_things():
     put('fuel-pump-cover', D.has(g, 'molding', 'clips', 'ribs'), (100, 445, -640), out=(0, 0.1, 0))
 
 
-# ---------------------------------------------------------------- Mouldings, doors, tailgate, mirrors
+# ---------------------------------------------------------------- Mouldings, doors, tailgate
 
 
 def mouldings(doors_, tailgate):
@@ -600,15 +600,6 @@ def tailgate_things(tailgate):
     put('tailgate-guard', block(RUBBER, c, (26, 10, 8), 1.6, 'up'), c, tailgate, out=(0, -0.05, 0))
 
 
-def mirrors(on_):
-    c = V((884, 1004, 862))
-    g = lathe(Geo(), BLACK, [(16, -12), (17, -11), (17, 11), (15, 13), (8, 13), (8, 18), (0.05, 18)], facing(c, 'up'), 28)
-    D.body(g, BLACK, facing(c + V((0, -2, -18)), 'up'), rect(-9, 9, -10, 10, 2, 3), -10, 8, 1.5)
-    # Its plug looks to the rear: downward it came out below the foot.
-    D.plug(g, c + V((0, -3, -28)), V((0, 0, -1)), V((0, 1, 0)), 12, 8, 12, 'plastic-white', ways=2, tail=6)
-    put('mirror-fold-motor', D.has(g, 'molding', 'plug', 'bolt', 'label'), c, on_['front-door-left'], on_['front-door-right'], out=(0.08, 0, 0))
-
-
 ROOT = 'outside-fittings'
 
 
@@ -628,7 +619,6 @@ def build():
         mouldings(on_, on_['tailgate'])
         doors_things(on_)
         tailgate_things(on_['tailgate'])
-        mirrors(on_)
     assert MADE == set(WHAT), (sorted(set(WHAT) - MADE), sorted(MADE - set(WHAT)))
 
 

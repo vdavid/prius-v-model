@@ -8,7 +8,7 @@ Without it: no way in, a body that folds in a side crash, and a cabin full of wi
 
 - [doors.md](doors.md): the side doors. Read this one to see how the others could be
 - [tailgate.md](tailgate.md): the same ideas, but hanging from the top, so it needs struts
-- [mirrors.md](mirrors.md)
+- [door-mirrors.md](door-mirrors.md): from the cast foot out to the painted cover
 
 ## Compared with an ordinary car
 

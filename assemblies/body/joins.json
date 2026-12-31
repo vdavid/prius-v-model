@@ -7,9 +7,11 @@
   "glass-on-rear-door-right": "rear-door-right"
  },
  "lamps": {
-  "lamps-on-tailgate": "tailgate",
-  "lamps-on-mirror-left": "mirror-left",
-  "lamps-on-mirror-right": "mirror-right"
+  "lamps-on-tailgate": "tailgate"
+ },
+ "door-mirrors": {
+  "door-mirrors-on-front-door-left": "front-door-left",
+  "door-mirrors-on-front-door-right": "front-door-right"
  },
  "fuel": {},
  "body-shell": {},

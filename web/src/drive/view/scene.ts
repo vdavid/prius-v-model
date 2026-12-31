@@ -52,7 +52,7 @@ import { World } from './world';
 export const FILES = [
 	['body', 'glass'],
 	['steering-and-suspension', 'brakes-and-wheels'],
-	['lamps', 'outside-fittings', 'license-plates'],
+	['lamps', 'door-mirrors', 'outside-fittings', 'license-plates'],
 	['doors', 'tailgate', 'rear-wiper'],
 	['body-shell', 'dashboard', 'steering-wheel', 'front-seats', 'cabin-trim']
 ];

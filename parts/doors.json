@@ -2571,7 +2571,7 @@
     },
     {"id": "lock-cylinders", "name": "Lock cylinders", "catalog_sections": ["6712"], "status": "skeleton"},
     {
-      "id": "mirrors",
+      "id": "door-mirrors",
       "name": "Mirrors",
       "catalog_sections": ["8701"],
       "status": "modeled",
@@ -2580,9 +2580,9 @@
           "id": "door-mirror",
           "name": "Door mirror",
           "kind": "covers-and-trims",
-          "parent": "mirrors",
-          "quantity": {"value": 2, "source": "body-photos"},
-          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "parent": "door-mirrors",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
           "part_number": {"value": "87940-47160", "source": "catalog"},
           "catalog_groups": ["87910", "87940"],
           "motion": [
@@ -2590,77 +2590,539 @@
               "id": "door-mirror-fold",
               "nodes": ["mirror-left", "mirror-right"],
               "joint": "turn",
-              "to": "front-door",
-              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "It folds around its foot"},
-              "limits": {"min": 0, "max": 62, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye, from how such parts open"}
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": 0, "max": 62, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye, from how such parts open"},
+              "to": "front-door"
             }
           ],
           "nodes": ["mirror-left", "mirror-right"],
-          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
+          "place": {"basis": "photo", "why": "assemblies/door-mirrors/CLAUDE.md: eight photos fitted together, three of them of this car"},
           "accuracy": "rough",
-          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
-        },
-        {
-          "id": "door-mirror-foot",
-          "name": "Black foot of the door mirror",
-          "kind": "covers-and-trims",
-          "parent": "door-mirror",
-          "quantity": {"value": 2, "source": "body-photos"},
-          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
-          "nodes": ["mirror-foot-left", "mirror-foot-right"],
-          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
-          "accuracy": "rough",
-          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
+          "missing": ["How far it really folds", "Its weight, from a scale"],
+          "removal": {
+            "after": ["front-door-mirror-corner"],
+            "undo": ["door-mirror-bolt"],
+            "out": [0.08, 0.02, 0],
+            "how": "Take off the door’s lining and the small corner cover, unplug it, hold it, and undo three bolts from inside the door. An arrow clip holds it until you squeeze it.",
+            "source": "catalog-drawings mirror-teardown"
+          }
         },
         {
           "id": "door-mirror-cover",
           "name": "Painted cover of the door mirror",
           "kind": "covers-and-trims",
           "parent": "door-mirror",
-          "quantity": {"value": 2, "source": "body-photos"},
-          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
           "part_number": {"value": "87945-74010-C2", "source": "catalog"},
           "catalog_groups": ["87915", "87945"],
-          "nodes": ["mirror-housing-left", "mirror-housing-right"],
-          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
-          "accuracy": "rough",
-          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
+          "sizes": {
+            "width": {
+              "value": 234,
+              "unit": "mm",
+              "source": "mirror-photos",
+              "basis": "fitted",
+              "why": "Inner side to tip, ± 5: the tip follows from the car's published width with mirrors"
+            }
+          },
+          "nodes": ["mirror-cover-left", "mirror-cover-right"],
+          "place": {"basis": "photo", "why": "assemblies/door-mirrors/CLAUDE.md: eight photos fitted together, three of them of this car"},
+          "accuracy": "shaped",
+          "missing": ["Its lower rim is up to 6 mm off in single photos", "How many claws it has: we drew eight, from a guide for a sibling"],
+          "removal": {
+            "after": ["door-mirror-glass"],
+            "out": [0.02, 0.06, 0.16],
+            "how": "Tilt the glass in, and push its claws loose from behind, through the housing. It comes off to the front, without tools.",
+            "source": "catalog-drawings mirror-teardown"
+          }
         },
         {
-          "id": "door-mirror-glass",
-          "name": "Mirror glass",
-          "kind": "glass",
+          "id": "door-mirror-housing",
+          "name": "Black housing with the rim around the glass",
+          "kind": "covers-and-trims",
           "parent": "door-mirror",
-          "quantity": {"value": 2, "source": "body-photos"},
-          "applies": {"value": "yes", "source": "catalog body-photos", "why": "The catalog has it for this car's months, and the photos show it"},
-          "part_number": {"value": "87961-47160", "source": "catalog"},
-          "catalog_groups": ["87931", "87961"],
-          "motion": [
-            {
-              "id": "door-mirror-glass-tilt",
-              "nodes": ["mirror-glass-left", "mirror-glass-right"],
-              "joint": "ball",
-              "limits": {"max": 8, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye, from how such parts open"}
-            }
-          ],
-          "nodes": ["mirror-glass-left", "mirror-glass-right"],
-          "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "nodes": ["mirror-housing-left", "mirror-housing-right"],
+          "place": {"basis": "photo", "why": "assemblies/door-mirrors/CLAUDE.md: eight photos fitted together, three of them of this car"},
+          "accuracy": "shaped",
+          "missing": ["Not sold singly: the catalog's drawing has it without a number", "Its ribs and openings: by the drawing, by eye"],
+          "removal": {
+            "after": ["door-mirror-cover", "door-mirror-adjuster", "mirror-turn-signal"],
+            "undo": ["door-mirror-housing-screw", "door-mirror-arm-screw"],
+            "out": [0, 0.12, 0],
+            "how": "Undo the screw from below and those on the motor’s arm, and lift the motor out of it.",
+            "source": "catalog-drawings mirror-teardown"
+          }
+        },
+        {
+          "id": "door-mirror-foot",
+          "name": "Black cover of the mirror’s foot",
+          "kind": "covers-and-trims",
+          "parent": "door-mirror",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "nodes": ["mirror-foot-left", "mirror-foot-right"],
+          "place": {"basis": "photo", "why": "assemblies/door-mirrors/CLAUDE.md: eight photos fitted together, three of them of this car"},
           "accuracy": "rough",
-          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
+          "missing": ["Where it meets the housing: ± 8 mm", "It comes with the folding motor, and has no number of its own"],
+          "removal": {
+            "after": ["door-mirror"],
+            "out": [0.06, -0.12, 0.02],
+            "how": "Lift its clips with a small screwdriver at the seam to the base, and pull it off.",
+            "source": "catalog-drawings mirror-teardown"
+          }
+        },
+        {
+          "id": "door-mirror-base",
+          "name": "Cast foot of the mirror",
+          "kind": "castings-and-machined",
+          "parent": "door-mirror",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "nodes": ["mirror-base-left", "mirror-base-right"],
+          "place": {"basis": "neighbor", "to": "door-mirror-foot", "why": "It sits on it in the drawing 87C875C or in the teardown's photos"},
+          "accuracy": "rough",
+          "missing": ["Its ribs, and where its threads and pins are: by eye, off sellers' photos"]
+        },
+        {
+          "id": "door-mirror-gasket",
+          "name": "Rubber between mirror and door",
+          "kind": "seals-and-gaskets",
+          "parent": "door-mirror",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "nodes": ["mirror-gasket-left", "mirror-gasket-right"],
+          "place": {"basis": "neighbor", "to": "door-mirror-base", "why": "It sits on it in the drawing 87C875C or in the teardown's photos"},
+          "accuracy": "rough",
+          "missing": ["Its sizes: by eye, from the drawing and a sibling's teardown"]
+        },
+        {
+          "id": "door-mirror-bolt",
+          "name": "Bolt that holds the mirror on the door",
+          "kind": "fasteners",
+          "parent": "door-mirror",
+          "quantity": {"value": 6, "source": "catalog-drawings", "why": "3 in each mirror, as the drawing has six for both"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "part_number": {"value": "91671-80616", "source": "catalog"},
+          "fastener": {"thread": "M6x1.0", "length_mm": 16, "wrench_mm": 10, "source": "toyota-bolt-numbers", "why": "91671-80616: a flange bolt, M6 x 16"},
+          "nodes": ["mirror-bolt-1-left", "mirror-bolt-2-left", "mirror-bolt-3-left", "mirror-bolt-1-right", "mirror-bolt-2-right", "mirror-bolt-3-right"],
+          "place": {"basis": "neighbor", "to": "door-mirror-base", "why": "It sits on it in the drawing 87C875C or in the teardown's photos"},
+          "accuracy": "rough",
+          "missing": ["Its torque", "Its place: ± 8 mm"]
+        },
+        {
+          "id": "door-mirror-clip",
+          "name": "White arrow that holds the mirror while it’s bolted on",
+          "kind": "fasteners",
+          "parent": "door-mirror",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "nodes": ["mirror-clip-left", "mirror-clip-right"],
+          "place": {"basis": "neighbor", "to": "door-mirror-base", "why": "It sits on it in the drawing 87C875C or in the teardown's photos"},
+          "accuracy": "rough",
+          "missing": ["Its sizes: by eye, from the drawing and a sibling's teardown"]
         },
         {
           "id": "mirror-fold-motor",
           "name": "Motor that folds the mirror",
           "kind": "sealed-units",
-          "parent": "mirrors",
-          "quantity": {"value": 2, "source": "catalog-drawings", "why": "As the drawing has it"},
-          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "parent": "door-mirror",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
           "part_number": {"value": "87946-47160", "source": "catalog"},
           "catalog_groups": ["87946", "87966"],
           "nodes": ["mirror-fold-motor-left", "mirror-fold-motor-right"],
+          "place": {"basis": "neighbor", "to": "door-mirror-base", "why": "It sits on it in the drawing 87C875C or in the teardown's photos"},
+          "accuracy": "rough",
+          "missing": ["A photo of this number: its shape is the drawing's and a sibling's"],
+          "removal": {
+            "after": ["door-mirror-housing"],
+            "undo": ["door-mirror-hinge-screw"],
+            "out": [-0.05, 0.12, 0],
+            "how": "Undo three Torx screws from below, through the foot. Toyota says to use a new unit, once it has been apart.",
+            "source": "catalog-drawings mirror-teardown"
+          }
+        },
+        {
+          "id": "door-mirror-fold-cap",
+          "name": "Lid of the folding motor",
+          "kind": "covers-and-trims",
+          "parent": "mirror-fold-motor",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "nodes": ["mirror-fold-cap-left", "mirror-fold-cap-right"],
+          "place": {"basis": "drawing", "why": "assemblies/door-mirrors/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its sizes: by eye, from the drawing and a sibling's teardown"]
+        },
+        {
+          "id": "door-mirror-post",
+          "name": "Post that the mirror turns on",
+          "kind": "mechanisms",
+          "parent": "door-mirror-base",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "nodes": ["mirror-post-left", "mirror-post-right"],
+          "place": {"basis": "drawing", "why": "assemblies/door-mirrors/CLAUDE.md"},
+          "accuracy": "show",
+          "missing": ["Nobody shows its inside: drawn as such units are built"]
+        },
+        {
+          "id": "door-mirror-fold-wheel",
+          "name": "Worm wheel around the post",
+          "kind": "mechanisms",
+          "parent": "door-mirror-post",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "nodes": ["mirror-fold-wheel-left", "mirror-fold-wheel-right"],
+          "place": {"basis": "drawing", "why": "assemblies/door-mirrors/CLAUDE.md"},
+          "accuracy": "show",
+          "missing": ["Its teeth: 40 is a guess"]
+        },
+        {
+          "id": "door-mirror-fold-spring",
+          "name": "Spring that holds the mirror in its two places",
+          "kind": "mechanisms",
+          "parent": "door-mirror-post",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "nodes": ["mirror-fold-spring-left", "mirror-fold-spring-right"],
+          "place": {"basis": "drawing", "why": "assemblies/door-mirrors/CLAUDE.md"},
+          "accuracy": "show",
+          "missing": ["Its wire and turns"]
+        },
+        {
+          "id": "door-mirror-fold-drive",
+          "name": "Small motor and worm inside the folding unit",
+          "kind": "mechanisms",
+          "parent": "mirror-fold-motor",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "nodes": ["mirror-fold-drive-left", "mirror-fold-drive-right"],
+          "place": {"basis": "drawing", "why": "assemblies/door-mirrors/CLAUDE.md"},
+          "accuracy": "show",
+          "missing": ["Its size and place in the case", "The second gear between its worm and the wheel isn't drawn"]
+        },
+        {
+          "id": "door-mirror-hinge-screw",
+          "name": "Torx screw between foot and folding motor",
+          "kind": "fasteners",
+          "parent": "door-mirror-base",
+          "quantity": {"value": 6, "source": "catalog-drawings", "why": "3 in each mirror, as the drawing has them"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "nodes": [
+            "mirror-hinge-screw-1-left",
+            "mirror-hinge-screw-2-left",
+            "mirror-hinge-screw-3-left",
+            "mirror-hinge-screw-1-right",
+            "mirror-hinge-screw-2-right",
+            "mirror-hinge-screw-3-right"
+          ],
+          "place": {"basis": "neighbor", "to": "door-mirror-base", "why": "It sits on it in the drawing 87C875C or in the teardown's photos"},
+          "accuracy": "rough",
+          "missing": ["Its sizes: by eye, from the drawing and a sibling's teardown"]
+        },
+        {
+          "id": "door-mirror-arm-screw",
+          "name": "Screw through the motor’s arm into the housing",
+          "kind": "fasteners",
+          "parent": "door-mirror",
+          "quantity": {"value": 4, "source": "catalog-drawings", "why": "2 in each mirror, a guess: the drawing shows none"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "nodes": ["mirror-arm-screw-1-left", "mirror-arm-screw-2-left", "mirror-arm-screw-1-right", "mirror-arm-screw-2-right"],
+          "place": {"basis": "neighbor", "to": "mirror-fold-motor", "why": "It sits on it in the drawing 87C875C or in the teardown's photos"},
+          "accuracy": "rough",
+          "missing": ["Its sizes: by eye, from the drawing and a sibling's teardown"]
+        },
+        {
+          "id": "door-mirror-housing-screw",
+          "name": "Screw from below, through housing and motor",
+          "kind": "fasteners",
+          "parent": "door-mirror",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "nodes": ["mirror-housing-screw-left", "mirror-housing-screw-right"],
+          "place": {"basis": "neighbor", "to": "mirror-fold-motor", "why": "It sits on it in the drawing 87C875C or in the teardown's photos"},
+          "accuracy": "rough",
+          "missing": ["Its sizes: by eye, from the drawing and a sibling's teardown"]
+        },
+        {
+          "id": "door-mirror-adjuster",
+          "name": "Box that tilts the glass",
+          "kind": "sealed-units",
+          "parent": "door-mirror",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "nodes": ["mirror-adjuster-left", "mirror-adjuster-right"],
+          "place": {"basis": "neighbor", "to": "door-mirror-housing", "why": "It sits on it in the drawing 87C875C or in the teardown's photos"},
+          "accuracy": "rough",
+          "missing": ["Not sold singly: the catalog's drawing has it without a number", "Its outline: by eye, off a seller's photo of the right one"],
+          "removal": {
+            "after": ["door-mirror-glass"],
+            "undo": ["door-mirror-adjuster-screw"],
+            "out": [0, 0, -0.12],
+            "how": "With the glass off, undo its three screws, and pull its plug.",
+            "source": "catalog-drawings mirror-teardown"
+          }
+        },
+        {
+          "id": "door-mirror-adjuster-lid",
+          "name": "Front half of the adjuster’s box",
+          "kind": "covers-and-trims",
+          "parent": "door-mirror-adjuster",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "nodes": ["mirror-adjuster-lid-left", "mirror-adjuster-lid-right"],
+          "place": {"basis": "drawing", "why": "assemblies/door-mirrors/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its sizes: by eye, from the drawing and a sibling's teardown"]
+        },
+        {
+          "id": "door-mirror-adjuster-screw",
+          "name": "Screw of the adjuster",
+          "kind": "fasteners",
+          "parent": "door-mirror",
+          "quantity": {"value": 6, "source": "catalog-drawings", "why": "3 in each mirror, as its three ears say in the seller’s photo"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "nodes": [
+            "mirror-adjuster-screw-1-left",
+            "mirror-adjuster-screw-2-left",
+            "mirror-adjuster-screw-3-left",
+            "mirror-adjuster-screw-1-right",
+            "mirror-adjuster-screw-2-right",
+            "mirror-adjuster-screw-3-right"
+          ],
+          "place": {"basis": "neighbor", "to": "door-mirror-adjuster", "why": "It sits on it in the drawing 87C875C or in the teardown's photos"},
+          "accuracy": "rough",
+          "missing": ["Its sizes: by eye, from the drawing and a sibling's teardown"]
+        },
+        {
+          "id": "door-mirror-adjuster-motor-tilt",
+          "name": "Motor that tilts the glass up and down",
+          "kind": "mechanisms",
+          "parent": "door-mirror-adjuster",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "nodes": ["mirror-adjuster-motor-tilt-left", "mirror-adjuster-motor-tilt-right"],
+          "place": {"basis": "drawing", "why": "assemblies/door-mirrors/CLAUDE.md"},
+          "accuracy": "show",
+          "missing": ["Its size: drawn as such motors are"]
+        },
+        {
+          "id": "door-mirror-rod-wheel-tilt",
+          "name": "Wheel that drives the rod for up and down",
+          "kind": "mechanisms",
+          "parent": "door-mirror-adjuster",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "motion": [
+            {
+              "id": "door-mirror-rod-wheel-tilt-turn",
+              "nodes": ["mirror-rod-wheel-tilt-left", "mirror-rod-wheel-tilt-right"],
+              "joint": "turn",
+              "axis": {"value": [0, 0, 1], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -570, "max": 570, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "What the rod’s travel takes, with a thread of 1.6 mm"}
+            }
+          ],
+          "nodes": ["mirror-rod-wheel-tilt-left", "mirror-rod-wheel-tilt-right"],
+          "place": {"basis": "drawing", "why": "assemblies/door-mirrors/CLAUDE.md"},
+          "accuracy": "show",
+          "missing": ["Its teeth"]
+        },
+        {
+          "id": "door-mirror-rod-tilt",
+          "name": "Rod that pushes the glass up and down",
+          "kind": "mechanisms",
+          "parent": "door-mirror-adjuster",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "motion": [
+            {
+              "id": "door-mirror-rod-tilt-slide",
+              "nodes": ["mirror-rod-tilt-left", "mirror-rod-tilt-right"],
+              "joint": "slide",
+              "axis": {"value": [0, 0, -1], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -2.6, "max": 2.6, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "What 6 degrees take, 24 mm from the ball"}
+            }
+          ],
+          "nodes": ["mirror-rod-tilt-left", "mirror-rod-tilt-right"],
+          "place": {"basis": "drawing", "why": "assemblies/door-mirrors/CLAUDE.md"},
+          "accuracy": "show",
+          "missing": ["Its thread"]
+        },
+        {
+          "id": "door-mirror-adjuster-motor-swing",
+          "name": "Motor that tilts the glass sideways",
+          "kind": "mechanisms",
+          "parent": "door-mirror-adjuster",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "nodes": ["mirror-adjuster-motor-swing-left", "mirror-adjuster-motor-swing-right"],
+          "place": {"basis": "drawing", "why": "assemblies/door-mirrors/CLAUDE.md"},
+          "accuracy": "show",
+          "missing": ["Its size: drawn as such motors are"]
+        },
+        {
+          "id": "door-mirror-rod-wheel-swing",
+          "name": "Wheel that drives the rod for sideways",
+          "kind": "mechanisms",
+          "parent": "door-mirror-adjuster",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "motion": [
+            {
+              "id": "door-mirror-rod-wheel-swing-turn",
+              "nodes": ["mirror-rod-wheel-swing-left", "mirror-rod-wheel-swing-right"],
+              "joint": "turn",
+              "axis": {"value": [0, 0, 1], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -570, "max": 570, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "What the rod’s travel takes, with a thread of 1.6 mm"}
+            }
+          ],
+          "nodes": ["mirror-rod-wheel-swing-left", "mirror-rod-wheel-swing-right"],
+          "place": {"basis": "drawing", "why": "assemblies/door-mirrors/CLAUDE.md"},
+          "accuracy": "show",
+          "missing": ["Its teeth"]
+        },
+        {
+          "id": "door-mirror-rod-swing",
+          "name": "Rod that pushes the glass sideways",
+          "kind": "mechanisms",
+          "parent": "door-mirror-adjuster",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "motion": [
+            {
+              "id": "door-mirror-rod-swing-slide",
+              "nodes": ["mirror-rod-swing-left", "mirror-rod-swing-right"],
+              "joint": "slide",
+              "axis": {"value": [0, 0, -1], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -2.6, "max": 2.6, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "What 6 degrees take, 24 mm from the ball"}
+            }
+          ],
+          "nodes": ["mirror-rod-swing-left", "mirror-rod-swing-right"],
+          "place": {"basis": "drawing", "why": "assemblies/door-mirrors/CLAUDE.md"},
+          "accuracy": "show",
+          "missing": ["Its thread"]
+        },
+        {
+          "id": "door-mirror-ball",
+          "name": "Ball joint behind the glass, with its spring",
+          "kind": "mechanisms",
+          "parent": "door-mirror-adjuster",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "motion": [
+            {
+              "id": "door-mirror-glass-tilt",
+              "nodes": ["mirror-ball-left", "mirror-ball-right"],
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -6, "max": 6, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye: what the rim leaves room for"}
+            }
+          ],
+          "nodes": ["mirror-ball-left", "mirror-ball-right"],
+          "place": {"basis": "drawing", "why": "assemblies/door-mirrors/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its size: by eye, off a seller's photo"]
+        },
+        {
+          "id": "door-mirror-glass-plate",
+          "name": "White plate that the glass snaps onto",
+          "kind": "mechanisms",
+          "parent": "door-mirror-ball",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "motion": [
+            {
+              "id": "door-mirror-glass-swing",
+              "nodes": ["mirror-glass-plate-left", "mirror-glass-plate-right"],
+              "joint": "turn",
+              "axis": {"value": [0, 1, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -6, "max": 6, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "By eye: what the rim leaves room for"}
+            }
+          ],
+          "nodes": ["mirror-glass-plate-left", "mirror-glass-plate-right"],
+          "place": {"basis": "drawing", "why": "assemblies/door-mirrors/CLAUDE.md"},
+          "accuracy": "rough",
+          "missing": ["Its sizes: by eye, from the drawing and a sibling's teardown"]
+        },
+        {
+          "id": "door-mirror-glass-holder",
+          "name": "Holder of the glass, with the heater’s terminals",
+          "kind": "covers-and-trims",
+          "parent": "door-mirror-glass-plate",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "nodes": ["mirror-glass-holder-left", "mirror-glass-holder-right"],
+          "place": {"basis": "neighbor", "to": "door-mirror-glass-plate", "why": "It sits on it in the drawing 87C875C or in the teardown's photos"},
+          "accuracy": "rough",
+          "missing": ["Its back: by eye, off a seller's photo"]
+        },
+        {
+          "id": "door-mirror-glass",
+          "name": "Heated mirror glass",
+          "kind": "glass",
+          "parent": "door-mirror-glass-holder",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "part_number": {"value": "87961-47160", "source": "catalog"},
+          "catalog_groups": ["87931", "87961"],
+          "sizes": {
+            "width": {
+              "value": 171,
+              "unit": "mm",
+              "source": "mirror-photos",
+              "basis": "fitted",
+              "why": "Off three photos from behind, ± 6. Its proportion, 1.41, agrees with a straight photo of the loose glass (1.44)"
+            },
+            "height": {"value": 121, "unit": "mm", "source": "mirror-photos", "basis": "fitted", "why": "The same way, ± 5"}
+          },
+          "nodes": ["mirror-glass-left", "mirror-glass-right"],
+          "place": {"basis": "photo", "why": "assemblies/door-mirrors/CLAUDE.md: eight photos fitted together, three of them of this car"},
+          "accuracy": "shaped",
+          "missing": ["How strongly it’s bulged: SR1400 stands on a seller’s photo, read with doubt"],
+          "removal": {
+            "out": [0, 0.01, -0.12],
+            "how": "Push its upper edge in, reach behind the lower one, and pull until its clips let go. Then take off the heater’s two plugs. It comes with its holder.",
+            "source": "catalog-drawings mirror-teardown"
+          }
+        },
+        {
+          "id": "door-mirror-harness",
+          "name": "Wires from the door up through the post",
+          "kind": "wires-and-connectors",
+          "parent": "door-mirror",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "nodes": ["mirror-harness-left", "mirror-harness-right"],
+          "place": {"basis": "neighbor", "to": "door-mirror-base", "why": "It sits on it in the drawing 87C875C or in the teardown's photos"},
+          "accuracy": "rough",
+          "missing": ["How long it is"]
+        },
+        {
+          "id": "door-mirror-plug",
+          "name": "White plug of the mirror",
+          "kind": "wires-and-connectors",
+          "parent": "door-mirror-harness",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "nodes": ["mirror-plug-left", "mirror-plug-right"],
+          "place": {"basis": "neighbor", "to": "door-mirror-harness"},
+          "accuracy": "rough",
+          "missing": ["A photo shows ten places with seven wires in it: only the wires are counted here"]
+        },
+        {
+          "id": "door-mirror-wires",
+          "name": "Wires inside the mirror",
+          "kind": "wires-and-connectors",
+          "parent": "door-mirror",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each mirror. The drawing 87C875C has it, or the teardown of a sibling's"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits the mirror that has it to this version, for the time this car was built"},
+          "nodes": ["mirror-wires-left", "mirror-wires-right"],
           "place": {"basis": "room"},
           "accuracy": "rough",
-          "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
+          "missing": ["Their ways: by eye"]
         }
       ]
     }

@@ -3366,5 +3366,37 @@
     "output": "fuel-lid-pin-slide",
     "ratio": {"value": -0.2571, "unit": "mm/deg", "source": "reasoning", "basis": "estimated", "why": "The lever’s whole way pulls the pin all the way back"},
     "why": "The lever in the footwell pulls the pin out of the lid by a cable"
+  },
+  {
+    "id": "door-mirror-tilt-rod",
+    "type": "linear",
+    "input": "door-mirror-glass-tilt",
+    "output": "door-mirror-rod-tilt-slide",
+    "ratio": {"value": 0.4189, "unit": "mm/deg", "source": "reasoning", "basis": "estimated", "why": "24 mm from the ball"},
+    "why": "The rod’s ball end pushes the glass, beside the ball it tilts on"
+  },
+  {
+    "id": "door-mirror-swing-rod",
+    "type": "linear",
+    "input": "door-mirror-glass-swing",
+    "output": "door-mirror-rod-swing-slide",
+    "ratio": {"value": -0.4189, "unit": "mm/deg", "source": "reasoning", "basis": "estimated", "why": "24 mm from the ball"},
+    "why": "The rod’s ball end pushes the glass, beside the ball it tilts on"
+  },
+  {
+    "id": "door-mirror-tilt-wheel",
+    "type": "linear",
+    "input": "door-mirror-rod-tilt-slide",
+    "output": "door-mirror-rod-wheel-tilt-turn",
+    "ratio": {"value": 225, "source": "reasoning", "basis": "estimated", "why": "One turn for 1.6 mm of thread, a guess"},
+    "why": "The wheel is the nut on the rod’s thread"
+  },
+  {
+    "id": "door-mirror-swing-wheel",
+    "type": "linear",
+    "input": "door-mirror-rod-swing-slide",
+    "output": "door-mirror-rod-wheel-swing-turn",
+    "ratio": {"value": 225, "source": "reasoning", "basis": "estimated", "why": "One turn for 1.6 mm of thread, a guess"},
+    "why": "The wheel is the nut on the rod’s thread"
   }
 ]

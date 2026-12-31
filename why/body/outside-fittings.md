@@ -92,7 +92,7 @@ Behind the soft skin of a bumper is a beam, and between both is foam: three step
 - `tailgate-garnish-clip`: it holds that panel. (likely)
 - `windshield-stop`: the glass stands on it until the glue is hard. (likely)
 
-## The parts of doors, tailgate, and mirrors
+## The parts of doors and tailgate
 
 - `front-door-frame-trim`: it covers the frame’s bare sheet toward the cabin. (likely)
 - `front-door-dark-tape`: it makes painted sheet look like glass, without paint in a second color. (likely)
@@ -123,4 +123,3 @@ Behind the soft skin of a bumper is a beam, and between both is foam: three step
 - `tailgate-hole-cover`: through the hole one reaches a lamp’s nut. (likely)
 - `tailgate-hinge-pad`: it keeps hinge and paint apart, and water out of the bolts’ holes. (likely)
 - `tailgate-guard`: it keeps the edge from hitting the bumper. (likely)
-- `mirror-fold-motor`: it folds the mirror for narrow places, at the push of a switch. (likely)

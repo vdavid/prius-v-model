@@ -44,7 +44,6 @@ HINGE = {
     'hood': size([0, 1008, 1276], 'guessed', 'hood hinges'),
     'tailgate': size([0, 1481, -1826], 'measured', 'tailgate hinges: just under the spoiler, 40 mm behind its front edge. Further in front, that edge would run into the roof when the tailgate opens; and here the struts fit at their published lengths'),
     'fuel-lid': size([831, 881, -1541], 'measured', 'fuel lid: its front edge'),
-    'mirror': size([905, 960, 900], 'measured', 'mirror: its foot'),
 }
 
 
@@ -117,7 +116,9 @@ def doors():
 
         pressed = sk.press(ring, bowl)
         # Folded back around the inner frame, with three slots at the bottom, where the rain that ran down the window gets out.
-        panel(geo, ring, PAINT, door(front), gap=GAP, bump=pressed, grid=13, corner=16, flange=8.4, hem={'wide': 14, 'long': 26, 'slots': [level(on('door-sill') if front else on('door-rear'), z) for z in DRAINS[name]]})
+        # Below the mirror's foot (assemblies/door-mirrors), for its bolts, pins, and wires. The real door has a hole for each.
+        holes = [ellipse(at(870, 947), 35, 28)] if front else []
+        panel(geo, ring, PAINT, door(front), holes=holes, gap=GAP, bump=pressed, grid=13, corner=16, flange=8.4, hem={'wide': 14, 'long': 26, 'slots': [level(on('door-sill') if front else on('door-rear'), z) for z in DRAINS[name]]})
         panel(geo, ring, GLOSS, frame(front), holes=[pane('front' if front else 'rear')], gap=GAP, lift=-1.0, edge=1.2, flange=8)
         side_pair(name, pivot, geo, look=True)
         geo = Geo()
@@ -429,23 +430,7 @@ def spoiler():
     node('spoiler', 'tailgate', car([0, 1490, -1900]), geo)
 
 
-# ---------------------------------------------------------------- Mirrors, antenna, emblems
-
-
-MIRROR = size({'in': 856, 'tip': 1076, 'top': 1139, 'low': 1006}, 'measured', 'door mirror')
-
-
-def mirrors():
-    # To where the photos have it.
-    low, high = boxed('mirror')
-    by = np.array([MIRROR['tip'] - high[0], (MIRROR['top'] + MIRROR['low'] - high[1] - low[1]) / 2, 934 - high[2]])
-    at_ = car(HINGE['mirror'])
-    side_pair('mirror', at_, parent='front-door', look=False)
-    housing = ready(ready(Geo(), PAINT, 'mirror', by=by), BLACK, 'mirror-rim', by=by)
-    side_pair('mirror-housing', at_, housing, parent='mirror')
-    side_pair('mirror-foot', at_, ready(Geo(), BLACK, 'mirror-foot', by=by), parent='front-door')
-    # The mirror itself tilts in the housing.
-    side_pair('mirror-glass', car([962, 1070, 833]), ready(Geo(), 'chrome', 'mirror-face', by=by), parent='mirror', look=True)
+# ---------------------------------------------------------------- Antenna, emblems
 
 
 def small():
@@ -537,7 +522,6 @@ def build():
     fixed(fuel_lid())
     lids()
     bumpers()
-    mirrors()
     small()
 
 

@@ -55,7 +55,7 @@ Behind the soft skin of a bumper is a beam, and between both is foam: three step
 
 {chr(10).join(lines['body'])}
 
-## The parts of doors, tailgate, and mirrors
+## The parts of doors and tailgate
 
 {chr(10).join(lines['doors'])}
 """)

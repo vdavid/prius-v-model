@@ -25,14 +25,6 @@
 	},
 	{
 		"pair": [
-			"mirror-turn-signal-",
-			"mirror-housing-"
-		],
-		"most": 3,
-		"why": "It sits in an opening of the housing, which is one closed skin here"
-	},
-	{
-		"pair": [
 			"sill-plate-rear-",
 			"body-shell"
 		],
@@ -2710,14 +2702,6 @@
 		],
 		"most": 3.1,
 		"why": "Rubber or foam that’s pressed, drawn at its free size"
-	},
-	{
-		"pair": [
-			"mirror-fold-motor",
-			"mirror-foot"
-		],
-		"most": 2.9,
-		"why": "It lies on it, and both are ± 10 mm"
 	},
 	{
 		"pair": [
