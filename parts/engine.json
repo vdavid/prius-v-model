@@ -1507,9 +1507,7 @@
           "nodes": ["throttle-water-hose-1"],
           "place": {"basis": "unknown"},
           "accuracy": "rough",
-          "missing": [
-            "Its way: found by route.mjs"
-          ]
+          "missing": ["Its way: found by route.mjs"]
         },
         {
           "id": "throttle-water-hose-1-clamp",
@@ -3792,7 +3790,14 @@
           "nodes": ["head-cover"],
           "place": {"basis": "photo", "why": "assemblies/spark-plug-area/CLAUDE.md"},
           "accuracy": "shaped",
-          "look": {"grade": "plain", "by": "builder", "photo": "spark-plug-area/vcover-a-1.jpg", "view": [0, 76, 0], "triangles": 9066, "why": "Outline, wells, bolts, and rib grid are there. The oil valve's connector, hose clips, and bosses are simpler"},
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "spark-plug-area/vcover-a-1.jpg",
+            "view": [0, 76, 0],
+            "triangles": 9066,
+            "why": "Outline, wells, bolts, and rib grid are there. The oil valve's connector, hose clips, and bosses are simpler"
+          },
           "missing": ["Brackets for the wires, and ribs"]
         },
         {
@@ -5995,7 +6000,10 @@
             "how": "Four bolts, two small coolant hoses, and a plug.",
             "source": "reasoning catalog-drawings"
           },
-          "missing": ["Its body doesn’t follow the published width, length, and height yet, which one maker (Nissens 955229) gives", "Where it sits: ± 16 mm, by four photos of a used manifold (assemblies/intake/photos.mjs)"],
+          "missing": [
+            "Its body doesn’t follow the published width, length, and height yet, which one maker (Nissens 955229) gives",
+            "Where it sits: ± 16 mm, by four photos of a used manifold (assemblies/intake/photos.mjs)"
+          ],
           "sizes": {
             "outlet": {"value": 55, "unit": "mm", "source": "nissens-throttle", "basis": "published"},
             "inlet_outside": {"value": 65, "unit": "mm", "source": "nissens-throttle", "basis": "published"},
@@ -6081,7 +6089,11 @@
             "how": "After the air box and the inlet: three bolts and two nuts.",
             "source": "reasoning catalog-drawings"
           },
-          "missing": ["Its shape: by eye from photos of a used one that nobody fitted", "Where its chamber sits: ± 10 mm, by one lug in those photos", "Its ribs: fewer than the real ones"]
+          "missing": [
+            "Its shape: by eye from photos of a used one that nobody fitted",
+            "Where its chamber sits: ± 10 mm, by one lug in those photos",
+            "Its ribs: fewer than the real ones"
+          ]
         },
         {
           "id": "intake-manifold-seal",

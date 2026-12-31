@@ -295,9 +295,21 @@
     "url": "https://priuschat.com/threads/removing-door-panels.124841",
     "note": "The sister car. The two screws and the clips are the same in this car’s drawings."
   },
-  "climate-makers": {"title": "Shop data by makers of compressors, condensers, heater cores, pressure sensors, blowers, and cabin filters, for this car's Toyota numbers", "url": "https://carparts247.co.uk/denso-121631349.html", "note": "Read with `parts sizes`, which names each maker and page: `go run ./cmd/parts sizes find -offline 88460-47170`."},
-  "climate-photos": {"title": "Photos of used compressors, condensers, refrigerant hoses, heater cores, electric heaters, blowers, servo motors, and the climate computer, by this car's Toyota numbers", "url": "https://www.autoparts-24.com/oem/88370-76020/", "note": "Kept in private/photos/climate, each with its page in sources.txt."},
-  "priuschat-dash-out": {"title": "PriusChat thread 234706: a third-generation Prius with its dashboard out, for a new evaporator", "url": "https://priuschat.com/threads/replaced-the-ac-evaporator-this-weekend-about-at-expected.234706", "note": "Left-hand drive. The regular Prius has another heater box number, and the same layout as our drawing."},
+  "climate-makers": {
+    "title": "Shop data by makers of compressors, condensers, heater cores, pressure sensors, blowers, and cabin filters, for this car's Toyota numbers",
+    "url": "https://carparts247.co.uk/denso-121631349.html",
+    "note": "Read with `parts sizes`, which names each maker and page: `go run ./cmd/parts sizes find -offline 88460-47170`."
+  },
+  "climate-photos": {
+    "title": "Photos of used compressors, condensers, refrigerant hoses, heater cores, electric heaters, blowers, servo motors, and the climate computer, by this car's Toyota numbers",
+    "url": "https://www.autoparts-24.com/oem/88370-76020/",
+    "note": "Kept in private/photos/climate, each with its page in sources.txt."
+  },
+  "priuschat-dash-out": {
+    "title": "PriusChat thread 234706: a third-generation Prius with its dashboard out, for a new evaporator",
+    "url": "https://priuschat.com/threads/replaced-the-ac-evaporator-this-weekend-about-at-expected.234706",
+    "note": "Left-hand drive. The regular Prius has another heater box number, and the same layout as our drawing."
+  },
   "cabin-photos": {
     "title": "Photos of the cabin: Toyota UK's pictures of the 2015 Prius+, and used parts at autoparts-24.com by Toyota number",
     "url": "https://media.toyota.co.uk/images/prius-interior-2015-current/",
@@ -331,6 +343,26 @@
     "title": "David's photo of this car's engine bay from above, 2026-12-30",
     "note": "In private/photos/engine-bay. Its camera is fitted by ten known places, 5 px off on average: a very wide lens, about 35 cm above the engine cover"
   },
+  "priuschat-egr": {
+    "title": "PriusChat: owners who took the exhaust gas valve, cooler, and manifold apart, with photos",
+    "url": "https://priuschat.com/threads/still-p0401-after-cleaning-egr-should-we-drive-it.224204/",
+    "note": "Also https://priuschat.com/threads/techstream-egr-valve-blockage-data.206024/ for the ways inside the manifold"
+  },
+  "toyota-tsb-0116-15": {
+    "title": "Toyota USA, bulletin T-SB-0116-15: Misfire While Driving With EGR Active",
+    "url": "https://static.nhtsa.gov/odi/tsbs/2016/SB-10084369-5448.pdf",
+    "note": "Prius v 2012 to 2016 too. The remedy is a new intake manifold"
+  },
+  "atomic-head-gaskets": {
+    "title": "Atomic Auto, a hybrid workshop: head gaskets of the third Prius",
+    "url": "https://atomicauto.com/reports/gen3-head-gaskets",
+    "note": "They don’t believe that a clogged exhaust gas path is the cause, and say why"
+  },
+  "egr-review-2012": {"title": "Gasoline engine exhaust gas recirculation, a review. Applied Energy 2012", "url": "https://doi.org/10.1016/j.apenergy.2012.05.011"},
+  "epa-egr-2018": {
+    "title": "SAE 2018-01-1423, by the US EPA: valve overlap and cooled exhaust gas on a petrol engine",
+    "url": "https://epa.gov/sites/default/files/2018-10/documents/sae-paper-2018-01-1423.pdf"
+  },
   "engine-gasket-makers": {
     "title": "Makers' sizes of the engine's small parts, by Toyota number: febi, Blue Print, Ajusa, Metelli, TRW",
     "url": "https://carparts247.co.uk",
@@ -345,23 +377,6 @@
     "title": "Toyota's instructions for recall D0H: changing the brake booster's pump on a 2010 Prius, 27 pages",
     "url": "https://attachments.priuschat.com/attachment-files/2020/10/196057_153405_D0H-TechnicalInstructions_Brake_Booster_Pump_Replacement.pdf",
     "note": "Drawings of the bay under the brake fluid's tank: which way the pump lies, its two nuts, its bracket, and the fuel tubes beside it. No sizes"
-  },
-  "cita-airbag-test": {
-    "title": "CITA, European research on testing airbags at inspections, study 2: how they work, sizes, times, and 1999's systems on a sled",
-    "url": "https://citainsp.org/wp-content/uploads/2016/01/ECS-RSP-Study-2-TP-airbags.pdf",
-    "note": "Ordinary cars of the late 1990s, none of them a Toyota Prius."
-  },
-  "iihs-airbags": {
-    "title": "IIHS, the American insurers' institute, on airbags: thresholds and times",
-    "url": "https://www.iihs.org/research-areas/airbags"
-  },
-  "ancap-prius-v": {
-    "title": "ANCAP's test report of the Prius v, 2012 to 2022: which airbags each row has",
-    "url": "https://cdn.ancap.com.au/app/public/assets/8e585000d38ac9403e12193458df069661027b17/original.pdf"
-  },
-  "toyota-nz-prius-v-safety": {
-    "title": "Toyota New Zealand on the Prius v's safety, 2012: seven airbags, belts with pretensioners and force limiters",
-    "url": "https://toyota.co.nz/about-toyota/toyota-news/2012/june/comprehensive-safety-package-for-prius-v"
   },
   "mirror-photos": {
     "title": "Sellers' photos of this car's mirror, 87940-47160, its glass, and its adjuster, fitted together with photos of the car",
@@ -378,9 +393,18 @@
     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/toyota/priusplus/xw3-4-facelift/300844",
     "note": "2,050 mm wide with both mirrors. Its own test of 2012 says 2,055."
   },
-  "priuschat-egr": {"title": "PriusChat: owners who took the exhaust gas valve, cooler, and manifold apart, with photos", "url": "https://priuschat.com/threads/still-p0401-after-cleaning-egr-should-we-drive-it.224204/", "note": "Also https://priuschat.com/threads/techstream-egr-valve-blockage-data.206024/ for the ways inside the manifold"},
-  "toyota-tsb-0116-15": {"title": "Toyota USA, bulletin T-SB-0116-15: Misfire While Driving With EGR Active", "url": "https://static.nhtsa.gov/odi/tsbs/2016/SB-10084369-5448.pdf", "note": "Prius v 2012 to 2016 too. The remedy is a new intake manifold"},
-  "atomic-head-gaskets": {"title": "Atomic Auto, a hybrid workshop: head gaskets of the third Prius", "url": "https://atomicauto.com/reports/gen3-head-gaskets", "note": "They don’t believe that a clogged exhaust gas path is the cause, and say why"},
-  "egr-review-2012": {"title": "Gasoline engine exhaust gas recirculation, a review. Applied Energy 2012", "url": "https://doi.org/10.1016/j.apenergy.2012.05.011"},
-  "epa-egr-2018": {"title": "SAE 2018-01-1423, by the US EPA: valve overlap and cooled exhaust gas on a petrol engine", "url": "https://epa.gov/sites/default/files/2018-10/documents/sae-paper-2018-01-1423.pdf"}
+  "cita-airbag-test": {
+    "title": "CITA, European research on testing airbags at inspections, study 2: how they work, sizes, times, and 1999's systems on a sled",
+    "url": "https://citainsp.org/wp-content/uploads/2016/01/ECS-RSP-Study-2-TP-airbags.pdf",
+    "note": "Ordinary cars of the late 1990s, none of them a Toyota Prius."
+  },
+  "iihs-airbags": {"title": "IIHS, the American insurers' institute, on airbags: thresholds and times", "url": "https://www.iihs.org/research-areas/airbags"},
+  "ancap-prius-v": {
+    "title": "ANCAP's test report of the Prius v, 2012 to 2022: which airbags each row has",
+    "url": "https://cdn.ancap.com.au/app/public/assets/8e585000d38ac9403e12193458df069661027b17/original.pdf"
+  },
+  "toyota-nz-prius-v-safety": {
+    "title": "Toyota New Zealand on the Prius v's safety, 2012: seven airbags, belts with pretensioners and force limiters",
+    "url": "https://toyota.co.nz/about-toyota/toyota-news/2012/june/comprehensive-safety-package-for-prius-v"
+  }
 }
