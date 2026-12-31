@@ -130,6 +130,8 @@ export class Driving {
 	/** Which helper works right now. */
 	works: 'abs' | 'stability' | undefined;
 	stability = true;
+	/** How the air moves over the ground, in m/s. */
+	wind: V = [0, 0, 0];
 	/** Whether the driver brakes, for the lamps. */
 	brakes = false;
 	backward = false;
@@ -382,6 +384,12 @@ export class Driving {
 			twist = plus(twist, cross(plus(place, this.#at, -1), by));
 		};
 		force = plus(force, this.#going, -0.65 * REAL.air * this.pace);
+
+		// Wind from the side pushes on its long side, by the square of its speed.
+		if (this.wind.some((one) => one)) {
+			const across = dot(this.wind, left);
+			force = plus(force, left, 0.65 * REAL.sideAir * across * Math.abs(across));
+		}
 
 		this.slides = false;
 		this.#held4 = 0;

@@ -438,7 +438,7 @@ export class World {
 					);
 					if (own === 'road') {
 						uv.set([(d + HALF) / (HALF * 2), s / 12], n * 2);
-						const { snow, ice } = cover(road.seed, s, d);
+						const { snow, ice } = cover(road, s, d);
 						// It starts over every 36 stretches, so that the shader's numbers stay small.
 						white.set([snow, ice, d, s - Math.floor(k / 36) * 36 * STRETCH], n * 4);
 					} else {

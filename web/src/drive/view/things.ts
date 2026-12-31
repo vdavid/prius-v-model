@@ -22,6 +22,7 @@ import {
 import type { ElkForm, Game, Sign, SignKind, Thing } from '../game';
 import { height } from '../land';
 import type { Spike } from '../punctures';
+import type { RouteSign } from '../route';
 import { Elk, elkShape, fur, shines } from './elk';
 import { AXLES, estatePicture, estateShape, WHEEL } from './estate';
 import { Hedgehog, hedgehogParts, nails, plank } from './hedgehog';
@@ -668,8 +669,9 @@ const line = (context: CanvasRenderingContext2D, wide: number, points: number[][
 	for (const [x, y] of points) context.lineTo(x, y);
 	context.stroke();
 };
+type Limit = 30 | 50 | 70 | 80 | 100;
 /** Drawn by us, after the shapes and colors of Transportstyrelsen's rules (TSFS 2019:74). */
-const PLATES: Record<SignKind, () => Texture> = {
+const PLATES: Record<Exclude<SignKind, RouteSign> | `limit-${Limit}` | 'parking', () => Texture> = {
 	elk: warning((context) => {
 		shape(context, [
 			[88, 142],
@@ -773,8 +775,11 @@ const PLATES: Record<SignKind, () => Texture> = {
 			[150, 142]
 		]);
 	}),
+	'limit-30': limit('30'),
 	'limit-50': limit('50'),
+	'limit-70': limit('70'),
 	'limit-80': limit('80'),
+	'limit-100': limit('100'),
 	'arrow-left': arrow(-1),
 	'arrow-right': arrow(1),
 	parking: () =>
@@ -839,7 +844,7 @@ function sign(kind: SignKind): Object3D {
 	const high = small ? 0.27 : low ? 1.05 : 2.35;
 	const plate = new Mesh(
 		once(`sign-${size}`, () => new PlaneGeometry(size, size).rotateY(Math.PI)),
-		reflecting(kind, PLATES[kind])
+		reflecting(kind, PLATES[kind as keyof typeof PLATES] ?? PLATES.parking)
 	);
 	plate.position.set(0, high, -0.04);
 	root.add(plate);
@@ -943,7 +948,7 @@ export class Things {
 		for (const one of things) {
 			const { root, step } = this.#shown.get(one.id)!;
 			const { x, z, heading } = one.box;
-			root.position.set(x, height(road, x, z, one), z);
+			root.position.set(x, one.up ?? height(road, x, z, one), z);
 			root.rotation.y = heading;
 			step?.(one, time, this.#game, lit);
 			if (one.wish < 0)

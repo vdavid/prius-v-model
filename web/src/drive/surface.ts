@@ -3,7 +3,8 @@
  * both ask here.
  */
 import { clamp, hash, mix, noise, smooth } from './random';
-import { hardness, HALF } from './road';
+import { type Deck, type Road } from './road';
+import { Route } from './route';
 import { TUNE } from './tune';
 
 export interface Cover {
@@ -14,19 +15,27 @@ export interface Cover {
 }
 /** Each piece of that length has one patch of ice, or none. */
 const PIECE = 110;
-/** Where most wheels go, to each side of the road's middle. The snow is gone there first. */
-const TRACKS = [1.05, 2.65];
+/** Where most wheels go, to each side of a lane's middle. The snow is gone there first. */
+const TRACK = 0.8;
 
-export function cover(seed: number, s: number, d: number): Cover {
-	const far = Math.abs(d);
+export function cover(
+	road: Road,
+	s: number,
+	d: number,
+	{ out, lat }: Deck = road.deck(s, d)
+): Cover {
+	const { seed } = road;
+	const route = road instanceof Route ? road : undefined;
 	const { snowy, icy, patch, bare } = TUNE.road;
-	const edge = smooth(HALF - 0.45, HALF + 0.05, far + 0.25 * (noise(s, d, 2.5, seed + 51) - 0.5));
-	if (far > HALF + 0.3 || s < bare - 80) return { snow: edge, ice: 0 };
+	const edge = smooth(-0.45, 0.05, out + 0.25 * (noise(s, d, 2.5, seed + 51) - 0.5));
+	if (out > 0.3 || (!route && s < bare - 80)) return { snow: edge, ice: 0 };
 
 	// Hills of noise reach over 0.5 half of the time, and over 0.6 a third of it.
 	const long = noise(s, 0, 170, seed + 50);
-	const much = smooth(-0.12, 0.12, long - mix(0.72, 0.36, snowy)) * smooth(bare - 80, bare, s);
-	const track = 1 - smooth(0.2, 0.62, Math.min(...TRACKS.map((at) => Math.abs(far - at))));
+	const much =
+		smooth(-0.12, 0.12, long - mix(0.72, 0.36, route ? route.white(s) * 1.6 : snowy)) *
+		(route ? 1 : smooth(bare - 80, bare, s));
+	const track = 1 - smooth(0.2, 0.62, Math.abs(Math.abs(lat) - TRACK));
 	const rough = noise(s, d * 5, 4, seed + 52) - 0.5;
 	const snow = smooth(
 		0.32,
@@ -37,7 +46,7 @@ export function cover(seed: number, s: number, d: number): Cover {
 	let ice = 0;
 	const piece = Math.floor(s / PIECE);
 	const pick = (n: number) => hash(piece, n, seed + 53);
-	if (s > bare * 2 && pick(1) < mix(icy[0], icy[1], hardness(s))) {
+	if ((route ? route.wild(s) : s > bare * 2) && pick(1) < mix(icy[0], icy[1], road.hard(s))) {
 		const at = (piece + mix(0.3, 0.7, pick(2))) * PIECE;
 		const off = (s - at) / mix(patch.long[0], patch.long[1], pick(3));
 		if (off * off < 1.6) {

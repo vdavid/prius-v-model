@@ -5,7 +5,6 @@
 import type { Game, Thing } from './game';
 import { pocketAt } from './land';
 import { clamp, mix, random, toward } from './random';
-import { LANE } from './road';
 
 /** What the page tells about them, with how fast it was and how fast it may be. */
 export interface Word {
@@ -66,7 +65,7 @@ export class Patrol {
 		if (!this.#one) {
 			if (this.word?.what !== 'gone' || this.#since > 5) this.word = undefined;
 			this.#measure();
-			if (!this.#one && s > this.#rush && car.kmh > 35) this.#hurry();
+			if (!this.#one && s > this.#rush && car.kmh > 35 && this.#open(s)) this.#hurry();
 			return;
 		}
 		this.#act(this.#one, dt);
@@ -88,14 +87,23 @@ export class Patrol {
 		this.word = { what: 'stop', kmh: Math.round(kmh), limit };
 		this.#go('chase');
 	}
+	/** Whether there's room for one that passes: on a route, only between its places. */
+	#open(s: number) {
+		const { road } = this.#game;
+		return [-170, 0, 250, 500].every((on) => road.wild(s + on));
+	}
 	/** One comes from behind, on the way to somewhere else. */
 	#hurry() {
-		const { s, car } = this.#game;
+		const { s, car, road } = this.#game;
 		this.#rush = s + mix(2600, 5200, this.#next());
 		const near = pocketAt(this.#game.road, Math.floor(s / 1500));
 		if (near && Math.abs(near.s - s) < 500) return;
 		const speed = car.speed + 14;
-		this.#one = this.#game.add('police', s - 170, -LANE, { speed, wish: 40, blue: true });
+		this.#one = this.#game.add('police', s - 170, -road.lane(s - 170), {
+			speed,
+			wish: 40,
+			blue: true
+		});
 		this.#go('rush');
 	}
 
@@ -103,7 +111,8 @@ export class Patrol {
 		const { s, d, car, things, road } = this.#game;
 		const gap = s - one.s;
 		const beside = Math.abs(one.d - d) < 2.15;
-		let lane = -LANE;
+		const side = road.lane(one.s);
+		let lane = -side;
 		let goal = car.speed;
 		const follow = () => clamp(car.speed + (gap - BEHIND) * 0.45, 0, Math.max(car.speed + 16, 14));
 		switch (this.#state) {
@@ -125,7 +134,7 @@ export class Patrol {
 				break;
 			}
 			case 'pass':
-				lane = LANE;
+				lane = side;
 				goal = one.d > 0.9 ? Math.max(car.speed + 10, 17) : follow();
 				// Somebody pulled out: back behind them.
 				if (gap > 6 && d > -0.5) this.#go('rush');
@@ -141,12 +150,12 @@ export class Patrol {
 						(other) =>
 							other !== one &&
 							other.wish >= 0 &&
-							Math.abs(other.d + LANE) < 2.6 &&
+							Math.abs(other.d + side) < 2.6 &&
 							other.s > one.s - 12 &&
 							other.s < one.s + 75
 					)
 				)
-					lane = LANE;
+					lane = side;
 				break;
 			case 'chase':
 				goal = gap < 0 ? 0 : follow();
@@ -188,7 +197,7 @@ export class Patrol {
 		one.blue = false;
 		one.wish = 0;
 		one.speed = 0;
-		one.d = Math.min(one.d, -LANE);
+		one.d = Math.min(one.d, -this.#game.road.lane(one.s));
 		one.turn = 0;
 		one.brakes = false;
 		this.#one = undefined;

@@ -48,6 +48,8 @@ export const REAL = {
 	// Guesses from here on. They were set so that driving takes what owners of this model log (`trip.test.ts` has the numbers).
 	/** Air: drag times front area, in m². */
 	air: 0.72,
+	/** The same from the side: some 3.9 m² that catch the wind like a box. */
+	sideAir: 3.9,
 	rolling: 0.0115,
 	/** What's left of the power on its way to the wheels. */
 	gears: 0.88,

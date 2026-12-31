@@ -1,11 +1,11 @@
 /** What's beside the road: how high the ground is, and what stands on it. Always the same for the same place. */
 import { hash, mix, noise, smooth } from './random';
-import { HALF, hills, type Road } from './road';
+import { EDGE, HALF, type Road } from './road';
+
+export { EDGE };
 
 /** The land comes in squares of that many meters. */
 export const TILE = 80;
-/** From there on out, the land doesn't know about the road any more. */
-export const EDGE = 13;
 
 /** Each kind has forms, by age and shape, and each form a trunk: half as thick as it's wide, in meters at its usual size. 0 gives way. */
 export const FORMS = {
@@ -41,8 +41,11 @@ export interface Tree {
 	/** Half as thick as its trunk is, in meters. */
 	stout: number;
 }
+/** The first three stand in fields anywhere, and the rest only where a route has them. */
+export type YardKind =
+	'house' | 'barn' | 'bales' | 'home' | 'garage' | 'villa' | 'shelter' | 'preschool';
 export interface Yard {
-	kind: 'house' | 'barn' | 'bales';
+	kind: YardKind;
 	x: number;
 	y: number;
 	z: number;
@@ -56,8 +59,7 @@ export interface Plot {
 }
 
 /** The road's cross-section beyond its edge: what the plow left, then the ditch, whose far side is steep enough to trip a car. */
-function verge(d: number) {
-	const out = Math.abs(d) - HALF;
+function verge(out: number) {
 	if (out <= 0) return 0;
 	const bank = 0.26 * smooth(0, 0.5, out) * (1 - smooth(0.9, 2.2, out));
 	const ditch = -0.75 * smooth(0.9, 2.6, out) * (1 - smooth(3.1, 5.2, out));
@@ -102,9 +104,12 @@ export function height(road: Road, x: number, z: number, at = road.find(x, z)) {
 	return land(road, x, z, at);
 }
 function land(road: Road, x: number, z: number, at: { s: number; d: number }) {
-	const free = smooth(HALF, EDGE, Math.abs(at.d));
+	const { y, out, island } = road.deck(at.s, at.d, x, z);
+	if (island || out <= 0) return y;
+	const skirt = road.skirt(at.s);
+	const free = smooth(0, skirt, out);
 	if (free === 1) return ground(road, x, z, at);
-	return mix(road.at(at.s).y, ground(road, x, z, at), free) + verge(at.d);
+	return mix(y, ground(road, x, z, at), free) + (skirt > 5 ? verge(out) : 0);
 }
 
 /** Each stretch of that length may have a lake or a power line. */
@@ -174,7 +179,7 @@ export function lane(road: Road, { s, d }: { s: number; d: number }) {
 }
 /** The land away from the road: hills, and lakes lying flat in them. */
 export function ground(road: Road, x: number, z: number, at = road.find(x, z)) {
-	const free = hills(x, z);
+	const free = road.land(x, z);
 	const site = siteAt(road, Math.floor(at.s / SITES));
 	if (site?.kind !== 'lake') return free;
 	const far = shore(road, at);
@@ -212,7 +217,7 @@ function grows(
 		if (chance < 0.05) return pick < 0.5 ? ['birch', 2] : ['alder', 0];
 		return chance < 0.25 ? ['grass', 0] : chance < 0.3 ? ['rock', 1] : undefined;
 	}
-	const wood = forest(x, z);
+	const wood = forest(x, z) * road.thin(x, z);
 	if (lane(road, at) > 0.5) {
 		if (chance < 0.12) return ['spruce', 4];
 		if (chance < 0.22) return ['birch', 3, 0.5, 0.8];
@@ -300,6 +305,8 @@ export function plot(road: Road, i: number, j: number): Plot {
 	const trees: Tree[] = [];
 	const yards: Yard[] = [];
 	const [left, back] = [i * TILE, j * TILE];
+	for (const one of road.yards)
+		if (Math.floor(one.x / TILE) === i && Math.floor(one.z / TILE) === j) yards.push(one);
 	if (hash(i, j, 20) < 0.5) {
 		const [x, z] = [left + mix(15, 65, hash(i, j, 21)), back + mix(15, 65, hash(i, j, 22))];
 		const { s, d } = road.find(x, z);
@@ -308,12 +315,15 @@ export function plot(road: Road, i: number, j: number): Plot {
 			shore(road, { s, d }) > 1.7 &&
 			!lane(road, { s, d: d * 1.0 }) &&
 			!lane(road, { s: s - 14, d }) &&
-			!lane(road, { s: s + 14, d });
+			!lane(road, { s: s + 14, d }) &&
+			road.wild(s) &&
+			!road.bare(x, z) &&
+			road.deck(s, d, x, z).out > 14;
 		if (s > 60 && far > 20 && far < 62 && forest(x, z) < 0.35 && open) {
 			const kind = hash(i, j, 23) < 0.5 ? 'house' : hash(i, j, 23) < 0.72 ? 'barn' : 'bales';
 			const turn = road.at(s).heading + (hash(i, j, 24) < 0.5 ? 0 : Math.PI / 2);
 			const half: Yard['half'] = kind === 'house' ? [5.6, 3.8] : kind === 'barn' ? [9, 5] : [4, 2];
-			yards.push({ kind, x, y: hills(x, z), z, turn, half });
+			yards.push({ kind, x, y: road.land(x, z), z, turn, half });
 		}
 	}
 	for (let u = 0; u < TILE / CELL; u++)
@@ -323,21 +333,22 @@ export function plot(road: Road, i: number, j: number): Plot {
 			const z = back + (v + hash(a, b, 31)) * CELL;
 			const at = road.find(x, z);
 			const far = Math.abs(at.d);
-			if (far > 135 || at.s < -40) continue;
+			if (far > 135 || at.s < road.grows || road.bare(x, z)) continue;
 			// Behind a lake, there are woods to look at.
 			const deep = far > 95;
 			if (deep && shore(road, at) > 4) continue;
 			if (yards.some((yard) => Math.hypot(yard.x - x, yard.z - z) < yard.half[0] + 5)) continue;
 			const chosen = grows(road, a, b, x, z, far, at);
+			const near = road.deck(at.s, at.d, x, z).out + HALF;
 			if (!chosen) continue;
 			const [kind, form, low = 0.8, high = 1.15] = chosen;
 			const soft = !FORMS[kind][form];
-			if (far < (soft ? 6.2 : 8.5) || pocket(road, at.s, far * Math.sign(at.d)) > 0) continue;
+			if (near < (soft ? 6.2 : 8.5) || pocket(road, at.s, far * Math.sign(at.d)) > 0) continue;
 			// Room for whoever stops in a lay-by.
 			if (!soft && far < 11 && pocket(road, at.s, 6 * Math.sign(at.d)) > 0) continue;
 			if (far > 45 && !soft && hash(a, b, 33) < 0.35) continue;
 			const size =
-				mix(low, high, hash(a, b, 35)) * (far < 11 && !soft && kind !== 'rock' ? 0.8 : 1);
+				mix(low, high, hash(a, b, 35)) * (near < 11 && !soft && kind !== 'rock' ? 0.8 : 1);
 			trees.push({
 				kind,
 				form,

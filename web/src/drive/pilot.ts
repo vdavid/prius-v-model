@@ -2,8 +2,9 @@
 import type { Input } from './driving';
 import type { Game } from './game';
 import { clamp } from './random';
-import { HALF, LANE } from './road';
+import { HALF } from './road';
 import { REAL } from './real';
+import { LANES, RAMPS } from './route';
 import { cover, gripOf } from './surface';
 
 export class Pilot {
@@ -13,14 +14,16 @@ export class Pilot {
 	constructor(readonly most = 78) {}
 
 	/** How fast the bends ahead allow, and what the worst of its wheels will hold on the way, in m/s². */
-	#look({ road, s, d }: Game) {
+	#look({ road, route, s, d }: Game) {
 		let [goal, least] = [Infinity, Infinity];
 		for (let ahead = 0; ahead < 150; ahead += 6) {
 			const grip =
-				9.81 *
-				Math.min(...[-1, 1].map((side) => gripOf(cover(road.seed, s + ahead, d + side * 0.8))));
+				9.81 * Math.min(...[-1, 1].map((side) => gripOf(cover(road, s + ahead, d + side * 0.8))));
 			const tight = Math.sqrt((grip * 0.34) / Math.max(Math.abs(road.at(s + ahead).curve), 1e-5));
 			goal = Math.min(goal, Math.sqrt(tight * tight + 2 * 1.4 * ahead));
+			// Before a lower limit it lets go early, as one does to save petrol.
+			if (route)
+				goal = Math.min(goal, Math.sqrt((route.limit(s + ahead) / 3.6) ** 2 + 2 * 0.9 * ahead));
 			if (ahead < 100) least = Math.min(least, grip);
 		}
 		return { at: s, goal, least };
@@ -28,21 +31,27 @@ export class Pilot {
 	drive(game: Game): Input {
 		const { car, road, s, things } = game;
 		const front = s + REAL.wheelbase + 1;
-		let lane = -LANE;
+		const { route } = game;
+		const side = road.lane(s);
+		let lane = -side;
 		if (Math.abs(s - this.#looked.at) > 1) this.#looked = this.#look(game);
 		const { least } = this.#looked;
 		let goal = Math.min(this.most / 3.6, this.#looked.goal);
 		const slows = clamp(least * 0.5, 1, 3);
 		const stopFor = (gap: number, speed = 0, near = 7) =>
 			(goal = Math.min(goal, Math.max(speed, 0) + Math.sqrt(2 * slows * Math.max(gap - near, 0))));
+		const down = route ? s - route.motorway.from : 0;
+		const joins = down > RAMPS.down && down < RAMPS.moved;
 		// What stands or crawls in the right lane.
 		const slow = things.filter(
 			(one) =>
 				one.kind !== 'elk' &&
 				!one.blue &&
 				one.wish >= 0 &&
-				one.d < 0.5 &&
-				one.d > -HALF - 1 &&
+				(one.main || road.half(s) > 5
+					? !one.below &&
+						(Math.abs(one.d - game.d) < 2.3 || (joins && Math.abs(one.d + LANES[1]) < 1))
+					: one.d < 0.5 && one.d > -HALF - 1) &&
 				one.s > s - 10
 		);
 		const next = slow.filter(
@@ -54,15 +63,42 @@ export class Pilot {
 			const needs = (far - s) / Math.max(car.speed - 9, 5);
 			// On its way already, it doesn't change its mind for somebody far away.
 			const room = needs * (car.speed + 26) * (this.#out ? 0.7 : 1) + (this.#out ? 0 : 25);
-			const free = things.every((one) => one.wish >= 0 || one.s < s - 3 || one.s - s > room);
+			// On the motorway, one stays behind.
+			const passes = !route || route.section(s).kind === 'country';
+			const free =
+				passes && things.every((one) => one.wish >= 0 || one.s < s - 3 || one.s - s > room);
 			// Once beside it, there's no way back.
 			if (free || (this.#out && gap < 9)) this.#out = true;
 			else if (gap >= 9) this.#out = false;
 			if (this.#out) {
-				lane = LANE - 0.15;
+				lane = side - 0.15;
 				goal = Math.min(goal, 62 / 3.6);
-			} else stopFor(gap, Math.min(...next.map((one) => one.speed)), game.d > 0.6 - LANE ? 6 : 17);
+			} else if (joins && gap < 4)
+				goal = Math.min(goal, Math.min(...next.map((one) => one.speed)) - 4);
+			else stopFor(gap, Math.min(...next.map((one) => one.speed)), game.d > 0.6 - side ? 6 : 17);
 		} else this.#out = false;
+		if (route) {
+			const { goal: spot, major } = route;
+			// It parks with its nose where the others have theirs.
+			stopFor(spot.s - s, 0, 0.4);
+			if (Math.abs(s - spot.s) < 9) lane = spot.d;
+			// Out of a side road, it waits until nobody comes.
+			const corner = major.from - 25;
+			if (s < corner + 4 && corner - s < 60) {
+				const busy = things.some(
+					(one) => one.wish < 0 && !one.main && one.s > major.from - 12 && one.s < major.from + 85
+				);
+				if (busy && s < corner) stopFor(corner - s, 0, 1);
+			}
+			// Off to the left, it waits for whoever comes.
+			const leaves = major.to - 3;
+			if (route.leg === 'back' && s < leaves && leaves - s < 60) {
+				const busy = things.some(
+					(one) => one.wish < 0 && one.s > major.to - 10 && one.s < major.to + 80
+				);
+				if (busy) stopFor(leaves - s, 0, 1);
+			}
+		}
 		for (const one of things)
 			if (one.kind === 'elk' && one.s > front - 2 && one.s - front < 190) {
 				const waits = !one.speed && Math.abs(one.d) > HALF + 1;
@@ -78,8 +114,8 @@ export class Pilot {
 		}
 
 		// Toward a point ahead on its line.
-		const look = 6 + car.speed * 0.55;
-		const to = road.place(s + look, lane);
+		const look = (Math.abs(road.at(s + 6).curve) > 1 / 40 ? 3.2 : 6) + car.speed * 0.55;
+		const to = road.place(s + look, lane + road.lane(s) - road.lane(s + look));
 		const angle = Math.atan2(to.x - car.x, to.z - car.z) - car.heading;
 		const turn = (2 * Math.sin(angle)) / look;
 		const limit = Math.min(0.26, 6 / Math.max(car.speed ** 2, 1));

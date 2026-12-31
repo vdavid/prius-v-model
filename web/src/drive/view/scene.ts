@@ -32,6 +32,7 @@ import type { SpikeKind, Tire } from '../punctures';
 import { Pilot } from '../pilot';
 import { clamp, mix, smooth, toward } from '../random';
 import { REAL } from '../real';
+import type { Leg } from '../route';
 import { TUNE } from '../tune';
 import { AirbagsView } from './airbags';
 import { Controls, type Press } from './controls';
@@ -401,12 +402,12 @@ export class DriveScene {
 	trip() {
 		this.#line = this.#line === 'odo' ? 'trip' : 'odo';
 	}
-	/** A new road from its start. */
-	again(seed = Math.floor(Math.random() * 1e9)) {
+	/** A new road from its start: the endless one, or a leg of the route. */
+	again(seed = Math.floor(Math.random() * 1e9), leg?: Leg) {
 		this.#world?.group.removeFromParent();
 		this.#world?.dispose();
 		this.#things?.group.removeFromParent();
-		this.#game = new Game(seed);
+		this.#game = new Game(seed, leg);
 		this.#world = new World(this.#game, this.#forest);
 		this.#things = new Things(this.#game);
 		this.#scene.add(this.#world.group, this.#things.group);

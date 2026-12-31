@@ -59,6 +59,7 @@
 		rock: 'That was a boulder, left by the ice age',
 		house: 'That was somebody’s house',
 		bales: 'That was hay, so at least it was soft',
+		rail: 'That was the railing, and it held',
 		roll: 'That was the wrong way up',
 		stuck: 'That was a lot of snow',
 		flat: 'That was one tire too many'

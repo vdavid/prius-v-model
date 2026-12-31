@@ -519,10 +519,10 @@ describe('the road’s cover', () => {
 	test('has bare tarmac, packed snow, and some ice, and the start is bare', () => {
 		const all = { tarmac: 0, snow: 0, ice: 0 };
 		let many = 0;
-		for (let seed = 1; seed < 5; seed++)
+		for (const road of [1, 2, 3, 4].map((seed) => new Road(seed)))
 			for (let s = 0; s < 6000; s += 3)
 				for (const d of [-2.6, -1.9, -1.1, 0, 1.1, 1.9, 2.6]) {
-					const { snow, ice } = cover(seed, s, d);
+					const { snow, ice } = cover(road, s, d);
 					if (s < TUNE.road.bare - 80) expect(snow + ice).toBe(0);
 					many++;
 					all[ice > 0.5 ? 'ice' : snow > 0.5 ? 'snow' : 'tarmac']++;
@@ -533,7 +533,7 @@ describe('the road’s cover', () => {
 		expect(all.ice / many).toBeLessThan(0.06);
 	});
 	test('beside it, all is snow', () => {
-		expect(cover(1, 100, 4.5)).toEqual({ snow: 1, ice: 0 });
+		expect(cover(new Road(1), 100, 4.5)).toEqual({ snow: 1, ice: 0 });
 		expect(gripOf({ snow: 0, ice: 1 })).toBeLessThan(gripOf({ snow: 1, ice: 0 }));
 	});
 });

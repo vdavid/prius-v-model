@@ -165,7 +165,7 @@ export class Punctures {
 				(one) => !one.wish && one.kind !== 'elk' && at > one.s - 40 && at < one.s + 110
 			);
 			const near = pocketAt(road, Math.floor(at / POCKETS));
-			if (blocked || (near && Math.abs(near.s - at) < 45)) {
+			if (!road.wild(at) || blocked || (near && Math.abs(near.s - at) < 45)) {
 				this.#planned += 45;
 				continue;
 			}
