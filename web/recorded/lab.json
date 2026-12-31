@@ -1,7 +1,7 @@
 {
 	"rain": {
 		"day": "2026-12-31",
-		"inputs": "402e3226b791"
+		"inputs": "d8caebc3d080"
 	},
 	"fluid-engine-coolant": {
 		"day": "2026-12-31",
@@ -17,11 +17,11 @@
 	},
 	"fluid-brake-lines": {
 		"day": "2026-12-31",
-		"inputs": "9cfafa0f631a"
+		"inputs": "9530327bc462"
 	},
 	"fluid-washer-fluid": {
 		"day": "2026-12-31",
-		"inputs": "4485ea593f4d"
+		"inputs": "a98e124dfaf1"
 	},
 	"fluid-intake-air": {
 		"day": "2026-12-31",
