@@ -60,79 +60,129 @@ def fuse_case():
     pillow(g, BLACK, FUSE, around(1), -58, 0, edge=0, foot=5, caps=(True, False))
     g.put(inside_out(pillow(Geo(), BLACK, FUSE, around(3.4), -26, 0, edge=0, caps=(True, False))), I())
     pillow(g, BLACK, FUSE, around(10), -78, -55, edge=0, foot=8, caps=(True, False))
-    for y0, y1, x in ((-116, 104, 30), (-116, 104, -36)):
-        slab(g, BLACK, rect(x - 1, x + 1, y0, y1), 20, FUSE @ I(0, 0, -26), bevel=0.3, both=False)
-    for x0, x1, y in ((-36, 56, 62), (-56, 56, -44), (-36, 30, 20)):
-        slab(g, BLACK, rect(x0, x1, y - 1, y + 1), 20, FUSE @ I(0, 0, -26), bevel=0.3, both=False)
+    # The deck, and a socket around whatever plugs into it: its rim stands around a relay's foot, and its slots take the blades.
+    slab(g, BLACK, around(3), 2, FUSE @ I(0, 0, -26), bevel=0.2, both=False)
+    for x, y, w, h in [spot[1:5] for spot in RELAYS] + [(*plan(247, 606), 16, 31), (*plan(335, 643), 21, 34), (*plan(247, 739), 14, 30), (*plan(289, 768), 13, 13), (*plan(327, 800), 14, 30)]:
+        outer, inner_ = rect(x - w / 2 - 1.4, x + w / 2 + 1.4, y - h / 2 - 1.4, y + h / 2 + 1.4, 1, 2), rect(x - w / 2 - 0.2, x + w / 2 + 0.2, y - h / 2 - 0.2, y + h / 2 + 0.2, 0.6, 2)
+        slab(g, BLACK, outer, 11, FUSE @ I(0, 0, -25), [inner_], 0.3)
+    # Walls between its fields, by the photos: beside both long relays.
+    for (x0, y0), (x1, y1) in ((plan(217, 512), plan(217, 800)), (plan(389, 594), plan(389, 850)), (plan(141, 800), plan(217, 800)), (plan(389, 594), plan(450, 594)), (plan(306, 842), plan(389, 842))):
+        slab(g, BLACK, rect(min(x0, x1) - 0.9, max(x0, x1) + 0.9, min(y0, y1) - 0.9, max(y0, y1) + 0.9), 22, FUSE @ I(0, 0, -25), bevel=0.3, both=False)
+    # The post for the cable from the rear, askew in its corner, and two white plugs beside it.
+    x, y = plan(189, 851)
+    box(one := Geo(), BLACK, -13, 13, -13, 13, -26, -12, 1.2)
+    lathe(one, 'steel-zinc-plated', [(8.4, -12), (8.4, -10.6), (4, -10.4), (4, -2), (3, -1), (0.05, -1)], I(), 24)
+    g.put(one, FUSE @ I(x, y, 0) @ Matrix.Rotation(math.radians(42), 4, 'Z'))
+    D.hexhead(g, FUSE @ I(x, y, -10.4), 12, 6)
+    for px, py, w, h in ((272, 890, 17, 32), (224, 928, 13, 27)):
+        x, y = plan(px, py)
+        D.body(g, 'plastic-white', FUSE, rect(x - w / 2, x + w / 2, y - h / 2, y + h / 2, 1.5, 2), -25, -7, 1, wall=1.4)
+        D.ribs(g, 'plastic-white', FUSE, x - w / 2 + 2, x + w / 2 - 2, y - h / 2 + 3, y + h / 2 - 3, 0.8, 4, 0, -7, 1.2)
     for x, y, way in ((-60, 40, (-1, 0, 0)), (62, -20, (1, 0, 0)), (0, -117, (0, -1, 0))):
         tab(g, BLACK, FUSE @ Vector((x + way[0] * 16, y + way[1] * 16, -44)), FUSE.to_3x3() @ Vector((0, 0, 1)), FUSE.to_3x3() @ -Vector(way), 20, 22, 6, 7, 14)
     return g
 
 
-RELAYS = [(48, 92, 'label-blue'), (48, 70, 'label-blue'), (26, 92, 'label-blue'), (26, 70, 'label-blue'), (-47, 68, 'label-blue')]
-BIG = [(40, -66, 30, 26, 'plastic-gray'), (40, -96, 30, 26, 'plastic-gray'), (8, -98, 24, 22, 'label-red')]
+def plan(px, py):
+    """A place on the catalog's plan of the box (84L536), in its pixels, as (left, to the rear) in the box. Its four walls are the scale. ± 4 mm: it isn't quite to scale."""
+    return -61 + (px - 141) * 0.391, 116 - (py - 506) * 0.459
 
 
-def relays():
+BLUE, ROSE, DARK = 'label-blue', 'wire-brown', 'plastic-gray'
+# Which relay sits where, and how big: name, left, to the rear, width, depth, how far it stands above the box's rim, and color. The plan names them, and three
+# photos of a used box show the same pattern: four blue ones and one at the corner (90987-02027), a brown one (-04004) beside another blue one, and two big gray ones (-02025).
+RELAYS = [(name, *plan(px, py), w, h, up, m) for name, px, py, w, h, up, m in (
+    ('water-pump', 128, 536, 14, 18, 1, BLUE), ('fan-3', 345, 531, 20, 15, 1, BLUE), ('park-lock', 406, 531, 20, 15, 1, BLUE), ('fan-1', 345, 571, 20, 15, 1, BLUE), ('running-light', 406, 571, 20, 15, 1, BLUE),
+    ('fan-2', 325, 905, 14, 20, 1, ROSE), ('horn', 368, 905, 14, 20, 1, BLUE), ('dimmer', 285, 976, 23, 25, 8, DARK), ('ignition', 351, 976, 23, 25, 8, DARK),
+    ('integration-1', 184, 660, 21, 118, 6, DARK), ('integration-2', 419, 721, 19, 112, 0, BLACK))]
+
+
+def relay_(name, x, y, w, h, up, m):
+    """A cube with a foot and its blades. The two long ones join several relays in one case, whose plugs go in from above or below."""
     g = Geo()
-    for x, y, m in RELAYS:
-        box(one := Geo(), m, x - 9.5, x + 9.5, y - 9, y + 9, -24, 4, 1.2, 2)
-        g.put(one, FUSE)
-    for x, y, w, h, m in BIG:
-        box(one := Geo(), m, x - w / 2, x + w / 2, y - h / 2, y + h / 2, -24, 8, 1.6, 2)
-        g.put(one, FUSE)
-    box(one := Geo(), 'plastic-white', -31, -10, -40, 58, -22, 14, 1.5, 2)
-    g.put(one, FUSE)
-    slab(g, 'label-white', rect(-27, -14, -28, 10), 0.3, FUSE @ I(0, 0, 14), bevel=0.05)
-    return g
+    place = FUSE @ I(x, y, -24)
+    high = 24 + up
+    if name.startswith('integration'):
+        first = name.endswith('1')
+        # The first one is cut off at its front corner, the second has four fuses of its own.
+        outline = [(-w / 2, -h / 2), (w / 2 - 4, -h / 2), (w / 2, -h / 2 + 5), (w / 2, h / 2), (-w / 2, h / 2)] if first else rect(-w / 2, w / 2, -h / 2, h / 2, 2, 2)
+        D.body(g, m, place, outline, 2, high, 1.4, 0, 1)
+        D.seam_line(g, m, place, outline, 9)
+        for k in range(9):
+            box(pin := Geo(), 'copper', -5, 5, -h / 2 + 9 + k * (h - 18) / 8 - 0.4, -h / 2 + 9 + k * (h - 18) / 8 + 0.4, -1, 2.4, 0.1)
+            g.put(pin, place)
+        if first:
+            D.ribs(g, m, place, -w / 2 + 2, w / 2 - 2, -h / 2 + 8, h / 2 - 4, 0.9, 7, 0, high - 0.2, 1.4)
+        for k, py in enumerate(() if first else (633, 685, 738, 790)):
+            fuse(g, *plan(423, py), ('label-red', 'label-blue', 'label-red', 'label-yellow')[k], 8)
+        return D.has(g, 'molding')
+    D.body(g, m, place, rect(-w / 2, w / 2, -h / 2, h / 2, 1.4, 2), 3, high, 1.1, 0, 0.8)
+    D.body(g, m, place, rect(-w / 2 + 0.6, w / 2 - 0.6, -h / 2 + 0.6, h / 2 - 0.6, 1, 2), 0, 3.2, 0.3, 0, 0)
+    for a, b in ((-0.28, 0), (0.28, 0), (0, 0.3), (0, -0.3)):
+        box(pin := Geo(), 'copper', a * w - 0.4, a * w + 0.4, b * h - 2, b * h + 2, -5, 0.2, 0.1)
+        g.put(pin, place)
+    for k in (-1, 1):
+        slab(g, 'label-gray', rect(-w * 0.28, w * 0.28, k * 2 - 0.5, k * 2 + 0.5, 0.2, 2), 0.1, place @ I(0, 0, high), bevel=0)
+    return D.has(g, 'molding')
 
 
-def fuse(g, x, y, m):
+def fuse(g, x, y, m, up=0):
     """A small blade fuse: a colored grip with its two blades below."""
-    box(one := Geo(), m, x - 5.4, x + 5.4, y - 1.8, y + 1.8, -14, -6, 0.5)
-    box(one, m, x - 3.4, x + 3.4, y - 1.4, y + 1.4, -20, -13, 0.4)
+    box(one := Geo(), m, x - 5.4, x + 5.4, y - 1.8, y + 1.8, -14 + up, -6 + up, 0.5)
+    box(one, m, x - 3.4, x + 3.4, y - 1.4, y + 1.4, -20 + up, -13 + up, 0.4)
     for s in (-3.8, 3.8):
-        box(one, 'steel-bare', x + s - 1.3, x + s + 1.3, y - 0.4, y + 0.4, -26, -14, 0)
-    g.put(one, FUSE)
+        box(one, 'steel-bare', x + s - 1.3, x + s + 1.3, y - 0.4, y + 0.4, -26 + up, -14 + up, 0)
+    return g.put(one, FUSE)
 
 
 def fuses():
-    """Rows of small fuses, and the bigger links in their see-through housings. Which is which is on the lid of the real one."""
+    """The small blade fuses in their rows, by the plan, and the bigger ones in their housings. Their colors are the usual ones, in an order of ours: the real lid says which is which."""
     g = Geo()
     colors = ['label-red', 'wire-brown', 'label-red', 'label-blue', 'label-red', 'label-yellow', 'wire-brown', 'label-red', 'label-white', 'wire-brown']
-    k = 0
-    for x in (50, 36, 18, 3):
-        for i in range(8):
-            if (x, i) in ((36, 6), (36, 7), (3, 2)):
-                continue
-            fuse(g, x, 12 - 7 * i if x > 30 else 54 - 7 * i, colors[k % len(colors)])
-            k += 1
-    for x, y, w, h, m in ((46, 48, 24, 22, 'label-yellow'), (46, 26, 24, 20, 'label-yellow'), (12, -28, 28, 24, 'lamp-red'), (12, 4, 24, 14, 'lamp-red')):
-        box(one := Geo(), m, x - w / 2, x + w / 2, y - h / 2, y + h / 2, -24, 0, 1.2, 2)
-        g.put(one, FUSE)
+    rows = [(286, 579), (286, 594), (286, 610), (286, 625), (286, 640), (286, 664), (286, 679), (286, 695), (286, 711), (286, 726), (286, 741), (249, 649), (249, 664), (249, 679), (249, 694),
+            (367, 690), (367, 706), (367, 726), (367, 741), (367, 757), (367, 795), (367, 811), (367, 835), (330, 726), (330, 741), (330, 757), (328, 860), (367, 860)]
+    for k, spot in enumerate(rows):
+        fuse(g, *plan(*spot), colors[k % len(colors)])
+    # Two stand the other way.
+    for py in (624, 658):
+        one = fuse(Geo(), 0, 0, 'label-red')
+        x, y = plan(376, py)
+        g.put(one, FUSE @ I(x, y, 0) @ Matrix.Rotation(math.pi / 2, 4, 'Z') @ FUSE.inverted())
+    # A bridge where another version of the car has a fuse (82824).
+    x, y = plan(330, 706)
+    box(one := Geo(), 'plastic-white', x - 5, x + 5, y - 2, y + 2, -22, -9, 0.5)
+    g.put(one, FUSE)
+    # The bigger ones are cubes with a clear window, two in a pair or long ones for thick wires.
+    for px, py, w, h, m in ((247, 591, 15, 14.4, 'label-yellow'), (247, 622, 15, 14.4, 'label-yellow'), (335, 627, 19, 15.6, 'label-yellow'), (335, 661, 19, 15.6, 'label-yellow'), (247, 739, 13, 29, 'label-red'), (289, 768, 12, 12, 'label-red'), (327, 800, 13, 29, 'label-red')):
+        x, y = plan(px, py)
+        D.body(g, m, FUSE, rect(x - w / 2, x + w / 2, y - h / 2, y + h / 2, 1, 2), -24, -3, 1)
+        slab(g, 'lamp-clear', rect(x - w / 2 + 2.4, x + w / 2 - 2.4, y - h / 2 + 2.4, y + h / 2 - 2.4, 1, 2), 0.3, FUSE @ I(0, 0, -3), bevel=0)
+        for s_ in (-1, 1):
+            box(one := Geo(), 'steel-bare', *sorted((x + s_ * (w / 2 - 3), x + s_ * (w / 2 - 4.6))), y - 2.4, y + 2.4, -4, -2.4, 0)
+            g.put(one, FUSE)
     return g
 
 
-JUMP = size((-20, 84), 'measured', 'the red flap at the rear, on the side of the inverter: a photo of a Prius v, ± 10')
+JUMP = size((-12, 100), 'measured', "its screw on the catalog's plan (84L536), and the long red flap beside the four blue relays in a photo of a used box, ± 4")
 
 
 def jump_terminal():
     """The metal tongue for the red clamp of a jump cable, in its red socket."""
     g = Geo()
     x, y = JUMP
-    box(one := Geo(), 'label-red', x - 12, x + 12, y - 17, y + 17, -26, -2, 1.5)
-    box(one, 'copper', x - 7, x + 7, y - 2, y + 12, -4, 14, 1)
+    box(one := Geo(), 'label-red', x - 13, x + 13, y - 7.4, y + 7.4, -24, -2, 1.5)
+    box(one, 'copper', x - 11, x + 1, y - 4, y + 5, -4, 12, 1)
     g.put(one, FUSE)
-    lathe(g, 'steel-zinc-plated', [(5, -2), (5, 3), (3.5, 4)], FUSE @ I(x, y - 9, 0), 6)
+    lathe(g, 'steel-zinc-plated', [(5, -2), (5, 3), (3.5, 4)], FUSE @ I(x + 7, y, 0), 6)
     return g
 
 
 def jump_flap():
     g = Geo()
     x, y = JUMP
-    pillow(g, 'label-red', FUSE, rect(x - 13, x + 13, y - 18, y + 18, 3), -4, 21, edge=3, caps=(False, True))
-    g.put(inside_out(pillow(Geo(), 'label-red', FUSE, rect(x - 11.4, x + 11.4, y - 16.4, y + 16.4, 2), -4, 19, edge=2, caps=(False, True))), I())
-    lathe(g, 'label-red', [(0.01, -13), (2.6, -13), (2.6, 13), (0.01, 13)], FUSE @ toward((x, y + 18, -3), (1, 0, 0)), 12)
+    pillow(g, 'label-red', FUSE, rect(x - 14, x + 14, y - 8.4, y + 8.4, 3), -4, 18, edge=3, caps=(False, True))
+    g.put(inside_out(pillow(Geo(), 'label-red', FUSE, rect(x - 12.4, x + 12.4, y - 6.8, y + 6.8, 2), -4, 16, edge=2, caps=(False, True))), I())
+    lathe(g, 'label-red', [(0.01, -13), (2.6, -13), (2.6, 13), (0.01, 13)], FUSE @ toward((x, y + 8.4, -3), (1, 0, 0)), 12)
     return g
 
 
@@ -531,10 +581,11 @@ def build():
     node(root)
     part('fuse-box', root, FUSE_AT, fuse_case(), out=[0.12, 0, 0])
     part('fuse-box-lid', root, FUSE_AT, fuse_lid(), out=[0.12, 0.22, 0.03])
-    part('fuse-box-relays', 'fuse-box', FUSE_AT, relays(), out=[0, 0.08, 0.01])
+    for one in RELAYS:
+        part(f'fuse-box-relay-{one[0]}', 'fuse-box', FUSE @ Vector((one[1], one[2], -10)), relay_(*one), out=[0, 0.08, 0.01])
     part('fuse-box-fuses', 'fuse-box', FUSE_AT, fuses(), out=[0, 0.05, 0.01])
     part('jump-terminal', 'fuse-box', FUSE @ Vector((*JUMP, 0)), jump_terminal())
-    part('jump-terminal-flap', 'fuse-box', FUSE @ Vector((JUMP[0], JUMP[1] + 18, -3)), jump_flap(), moves=True)
+    part('jump-terminal-flap', 'fuse-box', FUSE @ Vector((JUMP[0], JUMP[1] + 8.4, -3)), jump_flap(), moves=True)
     up = FUSE.to_3x3() @ Vector((0, 0, 1))
     bolts('fuse-box-bolt', root, [FUSE @ Vector((x, y, -37.6)) for x, y in ((-76, 40), (78, -20), (0, -133))], up, 'bolt-9155180616', way=[0.12, 0.08, 0])
     part('engine-computer', root, COMPUTER_AT.translation, computer(), out=[0.03, 0.16, 0])

@@ -264,7 +264,7 @@ def link_block(at, face, wide, long, high, studs, mat=BLACK, cover=None, links=0
 def fuse_puller():
     """The small white tweezers for pulling fuses."""
     g = Geo()
-    here = facing((569, 810, 1659), 'up')
+    here = facing((688, 786, 1668), 'up')
     for s in (-1, 1):
         box(arm := Geo(), WHITE, *sorted((s * 1.6, s * 3.4)), -4, 4, 0, 26, 0.5)
         box(arm, WHITE, *sorted((s * 1.0, s * 3.4)), -4, 4, 0, 3, 0.4)
@@ -309,7 +309,7 @@ def build():
         part('fuse-box-main-link', 'fuse-box-link-block', (BIG_FUSES[0], BIG_FUSES[1] + 28, BIG_FUSES[2] - 5), main_link(), out=[-0.06, 0.03, 0])
         part('fuse-box-link-block-small', root, (635, 742, 1500), link_block((635, 726, 1500), 'up', 42, 44, 20, [(0, 10)], links=1), out=[0, -0.06, 0])
         part('fuse-box-relay-block', root, (659, 757, 1713), relay_block((659, 742, 1713)), out=[0.04, 0, 0.06])
-        part('fuse-puller', root, (569, 824, 1659), fuse_puller(), out=[0.02, 0.06, 0])
+        part('fuse-puller', root, (688, 800, 1668), fuse_puller(), out=[0.02, 0.06, 0])
 
 
 BIG_FUSES = (550, 634, 1578)  # below the engine computer, whose place three photos give. A guess: where the bay has room

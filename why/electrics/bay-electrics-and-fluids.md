@@ -8,7 +8,10 @@ What's switched and protected in the engine bay. The brake booster and the washe
 
 - `fuse-box`: all fuses in one dry place that a hand can reach. (likely)
 - `fuse-box-lid`: keeps water out, and has the map of the fuses inside. (likely)
-- `fuse-box-relay`: a small current switches a big one, so the switches in the cabin can be small. (likely)
+- `fuse-box-relay-water-pump`, `fuse-box-relay-park-lock`, `fuse-box-relay-running-light`, `fuse-box-relay-horn`, `fuse-box-relay-dimmer`, `fuse-box-relay-ignition`: a small current switches a big one, so the switches in the cabin can be small. (likely)
+- `fuse-box-relay-fan-1`, `fuse-box-relay-fan-2`, `fuse-box-relay-fan-3`: three of them for two fans: they put the fans behind each other for half speed, or beside each other for full. (likely)
+  - **One has another color**: it can switch over between two ways, where the others only switch on. (likely; in the model)
+- `fuse-box-relay-integration-1`, `fuse-box-relay-integration-2`: several relays in one case with one set of plugs save room and wires. (likely)
 - `fuse-box-fuse`: a thin wire that burns through first, before the harness does. (likely)
 - `jump-terminal`: a place for a jump start, since the battery itself is in the rear. (likely)
   - **Compared, usual for hybrids**: In most cars one clamps the cables onto the battery itself. A separate post is usual where the battery is in the rear. (likely)

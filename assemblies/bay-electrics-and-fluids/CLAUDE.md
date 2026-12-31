@@ -3,7 +3,8 @@
 What else one opens, tops up, or hears: fuse box with the jump terminal, engine computer, brake fluid tank with the booster unit, washer tank with both pumps, and both horns. `blender/make.sh bay-electrics-and-fluids` builds it (377 KB, 58,000 triangles).
 
 - **`FUSE` in `build.py`** is the fuse box's own frame. It leans forward by 11 degrees.
-- **The jump terminal** is under the red flap at the fuse box's rear, on the side of the inverter. Two photos of a Prius v show it there.
+- **What sits where in the fuse box** is off the catalog's plan of it (84L536), by `plan(px, py)`, which turns the plan's pixels into places between the box's four walls. The three photos of a used box show the same pattern of blue, brown, and gray relays, and the relays' numbers explain the colors: -02027 is blue, -04004 brown, -02025 gray. ± 4 mm. **No photo shows the two long blocks** (82641, 82641C): in the used box their plugs hang loose.
+- **The jump terminal** is under the long red flap at the fuse box's rear, beside the four blue relays.
 - **Fluids are nodes of their own** (`brake-fluid`, `washer-fluid`), inside tanks that one can see through.
 - **What moves**: the jump terminal's flap, both caps, and the rod from the brake pedal.
 

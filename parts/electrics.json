@@ -1494,46 +1494,233 @@
           "removal": {"out": [0, 0.12, 0.02], "how": "Press the catches in front and at the rear, and lift it off.", "source": "engine-bay-photos"}
         },
         {
-          "id": "fuse-box-relay",
-          "name": "Relays in the fuse box",
+          "id": "fuse-box-relay-water-pump",
+          "name": "Relay of the engine’s water pump",
           "kind": "sealed-units",
-          "parent": "switches-and-computers",
-          "quantity": {"value": 1, "source": "engine-bay-photos"},
+          "parent": "fuse-box",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "catalog_groups": ["82641", "82641C", "85924", "85926", "85927", "85927A", "85927B", "16100P", "82642D", "89530H", "86530"],
-          "place": {"basis": "unknown"},
+          "part_number": {"value": "90987-02027", "source": "catalog"},
+          "catalog_groups": ["16100P"],
+          "place": {
+            "basis": "drawing",
+            "why": "The catalog's plan of the box (84L536) numbers each place, and photos of a used box show the same pattern: assemblies/bay-electrics-and-fluids/CLAUDE.md"
+          },
           "accuracy": "rough",
-          "nodes": ["fuse-box-relays"],
-          "missing": [
-            "All are one node. Which is which, and their numbers: 90987-02025, -02027, -04004, and 82641-47160",
-            "Which cube is which: the drawing’s plan of the box names them, and four of the five blue ones are the same relay, 90987-02027"
-          ]
+          "nodes": ["fuse-box-relay-water-pump"],
+          "removal": {"after": ["fuse-box-lid"], "out": [0, 0.06, 0.01], "how": "Pull it straight up.", "source": "engine-bay-photos"},
+          "missing": ["Its size within 2 mm: as usual for its kind"]
+        },
+        {
+          "id": "fuse-box-relay-fan-1",
+          "name": "Relay of the radiator fans",
+          "kind": "sealed-units",
+          "parent": "fuse-box",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90987-02027", "source": "catalog"},
+          "catalog_groups": ["85927"],
+          "place": {
+            "basis": "drawing",
+            "why": "The catalog's plan of the box (84L536) numbers each place, and photos of a used box show the same pattern: assemblies/bay-electrics-and-fluids/CLAUDE.md"
+          },
+          "accuracy": "rough",
+          "nodes": ["fuse-box-relay-fan-1"],
+          "removal": {"after": ["fuse-box-lid"], "out": [0, 0.06, 0.01], "how": "Pull it straight up.", "source": "engine-bay-photos"},
+          "missing": ["Its size within 2 mm: as usual for its kind"]
+        },
+        {
+          "id": "fuse-box-relay-fan-3",
+          "name": "Third relay of the radiator fans",
+          "kind": "sealed-units",
+          "parent": "fuse-box",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90987-02027", "source": "catalog"},
+          "catalog_groups": ["85927B"],
+          "place": {
+            "basis": "drawing",
+            "why": "The catalog's plan of the box (84L536) numbers each place, and photos of a used box show the same pattern: assemblies/bay-electrics-and-fluids/CLAUDE.md"
+          },
+          "accuracy": "rough",
+          "nodes": ["fuse-box-relay-fan-3"],
+          "removal": {"after": ["fuse-box-lid"], "out": [0, 0.06, 0.01], "how": "Pull it straight up.", "source": "engine-bay-photos"},
+          "missing": ["Its size within 2 mm: as usual for its kind"]
+        },
+        {
+          "id": "fuse-box-relay-fan-2",
+          "name": "Second relay of the radiator fans",
+          "kind": "sealed-units",
+          "parent": "fuse-box",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90987-04004", "source": "catalog"},
+          "catalog_groups": ["85927A"],
+          "place": {
+            "basis": "drawing",
+            "why": "The catalog's plan of the box (84L536) numbers each place, and photos of a used box show the same pattern: assemblies/bay-electrics-and-fluids/CLAUDE.md"
+          },
+          "accuracy": "rough",
+          "nodes": ["fuse-box-relay-fan-2"],
+          "removal": {"after": ["fuse-box-lid"], "out": [0, 0.06, 0.01], "how": "Pull it straight up.", "source": "engine-bay-photos"},
+          "missing": ["Its size within 2 mm: as usual for its kind"]
+        },
+        {
+          "id": "fuse-box-relay-park-lock",
+          "name": "Relay of the parking lock",
+          "kind": "sealed-units",
+          "parent": "fuse-box",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90987-02027", "source": "catalog"},
+          "catalog_groups": ["89530H"],
+          "place": {
+            "basis": "drawing",
+            "why": "The catalog's plan of the box (84L536) numbers each place, and photos of a used box show the same pattern: assemblies/bay-electrics-and-fluids/CLAUDE.md"
+          },
+          "accuracy": "rough",
+          "nodes": ["fuse-box-relay-park-lock"],
+          "removal": {"after": ["fuse-box-lid"], "out": [0, 0.06, 0.01], "how": "Pull it straight up.", "source": "engine-bay-photos"},
+          "missing": ["Its size within 2 mm: as usual for its kind"]
+        },
+        {
+          "id": "fuse-box-relay-running-light",
+          "name": "Relay of the daytime running lights",
+          "kind": "sealed-units",
+          "parent": "fuse-box",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90987-02027", "source": "catalog"},
+          "catalog_groups": ["82642D"],
+          "place": {
+            "basis": "drawing",
+            "why": "The catalog's plan of the box (84L536) numbers each place, and photos of a used box show the same pattern: assemblies/bay-electrics-and-fluids/CLAUDE.md"
+          },
+          "accuracy": "rough",
+          "nodes": ["fuse-box-relay-running-light"],
+          "removal": {"after": ["fuse-box-lid"], "out": [0, 0.06, 0.01], "how": "Pull it straight up.", "source": "engine-bay-photos"},
+          "missing": ["Its size within 2 mm: as usual for its kind"]
+        },
+        {
+          "id": "fuse-box-relay-horn",
+          "name": "Relay of the horns",
+          "kind": "sealed-units",
+          "parent": "fuse-box",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90987-02027", "source": "catalog"},
+          "catalog_groups": ["86530"],
+          "place": {
+            "basis": "drawing",
+            "why": "The catalog's plan of the box (84L536) numbers each place, and photos of a used box show the same pattern: assemblies/bay-electrics-and-fluids/CLAUDE.md"
+          },
+          "accuracy": "rough",
+          "nodes": ["fuse-box-relay-horn"],
+          "removal": {"after": ["fuse-box-lid"], "out": [0, 0.06, 0.01], "how": "Pull it straight up.", "source": "engine-bay-photos"},
+          "missing": ["Its size within 2 mm: as usual for its kind"]
+        },
+        {
+          "id": "fuse-box-relay-dimmer",
+          "name": "Relay of the headlamps’ high beam",
+          "kind": "sealed-units",
+          "parent": "fuse-box",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90987-02025", "source": "catalog"},
+          "catalog_groups": ["85926"],
+          "place": {
+            "basis": "drawing",
+            "why": "The catalog's plan of the box (84L536) numbers each place, and photos of a used box show the same pattern: assemblies/bay-electrics-and-fluids/CLAUDE.md"
+          },
+          "accuracy": "rough",
+          "nodes": ["fuse-box-relay-dimmer"],
+          "removal": {"after": ["fuse-box-lid"], "out": [0, 0.06, 0.01], "how": "Pull it straight up.", "source": "engine-bay-photos"},
+          "missing": ["Its size within 2 mm: as usual for its kind"]
+        },
+        {
+          "id": "fuse-box-relay-ignition",
+          "name": "Relay that switches the car on",
+          "kind": "sealed-units",
+          "parent": "fuse-box",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "90987-02025", "source": "catalog"},
+          "catalog_groups": ["85924"],
+          "place": {
+            "basis": "drawing",
+            "why": "The catalog's plan of the box (84L536) numbers each place, and photos of a used box show the same pattern: assemblies/bay-electrics-and-fluids/CLAUDE.md"
+          },
+          "accuracy": "rough",
+          "nodes": ["fuse-box-relay-ignition"],
+          "removal": {"after": ["fuse-box-lid"], "out": [0, 0.06, 0.01], "how": "Pull it straight up.", "source": "engine-bay-photos"},
+          "missing": ["Its size within 2 mm: as usual for its kind"]
+        },
+        {
+          "id": "fuse-box-relay-integration-1",
+          "name": "First long relay block, with several relays in one case",
+          "kind": "sealed-units",
+          "parent": "fuse-box",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["82641"],
+          "place": {
+            "basis": "drawing",
+            "why": "The catalog's plan of the box (84L536) numbers each place, and photos of a used box show the same pattern: assemblies/bay-electrics-and-fluids/CLAUDE.md"
+          },
+          "accuracy": "rough",
+          "nodes": ["fuse-box-relay-integration-1"],
+          "removal": {"after": ["fuse-box-lid"], "out": [0, 0.06, 0.01], "how": "Pull it straight up.", "source": "engine-bay-photos"},
+          "missing": ["No photo: its case and color are by eye, its outline is off the plan, ± 4", "Whether it's 82641-47150 or -47160, for cold countries"]
+        },
+        {
+          "id": "fuse-box-relay-integration-2",
+          "name": "Second long relay block, with four fuses in it",
+          "kind": "sealed-units",
+          "parent": "fuse-box",
+          "quantity": {"value": 1, "source": "catalog-drawings"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "part_number": {"value": "82641-71010", "source": "catalog"},
+          "catalog_groups": ["82641C"],
+          "place": {
+            "basis": "drawing",
+            "why": "The catalog's plan of the box (84L536) numbers each place, and photos of a used box show the same pattern: assemblies/bay-electrics-and-fluids/CLAUDE.md"
+          },
+          "accuracy": "rough",
+          "nodes": ["fuse-box-relay-integration-2"],
+          "removal": {"after": ["fuse-box-lid"], "out": [0, 0.06, 0.01], "how": "Pull it straight up.", "source": "engine-bay-photos"},
+          "missing": ["No photo: its case and color are by eye, its outline is off the plan, ± 4"]
         },
         {
           "id": "fuse-box-fuse",
           "name": "Fuses in the fuse box",
           "kind": "wires-and-connectors",
-          "parent": "switches-and-computers",
+          "parent": "fuse-box",
           "quantity": {"value": 1, "source": "engine-bay-photos"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["82600E", "82210P"],
-          "place": {"basis": "unknown"},
+          "place": {
+            "basis": "drawing",
+            "why": "The catalog's plan of the box (84L536) numbers each place, and photos of a used box show the same pattern: assemblies/bay-electrics-and-fluids/CLAUDE.md"
+          },
           "accuracy": "rough",
           "nodes": ["fuse-box-fuses"],
-          "missing": ["All are one node. Their order and colors are only typical ones: read the lid of the real one"]
+          "missing": ["All are one node. Their colors are the usual ones, in an order of ours: read the lid of the real one"]
         },
         {
           "id": "jump-terminal",
           "name": "Jump start terminal in the fuse box",
           "kind": "wires-and-connectors",
-          "parent": "switches-and-computers",
+          "parent": "fuse-box",
           "quantity": {"value": 1, "source": "engine-bay-photos"},
           "applies": {"value": "yes", "source": "engine-bay-photos", "why": "A video on a Prius v shows it in the same fuse box"},
-          "place": {"basis": "photo", "why": "assemblies/bay-electrics-and-fluids/CLAUDE.md"},
+          "place": {
+            "basis": "drawing",
+            "why": "The catalog's plan of the box (84L536) numbers each place, and photos of a used box show the same pattern: assemblies/bay-electrics-and-fluids/CLAUDE.md"
+          },
           "accuracy": "rough",
           "nodes": ["jump-terminal"],
           "facts": {"use": {"value": "Plus of a charger or of another car’s 12 V battery", "source": "reasoning"}},
-          "missing": ["Its place in the box: ± 10 mm"]
+          "missing": ["Its place in the box: ± 4 mm"]
         },
         {
           "id": "jump-terminal-flap",
@@ -1944,7 +2131,10 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82616-58010", "source": "catalog"},
           "catalog_groups": ["82616"],
-          "place": {"basis": "unknown"},
+          "place": {
+            "basis": "drawing",
+            "why": "The catalog's plan of the box (84L536) numbers each place, and photos of a used box show the same pattern: assemblies/bay-electrics-and-fluids/CLAUDE.md"
+          },
           "accuracy": "rough",
           "nodes": ["fuse-puller"],
           "missing": ["No photo of this number: drawn as its kind looks"]

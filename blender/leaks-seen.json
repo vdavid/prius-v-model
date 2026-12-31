@@ -58,7 +58,7 @@
 	"brake-fluid": {
 		"settings": "14d5fc283c9ac79d",
 		"models": {
-			"assemblies/bay-electrics-and-fluids/bay-electrics-and-fluids.glb": "81dbb5ae1846a46a",
+			"assemblies/bay-electrics-and-fluids/bay-electrics-and-fluids.glb": "811179722eaf1732",
 			"assemblies/brake-lines/brake-lines.glb": "c4f1d88eb0aef092"
 		},
 		"wrong": []
@@ -66,7 +66,7 @@
 	"brake-lines": {
 		"settings": "aee88b3313b833e4",
 		"models": {
-			"assemblies/bay-electrics-and-fluids/bay-electrics-and-fluids.glb": "81dbb5ae1846a46a",
+			"assemblies/bay-electrics-and-fluids/bay-electrics-and-fluids.glb": "811179722eaf1732",
 			"assemblies/brake-lines/brake-lines.glb": "c4f1d88eb0aef092",
 			"assemblies/brakes-and-wheels/brakes-and-wheels.glb": "28430f09c7b4472b"
 		},
@@ -75,7 +75,7 @@
 	"washer-fluid": {
 		"settings": "c03f20c1b8c24117",
 		"models": {
-			"assemblies/bay-electrics-and-fluids/bay-electrics-and-fluids.glb": "81dbb5ae1846a46a"
+			"assemblies/bay-electrics-and-fluids/bay-electrics-and-fluids.glb": "811179722eaf1732"
 		},
 		"wrong": []
 	},

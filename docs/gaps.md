@@ -48,7 +48,6 @@ By how visible it is, whether it's wrong or only plain, and whether something el
 
 ## Under the hood
 
-- **fuse-box-relay** · lump · blocks for eleven names, all in one piece of the model, without their sockets. Seen: hood, with the lid off. From: 84L536, fusebox-a-1 to -3. Effort: medium
 - **high-voltage-cable-floor** · loose · meets the other half 11 mm too deep, where 4 are meant. Seen: hood. From: 827441C. Effort: small
 - **brake-booster** · lump · a few boxes and cylinders. The real one is a valve block with a computer, a dozen ports, and a pressure tank. Seen: hood. From: 477492D, bay-electrics-and-fluids/booster-a-1 to -4. Effort: medium
 - **brake-tank-bracket** · shape · a thin bent strip. The real one is a wide pressed plate with two feet. Seen: hood. From: 477492D. Effort: small
