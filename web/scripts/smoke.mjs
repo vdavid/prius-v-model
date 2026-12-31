@@ -104,9 +104,14 @@ async function course(page, name) {
 		// A phone's page is too long for a picture in its own sharpness.
 		scale: 'css'
 	});
-	const links = await page
-		.locator(lessons)
-		.evaluateAll((all) => all.map(({ pathname }) => pathname));
+	const links = [];
+	for (const at of ['/course', '/hu/course']) {
+		await page.goto(site + at);
+		await page.waitForSelector(lessons);
+		links.push(
+			...(await page.locator(lessons).evaluateAll((all) => all.map(({ pathname }) => pathname)))
+		);
+	}
 	for (const path of new Set(links)) {
 		await page.goto(`${site}${path}`);
 		await page.waitForSelector('main h1');
