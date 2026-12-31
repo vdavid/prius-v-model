@@ -438,11 +438,16 @@ export class Car {
 			if (nth !== undefined) this.#batches.want(nth, wanted);
 			else mesh!.visible = wanted && !(this.#through && SKIN.has(layer) && !this.#only);
 		}
-		if (this.#lit) this.mark(this.#lit);
+		if (this.#lit) this.light(this.#lit);
 	}
 
+	/** Lights a part up, by its id. */
+	mark(id: string | undefined) {
+		const of = this.#pieces.filter(({ part }) => id && this.#parts[part]?.id === id);
+		this.light(of.length ? new Set(of.map(({ node }) => node.name)) : undefined);
+	}
 	/** Lights pieces up, by their nodes' names. */
-	mark(names: ReadonlySet<string> | undefined) {
+	light(names: ReadonlySet<string> | undefined) {
 		this.#lit = names;
 		const plain = new Color(1, 1, 1);
 		const lit = new Color(1.3, 1.16, 1.62);

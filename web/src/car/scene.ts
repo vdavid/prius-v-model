@@ -426,7 +426,7 @@ export class CarScene {
 		this.invalidate();
 	}
 	mark(which: Which | undefined) {
-		this.#car?.mark(which?.nodes);
+		this.#car?.light(which?.nodes);
 		this.invalidate();
 	}
 	has({ nodes }: Which) {
