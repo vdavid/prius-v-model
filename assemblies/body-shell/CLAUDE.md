@@ -3,6 +3,7 @@
 One piece, as David decided, since welded sheets never come apart (149 in the catalog, which `parts status` counts as this one): frames of the door and tailgate openings, sills, floor, wheel houses, sides of the engine bay, and roof bars. `blender/make.sh body-shell`.
 
 - **The wheel houses start at the arches' rolled edges**, so nobody looks past them, and leave room for the front tires at full lock. Above the front wheel they end at the strut tower.
+- **`arch-rear-a` runs from the top to the rear, and `arch-rear-b` from the top to the front**, so one of them has to be turned around before they're joined. Joined as they are, the liner's edge got pleats of 40 mm.
 - **The openings follow the panels' own lines** ([shape.py](../body/shape.py)), so they fit the doors. All else is plain and by eye.
 - The strut towers stand around the springs of the suspension's model, with room for how these bow at full lock. Only 3 mm are left to the engine's computer, 1 to the brake fluid's tank.
 - **[pans.py](pans.py) has the floors, the step between them, and the wall to the engine**, each one pressed sheet over a plane: a height as a function, bends as lines, beads, and holes. Heights are guesses: front floor at y 254.5 with a tunnel (337 under the hybrid battery, 400 and more in front of it), 440 over the tank and rear axle, 467 over the springs, 372 under the third row, 340 under the load floor's tray (keep it at 348 or lower for |x| < 262).

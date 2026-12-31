@@ -73,8 +73,7 @@ By how visible it is, whether it's wrong or only plain, and whether something el
 
 ## Wheels, steering, and below
 
-- **front-wheel-liner** · shape · a smooth arch with a step. The real one is a deep shell with ribs, a splash wall toward the bay, and about 20 clips. Seen: outside. From: 537208B. Effort: medium
-- **rear-wheel-liner** · shape · the same, with a few ribs. Seen: outside. From: 614237F. Effort: medium
+- **the rear wheels' houses** · shape · pushed all the way up, a rear tire needs 407 mm around the wheel's middle, and liner and steel house have 374. Raising them moves the quarter's inner sheet and a harness. Seen: apart. Breaks: a full bump goes through the liner. From: the suspension's motion, `assemblies/body-shell/build.py`. Effort: medium
 - **rear-wheel-deflector** · shape · a flat plate with an edge instead of a shaped flap. Seen: below. From: 760937B. Effort: small
 - **steering-column-housing** · lump · tubes, a plate, and a gear shape. Its casting, tilt bracket, and computer cable are missing. Seen: apart. From: 455783, 455784, steering-and-suspension/column-1 to -6. Effort: medium
 - **steering-column hole cover (45025D) and its pad (45259A)** · missing · the big rubber boot where the shaft goes through the front wall. Seen: cabin, down at the pedals. Breaks: the front wall has an open hole there for water and noise. From: 455783. Effort: small

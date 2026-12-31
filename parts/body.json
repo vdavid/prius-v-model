@@ -62,9 +62,9 @@
           "part_number": {"value": "65637-47040", "source": "catalog"},
           "catalog_groups": ["65637", "65638"],
           "nodes": ["rear-wheel-liner-left", "rear-wheel-liner-right"],
-          "place": {"basis": "room"},
+          "place": {"basis": "drawing", "why": "Inside of the steel wheel house, as in 614237F: assemblies/outside-fittings/liners.py"},
           "accuracy": "rough",
-          "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
+          "missing": ["Where each rib is: the drawing 614237F shows it small, and there's no photo", "What it's made of: molded plastic or felt"]
         },
         {
           "id": "pillar-foot-bracket",
@@ -205,6 +205,31 @@
           "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
+        },
+        {
+          "id": "rear-wheel-liner-clip",
+          "name": "Clip of the rear liner",
+          "kind": "clips-and-clamps",
+          "parent": "body-shell",
+          "quantity": {"value": 10, "source": "catalog-drawings", "why": "4, 4, and two single ones in 614237F, for one side or both: taken as both"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The drawing 614237F has it for this version"},
+          "part_number": {"value": "90467-06206-C0", "source": "catalog"},
+          "catalog_groups": [],
+          "nodes": [
+            "rear-wheel-liner-clip-1",
+            "rear-wheel-liner-clip-2",
+            "rear-wheel-liner-clip-3",
+            "rear-wheel-liner-clip-4",
+            "rear-wheel-liner-clip-5",
+            "rear-wheel-liner-clip-6",
+            "rear-wheel-liner-clip-7",
+            "rear-wheel-liner-clip-8",
+            "rear-wheel-liner-clip-9",
+            "rear-wheel-liner-clip-10"
+          ],
+          "place": {"basis": "drawing", "why": "614237F shows them around the liner. ± 60"},
+          "accuracy": "rough",
+          "missing": ["Its size, by eye"]
         }
       ]
     },
@@ -932,16 +957,22 @@
           "part_number": {"value": "53875-47061", "source": "catalog"},
           "catalog_groups": ["53875A", "53876A"],
           "nodes": ["front-wheel-liner-left", "front-wheel-liner-right"],
-          "place": {"basis": "room"},
+          "place": {
+            "basis": "drawing",
+            "why": "From the arch's rolled edge inward, as in 537208B, around the tire at full lock and full bump: assemblies/outside-fittings/liners.py"
+          },
           "accuracy": "rough",
-          "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
+          "missing": [
+            "Where each rib is, ± 40 mm along the arch: the drawing 537208B shows them from three sides, and photos are of the 2010 Prius' liner",
+            "How deep they are, by eye"
+          ]
         },
         {
           "id": "front-wheel-liner-screw",
           "name": "Screw of the front liner",
           "kind": "fasteners",
           "parent": "hood-and-fenders",
-          "quantity": {"value": 6, "source": "catalog-drawings", "why": "By eye: the drawing doesn’t say how many"},
+          "quantity": {"value": 10, "source": "catalog-drawings", "why": "Five kinds on each side in 537208B"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "90159-60488", "source": "catalog"},
           "catalog_groups": ["53875P"],
@@ -951,11 +982,15 @@
             "front-wheel-liner-screw-3",
             "front-wheel-liner-screw-4",
             "front-wheel-liner-screw-5",
-            "front-wheel-liner-screw-6"
+            "front-wheel-liner-screw-6",
+            "front-wheel-liner-screw-7",
+            "front-wheel-liner-screw-8",
+            "front-wheel-liner-screw-9",
+            "front-wheel-liner-screw-10"
           ],
-          "place": {"basis": "room"},
+          "place": {"basis": "drawing", "why": "537208B shows each. ± 40"},
           "accuracy": "rough",
-          "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
+          "missing": ["Each side has five numbers: 90159-60488, -60431, -60476, -60383, and -60602. Which differ in length and head, and ours are alike"]
         },
         {
           "id": "front-fender-shield",
@@ -1061,6 +1096,41 @@
           "place": {"basis": "room"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
+        },
+        {
+          "id": "front-wheel-liner-clip",
+          "name": "Clip of the front liner",
+          "kind": "clips-and-clamps",
+          "parent": "hood-and-fenders",
+          "quantity": {"value": 20, "source": "catalog-drawings", "why": "18 and 2 in 537208B, for both sides"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The drawing 537208B has it for this version"},
+          "part_number": {"value": "90467-07220", "source": "catalog"},
+          "catalog_groups": [],
+          "nodes": [
+            "front-wheel-liner-clip-1",
+            "front-wheel-liner-clip-2",
+            "front-wheel-liner-clip-3",
+            "front-wheel-liner-clip-4",
+            "front-wheel-liner-clip-5",
+            "front-wheel-liner-clip-6",
+            "front-wheel-liner-clip-7",
+            "front-wheel-liner-clip-8",
+            "front-wheel-liner-clip-9",
+            "front-wheel-liner-clip-10",
+            "front-wheel-liner-clip-11",
+            "front-wheel-liner-clip-12",
+            "front-wheel-liner-clip-13",
+            "front-wheel-liner-clip-14",
+            "front-wheel-liner-clip-15",
+            "front-wheel-liner-clip-16",
+            "front-wheel-liner-clip-17",
+            "front-wheel-liner-clip-18",
+            "front-wheel-liner-clip-19",
+            "front-wheel-liner-clip-20"
+          ],
+          "place": {"basis": "drawing", "why": "537208B shows each. ± 40"},
+          "accuracy": "rough",
+          "missing": ["Its size, by eye"]
         }
       ]
     },

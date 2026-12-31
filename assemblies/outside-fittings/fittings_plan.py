@@ -51,7 +51,8 @@ PARTS = [
     ('hood-rod-holder', 'Holder of the hood’s rod', C, 'hood-and-fenders', ['53452'], '53452-47020', 1, 1, 'the rod snaps into it when the hood is shut'),
     ('hood-rod-grommet', 'Bush at the foot of the hood’s rod', S, 'hood-and-fenders', ['53451A'], '90480-15034', 1, 1, 'the rod turns in it without a rattle'),
     ('front-wheel-liner', 'Liner in the front wheel arch', C, 'hood-and-fenders', ['53875A', '53876A'], '53875-47061', 2, 2, 'it keeps water, stones, and salt off the body, and quiets the tire'),
-    ('front-wheel-liner-screw', 'Screw of the front liner', 'fasteners', 'hood-and-fenders', ['53875P'], '90159-60488', 6, '6', 'it holds the liner to fender and bumper'),
+    ('front-wheel-liner-screw', 'Screw of the front liner', 'fasteners', 'hood-and-fenders', ['53875P', '53875Q'], '90159-60488', 10, '10', 'it holds the liner to fender, bumper, and sill, where a clip alone would let go'),
+    ('front-wheel-liner-clip', 'Clip of the front liner', F, 'hood-and-fenders', [], '90467-07220', 20, '20', 'it holds the liner to body and bumper all around, and comes out with a screwdriver, so that one gets at the lamps and the drive shaft'),
     ('front-fender-shield', 'Shield behind the front wheel', C, 'hood-and-fenders', ['53827L', '53828K'], '53827-47040', 2, 2, 'it closes the room between fender and door post, where the wheel throws mud'),
     ('front-fender-shield-clip', 'Clip of the shield behind the front wheel', F, 'hood-and-fenders', ['53857', '53858'], '53857-47011', 6, '6', 'it holds that shield'),
     ('front-fender-pad', 'Pad at the front wheel arch', S, 'hood-and-fenders', ['53851D', '53852B'], '53851-47080', 2, 2, 'it keeps liner and fender from rubbing'),
@@ -74,6 +75,7 @@ PARTS = [
     ('dash-frame-brace', 'Brace between the front wall and the frame', B, 'front-end', ['55137A', '55138A'], '55137-47030', 2, 2, 'it stiffens the corner where the front rails go below the floor'),
     # ---- body shell's own small ones
     ('rear-wheel-liner', 'Liner in the rear wheel arch', C, 'body-shell', ['65637', '65638'], '65637-47040', 2, 2, 'it keeps stones and water off the sheet, and swallows the tire’s noise. That’s why it’s felt'),
+    ('rear-wheel-liner-clip', 'Clip of the rear liner', F, 'body-shell', [], '90467-06206-C0', 10, '10', 'it holds the liner to the steel wheel house'),
     ('pillar-foot-bracket', 'Bracket at the front end of the sill', B, 'body-shell', ['61043A', '61044C'], '61043-47011', 2, 2, 'the fender’s foot is bolted to it'),
     ('cowl-side-brace', 'Brace at the cowl’s end', B, 'body-shell', ['61103A', '61104B'], '61103-47040', 2, 2, 'it joins the cowl to the door’s post, and carries the hood’s hinge'),
     ('noise-plate', 'Round damping plate', S, 'body-shell', ['61824D'], '90333-40001', 2, 2, 'its weight keeps the sheet from ringing'),

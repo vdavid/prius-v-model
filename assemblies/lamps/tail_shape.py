@@ -60,7 +60,7 @@ def panel_line(y):
     z = float(flat(y)) + FOAM
     front = max(edge(y) + 14, z + 6)
     x = skin_x(y, front)
-    return [(a, z), (b, z), (max(b + 1, x - 32), max(z + 1, front - 4)), (x - 5, front)]
+    return [(a, z), (b, z), (max(b + 1, x - 32), max(z + 1, front - 4)), (x - (5 if y > 830 else 24), front)]
 
 
 def room(y, z):

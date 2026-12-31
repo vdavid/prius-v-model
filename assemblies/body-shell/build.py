@@ -122,11 +122,12 @@ def openings(geo):
     wall(geo, PAINT, [top.tolist(), low.tolist(), (ends - [0, 62, 0]).tolist(), ends.tolist()])
 
 
-def wheel_houses(geo, ends=(1390, -1390), flips=(1, -1), steel=False):
+def wheel_houses(geo, ends=(1390, -1390), flips=(1, -1), steel=False, take=None):
     """The liners, parts of their own that assemblies/outside-fittings draws: from the rolled edge of each arch into a tunnel around the wheel, so that nobody looks past it into the body.
+    `take`: a list that gets the liners' lines, for assemblies/outside-fittings/liners.py, which gives them ribs and a thickness.
     `steel`: the rear wheel's house itself, 7 mm around the liner. The damper stands in a pocket of it, which the liner leaves open."""
     r = size(372, 'guessed', 'wheel houses: 46 mm around the tire')
-    for z, arch in ((1390, sk.join(on('arch-front-a'), on('arch-front-b'))), (-1390, sk.join(on('arch-rear-a'), on('arch-rear-b')))):
+    for z, arch in ((1390, sk.join(on('arch-front-a'), on('arch-front-b'))), (-1390, sk.join(on('arch-rear-a', back=True), on('arch-rear-b')))):
         if z not in ends:
             continue
         front = z > 0
@@ -139,14 +140,25 @@ def wheel_houses(geo, ends=(1390, -1390), flips=(1, -1), steel=False):
         far = np.hypot(lip[:, 1] - 326, lip[:, 2] - z)
         cross = lambda x, r_: [[a, 326 + q * math.sin(b), z + q * math.cos(b)] for a, q, b in zip(np.broadcast_to(x, len(t)), np.broadcast_to(r_, len(t)), t)]
         tunnel = np.maximum(r, far + 4)
-        if not front:
+        climb = 0 * t
+        if front:
+            # What the tire needs at full lock with the wheel pushed all the way up, by angle, off the suspension's own motion (`solids` in blender/cross.mjs), and 8 mm.
+            need = np.interp(np.degrees(t), [-15, 0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180], [373, 368, 387, 413, 427, 430, 429, 418, 417, 427, 427, 418, 374, 353])
+            climb = np.maximum(0, need - tunnel)
+            tunnel = np.maximum(tunnel, need)
+        else:
             # The 12 V battery stands right behind it.
             tunnel = np.where(np.sin(t) > 0.3, np.minimum(tunnel, 329 / np.maximum(-np.cos(t), 0.88)), tunnel)
         along, up = tunnel * np.cos(t), np.sin(t) > 0
         if front:
             # At full lock the tire's edge comes in to 488 mm from the middle. Above the wheel the liner ends at the spring.
             above = (np.sin(t) > np.where(along > 0, 0.5, 0.3))
-            inner, hole = np.where(above, 676, 466), np.where(above, tunnel, 212)
+            inner = np.where(above, 676, 466)
+            # Beside the channel that carries the fender it ends at that.
+            inner = np.where(above & (np.degrees(t) > 46) & (np.degrees(t) < 92), 713, inner)
+            # The inner walls get lower toward their upper ends: the tire's corner passes there at full lock.
+            turned = np.degrees(t)
+            hole = np.where(above, tunnel, np.interp(turned, [12, 27, 164, 178], [212, 360, 356, 212]))
         else:
             # The damper stands in a pocket. In front of the wheel the axle's arm comes through, and behind it the filler's pipe passes inside.
             pocket = up & (np.abs(along + (87 if steel else 72)) < (124 if steel else 104))
@@ -164,7 +176,11 @@ def wheel_houses(geo, ends=(1390, -1390), flips=(1, -1), steel=False):
                 members.sheet(geo, [[list(p) for p, k in zip(row, keep) if k] for row in rows], members.T['wheel house'], side=-1)
                 continue
         start = lip[:, 0].min() - 30
-        wall(geo, LINER, [lip.tolist(), (lip - [9, 0, 0]).tolist(), cross(start, tunnel), cross(np.minimum(start, inner + 12), tunnel), cross(inner, np.maximum(tunnel - 14, hole)), cross(inner, hole)], flips=flips)
+        lines = [lip.tolist(), (lip - [5, 0, 0]).tolist(), cross(np.where(climb > 4, lip[:, 0] - 17, start), tunnel), cross(np.minimum(start, inner + 12), tunnel), cross(inner, np.maximum(tunnel - 14, hole)), cross(inner, hole)]
+        if take is not None:
+            take.append(lines)
+        else:
+            wall(geo, LINER, lines, flips=flips)
 
 
 # Around the spring: its axis at two heights, [left, up, front], and the tower's radius there.

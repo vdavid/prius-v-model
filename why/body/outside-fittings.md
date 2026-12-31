@@ -1,6 +1,6 @@
 # What holds, seals, and finishes the outside
 
-Written by `python3 assemblies/outside-fittings/write.py`, from `plan.py` beside it.
+Written by `python3 assemblies/outside-fittings/write.py`, from `fittings_plan.py` beside it.
 
 Behind the soft skin of a bumper is a beam, and between both is foam: three steps from soft to hard. Around that, most parts are there for the air: it should go through the radiators, or smoothly past, and nowhere else. A door is a wet place with a dry side, and most of its small parts keep water, wind, or noise from crossing over. The black ones make steel look like glass.
 
@@ -50,7 +50,12 @@ Behind the soft skin of a bumper is a beam, and between both is foam: three step
 - `hood-rod-holder`: the rod snaps into it when the hood is shut. (likely)
 - `hood-rod-grommet`: the rod turns in it without a rattle. (likely)
 - `front-wheel-liner`: it keeps water, stones, and salt off the body, and quiets the tire. (likely)
-- `front-wheel-liner-screw`: it holds the liner to fender and bumper. (likely)
+  - **Ribs across it**: a sheet 2 mm thin would flap and drum in the wind of the wheel. (likely; in the model)
+  - **A wide part in front with walls on its inner side**: a front tire throws its water forward and in, right where belts, plugs, and the fuse box are. (likely; in the model)
+  - **It stands off the tire by more above than in front**: the wheel comes up 75 mm, and only turned does it come forward. (likely; in the model)
+  - **Screws where bumper and sill meet it, and clips elsewhere**: a clip comes out with a screwdriver, and that's the way to the lamps' rear and to the drive shaft. (likely; in the model)
+- `front-wheel-liner-screw`: it holds the liner to fender, bumper, and sill, where a clip alone would let go. (likely)
+- `front-wheel-liner-clip`: it holds the liner to body and bumper all around, and comes out with a screwdriver, so that one gets at the lamps and the drive shaft. (likely)
 - `front-fender-shield`: it closes the room between fender and door post, where the wheel throws mud. (likely)
 - `front-fender-shield-clip`: it holds that shield. (likely)
 - `front-fender-pad`: it keeps liner and fender from rubbing. (likely)
@@ -71,6 +76,7 @@ Behind the soft skin of a bumper is a beam, and between both is foam: three step
 - `front-fender-bracket`: it carries the fender’s front edge, and bends when a head hits it. (likely)
 - `dash-frame-brace`: it stiffens the corner where the front rails go below the floor. (likely)
 - `rear-wheel-liner`: it keeps stones and water off the sheet, and swallows the tire’s noise. That’s why it’s felt. (likely)
+- `rear-wheel-liner-clip`: it holds the liner to the steel wheel house. (likely)
 - `pillar-foot-bracket`: the fender’s foot is bolted to it. (likely)
 - `cowl-side-brace`: it joins the cowl to the door’s post, and carries the hood’s hinge. (likely)
 - `noise-plate`: its weight keeps the sheet from ringing. (likely)

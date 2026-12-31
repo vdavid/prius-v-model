@@ -23,6 +23,7 @@ import details as D  # noqa: E402
 import electrics as E  # noqa: E402
 import fittings_front as front  # noqa: E402
 import fittings_plan as plan  # noqa: E402
+import liners  # noqa: E402
 from electrics import facing, shifted  # noqa: E402
 from hangs import hang  # noqa: E402
 from kit import Geo, begin, box, circle, finish, lathe, loft, node, rect, size, slab, tube  # noqa: E402
@@ -38,7 +39,7 @@ WHAT = {one[0]: one for one in plan.PARTS}
 MADE = set()
 # Clips sit in what they hold, foam and rubber are pressed, and trims lie on what they cover.
 MEANT = [('front-bumper-beam', 'front-'), ('hood-lock-beam', 'hood-lock'), ('hood-lock-beam', 'hood-stop'), ('hood-lock-beam', 'radiator-support-'), ('hood-lock-beam', 'front-'), ('hood-lock', 'hood-lock-cable'),
-         ('hood-insulator', 'hood-insulator-clip'), ('hood-hinge', 'hood-hinge-pad'), ('front-top-cover', 'front-top-cover-rivet'), ('front-wheel-liner', 'front-'), ('rear-bumper-beam', 'rear-beam-arm'), ('front-door-', 'front-door-'), ('rear-door-', 'rear-door-'),
+         ('hood-insulator', 'hood-insulator-clip'), ('hood-hinge', 'hood-hinge-pad'), ('front-top-cover', 'front-top-cover-rivet'), ('front-wheel-liner', 'front-'), ('rear-wheel-liner', 'rear-wheel-liner-clip'), ('rear-bumper-beam', 'rear-beam-arm'), ('front-door-', 'front-door-'), ('rear-door-', 'rear-door-'),
          ('rocker-molding', 'rocker-molding-'), ('front-bumper-tray', 'front-'), ('front-air-', 'front-'), ('radiator-side-deflector', 'radiator-support-stay'), ('rear-bumper-corner', 'rear-'), ('rear-wheel-deflector', 'rear-wheel-')]
 
 
@@ -366,7 +367,7 @@ def hood_things(lid):
     put('hood-hinge', D.has(g, 'pressing', 'bolt', 'rivets'), c + V((0, -26, -40)), out=(0, 0.1, 0))
     put('hood-hinge-pad', lathe(Geo(), RUBBER, [(5, 0), (12, 0), (12, 2), (5, 2), (5, 0)], facing(c + V((0, 6.4, 52)), 'up'), 20), c + V((0, 6, 52)), out=(0, 0.05, 0))
     front.lock(sys.modules[__name__])
-    way = [V(p) for p in ((72, 789, 1935), (150, 794, 1932), (260, 789, 1929), (380, 784, 1933), (470, 776, 1940), (566, 752, 1925), (662, 752, 1812), (686, 740, 1715), (704, 737, 1665), (714, 738, 1620), (714, 738, 1540), (704, 744, 1475), (690, 772, 1434), (690, 832, 1418), (689, 906, 1392), (686, 942, 1300), (664, 916, 1180), (628, 838, 1128), (620, 800, 1112), (622, 770, 1086), (606, 660, 1020), (590, 604, 950))]
+    way = [V(p) for p in ((72, 789, 1935), (150, 794, 1932), (260, 789, 1929), (380, 784, 1933), (470, 776, 1940), (566, 752, 1925), (662, 752, 1812), (686, 740, 1715), (704, 737, 1665), (716, 748, 1620), (717, 757, 1540), (708, 762, 1475), (690, 772, 1434), (690, 832, 1418), (689, 906, 1392), (686, 942, 1300), (664, 916, 1180), (628, 838, 1128), (620, 800, 1112), (622, 770, 1086), (606, 660, 1020), (590, 604, 950))]
     g = tube(Geo(), 'loom-black', way, 3.2, step=16, n=8)
     lathe(g, 'plastic-black', [(5, 0), (6, 4), (6, 22), (4, 26)], bay.toward(way[0], way[1] - way[0]), 14)
     put('hood-lock-cable', D.has(g, 'sleeve', 'ends'), way[5], out=(0.06, 0.05, 0))
@@ -381,15 +382,8 @@ def hood_things(lid):
 
 
 def fenders(shell):
-    for name, z in (('front-wheel-liner', 1390), ('rear-wheel-liner', -1390)):
-        for flip, hand in ((1, 'left'), (-1, 'right')):
-            g = Geo()
-            shell.wheel_houses(g, (z,), (flip,))
-            MADE.add(name)
-            node(f'{name}-{hand}', ROOT, car((flip * 780, 700, z)), D.has(g, 'molding', 'ribs', 'clips'), out=[0.25 * flip, 0, 0])
+    liners.build(sys.modules[__name__], shell)
     edge = on('arch-front-b')
-    p, n, *_ = ring(edge[[8, 20, 34]])
-    many('front-wheel-liner-screw', screw, both([(a - b * 11 + [-14, 0, 0], tuple(V((0, 326 - a[1], 1390 - a[2])).normalized())) for a, b in zip(p, n)]))
     us, vs = np.linspace(u_at(968, 600), u_at(912, 600), 5), np.linspace(345, 880, 24)
     g = patch(GRAIN, us, vs, -26, rib_every=2)
     p, n, *_ = ring(np.array([[us[2], 400], [us[2], 620], [us[2], 850]]))
