@@ -8,13 +8,11 @@ Made by `node blender/rain.mjs`, never by hand. Water falls, spreads, fills holl
 
 Stands nowhere.
 
-**Gets into the room between film and lining** in 1 way:
-
-- through a gap of about 2 mm between `front-door-inner-frame-left` and `front-door-lock-cable-left`, at (739, 857, 425)
+**Stays dry**: the room between film and lining.
 
 **Stays dry**: the cabin.
 
-**Runs out below** at 2 places: (825, 263, 350), 26 × 1100 mm; (801, 263, 877), 30 × 74 mm
+**Runs out below** at 2 places: (825, 263, 350), 26 × 1100 mm; (801, 263, 872), 30 × 68 mm
 
 - Slots in the door's lowest edge (US 7,115,322 and photos of doors: drain holes in the lower fold): 3 holes, 36 mm at (807, 327, -68), 32 mm at (815, 303, 380), 26 mm at (815, 301, 819). Else its edge is shut
 
@@ -26,7 +24,7 @@ Stands nowhere.
 
 **Stays dry**: the cabin.
 
-**Runs out below** at 2 places: (779, 285, -525), 50 × 874 mm; (822, 285, -505), 20 × 834 mm
+**Runs out below** at 2 places: (791, 285, -525), 26 × 874 mm; (821, 285, -493), 18 × 810 mm
 
 - Slots in the door's lowest edge (as in the front door): 2 holes, 34 mm at (805, 329, -789), 28 mm at (807, 319, -498). Else its edge is shut
 
@@ -34,17 +32,17 @@ Stands nowhere.
 
 `closed-doors`, cubes of 4 mm.
 
-**Stands in 1 place**, the biggest first. Water leaves such a place only over its rim, so the real one is either drained at its lowest place, or not as deep:
+**Stands in 3 places**, the biggest first. Water leaves such a place only over its rim, so the real one is either drained at its lowest place, or not as deep:
 
-- 37 ml, up to 8 mm deep. Lowest at (725, 387, -523), on `rear-door-lining-left` and `rear-door-inner-frame-left`. Spills at (745, 395, -271)
+- 106 ml, up to 32 mm deep. Lowest at (773, 299, 633), on `body-shell` and `sill-plate-outside-front-left`. Spills at (753, 331, 285)
+- 100 ml, up to 12 mm deep. Lowest at (725, 375, -523), on `sill-plate-rear-left`. Spills at (741, 387, -275)
+- 56 ml, up to 12 mm deep. Lowest at (729, 375, -395), on `sill-plate-rear-left` and `rear-door-lining-left`. Spills at (741, 387, -275)
 
-**Gets into the cabin at the front door** in 1 way:
-
-- through a gap of about 4 mm between `front-door-lining-left` and `front-door-armrest-plate-left`, at (689, 779, 237)
+**Stays dry**: the cabin at the front door.
 
 **Stays dry**: the cabin at the rear door.
 
-**Runs out below** at 5 places: (865, 251, -163), 76 × 2316 mm; (639, 251, -189), 320 × 2192 mm; (807, 251, 893), 40 × 108 mm; (739, 251, 957), 72 × 76 mm; (821, 251, -151), 4 × 12 mm
+**Runs out below** at 4 places: (865, 251, -163), 76 × 2316 mm; (731, 251, -497), 152 × 1512 mm; (765, 251, 917), 124 × 156 mm; (821, 251, -151), 4 × 12 mm
 
 ## Rain on the windshield and the cowl
 
@@ -60,7 +58,7 @@ Stands nowhere.
 
 - through a gap of about 2.5 mm between `hood-seal` and `hood`, at (-397, 996, 1448)
 
-**Runs out below** at 7 places: (-317, 801, 1273), 808 × 428 mm; (455, 801, 1253), 535 × 388 mm; (27, 801, 1108), 290 × 23 mm; (-405, 801, 1233), 35 × 53 mm; (-175, 801, 1107), 80 × 20 mm; (405, 801, 1212), 40 × 10 mm
+**Runs out below** at 10 places: (-317, 801, 1312), 808 × 350 mm; (563, 801, 1253), 318 × 388 mm; (432, 801, 1128), 490 × 138 mm; (-695, 801, 1245), 5 × 220 mm; (27, 801, 1108), 290 × 23 mm; (-564, 801, 1082), 228 × 45 mm
 
 - The tray's two ends (it has to run off sideways, since the engine is in front and the cabin behind): water runs out there
 
@@ -75,7 +73,7 @@ Stands nowhere.
 
 **Stays dry**: the luggage room.
 
-**Runs out below** at 9 places: (1, 600, -2275), 1443 × 111 mm; (1, 600, -2077), 1443 × 381 mm; (0, 600, -2170), 996 × 27 mm; (705, 600, -1774), 36 × 75 mm; (-704, 600, -1774), 33 × 75 mm; (-554, 600, -1803), 21 × 78 mm
+**Runs out below** at 5 places: (1, 600, -2275), 1443 × 111 mm; (1, 600, -2121), 1443 × 294 mm; (0, 600, -2170), 996 × 27 mm; (478, 600, -1749), 9 × 12 mm; (-477, 600, -1750), 6 × 9 mm
 
 - Holes in the tailgate's lowest edge (as in the doors): 5 holes, 33 mm at (-467, 669, -2203), 30 mm at (-213, 666, -2218), 69 mm at (-2, 675, -2194), 27 mm at (214, 660, -2230), 30 mm at (468, 666, -2215). Else its edge is shut
 
@@ -95,19 +93,19 @@ Stands nowhere.
 
 `car`, cubes of 8 mm.
 
-**Stands in 12 places**, the biggest first. Water leaves such a place only over its rim, so the real one is either drained at its lowest place, or not as deep:
+**Stands in 13 places**, the biggest first. Water leaves such a place only over its rim, so the real one is either drained at its lowest place, or not as deep:
 
-- 72 ml, up to 32 mm deep. Lowest at (-541, 672, 1367), on `front-strut@right`. Spills at (-525, 704, 1303)
-- 55 ml, up to 144 mm deep. Lowest at (-765, 536, -1801), on `battery-12v-tray` and `body-shell`. Spills at (-773, 680, -1785)
+- 5.9 l, up to 16 mm deep. Lowest at (691, 264, 7), on `body-shell`. Spills at (691, 280, -73)
+- 208 ml, up to 24 mm deep. Lowest at (-789, 320, 783), on `front-door-inner-frame-right` and `front-door-seal-right`. Spills at (-805, 344, 855)
 - 52 ml, up to 40 mm deep. Lowest at (555, 672, -2185), on `tailgate-inner-frame` and `tailgate`. Spills at (531, 712, -2193)
-- 51 ml, up to 112 mm deep. Lowest at (-765, 392, 839), on `body-shell` and `front-door-lining-right`. Spills at (-717, 504, 839)
 - 50 ml, up to 40 mm deep. Lowest at (-557, 672, -2185), on `tailgate` and `tailgate-inner-frame`. Spills at (-533, 712, -2193)
-- 44 ml, up to 104 mm deep. Lowest at (707, 928, -2041), on `deck-trim-left` and `body-shell`. Spills at (731, 1032, -1969)
-- 43 ml, up to 104 mm deep. Lowest at (-701, 928, -2057), on `deck-trim-right` and `tail-lamp-inside-right`. Spills at (-733, 1032, -1969)
-- 28 ml, up to 16 mm deep. Lowest at (147, 552, 1519), on `transaxle-housing` and `generator-stator`. Spills at (155, 568, 1495)
+- 41 ml, up to 104 mm deep. Lowest at (707, 928, -2049), on `deck-trim-left` and `tail-lamp-inside-left`. Spills at (731, 1032, -1969)
+- 41 ml, up to 104 mm deep. Lowest at (-701, 928, -2057), on `deck-trim-right` and `tail-lamp-inside-right`. Spills at (-733, 1032, -1969)
+- 34 ml, up to 16 mm deep. Lowest at (475, 464, 1199), on `body-shell`. Spills at (499, 480, 1231)
+- 34 ml, up to 16 mm deep. Lowest at (-477, 464, 1199), on `body-shell`. Spills at (-501, 480, 1231)
 
 **Stays dry**: the front of the cabin.
 
 **Stays dry**: the rear of the cabin.
 
-**Runs out below** at 74 places: (3, 176, -1), 1928 × 4680 mm; (-181, 176, 1431), 168 × 184 mm; (123, 176, 1443), 248 × 192 mm; (3, 176, -1037), 1112 × 208 mm; (7, 176, -1425), 944 × 424 mm; (295, 176, 1783), 192 × 136 mm
+**Runs out below** at 64 places: (3, 176, -1), 1928 × 4680 mm; (-1, 176, 935), 832 × 808 mm; (-1, 176, -2097), 1504 × 296 mm; (-181, 176, 1431), 168 × 184 mm; (123, 176, 1443), 248 × 192 mm; (-545, 176, 1191), 272 × 296 mm
