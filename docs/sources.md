@@ -59,6 +59,7 @@ Read online, with nothing kept:
 - **Doors and lids from inside**: `autoparts-24.com` under 67004-47180 and 67003-47180 (rear doors), 67005-47470 (tailgate), 69802-21010 (lifter), 69040-53140 (lock), 68610-47030 (check strap). **Not 67002-47040, which is another car.** Linings: only eBay, and only the American front one. In `private/photos/doors/`.
 - **An open Prius v from behind**, with struts, hinges, and seal: HighTechDad's photos of 2012 on [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rear_Cargo_-_2012_Toyota_Prius_V_(8228833548).jpg).
 - **By number in one command**: `go run ./cmd/source number <number or part id>`, from `autoparts-24.com`. [looks.md](looks.md), "Photos".
+- **`priuschat.com` bans Claude's and Anthropic's bots in its robots.txt** (seen 2026-12-31), so leave it, also through Firecrawl. What's here from it was read before, or came from a search engine's excerpts.
 - **Answered 403 on 2026-12-30, so leave them**: `rrr.lt` (Ovoko), `ebay.co.uk`, `b-parts.com`, `amayama.com`. **`bildelsbasen.se`** has parts by number too, but its robots.txt only welcomes agents who help someone buy, with five numbers an hour. Not for collecting photos.
 - **`ws-autoteile.com`**: makers' photos. `parts sizes` has already read the pages, so search `private/sizes/pages/` for `/img/`.
 - **What parts lie on sets the scale**: a EUR pallet is 1,200 x 800 mm, with boards 145 and 100 wide.
