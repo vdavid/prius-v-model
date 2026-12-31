@@ -228,6 +228,9 @@ def holes_of(d):
     y = CHECK_Y[d.which]
     u = d.front_u(y)
     out.append(np.array([[u + 70, y - 13], [u + 90, y - 13], [u + 90, y + 13], [u + 70, y + 13]]))
+    if d.front:
+        # For the mirror's bolts, wires, and plug (assemblies/door-mirrors). The real frame has one for each.
+        out.append(ring.onto([[790, 938, 868]])[0] + np.stack([30 * np.cos(t), 33 * np.sin(t)], 1))
     return out
 
 
@@ -737,10 +740,9 @@ def handles(d):
         pair(f'{d.name}-lock-rod', top, tube(Geo(), ZINC, path, 2, step=4, n=8), d.on, look=True)
     # The inner handle, in the lining.
     z, y = INNER[d.which]
-    # As upright as the lining there, which doesn't lean with the skin.
-    f = F(z, 800, 0).to_3x3().to_4x4()
-    f.translation = F(z, y, under_skin(d, z, y, True) + 5).translation
-    corners = V([(-66, -30), (52, -38), (64, 34), (-50, 38)])
+    f = linings.lying(d, z, y, -1)
+    # Its rim, off the same photo: x is to the rear here.
+    corners = V([(-(a - z), b - y) for a, b in linings.FIELDS[d.which]['bowl']][::-1])
     geo = slab(Geo(), GRAIN, fillet(corners, 9), 3, shift(f, 0, 0, 8), bevel=0.6)
     for a, b in zip(corners, corners[1:] + corners[:1]):
         e = (b - a).normalized()
@@ -749,15 +751,15 @@ def handles(d):
     rows = []
     for t in np.linspace(0, 1, 12):
         w, h = 9 + 7 * t**2, 3 - 4 * math.sin(math.pi * min(1, t * 1.1))
-        rows.append([f @ Vector((-52 + 96 * t, -8 + w * a, h + b)) for a, b in ((-1, -1), (-0.8, -4), (0.8, -4), (1, -1), (0.9, 2), (-0.9, 2))])
-    pair(f'{d.name}-inner-handle', f @ Vector((-48, -8, 2)), loft(Geo(), 'chrome', rows), d.on, look=True)
+        rows.append([f @ Vector((-52 + 96 * t, -3 + w * a, h + b)) for a, b in ((-1, -1), (-0.8, -4), (0.8, -4), (1, -1), (0.9, 2), (-0.9, 2))])
+    pair(f'{d.name}-inner-handle', f @ Vector((-48, -3, 2)), loft(Geo(), 'chrome', rows), d.on, look=True)
     geo = bar(Geo(), BLACK, f, (-50, -22), (15, 32), (-7, 3), 2)
     bar(geo, 'label-red', f, (-32, -25), (18, 29), (-7.5, -6.9), 0.1)
     pair(f'{d.name}-inner-lock-knob', f @ Vector((-46, 24, -2)), geo, d.on, look=True)
     for k, name in enumerate(('cable', 'lock-cable')):
         start, end = f @ Vector((-40 + 6 * k, -12 + 30 * k, 12)), d.cable_end[k]
         a, b = car(S(z - 95, y + 28 - 20 * k, 79)), car(S(z - 215, y + 12 - 20 * k, 77))
-        path = [start, f @ Vector((26, -4 + 18 * k, 34)), a, b, end + Vector((-55, 0, 0)), end]
+        path = [start, f @ Vector((26, -4 + 18 * k, 27)), a, b, end + Vector((-55, 0, 0)), end]
         geo = tube(Geo(), 'rubber', path, 2.6, step=9, n=8)
         line = spline(path, 9)
         i = min(range(len(line)), key=lambda j: (line[j] - (a + b) / 2).length)

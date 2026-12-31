@@ -5,7 +5,7 @@ const clips = (which) => Array.from({ length: 9 }, (_, k) => `${which}-door-lini
 const front = { from: [-1.6, 0.9, 0.42], at: [0.8, 0.86, 0.42], fov: 34, ground: false, width: 1100, height: 1050 };
 const rear = { ...front, from: [-1.6, 0.9, -0.68], at: [0.8, 0.88, -0.68] };
 /** Without the outer panels. */
-const outside = { ...car, from: [4.6, 0.95, 0.42], at: [0.8, 0.95, 0.42], fov: 20, ground: false, color: { 'front-door-inner-frame-left': '#b9bec2', 'rear-door-inner-frame-left': '#b9bec2' }, hide: ['look-front-door-left', 'look-rear-door-left', 'side-panel-left', 'front-fender-left', 'mirror-left', 'mirror-foot-left', 'body-shell'] };
+const outside = { ...car, from: [4.6, 0.95, 0.42], at: [0.8, 0.95, 0.42], fov: 20, ground: false, color: { 'front-door-inner-frame-left': '#b9bec2', 'rear-door-inner-frame-left': '#b9bec2' }, hide: ['look-front-door-left', 'look-rear-door-left', 'side-panel-left', 'front-fender-left', 'body-shell'] };
 const only = { hide: ['doors-right'] };
 /** Black paint hides what's pressed into it. */
 const pale = { color: { 'front-door-inner-frame-left': '#b9bec2', 'rear-door-inner-frame-left': '#b9bec2' } };
@@ -14,6 +14,8 @@ const bare = (which) => [...only.hide, ...inner(which), ...clips(which)];
 export const SHOTS = [
 	{ name: 'front lining', ...front, ...only },
 	{ name: 'rear lining', ...rear, ...only },
+	{ name: 'front lining, its shape', ...front, fov: 26, ...only, color: { 'front-door-lining-left': '#8b9095' } },
+	{ name: 'rear lining, its shape', ...rear, fov: 26, ...only, color: { 'rear-door-lining-left': '#8b9095' } },
 	{ name: 'behind the front lining', ...front, ...pale, hide: bare('front') },
 	{ name: 'behind the rear lining', ...rear, ...pale, hide: bare('rear') },
 	{ name: 'front lifter from outside, closed', ...outside },

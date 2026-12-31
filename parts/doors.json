@@ -704,16 +704,16 @@
           "catalog_groups": ["67601", "67602"],
           "nodes": ["front-door-lining-left", "front-door-lining-right"],
           "place": {"basis": "photo", "why": "assemblies/doors/CLAUDE.md"},
-          "accuracy": "rough",
+          "accuracy": "shaped",
           "look": {
-            "grade": "plain",
+            "grade": "good",
             "by": "builder",
             "photo": "doors/lining-f2.jpg",
             "view": [270, 3, 0],
             "triangles": 130044,
-            "why": "Outline, cap, insert, armrest, pocket curve, and speaker field are where the photo has them. The bottle's hollow in the pocket and the stitching are missing, edges are softer than the real ones, and the speaker's bulge has a corner at the armrest"
+            "why": "Cap, soft part with its shelf, silver strip, open grip, switches, pocket, speaker field, and the round lower corners are where the photo has them, with sharp edges. The handle is simpler than the real one"
           },
-          "missing": ["Its depth: by eye", "Its lower corners: ours are square, and the photos have big round ones", "Its armrest and the field above it: ours are flat"],
+          "missing": ["How far its fields stand out: their order is off a made shape, their size is what seats and lifter leave", "The handle’s own shape and the light above it"],
           "removal": {
             "undo": ["front-door-lining-screw"],
             "out": [-0.3, 0.06, 0],
@@ -1770,16 +1770,15 @@
           "look": {
             "grade": "plain",
             "by": "builder",
-            "photo": "cabin/lhd-13.jpg",
+            "photo": "cabin/uk-13-big.jpg",
             "view": [262, 14, 0],
             "crop": [270, 400, 640, 700],
             "triangles": 82792,
-            "why": "Cap, insert, short silver strip, and handle as in the photo. The lower half is hidden there and follows the front door"
+            "why": "Cap, soft part, strip, open grip, handle, armrest, and speaker as in the photo. Its foot is hidden there, and follows the front door"
           },
           "missing": [
-            "How far its fields stand out: by eye",
-            "Its fields: off one photo across the cabin, 25 mm either way",
-            "Its lower rear part: hidden behind the seat in the photo"
+            "How far its fields stand out: by the front one",
+            "Its foot: hidden behind the seat in the photo"
           ],
           "removal": {
             "undo": ["rear-door-lining-screw"],

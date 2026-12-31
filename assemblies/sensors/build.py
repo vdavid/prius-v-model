@@ -323,7 +323,7 @@ def door_switch(at, out):
 def mirror_switch():
     """The switch for the mirrors, in front of the window switches."""
     g = Geo()
-    here = facing((671, 774, 541), 'up')
+    here = facing((678, 811, 585), 'up')
     D.body(g, BLACK, here, rect(-14, 14, -16, 16, 2, 2), -8, 18, 1, 0.5, 1)
     lathe(g, 'plastic-soft-black', [(11, 17), (11, 20), (9.4, 21), (0.05, 20.4)], here, 28)
     for a in range(4):
@@ -457,7 +457,7 @@ def build():
         part('microphone-amplifier', root, (-58, 1447, 330), microphone(-62), out=[0, -0.05, 0])
         twice('front-door-switch', root, (772, 868, -121), door_switch((772, 868, -121), (0.1, 0, 1)), out=[0, 0, 0.06])  # On the pillar's face, above what David's photo shows of it
         twice('rear-door-switch', root, (771, 543, -1044), door_switch((768, 543, -1044), (0.9, 0, 0.44)), out=[0.06, 0, 0.02])
-        part('mirror-switch', on['front-door-left'], (674, 776, 541), mirror_switch(), out=[0, 0.05, 0])
+        part('mirror-switch', on['front-door-left'], (678, 811, 585), mirror_switch(), out=[0, 0.05, 0])
         part('seat-knob-slide', root, (672, 538, 192), seat_knob((669, 530, 192), 56, 13, 0), out=[0.04, 0, 0])
         part('seat-knob-back', root, (672, 552, 140), seat_knob((669, 552, 143), 40, 12, 80), out=[0.04, 0, 0])
         part('tire-pressure-switch', root, (623, 805, 690), tire_switch(), out=[0, 0, -0.08])
