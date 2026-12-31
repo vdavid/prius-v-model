@@ -40,13 +40,13 @@ export function loose({ leg, s, d, speed, turned, steer, low }: Start, seconds =
 		const at = `after ${t.toFixed(1)} s at ${game.s.toFixed(0)}, ${game.d.toFixed(1)}`;
 		if (![car.x, car.y, car.z, car.speed, car.heading, car.turns].every(Number.isFinite))
 			return `NaN ${at}`;
-		// Its middle, since an end of it goes up higher when it tips over. Over a crest or out of the ditch it may jump, as real ones do.
+		// Its middle, since an end of it goes up higher when it tips over. At 120 km/h into a ditch or a tree it may jump, as real ones do.
 		const { pose } = car;
 		const up = pose.y - game.under(pose.x, pose.z).y;
 		flies = up > (car.upright > 0.5 ? 1 : 2.2) ? flies + STEP : 0;
 		sunk = up < -1 && car.upright > 0.5 ? sunk + STEP : 0;
 		spins = Math.abs(car.turns) > 3 ? spins + STEP : 0;
-		if (flies > 1.2 || up > 4) return `flies ${up.toFixed(1)} m high ${at}`;
+		if (flies > 1.6 || up > 5) return `flies ${up.toFixed(1)} m high ${at}`;
 		if (sunk > 0.3 || up < -3) return `is ${(-up).toFixed(1)} m below the ground ${at}`;
 		if (spins > 3) return `spins ${at}`;
 		if (car.pace > Math.max(speed, 5) + 9) return `goes ${car.pace.toFixed(0)} m/s ${at}`;

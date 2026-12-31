@@ -6,6 +6,7 @@ import { bump, meet, touch, type Box, type Hit, type Shove } from './hits';
 import { height, plot, POCKETS, pocketAt, pocket, TILE, type Plot, EDGE, shore } from './land';
 import { Patrol } from './patrol';
 import { Airbags } from './airbags';
+import { parking } from './parking';
 import { Punctures } from './punctures';
 import { clamp, mix, noise, random, smooth, toward } from './random';
 import { Beyond, ENTRY, HALF, Road } from './road';
@@ -258,11 +259,10 @@ export class Game {
 		const { start, goal } = this.route;
 		return clamp((this.s - start.s) / (goal.s - start.s), 0, 1);
 	}
-	/** Whether the car stands where the way ends: anywhere among the last spots will do. */
+	/** Whether the car stands where the way ends, on its mark. */
 	get arrived() {
-		if (!this.route || this.car.pace > 0.15) return false;
-		const { goal } = this.route;
-		return this.s > goal.s - 3.5 && Math.abs(this.d) < this.route.half(goal.s);
+		if (!this.route || this.car.pace > 0.15 || this.s < this.route.goal.s - 9) return false;
+		return parking(this, this.route).inside;
 	}
 
 	/** The ground at a place near the car. */
@@ -755,10 +755,11 @@ export class Game {
 				};
 				if (mass < 5000 || along) thing.shove = shove;
 			}
-			// As high as the car is: hit in the middle of a jump, it doesn't get levered up.
+			// Almost as high as the car is, or a tree in the middle of a jump levers it up by some meters.
+			const jumps = Math.max(car.pose.y - this.ground.y, 0);
 			const hit = bump(
 				car,
-				{ ...at, y: Math.max(this.ground.y, car.pose.y) + 0.52 },
+				{ ...at, y: this.ground.y + 0.52 + 0.7 * jumps },
 				mass,
 				shove,
 				box,

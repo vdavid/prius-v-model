@@ -2,6 +2,7 @@
 import { describe, expect, test } from 'vitest';
 import { Game } from './game';
 import { height, plot, TILE } from './land';
+import { parking } from './parking';
 import { Pilot } from './pilot';
 import { RAMPS, Route, TUNNEL, type Leg } from './route';
 
@@ -176,6 +177,94 @@ describe('wrong ways', { timeout: 60000 }, () => {
 		expect(game.car.kmh).toBeGreaterThan(20);
 		const { x, z } = game.car;
 		expect(game.road.deck(game.s, game.d, x, z).out).toBeLessThan(0);
+	});
+	test('side roads and tunnels lead into the endless road, and back again', () => {
+		for (const leg of LEGS) {
+			const { gates, long } = new Route(1, leg);
+			expect(gates.length).toBe(5);
+			for (const { x, z, y, heading, kind, home } of gates) {
+				const game = new Game(1, leg);
+				game.phase = 'driving';
+				const [sin, cos] = [Math.sin(heading), Math.cos(heading)];
+				// 20 m before it, on the right.
+				const [u, v] = [x - sin * 20 - cos * 2, z - cos * 20 + sin * 2];
+				game.s = game.road.find(u, v).s;
+				game.car.place(u, y, v, heading, 12);
+				const go = (seconds: number) => {
+					for (let t = 0; t < seconds; t += STEP) {
+						// Nobody else is there, since the car comes out of nowhere.
+						game.things = [];
+						game.step(STEP, { gas: 0.15, brake: 0, steer: 0 });
+					}
+				};
+				go(0.1);
+				expect(game.beyond, kind).toBeDefined();
+				expect(game.astray).toBe(false);
+				go(3);
+				expect(game.astray, `${leg} ${kind} ${home} ${game.s} ${game.d} ${game.end}`).toBe(true);
+				expect(game.end).toBeUndefined();
+				expect(game.car.speed).toBeGreaterThan(10);
+				expect(game.d).toBeCloseTo(kind === 'tunnel' ? -1.85 : -2, 0);
+				// Turned around, it comes out where it went in.
+				const { road, s } = game;
+				const there = road.place(s, 1.9);
+				game.car.place(there.x, there.y, there.z, there.heading + Math.PI, 12);
+				go(6);
+				expect(game.astray, `${kind} back`).toBe(false);
+				expect(game.car.y - game.ground.y).toBeCloseTo(0, 0);
+				// And by the button.
+				game.s = game.road.find(u, v).s;
+				game.car.place(u, y, v, heading, 12);
+				go(3);
+				expect(game.astray, `${leg} ${kind} ${game.end}`).toBe(true);
+				expect(game.back()).toBe(true);
+				expect(game.astray).toBe(false);
+				expect(game.s).toBeCloseTo(home, 1);
+				expect(game.s).toBeLessThan(long);
+				expect(game.car.pace).toBe(0);
+				const { x: cx, z: cz } = game.car;
+				expect(game.road.deck(game.s, game.d, cx, cz).out).toBeLessThan(0);
+			}
+		}
+	});
+	test('from the snow beside the road, it goes back into its lane', () => {
+		for (const leg of [...LEGS, undefined]) {
+			const game = new Game(1, leg);
+			const { x, z, heading } = game.road.place(1500, 5);
+			game.phase = 'driving';
+			game.s = 1500;
+			game.car.place(x, game.under(x, z).y, z, heading + 1);
+			game.step(STEP, { gas: 0, brake: 0, steer: 0 });
+			expect(game.back(), `${leg} ${game.end} ${game.phase}`).toBe(true);
+			expect(game.d).toBeCloseTo(-game.road.lane(game.s), 1);
+			expect(Math.abs(game.s - 1500)).toBeLessThan(3);
+		}
+	});
+	test('a parked car hears what it misses', () => {
+		for (const leg of LEGS) {
+			const game = new Game(1, leg);
+			const route = game.route!;
+			const { s, d } = route.goal;
+			const at = (ahead: number, left: number, turned = 0) => {
+				const { x, y, z, heading } = route.place(s + ahead, d + left);
+				game.s = s + ahead;
+				game.car.place(x, y, z, heading + turned);
+				return parking(game, route);
+			};
+			expect(at(0, 0)).toMatchObject({ inside: true });
+			expect(at(1.2, -0.8, 0.3)).toMatchObject({ inside: true });
+			expect(at(-6, 0).misses).toBe('A bit further');
+			expect(at(0, 2.2).misses).toBe('A bit more to the right');
+			expect(at(-40, 0).misses).toBeUndefined();
+		}
+	});
+	test('arrows lie before each corner and ramp, and not on the rest', () => {
+		for (const leg of LEGS) {
+			const { turns, long } = new Route(1, leg);
+			expect(turns.length).toBe(5);
+			expect(turns.reduce((sum, { from, to }) => sum + to - from, 0)).toBeLessThan(long / 5);
+			for (const { from, to } of turns) expect(to).toBeGreaterThan(from + 30);
+		}
 	});
 	test('a railing holds: along it the car only scratches, and a hard hit ends the drive', () => {
 		const { from } = new Route(1).bridge;

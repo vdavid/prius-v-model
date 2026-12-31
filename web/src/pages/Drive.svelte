@@ -361,6 +361,8 @@
 					</span>
 					<button onclick={() => scene?.back()}>Take me back</button>
 				</p>
+			{:else if trip?.parks}
+				<p class="pushed parks" role="status">{trip.parks}</p>
 			{:else if trip?.pushed}
 				<p class="pushed" role="status">
 					{#if trip.pushed.motorway}
@@ -556,6 +558,9 @@
 		border-radius: 12px;
 		background: var(--glass);
 		pointer-events: none;
+	}
+	.parks {
+		border-left: 0;
 	}
 	.astray {
 		display: flex;

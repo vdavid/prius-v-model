@@ -272,6 +272,8 @@ export class Route extends Road {
 	readonly spots: { s: number; d: number; taken: boolean }[];
 	/** Walls and fences, for hits. */
 	readonly walls: Wall[] = [];
+	/** Where one has to know which way to go: before and through corners and ramps, and from how far before one should see it. */
+	readonly turns: { from: number; to: number; seen: number }[];
 	/** All ways off the route. */
 	readonly gates: Gate[] = [];
 	override readonly yards: Yard[] = [];
@@ -344,6 +346,16 @@ export class Route extends Road {
 		this.signs = this.#plates();
 		this.#fill(at);
 		this.#leaves();
+		const { from: on, to: off } = this.motorway;
+		this.turns = [
+			...[over(22, at.street), over(at.corner, at.village), over(at.turn, at.school)].map(
+				({ from, to }) => ({ from: Math.max(from - 38, 13), to: to + 7 })
+			),
+			{ from: on + RAMP.parts - 40, to: on - 10 },
+			{ from: off - RAMP.gone - 30, to: off - RAMP.joins + 10 }
+		]
+			.map((one) => ({ ...one, seen: clamp(this.limit(one.from) * 1.9, 80, 190) }))
+			.sort((a, b) => a.from - b.from);
 	}
 	/** This leg's meters as those of the way there, and the other way around. */
 	#own(s: number) {

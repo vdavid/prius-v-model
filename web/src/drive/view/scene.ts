@@ -34,6 +34,7 @@ import { Pilot } from '../pilot';
 import { clamp, mix, smooth, toward } from '../random';
 import { REAL } from '../real';
 import { Outing, type Result, type Tip } from '../outing';
+import { parking } from '../parking';
 import type { Leg } from '../route';
 import { Talk, type Line } from '../talk';
 import { TUNE } from '../tune';
@@ -41,6 +42,7 @@ import { AirbagsView } from './airbags';
 import { Controls, type Press } from './controls';
 import { PARTS } from '../eco';
 import { PAGES } from './display';
+import { Guide } from './guide';
 import { Kids } from './kids';
 import { Odometer } from './odometer';
 import { Screens } from './screens';
@@ -123,6 +125,8 @@ export interface TripState {
 	resumes: string;
 	/** Off the route, on a road that leads somewhere else. */
 	astray: boolean;
+	/** What the car still misses to stand on its parking mark, once it stands close by. */
+	parks?: string;
 	crashes: number;
 	line?: Line;
 	there?: Result;
@@ -233,6 +237,8 @@ export class DriveScene {
 	/** The picture of the road beyond a gate, made while one drives up to it, and the route's, while one is there. */
 	#next?: World;
 	#route?: World;
+	/** Arrows and the parking mark, on a trip. */
+	#guide?: Guide;
 	/** The last picture of where one was. It fades away over where one is now. */
 	readonly #veil = document.createElement('canvas');
 	#things!: Things;
@@ -547,6 +553,9 @@ export class DriveScene {
 		this.#hour = this.#game.route?.leg ?? 'evening';
 		this.#world = new World(this.#game.here, this.#game.punctures, this.#forest, this.#hour);
 		this.#game.onmove = () => this.#fade();
+		this.#guide?.dispose();
+		this.#guide = this.#game.route && new Guide(this.#game.route);
+		if (this.#guide) this.#scene.add(this.#guide.group);
 		this.#things = new Things(this.#game);
 		this.#scene.add(this.#world.group, this.#things.group);
 		this.#game.lights = this.#lights;
@@ -734,6 +743,7 @@ export class DriveScene {
 				: undefined,
 			resumes: outing.resumesAt,
 			astray: outing.astray,
+			parks: route && stage === 'driving' ? parking(this.#game, route).misses : undefined,
 			line: this.#talk.line,
 			there: done.there,
 			back: done.back,
@@ -848,6 +858,7 @@ export class DriveScene {
 		this.#screens?.show(this.#looks, this.#time, this.#inside, this.#still);
 		this.#world!.step();
 		this.#things.step(this.#time, this.#lights === 'low' || this.#lights === 'high');
+		this.#guide?.step(game, this.#time, this.#still);
 		this.#kids.step(this.#time, car, this.#talk.line?.who, this.#still);
 		this.#aim(middle);
 		this.#forest.step(this.#root.position, this.#camera.getWorldDirection(to));
@@ -1261,6 +1272,8 @@ export class DriveScene {
 			})),
 			hits: this.#game.hits,
 			airbags: [...this.#game.airbags.open.keys()],
+			astray: this.#game.astray,
+			guide: this.#guide?.shows(),
 			dip: car.dip,
 			hubs,
 			snow: this.#game.snowing,
@@ -1348,6 +1361,7 @@ export class DriveScene {
 		this.#sound?.dispose();
 		for (const one of [this.#world, this.#next, this.#route]) one?.dispose();
 		this.#veil.remove();
+		this.#guide?.dispose();
 		this.#odometer.keep();
 		this.#screens?.dispose();
 		this.#spare?.dispose();

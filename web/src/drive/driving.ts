@@ -527,9 +527,7 @@ export class Driving {
 				if (this.upright < 0.6) this.lies = true;
 				const moves = this.speedAt(place);
 				const into = dot(moves, normal);
-				// Snow and frozen soil give way, and don't push back.
-				const back = into > 0 ? 1 - 0.8 * under.loose : 1;
-				const load = clamp(90000 * deep - 7000 * into, 0, mix(60000, 22000, under.loose)) * back;
+				const load = clamp(90000 * deep - 7000 * into, 0, 60000);
 				const slides = plus(moves, normal, -into);
 				const quick = Math.hypot(...slides);
 				const by = plus(

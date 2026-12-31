@@ -272,6 +272,41 @@ async function start(page, name) {
 	await page.setViewportSize(before);
 }
 
+/** What shows the way, and what happens to whoever takes another one: into the tunnel, and into a side road. */
+async function astray(page, name) {
+	const put = (s, d, speed, seconds, gas = 0.3) =>
+		page.evaluate(
+			([a, b, c, time, pedal]) => {
+				window.drive.put(a, b, c);
+				return window.drive.run(time, { gas: pedal, brake: 0, steer: 0 });
+			},
+			[s, d, speed, seconds, gas]
+		);
+	const { guide } = await put(1500, -1.85, 10, 0.2);
+	if (guide.arrows || guide.mark) problems.push(`On a plain road: ${JSON.stringify(guide)}`);
+	const corner = await put(4838, -1.85, 3, 0.4, 0);
+	if (!corner.guide.arrows) problems.push('No arrows before the corner to the preschool');
+	await shot(page, `${name}-way-arrows`);
+	const lot = await put(5222, -1.35, 1, 0.4, 0);
+	if (!lot.guide.mark) problems.push('No mark on the parking lot');
+	await shot(page, `${name}-way-mark`);
+	for (const [what, s, d, speed, seconds] of [
+		['tunnel', 4470, -2.75, 25, 6],
+		['side-road', 4855, -1.85, 14, 11]
+	]) {
+		const now = await put(s, d, speed, seconds);
+		if (!now.astray || now.end)
+			problems.push(`Into the ${what}: ${now.s} m, ${now.d}, ${now.end}, astray ${now.astray}`);
+		await settle(page, 1200);
+		await shot(page, `${name}-way-${what}`);
+		await page.click('text=Take me back');
+		await settle(page, 1200);
+		const back = await page.evaluate(() => window.drive.where());
+		if (back.astray || back.s > s) problems.push(`Back from the ${what}: at ${back.s} m`);
+	}
+	await page.evaluate(() => window.drive.begin(true));
+}
+
 /** The trip to the preschool and back, by a script, with a crash on the way there. */
 async function school(page, name) {
 	const drive = (to) =>
@@ -337,6 +372,7 @@ async function wheel(page, name) {
 	await page.goto(`${site}/drive`);
 	await page.waitForSelector('text=Time to pick up the kids', { timeout: 60000 });
 	await start(page, name);
+	await astray(page, name);
 	await school(page, name);
 	const drive = (seconds, input) =>
 		page.evaluate(([time, given]) => window.drive.run(time, given), [seconds, input]);

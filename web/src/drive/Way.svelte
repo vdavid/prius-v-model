@@ -38,7 +38,7 @@
 			return times.spare < 0 && trip.seconds > trip.closes
 				? `closed at ${times.closes}, they’ll wait`
 				: `closes at ${times.closes}`;
-		return trip.next ? `${trip.next.name} in ${far(trip.next.meters)}` : 'park at the end';
+		return trip.next ? `${trip.next.name} in ${far(trip.next.meters)}` : 'to the green mark';
 	});
 </script>
 
