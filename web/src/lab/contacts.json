@@ -1,569 +1,1758 @@
 {
 	"front-door-turn": {
 		"day": "2026-12-30",
-		"poses": [0, 4.92, 17.62, 36.48, 58],
+		"poses": [
+			0,
+			4.92,
+			17.62,
+			36.48,
+			58
+		],
 		"rest": 11,
 		"found": [
 			{
-				"parts": ["front-pane-frame-left", "front-door-mirror-corner-left"],
-				"seen": [[4.92, 2.9, 762, 1028, 798]]
-			},
-			{
-				"parts": ["front-pane-frame-right", "front-door-mirror-corner-right"],
-				"seen": [[4.92, 2.9, -762, 1028, 798]]
-			},
-			{
-				"parts": ["front-door-mirror-corner-right", "front-pane-right"],
-				"seen": [[4.92, 2.6, -758, 1021, 824]]
-			},
-			{
-				"parts": ["front-door-mirror-corner-left", "front-pane-left"],
-				"seen": [[4.92, 2.6, 758, 1021, 824]]
-			},
-			{
-				"parts": ["front-door-glass-guide-rear-right", "front-door-lock-fork-right"],
+				"parts": [
+					"front-pane-frame-left",
+					"front-door-mirror-corner-left"
+				],
 				"seen": [
-					[4.92, 2.2, -879, 786, -85],
-					[17.62, 2.2, -1093, 786, -51],
-					[36.48, 2.2, -1384, 786, 84],
-					[58, 2.2, -1643, 786, 343]
+					[
+						4.92,
+						2.9,
+						762,
+						1028,
+						798
+					]
 				]
 			},
 			{
-				"parts": ["front-door-glass-guide-rear-left", "front-door-lock-fork-left"],
+				"parts": [
+					"front-pane-frame-right",
+					"front-door-mirror-corner-right"
+				],
 				"seen": [
-					[4.92, 2.2, 879, 786, -85],
-					[17.62, 2.2, 1093, 786, -51],
-					[36.48, 2.2, 1384, 786, 84],
-					[58, 2.2, 1643, 786, 343]
+					[
+						4.92,
+						2.9,
+						-762,
+						1028,
+						798
+					]
 				]
 			},
 			{
-				"parts": ["front-fender-plug-right", "front-door-inner-frame-right"],
-				"seen": [[4.92, 1, -807, 893, 926]]
-			},
-			{
-				"parts": ["front-door-left", "front-fender-shield-left"],
+				"parts": [
+					"front-door-mirror-corner-right",
+					"front-pane-right"
+				],
 				"seen": [
-					[17.62, 1.1, 828, 656, 948],
-					[36.48, 1.1, 828, 634, 937],
-					[58, 1, 823, 755, 920]
+					[
+						4.92,
+						2.6,
+						-758,
+						1021,
+						824
+					]
 				]
 			},
 			{
-				"parts": ["front-door-right", "front-fender-shield-right"],
+				"parts": [
+					"front-door-mirror-corner-left",
+					"front-pane-left"
+				],
 				"seen": [
-					[17.62, 1, -815, 809, 947],
-					[36.48, 1.1, -822, 383, 918],
-					[58, 1, -822, 386, 919]
+					[
+						4.92,
+						2.6,
+						758,
+						1021,
+						824
+					]
 				]
 			},
 			{
-				"parts": ["front-fender-shield-left", "front-door-inner-frame-left"],
+				"parts": [
+					"front-door-glass-guide-rear-right",
+					"front-door-lock-fork-right"
+				],
 				"seen": [
-					[36.48, 1.1, 820, 347, 917],
-					[58, 1, 824, 753, 913]
+					[
+						4.92,
+						2.2,
+						-879,
+						786,
+						-85
+					],
+					[
+						17.62,
+						2.2,
+						-1093,
+						786,
+						-51
+					],
+					[
+						36.48,
+						2.2,
+						-1384,
+						786,
+						84
+					],
+					[
+						58,
+						2.2,
+						-1643,
+						786,
+						343
+					]
 				]
 			},
 			{
-				"parts": ["front-fender-shield-right", "front-door-inner-frame-right"],
+				"parts": [
+					"front-door-glass-guide-rear-left",
+					"front-door-lock-fork-left"
+				],
 				"seen": [
-					[36.48, 1.1, -822, 381, 920],
-					[58, 1, -823, 761, 913]
+					[
+						4.92,
+						2.2,
+						879,
+						786,
+						-85
+					],
+					[
+						17.62,
+						2.2,
+						1093,
+						786,
+						-51
+					],
+					[
+						36.48,
+						2.2,
+						1384,
+						786,
+						84
+					],
+					[
+						58,
+						2.2,
+						1643,
+						786,
+						343
+					]
+				]
+			},
+			{
+				"parts": [
+					"front-fender-plug-right",
+					"front-door-inner-frame-right"
+				],
+				"seen": [
+					[
+						4.92,
+						1,
+						-807,
+						893,
+						926
+					]
+				]
+			},
+			{
+				"parts": [
+					"front-door-left",
+					"front-fender-shield-left"
+				],
+				"seen": [
+					[
+						17.62,
+						1.1,
+						828,
+						656,
+						948
+					],
+					[
+						36.48,
+						1.1,
+						828,
+						634,
+						937
+					],
+					[
+						58,
+						1,
+						823,
+						755,
+						920
+					]
+				]
+			},
+			{
+				"parts": [
+					"front-door-right",
+					"front-fender-shield-right"
+				],
+				"seen": [
+					[
+						17.62,
+						1,
+						-815,
+						809,
+						947
+					],
+					[
+						36.48,
+						1.1,
+						-822,
+						383,
+						918
+					],
+					[
+						58,
+						1,
+						-822,
+						386,
+						919
+					]
+				]
+			},
+			{
+				"parts": [
+					"front-fender-shield-left",
+					"front-door-inner-frame-left"
+				],
+				"seen": [
+					[
+						36.48,
+						1.1,
+						820,
+						347,
+						917
+					],
+					[
+						58,
+						1,
+						824,
+						753,
+						913
+					]
+				]
+			},
+			{
+				"parts": [
+					"front-fender-shield-right",
+					"front-door-inner-frame-right"
+				],
+				"seen": [
+					[
+						36.48,
+						1.1,
+						-822,
+						381,
+						920
+					],
+					[
+						58,
+						1,
+						-823,
+						761,
+						913
+					]
 				]
 			}
 		]
 	},
 	"rear-door-turn": {
 		"day": "2026-12-30",
-		"poses": [0, 5.77, 20.66, 42.77, 68],
+		"poses": [
+			0,
+			5.77,
+			20.66,
+			42.77,
+			68
+		],
 		"rest": 11,
 		"found": [
 			{
-				"parts": ["rear-door-right", "rear-door-check-strap-bracket-right"],
-				"seen": [[68, 3.5, -800, 675, -170]]
+				"parts": [
+					"rear-door-right",
+					"rear-door-check-strap-bracket-right"
+				],
+				"seen": [
+					[
+						68,
+						3.5,
+						-800,
+						675,
+						-170
+					]
+				]
 			},
 			{
-				"parts": ["rear-door-left", "rear-door-check-strap-bracket-left"],
-				"seen": [[68, 3.5, 800, 675, -170]]
+				"parts": [
+					"rear-door-left",
+					"rear-door-check-strap-bracket-left"
+				],
+				"seen": [
+					[
+						68,
+						3.5,
+						800,
+						675,
+						-170
+					]
+				]
 			}
 		]
 	},
 	"front-door-window-turn": {
 		"day": "2026-12-30",
-		"poses": [0, 1.31, 4.7, 9.74, 15.48],
+		"poses": [
+			0,
+			1.31,
+			4.7,
+			9.74,
+			15.48
+		],
 		"rest": 9,
 		"found": [
 			{
-				"parts": ["front-door-cable-right", "front-door-lifter-rail-right"],
-				"seen": [[1.31, 2.4, -773, 878, 348]]
-			},
-			{
-				"parts": ["front-door-cable-left", "front-door-lifter-rail-left"],
-				"seen": [[1.31, 2.4, 773, 878, 348]]
-			},
-			{
-				"parts": ["front-door-lifter-rail-right", "front-door-lock-cable-right"],
-				"seen": [[1.31, 2.3, -765, 859, 380]]
-			},
-			{
-				"parts": ["front-door-lifter-rail-left", "front-door-lock-cable-left"],
-				"seen": [[1.31, 2.3, 765, 859, 380]]
-			},
-			{
-				"parts": ["front-door-lifter-rail-left", "front-door-wire-left"],
+				"parts": [
+					"front-door-cable-right",
+					"front-door-lifter-rail-right"
+				],
 				"seen": [
-					[4.7, 6.5, 782, 827, 508],
-					[9.74, 2.2, 773, 670, 279],
-					[15.48, 1.5, 771, 528, 254]
+					[
+						1.31,
+						2.4,
+						-773,
+						878,
+						348
+					]
 				]
 			},
 			{
-				"parts": ["front-door-window-right", "front-door-lock-right"],
+				"parts": [
+					"front-door-cable-left",
+					"front-door-lifter-rail-left"
+				],
 				"seen": [
-					[4.7, 5.9, -785, 850, -12],
-					[9.74, 12.5, -789, 793, 3],
-					[15.48, 12.4, -789, 794, 23]
+					[
+						1.31,
+						2.4,
+						773,
+						878,
+						348
+					]
 				]
 			},
 			{
-				"parts": ["front-door-window-left", "front-door-lock-left"],
+				"parts": [
+					"front-door-lifter-rail-right",
+					"front-door-lock-cable-right"
+				],
 				"seen": [
-					[4.7, 5.9, 785, 850, -12],
-					[9.74, 12.5, 789, 793, 3],
-					[15.48, 12.4, 789, 794, 23]
+					[
+						1.31,
+						2.3,
+						-765,
+						859,
+						380
+					]
 				]
 			},
 			{
-				"parts": ["front-door-lifter-rail-right", "front-door-wire-right"],
+				"parts": [
+					"front-door-lifter-rail-left",
+					"front-door-lock-cable-left"
+				],
 				"seen": [
-					[4.7, 5.7, -781, 829, 507],
-					[9.74, 2.2, -775, 669, 279],
-					[15.48, 1.4, -771, 528, 254]
+					[
+						1.31,
+						2.3,
+						765,
+						859,
+						380
+					]
 				]
 			},
 			{
-				"parts": ["front-door-film-right", "front-door-lifter-arm-right"],
-				"seen": [[15.48, 2.1, -748, 520, 295]]
+				"parts": [
+					"front-door-lifter-rail-left",
+					"front-door-wire-left"
+				],
+				"seen": [
+					[
+						4.7,
+						6.5,
+						782,
+						827,
+						508
+					],
+					[
+						9.74,
+						2.2,
+						773,
+						670,
+						279
+					],
+					[
+						15.48,
+						1.5,
+						771,
+						528,
+						254
+					]
+				]
 			},
 			{
-				"parts": ["front-door-film-left", "front-door-lifter-arm-left"],
-				"seen": [[15.48, 2.1, 748, 520, 295]]
+				"parts": [
+					"front-door-window-right",
+					"front-door-lock-right"
+				],
+				"seen": [
+					[
+						4.7,
+						5.9,
+						-785,
+						850,
+						-12
+					],
+					[
+						9.74,
+						12.5,
+						-789,
+						793,
+						3
+					],
+					[
+						15.48,
+						12.4,
+						-789,
+						794,
+						23
+					]
+				]
+			},
+			{
+				"parts": [
+					"front-door-window-left",
+					"front-door-lock-left"
+				],
+				"seen": [
+					[
+						4.7,
+						5.9,
+						785,
+						850,
+						-12
+					],
+					[
+						9.74,
+						12.5,
+						789,
+						793,
+						3
+					],
+					[
+						15.48,
+						12.4,
+						789,
+						794,
+						23
+					]
+				]
+			},
+			{
+				"parts": [
+					"front-door-lifter-rail-right",
+					"front-door-wire-right"
+				],
+				"seen": [
+					[
+						4.7,
+						5.7,
+						-781,
+						829,
+						507
+					],
+					[
+						9.74,
+						2.2,
+						-775,
+						669,
+						279
+					],
+					[
+						15.48,
+						1.4,
+						-771,
+						528,
+						254
+					]
+				]
+			},
+			{
+				"parts": [
+					"front-door-film-right",
+					"front-door-lifter-arm-right"
+				],
+				"seen": [
+					[
+						15.48,
+						2.1,
+						-748,
+						520,
+						295
+					]
+				]
+			},
+			{
+				"parts": [
+					"front-door-film-left",
+					"front-door-lifter-arm-left"
+				],
+				"seen": [
+					[
+						15.48,
+						2.1,
+						748,
+						520,
+						295
+					]
+				]
 			}
 		]
 	},
 	"rear-door-window-turn": {
 		"day": "2026-12-30",
-		"poses": [0, 0.84, 3, 6.2, 9.86],
+		"poses": [
+			0,
+			0.84,
+			3,
+			6.2,
+			9.86
+		],
 		"rest": 9,
 		"found": [
 			{
-				"parts": ["rear-door-lifter-arm-left", "rear-door-wire-left"],
+				"parts": [
+					"rear-door-lifter-arm-left",
+					"rear-door-wire-left"
+				],
 				"seen": [
-					[3, 5.6, 753, 761, -384],
-					[6.2, 6.6, 750, 764, -386],
-					[9.86, 6.3, 752, 762, -385]
+					[
+						3,
+						5.6,
+						753,
+						761,
+						-384
+					],
+					[
+						6.2,
+						6.6,
+						750,
+						764,
+						-386
+					],
+					[
+						9.86,
+						6.3,
+						752,
+						762,
+						-385
+					]
 				]
 			},
 			{
-				"parts": ["rear-door-window-right", "rear-door-seal-right"],
+				"parts": [
+					"rear-door-window-right",
+					"rear-door-seal-right"
+				],
 				"seen": [
-					[3, 3.2, -783, 866, -234],
-					[6.2, 5.1, -789, 800, -233],
-					[9.86, 4.9, -789, 799, -234]
+					[
+						3,
+						3.2,
+						-783,
+						866,
+						-234
+					],
+					[
+						6.2,
+						5.1,
+						-789,
+						800,
+						-233
+					],
+					[
+						9.86,
+						4.9,
+						-789,
+						799,
+						-234
+					]
 				]
 			},
 			{
-				"parts": ["rear-door-window-left", "rear-door-seal-left"],
+				"parts": [
+					"rear-door-window-left",
+					"rear-door-seal-left"
+				],
 				"seen": [
-					[3, 3.2, 783, 866, -234],
-					[6.2, 5.1, 789, 800, -233],
-					[9.86, 4.9, 789, 799, -234]
+					[
+						3,
+						3.2,
+						783,
+						866,
+						-234
+					],
+					[
+						6.2,
+						5.1,
+						789,
+						800,
+						-233
+					],
+					[
+						9.86,
+						4.9,
+						789,
+						799,
+						-234
+					]
 				]
 			},
 			{
-				"parts": ["rear-door-lifter-rail-left", "rear-door-wire-left"],
-				"seen": [[6.2, 3.2, 770, 737, -540]]
+				"parts": [
+					"rear-door-lifter-rail-left",
+					"rear-door-wire-left"
+				],
+				"seen": [
+					[
+						6.2,
+						3.2,
+						770,
+						737,
+						-540
+					]
+				]
 			},
 			{
-				"parts": ["rear-door-lifter-cross-arm-left", "rear-door-wire-left"],
-				"seen": [[6.2, 3.1, 760, 716, -589]]
+				"parts": [
+					"rear-door-lifter-cross-arm-left",
+					"rear-door-wire-left"
+				],
+				"seen": [
+					[
+						6.2,
+						3.1,
+						760,
+						716,
+						-589
+					]
+				]
 			},
 			{
-				"parts": ["rear-door-lifter-arm-left", "rear-door-lifter-cross-arm-left"],
-				"seen": [[6.2, 1.2, 760, 732, -483]]
+				"parts": [
+					"rear-door-lifter-arm-left",
+					"rear-door-lifter-cross-arm-left"
+				],
+				"seen": [
+					[
+						6.2,
+						1.2,
+						760,
+						732,
+						-483
+					]
+				]
 			},
 			{
-				"parts": ["rear-door-lifter-arm-right", "rear-door-lifter-cross-arm-right"],
-				"seen": [[6.2, 1.2, -759, 733, -485]]
+				"parts": [
+					"rear-door-lifter-arm-right",
+					"rear-door-lifter-cross-arm-right"
+				],
+				"seen": [
+					[
+						6.2,
+						1.2,
+						-759,
+						733,
+						-485
+					]
+				]
 			},
 			{
-				"parts": ["rear-door-window-left", "rear-door-wire-left"],
-				"seen": [[9.86, 4, 807, 633, -226]]
+				"parts": [
+					"rear-door-window-left",
+					"rear-door-wire-left"
+				],
+				"seen": [
+					[
+						9.86,
+						4,
+						807,
+						633,
+						-226
+					]
+				]
 			},
 			{
-				"parts": ["rear-door-lifter-cross-arm-right", "rear-door-wire-right"],
-				"seen": [[9.86, 3.1, -754, 693, -678]]
+				"parts": [
+					"rear-door-lifter-cross-arm-right",
+					"rear-door-wire-right"
+				],
+				"seen": [
+					[
+						9.86,
+						3.1,
+						-754,
+						693,
+						-678
+					]
+				]
 			}
 		]
 	},
 	"hood-turn": {
 		"day": "2026-12-30",
-		"poses": [0, 5.6, 20.05, 41.51, 66],
+		"poses": [
+			0,
+			5.6,
+			20.05,
+			41.51,
+			66
+		],
 		"rest": 8,
 		"found": [
 			{
-				"parts": ["hood-hinge-right", "washer-hose-front-bend"],
+				"parts": [
+					"hood-hinge-right",
+					"washer-hose-front-bend"
+				],
 				"seen": [
-					[20.05, 1.7, -641, 1022, 1370],
-					[41.51, 1.7, -642, 1022, 1370],
-					[66, 1.7, -646, 1022, 1360]
+					[
+						20.05,
+						1.7,
+						-641,
+						1022,
+						1370
+					],
+					[
+						41.51,
+						1.7,
+						-642,
+						1022,
+						1370
+					],
+					[
+						66,
+						1.7,
+						-646,
+						1022,
+						1360
+					]
 				]
 			}
 		]
 	},
 	"tailgate-turn": {
-		"day": "2026-12-30",
-		"poses": [0, 7.68, 27.5, 56.92, 90.5],
-		"rest": 8,
-		"found": [
-			{
-				"parts": ["body-shell", "tailgate-strut-right"],
-				"seen": [[7.68, 8.9, -596, 1288, -1905]]
-			},
-			{
-				"parts": ["body-shell", "tailgate-strut-left"],
-				"seen": [[7.68, 8.7, 596, 1288, -1905]]
-			},
-			{
-				"parts": ["spoiler", "tailgate-hinge-body-half-left"],
-				"seen": [
-					[27.5, 3.5, 373, 1480, -1811],
-					[56.92, 5.7, 372, 1474, -1815],
-					[90.5, 5.1, 309, 1471, -1818]
-				]
-			},
-			{
-				"parts": ["spoiler", "tailgate-hinge-body-half-right"],
-				"seen": [
-					[27.5, 3.5, -374, 1480, -1811],
-					[56.92, 5.4, -373, 1475, -1816],
-					[90.5, 5.2, -308, 1471, -1818]
-				]
-			},
-			{
-				"parts": ["side-panel-right", "tailgate-strut-right"],
-				"seen": [[27.5, 1.5, -602, 1322, -1952]]
-			},
-			{
-				"parts": ["side-panel-left", "tailgate-strut-left"],
-				"seen": [[27.5, 1.5, 602, 1322, -1952]]
-			},
-			{
-				"parts": ["tailgate-strut-rod-right", "floor-wire-right"],
-				"seen": [
-					[27.5, 1.1, -596, 1360, -1842],
-					[56.92, 4.2, -594, 1369, -1841],
-					[90.5, 4.1, -589, 1377, -1836]
-				]
-			},
-			{
-				"parts": ["spoiler", "headlining-clip-3"],
-				"seen": [[56.92, 2.1, 0, 1454, -1777]]
-			},
-			{
-				"parts": ["spoiler-strip-right", "holder-tailgate"],
-				"seen": [[90.5, 2.4, -438, 1465, -1829]]
-			}
-		]
+		"day": "2026-12-31",
+		"poses": [
+			0,
+			7.56,
+			27.04,
+			55.98,
+			89
+		],
+		"rest": 28,
+		"found": []
 	},
 	"steering-wheel-turn": {
 		"day": "2026-12-30",
-		"poses": [-595.8, -374.74, -181.04, -50.58, 0, 50.58, 181.04, 374.74, 595.8],
+		"poses": [
+			-595.8,
+			-374.74,
+			-181.04,
+			-50.58,
+			0,
+			50.58,
+			181.04,
+			374.74,
+			595.8
+		],
 		"rest": 5,
 		"found": [
 			{
-				"parts": ["tire-summer-front", "engine-side-cover-left"],
-				"seen": [[-595.8, 7.2, 527, 340, 1658]]
-			},
-			{
-				"parts": ["tire-summer-front@right", "body-shell"],
+				"parts": [
+					"tire-summer-front",
+					"engine-side-cover-left"
+				],
 				"seen": [
-					[-595.8, 7.1, -608, 309, 1048],
-					[-374.74, 7.2, -588, 416, 1110],
-					[-181.04, 6.9, -644, 323, 1083]
+					[
+						-595.8,
+						7.2,
+						527,
+						340,
+						1658
+					]
 				]
 			},
 			{
-				"parts": ["front-spring@right", "body-shell"],
+				"parts": [
+					"tire-summer-front@right",
+					"body-shell"
+				],
 				"seen": [
-					[-595.8, 6.3, -538, 864, 1396],
-					[-374.74, 4.5, -541, 865, 1395],
-					[-181.04, 2.5, -539, 865, 1392],
-					[-50.58, 1.2, -540, 865, 1391],
-					[595.8, 2.4, -573, 761, 1246]
+					[
+						-595.8,
+						7.1,
+						-608,
+						309,
+						1048
+					],
+					[
+						-374.74,
+						7.2,
+						-588,
+						416,
+						1110
+					],
+					[
+						-181.04,
+						6.9,
+						-644,
+						323,
+						1083
+					]
 				]
 			},
 			{
-				"parts": ["front-spring", "body-shell"],
+				"parts": [
+					"front-spring@right",
+					"body-shell"
+				],
 				"seen": [
-					[-595.8, 2.5, 573, 761, 1246],
-					[181.04, 2, 545, 866, 1393],
-					[374.74, 4.2, 544, 866, 1395],
-					[595.8, 6.2, 557, 867, 1397]
+					[
+						-595.8,
+						6.3,
+						-538,
+						864,
+						1396
+					],
+					[
+						-374.74,
+						4.5,
+						-541,
+						865,
+						1395
+					],
+					[
+						-181.04,
+						2.5,
+						-539,
+						865,
+						1392
+					],
+					[
+						-50.58,
+						1.2,
+						-540,
+						865,
+						1391
+					],
+					[
+						595.8,
+						2.4,
+						-573,
+						761,
+						1246
+					]
 				]
 			},
 			{
-				"parts": ["front-spring", "front-speed-wire-bolt"],
+				"parts": [
+					"front-spring",
+					"body-shell"
+				],
 				"seen": [
-					[-374.74, 1.5, 498, 717, 1286],
-					[-181.04, 1.2, 498, 716, 1288]
+					[
+						-595.8,
+						2.5,
+						573,
+						761,
+						1246
+					],
+					[
+						181.04,
+						2,
+						545,
+						866,
+						1393
+					],
+					[
+						374.74,
+						4.2,
+						544,
+						866,
+						1395
+					],
+					[
+						595.8,
+						6.2,
+						557,
+						867,
+						1397
+					]
 				]
 			},
 			{
-				"parts": ["tire-summer-front", "body-shell"],
+				"parts": [
+					"front-spring",
+					"front-speed-wire-bolt"
+				],
 				"seen": [
-					[181.04, 6.9, 644, 325, 1083],
-					[374.74, 6.3, 582, 392, 1108],
-					[595.8, 7.1, 608, 311, 1048]
+					[
+						-374.74,
+						1.5,
+						498,
+						717,
+						1286
+					],
+					[
+						-181.04,
+						1.2,
+						498,
+						716,
+						1288
+					]
 				]
 			},
 			{
-				"parts": ["front-spring@right", "front-speed-wire-bolt@right"],
+				"parts": [
+					"tire-summer-front",
+					"body-shell"
+				],
 				"seen": [
-					[181.04, 1.2, -498, 716, 1288],
-					[374.74, 1.5, -498, 717, 1286]
+					[
+						181.04,
+						6.9,
+						644,
+						325,
+						1083
+					],
+					[
+						374.74,
+						6.3,
+						582,
+						392,
+						1108
+					],
+					[
+						595.8,
+						7.1,
+						608,
+						311,
+						1048
+					]
 				]
 			},
 			{
-				"parts": ["tire-summer-front@right", "engine-side-cover-right"],
-				"seen": [[595.8, 7.2, -527, 340, 1658]]
+				"parts": [
+					"front-spring@right",
+					"front-speed-wire-bolt@right"
+				],
+				"seen": [
+					[
+						181.04,
+						1.2,
+						-498,
+						716,
+						1288
+					],
+					[
+						374.74,
+						1.5,
+						-498,
+						717,
+						1286
+					]
+				]
+			},
+			{
+				"parts": [
+					"tire-summer-front@right",
+					"engine-side-cover-right"
+				],
+				"seen": [
+					[
+						595.8,
+						7.2,
+						-527,
+						340,
+						1658
+					]
+				]
 			}
 		]
 	},
 	"front-lower-arm-swing": {
 		"day": "2026-12-30",
-		"poses": [-9.07, -5.7, -2.76, -0.77, 0, 0.98, 3.51, 7.27, 11.56],
+		"poses": [
+			-9.07,
+			-5.7,
+			-2.76,
+			-0.77,
+			0,
+			0.98,
+			3.51,
+			7.27,
+			11.56
+		],
 		"rest": 5,
 		"found": [
 			{
-				"parts": ["front-strut", "brake-pump-hose"],
-				"seen": [[-5.7, 1.3, 473, 662, 1329]]
-			},
-			{
-				"parts": ["front-strut@right", "body-shell"],
+				"parts": [
+					"front-strut",
+					"brake-pump-hose"
+				],
 				"seen": [
-					[0.98, 1.3, -612, 723, 1430],
-					[3.51, 1.2, -558, 738, 1440],
-					[7.27, 1.3, -563, 740, 1246],
-					[11.56, 1.3, -471, 780, 1370]
+					[
+						-5.7,
+						1.3,
+						473,
+						662,
+						1329
+					]
 				]
 			},
 			{
-				"parts": ["front-strut", "body-shell"],
+				"parts": [
+					"front-strut@right",
+					"body-shell"
+				],
 				"seen": [
-					[0.98, 1.3, 612, 723, 1430],
-					[3.51, 1.2, 558, 738, 1440],
-					[7.27, 1.3, 563, 740, 1246],
-					[11.56, 1.3, 471, 780, 1370]
+					[
+						0.98,
+						1.3,
+						-612,
+						723,
+						1430
+					],
+					[
+						3.51,
+						1.2,
+						-558,
+						738,
+						1440
+					],
+					[
+						7.27,
+						1.3,
+						-563,
+						740,
+						1246
+					],
+					[
+						11.56,
+						1.3,
+						-471,
+						780,
+						1370
+					]
 				]
 			},
 			{
-				"parts": ["front-spring@right", "body-shell"],
+				"parts": [
+					"front-strut",
+					"body-shell"
+				],
 				"seen": [
-					[7.27, 1.2, -540, 865, 1390],
-					[11.56, 1.7, -540, 865, 1391]
+					[
+						0.98,
+						1.3,
+						612,
+						723,
+						1430
+					],
+					[
+						3.51,
+						1.2,
+						558,
+						738,
+						1440
+					],
+					[
+						7.27,
+						1.3,
+						563,
+						740,
+						1246
+					],
+					[
+						11.56,
+						1.3,
+						471,
+						780,
+						1370
+					]
 				]
 			},
 			{
-				"parts": ["front-spring", "body-shell"],
-				"seen": [[11.56, 1.2, 535, 865, 1390]]
+				"parts": [
+					"front-spring@right",
+					"body-shell"
+				],
+				"seen": [
+					[
+						7.27,
+						1.2,
+						-540,
+						865,
+						1390
+					],
+					[
+						11.56,
+						1.7,
+						-540,
+						865,
+						1391
+					]
+				]
+			},
+			{
+				"parts": [
+					"front-spring",
+					"body-shell"
+				],
+				"seen": [
+					[
+						11.56,
+						1.2,
+						535,
+						865,
+						1390
+					]
+				]
 			}
 		]
 	},
 	"rear-axle-arm-swing": {
 		"day": "2026-12-30",
-		"poses": [-9.32, -5.86, -2.83, -0.79, 0, 0.98, 3.52, 7.28, 11.58],
+		"poses": [
+			-9.32,
+			-5.86,
+			-2.83,
+			-0.79,
+			0,
+			0.98,
+			3.52,
+			7.28,
+			11.58
+		],
 		"rest": 7,
 		"found": [
 			{
-				"parts": ["rear-speed-wire-arm@right", "body-shell"],
+				"parts": [
+					"rear-speed-wire-arm@right",
+					"body-shell"
+				],
 				"seen": [
-					[7.28, 1.8, -560, 440, -1131],
-					[11.58, 2.1, -552, 440, -1082]
+					[
+						7.28,
+						1.8,
+						-560,
+						440,
+						-1131
+					],
+					[
+						11.58,
+						2.1,
+						-552,
+						440,
+						-1082
+					]
 				]
 			},
 			{
-				"parts": ["rear-speed-wire-arm", "body-shell"],
+				"parts": [
+					"rear-speed-wire-arm",
+					"body-shell"
+				],
 				"seen": [
-					[7.28, 1.8, 560, 440, -1131],
-					[11.58, 2.1, 552, 440, -1083]
+					[
+						7.28,
+						1.8,
+						560,
+						440,
+						-1131
+					],
+					[
+						11.58,
+						2.1,
+						552,
+						440,
+						-1083
+					]
 				]
 			},
 			{
-				"parts": ["tire-summer-rear", "side-panel-left"],
-				"seen": [[11.58, 7.2, 846, 691, -1263]]
+				"parts": [
+					"tire-summer-rear",
+					"side-panel-left"
+				],
+				"seen": [
+					[
+						11.58,
+						7.2,
+						846,
+						691,
+						-1263
+					]
+				]
 			},
 			{
-				"parts": ["tire-summer-rear@right", "side-panel-right"],
-				"seen": [[11.58, 7.2, -846, 691, -1263]]
+				"parts": [
+					"tire-summer-rear@right",
+					"side-panel-right"
+				],
+				"seen": [
+					[
+						11.58,
+						7.2,
+						-846,
+						691,
+						-1263
+					]
+				]
 			},
 			{
-				"parts": ["brake-tube-clamp-nut", "body-shell"],
-				"seen": [[11.58, 1.3, 536, 440, -1212]]
+				"parts": [
+					"brake-tube-clamp-nut",
+					"body-shell"
+				],
+				"seen": [
+					[
+						11.58,
+						1.3,
+						536,
+						440,
+						-1212
+					]
+				]
 			},
 			{
-				"parts": ["brake-tube-clamp-nut@right", "body-shell"],
-				"seen": [[11.58, 1.2, -540, 440, -1214]]
+				"parts": [
+					"brake-tube-clamp-nut@right",
+					"body-shell"
+				],
+				"seen": [
+					[
+						11.58,
+						1.2,
+						-540,
+						440,
+						-1214
+					]
+				]
 			}
 		]
 	},
 	"front-seat-left-slide": {
 		"day": "2026-12-30",
-		"poses": [-140, -88.06, -42.54, -11.89, 0, 10.19, 36.46, 75.48, 120],
+		"poses": [
+			-140,
+			-88.06,
+			-42.54,
+			-11.89,
+			0,
+			10.19,
+			36.46,
+			75.48,
+			120
+		],
 		"rest": 0,
 		"found": [
 			{
-				"parts": ["front-seat-left", "front-seat-left-track-cover-4"],
+				"parts": [
+					"front-seat-left",
+					"front-seat-left-track-cover-4"
+				],
 				"seen": [
-					[-140, 12, 179, 380, -258],
-					[-88.06, 12, 161, 380, -252],
-					[-42.54, 12, 161, 380, -253],
-					[-11.89, 4.8, 179, 373, -222]
+					[
+						-140,
+						12,
+						179,
+						380,
+						-258
+					],
+					[
+						-88.06,
+						12,
+						161,
+						380,
+						-252
+					],
+					[
+						-42.54,
+						12,
+						161,
+						380,
+						-253
+					],
+					[
+						-11.89,
+						4.8,
+						179,
+						373,
+						-222
+					]
 				]
 			},
 			{
-				"parts": ["front-seat-left", "front-seat-left-track-cover-3"],
+				"parts": [
+					"front-seat-left",
+					"front-seat-left-track-cover-3"
+				],
 				"seen": [
-					[-140, 12, 589, 380, -258],
-					[-88.06, 12, 571, 380, -252],
-					[-42.54, 12, 571, 380, -253],
-					[-11.89, 4.8, 589, 373, -222]
+					[
+						-140,
+						12,
+						589,
+						380,
+						-258
+					],
+					[
+						-88.06,
+						12,
+						571,
+						380,
+						-252
+					],
+					[
+						-42.54,
+						12,
+						571,
+						380,
+						-253
+					],
+					[
+						-11.89,
+						4.8,
+						589,
+						373,
+						-222
+					]
 				]
 			},
 			{
-				"parts": ["front-seat-left", "middle-seat-left-track-cover-1"],
+				"parts": [
+					"front-seat-left",
+					"middle-seat-left-track-cover-1"
+				],
 				"seen": [
-					[-140, 3.7, 569, 368, -326],
-					[-88.06, 3.7, 569, 368, -298]
+					[
+						-140,
+						3.7,
+						569,
+						368,
+						-326
+					],
+					[
+						-88.06,
+						3.7,
+						569,
+						368,
+						-298
+					]
 				]
 			},
 			{
-				"parts": ["front-seat-left", "front-seat-left-rails"],
+				"parts": [
+					"front-seat-left",
+					"front-seat-left-rails"
+				],
 				"seen": [
-					[-140, 2, 571, 368, -224],
-					[-88.06, 1.6, 570, 368, -224],
-					[-42.54, 1.9, 570, 368, -224],
-					[75.48, 1.1, 180, 376, 401],
-					[120, 1.7, 571, 368, 403]
+					[
+						-140,
+						2,
+						571,
+						368,
+						-224
+					],
+					[
+						-88.06,
+						1.6,
+						570,
+						368,
+						-224
+					],
+					[
+						-42.54,
+						1.9,
+						570,
+						368,
+						-224
+					],
+					[
+						75.48,
+						1.1,
+						180,
+						376,
+						401
+					],
+					[
+						120,
+						1.7,
+						571,
+						368,
+						403
+					]
 				]
 			},
 			{
-				"parts": ["front-seat-left", "front-seat-left-track-cover-2"],
+				"parts": [
+					"front-seat-left",
+					"front-seat-left-track-cover-2"
+				],
 				"seen": [
-					[75.48, 12, 180, 380, 415],
-					[120, 12, 179, 380, 414]
+					[
+						75.48,
+						12,
+						180,
+						380,
+						415
+					],
+					[
+						120,
+						12,
+						179,
+						380,
+						414
+					]
 				]
 			},
 			{
-				"parts": ["front-seat-left", "front-seat-left-track-cover-1"],
+				"parts": [
+					"front-seat-left",
+					"front-seat-left-track-cover-1"
+				],
 				"seen": [
-					[75.48, 12, 590, 380, 415],
-					[120, 12, 589, 380, 414]
+					[
+						75.48,
+						12,
+						590,
+						380,
+						415
+					],
+					[
+						120,
+						12,
+						589,
+						380,
+						414
+					]
 				]
 			},
 			{
-				"parts": ["front-seat-left-back", "front-door-lining-left"],
+				"parts": [
+					"front-seat-left-back",
+					"front-door-lining-left"
+				],
 				"seen": [
-					[75.48, 2.1, 623, 762, -3],
-					[120, 4.1, 623, 762, -3]
+					[
+						75.48,
+						2.1,
+						623,
+						762,
+						-3
+					],
+					[
+						120,
+						4.1,
+						623,
+						762,
+						-3
+					]
 				]
 			}
 		]
 	},
 	"front-seat-left-recline": {
 		"day": "2026-12-30",
-		"poses": [-70, -44.03, -21.27, -5.94, 0, 2.12, 7.6, 15.72, 25],
+		"poses": [
+			-70,
+			-44.03,
+			-21.27,
+			-5.94,
+			0,
+			2.12,
+			7.6,
+			15.72,
+			25
+		],
 		"rest": 0,
 		"found": [
 			{
-				"parts": ["front-headrest-left", "middle-seat-left"],
-				"seen": [[-70, 56.9, 490, 541, -675]]
+				"parts": [
+					"front-headrest-left",
+					"middle-seat-left"
+				],
+				"seen": [
+					[
+						-70,
+						56.9,
+						490,
+						541,
+						-675
+					]
+				]
 			},
 			{
-				"parts": ["front-seat-left-back", "middle-seat-left"],
-				"seen": [[-70, 46.2, 505, 567, -601]]
+				"parts": [
+					"front-seat-left-back",
+					"middle-seat-left"
+				],
+				"seen": [
+					[
+						-70,
+						46.2,
+						505,
+						567,
+						-601
+					]
+				]
 			},
 			{
-				"parts": ["front-seat-left-back-frame", "middle-seat-left"],
-				"seen": [[-70, 41.6, 546, 549, -575]]
+				"parts": [
+					"front-seat-left-back-frame",
+					"middle-seat-left"
+				],
+				"seen": [
+					[
+						-70,
+						41.6,
+						546,
+						549,
+						-575
+					]
+				]
 			},
 			{
-				"parts": ["front-seat-left-back", "middle-seat-center"],
-				"seen": [[-70, 22.2, 187, 545, -566]]
+				"parts": [
+					"front-seat-left-back",
+					"middle-seat-center"
+				],
+				"seen": [
+					[
+						-70,
+						22.2,
+						187,
+						545,
+						-566
+					]
+				]
 			},
 			{
-				"parts": ["front-seat-left-back", "middle-seat-left-rails"],
-				"seen": [[-70, 20.5, 368, 497, -375]]
+				"parts": [
+					"front-seat-left-back",
+					"middle-seat-left-rails"
+				],
+				"seen": [
+					[
+						-70,
+						20.5,
+						368,
+						497,
+						-375
+					]
+				]
 			},
 			{
-				"parts": ["front-headrest-left", "middle-seat-left-rails"],
-				"seen": [[-70, 12.6, 368, 497, -731]]
+				"parts": [
+					"front-headrest-left",
+					"middle-seat-left-rails"
+				],
+				"seen": [
+					[
+						-70,
+						12.6,
+						368,
+						497,
+						-731
+					]
+				]
 			},
 			{
-				"parts": ["front-headrest-left", "middle-seat-left-slide-bar"],
-				"seen": [[-70, 3, 382, 487, -730]]
+				"parts": [
+					"front-headrest-left",
+					"middle-seat-left-slide-bar"
+				],
+				"seen": [
+					[
+						-70,
+						3,
+						382,
+						487,
+						-730
+					]
+				]
 			},
 			{
-				"parts": ["front-seat-left-back", "front-door-lining-left"],
-				"seen": [[25, 2.5, 623, 762, -3]]
+				"parts": [
+					"front-seat-left-back",
+					"front-door-lining-left"
+				],
+				"seen": [
+					[
+						25,
+						2.5,
+						623,
+						762,
+						-3
+					]
+				]
 			}
 		]
 	},
 	"middle-seat-left-slide": {
 		"day": "2026-12-30",
-		"poses": [-30, -18.87, -9.12, -2.55, 0, 12.74, 45.58, 94.34, 150],
+		"poses": [
+			-30,
+			-18.87,
+			-9.12,
+			-2.55,
+			0,
+			12.74,
+			45.58,
+			94.34,
+			150
+		],
 		"rest": 0,
 		"found": [
 			{
-				"parts": ["middle-seat-left-side-lever", "rear-door-lining-left"],
+				"parts": [
+					"middle-seat-left-side-lever",
+					"rear-door-lining-left"
+				],
 				"seen": [
-					[45.58, 1.1, 692, 512, -763],
-					[94.34, 2.8, 690, 511, -713],
-					[150, 3.6, 689, 513, -659]
+					[
+						45.58,
+						1.1,
+						692,
+						512,
+						-763
+					],
+					[
+						94.34,
+						2.8,
+						690,
+						511,
+						-713
+					],
+					[
+						150,
+						3.6,
+						689,
+						513,
+						-659
+					]
 				]
 			},
 			{
-				"parts": ["middle-belt-left-shoulder", "middle-seat-left-lever"],
-				"seen": [[94.34, 3.9, 604, 1111, -1121]]
+				"parts": [
+					"middle-belt-left-shoulder",
+					"middle-seat-left-lever"
+				],
+				"seen": [
+					[
+						94.34,
+						3.9,
+						604,
+						1111,
+						-1121
+					]
+				]
 			},
 			{
-				"parts": ["middle-seat-left-hinge-cover", "rear-door-lining-left"],
-				"seen": [[150, 7.1, 669, 498, -424]]
+				"parts": [
+					"middle-seat-left-hinge-cover",
+					"rear-door-lining-left"
+				],
+				"seen": [
+					[
+						150,
+						7.1,
+						669,
+						498,
+						-424
+					]
+				]
 			}
 		]
 	},
 	"middle-seat-left-fold": {
 		"day": "2026-12-30",
-		"poses": [0, 5.94, 21.27, 44.03, 70],
+		"poses": [
+			0,
+			5.94,
+			21.27,
+			44.03,
+			70
+		],
 		"rest": 0,
 		"found": []
 	},
 	"third-seat-left-fold": {
 		"day": "2026-12-30",
-		"poses": [-12, -7.55, -3.65, -1.02, 0, 9.42, 33.73, 69.82, 111],
+		"poses": [
+			-12,
+			-7.55,
+			-3.65,
+			-1.02,
+			0,
+			9.42,
+			33.73,
+			69.82,
+			111
+		],
 		"rest": 0,
 		"found": [
 			{
-				"parts": ["third-seat-left-back", "deck-board"],
+				"parts": [
+					"third-seat-left-back",
+					"deck-board"
+				],
 				"seen": [
-					[-12, 8, 25, 697, -1773],
-					[-7.55, 5.2, 32, 700, -1769]
+					[
+						-12,
+						8,
+						25,
+						697,
+						-1773
+					],
+					[
+						-7.55,
+						5.2,
+						32,
+						700,
+						-1769
+					]
 				]
 			},
 			{
-				"parts": ["third-seat-base", "third-seat-left-cushion"],
-				"seen": [[111, 1.3, 32, 518, -1610]]
+				"parts": [
+					"third-seat-base",
+					"third-seat-left-cushion"
+				],
+				"seen": [
+					[
+						111,
+						1.3,
+						32,
+						518,
+						-1610
+					]
+				]
 			}
 		]
 	}

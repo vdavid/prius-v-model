@@ -2882,7 +2882,10 @@
           "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["antenna-amplifier-right"],
-          "missing": ["No photo of this number: drawn as its kind looks", "Its place: the drawing through a fitted camera, ± 60 mm, then the nearest place with room"]
+          "missing": [
+            "No photo of this number: drawn as its kind looks",
+            "Its place: the drawing through a fitted camera, ± 60 mm, then where there’s room in the spoiler’s hollow, since photos show none on the glass"
+          ]
         },
         {
           "id": "antenna-amplifier-middle",
@@ -2896,7 +2899,10 @@
           "place": {"basis": "room"},
           "accuracy": "rough",
           "nodes": ["antenna-amplifier-middle"],
-          "missing": ["No photo of this number: drawn as its kind looks", "Its place: the drawing through a fitted camera, ± 60 mm, then the nearest place with room"]
+          "missing": [
+            "No photo of this number: drawn as its kind looks",
+            "Its place: the drawing through a fitted camera, ± 60 mm, then where there’s room in the spoiler’s hollow, since photos show none on the glass"
+          ]
         },
         {
           "id": "antenna-nut",

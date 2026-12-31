@@ -25,8 +25,12 @@ Panels that a crash or rust may ruin are screwed on, and those that carry load a
 - `front-door-belt-molding`, `rear-door-belt-molding`: the outer lip that wipes the window as it goes down. (likely)
 - `front-emblem`, `rear-emblem`, `hybrid-badge`, `tailgate-badge`: It shows the make and the model. The hybrid badge also tells rescuers that there's high voltage in the car. (likely)
   - **Compared, usual for hybrids**: Ordinary cars have none. (likely)
-- `roof-spoiler`: makes the roof a bit longer, so the wake behind the car gets smaller. Toyota tuned its length and angle for that. (known: toyota-eu-prius-plus-interior)
-  - **A winglet at each side whose edge stands higher**: the air that comes off the car's sides rolls up at these corners, and a sharp edge there makes it leave cleanly. (guess; in the model)
-  - **Open toward the tailgate**: nuts, clips, and the stop lamp's cable are reached and hidden there. (likely: spoiler-photos; in the model)
-  - **A notch in its lower panel**: room for the rear window's washer. (guess; in the model)
 - `roof-antenna`: high up and free, where radio waves reach it best. It leans or folds, for low garages. (likely)
+
+## `roof-spoiler`
+
+Makes the roof a bit longer, so the wake behind the car gets smaller. Toyota tuned its length and angle for that. (known: toyota-eu-prius-plus-interior)
+
+- **A winglet at each side whose edge stands higher**: the air from the car's sides rolls up at these corners, and a sharp edge makes it leave cleanly. (guess; in the model)
+- **Open toward the tailgate**: nuts, clips, and the stop lamp's cable are hidden there. (likely: spoiler-photos; in the model)
+- **A notch in its lower panel**: room for the rear window's washer. (guess; in the model)

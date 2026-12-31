@@ -433,8 +433,9 @@ def build():
         part('knock-sensor', root, (-58, 526, 1404), knock(), out=[0, 0.02, -0.1])
         part('oil-pressure-switch', root, (-298, 592, 1422), oil_switch(), out=[0, 0.03, -0.1])
         part('height-sensor', root, (-430, 370, -1260), height_sensor(), out=[-0.08, -0.04, 0])
-        part('antenna-amplifier-right', on['tailgate'], (-322, 1406, -1954), antenna_amplifier((-322, 1409, -1950), 56, [[(-350, 1372, -1950)]]), out=[0, 0, -0.1])
-        part('antenna-amplifier-middle', on['tailgate'], (-190, 1409, -1956), antenna_amplifier((-196, 1411, -1950), 50, []), out=[0, 0, -0.1])
+        # In the hollow of the spoiler, between its boxes: the glass below is bare in photos.
+        part('antenna-amplifier-right', on['tailgate'], (-280, 1478, -1932), antenna_amplifier((-280, 1481, -1928), 56, [[(-260, 1462, -1956), (-246, 1464, -1976)]]), out=[0, 0, -0.1])
+        part('antenna-amplifier-middle', on['tailgate'], (-130, 1480, -1932), antenna_amplifier((-130, 1483, -1928), 50, []), out=[0, 0, -0.1])
         part('antenna-nut', root, (0, 1538, -1666), antenna_nut(), out=[0, -0.06, 0])
         part('radio-filter', root, (599, 1129, -1656), condenser(), out=[-0.08, 0, 0])
         part('key-buzzer', root, (701, 781, 1329), buzzer(), out=[0, 0.06, 0.06])

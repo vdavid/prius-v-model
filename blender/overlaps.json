@@ -2713,22 +2713,6 @@
 	},
 	{
 		"pair": [
-			"spoiler",
-			"antenna-amplifier-"
-		],
-		"most": 1.5,
-		"why": "Open: it lies between spoiler and glass, and how much room there is is ± 10 mm"
-	},
-	{
-		"pair": [
-			"rear-window",
-			"antenna-amplifier-"
-		],
-		"most": 2.1,
-		"why": "Open: it lies between spoiler and glass, and how much room there is is ± 10 mm"
-	},
-	{
-		"pair": [
 			"airbag-computer",
 			"cabin-carpet$"
 		],

@@ -139,7 +139,11 @@
 	"it turns the air around the wheel, which would brake the car otherwise.": "A kerék köré tereli a levegőt, ami különben fékezné az autót.",
 	"it holds the deflector.": "A légterelőt tartja.",
 	"it lies between spoiler and tailgate, so that nothing rattles or scratches.": "A légterelő és a csomagtérajtó között fekszik, hogy semmi ne zörögjön, és ne karcoljon.",
-	"it keeps rain out of the bolt’s hole.": "Nem engedi be az esőt a csavar furatába.",
+	"It keeps rain out of the hole in the tailgate where the stop lamp’s cable goes in.": "Nem engedi be az esőt a csomagtérajtónak azon a lyukán, ahol a féklámpa kábele bemegy.",
+	"It holds the spoiler from inside the tailgate, so that nobody can take it off from outside.": "A csomagtérajtó belsejéből fogja a légterelőt, így kívülről senki nem tudja leszerelni.",
+	"It holds the spoiler in place while the nuts go on, and its long edge down after that.": "A helyén tartja a légterelőt, amíg felkerülnek az anyák, utána pedig leszorítja a hosszú szélét.",
+	"It puts the spoiler in the middle of the tailgate before the nuts are tight.": "Középre igazítja a légterelőt a csomagtérajtón, mielőtt meghúzzák az anyákat.",
+	"It sits in the tailgate and grips the pin.": "A csomagtérajtóban ül, és megfogja a csapot.",
 	"smooths the air, and keeps splash and noise in.": "Elsimítja a levegő útját a kocsi alatt, kint tartja a felcsapódó vizet, és bent a zajt.",
 	"Clips hold the cover where the load is light, and bolts hold it where the wind pulls.": "Ahol kicsi a terhelés, ott patent tartja a burkolatot, ahol a menetszél húzza, ott csavar.",
 	"a panel with louvers below the transaxle, over two openings of the engine cover. Its slots let hot air and drops out, and face so that road water stays out. It has nothing to do with the oil.": "A hajtómű alatt van, a burkolat két nyílása fölött. A résein kimegy a forró levegő és a csepegő víz, de úgy állnak, hogy az útról ne jöjjön be víz. Az olajhoz semmi köze.",
@@ -2196,5 +2200,11 @@
 	"Locked or not is where this lever stands. Motor and inside knob both move it.": "Azt, hogy zárva van-e, ennek a karnak az állása dönti el. A motor és a belső gomb is mozgatja.",
 	"Locking takes this one piece out of the way between handle and pawl. The handle still moves, and does nothing, so nobody can break it by pulling.": "A bezárás ezt az egy darabot veszi ki a fogantyú és a kilincs közül. A fogantyú mozog, de nem csinál semmit, így rángatással nem lehet eltörni.",
 	"Tells the car whether the door is locked.": "Megmondja az autónak, hogy az ajtó be van-e zárva.",
-	"One throws the fork open when the pawl lets go, one presses the pawl against it. So the latch closes by itself when the door is pushed shut, and opens only when somebody pulls.": "Az egyik kilöki a villát, amikor a kilincs elengedi, a másik a kilincset nyomja rá. Így a zár magától bekattan, amikor becsukjuk az ajtót, és csak akkor nyílik, ha valaki meghúzza."
+	"One throws the fork open when the pawl lets go, one presses the pawl against it. So the latch closes by itself when the door is pushed shut, and opens only when somebody pulls.": "Az egyik kilöki a villát, amikor a kilincs elengedi, a másik a kilincset nyomja rá. Így a zár magától bekattan, amikor becsukjuk az ajtót, és csak akkor nyílik, ha valaki meghúzza.",
+	"A winglet at each side whose edge stands higher": "Mindkét szélén magasabban álló perem",
+	"the air from the car's sides rolls up at these corners, and a sharp edge makes it leave cleanly.": "Az autó két oldaláról érkező levegő ezeknél a sarkoknál felcsavarodik, és az éles peremről tisztán válik le.",
+	"Open toward the tailgate": "A csomagtérajtó felé nyitott",
+	"nuts, clips, and the stop lamp's cable are hidden there.": "Ott bújnak meg az anyák, a patentok és a féklámpa kábele.",
+	"A notch in its lower panel": "Bevágás az alsó lapján",
+	"room for the rear window's washer.": "Itt fér el a hátsó ablak mosófúvókája."
 }
