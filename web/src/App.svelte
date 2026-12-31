@@ -6,6 +6,7 @@
 	import { inLang, lang, plain, T, to } from './texts';
 	import Icon from './ui/Icon.svelte';
 	import Language from './ui/Language.svelte';
+	import Offer from './ui/Offer.svelte';
 
 	/** The car stays, once it was open, so coming back to it takes no time. */
 	let opened = $state(false);
@@ -52,12 +53,12 @@
 			</a>
 		{/each}
 	</nav>
-	{#if both}<Language
-			path={route.path}
-			offers={path !== '/drive'}
-			low={path !== '/' && !path.startsWith('/lab/')}
-		/>{/if}
+	{#if both}<Language path={route.path} />{/if}
 </header>
+<!-- Not in the header, whose blur would make it the frame for what's fixed in it. -->
+{#if both && path !== '/drive'}
+	<Offer path={route.path} low={path !== '/' && !path.startsWith('/lab/')} />
+{/if}
 
 {#if opened || path === '/'}
 	<div hidden={path !== '/'}><CarPage visible={path === '/'} /></div>

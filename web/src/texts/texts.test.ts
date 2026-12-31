@@ -130,7 +130,7 @@ test('addresses keep their place in the other language', () => {
 });
 test('each page asks only for texts, and never types one in itself', () => {
 	const files = readdirSync(join(root, 'web/src'), { recursive: true, encoding: 'utf8' });
-	const own = /^(pages\/(Gallery|GalleryViewer)|ui\/Language|course\/)/;
+	const own = /^(pages\/(Gallery|GalleryViewer)|ui\/Offer|course\/)/;
 	for (const file of files.filter((one) => one.endsWith('.svelte') && !own.test(one))) {
 		const markup = readFileSync(join(root, 'web/src', file), 'utf8')
 			.replace(/<(script|style)[\s\S]*?<\/\1>/g, '')

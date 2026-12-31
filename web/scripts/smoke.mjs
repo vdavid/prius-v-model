@@ -244,6 +244,18 @@ async function words(page, name) {
 			const to = await page.locator('a.switch').getAttribute('href');
 			if (!to.endsWith('/?pick=front-caliper') || to.startsWith('/hu') === !!lang)
 				problems.push(`${lang}/: the switch goes to ${to}`);
+			// By a real click: over the car, the header lets touches through.
+			for (const one of ['.switch', '.offer a']) {
+				if (one === '.offer a' && !lang) continue;
+				await page.goto(`${site}${lang}/?pick=front-caliper`);
+				await page.evaluate(() => localStorage.removeItem('language'));
+				await page.reload();
+				await page.waitForSelector('main > section h2');
+				await page.click(one, { timeout: 5000 });
+				await page.waitForURL(`${site}${lang ? '' : '/hu'}/?pick=front-caliper`);
+			}
+			await page.goto(`${site}${lang}/?pick=front-caliper`);
+			await page.waitForSelector('main > section h2');
 		} else problems.push(`${lang}/ has no switch`);
 		await page.locator('main > section .close').click();
 		if (phone) await page.click('aside .handle');
