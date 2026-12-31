@@ -21,7 +21,7 @@ By how visible it is, whether it's wrong or only plain, and whether something el
 
 2. **Boot side trim.** Folded planes instead of a molded wall with pockets, lids, and the belt's way out. It's what one sees with the tailgate open.
 3. **Door locks.** Two boxes with a fork and a pawl. The real one is the best mechanism in the door, everything that opens a door ends in it, and we have six photos.
-4. **Rain on the front floor.** 5.9 l stand in the footwells after the whole-car rain, and the test still says that the cabin is dry.
+4. **Rain on the front floor.** 4.9 l stand in the footwells after the whole-car rain, and the test still says that the cabin is dry.
 5. **Rocker moldings.** A thin bar along each sill, in full view from the side. The real one is a broad molded cover with a row of clips.
 6. **Door hinges.** One plate with a cylinder on it, four times. One looks right at them with a door open, and the real ones are two leaves on a pin, different above and below.
 7. **Quarter trims.** A crumpled sheet beside the third row, where a panel with the window's frame belongs.
@@ -100,7 +100,7 @@ By how visible it is, whether it's wrong or only plain, and whether something el
 
 ## Doors and tailgate
 
-- **rain on the front floor** · missing · 5.9 l stand in the footwells after the whole-car rain. It gets in past the right front door's seal, and maybe elsewhere: the panels behind the tail lamps are there now, and changed nothing. The rain test still says that the cabin stays dry, because it doesn't look at the footwells: count them first, then close the ways. Seen: apart. Breaks: rain. From: the shell's figures, `assemblies/body-shell/CLAUDE.md`. Effort: medium
+- **rain on the front floor** · missing · 4.9 l stand in the footwells after the whole-car rain. It gets in past the right front door's seal, and maybe elsewhere: the panels behind the tail lamps are there now, and took it from 5.9 to 4.9 l. The rain test still says that the cabin stays dry, because it doesn't look at the footwells: count them first, then close the ways. Seen: apart. Breaks: rain. From: the shell's figures, `assemblies/body-shell/CLAUDE.md`. Effort: medium
 - **front-door-lock**, **rear-door-lock** · lump · two boxes, with fork, pawl, and one lever. Motor, levers, foam, and rain cover are missing. Seen: apart. Breaks: the way from handle to pawl can't be followed. From: 677410B, 678422A, doors/lock-1 to -3, lock-a-1 to -3. Effort: medium
 - **front-door-lifter**, **rear-door-lifter** · shape · a flat plate. The real one is a pressed bracket with arms to its bolts. The scissor arms are right. Seen: apart. From: 676755B, doors/reg-1 to -3, reg-a-1 to -3. Effort: small
 - **front-door-hinge-upper**, **-lower**, **rear-door-hinge-upper**, **-lower** · lump · a plate with a cylinder on it, the same for all four. The drawing has two leaves and a pin, and upper and lower differ. Seen: outside, with a door open. From: 676755B, 676756B. Effort: small

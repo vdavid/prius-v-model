@@ -1,5 +1,5 @@
 """
-The liners in the four wheel arches: molded shells 2 mm thick, with ribs, fields, and clips. Where they run (around the tire, with room for full lock and a full bump) is
+The liners in the four wheel arches: molded shells 1.6 mm thick, with ribs, fields, and clips. Where they run (around the tire, with room for full lock and a full bump) is
 `wheel_houses` in assemblies/body-shell, and this file gives them their relief, which only ever goes away from the front wheels.
 
 Which features there are, and how many clips, is off the catalog's three views of the front one (537208B) and its small picture of the rear one (614237F). How such a
@@ -14,7 +14,7 @@ import details as D
 from kit import Geo, box
 from skin import car
 
-SHELL = 2.0
+SHELL = 1.6
 AXLE = 326.0
 
 
@@ -55,8 +55,10 @@ def front(deg, x, wall):
     # And the inner wall in front: a big flat field.
     w = field(a, wall, at(-9), at(12), 28, 130, 4, 10)
     # Where the body's sheets come close at its inner corner, it stays 2 mm nearer to the wheel.
-    h = h - (9 + 6 * (deg > 150)) * ease((612 - x) / 25)
-    return h * (wall <= 0) + (w - 2.4) * (wall > 0)
+    h = h - (9 + 8 * (deg > 150)) * ease((612 - x) / 25)
+    # Its lower rear end stands off the body, so that water behind it runs out below.
+    h = h - 12 * ease((deg - 164) / 8) * ease((x - 600) / 30)
+    return h * (wall <= 0) + (w - 3.4) * (wall > 0)
 
 
 def rear(deg, x, wall):
@@ -139,7 +141,7 @@ def spots(face, z, places):
 
 
 FRONT_CLIPS = ((62, 804), (88, 804), (112, 804), (138, 804), (28, 600), (20, 760), (4, 520), (-12, 600), (-12, 744), (176, 600))
-FRONT_SCREWS = ((40, 804), (158, 804), (172, 780), (188, 700), (190, 560))
+FRONT_SCREWS = ((40, 804), (158, 804), (172, 780), (178, 716), (186, 560))
 REAR_CLIPS = ((60, 690), (90, 690), (122, 690), (70, 826), (112, 826))
 
 

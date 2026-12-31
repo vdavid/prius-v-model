@@ -319,8 +319,8 @@ def strut_channels(geo):
     an opening for the bulbs' sockets. Its lines are shared: assemblies/lamps/tail_shape.py.
     """
     given = np.array(((694, 740, -2075), (690, 780, -2074), (676, 820, -2072), (664, 850, -2069), (642, 880, -2069), (610, 912, -2060), (598, 950, -2040), (590, 992, -2010), (582, 1040, -1975), (575, 1090, -1905), (565, 1141, -1841), (561, 1183, -1807), (550, 1232, -1766), (528, 1270, -1737), (486, 1300, -1724), (477, 1334, -1748), (462, 1375, -1757), (446, 1416, -1757), (446, 1486, -1757)), float)
-    # Close together where the frame bends, and wherever the lamp's back does.
-    ys = sorted({*given[:, 1], *((given[1:, 1] + given[:-1, 1]) / 2)[given[:-1, 1] < 1300], 1060.0, 1110.0, 1150.0, 1200.0})
+    # Close together where the frame bends (its edge jumps forward by 60 mm around y 985), and wherever the lamp's back does.
+    ys = sorted({*given[:, 1], *((given[1:, 1] + given[:-1, 1]) / 2)[given[:-1, 1] < 1300], *np.arange(955.0, 1050.0, 4.0), 1060.0, 1110.0, 1150.0, 1200.0})
     rows = []
     for a in (np.array([np.interp(y, given[:, 1], given[:, k]) for k in range(3)]) for y in ys):
         y = a[1]
