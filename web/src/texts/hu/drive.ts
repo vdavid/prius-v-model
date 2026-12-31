@@ -69,6 +69,10 @@ const drive: Texts['drive'] = {
 		right: 'Majdnem jó! Állj egy kicsit jobbrább.',
 		straighter: 'Majdnem jó! Állj egy kicsit egyenesebben.'
 	},
+	leaves: {
+		back: 'Tartsd nyomva a féket, és kitolatsz a helyedről.',
+		turn: 'Most fordulj meg, és menj a zöld nyilak felé.'
+	},
 	pushedMotorway: 'Autópályán ez túl lassú.',
 	pushedMotorwayDo: (limit) => `A többiek gyorsan jönnek mögötted. Itt ${limit}-ig mehetsz.`,
 	pushed: 'Valaki mögötted is szeretne hazaérni.',

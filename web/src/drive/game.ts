@@ -9,7 +9,7 @@ import { Airbags } from './airbags';
 import { allows } from './limit';
 import { parking } from './parking';
 import { Punctures } from './punctures';
-import { clamp, mix, noise, random, smooth, toward } from './random';
+import { clamp, hash, mix, noise, random, smooth, toward } from './random';
 import { Beyond, ENTRY, HALF, Road } from './road';
 import { LANES, RAMPS, Route, type Gate, type Leg, type RouteSign } from './route';
 import { REAL } from './real';
@@ -53,6 +53,8 @@ export interface Thing {
 	below?: boolean;
 	/** On a side road, past the corner where our way leaves the major road. */
 	off?: boolean;
+	/** It stands in the preschool's lot, with nobody in it. */
+	parked?: boolean;
 	/** It came up behind the car, and stays there. */
 	trails?: boolean;
 	/** Flashes its lights, since the car's high beams dazzle it. */
@@ -135,6 +137,8 @@ const LOST = { after: 2, pace: 4.2, gains: 2.5 };
 const eased = (curve: number) => curve * (1 - smooth(1 / 60, 1 / 25, Math.abs(curve)));
 /** Slower than that into a rail or a fence, in m/s, the drive goes on. */
 const SCRATCH = 4;
+/** And into a car in the lot: at walking speed it only gets a nudge. */
+const NUDGE = 2.2;
 /** Whoever trails the car goes another way that many meters before a corner or a ramp. Nobody sees it, since it's behind. */
 const TURNS = 110;
 
@@ -221,12 +225,13 @@ export class Game {
 	/** The car's own spot, from which its wheels find theirs. */
 	readonly #land = (x: number, z: number) => this.under(x, z);
 
-	/** Without a leg, it's the endless road. */
+	/** Without a leg, it's the endless road. `seed` is for who and what one meets, and `ground` for the road itself: its snow, and who parks there. */
 	constructor(
 		readonly seed: number,
-		leg?: Leg
+		leg?: Leg,
+		ground = seed
 	) {
-		this.here = this.#home = new Region(leg ? new Route(seed, leg) : new Road(seed));
+		this.here = this.#home = new Region(leg ? new Route(ground, leg) : new Road(ground));
 		this.patrol = new Patrol(this, seed);
 		this.punctures = new Punctures(this, seed, () => this.#end('flat'));
 		this.#next = random(seed ^ 0x5bd1e995);
@@ -309,7 +314,9 @@ export class Game {
 	}
 	/** 0 to 1: it snows for a while now and then. */
 	get snowing() {
-		return smooth(0.52, 0.72, noise(this.s, 0, 900, 40)) * smooth(300, 700, this.s);
+		// It goes on while the kids get in.
+		const s = this.route?.since(this.s) ?? this.s;
+		return smooth(0.52, 0.72, noise(s, 0, 900, 40)) * smooth(300, 700, s);
 	}
 
 	// ---------------------------------------------------------------- What comes
@@ -423,10 +430,13 @@ export class Game {
 			this.signs.push({ id: ++this.#ids, kind, s, d });
 			this.version++;
 		}
-		if (this.#parked) return;
+		// Made too early, they'd be taken away again as too far off.
+		if (this.#parked || route.spots[0].s > far) return;
 		this.#parked = true;
-		for (const { s, d, taken } of route.spots)
-			if (taken) this.add('car', s, d, { turn: route.leg === 'there' ? 0 : Math.PI });
+		const turn = route.leg === 'there' ? 0 : Math.PI;
+		route.spots.forEach(({ s, d, taken }, k) => {
+			if (taken) this.add('car', s, d, { turn, parked: true, look: hash(k, 9, route.seed) });
+		});
 	}
 	#bends(far: number) {
 		this.road.reach(far + 400);
@@ -689,7 +699,14 @@ export class Game {
 		};
 	}
 	/** What the car touches: how it's in the way, what it weighs, and how high it's hit. */
-	*#touched(): Generator<{ what: End; key: unknown; box: Box; mass: number; thing?: Thing }> {
+	*#touched(): Generator<{
+		what: End;
+		key: unknown;
+		box: Box;
+		mass: number;
+		thing?: Thing;
+		gives?: number;
+	}> {
 		const box = this.box;
 		const { route, below } = this;
 		// Whoever is in a tunnel doesn't meet those on the road above it.
@@ -706,7 +723,13 @@ export class Game {
 		if (route) {
 			for (const wall of route.walls)
 				if (wall.low === below && touch(box, wall))
-					yield { what: below ? 'wall' : 'rail', key: wall, box: wall, mass: Infinity };
+					yield {
+						what: below ? 'wall' : 'rail',
+						key: wall,
+						box: wall,
+						mass: Infinity,
+						gives: wall.gives
+					};
 			const at = route.find(box.x, box.z, this.s);
 			for (const { d, kind } of route.sides(at.s, below)) {
 				if (Math.abs(at.d - d) > 3.2) continue;
@@ -764,7 +787,7 @@ export class Game {
 	}
 	#collide(dt: number) {
 		const { car } = this;
-		for (const { what, key, box, mass, thing } of this.#touched()) {
+		for (const { what, key, box, mass, thing, gives = SCRATCH } of this.#touched()) {
 			const at = meet(this.box, box);
 			if (!at) continue;
 			const first = !this.#known.has(key);
@@ -794,7 +817,8 @@ export class Game {
 				this.time
 			);
 			// Along a rail, metal scratches and nothing more.
-			if (!first || ((what === 'rail' || what === 'wall') && hit.speed < SCRATCH)) continue;
+			if (!first || ((what === 'rail' || what === 'wall') && hit.speed < gives)) continue;
+			if (thing?.parked && hit.speed < NUDGE) continue;
 			this.#known.add(key);
 			this.#happened(hit);
 			this.#end(what);
@@ -1002,6 +1026,23 @@ export class Game {
 			return gap > (s > to ? 16 : 10 + Math.max(speed, 0) ** 2 / 9);
 		});
 	}
+	/** The way home starts as the way there ended: the car as one parked it, on the wheels that it has, among the same others. */
+	takes({ car, things, punctures }: Game) {
+		this.car.place(car.x, car.y, car.z, car.heading);
+		Object.assign(this, this.road.find(car.x, car.z, this.s));
+		car.corners.forEach(({ air, leaks, spare }, k) =>
+			Object.assign(this.car.corners[k], { air, leaks, spare })
+		);
+		this.punctures.tire = punctures.tire;
+		const theirs = things.filter(({ parked }) => parked);
+		for (const one of this.things) {
+			// Somebody may have pushed it.
+			const was = one.parked && theirs.find(({ look }) => look === one.look);
+			if (!was || !was.shove) continue;
+			Object.assign(one.box, was.box);
+			one.shove = { x: 0, z: 0, turns: 0 };
+		}
+	}
 	/** Puts the car at the roadside there, to go on after a crash, and clears its first meters. */
 	skip(to: number) {
 		const d = -this.road.lane(to);
@@ -1010,7 +1051,9 @@ export class Game {
 		[this.s, this.d] = [to, d];
 		this.#plan();
 		this.remember();
-		this.things = this.things.filter(({ s, main }) => main || s < to - 12 || s > to + 70);
+		this.things = this.things.filter(
+			({ s, main, parked }) => main || parked || s < to - 12 || s > to + 70
+		);
 		this.punctures.all.splice(
 			0,
 			Infinity,
@@ -1023,7 +1066,8 @@ export class Game {
 		const { car } = this;
 		if (this.phase === 'over') return;
 		if (this.phase === 'ready') {
-			if (!(input.gas > 0)) return;
+			// Whoever leaves the lot starts backward.
+			if (!(input.gas > 0 || (this.route?.leg === 'back' && input.brake > 0))) return;
 			this.phase = 'driving';
 		}
 		this.time += dt;

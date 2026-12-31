@@ -10,6 +10,16 @@ const FITS = { along: 1.7, across: 1.2, turned: 0.75 };
 /** Within that many meters, it says what misses. */
 const CLOSE = 13;
 
+/** Up to there, in meters from the lot's end, the car's nose is still between the others. */
+const BETWEEN = 9.6;
+
+/** What gets one out of the lot: `back` out of the row first, and then `turn` around. Nothing once it points along the way. */
+export function leaving({ car, s, route }: Game): 'back' | 'turn' | undefined {
+	if (route?.leg !== 'back' || s > 45) return;
+	if (Math.cos(car.heading - route.at(s).heading) > 0.7) return;
+	return s < BETWEEN ? 'back' : 'turn';
+}
+
 /** The spot's own middle, on the road's terms. */
 export const middleOf = ({ s, d }: Place) => ({
 	s: s + REAL.length / 2 - REAL.rearOverhang,

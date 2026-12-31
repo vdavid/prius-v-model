@@ -602,9 +602,17 @@ async function school(page, name) {
 	await page.waitForSelector('.met');
 	await settle(page, 900);
 	await shot(page, `${name}-trip-kids`);
+	/** Who stands in the lot: the same before and after. */
+	const lot = () => page.evaluate(() => window.drive.lot());
+	const before = await lot();
 	await page.click('text=Drive home');
 	await page.waitForFunction(() => window.drive.stage() === 'driving');
+	const after = await lot();
+	if (before.length < 2 || String(before) !== String(after))
+		problems.push(`Others in the lot changed: ${before.join(' ')}, then ${after.join(' ')}`);
+	await page.waitForSelector('text=Hold the brake to back out', { timeout: 5000 });
 	await settle(page, 900);
+	await shot(page, `${name}-trip-leaving`);
 	await drive(1500);
 	await page.keyboard.press('k');
 	await page.waitForSelector('.glimpse');
@@ -614,7 +622,7 @@ async function school(page, name) {
 		`  the kids in view: ${JSON.stringify(await page.evaluate(() => window.drive.measure()))}`
 	);
 	// The same from the driver's seat, where a mirror and a door mirror are, at the usual sizes.
-	const before = page.viewportSize();
+	const usual = page.viewportSize();
 	await page.click('[aria-label="Look from the driver’s seat"]');
 	for (const size of SEATS[name]) {
 		await page.setViewportSize(size);
@@ -623,7 +631,7 @@ async function school(page, name) {
 		await covered(page, ', with the kids');
 		await shot(page, `${name}-trip-seat-${size.width}`);
 	}
-	await page.setViewportSize(before);
+	await page.setViewportSize(usual);
 	// The steering turns the car, and never the driver's eyes in it.
 	const gazes = await page.evaluate(() =>
 		[0, 0.3, -0.3].map((steer) => {
@@ -819,7 +827,8 @@ async function wheel(page, name) {
 	// The way to the preschool and back: a short part of each. All of it is driven by `route.test.ts`, without a picture.
 	for (const [leg, seconds, least] of [
 		['there', 75, 520],
-		['back', 45, 280]
+		// It has to turn around in the lot first.
+		['back', 65, 280]
 	]) {
 		await page.evaluate((one) => (window.drive.again(5, one), window.drive.auto(true, 100)), leg);
 		await page.evaluate(() => window.drive.run(0.2, { gas: 0.2, brake: 0, steer: 0 }));

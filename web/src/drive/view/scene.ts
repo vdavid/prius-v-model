@@ -39,7 +39,7 @@ import { clamp, mix, smooth, toward } from '../random';
 import { REAL } from '../real';
 import type { Room, Wreck } from '../orbit';
 import { Outing, type Result, type Tip } from '../outing';
-import { parking, type Parking } from '../parking';
+import { leaving, parking, type Parking } from '../parking';
 import type { Leg } from '../route';
 import { axes, plus, type V } from '../space';
 import { Talk, type Line } from '../talk';
@@ -166,6 +166,8 @@ export interface TripState {
 	astray: boolean;
 	/** What the car still misses to stand on its parking mark, once it stands close by. */
 	parks?: Parking['misses'];
+	/** What gets one out of the preschool's lot, until one is on the way home. */
+	leaves?: ReturnType<typeof leaving>;
 	crashes: number;
 	line?: Line;
 	there?: Result;
@@ -599,7 +601,12 @@ export class DriveScene {
 		const outing = this.#outing;
 		if (outing?.stage !== 'waits') return;
 		this.board(true);
+		const there = this.#game;
 		this.#swap('back', (car, before) => {
+			this.#game.takes(there);
+			this.#swing = car.heading;
+			this.#high = car.y;
+			this.#world!.step(true);
 			outing.leg = 'back';
 			outing.board(car, before);
 			outing.start('back', this.#game.route!, car);
@@ -618,11 +625,11 @@ export class DriveScene {
 			outing.board(car, before);
 		});
 	}
-	/** Another road, with the same trip on it. */
+	/** Others on the same road, with the same trip on it. */
 	#swap(leg: Leg, set: (car: Driving, before: Driving['hybrid']) => void) {
-		const { trip, eco, car } = this.#game;
+		const { trip, eco, car, route } = this.#game;
 		const [counted, outing] = [this.#counted, this.#outing];
-		this.again(undefined, leg);
+		this.again(undefined, leg, route?.seed);
 		this.#outing = outing;
 		const game = this.#game;
 		Object.assign(game, { trip, eco, outing });
@@ -644,14 +651,14 @@ export class DriveScene {
 		if (!on) this.#talk.line = undefined;
 		this.#tell();
 	}
-	/** A new road from its start: the endless one, or a leg of the route. */
-	again(seed = Math.floor(Math.random() * 1e9), leg?: Leg) {
+	/** A new road from its start: the endless one, or a leg of the route. `ground` keeps the snow of an earlier one. */
+	again(seed = Math.floor(Math.random() * 1e9), leg?: Leg, ground?: number) {
 		this.#outing = undefined;
 		if (!leg) this.board(false);
 		for (const one of [this.#world, this.#next, this.#route]) this.#forget(one);
 		this.#next = this.#route = undefined;
 		this.#things?.group.removeFromParent();
-		this.#game = new Game(seed, leg);
+		this.#game = new Game(seed, leg, ground);
 		this.#turn(this.#game.route?.leg ?? 'evening');
 		this.#hour = this.#game.route?.leg ?? 'evening';
 		this.#world = new World(this.#game.here, this.#game.punctures, this.#forest, this.#hour);
@@ -888,6 +895,7 @@ export class DriveScene {
 			resumes: outing.resumesAt,
 			astray: outing.astray,
 			parks: route && stage === 'driving' ? parking(this.#game, route).misses : undefined,
+			leaves: stage === 'driving' ? leaving(this.#game) : undefined,
 			line: this.#talk.line,
 			there: done.there,
 			back: done.back,
@@ -1457,6 +1465,13 @@ export class DriveScene {
 	/** Where the trip is: `driving`, `waits` at the preschool, or `home`. */
 	stage() {
 		return this.#outing?.stage;
+	}
+	/** Who's parked at the preschool: each one's place on the map in cm, and its look. */
+	lot() {
+		return this.#game.things
+			.filter(({ parked }) => parked)
+			.map(({ box: { x, z }, look }) => `${Math.round(x * 100)}|${Math.round(z * 100)}|${look}`)
+			.sort();
 	}
 	/** Lets the script driver drive, or gives the wheel back. `ease` is how softly it slows down. */
 	auto(on: boolean, most?: number, ease?: number) {

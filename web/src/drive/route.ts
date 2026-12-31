@@ -79,6 +79,8 @@ export interface Rail {
 }
 /** Something solid across the way. `low` ones are down at the motorway, and the others on top of its tunnels. */
 export interface Wall extends Box {
+	/** Up to that speed, in m/s, it stops a car without harm. */
+	gives?: number;
 	low: boolean;
 }
 /** Where a way off the route goes over into the endless road: a side road between its woods, or the dark of a tunnel. */
@@ -334,8 +336,9 @@ export class Route extends Road {
 		if (leg === 'back') this.sections.reverse();
 		const home: Place = { name: 'home', s: 4, d: 0, turn: 0, long: 5.2, wide: 2.7 };
 		const school: Place = { name: 'preschool', s: L - 6, d: -1.35, turn: 0, long: 5, wide: 2.7 };
-		// It stands with its nose to the road at the start, and to the fence at the end. `s` is its rear axle.
-		this.start = leg === 'back' ? { ...school, s: 4, d: 1.35 } : home;
+		// It stands with its nose to the road at home, and to the fence at the preschool, also when one leaves. `s` is its rear axle.
+		this.start =
+			leg === 'back' ? { ...school, s: L - school.s, d: -school.d, turn: Math.PI } : home;
 		this.goal = leg === 'back' ? { ...home, s: L - 7 } : school;
 		this.spots = [-6.75, -4.05, -1.35, 1.35, 4.05, 6.75].map((d, k) => ({
 			s: leg === 'back' ? 3 : L - 3,
@@ -352,7 +355,9 @@ export class Route extends Road {
 				({ from, to }) => ({ from: Math.max(from - 38, 13), to: to + 7 })
 			),
 			{ from: on + RAMP.parts - 40, to: on - 10 },
-			{ from: off - RAMP.gone - 30, to: off - RAMP.joins + 10 }
+			{ from: off - RAMP.gone - 30, to: off - RAMP.joins + 10 },
+			// Out of the lot, for whoever has to turn around there first.
+			...(leg === 'back' ? [{ from: 10, to: at.end - at.yard + 8 }] : [])
 		]
 			.map((one) => ({ ...one, seen: clamp(this.limit(one.from) * 1.9, 80, 190) }))
 			.sort((a, b) => a.from - b.from);
@@ -360,6 +365,14 @@ export class Route extends Road {
 	/** This leg's meters as those of the way there, and the other way around. */
 	#own(s: number) {
 		return this.leg === 'back' ? this.long - s : s;
+	}
+	/** That place in the way there's meters, for what has to be the same both ways. */
+	own(s: number, d: number) {
+		return this.leg === 'back' ? { s: this.long - s, d: -d } : { s, d };
+	}
+	/** Meters since one left home, there and back. */
+	since(s: number) {
+		return this.leg === 'back' ? this.long + s : s;
 	}
 
 	#profile(at: Marks) {
@@ -747,6 +760,12 @@ export class Route extends Road {
 		const { kind, from, to } = this.section(s);
 		return kind === 'country' && s > from + 30 && s < to - 60 && !this.rails(s + 60).length;
 	}
+	/** Whether ice may lie there: the same both ways, unlike `wild`. */
+	icy(s: number) {
+		const { kind, from, to } = this.section(s);
+		if (kind !== 'country' || s < from + 60 || s > to - 60) return false;
+		return !this.rails(s + 60).length && !this.rails(s - 60).length;
+	}
 	/** 0 to 1: how much packed snow lies there. Salt keeps the big roads clear. */
 	white(s: number) {
 		const { kind } = this.section(s);
@@ -868,11 +887,19 @@ export class Route extends Road {
 		add('shelter', at.bus, -8.6, 0, [1.6, 0.7], 3);
 		add('shelter', at.crossing - 60, 8.6, Math.PI, [1.6, 0.7], 3);
 		add('preschool', at.end + 21, 3, Math.PI / 2, [13, 4.6], 24);
-		const wall = (own: number, d: number, long: number, wide: number, low = false) => {
+		const wall = (
+			own: number,
+			d: number,
+			long: number,
+			wide: number,
+			low = false,
+			gives?: number
+		) => {
 			const { x, z } = place(own, d);
-			this.walls.push({ x, z, heading: heads(own) + Math.PI / 2, long, wide, low });
+			this.walls.push({ x, z, heading: heads(own) + Math.PI / 2, long, wide, low, gives });
 		};
-		wall(at.end + 1.2, 0, 11, 0.15);
+		// Full on the gas out of a parking spot, where one has to go backward, doesn't end the trip.
+		wall(at.end + 1.2, 0, 11, 0.15, false, 5.5);
 		for (const [mouth, out] of [
 			[at.mouth, -1],
 			[at['far-mouth'], 1]

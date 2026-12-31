@@ -22,6 +22,8 @@
 	const BEST = 'drive-best';
 	const LEAST = 'drive-trip-best';
 	const QUALITY = 'drive-picture';
+	/** Set once one has turned around at the preschool. */
+	const TURNED = 'drive-turned';
 	/** Browsers may forbid keeping things, and then there's no best run. */
 	function kept(name = BEST) {
 		try {
@@ -76,12 +78,19 @@
 	/** The trip on the least petrol before this one, and whether this one was compared with it. */
 	let least = $state(0);
 	let counted = false;
-	/** Dark for a moment, while the car turns around at the preschool. */
+	/** Whoever has turned around there before only hears how when it takes long: after that many seconds. */
+	let turned = $state(!!kept(TURNED));
+	const LONG = 8;
+	/** Dark for a moment, while the kids get in. */
 	let turns = $state(false);
 	/** What the kids said last. At the preschool it stays on the card. */
 	let said = $state('');
 	const trip = $derived(now?.trip);
 	const parked = $derived(!!trip && trip.stage !== 'driving');
+	/** How to get out of the lot, while one should hear it. */
+	const leaves = $derived(
+		!turned || (now?.phase === 'driving' && now.driven > LONG) ? trip?.leaves : undefined
+	);
 	let box = $state({ width: 0, height: 0 });
 
 	const phase = $derived(now?.phase ?? 'ready');
@@ -130,6 +139,10 @@
 					onload: (loaded, all) => (load = { loaded, all }),
 					onready: () => (ready = true),
 					onstate(state) {
+						if (now?.trip?.leaves === 'turn' && state.phase === 'driving' && !state.trip?.leaves) {
+							turned = true;
+							keep(TURNED, 1);
+						}
 						now = state;
 						const { all } = state.trip ?? {};
 						if (all && !counted) {
@@ -233,6 +246,10 @@
 <svelte:document
 	onvisibilitychange={() => document.hidden && phase === 'driving' && (paused = true)}
 />
+
+{#snippet out(what: 'back' | 'turn')}
+	<p class="pushed parks note" role="status">{t.leaves[what]}</p>
+{/snippet}
 
 <main
 	class={{
@@ -424,6 +441,8 @@
 					</span>
 					<button onclick={() => scene?.back()}>{t.takeBack}</button>
 				</p>
+			{:else if leaves}
+				{@render out(leaves)}
 			{:else if trip?.parks}
 				<p class="pushed parks note" role="status">{t.parks[trip.parks]}</p>
 			{:else if trip?.pushed}
@@ -435,6 +454,9 @@
 					{/if}
 				</p>
 			{/if}
+		{/if}
+		{#if phase === 'ready' && went && leaves && !help && !turns}
+			{@render out(leaves)}
 		{/if}
 		{#if phase === 'ready' && !went && !help}
 			<div class="card">
@@ -1238,6 +1260,10 @@
 			transform: none;
 			line-height: 1.35;
 		}
+		/* What one should do lies there meanwhile. */
+		main:has(:global(.note)) :is(.glimpse.kids:not(.waits), .says) {
+			display: none;
+		}
 		.met {
 			top: calc(var(--head) + 232px);
 		}
@@ -1299,6 +1325,12 @@
 			bottom: 96px;
 			left: 178px;
 			transform: none;
+		}
+		/* Beside the kids' picture: below it are the car's numbers. */
+		.says {
+			top: calc(var(--head) + 58px);
+			left: calc(clamp(16px, 2.4vw, 28px) + clamp(150px, 22vw, 330px) + 12px);
+			max-width: 280px;
 		}
 		.glimpse.waits {
 			right: 16px;

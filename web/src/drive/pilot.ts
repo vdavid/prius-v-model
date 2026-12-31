@@ -7,9 +7,14 @@ import { REAL } from './real';
 import { LANES, RAMPS } from './route';
 import { cover, gripOf } from './surface';
 
+/** The preschool's lot, in meters from its end: up to where others stand, from where the car can swing, and how far one can go. */
+const LOT = { row: 6, clear: 9.6, long: 27, half: 8.4 };
+
 export class Pilot {
 	#out = false;
 	#brakes = false;
+	/** Which way it goes while it turns around in the lot. */
+	#way: 'back' | 'on' = 'back';
 	/** What it saw of the road ahead, once per meter. */
 	#looked = { at: -Infinity, goal: 0, least: 0 };
 	/** `ease` is how softly it slows down for bends and limits, in m/s²: less looks farther ahead, and saves petrol. */
@@ -37,7 +42,41 @@ export class Pilot {
 		}
 		return { at: s, goal, least };
 	}
+	/** Out of a parking spot: back until the nose is free, then around, back and forth as far as the lot has room. */
+	#turns({ car, road, s, d }: Game): Input | undefined {
+		const turned = car.heading - road.at(s).heading;
+		/** What's left to turn to the left, until it points along the way. */
+		const left = -Math.atan2(Math.sin(turned), Math.cos(turned));
+		if (Math.abs(left) < 0.7) return;
+		const [ahead, side] = [Math.cos(turned), Math.sin(turned)];
+		const nose = REAL.length - REAL.rearOverhang + 0.5;
+		const tail = REAL.rearOverhang + 0.7;
+		/** Whether a place that far ahead of the rear axle is still on the lot, and beyond the row where others stand. */
+		const free = (far: number, row: number) => {
+			const [at, off] = [s + ahead * far, d + side * far];
+			return at > row && at < LOT.long && Math.abs(off) < LOT.half;
+		};
+		if (this.#way === 'back' && (!free(-tail, 0) || (Math.abs(left) < 1.5 && s > LOT.clear)))
+			this.#way = 'on';
+		else if (this.#way === 'on' && !free(nose, LOT.row)) this.#way = 'back';
+		const back = this.#way === 'back';
+		const around = Math.sign(left);
+		// Its spot may be askew, so first it comes straight out of the row.
+		const straight = clamp(-3 * side, -1, 1);
+		const steer = back ? (s > LOT.clear ? -around : straight) : around;
+		const more = clamp((1.8 - Math.abs(car.speed)) * 0.5, 0, 0.5);
+		// The other pedal stops it first. For backward, the brake has to be let go of once it stands.
+		if (!back) return { gas: car.speed < -0.1 ? 0.5 : more, brake: 0, steer };
+		const stops = !car.backward && car.speed > 0.1;
+		const lets = !car.backward && !stops && this.#brakes;
+		this.#brakes = stops;
+		return { gas: 0, brake: stops ? 0.5 : lets ? 0 : more, steer };
+	}
 	drive(game: Game): Input {
+		if (game.route?.leg === 'back' && game.s < LOT.long + 4) {
+			const turns = this.#turns(game);
+			if (turns) return turns;
+		}
 		const { car, road, s, things } = game;
 		const front = s + REAL.wheelbase + 1;
 		const { route } = game;
@@ -58,6 +97,7 @@ export class Pilot {
 		const slow = things.filter(
 			(one) =>
 				one.kind !== 'elk' &&
+				!one.parked &&
 				!one.blue &&
 				!one.trails &&
 				// Whoever stands beside the ramp lets it in.

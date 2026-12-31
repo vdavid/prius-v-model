@@ -261,7 +261,8 @@ describe('wrong ways', { timeout: 60000 }, () => {
 	test('arrows lie before each corner and ramp, and not on the rest', () => {
 		for (const leg of LEGS) {
 			const { turns, long } = new Route(1, leg);
-			expect(turns.length).toBe(5);
+			// On the way home, also out of the lot.
+			expect(turns.length).toBe(leg === 'back' ? 6 : 5);
 			expect(turns.reduce((sum, { from, to }) => sum + to - from, 0)).toBeLessThan(long / 5);
 			for (const { from, to } of turns) expect(to).toBeGreaterThan(from + 30);
 		}

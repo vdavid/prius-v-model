@@ -77,6 +77,10 @@ export default {
 		right: 'Almost there! Go a bit more to the right.',
 		straighter: 'Almost there! Stand a bit straighter.'
 	},
+	leaves: {
+		back: 'Hold the brake to back out of your spot.',
+		turn: 'Now turn around, and follow the green arrows.'
+	},
 	pushedMotorway: 'You’re too slow for the motorway.',
 	pushedMotorwayDo: (limit: number) =>
 		`Others come up fast behind you. You can go up to ${limit} here.`,
