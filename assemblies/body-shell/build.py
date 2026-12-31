@@ -203,13 +203,13 @@ def bay(geo):
 
 
 def lamp_support(geo, flip):
-    """From the apron to the lock's beam, below the lamp. Bolted, so it's a part of its own: assemblies/outside-fittings."""
-    loft(geo, PAINT, [[car([flip * (a + d), 712 + h, b]) for d, h in ((-8, -9), (8, -9), (8, 9), (-8, 9))][::flip] for a, b in ((667, 1794), (636, 1846), (556, 1912))], caps=(False, False))
+    """From the apron to the lock's beam, below the lamp and its leveling motor. Bolted, so it's a part of its own: assemblies/outside-fittings."""
+    loft(geo, PAINT, [[car([flip * (a + d), y + h, b]) for d, h in ((-8, -9), (8, -9), (8, 9), (-8, 9))][::flip] for a, y, b in ((668, 684, 1786), (650, 652, 1816), (560, 655, 1898), (534, 716, 1922))], caps=(False, False))
 
 
 def lock_beam(geo):
     """The beam in front with the hood's lock, bolted too."""
-    rows = [[car([x, 742 + dy - 0.00006 * x * x, 2046 - 0.00042 * x * x + dz]) for dy, dz in ((0, -26), (22, -22), (22, 22), (0, 26), (-22, 22), (-22, -22))] for x in np.linspace(-560, 560, 24)]
+    rows = [[car([x, 742 + dy - 0.00006 * x * x, 2046 - 0.00042 * x * x + dz]) for dy, dz in ((0, -26), (22, -22), (22, 22), (0, 26), (-22, 22), (-22, -22))] for x in np.linspace(-536, 536, 24)]
     loft(geo, PAINT, rows, caps=(False, False))
 
 

@@ -43,7 +43,7 @@ def back_line(y):
     a, b = T.field(y)
     z = float(T.flat(y))
     # At both edges the housing's wall starts in the cover's rim.
-    first, last = p - n * 2.5 + (0, -3.5), q - m * 5 + (4 + 6 * (y > 1100), 2 + 4 * (y > 1100))
+    first, last = p - n * 2.5 + (0, -3.5), q - m * 5 + (4 + 9 * (y > 1100), 2 + 4 * (y > 1100))
     out = np.array([first[0] - 20, first[1] - 5])
     if out[1] < z + 4:
         out = np.array([(first[0] + b) / 2, (first[1] + z) / 2])
@@ -54,7 +54,7 @@ def back_line(y):
 
 def housing(both):
     """The gray tray. `both` are the holes for the sockets. Studs, pins' towers, ribs, and the black strip beside the tailgate are part of it."""
-    rows, ys = [], [T.LOW + 2.5, 850, 862, 880, 905, 930, 960, 985, 1010, 1035, 1060, 1085, 1110, 1130, 1150, 1170, 1190, 1206]
+    rows, ys = [], [T.LOW + 2.5, 850, 862, 880, 905, 930, 960, 985, 1010, 1035, 1060, 1085, 1110, 1130, 1150, 1170, 1190, 1199]
     for y in ys:
         line = back_line(y)
         middle = np.array([line[:, 0].mean() + 14, line[:, 1].mean() - 22])
@@ -98,7 +98,7 @@ def housing(both):
 def strip():
     """The black trim along the lamp's inner edge: it closes the gap to the tailgate, and rain runs down in front of it."""
     rows = []
-    for y in np.linspace(872, 1206, 15):
+    for y in np.linspace(872, 1184, 15):
         u = T.reach(y)[1]
         p, n = (a[0] for a in ring([[u, y]])[:2])
         a, b = p + (0.6, 0, 7), p + (1.0, 0, 24)

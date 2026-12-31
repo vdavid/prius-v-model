@@ -55,7 +55,7 @@ def front(deg, x, wall):
     # And the inner wall in front: a big flat field.
     w = field(a, wall, at(-9), at(12), 28, 130, 4, 10)
     # Where the body's sheets come close at its inner corner, it stays 2 mm nearer to the wheel.
-    h = h - 9 * ease((612 - x) / 25)
+    h = h - (9 + 6 * (deg > 150)) * ease((612 - x) / 25)
     return h * (wall <= 0) + (w - 2.4) * (wall > 0)
 
 

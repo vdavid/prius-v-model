@@ -349,7 +349,7 @@
           "nodes": ["front-beam-foot-left", "front-beam-foot-right"],
           "place": {"basis": "room"},
           "accuracy": "rough",
-          "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
+          "missing": ["How many beads it has, and how deep: by eye", "Its holes"]
         },
         {
           "id": "front-bumper-absorber",
@@ -375,9 +375,9 @@
           "part_number": {"value": "52543-47030", "source": "catalog"},
           "catalog_groups": ["52543B"],
           "nodes": ["front-beam-foam-left", "front-beam-foam-right"],
-          "place": {"basis": "room"},
+          "place": {"basis": "drawing", "why": "523052W: on top of the absorber, one on each side. ± 80"},
           "accuracy": "rough",
-          "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
+          "missing": ["A photo of this number"]
         },
         {
           "id": "front-bumper-side-support",
@@ -493,7 +493,7 @@
         },
         {
           "id": "front-air-frame",
-          "name": "Frame behind the lower grille",
+          "name": "Tray behind the lower grille",
           "kind": "covers-and-trims",
           "parent": "bumpers",
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "As the drawing has it"},
@@ -501,9 +501,10 @@
           "part_number": {"value": "53113-47060", "source": "catalog"},
           "catalog_groups": ["53113E"],
           "nodes": ["front-air-frame"],
-          "place": {"basis": "room"},
+          "place": {"basis": "drawing", "why": "523052W: from the lower grille back to the condenser's foot, with a wall at each end"},
           "accuracy": "rough",
-          "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
+          "missing": ["All its sizes, by eye, between the grille and the walls beside the radiators", "Two screws (90159-60431) that aren't drawn"],
+          "removal": {"out": [0, 0, 0.2], "how": "With the bumper off: two screws, and clips along its front edge.", "source": "catalog-drawings"}
         },
         {
           "id": "front-air-duct",
@@ -515,9 +516,9 @@
           "part_number": {"value": "52821-47020", "source": "catalog"},
           "catalog_groups": ["52821", "52822"],
           "nodes": ["front-air-duct-left", "front-air-duct-right"],
-          "place": {"basis": "room"},
+          "place": {"basis": "drawing", "why": "523052W: a T behind the bumper's corner, in front of the wheel's liner"},
           "accuracy": "rough",
-          "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
+          "missing": ["Its sizes, by eye: ± 40", "What its arm is screwed to (90167-50063)"]
         },
         {
           "id": "front-air-duct-clip",
@@ -1180,7 +1181,7 @@
           "nodes": ["radiator-support-stay-left", "radiator-support-stay-right"],
           "place": {"basis": "room"},
           "accuracy": "rough",
-          "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
+          "missing": ["It's a wide pressed post in the drawing 533417F (53209F, 53204E), and a flat strap here"]
         },
         {
           "id": "front-top-cover",
@@ -1255,9 +1256,9 @@
           "part_number": {"value": "53293-47050", "source": "catalog"},
           "catalog_groups": ["53293C", "53294C"],
           "nodes": ["radiator-side-deflector-left", "radiator-side-deflector-right"],
-          "place": {"basis": "room"},
+          "place": {"basis": "photo", "why": "The notch in photos of a used one (53294-47030) fits around the bumper's beam: assemblies/outside-fittings/front_air.py"},
           "accuracy": "rough",
-          "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
+          "missing": ["How far left it stands: ± 15", "Its number is 53294-47040, and the photos are of 53294-47030 and 53293-47040", "Its scale: ± 5%"]
         },
         {
           "id": "front-bumper-stay",
@@ -1269,7 +1270,7 @@
           "part_number": {"value": "52081-47040", "source": "catalog"},
           "catalog_groups": ["52081A", "52082A"],
           "nodes": ["front-bumper-stay-left", "front-bumper-stay-right"],
-          "place": {"basis": "room"},
+          "place": {"basis": "neighbor", "to": "hood-lock-beam", "why": "It stands on it and reaches up to the bumper's edge"},
           "accuracy": "rough",
           "missing": ["A photo of this number: its shape is the catalog’s drawing, by eye", "Its place: beside what the drawing has it on, where there’s room"]
         },

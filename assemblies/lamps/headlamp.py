@@ -246,7 +246,7 @@ def cord():
         box(grip := Geo(), GRAY, -11, 11, s * 7 - 1.5, s * 7 + 1.5, 10, 18, 0.8)
         geo.put(grip, here)
     a = here @ V((0, 0, 12))
-    points = [a, a + car((-14, -8, -12)), car((532, 712, 1928)), car((518, 706, 1930)), car((506, 704, 1936))]
+    points = [a, a + car((-4, -14, -10)), car((556, 698, 1922)), car((540, 688, 1930)), car((526, 686, 1938))]
     D.taped(geo, points, 5.6, n=8)
     D.plug(geo, points[-1] + car((-22, 0, 6)), car((1, 0, -0.25)), car((0, 1, 0)), 18, 13, 22, BLACK, ways=0, mate=3)
     return D.has(geo, 'plug', 'wires', 'molding')

@@ -23,6 +23,7 @@ import details as D  # noqa: E402
 import electrics as E  # noqa: E402
 import fittings_front as front  # noqa: E402
 import fittings_plan as plan  # noqa: E402
+import front_air  # noqa: E402
 import liners  # noqa: E402
 from electrics import facing, shifted  # noqa: E402
 from hangs import hang  # noqa: E402
@@ -210,15 +211,7 @@ def front_bumper():
         for s in (-1, 1):
             D.spot_welds(g, [V((x + s * 20, 455, BEAM_Z(x) - 7.6))], V((0, 0, 1)), 2.4, STEEL)
     put('front-bumper-beam', D.has(g, 'pressing', 'beads', 'spots', 'holes'), (0, 489, 2130), out=(0, 0, 0.35))
-    g = Geo()
-    for x in (452, 530):
-        box(g, STEEL, x - 1.2, x + 1.2, 414, 496, 2006, BEAM_Z(x) - 35, 0.6)
-    for y in (414, 495):
-        box(g, STEEL, 452, 530, y - 1, y + 1, 2010, 2048, 0.6)
-    box(g, STEEL, 436, 546, 406, 502, 2003, 2006.5, 0.8)
-    for x, y in ((441, 413), (541, 413), (441, 496), (541, 496)):
-        D.bolt(g, V((x, y, 2006.6)), V((0, 0, 1)), 8)
-    put('front-beam-foot', D.has(g, 'pressing', 'beads', 'holes', 'bolt'), (491, 489, 2005), out=(0, 0, 0.2))
+    front_air.crash_box(sys.modules[__name__], BEAM_Z)
     # Foam: smooth in front, with pockets behind that let it fold.
     g = Geo()
     face = lambda x: 2222 - 0.00030 * x * x
@@ -226,12 +219,13 @@ def front_bumper():
     for x in np.linspace(-430, 430, 9):
         D.body(g, FOAM, facing((x, 502, (BEAM_Z(x) + face(x)) / 2), 'up'), rect(-22, 22, -18, 18, 5, 3), -5, 6, 2)
     put('front-bumper-absorber', D.has(g, 'molding'), (0, 476, 2180), out=(0, 0, 0.5))
-    put('front-beam-foam', block(FOAM, (330, 556, 2140), (42, 26, 40)), (330, 556, 2140), out=(0, 0.1, 0.2))
+    put('front-beam-foam', block(FOAM, (380, 511, 2150), (52, 40, 26)), (380, 511, 2150), out=(0, 0.1, 0.2))
     # Under the bumper's edge along the fender.
     edge = on('fender-bumper')
     g, p, n = on_skin(BLACK, edge, [(-26, -20.5), (-26, -17.5), (0.5, -16.5), (0.5, -19.5), (-8, -21.5), (-10, -30), (-14, -30), (-15, -21.5)])
     for k in (2, len(p) // 2, len(p) - 3):
         D.clip(g, BLACK, bay.toward(p[k] - n[k] * 15, n[k]), 0, 0, 8, 10)
+    front_air.bracket_wings(g, p, n)
     put('front-bumper-side-support', D.has(g, 'molding', 'ribs', 'clips'), p[len(p) // 2], out=(0.1, 0, 0))
     g, p, n = on_skin(BLACK, SLOT_IN[1:-1], [(2, -6), (2, -3.4), (9, -4.4), (12, -14), (10, -14), (7, -6)], step=9)
     put('front-bumper-corner-trim', D.has(g, 'molding', 'clips'), p[len(p) // 2], out=(0.08, 0, 0.1))
@@ -256,19 +250,8 @@ def front_bumper():
     many('front-bumper-grommet', nut, both([(edge(x) + [0, 9, -30], (0, -1, 0)) for x in (180, 420)]))
     q, m, *_ = ring(on('bumper-bottom')[[12]])
     put('front-bumper-foot-clip', snap(q[0] + [-10, 10, 0], (0, -1, 0)), q[0] + [-10, 10, 0], out=(0, -0.05, 0))
-    # Four walls from the opening back to the condenser.
-    g = Geo()
-    ring_ = lambda grow, z: [V((s * (x + grow), y + d * grow, z - 0.00012 * x * x)) for s, x, y, d in ((1, 478, 414, 1), (1, 500, 392, 0.4), (1, 500, 290, -0.4), (1, 452, 268, -1), (-1, 452, 268, -1), (-1, 500, 290, -0.4), (-1, 500, 392, 0.4), (-1, 478, 414, 1))]
-    loft(g, BLACK, [ring_(2.2, 2196), ring_(2.2, 2108), ring_(0, 2108), ring_(0, 2196), ring_(2.2, 2196)], (False, False))
-    for x in (-420, -210, 210, 420):
-        D.clip(g, BLACK, facing((x, 417, 2180), 'up'), 0, 0, 10, 12)
-    put('front-air-frame', D.has(g, 'molding', 'ribs', 'clips'), (0, 340, 2140), out=(0, 0, 0.3))
-    # Follows the bumper's corner inside.
-    us, vs = np.linspace(u_at(2010, 450), u_at(1850, 450), 12), np.linspace(262, 600, 16)
-    g = patch(BLACK, us, vs, lambda uv: -52 - 26 * np.sin((uv[:, 1] - 262) / 338 * math.pi), rib_every=3)
-    spots = [ring(np.array([[us[i], vs[j]]]))[0][0] - ring(np.array([[us[i], vs[j]]]))[1][0] * 50 for i, j in ((9, 1), (9, 14))]
-    put('front-air-duct', D.has(g, 'molding', 'ribs', 'clips'), spots[0], out=(0.15, 0, 0.1))
-    many('front-air-duct-clip', rivet, both([(p, (0.8, 0, -0.6)) for p in spots]))
+    front_air.tray(sys.modules[__name__])
+    front_air.corner_ducts(sys.modules[__name__])
     front.seal(sys.modules[__name__])
 
 
@@ -367,7 +350,7 @@ def hood_things(lid):
     put('hood-hinge', D.has(g, 'pressing', 'bolt', 'rivets'), c + V((0, -26, -40)), out=(0, 0.1, 0))
     put('hood-hinge-pad', lathe(Geo(), RUBBER, [(5, 0), (12, 0), (12, 2), (5, 2), (5, 0)], facing(c + V((0, 6.4, 52)), 'up'), 20), c + V((0, 6, 52)), out=(0, 0.05, 0))
     front.lock(sys.modules[__name__])
-    way = [V(p) for p in ((72, 789, 1935), (150, 794, 1932), (260, 789, 1929), (380, 784, 1933), (470, 776, 1940), (566, 752, 1925), (662, 752, 1812), (686, 740, 1715), (704, 737, 1665), (716, 748, 1620), (717, 757, 1540), (708, 762, 1475), (690, 772, 1434), (690, 832, 1418), (689, 906, 1392), (686, 942, 1300), (664, 916, 1180), (628, 838, 1128), (620, 800, 1112), (622, 770, 1086), (606, 660, 1020), (590, 604, 950))]
+    way = [V(p) for p in ((72, 789, 1935), (150, 794, 1932), (260, 789, 1929), (380, 784, 1933), (470, 776, 1940), (548, 766, 1916), (590, 762, 1868), (640, 762, 1795), (672, 750, 1738), (692, 746, 1700), (706, 744, 1665), (716, 748, 1620), (717, 757, 1540), (708, 762, 1475), (690, 772, 1434), (690, 832, 1418), (689, 906, 1392), (686, 942, 1300), (664, 916, 1180), (628, 838, 1128), (620, 800, 1112), (622, 770, 1086), (606, 660, 1020), (590, 604, 950))]
     g = tube(Geo(), 'loom-black', way, 3.2, step=16, n=8)
     lathe(g, 'plastic-black', [(5, 0), (6, 4), (6, 22), (4, 26)], bay.toward(way[0], way[1] - way[0]), 14)
     put('hood-lock-cable', D.has(g, 'sleeve', 'ends'), way[5], out=(0.06, 0.05, 0))
@@ -413,22 +396,19 @@ def front_end(shell):
         g = Geo()
         shell.lamp_support(g, flip)
         node(f'radiator-support-side-{hand}', ROOT, car((flip * 620, 712, 1860)), D.has(g, 'pressing', 'beads', 'spots', 'holes'), out=[0.1 * flip, 0.1, 0])
-    put('radiator-support-stay', strap(STEEL, [V((398, 640, 2004)), V((398, 630, 1990)), V((398, 300, 1990)), V((398, 290, 2004))], 34, (1, 0, 0), 2, [(1, 0.1), (1, 0.9)]), (398, 465, 1990), out=(0.1, 0, 0))
+    put('radiator-support-stay', strap(STEEL, [V((396, 640, 2004)), V((396, 630, 1990)), V((396, 300, 1990)), V((396, 290, 2004))], 46, (1, 0, 0), 2, [(1, 0.1), (1, 0.9)]), (394, 465, 1990), out=(0.1, 0, 0))
     front.cover(sys.modules[__name__])
     front.stops(sys.modules[__name__])
     top = L['hood-front'][np.argsort(L['hood-front'][:, 0])]
     under = lambda x, z: float(hood(np.array([[x, z]], float))[0][0][1]) - 30
-    for name, x, z, foot in (('radiator-support-cushion', 600, 1856, 722),):
+    for name, x, z, foot in (('radiator-support-cushion', 578, 1884, 673),):
         h = max(14, min(under(x, z), foot + 70) - foot)
         g = lathe(Geo(), RUBBER, [(5, -8), (7, -6), (7, 0), (13, 0), (13, 5), (11, 7), (11, h - 4), (9, h - 1), (0.05, h - 1)], facing((x, foot, z), 'up'), 24)
         put(name, D.has(g, 'folds'), (x, foot, z), out=(0, 0.06, 0))
-    g = Geo()
-    slab(g, GRAIN, [V(p) for p in ((2026, 250), (2100, 262), (2104, 392), (2072, 404), (2070, 640), (2026, 650))], 2.4, Matrix(((0, 0, 1, 411), (0, 1, 0, 0), (1, 0, 0, 0), (0, 0, 0, 1))), (), 0.5)
-    D.ribs(g, GRAIN, Matrix(((0, 0, 1, 413.4), (0, 1, 0, 0), (1, 0, 0, 0), (0, 0, 0, 1))), 2034, 2064, 280, 630, 6, 3)
-    put('radiator-side-deflector', D.has(g, 'molding', 'ribs', 'clips'), (412, 450, 2070), out=(0.12, 0, 0.05))
+    front_air.side_wall(sys.modules[__name__])
     line = lambda x: np.array([np.interp(x, top[:, 0], top[:, k]) for k in (0, 1, 2)])
     a = line(230)
-    put('front-bumper-stay', strap(STEEL, [V((230, 756, 2062)), V((230, 763, 2082)), V((230, a[1] - 30, a[2] - 46)), V((230, a[1] - 30, a[2] - 22))], 40, (1, 0, 0), 2, [(0, 0.5), (2, 0.5)]), (230, 763, 2082), out=(0, 0.1, 0.1))
+    put('front-bumper-stay', strap(STEEL, [V((230, 764, 2030)), V((230, 765, 2082)), V((230, a[1] - 30, a[2] - 46)), V((230, a[1] - 30, a[2] - 22))], 40, (1, 0, 0), 2, [(0, 0.5), (2, 0.5)]), (230, 763, 2082), out=(0, 0.1, 0.1))
     put('front-bumper-bracket', strap(STEEL, [V((88, 765, 2050)), V((88, 768, 2076)), V((88, 786, 2100)), V((88, 786, 2126))], 34, (1, 0, 0), 2, [(0, 0.5), (2, 0.5)]), (88, 768, 2076), out=(0, 0.1, 0.1))
     put('front-fender-bracket', strap(STEEL, [V((690, 733, 1700)), V((712, 733, 1700)), V((716, 792, 1700)), V((740, 806, 1700))], 46, (0, 0, 1), 1.8, [(0, 0.5), (2, 0.5)]), (712, 733, 1700), out=(0.06, 0.08, 0))
     put('dash-frame-brace', strap(STEEL, [V((400, 330, 1122)), V((400, 292, 1118)), V((400, 243, 1060)), V((400, 243, 1010))], 30, (1, 0, 0), 2.6, [(0, 0.5), (2, 0.5)]), (400, 292, 1118), out=(0, -0.12, 0.05))

@@ -2738,7 +2738,7 @@
 	{
 		"pair": [
 			"rear-window-side-molding",
-			"tail-lamp-red-cover"
+			"tail-lamp-corner-cover"
 		],
 		"most": 2.4,
 		"why": "It lies on it, and both are ± 10 mm"
@@ -2802,7 +2802,7 @@
 	{
 		"pair": [
 			"rear-window-low-molding",
-			"tail-lamp-red-cover"
+			"tail-lamp-corner-cover"
 		],
 		"most": 2.0,
 		"why": "It lies on it, and both are ± 10 mm"

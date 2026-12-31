@@ -74,7 +74,7 @@ def room(y, z):
         return skin_x(y, z) - 3 - duct
     out = float(np.interp(z, [near, inside_, front], [b, c, d])) - 12 - duct
     # Higher up, the channel of the tailgate's gas strut is in the way, too.
-    stop, side = near + 40, 573
+    stop, side = near + float(np.interp(y, [832, 858], [6, 40])), 573
     if y > 1000:
         stop, side = max(stop, float(np.interp(y, [1000, 1030, 1060, 1090], [-1990, -1950, -1894, -1856]))), 530
     t = np.clip((z - stop) / 22, 0, 1)
