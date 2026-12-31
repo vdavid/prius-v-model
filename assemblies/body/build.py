@@ -47,6 +47,10 @@ HINGE = {
 }
 
 
+# Where the mirror's foot stands on the front door (assemblies/door-mirrors has the same line).
+MIRROR_FOOT = size([[777, 968, 878], [784, 951, 897], [800, 929, 912], [811, 914, 911], [816, 909, 900], [815, 912, 872], [812, 918, 848], [800, 938, 836], [786, 958, 828], [775, 978, 826], [773, 983, 838], [774, 977, 860]], 'measured', "the mirror's foot on the door, off two photos: ± 5")
+
+
 def ready(geo, mat, *names, by=(0, 0, 0), into=None, shift=lambda p: p):
     """Small shapes that came with the skins' car, already moved along with them by fit/form.py. `by` moves them, `into` (low, high) stretches them, and `shift` may change each place."""
     with np.load(os.path.join(FIT, 'pieces.npz')) as all_:
@@ -117,7 +121,7 @@ def doors():
         pressed = sk.press(ring, bowl)
         # Folded back around the inner frame, with three slots at the bottom, where the rain that ran down the window gets out.
         # Below the mirror's foot (assemblies/door-mirrors), for its bolts, pins, and wires. The real door has a hole for each.
-        holes = [ellipse(at(870, 947), 35, 28)] if front else []
+        holes = [ring.onto(np.mean(MIRROR_FOOT, 0) + (np.array(MIRROR_FOOT) - np.mean(MIRROR_FOOT, 0)) * 0.74)] if front else []
         panel(geo, ring, PAINT, door(front), holes=holes, gap=GAP, bump=pressed, grid=13, corner=16, flange=8.4, hem={'wide': 14, 'long': 26, 'slots': [level(on('door-sill') if front else on('door-rear'), z) for z in DRAINS[name]]})
         panel(geo, ring, GLOSS, frame(front), holes=[pane('front' if front else 'rear')], gap=GAP, lift=-1.0, edge=1.2, flange=8)
         side_pair(name, pivot, geo, look=True)

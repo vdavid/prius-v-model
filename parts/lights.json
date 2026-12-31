@@ -597,6 +597,7 @@
           "nodes": ["mirror-turn-signal-left", "mirror-turn-signal-right"],
           "place": {"basis": "photo", "why": "assemblies/door-mirrors/CLAUDE.md: eight photos fitted together, three of them of this car"},
           "accuracy": "shaped",
+          "look": {"grade": "plain", "by": "builder", "photo": "by-number/87940-47160/b-1.jpg", "view": [9, -3, -17], "triangles": 9728, "why": "In the right place, with its slanted inner end. Its inside is simpler: the real one has stepped chrome in long bands, and finer ribs at its tip"},
           "missing": ["Its edges are 1 to 5 mm off on average between photos, and up to 13 at its inner tip"],
           "removal": {
             "after": ["door-mirror-cover"],

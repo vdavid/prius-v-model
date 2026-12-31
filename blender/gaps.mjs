@@ -5,6 +5,9 @@
  *   node blender/gaps.mjs 87C875C 431999A      # these drawings, each beside the parts that it names, into one picture: blender/.out/gaps/sheet.jpg
  *   node blender/gaps.mjs 717850F=front-seat+front-seat-rails,front-buckle 676755B=front-door-lock   # only these parts, bigger, `+` in one picture, with all their nodes on the left
  *
+ * The first one also writes parts/generated/held.json, which `parts check` and docs/redo.md show: what nothing holds, and what stands in a neighbor that has
+ * no opening for it (exceptions in overlaps.json that say so). Each with its drawing's name, in private/drawings/. Two minutes, so run it after a new assembly.
+ *
  * **pieces**: closed or open bits that share no corner, on the left side. A real assembly has many; a lump has one. **alone**: mm to the nearest other
  * part (5 means that it touches or nearly does), so a big number is a part that nothing holds. Both only say where to look: a molded housing is rightly
  * one piece, and a drawn weld touches nothing exactly. Look at the drawing before you call something a gap. The pictures are for private/ only.
@@ -116,6 +119,7 @@ async function numbers() {
 	for (const row of rows) row.floats = loose.find((some) => some.includes(row.id)) ?? null;
 	mkdirSync(out, { recursive: true });
 	writeFileSync(join(out, 'parts.json'), JSON.stringify(rows));
+	writeFileSync(join(root, 'parts/generated/held.json'), `${JSON.stringify(held(loose), null, '\t')}\n`);
 	const big = (row) => row.size.toSorted((a, b) => b - a);
 	console.log(`${rows.length} parts with a shape`);
 	const show = (title, some) => console.log(`\n${title}: ${some.length}\n${some.map((r) => `  ${r.assembly}/${r.id} ${r.size.join('×')} mm, ${r.pieces} pieces, ${r.triangles} triangles${r.alone > 5 ? `, ${r.alone > 45 ? 'more than 45' : r.alone} mm from the next` : ''}`).join('\n')}`);
@@ -123,6 +127,24 @@ async function numbers() {
 	show('Held by nothing', rows.filter((r) => r.alone > 10));
 	show('One or two pieces, and over 60 mm in all directions', rows.filter((r) => r.pieces <= 2 && big(r)[2] > 60));
 	show('Few triangles for their size', rows.filter((r) => big(r)[1] > 50 && r.triangles < 150));
+}
+
+/** Groups that touch nothing else, and pairs whose exception says that an opening is missing, with the drawings that show how it's really held. */
+function held(loose) {
+	const db = join(root, 'private/catalog.sqlite'), list = parts();
+	const figures = (id) => {
+		const { part_number: { value } = {}, catalog_groups: groups = [] } = list.get(id) ?? {};
+		if (!existsSync(db) || (!value && !groups.length)) return [];
+		const words = (some) => some.map((one) => `'${one}'`).join(',');
+		const rows = execFileSync('sqlite3', ['-readonly', db, `select distinct f.figure from figure_lines f join lines l on l.id=f.line where l.number=${words([value ?? ''])} or l.grp in (${words(groups)}) order by 1`], { encoding: 'utf8' });
+		return rows.split('\n').filter((name) => name && existsSync(join(root, 'private/drawings', `${name}.png`)));
+	};
+	const missing = /closed skin|isn’t cut out|isn't cut out|aren’t cut out|no opening/;
+	return {
+		about: 'Written by node blender/gaps.mjs. Look at the drawing first: it often shows what holds a part.',
+		loose: loose.map((some) => ({ parts: some, drawings: [...new Set(some.flatMap(figures))] })),
+		pierce: JSON.parse(readFileSync(join(import.meta.dirname, 'overlaps.json'), 'utf8')).filter(({ why }) => missing.test(why)).map(({ pair, most }) => ({ pair: pair.map((one) => one.replace(/[-$]+$/, '')), most }))
+	};
 }
 
 /** Which parts a drawing names: by the catalog's codes on it, or by their number in its section. */

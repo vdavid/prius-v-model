@@ -246,6 +246,13 @@ func runCheck(args []string) error {
 			fmt.Println("  " + w)
 		}
 	}
+	held, err := partslist.ReadHeld(filepath.Join(*dir, "generated/held.json"))
+	if err != nil {
+		return err
+	}
+	if notice := held.Notice(); notice != "" {
+		fmt.Println(notice)
+	}
 	if len(problems) > 0 {
 		return fmt.Errorf("%d problems", len(problems))
 	}

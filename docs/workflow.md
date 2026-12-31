@@ -31,6 +31,14 @@ Bolts, nuts, clips, and seals may already have a shape: `go run ./cmd/factory sh
 13. **After every two or three assemblies, a second agent reviews their looks**, one that built none of them: [looks.md](looks.md), "For the one who reviews". It writes its grades with `-by review`, and until then nothing counts as finished. Builders' own `good` was too high for three of 25 parts. Then run `node blender/seen.mjs`, so that the next one starts from what people see.
 14. **Pictures or films made?** `pnpm -C web gallery` puts them into David's private gallery (https://prius.veszelovszki.com/gallery), with their time and versions: whatever is in `renders/` on `main`, and in `private/videos/`, `private/compare/`, and `private/posts/`. It takes seconds when little is new. A new folder in `private/compare/` gets a line in `private/gallery/texts.mjs`, or its files go by their names.
 
+## Pictures of what's inside
+
+**`node blender/explode.mjs door-mirror`** draws any part with all that hangs on it, or a whole assembly of the parts list: closed, a numbered list, and apart. Into `renders/exploded/`. The numbers follow `removal.after`, and pieces move along `removal.out` or their node's `out`, so a wrong order or a missing one shows here.
+
+- `--from 28,14`: where one looks from, in degrees around from the car's front to its left, and up. `--with mirror-turn-signal`: a part from elsewhere in the list, too.
+- `--beside photo.jpg --crop x,y,w,h --flip --said '…'` puts a photo above the closed one. That goes to `private/compare/exploded/`.
+- It draws the pieces of one file, and what bends (`flex`) stays at its ends.
+
 ## What to watch for
 
 - **Ask of each notch, bend, and hole in a photo what it's for, and write the answer down in `why/` while you build**, also when it's a guess or unknown. The answer often gives the shape: a glue track has to be flat and unbroken, a drain is at the lowest point, a bead ends before a bolt's seat. A part whose features you can explain rarely looks wrong.

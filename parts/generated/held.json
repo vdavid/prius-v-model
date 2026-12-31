@@ -1,0 +1,334 @@
+{
+	"about": "Written by node blender/gaps.mjs. Look at the drawing first: it often shows what holds a part.",
+	"loose": [
+		{
+			"parts": [
+				"passenger-airbag-bag",
+				"passenger-airbag-inflator",
+				"passenger-airbag"
+			],
+			"drawings": [
+				"552948H",
+				"553388F"
+			]
+		},
+		{
+			"parts": [
+				"fuse-box-main-link",
+				"fuse-box-link-block"
+			],
+			"drawings": [
+				"84L536"
+			]
+		},
+		{
+			"parts": [
+				"front-air-duct-clip",
+				"front-air-duct"
+			],
+			"drawings": [
+				"523052W"
+			]
+		},
+		{
+			"parts": [
+				"headlamp-level-motor",
+				"headlamp-level-seal"
+			],
+			"drawings": [
+				"817181D"
+			]
+		},
+		{
+			"parts": [
+				"trunk-lamp",
+				"trunk-lamp-bulb"
+			],
+			"drawings": [
+				"816177D",
+				"815609B",
+				"819979"
+			]
+		},
+		{
+			"parts": [
+				"outside-temperature-sensor"
+			],
+			"drawings": [
+				"84D226E",
+				"84F688D",
+				"87B794B",
+				"87B797B"
+			]
+		},
+		{
+			"parts": [
+				"airbag-cutoff-switch"
+			],
+			"drawings": [
+				"84D231G",
+				"84D232F"
+			]
+		},
+		{
+			"parts": [
+				"battery-fuse-block"
+			],
+			"drawings": [
+				"84D226E",
+				"84F688D"
+			]
+		},
+		{
+			"parts": [
+				"coolant-tank-grommet"
+			],
+			"drawings": [
+				"166330I"
+			]
+		},
+		{
+			"parts": [
+				"towing-eyelet"
+			],
+			"drawings": []
+		},
+		{
+			"parts": [
+				"cabin-vent"
+			],
+			"drawings": []
+		},
+		{
+			"parts": [
+				"cowl-side-foam"
+			],
+			"drawings": [
+				"614237F",
+				"614238F"
+			]
+		},
+		{
+			"parts": [
+				"front-beam-foam"
+			],
+			"drawings": [
+				"523052W"
+			]
+		},
+		{
+			"parts": [
+				"front-bumper-stay"
+			],
+			"drawings": [
+				"533417F"
+			]
+		},
+		{
+			"parts": [
+				"front-fender-top-guard"
+			],
+			"drawings": [
+				"537207"
+			]
+		},
+		{
+			"parts": [
+				"hood-lock-lever"
+			],
+			"drawings": [
+				"533408F",
+				"533409C"
+			]
+		},
+		{
+			"parts": [
+				"front-door-trim-bracket"
+			],
+			"drawings": [
+				"676782E"
+			]
+		},
+		{
+			"parts": [
+				"third-buckle"
+			],
+			"drawings": [
+				"717845B"
+			]
+		},
+		{
+			"parts": [
+				"key-antenna-front"
+			],
+			"drawings": [
+				"84I211A",
+				"84I212A"
+			]
+		},
+		{
+			"parts": [
+				"key-antenna-outside"
+			],
+			"drawings": [
+				"84I211A",
+				"84I212A"
+			]
+		},
+		{
+			"parts": [
+				"key-buzzer"
+			],
+			"drawings": [
+				"84I211A",
+				"84I212A"
+			]
+		},
+		{
+			"parts": [
+				"knock-sensor"
+			],
+			"drawings": [
+				"84D221"
+			]
+		},
+		{
+			"parts": [
+				"glove-box-lamp"
+			],
+			"drawings": [
+				"816177D"
+			]
+		},
+		{
+			"parts": [
+				"shift-lever-insert"
+			],
+			"drawings": [
+				"334207B",
+				"334208B"
+			]
+		},
+		{
+			"parts": [
+				"turn-signal-bulb"
+			],
+			"drawings": [
+				"817181D"
+			]
+		},
+		{
+			"parts": [
+				"computer-plug-cover"
+			],
+			"drawings": [
+				"828253D"
+			]
+		},
+		{
+			"parts": [
+				"cruise-switch-wire"
+			],
+			"drawings": [
+				"84D216B"
+			]
+		},
+		{
+			"parts": [
+				"guard-kick-left"
+			],
+			"drawings": [
+				"827439D"
+			]
+		},
+		{
+			"parts": [
+				"mount-wire"
+			],
+			"drawings": [
+				"828253D"
+			]
+		},
+		{
+			"parts": [
+				"wire-joint-1"
+			],
+			"drawings": [
+				"829175B",
+				"829176B"
+			]
+		}
+	],
+	"pierce": [
+		{
+			"pair": [
+				"front-door-switch",
+				"body-shell"
+			],
+			"most": 2.5
+		},
+		{
+			"pair": [
+				"front-door-lining-left",
+				"mirror-switch"
+			],
+			"most": 12.5
+		},
+		{
+			"pair": [
+				"front-door-armrest-plate-left",
+				"mirror-switch"
+			],
+			"most": 9
+		},
+		{
+			"pair": [
+				"front-door-lining",
+				"front-door-striker"
+			],
+			"most": 3.5
+		},
+		{
+			"pair": [
+				"front-door-lock",
+				"front-door-striker"
+			],
+			"most": 3.7
+		},
+		{
+			"pair": [
+				"rear-door-lock",
+				"rear-door-striker"
+			],
+			"most": 2.7
+		},
+		{
+			"pair": [
+				"rear-door-inner-frame",
+				"rear-door-striker"
+			],
+			"most": 2.1
+		},
+		{
+			"pair": [
+				"front-door-glass-guide-rear",
+				"front-door-striker"
+			],
+			"most": 2.1
+		},
+		{
+			"pair": [
+				"front-door-inner-frame",
+				"front-door-striker"
+			],
+			"most": 2.1
+		},
+		{
+			"pair": [
+				"rear-door-lining",
+				"rear-door-striker"
+			],
+			"most": 3.5
+		}
+	]
+}

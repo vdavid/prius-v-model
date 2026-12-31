@@ -280,6 +280,7 @@ async function main() {
 		return `- **${name}**: ${top.map(([id, part]) => `${id} ${(100 * part).toFixed(0)}%`).join(', ')}`;
 	});
 	const never = rows.filter((one) => !one.area).length;
+	const held = JSON.parse(readFileSync(join(root, 'parts/generated/held.json'), 'utf8'));
 	writeFileSync(join(root, 'docs/redo.md'), `# What to redo first for its looks
 
 Written by \`node blender/seen.mjs\`, so don't edit it: run it again after each land. It draws the finished car from ${VIEWS.length} views (outside, hood, doors, and boot open, driver's seat, middle row, on a lift) and counts each part's pixels, so the order is what people see, times how plain it is. How it counts is on top of that script, and how to redo a part is in [looks.md](looks.md). It doesn't know whether the shape itself is right. For that there's [gaps.md](gaps.md), a list by hand of what's missing, one lump, or loose, and nothing on that one gets fixed unless the owner picks it. ${never} of ${rows.length} parts show in no view.
@@ -287,6 +288,16 @@ Written by \`node blender/seen.mjs\`, so don't edit it: run it again after each 
 ## By part
 
 ${rows.slice(0, 60).map(line).join('\n')}
+
+## Held by nothing
+
+From \`parts/generated/held.json\`, which \`node blender/gaps.mjs\` writes. A shell without its insides can hang in the air, or stick through its neighbor, and nobody notices: the mirror's lamp did. **Nothing here gets fixed unless the owner picks it** ([gaps.md](gaps.md)). In brackets is the drawing that shows how it's held.
+
+${held.loose.map(({ parts: some, drawings }) => `- ${some.join(', ')}${drawings.length ? ` (${drawings.join(', ')})` : ''}`).join('\n')}
+
+In a neighbor that has no opening for it:
+
+${held.pierce.map(({ pair, most }) => `- ${pair.join(' in ')}: ${most} mm`).join('\n')}
 
 ## By view
 

@@ -174,7 +174,7 @@ LAMP_SCREWS = [(918, 1037), (985, 1054)]
 
 def holes_in_wall(p, column):
     x, y, z = p
-    if y < 1015 and math.hypot(x - PIVOT[0], z - PIVOT[2]) < 31:
+    if y < 1015 and math.hypot(x - PIVOT[0], z - PIVOT[2]) < 34:
         return True  # the post comes up here
     if column < 16:
         return False  # the rim and the outside
@@ -192,7 +192,7 @@ def housing():
     The black housing: the rim around the glass and a funnel behind it, the lower side below the lamp, the step that the cover sits on, and a front wall
     with openings and ribs, which nobody sees until the cover is off.
     """
-    a = np.linspace(-np.pi, np.pi, 181)
+    a = np.linspace(-np.pi, np.pi, 289)
     grid = []
     for x in a:
         o, e = float(H.opening(x)), float(H.edge(x)) - GAP / 80
@@ -211,7 +211,7 @@ def housing():
         else:
             row += [H.place(x, top + 0.03, -7, fold=False), H.place(x, top + 0.05, -8.4, fold=False)]
         s = e + 0.09
-        row += [H.place(x, s + (math.pi / 2 - 0.03 - s) * k, -9, fold=False) for k in np.linspace(0, 1, 17)]
+        row += [H.place(x, s + (math.pi / 2 - 0.03 - s) * k, -9, fold=False) for k in np.linspace(0, 1, 44)]
         grid.append(row)
     g = walled(Geo(), GRAIN, grid, WALL - 0.3, closed=True, skip=holes_in_wall, normals=False, sharp=40, inner=BLACK)
     h = Geo()
@@ -560,8 +560,8 @@ ACROSS = (ACROSS - OUT * ACROSS.dot(OUT)).normalized()
 FLAT = axes(ACROSS, OUT.cross(ACROSS), OUT, V(MID))  # x to the front, y down along the door, z away from it
 _flat = [FLAT.inverted() @ V(p) for p in BASE]
 FOOT_LINE = [(p.x, p.y) for p in _flat]
-BOSSES = [(-14, -24), (24, 14), (-13, 14)]  # threads for the bolts, by the base's axes
-PINS = [(5, 20), (-25, -3)]
+BOSSES = [(-14, -24), (24, 14), (-10, 14)]  # threads for the bolts, by the base's axes
+PINS = [(5, 20), (-16, -5)]
 
 
 def ring_at(points, n=48, soft=1.4):
@@ -576,12 +576,12 @@ def ring_at(points, n=48, soft=1.4):
 
 
 # Where the foot ends below the housing, in the same order as BASE: from the inner rear corner's front, forward along the cover, around, and back.
-TOP = [(811, 999, 884), (826, 995, 899), (850, 995.5, 904), (866, 994, 900), (876, 990, 890), (881, 989.5, 876), (877, 991, 860), (864, 993, 850), (845, 995, 846), (826, 998, 846), (814, 1002, 852), (808, 1004, 868)]
+TOP = [(811, 996, 884), (826, 993.6, 899), (850, 995, 904), (866, 994, 900), (876, 990, 890), (881, 989.5, 876), (877, 991, 860), (864, 990.4, 850), (845, 990.6, 846), (826, 995.6, 846), (815, 997, 852), (809, 998.5, 868)]
 
 
 def foot():
     """The black cover of the foot: from the flat side on the door it bends up and out to the ring below the housing."""
-    low, high = ring_at(BASE) + np.array(OUT) * 1.3, ring_at(TOP) - np.array([0, 3.1, 0])
+    low, high = ring_at(BASE, soft=0.8) + np.array(OUT) * 1.3, ring_at(TOP) - np.array([0, 2.8, 0])
     # Lined up where both rings are nearest to the front.
     rows = []
     out, up = np.array(OUT), np.array([0.25, 0.97, 0.0])
@@ -594,6 +594,10 @@ def foot():
     if probe @ (grid[10, 7] - grid[:, 7].mean(0)) < 0:
         grid = grid[::-1]
     g = walled(Geo(), GRAIN, grid, WALL, closed=True, normals=False, sharp=36, inner=BLACK)
+    # A collar around the cast neck, so that nobody sees metal in the slit below the housing.
+    revolve(collar := Geo(), BLACK, [(19.4, -9), (22.5, -9), (22.5, -7.2), (19.4, -7.2)], UP, 40)
+    revolve(collar, BLACK, [(19.4, -8), (20.6, -8), (20.6, 4.9), (19.4, 4.9)], UP, 40)
+    g.put(kitted(collar), Matrix.Identity(4))
     return D.has(g, 'molding', 'clips', 'parting-line')
 
 
@@ -613,7 +617,7 @@ def base():
     shapes.append(slab(Geo(), CAST, small, 5, FLAT @ Matrix.Translation((0, 0, 2.7)), (), 1))
     ring = lambda at, x, y, a, b: [V(at) + V(x) * (a * math.cos(t)) + V(y) * (b * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 28, endpoint=False)]
     c, u = FLAT @ V((0, 2, 4)), FLAT.to_3x3()
-    neck = [ring(c, u.col[0], u.col[1], 30, 17), ring(c + OUT * 14 + V((3, 6, 2)), u.col[0], u.col[1], 24, 14), ring(V((836, 970, 878)), (0, 0, 1), V((-0.6, 0.8, 0)), 20, 15), ring(V((853, 986, 880)), (0, 0, 1), V((-0.95, 0.3, 0)), 20, 19), ring(V((858, 994, 880)), (0, 0, 1), (-1, 0, 0), 20.5, 20.5), ring(V((858, 997.6, 880)), (0, 0, 1), (-1, 0, 0), 20.5, 20.5)]
+    neck = [ring(c, u.col[0], u.col[1], 30, 17), ring(c + OUT * 14 + V((3, 6, 2)), u.col[0], u.col[1], 24, 14), ring(V((836, 970, 878)), (0, 0, 1), V((-0.6, 0.8, 0)), 20, 15), ring(V((853, 986, 880)), (0, 0, 1), V((-0.95, 0.3, 0)), 20, 19), ring(V((858, 993, 880)), (0, 0, 1), (-1, 0, 0), 18.5, 18.5), ring(V((858, 997.6, 880)), (0, 0, 1), (-1, 0, 0), 18.5, 18.5)]
     shapes.append(loft(Geo(), CAST, neck))
     for x, y in BOSSES:
         shapes.append(lathe(Geo(), CAST, [(7.6, -9), (7.6, 8), (7, 10)], FLAT @ Matrix.Translation((x, y, 0)), 20))
@@ -650,7 +654,7 @@ def closed_lathe(geo):
 
 def clip():
     """A white arrow that holds the mirror in the door while its bolts go in."""
-    here = FLAT @ Matrix.Translation((-26, 2, 0)) @ Matrix.Rotation(math.pi, 4, 'X')
+    here = FLAT @ Matrix.Translation((21, -6, 0)) @ Matrix.Rotation(math.pi, 4, 'X')
     g = slab(Geo(), WHITE, rect(-4, 4, -4, 4, 1, 3), 1.6, here @ Matrix.Translation((0, 0, -1)), (), 0.2)
     for s in (-1, 1):
         loft(g, WHITE, [[here @ V((s * (x + a), b, z)) for a, b in ((0, -2), (1.3, -2), (1.3, 2), (0, 2))] for x, z in ((0.6, 0), (3.6, 8), (0.8, 13))])
@@ -704,7 +708,8 @@ def wires():
 
 def build():
     begin((0, 0, 0))
-    node('door-mirrors')
+    # The fit starts from the head of another's model of the car, so that one gets its credit.
+    node('door-mirrors', borrowed='surface', **{'import': 'sketchfab-prius-v'})
     spec = importlib.util.spec_from_file_location('body_build', os.path.join(HERE, '../body/build.py'))
     body = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(body)
@@ -716,7 +721,7 @@ def build():
     # What stays on the door.
     pair('mirror-base', PIVOT, base(), **out(0.03, -0.05, 0))
     pair('mirror-gasket', MID, gasket(), **out(-0.04, -0.07, 0))
-    pair('mirror-clip', tuple(FLAT @ V((-26, 2, 0))), clip(), on='mirror-base', **out(-0.05, 0.02, 0))
+    pair('mirror-clip', tuple(FLAT @ V((21, -6, 0))), clip(), on='mirror-base', **out(-0.05, 0.02, 0))
     for k, (x, y) in enumerate(BOSSES, 1):
         way = -OUT
         pair(f'mirror-bolt-{k}', tuple(FLAT @ V((x, y, -10.6))), shape='bolt-9167180616', way=tuple(way), on='mirror-base', **out(-0.09, -0.04, 0))

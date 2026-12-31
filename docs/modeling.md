@@ -4,6 +4,16 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 
 **Learned something that saves the next agent time? Change this page, and put a helper that a second assembly needs into `blender/kit.py`.** Remove what turns out wrong.
 
+## From the inside out
+
+**Open the catalog's drawing of a part before you draw it**: `go run ./cmd/parts query -number …` names it, and `private/drawings/<figure>.png` has it. It often is an exploded view: what's inside, what holds what, and in which order it comes off. Then:
+
+1. **Build from what's bolted to the car outward**: base, what moves on it, frame, what the frame holds, and the covers last. Each piece sits where the one below it holds it.
+2. **Where you leave the inside out, write down what holds each visible piece**, in the assembly's `CLAUDE.md`. "Nothing yet" is an answer, and a gap to list.
+3. **A shell hides mistakes.** The door mirrors were housing, foot, glass, and a light pushed through a slot. The light sat wrong, the whole mirror stood 50 mm too far out, and both checks were green, since an exception said that the housing had no opening for the light. An exception like that is a sign that a neighbor lacks a piece.
+4. **`node blender/gaps.mjs`** lists what touches nothing and what stands in a neighbor without an opening, with the drawing for each. `parts check` shows how many, and [redo.md](redo.md) has all.
+5. **On black paint, a line may be only what it mirrors.** Look at the same part in another color before you draw a seam.
+
 ## The shortest path
 
 1. **Look up the real numbers** in [measurements/](measurements/README.md), also what's listed there as missing. **Read the parts list** for the assembly: its parts, node names, published sizes, and motions.
@@ -62,6 +72,7 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 - **A fitted camera that others made** needs no points: `FIXED` in `photos.mjs` and `--draw` (see `assemblies/exhaust/photos.mjs`). It shows at a glance whether a whole assembly sits right.
 - **Shops for used parts are the best source for castings**: one part, four sides, one phone, one place, listed by Toyota number. Makers' shop photos have good light, and often only one side. Forums show what's inside.
 - **Photos that look along a straight line need `roll`** when the part lies on its side. Pick the frame so that no camera looks up or down its Z: a caliper's Z is its pads' long side.
+- **A smooth shape without points: fit its outlines.** Loose parts in shops' photos and the part on the car, all at once, with the cameras unknown: `assemblies/door-mirrors/fit/fit.py`. An outline has to touch the skin, and the skin may not have dents, or it comes out crumpled where no outline runs. Tell it one published size, and look for one it wasn't told: the glass's proportion came out right.
 - **Leave `eye` out**: `photos.mjs` finds by itself where a photo was taken from. Eight photos of a knuckle, lying every which way, took three seconds and no thinking.
 - **A JPEG straight from a camera says its lens** (`magick identify -format '%[EXIF:FocalLength]'`), which fixes what a flat scene can't.
 - **A circle's edge is a bad point**: chamfers move it by 2 mm. Take the middles of holes.
@@ -87,6 +98,11 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 - **A face with a known profile needs only one photo**: put the ray through it (`place.py '… stack'`). That gave the center stack's 40 outlines in one go.
 
 ## Molded trim
+
+- **Black plastic in a press photo shows all its shape once it's brightened**: `magick photo.jpg -level 0,45% -gamma 1.6`. The door's lining, the seat's side cover, and the rear step came off one such photo that had looked black.
+- **A panel with many fields is one height over a plane** (`Face` in `assemblies/doors/linings.py`): outlines in a photo's pixels, `ramp` for edges with small round ends, and the most that sticks out wins. A `smoothstep` edge looks melted, and a sum of steps gets bumps where two meet. Follow no metal behind it, only stay before it.
+- **Which field stands before which**: let TripoSG make a shape of a straight photo, and read heights off it. Two photos of the same part disagreed by a factor of two in depth, and agreed in the order.
+- **Color each part differently in one picture** to see what a gap or a light patch is. It took a minute to find four holes around the console that way.
 
 `blender/cabin.py`, on top of `relief.py`: **draw one surface through profiles (`Surf`), and cut all panels out of it as outlines** (`panel`). They're flush, their gaps are even, and wells, holes, clips, and letters are one argument each. A better profile moves everything that lies in it. `button`, `knob`, `text`, and `stitches` sit on `face.on(x, height)`.
 

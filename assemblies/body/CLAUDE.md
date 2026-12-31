@@ -1,11 +1,11 @@
 # The outside of the car
 
-Outer panels, bumpers, grille, moldings, mirrors, handles, spoiler, emblems, and blank plates. `blender/make.sh body` builds `body.glb` and draws [renders/body.webp](../../renders/body.webp) with everything that hangs on it: [glass](../glass/CLAUDE.md), [lamps](../lamps/CLAUDE.md), [body-shell](../body-shell/CLAUDE.md), wheels, and wipers (`joins.json`).
+Outer panels, bumpers, grille, moldings, handles, spoiler, emblems, and blank plates. `blender/make.sh body` builds `body.glb` and draws [renders/body.webp](../../renders/body.webp) with everything that hangs on it: [glass](../glass/CLAUDE.md), [lamps](../lamps/CLAUDE.md), [body-shell](../body-shell/CLAUDE.md), wheels, and wipers (`joins.json`).
 
 - **Its frame** is the car's: meters, y up, front toward `+z`, the car's left `+x`, from the ground midway between the axles. The scripts work in `[left, up, front]` in mm, as `frame/points.json` does.
 - **Both sides are in the file.** `body` holds the left and the middle, and `right` is a node that mirrors: the same meshes hang below it, as `front-door-right`. Joints mean the same on both sides. Only the side panel has its own mesh on each side: the fuel lid is on the left.
 - **`shape.py` is for every assembly that touches the outside**: `ring`, `hood`, `roof`, `glass`, `gate`, `mask` are smooth skins, `L` the lines of gaps and edges, and functions such as `door(front)` and `windshield()` give outlines. Weatherstrips, linings, and bumper supports should start from it.
-- **What moves**: doors, their handles and windows, hood and its rod, tailgate, fuel lid, mirrors (they fold, and their glass tilts). `blender/sweep.py -- body` opens each in 12 steps and finds what it cuts through. `node blender/cross.mjs --only body,doors --pose '{"front-door-turn": 25}'` does it with the insides.
+- **What moves**: doors, their handles and windows, hood and its rod, tailgate, fuel lid. The mirrors on the front doors are in [door-mirrors](../door-mirrors/CLAUDE.md). `blender/sweep.py -- body` opens each in 12 steps and finds what it cuts through. `node blender/cross.mjs --only body,doors --pose '{"front-door-turn": 25}'` does it with the insides.
 - **What sits on a door or lid hangs on it** (`hang` in `blender/hangs.py`, and a line in `joins.json`). The trunk's lamp and the plate lamps' sockets hung on the body, and the opening tailgate ran into them.
 - **The gas struts lean in by 46 mm** toward their upper ball, and have a joint for it, `tailgate-strut-lean`. A photo says 27 ± 30. They clear shell, side panel, and lamps all the way.
 - **The hood opens to 66 degrees**, on a rod of 591 mm: measured in photos of this car's bay.
@@ -27,7 +27,7 @@ Outer panels, bumpers, grille, moldings, mirrors, handles, spoiler, emblems, and
 
 ## Where the surface comes from
 
-"2012 Toyota Prius V" by Nieve5677, CC BY 4.0: [CREDITS.md](../../CREDITS.md). Its doors, fenders, sides, roof, and tailgate, slid and lifted onto the lines that photos of our car show. Nose, hood, lamps, and rear bumper are our own skins, since that car is from before the facelift. Handles and mirrors are its pieces, moved along (`pieces.npz`). The source file (49 MB) is in `private/imports/`, and only `form.py` needs it.
+"2012 Toyota Prius V" by Nieve5677, CC BY 4.0: [CREDITS.md](../../CREDITS.md). Its doors, fenders, sides, roof, and tailgate, slid and lifted onto the lines that photos of our car show. Nose, hood, lamps, and rear bumper are our own skins, since that car is from before the facelift. Handles are its pieces, moved along (`pieces.npz`). The source file (49 MB) is in `private/imports/`, and only `form.py` needs it.
 
 ## How the shape was found: `fit/`
 

@@ -26,4 +26,6 @@
 - `rear-reflector`: works without power, on a parked car. (likely)
 - `license-plate-lamp`: makes the plate readable, and shines only there. (likely)
 - `mirror-turn-signal`: for the cyclist beside the door, who can't see the car's corners. So it wraps around the mirror's tip. (likely)
+- `mirror-lamp-body`: carries the lens, its light, and the ears for its screws, and keeps water out. (likely)
+- `mirror-lamp-screw`: holds the lamp on the mirror's housing, below the cover, so that no screw shows. (likely)
 - `mirror-lamp-foam`: fills the slit between that lamp and the cover above it. Without it, the wind would whistle there. (likely)

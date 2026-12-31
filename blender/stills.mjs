@@ -50,7 +50,7 @@ const kept = [];
 const joined = {};
 const joins = await (await fetch('/joins.json')).json();
 const encode = async (canvas) => new Uint8Array(await (await canvas.convertToBlob({ type: 'image/webp', quality: 0.9 })).arrayBuffer()).toBase64();
-window.shoot = async ({ name, from, at = [0, 0, 0], roll = 0, fov = 26, hide = [], only = null, except = [], fade = {}, apart = 0, color = {}, pose = {}, out = {}, right = null, width = 1100, height = 700, background = '#8d9093', place = 'studio', light: isLight = false, ground = true, material = {}, zebra = false, cut = [], with: others = [] }) => {
+window.shoot = async ({ name, from, at = [0, 0, 0], roll = 0, fov = 26, hide = [], only = null, except = [], fade = {}, apart = 0, color = {}, pose = {}, out = {}, moved = {}, right = null, width = 1100, height = 700, background = '#8d9093', place = 'studio', light: isLight = false, ground = true, material = {}, zebra = false, cut = [], with: others = [] }) => {
 	const pack = clone(file.scene);
 	// Other assemblies hang on this one where its joins.json says.
 	for (const name of others) {
@@ -87,6 +87,11 @@ window.shoot = async ({ name, from, at = [0, 0, 0], roll = 0, fov = 26, hide = [
 		}
 	}
 	pack.updateWorldMatrix(true, true);
+	// explode.mjs: each by so much more than what it hangs on, in the car's axes.
+	for (const [one, way] of Object.entries(moved)) {
+		const node = find(pack, one);
+		node.position.add(new T.Vector3(...way).applyQuaternion(node.parent.getWorldQuaternion(new T.Quaternion()).invert()));
+	}
 	for (const [one, way] of Object.entries(out)) {
 		for (const node of both(one)) {
 			// What its parent already took along stays put.

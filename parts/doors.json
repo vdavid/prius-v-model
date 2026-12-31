@@ -1776,10 +1776,7 @@
             "triangles": 82792,
             "why": "Cap, soft part, strip, open grip, handle, armrest, and speaker as in the photo. Its foot is hidden there, and follows the front door"
           },
-          "missing": [
-            "How far its fields stand out: by the front one",
-            "Its foot: hidden behind the seat in the photo"
-          ],
+          "missing": ["How far its fields stand out: by the front one", "Its foot: hidden behind the seat in the photo"],
           "removal": {
             "undo": ["rear-door-lining-screw"],
             "out": [-0.3, 0.06, 0],
@@ -2628,6 +2625,7 @@
           "nodes": ["mirror-cover-left", "mirror-cover-right"],
           "place": {"basis": "photo", "why": "assemblies/door-mirrors/CLAUDE.md: eight photos fitted together, three of them of this car"},
           "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "by-number/87940-47160/b-1.jpg", "view": [9, -3, -17], "triangles": 71248, "why": "The same outline within 3 mm, one piece with its tongue and fold. Soft waves at the outer front, and the fold is fainter"},
           "missing": ["Its lower rim is up to 6 mm off in single photos", "How many claws it has: we drew eight, from a guide for a sibling"],
           "removal": {
             "after": ["door-mirror-glass"],
@@ -2646,6 +2644,7 @@
           "nodes": ["mirror-housing-left", "mirror-housing-right"],
           "place": {"basis": "photo", "why": "assemblies/door-mirrors/CLAUDE.md: eight photos fitted together, three of them of this car"},
           "accuracy": "shaped",
+          "look": {"grade": "plain", "by": "builder", "photo": "by-number/87940-47160/b-2.jpg", "view": [-144, 12, 20], "triangles": 109588, "why": "Rim, funnel, and broad inner face are there. Openings and ribs of its front are by the drawing, by eye"},
           "missing": ["Not sold singly: the catalog's drawing has it without a number", "Its ribs and openings: by the drawing, by eye"],
           "removal": {
             "after": ["door-mirror-cover", "door-mirror-adjuster", "mirror-turn-signal"],
@@ -2665,6 +2664,7 @@
           "nodes": ["mirror-foot-left", "mirror-foot-right"],
           "place": {"basis": "photo", "why": "assemblies/door-mirrors/CLAUDE.md: eight photos fitted together, three of them of this car"},
           "accuracy": "rough",
+          "look": {"grade": "plain", "by": "builder", "photo": "by-number/87940-47160/b-1.jpg", "view": [9, -3, -17], "triangles": 5760, "why": "Too narrow at its upper end toward the car, and without the step along its rear edge"},
           "missing": ["Where it meets the housing: ± 8 mm", "It comes with the folding motor, and has no number of its own"],
           "removal": {
             "after": ["door-mirror"],
@@ -3057,7 +3057,8 @@
           "nodes": ["mirror-glass-holder-left", "mirror-glass-holder-right"],
           "place": {"basis": "neighbor", "to": "door-mirror-glass-plate", "why": "It sits on it in the drawing 87C875C or in the teardown's photos"},
           "accuracy": "rough",
-          "missing": ["Its back: by eye, off a seller's photo"]
+          "missing": ["Its back: by eye, off a seller's photo"],
+          "removal": {"out": [0, 0, -0.06], "how": "It comes off with the glass, which is glued into it.", "source": "mirror-photos"}
         },
         {
           "id": "door-mirror-glass",
@@ -3081,6 +3082,7 @@
           "nodes": ["mirror-glass-left", "mirror-glass-right"],
           "place": {"basis": "photo", "why": "assemblies/door-mirrors/CLAUDE.md: eight photos fitted together, three of them of this car"},
           "accuracy": "shaped",
+          "look": {"grade": "good", "by": "builder", "photo": "by-number/87940-47160/b-2.jpg", "view": [-144, 12, 20], "triangles": 3936, "why": "Outline and the thin line agree. It mirrors only gray surroundings"},
           "missing": ["How strongly it’s bulged: SR1400 stands on a seller’s photo, read with doubt"],
           "removal": {
             "out": [0, 0.01, -0.12],
