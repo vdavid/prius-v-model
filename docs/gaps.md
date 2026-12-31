@@ -11,7 +11,7 @@ State: 2026-12-31, after commit d8bbb89.
 - **The machine is mostly real, and the things around it are mostly not.** Engine, transaxle, brakes, suspension, belts, and the hybrid battery come apart into the pieces that the drawings show. The weak spots are the seats' frames, the backs of the lamps, everything behind the bumpers, the boot's trim, and small body parts.
 - **The mirrors weren't the only case of a light in the wrong place.** The tail lamps' bulbs sit beside the lamp, about 8 cm from the fields that they should light, and the headlamp's leveling motor hangs free below it.
 - **Compared**: 1,288 of our 1,679 parts with a shape are named on 191 of the 205 drawings on disk, and were looked at beside them, small. Some 190 of them were then looked at bigger or measured. The other 14 drawings are tables, plugs, or name nothing that we have as a part.
-- **On this list**: 99 entries. 19 lack pieces, 10 are lumps where the real thing is an assembly, 20 are held by nothing or run through a neighbor, and 50 have a shape that has little to do with the drawing. 56 of them show without taking anything apart. 14 break something that works. By effort: 60 small, 33 medium, 6 large.
+- **On this list**: 100 entries. 20 lack pieces, 10 are lumps where the real thing is an assembly, 20 are held by nothing or run through a neighbor, and 50 have a shape that has little to do with the drawing. 56 of them show without taking anything apart. 15 break something that works. By effort: 60 small, 34 medium, 6 large.
 - **Counted by program for the whole car**: 167 of the catalog's 1,761 names for this car aren't in the model (9 need no shape). 128 more only share another part's shape. 262 have a shape that stands where there was room.
 - 29 parts or small groups touch nothing at all, not counting the mirrors. 18 pairs run through each other without an explanation, 9 of them at the fuse box.
 
@@ -117,6 +117,7 @@ By how visible it is, whether it's wrong or only plain, and whether something el
 
 ## Doors and tailgate
 
+- **rain on the front floor** · missing · 5.9 l stand in the footwells after the whole-car rain. It gets in behind the tail lamps, where panels 61031 and 61032 are missing, and past the right front door's seal. The rain test still says that the cabin stays dry, because it doesn't look at the footwells: count them first, then close the ways. Seen: apart. Breaks: rain. From: the shell's figures, `assemblies/body-shell/CLAUDE.md`. Effort: medium
 - **front-door-lock**, **rear-door-lock** · lump · two boxes, with fork, pawl, and one lever. Motor, levers, foam, and rain cover are missing. Seen: apart. Breaks: the way from handle to pawl can't be followed. From: 677410B, 678422A, doors/lock-1 to -3, lock-a-1 to -3. Effort: medium
 - **front-door-lifter**, **rear-door-lifter** · shape · a flat plate. The real one is a pressed bracket with arms to its bolts. The scissor arms are right. Seen: apart. From: 676755B, doors/reg-1 to -3, reg-a-1 to -3. Effort: small
 - **front-door-hinge-upper**, **-lower**, **rear-door-hinge-upper**, **-lower** · lump · a plate with a cylinder on it, the same for all four. The drawing has two leaves and a pin, and upper and lower differ. Seen: outside, with a door open. From: 676755B, 676756B. Effort: small
