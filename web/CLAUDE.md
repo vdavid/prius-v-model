@@ -55,6 +55,7 @@ How it hangs together, as in `blender/seen.mjs`: joins.json, then `right.mjs` fo
 
 ## The drive: `src/drive/`
 
+- **The start is one sentence and one button**, with the pedals and the steering where the thumbs are, and a hint on them for the first `HINTS` seconds. All else belongs behind the “?” (`Help.svelte`), which stops the drive: never put another control on the picture. `pnpm smoke drive` checks at four phone sizes that nothing lies on anything.
 - **`tune.ts` has the numbers for how it feels**: grip, steering, camera, lean, light, and how hard it gets. Start there with any remark of David's. `real.ts` has the car's own numbers, with sources, and says which are guesses.
 - **The game knows nothing of the picture**: `game.ts` (`step(dt, input)`), `road.ts`, `land.ts`, `driving.ts`, `power.ts`, and `hits.ts`. A place on the road is `s`, meters along it, and `d`, meters to the left of its middle. The same seed gives the same road.
 - `view/` draws it: `scene.ts`, `world.ts` (road and ground, made ahead of the car, dropped behind it), `things.ts` (others and signs), `estate.ts` (their cars), `sky.ts`, `controls.ts`, and `sound.ts`.

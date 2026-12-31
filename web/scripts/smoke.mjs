@@ -227,12 +227,58 @@ async function lab(page, name) {
 	await speed('balance');
 }
 
+/** The start: one sentence, one button, and nothing over anything else, at the usual sizes. */
+async function start(page, name) {
+	const before = page.viewportSize();
+	const sizes =
+		name === 'phone'
+			? [
+					{ width: 360, height: 640 },
+					{ width: 390, height: 844 },
+					{ width: 844, height: 390 },
+					{ width: 640, height: 360 }
+				]
+			: [before];
+	const over = (names) =>
+		page.evaluate((all) => {
+			const boxes = all
+				.flatMap((one) => [...document.querySelectorAll(one)].map((it) => [one, it]))
+				.map(([one, it]) => [one, it.getBoundingClientRect()])
+				.filter(([, { width }]) => width);
+			return boxes.flatMap(([a, p], k) =>
+				boxes
+					.slice(k + 1)
+					.filter(
+						([, q]) => p.left < q.right && q.left < p.right && p.top < q.bottom && q.top < p.bottom
+					)
+					.map(([b]) => `${a} lies on ${b}`)
+			);
+		}, names);
+	for (const size of sizes) {
+		await page.setViewportSize(size);
+		await settle(page);
+		await shot(page, `${name}-drive-start-${size.width}`);
+		const said = await over(['.card', '.tools', '.pedals']);
+		for (const one of said) problems.push(`${size.width} x ${size.height}, start: ${one}`);
+	}
+	await page.click('.card .main');
+	for (const size of sizes) {
+		await page.setViewportSize(size);
+		await settle(page, 600);
+		await shot(page, `${name}-drive-hints-${size.width}`);
+		for (const one of await over(['.steer', '.pedals button', '.tools', '.dash']))
+			problems.push(`${size.width} x ${size.height}, first seconds: ${one}`);
+	}
+	await page.setViewportSize(before);
+}
+
 /** The drive: a script drives for some minutes, and then into the woods. */
 async function wheel(page, name) {
 	const phone = name === 'phone';
 	// A script drives for some minutes, and then into the woods.
 	await page.goto(`${site}/drive`);
-	await page.waitForSelector('.dash', { timeout: 60000 });
+	await page.waitForSelector('text=Out into the evening', { timeout: 60000 });
+	await start(page, name);
 	const drive = (seconds, input) =>
 		page.evaluate(([time, given]) => window.drive.run(time, given), [seconds, input]);
 	await page.evaluate(() => (window.drive.again(5), window.drive.auto(true)));
@@ -297,13 +343,13 @@ async function wheel(page, name) {
 		await page.setViewportSize(size);
 		await settle(page);
 		await clear(false);
-		await page.click('[aria-label="Show the car’s display large"]');
+		await page.keyboard.press('z');
 		await settle(page);
 		await clear(true);
 		await page.click('text=Next page');
 		await settle(page);
 		await shot(page, `${name}-drive-display-${size.width}`);
-		await page.click('[aria-label="Put the car’s display back"]');
+		await page.keyboard.press('z');
 	}
 	await page.setViewportSize(before);
 	await settle(page);
@@ -316,12 +362,15 @@ async function wheel(page, name) {
 	await page.click('text=Drive on');
 	await page.evaluate(() => window.drive.auto(false));
 	// Its lights by button and key, all the way around, and a slide without stability control.
-	await page.click('[aria-label="Low beams, switch"]');
+	await page.click('[aria-label="All controls"]');
+	await page.click('[aria-label="Lights: low beams"]');
 	await page.keyboard.press('l');
-	await page.waitForSelector('[aria-label="Lights off, switch"]');
+	await page.waitForSelector('[aria-label="Lights: off"]');
 	await page.keyboard.press('l');
 	await page.keyboard.press('l');
-	await page.waitForSelector('[aria-label="Low beams, switch"]');
+	await page.waitForSelector('[aria-label="Lights: low beams"]');
+	await shot(page, `${name}-drive-controls`);
+	await page.click('[role=dialog] [aria-label="Close"]');
 	await page.keyboard.press('t');
 	await page.waitForSelector('text=Stability control is off');
 	// A hedgehog punctures a tire: the lamp comes on, and goes out with the spare. All that the page says about it stays off the displays.

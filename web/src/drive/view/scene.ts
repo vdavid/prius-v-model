@@ -74,8 +74,9 @@ export interface State {
 	now?: number;
 	/** km on the car's clock. */
 	odometer: number;
-	/** Seconds of driving. */
+	/** Seconds since the page is open, and of this drive. */
 	time: number;
+	driven: number;
 	end?: End;
 	signal: 'left' | 'right' | undefined;
 	lights: Lights;
@@ -483,6 +484,7 @@ export class DriveScene {
 			now: trip.now,
 			odometer: this.#odometer.km,
 			time: this.#time,
+			driven: this.#game.time,
 			end,
 			signal: this.#signal?.side,
 			lights: this.#lights,

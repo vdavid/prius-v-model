@@ -14,7 +14,8 @@ export type Press =
 	| 'page'
 	| 'trip'
 	| 'large'
-	| 'spare';
+	| 'spare'
+	| 'help';
 const KEYS: Record<string, 'gas' | 'brake' | 'left' | 'right'> = {
 	ArrowUp: 'gas',
 	KeyW: 'gas',
@@ -37,6 +38,7 @@ const PRESSES: Record<string, Press> = {
 	KeyO: 'trip',
 	KeyZ: 'large',
 	KeyF: 'spare',
+	KeyH: 'help',
 	KeyP: 'pause',
 	Escape: 'pause',
 	Enter: 'again'
@@ -65,7 +67,8 @@ export class Controls {
 				if (KEYS[event.code]) {
 					this.#held.add(event.code);
 					event.preventDefault();
-				} else if (PRESSES[event.code] && !event.repeat) press(PRESSES[event.code]);
+				} else if (event.key === '?') press('help');
+				else if (PRESSES[event.code] && !event.repeat) press(PRESSES[event.code]);
 			},
 			{ signal }
 		);

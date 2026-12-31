@@ -7,6 +7,7 @@
 	import Icon from '../ui/Icon.svelte';
 	import Police from '../drive/Police.svelte';
 	import Tire from '../drive/Tire.svelte';
+	import Help from '../drive/Help.svelte';
 	import { fade } from 'svelte/transition';
 
 	const BEST = 'drive-best';
@@ -24,6 +25,10 @@
 	let load = $state.raw({ loaded: 0, all: 1 });
 	let now = $state.raw<State>();
 	let paused = $state(false);
+	/** The “?” is open. The drive stands still meanwhile. */
+	let help = $state(false);
+	/** The start's card is gone, and the first press on the gas starts the drive. */
+	let went = $state(false);
 	let loud = $state(false);
 	let inside = $state(false);
 	/** The car's color display, large in a corner. */
@@ -58,13 +63,12 @@
 		stuck: 'That was a lot of snow',
 		flat: 'That was one tire too many'
 	};
-	const LIGHTS: Record<State['lights'], string> = {
-		off: 'Lights off',
-		position: 'Position lights',
-		low: 'Low beams',
-		high: 'High beams'
-	};
 	const HELPS = { abs: 'ABS works', stability: 'Stability control works' };
+	/** For that many seconds, the pedals and the wheel say what they do. */
+	const HINTS = 7;
+	const hints = $derived(
+		(phase === 'ready' && went) || (phase === 'driving' && (now?.driven ?? 0) < HINTS)
+	);
 	/** Tells the scene where the hedgehog's picture goes. */
 	function glimpse(element: HTMLElement) {
 		scene?.setFrame(element);
@@ -99,8 +103,11 @@
 						if (what === 'sound') sound();
 						else if (what === 'view') look();
 						else if (what === 'large') large = !large;
-						else if (what === 'pause') paused = phase === 'driving' && !paused;
-						else if (what === 'again') again();
+						else if (what === 'help') help = !help;
+						else if (what === 'pause') {
+							if (help) help = false;
+							else paused = phase === 'driving' && !paused;
+						} else if (what === 'again') again();
 					},
 					onfail: () => (failed = true)
 				});
@@ -118,12 +125,15 @@
 	$effect(() => {
 		if (box.width && box.height) scene?.setSize(box.width, box.height);
 	});
-	$effect(() => scene?.setPaused(paused));
+	$effect(() => scene?.setPaused(paused || help));
 
 	function again() {
+		if (help) return;
 		if (paused) return void (paused = false);
+		if (phase === 'ready') return void (went = true);
 		if (phase !== 'over') return;
 		before = best;
+		went = false;
 		scene?.again();
 	}
 	function sound() {
@@ -148,7 +158,11 @@
 	onvisibilitychange={() => document.hidden && phase === 'driving' && (paused = true)}
 />
 
-<main class={{ inside, large }} bind:clientWidth={box.width} bind:clientHeight={box.height}>
+<main
+	class={{ inside, large, waits: phase === 'ready' }}
+	bind:clientWidth={box.width}
+	bind:clientHeight={box.height}
+>
 	<h1 class="unseen">Drive</h1>
 	<canvas {@attach stage} aria-label="The car on a winding road at dusk"></canvas>
 
@@ -187,37 +201,6 @@
 			>
 				<Icon name={inside ? 'car' : 'steering-wheel'} />
 			</button>
-			<button
-				class={{ dim: now?.lights === 'off' }}
-				aria-label="{LIGHTS[now?.lights ?? 'low']}, switch"
-				title="{LIGHTS[now?.lights ?? 'low']} (L)"
-				onclick={() => scene?.turnLights()}
-			>
-				<Icon
-					name={now?.lights === 'off'
-						? 'bulb-off'
-						: now?.lights === 'high'
-							? 'sun-high'
-							: now?.lights === 'position'
-								? 'sun-low'
-								: 'bulb'}
-				/>
-			</button>
-			<button
-				aria-label={now?.stability ? 'Stability control off' : 'Stability control on'}
-				title="Stability control (T)"
-				onclick={() => scene?.setStability()}
-			>
-				<Icon name={now?.stability ? 'shield-check' : 'shield-off'} />
-			</button>
-			<button
-				aria-label={large ? 'Put the car’s display back' : 'Show the car’s display large'}
-				title="The car’s display (Z)"
-				aria-pressed={large}
-				onclick={() => (large = !large)}
-			>
-				<Icon name={large ? 'zoom-out' : 'zoom-in'} />
-			</button>
 			{#if phase === 'driving'}
 				<button
 					aria-label={paused ? 'Go on' : 'Pause'}
@@ -227,6 +210,14 @@
 					<Icon name={paused ? 'player-play' : 'player-pause'} />
 				</button>
 			{/if}
+			<button
+				aria-label="All controls"
+				title="All controls (?)"
+				aria-expanded={help}
+				onclick={() => (help = !help)}
+			>
+				<Icon name="help-circle" />
+			</button>
 		</div>
 
 		{#if phase === 'driving' && !paused && (now?.works || !now?.stability)}
@@ -294,30 +285,14 @@
 				<Tire tire={now.tire} kmh={now.kmh} change={() => scene?.changeWheel()} />
 			{/if}
 		{/if}
-		{#if phase === 'ready'}
+		{#if phase === 'ready' && !went && !help}
 			<div class="card">
 				<h2>Out into the evening</h2>
-				<p>
-					Stay on the road, and mind snow, ice, trucks, roadworks, elk, and hedgehogs. Without
-					stability control the car slides more.
-				</p>
-				<p class="tip">
-					Or play the game that Prius owners love: get the average down. Ease off early, brake
-					softly, and let the battery do the slow parts. The l/100 km are estimates, close to what
-					owners of this car log. So is the eco score on the car’s own display: Toyota doesn’t say
-					how it counts.
-				</p>
+				<p>See how far you get, on as little fuel as you can.</p>
 				<p class="keys">
-					<kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> or <kbd>W</kbd> <kbd>A</kbd>
-					<kbd>S</kbd> <kbd>D</kbd> to drive, <kbd>Q</kbd> and <kbd>E</kbd> to signal, <kbd>C</kbd>
-					to change seats. For the car’s display: <kbd>Z</kbd> makes it large, <kbd>I</kbd> turns
-					its pages, and <kbd>O</kbd> is for the trip.
+					<kbd>↑</kbd> gas, <kbd>↓</kbd> brake, <kbd>←</kbd> <kbd>→</kbd> steer
 				</p>
-				<p class="keys">
-					<kbd>L</kbd> for the lights, <kbd>T</kbd> for stability control, <kbd>M</kbd> for sound,
-					<kbd>F</kbd> to change a flat tire, <kbd>P</kbd> to pause.
-				</p>
-				<p class="touch">Slide a finger over the picture to steer. The pedals are on the right.</p>
+				<button class="pill main" onclick={again}>Drive</button>
 			</div>
 		{:else if phase === 'over' && now}
 			<div class={['card', { aside: now.airbags?.opened }]} role="status">
@@ -341,20 +316,43 @@
 				{/if}
 				<button class="pill main" onclick={again}>Drive again <kbd>Enter</kbd></button>
 			</div>
-		{:else if paused}
+		{:else if paused && !help}
 			<div class="card">
 				<h2>Paused</h2>
 				<button class="pill main" onclick={() => (paused = false)}>Drive on <kbd>P</kbd></button>
 			</div>
 		{/if}
+		{#if hints}
+			<p class="steer" transition:fade={{ duration: 400 }}>
+				<Icon name="chevron-left" /><Icon name="steering-wheel" size={30} /><Icon
+					name="chevron-right"
+				/>
+				<span>Slide to steer</span>
+			</p>
+		{/if}
 		<div class="pedals">
 			<button aria-label="Brake" {@attach pedal('brake')}>
 				<Icon name="arrow-big-down" size={34} />
+				{#if hints}<span transition:fade={{ duration: 400 }}>Brake</span>{/if}
 			</button>
 			<button aria-label="Gas" {@attach pedal('gas')}>
 				<Icon name="arrow-big-up" size={34} />
+				{#if hints}<span transition:fade={{ duration: 400 }}>Hold to go</span>{/if}
 			</button>
 		</div>
+		{#if help}
+			<Help
+				{scene}
+				{now}
+				{inside}
+				{loud}
+				{large}
+				{look}
+				{sound}
+				enlarge={() => (large = !large)}
+				close={() => (help = false)}
+			/>
+		{/if}
 	{/if}
 </main>
 
@@ -450,7 +448,7 @@
 		background: rgb(11 13 16 / 0.12);
 		color: inherit;
 	}
-	.touch,
+	.steer,
 	.pedals {
 		display: none;
 	}
@@ -496,9 +494,6 @@
 		width: 44px;
 		height: 44px;
 		filter: drop-shadow(0 1px 4px rgb(11 13 16 / 0.7));
-	}
-	.tools .dim {
-		opacity: 0.6;
 	}
 	/* What the car's own warning lamp would say. */
 	.helps {
@@ -658,8 +653,39 @@
 		.main kbd {
 			display: none;
 		}
-		.touch {
-			display: block;
+		/* Before the first meter there's nothing to read there. */
+		.waits .dash,
+		.waits .top {
+			display: none;
+		}
+		.waits .card {
+			top: calc(var(--head) + 56px);
+		}
+		/* Where the left thumb is. Fingers go through it, onto the picture. */
+		.steer {
+			position: absolute;
+			bottom: 142px;
+			left: 16px;
+			display: grid;
+			grid-template-columns: repeat(3, auto);
+			align-items: center;
+			justify-content: center;
+			gap: 0 4px;
+			width: 142px;
+			height: 74px;
+			border-radius: 22px;
+			background: var(--glass);
+			pointer-events: none;
+		}
+		.steer span {
+			grid-column: 1 / -1;
+			text-align: center;
+		}
+		.steer span,
+		.pedals span {
+			font-size: 13px;
+			line-height: 1.2;
+			white-space: nowrap;
 		}
 		.pedals {
 			position: absolute;
@@ -671,6 +697,7 @@
 		}
 		.pedals button {
 			display: grid;
+			place-content: center;
 			place-items: center;
 			width: 74px;
 			height: 74px;
@@ -709,11 +736,6 @@
 			width: min(300px, 72vw);
 		}
 		.top span {
-			display: block;
-			margin: 0;
-			font-size: 15px;
-		}
-		.inside .top span {
 			display: none;
 		}
 	}
@@ -759,7 +781,8 @@
 		.inside .helps {
 			top: calc(var(--head) + 222px);
 		}
-		.pedals {
+		.pedals,
+		.steer {
 			bottom: 212px;
 		}
 		.inside .display {
@@ -857,8 +880,20 @@
 			top: calc(var(--head) + 8px);
 			padding: 16px 24px;
 		}
-		.tip {
-			display: none;
+		.pedals,
+		.steer {
+			bottom: 24px;
+		}
+		.waits .card {
+			left: 16px;
+			width: min(460px, calc(100% - 230px));
+			transform: none;
+		}
+		main:not(.waits) .steer {
+			bottom: 100px;
+		}
+		.inside .steer {
+			bottom: 24px;
 		}
 	}
 </style>
