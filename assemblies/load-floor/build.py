@@ -34,7 +34,7 @@ def flat(geo, mat, outline, top, thick, bevel=1.5):
 
 
 # What stands through the carpet: the hybrid battery, and the grille of its fan below the right front seat, as (x0, x1, z0, z1).
-THROUGH = [(-134, 134, -315, 660), (-535, -395, -168, -62)]
+THROUGH = [(-113, 113, -315, 660), (-142, -113, -315, -150), (-535, -395, -168, -62)]
 
 
 # Where the carpet lies over something: a line in (left, front), how far it bulges to each side of it, and how high. By what lies there in our model.
@@ -117,7 +117,7 @@ def carpet():
         if not (0 <= i < len(xs) - 1 and 0 <= k < len(zs) - 1):
             return False
         x, z = (xs[i] + xs[i + 1]) / 2, (zs[k] + zs[k + 1]) / 2
-        return not any(x0 < x < x1 and z0 < z < z1 for x0, x1, z0, z1 in THROUGH) and not (abs(x) > 555 and z < -1010) and not (-540 < x < -470 and z < -985) and not (abs(x) > 652 and z < STEP + 10) and not (z < STEP + 24 and any(abs(abs(x) - r) < 25 for r in RAILS))
+        return not any(x0 < x < x1 and z0 < z < z1 for x0, x1, z0, z1 in THROUGH) and not (abs(x) > 555 and z < -1010) and not (-540 < x < -440 and z < -905) and not (abs(x) > 652 and z < STEP + 10) and not (z < STEP + 24 and any(abs(abs(x) - r) < 25 for r in RAILS))
 
     for i in range(len(xs) - 1):
         for k in range(len(zs) - 1):

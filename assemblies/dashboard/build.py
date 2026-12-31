@@ -223,7 +223,7 @@ def meter():
     more.body(geo, BLACK, here @ Matrix.Rotation(math.pi, 4, 'Y'), [(-a, b) for a, b in fillet([(-196, -40), (196, -40), (190, 2), (165, 22), (-165, 22), (-190, 2)], 8)], 2.4, 52, 4)
     more.insides(geo, BLACK, here @ Matrix.Rotation(math.pi, 4, 'Y'), more.grown([Vector((-a, b)) for a, b in fillet([(-196, -40), (196, -40), (190, 2), (165, 22), (-165, 22), (-190, 2)], 8)][::-1], -4), 2.4, 52, 2.5)
     # What they show, as in this car: speed, shift position, and fuel on the left, the color display, and the clock (labels/screen-*).
-    for name, x, y in (('screen-speed', -91, -2), ('screen-display', 32, -1), ('screen-clock', 133, -1)):
+    for name, x, y in (('screen-speed', -91, -2), ('screen-display', 32, -1), ('screen-clock', 137, -1)):
         more.label(geo, here @ Matrix.Translation((x, y, 0.1)), name)
     more.body(geo, BLACK, here, rect(-15.5, 79.5, -30, 28, 2, 3), -0.4, 0.15, 0.1)
     for x, z in ((-120, 1075), (120, 1075)):
@@ -649,6 +649,9 @@ def driver_side():
     column = lambda grow=0: [(448 + grow, 846), (448 + grow, 930), (430 + grow * 0.7, 960 + grow), (300 - grow * 0.7, 960 + grow), (282 - grow, 930), (282 - grow, 846)]
     outline = [(585, 1053), (218, 1053), (203, 1026), (187, 990), (157, 905), (140, 852), *column()[::-1], (596, 846), (594, 960)]
     geo = panel(Geo(), FACE, SOFT, outline, (), (), 3, 5, part=SEAM, corner=12, clips=8, letters='>PP<', grid=12)
+    # Behind the arch a dark wall closes the hollow around the column, as one sees behind the wheel in Toyota UK's photo. Its shape is by eye.
+    round_ = [(374 + 46 * math.cos(t), 890 + 60 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 40, endpoint=False)]
+    panel(geo, FACE, BLACK, column(9), (), [round_], 2.5, 1, sunk=30, part=SEAM, corner=10)
     node('dash-driver-panel', ROOT, C(400, 1000, 700), more.has(geo), out=[0.05, 0.05, -0.22])
     geo = Geo()
     arch = [(470, 1010), (440, 1032), (366, 1038), (290, 1032), (262, 1010), (268, 1002), (300, 1020), (366, 1026), (432, 1020), (464, 1002)]

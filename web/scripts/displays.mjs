@@ -1,9 +1,10 @@
 /**
  * Puts David's photos of his car's displays beside ours: `pnpm displays`. Photos and sheet stay in the main clone's private/photos/dash-display/,
  * since they're his. Each photo is laid flat by four corners that were read off it. Needs ImageMagick.
+ * `pnpm displays labels` writes what the model shows while nobody drives instead: labels/screen-speed, -display, and -clock, as the drive paints them.
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { chromium } from 'playwright-core';
 import { createServer } from 'vite';
@@ -11,9 +12,10 @@ import { browserPath } from './browser.mjs';
 
 const git = execFileSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir']);
 const home = join(dirname(String(git).trim()), 'private/photos/dash-display');
-if (!existsSync(home)) throw new Error(`No photos in ${home}`);
+const labels = process.argv.includes('labels');
+if (!labels && !existsSync(home)) throw new Error(`No photos in ${home}`);
 const out = join(home, 'compare');
-mkdirSync(out, { recursive: true });
+if (!labels) mkdirSync(out, { recursive: true });
 
 /** The color display's corners in each photo, clockwise from the top left, in its own pixels. */
 const FLAT = {
@@ -170,11 +172,17 @@ const SHOWS = [
 		note: 'R is orange in the photo of 2024-04-30, 21:50, which shows it at too much of a slant to lay flat.'
 	}
 ];
+/** What the model's still displays show: a car that's ready and stands. */
+const STILL = [
+	{ name: 'screen-speed', set: {}, part: 'speed' },
+	{ name: 'screen-display', set: { page: 0 }, part: 'middle' },
+	{ name: 'screen-clock', set: { flat: false }, part: 'clock' }
+];
 const cells = [];
-for (const { name, of, set, part, note } of SHOWS) {
+for (const { name, of, set, part, note } of labels ? STILL : SHOWS) {
 	if (of) photo(of[0], of[1], `${name}-photo`, of[2]);
 	const data = await page.evaluate(
-		async ([looks, which]) => {
+		async ([looks, which, whole]) => {
 			const { Screens } = await import('/src/drive/view/screens.ts');
 			const { CanvasTexture, Mesh, MeshStandardMaterial, PlaneGeometry } =
 				await import('/scripts/three.mjs');
@@ -186,7 +194,7 @@ for (const { name, of, set, part, note } of SHOWS) {
 			const sheets = {};
 			const sheetOf = (label) =>
 				(sheets[label] ??= new Mesh(
-					new PlaneGeometry(0.046, 0.026),
+					new PlaneGeometry(0.11, 0.062),
 					new MeshStandardMaterial({
 						map: new CanvasTexture(document.createElement('canvas'))
 					})
@@ -197,17 +205,34 @@ for (const { name, of, set, part, note } of SHOWS) {
 				which
 			];
 			const from = sheets[name].material.map.image;
+			if (whole) return from.toDataURL('image/webp', 0.92);
 			if (which !== 'middle') return from.toDataURL('image/png');
 			const glass = document.createElement('canvas');
 			[glass.width, glass.height] = [84 * 12, 48 * 12];
 			glass.getContext('2d').drawImage(from, -48, -48);
 			return glass.toDataURL('image/png');
 		},
-		[{ ...usual, ...set }, part]
+		[{ ...usual, ...set }, part, labels]
 	);
+	if (labels) {
+		const file = join(import.meta.dirname, '../../labels', `${name}.svg`);
+		const was = readFileSync(file, 'utf8');
+		const [wide, high] = { middle: [92, 56], speed: [122, 62], clock: [110, 62] }[part];
+		const about = was.match(/<metadata>[\s\S]*?<\/metadata>/)[0];
+		writeFileSync(
+			file,
+			`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${wide} ${high}">\n\t${about}\n\t<image width="${wide}" height="${high}" href="${data}"/>\n</svg>\n`
+		);
+		continue;
+	}
 	const ours = Buffer.from(data.split(',')[1], 'base64');
 	writeFileSync(join(out, `${name}.png`), ours);
 	cells.push({ name, note, photo: Boolean(of) });
+}
+if (labels) {
+	await browser.close();
+	await server.close();
+	process.exit();
 }
 const picture = (path, type) =>
 	`data:image/${type};base64,${execFileSync('base64', ['-i', join(out, path)], { maxBuffer: 1e9 })

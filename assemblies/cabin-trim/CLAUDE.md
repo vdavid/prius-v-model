@@ -11,3 +11,15 @@ Headlining, covers of the pillars and around the rear side windows, sill plates,
 - **The step at the rear doors** has the wave of the real one (`rear_step`), off `cabin/uk-13-big.jpg`, ± 25 mm. Its wall can't stand closer to the seat than x 712, since our floor's rail lies there.
 - **By eye**: all covers' bulges, the visors' outline, the airbags' way behind the lining, and the camera's shape. The cover beside the windshield is two parts here, and one on the car.
 - **Over the photos, with the whole cabin**: `node blender/photos.mjs cabin-trim --draw`.
+
+## The cabin beside photos: what's left
+
+`node blender/cabin.mjs` and look. By how much one sees of it:
+
+- **Headrests and seat backs** are thinner and more pointed than the real ones (`lhd-13`), and the front backs' rears lack their pockets' depth.
+- **The third row's backs leave a slit between them, and one before the deck board**. The real carpet runs on (`de-boot`).
+- **The front carpet ends at z 1000**, so painted steel shows between it and the cover below the glove box.
+- **Silver trim looks too bright** beside the photos in our light.
+- **The front door's seal and frame have a square lower rear corner**, the real ones a round one.
+- **Touching by up to 5 mm, and why**: the battery's gas hose in a floor without its hole; the third row's frame and the fuel filler's holders (2 mm); the 12 V battery's lower edge and the floor's slope (2 mm, both by eye); the rear carpet and the 12 V cable, where it comes out of it (4 mm).
+- **Weight**: linings, carpets, and load floor lack about 23 kg of what a Venza has. Not drawn: sound mats on the sheets, felt behind the linings, and the thick pad on the wall to the engine.

@@ -34,7 +34,9 @@ def side(s, name):
         # It has to get around the hybrid battery, a hand's width below its edge.
         wide = max(w + 5, low - 1.5)
         drop = t - FLOOR
-        return [(X + s * a, y, z) for a, y in ((w - 8, t), (w, t - 7), (w + 5, t - 24), (wide, t - min(92, drop * 0.3)), (wide + 0.6, t - drop * 0.55), (max(low, wide), t - drop * 0.8), (max(low, wide) + 1, FLOOR))]
+        # Down to the carpet: beside the battery that lies lower than on the tunnel in front of it.
+        foot = float(np.interp(z, [-262, -225, 440, 492], [392, 355, 355, FLOOR - 1]))
+        return [(X + s * a, y, z) for a, y in ((w - 8, t), (w, t - 7), (w + 5, t - 24), (wide, t - min(92, drop * 0.3)), (wide + 0.6, t - drop * 0.55), (max(low, wide), t - drop * 0.8), (max(low, wide) + 1, FLOOR), (max(low, wide) + 1.5, foot))]
     face = Surf([(z, profile(z)) for z in (REAR, REAR + 30, BEHIND, END, 60, SPLIT, 330, 392, 440, 480, 530, 600, 690)], (s, 0.1, 0), 200)
     L = face.long
     outline = [(REAR + 30, 2), (END, 2), (SPLIT, 2), (392, 2), (440, 2), (480, 2), (530, 2), (600, 2), (686, 2), (686, L - 2), (400, L - 2), (REAR + 33, L - 2), (REAR + 20, L * 0.6), (REAR + 14, L * 0.25)]
@@ -169,9 +171,13 @@ def around():
     """The covers beside the tunnel below the dashboard, brackets, and bolts."""
     for s, name in ((1, 'left'), (-1, 'right')):
         rows = []
-        face = Surf([(z, [(s * a, y, z) for a, y in ((133 + 9 * (z > 730), 632 + 14 * (z > 730)), (167, 587), (201, 521), (216, 470), (220, 450))]) for z in (694, 760, 832, 842)], (s, 0.2, 0), 80)
+        # In front it stands beside the heater box. Toward the console it swings in to the console's side, so that no gap is left at the feet, as in the photos.
+        far = ((133, 632), (178, 587), (212, 540), (222, 470), (225, 450))
+        near = ((121, 632), (121.5, 587), (122, 521), (124, 470), (126, 450))
+        share = lambda z: (lambda t: t * t * (3 - 2 * t))(min(1, max(0, (z - 684) / 62)))
+        face = Surf([(z, [(s * (n[0] + (f[0] + 9 * (z > 730) * (k == 0) - n[0]) * share(z)), f[1] + 10 * (z > 730) * (k == 0), z) for k, (n, f) in enumerate(zip(near, far))]) for z in (684, 694, 706, 720, 734, 748, 762, 796, 832, 842)], (s, 0.2, 0), 80)
         L = face.long
-        geo = panel(Geo(), face, GRAIN, [(696, 2), (766, 2), (832, 2), (838, L * 0.2), (840, L - 2), (832, L - 2), (766, L - 2), (696, L - 2)], (), (), 2.6, 2.5, uv=True, corner=8, clips=3, letters='>PP<', grid=12)
+        geo = panel(Geo(), face, GRAIN, [(686, 2), (766, 2), (832, 2), (838, L * 0.2), (840, L - 2), (832, L - 2), (766, L - 2), (686, L - 2)], (), (), 2.6, 2.5, uv=True, corner=8, clips=3, letters='>PP<', grid=12)
         node(f'console-tunnel-cover-{name}', ROOT, C(s * 190, 530, 765), more.has(geo), out=[s * 0.16, 0, -0.06])
         geo = Geo()
         slab(geo, 'steel-galvanized', fillet([(-20, -14), (20, -14), (20, 14), (-20, 14)], 4), 2, frame(C(s * 100, 427, 660), C(1, 0, 0), C(0, 0, 1)), [circle(0, 0, 4, 14)])

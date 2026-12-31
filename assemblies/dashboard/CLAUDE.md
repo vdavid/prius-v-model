@@ -13,4 +13,6 @@ Pad, beam, both glove boxes, vents, instruments, radio, climate panel, switches,
 - **No head-up display**: the catalog draws the cover over its switches (55549B) only for cars without one, and this car has it. No photo of the car's dashboard top was looked at.
 - By eye: all behind the skin, the panel around the column (hidden by the wheel in every photo), and the upper box's depth. The beam's place is what the column, the heater box, and the boxes leave.
 - **What the screens and keys show is real** (`labels/screen-*`, `labels/key-*`): signs, order, and style are from this car's own cabin photo and Toyota UK's. The numbers on them are examples.
+- **The instruments' three pictures are the drive's own**: `pnpm -C web displays labels` writes `screen-speed`, `-display`, and `-clock` from `web/src/drive/view`, which follows David's photos of his car. The climate panel's and the radio's are drawn.
+- **A dark wall closes the hollow around the steering column**, 30 mm behind the driver's panel. By eye.
 - 15 mm of the instruments' hood go into the pad: on the real one they're one piece.

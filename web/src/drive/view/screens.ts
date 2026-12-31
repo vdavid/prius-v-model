@@ -214,7 +214,7 @@ const TIRE =
 const AIRBAG = 'M944 398L958 436H984L996 456M944 398L936 412M1020 408A17 17 0 1 1 1019.9 407.9';
 const HEAD = 'M958 378A11 11 0 1 1 957.9 377.9';
 /** What the right side covers of the instruments, in the clock label's own mm from its top left, and how large that label is. */
-const SIDE = { left: -28, top: -18, wide: 110, high: 62, label: [46, 26] };
+const SIDE = { left: 0, top: 0, wide: 110, high: 62, label: [110, 62] };
 /** Makes the clock's label larger, in its own plane: the real clock stands higher, with lamps beside it. */
 function widen(sheet: Mesh) {
 	const { position, uv, normal } = sheet.geometry.attributes;
