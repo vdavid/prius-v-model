@@ -1180,14 +1180,16 @@
 			display: none;
 		}
 		/* Above the pedals and the hint on steering. */
-		.road,
-		.helps ~ .road {
+		.road {
 			bottom: 300px;
 			left: 16px;
 			transform: none;
 		}
+		.helps ~ .road {
+			bottom: 372px;
+		}
 		.helps {
-			bottom: 214px;
+			bottom: 330px;
 			left: 16px;
 			transform: none;
 		}
