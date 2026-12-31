@@ -4,14 +4,14 @@ A list to pick from, and no plan. **Nothing on it gets fixed unless the owner pi
 
 **This page or [redo.md](redo.md)?** redo.md is written by a script and ranks parts by how much one sees of them and how plain they look. It can't tell whether a shape is right. This page is written by hand, from Toyota's drawings beside our parts: what's missing inside, what's one lump, what nothing holds, and what has another shape than the real one. So a hidden part can be high here and absent there. For "make it look better" take redo.md, for "make it true" this page.
 
-State: 2026-12-31, after commit d8bbb89.
+State: 2026-12-31, after the lamps, the fuse box, the wheel liners, the air's way behind the front bumper, and the front seats.
 
 ## In short
 
-- **The machine is mostly real, and the things around it are mostly not.** Engine, transaxle, brakes, suspension, belts, and the hybrid battery come apart into the pieces that the drawings show. The weak spots are the rear seats' frames, the backs of the lamps, everything behind the bumpers, the boot's trim, and small body parts.
-- **The mirrors weren't the only case of a light in the wrong place.** The tail lamps' bulbs sit beside the lamp, about 8 cm from the fields that they should light, and the headlamp's leveling motor hangs free below it.
+- **The machine is mostly real, and the things around it are mostly not.** Engine, transaxle, brakes, suspension, belts, and the hybrid battery come apart into the pieces that the drawings show. The weak spots are the rear seats' frames, what's behind the rear bumper, the boot's trim, and small body parts.
+- **The mirrors weren't the only case of a light in the wrong place.** Tail lamps, headlamps, and fog lamps had the same fault, and are done: each bulb stands behind its field, in a lamp with a back.
 - **Compared**: 1,288 of our 1,679 parts with a shape are named on 191 of the 205 drawings on disk, and were looked at beside them, small. Some 190 of them were then looked at bigger or measured. The other 14 drawings are tables, plugs, or name nothing that we have as a part.
-- **On this list**: 85 entries. 16 lack pieces, 8 are lumps where the real thing is an assembly, 14 are held by nothing or run through a neighbor, and 47 have a shape that has little to do with the drawing. 46 of them show without taking anything apart. 11 break something that works. By effort: 50 small, 30 medium, 5 large.
+- **On this list**: 80 entries. 15 lack pieces, 8 are lumps where the real thing is an assembly, 14 are held by nothing or run through a neighbor, and 43 have a shape that has little to do with the drawing. 40 of them show without taking anything apart. 11 break something that works. By effort: 48 small, 29 medium, 3 large.
 - **Counted by program for the whole car**: 167 of the catalog's 1,761 names for this car aren't in the model (9 need no shape). 128 more only share another part's shape. 262 have a shape that stands where there was room.
 - 29 parts or small groups touch nothing at all, not counting the mirrors. 18 pairs run through each other without an explanation, 9 of them at the fuse box.
 
@@ -19,15 +19,16 @@ State: 2026-12-31, after commit d8bbb89.
 
 By how visible it is, whether it's wrong or only plain, and whether something else depends on it.
 
-1. **Tail lamps: bulbs outside the lamp.** The same mistake as in the mirrors: in the model, these bulbs can't light their fields.
-2. **Headlamps: no back.** The housing is a flat tray. Leveling motor and cap have nothing to sit on, and all five repair brackets are one invented shape.
-3. **Fuse box: its eleven relays are plain blocks in one piece.** The hood's cable and a fender guard no longer run through it.
-4. **Wheel liners.** Two smooth arches, in view behind every wheel. The real ones are deep, ribbed shells with some 20 clips, and they close the way for water into the bay.
-5. **Behind the front bumper: what leads the air.** The tray behind the grille is a flat loop, the corner ducts are strips that touch nothing, and the walls beside the radiators are flat. Every bracket around them is a stand-in, too. The way of the air to the radiators is a story that the real shapes tell and ours don't.
-7. **Middle seats: two flat blades where closed side covers belong.** One looks right at them when a rear door opens, and 17 names share that one shape.
-8. **Carpet and the pads under it.** One bent sheet over two plain slabs. The real carpet is pressed into the footwells and over the tunnel, and seven different pads lie under it.
-9. **Boot side trim.** Folded planes instead of a molded wall with pockets, lids, and the belt's way out. It's what one sees with the tailgate open.
-10. **Door locks.** Two boxes with a fork and a pawl. The real one is the best mechanism in the door, everything that opens a door ends in it, and we have six photos.
+1. **Carpet and the pads under it.** One bent sheet over two plain slabs. The real carpet is pressed into the footwells and over the tunnel, and seven different pads lie under it.
+2. **Boot side trim.** Folded planes instead of a molded wall with pockets, lids, and the belt's way out. It's what one sees with the tailgate open.
+3. **Door locks.** Two boxes with a fork and a pawl. The real one is the best mechanism in the door, everything that opens a door ends in it, and we have six photos.
+4. **Rain on the front floor.** 5.9 l stand in the footwells after the whole-car rain, and the test still says that the cabin is dry.
+5. **Rocker moldings.** A thin bar along each sill, in full view from the side. The real one is a broad molded cover with a row of clips.
+6. **Door hinges.** One plate with a cylinder on it, four times. One looks right at them with a door open, and the real ones are two leaves on a pin, different above and below.
+7. **Quarter trims.** A crumpled sheet beside the third row, where a panel with the window's frame belongs.
+8. **The front wall's covers.** The rubber boot around the steering shaft and the thick mats on both sides are missing, so there's an open hole for water and noise at the pedals.
+9. **Brake booster.** A few boxes and cylinders under the hood, for a valve block with a computer, a dozen ports, and a pressure tank. It's what brakes the car, and four photos of it are there.
+10. **Chain tensioner and oil pump.** The course has to explain what keeps the chain tight and what moves the oil, and neither is there.
 
 ## How to read an entry
 
@@ -87,12 +88,10 @@ By how visible it is, whether it's wrong or only plain, and whether something el
 
 ## Behind the bumpers and around the body
 
-- **front-air-duct** · shape · a waisted strip that touches nothing. The real one is a broad molded duct that closes the bumper's corner in front of the wheel. Seen: below. From: 523052W. Effort: small
-- **front-air-frame** · shape · a flat loop. The real one is a ribbed tray with a wall at each end, which leads air from the lower grille to the radiators. Seen: outside, through the grille. From: 523052W. Effort: small
-- **radiator-side-deflector** · shape · a flat strip on each side instead of a molded wall that closes the gap beside the radiators. Seen: apart. Breaks: in the air test, air could slip past the radiators. From: 533417F. Effort: small
-- **front-bumper-side-support**, **rear-bumper-side-support**, **rear-bumper-corner**, **front-bumper-corner-trim** · shape · bent strips. The real ones are molded brackets with hooks for the bumper's edge. Seen: apart. From: 523052W, 522652C. Effort: medium
-- **front-beam-foot**, **rear-beam-arm** · shape · an open box each. The real crash boxes are folded so that they crush. Seen: apart. Breaks: a crash lesson would show the wrong thing. From: 523052W, 522652C. Effort: small
-- **front-bumper-stay**, **dash-frame-brace**, **front-beam-foam**, **cowl-side-foam** · loose · they float. Seen: apart. From: 523052W, 533417F, 614237F. Effort: small
+- **rear-bumper-side-support**, **rear-bumper-corner**, **front-bumper-corner-trim** · shape · bent strips. The real ones are molded brackets with hooks for the bumper's edge. Seen: apart. From: 523052W, 522652C. Effort: medium
+- **rear-beam-arm** · shape · an open box. The real crash box is folded so that it crushes. Seen: apart. Breaks: a crash lesson would show the wrong thing. From: 522652C. Effort: small
+- **radiator-support-stay** · shape · a flat strap on each side. The real ones (53209F, 53204E) are wide pressed posts from the lock's beam down to the lower cross member, and carry the radiators. Seen: apart. From: 533417F. Effort: small
+- **dash-frame-brace**, **cowl-side-foam** · loose · they float. Seen: apart. From: 533417F, 614237F. Effort: small
 - **hood-lock-lever** · loose · a small block in the footwell, 2 cm from its own cable, and it can't be pulled. Seen: cabin. From: 533408F. Effort: small
 - **fuel-lid** · missing · a round disc on a pin. Its hinge arm and its spring aren't there. Seen: outside, when open. From: 772930. Effort: small
 - **fuel-lid-lever** · shape · a rounded block, up to 10 cm off its place. Seen: cabin. From: 772930. Effort: small
@@ -117,11 +116,9 @@ By how visible it is, whether it's wrong or only plain, and whether something el
 ## Seats and belts
 
 - **front-seat-rails** · loose · the feet stand on the carpet's level, 65 mm in front of the body's front cross member and 170 behind the rear one, and the body has no brackets for them. Neither place has a source. Seen: apart. From: 717850F. Effort: medium
-- **middle-seat-hinge-cover** · shape · two flat blades per seat, for 17 names. The drawing has closed shields on both sides, with inner covers and caps. Seen: cabin. From: 717842D, cabin/lhd-13, seats/uk-15. Effort: medium
-- **middle-seat** · missing · bent strips as feet under an upholstered block: no frame, no pan, no locks. 20 names share this one shape. Seen: cabin, partly. From: 717842D, 717843D, 717844D. Effort: large
-- **middle-seat-back**, **third-seat-back** · lump · cover, foam, frame, and back board in one. 21 names in two shapes. Seen: cabin, the board from behind. From: 717842D, 717838G. Effort: large
+- **third-seat-back** · lump · cover, foam, frame, and back board in one, for nine names. Seen: cabin, the board from behind. From: 717838G. Effort: medium
 - **third-seat-base** · shape · a grid of bars. The real one is two pressed feet with latches. Seen: cabin, with the seats folded. From: 717838G. Effort: medium
-- **the seats' release cables (72210F, 72590B, 72704A)** · missing · they lead from lever to lock. Seen: apart. Breaks: a lever moves, and nothing connects it to what it frees. From: 717842D, 717838G. Effort: medium
+- **the third row's release cable (72210F), and the locks inside the middle seats' hinges** · missing · the middle seats' levers have their cables, and those end at a hinge without a lock. Seen: apart. Breaks: a lever moves, and nothing connects it to what it frees. From: 717842D, 717838G. Effort: medium
 - **third-buckle** · loose · ends in the air, 15 mm or more from the seat. Seen: cabin. From: 717845B. Effort: small
 
 ## Cabin

@@ -22,7 +22,7 @@ const fitted = Object.fromEntries(Object.entries(cabin()).map(([name, one]) => [
 	shot: { ...shotOf(one.camera, one, { ORIGIN: [0, 0, 0] }), hide: ['front-seat-left-back', 'front-seat-right-back'] } }]));
 const PHOTOS = {
 	...fitted,
-	'lhd-13': { photo: 'private/photos/cabin/lhd-13.jpg', shot: { from: [1.75, 1.28, -0.3], at: [0, 0.8, -0.75], fov: 50, width: 800, height: 1200, open: true } },
+	'lhd-13': { photo: 'private/photos/cabin/lhd-13.jpg', shot: { from: [1.75, 1.28, -0.3], at: [0, 0.8, -0.75], fov: 50, width: 800, height: 1200, open: true, joints: { 'middle-seat-left-slide': 130, 'middle-seat-center-slide': 120, 'middle-seat-right-slide': 130 } } },
 	'uk-15': { photo: 'private/photos/seats/uk-15.jpg', shot: { from: [-0.52, 1.5, -0.32], at: [0.06, 0.88, -1.05], fov: 50, width: 1024, height: 683, open: true } },
 	'uk-18': { photo: 'private/photos/seats/uk-18.jpg', shot: { from: [0, 1.32, -2.35], at: [0, 0.94, -0.9], fov: 56, width: 1024, height: 683, open: true, joints: { ...THIRD, 'middle-seat-center-fold': 110 } } },
 	'us-five-11': { photo: 'private/photos/seats/us-five-11.jpg', shot: { from: [-1.2, 1.34, 0.72], at: [-0.22, 0.98, -0.2], fov: 46, width: 1024, height: 768, open: true } },

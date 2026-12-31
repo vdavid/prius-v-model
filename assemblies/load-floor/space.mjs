@@ -31,7 +31,8 @@ export const POSES = {
 function* triangles({ nodes }, skip) {
 	for (const [name, node] of nodes) {
 		const mesh = node.getMesh();
-		if (!mesh || skip?.test(name)) continue;
+		// What bends is a skin, and its points aren't where its node is.
+		if (!mesh || node.getSkin() || skip?.test(name)) continue;
 		const m = node.getWorldMatrix();
 		for (const one of mesh.listPrimitives()) {
 			const at = one.getAttribute('POSITION');

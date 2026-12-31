@@ -452,6 +452,11 @@ def sew(geo, spots, aside=0.0, long=4.2, gap=2.0, thick=0.5, mat=THREAD):
     return geo
 
 
+def pipe(geo, mat, points, radius, wall=1.6, step=12, n=14):
+    """A steel tube along `points`, hollow as real ones are, so that it weighs what it should."""
+    return details.hollow(geo, mat, details.along(points, step), lambda s, t: radius, radius - wall, n)
+
+
 def bar(geo, mat, points, radius=11, n=10):
     tube(geo, mat, points, radius, step=24, n=n)
 
@@ -741,10 +746,11 @@ def write_motion(folder):
 _bolt = {}
 
 
-def slide_lock(name, k, parent, x, hand, rail, top, z, wide):
+def slide_lock(name, k, parent, x, hand, rail, top, z, wide, drop=16):
     """
     One of the two locks of a seat that's slid by hand, `<name>-<k>`: a plate whose teeth stand in the lower rail's slots until the bar tips it out,
-    and its bearings on the upper rail. `rail`: how far that is from the seat's middle `x`. `top`: the upper rail's top. `wide`: half of the lower one.
+    and its bearings on the upper rail. `rail`: how far that is from the seat's middle `x`. `top`: the upper rail's top. `wide`: half of the lower one. `drop`: how far the teeth
+    are below that top, less 15.
     The joint's axis is [1, 0, 0], and minus is open.
     """
     geo = Geo()
@@ -755,8 +761,8 @@ def slide_lock(name, k, parent, x, hand, rail, top, z, wide):
         c = 30 - 20 * n
         teeth += [(c + 3, 9), (c + 3, 17), (c - 3, 17), (c - 3, 9)]
     teeth += [(-52, 9)]
-    slab(geo, 'steel-bare', [Vector(p) for p in teeth], 2.5, frame(put(off - 6, y - 16, 0), C(0, 0, 1), C(hand, 0, 0)))
-    slab(geo, 'steel-bare', rect(-52, 52, 0, 20, 2, 2), 2.5, frame(put(off - 6, y - 18, 0), C(0, 0, 1), C(0, 1, 0)))
+    slab(geo, 'steel-bare', [Vector(p) for p in teeth], 2.5, frame(put(off - 6, y - drop, 0), C(0, 0, 1), C(hand, 0, 0)))
+    slab(geo, 'steel-bare', rect(-52, 52, 0, drop + 4, 2, 2), 2.5, frame(put(off - 6, y - drop - 2, 0), C(0, 0, 1), C(0, 1, 0)))
     lathe(geo, 'steel-zinc-plated', [(3.5, -58), (3.5, 58)], details.facing(put(off - 4, y + 3, 0), C(0, 0, 1)), 12)
     details.has(geo, 'teeth', 'pressing')
     node(f'mount-{name}-{k}', parent, put(off - 4, y + 3, 0), aim=C(0, 0, hand))

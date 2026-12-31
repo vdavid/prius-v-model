@@ -13,7 +13,7 @@ test('it slides 180 mm outside and 165 in the middle, as Toyota says', () => ass
 
 test('all three backs fold to one flat floor', () => {
 	it.pose({ 'middle-seat-left-tilt': tilt, 'middle-seat-left-fold': fold, 'middle-seat-right-tilt': tilt, 'middle-seat-right-fold': fold, 'middle-seat-center-fold': tilt + fold });
-	for (const seat of ['left', 'right', 'center']) near(it.box(`look-middle-seat-${seat}-back`).max[1], top + 5, 4, seat);
+	for (const seat of ['left', 'right', 'center']) near(it.box(`middle-seat-${seat}-back-board`).max[1], top + 5, 4, seat);
 	it.pose({});
 });
 

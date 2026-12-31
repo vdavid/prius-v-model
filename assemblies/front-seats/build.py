@@ -32,10 +32,12 @@ MEANT = [('front-belt-left-end-cover', 'front-belt-left-low'), ('front-belt-righ
              ('front-seat-SIDE-back-heater', 'front-seat-SIDE-back-foam'), ('front-seat-SIDE-back-heater', 'look-front-seat-SIDE-back$'), ('front-seat-SIDE-headrest-support', 'look-front-seat-SIDE-back$'), ('front-seat-SIDE-headrest-support', 'front-seat-SIDE-back-foam'),
              ('front-seat-SIDE-headrest-support', 'look-front-headrest'), ('front-seat-SIDE-headrest-support', 'front-seat-SIDE-back-frame'), ('look-front-headrest', 'front-seat-SIDE-back-frame'), ('look-front-headrest', 'front-seat-SIDE-back-foam'), ('look-front-headrest', 'look-front-seat-SIDE-back$'),
              *[(f'front-seat-SIDE-{hard}', soft) for hard in ('side-shield', 'inner-shield', 'frame') for soft in ('look-front-seat-SIDE-cushion$', 'front-seat-SIDE-cushion-foam')],
+             # The frame's side shells and the rod between them come out of the cover through a slit on each side, at the hinge. It isn't drawn.
+             ('front-seat-SIDE-back-frame', 'look-front-seat-SIDE-back$'),
              # Pins, hooks, and studs through the steel that they hold on to.
              ('front-seat-SIDE$', 'front-seat-SIDE-arm'), ('front-seat-SIDE-frame', 'front-seat-SIDE-arm'), ('front-seat-SIDE-frame', 'front-seat-SIDE-springs'), ('front-seat-SIDE-arm-rear', 'front-seat-SIDE-springs'), ('front-seat-SIDE-back-frame', 'front-seat-SIDE-back-springs'),
              ('front-seat-SIDE-airbag$', 'front-seat-SIDE-back-frame'), ('front-seat-SIDE-peg', 'front-seat-SIDE-rails'), ('front-seat-SIDE-track-cover', 'front-seat-SIDE-rails'), ('front-seat-SIDE-recliner', 'front-seat-SIDE-back-frame'))],
-         ('front-seat-slide-lock-', 'front-seat-slide-lock-bearing'), ('front-seat-slide-lock-', 'front-seat-right-rails'), ('seat-wire-front', 'front-seat-left-frame'), ('seat-wire-front', 'front-seat-power-switch'), ('seat-wire-front', 'front-seat-lumbar-switch'), ('seat-wire-front-lead', 'seat-wire-front'), ('front-seat-lift-motor', 'front-seat-lift-pinion'), ('front-seat-recline-motor', 'front-seat-left-back-frame'), ('front-seat-recline-motor', 'front-seat-left-back-foam'), ('front-seat-lift-sector', 'front-seat-left-arm-rear'), ('front-seat-recline-lever', 'front-seat-right-side-shield'),
+         ('front-seat-slide-lock-', 'front-seat-slide-lock-bearing'), ('front-seat-slide-lock-', 'front-seat-right-rails'), ('seat-wire-front', 'front-seat-left-frame'), ('seat-wire-front', 'front-seat-power-switch'), ('seat-wire-front', 'front-seat-lumbar-switch'), ('seat-wire-front-lead', 'seat-wire-front'), ('front-seat-lift-motor', 'front-seat-lift-pinion'), ('front-seat-recline-motor', 'front-seat-left-back-frame'), ('front-seat-recline-motor', 'front-seat-left-back-foam'), ('front-seat-recline-motor', 'look-front-seat-left-back$'), ('front-seat-lift-sector', 'front-seat-left-arm-rear'), ('front-seat-recline-lever', 'front-seat-right-side-shield'),
          ('front-seat-lumbar-switch', 'front-seat-left-side-shield'), ('front-seat-power-switch', 'front-seat-left-side-shield'), ('seat-knob', 'front-seat-left-side-shield'), ('seat-knob', 'front-seat-power-switch')]
 
 
@@ -211,7 +213,7 @@ def back(name):
              seams=[(-36, 0.62), (60, 0.6), (200, 0.53), (320, 0.56), (400, 0.68), (450, 0.82), (605, 0.9)], fade=[(-36, 1), (430, 1), (470, 0), (605, 0)], crosses=[(392, 74, 0.86)],
              bolster=[(-36, 10), (60, 30), (180, 46), (300, 42), (400, 20), (470, 4), (605, 0)], puff=5, x=X, rear_relief=rear, power=4.6,
              # Its lower end stays open between the hinges, where frame and zip are.
-             cover=4.0, gone=lambda up, x, out, face: face < 0 and up < 20 or up < 18 and abs(x) > 158 and out < 14 or up < 96 and 172 < abs(x) < 201 and -44 < out < 28)
+             cover=4.0, gone=lambda up, x, out, face: face < 0 and up < 20)
     on.dress(-26, 598)
     for u in (464, 476):
         on.stitch([(u, s) for s in np.linspace(-0.9, 0.9, 24)], face=-1)
@@ -292,7 +294,7 @@ def back_frame(geo):
         lip(lines([(70, -38), (190, -45.5), (330, -39.6), (462, -27)]), 1)
         # The seam where shell and tube are welded.
         more.weld(geo, [way(hand * 193.4, up, 0.5) for up in np.linspace(380, 446, 8)], place(0, 0, 1) - place(0, 0, 0), 3)
-    tube(geo, STEEL, [way(a, up, -12) for a, up in ((-183, 370), (-183, 450), (-180, 515), (-150, 565), (-95, 577), (0, 578), (95, 577), (150, 565), (180, 515), (183, 450), (183, 370))], 10, step=12, n=14)
+    pipe(geo, STEEL, [way(a, up, -12) for a, up in ((-183, 370), (-183, 450), (-180, 515), (-150, 565), (-95, 577), (0, 578), (95, 577), (150, 565), (180, 515), (183, 450), (183, 370))], 10)
     # The sheet between the tube's shoulders, and the headrest's two square sockets on it.
     sheet_ = lambda a, b, h: way(a, b, -23 - h)
     more.pressed(geo, STEEL, fillet([(-181, 496), (181, 496), (176, 520), (120, 530), (100, 574), (-100, 574), (-120, 530), (-176, 520)], [6, 6, 8, 20, 8, 8, 20, 8], 4), sheet_, beads=[((-160, 508), (160, 508), 12, 4)], holes=[circle(0, 548, 11, 20), circle(-34, 552, 6, 14), circle(34, 552, 6, 14), rect(-94, -82, 536, 560, 2), rect(82, 94, 536, 560, 2)], thick=1.4)

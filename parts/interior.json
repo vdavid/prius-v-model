@@ -2900,6 +2900,26 @@
           "missing": ["Where the feet are bolted down"]
         },
         {
+          "id": "middle-seat-peg",
+          "name": "Peg that finds a middle seat’s place in the floor",
+          "kind": "clips-and-clamps",
+          "parent": "middle-seat-rails",
+          "quantity": {"value": 6, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["71848B", "71848C", "71849A", "71849D"],
+          "nodes": [
+            "middle-seat-left-peg-1",
+            "middle-seat-left-peg-2",
+            "middle-seat-right-peg-1",
+            "middle-seat-right-peg-2",
+            "middle-seat-center-peg-1",
+            "middle-seat-center-peg-2"
+          ],
+          "place": {"basis": "drawing", "why": "Drawings 717842D, 717843D, and 717844D lead it into the rail’s front end"},
+          "accuracy": "rough",
+          "missing": ["Its length"]
+        },
+        {
           "id": "middle-seat-bolt",
           "name": "Bolt that holds a second-row seat to the floor",
           "kind": "fasteners",
@@ -2928,33 +2948,11 @@
         },
         {
           "id": "middle-seat",
-          "name": "Second-row seat: cushion, frame, and side covers, on its slides",
-          "kind": "soft-trim",
+          "name": "Middle seat, on its upper rails",
+          "kind": "body-structure",
           "parent": "rear-seats",
           "quantity": {"value": 3, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "catalog_groups": [
-            "79101B",
-            "79102",
-            "71301S",
-            "79011",
-            "79012",
-            "71031S",
-            "71611A",
-            "71612A",
-            "79148",
-            "71825B",
-            "71826B",
-            "71828B",
-            "71829B",
-            "71551E",
-            "72551E",
-            "72552E",
-            "71629A",
-            "71639",
-            "71395C",
-            "71396G"
-          ],
           "sizes": {
             "width_outside": {
               "value": 445,
@@ -2968,15 +2966,6 @@
           "nodes": ["middle-seat-left", "middle-seat-right", "middle-seat-center"],
           "place": {"basis": "drawing", "why": "assemblies/middle-row/CLAUDE.md"},
           "accuracy": "shaped",
-          "look": {
-            "grade": "plain",
-            "by": "builder",
-            "photo": "cabin/lhd-13.jpg",
-            "view": [290, 30, 0],
-            "crop": [200, 950, 850, 520],
-            "triangles": 111360,
-            "why": "Thicker, with raised sides, and the strip between cushion and back closes the gap. The real one's crease is deeper, and its side has a flap of leather at the hinge"
-          },
           "missing": ["Its height above the floor: the side view is good to 45 mm"],
           "motion": [
             {
@@ -3025,6 +3014,116 @@
           "removal": {"undo": ["middle-seat-bolt"], "out": [0, 0.4, 0], "how": "Fold it first. The manual has no removal for owners.", "source": "catalog-drawings reasoning"}
         },
         {
+          "id": "middle-seat-cushion",
+          "name": "Sewn cover of a middle seat cushion",
+          "kind": "soft-trim",
+          "parent": "middle-seat",
+          "quantity": {"value": 3, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["79011", "79012", "71031S"],
+          "nodes": ["middle-seat-left-cushion", "middle-seat-right-cushion", "middle-seat-center-cushion"],
+          "place": {"basis": "photo", "why": "uk-13, for the outer seat: docs/measurements/seats.md"},
+          "accuracy": "shaped",
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "cabin/lhd-13.jpg",
+            "view": [60, 20, 0],
+            "crop": [100, 550, 700, 520],
+            "triangles": 121314,
+            "why": "The seams, their curve, and the strip behind are there. The real one is thicker in front and has a loose fold beside the hinge"
+          },
+          "missing": ["The real one has a second seam below the edge, and a loose fold beside the hinge"],
+          "removal": {
+            "after": ["middle-seat-side-cover"],
+            "out": [0, 0.3, 0.05],
+            "how": "Unhook its hem below the pan all around, and lift it off with the foam.",
+            "source": "catalog-drawings"
+          }
+        },
+        {
+          "id": "middle-seat-cushion-foam",
+          "name": "Foam of a middle seat cushion",
+          "kind": "soft-trim",
+          "parent": "middle-seat-cushion",
+          "quantity": {"value": 3, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["71611A", "71612A", "79148"],
+          "nodes": ["middle-seat-left-cushion-foam", "middle-seat-right-cushion-foam", "middle-seat-center-cushion-foam"],
+          "place": {"basis": "neighbor", "to": "middle-seat-cushion"},
+          "accuracy": "rough",
+          "missing": ["Its hollow from below follows our frame"],
+          "removal": {"after": ["middle-seat-cushion"], "out": [0, 0.2, 0.05], "source": "reasoning"}
+        },
+        {
+          "id": "middle-seat-lower-back",
+          "name": "Strip of upholstery between a middle seat’s cushion and back",
+          "kind": "soft-trim",
+          "parent": "middle-seat",
+          "quantity": {"value": 3, "source": "seat-photos", "why": "One on each seat in the photos"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["middle-seat-left-lower-back", "middle-seat-right-lower-back", "middle-seat-center-lower-back"],
+          "place": {"basis": "photo", "why": "uk-13"},
+          "accuracy": "rough",
+          "missing": ["Whether it is sewn to the cushion’s cover, as the drawing of that looks, or a pad of its own"]
+        },
+        {
+          "id": "middle-seat-frame",
+          "name": "Steel frame of a middle seat cushion, with its pan",
+          "kind": "body-structure",
+          "parent": "middle-seat",
+          "quantity": {"value": 3, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["79101B", "79102", "71301S"],
+          "nodes": ["middle-seat-left-frame", "middle-seat-right-frame", "middle-seat-center-frame"],
+          "place": {
+            "basis": "drawing",
+            "why": "Drawings 717842D, 717843D, and 717844D: two tubes across the front, a waved pan with slots, ears at the rear. Between our rails and cushion"
+          },
+          "accuracy": "rough",
+          "missing": ["All sizes: by eye, off the drawing"],
+          "removal": {"after": ["middle-seat-cushion-foam"], "out": [0, 0.1, 0.05], "source": "reasoning"}
+        },
+        {
+          "id": "middle-seat-hinge-base",
+          "name": "Brackets and tube that a middle back stands on",
+          "kind": "mechanisms",
+          "parent": "middle-seat-frame",
+          "quantity": {"value": 3, "source": "catalog-drawings", "why": "One set per seat, drawn at the foot of the back’s frame"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["middle-seat-left-hinge-base", "middle-seat-right-hinge-base", "middle-seat-center-hinge-base"],
+          "place": {"basis": "drawing", "why": "Drawings 717842D, 717843D, and 717844D"},
+          "accuracy": "rough",
+          "missing": ["Its sizes, by eye"]
+        },
+        {
+          "id": "middle-seat-hinge-bolt",
+          "name": "Bolt between a middle back’s brackets and the cushion’s frame",
+          "kind": "fasteners",
+          "parent": "middle-seat-hinge-base",
+          "quantity": {"value": 12, "source": "catalog-drawings", "why": "The drawings say two on each side"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "Drawn on the figures for this car"},
+          "fastener": {"thread": "M10x1.25", "source": "catalog reasoning", "why": "90105-10448: the diameter follows from the number. Pitch, length, and head are guesses"},
+          "nodes": [
+            "middle-seat-left-hinge-bolt-1-1",
+            "middle-seat-left-hinge-bolt-1-2",
+            "middle-seat-left-hinge-bolt-2-1",
+            "middle-seat-left-hinge-bolt-2-2",
+            "middle-seat-right-hinge-bolt-1-1",
+            "middle-seat-right-hinge-bolt-1-2",
+            "middle-seat-right-hinge-bolt-2-1",
+            "middle-seat-right-hinge-bolt-2-2",
+            "middle-seat-center-hinge-bolt-1-1",
+            "middle-seat-center-hinge-bolt-1-2",
+            "middle-seat-center-hinge-bolt-2-1",
+            "middle-seat-center-hinge-bolt-2-2"
+          ],
+          "place": {"basis": "neighbor", "to": "middle-seat-hinge-base"},
+          "accuracy": "rough",
+          "missing": ["Its length and head"],
+          "removal": {"after": ["middle-seat-side-cover"], "out": [0.06, 0, 0], "source": "catalog-drawings"}
+        },
+        {
           "id": "middle-seat-slide-bar",
           "name": "Bar that unlocks a second-row seat’s rails",
           "kind": "brackets-and-pressed-sheets",
@@ -3042,27 +3141,109 @@
               "joint": "turn",
               "node": "middle-seat-left-slide-bar",
               "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": -6, "max": 0, "unit": "deg", "source": "seat-photos toyota-eu-om47821e", "basis": "estimated", "why": "By eye: it is pulled up in front"}
+              "limits": {"min": -3.5, "max": 0, "unit": "deg", "source": "seat-photos toyota-eu-om47821e", "basis": "estimated", "why": "By eye: it is pulled up in front"}
             },
             {
               "id": "middle-seat-right-slide-bar-turn",
               "joint": "turn",
               "node": "middle-seat-right-slide-bar",
               "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": -6, "max": 0, "unit": "deg", "source": "seat-photos toyota-eu-om47821e", "basis": "estimated", "why": "By eye: it is pulled up in front"}
+              "limits": {"min": -3.5, "max": 0, "unit": "deg", "source": "seat-photos toyota-eu-om47821e", "basis": "estimated", "why": "By eye: it is pulled up in front"}
             },
             {
               "id": "middle-seat-center-slide-bar-turn",
               "joint": "turn",
               "node": "middle-seat-center-slide-bar",
               "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": -6, "max": 0, "unit": "deg", "source": "seat-photos toyota-eu-om47821e", "basis": "estimated", "why": "By eye: it is pulled up in front"}
+              "limits": {"min": -3.5, "max": 0, "unit": "deg", "source": "seat-photos toyota-eu-om47821e", "basis": "estimated", "why": "By eye: it is pulled up in front"}
             }
           ]
         },
         {
+          "id": "middle-seat-slide-lock",
+          "name": "Toothed plate that locks a middle seat on its rails",
+          "kind": "mechanisms",
+          "parent": "middle-seat",
+          "quantity": {"value": 6, "source": "reasoning", "why": "One on each rail: by how such a slide works. The drawings show only their lever, the bar"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": [
+            "middle-seat-left-slide-lock-1",
+            "middle-seat-left-slide-lock-2",
+            "middle-seat-right-slide-lock-1",
+            "middle-seat-right-slide-lock-2",
+            "middle-seat-center-slide-lock-1",
+            "middle-seat-center-slide-lock-2"
+          ],
+          "place": {"basis": "room", "why": "Beside the rails, where the bar ends"},
+          "accuracy": "rough",
+          "missing": ["Its shape and its teeth: standard for seats, not seen here"],
+          "motion": [
+            {
+              "id": "middle-seat-left-slide-lock-1-turn",
+              "joint": "turn",
+              "node": "middle-seat-left-slide-lock-1",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -14, "max": 0, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "As far as its teeth need to leave the slots"}
+            },
+            {
+              "id": "middle-seat-left-slide-lock-2-turn",
+              "joint": "turn",
+              "node": "middle-seat-left-slide-lock-2",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -14, "max": 0, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "As far as its teeth need to leave the slots"}
+            },
+            {
+              "id": "middle-seat-right-slide-lock-1-turn",
+              "joint": "turn",
+              "node": "middle-seat-right-slide-lock-1",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -14, "max": 0, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "As far as its teeth need to leave the slots"}
+            },
+            {
+              "id": "middle-seat-right-slide-lock-2-turn",
+              "joint": "turn",
+              "node": "middle-seat-right-slide-lock-2",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -14, "max": 0, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "As far as its teeth need to leave the slots"}
+            },
+            {
+              "id": "middle-seat-center-slide-lock-1-turn",
+              "joint": "turn",
+              "node": "middle-seat-center-slide-lock-1",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -14, "max": 0, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "As far as its teeth need to leave the slots"}
+            },
+            {
+              "id": "middle-seat-center-slide-lock-2-turn",
+              "joint": "turn",
+              "node": "middle-seat-center-slide-lock-2",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -14, "max": 0, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "As far as its teeth need to leave the slots"}
+            }
+          ]
+        },
+        {
+          "id": "middle-seat-slide-lock-bearing",
+          "name": "Bearings of a middle seat’s slide locks",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "middle-seat",
+          "quantity": {"value": 6, "source": "reasoning", "why": "Two on each lock"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": [
+            "middle-seat-left-slide-lock-bearing-1",
+            "middle-seat-left-slide-lock-bearing-2",
+            "middle-seat-right-slide-lock-bearing-1",
+            "middle-seat-right-slide-lock-bearing-2",
+            "middle-seat-center-slide-lock-bearing-1",
+            "middle-seat-center-slide-lock-bearing-2"
+          ],
+          "place": {"basis": "neighbor", "to": "middle-seat-slide-lock"},
+          "accuracy": "rough",
+          "missing": ["Guessed with the lock"]
+        },
+        {
           "id": "middle-seat-recliner",
-          "name": "Lower hinge of an outer second-row back",
+          "name": "Plates between both hinges of an outer middle seat",
           "kind": "mechanisms",
           "parent": "middle-seat",
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "One per outer seat. Part of the back’s frame in the catalog"},
@@ -3103,13 +3284,129 @@
           ]
         },
         {
+          "id": "middle-seat-links",
+          "name": "Plates between base and hinge of the seat in the middle",
+          "kind": "mechanisms",
+          "parent": "middle-seat-hinge-base",
+          "quantity": {"value": 1, "source": "reasoning", "why": "The seat between folds in one go, so its plates stand still"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["middle-seat-center-links"],
+          "place": {"basis": "neighbor", "to": "middle-seat-hinge-base"},
+          "accuracy": "rough",
+          "missing": ["Its sizes, by eye"]
+        },
+        {
+          "id": "middle-seat-side-cover",
+          "name": "Closed side cover of a middle seat",
+          "kind": "covers-and-trims",
+          "parent": "middle-seat",
+          "quantity": {"value": 6, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["71825B", "71826B", "71828B", "71829B"],
+          "nodes": [
+            "middle-seat-left-side-cover-1",
+            "middle-seat-left-side-cover-2",
+            "middle-seat-right-side-cover-1",
+            "middle-seat-right-side-cover-2",
+            "middle-seat-center-side-cover-1",
+            "middle-seat-center-side-cover-2"
+          ],
+          "place": {"basis": "photo", "why": "uk-13-big for the outer one, through the cushion’s length, ± 25 mm. The slimmer ones by the drawing"},
+          "accuracy": "shaped",
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "cabin/lhd-13.jpg",
+            "view": [60, 20, 0],
+            "crop": [100, 550, 700, 520],
+            "triangles": 20768,
+            "why": "Outline, lever, and button sit as in the photo. The real hollow around the lever is deeper and soft-edged, ours is a flat field"
+          },
+          "missing": ["The slimmer ones’ outline is by eye"],
+          "removal": {"after": ["middle-seat-side-lever"], "out": [0.12, 0, 0], "how": "Two screws, one below the lever, then pull the clips out.", "source": "catalog-drawings"}
+        },
+        {
+          "id": "middle-seat-hinge-plate",
+          "name": "Fork-shaped plate behind a middle seat’s side cover",
+          "kind": "covers-and-trims",
+          "parent": "middle-seat",
+          "quantity": {"value": 6, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["72551E", "71629A", "72552E", "71639", "71395C", "71396G"],
+          "nodes": [
+            "middle-seat-left-hinge-plate-1",
+            "middle-seat-left-hinge-plate-2",
+            "middle-seat-right-hinge-plate-1",
+            "middle-seat-right-hinge-plate-2",
+            "middle-seat-center-hinge-plate-1",
+            "middle-seat-center-hinge-plate-2"
+          ],
+          "place": {"basis": "drawing", "why": "Drawings 717842D, 717843D, and 717844D put it between side cover and hinge"},
+          "accuracy": "rough",
+          "missing": ["Its outline, by eye"],
+          "removal": {"after": ["middle-seat-side-cover"], "out": [0.09, 0, 0], "source": "catalog-drawings"}
+        },
+        {
+          "id": "middle-seat-collar",
+          "name": "Horseshoe around a middle seat’s upper hinge",
+          "kind": "covers-and-trims",
+          "parent": "middle-seat",
+          "quantity": {"value": 6, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["71833A", "71833C", "71834A", "71834B", "71811K", "71812L"],
+          "nodes": [
+            "middle-seat-left-collar-1",
+            "middle-seat-left-collar-2",
+            "middle-seat-right-collar-1",
+            "middle-seat-right-collar-2",
+            "middle-seat-center-collar-1",
+            "middle-seat-center-collar-2"
+          ],
+          "place": {"basis": "drawing", "why": "Drawings 717842D, 717843D, and 717844D lead it to the hinge"},
+          "accuracy": "rough",
+          "missing": ["Its section, by eye"]
+        },
+        {
+          "id": "middle-seat-flap",
+          "name": "Small bent cover above a middle seat’s hinge",
+          "kind": "covers-and-trims",
+          "parent": "middle-seat-back",
+          "quantity": {"value": 6, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["71875C", "71876B", "71875E", "71876E"],
+          "nodes": [
+            "middle-seat-left-flap-1",
+            "middle-seat-left-flap-2",
+            "middle-seat-right-flap-1",
+            "middle-seat-right-flap-2",
+            "middle-seat-center-flap-1",
+            "middle-seat-center-flap-2"
+          ],
+          "place": {"basis": "drawing", "why": "Drawings 717842D, 717843D, and 717844D. The seat between has none in the catalog, and ours has them too"},
+          "accuracy": "rough",
+          "missing": ["Its shape, by eye"]
+        },
+        {
+          "id": "middle-seat-rail-end",
+          "name": "Clip on a middle seat’s upper rail",
+          "kind": "clips-and-clamps",
+          "parent": "middle-seat",
+          "quantity": {"value": 3, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["79956B", "79956C"],
+          "nodes": ["middle-seat-left-rail-end", "middle-seat-right-rail-end", "middle-seat-center-rail-end"],
+          "place": {"basis": "drawing", "why": "Drawings 717842D and 717844D draw it above the rail’s rear end"},
+          "accuracy": "rough",
+          "missing": ["Its shape, and what it does"]
+        },
+        {
           "id": "middle-seat-back",
-          "name": "Second-row seatback",
+          "name": "Sewn cover of a middle backrest",
           "kind": "soft-trim",
           "parent": "middle-seat",
           "quantity": {"value": 3, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "catalog_groups": ["71017", "71018", "79109D", "79013", "79014", "71095S", "71651S", "71652S", "71667C", "71881", "71882A", "71703B"],
+          "catalog_groups": ["79013", "79014", "71095S"],
           "nodes": ["middle-seat-left-back", "middle-seat-right-back", "middle-seat-center-back"],
           "place": {"basis": "neighbor", "to": "middle-seat"},
           "accuracy": "shaped",
@@ -3171,6 +3468,61 @@
           "removal": {"after": ["middle-headrest"], "out": [0, 0.4, 0], "how": "Four bolts at the lower hinges, below the side covers.", "source": "catalog-drawings"}
         },
         {
+          "id": "middle-seat-back-foam",
+          "name": "Foam of a middle backrest",
+          "kind": "soft-trim",
+          "parent": "middle-seat-back",
+          "quantity": {"value": 3, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["71651S", "71652S", "71667C"],
+          "nodes": ["middle-seat-left-back-foam", "middle-seat-right-back-foam", "middle-seat-center-back-foam"],
+          "place": {"basis": "neighbor", "to": "middle-seat-back"},
+          "accuracy": "rough",
+          "missing": ["Its hollow from behind follows our frame"],
+          "removal": {"after": ["middle-seat-back"], "out": [0, 0.15, 0.2], "source": "reasoning"}
+        },
+        {
+          "id": "middle-seat-back-frame",
+          "name": "Steel frame inside a middle backrest",
+          "kind": "body-structure",
+          "parent": "middle-seat-back",
+          "quantity": {"value": 3, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["71017", "71018", "79109D"],
+          "nodes": ["middle-seat-left-back-frame", "middle-seat-right-back-frame", "middle-seat-center-back-frame"],
+          "place": {"basis": "drawing", "why": "Drawings 717842D, 717843D, and 717844D"},
+          "accuracy": "rough",
+          "missing": ["Its sizes, by eye. The locks inside its hinges aren’t drawn"],
+          "removal": {"after": ["middle-seat-back-foam", "middle-seat-hinge-bolt"], "out": [0, 0.2, -0.2], "source": "catalog-drawings"}
+        },
+        {
+          "id": "middle-seat-back-board",
+          "name": "Board on the rear of a middle backrest",
+          "kind": "covers-and-trims",
+          "parent": "middle-seat-back",
+          "quantity": {"value": 3, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["71881", "71882A", "71703B"],
+          "nodes": ["middle-seat-left-back-board", "middle-seat-right-back-board", "middle-seat-center-back-board"],
+          "place": {"basis": "photo", "why": "uk-18 and rj-330862: it is the load floor when the back lies flat"},
+          "accuracy": "shaped",
+          "missing": ["Its thickness"],
+          "removal": {"out": [0, 0, -0.2], "how": "Pull it off its four hooks.", "source": "catalog-drawings"}
+        },
+        {
+          "id": "middle-seat-back-bezel",
+          "name": "Ring around the hook for a child seat’s upper strap",
+          "kind": "covers-and-trims",
+          "parent": "middle-seat-back",
+          "quantity": {"value": 3, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["71865"],
+          "nodes": ["middle-seat-left-back-bezel", "middle-seat-right-back-bezel", "middle-seat-center-back-bezel"],
+          "place": {"basis": "drawing", "why": "Drawings 717842D, 717843D, and 717844D lead it to the lower end of the back’s frame"},
+          "accuracy": "rough",
+          "missing": ["Its shape is simpler, and that it is for the strap is our reading of the drawing"]
+        },
+        {
           "id": "middle-seat-lever",
           "name": "Lever on a second-row back’s shoulder",
           "kind": "mechanisms",
@@ -3205,6 +3557,26 @@
               "limits": {"min": 0, "max": 30, "unit": "deg", "source": "seat-photos toyota-eu-om47821e", "basis": "estimated", "why": "By eye: its rear edge is pulled up"}
             }
           ]
+        },
+        {
+          "id": "middle-seat-cable",
+          "name": "Cable from a middle seat’s shoulder lever to its hinge",
+          "kind": "wires-and-connectors",
+          "parent": "middle-seat-back",
+          "quantity": {"value": 3, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["72590B", "72590C", "72704A"],
+          "nodes": [
+            "middle-seat-left-cable",
+            "middle-seat-right-cable",
+            "middle-seat-center-cable",
+            "middle-seat-left-cable-end",
+            "middle-seat-right-cable-end",
+            "middle-seat-center-cable-end"
+          ],
+          "place": {"basis": "drawing", "why": "Drawings 717842D, 717843D, and 717844D say what it joins. Its way inside the back is a guess"},
+          "accuracy": "rough",
+          "missing": ["Its way, and what it pulls: the lock is inside the hinge"]
         },
         {
           "id": "middle-seat-side-lever",
@@ -3263,6 +3635,19 @@
               "limits": {"min": -8, "max": 0, "unit": "mm", "source": "seat-photos toyota-eu-om47821e", "basis": "estimated", "why": "By eye: it is pressed down"}
             }
           ]
+        },
+        {
+          "id": "middle-seat-button-frame",
+          "name": "Frame around the button in an outer middle seat’s cover",
+          "kind": "covers-and-trims",
+          "parent": "middle-seat-side-cover",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["72597B", "72598C"],
+          "nodes": ["middle-seat-left-button-frame", "middle-seat-right-button-frame"],
+          "place": {"basis": "photo", "why": "uk-13-big, ± 25 mm"},
+          "accuracy": "rough",
+          "missing": ["Its pocket is deeper in the photo"]
         },
         {
           "id": "middle-headrest",
@@ -3600,48 +3985,8 @@
           "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
-          "id": "middle-seat-hinge-cover",
-          "name": "Covers on both sides of a second-row seat",
-          "kind": "covers-and-trims",
-          "parent": "middle-seat",
-          "quantity": {"value": 6, "source": "catalog-drawings", "why": "One on each side of each seat"},
-          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "catalog_groups": [
-            "71833A",
-            "71833C",
-            "71834A",
-            "71834B",
-            "71843A",
-            "71844A",
-            "71811K",
-            "71812L",
-            "71875C",
-            "71875E",
-            "71876B",
-            "71876E",
-            "71812J",
-            "71848B",
-            "71848C",
-            "71849A",
-            "71849D"
-          ],
-          "nodes": ["middle-seat-left-hinge-cover", "middle-seat-right-hinge-cover", "middle-seat-center-hinge-cover"],
-          "place": {"basis": "neighbor", "to": "middle-seat"},
-          "accuracy": "rough",
-          "look": {
-            "grade": "plain",
-            "by": "builder",
-            "photo": "cabin/lhd-13.jpg",
-            "view": [270, 20, 0],
-            "crop": [180, 1000, 920, 620],
-            "triangles": 7988,
-            "why": "The cover closes the seat's side from the hinge to the front. The real one reaches the rail, and its lever's hollow is deeper"
-          },
-          "missing": ["The catalog has up to three pieces per side. We draw them as one"]
-        },
-        {
           "id": "middle-seat-track-cover",
-          "name": "Hood over a second-row rail’s foot",
+          "name": "Cover of a middle seat’s rail end",
           "kind": "covers-and-trims",
           "parent": "middle-seat-rails",
           "quantity": {"value": 12, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
@@ -3667,12 +4012,12 @@
         },
         {
           "id": "middle-seat-lever-frame",
-          "name": "Frame around the shoulder lever",
+          "name": "Box around a middle seat’s shoulder lever",
           "kind": "covers-and-trims",
           "parent": "middle-seat-back",
           "quantity": {"value": 3, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "catalog_groups": ["72597B", "72598C"],
+          "catalog_groups": ["72619"],
           "nodes": ["middle-seat-left-lever-frame", "middle-seat-right-lever-frame", "middle-seat-center-lever-frame"],
           "place": {"basis": "neighbor", "to": "middle-seat-back"},
           "accuracy": "rough",

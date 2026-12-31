@@ -1503,6 +1503,54 @@
     "ratio": {"value": 2.3333, "source": "reasoning", "basis": "estimated", "why": "The locks need 14 degrees, and the bar gives six"}
   },
   {
+    "id": "middle-seat-left-slide-lock-1-by-bar",
+    "type": "linear",
+    "why": "The bar tips both locks out of the rails at once",
+    "input": "middle-seat-left-slide-bar-turn",
+    "output": "middle-seat-left-slide-lock-1-turn",
+    "ratio": {"value": 4, "source": "reasoning", "basis": "estimated", "why": "The locks need 14 degrees, and the bar gives three and a half"}
+  },
+  {
+    "id": "middle-seat-left-slide-lock-2-by-bar",
+    "type": "linear",
+    "why": "The bar tips both locks out of the rails at once",
+    "input": "middle-seat-left-slide-bar-turn",
+    "output": "middle-seat-left-slide-lock-2-turn",
+    "ratio": {"value": 4, "source": "reasoning", "basis": "estimated", "why": "The locks need 14 degrees, and the bar gives three and a half"}
+  },
+  {
+    "id": "middle-seat-right-slide-lock-1-by-bar",
+    "type": "linear",
+    "why": "The bar tips both locks out of the rails at once",
+    "input": "middle-seat-right-slide-bar-turn",
+    "output": "middle-seat-right-slide-lock-1-turn",
+    "ratio": {"value": 4, "source": "reasoning", "basis": "estimated", "why": "The locks need 14 degrees, and the bar gives three and a half"}
+  },
+  {
+    "id": "middle-seat-right-slide-lock-2-by-bar",
+    "type": "linear",
+    "why": "The bar tips both locks out of the rails at once",
+    "input": "middle-seat-right-slide-bar-turn",
+    "output": "middle-seat-right-slide-lock-2-turn",
+    "ratio": {"value": 4, "source": "reasoning", "basis": "estimated", "why": "The locks need 14 degrees, and the bar gives three and a half"}
+  },
+  {
+    "id": "middle-seat-center-slide-lock-1-by-bar",
+    "type": "linear",
+    "why": "The bar tips both locks out of the rails at once",
+    "input": "middle-seat-center-slide-bar-turn",
+    "output": "middle-seat-center-slide-lock-1-turn",
+    "ratio": {"value": 4, "source": "reasoning", "basis": "estimated", "why": "The locks need 14 degrees, and the bar gives three and a half"}
+  },
+  {
+    "id": "middle-seat-center-slide-lock-2-by-bar",
+    "type": "linear",
+    "why": "The bar tips both locks out of the rails at once",
+    "input": "middle-seat-center-slide-bar-turn",
+    "output": "middle-seat-center-slide-lock-2-turn",
+    "ratio": {"value": 4, "source": "reasoning", "basis": "estimated", "why": "The locks need 14 degrees, and the bar gives three and a half"}
+  },
+  {
     "id": "brake-pedal-rod",
     "type": "table",
     "why": "The pedal pushes the booster’s rod by the pin 84 mm below its axis",
