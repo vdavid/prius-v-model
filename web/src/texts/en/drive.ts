@@ -366,6 +366,12 @@ export default {
 		display: 'The car’s display',
 		large: 'large',
 		small: 'in the car',
+		picture: 'Picture',
+		quality: {
+			auto: 'automatic: sharp, as long as your device keeps up',
+			high: 'always sharp, though it may stutter',
+			low: 'less sharp, but smoother'
+		},
 		sound: 'Sound',
 		talks: 'What the kids say',
 		anew: 'starts a new drive'

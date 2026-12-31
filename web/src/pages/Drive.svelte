@@ -3,6 +3,7 @@
 	import { TONES } from '../drive/energy';
 	import PowerFlow from '../drive/PowerFlow.svelte';
 	import type { DriveScene, State } from '../drive/view/scene';
+	import type { Quality } from '../car/pace';
 	import type { Manifest } from '../facts';
 	import Machinery from '../drive/Machinery.svelte';
 	import { num, T } from '../texts';
@@ -20,6 +21,7 @@
 	/** The longest free drive, in meters, and the trip on the least petrol, in l/100 km. */
 	const BEST = 'drive-best';
 	const LEAST = 'drive-trip-best';
+	const QUALITY = 'drive-picture';
 	/** Browsers may forbid keeping things, and then there's no best run. */
 	function kept(name = BEST) {
 		try {
@@ -28,11 +30,20 @@
 			return 0;
 		}
 	}
-	function keep(name: string, value: number) {
+	function keep(name: string, value: number | Quality) {
 		try {
 			localStorage.setItem(name, String(value));
 		} catch {
 			// Then it's only kept until the page closes.
+		}
+	}
+	/** The picture's quality, as chosen on an earlier visit. */
+	function chosen(): Quality {
+		try {
+			const quality = localStorage.getItem(QUALITY);
+			return quality === 'high' || quality === 'low' ? quality : 'auto';
+		} catch {
+			return 'auto';
 		}
 	}
 	let scene = $state.raw<DriveScene>();
@@ -136,6 +147,7 @@
 					},
 					onfail: () => (failed = true)
 				});
+				made.setQuality(chosen());
 				scene = made;
 				// For `pnpm smoke`, and for a look from the console.
 				Object.assign(window, { drive: made });
@@ -494,6 +506,7 @@
 				{machine}
 				{open}
 				close={() => (help = false)}
+				keepQuality={(quality) => keep(QUALITY, quality)}
 			/>
 		{/if}
 	{/if}

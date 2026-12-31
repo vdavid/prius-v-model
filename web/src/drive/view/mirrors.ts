@@ -70,11 +70,14 @@ interface Mirror {
 	corners: Vector3[];
 }
 
+/** As often as `every` says, on a device that keeps up. */
+export const OFTEN = matchMedia('(pointer: coarse)').matches ? 2 : 1;
+
 export class Mirrors {
 	/** How they have to be turned: joints for the car, always. */
 	readonly joints: Joints;
 	/** Every so many frames, one of them has its turn, so each gets a new picture half as often. With 0 they're off. */
-	every = matchMedia('(pointer: coarse)').matches ? 2 : 1;
+	every = OFTEN;
 	readonly #all: Mirror[] = [];
 	readonly #car: Car;
 	#count = 0;

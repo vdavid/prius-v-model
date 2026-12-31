@@ -3,6 +3,7 @@
 	import { untrack } from 'svelte';
 	import { T } from '../texts';
 	import Icon from '../ui/Icon.svelte';
+	import type { Quality } from '../car/pace';
 	import type icons from '../icons.json';
 	import type { DriveScene, State } from './view/scene';
 
@@ -19,6 +20,8 @@
 		machine: boolean;
 		open: () => void;
 		close: () => void;
+		/** So that the next visit has the same picture. */
+		keepQuality: (quality: Quality) => void;
 		/** The trip, or the free drive. */
 		begin: (trip: boolean) => void;
 	}
@@ -34,9 +37,12 @@
 		machine,
 		open,
 		close,
+		keepQuality,
 		begin
 	}: Props = $props();
 
+	const NEXT = { auto: 'high', high: 'low', low: 'auto' } as const;
+	let quality = $state(untrack(() => scene?.quality ?? 'auto'));
 	let talks = $state(untrack(() => scene?.talks ?? true));
 	const LIGHTS: Record<State['lights'], keyof typeof icons> = {
 		off: 'bulb-off',
@@ -97,6 +103,17 @@
 			icon: loud ? 'volume' : 'volume-off',
 			key: 'M',
 			act: sound
+		},
+		{
+			name: t.rows.picture,
+			is: t.rows.quality[quality],
+			icon: 'photo',
+			key: '',
+			act: () => {
+				quality = NEXT[quality];
+				scene?.setQuality(quality);
+				keepQuality(quality);
+			}
 		},
 		...(now?.trip
 			? [

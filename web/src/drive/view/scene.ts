@@ -21,6 +21,7 @@ import {
 import { Car, parse } from '../../car/car';
 import { Motion, type Joint } from '../../car/motion';
 import { loadJson, loadPack } from '../../car/pack';
+import { Pace, type Quality } from '../../car/pace';
 import type { Manifest, PartFacts } from '../../facts';
 import { Energy, type EnergyState } from '../energy';
 import { Game, type End, type Lights, type Phase } from '../game';
@@ -44,7 +45,7 @@ import { PARTS } from '../eco';
 import { PAGES } from './display';
 import { Guide } from './guide';
 import { Kids } from './kids';
-import { Mirrors } from './mirrors';
+import { Mirrors, OFTEN } from './mirrors';
 import { Odometer } from './odometer';
 import { Screens } from './screens';
 import { picture } from './shapes';
@@ -68,6 +69,21 @@ export const FILES = [
 ];
 /** The second row comes once one can drive already: the kids aren't in it before the preschool. */
 const LATER = ['middle-row'];
+/**
+ * What a device that can't keep up gets, step by step. First the mirrors get their pictures less often, and before
+ * it all gets blurry, none.
+ */
+const LEVELS = [
+	{ sharp: 1, mirrors: OFTEN },
+	{ sharp: 1, mirrors: 4 },
+	{ sharp: 0.86, mirrors: 4 },
+	{ sharp: 0.72, mirrors: 4 },
+	{ sharp: 0.72, mirrors: 0 },
+	{ sharp: 0.58, mirrors: 0 },
+	{ sharp: 0.44, mirrors: 0 }
+];
+/** The one of them for who chose a low quality: it still has mirrors. */
+const LOW = 3;
 type Glow = 'stop' | 'tail' | 'left' | 'right' | 'back';
 export interface State {
 	phase: Phase;
@@ -264,8 +280,8 @@ export class DriveScene {
 	#last = 0;
 	#time = 0;
 	#size = { width: 1, height: 1 };
-	#sharp = 1;
-	#slow = 0;
+	#quality: Quality = 'auto';
+	readonly #pace = new Pace(LEVELS.length - 1);
 	#paused = false;
 	#loud = false;
 	#inside = false;
@@ -412,6 +428,7 @@ export class DriveScene {
 		this.#screens = new Screens(car);
 		this.#spare = new Spare(car);
 		this.#mirrors = new Mirrors(car, moves, EYES);
+		this.#mirrors.every = this.#level.mirrors;
 		this.#airbags = new AirbagsView(car, await bags);
 		signal.throwIfAborted();
 		this.#screens.mirror(this.#mirror);
@@ -465,7 +482,7 @@ export class DriveScene {
 		if (this.#car) this.#draw();
 	}
 	#resize() {
-		this.#renderer.setPixelRatio(Math.min(devicePixelRatio, 2) * this.#sharp);
+		this.#renderer.setPixelRatio(Math.min(devicePixelRatio, 2) * this.#level.sharp);
 		this.#renderer.setSize(this.#size.width, this.#size.height, false);
 	}
 	setPaused(paused: boolean) {
@@ -823,7 +840,7 @@ export class DriveScene {
 		const ms = Math.min(now - this.#last, 100);
 		this.#last = now;
 		if (this.#paused || !this.#size.width) return;
-		this.#pace(ms);
+		this.#keepUp(ms);
 		this.#play((ms / 1000) * this.#slows(ms / 1000));
 		this.#show();
 		this.#draw();
@@ -1261,23 +1278,28 @@ export class DriveScene {
 		this.#renderer.render(this.#scene, camera);
 		others.forEach((one, k) => (one.visible = shown[k]));
 	};
-	/** A device that can't keep up gets fewer pixels. */
-	#pace(ms: number) {
+	/** A device that can't keep up gets fewer pixels, until it can again. */
+	#keepUp(ms: number) {
 		if (this.times.push(ms) > 240) this.times.shift();
-		// One long pause isn't a slow device.
-		if (ms > 80) return;
-		this.#slow = ms > 21 ? this.#slow + 1 : Math.max(0, this.#slow - 0.4);
-		if (this.#slow < 14 || this.#sharp <= 0.45) return;
-		this.#slow = 0;
-		// First the mirrors get their pictures less often, and before it all gets blurry, none.
-		const { every = 0 } = this.#mirrors ?? {};
-		if (this.#mirrors && this.#inside && every && (every < 4 || this.#sharp < 0.8)) {
-			this.#mirrors.every = every < 4 ? 4 : 0;
-			this.#reflect();
-			return;
-		}
-		this.#sharp -= 0.14;
+		if (this.#quality === 'auto' && this.#pace.step(ms)) this.#adjust();
+	}
+	get #level() {
+		if (this.#quality === 'high') return LEVELS[0];
+		return this.#quality === 'low' ? LEVELS[LOW] : LEVELS[this.#pace.level];
+	}
+	#adjust() {
+		if (this.#mirrors) this.#mirrors.every = this.#level.mirrors;
+		this.#reflect();
 		this.#resize();
+	}
+	get quality() {
+		return this.#quality;
+	}
+	/** Somebody's choice, or `auto`, which starts at the best again. */
+	setQuality(quality: Quality) {
+		this.#quality = quality;
+		this.#pace.reset();
+		this.#adjust();
 	}
 
 	// ---------------------------------------------------------------- For scripts

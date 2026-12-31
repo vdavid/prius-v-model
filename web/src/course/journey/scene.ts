@@ -31,6 +31,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { parse } from '../../car/car';
 import { Materials } from '../../car/materials';
 import { loadPack } from '../../car/pack';
+import { Pace } from '../../car/pace';
 import { floor, studio } from '../../car/studio';
 import type { Look } from '../../lab/stage';
 import type { Dirt, Scenery, Show, Stream } from '../types';
@@ -118,8 +119,7 @@ export class JourneyScene {
 	#last = 0;
 	#dirty = true;
 	#seen = true;
-	#sharp = 1;
-	#slow = 0;
+	readonly #paced = new Pace(4, 24, 20);
 	#size = { width: 1, height: 1 };
 	#look?: Look;
 	#scenery?: Scenery;
@@ -414,7 +414,7 @@ export class JourneyScene {
 		this.#size = { width, height };
 		this.camera.aspect = width / height;
 		this.camera.updateProjectionMatrix();
-		this.#renderer.setPixelRatio(Math.min(devicePixelRatio, 2) * this.#sharp);
+		this.#renderer.setPixelRatio(Math.min(devicePixelRatio, 2) * (1 - 0.15 * this.#paced.level));
 		this.#renderer.setSize(width, height, false);
 		if (this.#scenery) {
 			const { from, at } = this.#lookOf(this.#scenery);
@@ -493,11 +493,8 @@ export class JourneyScene {
 	/** A device that can't keep up gets fewer pixels. */
 	#pace(ms: number) {
 		if (this.times.push(ms) > 120) this.times.shift();
-		this.#slow = ms > 24 ? this.#slow + 1 : Math.max(0, this.#slow - 0.5);
-		if (this.#slow < 20 || this.#sharp <= 0.5 || !this.#parts.size) return;
-		this.#slow = 0;
-		this.#sharp -= 0.15;
-		this.#renderer.setPixelRatio(Math.min(devicePixelRatio, 2) * this.#sharp);
+		if (!this.#parts.size || !this.#paced.step(ms)) return;
+		this.#renderer.setPixelRatio(Math.min(devicePixelRatio, 2) * (1 - 0.15 * this.#paced.level));
 		this.#renderer.setSize(this.#size.width, this.#size.height, false);
 	}
 	#draw() {

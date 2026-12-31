@@ -242,5 +242,6 @@ All pictures and films that we made, for him to go through. Its page is static l
 - **A thin shape has no triangles left at 1 mm** (the badges' letters), so it keeps its finer version.
 - **Mirrored shapes are inside out**: they have batches of their own, which are mirrored too.
 - **`measure` draws ten frames before it waits** for the graphics chip. After each single one, the waiting counts more than the drawing.
-- When frames take over 22 ms, the picture gets fewer pixels while it moves, and full sharpness once it rests.
+- **A device that can't keep up gets a worse picture, and after 5 smooth seconds a better one again** (`car/pace.ts`, in the drive, the lab, and lessons). Each failed try doubles that wait. The drive's controls list has auto, high, and low.
+- On the car page, when frames take over 22 ms, the picture gets fewer pixels while it moves, and full sharpness once it rests.
 - `*.html` and pictures are ignored in this repo, so a new one here needs its line in the root's `.gitignore`.

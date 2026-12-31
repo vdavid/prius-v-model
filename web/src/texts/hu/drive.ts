@@ -338,6 +338,12 @@ const drive: Texts['drive'] = {
 		display: 'Az autó kijelzője',
 		large: 'nagyban',
 		small: 'az autóban',
+		picture: 'Kép',
+		quality: {
+			auto: 'automatikus: éles, amíg bírja a készülék',
+			high: 'mindig éles, de akadozhat',
+			low: 'kevésbé éles, de simább'
+		},
 		sound: 'Hang',
 		talks: 'Amit a gyerekek mondanak',
 		anew: 'új utat kezd'
