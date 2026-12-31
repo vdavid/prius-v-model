@@ -103,8 +103,8 @@ export interface Shot {
 	look: Look;
 	says?: string;
 	layers?: LayerId[];
-	/** Nodes that are off. */
-	without?: string[];
+	/** What's off, with all that hangs on it: nodes whose names fit. Bolts have names of their own. */
+	off?: RegExp;
 	/** A part that lights up, by its id in parts/. */
 	mark?: string;
 	cut?: Cut;

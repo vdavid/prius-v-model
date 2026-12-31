@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { Worker, isMainThread, parentPort } from 'node:worker_threads';
 import { LAYERS, layerOfFile, type LayerId } from '../src/car/layers.ts';
 import type { CarFile, Manifest } from '../src/facts.ts';
-import { course, motionData, partFacts, progress } from './facts.ts';
+import { childrensTrack, course, motionData, partFacts, progress } from './facts.ts';
 import { lab } from './lab.ts';
 import { assemblies, joins, json, parts, root, web } from './repo.ts';
 import type { Made } from './shapes.ts';
@@ -132,7 +132,7 @@ async function main() {
 	const write = (name: string, data: unknown) =>
 		writeFileSync(join(generated, `${name}.json`), JSON.stringify(data));
 	write('manifest', manifest);
-	write('course', course());
+	write('course', { groups: course(), children: childrensTrack() });
 	write('progress', progress(list, facts));
 	write('lab', await lab(put, list));
 

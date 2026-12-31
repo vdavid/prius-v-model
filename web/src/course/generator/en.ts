@@ -1,5 +1,6 @@
 import type { Lesson } from '../types';
 import { figure } from './gears';
+import { where } from './where';
 
 const lesson: Lesson = {
 	goal: 'By the end, you can work out the generator’s speed for any road speed and engine speed.',
@@ -59,6 +60,23 @@ const lesson: Lesson = {
 						cases: ['50, engine off', 'Standing, engine on', '50, engine on', '90, engine on'],
 						note: '200 times slower than real. Blue is the generator.'
 					})
+				},
+				{ text: 'And this is where they sit, between the two electric motors:' },
+				{
+					model: where('The transaxle, beside the engine, seen from the front right of the car.', [
+						[
+							'Closed',
+							'The transaxle, as it hangs beside the engine. An ordinary gearbox looks much the same from outside.'
+						],
+						[
+							'Without its case',
+							'The generator is on the engine’s side, the bigger drive motor on the other. The rings of copper are their coils.'
+						],
+						[
+							'Only what turns',
+							'Lit up: the ring, which leads to the wheels. The sun and the planets are inside of it.'
+						]
+					])
 				}
 			]
 		},

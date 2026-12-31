@@ -18,6 +18,7 @@
 		"films": "node scripts/films.mjs",
 		"gallery": "node --no-warnings scripts/gallery.mjs",
 		"locked": "node scripts/locked.mjs",
+		"course-pictures": "node scripts/course-pictures.mjs",
 		"displays": "node scripts/displays.mjs",
 		"icons": "node scripts/icons.mjs",
 		"deploy": "wrangler deploy"

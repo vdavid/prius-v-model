@@ -1,5 +1,6 @@
 import type { Lesson } from '../types';
 import { figure } from './gears';
+import { where } from './where';
 
 const lesson: Lesson = {
 	goal: 'A végére bármilyen sebességnél és motorfordulatnál ki tudod számolni, mennyivel forog a generátor.',
@@ -59,6 +60,23 @@ const lesson: Lesson = {
 						cases: ['50, a motor áll', 'Állunk, a motor jár', '50, a motor jár', '90, a motor jár'],
 						note: 'A valóságosnál 200-szor lassabb. A kék a generátor.'
 					})
+				},
+				{ text: 'És itt a helyük, a két villanymotor között:' },
+				{
+					model: where('A hajtómű a benzinmotor mellett, az autó jobb eleje felől nézve.', [
+						[
+							'Zárva',
+							'A hajtómű, ahogy a benzinmotor mellett ül. Kívülről egy átlagos váltó is majdnem ilyen.'
+						],
+						[
+							'Ház nélkül',
+							'A generátor a benzinmotor felőli oldalon van, a nagyobb hajtómotor a másikon. A rézgyűrűk a tekercseik.'
+						],
+						[
+							'Csak ami forog',
+							'Kiemelve a gyűrűkerék, ez vezet az autó kerekeihez. A napkerék és a bolygókerekek a belsejében vannak.'
+						]
+					])
 				}
 			]
 		},

@@ -16,7 +16,7 @@ export interface LessonInfo {
 	slug: string;
 	/** Its name in docs/course.md, letter by letter. There it has to be marked `ready`: a test compares them. */
 	plan: string;
-	/** Its unit there. */
+	/** Its unit there, or `kids` for the children's track. */
 	unit: string;
 	number: number;
 	minutes: number;
@@ -41,6 +41,24 @@ export const LESSONS: LessonInfo[] = [
 				name: 'A generátor, amelyik hátrafelé forog',
 				question: '50 km/h-val mész, és a benzinmotor áll. Mit csinál közben a generátor?',
 				load: () => import('./generator/hu')
+			}
+		}
+	},
+	{
+		slug: 'stop',
+		plan: 'How does the car stop?',
+		unit: 'kids',
+		number: 2,
+		minutes: 10,
+		page: () => import('./stop/Page.svelte'),
+		in: {
+			en: {
+				name: 'How does the car stop?',
+				question: 'For a child of about six, with a grown-up beside: does a car have feet?'
+			},
+			hu: {
+				name: 'Hogyan áll meg az autó?',
+				question: 'Egy hat év körüli gyereknek, egy felnőttel: van az autónak lába?'
 			}
 		}
 	}

@@ -12,6 +12,7 @@ pnpm gallery                # fills the private gallery. After pictures were mad
 pnpm films [id]             # web copies of private/videos/. Git keeps each version, so not for every small change
 pnpm lab                    # runs the lab's rain and leak tests here, into recorded/. After models changed: about a minute, or a second if none did
 pnpm contacts [joint]       # the lab's contacts, a few minutes each, with Blender. After doors, seats, or suspension changed
+pnpm course-pictures        # the course's pictures, drawn from the model. Needs cwebp
 pnpm displays               # the drive's car displays beside David's photos of his own, into private/
 pnpm icons                  # after adding a name in scripts/icons.mjs
 ```
@@ -114,10 +115,16 @@ Lessons are data, and `pages/Lesson.svelte` plays them. **What makes a good one 
 - `{ text, quiet? }`, `{ list }`, `{ equation }`. Texts take `**bold**` and `[links](/lab/fluids)`.
 - `{ ask?, answer }`: a question whose answer opens with a button. `{ guess }`: the prediction, one per lesson. `{ cards }`: at most three, for the end.
 - `{ figure }`: sliders, one number, one sentence, and a picture that follows them. `read(values)` is a pure function that gives number and sentence, so a test can check it. `draw` loads a Svelte component of your own that takes `Drawn` (`values`, `run`, `says`, `lang`): an SVG with `role="img"` and `aria-label={says}` is enough. Share it between the languages, with the words as an argument, as in `generator/gears.ts`. `moves: true` adds a pause button, and `run` starts as false with reduced motion.
-- `{ model }`: the car's own parts in 3D. `files` are names from `assemblies/`, and only those load, so name few. `shots` are prepared views: camera, `layers`, nodes to take off (`without`), a part to light up (`mark`), a `cut`, joints. With several, each gets a button. `move` is a slider for joints from `parts/`. It turns by finger, mouse, and arrows, and loads when it comes near the screen.
+- `{ model }`: the car's own parts in 3D. `files` are names from `assemblies/`, and only those load, so name few. `shots` are prepared views: camera, `layers`, nodes to take off by a pattern (`off`), a part to light up (`mark`), a `cut`, joints. With several, each gets a button. `move` is a slider for joints from `parts/`. It turns by finger, mouse, and arrows, and loads when it comes near the screen.
 - `{ film, caption }`: one of `src/films.ts`, by id.
 
 **Languages**: `words.ts` has all that the pages say around a lesson, and `count` and `tidy` write numbers and keep units on one line, so type a plain space in "50 km/h". Hungarian: „így”, 3,6, 4044, 10 000, and – with spaces for asides. Tests catch the usual slips, and that both languages have the same steps. A lesson in another shape (the children's) has its own `page` in `lessons.ts`.
+
+### The course page and its pictures
+
+- **`/course` is made from docs/course.md**: units, lessons, minutes, marks, what one does with model and car, gaps, and the children's six. So all of that is public: nothing private in there. `prepare/facts.ts` stops the build at a line that it can't read. Lessons in `lessons.ts` come first on the page and count as the ones that work, and nobody types a count.
+- **`pnpm course-pictures [name]`** draws the pictures in `public/course/` from today's model, in this dark. After a model that one shows changed a lot. A new one is an entry in `scripts/course-pictures.mjs`.
+- **The children's lesson** (`stop/`) has a page of its own: one thing at a time, big words to say aloud, small ones for the grown-up, and buttons of 72 px and more. Its brakes' pads open 16 mm where the real ones move a fraction of one, and it says so.
 
 ## Add a section
 

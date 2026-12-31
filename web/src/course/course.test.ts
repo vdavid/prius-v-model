@@ -2,12 +2,13 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
-import { course } from '../../prepare/facts.ts';
+import { childrensTrack, course } from '../../prepare/facts.ts';
 import { root } from '../../prepare/repo.ts';
 import { FILMS } from '../films';
 import manifest from '../generated/manifest.json';
 import { ADDRESSES, LESSONS } from './lessons';
 import { speedOf } from './generator/gears';
+import { STOP } from './stop/words';
 import { STEPS, type Block, type Lang, type Lesson } from './types';
 import { count, tidy } from './words';
 
@@ -30,8 +31,9 @@ function textsOf(value: unknown): string[] {
 }
 
 test('a lesson that one can take is marked ready in docs/course.md, at its place', () => {
-	for (const { plan: name, unit, number } of LESSONS.filter(({ unit }) => unit)) {
-		const found = plan.find(({ id }) => id === unit)?.lessons[number - 1];
+	for (const { plan: name, unit, number } of LESSONS) {
+		const all = unit === 'kids' ? childrensTrack() : plan.find(({ id }) => id === unit)?.lessons;
+		const found = all?.[number - 1];
 		expect(found?.name, `${name}: lesson ${number} of ${unit}`).toBe(name);
 		expect(found?.mark, `${name} is on the site, so docs/course.md has to say ready`).toBe('ready');
 	}
@@ -67,6 +69,7 @@ test('both languages of a lesson have the same steps, made of the same pieces', 
 		for (const other of loaded.filter((one) => one.slug === slug))
 			expect(shape(other.lesson), slug).toEqual(shape(lesson));
 });
+const LANGUAGES: Lang[] = ['en', 'hu'];
 const WRONG: Record<Lang, [RegExp, string][]> = {
 	en: [[/„/, 'a Hungarian quotation mark']],
 	hu: [
@@ -76,8 +79,18 @@ const WRONG: Record<Lang, [RegExp, string][]> = {
 		[/\d%?-(tól|től)\b.*\d%?-ig\b.*–/, 'a dash and words for the same range']
 	]
 };
-test.each(loaded)('$path is written as its language is', ({ lang, lesson }) => {
-	for (const text of textsOf(lesson)) {
+const written = [
+	...loaded.map(({ path, lang, lesson }) => ({ path, lang, texts: textsOf(lesson) })),
+	...LANGUAGES.map((lang) => ({ path: `stop in ${lang}`, lang, texts: textsOf(STOP[lang]) }))
+];
+test('the children’s lesson has the same parts in both languages, and its pictures', () => {
+	const shape = (lang: Lang) => STOP[lang].parts.map((one) => [one.say.length, one.picture?.[0]]);
+	expect(shape('hu')).toEqual(shape('en'));
+	for (const { picture } of STOP.en.parts)
+		if (picture) expect(existsSync(join(root, `web/public/course/${picture[0]}.webp`))).toBe(true);
+});
+test.each(written)('$path is written as its language is', ({ lang, texts }) => {
+	for (const text of texts) {
 		expect(text, 'a straight quotation mark').not.toMatch(/["']/);
 		expect(text, 'an em dash').not.toMatch(/—/);
 		for (const [bad, why] of WRONG[lang]) expect(text, why).not.toMatch(bad);

@@ -55,6 +55,12 @@ export interface Progress {
 }
 
 export type Mark = 'ready' | 'fix' | 'missing';
+export interface Lesson {
+	name: string;
+	mark: Mark;
+	minutes: number;
+	goal: string;
+}
 export type Course = {
 	name: string;
 	intro: string;
@@ -63,7 +69,11 @@ export type Course = {
 		number: number;
 		name: string;
 		question: string;
-		lessons: { name: string; mark: Mark; goal: string }[];
+		lessons: Lesson[];
+		/** What one does with the model, and with one's own car. */
+		model: string;
+		car: string;
+		/** What the model still lacks for it. */
 		gaps: string;
 	}[];
 }[];

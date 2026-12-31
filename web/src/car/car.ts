@@ -488,6 +488,8 @@ export class Car {
 		});
 		return out;
 	}
+	/** Every node that has come, for a script that picks some by their names. */
+	names = () => [...this.#nodes.keys()];
 	/** Where a node's own middle is now, in the car. */
 	placeOf(name: string): Vector3 | undefined {
 		const node = this.#nodes.get(name);

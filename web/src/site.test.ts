@@ -62,9 +62,13 @@ test('the numbers add up', () => {
 	for (const { id } of snapshot.systems) expect(progress.systems[id], id).toBeDefined();
 });
 test('the course has its units', () => {
-	expect(course).toHaveLength(readCourse().length);
-	for (const { name, lessons } of course.flatMap((one) => one.units))
+	expect(course.groups).toHaveLength(readCourse().length);
+	expect(course.children).toHaveLength(6);
+	for (const { name, lessons } of course.groups.flatMap((one) => one.units))
 		expect(lessons.length, name).toBeGreaterThan(0);
+	// What the units say has to be there, or the page has empty lines.
+	for (const { name, model, car, gaps } of course.groups.flatMap((one) => one.units))
+		expect([model, car, gaps].every(Boolean), name).toBe(true);
 });
 test('the lesson’s numbers come out of the car’s own gears', () => {
 	const at = (kmh: number, rpm: number) =>

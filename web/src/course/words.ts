@@ -28,6 +28,7 @@ export const STEP: Record<Lang, Record<StepId, string>> = {
 const EN = {
 	course: 'Course',
 	unit: (n: number) => `Unit ${n}`,
+	kids: 'With a child',
 	minutes: (n: number) => `About ${n} minutes.`,
 	show: 'Show the answer',
 	hide: 'Hide the answer',
@@ -49,6 +50,7 @@ export const WORDS: Record<Lang, typeof EN> = {
 	hu: {
 		course: 'Tanfolyam',
 		unit: (n) => `${n}. fejezet`,
+		kids: 'Gyerekkel',
 		minutes: (n) => `Körülbelül ${n} perc.`,
 		show: 'Mutasd a választ',
 		hide: 'Rejtsd el a választ',

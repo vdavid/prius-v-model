@@ -53,7 +53,17 @@ async function course(page, name) {
 	await page.goto(`${site}/course`);
 	await page.waitForSelector(lessons);
 	await settle(page);
-	await shot(page, `${name}-course`);
+	await page.locator('#u2 summary').click();
+	for (const one of await page.locator('main img').all()) await one.scrollIntoViewIfNeeded();
+	await settle(page, 500);
+	await page.screenshot({
+		path: join(out, `${name}-course.jpg`),
+		type: 'jpeg',
+		quality: 82,
+		fullPage: true,
+		// A phone's page is too long for a picture in its own sharpness.
+		scale: 'css'
+	});
 	const links = await page
 		.locator(lessons)
 		.evaluateAll((all) => all.map(({ pathname }) => pathname));
@@ -71,11 +81,16 @@ async function course(page, name) {
 			if ((await page.locator('main ol > li').count()) <= before)
 				problems.push(`${path}: nothing opens after the guess`);
 		}
-		// What's in 3D loads once it comes near.
-		for (const one of await page.locator('canvas').all()) await one.scrollIntoViewIfNeeded();
-		await page.waitForFunction(() => !document.querySelector('[data-waiting]'), null, {
-			timeout: 60000
-		});
+		// What's in 3D loads once it comes near, so it goes to whatever still waits.
+		await page.waitForFunction(
+			() => {
+				const waits = document.querySelector('[data-waiting]');
+				waits?.scrollIntoView({ block: 'center' });
+				return !waits;
+			},
+			null,
+			{ timeout: 60000, polling: 200 }
+		);
 		await settle(page, 800);
 		const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 		if (wide > 0) problems.push(`${path} is ${wide} px too wide on a ${name}`);
@@ -87,6 +102,27 @@ async function course(page, name) {
 		});
 		console.log(`  ${path}`);
 	}
+	// The child's one goes thing by thing, and its brakes close while the button is held.
+	await page.goto(`${site}/hu/course/stop`);
+	for (let k = 0; k < 5; k++) {
+		await page.locator('.way .main').click();
+		await settle(page, 150);
+		await shot(page, `${name}-stop-${k + 1}`);
+	}
+	await page.waitForSelector('[data-press]:not([disabled])', { timeout: 60000 });
+	await settle(page, 400);
+	await shot(page, `${name}-stop-5`);
+	await page.locator('[data-press]').hover();
+	await page.mouse.down();
+	await settle(page, 600);
+	await shot(page, `${name}-stop-6`);
+	await page.mouse.up();
+	await page.click('text=Mind a négy');
+	await page.locator('[data-press]').focus();
+	await page.keyboard.down('Space');
+	await settle(page, 600);
+	await shot(page, `${name}-stop-7`);
+	await page.keyboard.up('Space');
 	await page.goto(`${site}/course/generator`);
 	await page.click('text=It turns backward, fast');
 	await page.click('text=50, engine off');

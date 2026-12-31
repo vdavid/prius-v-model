@@ -1,7 +1,7 @@
 /** What the site says about the car, taken from the parts list, why/, and docs/course.md. Nothing here is typed in by hand. */
 import { execFileSync } from 'node:child_process';
 import { layerOfPart, type LayerId } from '../src/car/layers.ts';
-import type { Course, Mark, PartFacts, Progress, Snapshot, Weight } from '../src/facts.ts';
+import type { Course, Lesson, Mark, PartFacts, Progress, Snapshot, Weight } from '../src/facts.ts';
 import { json, read, root, type Motion, type RawPart } from './repo.ts';
 
 interface Compared {
@@ -149,8 +149,8 @@ export function course(text = read('docs/course.md')): Course {
 	for (const line of section.split('\n')) {
 		const group = line.match(/^### (.+)$/);
 		const unit = line.match(/^(\d+)\. \*\*(.+?)\*\* \(`(u\d+)`\): (.+)$/);
-		const lesson = line.match(/^ {4}- (.+?) \[(ready|fix|missing)\]: (.+)$/);
-		const gaps = line.match(/^ {4}- \*Gaps\*: (.+)$/);
+		const lesson = line.match(/^ {4}- (.+?) \[(ready|fix|missing), (\d+) min\]: (.+)$/);
+		const more = line.match(/^ {4}- \*(In the model|On your car|Gaps)\*: (.+)$/);
 		if (group) groups.push({ name: group[1], intro: '', units: [] });
 		else if (unit)
 			groups.at(-1)!.units.push({
@@ -159,18 +159,35 @@ export function course(text = read('docs/course.md')): Course {
 				name: unit[2],
 				question: unit[4],
 				lessons: [],
+				model: '',
+				car: '',
 				gaps: ''
 			});
 		else if (lesson)
 			groups
 				.at(-1)!
 				.units.at(-1)!
-				.lessons.push({ name: lesson[1], mark: lesson[2] as Mark, goal: lesson[3] });
-		else if (gaps) groups.at(-1)!.units.at(-1)!.gaps = gaps[1];
+				.lessons.push({
+					name: lesson[1],
+					mark: lesson[2] as Mark,
+					minutes: +lesson[3],
+					goal: lesson[4]
+				});
+		else if (more)
+			groups.at(-1)!.units.at(-1)![
+				({ 'In the model': 'model', 'On your car': 'car', Gaps: 'gaps' } as const)[more[1]]!
+			] = more[2];
 		else if (/^\S/.test(line) && groups.length && !groups.at(-1)!.units.length)
 			groups.at(-1)!.intro = line;
 		else if (line.trim() && groups.length)
 			throw new Error(`docs/course.md: can't read this line of the units: ${line}`);
 	}
 	return groups;
+}
+/** The children's track of docs/course.md. */
+export function childrensTrack(text = read('docs/course.md')): Lesson[] {
+	const section = text.split('\n## ').find((one) => one.startsWith("The children's track"));
+	const found = [...(section ?? '').matchAll(/^\d+\. (.+?) \[(ready|fix|missing)\]: (.+)$/gm)];
+	if (!found.length) throw new Error("docs/course.md has no list in “The children's track”");
+	return found.map(([, name, mark, goal]) => ({ name, mark: mark as Mark, minutes: 10, goal }));
 }

@@ -18,6 +18,7 @@
 !/docs/marker-sheet.pdf
 !/web/index.html
 !/web/public/films/*.webp
+!/web/public/course/*.webp
 
 .DS_Store
 .env*

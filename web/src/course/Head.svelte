@@ -12,9 +12,9 @@
 
 <div>
 	<p>
-		<a href="/course">{WORDS[lang].course}</a>{#if lesson.unit}<span>
-				{WORDS[lang].unit(+lesson.unit.slice(1))}
-			</span>{/if}
+		<a href="/course">{WORDS[lang].course}</a><span>
+			{lesson.unit === 'kids' ? WORDS[lang].kids : WORDS[lang].unit(+lesson.unit.slice(1))}
+		</span>
 	</p>
 	{#each others as one (one)}
 		<a href={pathOf(lesson.slug, one)} hreflang={one} lang={one} title={WORDS[one].other}>

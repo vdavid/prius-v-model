@@ -82,10 +82,12 @@
 		// What's named here has to have come first.
 		if (!stage || phase !== 'here') return;
 		stage.show(shot.layers);
-		stage.without(...(shot.without ?? []));
+		const { car } = stage;
+		const { off } = shot;
+		car?.setOff(off ? car.names().filter((name) => off.test(name)) : []);
 		stage.through(!!shot.through);
 		stage.cut(shot.cut);
-		stage.car?.mark(shot.mark);
+		car?.mark(shot.mark);
 	});
 	$effect(() => {
 		const { move } = model;
