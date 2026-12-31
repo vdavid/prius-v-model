@@ -76,10 +76,10 @@ async function course(page, name) {
 		const guess = page.locator('[data-guess] button');
 		await page.waitForSelector('[data-guess], [data-next]');
 		if (await guess.count()) {
-			const before = await page.locator('main ol > li').count();
+			// All of it is there from the start. A page that ends at a question looks empty.
+			if ((await page.locator('main ol > li').count()) < 5)
+				problems.push(`${path}: it ends at the guess`);
 			await guess.first().click();
-			if ((await page.locator('main ol > li').count()) <= before)
-				problems.push(`${path}: nothing opens after the guess`);
 		}
 		// What's in 3D loads once it comes near, so it goes to whatever still waits.
 		await page.waitForFunction(

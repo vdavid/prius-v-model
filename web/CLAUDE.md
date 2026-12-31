@@ -138,7 +138,7 @@ Lessons are data, and `pages/Lesson.svelte` plays them. **What makes a good one 
 3. **In docs/course.md, that lesson has to be marked `ready`**, or `pnpm test` fails. If its mark was `fix` or `missing`, look first whether the model can show it now, and correct the unit's gaps.
 4. `pnpm vitest run src/course`, `pnpm build && pnpm smoke course`, and look at `.shots/{laptop,phone}-course-<slug>.jpg`.
 
-**Steps** (`types.ts`), in this order: `remember`, `predict`, `turn`, `rule`, `break`, `check`, `sure`, `keep`. Leave out what doesn't fit, but keep `predict` and `sure`: all after the guess stays shut until one has guessed. `name` gives a step another heading ("Follow it" where nothing turns).
+**Steps** (`types.ts`), in this order: `remember`, `predict`, `turn`, `rule`, `break`, `check`, `sure`, `keep`. Leave out what doesn't fit, but keep `predict` and `sure`: the guess comes before the reveal, but nothing is ever hidden behind it, since visitors took such a page for an empty one. `name` gives a step another heading ("Follow it" where nothing turns).
 
 **What a step can hold**, in any number and order:
 

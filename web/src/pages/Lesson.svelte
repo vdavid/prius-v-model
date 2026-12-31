@@ -4,7 +4,6 @@
 	import Head from '../course/Head.svelte';
 	import { addressAt } from '../course/lessons';
 	import Rich from '../course/Rich.svelte';
-	import type { Step } from '../course/types';
 	import { STEP, WORDS } from '../course/words';
 	import { route } from '../route.svelte';
 
@@ -13,11 +12,6 @@
 	const words = WORDS[lang];
 	const loading = told.load!();
 	let guess = $state<number>();
-	/** Up to the guess, and all of them once there is one. */
-	function open(steps: Step[]) {
-		const gate = steps.findIndex(({ blocks }) => blocks.some((one) => 'guess' in one));
-		return guess === undefined && gate >= 0 ? steps.slice(0, gate + 1) : steps;
-	}
 </script>
 
 <main class="page">
@@ -28,7 +22,7 @@
 	{:then { default: { goal, steps } }}
 		<p class="lead">{words.minutes(lesson.minutes)} <Rich text={goal} /></p>
 		<ol>
-			{#each open(steps) as step (step.id)}
+			{#each steps as step (step.id)}
 				<li>
 					<h2>{step.name ?? STEP[lang][step.id]}</h2>
 					<Blocks blocks={step.blocks} {lang} {guess} onguess={(which) => (guess = which)} />

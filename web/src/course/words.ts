@@ -33,7 +33,7 @@ const EN = {
 	show: 'Show the answer',
 	hide: 'Hide the answer',
 	first:
-		'Pick one. A guess that you’ve made is what makes the answer stick, so the rest opens after it.',
+		'Pick one before you read on: an answer sticks better once you’ve guessed. In a hurry? Scroll on, it’s all below.',
 	play: 'Play',
 	pause: 'Pause',
 	loading: 'Loading the parts',
@@ -55,7 +55,7 @@ export const WORDS: Record<Lang, typeof EN> = {
 		show: 'Mutasd a választ',
 		hide: 'Rejtsd el a választ',
 		first:
-			'Válassz egyet! Attól marad meg a válasz, hogy előbb tippeltél, ezért a többi csak utána nyílik ki.',
+			'Válassz egyet, mielőtt továbbolvasol: ha előbb tippelsz, jobban megmarad. Sietsz? Görgess tovább, lent minden ott van.',
 		play: 'Indítás',
 		pause: 'Megállítás',
 		loading: 'Töltöm az alkatrészeket',
