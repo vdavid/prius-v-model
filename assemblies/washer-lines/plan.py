@@ -18,25 +18,26 @@ class Run:
 
 FRONT, REAR = (-588, 350, 1870), (-632, 345, 1875)  # below the pumps' pipes, which look down
 HOOD_LOW, HOOD_HIGH = (-668, 900, 1345), (-640, 992, 1372)  # below and above the right hinge
-NOZZLE = 380  # both, from the car's middle
+NOZZLE = 366  # both, from the car's middle: +- 6, off a photo of this car's open hood, by nozzle.py
 GATE_LOW, GATE_HIGH = (-430, 1492, -1788), (-430, 1468, -1850)  # over the tailgate's right hinge
 
 WIRES = {
     'front': [
-        Run('washer-hose-front-1', 4.8, [FRONT, (-600, 344, 1838), (-616, 430, 1812), (-668, 640, 1790)]),
-        Run('washer-hose-front-2', 3.5, [(-668, 690, 1786), (-668, 800, 1600), HOOD_LOW]),
+        Run('washer-hose-front-1', 4.8, [FRONT, (-600, 344, 1838), (-616, 430, 1812), (-655, 640, 1788)]),
+        Run('washer-hose-front-2', 3.5, [(-655, 690, 1784), (-668, 800, 1600), HOOD_LOW]),
         # Under the hood's felt and back, by the photo and by how long the piece is.
         Run('washer-hose-front-3', 3.5, [HOOD_HIGH, (-590, 996, 1425), (-600, 962, 1560), (-590, 935, 1636), (-500, 938, 1640), (-505, 1000, 1500), (-500, 1022, 1452)]),
-        Run('washer-hose-front-4', 3.5, [(-478, 1024, 1452), (-430, 1032, 1470), (-391, 1034, 1476), (-340, 1034, 1484), (-222, 1026, 1476)]),
+        # From here on in the hollow between the hood's two sheets, whose lower one leaves 24 mm, and 12 over the nozzles.
+        Run('washer-hose-front-4', 3.5, [(-478, 1024, 1452), (-440, 1026, 1485), (-391, 1027, 1500), (-340, 1028, 1503), (-222, 1027, 1505)]),
     ],
     'front 5': [  # one key each, so that they keep clear of each other
-        Run('washer-hose-front-5', 3.5, [(-196, 1016, 1470), (-168, 1016, 1468), (-150, 1018, 1456), (-168, 1020, 1444), (-290, 1020, 1444), (-350, 1022, 1444), (-NOZZLE, 1026, 1452)]),
+        Run('washer-hose-front-5', 3.5, [(-196, 1021, 1500), (-168, 1021, 1498), (-150, 1022, 1486), (-168, 1024, 1474), (-290, 1028, 1466), (-328, 1037, 1460), (-NOZZLE + 21, 1038, 1460)]),
     ],
     'front 6': [  # one key each, so that they keep clear of each other
-        Run('washer-hose-front-6', 3.5, [(-196, 1030, 1480), (0, 1030, 1485), (250, 1026, 1472), (340, 1034, 1480), (395, 1034, 1476), (430, 1032, 1470), (590, 1012, 1440)]),
+        Run('washer-hose-front-6', 3.5, [(-196, 1030, 1512), (0, 1029, 1510), (250, 1026, 1500), (340, 1027, 1502), (395, 1026, 1500), (430, 1024, 1490), (590, 1012, 1440)]),
     ],
     'front 7': [  # one key each, so that they keep clear of each other
-        Run('washer-hose-front-7', 3.5, [(600, 1010, 1430), (520, 1022, 1452), (NOZZLE, 1026, 1452)]),
+        Run('washer-hose-front-7', 3.5, [(600, 1010, 1430), (520, 1022, 1452), (430, 1032, 1456), (NOZZLE + 21, 1038, 1460)]),
     ],
     'rear': [
         Run('washer-hose-rear-1', 4.8, [REAR, (-648, 340, 1838), (-668, 430, 1800), (-690, 600, 1780)]),

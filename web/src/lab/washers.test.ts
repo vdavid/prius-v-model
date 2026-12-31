@@ -118,6 +118,7 @@ test('an empty tank gives nothing', () => {
 	expect(one.mouths).toEqual([]);
 });
 
-test('the rear nozzle’s way is free in the model', () => {
-	expect(pack.jets['washer-nozzle-rear'].blocked).toBeUndefined();
+test('all three nozzles’ ways are free in the model', () => {
+	for (const [name, { blocked }] of Object.entries(pack.jets))
+		expect(blocked, name).toBeUndefined();
 });

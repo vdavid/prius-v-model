@@ -115,27 +115,44 @@ def valve():
     return D.has(g, 'molding', 'ribs'), middle
 
 
+AIM = size(17, 'guessed', "how many degrees up the front jets leave. A photo of this car shows the heads' direction within 8 degrees. Lower, more than a fifth of a fan hits the resting wipers, and higher, more of the passenger's lands above that wiper's reach. Toyota has the nozzle for 2 degrees more and 2 less")
+
+
 def nozzle(name):
-    """A front nozzle: it hangs below the hood's rear edge, and sprays a fan of drops through a flat slit."""
+    """
+    A front nozzle, by a photo of this car's open hood and the drawing's side view: a plate below the hood's inner sheet, a flat head that reaches out
+    from it to the rear, right below the hood's edge, and a pipe that goes up through the sheet to the hose. Its slot makes a fan.
+    """
     g = Geo()
     end, way = LINE[name][-1], ways(name)[1]
-    out = V((0, 0.36, -0.93)).normalized()
-    side = V((1, 0, 0))
-    here = bay.axes(side, out.cross(side), out, end + way * 15 + out * 2)  # the hose comes in from the side
-    up = 1 if (here.to_3x3() @ V((0, 1, 0))).y > 0 else -1
-    body = pillow(Geo(), 'plastic-black', here, fillet([(-13, -5.5), (13, -5.5), (13, 5.5), (-13, 5.5)], 3, 3), -8, 12, 2, 1.5)
-    nose = pillow(Geo(), 'plastic-black', here, fillet([(-8, -4), (8, -4), (8, 4), (-8, 4)], 2, 2), 11, 17, 1.6)
-    line = [end - way * 11, end - way * 4, end + way * 2, here @ V((0, 0, 1))]
-    INSIDE[tuple(round(v, 2) for v in end)] = [*spline(line, 3), here @ V((0, 0, 14)), here @ V((0, 0, 24))]
-    room = pillow(Geo(), 'plastic-black', here, rect(-4, 4, -2, 2, 1, 2), -4, 12, 0.5, 0.5)
-    slit = pillow(Geo(), 'plastic-black', here, rect(-5.5, 5.5, -0.8, 0.8, 0.3, 1), 11, 19, 0.1)
-    carve(g, 'plastic-black', [body, nose, rod(line, PIPE['thin'][0], 3, 16)], [rod(line, PIPE['thin'][1], 3, 12, 0.6), room, slit])
-    # Two springy legs that snap into the hood's edge. They break when one pulls it out: the catalog says that it isn't used twice.
-    for x in (-9, 9):
+    up, out = math.sin(math.radians(AIM)), -math.cos(math.radians(AIM))
+    out, side = V((0, up, out)), V((1, 0, 0))
+    seat = V(((end + way * 21).x, 1030.4, 1460))  # on the sheet's lower side
+    here = bay.axes(side, out.cross(side), out, seat + V((math.copysign(8, -seat.x), -5.6, 1)))  # both photos of a head show it nearer to the car's middle than its plate
+    flat = bay.axes(side, V((0, 0.13, -0.99)).normalized(), side.cross(V((0, 0.13, -0.99))).normalized(), seat)
+    high = 1 if flat.to_3x3().col[2].y > 0 else -1
+    plate = pillow(Geo(), 'plastic-black', flat, fillet([(-14, -8), (14, -8), (14, 7), (-14, 7)], 2, 3), *sorted((-0.3 * high, -3 * high)), 0.6, 0.6)
+    head = pillow(Geo(), 'plastic-black', here, fillet([(-8.5, -3.6), (8.5, -3.6), (8.5, 3.6), (-8.5, 3.6)], 1.2, 3), -8, 20, 0.8, 1.2)
+    top = here @ V((0, 0, -1))
+    line = [end - way * 11, end - way * 4, end + way * 4, V((seat.x, end.y, seat.z)) - way * 4, V((seat.x, end.y - 3.5, seat.z)), top.lerp(V((seat.x, end.y, seat.z)), 0.3), top]
+    INSIDE[tuple(round(v, 2) for v in end)] = [*spline(line, 3), here @ V((0, 0, 18)), here @ V((0, 0, 28))]
+    room = pillow(Geo(), 'plastic-black', here, rect(-6, 6, -2, 2, 1, 2), -4, 15, 0.5, 0.5)
+    # A sunk window in the head's front, and the slot itself: 1.5 mm² is what makes a jet of what such a pump gives.
+    window = pillow(Geo(), 'plastic-black', here, rect(-5.5, 5.5, -1.7, 1.7, 0.4, 2), 18.4, 21, 0.1)
+    slit = pillow(Geo(), 'plastic-black', here, rect(-1.5, 1.5, -0.25, 0.25, 0.1, 1), 14, 19, 0.05)
+    carve(g, 'plastic-black', [plate, head, rod(line, PIPE['thin'][0], 3, 16)], [rod(line, PIPE['thin'][1], 3, 12, 0.6), room, window, slit])
+    # Two springy legs that snap into the sheet. They break when one pulls it out: the catalog says that it isn't used twice.
+    for x in (-10.5, 10.5):
         leg = Geo()
-        slab(leg, 'plastic-black', fillet([(-2.4, 0), (2.4, 0), (2.4, 9), (0, 11.4), (-2.4, 9)], [0, 0, 1, 1, 1], 2), 1.6, Matrix.Identity(4), (), 0.2)
-        g.put(leg, here @ Matrix.Translation((x, up * 5.2, 2)) @ (Matrix.Identity(4) if up > 0 else Matrix.Rotation(math.pi, 4, 'Z')))
+        slab(leg, 'plastic-black', fillet([(-1.8, -0.5), (1.8, -0.5), (1.8, 4), (0, 6), (-1.8, 4)], [0, 0, 1, 1, 1], 2), 1.4, Matrix.Identity(4), (), 0.2)
+        g.put(leg, seat_up(flat, high) @ Matrix.Translation((x, 0, 0)))
     return D.has(g, 'molding', 'clips')
+
+
+def seat_up(flat, high):
+    """The seat's frame with y away from the plate, into the hood."""
+    x, y, z = flat.to_3x3().col
+    return bay.axes(x, z * high, x.cross(z * high), flat.translation)
 
 
 def rear_nozzle():
@@ -199,7 +216,7 @@ def rubber_ring(name, s, wide, folds=1):
     return D.has(g, 'molding'), p
 
 
-SENSOR = size(((93, 1393.6, 640), (-0.145, -0.901, -0.408)), 'guessed', "the rain sensor: on the glass beside the camera's cover, behind the mirror, where the wipers sweep. The place is ours")
+SENSOR = size(((-95, 1393.6, 640), (0.145, -0.901, -0.408)), 'guessed', "the rain sensor: on the glass beside the camera's cover, where the wipers sweep. The windshield's black field reaches out to the car's right there in a photo of this car, and that fits a sensor (assemblies/glass). ± 20")
 
 
 def rain_sensor():
@@ -255,7 +272,7 @@ def build():
     for name, one in (('washer-nozzle-right', 'front-5'), ('washer-nozzle-left', 'front-7')):
         part(name, hood, LINE[one][-1], nozzle(one), out=[0, -0.05, -0.06])
     part('washer-nozzle-rear', gate, LINE['rear-7'][-1], rear_nozzle(), out=[0, -0.06, 0])
-    clips = [('hood-1', 'front-4', 0.15, (0, 1, 0), 1), ('hood-2', 'front-6', 0.1, (0, 1, 0), 1), ('hood-3', 'front-6', 0.8, (0, 1, 0), 1), ('hood-4', 'front-6', 0.45, (0, 1, 0), 2), ('hood-5', 'front-4', 0.6, (0, 1, 0), 1), ('hood-6', 'front-3', 0.55, (0, 1, 0), 0),
+    clips = [('hood-1', 'front-4', 0.15, (0, 1, 0), 1), ('hood-2', 'front-6', 0.1, (0, 1, 0), 1), ('hood-3', 'front-6', 0.8, (0, 1, 0), 1), ('hood-4', 'front-6', 0.45, (0, 1, 0), 2), ('hood-5', 'front-4', 0.6, (0, 1, 0), 1), ('hood-6', 'front-3', 0.1, (0, 1, 0), 0),
              ('cowl', 'rear-2', 0.8, (-1, 0, 0), 1), ('pillar-1', 'rear-5', 0.62, (-1, 0, 0), 2), ('pillar-2', 'rear-5', 0.86, (0, 1, 0), 1), ('gate-1', 'rear-6', 0.45, (0, -1, 0), 1), ('gate-2', 'rear-6', 0.72, (0, -1, 0), 1)]  # fmt: skip
     for name, one, share, look, tongues in clips:
         g, p = holder(one, share, look, tongues)

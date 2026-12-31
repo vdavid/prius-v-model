@@ -5,6 +5,7 @@ outlines, and places come from assemblies/body/shape.py. Run by blender/make.sh.
 Places are [left, up, front] in mm from the ground midway between the axles. What moves with a door or the tailgate hangs on an empty
 node here, which joins.json puts on the body's.
 """
+import json
 import math
 import os
 import sys
@@ -24,6 +25,50 @@ WIPER = size((-12, 1118, 13.0), 'measured', 'hole for the rear wiper’s shaft: 
 THICK = size(4.0, 'guessed', 'side panes: 3.5 to 4 mm is usual')
 # Glue and rubber around the glass.
 MEANT = [('rear-window', 'rear-wiper-grommet'), ('rear-window', 'rear-window-glue'), ('rear-window-glue', 'tailgate-'), ('windshield', 'windshield-molding'), ('windshield-molding', 'roof'), ('windshield-molding', 'side-panel'), ('windshield-molding', 'body-shell'), ('windshield-molding', 'front-fender'), ('windshield-molding', 'cowl-'), ('windshield-molding', 'dash-pad'), ('windshield-molding', 'pillar-front'), ('windshield-molding', 'headlining')]
+
+
+with open(os.path.join(FOLDER, 'rear-print.json')) as file:
+    PRINT = json.load(file)
+CAMERA = size({'field': [[-121, 548], [-121, 660], [-115, 682], [-101, 688], [-76, 696], [-60, 716], [-24, 728], [33, 726], [40, 712], [31, 660], [31, 548]], 'window': [[-28, 668], [-4, 668], [16, 714], [-46, 714]]}, 'measured', 'the windshield’s black field around the camera, and the clear window in it: ± 15, where the rays of two photos of this car meet. How far up it goes isn’t seen')
+
+
+def heater(geo, clear, both):
+    """
+    The rear window's twelve printed wires, a bar at each end of them under the black print, and the thin line across them on the car's right.
+    The lowest wire goes over the hump that the wiper's shaft needs, and the one above ends in it, as a photo of a bare tailgate shows.
+    """
+    skin = Both(gate)
+
+    def ribbon(line, wide, mat='wire-brown', lift=-3.75, closed=0.12):
+        line = even(np.array(line, float), 12)
+        way = np.gradient(line, axis=0)
+        way /= np.linalg.norm(way, axis=1, keepdims=True)
+        aside = np.stack([-way[:, 1], way[:, 0]], 1) * wide / 2
+        rows = [skin(line + aside * k, h)[0] for k, h in ((-1, lift), (1, lift), (1, lift - closed), (-1, lift - closed))]
+        loft(geo, mat, [[car(row[i]) for row in rows] for i in range(len(line))])
+
+    # The clear field's side: its widest part, from its upper corner to its lower one.
+    side = clear[(clear[:, 0] > 300)]
+    side = side[np.argsort(side[:, 1])]
+    top, low = PRINT['wires'][0], PRINT['wires'][-1]
+    ends = lambda v: np.interp(v, side[:, 1], side[:, 0]) + 14
+    arch = np.array(PRINT['arch'])
+    hump = (arch[:, 0] - arch[::-1, 0]) / 2, (arch[:, 1] + arch[::-1, 1]) / 2
+    hump = np.stack(hump, 1)[::-1]
+    for k, v in enumerate(PRINT['wires']):
+        if k == 11:
+            right = hump[hump[:, 0] > 0][np.argsort(hump[hump[:, 0] > 0][:, 0])]
+            half = np.vstack([[[0, hump[:, 1].max()]], right, [[right[-1, 0] + 25, low], [ends(low), low]]])
+            ribbon(np.vstack([half[::-1] * [-1, 1], half[1:]]), 0.9)
+        elif k == 10:
+            for sign in (-1, 1):
+                ribbon(np.array([[ends(v), v], [np.interp(v, hump[hump[:, 0] > 0][:, 1][np.argsort(hump[hump[:, 0] > 0][:, 1])], hump[hump[:, 0] > 0][:, 0][np.argsort(hump[hump[:, 0] > 0][:, 1])]), v]]) * [sign, 1], 0.9)
+        else:
+            ribbon([[-ends(v), v], [ends(v), v]], 0.9)
+    for sign in (-1, 1):
+        # Under the print from outside, and over it from inside.
+        ribbon([[sign * (ends(v) + 2), v] for v in np.linspace(low, top, 20)], 9, lift=-4.3)
+    ribbon(PRINT['across'], 0.5)
 
 
 class Drum:
@@ -117,10 +162,12 @@ def build():
     root = {'left': 'glass', 'right': 'glass-right'}
     geo = Geo()
     sheet_of(geo, glass, 'glass-clear', windshield(), 4.8, -1, gap=6, mirror=True, corner=30)
-    # Its black print, on the inside: a band all around, deeper around the camera.
-    line = windshield()
-    hole = np.array([[0, 640], [170, 640], [215, 560], [500, 548], [556, 590], [580, 660], [628, 1090], [622, 1150], [584, 1186], [0, 1262]], float)
-    panel(geo, glass, 'plastic-black', print_band(line, hole), gap=8, edge=0.3, flange=0.2, lift=-6.2, mirror=True, grid=30, corner=20)
+    # Its black print, on the inside: a band all around, and a field around the camera with a clear window for it, off two photos of this car.
+    side_ = np.array([[215, 560], [500, 548], [556, 590], [580, 660], [628, 1090], [622, 1150], [584, 1186], [0, 1262]], float)
+    clear = np.vstack([side_, side_[::-1][1:] * [-1, 1], CAMERA['field']])
+    line = even(rounded(windshield(), 30, axis=0.0), 14)
+    line[[0, -1], 0] = 0
+    panel(geo, Both(glass), 'plastic-black', np.vstack([line, line[::-1][1:-1] * [-1, 1]]), holes=[clear, CAMERA['window']], gap=8, edge=0.3, flange=0.2, lift=-6.2, grid=30, corner=6)
     node('windshield', 'glass', car([0, 1240, 940]), geo)
 
     # The rubber around it, from under the glass to under roof and pillars. It hides the bead of glue that holds the glass, and keeps rain out.
@@ -148,8 +195,9 @@ def build():
     p, _, a, b = Both(gate)(np.array([WIPER[:2]]))
     hole_of = lambda r: np.array(WIPER[:2]) + np.stack([r / np.linalg.norm(a[0]) * np.cos(t), r / np.linalg.norm(b[0]) * np.sin(t)], 1)
     sheet_of(geo, Both(gate), 'glass-tinted', both(line), 3.5, 0, holes=[hole_of(WIPER[2] + 6.4)], gap=9, corner=0, step=3)
-    hole = np.array([[0, 1398], [380, 1394], [470, 1330], [520, 1230], [470, 1150], [330, 1118], [114, 1113], [62, 1150], [0, 1157]], float)
-    panel(geo, Both(gate), 'plastic-black', both(line), holes=[both(hole), hole_of(WIPER[2] + 6)], gap=8, edge=0.3, flange=0.2, lift=-4.6, grid=30, corner=0)
+    clear = np.array(PRINT['clear'])
+    panel(geo, Both(gate), 'plastic-black', both(line), holes=[both(clear), hole_of(WIPER[2] + 6)], gap=0.6, edge=0.3, flange=0.2, lift=-3.7, grid=30, corner=0, step=5)
+    heater(geo, clear, both)
     node('rear-window', 'glass-on-tailgate', car([0, 1260, -2080]), geo)
     # The glue that holds it on the tailgate's frame, and keeps rain out.
     line = even(rounded(rear_glass(), 24, axis=0.0), 14)

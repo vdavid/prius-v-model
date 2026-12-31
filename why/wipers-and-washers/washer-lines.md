@@ -24,6 +24,7 @@ It lets fluid through only under the pump's pressure. So the hoses stay full, an
 A flat slit makes a fan of drops that wets the whole width at once. (likely)
 
 - **Three kinds, two degrees apart**: Toyota picks the one that hits the right place on each car, instead of a screw to adjust them. (likely: catalog-drawings; missing)
+- **Its head reaches out below the hood's edge**: so it stays out of sight, and nothing stands between it and the glass. (likely: this-car-bay-photo; in the model)
 - **Legs that snap in, once**: the catalog marks it as not to be used again. (known: catalog-drawings; in the model)
 
 ## `washer-nozzle-rear`

@@ -2729,6 +2729,22 @@
 	},
 	{
 		"pair": [
+			"washer-nozzle-",
+			"hood$"
+		],
+		"most": 1.5,
+		"why": "The nozzle's plate lies on the hood's inner sheet, and its two legs snap in through it"
+	},
+	{
+		"pair": [
+			"hood-hinge",
+			"hood$"
+		],
+		"most": 2,
+		"why": "The hinge's arm is bolted to the hood's inner sheet, which rises to the hood's edge right there"
+	},
+	{
+		"pair": [
 			"washer-nozzle-rear$",
 			"spoiler$"
 		],

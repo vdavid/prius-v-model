@@ -189,11 +189,41 @@ def fixed(lid):
     side_pair('front-pane-frame', car([770, 1050, 950]), geo)
 
 
+# Along the hood from its middle, how far from its rear edge, and how high: photos of this car's open hood have both nozzles in a shallow field there.
+NOZZLE_FIELD = size((366, 46, 16), 'measured', "where the washers' nozzles sit in the hood's inner sheet: how far from the middle (± 5, off a photo of this car), and by eye how wide the field is, and how deep below the paint")
+
+
+def hood_inside(geo, line):
+    """The hood's pressed inner sheet: it starts in the outer one's hem, drops to 28 mm below the paint, has a shallower field for each washer nozzle, and a ledge on the cowl's rubber."""
+    edge = sk.even(line, 4, True)
+    edge = hood(edge[edge[:, 0] > 0.5])[0]
+    rear = L['hood-rear'][np.argsort(L['hood-rear'][:, 0])]
+
+    def deep(uv):
+        p = hood(uv)[0]
+        far = np.concatenate([np.sqrt(((part[:, None] - edge[None]) ** 2).sum(2).min(1)) for part in np.array_split(p, max(1, len(p) // 400))])
+        step = lambda t: (lambda t: t * t * (3 - 2 * t))(np.clip(t, 0, 1))
+        whole = 28 - 3.9
+        behind = np.interp(p[:, 0], rear[:, 0], rear[:, 2]) - p[:, 2]
+        field = step((NOZZLE_FIELD[1] - np.abs(p[:, 0] - NOZZLE_FIELD[0])) / 24) * step((56 + behind) / 14)
+        # A ledge presses on the cowl's rubber (`seal` in assemblies/spark-plug-area/build.py), and keeps rain off the engine. It leaves out the nozzles, which are right above ours.
+        t = p[:, 0] / 600
+        rubber = 1481 - 86 * t**2 - 25 * t**4
+        ledge = step((p[:, 2] - rubber + 14) / 10) * step((rubber + 24 - p[:, 2]) / 10) * step((np.abs(p[:, 0] - NOZZLE_FIELD[0]) - 24) / 14) * step((615 - p[:, 0]) / 20)
+        near = step((far - 8) / 15)
+        base = (whole - (28 - NOZZLE_FIELD[2]) * field) * near
+        return base + near * ledge * np.clip(p[:, 1] - 3.9 - (1004 - 7 * t**4) - base, 0, 30)
+
+    holes = [ellipse(hood.onto(np.array([[NOZZLE_FIELD[0], 1030, np.interp(NOZZLE_FIELD[0], rear[:, 0], rear[:, 2]) + 31]]))[0], 9, 6)]
+    panel(geo, hood, PAINT, line, holes=holes, gap=GAP + 6, edge=0.4, flange=0.3, lift=-3.9, mirror=True, grid=12, thick=0.8, bump=sk.press(hood, deep))
+
+
 def lids():
     geo = Geo()
     line = hood_line()
-    panel(geo, hood, PAINT, line, gap=GAP, mirror=True, grid=15)
-    tray(geo, hood, line, 28, 34, mirror=True)
+    # Folded flat around the inner sheet, so its edge is only as thick as three sheets: the washers' jets come out right below it.
+    panel(geo, hood, PAINT, line, gap=GAP, mirror=True, grid=15, edge=1.2, flange=1.6, hem={'wide': 13, 'long': 0, 'slots': []})
+    hood_inside(geo, line)
     p = car(HINGE['hood'])
     node('hood', 'body', p)
     node('look-hood', 'hood', p, geo)

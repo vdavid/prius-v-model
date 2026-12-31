@@ -38,4 +38,4 @@ A gas spring that carries the lid's weight, and holds it up. Oil in it slows the
 - `tailgate-garnish-top`, `tailgate-garnish-side`: they cover the painted ring around the window from inside. (likely)
 - `tailgate-lining-clip`: holds the lining, and lets go undamaged when it's pulled. (likely)
 - `tailgate-garnish`: the bar over the plate. It hides the opener and shades the plate's lamps. (likely)
-- `rear-window`: view to the rear. Its thin printed wires dry it from inside. (likely)
+- `rear-window`: view to the rear. Its twelve thin printed wires dry it from inside. The black print around it hides the glue and keeps the sun off it. (likely)

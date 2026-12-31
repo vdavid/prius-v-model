@@ -4,6 +4,9 @@ Windshield, rear window, door windows, and the four fixed panes at the sides. `b
 
 - **`glass-on-front-door-left`** and the like are empty nodes at the body's pivots, and `assemblies/body/joins.json` hangs them on its doors and tailgate.
 - **The door windows are pieces of a drum**: the nearest one to the skin that also stays 14 mm or more inside the door on its way down (`Drum`). They slide down in their own curve. `mount-…` turns so that its x is the drum's axis, and positive angles lower the pane.
-- **Guessed**: thickness, how far each window opens, the black print's inner edge, and how much windshield and rear window are arched in their middle (± 15 mm).
+- **The rear window's print and its twelve wires** are read off a photo of a bare tailgate, lit from behind: `fit.py` writes `rear-print.json`. ± 6 mm to the glass's edge. The print has a sharp edge and no dots. By eye: the bars at the wires' ends, which hide behind the print, and the wires' width.
+- **The broad black band below the spoiler in photos is the spoiler's mirror image, and no print**: it runs on over the paint, shows the stop lamp a second time, and lies within 35 px of 4,080 of where our spoiler would be mirrored. The renderers mirror only the surroundings, never the car in itself, so ours lacks it. Don't paint one.
+- **The windshield's field around the camera** has a clear window for it, off two photos of this car, ± 15.
+- **Guessed**: thickness, how far each window opens, the inner edge of the windshield's and the quarter windows' print, and how much windshield and rear window are arched in their middle (± 15 mm).
 - **`windshield-molding`** is the rubber around the windshield, with the glue in one piece.
 - Outlines are as sure as the body's. The windshield's lower edge is ± 10 mm, off photos of the cowl.

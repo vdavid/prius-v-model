@@ -221,7 +221,7 @@ export default {
 				'So that each button brings water only to its own window. That’s one of the two usual ways. Many other cars have a single pump that can turn both ways, and valves that pick the hose. We’re sure about this, because a big maker of pumps sells both kinds.',
 			sure: 'How sure are we?',
 			sureText:
-				'Shops say that pumps like the rear one move about 2 liters a minute, so we count with that for both. We guessed the pump’s pressure, how wide the hoses and the nozzles are inside, and how far a jet fans out. The valve is in Toyota’s drawings, and that it holds the water back is likely. The nozzles’ aim is our guess too: about half of the passenger’s jet lands beyond that wiper’s reach.',
+				'Shops say that pumps like the rear one move about 2 liters a minute, so we count with that for both. We guessed the pump’s pressure, how wide the hoses and the nozzles are inside, and how far a jet fans out. The valve is in Toyota’s drawings, and that it holds the water back is likely. The nozzles’ aim is our guess too: about a third of the passenger’s jet lands beyond that wiper’s reach.',
 			tank: 'Toyota’s Japanese manual is quoted with 4.5 liters for this tank, so ours is too small.',
 			blocked: (mm: number) =>
 				`In our model, the hood’s rear edge is in the way of the front jets, ${mm} mm from the nozzles. That’s our mistake. Here the water goes through it.`

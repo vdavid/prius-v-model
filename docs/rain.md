@@ -54,11 +54,9 @@ Stands nowhere.
 
 **Stays dry**: the cabin air's inlet.
 
-**Gets into above the engine** in 1 way:
+**Stays dry**: above the engine.
 
-- through a gap of about 2.5 mm between `hood-seal` and `hood`, at (-397, 996, 1448)
-
-**Runs out below** at 10 places: (-317, 801, 1312), 808 × 350 mm; (563, 801, 1253), 318 × 388 mm; (432, 801, 1128), 490 × 138 mm; (-695, 801, 1245), 5 × 220 mm; (27, 801, 1108), 290 × 23 mm; (-564, 801, 1082), 228 × 45 mm
+**Runs out below** at 18 places: (581, 801, 1251), 283 × 383 mm; (-559, 801, 1303), 323 × 333 mm; (432, 801, 1128), 490 × 138 mm; (-695, 801, 1245), 5 × 220 mm; (27, 801, 1108), 290 × 23 mm; (-564, 801, 1082), 228 × 45 mm
 
 - The tray's two ends (it has to run off sideways, since the engine is in front and the cabin behind): water runs out there
 
@@ -68,7 +66,7 @@ Stands nowhere.
 
 **Stands in 3 places**, the biggest first. Water leaves such a place only over its rim, so the real one is either drained at its lowest place, or not as deep:
 
-- 620 ml, up to 36 mm deep. Lowest at (517, 1386, -1873), on `tailgate-inner-frame` and `rear-window-glue`. Spills at (148, 1422, -1882)
+- 627 ml, up to 87 mm deep. Lowest at (583, 1335, -1945), on `rear-window-glue` and `tailgate-inner-frame`. Spills at (535, 1422, -1897)
 - 108 ml, up to 27 mm deep. Lowest at (439, 759, -2119), on `tailgate-lining` and `tailgate-inner-frame`. Spills at (250, 786, -2119)
 - 97 ml, up to 27 mm deep. Lowest at (-437, 759, -2119), on `tailgate-lining` and `tailgate-inner-frame`. Spills at (-248, 786, -2119)
 
@@ -97,7 +95,7 @@ Stands nowhere.
 **Stands in 14 places**, the biggest first. Water leaves such a place only over its rim, so the real one is either drained at its lowest place, or not as deep:
 
 - 4.9 l, up to 16 mm deep. Lowest at (691, 264, 7), on `body-shell`. Spills at (691, 280, -73)
-- 490 ml, up to 32 mm deep. Lowest at (523, 1392, -1873), on `tailgate-inner-frame` and `rear-window-glue`. Spills at (499, 1424, -1913)
+- 494 ml, up to 32 mm deep. Lowest at (-525, 1392, -1873), on `tailgate-inner-frame` and `rear-window-glue`. Spills at (-501, 1424, -1913)
 - 208 ml, up to 24 mm deep. Lowest at (-789, 320, 783), on `front-door-inner-frame-right` and `front-door-seal-right`. Spills at (-805, 344, 855)
 - 49 ml, up to 40 mm deep. Lowest at (555, 672, -2185), on `tailgate-inner-frame` and `tailgate`. Spills at (531, 712, -2193)
 - 49 ml, up to 40 mm deep. Lowest at (-557, 672, -2185), on `tailgate` and `tailgate-inner-frame`. Spills at (-533, 712, -2193)

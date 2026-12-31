@@ -8,6 +8,7 @@ Outer panels, bumpers, grille, moldings, handles, spoiler, emblems, and blank pl
 - **What moves**: doors, their handles and windows, hood and its rod, tailgate, fuel lid. The mirrors on the front doors are in [door-mirrors](../door-mirrors/CLAUDE.md). `blender/sweep.py -- body` opens each in 12 steps and finds what it cuts through. `node blender/cross.mjs --only body,doors --pose '{"front-door-turn": 25}'` does it with the insides.
 - **What sits on a door or lid hangs on it** (`hang` in `blender/hangs.py`, and a line in `joins.json`). The trunk's lamp and the plate lamps' sockets hung on the body, and the opening tailgate ran into them.
 - **The gas struts lean in by 46 mm** toward their upper ball, and have a joint for it, `tailgate-strut-lean`. A photo says 27 ± 30. They clear shell, side panel, and lamps all the way.
+- **The hood's inner sheet starts in the outer one's hem** (`hood_inside`), so its edge is 4 mm thick, as in photos. It has a shallow field for each washer nozzle, and a ledge on the cowl's rubber that keeps rain off the engine.
 - **The hood opens to 66 degrees**, on a rod of 591 mm: measured in photos of this car's bay.
 - **A door's edge clears its neighbor only when the hinge is 12 to 20 mm inside the skin.** Deeper in, the edge moves to the front before it moves in.
 - **The doors' and the tailgate's skins fold back around the inner frame**, with slots at the bottom for the rain (`hem` of `panel`).

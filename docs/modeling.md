@@ -12,7 +12,7 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 2. **Where you leave the inside out, write down what holds each visible piece**, in the assembly's `CLAUDE.md`. "Nothing yet" is an answer, and a gap to list.
 3. **A shell hides mistakes.** The door mirrors were housing, foot, glass, and a light pushed through a slot. The light sat wrong, the whole mirror stood 50 mm too far out, and both checks were green, since an exception said that the housing had no opening for the light. An exception like that is a sign that a neighbor lacks a piece.
 4. **`node blender/gaps.mjs`** lists what touches nothing and what stands in a neighbor without an opening, with the drawing for each. `parts check` shows how many, and [redo.md](redo.md) has all.
-5. **On black paint, a line may be only what it mirrors.** Look at the same part in another color before you draw a seam.
+5. **On black paint and on glass, a line may be only what it mirrors.** Look at the same part in another color before you draw a seam. A print stays in its place on the glass from photo to photo, and a mirror image moves.
 
 ## The shortest path
 

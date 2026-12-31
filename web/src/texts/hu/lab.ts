@@ -215,7 +215,7 @@ const lab: Texts['lab'] = {
 				'Így mindkét gomb csak a saját ablakára visz vizet. Ez az egyik szokásos megoldás. Sok más autóban egyetlen pumpa van, ami mindkét irányba tud forogni, és szelepek döntik el, melyik csőbe megy a víz. Ebben biztosak vagyunk, mert egy nagy pumpagyártó mindkét fajtát árulja.',
 			sure: 'Mennyire biztos ez?',
 			sureText:
-				'A boltok szerint egy ilyen hátsó pumpa percenként nagyjából 2 litert szállít, úgyhogy mindkettőnél ezzel számolunk. A pumpa nyomását, a csövek és a fúvókák belső méretét, meg azt, hogy mennyire terül szét a sugár, mi tippeltük. A szelep rajta van a Toyota rajzain, és valószínű, hogy tényleg visszatartja a vizet. A fúvókák irányát is tippeltük: az utasoldali sugár nagyjából fele olyan helyre esik, ahová az ottani ablaktörlő nem ér el.',
+				'A boltok szerint egy ilyen hátsó pumpa percenként nagyjából 2 litert szállít, úgyhogy mindkettőnél ezzel számolunk. A pumpa nyomását, a csövek és a fúvókák belső méretét, meg azt, hogy mennyire terül szét a sugár, mi tippeltük. A szelep rajta van a Toyota rajzain, és valószínű, hogy tényleg visszatartja a vizet. A fúvókák irányát is tippeltük: az utasoldali sugár nagyjából harmada olyan helyre esik, ahová az ottani ablaktörlő nem ér el.',
 			tank: 'A Toyota japán kézikönyvéből 4,5 litert idéznek erre a tartályra, úgyhogy a miénk túl kicsi.',
 			blocked: (mm) =>
 				`A modellünkben a motorháztető hátsó széle az első sugarak útjában van, ${mm} mm-re a fúvókáktól. Ez a mi hibánk. Itt átengedjük rajta a vizet.`

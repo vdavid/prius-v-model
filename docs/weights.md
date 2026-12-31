@@ -4,9 +4,9 @@ Made by `node blender/weigh.mjs`, never by hand. Volume times density for what i
 
 ## The car
 
-- As drawn: **1256 kg**. The real one: 1,495 to 1,565 kg.
-- Best guess of what's modeled: **1305 kg, 85% of the car**. For that, parts have their published weight if there is one, what's drawn solid gets the usual wall of its material, and fluids are in. The rest isn't modeled, or its walls are thicker in the real car.
-- 232 kg of what's drawn are open sheets, whose wall we chose: ± 30%.
+- As drawn: **1257 kg**. The real one: 1,495 to 1,565 kg.
+- Best guess of what's modeled: **1306 kg, 85% of the car**. For that, parts have their published weight if there is one, what's drawn solid gets the usual wall of its material, and fluids are in. The rest isn't modeled, or its walls are thicker in the real car.
+- 233 kg of what's drawn are open sheets, whose wall we chose: ± 30%.
 
 ## The budget
 
@@ -15,7 +15,7 @@ By system: published, computed, and what it should weigh. What each system of a 
 - Bare body: frame, floor, roof, and sides: **180 kg**, of which 0.00 published and 180 computed. Should be 296 to 377. **Missing: about 156 kg**. This car's own frame parts by number, where the dealer says a weight, are 200 kg or so in 136 numbers, and that's without its floor pans, rear rails, sills, and quarter panels: front rails with their reinforcements 35, rails under the floor 13, wall to the engine 13, radiator support 16, center pillars 7, front pillars 7, inner quarter panels 14, inner roof sides 9, wheel houses 5, and cross members and roof bows 19. **Ours has two or three layers in sills, pillars, and rails now**, and still one where the rear wall, rear floor, and wheel houses have two to four, no overlapping weld flanges, and the radiator support counts elsewhere
 - Linings, carpets, and load floor: **38 kg**, of which 0.00 published and 38 computed. Should be 54 to 69. **Missing: about 24 kg**. Trim 65.2, sound and heat 4.5. With pads, airbags at the roof aren't in it
 - Dashboard, console, and computers: **31 kg**, of which 6.2 published and 25 computed. Should be 34 to 43. **Missing: about 7.3 kg**
-- Hood, fenders, doors, and tailgate, without glass and linings: **126 kg**, of which 16 published and 110 computed. Should be 121 to 154, fits. Venza: 143 with fenders and hinges, 8.2 for seals, and 4.9 for locks and handles. This hood is aluminum
+- Hood, fenders, doors, and tailgate, without glass and linings: **127 kg**, of which 16 published and 111 computed. Should be 121 to 154, fits. Venza: 143 with fenders and hinges, 8.2 for seals, and 4.9 for locks and handles. This hood is aluminum
 - Bumper beams, brackets, and seals outside: **26 kg**, of which 4.6 published and 21 computed. Should be 24 to 31, fits. Bumpers 17.9, trim outside 13.4
 - Glass: **42 kg**, of which 2.4 published and 39 computed. Should be 37 to 47, fits
 - Seats: **101 kg**, of which 0.00 published and 101 computed. Should be 85 to 115, fits. Venza: 92.6 with five seats. This car has seven
@@ -32,7 +32,7 @@ By system: published, computed, and what it should weigh. What each system of a 
 - Covers below: **5.5 kg**, of which 2.9 published and 2.7 computed. Should be 4.5 to 7.0, fits. By number, with their boxes: the engine's 1.9 for the American car's, the front floor covers 0.6 and 1.4, those of a later Prius 0.9 and 1.0, and the subframe's 0.3
 - Fluids: **50 kg**, of which 50 published and 0.00 computed. Should be 49 to 52, fits. Fuel, coolants, and oils, by their volumes
 
-Together 1305 kg, where the systems should have 1352 to 1703, and the car 1,495 to 1,565.
+Together 1306 kg, where the systems should have 1352 to 1703, and the car 1,495 to 1,565.
 
 ## What to repair first
 
@@ -107,7 +107,7 @@ By assembly, as drawn and as our best guess, in kg:
 - `steering-and-suspension`: 148, 156
 - `hybrid-battery`: 39, 33
 - `engine-mounts`: 7.9, 13
-- `body`: 77, 82
+- `body`: 78, 82
 - `exhaust`: 21, 17
 - `inverter`: 19, 15
 - `doors`: 68, 65
@@ -144,7 +144,7 @@ By assembly, as drawn and as our best guess, in kg:
 - `engine-outside`: 2.0, 2.0
 - `oil`: 1.5, 1.4
 - `computers`: 6.2, 6.2
-- `washer-lines`: 0.37, 0.37
+- `washer-lines`: 0.36, 0.36
 - `battery-cooling`: 1.3, 1.3
 - `body-shell`: 154, 154
 - `door-labels`: 0.00, 0.00
