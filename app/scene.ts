@@ -137,6 +137,21 @@ export async function createDetailedScene(options: Options): Promise<CarScene> {
 		const torch = new DirectionalLight('#ffffff', 0);
 		scene.add(torch, torch.target);
 
+		// The light on the floor is there at once, and the car in it a moment later.
+		renderer.setPixelRatio(Math.min(devicePixelRatio, sharpest));
+		renderer.setSize(options.width || 1, options.height || 1, false);
+		camera.aspect = (options.width || 1) / (options.height || 1);
+		camera.updateProjectionMatrix();
+		const first = distance(options.view, options.width || 1, options.height || 1);
+		const { azimuth, elevation, at: seen = middle } = options.view;
+		camera.position.set(
+			seen[0] + Math.sin(azimuth) * Math.cos(elevation) * first,
+			seen[1] + Math.sin(elevation) * first,
+			seen[2] + Math.cos(azimuth) * Math.cos(elevation) * first
+		);
+		camera.lookAt(seen[0], seen[1], seen[2]);
+		renderer.render(scene, camera);
+
 		const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 		const [body, props] = await Promise.all([
 			Body.open(stop.signal),
