@@ -3,7 +3,7 @@ Builds the lamps with their insides, with Blender. Covers are cut from the body'
 behind them was placed by the press photos' fitted cameras. How deep things sit is by eye. Run by blender/make.sh.
 
 Places are [left, up, front] in mm from the ground midway between the axles. The left side is drawn; the right one is its mirror
-picture below `lamps-right`, but for the two lowest tail lamp fields, which differ: fog lamp left, reversing lamp right. tail.py has the tail lamps.
+picture below `lamps-right`, but for the two lowest tail lamp fields, which differ: fog lamp left, reversing lamp right. tail.py has the tail lamps, and headlamp.py the headlamps.
 """
 import math
 import os
@@ -18,12 +18,16 @@ sys.path.insert(0, os.path.join(FOLDER, '../../blender'))
 sys.path.insert(0, FOLDER)
 from kit import *  # noqa: E402, F403
 from shape import *  # noqa: E402, F403
+from kit import frame as place_of  # noqa: E402
 from skin import car, even, inside, moved, panel, rounded  # noqa: E402
 import skin as sk  # noqa: E402
+import details as D  # noqa: E402
+import fog  # noqa: E402
+import headlamp  # noqa: E402
 import tail  # noqa: E402
 
 # What's built into one lamp.
-MEANT = [*tail.MEANT, ('headlamp-housing', 'headlamp-'), ('headlamp-housing', 'front-turn-signal'), ('high-stop-lamp', 'spoiler'), ('license-plate-lamps', 'tailgate-garnish')]
+MEANT = [*tail.MEANT, *headlamp.MEANT, *fog.MEANT, ('high-stop-lamp', 'spoiler'), ('high-stop-lamp', 'high-stop-lamp'), ('license-plate-lamps', 'plate-lamp-'), ('license-plate-lamps', 'tailgate-garnish')]
 BLACK, CHROME = 'plastic-black', 'chrome'
 # Reflectors that aren't mirrors, and dark shiny fields.
 SATIN, GLOSS = 'aluminum-machined', 'plastic-black-gloss'
@@ -32,7 +36,7 @@ REAR = ((3650, 1950), 0.86842)
 
 
 def pair(name, geo, at_, parent='lamps', both=True, **extras):
-    mesh = mesh_of(name, geo, car(at_))
+    mesh = mesh_of(name, geo, car(at_)) if geo else None
     for hand in ('left', 'right') if both else ('left',):
         above = parent if parent != 'lamps' else ('lamps' if hand == 'left' else 'lamps-right')
         node(f'{name}-{hand}', above if parent == 'lamps' else f'{parent}-{hand}', car(at_), mesh=mesh, **extras)
@@ -72,105 +76,8 @@ def along(line, lift, wide, high, geo, mat):
 
 # ---------------------------------------------------------------- Front
 
-PROJECTOR = size([686, 800, 1935], 'measured', 'round lens of the headlamp')
-
-
-def headlamp():
-    outline = sk.join(on('lamp-upper'), on('lamp-lower'), on('lamp-back'))
-    geo = Geo()
-    panel(geo, ring, 'lamp-clear', outline, gap=5, edge=1.4, flange=10, grid=14, corner=2)
-    pair('headlamp-cover', geo, [700, 800, 1900])
-    # The dark housing, which follows the cover 60 mm behind it, and its rim.
-    geo = Geo()
-    panel(geo, ring, GLOSS, outline, gap=9, edge=1, flange=3, lift=-62, grid=26, corner=2)
-    rim = even(outline, 9, True)
-    loops = [moved(ring, rim, by) for by in (4.6, 9, 9.6)]
-    p = [ring(l, h)[0] for l, h in zip(loops, (-5, -8, -62))]
-    n = len(rim)
-    geo.add([car(q) for one in p for q in one], [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i) for k in range(2) for i in range(n)], BLACK)
-    pair('headlamp-housing', geo, [700, 800, 1900])
-    # The lens in its two rings. It looks straight ahead, and a bit out.
-    geo = Geo()
-    spot = seen_front([[1497, 647]])
-    c = ring(spot, -24)[0][0]
-    way = np.array([0.10, 0.02, 1.0])
-    # A clear thing behind a clear cover isn't drawn (see materials/CLAUDE.md), so the lens is shiny black, as it looks when it's off.
-    cup(geo, GLOSS, c, way, [(33, -16), (32.5, -8), (29, 1), (22, 8), (12, 12.5), (1, 14)])
-    cup(geo, BLACK, c, way, [(1, -30), (30, -28), (33.5, -16)])
-    cup(geo, BLACK, c, way, [(33.8, -20), (34.5, 6), (36, 9), (37, 9)])
-    cup(geo, SATIN, c, way, [(37, 9), (39, 13), (43, 14), (47, 11), (49, 4), (51, -30)])
-    pair('headlamp-projector', geo, c)
-    # The rest is off a photo of this very car, in the pixels of a cut-out from (1350, 1300), drawn 900 wide.
-    mine = lambda points: pixels('this-car-front', ring, points, ring.onto([[700, 800, 1920]])[0], (1350, 1300), 1000 / 900)
-    # The light guide along the upper edge, and around the inner corner: the daytime running light. Off, it's gray.
-    geo = Geo()
-    along(even(mine([(88, 467), (150, 462), (205, 453), (250, 434), (330, 388), (430, 330), (520, 288), (606, 260)]), 8), -17, 9, 7, geo, 'lamp-frosted')
-    along(even(mine([(86, 470), (102, 492), (124, 512), (152, 524)]), 8), -17, 8, 7, geo, 'lamp-frosted')
-    pair('headlamp-light-guide', geo, [600, 790, 2000])
-    geo = Geo()
-    for mat, lift, points in (
-        # The bright band above the lens, the chrome sweep beside it, and the mirror behind that.
-        (CHROME, -30, [(378, 386), (440, 350), (500, 322), (560, 302), (622, 274), (690, 252), (738, 250), (728, 272), (700, 290), (640, 312), (560, 346), (490, 366), (430, 378)]),
-        (CHROME, -22, [(492, 508), (520, 474), (536, 436), (545, 396), (560, 372), (610, 348), (706, 294), (700, 312), (628, 352), (584, 380), (566, 410), (556, 448), (534, 488), (512, 508)]),
-        (CHROME, -40, [(520, 506), (545, 486), (566, 446), (578, 412), (600, 380), (690, 326), (668, 364), (618, 384), (598, 412), (586, 448), (560, 492)]),
-        # The bowl in front of the lens, whose fine grooves run down.
-        ('aluminum-cast', -38, [(260, 462), (320, 446), (386, 432), (392, 462), (408, 488), (440, 504), (400, 514), (340, 516), (300, 498)]),
-        (CHROME, -20, [(256, 462), (268, 464), (302, 494), (344, 510), (400, 508), (452, 500), (470, 508), (400, 522), (336, 522), (290, 502)]),
-        # The dotted field in the outer corner.
-        ('wheel-gray', -36, [(556, 498), (584, 460), (600, 420), (618, 392), (664, 372), (650, 414), (628, 480)]),
-    ):
-        panel(geo, ring, mat, mine(points), gap=0, edge=1, flange=14, lift=lift, grid=12, step=6, corner=3)
-    # Its dots, and the grooves.
-    dots = mine([(556, 498), (584, 460), (600, 420), (618, 392), (664, 372), (650, 414), (628, 480)])
-    low, high = dots.min(0), dots.max(0)
-    for u in np.arange(low[0], high[0], 4.2):
-        for k, v in enumerate(np.arange(low[1], high[1], 4.2)):
-            q = np.array([[u + (k % 2) * 2.1, v]])
-            if inside(dots, q)[0]:
-                c = ring(q, -35.4)[0][0]
-                sphere = [[car(c + ring(q)[1][0] * h + np.array([0, math.sin(a), -math.cos(a)]) * r) for a in np.linspace(0, 2 * math.pi, 6, endpoint=False)] for r, h in ((1.7, 0), (1.1, 0.9))]
-                loft(geo, 'aluminum-cast', sphere)
-    bowl = mine([(260, 462), (320, 446), (386, 432), (392, 462), (408, 488), (440, 504), (400, 514), (340, 516), (300, 498)])
-    low, high = bowl.min(0), bowl.max(0)
-    for u in np.arange(low[0] + 2, high[0], 4.5):
-        run = np.array([[u, v] for v in np.linspace(low[1], high[1], 30)])
-        run = run[inside(bowl, run)]
-        if len(run) > 3:
-            along(run, -37.6, 2.6, 2.2, geo, 'aluminum-cast')
-    pair('headlamp-reflector', geo, [740, 790, 1900])
-    # The turn signal: a mirror of small pyramids. Its bulb sits deep, and hardly shows.
-    geo = Geo()
-    turn = mine([(160, 487), (205, 474), (250, 464), (280, 486), (292, 506), (284, 520), (240, 520), (192, 516)])
-    panel(geo, ring, CHROME, turn, gap=0, edge=1, flange=12, lift=-42, grid=12, step=6, corner=3)
-    low, high = turn.min(0), turn.max(0)
-    for u in np.arange(low[0], high[0], 8.0):
-        for v in np.arange(low[1], high[1], 6.5):
-            q = np.array([[u, v]])
-            if inside(turn, q)[0] and sk.edge_far(turn, q)[0] > 3:
-                p, n, a, b = ring(q)
-                a, b, c = a[0] / np.linalg.norm(a[0]), b[0] / np.linalg.norm(b[0]), p[0] - n[0] * 41.5
-                loft(geo, CHROME, [[car(c + a * x * 3.8 * k + b * y * 3.0 * k + n[0] * h) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for k, h in ((1, 0), (0.12, 3.4))])
-    b = ring(turn.mean(0)[None], -46)[0][0]
-    cup(geo, 'plastic-orange', b, [0.1, 0, 1], [(1, 2), (4, 0), (5, -6), (5, -16)])
-    pair('front-turn-signal', geo, b)
-
-
 def low_lamps():
-    fog = np.array([533.0, 359.0])
-    p, n, *_ = mask(fog[None])
-    c, way = p[0], np.array([0.12, 0, 1.0])
-    geo = Geo()
-    cup(geo, BLACK, c, way, [(51, -6), (49, -20), (44, -26), (39, -26)])
-    cup(geo, CHROME, c, way, [(38.5, -18), (36, -34), (24, -48), (8, -54), (1, -55)])
-    cup(geo, CHROME, c, way, [(1, -20), (9, -22), (10, -30)])
-    for k in range(9):
-        x = -30 + 7.5 * k
-        r = math.sqrt(max(0, 35**2 - x * x))
-        loft(geo, CHROME, [[car(c + np.array([x + dx, y, z])) for dx, z in ((-1, -30), (1, -30), (1, -44), (-1, -44))] for y in (-r * 0.8, r * 0.8)])
-    pair('front-fog-lamp-inside', geo, c)
-    geo = Geo()
-    cup(geo, 'lamp-clear', c, way, [(1, -10.5), (14, -11), (28, -13), (37, -16), (39, -19), (39, -26)])
-    pair('front-fog-lamp', geo, c)
+    fog.build(sys.modules[__name__])
     # Running light in the slot's lower end: a frosted block behind a clear strip.
     outline = RUNNING
     geo = Geo()
@@ -202,16 +109,37 @@ def rest(hinge):
     face = [row(143, 9.5, -12.5), row(137, -9, 5)]
     back = [row(143, 9.5, 2), row(137, -9, 14)]
     loft(geo, 'lamp-clear', [[face[0][i], face[1][i], back[1][i], back[0][i]] for i in range(24)])
-    for x in np.linspace(-112, 112, 9):
-        c = car([x, y + 1, z + 3 + 7 * (x / 143) ** 2])
-        box(geo, CHROME, c.x - 5, c.x + 3, c.y - 10, c.y + 10, c.z - 5, c.z + 5, 1)
     node('high-stop-lamp', 'lamps-on-tailgate', car([0, y, z]), geo)
+    # The trough behind it with its LEDs, an ear at each end, and the lead to the tailgate's harness.
     geo = Geo()
-    for x in (-150, 150):
-        g, n, *_ = gate(np.array([[abs(x), 936]]))
-        place = car([x, 930, g[0][2] - 4])
-        box(geo, 'lamp-clear', place.x - 10, place.x + 8, place.y - 22, place.y + 22, place.z - 5, place.z + 5, 2)
-    node('license-plate-lamps', 'lamps-on-tailgate', car([0, 930, -2240]), geo)
+    line = lambda x, h, d: car([x, y + h, z + d + 7 * (x / 143) ** 2])
+    trough = [(-10.5, 15), (10.5, 3), (12.5, 3), (12.5, 22), (-11.5, 26), (-11.5, 15)]
+    loft(geo, BLACK, [[line(x, h, d) for h, d in trough] for x in np.linspace(-146, 146, 24)])
+    for x in np.linspace(-126, 126, 13):
+        c = line(x, 0.5, 8.6)
+        box(geo, 'plastic-white', c.x - 1, c.x + 1.4, c.y - 2.6, c.y + 2.6, c.z - 2, c.z + 2, 0.4)
+        slab(geo, 'lamp-red', rect(-1.7, 1.7, -1.3, 1.3, 0.4, 2), 0.4, place_of(c + car((0, 0, -1.6)), car((-1, 0, 0)), car((0, 1, 0))), bevel=0)
+    for s in (-1, 1):
+        slab(geo, BLACK, [Vector(p) for p in ((-9, -8), (7, -8), (7, 8), (-9, 8))], 3, place_of(line(s * 153, -10, 16), car((1, 0, 0)), car((0, 0, 1))), [circle(0, 0, 2.4, 14)], 0.4)
+    D.taped(geo, [line(-60, 4, 25), line(-60, 6, 36), line(-74, 8, 48), line(-92, 8, 58)], 5, n=8)
+    D.plug(geo, line(-104, 8, 62), car((1, 0, -0.3)), car((0, 1, 0)), 14, 11, 14, 'plastic-white', ways=0)
+    node('high-stop-lamp-housing', 'lamps-on-tailgate', car([0, y, z + 14]), D.has(geo, 'molding', 'wires', 'plug'))
+    for k, s in enumerate((1, -1), 1):
+        at_ = line(s * 153, -11.4, 16)
+        node(f'high-stop-lamp-screw-{k}', 'lamps-on-tailgate', at_, D.hexhead(Geo(), D.facing(at_, car((0, -1, 0))), 7, 3, 9, '4T'), out=[0, -0.05, 0])
+    # A wedge of clear plastic below the garnish's edge, and its small black housing above that, with the bulb lying in it: there are only 15 mm before the painted skin.
+    geo = Geo()
+    for x in (-162, 162):
+        wide = lambda w, p: [car([x + w, *q]) for q in p]
+        wedge = [(937, -2201), (937, -2184.5), (928, -2186), (924.5, -2195), (930, -2201)]
+        slim = [(937, -2199), (937, -2186), (930, -2187), (927.5, -2194), (931, -2199)]
+        loft(geo, 'lamp-clear', [wide(-27, slim), wide(-24, wedge), wide(24, wedge), wide(27, slim)])
+        shell = [(937, -2201), (950, -2198.5), (950, -2185.5), (937, -2184)]
+        inner = [(937, -2199.5), (948.6, -2197), (948.6, -2187), (937, -2185.5)]
+        loft(geo, BLACK, [wide(w, [*shell, *inner[::-1]]) for w in (-25, 25)])
+        for w in (-25, 24):
+            loft(geo, BLACK, [wide(w, shell), wide(w + 1.2, shell)])
+    node('license-plate-lamps', 'lamps-on-tailgate', car([0, 936, -2193]), D.has(geo, 'molding', 'glass'))
 
 
 def build():
@@ -223,7 +151,7 @@ def build():
     spec.loader.exec_module(body)
     node('lamps', **FROM)
     node('lamps-right').scale = (-1, 1, 1)
-    headlamp()
+    headlamp.build(sys.modules[__name__])
     low_lamps()
     tail.build(sys.modules[__name__])
     reflector()

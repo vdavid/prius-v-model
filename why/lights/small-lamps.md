@@ -17,7 +17,14 @@ Two sockets and a plug on one lead. Tail and stop light are LEDs inside of the l
 - **Each socket turns out by itself, through a lid in the boot's wall**: one changes a bulb by hand, and the lamp stays on the car. (likely; in the model)
 - **A plug between them**: it feeds both sockets and the LEDs, so the lamp comes off with one plug. (likely; in the model)
 
+- **A ball at its end, below two joints**: the lens tips around those, and a rod's push of 5 mm is 2.5 degrees. At 50 m that moves the light's edge by 2 m. (likely; in the model)
+
 ## The small parts
+
+- `headlamp-level-rod`: turns the motor's many turns into a few mm. (likely)
+- `headlamp-bolt`: three, on legs that look different ways, so the lamp can't tip. (likely)
+- `front-fog-lamp-bolt`: one is enough beside the ears that hook in. (guess)
+- `high-stop-lamp-screw`: from below, where rain doesn't stand on them. (likely)
 
 - `foot-lamp-left`, `foot-lamp-right`: show where one steps in. (likely)
 - `glove-box-lamp`: comes on with the lid. (likely)
@@ -27,11 +34,11 @@ Two sockets and a plug on one lead. Tail and stop light are LEDs inside of the l
 - `tail-bulb-fog`: one is enough, on the driver's side of the road, so that nobody takes it for a brake lamp. (likely)
 - `tail-bulb-reverse`: the other side has the fog lamp in its place. (likely)
 - `front-fog-lamp-bulb`: a halogen bulb, whose heat also dries the lamp. (guess)
-- `headlamp-cord`: brings the turn signal's current around the housing. (likely)
+- `headlamp-cord`: brings the turn signal its current. Its socket turns out from behind, so the bulb changes without taking the lamp off. (likely)
 - `headlamp-cap`: lets one reach in, and keeps water out. (likely)
 - `headlamp-level-seal`: closes the hole for the motor. (likely)
 - `headlamp-foot`, `headlamp-foot-screw`: carry the lamp's front end, so that hood, bumper, and lamp meet in even gaps. (likely)
-- `headlamp-mount-inner`, `headlamp-mount-upper`, `headlamp-mount-rear`, `headlamp-mount-lower`, `headlamp-mount-outer`: small legs for repair. The housing's own break in a light crash on purpose, and with these one needn't buy a whole headlight. (likely)
+- `headlamp-mount-rear`, `headlamp-mount-middle`, `headlamp-mount-inner`, `headlamp-mount-outer`, `headlamp-mount-lower`: the lamp's legs. They break in a light crash on purpose, and since each is screwed on, or can be, one needn't buy a whole headlight. (likely)
 - `tail-bulb-seal`, `tail-lamp-stud-seal`: keep rain out of the trunk, where the lamp's holes go through the body. (likely)
 - `tail-lamp-guide-upper`, `tail-lamp-guide-lower`: put the lamp in its place before a nut is on. (likely)
 - `plate-lamp-socket`: turns out of the lamp by hand. (likely)

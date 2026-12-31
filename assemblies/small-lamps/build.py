@@ -74,69 +74,15 @@ def lamp_box(at, face, wide, long, high, seed):
     return D.has(g, 'molding')
 
 
+TRUNK = (719, 1040, -1745)
+
+
 def rear_lamp():
-    g = lamp_box((2, 1121, -2100), 'up', 84, 38, 20, 5)
-    return g
+    """In the boot's left side wall, up beside the belt's reel (816177D has it there), with its lens flush."""
+    return lamp_box(TRUNK, 'right', 84, 34, 20, 5)
 
 
-# ---------------------------------------------------------------- Behind the headlights
-
-
-def leveling_motor():
-    """The motor that tilts the headlight's lens: a flat black box with gray insides, and a threaded rod with a ball."""
-    g = Geo()
-    here = facing((623, 700, 1770), 'front')
-    D.body(g, BLACK, here, rect(-21, 21, -27, 27, 6, 4), 0, 15, 1.5, 1, 1)
-    D.seam_line(g, BLACK, here, rect(-21, 21, -27, 27, 6, 4), 8)
-    D.body(g, GRAY, here @ Matrix.Rotation(math.pi, 4, 'Y'), rect(-18, 18, -24, 22, 5, 3), 0, 8, 1.5, 0, 2)
-    lathe(g, BLACK, [(12, 14), (12, 19), (10, 21), (5, 21)], here, 24)
-    for a in range(6):
-        D.rib(g, BLACK, here @ Matrix.Rotation(math.radians(60 * a), 4, 'Z'), (9, 0), (14, 0), 4, 1.6, 15)
-    lathe(g, 'steel-zinc-plated', [(3, 20), (3, 27), (1.6, 28), (1.6, 29.4), (3, 31), (2.4, 33), (0.05, 34)], here, 14)
-    rot = here.to_3x3()
-    D.plug(g, here @ V((8, -24, 2)), rot @ V((0, -1, 0)), rot @ V((0, 0, -1)), 18, 13, 20, GRAY, ways=3, tail=12, mate=3)
-    D.raised(g, BLACK, shifted(here, 0, -18, 15), '>PBT<', 4, 0.3)
-    return D.has(g, 'bosses')
-
-
-def ring_seal():
-    g = Geo()
-    here = facing((623, 700, 1789), 'front')
-    D.skin(g, 'rubber', D.along([here @ V((14.6 * math.cos(t), 14.6 * math.sin(t), 0)) for t in (math.radians(10 * k) for k in range(37))], 3), 1.6, 8)
-    return g
-
-
-def rear_cap():
-    """The round lid on the housing's back, for reaching the lamp."""
-    g = Geo()
-    here = facing((702, 760, 1618), 'rear') @ Matrix.Scale(0.8, 4)
-    lathe(g, BLACK, [(33, 0), (35, 0), (35, 9), (33, 11), (26, 11.6), (24, 9), (0.05, 9)], here, 40)
-    for a in range(12):
-        D.rib(g, BLACK, here @ Matrix.Rotation(math.radians(30 * a), 4, 'Z'), (34, 0), (36.6, 0), 8, 2.4, 1)
-    D.rib(g, BLACK, here, (-20, 0), (20, 0), 6, 4, 8.9)
-    return D.has(g, 'molding', 'clips', 'ribs')
-
-
-def headlamp_cord():
-    g = Geo()
-    line = [(462, 736, 1962), (476, 728, 1950), (490, 726, 1936), (504, 722, 1930)]
-    D.taped(g, line, 6, n=8)
-    D.plug(g, line[0], V((0.75, -0.45, -0.5)), (0, 1, 0), 18, 14, 18, GRAY, ways=0, mate=3)
-    D.plug(g, line[-1], V((-1, 0.2, 0.3)), (0, 1, 0), 13, 11, 12, GRAY, ways=0, lock=None)
-    return g
-
-
-def mount(at, face, turn, seed):
-    """A repair bracket: the small leg that a broken lamp housing gets screwed on in place of its own."""
-    g = Geo()
-    here = facing(at, face, turn)
-    slab(g, BLACK, rect(-12, 12, -8, 8, 3, 3), 3, here, [[V(p) for p in circle(-6, 0, 2.4, 12)], [V(p) for p in circle(6, 0, 2.4, 12)]], 0.5)
-    box(leg := Geo(), BLACK, -10, 10, 6, 9, 0, 14, 0.8)
-    box(leg, BLACK, -1.2, 1.2, -6, 7, 2, 11, 0.4)
-    g.put(leg, here)
-    for x in (-6, 6):
-        D.hexhead(g, shifted(here, x, 0, 3), 5.5, 2.4, 8, '4T')
-    return D.has(g, 'bolts', 'pressing', 'ribs', 'holes', 'molding')
+# ---------------------------------------------------------------- In front
 
 
 def lamp_foot():
@@ -158,25 +104,13 @@ def foot_screw():
     return g
 
 
-def fog_bulb():
-    """The halogen bulb of a front fog lamp: a slim glass on a plastic elbow with its plug."""
-    g = Geo()
-    here = facing((527, 361, 2150), 'front')
-    E.bulb(g, shifted(here, 0, 0, 8), 11, 26, 10, 4)
-    lathe(g, 'plastic-gray', [(13, -4), (13, 1), (10, 2), (10, 6), (6, 8)], here, 24)
-    lathe(g, 'rubber', [(10.4, 2.4), (11.6, 3.4), (10.4, 4.4)], here, 24)
-    rot = here.to_3x3()
-    D.plug(g, here @ V((0, -8, -2)), rot @ V((0, -1, 0)), rot @ V((0, 0, -1)), 17, 11, 14, GRAY, ways=2, tail=9)
-    return D.has(g, 'molding')
-
-
 # ---------------------------------------------------------------- At the rear
 
 
 def plate_socket():
     g = Geo()
-    here = toward((167, 960, -2171), (0, -1, 0))
-    lathe(g, GRAY, [(5, 4), (7, 4), (7, -4), (9, -4), (9, -6), (6, -7), (6, -12), (0.05, -12)], here, 20)
+    here = toward((150, 944, -2191), (1, 0, 0))
+    lathe(g, GRAY, [(0.05, 4), (5, 4), (5.4, -4), (7, -4), (7, -6), (5, -7), (5, -12), (0.05, -12)][::-1], here, 20)
     rot = here.to_3x3()
     D.wires(g, [here @ V((0, 0, -11)), here @ V((3, 0, -17))], 2, 1.6)
     return D.has(g, 'clips', 'plug', 'wires')
@@ -207,7 +141,7 @@ def lever_bulb_cap():
 
 
 # Meant: bulbs stand in their boards, seals lie on them, and a cap sits on its bulb.
-MEANT = [('headlamp-level-', 'headlamp-level-'), ('headlamp-foot', 'headlamp-foot'), ('shift-lamp-', 'shift-lamp-'), ('trunk-lamp', 'trunk-lamp'), ('plate-lamp-', 'plate-lamp-')]
+MEANT = [('headlamp-foot', 'headlamp-foot'), ('shift-lamp-', 'shift-lamp-'), ('trunk-lamp', 'trunk-lamp'), ('plate-lamp-', 'plate-lamp-'), ('license-plate-lamps', 'plate-lamp-'), ('deck-trim-left', 'trunk-lamp')]
 
 
 def build():
@@ -217,27 +151,19 @@ def build():
     with bay.in_car():
         part('foot-lamp-left', root, (419, 637, 861), lamp_box((419, 643, 861), 'down', 40, 22, 14, 1), out=[0, -0.05, 0])
         part('foot-lamp-right', root, (-421, 595, 861), lamp_box((-421, 601, 861), 'down', 40, 22, 14, 2), out=[0, -0.05, 0])
-        part('glove-box-lamp', root, (-403, 859, 789), lamp_box((-403, 866, 789), 'down', 40, 22, 14, 3), out=[0, -0.05, 0])
-        # In the tailgate's lining: nothing of the body is there, and as a part of it the opening tailgate would hit it.
+        # Below the upper box, over the lower one's opening.
+        part('glove-box-lamp', root, (-403, 881, 763), lamp_box((-403, 888, 763), 'down', 40, 22, 14, 3), out=[0, -0.05, 0])
         gate = hang('small-lamps', root, ['tailgate'])['tailgate']
-        part('trunk-lamp', gate, (2, 1129, -2100), rear_lamp(), out=[0, 0.05, 0.05])
-        part('trunk-lamp-bulb', gate, (2, 1131, -2100), festoon((2, 1131, -2100), (1, 0, 0)), out=[0, 0.08, 0.08])
+        part('trunk-lamp', root, (709, 1040, -1745), rear_lamp(), out=[-0.05, 0, 0])
+        part('trunk-lamp-bulb', root, (712, 1040, -1745), wedge((708, 1040, -1756), (0, 0, 1), (9.5, 15, 8), socket=False), out=[-0.08, 0, 0])
         twice('map-lamp-bulb', root, (65, 1445, 300), wedge((65, 1441, 298), (0, 0.2, 1), (9.5, 15, 8), socket=False), out=[0, -0.06, 0])
         part('room-lamp-bulb', root, (2, 1546, -534), festoon((2, 1546, -534), (1, 0, 0), 31, 9), out=[0, -0.06, 0])
         twice('vanity-lamp-bulb', root, (338, 1462, 276), festoon((338, 1462, 276), (1, 0, 0), 29, 6), out=[0, -0.06, 0])
         twice('courtesy-lamp-bulb', root, (728, 412, 210), wedge((728, 412, 200), (0, 0, 1), (9.5, 17, 8), socket=False), out=[-0.06, 0, 0])
-        twice('turn-signal-bulb', root, (542, 694, 2004), wedge((542, 694, 1996), (0, 0, 1), (18, 24, 14), 'plastic-orange'), out=[0, 0, -0.08])
-        twice('headlamp-cord', root, (476, 730, 1950), headlamp_cord(), out=[0, 0, -0.08])
-        twice('headlamp-cap', root, (702, 760, 1614), rear_cap(), out=[0, 0, -0.08])
-        twice('headlamp-level-motor', root, (623, 700, 1785), leveling_motor(), out=[0, 0, -0.1])
-        twice('headlamp-level-seal', root, (623, 700, 1789), ring_seal(), out=[0, 0, -0.05])
         twice('headlamp-foot', root, (476, 646, 2034), lamp_foot(), out=[0, -0.06, 0])
         twice('headlamp-foot-screw', root, (476, 667, 2034), foot_screw(), out=[0, 0.05, 0])
-        for name, at, face, turn in (('inner', (598, 800, 1900), 'up', 90), ('upper', (641, 847, 1809), 'up', 90), ('rear', (713, 873, 1647), 'up', 90), ('lower', (563, 752, 1983), 'down', 0), ('outer', (701, 832, 1696), 'down', 90)):
-            twice(f'headlamp-mount-{name}', root, at, mount(at, face, turn, 1), out=[0, 0.05 if face == 'up' else -0.05, 0])
-        twice('front-fog-lamp-bulb', root, (527, 361, 2157), fog_bulb(), out=[0, 0, -0.08])
-        twice('plate-lamp-socket', gate, (167, 954, -2172), plate_socket(), out=[0, 0.04, 0])
-        twice('plate-lamp-bulb', gate, (167, 946, -2172), wedge((167, 955, -2171), (0, -1, 0), (9, 12, 8), socket=False), out=[0, -0.04, 0])
+        twice('plate-lamp-socket', gate, (146, 944, -2191), plate_socket(), out=[-0.05, 0.02, 0])
+        twice('plate-lamp-bulb', gate, (162, 944, -2191), wedge((154, 944, -2191), (1, 0, 0), (8, 14, 7), socket=False), out=[-0.03, 0.02, 0])
         part('shift-lever-bush', root, (65, 895, 663), lever_bush((65, 895, 663), 7), out=[0, 0.04, 0])
         part('shift-lever-insert', root, (131, 883, 681), lever_bush((131, 883, 681), 6.4), out=[0, 0.04, 0])
         part('shift-lamp-bulb', root, (62, 814, 656), lever_bulb(), out=[0, 0.03, 0])

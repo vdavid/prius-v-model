@@ -3406,5 +3406,13 @@
     "input": "egr-valve-rotor-turn",
     "output": "egr-valve-plunger-lift",
     "ratio": {"value": 0.0138889, "source": "reasoning", "basis": "estimated", "why": "5 mm for one turn, both estimated"}
+  },
+  {
+    "id": "headlamp-level-rod-to-tilt",
+    "type": "linear",
+    "input": "headlamp-level-rod-slide",
+    "output": "headlamp-tilt",
+    "ratio": {"value": -0.5257, "unit": "deg/mm", "source": "reasoning", "basis": "estimated", "why": "The ball sits 109 mm below the two joints"},
+    "why": "The motor's rod pulls the carrier's lower end back, and the lens looks further down"
   }
 ]

@@ -14,7 +14,7 @@ import electrics as E
 import skin as sk
 import tail_shape as T
 from bay import toward
-from kit import Geo, Matrix, Vector, box, carve, circle, frame, lathe, loft, node, rect, size, slab
+from kit import Geo, Matrix, Vector, box, carve, circle, frame, lathe, loft, node, rect, revolve, size, slab
 from shape import L, on, pixels, ring
 from skin import car, even, inside, moved, panel, rounded
 
@@ -79,7 +79,7 @@ def housing(both):
         geo.put(lid, Matrix.Identity(4))
     # A collar around each hole, which the socket's ears lock behind.
     for (x, y), r in both:
-        lathe(geo, HOUSING, [(r + 0.1, -2), (r + 0.1, 3), (r + 2.4, 3), (r + 2.4, -2), (r + 0.1, -2)], flat_place(x, y), 32)
+        revolve(geo, HOUSING, [(r + 0.1, -2), (r + 0.1, 3), (r + 2.4, 3), (r + 2.4, -2)], flat_place(x, y), 32)
     # The black strip that closes the gap to the tailgate, and the ribs along the lower edge.
     for y in np.arange(1040, 1190, 22.0):
         a, b = T.field(y)

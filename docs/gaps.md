@@ -44,16 +44,7 @@ By how visible it is, whether it's wrong or only plain, and whether something el
 
 ## Lamps
 
-- **headlamp-housing** · missing · an open tray without its deep back, its bosses, and its openings. Seen: hood. From: 817181D. Effort: medium
-- **headlamp-level-motor** · loose · hangs several cm away from the housing and tilts nothing. Seen: apart. From: 817181D. Effort: small, with the housing
-- **headlamp-cap** · loose · about 5 cm from the housing, and its edge is in the fuse box. Seen: hood. From: 817181D. Effort: small, with the housing
-- **headlamp-mount-inner**, **-upper**, **-rear**, **-lower**, **-outer** · shape · one angle with a rib, five times. The drawing has five different ones. Seen: hood. From: 817181D. Effort: small
-- **turn-signal-bulb** · loose · 2 cm away from the reflector that it lights, and in no socket. Seen: apart. From: 817181D. Effort: small
-- **front-fog-lamp** · missing · a lens and a cone. The real one is a round can with three ears and a screw to aim it. Seen: apart. From: 817177A. Effort: small
-- **license-plate-lamp** · shape · two flat strips of 1 cm. The real lens is a wedge with a housing, and our bulb is 15 mm away from it. Seen: outside. From: 815609B. Effort: small
-- **high-stop-lamp** · missing · a bar without its housing and its wire. Seen: outside, the lens only. From: 815613B. Effort: small
-- **trunk-lamp** · loose · hangs in the tailgate's middle, near no trim. Seen: cabin. From: 816177D. Effort: small
-- **glove-box-lamp** · loose · 2 cm away from the glove box. Seen: apart. From: 816177D. Effort: small
+- **front-fog-lamp** · loose · its four ears hook into nothing: the bumper has no posts for them. Seen: apart. From: 817177A. Effort: small
 
 ## Under the hood
 

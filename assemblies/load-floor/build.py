@@ -380,7 +380,9 @@ def side_wall(geo, left):
     n = len(rows[0])
     middle = lambda k, i: (leaned(rows[k][i][1], (zs[k] + zs[k + 1]) / 2), sum(rows[a][b][0] for a in (k, k + 1) for b in (i, i + 1)) / 4, rows[k][i][1])
     hole = lambda k, i: (lambda z, x, y: y > 880 and y < 960 and math.hypot(x - CUP[0], z - CUP[1]) < 47)(*middle(k, i))
-    geo.add(verts, [(k * n + i, k * n + i + 1, (k + 1) * n + i + 1, (k + 1) * n + i) for k in range(len(zs) - 1) for i in range(n - 1) if not hole(k, i)], PLASTIC, sharp=70)
+    # And the one for the boot's lamp, on the left.
+    lamp = lambda k, i: (lambda z, x, y: left and abs(z + 1745) < 38 and abs(y - 1040) < 13)(*middle(k, i))
+    geo.add(verts, [(k * n + i, k * n + i + 1, (k + 1) * n + i + 1, (k + 1) * n + i) for k in range(len(zs) - 1) for i in range(n - 1) if not hole(k, i) and not lamp(k, i)], PLASTIC, sharp=70)
     return zs, rows
 
 

@@ -19,6 +19,20 @@ Headlamps, fog lamps, running lights, tail lamps, stop lamp, reflectors, and pla
 - **Guessed**: how deep the flat back lies (± 15, by the frame of the tailgate's opening and its seal), the bowls' mirrors, how many LEDs, and where the lead runs.
 - **Fog lamp left, reversing lamp right.** All else is mirrored below `lamps-right`.
 
-## In front
+## Headlamps
 
-- **The headlamp's inside and the running light are off a photo of David's own car**, field by field, in that photo's pixels. The running light in the bumper is one frosted block, gray while it's off. The stop lamp in the spoiler is clear. Toyota's photos show a dearer version.
+[headlamp.py](headlamp.py), from the inside out. **What holds what**: five legs with three bolts > housing > carrier on two joints, which the leveling motor's rod tips (`headlamp-tilt`) > lens with LED and cooler. Lid, motor, and the turn signal's socket each sit in an opening of their own.
+
+- **Which pieces, openings, and legs there are** is off 817181D. Its sketch from behind gives their places, scaled by the cover's width: ± 25 mm. Five different legs, each with the drawing's shape. The parts list had their names mixed up: 81194 is the upper outer one.
+- **What a back like that looks like** is off photos of used ones from before 2014 (81185-47610, 81145-47610). **No photo of this car's lamp (81070-47680) from behind turned up.**
+- **In front**, all is off David's photo from the front, in that photo's pixels. The turn signal's bulb looks into its mirror, whose field is off the photo, too.
+- **Guessed**: all depths (the back's by what stands behind it: fuse box, radiator support, hood), the carrier, the cooler, what the legs are bolted to, and how far it tilts.
+
+## Fog lamps
+
+[fog.py](fog.py): by four photos of a used one with this car's number (81211-47010). Silver can, yoke with four ears, elbow plug, and the aiming screw's white gear. The scale comes from the bumper's opening, ± 4 mm. What its ears hook into isn't in the bumper yet.
+
+## The rest
+
+- **The running light in the bumper** is one frosted block, gray while it's off. The stop lamp in the spoiler is clear, with a black trough and LEDs behind it. Toyota's photos show a dearer version.
+- **Plate lamps**: a wedge below the garnish's edge. The bulb lies on its side, since only 15 mm are left before the painted skin.

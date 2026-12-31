@@ -5,13 +5,20 @@
 ## In front
 
 - `headlamp`: a hard, clear cover that's shaped by the wind and not by the light. (likely)
-- `headlamp-housing`: dark, so there's no stray light, and closed, against dust. It can be tilted, so that a loaded car doesn't dazzle. (likely)
+- `headlamp-housing`: closed against dust and water, and dark, so there's no stray light. (likely)
+  - **Deep behind the lens and flat at the nose**: lens, LED, and cooler need 160 mm, a turn signal needs half of that. (likely; in the model)
+  - **A lid behind the lens**: a hand gets in without taking the lamp apart. (likely; in the model)
+  - **Towers for motor and socket**: on a slanted wall, only a tower gives a flat, round seat that seals. (likely; in the model)
+- `headlamp-frame`: hides everything that isn't a light. (likely)
+- `headlamp-carrier`: holds lens and LED, and hangs on two joints, so that a motor can tip it: with a full boot, the light would dazzle others. (likely)
 - `headlamp-projector`: a lens throws a sharp edge on the road: bright below it, dark above. A small flap gives high beam. (likely)
 - `headlamp-light-guide`: a clear bar that leads light along, so few lamps make a long line. (likely)
 - `headlamp-reflector`: catches stray light, and looks bright by day. (likely)
 - `front-turn-signal`: at the car's corner, so that it's seen from the side, too. (likely)
 - `front-fog-lamp`: low and wide, so its light goes below the fog and doesn't come back. (likely)
-- `front-fog-lamp-reflector`: gives it a flat, wide beam. (likely)
+- `front-fog-lamp-reflector`: gives it a flat, wide beam: upright steps throw the light sideways, and hardly up. (likely)
+- `front-fog-lamp-housing`: holds the can so that it can tip, and hooks into the bumper with its ears. (likely)
+- `front-fog-lamp-screw`: tips it up or down. Aimed too high, it lights the fog itself. (likely)
 - `daytime-lamp`, `daytime-lamp-leds`: only to be seen by day. LEDs need little power for that. (likely)
 
 ## Behind and beside
@@ -31,6 +38,7 @@
   - **Compared, standard**: It looks broken when only one side is lit. Many cars in Europe have just one. (likely)
 - `reversing-lamp`: white: it lights the way back, and warns. One is enough. (likely)
 - `high-stop-lamp`: seen through the windows of the car behind, by the one after it. (likely)
+- `high-stop-lamp-housing`: keeps the light out of the spoiler, and carries the LEDs. (likely)
 - `rear-reflector`: works without power, on a parked car. (likely)
 - `license-plate-lamp`: makes the plate readable, and shines only there. (likely)
 - `mirror-turn-signal`: for the cyclist beside the door, who can't see the car's corners. So it wraps around the mirror's tip. (likely)
