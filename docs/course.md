@@ -161,7 +161,7 @@ Now order matters less. Take them as they come up: a noise, a job, a question.
     - *On your car*: Feel each vent while you change the setting. Look at the cabin filter behind the glove box.
     - *Gaps*: The box’s inside shows how such boxes work. Nobody has shown the inside of this one, so the flaps and their places are only an example. The flaps turn, but nothing shows the air yet.
 12. **Body, doors, and glass** (`u12`): What does a car’s skin do besides look good?
-    - How a door stays shut [fix, 15 min]: Follow a door handle to the latch, and say what holds against a crash.
+    - How a door stays shut [ready, 15 min]: Follow a door handle to the latch, and say what holds against a crash.
     - How a window goes up [ready, 15 min]: Turn one small motor into a straight lift.
     - The cage around you [fix, 20 min]: Say which parts should fold in a crash, and which must not.
     - Two wipers, one motor [ready, 10 min]: See how a few rods turn one spinning motor into two sweeping wipers.

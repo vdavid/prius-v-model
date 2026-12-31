@@ -84,6 +84,12 @@ test('the strap points through its box however far the door is open', () => {
 	}
 });
 
+test('locked by motor or knob, no handle lifts the pawl', () => {
+	for (const which of both) for (const [by, far] of [['lock-wheel', 100], ['inner-lock-knob', 20]]) for (const [handle, pull] of [['handle', 12], ['inner-handle', 35]]) {
+		assert.equal(follow({ [`${which}-door-${by}-turn`]: far, [`${which}-door-${handle}-turn`]: pull })[`${which}-door-lock-pawl-turn`] ?? 0, 0, `${which} ${by} ${handle}`);
+	}
+});
+
 test('either handle lifts the pawl', () => {
 	for (const which of both) for (const [handle, by] of [['handle', 12], ['inner-handle', 35]]) assert.ok(follow({ [`${which}-door-${handle}-turn`]: by })[`${which}-door-lock-pawl-turn`] >= 24 - 1e-6 || follow({ [`${which}-door-handle-turn`]: 0, [`${which}-door-inner-handle-turn`]: 0, [`${which}-door-${handle}-turn`]: by })[`${which}-door-lock-pawl-turn`] > 20, handle);
 });

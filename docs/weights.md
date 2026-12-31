@@ -110,7 +110,7 @@ By assembly, as drawn and as our best guess, in kg:
 - `body`: 76, 81
 - `exhaust`: 21, 17
 - `inverter`: 19, 15
-- `doors`: 69, 65
+- `doors`: 68, 65
 - `middle-row`: 47, 44
 - `spark-plug-area`: 17, 15
 - `climate-bay`: 9.6, 12
@@ -320,7 +320,7 @@ More than 2.5 times. A shop is plainly wrong now and then, so these prove nothin
 - `front-crossmember`: 8.5 kg, published 8.9 (toyotapartsdeal, 57104-47020)
 - `rear-wiper-motor`: 1.2 kg, published 1.1 (toyotapartsdeal, 85130-47080)
 
-## Drawn solid: 48 parts
+## Drawn solid: 46 parts
 
 Closed bodies with a wall that nobody makes of that material. In brackets: what it would weigh with the usual wall. Some are blocks on purpose, since nobody opens them (motors, computers). Those need a comment and no change.
 
@@ -366,8 +366,6 @@ Closed bodies with a wall that nobody makes of that material. In brackets: what 
 - `rear-door-hinge-upper-body-half-right` (doors): 0.35 kg (0.15), 5 mm thick on average, paint-car
 - `front-door-hinge-lower-body-half-left` (doors): 0.35 kg (0.15), 5 mm thick on average, paint-car
 - `front-door-hinge-lower-body-half-right` (doors): 0.35 kg (0.15), 5 mm thick on average, paint-car
-- `front-door-lock-left` (doors): 0.45 kg (0.26), 9 mm thick on average, plastic-black-grained
-- `front-door-lock-right` (doors): 0.45 kg (0.26), 9 mm thick on average, plastic-black-grained
 - `inverter-pump` (cooling): 0.40 kg (0.21), 7 mm thick on average, plastic-black
 - `parking-motor` (transaxle): 0.30 kg (0.11), 12 mm thick on average, plastic-black
 - `generator-stator` (transaxle): 6.1 kg (6.0), 4 mm thick on average, steel-bare. Also above

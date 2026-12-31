@@ -2185,5 +2185,14 @@
 	"Fills the wedge between the floor and the slope for the feet, so that the carpet doesn't give way under a heel.": "Kitölti az éket a padló és a lábtér lejtője között, hogy a szőnyeg ne süppedjen be a sarkad alatt.",
 	"Keeps the noise of the battery's relays and fan below the console. The catalog has it only for cars from May 2016 on, so somebody complained.": "A konzol alatt tartja az akksi reléinek és ventilátorának zaját. A katalógusban csak a 2016 májusa utáni autókhoz van, szóval valaki panaszkodott.",
 	"Lets one reach the third row's belt bolt without taking the whole wall off.": "Rajta át elérhető a harmadik sor övének csavarja anélkül, hogy az egész falat le kellene szedni.",
-	"Hides a screw that holds the wall in front.": "Elrejt egy csavart, ami elöl tartja a falat."
+	"Hides a screw that holds the wall in front.": "Elrejt egy csavart, ami elöl tartja a falat.",
+	"Closes the hole in the inner frame around the plug, so that no water follows the wires into the cabin.": "Lezárja a belső kereten a lyukat a csatlakozó körül, hogy a víz ne jusson be a vezetékek mentén az utastérbe.",
+	"Rain runs down the window right past the lock. The lid leads it over motor and switches.": "Az eső az ablakról pont a zár mellett folyik le. A fedél elvezeti a motor és a kapcsolók fölött.",
+	"Locks and unlocks. The same small motor in all doors, and it runs for a fraction of a second.": "Bezár és kinyit. Minden ajtóban ugyanaz a kis motor van, és csak a másodperc töredékéig jár.",
+	"Slows the motor down about 24 times, and makes its push strong enough.": "Kb. 24-szeresen lelassítja a motort, és így elég erős lesz a tolása.",
+	"Its pin swings the lock's lever, and then runs free, so that the knob can still move it by hand.": "A csapja átbillenti a reteszelő kart, aztán szabadon fut, így a gombbal kézzel is mozgatható marad.",
+	"Locked or not is where this lever stands. Motor and inside knob both move it.": "Azt, hogy zárva van-e, ennek a karnak az állása dönti el. A motor és a belső gomb is mozgatja.",
+	"Locking takes this one piece out of the way between handle and pawl. The handle still moves, and does nothing, so nobody can break it by pulling.": "A bezárás ezt az egy darabot veszi ki a fogantyú és a kilincs közül. A fogantyú mozog, de nem csinál semmit, így rángatással nem lehet eltörni.",
+	"Tells the car whether the door is locked.": "Megmondja az autónak, hogy az ajtó be van-e zárva.",
+	"One throws the fork open when the pawl lets go, one presses the pawl against it. So the latch closes by itself when the door is pushed shut, and opens only when somebody pulls.": "Az egyik kilöki a villát, amikor a kilincs elengedi, a másik a kilincset nyomja rá. Így a zár magától bekattan, amikor becsukjuk az ajtót, és csak akkor nyílik, ha valaki meghúzza."
 }

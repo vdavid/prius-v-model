@@ -1839,12 +1839,41 @@
     }
   },
   {
-    "id": "front-door-pawl-by-release",
+    "id": "front-door-lock-lever-by-both",
+    "type": "grid",
+    "why": "The inside knob’s cable and the motor’s wheel swing the same lever. The one that’s moved further counts",
+    "inputs": ["front-door-inner-lock-knob-turn", "front-door-lock-wheel-turn"],
+    "output": "front-door-lock-lever-turn",
+    "points": {
+      "value": {"a": [0, 10, 20], "b": [0, 50, 100], "out": [[0, 8, 16], [8, 8, 16], [16, 16, 16]]},
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "By the wheel’s pin and the lever’s fork. The higher of both"
+    }
+  },
+  {
+    "id": "front-door-lock-worm-by-wheel",
     "type": "linear",
-    "why": "The lever lifts the pawl off the fork",
-    "input": "front-door-lock-release-lever-turn",
+    "why": "The worm turns the wheel by a tooth a turn",
+    "input": "front-door-lock-wheel-turn",
+    "output": "front-door-lock-worm-turn",
+    "ratio": {"value": 24, "source": "reasoning", "basis": "estimated", "why": "24 teeth"}
+  },
+  {
+    "id": "front-door-lock-link-by-lever",
+    "type": "linear",
+    "why": "Locking tips the link aside, so that it misses the pawl",
+    "input": "front-door-lock-lever-turn",
+    "output": "front-door-lock-link-turn",
+    "ratio": {"value": 0.875, "source": "reasoning", "basis": "estimated", "why": "14 degrees for 16"}
+  },
+  {
+    "id": "front-door-pawl-by-release",
+    "type": "grid",
+    "why": "The release lever lifts the pawl off the fork through the link. When it’s locked, the link misses it, and the handle moves for nothing",
+    "inputs": ["front-door-lock-release-lever-turn", "front-door-lock-lever-turn"],
     "output": "front-door-lock-pawl-turn",
-    "ratio": {"value": 1.2, "source": "reasoning", "basis": "estimated", "why": "By the lengths or teeth we drew"}
+    "points": {"value": {"a": [0, 20], "b": [0, 7, 9, 16], "out": [[0, 0, 0, 0], [24, 24, 0, 0]]}, "source": "reasoning", "basis": "estimated", "why": "By the lengths we drew"}
   },
   {
     "id": "front-door-lever-by-handle",
@@ -1961,12 +1990,41 @@
     }
   },
   {
-    "id": "rear-door-pawl-by-release",
+    "id": "rear-door-lock-lever-by-both",
+    "type": "grid",
+    "why": "The inside knob’s cable and the motor’s wheel swing the same lever. The one that’s moved further counts",
+    "inputs": ["rear-door-inner-lock-knob-turn", "rear-door-lock-wheel-turn"],
+    "output": "rear-door-lock-lever-turn",
+    "points": {
+      "value": {"a": [0, 10, 20], "b": [0, 50, 100], "out": [[0, 8, 16], [8, 8, 16], [16, 16, 16]]},
+      "source": "reasoning",
+      "basis": "estimated",
+      "why": "By the wheel’s pin and the lever’s fork. The higher of both"
+    }
+  },
+  {
+    "id": "rear-door-lock-worm-by-wheel",
     "type": "linear",
-    "why": "The lever lifts the pawl off the fork",
-    "input": "rear-door-lock-release-lever-turn",
+    "why": "The worm turns the wheel by a tooth a turn",
+    "input": "rear-door-lock-wheel-turn",
+    "output": "rear-door-lock-worm-turn",
+    "ratio": {"value": 24, "source": "reasoning", "basis": "estimated", "why": "24 teeth"}
+  },
+  {
+    "id": "rear-door-lock-link-by-lever",
+    "type": "linear",
+    "why": "Locking tips the link aside, so that it misses the pawl",
+    "input": "rear-door-lock-lever-turn",
+    "output": "rear-door-lock-link-turn",
+    "ratio": {"value": 0.875, "source": "reasoning", "basis": "estimated", "why": "14 degrees for 16"}
+  },
+  {
+    "id": "rear-door-pawl-by-release",
+    "type": "grid",
+    "why": "The release lever lifts the pawl off the fork through the link. When it’s locked, the link misses it, and the handle moves for nothing",
+    "inputs": ["rear-door-lock-release-lever-turn", "rear-door-lock-lever-turn"],
     "output": "rear-door-lock-pawl-turn",
-    "ratio": {"value": 1.2, "source": "reasoning", "basis": "estimated", "why": "By the lengths or teeth we drew"}
+    "points": {"value": {"a": [0, 20], "b": [0, 7, 9, 16], "out": [[0, 0, 0, 0], [24, 24, 0, 0]]}, "source": "reasoning", "basis": "estimated", "why": "By the lengths we drew"}
   },
   {
     "id": "rear-door-lever-by-handle",

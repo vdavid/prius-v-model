@@ -471,7 +471,7 @@
         },
         {
           "id": "front-door-lock",
-          "name": "Lock of the front door",
+          "name": "Lock of the front door, with its case",
           "kind": "sealed-units",
           "parent": "front-door",
           "quantity": {"value": 2, "source": "catalog-drawings"},
@@ -481,13 +481,162 @@
           "nodes": ["front-door-lock-left", "front-door-lock-right"],
           "place": {"basis": "guess"},
           "accuracy": "rough",
-          "missing": ["Its height: a guess, ± 50 mm", "Its levers and motor aren’t shown", "Its shape: ours is two boxes"],
+          "missing": [
+            "Its height: a guess, ± 50 mm",
+            "Its case is smaller than the real one, which is some 19 cm long: ours has to fit between glass and frame, whose places are guesses"
+          ],
           "removal": {
             "after": ["front-door-film"],
             "out": [-0.2, -0.1, 0.05],
             "how": "Close the window first. Unhook the cables and the rod, then undo three screws in the door’s edge.",
             "source": "reasoning"
           }
+        },
+        {
+          "id": "front-door-lock-seal",
+          "name": "Foam ring around a door lock’s plug",
+          "kind": "seals-and-gaskets",
+          "parent": "front-door-lock",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Drawn once per door"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["69318C"],
+          "nodes": ["front-door-lock-seal-left", "front-door-lock-seal-right"],
+          "place": {"basis": "neighbor", "to": "front-door-lock"},
+          "accuracy": "rough",
+          "missing": ["Its place: on the lid as in the photos, while our plug sits at the case’s lower edge"]
+        },
+        {
+          "id": "front-door-lock-lid",
+          "name": "White lid of a door lock",
+          "kind": "covers-and-trims",
+          "parent": "front-door-lock",
+          "quantity": {"value": 2, "source": "reasoning", "why": "One in each lock"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["front-door-lock-lid-left", "front-door-lock-lid-right"],
+          "place": {"basis": "neighbor", "to": "front-door-lock"},
+          "accuracy": "rough",
+          "missing": ["Its outline follows our smaller case"],
+          "removal": {"after": ["front-door-lock"], "out": [-0.1, 0, 0], "source": "reasoning"}
+        },
+        {
+          "id": "front-door-lock-motor",
+          "name": "Motor in a door lock",
+          "kind": "sealed-units",
+          "parent": "front-door-lock",
+          "quantity": {"value": 2, "source": "reasoning", "why": "One in each lock"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["front-door-lock-motor-left", "front-door-lock-motor-right"],
+          "place": {"basis": "neighbor", "to": "front-door-lock"},
+          "accuracy": "show",
+          "missing": ["The inside of the real one: nobody has shown it opened. By how such locks work"]
+        },
+        {
+          "id": "front-door-lock-worm",
+          "name": "Worm on a door lock’s motor",
+          "kind": "mechanisms",
+          "parent": "front-door-lock-motor",
+          "quantity": {"value": 2, "source": "reasoning", "why": "One in each lock"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["front-door-lock-worm-left", "front-door-lock-worm-right"],
+          "place": {"basis": "neighbor", "to": "front-door-lock"},
+          "accuracy": "show",
+          "missing": ["The inside of the real one: nobody has shown it opened. By how such locks work"],
+          "motion": [
+            {
+              "id": "front-door-lock-worm-turn",
+              "nodes": ["front-door-lock-worm-left", "front-door-lock-worm-right"],
+              "joint": "turn",
+              "axis": {"value": [0, 0, 1], "source": "reasoning", "basis": "estimated", "why": "By how such locks work"},
+              "limits": {"min": 0, "max": 2400, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The wheel’s 24 teeth, a tooth a turn"}
+            }
+          ]
+        },
+        {
+          "id": "front-door-lock-wheel",
+          "name": "Worm wheel in a door lock",
+          "kind": "mechanisms",
+          "parent": "front-door-lock",
+          "quantity": {"value": 2, "source": "reasoning", "why": "One in each lock"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["front-door-lock-wheel-left", "front-door-lock-wheel-right"],
+          "place": {"basis": "neighbor", "to": "front-door-lock"},
+          "accuracy": "show",
+          "missing": ["The inside of the real one: nobody has shown it opened. By how such locks work"],
+          "motion": [
+            {
+              "id": "front-door-lock-wheel-turn",
+              "nodes": ["front-door-lock-wheel-left", "front-door-lock-wheel-right"],
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how such locks work"},
+              "limits": {"min": 0, "max": 100, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "As far as its pin swings the lever: 0 is unlocked"}
+            }
+          ]
+        },
+        {
+          "id": "front-door-lock-lever",
+          "name": "Lever that locks a door’s lock",
+          "kind": "mechanisms",
+          "parent": "front-door-lock",
+          "quantity": {"value": 2, "source": "reasoning", "why": "One in each lock"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["front-door-lock-lever-left", "front-door-lock-lever-right"],
+          "place": {"basis": "neighbor", "to": "front-door-lock"},
+          "accuracy": "show",
+          "missing": ["The inside of the real one: nobody has shown it opened. By how such locks work"],
+          "motion": [
+            {
+              "id": "front-door-lock-lever-turn",
+              "nodes": ["front-door-lock-lever-left", "front-door-lock-lever-right"],
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how such locks work"},
+              "limits": {"min": 0, "max": 16, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "0 is unlocked. By the wheel’s pin"}
+            }
+          ]
+        },
+        {
+          "id": "front-door-lock-link",
+          "name": "Link between a door lock’s levers",
+          "kind": "mechanisms",
+          "parent": "front-door-lock-release-lever",
+          "quantity": {"value": 2, "source": "reasoning", "why": "One in each lock"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["front-door-lock-link-left", "front-door-lock-link-right"],
+          "place": {"basis": "neighbor", "to": "front-door-lock"},
+          "accuracy": "show",
+          "missing": ["The inside of the real one: nobody has shown it opened. By how such locks work"],
+          "motion": [
+            {
+              "id": "front-door-lock-link-turn",
+              "nodes": ["front-door-lock-link-left", "front-door-lock-link-right"],
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how such locks work"},
+              "limits": {"min": 0, "max": 14, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "So far aside that it misses the pawl"}
+            }
+          ]
+        },
+        {
+          "id": "front-door-lock-switch",
+          "name": "Switch in a door lock, with its tracks",
+          "kind": "sealed-units",
+          "parent": "front-door-lock",
+          "quantity": {"value": 2, "source": "reasoning", "why": "One in each lock"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["front-door-lock-switch-left", "front-door-lock-switch-right"],
+          "place": {"basis": "neighbor", "to": "front-door-lock"},
+          "accuracy": "show",
+          "missing": ["The inside of the real one: nobody has shown it opened. By how such locks work"]
+        },
+        {
+          "id": "front-door-lock-springs",
+          "name": "Springs of a door lock’s fork and pawl",
+          "kind": "springs",
+          "parent": "front-door-lock",
+          "quantity": {"value": 2, "source": "reasoning", "why": "One in each lock"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["front-door-lock-springs-left", "front-door-lock-springs-right"],
+          "place": {"basis": "neighbor", "to": "front-door-lock"},
+          "accuracy": "show",
+          "missing": ["The inside of the real one: nobody has shown it opened. By how such locks work"]
         },
         {
           "id": "front-door-lock-fork",
@@ -1556,7 +1705,7 @@
         },
         {
           "id": "rear-door-lock",
-          "name": "Lock of the rear door",
+          "name": "Lock of the rear door, with its case",
           "kind": "sealed-units",
           "parent": "rear-door",
           "quantity": {"value": 2, "source": "catalog-drawings"},
@@ -1566,13 +1715,162 @@
           "nodes": ["rear-door-lock-left", "rear-door-lock-right"],
           "place": {"basis": "photo"},
           "accuracy": "rough",
-          "missing": ["Its height: by the slot in a photo of this very door", "Its levers and motor aren’t shown", "Its shape: ours is drawn like the front one, as two boxes"],
+          "missing": [
+            "Its height: by the slot in a photo of this very door",
+            "Its case is smaller than the real one, which is some 19 cm long: ours has to fit between glass and frame, whose places are guesses"
+          ],
           "removal": {
             "after": ["rear-door-film"],
             "out": [-0.2, -0.1, 0.05],
             "how": "Close the window first. Unhook the cables, then undo three screws in the door’s edge.",
             "source": "reasoning"
           }
+        },
+        {
+          "id": "rear-door-lock-seal",
+          "name": "Foam ring around a door lock’s plug",
+          "kind": "seals-and-gaskets",
+          "parent": "rear-door-lock",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Drawn once per door"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["69318D"],
+          "nodes": ["rear-door-lock-seal-left", "rear-door-lock-seal-right"],
+          "place": {"basis": "neighbor", "to": "rear-door-lock"},
+          "accuracy": "rough",
+          "missing": ["Its place: on the lid as in the photos, while our plug sits at the case’s lower edge"]
+        },
+        {
+          "id": "rear-door-lock-lid",
+          "name": "White lid of a door lock",
+          "kind": "covers-and-trims",
+          "parent": "rear-door-lock",
+          "quantity": {"value": 2, "source": "reasoning", "why": "One in each lock"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["rear-door-lock-lid-left", "rear-door-lock-lid-right"],
+          "place": {"basis": "neighbor", "to": "rear-door-lock"},
+          "accuracy": "rough",
+          "missing": ["Its outline follows our smaller case"],
+          "removal": {"after": ["rear-door-lock"], "out": [-0.1, 0, 0], "source": "reasoning"}
+        },
+        {
+          "id": "rear-door-lock-motor",
+          "name": "Motor in a door lock",
+          "kind": "sealed-units",
+          "parent": "rear-door-lock",
+          "quantity": {"value": 2, "source": "reasoning", "why": "One in each lock"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["rear-door-lock-motor-left", "rear-door-lock-motor-right"],
+          "place": {"basis": "neighbor", "to": "rear-door-lock"},
+          "accuracy": "show",
+          "missing": ["The inside of the real one: nobody has shown it opened. By how such locks work"]
+        },
+        {
+          "id": "rear-door-lock-worm",
+          "name": "Worm on a door lock’s motor",
+          "kind": "mechanisms",
+          "parent": "rear-door-lock-motor",
+          "quantity": {"value": 2, "source": "reasoning", "why": "One in each lock"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["rear-door-lock-worm-left", "rear-door-lock-worm-right"],
+          "place": {"basis": "neighbor", "to": "rear-door-lock"},
+          "accuracy": "show",
+          "missing": ["The inside of the real one: nobody has shown it opened. By how such locks work"],
+          "motion": [
+            {
+              "id": "rear-door-lock-worm-turn",
+              "nodes": ["rear-door-lock-worm-left", "rear-door-lock-worm-right"],
+              "joint": "turn",
+              "axis": {"value": [0, 0, 1], "source": "reasoning", "basis": "estimated", "why": "By how such locks work"},
+              "limits": {"min": 0, "max": 2400, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The wheel’s 24 teeth, a tooth a turn"}
+            }
+          ]
+        },
+        {
+          "id": "rear-door-lock-wheel",
+          "name": "Worm wheel in a door lock",
+          "kind": "mechanisms",
+          "parent": "rear-door-lock",
+          "quantity": {"value": 2, "source": "reasoning", "why": "One in each lock"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["rear-door-lock-wheel-left", "rear-door-lock-wheel-right"],
+          "place": {"basis": "neighbor", "to": "rear-door-lock"},
+          "accuracy": "show",
+          "missing": ["The inside of the real one: nobody has shown it opened. By how such locks work"],
+          "motion": [
+            {
+              "id": "rear-door-lock-wheel-turn",
+              "nodes": ["rear-door-lock-wheel-left", "rear-door-lock-wheel-right"],
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how such locks work"},
+              "limits": {"min": 0, "max": 100, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "As far as its pin swings the lever: 0 is unlocked"}
+            }
+          ]
+        },
+        {
+          "id": "rear-door-lock-lever",
+          "name": "Lever that locks a door’s lock",
+          "kind": "mechanisms",
+          "parent": "rear-door-lock",
+          "quantity": {"value": 2, "source": "reasoning", "why": "One in each lock"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["rear-door-lock-lever-left", "rear-door-lock-lever-right"],
+          "place": {"basis": "neighbor", "to": "rear-door-lock"},
+          "accuracy": "show",
+          "missing": ["The inside of the real one: nobody has shown it opened. By how such locks work"],
+          "motion": [
+            {
+              "id": "rear-door-lock-lever-turn",
+              "nodes": ["rear-door-lock-lever-left", "rear-door-lock-lever-right"],
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how such locks work"},
+              "limits": {"min": 0, "max": 16, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "0 is unlocked. By the wheel’s pin"}
+            }
+          ]
+        },
+        {
+          "id": "rear-door-lock-link",
+          "name": "Link between a door lock’s levers",
+          "kind": "mechanisms",
+          "parent": "rear-door-lock-release-lever",
+          "quantity": {"value": 2, "source": "reasoning", "why": "One in each lock"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["rear-door-lock-link-left", "rear-door-lock-link-right"],
+          "place": {"basis": "neighbor", "to": "rear-door-lock"},
+          "accuracy": "show",
+          "missing": ["The inside of the real one: nobody has shown it opened. By how such locks work"],
+          "motion": [
+            {
+              "id": "rear-door-lock-link-turn",
+              "nodes": ["rear-door-lock-link-left", "rear-door-lock-link-right"],
+              "joint": "turn",
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how such locks work"},
+              "limits": {"min": 0, "max": 14, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "So far aside that it misses the pawl"}
+            }
+          ]
+        },
+        {
+          "id": "rear-door-lock-switch",
+          "name": "Switch in a door lock, with its tracks",
+          "kind": "sealed-units",
+          "parent": "rear-door-lock",
+          "quantity": {"value": 2, "source": "reasoning", "why": "One in each lock"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["rear-door-lock-switch-left", "rear-door-lock-switch-right"],
+          "place": {"basis": "neighbor", "to": "rear-door-lock"},
+          "accuracy": "show",
+          "missing": ["The inside of the real one: nobody has shown it opened. By how such locks work"]
+        },
+        {
+          "id": "rear-door-lock-springs",
+          "name": "Springs of a door lock’s fork and pawl",
+          "kind": "springs",
+          "parent": "rear-door-lock",
+          "quantity": {"value": 2, "source": "reasoning", "why": "One in each lock"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["rear-door-lock-springs-left", "rear-door-lock-springs-right"],
+          "place": {"basis": "neighbor", "to": "rear-door-lock"},
+          "accuracy": "show",
+          "missing": ["The inside of the real one: nobody has shown it opened. By how such locks work"]
         },
         {
           "id": "rear-door-lock-fork",

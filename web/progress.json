@@ -2,9 +2,9 @@
 	"date": "2026-12-31",
 	"named": 1761,
 	"placed": {
-		"reason": 754,
+		"reason": 755,
 		"unwritten": 434,
-		"guessed": 126,
+		"guessed": 127,
 		"room": 227,
 		"shared": 75
 	},
@@ -17,7 +17,7 @@
 		{
 			"id": "doors",
 			"named": 208,
-			"modeled": 181
+			"modeled": 183
 		},
 		{
 			"id": "body",

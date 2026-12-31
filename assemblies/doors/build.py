@@ -46,7 +46,7 @@ with open(os.path.join(FOLDER, 'fit/places.json'), encoding='utf8') as file:
 STEEL, PAINT, ZINC, BLACK, GRAIN, LEATHER = 'steel-bare', 'paint-car', 'steel-zinc-plated', 'plastic-black', 'plastic-black-grained', 'leather-black'
 HANDS = ('left', 'right')
 # What sits in another part's recess on purpose, and rubber that's pressed.
-MEANT = [('front-door-lock', 'look-front-door-lock-'), ('rear-door-lock', 'look-rear-door-lock-')] + [(f'{one}-door-{a}', f'{one}-door-{b}') for one in ('front', 'rear') for a, b in (('lining-', 'window-switch'), ('armrest-plate', 'window-switch'), ('lining-', 'lining-clip'), ('lining-', 'armrest-plate'), ('lining-', 'mirror-switch'), ('armrest-plate', 'mirror-switch'), ('inner-frame', 'lining-clip'), ('window-switch', 'window-key'), ('belt-seal', 'lining-'), ('lifter-base', 'window-motor'), ('hinge-', 'hinge-'), ('hinge-', 'inner-frame'), ('check-strap', 'inner-frame'), ('check-strap', 'check-strap'), ('sunshade', 'sunshade'), ('lock', 'lock-rod'), ('lock-cable', 'lining-'), ('lining-', 'courtesy'))] + [(f'look-{one}-door-hinge', f'{one}-door-hinge') for one in ('front', 'rear')] + [(f'look-{one}-door-window-key', f'{one}-door-{b}') for one in ('front', 'rear') for b in ('window-switch', 'armrest-plate', 'lining-')] + [(f'look-{one}-door-check-strap', f'{one}-door-{b}') for one in ('front', 'rear') for b in ('inner-frame',)] + [(f'look-{one}-door-check-strap', f'look-{one}-door-check-strap') for one in ('front', 'rear')] + [(f'look-{one}-door-hinge', f'{one}-door-inner-frame') for one in ('front', 'rear')] + [(f'look-{one}-door-window', f'{one}-door-{b}') for one in ('front', 'rear') for b in ('glass-run', 'belt-seal')] + [(f'look-{one}-door-window', f'look-{one}-door-lifter-rail') for one in ('front', 'rear')]
+MEANT = [(f'{one}-door-{a}', f'{one}-door-{b}') for one in ('front', 'rear') for a, b in (('lining-', 'window-switch'), ('armrest-plate', 'window-switch'), ('lining-', 'lining-clip'), ('lining-', 'armrest-plate'), ('lining-', 'mirror-switch'), ('armrest-plate', 'mirror-switch'), ('inner-frame', 'lining-clip'), ('window-switch', 'window-key'), ('belt-seal', 'lining-'), ('lifter-base', 'window-motor'), ('hinge-', 'hinge-'), ('hinge-', 'inner-frame'), ('check-strap', 'inner-frame'), ('check-strap', 'check-strap'), ('sunshade', 'sunshade'), ('lock', 'lock-rod'), ('lock-wheel', 'lock-worm'), ('lock-lever', 'lock-wheel'), ('lock-seal', 'lock-lid'), ('lock-motor', 'lock-worm'), ('lock-link', 'lock-release-lever'), ('lock-cable', 'lining-'), ('lining-', 'courtesy'))] + [(f'look-{one}-door-hinge', f'{one}-door-hinge') for one in ('front', 'rear')] + [(f'look-{one}-door-window-key', f'{one}-door-{b}') for one in ('front', 'rear') for b in ('window-switch', 'armrest-plate', 'lining-')] + [(f'look-{one}-door-check-strap', f'{one}-door-{b}') for one in ('front', 'rear') for b in ('inner-frame',)] + [(f'look-{one}-door-check-strap', f'look-{one}-door-check-strap') for one in ('front', 'rear')] + [(f'look-{one}-door-hinge', f'{one}-door-inner-frame') for one in ('front', 'rear')] + [(f'look-{one}-door-window', f'{one}-door-{b}') for one in ('front', 'rear') for b in ('glass-run', 'belt-seal')] + [(f'look-{one}-door-window', f'look-{one}-door-lifter-rail') for one in ('front', 'rear')]
 MOTION = {}
 
 # ---------------------------------------------------------------- Sizes
@@ -656,6 +656,83 @@ def latch(face):
     return geo, fork, pawl
 
 
+def works(d, m, o, high):
+    """
+    What's inside the lock's case, by the photos' outside and how such locks work: a motor whose worm turns a wheel, the lever that the wheel or the
+    inside knob swings, a link that this lever moves out of the way, and the switch that tells the car. Between `o` - 44, its lid, and `o` - 18.
+    """
+    y0 = -46
+    # The motor lies along the case's floor. Its worm turns the wheel above it.
+    geo = Geo()
+    can = turn(shift(m, -112.6, y0, o - 31), 90, 'Y')
+    lathe(geo, ZINC, [(8.4, 0), (8.6, 0.6), (8.6, 24), (8, 25), (3, 25), (3, 26.6), (0.1, 26.6)], can, 24)
+    lathe(geo, BLACK, [(7, -2), (7, 0.2)], can, 18)
+    for v in (-4, 4):
+        bar(geo, 'copper', m, (-116.4, -114.4), (y0 + v - 1, y0 + v + 1), (o - 32, o - 30), 0.2)
+    more.has(geo, 'pressing', 'holes', 'letters', 'plug')
+    pair(f'{d.name}-lock-motor', m @ Vector((-102, y0, o - 31)), geo, d.on)
+    geo = Geo()
+    lathe(geo, BLACK, [(1.6, 25), (1.6, 28), (3, 28.4), (3, 53), (1.6, 53.4), (1.6, 56)], can, 14)
+    pitch = math.pi * 1.25
+    more.skin(geo, BLACK, more.along([can @ Vector((3.4 * math.cos(t), 3.4 * math.sin(t), 30 + pitch * t / (2 * math.pi))) for t in np.linspace(0, 2 * math.pi * 21 / pitch, 60)], 1.6), 1.05, 6)
+    more.has(geo, 'teeth')
+    pair(f'{d.name}-lock-worm', m @ Vector((-76, y0, o - 31)), geo, d.on, look=True)
+    wheel = shift(m, -76, y0 + 4.2 + 14.6, o - 31)
+    geo = Geo()
+    n = 24
+    edge = [Vector((r * math.cos(2 * math.pi * (k + f) / n), r * math.sin(2 * math.pi * (k + f) / n))) for k in range(n) for f, r in ((-0.22, 13.6), (-0.1, 15.6), (0.1, 15.6), (0.22, 13.6))]
+    slab(geo, 'plastic-white', edge, 5, shift(wheel, 0, 0, -2.5), holes=[circle(0, 0, 2.6, 14)], bevel=0.3)
+    # Its pin swings the lever, from out of the middle.
+    lathe(geo, 'plastic-white', [(2.6, 2), (2.6, 8), (2, 8.6), (0.1, 8.6)], shift(wheel, 0, 9), 14)
+    more.has(geo, 'teeth', 'molding')
+    pair(f'{d.name}-lock-wheel', wheel.translation, geo, d.on, look=True)
+    # The lock's lever: a fork around the wheel's pin, a tail to the link, and the arm that the inside knob's cable pulls.
+    pin = Vector((-52, y0 + 30))
+    l = shift(m, pin.x, pin.y, o - 25)
+    geo = Geo()
+    fork = [(4, 5), (-8, 6), (-20, 4), (-33, 9), (-34, 5.6), (-22, 0), (-33, -5.6), (-32, -9), (-20, -5), (-6, -5), (-3, -16), (3, -16), (5, -4)]
+    slab(geo, BLACK, fillet(V(fork), 1.2), 3, shift(l, 0, 0, 0), holes=[circle(0, 0, 2.4, 14)], bevel=0.3)
+    lathe(geo, BLACK, [(4.6, 0), (4.6, 5)], l, 16)
+    more.has(geo, 'molding', 'holes')
+    pair(f'{d.name}-lock-lever', l.translation, geo, d.on, look=True)
+    # The switch that says whether it's locked, and the two brass tracks that lead from motor and switch to the plug.
+    geo = Geo()
+    bar(geo, BLACK, m, (-57, -47), (y0 - 4, y0 + 4), (o - 36, o - 28), 0.8)
+    bar(geo, 'label-red', m, (-54, -50), (y0 + 4, y0 + 5.4), (o - 34, o - 30), 0.4)
+    for k in range(4):
+        tube(geo, 'copper', [m @ Vector(p) for p in ((-114 + 5 * k, y0 - 13, o - 21), (-114 + 5 * k, y0 - 9.6, o - 21), (-96 + 10 * k, y0 - 9.6, o - 21), (-96 + 10 * k, y0 - 4, o - 21))], 0.7, step=4, n=5)
+    more.has(geo, 'plug', 'molding', 'letters', 'bosses')
+    pair(f'{d.name}-lock-switch', m @ Vector((-49, y0, o - 32)), geo, d.on)
+
+
+def lock_case(d, m, o, high):
+    """The black tray that carries it all, and the white lid that keeps the window's water out."""
+    top = min(8, high)
+    outline = [(-120, -60), (-40, -60), (-40, high), (-66, high), (-82, 34), (-120, 30)] if d.front else [(-120, -60), (-40, -60), (-40, top), (-120, top)]
+    loop = fillet(V(outline), [10, 8, 13, 13, 12, 10] if d.front else 9, 5)
+    tray = Geo()
+    deep = turn(shift(m, 0, 0, o - 18), 180, 'Y')
+    flip = lambda pts: [Vector((-p.x, p.y)) for p in pts][::-1]
+    # Seen from the lid: a floor with a wall around it.
+    slab(tray, GRAIN, loop, 1.8, shift(m, 0, 0, o - 19.8), bevel=0.4)
+    ring_, inner_ = loop, more.grown(loop, -1.8)
+    loft(tray, GRAIN, [[m @ Vector((p.x, p.y, z)) for p in one] for one, z in ((ring_, o - 19), (ring_, o - 40), (inner_, o - 40), (inner_, o - 19))], (False, False))
+    for x, y in ((-115.6, -56), (-46, -54), (-46, top - 7), (-114, top - 7)):
+        more.boss(tray, GRAIN, turn(shift(m, 0, 0, o - 19), 180, 'Y'), -x, y, 19, 2.2, 4.2)
+    for a, b in (((-100, -58), (-100, -40)), ((-70, -58), (-70, -52)), ((-116, -30), (-96, -30))):
+        more.rib(tray, GRAIN, deep, (-a[0], a[1]), (-b[0], b[1]), 9, 1.2, 1.6)
+    lathe(tray, GRAIN, [(2.4, 1), (2.4, 15), (0.1, 15)], turn(shift(m, -76, -27.2, o - 19), 180, 'Y'), 14)
+    lathe(tray, GRAIN, [(2.2, 1), (2.2, 8), (0.1, 8)], turn(shift(m, -52, -16, o - 19), 180, 'Y'), 14)
+    lid = Geo()
+    cap = turn(shift(m, 0, 0, o - 41), 180, 'Y')
+    more.body(lid, 'plastic-tank', cap, flip(more.grown(loop, 0.8)), -3, 4.6, 3, draft=4, wall=1.3, steps=3)
+    more.rib(lid, 'plastic-tank', cap, (112, -46), (50, -46), 1.2, 3, 4.4)
+    for x, y in ((-114, -30), (-80, -60.6), (-46, -30)):
+        more.clip(lid, 'plastic-tank', shift(m, x, y, o - 38), wide=5, long=6)
+    more.has(lid, 'molding', 'clips', 'ribs')
+    return tray, lid
+
+
 def lock(d):
     y = LATCH_Y[d.which]
     z = d.rear_z(y) + 40
@@ -682,16 +759,25 @@ def lock(d):
     high = 86 if d.front else 8
     # The window goes down between the front lock's case and the lining.
     o = 19 if d.front else 6
-    bar(geo, GRAIN, m, (-120, -40), (-60, min(40, high)), (o - 44, o - 18), 4)
+    tray, lid = lock_case(d, m, o, high)
+    geo.put(tray, Matrix.Identity(4))
     bar(geo, GRAIN, m, (-23, -13), (-34, 36), (-15, 8), 3)
     bar(geo, GRAIN, m, (-46, -14), (-34, min(36, high)), (o - 32, o - 20), 3)
-    if d.front:
-        bar(geo, GRAIN, m, (-80, -40), (30, high), (o - 42, o - 20), 5)
-    bar(geo, 'plastic-white', m, (-116, -44), (-54, min(34, high - 4)), (o - 47, o - 43), 2)
-    lathe(geo, 'foam', [(15, 46 - o), (15, 51 - o), (9, 51 - o)], turn(shift(m, -86, -30), 180, 'X'), 24)
+    pair(f'{d.name}-lock-lid', m @ Vector((-80, -20, o - 45)), lid, d.on)
+    # Foam that closes the hole in the frame around the plug's socket, and the strip that seals the steel face.
+    seal = lathe(Geo(), 'foam', [(8, 45.4 - o), (15, 45.4 - o), (15, 51 - o), (8, 51 - o), (8, 45.4 - o)], turn(shift(m, -98, -4), 180, 'X'), 28)
+    lathe(seal, 'plastic-tank', [(7.6, 45 - o), (7.6, 52 - o), (6.2, 52 - o), (6.2, 46 - o), (0.1, 46 - o)], turn(shift(m, -98, -4), 180, 'X'), 24)
+    pair(f'{d.name}-lock-seal', m @ Vector((-98, -4, o - 48)), seal, d.on)
+    rim = V([(-11, 42), (13, 42), (18, 37)])
+    tube(geo, 'foam', [face @ Vector((p.x, p.y, 13)) for p in rim], 1.8, step=5, n=8)
+    # Both springs: one throws the fork open, one keeps the pawl against it.
+    coils = Geo()
+    for (x, v), r, z0 in (((0, FORK['arm']), 6, 6.4), (PAWL, 4.7, 5.4)):
+        tube(coils, ZINC, [face @ Vector((x + r * math.cos(t), v + r * math.sin(t), z0 + 3.4 * t / 19)) for t in np.linspace(0, 19, 50)] + [face @ Vector((x + (7 if v > 0 else -5), v + 4, z0 + 3.4))], 0.7, step=2, n=6)
+    pair(f'{d.name}-lock-springs', face @ Vector((4, 0, 9)), coils, d.on)
     inner = lambda x, y, z=0: m.to_3x3() @ Vector((x, y, z))
     more.plug(geo, m @ Vector((-100, -58, o - 32)), inner(0, -1), inner(0, 0, 1), 30, 14, 26, ways=8)
-    more.label(geo, turn(shift(m, -78, -16, o - 47.2), 180, 'Y'), 'unread-tag', 34)
+    works(d, m, o, high)
     more.has(geo, 'molding', 'bolt')
     pair(f'{d.name}-lock', car(s0), geo, d.on)
     pair(f'{d.name}-lock-fork', car(s0 + [0, FORK['arm'], 0]), fork, d.on, look=True)
@@ -703,6 +789,13 @@ def lock(d):
         slab(geo, ZINC, capsule((0, 0), tip, 8, 6), 2, shift(l, 0, 0, -11), bevel=0.3)
     lathe(geo, ZINC, [(5, -13), (5, -7), (4, -6)], l, 14)
     pair(f'{d.name}-lock-release-lever', l @ Vector((0, 0, -10)), geo, d.on, look=True)
+    # The link between it and the pawl's foot. Locked, it leans aside, and the lever pushes past.
+    tip = shift(l, 9, 8, -13)
+    geo = Geo()
+    slab(geo, ZINC, capsule((0, 0), (3, 26), 5, 3.4), 1.8, tip, holes=[circle(0, 0, 2, 12)], bevel=0.3)
+    lathe(geo, ZINC, [(3.4, -1.4), (3.4, 0), (1.9, 0), (1.9, 3)], tip, 12)
+    more.has(geo, 'pressing', 'holes', 'bolt')
+    pair(f'{d.name}-lock-link', tip.translation, geo, f'{d.name}-lock-release-lever', look=True)
     d.release = m @ Vector((-92, -66, o - 22))
     d.cable_end = [m @ Vector((-124, high - 19, o - 32)), m @ Vector((-124, high - 10, o - 32))]
     turned_ = lambda t: round(min(FORK['open'], math.degrees(math.atan2((d.hinge[2] - z) * math.sin(math.radians(t)), FORK['arm']))), 2)

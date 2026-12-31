@@ -1759,5 +1759,16 @@
 	"Thick pad that carries the carpet up the front wall": "Vastag betét, ami a szőnyeget a tűzfalra felvezeti",
 	"Felt mantle over the hybrid battery’s nose": "Filctakaró a hibrid akku orrán",
 	"Square lid in the boot’s side wall, over the belt’s bolt": "Négyzetes fedél a csomagtér oldalfalán, az öv csavarja fölött",
-	"Slim lid over the front screw of the boot’s side wall": "Keskeny fedél a csomagtér-oldalfal első csavarján"
+	"Slim lid over the front screw of the boot’s side wall": "Keskeny fedél a csomagtér-oldalfal első csavarján",
+	"Lock of the front door, with its case": "Az első ajtó zárja, a házával",
+	"Lock of the rear door, with its case": "A hátsó ajtó zárja, a házával",
+	"Foam ring around a door lock’s plug": "Habgyűrű az ajtózár csatlakozója körül",
+	"White lid of a door lock": "Az ajtózár fehér fedele",
+	"Motor in a door lock": "Az ajtózár motorja",
+	"Worm on a door lock’s motor": "Csiga az ajtózár motorján",
+	"Worm wheel in a door lock": "Csigakerék az ajtózárban",
+	"Lever that locks a door’s lock": "Az ajtózár reteszelő karja",
+	"Link between a door lock’s levers": "Összekötő tag az ajtózár karjai között",
+	"Switch in a door lock, with its tracks": "Kapcsoló az ajtózárban, a vezetősávjaival",
+	"Springs of a door lock’s fork and pawl": "Az ajtózár villájának és kilincsének rugói"
 }

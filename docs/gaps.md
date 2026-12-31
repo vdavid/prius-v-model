@@ -11,7 +11,7 @@ State: 2026-12-31, after the lamps, the fuse box, the wheel liners, the air's wa
 - **The machine is mostly real, and the things around it are mostly not.** Engine, transaxle, brakes, suspension, belts, and the hybrid battery come apart into the pieces that the drawings show. The weak spots are the rear seats' frames, what's behind the rear bumper, the boot's trim, and small body parts.
 - **The mirrors weren't the only case of a light in the wrong place.** Tail lamps, headlamps, and fog lamps had the same fault, and are done: each bulb stands behind its field, in a lamp with a back.
 - **Compared**: 1,288 of our 1,679 parts with a shape are named on 191 of the 205 drawings on disk, and were looked at beside them, small. Some 190 of them were then looked at bigger or measured. The other 14 drawings are tables, plugs, or name nothing that we have as a part.
-- **On this list**: 78 entries. 15 lack pieces, 8 are lumps where the real thing is an assembly, 14 are held by nothing or run through a neighbor, and 41 have a shape that has little to do with the drawing. 39 of them show without taking anything apart. 11 break something that works. By effort: 48 small, 27 medium, 3 large.
+- **On this list**: 78 entries. 16 lack pieces, 7 are lumps where the real thing is an assembly, 14 are held by nothing or run through a neighbor, and 41 have a shape that has little to do with the drawing. 39 of them show without taking anything apart. 11 break something that works. By effort: 49 small, 26 medium, 3 large.
 - **Counted by program for the whole car**: 167 of the catalog's 1,761 names for this car aren't in the model (9 need no shape). 128 more only share another part's shape. 262 have a shape that stands where there was room.
 - 22 parts or small groups touch nothing at all. In 10 places a part stands in a neighbor without an opening (`go run ./cmd/parts check`).
 
@@ -19,14 +19,16 @@ State: 2026-12-31, after the lamps, the fuse box, the wheel liners, the air's wa
 
 By how visible it is, whether it's wrong or only plain, and whether something else depends on it.
 
-3. **Door locks.** Two boxes with a fork and a pawl. The real one is the best mechanism in the door, everything that opens a door ends in it, and we have six photos.
-4. **Rain on the front floor.** 4.9 l stand in the footwells after the whole-car rain, and the test still says that the cabin is dry.
-5. **Rocker moldings.** A thin bar along each sill, in full view from the side. The real one is a broad molded cover with a row of clips.
-6. **Door hinges.** One plate with a cylinder on it, four times. One looks right at them with a door open, and the real ones are two leaves on a pin, different above and below.
-7. **Quarter trims.** A crumpled sheet beside the third row, where a panel with the window's frame belongs.
-8. **The front wall's covers.** The rubber boot around the steering shaft and the thick mats on both sides are missing, so there's an open hole for water and noise at the pedals.
-9. **Brake booster.** A few boxes and cylinders under the hood, for a valve block with a computer, a dozen ports, and a pressure tank. It's what brakes the car, and four photos of it are there.
-10. **Chain tensioner and oil pump.** The course has to explain what keeps the chain tight and what moves the oil, and neither is there.
+1. **Rain on the front floor.** 4.9 l stand in the footwells after the whole-car rain, and the test still says that the cabin is dry.
+2. **Rocker moldings.** A thin bar along each sill, in full view from the side. The real one is a broad molded cover with a row of clips.
+3. **Door hinges.** One plate with a cylinder on it, four times. One looks right at them with a door open, and the real ones are two leaves on a pin, different above and below.
+4. **Quarter trims.** A crumpled sheet beside the third row, where a panel with the window's frame belongs.
+5. **The front wall's covers.** The rubber boot around the steering shaft and the thick mats on both sides are missing, so there's an open hole for water and noise at the pedals.
+6. **Brake booster.** A few boxes and cylinders under the hood, for a valve block with a computer, a dozen ports, and a pressure tank. It's what brakes the car, and four photos of it are there.
+7. **Chain tensioner and oil pump.** The course has to explain what keeps the chain tight and what moves the oil, and neither is there.
+8. **Room behind the seats.** With five seats up it's at least 60 l smaller than Toyota's 784, and with two at least 240 below 1,750. So trim or roof are off somewhere, and what fits in the car comes out too small.
+9. **Locks in the middle seats' hinges.** Lever, button, and cable are there and end at a hinge that nothing holds.
+10. **Third row's backs.** Cover, foam, frame, and board in one block, beside front and middle seats that come apart.
 
 ## How to read an entry
 
@@ -100,9 +102,9 @@ By how visible it is, whether it's wrong or only plain, and whether something el
 ## Doors and tailgate
 
 - **rain on the front floor** · missing · 4.9 l stand in the footwells after the whole-car rain. It gets in past the right front door's seal, and maybe elsewhere: the panels behind the tail lamps are there now, and took it from 5.9 to 4.9 l. The rain test still says that the cabin stays dry, because it doesn't look at the footwells: count them first, then close the ways. Seen: apart. Breaks: rain. From: the shell's figures, `assemblies/body-shell/CLAUDE.md`. Effort: medium
-- **front-door-lock**, **rear-door-lock** · lump · two boxes, with fork, pawl, and one lever. Motor, levers, foam, and rain cover are missing. Seen: apart. Breaks: the way from handle to pawl can't be followed. From: 677410B, 678422A, doors/lock-1 to -3, lock-a-1 to -3. Effort: medium
 - **front-door-lifter**, **rear-door-lifter** · shape · a flat plate. The real one is a pressed bracket with arms to its bolts. The scissor arms are right. Seen: apart. From: 676755B, doors/reg-1 to -3, reg-a-1 to -3. Effort: small
 - **front-door-hinge-upper**, **-lower**, **rear-door-hinge-upper**, **-lower** · lump · a plate with a cylinder on it, the same for all four. The drawing has two leaves and a pin, and upper and lower differ. Seen: outside, with a door open. From: 676755B, 676756B. Effort: small
+- **the key's way to the front lock** · missing · the handle's frame has a cylinder, and nothing leads from it to the lock. The six photos show a black cup at the case's top where a shaft could end. Seen: apart. Breaks: the key opens nothing. From: 677410B, doors/lock-3. Effort: small
 - **front-door-handle-frame**, **rear-door-handle-frame** · shape · a bar with a block. The real one is a long carrier with a lever, a spring, and a counterweight. Seen: apart. From: 677410B. Effort: small
 - **front-door-inner-handle-bowl**, **front-door-inner-handle** · shape · a slanted block and a wedge, for all doors. Seen: cabin. From: 677410B, doors/lining-f1 to -f3. Effort: small
 - **front-door-speaker**, **rear-door-speaker** · shape · a plain funnel. The real one has a round basket in an oval plate with eight rivets. Seen: apart. From: 864506A. Effort: small
