@@ -101,17 +101,17 @@ const paths: Paths = {
 	]
 };
 
-/** What gets a color with each part, and where its name points: at the middle of the first one, moved by so many meters. */
+/** The motors' turning parts get theirs from `shafts.ts`, by their own readings. What gets a color with each part, and where its name points: at the middle of the first one, moved by so many meters. */
 const parts: Record<
 	Exclude<Part, 'wheels'>,
 	{ text: string; lit: string[]; up: number; strong: number }
 > = {
 	engine: { text: 'Engine', lit: ['engine-cover', 'head-cover'], up: 0.03, strong: 1.1 },
 	inverter: { text: 'Inverter', lit: ['inverter-lid', 'inverter-guard'], up: 0.03, strong: 0.7 },
-	motor: { text: 'Motor', lit: ['motor-stator', 'motor-sun'], up: 0.08, strong: 0.7 },
+	motor: { text: 'Motor', lit: ['motor-stator'], up: 0.08, strong: 0.7 },
 	generator: {
 		text: 'Generator',
-		lit: ['generator-stator', 'power-split-sun'],
+		lit: ['generator-stator'],
 		up: 0,
 		strong: 0.7
 	},
