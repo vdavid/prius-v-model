@@ -745,7 +745,6 @@
 	"glued to the glass, and lets go when a head hits it.": "Az üvegre van ragasztva, és elengedi, ha valakinek a feje nekiütődik.",
 	"dims by itself when lamps shine from behind.": "Magától elsötétül, ha hátulról rávilágítanak.",
 	"sees lanes, lamps, and cars. It looks through the part that the wipers clean.": "Sávokat, lámpákat és autókat figyel. Ott néz ki, ahol az ablaktörlő tisztán tartja az üveget.",
-	"level the floor over air ducts and wires, and swallow noise.": "Kiegyenlíti a padlót a légcsatornák és a vezetékek fölött, és elnyeli a zajt.",
 	"catch snow and salt. The rim keeps the water in, and the ribs keep shoes out of it.": "Felfogja a havat és a sót. A pereme bent tartja a vizet, a bordái pedig kiemelik belőle a cipődet.",
 	"keeps the driver’s mat from sliding below the pedals.": "Nem engedi a vezető szőnyegét a pedálok alá csúszni.",
 	"Most makers have such hooks by now. Toyota recalled millions of cars in 2009, after mats had held the accelerator down.": "Ma már a legtöbb gyártónál van ilyen kampó. A Toyota 2009-ben több millió autót hívott vissza, miután a szőnyeg lenyomva tartotta a gázpedált.",
@@ -2181,5 +2180,8 @@
 	"A ring around the bar for the strap that keeps a child seat from tipping forward.": "Gyűrű a rúd körül, amibe a gyerekülés felső pántja akad. A pánt nem engedi, hogy az ülés előrebukjon.",
 	"Brings the lever's pull from the shoulder down to the hinge, around all that folds.": "A kar húzását a válltól a zsanérig viszi, megkerülve mindent, ami hajlik.",
 	"A hard edge around the button.": "Kemény perem a gomb körül.",
-	"A box around the lever, whose hard edge keeps the pull off the leather.": "Doboz a kar körül. A kemény pereme miatt nem a bőrt húzod, amikor meghúzod a kart."
+	"A box around the lever, whose hard edge keeps the pull off the leather.": "Doboz a kar körül. A kemény pereme miatt nem a bőrt húzod, amikor meghúzod a kart.",
+	"Level the floor over air ducts and wires, and swallow noise. Their steps leave room for what runs there.": "Kiegyenlítik a padlót a légcsatornák és a vezetékek fölött, és elnyelik a zajt. A lépcsőik helyet hagynak annak, ami ott fut.",
+	"Fills the wedge between the floor and the slope for the feet, so that the carpet doesn't give way under a heel.": "Kitölti az éket a padló és a lábtér lejtője között, hogy a szőnyeg ne süppedjen be a sarkunk alatt.",
+	"Keeps the noise of the battery's relays and fan below the console. The catalog has it only for cars from May 2016 on, so somebody complained.": "A konzol alatt tartja az akku reléinek és ventilátorának zaját. A katalógusban csak a 2016 májusa utáni autókhoz van, szóval valaki panaszkodott."
 }
