@@ -14,11 +14,27 @@
 		look: () => void;
 		sound: () => void;
 		enlarge: () => void;
+		/** What turns inside. */
+		machine: boolean;
+		open: () => void;
 		close: () => void;
 		/** The trip, or the free drive. */
 		begin: (trip: boolean) => void;
 	}
-	let { scene, now, inside, loud, large, look, sound, enlarge, close, begin }: Props = $props();
+	let {
+		scene,
+		now,
+		inside,
+		loud,
+		large,
+		look,
+		sound,
+		enlarge,
+		machine,
+		open,
+		close,
+		begin
+	}: Props = $props();
 
 	let talks = $state(untrack(() => scene?.talks ?? true));
 	const LIGHTS: Record<State['lights'], [string, keyof typeof icons]> = {
@@ -59,6 +75,13 @@
 			icon: large ? 'zoom-out' : 'zoom-in',
 			key: 'Z',
 			act: enlarge
+		},
+		{
+			name: 'What turns inside',
+			is: machine ? 'shown' : 'hidden',
+			icon: 'engine',
+			key: 'G',
+			act: open
 		},
 		{
 			name: 'Sound',

@@ -49,6 +49,7 @@ import { Odometer } from './odometer';
 import { Screens } from './screens';
 import { picture } from './shapes';
 import { HOURS, Sky, Snowfall, type HourName } from './sky';
+import { Machine, machineryOf, type Machinery } from './machine';
 import { Sound } from './sound';
 import { lang } from '../../texts';
 import { Spare } from './spare';
@@ -107,6 +108,8 @@ export interface State {
 	offended: boolean;
 	/** The car is beside the road and doesn't get on: `back` helps. */
 	lost: boolean;
+	/** What turns inside, while its picture is open. */
+	machinery?: Machinery;
 	/** Whether the kids' picture shows. */
 	kids: boolean;
 	trip?: TripState;
@@ -275,6 +278,10 @@ export class DriveScene {
 	readonly #close = new PerspectiveCamera(30, 1.5, 0.05, 1400);
 	#frameOf?: HTMLElement;
 	readonly #kids = new Kids();
+	/** The picture of what turns inside: where on the page, what loads it, and it. */
+	#machineOf?: HTMLElement;
+	#open?: () => Promise<Machine>;
+	#machine?: Machine;
 	/** The one who's talking. */
 	#talk = new Talk();
 	#outing?: Outing;
@@ -382,7 +389,10 @@ export class DriveScene {
 		]);
 		const moves = new Motion(motion);
 		const car = new Car(this.#manifest, parts, moves, 'winter');
-		car.setLibrary(await parse(library.data));
+		const shapes = await parse(library.data);
+		car.setLibrary(shapes);
+		this.#open = () =>
+			Machine.load(this.#manifest, parts, moves, shapes, this.#renderer, this.#game.car, signal);
 		const hold = () => new Promise<void>((go) => setTimeout(go));
 		for (const step of steps) {
 			const ready = [];
@@ -709,6 +719,21 @@ export class DriveScene {
 	setFrame(element?: HTMLElement) {
 		this.#frameOf = element;
 	}
+	/** Where on the page to show what turns inside, or nowhere. It loads the first time. */
+	setMachine(element?: HTMLElement) {
+		this.#machineOf = element;
+		const open = this.#open;
+		if (!element || !open) return;
+		this.#open = undefined;
+		open().then(
+			(machine) => (this.#machine = machine),
+			(error: unknown) => {
+				// The next try may work.
+				this.#open = open;
+				if (!this.#stop.signal.aborted) console.warn(error);
+			}
+		);
+	}
 	/** Puts the spare on, if the car stands and needs it. */
 	changeWheel() {
 		if (this.#paused || !this.#game.punctures.change()) return;
@@ -752,6 +777,7 @@ export class DriveScene {
 			airbags: phase === 'over' ? airbags.words : undefined,
 			offended: !!punctures.offended,
 			lost: this.#game.lost,
+			machinery: this.#machineOf && machineryOf(car),
 			kids: this.#kids.group.visible && (this.#glances > this.#time || !!this.#talk.line),
 			trip: this.#trip()
 		});
@@ -944,6 +970,8 @@ export class DriveScene {
 		const deg = 180 / Math.PI;
 		const [fl, fr, rl, rr] = car.corners;
 		const swing = ({ up }: Wheel, most: number) => clamp((up * 1000) / most, -14, 12);
+		// The pads' way is only 0.4 mm, as in the real car.
+		const [pl, pr, ql, qr] = car.discs.map(({ closed }) => 0.4 * closed);
 		const turned = ({ rolled }: Wheel) => ((rolled / AROUND) * 360) % 360000;
 		shown.setJoints({
 			...this.#mirrors?.joints,
@@ -955,6 +983,10 @@ export class DriveScene {
 			'front-hub-turn': turned(fl),
 			'rear-hub-turn': turned(rl),
 			'rear-hub-turn@right': turned(rr),
+			'front-piston-press-slide': pl,
+			'front-piston-press-slide@right': pr,
+			'rear-piston-press-slide': ql,
+			'rear-piston-press-slide@right': qr,
 			'front-lower-arm-swing': swing(fl, 6.45),
 			'front-lower-arm-swing@right': swing(fr, 6.45),
 			'rear-axle-arm-swing': swing(rl, 7.9),
@@ -1150,6 +1182,13 @@ export class DriveScene {
 		const shown = others.map(({ visible }) => visible);
 		for (const each of others) each.visible = false;
 		this.#sky.mesh.position.copy(camera.position);
+		this.#inset(box, canvas, () => renderer.render(this.#scene, camera));
+		others.forEach((each, k) => (each.visible = shown[k]));
+		renderer.toneMappingExposure = exposure;
+	}
+	/** Draws only into that part of the page. */
+	#inset(box: DOMRect, canvas: DOMRect, draw: () => void) {
+		const renderer = this.#renderer;
 		const place = [
 			box.left - canvas.left,
 			canvas.bottom - box.bottom,
@@ -1159,10 +1198,22 @@ export class DriveScene {
 		renderer.setViewport(...place);
 		renderer.setScissor(...place);
 		renderer.setScissorTest(true);
-		renderer.render(this.#scene, camera);
+		draw();
 		renderer.setScissorTest(false);
 		renderer.setViewport(0, 0, this.#size.width, this.#size.height);
-		others.forEach((each, k) => (each.visible = shown[k]));
+	}
+	/** What turns inside. */
+	#insides() {
+		const box = this.#machineOf?.getBoundingClientRect();
+		const machine = this.#machine;
+		if (!box?.width || !machine) return;
+		const renderer = this.#renderer;
+		const exposure = renderer.toneMappingExposure;
+		renderer.toneMappingExposure = 1;
+		machine.step(this.#game.car);
+		this.#inset(box, renderer.domElement.getBoundingClientRect(), () =>
+			machine.draw(renderer, box.width, box.height)
+		);
 		renderer.toneMappingExposure = exposure;
 	}
 	/** Which of the car's shapes to draw, and how fine, for that camera. */
@@ -1191,13 +1242,14 @@ export class DriveScene {
 		this.#spray.step(passed, this.#game.car, pixels);
 		const { car, ground } = this.#game;
 		if (this.#sound && !this.#paused) {
-			this.#sound.step(car, this.#loud);
+			this.#sound.step(car, this.#loud, this.#inside);
 			this.#sound.tires(car);
 			this.#sound.plow(ground.snow * Math.min(car.kmh / 40, 1));
 			this.#sound.siren(this.#game.patrol.siren, this.#time);
 		}
 		this.#renderer.render(this.#scene, camera);
 		this.#closeUp();
+		this.#insides();
 	}
 	#drawn = 0;
 	/** What a mirror shows, without what flies around the car: it's too small there. */
@@ -1230,6 +1282,10 @@ export class DriveScene {
 
 	// ---------------------------------------------------------------- For scripts
 
+	/** Whether what turns inside is loaded. */
+	get inside() {
+		return !!this.#machine;
+	}
 	/** Where the trip is: `driving`, `waits` at the preschool, or `home`. */
 	stage() {
 		return this.#outing?.stage;
@@ -1443,6 +1499,7 @@ export class DriveScene {
 		cancelAnimationFrame(this.#frame);
 		this.#controls.dispose();
 		this.#sound?.dispose();
+		this.#machine?.dispose();
 		for (const one of [this.#world, this.#next, this.#route]) one?.dispose();
 		this.#veil.remove();
 		this.#guide?.dispose();

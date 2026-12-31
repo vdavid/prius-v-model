@@ -243,6 +243,8 @@ Source ids are those of [sources.json](../parts/sources.json) and [why/sources.j
 - **39. A wiper blade changes its shape on every sweep.** *Expect*: a stiff ruler. *Really*: a windshield curves more across the car than upward. In our model each half of the driver's blade bends by up to 6 degrees, and its arm nods by 2. *Why it works*: two strips of spring steel in the blade. `standard in most cars`, not checked. Model: ready, and it moves.
 - **40. The engine breathes some of its own exhaust.** *Expect*: exhaust is waste. *Really*: up to 15% of what's in a cylinder is cooled exhaust gas (`checked`: sae-2009-01-1061). *Why*: the burn is cooler, so it doesn't knock, and there's less suction to fight. `rare in petrol cars` of 2009, more usual now. That a clogged one ruins the head gasket is a common belief without proof. Film and lesson ready: `private/videos/egr-hu.mp4`, `/hu/course/egr`.
 
+- **41. On an easy country road, the two motors swap jobs.** *Expect*: the generator makes electricity, and the motor drives. *Really*: at some 60 to 90 km/h with little gas, the engine turns so slowly that the generator turns backward and has to push, and the drive motor makes the electricity for that. *Why*: the engine is thriftiest at few turns, even if some power runs in a circle. `only hybrids like this`. It follows from the published teeth and the engine's own chart (ours); psd-wiki describes it too. Model: ready, live in the drive with `G`.
+
 ## Busted myths
 
 - **"B is for battery, so it charges more."** B is for braking downhill. The engine is spun without fuel to get rid of energy, and the manual warns that B costs fuel (toyota-eu-om47821e p230; how it does it: psd-wiki). Braking gently in D brings more back.

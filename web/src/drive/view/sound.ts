@@ -1,22 +1,21 @@
-/** All sounds are made here, from tones and noise. Off until somebody asks. */
+/**
+ * All sounds are made here, from tones and noise. Off until somebody asks. The car's own voice, engine, motors, tires, and wind, is `voice.ts`, on the
+ * audio thread. What happens now and then is here: skids, sirens, thuds, airbags, a flat tire.
+ */
 import type { Driving } from '../driving';
+import { heardOf } from './heard';
+import voice from './voice.worklet?worker&url';
 
 export class Sound {
 	readonly #context = new AudioContext();
 	readonly #all = this.#context.createGain();
-	readonly #engine = this.#context.createOscillator();
-	readonly #low = this.#context.createOscillator();
-	readonly #motor = this.#context.createOscillator();
-	readonly #levels: Record<
-		'engine' | 'motor' | 'air' | 'snow' | 'skid' | 'hiss' | 'siren' | 'flap' | 'leak',
-		GainNode
-	>;
+	readonly #levels: Record<'snow' | 'skid' | 'hiss' | 'siren' | 'flap' | 'leak', GainNode>;
 	readonly #siren = this.#context.createOscillator();
 	/** Goes with the turns of the wheels. */
 	readonly #beat = this.#context.createOscillator();
 	#leaks = false;
-	readonly #tone = this.#context.createBiquadFilter();
-	readonly #air = this.#context.createBiquadFilter();
+	#voice?: AudioWorkletNode;
+	#sleeps?: ReturnType<typeof setTimeout>;
 
 	constructor() {
 		const context = this.#context;
@@ -27,9 +26,6 @@ export class Sound {
 			return gain;
 		};
 		this.#levels = {
-			engine: level(),
-			motor: level(),
-			air: level(),
 			snow: level(),
 			skid: level(),
 			hiss: level(),
@@ -45,13 +41,6 @@ export class Sound {
 		this.#siren.connect(muffled).connect(this.#levels.siren);
 		this.#all.gain.value = 0;
 		this.#all.connect(context.destination);
-		this.#engine.type = 'sawtooth';
-		this.#low.type = 'triangle';
-		this.#tone.type = 'lowpass';
-		this.#engine.connect(this.#tone);
-		this.#low.connect(this.#tone);
-		this.#tone.connect(this.#levels.engine);
-		this.#motor.connect(this.#levels.motor);
 
 		const noise = context.createBuffer(1, context.sampleRate * 2, context.sampleRate);
 		const data = noise.getChannelData(0);
@@ -67,9 +56,6 @@ export class Sound {
 			source.connect(filter);
 			return filter;
 		};
-		this.#air.type = 'lowpass';
-		source.connect(this.#air);
-		this.#air.connect(this.#levels.air);
 		band('lowpass', 210, 0.8).connect(this.#levels.snow);
 		band('bandpass', 1250, 5).connect(this.#levels.skid);
 		band('bandpass', 620, 0.7).connect(this.#levels.hiss);
@@ -83,29 +69,28 @@ export class Sound {
 		this.#beat.type = 'sawtooth';
 		this.#beat.frequency.value = 0;
 		this.#beat.connect(deep).connect(flap.gain);
-		for (const one of [this.#engine, this.#low, this.#motor, this.#siren, this.#beat, source])
-			one.start();
+		for (const one of [this.#siren, this.#beat, source]) one.start();
+		this.#speak().catch((error: unknown) => {
+			if (this.#context.state !== 'closed') console.warn(error);
+		});
 	}
-	step(car: Driving, on: boolean) {
+	async #speak() {
+		const context = this.#context;
+		await context.audioWorklet.addModule(voice);
+		if (context.state === 'closed') return;
+		this.#voice = new AudioWorkletNode(context, 'voice', { numberOfInputs: 0 });
+		this.#voice.connect(this.#all);
+	}
+	/** `inside` is whether one sits in the car. */
+	step(car: Driving, on: boolean, inside: boolean) {
 		const { currentTime } = this.#context;
 		const set = (param: AudioParam, value: number) =>
 			param.setTargetAtTime(value, currentTime, 0.06);
-		const { rpm, engine, battery } = car.hybrid.flow;
-		const fast = car.kmh / 165;
-		// Four cylinders fire twice per turn.
-		const fires = Math.max(rpm, 600) / 30;
-		set(this.#engine.frequency, fires);
-		set(this.#low.frequency, fires / 2);
-		set(this.#tone.frequency, 130 + rpm * 0.1);
-		set(this.#levels.engine.gain, rpm ? 0.05 + (0.16 * engine) / 73 : 0);
-		set(this.#motor.frequency, 90 + car.kmh * 17);
-		set(
-			this.#levels.motor.gain,
-			Math.min(Math.abs(battery) / 27, 1) * 0.012 * Math.min(car.kmh / 8, 1)
-		);
-		set(this.#air.frequency, 180 + 900 * fast);
-		set(this.#levels.air.gain, 0.02 + 0.34 * fast ** 1.4);
-		set(this.#levels.snow.gain, 0);
+		if (on) {
+			clearTimeout(this.#sleeps);
+			if (this.#context.state === 'suspended') void this.#context.resume();
+			this.#voice?.port.postMessage(heardOf(car, inside));
+		}
 		// On tarmac a sliding tire sings, and on snow it hisses.
 		const loud = (white: boolean) =>
 			car.corners.reduce(
@@ -197,8 +182,12 @@ export class Sound {
 	}
 	quiet() {
 		this.#all.gain.setTargetAtTime(0, this.#context.currentTime, 0.05);
+		clearTimeout(this.#sleeps);
+		// Nobody listens, so nothing needs to be worked out.
+		this.#sleeps = setTimeout(() => void this.#context.suspend().catch(() => {}), 400);
 	}
 	dispose() {
+		clearTimeout(this.#sleeps);
 		void this.#context.close();
 	}
 }

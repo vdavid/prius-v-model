@@ -516,7 +516,8 @@ async function school(page, name) {
 		problems.push(`After a crash, the trip went on at ${on.s} m with ${on.liters} l and ${on.end}`);
 	await page.evaluate(() => window.drive.auto(true, 100, 0.45));
 	const there = await drive(1e9);
-	if (there.stage !== 'waits') problems.push(`On the way there: ${there.end} at ${there.s} m`);
+	if (there.stage !== 'waits')
+		throw new Error(`On the way there: ${there.end} at ${there.s} m, ${JSON.stringify(there)}`);
 	await page.waitForSelector('.met');
 	await settle(page, 900);
 	await shot(page, `${name}-trip-kids`);
@@ -680,6 +681,13 @@ async function wheel(page, name) {
 		await settle(page);
 		await shot(page, `${name}-drive-display-${size.width}`);
 		await page.keyboard.press('z');
+		// What turns inside has the same corner.
+		await page.keyboard.press('g');
+		await page.waitForFunction(() => window.drive.inside, null, { timeout: 30000 });
+		await settle(page);
+		await covered(page, ', what turns inside');
+		await shot(page, `${name}-drive-inside-${size.width}`);
+		await page.keyboard.press('g');
 	}
 	await page.setViewportSize(before);
 	await settle(page);

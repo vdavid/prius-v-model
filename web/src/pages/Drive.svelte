@@ -4,6 +4,7 @@
 	import PowerFlow from '../drive/PowerFlow.svelte';
 	import type { DriveScene, State } from '../drive/view/scene';
 	import type { Manifest } from '../facts';
+	import Machinery from '../drive/Machinery.svelte';
 	import Icon from '../ui/Icon.svelte';
 	import Police from '../drive/Police.svelte';
 	import Tire from '../drive/Tire.svelte';
@@ -44,6 +45,16 @@
 	let inside = $state(false);
 	/** The car's color display, large in a corner. */
 	let large = $state(false);
+	/** What turns inside, in the same corner. */
+	let machine = $state(false);
+	function enlarge() {
+		large = !large;
+		machine = false;
+	}
+	function open() {
+		machine = !machine;
+		large = false;
+	}
 	let best = $state(kept());
 	/** The best one before this run. */
 	let before = $state(kept());
@@ -130,7 +141,8 @@
 					onpress(what) {
 						if (what === 'sound') sound();
 						else if (what === 'view') look();
-						else if (what === 'large') large = !large;
+						else if (what === 'large') enlarge();
+						else if (what === 'machine') open();
 						else if (what === 'kids') scene?.glance();
 						else if (what === 'road') toRoad();
 						else if (what === 'help') help = !help;
@@ -219,7 +231,7 @@
 />
 
 <main
-	class={{ inside, large, waits: phase === 'ready', parked }}
+	class={{ inside, large: large || machine, waits: phase === 'ready', parked }}
 	bind:clientWidth={box.width}
 	bind:clientHeight={box.height}
 >
@@ -264,6 +276,14 @@
 		<div class="tools">
 			<button aria-label={loud ? 'Sound off' : 'Sound on'} title="Sound (M)" onclick={sound}>
 				<Icon name={loud ? 'volume' : 'volume-off'} />
+			</button>
+			<button
+				aria-label={machine ? 'Hide what turns inside' : 'Show what turns inside'}
+				title="Inside (G)"
+				aria-pressed={machine}
+				onclick={open}
+			>
+				<Icon name="engine" />
 			</button>
 			<button
 				aria-label={inside ? 'Look from behind' : 'Look from the driver’s seat'}
@@ -343,6 +363,11 @@
 			</dl>
 		</section>
 
+		{#if machine}
+			<section class="display machine" aria-label="What turns inside the car">
+				<Machinery {scene} {now} />
+			</section>
+		{/if}
 		{#if large}
 			<section class="display" aria-label="The car’s own display">
 				<canvas {@attach mirror} aria-hidden="true"></canvas>
@@ -491,7 +516,9 @@
 				{large}
 				{look}
 				{sound}
-				enlarge={() => (large = !large)}
+				{enlarge}
+				{machine}
+				{open}
 				close={() => (help = false)}
 			/>
 		{/if}
@@ -884,6 +911,13 @@
 		background: #050607;
 		box-shadow: 0 6px 30px rgb(0 0 0 / 0.5);
 	}
+	/* Its picture is drawn below the page, so nothing may lie over it. */
+	.display.machine {
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		pointer-events: none;
+	}
 	.display canvas {
 		height: auto;
 		border-radius: 6px;
@@ -1233,6 +1267,9 @@
 			bottom: auto;
 			left: 104px;
 			width: calc((56vh - 124px) * 1.9 + 12px);
+		}
+		main.inside .display.machine {
+			width: 192px;
 		}
 		.inside.large .dash {
 			display: none;

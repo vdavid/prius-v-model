@@ -21,12 +21,11 @@ import type { Manifest } from '../facts';
 import { parse } from './car';
 import { Motion, type Joint } from './motion';
 import { loadJson, loadPack } from './pack';
-import { WHEEL_RPM } from './rpm';
+import { SLOWER, WHEEL_RPM } from './rpm';
 import { COLORS } from './shaft-colors';
 import { studio } from './studio';
 
-/** Slowed down so far that no gear seems to turn backward between two frames. */
-export const SLOWER = 200;
+export { SLOWER };
 
 const WHO: [string, string][] = [
 	['power-split-sun', COLORS.generator],
