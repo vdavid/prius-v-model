@@ -12,6 +12,7 @@ Everything between the body and the wheels: subframe, arms, struts, bar, rack, c
 
 - **Two inputs move the front, one the rear**: `steering-wheel-turn` (a turn to the left is positive), `front-lower-arm-swing`, and `rear-axle-arm-swing` (up is positive). For one wheel alone, give the other side its own: `front-lower-arm-swing@right`.
 - **The strut hangs from its bearing**, in four nested nodes: `front-strut-rake`, `-lean`, `-turn`, and `front-strut`, which slides. Tube, knuckle, and wheel are one rigid piece. Spring and dust boot hang between the last two, as skins.
+- **The strut's top stands 6 mm further out than the photos' middle value** (560 instead of 554, which is ± 22): the brake fluid's tank, placed to ± 8 by photos of this car, ran into its bearing. It still touches the spring seat by 3.5: 9 mm would clear that, but then the cowl tray sits on the mount. The caster stays at the published 6.5 degrees.
 - **Travel**: front 60 mm down and 75 up at the wheel, rear 65 and 80. **Estimates.** A used strut hanging free is 58 mm longer than ours.
 
 ## How sure it is

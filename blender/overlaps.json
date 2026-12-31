@@ -153,14 +153,6 @@
 	},
 	{
 		"pair": [
-			"brake-fluid-tank$",
-			"front-strut-bearing"
-		],
-		"most": 2.0,
-		"why": "Open: the same corner"
-	},
-	{
-		"pair": [
 			"brake-tank-bracket$",
 			"brake-fluid-tank$"
 		],
