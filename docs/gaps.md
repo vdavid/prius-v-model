@@ -11,7 +11,7 @@ State: 2026-12-31, after the lamps, the fuse box, the wheel liners, the air's wa
 - **The machine is mostly real, and the things around it are mostly not.** Engine, transaxle, brakes, suspension, belts, and the hybrid battery come apart into the pieces that the drawings show. The weak spots are the rear seats' frames, what's behind the rear bumper, the boot's trim, and small body parts.
 - **The mirrors weren't the only case of a light in the wrong place.** Tail lamps, headlamps, and fog lamps had the same fault, and are done: each bulb stands behind its field, in a lamp with a back.
 - **Compared**: 1,288 of our 1,679 parts with a shape are named on 191 of the 205 drawings on disk, and were looked at beside them, small. Some 190 of them were then looked at bigger or measured. The other 14 drawings are tables, plugs, or name nothing that we have as a part.
-- **On this list**: 80 entries. 16 lack pieces, 7 are lumps where the real thing is an assembly, 14 are held by nothing or run through a neighbor, and 43 have a shape that has little to do with the drawing. 40 of them show without taking anything apart. 12 break something that works. By effort: 50 small, 27 medium, 3 large.
+- **On this list**: 85 entries. 19 lack pieces, 7 are lumps where the real thing is an assembly, 14 are held by nothing or run through a neighbor, and 45 have a shape that has little to do with the drawing. 45 of them show without taking anything apart. 12 break something that works. By effort: 54 small, 28 medium, 3 large.
 - **Counted by program for the whole car**: 167 of the catalog's 1,761 names for this car aren't in the model (9 need no shape). 128 more only share another part's shape. 262 have a shape that stands where there was room.
 - 22 parts or small groups touch nothing at all. In 10 places a part stands in a neighbor without an opening (`go run ./cmd/parts check`).
 
@@ -115,9 +115,10 @@ By how visible it is, whether it's wrong or only plain, and whether something el
 - **front-door-wire**, **rear-door-wire** · missing · the folded rubber tube between door and pillar. Seen: outside, with a door open. From: 827438. Effort: small
 - **tailgate-lining-lid** · shape · one flat plate with 12 triangles. The drawing has two frames with clips. Seen: cabin. From: 676781A. Effort: small
 - **tailgate** · shape · the painted sheet above the rear window is flat, and half as high as in photos of three bare tailgates, where it has a pressed field around each hole of the spoiler, a round hole for the cable, and a star-shaped one for the washer's hose (`private/photos/doors/gate-1.jpg`). Seen: never, under the spoiler. From: photos. Effort: medium
-- **roof-spoiler** · pieces · its ribs, and the two feet that reach forward under the roof's corners. Seen: open tailgate. From: `private/photos/by-number/76085-47911`. Effort: small
+- **the rear window's black band** · missing · all photos from behind have a broad black print on the glass below the spoiler, narrower toward its ends, with clear glass only under it. Ours is clear up to the edge. Seen: outside. From: `private/compare/body/spoiler-2026-12-31.jpg`. Effort: small
+- **roof-spoiler** · missing · its ribs, and the two feet that reach forward under the roof's corners. Seen: open tailgate. From: `private/photos/by-number/76085-47911`. Effort: small
 - **roof-molding** · shape · its rear end is wavy, and so is the side panel's upper edge beside it, which shows from above. Seen: outside. From: David's photos. Effort: small
-- **rear-window-glue** · rain · since the roof's gap is where the real one is, 0.6 l stand between glass and frame at the window's upper left corner. The real tailgate must lead it out at the sides. Seen: never. Effort: small
+- **rear-window-glue** · missing · since the roof's gap is where the real one is, 0.6 l stand between glass and frame at the window's upper left corner. The real tailgate must lead it out at the sides. Seen: never. Effort: small
 
 ## Seats and belts
 
