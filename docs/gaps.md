@@ -19,7 +19,6 @@ State: 2026-12-31, after the lamps, the fuse box, the wheel liners, the air's wa
 
 By how visible it is, whether it's wrong or only plain, and whether something else depends on it.
 
-2. **Boot side trim.** Folded planes instead of a molded wall with pockets, lids, and the belt's way out. It's what one sees with the tailgate open.
 3. **Door locks.** Two boxes with a fork and a pawl. The real one is the best mechanism in the door, everything that opens a door ends in it, and we have six photos.
 4. **Rain on the front floor.** 4.9 l stand in the footwells after the whole-car rain, and the test still says that the cabin is dry.
 5. **Rocker moldings.** A thin bar along each sill, in full view from the side. The real one is a broad molded cover with a row of clips.
@@ -122,7 +121,7 @@ By how visible it is, whether it's wrong or only plain, and whether something el
 
 ## Cabin
 
-- **deck-trim** · shape · folded planes. The real one is a molded wall with pockets, lids, and holes for hooks. Seen: cabin, boot. From: 643085A, load-floor/de-boot, seats/uk-13. Effort: medium
+- **the room behind the seats** · shape · at least 60 l too small with five seats and 240 with two, against Toyota's 784 and 1,750. The trim over the arches or the roof's sides are off. Seen: cabin. From: load-floor/de-boot, `assemblies/load-floor/space.mjs`. Effort: medium
 - **quarter-trim** · shape · a crumpled sheet instead of a panel with a window's frame. Seen: cabin. From: 643063D, seats/uk-13. Effort: medium
 - **tool-holder** · shape · a bar with bumps. The real one is a foam tray for jack and tools. Seen: boot, below the floor. From: 643085A, by-number/09111-50080. Effort: small
 - **towing-eyelet** · loose · lies 1 cm above its tray. Seen: boot, below the floor. From: by-number/51961-47020. Effort: small

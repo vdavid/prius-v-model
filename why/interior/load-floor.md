@@ -33,4 +33,6 @@ One flat floor, with or without the third row, and boxes in the hollow below it.
   - **Compared, usual for Toyota**: Most makers have such hooks by now. Toyota recalled millions of cars in 2009, after mats had held the accelerator down. (likely)
 - `carpet-clip`: holds the carpet’s edge. (likely)
 - `trunk-outlet-lid`: keeps dirt and coins out of the outlet. (likely)
+- `deck-trim-lid`: lets one reach the third row's belt bolt without taking the whole wall off. (guess)
+- `deck-trim-front-cover`: hides a screw that holds the wall in front. (likely)
 - `deck-trim-cap`: hides a screw, and shows where to pry it off. (likely)

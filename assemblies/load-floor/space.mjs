@@ -152,6 +152,35 @@ export function sizes({ low, high, wall }) {
 	return { length, between: wide(Math.floor((-1500 - Z0) / STEP)), widest: Math.max(...rows.filter((z) => z * STEP < 330).map(wide)), height: Math.max(...tall), volume: volume / 1e6 };
 }
 
+/**
+ * How many blocks of one liter, 200 x 100 x 50, one really gets in, as the VDA method (ISO 3832) counts: whole ones, side by side and level. Each round lays the
+ * lattice, turned any of six ways and shifted, that takes the most, and the next one fills what's left on top and beside it. Someone patient finds
+ * room for a few more, so the true number lies between this and `volume`.
+ */
+export function blocks({ low, high }, length) {
+	const floor = Float32Array.from(low, (y) => (y === -Infinity ? Infinity : Math.max(FLOOR, y)));
+	const roof = high, rows = Math.floor(length / STEP);
+	let sum = 0;
+	for (let round = 0; round < 24; round++) {
+		let best = { count: 0 };
+		for (const [w, l, h] of [[20, 10, 50], [10, 20, 50], [20, 5, 100], [5, 20, 100], [10, 5, 200], [5, 10, 200]]) for (let dx = 0; dx < w; dx += 2) for (let dz = 0; dz < l; dz += 2) {
+			let count = 0;
+			const stacks = [];
+			for (let z = dz; z + l <= rows; z += l) for (let x = dx; x + w <= ACROSS; x += w) {
+				let [a, b] = [0, Infinity];
+				for (let j = z; j < z + l && b - a >= h; j++) for (let i = x; i < x + w; i++) { const k = cell(i, j); if (floor[k] > a) a = floor[k]; if (roof[k] < b) b = roof[k]; }
+				const n = b === Infinity ? 0 : Math.floor((b - a) / h);
+				if (n > 0) (count += n), stacks.push([x, z, a + n * h]);
+			}
+			if (count > best.count) best = { count, stacks, w, l };
+		}
+		if (!best.count) break;
+		sum += best.count;
+		for (const [x, z, top] of best.stacks) for (let j = z; j < z + best.l; j++) for (let i = x; i < x + best.w; i++) floor[cell(i, j)] = top;
+	}
+	return sum;
+}
+
 if (import.meta.filename === process.argv[1]) {
 	const [box, joints] = process.argv.slice(2);
 	const poses = joints ? { 'your seats': JSON.parse(joints) } : POSES;
@@ -159,7 +188,7 @@ if (import.meta.filename === process.argv[1]) {
 		const free = space(pose);
 		if (!box) {
 			const { length, between, widest, height, volume } = sizes(free);
-			console.log(`${name}: ${length} long, ${between} wide between the arches and ${widest} behind them, ${Math.round(height)} high, ${Math.round(volume)} l to the roof`);
+			console.log(`${name}: ${length} long, ${between} wide between the arches and ${widest} behind them, ${Math.round(height)} high, ${Math.round(volume)} l to the roof, of which ${blocks(free, length)} blocks of one liter get in`);
 			continue;
 		}
 		const [length, width, height] = box.split('x').map(Number);

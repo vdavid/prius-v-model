@@ -6181,7 +6181,10 @@
             "widest": {"value": 1580, "unit": "mm", "source": "toyota-uk-prius-plus-2020", "basis": "published"}
           },
           "nodes": ["deck-trim-left", "deck-trim-right"],
-          "place": {"basis": "guess"},
+          "place": {
+            "basis": "photo",
+            "why": "de-boot, uk-16, and uk-17 for its face and shelf, with Toyota's widths at the floor. The part behind the arch follows body and tail lamp"
+          },
           "accuracy": "rough",
           "look": {
             "grade": "plain",
@@ -6192,7 +6195,7 @@
             "triangles": 24696,
             "why": "Left: the arch's box with its rear wall and round edges, as in the photo. The right one still goes around the 12 V battery, and the lip below the shelf is missing on both"
           },
-          "missing": ["Its height over the arch. By eye"]
+          "missing": ["Its height over the arches, by eye. The drawing has more clips, and hooks for bags"]
         },
         {
           "id": "tailgate-sill-plate",
@@ -6384,7 +6387,7 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "catalog_groups": ["64745", "64746"],
           "nodes": ["lamp-service-lid-left", "lamp-service-lid-right"],
-          "place": {"basis": "guess"},
+          "place": {"basis": "drawing", "why": "Drawing 643085A: in the wall behind the arch, before the tail lamp"},
           "accuracy": "rough",
           "missing": ["Its place and size: by eye, off the catalog’s drawing"]
         },
@@ -6421,11 +6424,37 @@
           "parent": "boot-trim",
           "quantity": {"value": 6, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "catalog_groups": ["64712F", "64713F", "64714C", "64715C", "64721G"],
+          "catalog_groups": ["64721G"],
           "nodes": ["deck-trim-cap-left-1", "deck-trim-cap-left-2", "deck-trim-cap-right-1", "deck-trim-cap-right-2"],
           "place": {"basis": "neighbor", "to": "deck-trim"},
           "accuracy": "rough",
           "missing": ["Six in the catalog, in three shapes. We draw four alike"]
+        },
+        {
+          "id": "deck-trim-lid",
+          "name": "Square lid in the boot’s side wall, over the belt’s bolt",
+          "kind": "covers-and-trims",
+          "parent": "deck-trim",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["64714C", "64715C"],
+          "nodes": ["deck-trim-lid-left", "deck-trim-lid-right"],
+          "place": {"basis": "photo", "why": "uk-17 shows its outline on the wall over the arch"},
+          "accuracy": "rough",
+          "missing": ["Its corners: a slanted one on the left in the drawing"]
+        },
+        {
+          "id": "deck-trim-front-cover",
+          "name": "Slim lid over the front screw of the boot’s side wall",
+          "kind": "covers-and-trims",
+          "parent": "deck-trim",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["64712F", "64713F"],
+          "nodes": ["deck-trim-front-cover-left", "deck-trim-front-cover-right"],
+          "place": {"basis": "drawing", "why": "Drawing 643085A leads it to the panel’s upper front"},
+          "accuracy": "rough",
+          "missing": ["Its place, by eye"]
         }
       ]
     }

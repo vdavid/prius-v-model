@@ -21,7 +21,7 @@ G = ROWS['floor']
 TOP, TAIL, LOW, HIGH = G['top'], G['tail'], G['carpet'], G['rear_carpet']
 ARCH, WIDEST = G['between_arches'] / 2, G['widest'] / 2
 FRONT = -1764  # where the deck board begins
-MEANT = [('deck-trim-left', 'deck-trim-cap-left'), ('deck-trim-right', 'deck-trim-cap-right'), ('trunk-outlet-lid', 'deck-cup-holder-right'), ('cabin-carpet', 'floor-number-lid'), ('deck-cup-holder-left', 'deck-trim-left'), ('deck-cup-holder-right', 'deck-trim-right'), ('jack', 'tool-holder'), ('wheel-nut-wrench', 'tool-holder'), ('jack-handle', 'tool-holder'), ('tire-', 'tool-holder'), ('towing-eyelet', 'tool-holder'),
+MEANT = [*[(f'deck-trim-{side}', f'{lid}-{side}') for side in ('left', 'right') for lid in ('deck-trim-lid', 'deck-trim-front-cover', 'lamp-service-lid')], ('deck-trim-left', 'deck-trim-cap-left'), ('deck-trim-right', 'deck-trim-cap-right'), ('trunk-outlet-lid', 'deck-cup-holder-right'), ('cabin-carpet', 'floor-number-lid'), ('deck-cup-holder-left', 'deck-trim-left'), ('deck-cup-holder-right', 'deck-trim-right'), ('jack', 'tool-holder'), ('wheel-nut-wrench', 'tool-holder'), ('jack-handle', 'tool-holder'), ('tire-', 'tool-holder'), ('towing-eyelet', 'tool-holder'),
          ('deck-side-box', 'luggage-cover'), ('lamp-service-lid-left', 'deck-trim-left'), ('lamp-service-lid-right', 'deck-trim-right'), ('cabin-carpet', 'floor-mat'), ('floor-mat-front-left', 'floor-mat-hook'), ('cabin-carpet', 'carpet-clip'), ('cabin-carpet', 'floor-mat-hook'),
          ('deck-trim-left', 'luggage-cover-bracket-left'), ('deck-trim-right', 'luggage-cover-bracket-right'), ('cargo-hook', 'look-cargo-ring'), ('deck-side-board-left', 'deck-trim-left'), ('deck-side-board-right', 'deck-trim-right'), ('luggage-cover', 'luggage-cover'), ('luggage-cover-bar', 'luggage-cover-bracket')]
 
@@ -222,7 +222,7 @@ def pads():
         pad(f'floor-pad-rear-{name}', flip([(372, -348), (610, -348), (610, -292), (566, -290), (566, -236), (516, -236), (516, -288), (440, -288), (440, -236), (376, -236)]) if hand > 0 else flip([(396, -348), (610, -348), (610, -292), (546, -290), (546, -262), (500, -262), (500, -288), (440, -288), (396, -288)]),
             lambda x, z: 266.0, high, cut((400, 590, -330, -300, 6)))
     # Below the seat in the middle, on the raised floor.
-    pad('floor-pad-center', [(-62, -640), (62, -640), (62, -420), (-62, -420)], low, high, [(-30, 80, -560, -470, 6)])
+    pad('floor-pad-center', [(-62, -516), (62, -516), (62, -396), (-62, -396)], low, high, [(-30, 80, -490, -440, 6)])
     # Three thick ones carry the carpet where the floor slopes up to the front wall. The driver's side has two, with a gap for the pedals' cables.
     pad('front-wall-pad-driver', [(352, 872), (488, 872), (488, 1062), (352, 1062)], low, high, [(372, 450, 900, 1010, 12)])
     pad('front-wall-pad-rest', [(574, 850), (644, 850), (644, 950), (574, 950)], low, high, [(588, 630, 870, 930, 8)])
@@ -428,8 +428,8 @@ CUP = (ARCH + 88, -1392)  # the hole for a cup in the shelf over the wheel arch
 
 def side_wall(geo, left):
     """The molded wall over the wheel arch, drawn on the car's left. `left`: with room for the fuel filler and its lid's cable."""
-    zs = sorted({round(float(z), 1) for z in [*sorted({*np.linspace(TAIL, -1755, 56).tolist(), -2078, -2066, -2042, -1990, -1955}), *np.linspace(-1740, -1310, 40), *np.linspace(-1880, -1756, 26), -1301, -1294, -1289, -1285, -1282]})
-    rows = []
+    zs = sorted({round(float(z), 1) for z in [*sorted({*np.linspace(TAIL, -1755, 56).tolist(), -2093, -2091, -2078, -2066, -2042, -1990, -1955}), *np.linspace(-1740, -1310, 40), *np.linspace(-1880, -1756, 26), -1301, -1294, -1289, -1285, -1282]})
+    rows, most = [], []
     for z in zs:
         x, out = inner(z), wall(1000, z, 62) - 15 * left * (z > -1780)  # the fuel lid's cable passes behind the left one
         low = HIGH + 24 if z > -1770 else TOP - 18
@@ -446,15 +446,39 @@ def side_wall(geo, left):
         xs, ys = np.interp(at, run, [p.x for p in line]), np.interp(at, run, [p.y for p in line])
         if z < -1780:
             # Inside of the body's skin, which it came through behind the wheel, and before the panel behind the tail lamp. The published 1,580 mm of width are here.
-            xs = [min(x, wall(y, z, 2.5), tail_room(y, z)) for x, y in zip(xs, ys)]
+            most.append([min(wall(y, z, 6.6 if z > -2040 else 4.1), tail_room(y, z) - 1.6) for y in ys])
+        else:
+            most.append([1e4] * len(ys))
         rows.append(list(zip(xs, ys)))
+    # As far out as body and lamp allow, but in one smooth line: the panel can't follow each step behind it.
+    most, reach = np.array(most), 2
+    near = lambda k, i: most[max(0, k - reach) : k + reach + 1, max(0, i - reach) : i + reach + 1]
+    least = np.array([[near(k, i).min() for i in range(most.shape[1])] for k in range(len(zs))])
+    soft = lambda k, i: float(least[max(0, k - reach) : k + reach + 1, max(0, i - reach) : i + reach + 1].mean())
+    rows = [[(lambda s: (min(x, soft(k, i)) * s + min(x, most[k, i] + 1.6) * (1 - s), y))(ease((zs[k] + 2066) / 26)) for i, (x, y) in enumerate(row)] if zs[k] < -1780 else row for k, row in enumerate(rows)]
+    # From the lamp's panel on it only comes closer to the opening, and ends where the tailgate's seal begins.
+    for k in range(max(k for k, z in enumerate(zs) if z < -2050), -1, -1):
+        rows[k] = [(min(a[0], b[0]), a[1]) for a, b in zip(rows[k], rows[k + 1])]
     verts = [C(x, y, leaned(y, z)) for z, row in zip(zs, rows) for x, y in row]
     n = len(rows[0])
     middle = lambda k, i: (leaned(rows[k][i][1], (zs[k] + zs[k + 1]) / 2), sum(rows[a][b][0] for a in (k, k + 1) for b in (i, i + 1)) / 4, rows[k][i][1])
     hole = lambda k, i: (lambda z, x, y: y > 880 and y < 960 and math.hypot(x - CUP[0], z - CUP[1]) < 47)(*middle(k, i))
     # And the one for the boot's lamp, on the left.
     lamp = lambda k, i: (lambda z, x, y: left and abs(z + 1745) < 38 and abs(y - 1040) < 13)(*middle(k, i))
-    geo.add(verts, [(k * n + i, k * n + i + 1, (k + 1) * n + i + 1, (k + 1) * n + i) for k in range(len(zs) - 1) for i in range(n - 1) if not hole(k, i) and not lamp(k, i)], PLASTIC, sharp=70)
+    grid = np.array([tuple(v) for v in verts]).reshape(len(zs), n, 3)
+    ways = grid_normals(grid, around=False)
+    # Its back is away from the cabin: outward, and below the shelf.
+    ways *= np.where((-ways[:, :, 1] + 0.6 * -ways[:, :, 2]) > 0, 1, -1)[:, :, None]
+    # Thinner at the tailgate's seal, and where pipes pass close behind it.
+    thin = np.array([[0.3 if z < -2030 else 0.4 if p[1] < -695 else 1.0 if p[2] < TOP - 20 or p[2] > 930 else 2.0 for p in row] for z, row in zip(zs, grid)])[:, :, None]
+    gone = np.zeros((len(zs), n), bool)
+    gone |= np.array([[z < -2092 and p[2] > TOP + 40 for p in row] for z, row in zip(zs, grid)])
+    open_ = {(k, i) for k in range(len(zs) - 1) for i in range(n - 1) if hole(k, i) or lamp(k, i)}
+    for k, i in open_:
+        # A quad is left out when all its corners are marked, so mark only what lies wholly inside.
+        gone[k, i] = all(q in open_ for q in ((k - 1, i - 1), (k - 1, i), (k, i - 1)))
+    gone |= np.array([[880 < p[2] < 960 and math.hypot(-p[1] - CUP[0], -p[0] - CUP[1]) < 53 for p in row] for row in grid])
+    shell(geo, PLASTIC, grid, 2.2, gone, around=False, sharp=70, low=grid + ways * thin)
     return zs, rows
 
 
@@ -463,8 +487,8 @@ def trims():
     zs, rows = side_wall(geo, True)
     # Lines where its pieces meet: a panel that hides the belt's lower end, by Toyota UK's photos.
     face = lambda z, y, lift=0.4: C(float(np.interp(y, [p[1] for p in rows[int(np.argmin(np.abs(np.array(zs) - z)))][:26]], [p[0] for p in rows[int(np.argmin(np.abs(np.array(zs) - z)))][:26]])) - lift, y, leaned(y, z))
-    for line in ([(-1520, 720), (-1535, 780), (-1570, 850), (-1590, 885)], [(-1400, 720), (-1395, 750), (-1370, 768), (-1320, 772)]):
-        tube(geo, 'rubber', [face(z, y) for z, y in line], 0.9, step=10, n=6)
+    # The deep pocket below the left side board, molded onto it.
+    tub(geo, PLASTIC, 590, 740, -2020, -1860, 600, TOP - 20, 8, 2.2, 8)
     for z in (-1360, -1500, -1650):
         more.clip(geo, 'plastic-white', more.facing(C(inner(z) + 24, 850, z), C(1, 0, 0)))
     more.has(geo, 'molding', 'ribs')
@@ -501,16 +525,28 @@ def trims():
         node(f'deck-trim-cap-left-{k}', 'load-floor', face(z, y, 0), more.has(geo, 'molding', 'clips', 'ribs'))
         mirrored(f'mirror-deck-trim-cap-{k}', bpy.data.objects[f'deck-trim-cap-left-{k}'], ('left', 'right'), 'load-floor')
 
-    # The lid in the side wall that leads to the tail lamp's bulbs, with its finger hole.
+    # A square lid in the wall over the arch: behind it are the belt's lower bolt and the wall's own.
+    for name, (y, z, w, h) in {'deck-trim-lid': (782, -1560, 34, 40), 'deck-trim-front-cover': (1010, -1420, 9, 17)}.items():
+        geo = Geo()
+        at_ = face(z, y, 0) if y < 900 else C(wall(1000, z, 77) - 3, y, z)
+        m = more.facing(at_, C(-1, 0, 0), C(0, 0, 1))
+        more.body(geo, PLASTIC, m, rect(-w, w, -h, h, 6 if w > 20 else 3, 5), -0.8, 1.8, 0.8, steps=3)
+        slab(geo, 'rubber', rect(-w * 0.3, w * 0.3, h - 6, h - 3, 1, 3), 0.4, m @ Matrix.Translation((0, 0, 1.8)))
+        for a in (-0.6, 0.6):
+            more.clip(geo, 'plastic-white', m @ Matrix.Translation((w * a, 0, -1)) @ Matrix.Rotation(math.pi, 4, 'X'), wide=5, long=7)
+        node(f'{name}-left', 'load-floor', at_, more.has(geo, 'molding', 'clips', 'ribs'))
+        mirrored(f'mirror-{name}', bpy.data.objects[f'{name}-left'], ('left', 'right'), 'load-floor')
+    # The lid in the side wall that leads to the tail lamp's bulbs: broad, with a field of louvers and a finger hole.
     geo = Geo()
     # In the wall before the tail lamp, right in front of its two sockets.
-    x, y = 684, 880
-    z = next(z for z in np.arange(-2060, -1900, 0.5) if tail_room(y, z) > x)
+    x, y = 678, 876
+    z = next(z for z, row in zip(zs, rows) if z > -2085 and np.interp(y, [p[1] for p in row], [p[0] for p in row]) > x) + 1
     m = more.facing(C(x, y, z), C(0, 0, 1), C(1, 0, 0))
-    more.body(geo, PLASTIC, m, rect(-30, 30, -18, 18, 7, 5), -1, 3, 1.6, steps=3)
-    for k in range(5):
-        more.rib(geo, PLASTIC, m, (-20, -10 + 4 * k - 2), (20, -10 + 4 * k - 2), 1.2, 2.2, z=3)
-    slab(geo, 'rubber', rect(-9, 9, 9, 14, 2, 4), 0.5, m @ Matrix.Translation((0, 0, 3.1)))
+    more.body(geo, PLASTIC, m, rect(-37, 37, -40, 40, 9, 5), -1, 3, 1.6, steps=3)
+    for k in range(9):
+        more.rib(geo, PLASTIC, m, (-31, -30 + 6 * k), (6, -30 + 6 * k), 1.8, 2.6, z=3)
+    more.rib(geo, PLASTIC, m, (12, -34), (12, 26), 1.4, 1.6, z=3)
+    slab(geo, 'rubber', rect(-10, 10, 32, 37, 2, 4), 0.5, m @ Matrix.Translation((0, 0, 3.1)))
     node('lamp-service-lid-left', 'load-floor', C(x, y, z), more.has(geo, 'molding', 'clips'))
     mirrored('mirror-lamp-service-lid', bpy.data.objects['lamp-service-lid-left'], ('left', 'right'), 'load-floor')
 
