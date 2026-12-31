@@ -132,6 +132,10 @@ export class Driving {
 	stability = true;
 	/** How the air moves over the ground, in m/s. */
 	wind: V = [0, 0, 0];
+	/** What it weighs with all that's in it, in kg. */
+	mass = REAL.mass;
+	/** How much harder its tires roll than on a mild day. */
+	stiff = 1;
 	/** Whether the driver brakes, for the lamps. */
 	brakes = false;
 	backward = false;
@@ -208,6 +212,7 @@ export class Driving {
 	}
 	/** Joules, above that ground. */
 	energy(ground = 0) {
+		const { mass } = this;
 		const own = axes(this.#turn).map((axis) => dot(this.#spin, axis));
 		const around = own.reduce((sum, w, k) => sum + TURNING[k] * w * w, 0);
 		return (
@@ -224,11 +229,11 @@ export class Driving {
 	yields(place: V, way: V) {
 		const arm = cross(plus(place, this.#at, -1), way);
 		const own = axes(this.#turn).map((axis) => dot(arm, axis));
-		return 1 / mass + own.reduce((sum, one, k) => sum + (one * one) / TURNING[k], 0);
+		return 1 / this.mass + own.reduce((sum, one, k) => sum + (one * one) / TURNING[k], 0);
 	}
 	/** Hits it: Ns at a place. */
 	hit(place: V, push: V) {
-		this.#going = plus(this.#going, push, 1 / mass);
+		this.#going = plus(this.#going, push, 1 / this.mass);
 		this.#twist(cross(plus(place, this.#at, -1), push), axes(this.#turn));
 	}
 	#twist(twist: V, own: [V, V, V]) {
@@ -267,6 +272,7 @@ export class Driving {
 			[gas, brake, steer] = [0, 1, 0];
 			[this.#held, this.backward] = [true, false];
 		}
+		const { mass } = this;
 		const own = axes(this.#turn);
 		const [left, up, front] = own;
 		const rear = plus(plus(this.#at, up, -massHigh), front, -AHEAD - wheelbase / 2);
@@ -370,7 +376,7 @@ export class Driving {
 			drives &&
 			loads > mass * G * 0.8 &&
 			Math.abs(pull * way - mass * G * slope) <
-				mass * G * (this.#pressed * hardest + REAL.rolling + 0.004)
+				mass * G * (this.#pressed * hardest + REAL.rolling * this.stiff + 0.004)
 		) {
 			this.#going = [0, this.#going[1], 0];
 			this.#spin = [this.#spin[0], 0, this.#spin[2]];
@@ -453,7 +459,8 @@ export class Driving {
 			if (stops > holdsNow && Math.abs(goes) > 2 && holdsNow > 300) works ??= 'abs';
 			const braked = clamp(-still, -Math.min(stops, holdsNow), Math.min(stops, holdsNow));
 			this.#held4 += Math.abs(braked);
-			const rolling = clamp(-still, -rolls * load, rolls * load);
+			const drags = rolls * this.stiff * load;
+			const rolling = clamp(-still, -drags, drags);
 			this.#rolls[k] = -rolling;
 
 			// A tire holds sideways by the angle between where it points and where it goes.
@@ -477,8 +484,8 @@ export class Driving {
 			if (under.loose) {
 				const { drag, faster, side: sideways, digs } = TUNE.loose;
 				const rises = (way: V) => Math.max(under.dx * way[0] + under.dz * way[2], 0) * digs;
-				const drags = under.loose * load * (drag + faster * Math.abs(goes));
-				fx += clamp(-still, -drags, drags);
+				const holds = under.loose * load * (drag + faster * Math.abs(goes));
+				fx += clamp(-still, -holds, holds);
 				const to = Math.sign(drifts);
 				const plows = under.loose * load * (sideways + rises([across[0] * to, 0, across[2] * to]));
 				fy -= clamp(drifts / 2, -1, 1) * plows;

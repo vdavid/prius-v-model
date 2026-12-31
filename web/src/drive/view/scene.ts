@@ -15,6 +15,7 @@ import {
 	SpotLight,
 	Vector3,
 	WebGLRenderer,
+	type Object3D,
 	type Sprite
 } from 'three';
 import { Car, parse } from '../../car/car';
@@ -27,17 +28,20 @@ import type { AirbagWords } from '../airbags';
 import type { Hit } from '../hits';
 import { height } from '../land';
 import type { Word } from '../patrol';
-import type { Wheel } from '../driving';
+import type { Driving, Wheel } from '../driving';
 import type { SpikeKind, Tire } from '../punctures';
 import { Pilot } from '../pilot';
 import { clamp, mix, smooth, toward } from '../random';
 import { REAL } from '../real';
+import { Outing, type Result, type Tip } from '../outing';
 import type { Leg } from '../route';
+import { Talk, type Line } from '../talk';
 import { TUNE } from '../tune';
 import { AirbagsView } from './airbags';
 import { Controls, type Press } from './controls';
 import { PARTS } from '../eco';
 import { PAGES } from './display';
+import { Kids } from './kids';
 import { Odometer } from './odometer';
 import { Screens } from './screens';
 import { picture } from './shapes';
@@ -57,6 +61,8 @@ export const FILES = [
 	['doors', 'tailgate', 'rear-wiper'],
 	['body-shell', 'dashboard', 'steering-wheel', 'front-seats', 'cabin-trim']
 ];
+/** The second row comes once one can drive already: the kids aren't in it before the preschool. */
+const LATER = ['middle-row'];
 type Glow = 'stop' | 'tail' | 'left' | 'right' | 'back';
 export interface State {
 	phase: Phase;
@@ -91,6 +97,36 @@ export interface State {
 	airbags?: AirbagWords;
 	/** Whether there's a hedgehog that's worth a look: one that a wheel just met. */
 	offended: boolean;
+	/** Whether the kids' picture shows. */
+	kids: boolean;
+	trip?: TripState;
+}
+/** The trip to the preschool and back. Times are in seconds of driving. */
+export interface TripState {
+	leg: Leg;
+	stage: Outing['stage'];
+	seconds: number;
+	/** Until one is there, or home, and until the preschool closes. */
+	left: number;
+	closes: number;
+	late: boolean;
+	/** 0 to 1, there and back. */
+	progress: number;
+	score: number;
+	points: number;
+	/** Seconds for which one held others up. */
+	held: number;
+	next?: { name: string; meters: number };
+	/** Someone behind wants to go faster, and how fast one may. */
+	pushed?: { limit: number; motorway: boolean };
+	/** Where one goes on after a crash. */
+	resumes: string;
+	crashes: number;
+	line?: Line;
+	there?: Result;
+	back?: Result;
+	all?: Result;
+	tips: Tip[];
 }
 export interface Told {
 	onload(loaded: number, all: number): void;
@@ -207,9 +243,15 @@ export class DriveScene {
 	#wiper = 0;
 	/** 0 to 1: how far the camera has gone to a flat tire, to look at it. */
 	#visit = 0;
-	/** The hedgehog that met a wheel, close up, and where on the page. */
+	/** The hedgehog that met a wheel, close up, or the kids, and where on the page. */
 	readonly #close = new PerspectiveCamera(30, 1.5, 0.05, 1400);
 	#frameOf?: HTMLElement;
+	readonly #kids = new Kids();
+	/** The one who's talking. */
+	#talk = new Talk();
+	#outing?: Outing;
+	/** The kids' picture shows on request, until then, in seconds. */
+	#glances = 0;
 	/** 0 to 1: how far the camera has stepped back at a run's end. */
 	#away = 0;
 	#signal: { side: 'left' | 'right'; since: number } | undefined;
@@ -259,7 +301,7 @@ export class DriveScene {
 		this.#under.add(shade(2.75, 5.8, 0.88));
 
 		this.#controls = new Controls(canvas, (what) => this.#press(what));
-		this.again();
+		this.begin(true);
 		this.#load().catch((error: unknown) => {
 			if (!this.#stop.signal.aborted) told.onfail(String(error));
 		});
@@ -270,10 +312,12 @@ export class DriveScene {
 	async #load() {
 		const { signal } = this.#stop;
 		const files = this.#manifest.files.filter(
-			({ name }) => name === 'hardware' || FILES.flat().includes(name)
+			({ name }) => name === 'hardware' || [...FILES.flat(), ...LATER].includes(name)
 		);
 		const { airbags } = this.#manifest;
-		const all = files.reduce((sum, { bytes }) => sum + bytes, airbags.bytes);
+		const all = files
+			.filter(({ name }) => !LATER.includes(name))
+			.reduce((sum, { bytes }) => sum + bytes, airbags.bytes);
 		let loaded = 0;
 		const count = (bytes: number) => {
 			loaded += bytes;
@@ -330,6 +374,14 @@ export class DriveScene {
 		warm.removeFromParent();
 		this.#frame = requestAnimationFrame(this.#tick);
 		this.#told.onready();
+		car.group.add(this.#kids.group);
+		const late = files.filter(({ name }) => LATER.includes(name));
+		for (const { name, url } of late) {
+			const data = await (await loadPack(url, () => {}, signal)).arrayBuffer();
+			const scene = await parse(data);
+			signal.throwIfAborted();
+			await car.add([{ name, scene }], hold);
+		}
 	}
 	#wire(car: Car) {
 		const at = (name: string, back = 0): [number, number, number] => {
@@ -400,8 +452,76 @@ export class DriveScene {
 	trip() {
 		this.#line = this.#line === 'odo' ? 'trip' : 'odo';
 	}
+	/** The trip from its start, or the endless road. */
+	begin(trip: boolean, seed?: number) {
+		this.board(false);
+		this.again(seed, trip ? 'there' : undefined);
+		const { route, car } = this.#game;
+		if (route) this.#game.outing = this.#outing = new Outing(route, car);
+		this.#talk = Object.assign(new Talk(), { on: this.#talk.on });
+		this.#tell();
+	}
+	/** At the preschool: the kids get in. */
+	pickUp() {
+		if (this.#outing?.stage !== 'waits' || this.#kids.group.visible) return;
+		this.board(true);
+		this.#talk.say('in');
+		this.#tell();
+	}
+	/** And home. */
+	goHome() {
+		const outing = this.#outing;
+		if (outing?.stage !== 'waits') return;
+		this.board(true);
+		this.#swap('back', (car, before) => {
+			outing.leg = 'back';
+			outing.board(car, before);
+			outing.start('back', this.#game.route!, car);
+		});
+	}
+	/** After a crash on the trip: from where that stretch began, with the petrol counted. */
+	goOn() {
+		const outing = this.#outing;
+		if (!outing || this.#game.phase !== 'over') return;
+		const { leg, resumes } = outing;
+		this.#swap(leg, (car, before) => {
+			this.#game.skip(resumes);
+			this.#swing = car.heading;
+			this.#high = car.y;
+			this.#world!.step(true);
+			outing.board(car, before);
+		});
+	}
+	/** Another road, with the same trip on it. */
+	#swap(leg: Leg, set: (car: Driving, before: Driving['hybrid']) => void) {
+		const { trip, eco, car } = this.#game;
+		const [counted, outing] = [this.#counted, this.#outing];
+		this.again(undefined, leg);
+		this.#outing = outing;
+		const game = this.#game;
+		Object.assign(game, { trip, eco, outing });
+		this.#counted = counted;
+		set(game.car, car.hybrid);
+		this.#tell();
+	}
+	/** Looks back at the kids for a while. */
+	glance() {
+		if (!this.#kids.group.visible) return;
+		this.#glances = this.#glances > this.#time ? 0 : this.#time + 6;
+		this.#tell();
+	}
+	get talks() {
+		return this.#talk.on;
+	}
+	setTalks(on: boolean) {
+		this.#talk.on = on;
+		if (!on) this.#talk.line = undefined;
+		this.#tell();
+	}
 	/** A new road from its start: the endless one, or a leg of the route. */
 	again(seed = Math.floor(Math.random() * 1e9), leg?: Leg) {
+		this.#outing = undefined;
+		if (!leg) this.board(false);
 		this.#world?.group.removeFromParent();
 		this.#world?.dispose();
 		this.#things?.group.removeFromParent();
@@ -414,6 +534,8 @@ export class DriveScene {
 		this.#game.car.stability = this.#stability;
 		this.#game.onhit = (hit) => {
 			if (this.#loud) this.#sound?.thud(hit.hard);
+			if (this.#game.phase === 'driving') this.#outing?.crash(hit.speed);
+			if (this.#kids.group.visible) this.#talk.say('crash');
 			// The game has asked its airbags right before.
 			const opens = [...this.#game.airbags.open.values()].includes(hit.time);
 			if (opens) {
@@ -467,6 +589,10 @@ export class DriveScene {
 		this.#game.car.stability = this.#stability = on;
 		this.#tell();
 	}
+	/** The kids are in their seats, or not. */
+	board(aboard: boolean) {
+		this.#kids.group.visible = aboard;
+	}
 	/** Where on the page to show the hedgehog that a wheel met, or nowhere. */
 	setFrame(element?: HTMLElement) {
 		this.#frameOf = element;
@@ -479,6 +605,9 @@ export class DriveScene {
 	#tell() {
 		const { phase, car, distance, trip, end, punctures, airbags } = this.#game;
 		const { state, engine, battery } = this.#energy;
+		// The preschool closes at a whole minute of the player's own clock.
+		if (phase === 'driving' && this.#phase === 'ready' && this.#outing?.seconds === 0)
+			this.#outing.open((Date.now() / 1000) % 60);
 		this.#phase = phase;
 		this.#toldAt = this.#time;
 		const { meters, liters } = trip;
@@ -507,8 +636,41 @@ export class DriveScene {
 			police: this.#game.patrol.word,
 			tire: punctures.tire && { ...punctures.tire, ready: punctures.ready },
 			airbags: phase === 'over' ? airbags.words : undefined,
-			offended: !!punctures.offended
+			offended: !!punctures.offended,
+			kids: this.#kids.group.visible && (this.#glances > this.#time || !!this.#talk.line),
+			trip: this.#trip()
 		});
+	}
+
+	#trip(): TripState | undefined {
+		const outing = this.#outing;
+		if (!outing) return;
+		const { leg, stage, seconds, closes, late, progress, crashes, done } = outing;
+		const { s, route } = this.#game;
+		const ends = stage === 'home';
+		return {
+			leg,
+			stage,
+			seconds,
+			left: outing.left,
+			closes,
+			late,
+			progress,
+			crashes,
+			score: outing.score,
+			points: outing.points,
+			held: outing.held,
+			next: outing.next,
+			pushed: outing.pushed
+				? { limit: this.#game.limit(s), motorway: route?.section(s).kind === 'motorway' }
+				: undefined,
+			resumes: outing.resumesAt,
+			line: this.#talk.line,
+			there: done.there,
+			back: done.back,
+			all: ends ? outing.all : undefined,
+			tips: ends ? outing.tips : []
+		};
 	}
 
 	// ---------------------------------------------------------------- Frames
@@ -533,7 +695,9 @@ export class DriveScene {
 		return (this.#rate = mix(speed, 1, this.#speed ** 2));
 	}
 	#play(seconds: number) {
-		const input = this.#controls.read();
+		// Once parked, the car stays there.
+		const parked = this.#outing && this.#outing.stage !== 'driving';
+		const input = parked ? { gas: 0, brake: 0, steer: 0 } : this.#controls.read();
 		const steps = Math.max(1, Math.ceil(seconds * 120));
 		for (let k = 0; k < steps; k++) this.#move(seconds / steps, input);
 	}
@@ -543,6 +707,7 @@ export class DriveScene {
 		game.step(dt, input);
 		const { car } = game;
 		this.#energy.step(dt, car.kmh, car.hybrid.flow);
+		if (this.#kids.group.visible) this.#talk.step(dt, game);
 		this.#tracks.step(car);
 		// Behind the car, but never as fast as it turns. In a slide it also looks where the car goes.
 		const slides = car.speed > 3 ? Math.atan2(car.drift, car.speed) * TUNE.camera.slide : 0;
@@ -610,6 +775,7 @@ export class DriveScene {
 		this.#screens?.show(this.#looks, this.#time, this.#inside, this.#still);
 		this.#world!.step();
 		this.#things.step(this.#time, this.#lights === 'low' || this.#lights === 'high');
+		this.#kids.step(this.#time, car, this.#talk.line?.who, this.#still);
 		this.#aim(middle);
 		this.#forest.step(this.#root.position, this.#camera.getWorldDirection(to));
 	}
@@ -814,31 +980,44 @@ export class DriveScene {
 		camera.quaternion.copy(was.slerp(camera.quaternion, near));
 		camera.fov = mix(camera.fov, 46, near);
 	}
-	/** The offended hedgehog from close by, over a corner of the picture. */
+	/** The offended hedgehog from close by, or the kids, over a corner of the picture. */
 	#closeUp() {
+		const box = this.#frameOf?.getBoundingClientRect();
+		if (!box?.width) return;
 		const one = this.#game.punctures.offended;
-		const box = one && this.#frameOf?.getBoundingClientRect();
-		if (!one || !box?.width) return;
 		const { car, road } = this.#game;
-		const canvas = this.#renderer.domElement.getBoundingClientRect();
 		const camera = this.#close;
 		camera.aspect = box.width / box.height;
+		// All that's behind it is snow and sky. Leaving the woods out makes it cheap.
+		const others: Object3D[] = [this.#forest.group, this.#snow.mesh];
+		if (one) {
+			camera.fov = 30;
+			// On the car's side of it, since that's where it looks.
+			const [dx, dz] = [car.x - one.x, car.z - one.z];
+			const far = Math.hypot(dx, dz) || 1;
+			const [x, z] = [one.x + (dx / far) * 0.9, one.z + (dz / far) * 0.9];
+			const high = height(road, one.x, one.z, one);
+			camera.up.set(0, 1, 0);
+			camera.position.set(x, Math.max(high + 0.3, height(road, x, z) + 0.16), z);
+			camera.lookAt(one.x, high + 0.1, one.z);
+			others.push(this.#root);
+		} else if (this.#kids.group.visible && this.#car) {
+			// From between the front seats' headrests.
+			const { matrixWorld } = this.#car.group;
+			camera.fov = 62;
+			camera.up.set(0, 1, 0).transformDirection(matrixWorld);
+			camera.position.set(0, 1.27, -0.02).applyMatrix4(matrixWorld);
+			camera.lookAt(to.set(0, 0.98, -0.95).applyMatrix4(matrixWorld));
+		} else return;
 		camera.updateProjectionMatrix();
-		// On the car's side of it, since that's where it looks.
-		const [dx, dz] = [car.x - one.x, car.z - one.z];
-		const far = Math.hypot(dx, dz) || 1;
-		const [x, z] = [one.x + (dx / far) * 0.9, one.z + (dz / far) * 0.9];
-		const high = height(road, one.x, one.z, one);
-		camera.position.set(x, Math.max(high + 0.3, height(road, x, z) + 0.16), z);
-		camera.lookAt(one.x, high + 0.1, one.z);
 		camera.updateMatrixWorld();
 		const renderer = this.#renderer;
+		const canvas = renderer.domElement.getBoundingClientRect();
 		const exposure = renderer.toneMappingExposure;
-		renderer.toneMappingExposure = 1.9;
-		// All that's behind it is snow and sky. Leaving the woods out makes it cheap.
-		const others = [this.#forest.group, this.#root, this.#snow.mesh];
+		renderer.toneMappingExposure = one ? 1.9 : 2.6;
+		if (!one) this.#choose(camera, box.height * renderer.getPixelRatio());
 		const shown = others.map(({ visible }) => visible);
-		for (const one of others) one.visible = false;
+		for (const each of others) each.visible = false;
 		this.#sky.mesh.position.copy(camera.position);
 		const place = [
 			box.left - canvas.left,
@@ -852,24 +1031,27 @@ export class DriveScene {
 		renderer.render(this.#scene, camera);
 		renderer.setScissorTest(false);
 		renderer.setViewport(0, 0, this.#size.width, this.#size.height);
-		others.forEach((one, k) => (one.visible = shown[k]));
+		others.forEach((each, k) => (each.visible = shown[k]));
 		renderer.toneMappingExposure = exposure;
+	}
+	/** Which of the car's shapes to draw, and how fine, for that camera. */
+	#choose(camera: PerspectiveCamera, tall: number) {
+		if (!this.#car) return;
+		const { group } = this.#car;
+		group.updateWorldMatrix(true, false);
+		const seen = this.#seen;
+		seen.fov = camera.fov;
+		seen.projectionMatrix.copy(camera.projectionMatrix);
+		seen.matrixWorldInverse.multiplyMatrices(camera.matrixWorldInverse, group.matrixWorld);
+		seen.position.copy(camera.position).applyMatrix4(back.copy(group.matrixWorld).invert());
+		this.#car.choose(seen, tall);
 	}
 	#draw() {
 		const camera = this.#camera;
 		camera.updateMatrixWorld();
 		this.#sky.mesh.position.copy(camera.position);
 		const tall = this.#size.height * this.#renderer.getPixelRatio();
-		if (this.#car) {
-			const { group } = this.#car;
-			group.updateWorldMatrix(true, false);
-			const seen = this.#seen;
-			seen.fov = camera.fov;
-			seen.projectionMatrix.copy(camera.projectionMatrix);
-			seen.matrixWorldInverse.multiplyMatrices(camera.matrixWorldInverse, group.matrixWorld);
-			seen.position.copy(camera.position).applyMatrix4(back.copy(group.matrixWorld).invert());
-			this.#car.choose(seen, tall);
-		}
+		this.#choose(camera, tall);
 		const pixels = tall / (2 * Math.tan((camera.fov * Math.PI) / 360));
 		const passed = clamp(this.#time - this.#drawn, 0, 0.1);
 		this.#drawn = this.#time;
@@ -900,9 +1082,13 @@ export class DriveScene {
 
 	// ---------------------------------------------------------------- For scripts
 
-	/** Lets the script driver drive, or gives the wheel back. */
-	auto(on: boolean, most?: number) {
-		const pilot = new Pilot(most);
+	/** Where the trip is: `driving`, `waits` at the preschool, or `home`. */
+	stage() {
+		return this.#outing?.stage;
+	}
+	/** Lets the script driver drive, or gives the wheel back. `ease` is how softly it slows down. */
+	auto(on: boolean, most?: number, ease?: number) {
+		const pilot = new Pilot(most, ease);
 		this.#controls.auto = on ? () => pilot.drive(this.#game) : undefined;
 	}
 	/** Drives on by that many seconds at once, and draws a few of the pictures in between. */
@@ -984,6 +1170,7 @@ export class DriveScene {
 			end,
 			distance,
 			uses: trip.average,
+			liters: trip.liters,
 			kmh: car.kmh,
 			charge: car.hybrid.charge,
 			lean: car.lean,
@@ -1090,6 +1277,7 @@ export class DriveScene {
 		this.#screens?.dispose();
 		this.#spare?.dispose();
 		this.#airbags?.dispose();
+		this.#kids.dispose();
 		this.#car?.dispose();
 		this.#sky.dispose();
 		this.#forest.dispose();

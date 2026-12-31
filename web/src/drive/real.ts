@@ -59,6 +59,15 @@ export const REAL = {
 	/** How much more a stone-cold engine takes, and how much warmer a kWs of petrol makes it: some minutes for all of it. */
 	colder: 0.8,
 	warms: 1 / 16000,
+	/**
+	 * A short trip on a winter evening (`outing.ts`), beyond what the free drive has. `cabin`: heat from the engine's water while a cold cabin warms up,
+	 * in kW. Electric cars take 2 to keep one warm at that temperature, and 4 to 5 at first. `aside`: lights and computers with the blower, the rear
+	 * window, and a seat heater, in kW. `stiff`: how much harder cold winter tires roll, as rubber takes some 1% more per degree. `coolant` is the
+	 * share of petrol that warms the water, as in most engines.
+	 */
+	winter: { cabin: 3.5, aside: 0.9, stiff: 1.25, coolant: 1 / 3 },
+	/** Two small kids and their seats, in kg. */
+	kids: 55,
 	/** It starts half warm: this car has an engine block heater. */
 	starts: 0.5,
 	/** Degrees outside. A winter evening. */

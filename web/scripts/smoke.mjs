@@ -272,13 +272,72 @@ async function start(page, name) {
 	await page.setViewportSize(before);
 }
 
+/** The trip to the preschool and back, by a script, with a crash on the way there. */
+async function school(page, name) {
+	const drive = (to) =>
+		page.evaluate((until) => {
+			let now = window.drive.where();
+			for (let k = 0; k < 250 && now.s < until; k++) {
+				now = window.drive.run(3);
+				if (window.drive.stage() !== 'driving' || now.phase === 'over') break;
+			}
+			return { ...now, stage: window.drive.stage() };
+		}, to);
+	await page.evaluate(() => window.drive.auto(true, 100, 0.45));
+	const { liters } = await drive(1300);
+	await page.waitForSelector('.way');
+	await shot(page, `${name}-trip-there`);
+	// Into the woods, and on from where that stretch began. The petrol stays counted.
+	await page.evaluate(() => {
+		window.drive.auto(false);
+		for (let k = 0; k < 40; k++)
+			if (window.drive.run(1, { gas: 1, brake: 0, steer: -1 }).phase === 'over') break;
+	});
+	await page.click('text=Go on from');
+	await settle(page);
+	const on = await page.evaluate(() => window.drive.where());
+	if (on.end || on.s > 1300 || on.liters < liters)
+		problems.push(`After a crash, the trip went on at ${on.s} m with ${on.liters} l and ${on.end}`);
+	await page.evaluate(() => window.drive.auto(true, 100, 0.45));
+	const there = await drive(1e9);
+	if (there.stage !== 'waits') problems.push(`On the way there: ${there.end} at ${there.s} m`);
+	await page.waitForSelector('.met');
+	await settle(page, 900);
+	await shot(page, `${name}-trip-kids`);
+	await page.click('text=Drive home');
+	await page.waitForFunction(() => window.drive.stage() === 'driving');
+	await settle(page, 900);
+	await drive(1500);
+	await page.keyboard.press('k');
+	await page.waitForSelector('.glimpse');
+	await settle(page);
+	await shot(page, `${name}-trip-back`);
+	console.log(
+		`  the kids in view: ${JSON.stringify(await page.evaluate(() => window.drive.measure()))}`
+	);
+	const back = await drive(1e9);
+	if (back.stage !== 'home') problems.push(`On the way home: ${back.end} at ${back.s} m`);
+	await page.waitForSelector('text=Everyone’s home');
+	await settle(page);
+	await shot(page, `${name}-trip-end`);
+	const said = await page.locator('.home .main').textContent();
+	console.log(`  the trip: ${said.replace(/\s+/g, ' ')}`);
+	const points = Number(said.match(/(\d+) of 100/)?.[1]);
+	if (!(points > 55 && points <= 100)) problems.push(`A calm trip got ${points} points`);
+	await page.evaluate(() => window.drive.auto(false));
+	await page.click('text=Free drive');
+	await page.waitForSelector('text=Out into the evening');
+	await page.click('.card .main');
+}
+
 /** The drive: a script drives for some minutes, and then into the woods. */
 async function wheel(page, name) {
 	const phone = name === 'phone';
 	// A script drives for some minutes, and then into the woods.
 	await page.goto(`${site}/drive`);
-	await page.waitForSelector('text=Out into the evening', { timeout: 60000 });
+	await page.waitForSelector('text=Time to pick up the kids', { timeout: 60000 });
 	await start(page, name);
+	await school(page, name);
 	const drive = (seconds, input) =>
 		page.evaluate(([time, given]) => window.drive.run(time, given), [seconds, input]);
 	await page.evaluate(() => (window.drive.again(5), window.drive.auto(true)));
@@ -318,7 +377,7 @@ async function wheel(page, name) {
 			const main = document.querySelector('main').getBoundingClientRect();
 			const over = [
 				...document.querySelectorAll(
-					'.dash, .display, .pedals button, .top p, .tools, .helps, .tire, .glimpse'
+					'.dash, .display, .pedals button, .top p, .way, .tools, .helps, .tire, .glimpse'
 				)
 			]
 				.map((one) => [one.className || one.ariaLabel, one.getBoundingClientRect()])

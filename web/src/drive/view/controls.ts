@@ -15,7 +15,8 @@ export type Press =
 	| 'trip'
 	| 'large'
 	| 'spare'
-	| 'help';
+	| 'help'
+	| 'kids';
 const KEYS: Record<string, 'gas' | 'brake' | 'left' | 'right'> = {
 	ArrowUp: 'gas',
 	KeyW: 'gas',
@@ -39,6 +40,7 @@ const PRESSES: Record<string, Press> = {
 	KeyZ: 'large',
 	KeyF: 'spare',
 	KeyH: 'help',
+	KeyK: 'kids',
 	KeyP: 'pause',
 	Escape: 'pause',
 	Enter: 'again'

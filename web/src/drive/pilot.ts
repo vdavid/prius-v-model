@@ -11,19 +11,27 @@ export class Pilot {
 	#out = false;
 	/** What it saw of the road ahead, once per meter. */
 	#looked = { at: -Infinity, goal: 0, least: 0 };
-	constructor(readonly most = 78) {}
+	/** `ease` is how softly it slows down for bends and limits, in m/s²: less looks farther ahead, and saves petrol. */
+	constructor(
+		readonly most = 78,
+		readonly ease = 1.4
+	) {}
 
 	/** How fast the bends ahead allow, and what the worst of its wheels will hold on the way, in m/s². */
 	#look({ road, route, s, d }: Game) {
 		let [goal, least] = [Infinity, Infinity];
-		for (let ahead = 0; ahead < 150; ahead += 6) {
+		const { ease } = this;
+		for (let ahead = 0; ahead < (ease < 1 ? 420 : 150); ahead += 6) {
 			const grip =
 				9.81 * Math.min(...[-1, 1].map((side) => gripOf(cover(road, s + ahead, d + side * 0.8))));
 			const tight = Math.sqrt((grip * 0.34) / Math.max(Math.abs(road.at(s + ahead).curve), 1e-5));
-			goal = Math.min(goal, Math.sqrt(tight * tight + 2 * 1.4 * ahead));
+			goal = Math.min(goal, Math.sqrt(tight * tight + 2 * ease * ahead));
 			// Before a lower limit it lets go early, as one does to save petrol.
 			if (route)
-				goal = Math.min(goal, Math.sqrt((route.limit(s + ahead) / 3.6) ** 2 + 2 * 0.9 * ahead));
+				goal = Math.min(
+					goal,
+					Math.sqrt((route.limit(s + ahead) / 3.6) ** 2 + 2 * Math.min(ease, 0.9) * ahead)
+				);
 			if (ahead < 100) least = Math.min(least, grip);
 		}
 		return { at: s, goal, least };
@@ -47,6 +55,9 @@ export class Pilot {
 			(one) =>
 				one.kind !== 'elk' &&
 				!one.blue &&
+				!one.trails &&
+				// Whoever stands beside the ramp lets it in.
+				!(joins && one.s < s && one.speed < 1) &&
 				one.wish >= 0 &&
 				(one.main || road.half(s) > 5
 					? !one.below &&

@@ -13,6 +13,7 @@ import { LANES, RAMPS, Route, type Leg, type RouteSign } from './route';
 import { REAL } from './real';
 import { cover, gripOf } from './surface';
 import { EcoScore } from './eco';
+import type { Outing } from './outing';
 import { Trip } from './trip';
 import { TUNE } from './tune';
 
@@ -50,6 +51,8 @@ export interface Thing {
 	below?: boolean;
 	/** On a side road, past the corner where our way leaves the major road. */
 	off?: boolean;
+	/** It came up behind the car, and stays there. */
+	trails?: boolean;
 	/** Flashes its lights, since the car's high beams dazzle it. */
 	flashes?: boolean;
 	/** Once the car has hit it, it slides over the map and not along the road. */
@@ -115,6 +118,8 @@ const STUCK = 5;
 const eased = (curve: number) => curve * (1 - smooth(1 / 60, 1 / 25, Math.abs(curve)));
 /** Slower than that into a rail or a fence, in m/s, the drive goes on. */
 const SCRATCH = 4;
+/** Whoever trails the car goes another way that many meters before a corner or a ramp. Nobody sees it, since it's behind. */
+const TURNS = 110;
 
 export class Game {
 	readonly road: Road;
@@ -126,8 +131,10 @@ export class Game {
 	readonly hits: Hit[] = [];
 	/** Called at the first touch of each hit, while the car still has its speed: this is what airbags wait for. */
 	onhit?: (hit: Hit) => void;
-	readonly trip = new Trip();
-	readonly eco = new EcoScore();
+	trip = new Trip();
+	eco = new EcoScore();
+	/** The trip to the preschool and back, on the route. It counts each step's petrol, and says when somebody behind gets impatient. */
+	outing?: Outing;
 	things: Thing[] = [];
 	signs: Sign[] = [];
 	phase: Phase = 'ready';
@@ -432,7 +439,7 @@ export class Game {
 		if (one.below) return near;
 		const { route } = this;
 		// At a corner, those on the major road see the car come from the side.
-		if (route && !one.main && one.wish) {
+		if (route && !one.main && !one.trails && one.wish) {
 			const { from, to } = route.major;
 			const end = one.s < from + 70 ? 'from' : one.s > to - 70 ? 'to' : undefined;
 			if (end) {
@@ -489,13 +496,13 @@ export class Game {
 				// They look ahead, too, and brake for what's in their lane.
 				const way = Math.sign(one.wish);
 				const room = this.room(one, way);
-				const may = Math.sqrt(Math.max(2 * 5 * (room - 6), 0));
+				const may = Math.sqrt(Math.max(2 * 5 * (room - (one.trails ? 13 : 6)), 0));
 				const bend = Math.sqrt(3.2 / Math.max(Math.abs(this.road.at(one.s).curve), 1e-4));
 				const wish = Math.min(Math.abs(one.wish), one.main ? Infinity : this.#allowed(one, way));
 				const goal = way * Math.min(wish, may, one.off ? Infinity : bend);
 				const slower = Math.abs(goal) < Math.abs(one.speed) - 0.4;
 				one.brakes = slower;
-				one.speed = toward(one.speed, goal, dt * (slower ? 6 : 1.8));
+				one.speed = toward(one.speed, goal, dt * (slower ? (one.trails ? 9 : 6) : 1.8));
 				one.s += one.speed * dt;
 				if (this.route && one.wish < 0 && !one.main) one.d = this.road.lane(one.s) + 0.05;
 			}
@@ -569,15 +576,16 @@ export class Game {
 			('box' in one && this.patrol.owns(one) && one.s > this.s - 600);
 		const { route } = this;
 		// Gone into a tunnel, or into the woods along a side road.
-		const gone = ({ s, main, wish, kind }: Thing) =>
+		const gone = ({ s, main, wish, kind, trails }: Thing) =>
 			!!route &&
-			(kind === 'tractor' && s > route.motorway.from + RAMPS.parts
-				? Math.abs(s - this.s) > 90
-				: main
-					? wish < 0
-						? s < route.motorway.from - 40
-						: s > route.motorway.to + 40
-					: wish < 0 && s < route.major.from - 125);
+			((trails && (s > route.major.to - TURNS || route.section(s + TURNS).kind === 'ramp')) ||
+				(kind === 'tractor' && s > route.motorway.from + RAMPS.parts
+					? Math.abs(s - this.s) > 90
+					: main
+						? wish < 0
+							? s < route.motorway.from - 40
+							: s > route.motorway.to + 40
+						: wish < 0 && s < route.major.from - 125));
 		this.things = this.things.filter(
 			(one) => stays(one) && !gone(one) && one.s < this.s + AHEAD + 600
 		);
@@ -752,6 +760,43 @@ export class Game {
 			one.flashes = beat > 0 && seen.includes(one) && beat < 2.4 && beat % 0.5 < 0.24;
 	}
 
+	/** Someone comes up behind a car that's far too slow, and flashes now and then. */
+	#hurry() {
+		if (!this.outing?.pushed || !this.route || this.phase !== 'driving') return;
+		const behind = this.things.filter(
+			({ wish, s, d, box }) =>
+				wish > 0 && s < this.s - box.long && s > this.s - 70 && Math.abs(d - this.d) < 2
+		);
+		const { major } = this.route;
+		if (!behind.length && this.s > major.from + 120 && this.s < major.to - TURNS - 150) {
+			const wish = (this.limit(this.s) / 3.6) * 1.04;
+			const { kind } = this.route.section(this.s);
+			// The motorway has others already.
+			if (kind !== 'motorway' && kind !== 'ramp')
+				this.add('car', this.s - 58, -this.road.lane(this.s), {
+					speed: this.car.speed,
+					wish,
+					trails: true
+				});
+		}
+		for (const one of behind) one.flashes = this.time % 6 < 0.9 && this.time % 0.45 < 0.22;
+	}
+	/** Puts the car at the roadside there, to go on after a crash, and clears its first meters. */
+	skip(to: number) {
+		const d = -this.road.lane(to);
+		const { x, y, z, heading } = this.road.place(to, d);
+		this.car.place(x, y, z, heading);
+		[this.s, this.d] = [to, d];
+		this.#plan();
+		this.things = this.things.filter(({ s, main }) => main || s < to - 12 || s > to + 70);
+		this.punctures.all.splice(
+			0,
+			Infinity,
+			...this.punctures.all.filter(({ s }) => s < to - 5 || s > to + 50)
+		);
+		this.version++;
+	}
+
 	step(dt: number, input: Input) {
 		const { car, road } = this;
 		if (this.phase === 'over') return;
@@ -778,6 +823,19 @@ export class Game {
 			const braked = mode === 'braking' ? Math.max(-battery, 0) : 0;
 			this.trip.step(dt, Math.abs(car.speed) * dt, car.hybrid.fuel - burnt, braked);
 			this.eco.step(dt, car.kmh, car.hybrid.flow);
+			// Whoever waits for something ahead, or has a flat tire, doesn't hold anybody up.
+			const waits =
+				!!this.punctures.lamp ||
+				this.things.some(
+					(one) =>
+						one.wish >= 0 &&
+						!one.below &&
+						one.s > s &&
+						one.s - s < (one.kind === 'elk' ? 130 : 25 + car.speed * 4) &&
+						(one.kind === 'elk' || Math.abs(one.d - d) < 2.6)
+				);
+			const now = { speed: car.speed, s, y: car.y, arrived: this.arrived, waits };
+			this.outing?.step(dt, car.hybrid.fuel - burnt, now);
 		}
 		this.s = s;
 		this.d = d;
@@ -805,6 +863,7 @@ export class Game {
 		this.#plan();
 		this.#traffic(dt);
 		this.#flash(dt);
+		this.#hurry();
 		this.#collide(dt);
 		this.punctures.step(dt);
 		if (ending) {

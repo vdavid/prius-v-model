@@ -1,5 +1,6 @@
 <script lang="ts">
 	/** All that one doesn't need for driving: behind the “?”, and it stops the drive while it's open. */
+	import { untrack } from 'svelte';
 	import Icon from '../ui/Icon.svelte';
 	import type icons from '../icons.json';
 	import type { DriveScene, State } from './view/scene';
@@ -14,9 +15,12 @@
 		sound: () => void;
 		enlarge: () => void;
 		close: () => void;
+		/** The trip, or the free drive. */
+		begin: (trip: boolean) => void;
 	}
-	let { scene, now, inside, loud, large, look, sound, enlarge, close }: Props = $props();
+	let { scene, now, inside, loud, large, look, sound, enlarge, close, begin }: Props = $props();
 
+	let talks = $state(untrack(() => scene?.talks ?? true));
 	const LIGHTS: Record<State['lights'], [string, keyof typeof icons]> = {
 		off: ['off', 'bulb-off'],
 		position: ['position lights', 'sun-low'],
@@ -55,7 +59,21 @@
 			icon: loud ? 'volume' : 'volume-off',
 			key: 'M',
 			act: sound
-		}
+		},
+		...(now?.trip
+			? [
+					{
+						name: 'What the kids say',
+						is: talks ? 'on' : 'off',
+						icon: 'message-circle' as const,
+						key: '',
+						act: () => {
+							talks = !talks;
+							scene?.setTalks(talks);
+						}
+					}
+				]
+			: [])
 	]);
 	const focus = (button: HTMLButtonElement) => button.focus({ preventScroll: true });
 </script>
@@ -69,15 +87,21 @@
 		{#each rows as { name, is, icon, key, act } (name)}
 			<li>
 				<button aria-label="{name}: {is}" onclick={act}>
-					<Icon name={icon} /><span>{name} <i>{is}</i></span><kbd>{key}</kbd>
+					<Icon name={icon} /><span>{name} <i>{is}</i></span>{#if key}<kbd>{key}</kbd>{/if}
 				</button>
 			</li>
 		{/each}
+		<li>
+			<button onclick={() => begin(!now?.trip)}>
+				<Icon name={now?.trip ? 'road' : 'school'} />
+				<span>{now?.trip ? 'Free drive' : 'Drive to the preschool'} <i>starts anew</i></span>
+			</button>
+		</li>
 	</ul>
 	<p class="keys">
 		Also: <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> to drive, <kbd>Q</kbd> <kbd>E</kbd> to
 		signal, <kbd>I</kbd> and <kbd>O</kbd> for the display’s pages and its trip, <kbd>P</kbd> to
-		pause, and <kbd>F</kbd> to change a flat tire.
+		pause, <kbd>K</kbd> to look back at the kids, and <kbd>F</kbd> to change a flat tire.
 	</p>
 	<p class="touch">
 		Slide a finger anywhere on the picture to steer. Stop, hold the brake again, and the car goes

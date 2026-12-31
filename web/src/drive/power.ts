@@ -19,6 +19,9 @@ export interface Flow {
 	/** Whether the engine turns, with or without fuel. */
 	turns: boolean;
 	rpm: number;
+	/** All that braking takes from the wheels, and what of it reaches the battery. */
+	slows: number;
+	returns: number;
 	/** What the petrol going in is worth. About a third of it gets out as `engine`. */
 	petrol: number;
 }
@@ -39,12 +42,18 @@ export class Hybrid {
 	charge = AIM;
 	/** Liters. */
 	fuel = 0;
+	/** Heat for the cabin, in kW, out of the engine's own. The more it takes, the sooner a resting engine has to run again. */
+	cabin = 0;
+	/** Lights, fans, and computers, in kW. */
+	aside: number = REAL.aside;
 	flow: Flow = {
 		mode: 'rest',
 		engine: 0,
 		battery: 0,
 		wheels: 0,
 		discs: 0,
+		slows: 0,
+		returns: 0,
 		turns: false,
 		rpm: 0,
 		petrol: 0
@@ -91,14 +100,15 @@ export class Hybrid {
 		let battery = clamp(asked - this.#engine, least, most);
 		const wheels = (this.#engine + battery) * REAL.gears;
 
-		let discs = 0;
+		let [discs, returns] = [0, 0];
 		if (slow > 0) {
 			// Below walking pace only the discs hold the car.
 			const back = Math.min(slow * REAL.gears * smooth(3, 12, kmh), -least);
 			battery -= back;
 			discs = slow - back / REAL.gears;
+			returns = back;
 		}
-		const drawn = battery + REAL.aside;
+		const drawn = battery + this.aside;
 		// A little is lost on the way in, and again on the way out: so rolling beats braking, and braking beats the discs.
 		const lost = drawn > 0 ? 1 / REAL.battery : REAL.battery;
 		this.charge = clamp(this.charge - (drawn * lost * dt) / 3600 / REAL.batteryKwh, 0, 1);
@@ -108,7 +118,8 @@ export class Hybrid {
 			? (REAL.idle + this.#engine / REAL.burn) * (1 + REAL.colder * (1 - this.warm))
 			: 0;
 		this.fuel += (petrol * dt) / 3600 / REAL.petrolKwh;
-		this.warm = Math.min(this.warm + petrol * dt * REAL.warms, 1);
+		const heats = petrol - this.cabin / REAL.winter.coolant;
+		this.warm = clamp(this.warm + heats * dt * REAL.warms, 0, 1);
 
 		const turns = this.#on || fast;
 		const mode: Mode =
@@ -135,6 +146,8 @@ export class Hybrid {
 			battery,
 			wheels,
 			discs,
+			slows: slow,
+			returns,
 			turns,
 			rpm: turns ? 1000 + (4200 * this.#engine) / REAL.engine : 0,
 			petrol

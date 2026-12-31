@@ -55,6 +55,8 @@ const flow = (set: Partial<Flow>): Flow => ({
 	battery: 0,
 	wheels: 0,
 	discs: 0,
+	slows: 0,
+	returns: 0,
 	turns: false,
 	rpm: 0,
 	petrol: 0,

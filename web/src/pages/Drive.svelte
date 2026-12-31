@@ -8,15 +8,26 @@
 	import Police from '../drive/Police.svelte';
 	import Tire from '../drive/Tire.svelte';
 	import Help from '../drive/Help.svelte';
+	import Home from '../drive/Home.svelte';
+	import Way from '../drive/Way.svelte';
 	import { fade } from 'svelte/transition';
 
+	/** The longest free drive, in meters, and the trip on the least petrol, in l/100 km. */
 	const BEST = 'drive-best';
+	const LEAST = 'drive-trip-best';
 	/** Browsers may forbid keeping things, and then there's no best run. */
-	function kept() {
+	function kept(name = BEST) {
 		try {
-			return Number(localStorage.getItem(BEST)) || 0;
+			return Number(localStorage.getItem(name)) || 0;
 		} catch {
 			return 0;
+		}
+	}
+	function keep(name: string, value: number) {
+		try {
+			localStorage.setItem(name, String(value));
+		} catch {
+			// Then it's only kept until the page closes.
 		}
 	}
 	let scene = $state.raw<DriveScene>();
@@ -36,6 +47,15 @@
 	let best = $state(kept());
 	/** The best one before this run. */
 	let before = $state(kept());
+	/** The trip on the least petrol before this one, and whether this one was compared with it. */
+	let least = $state(0);
+	let counted = false;
+	/** Dark for a moment, while the car turns around at the preschool. */
+	let turns = $state(false);
+	/** What the kids said last. At the preschool it stays on the card. */
+	let said = $state('');
+	const trip = $derived(now?.trip);
+	const parked = $derived(!!trip && trip.stage !== 'driving');
 	let box = $state({ width: 0, height: 0 });
 
 	const phase = $derived(now?.phase ?? 'ready');
@@ -68,7 +88,8 @@
 	/** For that many seconds, the pedals and the wheel say what they do. */
 	const HINTS = 7;
 	const hints = $derived(
-		(phase === 'ready' && went) || (phase === 'driving' && (now?.driven ?? 0) < HINTS)
+		(phase === 'ready' && went) ||
+			(phase === 'driving' && (trip?.seconds ?? now?.driven ?? 0) < HINTS && !parked)
 	);
 	/** Tells the scene where the hedgehog's picture goes. */
 	function glimpse(element: HTMLElement) {
@@ -92,22 +113,25 @@
 					onready: () => (ready = true),
 					onstate(state) {
 						now = state;
-						if (state.phase !== 'over' || state.distance <= best) return;
-						best = state.distance;
-						try {
-							localStorage.setItem(BEST, String(Math.round(best)));
-						} catch {
-							// Then it's only kept until the page closes.
+						const { all } = state.trip ?? {};
+						if (all && !counted) {
+							counted = true;
+							least = kept(LEAST);
+							if (!least || all.per100 < least) keep(LEAST, all.per100);
 						}
+						if (state.trip || state.phase !== 'over' || state.distance <= best) return;
+						best = state.distance;
+						keep(BEST, Math.round(best));
 					},
 					onpress(what) {
 						if (what === 'sound') sound();
 						else if (what === 'view') look();
 						else if (what === 'large') large = !large;
+						else if (what === 'kids') scene?.glance();
 						else if (what === 'help') help = !help;
 						else if (what === 'pause') {
 							if (help) help = false;
-							else paused = phase === 'driving' && !paused;
+							else paused = phase === 'driving' && !parked && !paused;
 						} else if (what === 'again') again();
 					},
 					onfail: () => (failed = true)
@@ -116,7 +140,10 @@
 				// For `pnpm smoke`, and for a look from the console.
 				Object.assign(window, { drive: made });
 			})
-			.catch(() => (failed = true));
+			.catch((error: unknown) => {
+				console.error(error);
+				failed = true;
+			});
 		return () => {
 			gone = true;
 			made?.dispose();
@@ -126,16 +153,39 @@
 	$effect(() => {
 		if (box.width && box.height) scene?.setSize(box.width, box.height);
 	});
+	$effect(() => {
+		if (trip?.stage === 'waits') scene?.pickUp();
+		if (trip?.line) said = trip.line.text;
+	});
 	$effect(() => scene?.setPaused(paused || help));
 
 	function again() {
 		if (help) return;
 		if (paused) return void (paused = false);
 		if (phase === 'ready') return void (went = true);
+		if (trip?.stage === 'waits') return home();
+		if (trip?.stage === 'home') return begin(true);
 		if (phase !== 'over') return;
+		if (trip) {
+			went = true;
+			return scene?.goOn();
+		}
+		begin(false);
+	}
+	/** The trip, or the endless road. */
+	function begin(toSchool: boolean) {
 		before = best;
-		went = false;
-		scene?.again();
+		[went, counted, paused, help] = [false, false, false, false];
+		scene?.begin(toSchool);
+	}
+	function home() {
+		if (turns) return;
+		turns = true;
+		setTimeout(() => {
+			went = true;
+			scene?.goHome();
+			setTimeout(() => (turns = false), 350);
+		}, 450);
 	}
 	function sound() {
 		loud = !loud;
@@ -160,7 +210,7 @@
 />
 
 <main
-	class={{ inside, large, waits: phase === 'ready' }}
+	class={{ inside, large, waits: phase === 'ready', parked }}
 	bind:clientWidth={box.width}
 	bind:clientHeight={box.height}
 >
@@ -184,13 +234,24 @@
 				<Icon name="tool" size={30} />A quarter of an hour in the cold later
 			</p>
 		{/if}
-		<div class="top">
-			<p>
-				<b>{km(now?.distance ?? 0)}</b> km
-				<span>Odometer {Math.floor(now?.odometer ?? 0).toLocaleString('en')} km</span>
-				{#if best}<span>Best {km(best)} km</span>{/if}
+		{#if turns}
+			<p class="dark" transition:fade={{ duration: 350 }}>
+				<Icon name="mood-kid" size={30} />Hats, mittens, belts
 			</p>
-		</div>
+		{/if}
+		{#if trip}
+			{#if trip.stage !== 'home' && phase !== 'ready'}
+				<Way {trip} still={paused || help || phase !== 'driving'} />
+			{/if}
+		{:else}
+			<div class="top">
+				<p>
+					<b>{km(now?.distance ?? 0)}</b> km
+					<span>Odometer {Math.floor(now?.odometer ?? 0).toLocaleString('en')} km</span>
+					{#if best}<span>Best {km(best)} km</span>{/if}
+				</p>
+			</div>
+		{/if}
 		<div class="tools">
 			<button aria-label={loud ? 'Sound off' : 'Sound on'} title="Sound (M)" onclick={sound}>
 				<Icon name={loud ? 'volume' : 'volume-off'} />
@@ -202,7 +263,7 @@
 			>
 				<Icon name={inside ? 'car' : 'steering-wheel'} />
 			</button>
-			{#if phase === 'driving'}
+			{#if phase === 'driving' && !parked}
 				<button
 					aria-label={paused ? 'Go on' : 'Pause'}
 					title="Pause (P)"
@@ -276,25 +337,68 @@
 			</section>
 		{/if}
 
-		{#if now?.offended}
-			<div class="glimpse" {@attach glimpse} aria-hidden="true"></div>
+		{#if now?.offended || (now?.kids && trip?.stage !== 'home')}
+			<div
+				class={['glimpse', { kids: !now?.offended, waits: trip?.stage === 'waits' }]}
+				{@attach glimpse}
+				aria-hidden="true"
+			></div>
+		{/if}
+		{#if trip?.line && phase !== 'over' && !parked}
+			<p class="says" role="status" transition:fade={{ duration: 250 }}>“{trip.line.text}”</p>
 		{/if}
 		{#if phase === 'driving' && !paused}
 			{#if now?.police}
 				<Police word={now.police} />
 			{:else if now?.tire}
 				<Tire tire={now.tire} kmh={now.kmh} change={() => scene?.changeWheel()} />
+			{:else if trip?.pushed}
+				<p class="pushed" role="status">
+					{#if trip.pushed.motorway}
+						<b>Too slow for the motorway.</b> Others come up fast behind you. {trip.pushed.limit} is fine
+						here.
+					{:else}
+						<b>Someone behind you wants to get home, too.</b> The limit is {trip.pushed.limit}.
+					{/if}
+				</p>
 			{/if}
 		{/if}
 		{#if phase === 'ready' && !went && !help}
 			<div class="card">
-				<h2>Out into the evening</h2>
-				<p>See how far you get, on as little fuel as you can.</p>
+				{#if trip}
+					<h2>Time to pick up the kids</h2>
+					<p>Get the kids from the preschool, on as little fuel as you can.</p>
+				{:else}
+					<h2>Out into the evening</h2>
+					<p>See how far you get, on as little fuel as you can.</p>
+				{/if}
 				<p class="keys">
 					<kbd>↑</kbd> gas, <kbd>↓</kbd> brake, <kbd>←</kbd> <kbd>→</kbd> steer
 				</p>
 				<button class="pill main" onclick={again}>Drive</button>
+				<button class="other" onclick={() => begin(!trip)}>
+					{trip ? 'Free drive' : 'Drive to the preschool'}
+				</button>
 			</div>
+		{:else if trip?.stage === 'waits' && !help && !turns}
+			<div class="card met" role="status">
+				<h2>{trip.late ? 'Sorry we’re late!' : 'There they are'}</h2>
+				<p>
+					{#if trip.late}
+						The preschool had closed, but someone waited with them, and they got an extra banana.
+					{:else}
+						Both are in their seats, and both belts clicked.
+					{/if}
+					{#if trip.there}
+						You took {trip.there.liters.toFixed(2)} l to get here, or {trip.there.per100.toFixed(1)} l/100
+						km.
+					{/if}
+				</p>
+				{#if said}<p class="first">“{said}”</p>{/if}
+				<button class="pill main" onclick={again}>Drive home <kbd>Enter</kbd></button>
+			</div>
+		{:else if trip?.stage === 'home' && trip.all && !help}
+			<Home {trip} {least} again={() => begin(true)} free={() => begin(false)} />
 		{:else if phase === 'over' && now}
 			<div class={['card', { aside: now.airbags?.opened }]} role="status">
 				<h2>{ENDS[now.end ?? 'car']}</h2>
@@ -302,11 +406,15 @@
 					Everyone’s fine{now.end === 'flat' && now.tire?.by === 'hedgehog'
 						? ', the hedgehog too'
 						: ''}.
-					{now.end === 'flat' ? 'There’s only one spare.' : ''} You drove {km(now.distance)} km{now.average ===
-					undefined
-						? ''
-						: ` on ${now.average.toFixed(1)} l/100 km, estimated`}.
-					{#if now.distance > before && before}That’s your longest so far.{/if}
+					{now.end === 'flat' ? 'There’s only one spare.' : ''}
+					{#if trip}
+						The car is as new, and your petrol stays counted.
+					{:else}
+						You drove {km(now.distance)} km{now.average === undefined
+							? ''
+							: ` on ${now.average.toFixed(1)} l/100 km, estimated`}.
+						{#if now.distance > before && before}That’s your longest so far.{/if}
+					{/if}
 				</p>
 				{#if now.airbags}
 					<p>
@@ -315,7 +423,9 @@
 					</p>
 					<p>{now.airbags.fact}</p>
 				{/if}
-				<button class="pill main" onclick={again}>Drive again <kbd>Enter</kbd></button>
+				<button class="pill main" onclick={again}>
+					{trip ? `Go on from ${trip.resumes}` : 'Drive again'} <kbd>Enter</kbd>
+				</button>
 			</div>
 		{:else if paused && !help}
 			<div class="card">
@@ -345,6 +455,7 @@
 			<Help
 				{scene}
 				{now}
+				{begin}
 				{inside}
 				{loud}
 				{large}
@@ -414,6 +525,44 @@
 		backdrop-filter: blur(14px);
 		text-align: center;
 	}
+	.other {
+		min-height: 44px;
+		padding: 0 12px;
+		margin: 18px -12px 0 6px;
+		color: var(--quiet);
+	}
+	/* At the preschool and at home, only the words and the kids count. */
+	.parked :is(.dash, .pedals, .display) {
+		display: none;
+	}
+	.pushed {
+		position: absolute;
+		top: calc(var(--head) + 64px);
+		left: 50%;
+		width: max-content;
+		max-width: min(540px, calc(100% - 32px));
+		padding: 12px 20px;
+		transform: translateX(-50%);
+		border-left: 3px solid var(--fuel);
+		border-radius: 12px;
+		background: var(--glass);
+		pointer-events: none;
+	}
+	.pushed b {
+		font-weight: 600;
+	}
+	/* What the kids say, below their picture. */
+	.says {
+		position: absolute;
+		top: calc(var(--head) + 66px + clamp(150px, 22vw, 330px) / 1.5);
+		left: clamp(16px, 2.4vw, 28px);
+		width: max-content;
+		max-width: clamp(150px, 22vw, 330px);
+		padding: 8px 14px;
+		border-radius: 12px;
+		background: var(--glass);
+		pointer-events: none;
+	}
 	/* Off the car, so that one sees its airbags. */
 	@media (min-width: 1100px) {
 		main:not(.inside) .aside {
@@ -431,8 +580,15 @@
 	.card p + p {
 		margin-top: 12px;
 	}
+	.card .first {
+		color: var(--ink);
+	}
 	.card .pill {
 		margin-top: 18px;
+	}
+	/* In the driver's seat, the kids are where the inner mirror is: in the middle, at the top. */
+	.inside .glimpse.kids {
+		display: block;
 	}
 	kbd {
 		display: inline-block;
@@ -661,6 +817,10 @@
 		}
 		.waits .card {
 			top: calc(var(--head) + 56px);
+			padding: 18px 20px 20px;
+		}
+		.waits .card h2 {
+			font-size: 23px;
 		}
 		/* Where the left thumb is. Fingers go through it, onto the picture. */
 		.steer {
@@ -762,14 +922,45 @@
 			top: max(24%, calc(var(--head) + 168px));
 		}
 	}
+	@media (max-width: 1340px) {
+		.pushed {
+			top: calc(var(--head) + 150px);
+		}
+	}
+	.inside .pushed {
+		top: calc(var(--head) + 186px);
+	}
 	/* The words about the tire need that room. */
 	@media (max-width: 1240px) {
-		.glimpse {
+		.glimpse:not(.kids) {
 			top: auto;
 			bottom: 214px;
 		}
 		.inside .glimpse {
 			display: none;
+		}
+	}
+	/* The kids' picture goes below the trip's bar, and above the card at the preschool. */
+	@media (max-width: 760px) {
+		.glimpse.kids {
+			top: calc(var(--head) + 76px);
+		}
+		.says {
+			top: calc(var(--head) + 84px + 100px);
+			max-width: min(300px, calc(100% - 32px));
+		}
+		.glimpse.waits {
+			left: calc(50% - 105px);
+			width: 210px;
+		}
+		.inside .glimpse.kids:not(.waits) {
+			top: calc(var(--head) + 228px);
+		}
+		.inside .says {
+			top: calc(var(--head) + 336px);
+		}
+		.met {
+			top: calc(var(--head) + 232px);
 		}
 	}
 	/* Held upright, the wheel is as wide as the picture, so the display takes the bar's place. */
@@ -800,6 +991,16 @@
 	}
 	/* A phone on its side. */
 	@media (max-height: 520px) {
+		.glimpse.waits {
+			right: 16px;
+			left: auto;
+			width: 190px;
+		}
+		.met {
+			left: 16px;
+			width: calc(100% - 238px);
+			transform: none;
+		}
 		.dash {
 			--light: 34px;
 			grid-template-columns: auto minmax(0, 1fr) auto;
