@@ -71,7 +71,7 @@ export interface Lab {
 	rain: Record<string, RainFound>;
 	loops: Record<string, LoopFound>;
 	balance?: BalanceFound;
-	/** Where the washers' ways are (`washers.ts`), read off the model by the build. */
+	/** Where the washers' ways are (`washing/washers.ts`), read off the model by the build. */
 	washers?: string;
 }
 

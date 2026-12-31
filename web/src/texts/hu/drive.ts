@@ -358,7 +358,20 @@ const drive: Texts['drive'] = {
 		},
 		sound: 'Hang',
 		talks: 'Amit a gyerekek mondanak',
-		anew: 'új utat kezd'
+		anew: 'új utat kezd',
+		wipers: 'Első ablaktörlők',
+		lever: {
+			auto: 'automatikus: akkor töröl, ha vizes az üveg',
+			slow: 'lassú',
+			fast: 'gyors',
+			off: 'kikapcsolva'
+		},
+		rear: 'Hátsó ablaktörlő',
+		rears: { off: 'kikapcsolva', pauses: 'szakaszos', on: 'folyamatos' },
+		washFront: 'Szélvédő mosása',
+		tank: (percent) => `az ablakmosó tartálya ${percent}%-ig van tele`,
+		washRear: 'Hátsó ablak mosása',
+		far: 'a víz pár másodperc alatt ér oda'
 	},
 	lights: {
 		off: 'kikapcsolva',
@@ -386,6 +399,17 @@ const drive: Texts['drive'] = {
 		'Ha lementél az útról, és nem jutsz vissza, várj két másodpercet, és megjelenik egy „Vissza az útra” gomb.',
 	notes:
 		'Egy sün vagy egy szög kiszúrhatja a gumidat. Ilyenkor állj meg, és tedd fel a pótkereket. Csak egy van belőle. A literek becslések, de közel vannak ahhoz, amit az ilyen autók tulajdonosai feljegyeznek. Az autó kijelzőjén az eco-pontszám is becslés.',
+	windows:
+		'Az úton lévő sótól beszürkülnek az ablakok. Ha már koszosak, megjelenik egy mosógomb. Tartsd nyomva, a törlők maguktól indulnak utána. A sarkokat nem érik el, ahogy az igazi autón sem.',
+	wash: {
+		front: 'Elöl',
+		rear: 'Hátul',
+		frontTitle: 'Szélvédő mosása (J)',
+		rearTitle: 'Hátsó ablak mosása (U)',
+		smears: 'A törlő ezt csak szétkeni, le is kell mosni.',
+		dry: 'Száraz az üveg, és így a törlő megkarcolhatja.',
+		empty: 'Kifogyott az ablakmosó.'
+	},
 
 	kids: {
 		in: [

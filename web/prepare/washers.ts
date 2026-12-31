@@ -3,7 +3,7 @@
  * wide they are inside, which part is where on the way, where each nozzle points, the glass, and the wiper blades.
  */
 import { Matrix4, Vector3 } from 'three';
-import type { Blade, Glass, Jet, WasherPack, Way } from '../src/lab/washers.ts';
+import type { Blade, Glass, Jet, WasherPack, Way } from '../src/washing/washers.ts';
 import { assemblies, read } from './repo.ts';
 import { io } from './shapes.ts';
 
@@ -209,11 +209,12 @@ const NOZZLES = {
 export async function washers(): Promise<WasherPack> {
 	const files = new Map(assemblies());
 	const lines = JSON.parse(read('assemblies/washer-lines/ways.json')) as Record<string, P[]>;
-	const [hoses, panes, front, rear, body] = await Promise.all([
+	const [hoses, tank, panes, front, rear, body] = await Promise.all([
 		skins(
 			files.get('washer-lines')!,
 			/^washer-(hose|joint|elbow|valve|nozzle)/ // not what lies around them: clips and grommets
 		),
+		skins(files.get('bay-electrics-and-fluids')!, /^washer-tank$/),
 		skins(files.get('glass')!, /^(windshield|rear-window)$/),
 		skins(files.get('spark-plug-area')!, /^wiper-rubber/),
 		skins(files.get('rear-wiper')!, /^rear-wiper-rubber/),
@@ -267,9 +268,15 @@ export async function washers(): Promise<WasherPack> {
 			...(hit && { blocked: { by: hit.name, after: Math.round(hit.at * 500) } })
 		};
 	}
+	const high = tank.flatMap(({ points }) => [...points.filter((_, k) => k % 3 === 1)]);
+	const reach = [Math.min, Math.max].map((pick) => tenth(high.reduce((a, b) => pick(a, b)))) as [
+		number,
+		number
+	];
 	return {
 		ways,
 		jets,
+		tank: reach,
 		windshield: glass('windshield', panes, 10),
 		rear: glass('rear-window', panes, 8),
 		blades: {

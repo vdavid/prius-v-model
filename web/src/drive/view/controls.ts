@@ -24,7 +24,13 @@ export type Press =
 	| 'help'
 	| 'kids'
 	| 'road'
-	| 'machine';
+	| 'machine'
+	| 'wipers'
+	| 'rear-wiper'
+	| 'wash-front'
+	| 'wash-rear'
+	/** Whichever washer it was, its key is up again. */
+	| 'wash-ends';
 const KEYS: Record<string, 'gas' | 'brake' | 'left' | 'right'> = {
 	ArrowUp: 'gas',
 	KeyW: 'gas',
@@ -52,6 +58,10 @@ const PRESSES: Record<string, Press> = {
 	KeyK: 'kids',
 	KeyR: 'road',
 	KeyG: 'machine',
+	KeyV: 'wipers',
+	KeyN: 'rear-wiper',
+	KeyJ: 'wash-front',
+	KeyU: 'wash-rear',
 	KeyP: 'pause',
 	Escape: 'pause',
 	Enter: 'again'
@@ -119,8 +129,15 @@ export class Controls {
 			},
 			{ signal }
 		);
-		addEventListener('keyup', (event) => this.#held.delete(event.code), { signal });
-		addEventListener('blur', () => this.release(), { signal });
+		addEventListener(
+			'keyup',
+			(event) => {
+				this.#held.delete(event.code);
+				if (PRESSES[event.code]?.startsWith('wash-')) press('wash-ends');
+			},
+			{ signal }
+		);
+		addEventListener('blur', () => (this.release(), press('wash-ends')), { signal });
 		canvas.addEventListener(
 			'pointerdown',
 			(event) => {

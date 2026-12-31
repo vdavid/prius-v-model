@@ -9,7 +9,10 @@ import voice from './voice.worklet?worker&url';
 export class Sound {
 	readonly #context = new AudioContext();
 	readonly #all = this.#context.createGain();
-	readonly #levels: Record<'snow' | 'skid' | 'hiss' | 'siren' | 'flap' | 'leak', GainNode>;
+	readonly #levels: Record<
+		'snow' | 'skid' | 'hiss' | 'siren' | 'flap' | 'leak' | 'pump' | 'wiper',
+		GainNode
+	>;
 	readonly #siren = this.#context.createOscillator();
 	/** Goes with the turns of the wheels. */
 	readonly #beat = this.#context.createOscillator();
@@ -31,7 +34,9 @@ export class Sound {
 			hiss: level(),
 			siren: level(),
 			flap: level(),
-			leak: level()
+			leak: level(),
+			pump: level(),
+			wiper: level()
 		};
 		// Far off and through glass, a siren has only its low part left.
 		const muffled = context.createBiquadFilter();
@@ -60,6 +65,15 @@ export class Sound {
 		band('bandpass', 1250, 5).connect(this.#levels.skid);
 		band('bandpass', 620, 0.7).connect(this.#levels.hiss);
 		band('highpass', 2600, 0.6).connect(this.#levels.leak);
+		// The washer's pump, a small motor behind the bumper, and rubber on wet glass.
+		const [whir, dull] = [context.createOscillator(), context.createBiquadFilter()];
+		whir.type = 'sawtooth';
+		whir.frequency.value = 172;
+		dull.type = 'lowpass';
+		dull.frequency.value = 700;
+		whir.connect(dull).connect(this.#levels.pump);
+		whir.start();
+		band('bandpass', 480, 0.8).connect(this.#levels.wiper);
 		// A flat tire: dull noise that swells with each piece of it that slaps the road.
 		const flap = context.createGain();
 		flap.gain.value = 0.25;
@@ -168,6 +182,12 @@ export class Sound {
 		const height = 0.5 - 0.5 * Math.cos((time * Math.PI * 2) / 4);
 		this.#siren.frequency.setTargetAtTime(520 + 620 * height, currentTime, 0.05);
 		this.#levels.siren.gain.setTargetAtTime(0.05 / (1 + (far / 28) ** 2), currentTime, 0.1);
+	}
+	/** The washer's pump runs or not, and how fast blades go over the glass, from 0 to 1. */
+	wash(pumps: boolean, wipes: number) {
+		const { currentTime } = this.#context;
+		this.#levels.pump.gain.setTargetAtTime(pumps ? 0.012 : 0, currentTime, 0.04);
+		this.#levels.wiper.gain.setTargetAtTime(0.05 * wipes, currentTime, 0.03);
 	}
 	/** The relay of the turn signals. */
 	tick(high: boolean) {

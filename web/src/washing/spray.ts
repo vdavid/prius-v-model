@@ -8,7 +8,7 @@ import type { Glass, Mouth, P } from './washers';
 const DROP = 0.015;
 const [NONE, FLIES, RUNS, LEAVES] = [0, 1, 2, 3];
 /** By how many degrees a jet spreads across and up. A front nozzle's slit makes a fan. */
-const SPREAD = { front: [30, 2], rear: [7, 3], hole: [9, 9] } as const;
+export const SPREAD = { front: [30, 2], rear: [7, 3], hole: [9, 9] } as const;
 
 /** Millimeters above a place on the glass, or nothing beside it. */
 export function heightOn({ x, z, step, n: [nx, nz], y }: Glass, px: number, pz: number) {

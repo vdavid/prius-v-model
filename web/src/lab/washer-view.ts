@@ -8,7 +8,6 @@ import {
 	Group,
 	LineBasicMaterial,
 	LineSegments,
-	Matrix4,
 	Mesh,
 	MeshBasicMaterial,
 	ShaderMaterial,
@@ -17,18 +16,12 @@ import {
 } from 'three';
 import { Drops } from './drops';
 import { fill, type Room } from './loop';
-import { Spray, type Swipe } from './spray';
+import { AFTER, Blades, LATE, MOST, ROUND, TAP, turnOf, type Side } from '../washing/blades';
+import { Spray, type Swipe } from '../washing/spray';
 import { rgb, type Stage } from './stage';
-import { Washer, type Blade, type Glass, type Line, type WasherPack } from './washers';
+import { Washer, type Glass, type Line, type WasherPack } from '../washing/washers';
 
-export type Side = 'front' | 'rear';
-/** A tap lets it spray this long, in seconds, also when the hose has to fill first. */
-const TAP = 1.6;
-/** It stops by itself then: the owner's manual says not to run the pump for long without water. */
-const MOST = 20;
-/** Degrees a second of the front wiper's motor, 45 turns a minute, and seconds for one sweep of the rear one there and back. Both by eye. */
-const MOTOR = 270;
-const REAR = { sweep: 1.7, most: 140 };
+export type { Side };
 
 /** What one reads beside the picture. */
 export interface Told {
@@ -168,47 +161,22 @@ function pane({ x, z, step, n: [nx, nz], y }: Glass) {
 }
 const UP = new Vector3(0, 1, 0);
 
-/** Where the car's blades are now, on the glass. Each half is drawn as a rod too, or one hardly sees it. */
-class Blades {
-	readonly #halves: {
-		nodes: string[];
-		ends: [Vector3, Vector3];
-		rest?: Matrix4;
-		last?: Swipe['now'];
-		rod: Mesh<CylinderGeometry, MeshBasicMaterial>;
-	}[];
-	constructor(blades: Blade[]) {
-		this.#halves = blades.flatMap(({ halves }) =>
-			halves.map(({ node, ends }) => ({
-				nodes: [node, `look-${node}`],
-				ends: ends.map((p) => new Vector3(...p).multiplyScalar(0.001)) as [Vector3, Vector3],
-				rod: new Mesh(
-					new CylinderGeometry(0.005, 0.005, 1, 8),
-					new MeshBasicMaterial({ color: '#c9d3de' })
-				)
-			}))
-		);
-	}
-	get rods() {
-		return this.#halves.map(({ rod }) => rod);
-	}
-	/** `rests`: they lie where the model has them, so that's what they're compared with later. */
-	swipes({ car }: Stage, rests: boolean): Swipe[] {
-		const now = new Matrix4();
-		return this.#halves.flatMap((half) => {
-			if (!half.nodes.some((node) => car?.matrixOf(node, now))) return [];
-			if (rests) half.rest = now.clone().invert();
-			if (!half.rest) return [];
-			const turn = now.multiply(half.rest);
-			const [a, b] = half.ends.map((p) => p.clone().applyMatrix4(turn));
-			half.rod.position.copy(a).add(b).multiplyScalar(0.5);
-			half.rod.scale.y = a.distanceTo(b);
-			half.rod.quaternion.setFromUnitVectors(UP, b.clone().sub(a).normalize());
-			for (const p of [a, b]) p.multiplyScalar(1000);
-			const line: Swipe['now'] = [a.x, a.z, b.x, b.z];
-			const before = half.last ?? line;
-			half.last = line;
-			return [{ before, now: line }];
+/** The car's blades, each half drawn as a rod too, or one hardly sees it. */
+class Rods extends Blades {
+	readonly rods = Array.from(
+		{ length: this.count },
+		() =>
+			new Mesh(
+				new CylinderGeometry(0.005, 0.005, 1, 8),
+				new MeshBasicMaterial({ color: '#c9d3de' })
+			)
+	);
+	move({ car }: Stage, rests: boolean): Swipe[] {
+		return this.swipes(car, rests, (half, a, b) => {
+			const rod = this.rods[half];
+			rod.position.copy(a).add(b).multiplyScalar(0.5);
+			rod.scale.y = a.distanceTo(b);
+			rod.quaternion.setFromUnitVectors(UP, b.clone().sub(a).normalize());
 		});
 	}
 }
@@ -225,7 +193,7 @@ export class WasherView {
 	readonly #hoses: Hose[];
 	/** The glass and the blades. */
 	readonly #outside: Mesh<BufferGeometry, MeshBasicMaterial>[];
-	readonly #blades: Record<Side, Blades>;
+	readonly #blades: Record<Side, Rods>;
 	readonly #pack: WasherPack;
 	readonly #stage: Stage;
 	/** Heights of all the tank's cubes from the lowest up, in mm, and its ml. */
@@ -259,7 +227,7 @@ export class WasherView {
 		this.#hoses = [...this.pumps.front.lines, ...this.pumps.rear.lines].map(
 			(line) => new Hose(line, color)
 		);
-		this.#blades = { front: new Blades(pack.blades.front), rear: new Blades(pack.blades.rear) };
+		this.#blades = { front: new Rods(pack.blades.front), rear: new Rods(pack.blades.rear) };
 		this.inside.add(...this.#hoses.map(({ mesh }) => mesh));
 		this.spray = new Spray([pack.windshield, pack.rear]);
 		this.#drops.set({ size: 0.008 });
@@ -336,9 +304,9 @@ export class WasherView {
 			// The car starts the wiper by itself, and it goes on for a few sweeps.
 			const wiper = this.#wipers[side];
 			if (!pump.mouths.some(({ nozzle }) => nozzle)) continue;
-			const round = side === 'front' ? 360 / MOTOR : REAR.sweep;
-			if (wiper.until <= wiper.at) wiper.at = -0.5;
-			wiper.until = (Math.ceil(Math.max(wiper.at, 0) / round) + 3) * round;
+			const round = side === 'front' ? ROUND.slow : ROUND.rear;
+			if (wiper.until <= wiper.at) wiper.at = -LATE;
+			wiper.until = (Math.ceil(Math.max(wiper.at, 0) / round) + AFTER) * round;
 		}
 		this.#used = Math.max(0, this.#used);
 		this.spray.step(seconds, this.#wipe(seconds));
@@ -360,8 +328,8 @@ export class WasherView {
 		const goes = (side: Side) => this.#wipers[side].until > this.#wipers[side].at;
 		const any = goes('front') || goes('rear');
 		if (!any && !this.#swept) {
-			this.#blades.front.swipes(this.#stage, true);
-			this.#blades.rear.swipes(this.#stage, true);
+			this.#blades.front.move(this.#stage, true);
+			this.#blades.rear.move(this.#stage, true);
 			return [];
 		}
 		for (const side of ['front', 'rear'] as const) {
@@ -369,19 +337,17 @@ export class WasherView {
 			if (goes(side)) wiper.at = Math.min(wiper.at + seconds, wiper.until);
 		}
 		const { front, rear } = this.#wipers;
-		const turn = goes('front') && front.at > 0 ? (front.at * MOTOR) % 360 : 0;
-		const sweep =
-			goes('rear') && rear.at > 0
-				? (REAR.most / 2) * (1 - Math.cos((2 * Math.PI * rear.at) / REAR.sweep))
-				: 0;
 		this.#stage.pose(
-			{ ...(turn && { 'wiper-crank-turn': turn }), ...(sweep && { 'rear-wiper-turn': sweep }) },
+			{
+				...(goes('front') && front.at > 0 && turnOf('front', front.at / ROUND.slow)),
+				...(goes('rear') && rear.at > 0 && turnOf('rear', rear.at / ROUND.rear))
+			},
 			true
 		);
 		this.#swept = any;
 		return [
-			this.#blades.front.swipes(this.#stage, false),
-			this.#blades.rear.swipes(this.#stage, false)
+			this.#blades.front.move(this.#stage, false),
+			this.#blades.rear.move(this.#stage, false)
 		];
 	}
 	get told(): Told {

@@ -72,7 +72,8 @@ const names = [
 	'tool',
 	'clock',
 	'mood-kid',
-	'message-circle'
+	'message-circle',
+	'wiper-wash'
 ];
 
 async function get(url) {

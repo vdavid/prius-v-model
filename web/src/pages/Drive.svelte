@@ -237,6 +237,31 @@
 	function look() {
 		inside = scene?.look() ?? false;
 	}
+	/** The window that needs a wash: once it's really dirty, and until it's clean. The front one goes first. */
+	let washes = $state<'front' | 'rear'>();
+	$effect(() => {
+		const { dirt, pumps } = now?.wash ?? {};
+		if (!dirt || phase !== 'driving' || parked || paused) washes = undefined;
+		else if (pumps) washes = pumps;
+		else if (dirt.front > 0.35) washes = 'front';
+		else if (washes && dirt[washes] > 0.12) return;
+		else washes = dirt.rear > 0.45 ? 'rear' : undefined;
+	});
+	const hose = (button: HTMLButtonElement) => {
+		const stop = () => scene?.spray();
+		button.addEventListener('pointerdown', (event) => {
+			button.setPointerCapture(event.pointerId);
+			scene?.spray(washes);
+		});
+		button.addEventListener('pointerup', stop);
+		button.addEventListener('pointercancel', stop);
+		// By a key or a screen reader, it's a short one.
+		button.addEventListener('click', ({ detail }) => {
+			if (detail) return;
+			scene?.spray(washes);
+			stop();
+		});
+	};
 	const pedal = (which: 'gas' | 'brake') => (button: HTMLButtonElement) => {
 		const set = (down: boolean) => (event: PointerEvent) => {
 			if (down) button.setPointerCapture(event.pointerId);
@@ -344,6 +369,20 @@
 				<Icon name="help-circle" />
 			</button>
 		</div>
+
+		{#if washes && !help}
+			<button
+				class="wash"
+				aria-label={t.wash[`${washes}Title`]}
+				title={t.wash[`${washes}Title`]}
+				aria-pressed={!!now?.wash?.pumps}
+				transition:fade={{ duration: 300 }}
+				{@attach hose}
+			>
+				<Icon name="wiper-wash" /><span>{t.wash[washes]}</span>
+				<kbd>{washes === 'front' ? 'J' : 'U'}</kbd>
+			</button>
+		{/if}
 
 		{#if phase === 'driving' && !paused && (now?.works || !now?.stability)}
 			<p class="helps">
@@ -461,6 +500,8 @@
 						<b>{t.pushed}</b> {t.pushedDo(trip.pushed.limit)}
 					{/if}
 				</p>
+			{:else if now?.wash?.word}
+				<p class="pushed parks note" role="status">{t.wash[now.wash.word.what]}</p>
 			{/if}
 		{/if}
 		{#if phase === 'ready' && went && leaves && !help && !turns}
@@ -762,7 +803,7 @@
 		}
 	}
 	/* While somebody looks at the car, words lie at the lower end, and what one drives with isn't needed. */
-	.bare :is(.dash, .pedals, .steer, .road, .helps) {
+	.bare :is(.dash, .pedals, .steer, .road, .helps, .wash) {
 		display: none;
 	}
 	main .card.low {
@@ -874,6 +915,25 @@
 		width: 44px;
 		height: 44px;
 		filter: drop-shadow(0 1px 4px rgb(11 13 16 / 0.7));
+	}
+	/* Beside the buttons. On a phone, above the brake, where the thumb is. */
+	.wash {
+		position: absolute;
+		top: calc(var(--head) + 6px);
+		right: calc(clamp(8px, 1.8vw, 20px) + 230px);
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		height: 40px;
+		padding: 0 12px;
+		border-radius: 20px;
+		background: var(--glass);
+		color: #c6ced5;
+		font-size: 15px;
+		touch-action: none;
+	}
+	.wash[aria-pressed='true'] {
+		background: var(--lifted);
 	}
 	/* In the middle, below the car: off the road there's nothing to see there. */
 	.road {
@@ -1100,6 +1160,7 @@
 	}
 	@media (pointer: coarse) {
 		.keys,
+		.wash kbd,
 		.road kbd,
 		.display kbd,
 		.main kbd {
@@ -1164,6 +1225,20 @@
 		.pedals button:last-child {
 			height: 108px;
 		}
+		.wash {
+			top: auto;
+			right: 104px;
+			bottom: 226px;
+			flex-direction: column;
+			justify-content: center;
+			gap: 0;
+			width: 74px;
+			height: 50px;
+			padding: 0;
+			border-radius: 18px;
+			font-size: 12px;
+			line-height: 1.2;
+		}
 		.pedals button:active {
 			background: var(--lifted);
 		}
@@ -1226,6 +1301,11 @@
 	}
 	.inside .pedals {
 		bottom: 24px;
+	}
+	@media (pointer: coarse) {
+		.inside .wash {
+			bottom: 108px;
+		}
 	}
 	/* Below the distance and the buttons, where there's no room between them. */
 	@media (max-width: 1860px) {
@@ -1326,6 +1406,9 @@
 		.pedals,
 		.steer {
 			bottom: 212px;
+		}
+		.wash {
+			bottom: 296px;
 		}
 		.inside .display {
 			top: calc(var(--head) + 52px);
@@ -1482,6 +1565,10 @@
 		.inside .pedals button {
 			width: 60px;
 		}
+		.inside .wash {
+			right: 76px;
+			width: 60px;
+		}
 		.card {
 			top: calc(var(--head) + 8px);
 			padding: 16px 24px;
@@ -1489,6 +1576,9 @@
 		.pedals,
 		.steer {
 			bottom: 24px;
+		}
+		.wash {
+			bottom: 108px;
 		}
 		.waits .card {
 			left: 16px;

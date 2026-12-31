@@ -386,7 +386,20 @@ export default {
 		},
 		sound: 'Sound',
 		talks: 'What the kids say',
-		anew: 'starts a new drive'
+		anew: 'starts a new drive',
+		wipers: 'Front wipers',
+		lever: {
+			auto: 'automatic: they wipe when the glass is wet',
+			slow: 'slow',
+			fast: 'fast',
+			off: 'off'
+		},
+		rear: 'Rear wiper',
+		rears: { off: 'off', pauses: 'now and then', on: 'all the time' },
+		washFront: 'Wash the windshield',
+		tank: (percent: number) => `the washer tank is ${percent}% full`,
+		washRear: 'Wash the rear window',
+		far: 'the water needs a few seconds to get there'
 	},
 	lights: { off: 'off', position: 'position lights', low: 'low beams', high: 'high beams' },
 	keysTitle: 'More keys',
@@ -409,6 +422,19 @@ export default {
 		'If you’re off the road and can’t get back, wait for two seconds. Then a “Back to the road” button comes up.',
 	notes:
 		'A hedgehog or nails can puncture a tire. When that happens, stop and put on the spare wheel. You only have one. The liters are estimates, and they’re close to what owners of this car write down. The eco score on the car’s display is an estimate, too.',
+
+	windows:
+		'The road’s salt makes the windows gray. Once they’re dirty, a wash button comes up. Hold it, and the wipers follow by themselves. They don’t reach the corners, as in the real car.',
+	/** The washers' button, and what comes up when the wipers can't help. */
+	wash: {
+		front: 'Front',
+		rear: 'Rear',
+		frontTitle: 'Wash the windshield (J)',
+		rearTitle: 'Wash the rear window (U)',
+		smears: 'The wipers only smear this dirt. It needs a wash.',
+		dry: 'The glass is dry, and wiping it like that can scratch it.',
+		empty: 'The washer tank is empty.'
+	},
 
 	/** 0 is the bigger one, on the right, and 1 the smaller one. The smaller one has the stone, and the bigger one the raisins. */
 	kids: {

@@ -9,7 +9,7 @@
 	import { unpack } from '../../lab/unpack';
 	import View from '../../lab/View.svelte';
 	import type { Told, WasherView } from '../../lab/washer-view';
-	import type { WasherPack } from '../../lab/washers';
+	import type { WasherPack } from '../../washing/washers';
 	import { list, num, short, T } from '../../texts';
 	import Switch from '../../ui/Switch.svelte';
 	import Washers from './Washers.svelte';

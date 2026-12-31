@@ -83,6 +83,38 @@
 			key: 'B',
 			act: () => scene?.shift()
 		},
+		...(now?.wash
+			? [
+					{
+						name: t.rows.wipers,
+						is: t.rows.lever[now.wash.lever],
+						icon: 'wiper' as const,
+						key: 'V',
+						act: () => scene?.turnWipers()
+					},
+					{
+						name: t.rows.rear,
+						is: t.rows.rears[now.wash.rear],
+						icon: 'wiper' as const,
+						key: 'N',
+						act: () => scene?.turnRear()
+					},
+					{
+						name: t.rows.washFront,
+						is: t.rows.tank(Math.round(now.wash.tank * 100)),
+						icon: 'wiper-wash' as const,
+						key: 'J',
+						act: () => wash('front')
+					},
+					{
+						name: t.rows.washRear,
+						is: t.rows.far,
+						icon: 'wiper-wash' as const,
+						key: 'U',
+						act: () => wash('rear')
+					}
+				]
+			: []),
 		{
 			name: t.rows.display,
 			is: large ? t.rows.large : t.rows.small,
@@ -130,6 +162,12 @@
 				]
 			: [])
 	]);
+	/** The drive goes on for it, or one wouldn't see it. */
+	function wash(side: 'front' | 'rear') {
+		close();
+		scene?.spray(side);
+		scene?.spray();
+	}
 	const focus = (button: HTMLButtonElement) => button.focus({ preventScroll: true });
 </script>
 
@@ -168,6 +206,7 @@
 	</div>
 	<p class="touch">{t.touch}</p>
 	<p>{t.stuck}</p>
+	<p>{t.windows}</p>
 	<p>{t.notes}</p>
 </div>
 

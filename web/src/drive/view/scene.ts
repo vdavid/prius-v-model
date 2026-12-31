@@ -23,6 +23,10 @@ import { Motion, type Joint } from '../../car/motion';
 import { loadJson, loadPack } from '../../car/pack';
 import { Pace, type Quality } from '../../car/pace';
 import type { Manifest, PartFacts } from '../../facts';
+import lab from '../../generated/lab.json';
+import type { Side } from '../../washing/blades';
+import type { Lever, Rear, Wash } from '../../washing/wash';
+import type { WasherPack } from '../../washing/washers';
 import { Clock } from '../clock';
 import { Energy, type EnergyState } from '../energy';
 import { speeding } from '../limit';
@@ -64,6 +68,7 @@ import { Spare } from './spare';
 import { forget, glow, pool, shade, Things } from './things';
 import { Forest } from './trees';
 import { Spray, Tracks } from './trail';
+import { Windows } from './windows';
 import { World } from './world';
 
 /** What one sees of the car from outside, and from its driver's seat. Those in one entry only work together. */
@@ -75,7 +80,9 @@ export const FILES = [
 	['body-shell', 'dashboard', 'steering-wheel', 'front-seats', 'cabin-trim']
 ];
 /** The second row comes once one can drive already: the kids aren't in it before the preschool. */
-const LATER = ['middle-row'];
+const LATER = ['middle-row', 'spark-plug-area'];
+/** Of the parts around the spark plugs, only these are ever seen: the front wipers, and the cowl that they stand in. */
+const SEEN = /^(look-)?(wiper|cowl)-/;
 /**
  * What a device that can't keep up gets, step by step. First the mirrors get their pictures less often, and before
  * it all gets blurry, none.
@@ -139,11 +146,23 @@ export interface State {
 	/** Whether the kids' picture shows. */
 	kids: boolean;
 	trip?: TripState;
+	wash?: WashState;
 	/** Whether the player looks around the car, and whether it shows a wreck by itself. Then one isn't in the driver's seat. */
 	free: boolean;
 	tours: boolean;
 	/** The reversing camera shows something. */
 	reverses: boolean;
+}
+/** The wipers' lever and the washers. All numbers are 0 to 1. */
+export interface WashState {
+	lever: Lever;
+	rear: Rear;
+	/** How dirty each window is where its wiper goes. */
+	dirt: Record<Side, number>;
+	tank: number;
+	/** The pump that runs. */
+	pumps?: Side;
+	word?: Wash['word'];
 }
 /** The trip to the preschool and back. Times are in seconds of driving. */
 export interface TripState {
@@ -273,6 +292,7 @@ export class DriveScene {
 	#reverse?: Reverse;
 	/** Where on the page its picture goes. */
 	#reverseOf?: HTMLElement;
+	#windows?: Windows;
 	#airbags?: AirbagsView;
 	/** 0 to 1: how fast time passes, since airbags open too fast to see. */
 	#speed = 1;
@@ -320,7 +340,6 @@ export class DriveScene {
 	#leans = 0;
 	#slope = 0;
 	#high = 0;
-	#wiper = 0;
 	/** 0 to 1: how far the camera has gone to a flat tire, to look at it. */
 	#visit = 0;
 	/** The hedgehog that met a wheel, close up, or the kids, and where on the page. */
@@ -489,9 +508,31 @@ export class DriveScene {
 		for (const { name, url } of late) {
 			const data = await (await loadPack(url, () => {}, signal)).arrayBuffer();
 			const scene = await parse(data);
+			if (name === 'spark-plug-area')
+				for (const one of scene.children.flatMap(({ children }) => children)) {
+					let seen = false;
+					one.traverse((node) => (seen ||= SEEN.test(node.name)));
+					if (!seen) one.removeFromParent();
+				}
 			signal.throwIfAborted();
 			await car.add([{ name, scene }], hold);
 		}
+		await this.#wipers(car, hold);
+	}
+	/** The windows only get dirty once one drives, so all of that comes last. */
+	async #wipers(car: Car, hold: () => Promise<void>) {
+		const { signal } = this.#stop;
+		if (!('washers' in lab) || !lab.washers) return;
+		const pack = await loadJson<WasherPack>(lab.washers, signal);
+		const windows = new Windows(pack);
+		await windows.mount(car, pack, hold);
+		signal.throwIfAborted();
+		this.#windows = windows;
+		this.#light();
+	}
+	#light() {
+		const { above, light } = HOURS[this.#hour];
+		if (this.#windows) this.#windows.light = new Color(above).multiplyScalar(light * 0.2);
 	}
 	#wire(car: Car) {
 		const at = (name: string, back = 0): [number, number, number] => {
@@ -595,6 +636,8 @@ export class DriveScene {
 	begin(trip: boolean, seed?: number) {
 		this.board(false);
 		this.again(seed, trip ? 'there' : undefined);
+		// A new day: clean windows, and a full tank.
+		this.#windows?.wash.refill();
 		const { route, car } = this.#game;
 		if (route) this.#game.outing = this.#outing = new Outing(route, car);
 		this.#talk = Object.assign(new Talk(), { on: this.#talk.on });
@@ -665,6 +708,7 @@ export class DriveScene {
 	/** A new road from its start: the endless one, or a leg of the route. `ground` keeps the snow of an earlier one. */
 	again(seed = Math.floor(Math.random() * 1e9), leg?: Leg, ground?: number) {
 		this.#outing = undefined;
+		this.#windows?.wash.release();
 		if (!leg) this.board(false);
 		for (const one of [this.#world, this.#next, this.#route]) this.#forget(one);
 		this.#next = this.#route = undefined;
@@ -672,6 +716,7 @@ export class DriveScene {
 		this.#game = new Game(seed, leg, ground);
 		this.#turn(this.#game.route?.leg ?? 'evening');
 		this.#hour = this.#game.route?.leg ?? 'evening';
+		this.#light();
 		this.#world = new World(this.#game.here, this.#game.punctures, this.#forest, this.#hour);
 		this.#game.onmove = () => this.#fade();
 		this.#guide?.dispose();
@@ -783,7 +828,29 @@ export class DriveScene {
 		else if (what === 'spare') this.changeWheel();
 		else if (what === 'page') this.page();
 		else if (what === 'trip') this.trip();
+		else if (what === 'wipers') this.turnWipers();
+		else if (what === 'rear-wiper') this.turnRear();
+		else if (what === 'wash-front') this.spray('front');
+		else if (what === 'wash-rear') this.spray('rear');
+		else if (what === 'wash-ends') this.spray();
 		else this.#told.onpress(what);
+	}
+	/** The lever's next position, or a certain one: AUTO, slow, fast, and off. */
+	turnWipers(to?: Lever) {
+		this.#windows?.wash.setLever(to);
+		this.#tell();
+	}
+	/** The end of the lever: the rear wiper off, now and then, or on. */
+	turnRear(to?: Rear) {
+		this.#windows?.wash.setRear(to);
+		this.#tell();
+	}
+	/** Sprays one of the windows until it's called without one, and at least a bit. The wiper follows by itself. */
+	spray(side?: Side) {
+		const wash = this.#windows?.wash;
+		if (side) wash?.press(side);
+		else wash?.release();
+		this.#tell();
 	}
 	/** To the next: low, high, off, and position lights. */
 	turnLights(to = LIGHTS[(LIGHTS.indexOf(this.#lights) + 1) % LIGHTS.length]) {
@@ -885,12 +952,20 @@ export class DriveScene {
 			machinery: this.#machineOf && machineryOf(car),
 			kids: this.#kids.group.visible && (this.#glances > this.#time || !!this.#talk.line),
 			trip: this.#trip(),
+			wash: this.#washing,
 			free: this.#look.mode === 'free',
 			tours: this.#look.mode === 'tour',
 			reverses: this.#backs || (this.#reverse?.shown ?? 0) > 0
 		});
 	}
 
+	get #washing(): WashState | undefined {
+		const wash = this.#windows?.wash;
+		if (!wash) return;
+		const { lever, rear, panes, share, pumping, word } = wash;
+		const dirt = { front: panes.front.dirt, rear: panes.rear.dirt };
+		return { lever, rear, dirt, tank: share, pumps: pumping, word };
+	}
 	#trip(): TripState | undefined {
 		const outing = this.#outing;
 		if (!outing) return;
@@ -972,6 +1047,7 @@ export class DriveScene {
 		const input = parked ? { gas: 0, brake: 0, steer: 0 } : this.#controls.read();
 		const steps = Math.max(1, Math.ceil(seconds * 120));
 		for (let k = 0; k < steps; k++) this.#move(seconds / steps, input);
+		this.#windows?.step(seconds, this.#game);
 	}
 	#move(dt: number, input: ReturnType<Controls['read']>) {
 		const game = this.#game;
@@ -1005,9 +1081,6 @@ export class DriveScene {
 		const after = (seconds: number) => 1 - Math.exp(-dt / this.#rate / seconds);
 		this.#leans += (car.lean * leans - this.#leans) * after(takes);
 		this.#slope += (this.#tilt - car.lean - this.#slope) * after(slope);
-		// Wipers go as long as it snows, and then on to where they park.
-		if (game.snowing > 0.05 || this.#wiper % 360 > 1) this.#wiper += dt * 270;
-		else this.#wiper = 0;
 		// Three blinks, as for changing lanes.
 		if (this.#signal && this.#time - this.#signal.since > 3.4) this.#signal = undefined;
 		if (game.time > this.#unlocks) {
@@ -1130,7 +1203,7 @@ export class DriveScene {
 			'front-lower-arm-swing@right': swing(fr, 6.45),
 			'rear-axle-arm-swing': swing(rl, 7.9),
 			'rear-axle-arm-swing@right': swing(rr, 7.9),
-			...(this.#wiper && { 'wiper-crank-turn': this.#wiper % 360 })
+			...this.#windows?.joints
 		});
 		this.#spare?.step(car);
 		this.#airbags?.step(this.#game.airbags.open, this.#game.time, this.#sits);
@@ -1459,7 +1532,9 @@ export class DriveScene {
 			this.#sound.tires(car);
 			this.#sound.plow(ground.snow * Math.min(car.kmh / 40, 1));
 			this.#sound.siren(this.#game.patrol.siren, this.#time);
+			if (this.#windows) this.#sound.wash(...this.#windows.heard);
 		}
+		this.#windows?.show(this.#sits, this.#level.sharp < 0.8);
 		this.#renderer.render(this.#scene, camera);
 		this.#closeUp();
 		this.#insides();
@@ -1542,6 +1617,7 @@ export class DriveScene {
 		for (let t = 0; t < seconds; t += 1 / 60) {
 			this.#move(1 / 120, input ?? this.#controls.read());
 			this.#move(1 / 120, input ?? this.#controls.read());
+			this.#windows?.step(1 / 60, this.#game);
 			this.#follow();
 			if (Math.round(t * 60) % 12 === 0) {
 				this.#passed = 0.2;
@@ -1560,6 +1636,22 @@ export class DriveScene {
 	drop(kind: SpikeKind = 'hedgehog', ahead = 25, left = -REAL.track / 2) {
 		const { s, d, punctures } = this.#game;
 		punctures.add(kind, s + REAL.wheelbase + ahead, d + left);
+	}
+	/** Dirt on both windows at once, 0 to 1, and drops. */
+	soil(film = 1, wet = 0) {
+		for (const pane of Object.values(this.#windows?.wash.panes ?? {})) {
+			pane.clear();
+			pane.grow(film, wet, 1);
+		}
+		this.#tell();
+	}
+	/** Draws the dirt on the windows, or not, to see what it costs. */
+	windowed(on: boolean) {
+		if (this.#windows) this.#windows.visible = on;
+	}
+	/** Whether the windows and their wipers are there, and how they are. */
+	get washing() {
+		return this.#washing;
 	}
 	/** Lets one follow, that far behind and just as fast, to look at it in the mirrors. The police have their blue lights on. */
 	follow(kind: 'car' | 'lorry' | 'police' = 'car', back = 18) {
@@ -1794,6 +1886,7 @@ export class DriveScene {
 		this.#spare?.dispose();
 		this.#mirrors?.dispose();
 		this.#reverse?.dispose();
+		this.#windows?.dispose();
 		this.#airbags?.dispose();
 		this.#kids.dispose();
 		this.#car?.dispose();

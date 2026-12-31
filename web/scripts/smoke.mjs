@@ -624,7 +624,10 @@ async function school(page, name) {
 	// The same from the driver's seat, where a mirror and a door mirror are, at the usual sizes.
 	const usual = page.viewportSize();
 	await page.click('[aria-label="Look from the driver’s seat"]');
+	// Dirty windows bring up the washer's button, which has to have a place of its own at all sizes.
+	await page.waitForFunction(() => window.drive.washing, undefined, { timeout: 60000 });
 	for (const size of SEATS[name]) {
+		await page.evaluate(() => window.drive.soil(1));
 		await page.setViewportSize(size);
 		if (!(await page.locator('.glimpse').count())) await page.keyboard.press('k');
 		await settle(page, 500);
@@ -632,6 +635,7 @@ async function school(page, name) {
 		await shot(page, `${name}-trip-seat-${size.width}`);
 	}
 	await page.setViewportSize(usual);
+	await washes(page, name);
 	// The steering turns the car, and never the driver's eyes in it.
 	const gazes = await page.evaluate(() =>
 		[0, 0.3, -0.3].map((steer) => {
@@ -663,6 +667,22 @@ async function school(page, name) {
 	await page.click('.card .main');
 }
 
+/** One tap on the washer's button clears the windshield, and then it's about the rear window. */
+async function washes(page, name) {
+	const dirt = () => page.evaluate(() => window.drive.washing.dirt);
+	await page.evaluate(() => window.drive.soil(1));
+	await shot(page, `${name}-wash-dirty`);
+	for (const side of ['Front', 'Rear']) {
+		const button = page.locator('.wash', { hasText: side });
+		await button.click();
+		await page.evaluate(() => window.drive.run(9));
+		await settle(page);
+		await shot(page, `${name}-wash-${side.toLowerCase()}`);
+		const left = (await dirt())[side.toLowerCase()];
+		if (left > 0.12) problems.push(`${side} window after a wash: ${left}`);
+	}
+}
+
 /**
  * From the driver's seat, nothing of the page lies on the wheel, the car's displays, or the mirrors. Upright, a phone's pedals have to lie on the wheel,
  * and only the inner mirror fits, so there it's only about that one. `still`: the car looks straight ahead, so the mirrors have to be in the picture.
@@ -674,7 +694,7 @@ async function covered(page, what = '', still = false) {
 			const main = document.querySelector('main').getBoundingClientRect();
 			const over = [
 				...document.querySelectorAll(
-					'.dash, .display, .pedals button, .top p, .way, .tools, .helps, .tire, .glimpse, .says, .road, .note:not(.tire)'
+					'.dash, .display, .pedals button, .top p, .way, .tools, .helps, .tire, .glimpse, .says, .road, .wash, .note:not(.tire)'
 				)
 			]
 				.map((one) => [one.className || one.ariaLabel, one.getBoundingClientRect()])

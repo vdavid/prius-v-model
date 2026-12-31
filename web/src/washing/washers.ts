@@ -38,6 +38,8 @@ export interface WasherPack {
 	/** By the nozzle's node. */
 	ways: Record<string, Way>;
 	jets: Record<string, Jet>;
+	/** The tank's lowest and highest places, in mm. */
+	tank: [number, number];
 	windshield: Glass;
 	rear: Glass;
 	blades: { front: Blade[]; rear: Blade[] };
