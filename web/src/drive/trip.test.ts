@@ -97,7 +97,7 @@ describe('what it takes', { timeout: 60000 }, () => {
 	test('the first minutes with a cold engine take more', () => {
 		const at = (warm: number) => drive(180, hold(60, 0.3), warm).trip.average!;
 		console.log('three minutes at 60, cold and warm', at(REAL.starts).toFixed(1), at(1).toFixed(1));
-		expect(at(REAL.starts)).toBeGreaterThan(at(1) * 1.25);
+		expect(at(REAL.starts)).toBeGreaterThan(at(1) * 1.15);
 	});
 	test('keys only know all or nothing, and still get low numbers: a push, a roll, and no brakes', () => {
 		let pushes = true;

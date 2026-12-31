@@ -37,12 +37,11 @@ const TAKES = 25;
 const AIM = 0.6;
 const [LOW, HIGH] = [0.4, 0.8];
 
-/** Below that, a cold engine stays on, however gentle the foot: it heats itself, its catalyst, and the cabin. A guess. */
-const WARM = 0.75;
+const { water: WATER, outside: OUT } = REAL;
 
 export class Hybrid {
-	/** The engine: 0 is as cold as outside, 1 is as warm as it gets. */
-	warm = 1;
+	/** The engine's coolant, in °C. */
+	water: number = WATER.hot;
 	/** 0 to 1. */
 	charge = AIM;
 	/** Liters. */
@@ -67,10 +66,19 @@ export class Hybrid {
 		petrol: 0
 	};
 	#on = false;
+	/** Whether the coolant is too cold for the engine to rest. */
+	#cold = false;
 	#ran = 0;
 	#engine = 0;
 	#drags = 0;
 
+	/** 0 is as cold as outside, and 1 as warm as the engine gets. */
+	get warm() {
+		return clamp((this.water - OUT) / (WATER.hot - OUT), 0, 1);
+	}
+	set warm(warm: number) {
+		this.water = OUT + warm * (WATER.hot - OUT);
+	}
 	/**
 	 * `want` and `slow` are what the driver asks for at the wheels: to push, and to brake. `eases` is what the car itself takes there with no foot
 	 * on the pedals, and `low` says that it's in B.
@@ -80,7 +88,7 @@ export class Hybrid {
 		/** More than about 20 kW isn't for the battery alone, and less when it's low. */
 		const alone = 20 * smooth(LOW, 0.55, this.charge);
 		const fast = kmh > REAL.engineTurnsKmh;
-		const cold = this.warm < WARM;
+		const cold = (this.#cold = this.water < (this.#cold || this.#on ? WATER.rests : WATER.runs));
 		this.#ran += dt;
 		if (
 			!this.#on &&
@@ -137,8 +145,13 @@ export class Hybrid {
 			? (REAL.idle + this.#engine / REAL.burn) * (1 + REAL.colder * (1 - this.warm))
 			: 0;
 		this.fuel += (petrol * dt) / 3600 / REAL.petrolKwh;
-		const heats = petrol - this.cabin / REAL.winter.coolant;
-		this.warm = clamp(this.warm + heats * dt * REAL.warms, 0, 1);
+		// Some of the petrol's heat gets into the water. The cabin, the air around the engine, and at the end the radiator take it out again.
+		const over = this.water - OUT;
+		const takesOut =
+			this.cabin * smooth(WATER.blows[0], WATER.blows[1], this.water) +
+			(WATER.loses[0] + WATER.loses[1] * kmh) * over +
+			WATER.radiator * smooth(WATER.opens, WATER.opens + 8, this.water) * over;
+		this.water += ((petrol * WATER.share - takesOut) * dt) / WATER.stores;
 
 		const turns = this.#on || fast || this.#drags > 0.3;
 		const mode: Mode =

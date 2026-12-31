@@ -70,19 +70,35 @@ export const REAL = {
 	/** Petrol for turning the engine at all, in kW, and what's left of each further kW. Together 0.38 at best, as published. */
 	idle: 4,
 	burn: 0.405,
-	/** How much more a stone-cold engine takes, and how much warmer a kWs of petrol makes it: some minutes for all of it. */
+	/** How much more a stone-cold engine takes. */
 	colder: 0.8,
-	warms: 1 / 16000,
 	/**
-	 * A short trip on a winter evening (`outing.ts`), beyond what the free drive has. `cabin`: heat from the engine's water while a cold cabin warms up,
-	 * in kW. Electric cars take 2 to keep one warm at that temperature, and 4 to 5 at first. `aside`: lights and computers with the blower, the rear
-	 * window, and a seat heater, in kW. `stiff`: how much harder cold winter tires roll, as rubber takes some 1% more per degree. `coolant` is the
-	 * share of petrol that warms the water, as in most engines.
+	 * The engine's coolant, in °C and kW. It keeps running until `rests`, and starts again below `runs`: Argonne's tests of a 2010 Prius at −7 °C with
+	 * the heater on found that it never lets the coolant get below 53 (Kim and Rousseau, energy.gov, vss127, 2014, p. 10 and 11). `rests`,
+	 * `share` (of the petrol's heat that gets into the water), `stores` (kJ per degree, with the metal around it), and `loses` (kW per degree to the
+	 * air, at rest and per km/h) are rounded from a fit to winter drives of a real one. The blower starts at `blows`.
+	 * The thermostat `opens` at 82, as usual for this engine family, and lets it settle at `hot`, near the 84 to 90 of Argonne's warm tests. How much the `radiator` takes is a guess.
 	 */
-	winter: { cabin: 3.5, aside: 0.9, stiff: 1.25, coolant: 1 / 3 },
+	water: {
+		rests: 57,
+		runs: 53,
+		hot: 86,
+		share: 0.34,
+		stores: 38,
+		loses: [0.03, 0.00035],
+		blows: [35, 65],
+		opens: 82,
+		radiator: 0.5
+	},
+	/**
+	 * A short trip on a winter evening (`outing.ts`), beyond what the free drive has. `cabin`: heat from the engine's water, in kW, from the same fit as
+	 * `water`. Electric cars take 2 to keep a cabin warm at that temperature. `aside`: lights and computers with the blower, the rear
+	 * window, and a seat heater, in kW. `stiff`: how much harder cold winter tires roll, as rubber takes some 1% more per degree.
+	 */
+	winter: { cabin: 2, aside: 0.9, stiff: 1.25 },
 	/** Two small kids and their seats, in kg. */
 	kids: 55,
-	/** It starts half warm: this car has an engine block heater. */
+	/** It starts half warm, at some 41 °C: this car has an engine block heater. */
 	starts: 0.5,
 	/** Degrees outside. A winter evening. */
 	outside: -3,

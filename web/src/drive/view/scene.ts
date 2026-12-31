@@ -77,6 +77,8 @@ export interface State {
 	/** kW. Out of the battery is positive. */
 	battery: number;
 	charge: number;
+	/** The engine's coolant, in °C. */
+	water: number;
 	/** Meters. */
 	distance: number;
 	/** l/100 km since the start, and right now. */
@@ -731,6 +733,7 @@ export class DriveScene {
 			engine,
 			battery,
 			charge: car.hybrid.charge,
+			water: car.hybrid.water,
 			distance,
 			average: trip.average,
 			now: trip.now,

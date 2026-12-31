@@ -152,6 +152,39 @@ const at = (kmh = 0, sideways = 0) => {
 	car.place(0, 0, 0, 0, kmh / 3.6, sideways);
 	return car;
 };
+describe('the engine’s temperature', () => {
+	const run = (drive: Hybrid, seconds: number, kmh: number, want: number) => {
+		for (let t = 0; t < seconds; t += STEP) drive.step(STEP, kmh, want, 0);
+		return drive.water;
+	};
+	const { water } = REAL;
+	test('it warms up within minutes, first rests at 57 °C, and never gets too hot', () => {
+		const drive = new Hybrid();
+		drive.water = 40;
+		drive.cabin = REAL.winter.cabin;
+		drive.step(STEP, 30, 4, 0);
+		expect(drive.flow.turns).toBe(true);
+		let first = 0;
+		for (let t = 0; t < 600 && !first; t += STEP) if (!drive.step(STEP, 30, 4, 0).turns) first = t;
+		console.log('from 40 °C to its first rest', first.toFixed(0), 's');
+		expect(drive.water).toBeGreaterThanOrEqual(water.rests);
+		expect(first).toBeGreaterThan(45);
+		expect(first).toBeLessThan(300);
+		const hard = run(new Hybrid(), 900, 120, 45);
+		expect(hard).toBeGreaterThan(water.opens);
+		expect(hard).toBeLessThan(98);
+	});
+	test('driving on electricity cools it, and the cabin’s heat more so', () => {
+		const [with0, without] = [new Hybrid(), new Hybrid()];
+		for (const one of [with0, without]) one.water = 75;
+		with0.cabin = REAL.winter.cabin;
+		const [a, b] = [with0, without].map((one) => run(one, 60, 40, 3));
+		expect(with0.fuel).toBe(0);
+		expect(b).toBeLessThan(74);
+		expect(a).toBeLessThan(b - 1);
+		expect(a).toBeGreaterThan(65);
+	});
+});
 describe('rolling with no foot on the pedals', () => {
 	/** Seconds from each speed to the next, on the flat. */
 	const times = (speeds: number[], set: (car: Driving) => void = () => {}) => {

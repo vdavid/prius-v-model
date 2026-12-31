@@ -61,6 +61,8 @@
 	const phase = $derived(now?.phase ?? 'ready');
 	const km = (meters: number) =>
 		meters < 9950 ? (meters / 1000).toFixed(1) : String(Math.round(meters / 1000));
+	/** The engine's temperature, by its coolant. */
+	const water = $derived(now ? `${Math.round(now.water)} °C` : '–');
 	const per100 = (liters: number | undefined) =>
 		liters === undefined ? '–' : liters > 30 ? '30+' : liters.toFixed(1);
 	const words = $derived(WORDS[now?.state ?? 'standing']);
@@ -306,6 +308,9 @@
 					{#if battery}
 						<span class={battery > 0 ? 'out' : 'in'}>{kilowatts} kW</span>
 					{/if}
+					<span class="charge heat" title="Engine temperature">
+						<Icon name="temperature" size={18} />{water}
+					</span>
 					<span class="charge">
 						<Icon name="battery-3" size={18} />{Math.round((now?.charge ?? 0) * 100)}%
 					</span>
@@ -330,6 +335,10 @@
 				<div class="now">
 					<dt>Now</dt>
 					<dd>{per100(now?.now)}</dd>
+				</div>
+				<div class="now heat">
+					<dt>Engine</dt>
+					<dd>{water}</dd>
 				</div>
 			</dl>
 		</section>
@@ -840,10 +849,14 @@
 	}
 	.dash dl {
 		display: grid;
-		grid-template-columns: 158px 62px;
+		grid-template-columns: 158px 62px 84px;
 		gap: 14px;
 		margin: 0;
 		white-space: nowrap;
+	}
+	/* Held upright, a phone has it beside the battery instead. */
+	.flow .heat {
+		display: none;
 	}
 	.dash dt {
 		color: var(--quiet);
@@ -986,6 +999,19 @@
 		}
 		.dash dl {
 			grid-template-columns: auto 52px;
+		}
+		.dash dl .heat {
+			display: none;
+		}
+		.flow .heat {
+			display: flex;
+		}
+		/* The bar shows it, too, and there's no room for all. */
+		.flow p span:not(.charge) {
+			display: none;
+		}
+		.flow .heat + .charge {
+			margin-left: 0;
 		}
 		.dash dd {
 			font-size: 36px;
@@ -1147,7 +1173,7 @@
 			font-size: 36px;
 		}
 		.dash dl {
-			grid-template-columns: auto 40px;
+			grid-template-columns: auto 40px 52px;
 			gap: 10px;
 		}
 		.dash dd,
