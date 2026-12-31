@@ -103,7 +103,7 @@ export class AirbagsView {
 	/** `open`: when each opened, and `time` is now, both in seconds. Folded ones cost nothing. */
 	step(open: ReadonlyMap<Bag, number>, time: number, inside: boolean) {
 		// The lamp at the roof comes on. Through dark glass, they'd be hard to see without.
-		this.#nylon.emissiveIntensity = inside ? 0.035 : 0.8;
+		this.#nylon.emissiveIntensity = inside ? 0.035 : 0.45;
 		const gone: string[] = [];
 		for (const { id, spark, bag, cover, node, dust, place } of this.#all) {
 			const at = open.get(id);

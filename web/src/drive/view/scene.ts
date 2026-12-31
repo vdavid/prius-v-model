@@ -26,6 +26,7 @@ import type { Manifest, PartFacts } from '../../facts';
 import { Clock } from '../clock';
 import { Energy, type EnergyState } from '../energy';
 import { speeding } from '../limit';
+import { Around } from '../around';
 import { Game, type End, type Lights, type Phase } from '../game';
 import type { AirbagWords } from '../airbags';
 import type { Hit } from '../hits';
@@ -36,9 +37,11 @@ import type { SpikeKind, Tire } from '../punctures';
 import { Pilot } from '../pilot';
 import { clamp, mix, smooth, toward } from '../random';
 import { REAL } from '../real';
+import type { Room, Wreck } from '../orbit';
 import { Outing, type Result, type Tip } from '../outing';
 import { parking, type Parking } from '../parking';
 import type { Leg } from '../route';
+import { axes, plus, type V } from '../space';
 import { Talk, type Line } from '../talk';
 import { TUNE } from '../tune';
 import { AirbagsView } from './airbags';
@@ -47,6 +50,7 @@ import { PARTS } from '../eco';
 import { PAGES } from './display';
 import { Guide } from './guide';
 import { Kids } from './kids';
+import { Look } from './look';
 import { Mirrors, OFTEN } from './mirrors';
 import { Odometer } from './odometer';
 import { Screens } from './screens';
@@ -134,6 +138,9 @@ export interface State {
 	/** Whether the kids' picture shows. */
 	kids: boolean;
 	trip?: TripState;
+	/** Whether the player looks around the car, and whether it shows a wreck by itself. Then one isn't in the driver's seat. */
+	free: boolean;
+	tours: boolean;
 }
 /** The trip to the preschool and back. Times are in seconds of driving. */
 export interface TripState {
@@ -291,6 +298,15 @@ export class DriveScene {
 	#paused = false;
 	#loud = false;
 	#inside = false;
+	/** Whether the picture is the driver's right now: not from a car that has tipped over, nor while it shows a wreck. */
+	#sits = false;
+	readonly #look: Look;
+	/** What's around the car, and until when that's still true. */
+	#around?: { what: Around; game: Game; until: number };
+	/** Whether the wreck was shown, or somebody wanted to see something else. */
+	#toured = false;
+	/** Real seconds since the last picture. */
+	#passed = 0;
 	#swing = 0;
 	/** How far the driver's head leans because of the springs, and with the ground, in radians. */
 	#leans = 0;
@@ -330,6 +346,10 @@ export class DriveScene {
 
 	constructor(canvas: HTMLCanvasElement, manifest: Manifest, told: Told) {
 		this.#told = told;
+		this.#look = new Look(this.#still, () => {
+			this.#reflect();
+			if (this.#car) this.#tell();
+		});
 		this.#manifest = manifest;
 		const renderer = new WebGLRenderer({
 			canvas,
@@ -370,7 +390,12 @@ export class DriveScene {
 		});
 		this.#veil.ariaHidden = 'true';
 		canvas.after(this.#veil);
-		this.#controls = new Controls(canvas, (what) => this.#press(what));
+		this.#controls = new Controls(
+			canvas,
+			(what) => this.#press(what),
+			this.#look,
+			() => this.#paused || this.#game.phase !== 'driving' || this.#game.car.pace < 0.15
+		);
 		this.begin(true);
 		this.#load().catch((error: unknown) => {
 			if (!this.#stop.signal.aborted) told.onfail(String(error));
@@ -510,18 +535,35 @@ export class DriveScene {
 	setPedal(which: 'gas' | 'brake', down: boolean) {
 		this.#controls.pedals[which] = down;
 	}
-	/** Behind the car, or in the driver's seat. */
+	/** Behind the car, or in the driver's seat. Whoever looks around first gets the usual view back. */
 	look() {
-		this.#inside = !this.#inside;
-		this.#reflect();
+		if (this.#look.mode === 'free') this.usual();
+		else {
+			const tours = this.#look.mode === 'tour';
+			this.#inside = tours || !this.#inside;
+			this.#look.reset();
+			// From the seat, it stays there. Back outside, it goes around again.
+			this.#toured = this.#inside;
+			this.#reflect();
+		}
 		return this.#inside;
 	}
-	/** Mirrors only work for who sits in the car. */
+	/** After a look around: behind the car or straight ahead again, or on around a wreck. */
+	usual() {
+		if (this.#look.mode !== 'free') return;
+		if (this.#wrecked && !this.#sits) this.#tour();
+		else this.#look.rest();
+	}
+	/** So many pixels at the picture's lower end lie under a card. */
+	setCovered(pixels: number) {
+		this.#look.covers = pixels;
+	}
+	/** Mirrors only work for who sits in the car. And like whoever looks around it, they show what's behind. */
 	#reflect() {
 		if (!this.#mirrors) return;
-		this.#mirrors.on = this.#inside;
-		this.#forest.mirrored = this.#mirrors.on;
-		if (this.#world) this.#world.mirrored = this.#mirrors.on;
+		this.#mirrors.on = this.#inside && this.#look.mode !== 'tour';
+		this.#forest.mirrored = this.#mirrors.on || this.#look.busy;
+		if (this.#world) this.#world.mirrored = this.#forest.mirrored;
 	}
 	/** The car's color display once more, on a canvas of the page, or none. */
 	mirror(canvas?: HTMLCanvasElement) {
@@ -640,6 +682,8 @@ export class DriveScene {
 		this.#speed = this.#rate = 1;
 		this.#unlocks = Infinity;
 		this.#away = this.#visit = 0;
+		this.#toured = false;
+		this.#look.reset();
 		this.#signal = undefined;
 		this.#energy = new Energy();
 		this.#counted = { meters: 0, liters: 0 };
@@ -813,7 +857,9 @@ export class DriveScene {
 			lost: this.#game.lost,
 			machinery: this.#machineOf && machineryOf(car),
 			kids: this.#kids.group.visible && (this.#glances > this.#time || !!this.#talk.line),
-			trip: this.#trip()
+			trip: this.#trip(),
+			free: this.#look.mode === 'free',
+			tours: this.#look.mode === 'tour'
 		});
 	}
 
@@ -856,7 +902,19 @@ export class DriveScene {
 		this.#frame = requestAnimationFrame(this.#tick);
 		const ms = now - this.#last;
 		this.#last = now;
-		if (this.#paused || !this.#size.width) return;
+		if (!this.#size.width) return;
+		this.#passed = Math.min(ms, 100) / 1000;
+		this.#look.watch(this.#game.car.pace * 3.6, this.#paused);
+		const hand = this.#look.may ? 'grab' : '';
+		const { style } = this.#renderer.domElement;
+		if (style.cursor !== hand) style.cursor = hand;
+		if (this.#paused) {
+			// The drive stands still, but one may look at it.
+			if (!this.#look.busy) return;
+			this.#show();
+			this.#draw();
+			return;
+		}
 		this.#keepUp(ms);
 		const real = this.#clock.take(ms) / 1000;
 		const seconds = real * this.#slows(real);
@@ -971,7 +1029,7 @@ export class DriveScene {
 		this.#tracks.send();
 		this.#pose();
 		this.#shine();
-		this.#screens?.show(this.#looks, this.#time, this.#inside, this.#still);
+		this.#screens?.show(this.#looks, this.#time, this.#sits, this.#still);
 		this.#world!.step();
 		this.#things.step(this.#time, this.#lights === 'low' || this.#lights === 'high');
 		this.#guide?.step(game, this.#time, this.#still);
@@ -1046,7 +1104,7 @@ export class DriveScene {
 			...(this.#wiper && { 'wiper-crank-turn': this.#wiper % 360 })
 		});
 		this.#spare?.step(car);
-		this.#airbags?.step(this.#game.airbags.open, this.#game.time, this.#inside);
+		this.#airbags?.step(this.#game.airbags.open, this.#game.time, this.#sits);
 	}
 	/** Which lamps are on. It only touches them when that changes. */
 	#shine() {
@@ -1105,6 +1163,8 @@ export class DriveScene {
 	}
 	#aim(ground: number) {
 		const { car, ground: under } = this.#game;
+		if (this.#wrecked && !this.#toured) this.#tour();
+		this.#sits = this.#inside && car.upright > 0.6 && this.#look.mode !== 'tour';
 		const { far, high, at, view, wider } = TUNE.camera;
 		const camera = this.#camera;
 		const fast = car.kmh / REAL.topKmh;
@@ -1119,7 +1179,9 @@ export class DriveScene {
 			Math.sin(this.#time * 61 + 1) * shakes
 		];
 		// Once the car tips, one watches from outside.
-		if (this.#inside && this.#car && car.upright > 0.6) {
+		this.#look.sits = this.#sits;
+		this.#look.tall = this.#size.height;
+		if (this.#sits && this.#car) {
 			this.#car.group.updateWorldMatrix(true, false);
 			camera.position.copy(EYES).applyMatrix4(this.#car.group.matrixWorld);
 			camera.position.y += shakeY * 0.6;
@@ -1135,6 +1197,7 @@ export class DriveScene {
 			camera.lookAt(look.applyMatrix4(this.#car.group.matrixWorld));
 			camera.rotateZ(this.#tilt - this.#slope - this.#leans);
 			camera.near = 0.08;
+			this.#look.seat(camera, this.#passed);
 		} else {
 			// After a hit it goes up and back a bit, to see where the car lies.
 			const ends = this.#game.phase === 'ending' || this.#game.phase === 'over';
@@ -1158,14 +1221,65 @@ export class DriveScene {
 			camera.lookAt(x + sin * ahead, this.#high + at.high + this.#away * 0.5, z + cos * ahead);
 			camera.fov = mix(view, view + wider, fast) + (narrow ? 14 : 0);
 			camera.near = 0.4;
-			this.#look(camera);
+			this.#visitTire(camera);
+			this.#look.step(camera, this.#passed, this.#room);
 		}
 		// Eyes get used to the dark in there.
-		this.#renderer.toneMappingExposure = this.#inside ? 1.7 : 1.15;
+		this.#renderer.toneMappingExposure = mix(1.15, 1.7, this.#sits ? 1 : this.#look.near);
 		camera.updateProjectionMatrix();
 	}
+	/** The run is over because the car hit something or tipped over, and all rests. */
+	get #wrecked() {
+		return this.#game.phase === 'over' && this.#game.hits.length > 0 && !!this.#car;
+	}
+	/** What the camera has to keep off. */
+	get #room(): Room {
+		const { pose } = this.#game.car;
+		const now = performance.now();
+		// Others drive on.
+		if (this.#around?.game !== this.#game || now > this.#around.until)
+			this.#around = { what: new Around(this.#game), game: this.#game, until: now + 400 };
+		const { what } = this.#around;
+		const origin: V = [pose.x, pose.y, pose.z];
+		const up = axes(pose.turn)[1];
+		return {
+			middle: plus(origin, up, 0.75),
+			turn: pose.turn,
+			origin,
+			ground: (u, v) => what.ground(u, v),
+			at: (place) => what.at(place),
+			between: (from, to, skip) => what.between(from, to, skip)
+		};
+	}
+	get #wreck(): Wreck {
+		const { car, hits, airbags } = this.#game;
+		const { open } = airbags;
+		const { width, height: tall } = this.#size;
+		return {
+			room: this.#room,
+			heading: car.heading,
+			hit: hits.reduce((a, b) => (b.change > a.change ? b : a)),
+			bags: open.has('driver')
+				? 'front'
+				: open.has('side')
+					? 'left'
+					: open.has('side-right')
+						? 'right'
+						: undefined,
+			aspect: width / tall,
+			// The menu and the buttons are above it.
+			free: clamp(1 - (this.#look.covers + 90) / tall, 0.3, 1)
+		};
+	}
+	/** Goes around the wreck, from wherever the camera is. */
+	#tour() {
+		this.#toured = true;
+		// From the driver's seat, the way out would lead through the roof.
+		if (this.#inside) this.#fade();
+		this.#look.show(this.#wreck, this.#inside);
+	}
 	/** Beside a car that stands with a flat tire, and with its new one, it goes to look at that. */
-	#look(camera: PerspectiveCamera) {
+	#visitTire(camera: PerspectiveCamera) {
 		const { car, phase, punctures, road } = this.#game;
 		const { tire } = punctures;
 		const looks =
@@ -1287,11 +1401,11 @@ export class DriveScene {
 		const pixels = tall / (2 * Math.tan((camera.fov * Math.PI) / 360));
 		const passed = clamp(this.#time - this.#drawn, 0, 0.1);
 		this.#drawn = this.#time;
-		this.#snow.step(passed, camera.position, this.#inside ? 0 : this.#game.snowing, pixels);
+		this.#snow.step(passed, camera.position, this.#sits ? 0 : this.#game.snowing, pixels);
 		this.#spray.step(passed, this.#game.car, pixels);
 		const { car, ground } = this.#game;
 		if (this.#sound && !this.#paused) {
-			this.#sound.step(car, this.#loud, this.#inside);
+			this.#sound.step(car, this.#loud, this.#sits);
 			this.#sound.tires(car);
 			this.#sound.plow(ground.snow * Math.min(car.kmh / 40, 1));
 			this.#sound.siren(this.#game.patrol.siren, this.#time);
@@ -1356,6 +1470,8 @@ export class DriveScene {
 			this.#move(1 / 120, input ?? this.#controls.read());
 			this.#follow();
 			if (Math.round(t * 60) % 12 === 0) {
+				this.#passed = 0.2;
+				this.#look.watch(this.#game.car.pace * 3.6, false);
 				this.#show();
 				this.#draw();
 			}
@@ -1454,6 +1570,8 @@ export class DriveScene {
 			})),
 			hits: this.#game.hits,
 			airbags: [...this.#game.airbags.open.keys()],
+			look: this.#look.mode,
+			shot: this.#look.shot,
 			astray: this.#game.astray,
 			guide: this.#guide?.shows(),
 			dip: car.dip,

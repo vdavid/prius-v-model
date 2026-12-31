@@ -16,6 +16,8 @@ const drive: Texts['drive'] = {
 	soundOff: 'Hang kikapcsolása',
 	sound: 'Hang (M)',
 	fromBehind: 'Nézet hátulról',
+	usual: 'Vissza a szokásos nézethez',
+	usualTitle: 'Szokásos nézet (C vagy dupla kattintás)',
 	fromSeat: 'Nézet a vezetőülésből',
 	view: 'Nézet (C)',
 	pause: 'Szünet',
@@ -146,6 +148,9 @@ const drive: Texts['drive'] = {
 		flat: 'Ez volt a második defekted'
 	},
 	fine: 'Mindenki jól van.',
+	more: 'Bővebben',
+	less: 'Rövidebben',
+	around: 'Húzd a képet, és körülnézhetsz az autó körül.',
 	fineHedgehog: 'Mindenki jól van, a sün is.',
 	oneSpare: 'Az autóban csak egy pótkerék van, úgyhogy innen már nem megy tovább.',
 	mended: 'Az autó újra olyan, mint új, mehetsz tovább. Az eddig elfogyott benzin viszont számít.',
@@ -365,10 +370,13 @@ const drive: Texts['drive'] = {
 		['P', 'szünet'],
 		['K', 'hátranézel a gyerekekre'],
 		['F', 'kerékcsere defektnél'],
-		['R', 'vissza az útra']
+		['R', 'vissza az útra'],
+		['Húzás', 'körülnézel, legfeljebb 5 km/h-nál'],
+		['Görgő', 'közelebb vagy távolabb'],
+		['Shift Húzás', 'arrébb viszed a képet (vagy húzd a jobb gombbal)']
 	],
 	touch:
-		'A kormányzáshoz húzd az ujjad bárhol a képen. A tolatáshoz állj meg, aztán nyomd meg még egyszer a féket, és tartsd nyomva.',
+		'A kormányzáshoz húzd az ujjad bárhol a képen. A tolatáshoz állj meg, aztán nyomd meg még egyszer a féket, és tartsd nyomva. Ha körül akarod nézni az autót, állj meg, engedd el a pedálokat, és húzd a képet egy ujjal. 5 km/h-ig két ujjal arrébb viheted a képet, és nagyíthatsz. Dupla koppintásra visszajön a szokásos nézet.',
 	stuck:
 		'Ha lementél az útról, és nem jutsz vissza, várj két másodpercet, és megjelenik egy „Vissza az útra” gomb.',
 	notes:

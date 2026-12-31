@@ -85,6 +85,15 @@
 	let box = $state({ width: 0, height: 0 });
 
 	const phase = $derived(now?.phase ?? 'ready');
+	/** A wreck is shown from outside, whatever the view was. */
+	const seated = $derived(inside && !now?.tours);
+	/** What the end's card says besides its title. On a low screen, it waits for a tap, so that the car has the room. */
+	let more = $state(true);
+	let low = $state(0);
+	$effect(() => {
+		if (phase === 'over') more = innerHeight >= 700;
+	});
+	$effect(() => scene?.setCovered(phase === 'over' || (paused && now?.free) ? low + 14 : 0));
 	const km = (meters: number) =>
 		meters < 9950 ? num(meters / 1000, 1) : String(Math.round(meters / 1000));
 	/** The engine's temperature, by its coolant. */
@@ -226,7 +235,13 @@
 />
 
 <main
-	class={{ inside, large: large || machine, waits: phase === 'ready', parked }}
+	class={{
+		inside: seated,
+		large: large || machine,
+		waits: phase === 'ready',
+		parked,
+		bare: phase === 'over' || (paused && now?.free)
+	}}
 	bind:clientWidth={box.width}
 	bind:clientHeight={box.height}
 >
@@ -280,9 +295,15 @@
 			>
 				<Icon name="engine" />
 			</button>
-			<button aria-label={inside ? t.fromBehind : t.fromSeat} title={t.view} onclick={look}>
-				<Icon name={inside ? 'car' : 'steering-wheel'} />
-			</button>
+			{#if now?.free}
+				<button class="back" aria-label={t.usual} title={t.usualTitle} onclick={look}>
+					<Icon name="arrow-back-up" />
+				</button>
+			{:else}
+				<button aria-label={seated ? t.fromBehind : t.fromSeat} title={t.view} onclick={look}>
+					<Icon name={seated ? 'car' : 'steering-wheel'} />
+				</button>
+			{/if}
 			{#if phase === 'driving' && !parked}
 				<button
 					aria-label={paused ? t.goOn : t.pause}
@@ -436,7 +457,7 @@
 				</button>
 			</div>
 		{:else if trip?.stage === 'waits' && !help && !turns}
-			<div class="card met" role="status">
+			<div class={['card', 'met', { low: now?.free }]} role="status">
 				<h2>{trip.late ? t.late : t.there}</h2>
 				<p>
 					{trip.late ? t.lateText : t.thereText}
@@ -450,33 +471,46 @@
 		{:else if trip?.stage === 'home' && trip.all && !help}
 			<Home {trip} {least} {said} again={() => begin(true)} free={() => begin(false)} />
 		{:else if phase === 'over' && now}
-			<div class={['card', { aside: now.airbags?.opened }]} role="status">
-				<h2>{t.ends[now.end ?? 'car']}</h2>
-				<p>
-					{now.end === 'flat' && now.tire?.by === 'hedgehog' ? t.fineHedgehog : t.fine}
-					{now.end === 'flat' ? t.oneSpare : ''}
-					{#if trip}
-						{t.mended}
-					{:else}
-						{now.average === undefined
-							? t.drove(km(now.distance))
-							: t.droveOn(km(now.distance), num(now.average, 1))}
-						{now.distance > before && before ? t.record : ''}
-					{/if}
-				</p>
-				{#if now.airbags}
+			<div class="card low end" role="status" bind:offsetHeight={low}>
+				<header>
+					<h2>{t.ends[now.end ?? 'car']}</h2>
+					<button
+						class="fold"
+						aria-label={more ? t.less : t.more}
+						aria-expanded={more}
+						onclick={() => (more = !more)}
+					>
+						<Icon name="chevron-down" />
+					</button>
+					<button class="pill main" onclick={again}>
+						{trip ? t.resume(trip.resumes) : t.again} <kbd>Enter</kbd>
+					</button>
+				</header>
+				{#if more}
 					<p>
-						{now.airbags.text}
-						{now.airbags.opened ? t.airbags.unlocked : ''}
+						{now.end === 'flat' && now.tire?.by === 'hedgehog' ? t.fineHedgehog : t.fine}
+						{now.end === 'flat' ? t.oneSpare : ''}
+						{#if trip}
+							{t.mended}
+						{:else}
+							{now.average === undefined
+								? t.drove(km(now.distance))
+								: t.droveOn(km(now.distance), num(now.average, 1))}
+							{now.distance > before && before ? t.record : ''}
+						{/if}
 					</p>
-					<p>{now.airbags.fact}</p>
+					{#if now.airbags}
+						<p>
+							{now.airbags.text}
+							{now.airbags.opened ? t.airbags.unlocked : ''}
+						</p>
+						<p>{now.airbags.fact}</p>
+					{/if}
+					{#if now.tours || now.free}<p>{t.around}</p>{/if}
 				{/if}
-				<button class="pill main" onclick={again}>
-					{trip ? t.resume(trip.resumes) : t.again} <kbd>Enter</kbd>
-				</button>
 			</div>
 		{:else if paused && !help}
-			<div class="card">
+			<div class={['card', { low: now?.free }]} bind:offsetHeight={low}>
 				<h2>{t.paused}</h2>
 				<button class="pill main" onclick={() => (paused = false)}>{t.driveOn} <kbd>P</kbd></button>
 			</div>
@@ -638,12 +672,6 @@
 		background: var(--glass);
 		pointer-events: none;
 	}
-	/* Off the car, so that one sees its airbags. */
-	@media (min-width: 1100px) {
-		main:not(.inside) .aside {
-			left: calc(100% - 270px);
-		}
-	}
 	.card h2 {
 		margin-bottom: 8px;
 		font-size: 26px;
@@ -689,6 +717,58 @@
 			max-width: min(540px, calc(50% + 32vh - 32px));
 			transform: none;
 		}
+	}
+	/* While somebody looks at the car, words lie at the lower end, and what one drives with isn't needed. */
+	.bare :is(.dash, .pedals, .steer, .road, .helps) {
+		display: none;
+	}
+	main .card.low {
+		top: auto;
+		bottom: 14px;
+		left: 50%;
+		padding: 14px 22px 16px;
+		transform: translateX(-50%);
+	}
+	.card.end {
+		width: min(860px, calc(100% - 24px));
+		text-align: left;
+	}
+	.end header {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+	}
+	.end h2 {
+		margin: 0;
+		font-size: 22px;
+		line-height: 1.2;
+	}
+	.end .pill {
+		flex: none;
+		margin: 0 0 0 auto;
+		white-space: nowrap;
+	}
+	.end p {
+		margin-top: 8px;
+		font-size: 15px;
+	}
+	.fold {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		color: var(--quiet);
+	}
+	.fold :global(svg) {
+		transition: rotate 0.2s;
+	}
+	.fold[aria-expanded='false'] :global(svg) {
+		rotate: 180deg;
+	}
+	.tools .back {
+		border-radius: 50%;
+		background: var(--lifted);
 	}
 	kbd {
 		display: inline-block;

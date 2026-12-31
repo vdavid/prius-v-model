@@ -24,6 +24,8 @@ export default {
 	fromBehind: 'Look from behind',
 	fromSeat: 'Look from the driver’s seat',
 	view: 'View (C)',
+	usual: 'Back to the usual view',
+	usualTitle: 'Usual view (C, or a double click)',
 	pause: 'Pause',
 	goOn: 'Go on',
 	pauseTitle: 'Pause (P)',
@@ -156,6 +158,9 @@ export default {
 		flat: 'That was your second flat tire'
 	},
 	fine: 'Everyone’s fine.',
+	more: 'Read more',
+	less: 'Read less',
+	around: 'Drag the picture to look around the car.',
 	fineHedgehog: 'Everyone’s fine, and so is the hedgehog.',
 	oneSpare: 'The car has only one spare wheel, so it can’t go any farther.',
 	mended:
@@ -388,10 +393,13 @@ export default {
 		['P', 'pause'],
 		['K', 'look back at the kids'],
 		['F', 'change a flat tire'],
-		['R', 'back to the road']
+		['R', 'back to the road'],
+		['Drag', 'look around, up to 5 km/h'],
+		['Wheel', 'closer or further away'],
+		['Shift Drag', 'move the view (or drag with the right button)']
 	] as [string, string][],
 	touch:
-		'To steer, slide a finger anywhere on the picture. To drive in reverse, stop, and then press the brake once more and hold it.',
+		'To steer, slide a finger anywhere on the picture. To drive in reverse, stop, and then press the brake once more and hold it. To look around the car, stop, take your foot off the pedals, and drag with one finger. Up to 5 km/h, two fingers move the view and zoom. A double tap brings the usual view back.',
 	stuck:
 		'If you’re off the road and can’t get back, wait for two seconds. Then a “Back to the road” button comes up.',
 	notes:

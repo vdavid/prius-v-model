@@ -703,6 +703,93 @@ async function covered(page, what = '', still = false) {
 	for (const one of on) problems.push(`${width} x ${height}, driver’s seat${what}: ${one}`);
 }
 
+/** A look around the slow car: by mouse, or by fingers, which still steer once a pedal is down. And what the camera shows of a wreck. */
+async function around(page, name) {
+	const phone = name === 'phone';
+	const { width, height } = page.viewportSize();
+	const [x, y] = [width / 2, height * 0.42];
+	const still = { gas: 0, brake: 0, steer: 0 };
+	const now = () => page.evaluate(() => ({ ...window.drive.where(), ...window.drive.gaze() }));
+	const is = async (what, want) => {
+		const { look } = await now();
+		if (look !== want) problems.push(`${name}, ${what}: the camera is ${look}, and not ${want}`);
+	};
+	const cdp = phone && (await page.context().newCDPSession(page));
+	/** One finger or two, or the mouse, by so many pixels to the right. */
+	const drag = async (by, two) => {
+		if (!phone) {
+			await page.mouse.move(x, y);
+			await page.mouse.down();
+			await page.mouse.move(x + by, y, { steps: 6 });
+			await page.mouse.up();
+			return settle(page, 200);
+		}
+		const at = (on) => [{ x: x + on, y, id: 0 }, ...(two ? [{ x: x + on, y: y - 90, id: 1 }] : [])];
+		await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at(0) });
+		for (let k = 1; k <= 6; k++)
+			await cdp.send('Input.dispatchTouchEvent', {
+				type: 'touchMove',
+				touchPoints: at((by * k) / 6)
+			});
+		await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+		await settle(page, 200);
+	};
+	await page.evaluate((input) => {
+		window.drive.auto(false);
+		window.drive.again(5);
+		window.drive.put(100, -1.85);
+		window.drive.run(0.5, input);
+	}, still);
+	const before = await now();
+	await drag(120);
+	await is('a drag beside the standing car', 'free');
+	const after = await now();
+	if (Math.abs(after.left - before.left) < 20) problems.push(`${name}: a drag turned nothing`);
+	await shot(page, `${name}-around`);
+	await page.click('.tools .back');
+	await is('the way back', 'usual');
+	if (phone) {
+		await drag(100, true);
+		await is('two fingers', 'free');
+		await page.click('.tools .back');
+		// With a foot on the gas, the same finger steers.
+		await page.evaluate(() => window.drive.setPedal('gas', true));
+		await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+		await cdp.send('Input.dispatchTouchEvent', {
+			type: 'touchMove',
+			touchPoints: [{ x: x + 60, y }]
+		});
+		await settle(page, 500);
+		await is('a finger with the gas down', 'usual');
+		if (!((await now()).wheels < -1)) problems.push('A finger with the gas down doesn’t steer');
+		await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+		await page.evaluate(() => window.drive.setPedal('gas', false));
+	}
+	await page.evaluate(() => {
+		window.drive.put(100, -1.85, 15);
+		window.drive.run(0.1, { gas: 0.2, brake: 0, steer: 0 });
+	});
+	await drag(40);
+	await is('a drag at 54 km/h', 'usual');
+	for (const side of ['front', 'roll']) {
+		await page.evaluate(
+			([one, input]) => {
+				window.drive.crash(one);
+				for (let k = 0; k < 80; k++) if (window.drive.run(0.25, input).phase === 'over') break;
+				window.drive.run(1, input);
+			},
+			[side, still]
+		);
+		await settle(page);
+		await is(`after a crash, ${side}`, 'tour');
+		await shot(page, `${name}-wreck-${side}`);
+		await drag(80);
+		await is('a drag after a crash', 'free');
+	}
+	await page.click('.fold');
+	await page.click('text=Drive again');
+}
+
 /** The drive: a script drives for some minutes, and then into the woods. */
 async function wheel(page, name) {
 	const phone = name === 'phone';
@@ -710,6 +797,9 @@ async function wheel(page, name) {
 	await page.goto(`${site}/drive`);
 	await page.waitForSelector('text=Time to pick up the kids', { timeout: 60000 });
 	await start(page, name);
+	await around(page, name);
+	await page.evaluate(() => window.drive.begin(true));
+	await page.click('.card .main');
 	await astray(page, name);
 	await school(page, name);
 	const drive = (seconds, input) =>
