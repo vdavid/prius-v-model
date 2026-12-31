@@ -78,4 +78,4 @@ Done on 2026-12-31 with pictures of every stop, at 390 × 844 and 1440 × 900.
 - **What clogs, and how would I notice?** "Cooler, valve, and four small openings, with soot. For long I don't notice, since the valve opens farther. Then it jerks, or P0401 comes." *Fixed*: this was behind a button before.
 - **What do I do?** "Measure three times. 19 to 22 and no jerking: leave it." The four cases stand below the table.
 
-**Still weak**: stop 4 is busy, since the air's way winds through a box, a hose, and the manifold in one tangle. And blue and orange parts have a color that no real engine has, which nobody says.
+**Still weak**: stop 4 is busy, since the air's way winds through a box, a hose, and the manifold in one tangle.

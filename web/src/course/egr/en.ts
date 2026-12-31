@@ -32,7 +32,7 @@ const lesson: Lesson = {
 							},
 							{
 								name: 'The front breathes in',
-								text: 'To see what the EGR links, look at how the engine breathes. Air (blue) comes from outside, goes through the filter, and the **intake manifold** splits it in four, so that each cylinder gets some.',
+								text: 'To see what the EGR links, look at how the engine breathes. Air (painted blue here) comes from outside, goes through the filter, and the **intake manifold** splits it in four, so that each cylinder gets some.',
 								tags: ['Air', 'Air filter', '4 cylinders']
 							},
 							{

@@ -33,7 +33,7 @@ const lesson: Lesson = {
 							},
 							{
 								name: 'Elöl beszívja a levegőt',
-								text: 'Hogy értsd, mit köt össze az EGR, nézd meg, hogyan lélegzik a motor. A levegő (kék) kívülről jön, átmegy a légszűrőn, aztán a **szívósor** négyfelé osztja, hogy mindegyik hengernek jusson.',
+								text: 'Hogy értsd, mit köt össze az EGR, nézd meg, hogyan lélegzik a motor. A levegő (itt kékre festve) kívülről jön, átmegy a légszűrőn, aztán a **szívósor** négyfelé osztja, hogy mindegyik hengernek jusson.',
 								tags: ['Levegő', 'Légszűrő', '4 henger']
 							},
 							{
