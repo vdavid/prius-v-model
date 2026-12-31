@@ -27,6 +27,11 @@ import { GLOSSY, type Materials } from './materials';
 
 /** How far each version of a shape may be off, in meters: as in prepare/shapes.ts. */
 const LEVELS = [0.0001, 0.001, 0.004];
+/**
+ * What a batch starts with. Most materials have few shapes, and a hundred batches with room for big ones took 400 MB, twice: here and in graphics
+ * memory. An iPhone closes a page for that.
+ */
+const ROOM = { vertices: 1 << 11, indices: 1 << 12, instances: 32 };
 /** That many pixels of error are fine. */
 const FINE = 1.2;
 
@@ -89,11 +94,21 @@ function plain(geometry: BufferGeometry, fine: boolean): BufferGeometry {
 	return out;
 }
 
+/**
+ * A phone may take a page's graphics away while one looks at another app. Then the shapes are gone, since `release` leaves them only there, and the
+ * page has to load them again.
+ */
+export function reloadWhenLost(canvas: HTMLCanvasElement, signal: AbortSignal) {
+	canvas.addEventListener('webglcontextrestored', () => location.reload(), { signal });
+}
+
 export class Batches {
 	readonly group = new Group();
 	readonly instances: Instance[] = [];
 	readonly #materials: Materials;
+	/** The ones that still take new shapes. */
 	readonly #batches = new Map<string, Batch>();
+	readonly #all: Batch[] = [];
 	readonly #plain = new Map<BufferGeometry, BufferGeometry>();
 	#ghostly = false;
 
@@ -105,7 +120,7 @@ export class Batches {
 		const key = `${material.name}|${skin}|${flipped}`;
 		const known = this.#batches.get(key);
 		if (known) return known;
-		const room = { vertices: 1 << 17, indices: 1 << 18, instances: 128 };
+		const room = { ...ROOM };
 		const own = this.#materials.get(material);
 		const mesh = new BatchedMesh(room.instances, room.vertices, room.indices, own);
 		// `choose` does both, once per move of the camera and for all batches together.
@@ -126,6 +141,7 @@ export class Batches {
 			flipped
 		};
 		this.#batches.set(key, batch);
+		this.#all.push(batch);
 		this.#dress(batch);
 		this.group.add(mesh);
 		return batch;
@@ -188,6 +204,26 @@ export class Batches {
 			shown: -1
 		});
 		return this.instances.length - 1;
+	}
+
+	/**
+	 * For when everything's here: batches give back the room they don't need, and what's in graphics memory leaves the page's own. That's half of
+	 * what the car takes, and an iPhone closes pages that take too much. A shape that comes later gets a batch of its own.
+	 */
+	async release(hold: () => Promise<void>) {
+		const full = [...this.#batches.values()];
+		this.#batches.clear();
+		this.#plain.clear();
+		for (const { mesh, used, known } of full) {
+			// Sorting asks for these, and computes them from the corners the first time.
+			for (const id of known.values()) mesh.getBoundingSphereAt(id, ball);
+			known.clear();
+			mesh.setGeometrySize(used.vertices, used.indices);
+			const { index, attributes } = mesh.geometry;
+			for (const one of [index!, ...Object.values(attributes)] as BufferAttribute[])
+				one.onUpload(forget);
+			await hold();
+		}
 	}
 
 	place(nth: number, matrix: Matrix4) {
@@ -270,7 +306,7 @@ export class Batches {
 	/** The skin turns into something one looks through. */
 	see(through: boolean) {
 		this.#ghostly = through;
-		for (const batch of this.#batches.values()) this.#dress(batch);
+		for (const batch of this.#all) this.#dress(batch);
 	}
 	#dress({ mesh, material, skin }: Batch) {
 		const ghost = skin && this.#ghostly;
@@ -279,16 +315,21 @@ export class Batches {
 	}
 
 	get count() {
-		return { batches: this.#batches.size, instances: this.instances.length };
+		return { batches: this.#all.length, instances: this.instances.length };
 	}
 	dispose() {
-		for (const { mesh } of this.#batches.values()) mesh.dispose();
+		for (const { mesh } of this.#all) mesh.dispose();
 	}
 }
 
 /** `setGeometryIdAt` alone doesn't tell a batch to list its draws anew. */
 const change = (mesh: BatchedMesh) =>
 	((mesh as unknown as { _visibilityChanged: boolean })._visibilityChanged = true);
+
+/** An attribute knows its count by itself. three.js only asks the numbers what kind they are. */
+function forget(this: BufferAttribute) {
+	this.array = this.array.slice(0, 0);
+}
 
 const place = new Matrix4();
 const frustum = new Frustum();

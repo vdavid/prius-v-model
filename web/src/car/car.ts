@@ -203,6 +203,11 @@ export class Car {
 		this.#show();
 	}
 
+	/** After the last `add`. More may still come, but it costs more then. */
+	release(hold: () => Promise<void>) {
+		return this.#batches.release(hold);
+	}
+
 	/** An empty node that asks for a shape of the library. */
 	#bolt(node: Object3D) {
 		const shape = this.#library?.getObjectByName(node.userData.shape);

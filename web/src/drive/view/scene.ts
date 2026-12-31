@@ -18,6 +18,7 @@ import {
 	type Object3D,
 	type Sprite
 } from 'three';
+import { reloadWhenLost } from '../../car/batches';
 import { Car, parse } from '../../car/car';
 import { Motion, type Joint } from '../../car/motion';
 import { loadJson, loadPack } from '../../car/pack';
@@ -384,6 +385,7 @@ export class DriveScene {
 			powerPreference: 'high-performance'
 		});
 		this.#renderer = renderer;
+		reloadWhenLost(canvas, this.#stop.signal);
 		renderer.toneMapping = NeutralToneMapping;
 		this.#sky = new Sky(renderer);
 		this.#forest = new Forest(renderer);
@@ -517,6 +519,7 @@ export class DriveScene {
 			signal.throwIfAborted();
 			await car.add([{ name, scene }], hold);
 		}
+		await car.release(hold);
 		await this.#wipers(car, hold);
 	}
 	/** The windows only get dirty once one drives, so all of that comes last. */

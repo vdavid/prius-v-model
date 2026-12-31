@@ -15,6 +15,7 @@ import {
 	WebGLRenderer
 } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { reloadWhenLost } from '../car/batches';
 import { Car, parse } from '../car/car';
 import { LAYERS, ORDER, type LayerId } from '../car/layers';
 import { lang } from '../texts';
@@ -94,6 +95,7 @@ export class Stage {
 			powerPreference: 'high-performance'
 		});
 		this.#renderer = renderer;
+		reloadWhenLost(canvas, this.#stop.signal);
 		renderer.toneMapping = NeutralToneMapping;
 		renderer.setClearColor('#0b0d10');
 		renderer.autoClear = false;
@@ -219,6 +221,8 @@ export class Stage {
 			this.invalidate();
 		}
 		onload(1);
+		await car.release(hold);
+		this.invalidate();
 	}
 
 	// ---------------------------------------------------------------- What the views ask for

@@ -16,6 +16,7 @@ import {
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import type { Manifest, PartFacts } from '../facts';
 import type { Axis } from './apart';
+import { reloadWhenLost } from './batches';
 import { Car, parse } from './car';
 import { ORDER, type LayerId } from './layers';
 import { Motion, type Joint, type Joints } from './motion';
@@ -134,6 +135,7 @@ export class CarScene {
 			powerPreference: 'high-performance'
 		});
 		this.#renderer = renderer;
+		reloadWhenLost(canvas, this.#stop.signal);
 		renderer.toneMapping = NeutralToneMapping;
 		renderer.setClearColor('#0b0d10');
 		const light = studio(renderer);
@@ -310,6 +312,8 @@ export class CarScene {
 			this.invalidate();
 		}
 		this.#loading = false;
+		this.invalidate();
+		await car.release(hold);
 		this.invalidate();
 	}
 

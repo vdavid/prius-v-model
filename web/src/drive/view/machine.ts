@@ -129,6 +129,7 @@ export class Machine {
 			await hold();
 		}
 		await car.add(ready, hold);
+		await car.release(hold);
 		signal.throwIfAborted();
 		const made = new Machine(car, renderer, from);
 		made.#look(2);
