@@ -40,7 +40,7 @@ const LOOKS: Look[] = [
 		name: 'look-inner-mirror',
 		at: new Vector3(0, -0.028, -1),
 		bulge: Infinity,
-		pixels: [576, 192],
+		pixels: [672, 160],
 		gives: 0.92,
 		line: 9
 	},

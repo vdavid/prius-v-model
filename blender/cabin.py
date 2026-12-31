@@ -46,15 +46,23 @@ def hermite(t, p, at):
 
 
 class Surf:
-    """A smooth surface through profiles. `toward` is roughly where one looks at it from."""
+    """
+    A smooth surface through profiles. `toward` is roughly where one looks at it from. `wraps`: its walls may lean past upright, so which side is
+    its face is decided once, in its middle, and not at each place.
+    """
 
-    def __init__(self, stations, toward, n=160):
+    def __init__(self, stations, toward, n=160, wraps=False):
         self.t = np.array([float(s) for s, _ in stations])
         lines = [smooth_line(p, n) for _, p in stations]
         self.long = float(np.mean([l for _, l in lines]))
         self.grid = np.array([l for l, _ in lines])
         self.n = n
         self.toward = np.array(toward, float)
+        self.side = 0
+        if wraps:
+            uv = np.array([[self.t.mean(), self.long / 2]])
+            _, n_, a, b = self(uv)
+            self.side = float(np.sign((np.cross(a, b) * n_).sum()))
 
     def place(self, u, v):
         rows = hermite(self.t, self.grid, u)
@@ -75,7 +83,10 @@ class Surf:
         b = (self.place(u, hi) - self.place(u, lo)) / (hi - lo)[:, None]
         n = np.cross(a, b)
         n /= np.linalg.norm(n, axis=1)[:, None]
-        n[n @ self.toward > 0] *= -1
+        if self.side:
+            n *= self.side
+        else:
+            n[n @ self.toward > 0] *= -1
         return p, n, a, b
 
     def find(self, u, value, axis=1, part=(0, 1)):

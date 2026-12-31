@@ -6,7 +6,7 @@
 import { globSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Document, NodeIO } from '@gltf-transform/core';
-import { ALL_EXTENSIONS, EXTTextureWebP, KHRMaterialsAnisotropy, KHRMaterialsClearcoat, KHRMaterialsIOR, KHRMaterialsTransmission, KHRTextureTransform } from '@gltf-transform/extensions';
+import { ALL_EXTENSIONS, EXTTextureWebP, KHRMaterialsAnisotropy, KHRMaterialsClearcoat, KHRMaterialsIOR, KHRMaterialsSheen, KHRMaterialsTransmission, KHRTextureTransform } from '@gltf-transform/extensions';
 
 const folder = join(import.meta.dirname, '../materials');
 export const DATA = JSON.parse(readFileSync(join(folder, 'materials.json'), 'utf8'));
@@ -26,12 +26,14 @@ export function fill(document, material, name, pictures) {
 	const { color, metalness, roughness, opacity = 1, twoSided = false } = entry;
 	material.setName(name).setBaseColorFactor([...color, opacity]).setMetallicFactor(metalness).setRoughnessFactor(roughness).setDoubleSided(twoSided).setAlphaMode(opacity < 1 ? 'BLEND' : 'OPAQUE');
 	if (!pictures) return material;
-	const { clearcoat, clearcoatRoughness, anisotropy, transmission, ior } = entry;
+	const { clearcoat, clearcoatRoughness, anisotropy, transmission, ior, sheen, sheenRoughness = 0.6 } = entry;
 	if (clearcoat) material.setExtension('KHR_materials_clearcoat', document.createExtension(KHRMaterialsClearcoat).createClearcoat().setClearcoatFactor(clearcoat).setClearcoatRoughnessFactor(clearcoatRoughness));
 	// The grooves run along u, and light spreads across them.
 	if (anisotropy) material.setExtension('KHR_materials_anisotropy', document.createExtension(KHRMaterialsAnisotropy).createAnisotropy().setAnisotropyStrength(anisotropy).setAnisotropyRotation(Math.PI / 2));
 	if (transmission) material.setExtension('KHR_materials_transmission', document.createExtension(KHRMaterialsTransmission).createTransmission().setTransmissionFactor(transmission));
 	if (ior) material.setExtension('KHR_materials_ior', document.createExtension(KHRMaterialsIOR).createIOR().setIOR(ior));
+	// Short hairs catch light from the side.
+	if (sheen) material.setExtension('KHR_materials_sheen', document.createExtension(KHRMaterialsSheen).createSheen().setSheenColorFactor(sheen).setSheenRoughnessFactor(sheenRoughness));
 	if (entry.texture) {
 		const { use, tile } = DATA.textures[entry.texture];
 		const { picture, mean } = pictures[entry.texture];

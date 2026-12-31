@@ -104,7 +104,7 @@ How to get from an empty folder to a checked 3D assembly, and what the first one
 - **Which field stands before which**: let TripoSG make a shape of a straight photo, and read heights off it. Two photos of the same part disagreed by a factor of two in depth, and agreed in the order.
 - **Color each part differently in one picture** to see what a gap or a light patch is. It took a minute to find four holes around the console that way.
 
-`blender/cabin.py`, on top of `relief.py`: **draw one surface through profiles (`Surf`), and cut all panels out of it as outlines** (`panel`). They're flush, their gaps are even, and wells, holes, clips, and letters are one argument each. A better profile moves everything that lies in it. `button`, `knob`, `text`, and `stitches` sit on `face.on(x, height)`.
+`blender/cabin.py`, on top of `relief.py`: **draw one surface through profiles (`Surf`), and cut all panels out of it as outlines** (`panel`). They're flush, their gaps are even, and wells, holes, clips, and letters are one argument each. A surface that bends past upright needs `wraps=True`, or its sheet tears there. A better profile moves everything that lies in it. `button`, `knob`, `text`, and `stitches` sit on `face.on(x, height)`.
 
 ## Seats, belts, and cloth
 

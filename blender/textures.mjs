@@ -37,6 +37,35 @@ function cell(u, v, cells, seed) {
 	return second - first;
 }
 
+/**
+ * A napped cloth from above: thousands of short, soft hairs that lie every which way, the later ones on top. Heights from 0 to 1, `size` x `size`,
+ * without a seam. The site draws its ceiling with the same ones (web/src/car/nap.ts).
+ */
+export function hairs(size = SIZE, seed = 61) {
+	const high = new Float32Array(size * size);
+	const count = Math.round((size * size) / 17);
+	for (let n = 0; n < count; n++) {
+		const [x0, y0, long, wide] = [hash(n, 1, seed) * size, hash(n, 2, seed) * size, size * (0.03 + 0.055 * hash(n, 3, seed)), size * (0.0032 + 0.0022 * hash(n, 4, seed))];
+		let way = hash(n, 5, seed) * 2 * Math.PI, [x, y] = [x0, y0];
+		const bends = (hash(n, 6, seed) - 0.5) * 0.22, lies = 0.35 + (0.4 * n) / count, reach = Math.ceil(wide * 2);
+		for (let s = 0; s < long; s += 0.7) {
+			// A hair rises from the cloth, and its tip comes down again.
+			const top = lies + 0.25 * Math.sin((Math.PI * s) / long);
+			for (let j = -reach; j <= reach; j++) for (let i = -reach; i <= reach; i++) {
+				const [a, b] = [Math.floor(x) + i, Math.floor(y) + j];
+				const here = top * Math.exp(-(((a - x) ** 2 + (b - y) ** 2) / wide ** 2));
+				const k = wrap(b, size) * size + wrap(a, size);
+				if (here > high[k]) high[k] = here;
+			}
+			way += bends;
+			x += 0.7 * Math.cos(way);
+			y += 0.7 * Math.sin(way);
+		}
+	}
+	return high;
+}
+let nap;
+
 /** Heights, in widths of the picture. */
 const HEIGHTS = {
 	cast: (u, v) => 0.05 * layers(u, v, [[9, 1], [18, 0.7], [37, 0.45]], 11),
@@ -45,6 +74,7 @@ const HEIGHTS = {
 	leather: (u, v) => 0.009 * ease(Math.min(1, cell(u + 0.02 * noise(u, v, 6, 71), v + 0.02 * noise(u, v, 6, 72), 21, 7) / 0.6)) + 0.012 * noise(u, v, 7, 75) + 0.0015 * noise(u, v, 60, 76),
 	// Needled fibers: short tufts that lie every which way.
 	pile: (u, v) => 0.05 * layers(u, v, [[10, 0.7], [23, 0.9], [47, 0.9]], 81) + 0.012 * ease(Math.min(1, cell(u, v, 26, 85) / 0.5)),
+	nap: (u, v) => 0.0042 * (nap ??= hairs())[wrap(Math.round(v * SIZE), SIZE) * SIZE + wrap(Math.round(u * SIZE), SIZE)],
 	// Twill: ribs that run at a slant across a belt.
 	webbing: (u, v) => 0.012 * Math.sin(2 * Math.PI * (8 * u + 8 * v)) * (0.7 + 0.3 * Math.sin(2 * Math.PI * 16 * u)) + 0.004 * noise(u, v, 30, 91),
 	// Along v: the ribs of a sleeve, flat on top and steep beside it, and tape whose turns each end in a step.

@@ -22,6 +22,7 @@ on:
       - 'blender/gas-way.mjs'
       - 'blender/motions.mjs'
       - 'blender/right.mjs'
+      - 'blender/textures.mjs'
       - 'blender/weights.json'
       # What the lab's recorded tests depend on. A change here makes the site say that they're older. The build runs none of them.
       - 'assemblies/*/ways.json'

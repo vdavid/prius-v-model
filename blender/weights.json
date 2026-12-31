@@ -44,6 +44,7 @@
 		"paint-car": { "density": 7.85, "wall": 0.7, "why": "Outer panels of small cars are 0.65 to 0.8 mm. Painted plastic is in `parts`", "most": 3 },
 		"glass-clear": { "density": 2.5, "wall": 4 },
 		"glass-tinted": { "density": 2.5, "wall": 3.2 },
+		"glass-dots": { "density": 2.5, "wall": 0.02 },
 		"lamp-clear": { "density": 1.2, "wall": 2.5, "most": 6 },
 		"lamp-red": { "density": 1.2, "wall": 2.5, "most": 6 },
 		"label-white": { "density": 1.1, "wall": 0.1 },

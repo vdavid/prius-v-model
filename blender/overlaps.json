@@ -585,6 +585,14 @@
 	},
 	{
 		"pair": [
+			"quarter-trim",
+			"guard-quarter"
+		],
+		"most": 1.6,
+		"why": "The wires' soft guard lies against the back of the cover"
+	},
+	{
+		"pair": [
 			"antenna-cord-roof$",
 			"roof-pad-front$"
 		],

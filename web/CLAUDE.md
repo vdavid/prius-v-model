@@ -68,6 +68,7 @@ Modules that know nothing of the pages, for any section to use:
 - `motion.ts`: joints and what follows. The rules are `blender/couplings.mjs` and `motions.mjs` themselves, never a second set. `vite.config.ts` gives them a stand-in for files (`no-files.ts`).
 - `pieces.ts`: what counts as one piece, for the site and the build alike.
 - `apart.ts`: where pieces go when it comes apart: the whole car by layers (`way`), and one thing by itself in a row, like a parts drawing (`spread`).
+- `nap.ts`: the short hairs of ceiling, visors, and carpet, for each page with the car. Judge it from the driver's seat at two pixels per point: too much `rough` there looks like concrete.
 - `layers.ts`, `materials.ts`, `studio.ts` (light and floor), `pack.ts`, `gears.ts` (the lesson's power split), and `shaft-colors.ts`.
 
 How it hangs together, as in `blender/seen.mjs`: joins.json, then `right.mjs` for the right wheels, and bolts from `hardware.glb` by `extras.shape`.

@@ -4,16 +4,16 @@ Made by `node blender/weigh.mjs`, never by hand. Volume times density for what i
 
 ## The car
 
-- As drawn: **1257 kg**. The real one: 1,495 to 1,565 kg.
+- As drawn: **1258 kg**. The real one: 1,495 to 1,565 kg.
 - Best guess of what's modeled: **1306 kg, 85% of the car**. For that, parts have their published weight if there is one, what's drawn solid gets the usual wall of its material, and fluids are in. The rest isn't modeled, or its walls are thicker in the real car.
-- 233 kg of what's drawn are open sheets, whose wall we chose: ± 30%.
+- 234 kg of what's drawn are open sheets, whose wall we chose: ± 30%.
 
 ## The budget
 
 By system: published, computed, and what it should weigh. What each system of a 2010 Toyota Venza weighs (1,711 kg, taken apart by FEV for the EPA; the table is in inl-14-33863, p71 to 73, the bare body in lotus-venza-slides, p49). `like` scales it to this car: 0.88, as both cars' weights without their drives, unless `expect` has something better, in kg.
 
 - Bare body: frame, floor, roof, and sides: **180 kg**, of which 0.00 published and 180 computed. Should be 296 to 377. **Missing: about 156 kg**. This car's own frame parts by number, where the dealer says a weight, are 200 kg or so in 136 numbers, and that's without its floor pans, rear rails, sills, and quarter panels: front rails with their reinforcements 35, rails under the floor 13, wall to the engine 13, radiator support 16, center pillars 7, front pillars 7, inner quarter panels 14, inner roof sides 9, wheel houses 5, and cross members and roof bows 19. **Ours has two or three layers in sills, pillars, and rails now**, and still one where the rear wall, rear floor, and wheel houses have two to four, no overlapping weld flanges, and the radiator support counts elsewhere
-- Linings, carpets, and load floor: **38 kg**, of which 0.00 published and 38 computed. Should be 54 to 69. **Missing: about 24 kg**. Trim 65.2, sound and heat 4.5. With pads, airbags at the roof aren't in it
+- Linings, carpets, and load floor: **38 kg**, of which 0.00 published and 38 computed. Should be 54 to 69. **Missing: about 23 kg**. Trim 65.2, sound and heat 4.5. With pads, airbags at the roof aren't in it
 - Dashboard, console, and computers: **31 kg**, of which 6.2 published and 25 computed. Should be 34 to 43. **Missing: about 7.3 kg**
 - Hood, fenders, doors, and tailgate, without glass and linings: **127 kg**, of which 16 published and 111 computed. Should be 121 to 154, fits. Venza: 143 with fenders and hinges, 8.2 for seals, and 4.9 for locks and handles. This hood is aluminum
 - Bumper beams, brackets, and seals outside: **26 kg**, of which 4.6 published and 21 computed. Should be 24 to 31, fits. Bumpers 17.9, trim outside 13.4
@@ -39,7 +39,7 @@ Together 1306 kg, where the systems should have 1352 to 1703, and the car 1,495 
 By how much of the car it is. Never by tuning a wall or a density: find the room, the wall, the material, or the size that is wrong. Details on each are further below.
 
 1. **Bare body: frame, floor, roof, and sides**: **-156 kg**. The whole system has 180 kg, and should have 296 to 377
-1. **Linings, carpets, and load floor**: **-24 kg**. The whole system has 38 kg, and should have 54 to 69
+1. **Linings, carpets, and load floor**: **-23 kg**. The whole system has 38 kg, and should have 54 to 69
 1. `cylinder-block`: **+9.2 kg**. 22 kg, about 13 with a usual wall. Drawn solid (engine-core). No published weight
 1. **Dashboard, console, and computers**: **-7.3 kg**. The whole system has 31 kg, and should have 34 to 43
 1. `front-lower-panel`: **-3.0 kg**. 2.8 kg, should be 5.8. Likely something inside isn't drawn, or its size
@@ -53,10 +53,10 @@ By how much of the car it is. Never by tuning a wall or a density: find the room
 1. `front-pipe`: **+2.0 kg**. 7.7 kg, should be 5.6. Likely its size, its material, or a room inside that we fill
 1. `roof-spoiler`: **-1.8 kg**. 1.1 kg, should be 3.0. Likely something inside isn't drawn, or its size
 1. `crankcase-lower`: **+1.7 kg**. 8.1 kg, should be 6.4. Likely drawn solid
-1. `front-side-pane`: **-1.4 kg**. 0.50 kg (each of 2), should be 1.2. Likely its wall, or sheets behind it that aren't drawn
 1. `tailgate-seal`: **+1.4 kg**. 2.5 kg, should be 1.1. Likely its size, its material, or a room inside that we fill
 1. `tailgate-strut`: **-1.3 kg**. 0.79 kg (each of 2), should be 1.4. Likely something inside isn't drawn, or its size
 1. `radiator-top-bar`: **-1.3 kg**. 0.38 kg, should be 1.7. Likely something inside isn't drawn, or its size
+1. `front-side-pane`: **-1.3 kg**. 0.58 kg (each of 2), should be 1.2. Likely its wall, or sheets behind it that aren't drawn
 1. `reduction-carrier`: **-1.3 kg**. 0.96 kg, should be 2.2. Likely something inside isn't drawn, or its size
 1. `front-beam-foot`: **-1.2 kg**. 0.54 kg (each of 2), should be 1.1. Likely something inside isn't drawn, or its size
 1. `wiper-link-frame`: **+1.2 kg**. 2.0 kg, about 0.77 with a usual wall. Drawn solid (spark-plug-area). No published weight
@@ -116,9 +116,9 @@ By assembly, as drawn and as our best guess, in kg:
 - `climate-bay`: 9.6, 12
 - `intake`: 7.8, 9.7
 - `outside-fittings`: 21, 23
-- `glass`: 40, 42
 - `load-floor`: 18, 17
-- `cabin-trim`: 11, 10
+- `glass`: 41, 42
+- `cabin-trim`: 12, 11
 - `climate-cabin`: 7.4, 8.3
 - `under-covers`: 4.8, 5.5
 - `tailgate`: 17, 16
@@ -197,9 +197,9 @@ By how much of the car it is. Shops may weigh the box too.
 - `front-ball-joint`: 0.87 kg, published 2.0 (toyotapartsdeal, 43330-19275). Each of 2. **-2.3 kg**
 - `rear-hub`: 2.1 kg, published 3.2 to 3.4 (febi blue-print nk febest). Each of 2. **-2.1 kg**
 - `roof-spoiler`: 1.1 kg, published 2.9 to 3.1 (toyotapartsdeal). All colors of 76085-47911. **-1.8 kg**
-- `front-side-pane`: 0.50 kg, published 1.2 (toyotapartsdeal, 62120-47040). Each of 2. **-1.4 kg**
 - `tailgate-strut`: 0.79 kg, published 1.4 (toyotapartsdeal, 68960-0W790). Each of 2. **-1.3 kg**
 - `radiator-top-bar`: 0.38 kg, published 1.7 (toyotapartsdeal). **-1.3 kg**
+- `front-side-pane`: 0.58 kg, published 1.2 (toyotapartsdeal, 62120-47040). Each of 2. **-1.3 kg**
 - `reduction-carrier`: 0.96 kg, published 2.2 (toyotapartsdeal, 35760-47040). **-1.3 kg**
 - `front-beam-foot`: 0.54 kg, published 1.1 (toyotapartsdeal, 57013-47030). Each of 2. **-1.2 kg**
 - `front-side-rail`: 0.52 kg, published 1.1 (toyotapartsdeal, 51108-12010). Each of 2. **-1.1 kg**

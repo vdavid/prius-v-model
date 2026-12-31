@@ -5308,7 +5308,7 @@
             "triangles": 21912,
             "why": "The curve toward the door and the handle look alike. The real cloth is darker in the shade"
           },
-          "missing": ["Its shape toward the sides, and the wells for the visors"],
+          "missing": ["Its shape toward the sides, and the wells for the visors. The joint on the windshield’s pillars is off one photo, ± 20 mm"],
           "removal": {
             "after": ["visor", "grip", "map-lamp", "room-lamp", "pillar-front", "pillar-center-upper", "quarter-rail", "headlining-clip", "inner-mirror-foot"],
             "out": [0, -0.3, -0.5],
@@ -5923,9 +5923,10 @@
           "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn once in the catalog"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "nodes": ["inner-mirror-foot"],
-          "place": {"basis": "unknown"},
+          "place": {"basis": "photo", "why": "Two fitted photos have it 5 mm beside the car’s middle, ± 15, and right below the glass"},
           "accuracy": "rough",
-          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
+          "look": {"grade": "plain", "by": "builder", "photo": "by-number/87810-0WW30/a-2.jpg", "triangles": 2252, "why": "Casting, tab with its plug, collar, and tube are there. The casting’s hollows and ribs are simpler"},
+          "missing": ["Its sizes: read off one photo of the loose part, scaled by the mirror’s width"]
         },
         {
           "id": "inner-mirror",
@@ -5936,7 +5937,12 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "87810-0WW30", "source": "catalog"},
           "catalog_groups": ["87810"],
-          "sizes": {"width": {"value": 276, "unit": "mm", "source": "cabin-photos", "basis": "fitted", "why": "Two photos agree within 3 mm. ± 8 for their scale"}},
+          "sizes": {
+            "width": {"value": 276, "unit": "mm", "source": "cabin-photos", "basis": "fitted", "why": "Two photos agree within 3 mm. ± 8 for their scale"},
+            "height": {"value": 88, "unit": "mm", "source": "cabin-photos", "basis": "fitted", "why": "With the chin, and 80 without. Off a photo that looks straight at it, scaled by the width"},
+            "glass": {"value": 260, "unit": "mm", "source": "cabin-photos", "basis": "fitted", "why": "Its glass is that wide and 62 mm high, by the same photo"},
+            "depth": {"value": 33, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "Between 25 and 40, by the catalog’s drawing. No photo shows it from the side"}
+          },
           "nodes": ["inner-mirror"],
           "place": {"basis": "neighbor", "to": "inner-mirror-foot"},
           "accuracy": "shaped",
@@ -5944,11 +5950,11 @@
             "grade": "good",
             "by": "builder",
             "photo": "cabin/lhd-4.jpg",
-            "without": {"sticker": "no photo from its rear"},
-            "triangles": 1639,
-            "why": "Same outline. It mirrors only gray surroundings"
+            "without": {"sticker": "its rear has raised letters and no sticker, by a photo of this very number"},
+            "triangles": 12064,
+            "why": "Outline, frame, glass, key, and both lamps lie on the photo, and rear and foot are off photos of this number. How deep it is isn’t known"
           },
-          "missing": ["Its depth"],
+          "missing": ["Its depth: no photo from the side"],
           "motion": [
             {
               "id": "inner-mirror-tilt",
@@ -5969,7 +5975,8 @@
           "nodes": ["windshield-camera"],
           "place": {"basis": "unknown"},
           "accuracy": "rough",
-          "missing": ["Its part number, and its shape: a photo of this car shows only that it’s there"],
+          "part_number": {"value": "86466-47040", "source": "catalog"},
+          "missing": ["Its shape: the black field on the glass and a photo of this car give how wide it is, ± 25. The real one has a notch for the mirror’s foot and a second small cover, 86466-47050"],
           "catalog_groups": ["86466D"]
         },
         {

@@ -2,6 +2,7 @@
 
 20 harnesses with 129 runs, 55 m in all, with their channels, connector holders, and grommets. The thick cable under the car is `floor-cable`. `blender/make.sh wiring`.
 
+- **Up the windshield's pillars, the lines are drawn by hand** (`BY_HAND` in `harness_ways.py`), between steel and cover: `room.py`'s grid finds no way there and goes through the cabin, where one sees it. It also works on what `node blender/room.mjs` last wrote, so run that first after a neighbor changed.
 - **`harness_ways.py` says where each run goes**, how thick it is, and which plug is at its end. A branch starts at a share of its trunk. After a change there, or in a neighbor:
 
       node blender/room.mjs --without wiring

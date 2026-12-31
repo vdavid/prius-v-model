@@ -23,11 +23,11 @@ from bay import part, toward  # noqa: E402
 from electrics import facing, shifted  # noqa: E402
 from hangs import hang  # noqa: E402
 from kit import Geo, begin, box, finish, lathe, node, rect, size, slab  # noqa: E402
-from harness_ways import WIRES  # noqa: E402
+from harness_ways import WIRES, by_hand  # noqa: E402
 
 V = Vector
 BLACK, GRAY, WHITE = 'plastic-black', 'plastic-gray', 'plastic-white'
-WAY = E.routes(os.path.join(HERE, 'routes.json'))
+WAY = {name: [V(p) for p in by_hand(name, line)] for name, line in E.routes(os.path.join(HERE, 'routes.json')).items()}
 size({name: [run.thick for run in runs] for name, runs in WIRES.items()}, 'guessed', 'how thick the bundles are: by eye from the drawings, beside their plugs')
 
 

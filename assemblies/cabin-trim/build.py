@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.join(FOLDER, '../../blender'))
 from kit import *  # noqa: E402, F403
 from seats import C  # noqa: E402
 from cabin import *  # noqa: E402, F403
-from cabin import more  # noqa: E402
+from cabin import hermite, more  # noqa: E402
 import airbags  # noqa: E402
 import shape  # noqa: E402
 import skin as sk  # noqa: E402
@@ -51,9 +51,9 @@ def edge(loop, axis, value, where):
 
 top_f = lambda z: edge(FRONT, 2, z, lambda p: p[1] > 1130 and p[2] > -150)
 top_r = lambda z: edge(REAR, 2, z, lambda p: p[1] > 1380)
-b_front = lambda y: edge(FRONT, 1, y, lambda p: p[2] < -60 and 372 < p[1] < 1400)
-b_rear = lambda y: edge(REAR, 1, y, lambda p: -240 < p[2] and 350 < p[1] < 1400)
-c_rear = lambda y: edge(REAR, 1, y, lambda p: p[2] < -900 and p[1] < 1400)
+b_front = lambda y: edge(FRONT, 1, y, lambda p: p[2] < -60 and 372 < p[1])
+b_rear = lambda y: edge(REAR, 1, y, lambda p: -240 < p[2] and 350 < p[1])
+c_rear = lambda y: edge(REAR, 1, y, lambda p: p[2] < -900)
 sill_f = lambda z: edge(FRONT, 2, z, lambda p: p[1] < 372)
 sill_r = lambda z: edge(REAR, 2, z, lambda p: p[1] < 372)
 roof_y = lambda z, x=0: float(shape.S['roof-low'](np.array([[abs(x), z]], float))[0][0][1])
@@ -72,18 +72,54 @@ def lining_edge(z):
     return a[0] - 5 + k * 34 - max(0, (-1500 - z)) * 0.06, a[1] - 3 - k * 12 - max(0, (-1500 - z)) * 0.07
 
 
-STATIONS = [520, 480, 440, 400, 300, 180, 60, -60, -200, -350, -500, -650, -800, -950, -1050, -1150, -1300, -1450, -1600, -1720, -1810]
+GLASS = shape.glass(shape.on('pillar-a', shape.glass), -14)[0]
+glass_edge = lambda z: np.array(edge(GLASS, 2, z, lambda p: True))
+UPPER = shape.on('windshield-upper', shape.glass, True)
+UPPER = UPPER[np.argsort(UPPER[:, 0])]
+# The windshield's upper edge: how far to the front, by how far from the middle.
+glass_top = lambda x: float(np.interp(abs(x), UPPER[:, 0], UPPER[:, 1]))
+ease = lambda t: (lambda c: c * c * (3 - 2 * c))(min(1.0, max(0.0, t)))
+# The roof's front beam hangs lowest in the middle.
+under_glass = lambda x, z: float(shape.glass(np.array([[abs(x), z]], float))[0][0][1]) - 21 - 15 * ease((400 - abs(x)) / 300)
+STATIONS = [640, 605, 570, 545, 520, 495, 470, 445, 420, 395, 365, 330, 300, 240, 180, 60, -60, -200, -350, -500, -650, -800, -950, -1050, -1150, -1300, -1450, -1600, -1720, -1810]
+
+
+def across(a, b, bulge):
+    a, b = np.array(a, float), np.array(b, float)
+    out = np.array([-1, -0.18 if a[1] > 1000 else 0, 0]) * bulge
+    return [a, a + (b - a) * 0.12 + out * 0.72, a + (b - a) * 0.34 + out, a + (b - a) * 0.66 + out, a + (b - a) * 0.88 + out * 0.72, b]
+
+
+def pillar_row(z, bulge=26):
+    """The windshield pillar's cover across, from the glass down to the door opening."""
+    return across(glass_edge(z) + [-14, -10, 0], top_f(z) + [-4, 0, 0], bulge)
 
 
 def lining_row(z):
+    """
+    Across the car, from the middle to the side edge. In front it rises to just below the windshield's edge, and at the sides it wraps down over
+    the top of the pillar's cover, as in the photos.
+    """
     ex, ey = lining_edge(z)
-    glass_side = z > 440
     mid = roof_y(min(z, 500)) - UNDER - (-max(0, z - 390) * 0.16) - (max(0, -1660 - z) * 0.10)
-    line = [(0, mid), (190, mid - 3), (360, mid - 12), (0.80 * ex + 0, mid - 30), (0.91 * ex, 0.45 * mid + 0.55 * ey + 6), (ex, ey)]
-    return [(s * x, y, z) for s in (1,) for x, y in line]
+    line = np.array([(0, mid), (190, mid - 3), (360, mid - 12), (0.80 * ex, mid - 30), (0.91 * ex, 0.45 * mid + 0.55 * ey + 6), (ex, ey)])
+    # Two more between the last ones, so that the front can be a corner.
+    t = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))])
+    line = np.vstack([line[:5], hermite(t, line, t[4] + (t[5] - t[4]) * np.array([1 / 3, 2 / 3])), line[5:]])
+    front = ease((z - 270) / 180)
+    if front:
+        row = pillar_row(z, 29)
+        a, b, c, d = row[:4]
+        top = lambda x: (x, line[2][1] - 11 + (under_glass(x, max(z, glass_top(x))) - line[2][1] + 11) * ease((z - glass_top(x) + 130) / 130))
+        new = np.array([line[0], line[1], line[2], top(490), np.array(top(a[0] - 26)) - [0, 5], b[:2] + [0, -5], (c[:2] + d[:2]) / 2, (ex, ey)])
+        line = line + (new - line) * front
+    for k in range(3):
+        x = line[k][0]
+        line[k][1] += (under_glass(x, max(z, glass_top(x))) - line[k][1]) * ease((z - glass_top(x) + 70) / 70)
+    return [(x, y, z) for x, y in line]
 
 
-LINING = Surf([(z, [(-x, y, q) for x, y, q in lining_row(z)[:0:-1]] + lining_row(z)) for z in STATIONS[::-1]], (0, -1, 0), 220)
+LINING = Surf([(z, [(-x, y, q) for x, y, q in lining_row(z)[:0:-1]] + lining_row(z)) for z in STATIONS[::-1]], (0, -1, 0), 220, wraps=True)
 
 
 def dense(l, step=22):
@@ -95,29 +131,43 @@ def on_lining(l, step=16):
     return [(z, LINING.find(z, x, 0)) for x, z in dense(l, step)]
 
 
+# Where the headlining ends on the pillar's cover, as (front, up), from the door to the glass.
+SEAM = size([(299, 1346), (325, 1341), (355, 1338), (390, 1336), (425, 1336), (460, 1339), (490, 1346), (510, 1357), (522, 1371)], 'measured', 'the seam between headlining and pillar cover: one fitted photo, met with our surfaces, ± 20')
 VISOR_Z, VISOR_X = (282, 430), (150, 515)
 
 
 def headlining():
     L = LINING.long
-    nose = lambda x: 492 - 46 * (abs(x) / 560) ** 2.2
     tail = lambda x: -1776 + 2 * (abs(x) / 540) ** 2
-    xs = np.linspace(-0.985, 0.985, 41)
-    outline = []
-    for z in np.linspace(tail(540), nose(560), 90):
-        outline.append((z, 3))
-    front_ = [(nose(k * 575), 3 + (L - 6) * (k / 1.97 + 0.5)) for k in xs]
-    outline += front_[1:-1]
-    for z in np.linspace(nose(560), tail(540), 90):
-        outline.append((z, L - 3))
-    outline += [(tail(k * 555), 3 + (L - 6) * (k / 1.97 + 0.5)) for k in xs[::-1]][1:-1]
+    # In front it ends just inside the windshield's edge. At the sides it goes around the corner of the view and down over the pillar's cover, to the
+    # door: read off cabin/uk-1-big.jpg through its fitted camera, ± 20.
+    seam = [(z, LINING.find(z, y, 1, (0.8, 1))) for z, y in SEAM]
+    # In the middle it makes way for the mirror's foot.
+    ahead = lambda x: -16 + 30 * ease((abs(x) - 50) / 110)
+    top = [(glass_top(x) + ahead(x), LINING.find(glass_top(x) + ahead(x), x, 0, (0.5, 1))) for x in np.linspace(0, 515, 24)]
+    # Between them a round corner.
+    (z0, v0), (z1, v1) = seam[-1], top[-1]
+    round_ = smooth_line([seam[-2], seam[-1], (z0 + 1, v0 + (v1 - v0) * 0.25), (z0 - 5, v0 + (v1 - v0) * 0.46), (z0 - 17, v0 + (v1 - v0) * 0.66), (z0 - 32, v0 + (v1 - v0) * 0.83), top[-1], top[-2]], 60)[0]
+    keep = [k for k in range(60) if v1 + 4 < round_[k][1] < v0 - 4]
+    top += [tuple(round_[k]) for k in keep[::-1][::4]]
+    half = [(z, L - 3) for z in np.linspace(tail(540), SEAM[0][0] - 8, 78)] + seam + top[::-1]
+    outline = [(z, L - v) for z, v in half] + [(z, v) for z, v in half[::-1]][1:]
+    outline = outline[::-1] + [(tail(k * 555), 3 + (L - 6) * (k / 1.97 + 0.5)) for k in np.linspace(-0.985, 0.985, 41)[::-1]][1:-1][::-1]
     wells = []
     for s, _ in HANDS:
         x0, x1 = VISOR_X
         wells.append((on_lining([(s * (x0 - 6), VISOR_Z[0] - 6), (s * (x1 + 8), VISOR_Z[0] - 10), (s * (x1 - 6), VISOR_Z[1] - 16), (s * (x0 - 6), VISOR_Z[1] + 6)]), 7, 9, 18))
-    holes = [on_lining([(-112, 372), (112, 372), (108, 196), (-108, 196)]), on_lining([(-52, -496), (52, -496), (52, -576), (-52, -576)]), on_lining([(-380, -1143), (-480, -1143), (-480, -1217), (-380, -1217)])]  # the last one for the middle belt's reel
-    geo = panel(Geo(), LINING, CLOTH, outline, wells, holes, 5, 4, uv=True, corner=14, grid=30, step=15, back='foam')
-    node('headlining', ROOT, C(0, 1500, -600), more.has(geo, 'weave'), out=[0, -0.35, 0])
+    holes = [on_lining([(-88, 366), (88, 366), (98, 352), (106, 300), (105, 204), (94, 194), (-94, 194), (-105, 204), (-106, 300), (-98, 352)]), on_lining([(-52, -496), (52, -496), (52, -576), (-52, -576)]), on_lining([(-380, -1143), (-480, -1143), (-480, -1217), (-380, -1217)])]  # the last one for the middle belt's reel
+    geo = panel(Geo(), LINING, CLOTH, outline, wells, holes, 5, 4, uv=True, corner=14, grid=30, step=9, back='foam')
+    # The dark joint between it and the pillars' covers, a thin line in the photos.
+    for flip in (lambda v: v, lambda v: L - v):
+        p, n, *_ = LINING(np.array([(z, flip(v)) for z, v in seam]))
+        tube(geo, 'foam', [C(*q) for q in p + n * 4.2 + [0, -0.4, 0]], 0.9, 12, 6)
+    # The plate around the slot that the middle belt comes out of. A light one shows in cabin/uk-13-big.jpg, its size is by eye.
+    at = LINING.spot(-1180, LINING.find(-1180, -430, 0), 0, up=(0, 0, 1))
+    more.body(geo, GRAY, at, rect(-60, 60, -46, 46, 12), -3, 23, 5)
+    prism(geo, BLACK, at, -36, 36, -9, 9, 21, 23.3, 1)
+    node('headlining', ROOT, C(0, 1500, -600), more.has(geo, 'weave', 'molding'), out=[0, -0.35, 0])
     pin = lathe(Geo(), GRAY, [(11, 0), (10.6, 1.5), (7, 3), (0.1, 3.4)], Matrix.Identity(4), 24)
     lathe(pin, GRAY, [(3, -16), (4.4, -10), (3, -3), (3, 0)], Matrix.Identity(4), 12)
     more.has(pin, 'clips')
@@ -128,8 +178,8 @@ def headlining():
     for name, z0, z1, half in (('front', -40, 270, 400), ('center', -540, -110, 420), ('rear', -1580, -620, 400)):
         rows = []
         for z in np.linspace(z0, z1, 12):
-            top = [C(x, roof_y(z, x) - 12, z) for x in np.linspace(-half, half, 15)]
-            low = [C(x, roof_y(z, x) - 12 - (4 + 5 * abs(math.sin(z / 40))), z) for x in np.linspace(half, -half, 15)]
+            top = [C(x, roof_y(z, x) - 10, z) for x in np.linspace(-half, half, 15)]
+            low = [C(x, roof_y(z, x) - 10 - (4 + 5 * abs(math.sin(z / 40))), z) for x in np.linspace(half, -half, 15)]
             rows.append(top + low)
         node(f'roof-pad-{name}', ROOT, C(0, 1540, (z0 + z1) / 2), more.has(loft(Geo(), 'foam', rows)), out=[0, -0.12, 0])
 
@@ -302,9 +352,7 @@ def strip_(stations, bulge, s):
     """A pillar's cover: at each station from one edge to the other, standing `bulge` mm into the cabin in the middle."""
     rows = []
     for k, (a, b) in enumerate(stations):
-        a, b = np.array(a, float), np.array(b, float)
-        out = np.array([-1, -0.18 if a[1] > 1000 else 0, 0]) * (bulge[k] if isinstance(bulge, (list, tuple)) else bulge)
-        pts = [a, a + (b - a) * 0.12 + out * 0.72, a + (b - a) * 0.34 + out, a + (b - a) * 0.66 + out, a + (b - a) * 0.88 + out * 0.72, b]
+        pts = across(a, b, bulge[k] if isinstance(bulge, (list, tuple)) else bulge)
         rows.append((k * 60, [(s * p[0], p[1], p[2]) for p in pts]))
     return Surf(rows, (-s, 0, 0), 120)
 
@@ -317,27 +365,42 @@ def whole(face, inset=2.0):
 
 
 def pillars():
-    glass_edge = lambda z: np.array(edge(GLASS, 2, z, lambda p: True))
     for s, side in HANDS:
         # The one beside the windshield, down to the dashboard. Its lower half goes above the small window, and a leg goes behind that.
-        up = lambda z: shape.ring((shape.level(shape.upper, z) + [0, -6])[None], -72)[0][0]
+        up = lambda z: shape.ring((shape.level(shape.upper, z) + [0, float(np.interp(z, (880, 985), (-13, -4)))])[None], -72)[0][0]
+        # Its upper end reaches up behind the headlining, which lies on it.
         st = []
-        for z in (505, 560, 610, 655):
-            st.append((glass_edge(z) + [-14, -10, 0], top_f(z) + [-4, 0, 0]))
-        for z in (735, 830, 910, 985, 1050):
-            st.append((glass_edge(z) + [-14, -10, 0], up(z)))
-        face = strip_(st, 20, s)
+        for z in (268, 299, 340, 390, 440, 490):
+            high = np.interp(z, *np.array(SEAM).T) + 26
+            v = np.linspace(LINING.find(z, high, 1, (0.8, 1)), LINING.long, 6)
+            p, n, *_ = LINING(np.stack([np.full(6, float(z)), v], 1))
+            # Beside the door it stands a bit off the steel.
+            st.append((z, p + n * 6.5 - np.outer(np.linspace(0, 1.6, 6), [1, 0, 0])))
+        for z in (535, 560, 610, 655, 735, 830, 910, 985, 1050):
+            st.append((z, np.array(pillar_row(z) if z < 700 else across(glass_edge(z) + [-14, -10, 0], up(z), float(np.interp(z, (735, 830, 910, 985, 1050), (25, 26, 29, 31, 28)))))))
+        face = Surf([(k * 45, [(s * p[0], p[1], p[2]) for p in row]) for k, (z, row) in enumerate(st)], (-s, 0, 0), 120)
         geo = panel(Geo(), face, GRAY, whole(face), (), (), 2.6, 3, uv=True, corner=8, clips=4, letters='>PP<', grid=20, step=11)
         node(f'pillar-front-{side}', ROOT, C(s * 640, 1200, 780), more.has(geo), out=[-s * 0.16, 0.02, -0.12])
         # A block between it and the steel gives way when a head hits the cover.
         geo = Geo()
-        more.body(geo, 'plastic-white', face.spot(110, face.long * 0.5, -4) @ Matrix.Rotation(math.pi, 4, 'Y'), rect(-34, 34, -8, 8, 3), 0, 9, 1)
+        more.body(geo, 'plastic-white', face.spot(425, face.long * 0.3, -4) @ Matrix.Rotation(math.pi, 4, 'Y'), rect(-34, 34, -8, 8, 3), 0, 9, 1)
         node(f'pillar-front-spacer-{side}', ROOT, C(s * 620, 1240, 700), more.has(geo, 'molding', 'ribs', 'shape'), out=[-s * 0.1, 0.02, -0.08])
+        # The leg between the door and the small window: flat beside the door, and turned out to the glass at the window's clear part. Its upper end
+        # lies behind the pillar's cover, where the real one is one piece with it.
         f = lambda y: edge(FRONT, 1, y, lambda p: p[2] > 640 and 900 < p[1] < 1180)
-        low = lambda z, y: shape.ring(shape.at(z, y)[None], -74)[0][0]
-        st = [(f(1165) + [-12, 0, 5], up(758)), (f(1120) + [-12, 0, 5], low(790, 1120)), (f(1086) + [-12, 0, 5], low(806, 1086))]
-        face = strip_(st, 13, s)
-        geo = panel(Geo(), face, GRAY, whole(face), (), (), 2.6, 3, uv=True, corner=6, clips=2, letters='>PP<', grid=14, step=9)
+        pane_x = lambda y, z: float(shape.ring(shape.at(z, y)[None], -13)[0][0][0])
+        st = []
+        for k, (y, end) in enumerate(((1203, 846), (1190, 848), (1174, 852), (1158, 858), (1140, 857), (1115, 858), (1090, 859), (1064, 861))):
+            a = f(min(y, 1165)) + [-7, 0, 27]
+            if y > 1165:
+                a = np.array([a[0] - 6, y, a[2]])
+            deep = pane_x(y, end) - (0 if y < 1150 else 8) if y < 1165 else a[0] + (14 if y < 1180 else 2)
+            z = a[2]
+            a[0] -= 1.5
+            row = [(a[0], y, z), (a[0] - 4, y, z + 9), (a[0] - 3, y, z + (end - z) * 0.4), (a[0] + (deep - a[0]) * 0.12, y, z + (end - z) * 0.68), (a[0] + (deep - a[0]) * 0.45, y, z + (end - z) * 0.88), (deep, y, end)]
+            st.append((k * 40, [(s * p[0], p[1], p[2]) for p in row]))
+        face = Surf(st, (-s, 0, -0.2), 120)
+        geo = panel(Geo(), face, GRAY, whole(face), (), (), 2.2, 1.5, uv=True, corner=4, letters='>PP<', grid=14, step=8)
         node(f'pillar-front-leg-{side}', ROOT, C(s * 670, 1080, 780), more.has(geo), out=[-s * 0.16, 0.02, -0.12])
         # Below the small window: a ledge down to the dashboard's end.
         st = []
@@ -348,11 +411,13 @@ def pillars():
         geo = panel(Geo(), face, GRAIN, whole(face), (), (), 2.4, 2.5, uv=True, corner=6, clips=2, letters='>PP<', grid=14, step=9)
         node(f'pillar-front-ledge-{side}', ROOT, C(s * 680, 1030, 980), more.has(geo), out=[-s * 0.12, 0.1, -0.05])
         # Between the doors: the upper half with the belt's slot, and the lower one over the belt's reel.
-        st = [(b_front(y) + [-9, 0, 0], b_rear(y) + [-9, 0, 0]) for y in (1385, 1300, 1210, 1120, 1030)]
-        face = strip_(st, [10, 15, 18, 19, 18], s)
+        # Its upper end goes up behind the headlining's edge, which hides it.
+        st = [(b_front(y) + [by, 0, 0], b_rear(y) + [by, 0, 0]) for y, by in ((1436, 1), (1412, -5), (1385, -9), (1300, -9), (1210, -9), (1120, -9), (1030, -9))]
+        st[0] = tuple(p + [0, 9, 0] for p in st[0])
+        face = strip_(st, [2, 7, 10, 15, 18, 19, 18], s)
         L = face.long
-        slot = dense([(96, L * 0.56), (190, L * 0.56), (190, L * 0.76), (96, L * 0.76)], 16)
-        geo = panel(Geo(), face, GRAY, whole(face), [(slot, 4, 4, 6)], [dense([(104, L * 0.60), (182, L * 0.60), (182, L * 0.71), (104, L * 0.71)], 12)], 2.6, 3, uv=True, corner=6, clips=4, letters='>PP<', grid=14, step=9)
+        slot = dense([(216, L * 0.56), (310, L * 0.56), (310, L * 0.76), (216, L * 0.76)], 16)
+        geo = panel(Geo(), face, GRAY, whole(face), [(slot, 4, 4, 6)], [dense([(224, L * 0.60), (302, L * 0.60), (302, L * 0.71), (224, L * 0.71)], 12)], 2.6, 3, uv=True, corner=6, clips=4, letters='>PP<', grid=14, step=9)
         node(f'pillar-center-upper-{side}', ROOT, C(s * 620, 1200, -160), more.has(geo), out=[-s * 0.2, 0.05, 0])
         ys = (1022, 940, 850, 740, 620, 520, 440, 380)
         st = [(b_front(y) + [-9, 0, 0], b_rear(y) + [-9, 0, 0 if y > 560 else -24]) for y in ys]
@@ -360,9 +425,6 @@ def pillars():
         L = face.long
         geo = panel(Geo(), face, GRAIN, whole(face), [(dense([(70, L * 0.2), (190, L * 0.2), (190, L * 0.8), (70, L * 0.8)], 16), 3, 8, 12)], (), 2.8, 3, uv=True, corner=8, clips=6, letters='>PP<', grid=16, step=10)
         node(f'pillar-center-lower-{side}', ROOT, C(s * 720, 700, -150), more.has(geo), out=[-s * 0.2, 0, 0])
-
-
-GLASS = shape.glass(shape.on('pillar-a', shape.glass), -14)[0]
 
 
 class Side:
@@ -374,7 +436,9 @@ class Side:
     def __call__(self, uv):
         p, n, a, b = shape.ring(np.asarray(uv, float).reshape(-1, 2))
         m = np.array([self.s, 1, 1])
-        return p * m, n * m, a * m, b * m
+        # Beside the headlining it leans in, so that its upper edge lies behind that.
+        lean = np.clip(p[:, 1] - 1345, 0, None) * np.clip((p[:, 2] + 1330) / 120, 0, 1) * 0.2
+        return (p - np.stack([lean, 0 * lean, 0 * lean], 1)) * m, n * m, a * m, b * m
 
     spot = Surf.spot
 
@@ -384,18 +448,41 @@ def quarter():
     at = lambda z, y: tuple(shape.at(z, y))
     for s, side in HANDS:
         face = Side(s)
-        c = lambda y: c_rear(y)[2]
-        # It ends in front of the channel that the tailgate's gas strut stands in.
-        outline = [at(c(y) - 14, y) for y in (1104, 1150, 1200, 1250, 1300, 1350)] + [at(-1110, 1392), at(-1180, 1408), at(-1400, 1412), at(-1600, 1408), at(-1700, 1395), at(-1702, 1310), at(-1722, 1240), at(-1780, 1180), at(-1822, 1140), at(-1868, 1104), at(-1800, 1104), at(-1500, 1104)]
-        hole = [tuple(p) for p in shape.pane('quarter')]
-        around = [tuple(p) for p in sk.moved(shape.ring, np.array(hole), -14)]
-        geo = panel(Geo(), face, GRAY, outline, [(around, 22, 14, 12)], [hole], 2.8, 4, uv=True, corner=16, sunk=-74, clips=9, letters='>PP<', grid=24, step=12)
+        # A height on this trim, as one on the painted skin outside of it, which lies up to 30 mm higher.
+        def within(z, y):
+            v = y
+            for _ in range(6):
+                p, n, *_ = shape.ring(shape.at(z, v)[None])
+                v += y - (p - n * 77)[0][1]
+            return tuple(shape.at(z, v))
+
+        # It covers the black print around the window but for its inner 6 mm, and turns out to the glass there. At the top it's open: a U, whose ends
+        # go up behind the headlining and the rail.
+        pane = sk.even(sk.rounded(np.array(shape.pane('quarter')), 25), 14, True)
+        hole = sk.moved(shape.ring, pane, 52)
+        around = [tuple(p) for p in sk.moved(shape.ring, pane, 30)]
+        spots = shape.ring(hole)[0]
+        front = int(np.argmax(np.where(spots[:, 2] > -1200, hole[:, 1], -1e9)))
+        hole, spots = np.roll(hole, -front, 0), np.roll(spots, -front, 0)
+        if spots[4][2] < spots[0][2] - 40:
+            hole, spots = np.roll(hole[::-1], 1, 0), np.roll(spots[::-1], 1, 0)
+        top = within(-1100, 1428)[1]
+        go = [k for k in range(len(hole)) if hole[k, 1] < top]
+        stop = next((k for k in range(go[0] + 25, len(hole)) if hole[k, 1] > 1411), go[-1])
+        inner = [tuple(p) for p in hole[go[0]: stop]]
+        z_ = spots[stop - 1][2]
+        # It ends in front of the channel that the tailgate's gas strut stands in, and beside the rear door just behind its seal.
+        door = [(y, c_rear(y)[2] - (14 if y < 1200 else 14 + 7 * ease((y - 1200) / 150))) for y in (1104, 1150, 1200, 1250, 1300, 1340, 1375, 1402, 1424)]
+        outline = [within(z, y) if y > 1200 else at(z, y) for y, z in door] + inner + [at(z_, 1424), at((z_ - 1700) / 2, 1418), at(-1700, 1405), at(-1702, 1310), at(-1722, 1240), at(-1780, 1180), at(-1822, 1140), at(-1868, 1104), at(-1800, 1104), at(-1500, 1104)]
+        geo = panel(Geo(), face, GRAY, outline, [(around, 28, 18, 12)], (), 2.8, 4, uv=True, corner=10, sunk=-74, letters='>PP<', grid=24, step=12)
+        for q in (at(-1300, 1118), at(-1560, 1118), at(-1790, 1122), within(-1092, 1290), within(-1070, 1370), at(-1712, 1290)):
+            more.clip(geo, 'plastic-black', face.spot(*q, -79) @ Matrix.Rotation(math.pi, 4, 'Y') @ Matrix.Rotation(math.pi / 2, 4, 'X') @ Matrix.Translation((0, 5, 0)), long=11)
         node(f'quarter-trim-{side}', ROOT, C(s * 650, 1250, -1500), more.has(geo), out=[-s * 0.2, 0, 0])
         rows = []
-        for z in (-1085, -1200, -1350, -1500, -1640, -1712):
+        for z in (-1085, -1200, -1350, -1500, -1640, -1696):
             ex, ey = lining_edge(z)
             q = shape.ring(shape.at(z, 1416)[None], -78)[0][0]
-            a, b = np.array([ex - 2, ey + 2, z]), np.array([q[0], q[1] if q[1] < ey - 6 else ey - 14, z])
+            a, b = np.array([ex + (15 if z > -1300 else 11), ey + 16, z]), np.array([q[0], q[1] if q[1] < ey - 6 else ey - 14, z])
             rows.append((z, [(s * p[0], p[1], p[2]) for p in (a, a + (b - a) * 0.4 + [-7, -6, 0], b)]))
         face = Surf(rows[::-1], (-s, -0.6, 0), 60)
         geo = panel(Geo(), face, GRAY, whole(face), (), (), 2.4, 2, uv=True, corner=4, clips=4, letters='>PP<', grid=16, step=10)
@@ -488,9 +575,9 @@ def curtain_airbags():
     """Folded above the doors, behind the lining's edge, with the gas generator in the rear."""
     for s, side in HANDS:
         line = []
-        for z in (600, 480, 350, 200, 50, -100, -300, -550, -800, -1000, -1200):
+        for z in (470, 410, 350, 200, 50, -100, -300, -550, -800, -1000, -1200):
             ex, ey = lining_edge(min(z, 520))
-            line.append(C(s * (ex + (-6 if z < 520 else 8)), ey + 33 - (max(0, z - 520) * 0.45), z))
+            line.append(C(s * (ex + -6), ey + 33 - (max(0, z - 520) * 0.45), z))
         # The bag, rolled up and held by tape. 2 m² of coated cloth weigh 0.5 kg, and fill a roll of this size to two thirds.
         bag = more.taped(Geo(), line, 21, 'tape-cloth', 0.05)
         geo = Geo()
@@ -511,45 +598,121 @@ def curtain_airbags():
         node(f'curtain-airbag-inflator-{side}', f'curtain-airbag-{side}', a.lerp(b, 0.5), gas)
 
 
-def mirror():
-    size((-10, 1350, 510, 280, 90), 'measured', 'the mirror: middle and size, seen in two photos, ± 13, 16, 45. They say 486 to the front, where the headlining is')
-    # Its foot on the glass, with the camera's housing beside it.
+# The mirror's front as (right, up) from its middle, off cabin/uk-4-big.jpg, which looks straight at it, and by-number/87810-0WW30: right half only.
+MIRROR = size([(0, 41), (60, 39.5), (100, 37), (114.5, 35), (126, 28.5), (133, 18), (137.5, -2), (137, -16), (133, -28), (124, -35), (112, -38), (74, -39.5), (40, -40.5), (33, -43.5), (26, -46.8), (13, -47.3), (0, -47.3)], 'measured', 'the inner mirror’s outline: scaled by its width of 276, ± 2')
+MIRROR_GLASS = size([(0, 31.8), (60, 30.5), (108, 27.8), (120, 25.6), (126, 20.5), (129, 10), (130, -4), (129, -18), (126, -26), (119, -29.6), (100, -30), (50, -30), (0, -30)], 'measured', 'its glass: 260 wide, 62 high, ± 2')
+MIRROR_DEEP = size(33, 'guessed', 'the inner mirror from glass to back: 25 to 40, by the drawing. No photo from the side')
+
+
+def half_round(points, n):
+    """A soft closed line through half an outline, from its top over the right to its foot, and its mirror picture."""
+    half, _ = smooth_line(points, n)
+    return np.vstack([half, half[-2:0:-1] * [-1, 1]])[::-1]
+
+
+def toward_line(loop, middle, points):
+    """Where the ways from `middle` through `points` cross a closed line around it."""
+    out = []
+    for p in points:
+        way = (p - middle) / np.linalg.norm(p - middle)
+        a, b = loop - middle, np.roll(loop, -1, 0) - middle
+        side = a[:, 0] * way[1] - a[:, 1] * way[0], b[:, 0] * way[1] - b[:, 1] * way[0]
+        for k in np.flatnonzero(side[0] * side[1] <= 0):
+            t = side[0][k] / (side[0][k] - side[1][k]) if side[0][k] != side[1][k] else 0
+            q = a[k] + (b[k] - a[k]) * t
+            if q @ way > 0:
+                out.append(middle + q)
+                break
+    return np.array(out)
+
+
+def camera_cover():
+    """The cover of the camera behind the windshield. Its left edge and its nose follow the black field on the glass, off two photos of this car."""
     y = lambda z, x=0: float(shape.glass(np.array([[abs(x), z]], float))[0][0][1]) - 12.5
     geo = Geo()
     # Hollow and open to the glass: the camera (assemblies/sensors) and its bracket are inside.
     rows, inner = [], []
-    for z, w, h in ((742, 40, 6), (730, 60, 44), (690, 64, 68), (640, 64, 70), (612, 60, 62), (606, 54, 52)):
-        t = y(z)
-        u, d = max(w - 3, 5), max(h - 3, 2)
-        inner.append([C(x, yy, min(738, max(610, z))) for x, yy in ((-u, t), (u, t), (u * 0.94, t - d * 0.7), (u * 0.6, t - d), (-u * 0.6, t - d), (-u * 0.94, t - d * 0.7))])
-        rows.append([C(x, yy, z) for x, yy in ((-w, t), (w, t), (w * 0.94, t - h * 0.7), (w * 0.6, t - h), (-w * 0.6, t - h), (-w * 0.94, t - h * 0.7))])
-    loft(geo, BLACK, rows)
+    for z, left, right, h in ((742, 40, -44, 6), (730, 56, -66, 44), (690, 62, -100, 68), (650, 62, -112, 70), (628, 60, -112, 62), (622, 54, -106, 52)):
+        mid, w = (left + right) / 2, (left - right) / 2
+        u, d = w - 3, max(h - 3, 2)
+        # The mirror's foot goes in above its rear end. The real one has a notch there.
+        low = 30 * ease((672 - z) / 26)
+        inner.append([C(mid + x, yy, min(738, max(625, z))) for x, yy in ((-u, y(z, mid - u) - low), (u, y(z, mid + u) - low), (u * 0.95, y(z) - d * 0.7), (u * 0.7, y(z) - d), (-u * 0.7, y(z) - d), (-u * 0.95, y(z) - d * 0.7))])
+        rows.append([C(mid + x, yy, z) for x, yy in ((-w, y(z, mid - w) - low), (w, y(z, mid + w) - low), (w * 0.95, y(z) - h * 0.7), (w * 0.7, y(z) - h), (-w * 0.7, y(z) - h), (-w * 0.95, y(z) - h * 0.7))])
+    loft(geo, GRAIN, rows)
     geo.put(more.within(loft(Geo(), BLACK, inner)), Matrix())
     lathe(geo, GLOSS, [(9, -2), (9, 1), (7, 2.5), (0.1, 2.5)], more.facing(C(0, y(724) - 36, 727), C(0, 0.1, 1)), 24)
-    more.plug(geo, C(20, y(606) - 24, 603), C(0, 0.4, -1), C(0, 1, 0), 18, 9, 14, 'plastic-white', 10)
-    more.raised(geo, BLACK, more.facing(C(0, y(650) - 70, 650), C(0, -1, -0.1)), '>PC<', 6)
+    more.raised(geo, BLACK, more.facing(C(-20, y(650) - 70, 650), C(0, -1, -0.1)), '>PC<', 6)
     node('windshield-camera', ROOT, C(0, y(660), 660), more.has(geo, 'molding'), out=[0, -0.05, -0.2])
-    ball = C(-10, 1368, 540)
+
+
+def mirror():
+    """
+    87810-0WW30: a zinc foot on the glass with its plug on a tab, a ball in a collar, a short tube, and a second ball deep in the housing's back.
+    Behind the glass the housing is a bowl with round edges, and in front a rounded frame that widens to a chin with the key and two lamps.
+    """
+    camera_cover()
+    middle = size((-10, 1345, 508), 'measured', 'the mirror’s middle, ± 13, 16, and 45: two fitted photos say 1342 up and 460 to the front, and the older reading 1350 and 486')
+    face = more.facing(C(*middle), C(0.16, -0.04, -1), C(-1, 0, 0))
+    out, glass = half_round(MIRROR, 90), half_round(MIRROR_GLASS, 90)
+    socket = np.array([0, 7.0])
+    lip = toward_line(glass, np.zeros(2), out)
+    # Both ends of the housing are rounder than its long sides.
+    inset = lambda by: np.array([[p.x, p.y] for p in more.grown([Vector(p) for p in out], -by)]) if by else out
+    circle_ = lambda r: socket + (out - socket) / np.linalg.norm(out - socket, axis=1)[:, None] * r
+    ring = lambda points, z: [face @ Vector((p[0], p[1], z)) for p in points]
+    D = MIRROR_DEEP
+    rows = [ring(circle_(r), z) for r, z in ((3, -9), (12, -9.5), (19, -14), (22.5, -22), (23.5, -D + 1.2), (24.6, -D))]
+    back = inset(13)
+    rows += [ring(circle_(24.6) + (back - circle_(24.6)) * t, -D + 0.2 * t) for t in (0.35, 0.7, 1.0)]
+    rows += [ring(inset(by), -z) for by, z in ((9, D - 1.2), (5.5, D - 3.4), (2.6, D - 7), (0.8, D - 12.5), (0.2, D - 19), (0, 10), (0, 8.2), (0.7, 7.9), (0.7, 7.3), (0, 7), (0, 3))]
+    rows += [ring(out + (lip - out) * t, z) for t, z in ((0.06, -1), (0.2, 0.6), (0.42, 1.5), (0.68, 1.3), (0.9, 0.3), (0.98, -1.2), (1.0, -3))]
     geo = Geo()
-    foot = C(-62, y(622, 62) + 2, 622)
-    lathe(geo, 'plastic-black', [(17, -9), (17, -2), (13, 0), (0.1, 0)], more.facing(foot, C(0, 0.9, 0.5)), 24)
-    path = more.along([foot, foot + C(6, -22, -10), ball + C(-14, 16, 14), ball], 5)
-    loft(geo, BLACK, [[p + a * 9 * math.cos(t) + b * 6.5 * math.sin(t) for t in np.linspace(0, 2 * math.pi, 14, endpoint=False)] for p, a, b, *_ in path])
-    lathe(geo, 'steel-bare', [(0.1, -9), (6, -6.5), (9, 0), (6, 6.5), (0.1, 9)], more.facing(ball, C(0, 0, -1)), 20)
-    node('inner-mirror-foot', ROOT, foot, more.has(geo, 'molding'), out=[0, -0.1, -0.24])
-    # The head, turned a little to the driver. It tilts on the ball.
+    loft(geo, GRAIN, rows, (True, False))
+    slab(geo, 'chrome', [Vector(p) for p in more.grown([Vector(p) for p in glass], 0.4)], 3, face @ Matrix.Translation((0, 0, -4.4)), bevel=0.2)
+    # The chin: the key that turns the dimming on and off, the lamp that says so, and the eye for light from behind.
+    prism(geo, BLACK, face, -8.5, 8.5, -44.4, -39.8, -1, 2.6, 0.7)
+    text(geo, face @ Matrix.Translation((0, -42.1, 2.6)), 'AUTO', 2.6)
+    for x, mat in ((-18, 'label-yellow'), (18, 'lamp-frosted')):
+        prism(geo, GLOSS, face, x - 3.2, x + 3.2, -44.6, -39.6, -1, 1.5, 0.5)
+        prism(geo, mat, face, x - 2.3, x + 2.3, -43.8, -40.4, 0, 1.9, 0.4)
+    # In its back, the eye for the light ahead, toward the car's left.
+    behind = face @ Matrix.Translation((-80, -7, -D)) @ Matrix.Rotation(math.pi, 4, 'Y')
+    prism(geo, GLOSS, behind, -7, 7, -7, 7, -2, 0.6, 1)
+    prism(geo, 'lamp-frosted', behind, -4.6, 4.6, -4.6, 4.6, -1, 1, 0.6)
+    more.raised(geo, GRAIN, face @ Matrix.Translation((62, 4, -D)) @ Matrix.Rotation(math.pi, 4, 'Y'), '87810-0WW30', 3.4, 0.3)
+    ball = face @ Vector((*socket, -19))
     node('inner-mirror', ROOT, ball, out=[0, -0.1, -0.32])
-    face = more.facing(C(-10, 1350, 510), C(0.16, -0.04, -1), C(-1, 0, 0))
-    out = [(-138, -8), (-134, 30), (-118, 39), (0, 46), (118, 39), (134, 30), (138, -8), (128, -33), (110, -39), (52, -42), (30, -48), (-30, -48), (-52, -42), (-110, -39), (-128, -33)]
-    line, _ = smooth_line([*out, out[0]], 70)
-    line = [Vector((p[0], p[1])) for p in line[:-1]]
-    geo = Geo()
-    ring = lambda k, z: [face @ Vector((p.x * k, p.y * (1 - (1 - k) * 1.6), -z)) for p in line]
-    loft(geo, BLACK, [ring(0.5, 30), ring(0.86, 26), ring(0.97, 12), ring(1.0, -2), ring(1.0, -7), ring(0.985, -9), ring(0.95, -9), ring(0.945, -7.5)][::-1][::1], (False, True))
-    glass = [Vector((p.x * 0.95, p.y * (1 - 0.05 * 1.6))) for p in line]
-    slab(geo, 'chrome', glass, 1.2, face @ Matrix.Translation((0, 0, 6.2)), bevel=0.2)
-    lathe(geo, 'label-yellow', [(2.4, 0), (2.4, 0.6), (0.1, 0.6)], face @ Matrix.Translation((16, -43, 9)), 12)
     node('look-inner-mirror', 'inner-mirror', ball, more.has(geo, 'molding'))
+
+    # The foot, flat on the glass.
+    spot_ = shape.glass(np.array([[5.0, 641.0]]))
+    n = C(*(spot_[1][0] * [0, 1, 1])).normalized()
+    top = C(-10, spot_[0][0][1] - 11, 641)
+    here = more.facing(top, -n, C(-1, 0, 0))
+    # The collar hangs at its rear end.
+    rear = 1 if (here.to_3x3() @ Vector((0, 1, 0))).dot(C(0, 0, -1)) > 0 else -1
+    here = here @ Matrix.Rotation(0 if rear > 0 else math.pi, 4, 'Z')
+    # The tab with the plug is on the car's right.
+    side = 1 if (here.to_3x3() @ Vector((1, 0, 0))).dot(C(-1, 0, 0)) > 0 else -1
+    geo = Geo()
+    more.body(geo, 'aluminum-cast', here, [(-17, -25), (17, -25), (20, -6), (20, 18), (12, 26), (-12, 26), (-20, 18), (-20, -6)], 0, 8, 1.2)
+    for x in (-9, 9):
+        prism(geo, 'aluminum-cast', here, x - 2.2, x + 2.2, -20, 20, 7, 12, 0.8)
+    prism(geo, 'aluminum-cast', here, *sorted((side * 16, side * 56)), -14, 2, 1, 4.5, 0.8)
+    prism(geo, BLACK, here, *sorted((side * 38, side * 56)), -8, 8, 3, 15, 0.8)
+    upper = here @ Vector((0, 19, 32))
+    way = (ball - upper).normalized()
+    cup = more.facing(upper, way)
+    lathe(geo, BLACK, [(13, -12), (16, -9), (19, -5), (21.5, -4), (22, 0), (21.5, 6), (19, 9.5), (15.5, 9.5), (14.5, 5), (12.5, 2)], cup, 40)
+    for k in range(4):
+        t = math.pi / 4 + k * math.pi / 2
+        prism(geo, BLACK, cup @ Matrix.Rotation(t, 4, 'Z'), 13, 20, -3.5, 3.5, -14, -5, 0.8)
+    far = (ball - upper).length
+    lathe(geo, 'plastic-black-gloss', [(0.1, -11), (6, -9.4), (10, -5), (11.2, 0), (10.6, 5), (9.6, 9), (9.2, 14), (9.2, far - 16), (8.2, far - 11), (7, far - 8), (9.6, far - 4.5), (10.6, far), (9, far + 5.5), (5, far + 9), (0.1, far + 10)], cup, 32)
+    wire = [here @ Vector((side * 40, 6, 11)), here @ Vector((side * 32, 13, 15)), here @ Vector((side * 23, 16, 18)), upper + way * 5 + C(-18, 0, 0)]
+    tube(geo, 'rubber', wire, 2.2, 5, 8)
+    node('inner-mirror-foot', ROOT, top, more.has(geo, 'molding'), out=[0, -0.1, -0.24])
 
 
 def build():

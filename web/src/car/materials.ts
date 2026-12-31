@@ -7,6 +7,7 @@ import {
 	type Material,
 	type WebGLProgramParametersWithUniforms
 } from 'three';
+import { nap, NAPS } from './nap';
 
 /** Materials that mirror, so their shapes are always the near ones, with finer normals. */
 export const GLOSSY = new Set(['paint-car', 'glass-clear', 'glass-tinted']);
@@ -16,6 +17,7 @@ export const GLOSSY = new Set(['paint-car', 'glass-clear', 'glass-tinted']);
  * black, so that's the only way to show which part is meant.
  */
 function lightable<T extends Material>(material: T): T {
+	const cloth = NAPS[material.name];
 	material.onBeforeCompile = (shader: WebGLProgramParametersWithUniforms) => {
 		shader.fragmentShader = shader.fragmentShader
 			.replace(
@@ -26,8 +28,9 @@ function lightable<T extends Material>(material: T): T {
 				'#include <emissivemap_fragment>',
 				'#include <emissivemap_fragment>\n#ifdef USE_COLOR_ALPHA\ntotalEmissiveRadiance += max(vColor.rgb - 1.0, vec3(0.0));\n#endif'
 			);
+		if (cloth) nap(shader, cloth);
 	};
-	material.customProgramCacheKey = () => 'lightable';
+	material.customProgramCacheKey = () => (cloth ? `lightable ${material.name}` : 'lightable');
 	return material;
 }
 

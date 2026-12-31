@@ -14,6 +14,7 @@
 		"weave": { "use": "normal", "tile": 0.012, "note": "cloth: threads 1 mm apart" },
 		"leather": { "use": "normal", "tile": 0.022, "note": "embossed seat covers: soft pebbles about 1 mm wide" },
 		"pile": { "use": "normal", "tile": 0.018, "note": "needled carpet: short tufts" },
+		"nap": { "use": "normal", "tile": 0.03, "note": "napped cloth: soft hairs of 1 to 2.5 mm that lie every which way" },
 		"webbing": { "use": "normal", "tile": 0.012, "note": "a belt's slanted ribs, 1.5 mm apart" }
 	},
 	"materials": {
@@ -213,6 +214,11 @@
 			"light": { "color": [0.012, 0.016, 0.015], "opacity": 0.8 },
 			"sure": { "color": "guessed", "surface": "published" }, "source": "pb: soda-lime glass. How dark: guessed"
 		},
+		"glass-dots": {
+			"for": "the fine black dots printed on the windshield beside the inner mirror, as the gray veil that they are from the seat",
+			"color": [0.012, 0.013, 0.014], "metalness": 0, "roughness": 0.6, "opacity": 0.42, "twoSided": true,
+			"sure": { "color": "photos", "surface": "guessed" }, "source": "cabin/uk-4-big.jpg: dots cover some two fifths, by eye"
+		},
 		"lamp-clear": {
 			"for": "headlamp and fog lamp covers",
 			"color": [0.98, 0.98, 0.98], "metalness": 0, "roughness": 0.02, "ior": 1.585, "transmission": 1, "twoSided": true,
@@ -239,7 +245,7 @@
 		"wire-brown": { "for": "thin wires", "color": [0.195, 0.082, 0.037], "metalness": 0, "roughness": 0.45, "sure": { "color": "photos", "surface": "guessed" }, "source": "battery-photos" },
 		"plastic-black-gloss": {"for": "polished black plastic: the frame of the radio and the climate panel, dark display covers", "color": [0.004, 0.004, 0.0045], "metalness": 0, "roughness": 0.07, "sure": {"color": "photos", "surface": "guessed"}, "source": "cabin-photos: Toyota UK's cabin, by eye"},
 		"plastic-trim-gray": {"for": "light gray molded trim: upper pillars, sun visors' clips, grab handles, lamps in the roof", "color": [0.44, 0.43, 0.405], "metalness": 0, "roughness": 0.62, "texture": "grain", "textureStrength": 0.5, "twoSided": true, "sure": {"color": "photos", "surface": "guessed"}, "source": "cabin-photos, by eye"},
-		"fabric-gray": {"for": "the light gray cloth of the headlining and the sun visors", "color": [0.5, 0.485, 0.455], "metalness": 0, "roughness": 0.96, "texture": "pile", "textureStrength": 0.45, "twoSided": true, "sure": {"color": "photos", "surface": "guessed"}, "source": "cabin-photos, by eye"},
+		"fabric-gray": {"for": "the light gray napped cloth of the headlining and the sun visors: soft and without any gloss", "color": [0.5, 0.485, 0.455], "metalness": 0, "roughness": 1, "sheen": [0.24, 0.232, 0.215], "sheenRoughness": 0.55, "texture": "nap", "textureStrength": 0.8, "twoSided": true, "sure": {"color": "photos", "surface": "photos"}, "source": "cabin-photos: cabin/uk-1-big.jpg shows a third to two thirds more fine grain on headlining and visor than on the pillar's cover, which is smooth plastic. Soft short hairs, by the owner, who touches it. How long they are: guessed"},
 		"plastic-soft-black": {"for": "the dashboard's soft skin, and its lids: dark gray, dull, with a fine grain", "color": [0.032, 0.032, 0.034], "metalness": 0, "roughness": 0.66, "texture": "grain", "textureStrength": 0.7, "twoSided": true, "sure": {"color": "photos", "surface": "guessed"}, "source": "cabin-photos: Toyota UK's cabin, by eye"},
 		"plastic-silver": {"for": "satin silver paint on trim in the cabin: switch panel, steering wheel, console", "color": [0.43, 0.435, 0.44], "metalness": 0.55, "roughness": 0.42, "sure": {"color": "photos", "surface": "guessed"}, "source": "cabin-photos: Toyota UK's cabin, by eye"},
 		"leather-black": { "for": "the synthetic leather of seats, headrests, and armrests", "color": [0.03, 0.03, 0.0315], "metalness": 0, "roughness": 0.44, "texture": "leather", "textureStrength": 0.55, "twoSided": true, "light": { "roughness": 0.52 }, "sure": { "color": "photos", "surface": "guessed" }, "source": "seat-photos: Toyota UK's black seats, by eye, and this car's in the ad, where it's lighter than the plastic beside it. The brochure calls this car's dark gray" },

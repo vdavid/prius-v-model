@@ -32,6 +32,14 @@ with open(os.path.join(FOLDER, 'rear-print.json')) as file:
 CAMERA = size({'field': [[-121, 548], [-121, 660], [-115, 682], [-101, 688], [-76, 696], [-60, 716], [-24, 728], [33, 726], [40, 712], [31, 660], [31, 548]], 'window': [[-28, 668], [-4, 668], [16, 714], [-46, 714]]}, 'measured', 'the windshield’s black field around the camera, and the clear window in it: ± 15, where the rays of two photos of this car meet. How far up it goes isn’t seen')
 
 
+# The windshield's clear part, left half, from the camera's field at the top around both corners to the middle below.
+CLEAR = size([[50, 612], [90, 592], [142, 573], [189, 558], [224, 548], [305, 529], [374, 515], [428, 506], [470, 504], [510, 506], [550, 513], [574, 525], [588, 543], [598, 573], [611, 640], [626, 723], [640, 813], [649, 907], [656, 1012], [657, 1070], [656, 1106], [649, 1137], [634, 1154], [605, 1160], [560, 1168], [400, 1204], [200, 1229], [0, 1238]], 'measured', 'the inner edge of the windshield’s black print: body/press-front.jpg through its fitted camera, ± 6 at the sides and corners, ± 25 below, where hood and wipers are in the way. A photo from inside agrees within 5')
+# Beside the camera's field, below the band: fine dots against glare, seen from inside in two cars, this one among them.
+DOTS = size([[46, 606], [90, 586], [142, 567], [189, 552], [222, 545], [216, 558], [204, 570], [186, 578], [150, 596], [95, 618], [46, 634]], 'measured', 'the field of dots beside the inner mirror: one fitted photo, ± 15')
+# The small window before the door: its black print leaves a triangle with round corners.
+TIP_CLEAR = size([[1957, 1161], [1965, 1151], [1963, 1129], [1961, 1103], [1957, 1077], [1948, 1054], [1930, 1040], [1900, 1036], [1850, 1032], [1800, 1027], [1787, 1030], [1786, 1040], [1795, 1057], [1812, 1078], [1849, 1104], [1907, 1138], [1942, 1159]], 'measured', 'the clear part of the small front window: body/wm-2016 through its fitted camera, ± 6')
+
+
 def heater(geo, clear, both):
     """
     The rear window's twelve printed wires, a bar at each end of them under the black print, and the thin line across them on the car's right.
@@ -163,11 +171,19 @@ def build():
     geo = Geo()
     sheet_of(geo, glass, 'glass-clear', windshield(), 4.8, -1, gap=6, mirror=True, corner=30)
     # Its black print, on the inside: a band all around, and a field around the camera with a clear window for it, off two photos of this car.
-    side_ = np.array([[215, 560], [500, 548], [556, 590], [580, 660], [628, 1090], [622, 1150], [584, 1186], [0, 1262]], float)
-    clear = np.vstack([side_, side_[::-1][1:] * [-1, 1], CAMERA['field']])
+    side_ = np.array(CLEAR, float)
+    field = np.array(CAMERA['field'], float)
+    field[0, 1], field[-1, 1] = 580, 622
+    clear = np.vstack([side_, side_[::-1][1:-5] * [-1, 1], [[-142, 573]], field])
     line = even(rounded(windshield(), 30, axis=0.0), 14)
     line[[0, -1], 0] = 0
     panel(geo, Both(glass), 'plastic-black', np.vstack([line, line[::-1][1:-1] * [-1, 1]]), holes=[clear, CAMERA['window']], gap=8, edge=0.3, flange=0.2, lift=-6.2, grid=30, corner=6)
+    for hand in (1, -1):
+        dots = np.array(DOTS, float) * [hand, 1]
+        if hand < 0:
+            dots[dots[:, 0] == -46, 0] = -125
+            dots = dots[~((dots[:, 0] > -100))]
+        panel(geo, Both(glass), 'glass-dots', dots, gap=0, edge=0.1, flange=0.1, lift=-6.0, grid=30, corner=8)
     node('windshield', 'glass', car([0, 1240, 940]), geo)
 
     # The rubber around it, from under the glass to under roof and pillars. It hides the bead of glue that holds the glass, and keeps rain out.
@@ -242,6 +258,8 @@ def build():
         sheet_of(geo, ring, mat, line, THICK, -2 if name == 'quarter-window' else -4, gap=4 if name == 'quarter-window' else 0)
         if name == 'quarter-window':
             panel(geo, ring, 'plastic-black', line, holes=[grow(line, -58)], gap=8, edge=0.3, flange=0.2, lift=-7, grid=30, corner=10)
+        else:
+            panel(geo, ring, 'plastic-black', line, holes=[np.array(TIP_CLEAR, float)], gap=1, edge=0.3, flange=0.2, lift=-8.2, grid=30, corner=4)
         mesh = mesh_of(name, geo, car([760, 1200, 0]))
         for hand in ('left', 'right'):
             node(f'{name}-{hand}', root[hand], car([760, 1200, 0]), mesh=mesh)

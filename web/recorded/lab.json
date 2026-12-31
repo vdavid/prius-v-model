@@ -1,11 +1,11 @@
 {
 	"rain": {
 		"day": "2026-12-31",
-		"inputs": "f951abcd282d"
+		"inputs": "5cb851bf82a9"
 	},
 	"fluid-engine-coolant": {
 		"day": "2026-12-31",
-		"inputs": "0b8d50d87f84"
+		"inputs": "b79b7ba42dd1"
 	},
 	"fluid-hybrid-coolant": {
 		"day": "2026-12-31",

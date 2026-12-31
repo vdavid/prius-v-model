@@ -192,3 +192,21 @@ WIRES = {
 }
 for wire, short in (('front-door-wire', 'fd'), ('rear-door-wire', 'rd')):
     WIRES[f'{wire}-right'] = [Run(run.name.replace(f'{short}l', f'{short}r'), run.thick, [(run.via[0][0].replace(f'{short}l', f'{short}r'), run.via[0][1])] + flip(run.via[1:]) if isinstance(run.via[0][0], str) else flip(run.via), run.end) for run in WIRES[f'{wire}-left']]
+
+# Up the windshield's pillars, between steel and cover, where the 6 mm grid of `room.py` finds no way and leads the wires through the cabin. So these
+# pieces are drawn by hand: how many of the run's first places stay, the places by hand, and from which of its own ones on the rest stays.
+_PILLAR = [(652, 1111, 985), (656, 1156, 892), (652, 1185, 852), (652, 1202, 800), (645, 1222, 738), (625, 1255, 670), (615, 1271, 620), (607, 1292, 580), (600, 1315, 540), (596, 1329, 500), (593, 1350, 470), (587, 1377, 438), (573, 1399, 408)]
+BY_HAND = {
+    'roof-pillar': (3, _PILLAR, None),
+    'roof-main': (None, [(573, 1399, 408), (552, 1412, 376), (524, 1418, 356)], 3),
+    'cord-roof': (1, [(-x, y, z) for x, y, z in _PILLAR] + [(-566, 1410, 370)], -1),
+}
+
+
+def by_hand(name, line):
+    if name not in BY_HAND:
+        return line
+    front, places, rear = BY_HAND[name]
+    if name == 'cord-roof':
+        rear = next(k for k, p in enumerate(line) if p[2] < 330 and k > 8)
+    return [*(line[:front] if front else []), *places, *(line[rear:] if rear else [])]
