@@ -34,7 +34,7 @@ import { Pilot } from '../pilot';
 import { clamp, mix, smooth, toward } from '../random';
 import { REAL } from '../real';
 import { Outing, type Result, type Tip } from '../outing';
-import { parking } from '../parking';
+import { parking, type Parking } from '../parking';
 import type { Leg } from '../route';
 import { Talk, type Line } from '../talk';
 import { TUNE } from '../tune';
@@ -137,7 +137,7 @@ export interface TripState {
 	/** Off the route, on a road that leads somewhere else. */
 	astray: boolean;
 	/** What the car still misses to stand on its parking mark, once it stands close by. */
-	parks?: string;
+	parks?: Parking['misses'];
 	crashes: number;
 	line?: Line;
 	there?: Result;

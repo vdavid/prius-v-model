@@ -20,7 +20,7 @@ export interface Parking {
 	away: number;
 	inside: boolean;
 	/** For a car that stands close by, or almost. */
-	misses?: string;
+	misses?: 'further' | 'back' | 'left' | 'right' | 'straighter';
 }
 export function parking({ box, car, s: near }: Game, route: Route): Parking {
 	const spot = middleOf(route.goal);
@@ -37,10 +37,12 @@ export function parking({ box, car, s: near }: Game, route: Route): Parking {
 	if (inside || away > CLOSE || car.pace > 0.6) return { away, inside };
 	const misses = far
 		? along > 0
-			? 'A bit further'
-			: 'A bit back'
+			? 'further'
+			: 'back'
 		: wide
-			? `A bit more to the ${across > 0 ? 'left' : 'right'}`
-			: 'A bit straighter';
+			? across > 0
+				? 'left'
+				: 'right'
+			: 'straighter';
 	return { away, inside, misses };
 }

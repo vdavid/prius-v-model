@@ -60,7 +60,7 @@ const check = (text: string, path: string) => {
 };
 test('the Hungarian is typeset as Hungarian', () => {
 	for (const [path, text] of hungarian)
-		if (!/\.path$|^credits\.skinText/.test(path)) check(text, path);
+		if (!/\.path$|^credits\.skinText|^drive\.policeTalk/.test(path)) check(text, path);
 	for (const file of ['names', 'reasons', 'course'] as const)
 		for (const [key, text] of Object.entries(words[file]))
 			check(text.replace(/\d+[A-Z/]\S*|3,703|201,6/g, ''), `words/${file}.json: ${key}`);
@@ -130,11 +130,11 @@ test('addresses keep their place in the other language', () => {
 });
 test('each page asks only for texts, and never types one in itself', () => {
 	const files = readdirSync(join(root, 'web/src'), { recursive: true, encoding: 'utf8' });
-	const own = /^(pages\/(Gallery|GalleryViewer)|ui\/Language|course\/)|^(pages\/Drive|drive\/)/;
+	const own = /^(pages\/(Gallery|GalleryViewer)|ui\/Language|course\/)/;
 	for (const file of files.filter((one) => one.endsWith('.svelte') && !own.test(one))) {
 		const markup = readFileSync(join(root, 'web/src', file), 'utf8')
 			.replace(/<(script|style)[\s\S]*?<\/\1>/g, '')
-			.replace(/<!--[\s\S]*?-->/g, '')
+			.replace(/<kbd>\w+<\/kbd>|<!--[\s\S]*?-->/g, '')
 			.replace(/\{[^{}]*(\{[^{}]*(\{[^{}]*\}[^{}]*)*\}[^{}]*)*\}/g, '');
 		const typed = [
 			...markup.matchAll(/(?:>|(?:title|aria-label|placeholder)=")([^<>"]*\p{L}{3}[^<>"]*)/gu)

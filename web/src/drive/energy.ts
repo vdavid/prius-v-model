@@ -23,17 +23,18 @@ const EDGES = { moving: [2, 1], engine: [1, 0.4], battery: [1.2, 0.85] };
 /** Seconds that a new state has to last before it shows. Braking shows at once. */
 const CALM = 0.25;
 
-export const WORDS: Record<EnergyState, { title: string; tone: Tone }> = {
-	standing: { title: 'Standing still', tone: 'quiet' },
-	electric: { title: 'Driving on battery', tone: 'out' },
-	engine: { title: 'Engine drives', tone: 'fuel' },
-	'engine-charging': { title: 'Engine drives and charges', tone: 'fuel' },
-	both: { title: 'Engine and battery drive', tone: 'out' },
-	braking: { title: 'Braking charges battery', tone: 'in' },
-	coasting: { title: 'Coasting', tone: 'quiet' },
-	'coasting-charging': { title: 'Coasting charges battery', tone: 'in' },
-	'warming-up': { title: 'Engine is warming up', tone: 'fuel' },
-	'standing-charging': { title: 'Engine charges battery', tone: 'in' }
+/** What color each has. What it's called is in src/texts/. */
+export const TONES: Record<EnergyState, Tone> = {
+	standing: 'quiet',
+	electric: 'out',
+	engine: 'fuel',
+	'engine-charging': 'fuel',
+	both: 'out',
+	braking: 'in',
+	coasting: 'quiet',
+	'coasting-charging': 'in',
+	'warming-up': 'fuel',
+	'standing-charging': 'in'
 };
 
 export class Energy {

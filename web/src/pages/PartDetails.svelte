@@ -1,5 +1,6 @@
 <script lang="ts">
 	/** What we know about a part. */
+	import { tidy } from '../course/words';
 	import type { PartFacts } from '../facts';
 	import { T } from '../texts';
 	import { kilos, upper } from '../words';
@@ -12,7 +13,7 @@
 
 {#if part.purpose}
 	<p class="why">
-		{part.purpose.text}
+		{tidy(part.purpose.text)}
 		{#if part.purpose.sure !== 'known'}<em>({t.sure[part.purpose.sure]})</em>{/if}
 	</p>
 {:else}
@@ -21,7 +22,7 @@
 {#if part.compared}
 	<p class="compared">
 		<b>{t.compared[part.compared.kind]}.</b>
-		{part.compared.text}
+		{tidy(part.compared.text)}
 		{#if part.compared.sure !== 'known'}<em>({t.sure[part.compared.sure]})</em>{/if}
 	</p>
 {/if}
@@ -64,7 +65,7 @@
 	<ul>
 		{#each part.features as one (one.name)}
 			<li>
-				<b>{one.name}</b>: {one.text}
+				<b>{one.name}</b>: {tidy(one.text)}
 				<em>
 					({t.sure[one.sure]}{one.model === 'missing'
 						? `, ${t.missing}`

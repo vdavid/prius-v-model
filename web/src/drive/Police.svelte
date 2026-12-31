@@ -1,23 +1,17 @@
 <script lang="ts">
 	/** What the police want, in a line above the road. */
+	import { T } from '../texts';
 	import type { Word } from './patrol';
 
 	let { word }: { word: Word } = $props();
+	const t = T.drive;
+	const said = $derived(
+		word.what === 'talk' ? t.policeTalk(word.kmh, word.limit) : t.police[word.what]
+	);
 </script>
 
 <div class="note" role="status">
-	{#if word.what === 'pass'}
-		<p><b>Police behind you.</b> Keep to the right, and they’ll pass.</p>
-	{:else if word.what === 'stop'}
-		<p><b>The police want a word.</b> Slow down, and stop at the side.</p>
-	{:else if word.what === 'talk'}
-		<p>
-			<b>“Good evening! That was {word.kmh}, and it’s {word.limit} here.</b> There are elk about tonight,
-			so take it easy. Have a nice drive!”
-		</p>
-	{:else}
-		<p><b>They got another call, and turned off.</b> Take it easy.</p>
-	{/if}
+	<p><b>{said[0]}</b> {said[1]}</p>
 </div>
 
 <style>

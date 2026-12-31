@@ -1,6 +1,7 @@
 <script lang="ts">
 	/** All that one doesn't need for driving: behind the “?”, and it stops the drive while it's open. */
 	import { untrack } from 'svelte';
+	import { T } from '../texts';
 	import Icon from '../ui/Icon.svelte';
 	import type icons from '../icons.json';
 	import type { DriveScene, State } from './view/scene';
@@ -37,55 +38,62 @@
 	}: Props = $props();
 
 	let talks = $state(untrack(() => scene?.talks ?? true));
-	const LIGHTS: Record<State['lights'], [string, keyof typeof icons]> = {
-		off: ['off', 'bulb-off'],
-		position: ['position lights', 'sun-low'],
-		low: ['low beams', 'bulb'],
-		high: ['high beams', 'sun-high']
+	const LIGHTS: Record<State['lights'], keyof typeof icons> = {
+		off: 'bulb-off',
+		position: 'sun-low',
+		low: 'bulb',
+		high: 'sun-high'
 	};
-	const lights = $derived(LIGHTS[now?.lights ?? 'low']);
+	const t = T.drive;
+	const lights = $derived(now?.lights ?? 'low');
 	const rows = $derived<
 		{ name: string; is: string; icon: keyof typeof icons; key: string; act: () => void }[]
 	>([
 		{
-			name: 'Look from',
-			is: inside ? 'the driver’s seat' : 'behind',
+			name: t.rows.look,
+			is: inside ? t.rows.seat : t.rows.behind,
 			icon: inside ? 'steering-wheel' : 'car',
 			key: 'C',
 			act: look
 		},
-		{ name: 'Lights', is: lights[0], icon: lights[1], key: 'L', act: () => scene?.turnLights() },
 		{
-			name: 'Stability control',
-			is: now?.stability ? 'on' : 'off, so the car slides more',
+			name: t.rows.lights,
+			is: t.lights[lights],
+			icon: LIGHTS[lights],
+			key: 'L',
+			act: () => scene?.turnLights()
+		},
+		{
+			name: t.rows.stability,
+			is: now?.stability ? t.rows.on : t.rows.slides,
 			icon: now?.stability ? 'shield-check' : 'shield-off',
 			key: 'T',
 			act: () => scene?.setStability()
 		},
 		{
-			name: 'Gear',
-			is: now?.low ? 'B: slows down more without gas, for long ways down' : 'D: the usual one',
+			name: t.rows.gear,
+			is: now?.low ? t.rows.b : t.rows.d,
 			icon: 'automatic-gearbox',
 			key: 'B',
 			act: () => scene?.shift()
 		},
 		{
-			name: 'The car’s display',
-			is: large ? 'large' : 'in the car',
+			name: t.rows.display,
+			is: large ? t.rows.large : t.rows.small,
 			icon: large ? 'zoom-out' : 'zoom-in',
 			key: 'Z',
 			act: enlarge
 		},
 		{
-			name: 'What turns inside',
-			is: machine ? 'shown' : 'hidden',
+			name: t.machine.row,
+			is: machine ? t.machine.shown : t.machine.hidden,
 			icon: 'engine',
 			key: 'G',
 			act: open
 		},
 		{
-			name: 'Sound',
-			is: loud ? 'on' : 'off',
+			name: t.rows.sound,
+			is: loud ? t.rows.on : t.rows.off,
 			icon: loud ? 'volume' : 'volume-off',
 			key: 'M',
 			act: sound
@@ -93,8 +101,8 @@
 		...(now?.trip
 			? [
 					{
-						name: 'What the kids say',
-						is: talks ? 'on' : 'off',
+						name: t.rows.talks,
+						is: talks ? t.rows.on : t.rows.off,
 						icon: 'message-circle' as const,
 						key: '',
 						act: () => {
@@ -108,10 +116,10 @@
 	const focus = (button: HTMLButtonElement) => button.focus({ preventScroll: true });
 </script>
 
-<div class="help" role="dialog" aria-label="Controls">
+<div class="help" role="dialog" aria-label={t.controls}>
 	<header>
-		<h2>Controls</h2>
-		<button aria-label="Close" onclick={close} {@attach focus}><Icon name="x" /></button>
+		<h2>{t.controls}</h2>
+		<button aria-label={t.close} onclick={close} {@attach focus}><Icon name="x" /></button>
 	</header>
 	<ul>
 		{#each rows as { name, is, icon, key, act } (name)}
@@ -124,25 +132,26 @@
 		<li>
 			<button onclick={() => begin(!now?.trip)}>
 				<Icon name={now?.trip ? 'road' : 'school'} />
-				<span>{now?.trip ? 'Free drive' : 'Drive to the preschool'} <i>starts anew</i></span>
+				<span>{now?.trip ? t.toFree : t.toTrip} <i>{t.rows.anew}</i></span>
 			</button>
 		</li>
 	</ul>
-	<p class="keys">
-		Also: <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> to drive, <kbd>Q</kbd> <kbd>E</kbd> to
-		signal, <kbd>I</kbd> and <kbd>O</kbd> for the display’s pages and its trip, <kbd>P</kbd> to
-		pause, <kbd>K</kbd> to look back at the kids, <kbd>F</kbd> to change a flat tire, and
-		<kbd>R</kbd> to get back to the road.
-	</p>
-	<p class="touch">
-		Slide a finger anywhere on the picture to steer. Stop, hold the brake again, and the car goes
-		backward.
-	</p>
-	<p>Off the road and not getting anywhere? “Back to the road” shows up after two seconds.</p>
-	<p>
-		A hedgehog or nails can puncture a tire. Stop, and put the spare on: there’s one. Liters are
-		estimates, close to what owners of this car log. So is the eco score on the car’s display.
-	</p>
+	<div class="keys">
+		<h3>{t.keysTitle}</h3>
+		<dl>
+			{#each t.keys as [all, what] (all)}
+				<div>
+					<dt>
+						{#each all.split(' ') as key (key)}<kbd>{key}</kbd>{/each}
+					</dt>
+					<dd>{what}</dd>
+				</div>
+			{/each}
+		</dl>
+	</div>
+	<p class="touch">{t.touch}</p>
+	<p>{t.stuck}</p>
+	<p>{t.notes}</p>
 </div>
 
 <style>
@@ -205,6 +214,24 @@
 		font: inherit;
 		font-size: 0.88em;
 		text-align: center;
+	}
+	h3 {
+		margin: 16px 0 6px;
+		font-size: 16px;
+	}
+	dl div {
+		display: grid;
+		grid-template-columns: 8.4em 1fr;
+		padding: 3px 0;
+		font-size: 15px;
+	}
+	dt {
+		display: flex;
+		gap: 4px;
+	}
+	dd {
+		margin: 0;
+		color: var(--quiet);
 	}
 	.touch {
 		display: none;

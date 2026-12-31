@@ -253,8 +253,8 @@ describe('wrong ways', { timeout: 60000 }, () => {
 			};
 			expect(at(0, 0)).toMatchObject({ inside: true });
 			expect(at(1.2, -0.8, 0.3)).toMatchObject({ inside: true });
-			expect(at(-6, 0).misses).toBe('A bit further');
-			expect(at(0, 2.2).misses).toBe('A bit more to the right');
+			expect(at(-6, 0).misses).toBe('further');
+			expect(at(0, 2.2).misses).toBe('right');
 			expect(at(-40, 0).misses).toBeUndefined();
 		}
 	});

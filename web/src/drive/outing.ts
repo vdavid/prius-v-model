@@ -4,6 +4,7 @@
  *
  * Times are in seconds of driving, which stand still while the drive is paused. The page makes clock times out of them.
  */
+import { num, T } from '../texts';
 import { EASY, Ledger, type Braking, type Shares } from './ledger';
 import type { Driving } from './driving';
 import type { Hybrid } from './power';
@@ -32,20 +33,8 @@ export function winter(car: Driving, kids: boolean) {
 	car.stiff = stiff;
 	car.mass = REAL.mass + (kids ? REAL.kids : 0);
 }
-/** What stretches are called, for "before …", "at …", and what comes next. */
-export const NAMES: Record<string, string> = {
-	driveway: 'the driveway',
-	street: 'the street at home',
-	village: 'the village',
-	country: 'the country road',
-	bridge: 'the bridge',
-	ramp: 'the ramp',
-	motorway: 'the motorway',
-	local: 'the preschool’s road',
-	school: 'the preschool’s street',
-	yard: 'the parking lot'
-};
-export const nameOf = ({ kind }: Stretch) => NAMES[kind] ?? 'the next stretch';
+/** What a stretch is called in src/texts/, by itself and for a place on the way. */
+const placeOf = ({ kind }: Stretch) => T.drive.places[kind] ?? T.drive.places.country;
 
 /** Out of 100. The way there and back is worth that much, and little petrol the rest. */
 export const WAY = 50;
@@ -173,7 +162,7 @@ export class Outing {
 		return kind === 'driveway' || kind === 'yard' ? Math.max(from, 8) : from;
 	}
 	get resumesAt() {
-		return nameOf(this.#resume);
+		return placeOf(this.#resume).from;
 	}
 	crash(speed: number) {
 		this.crashes++;
@@ -263,7 +252,7 @@ export class Outing {
 		const next = sections.find(
 			({ from, kind }, k) => from > this.far && kind !== sections[k - 1]?.kind
 		);
-		return next && { name: nameOf(next), meters: Math.min(next.from, goal.s) - this.far };
+		return next && { name: placeOf(next).next, meters: Math.min(next.from, goal.s) - this.far };
 	}
 	/** Both ways as one, once one is home. */
 	get all(): Result | undefined {
@@ -291,16 +280,20 @@ export class Outing {
 	get tips(): Tip[] {
 		const { all } = this;
 		if (!all) return [];
-		const say = (liters: number) => liters.toFixed(liters < 0.0095 ? 3 : 2);
+		const t = T.drive.tips;
+		const say = (liters: number) => num(liters, liters < 0.0095 ? 3 : 2);
 		const tips: Tip[] = [];
 		// Slowing from higher speeds costs more. A soft one from there gives most of it back, so only hard ones count.
 		const worst = this.#brakings.toSorted((a, b) => b.liters - a.liters)[0];
 		if (worst && worst.liters > 0.002) {
 			const where = this.#before(worst);
-			const down = worst.slow < 5 ? 'to a stop' : `to ${Math.round(worst.slow)}`;
+			const [from, to] = [Math.round(worst.fast), Math.round(worst.slow)];
 			tips.push({
 				liters: worst.liters,
-				text: `You braked away ${say(worst.liters)} l ${where}, from ${Math.round(worst.fast)} km/h ${down}. Roll out earlier.`
+				text:
+					worst.slow < 5
+						? t.stop(say(worst.liters), where, from)
+						: t.slow(say(worst.liters), where, from, to)
 			});
 		}
 		const { length } = this.#brakings.filter(({ liters }) => liters > 0.0015);
@@ -309,32 +302,32 @@ export class Outing {
 		if (length > 3 && braked > 0.012)
 			tips.push({
 				liters: braked * 0.6,
-				text: `${length - 1} smaller brakings took ${say(braked)} l together. Let go of the gas as soon as you see why you’d brake.`
+				text: t.brakes(length - 1, say(braked))
 			});
 		if (this.#speeding > 0.002)
 			tips.push({
 				liters: this.#speeding,
-				text: `Going faster than allowed took ${say(this.#speeding)} l, all of it for pushing air aside.`
+				text: t.speeding(say(this.#speeding))
 			});
 		if (this.#quick > 0.004)
 			tips.push({
 				liters: this.#quick,
-				text: `${EASY} on the motorway would have saved ${say(this.#quick)} l, and cost about ten seconds.`
+				text: t.motorway(EASY, say(this.#quick))
 			});
 		if (this.#charged < -0.012)
 			tips.push({
 				liters: -this.#charged * 0.5,
-				text: `The battery came home emptier than it left, which counts as ${say(-this.#charged)} l. A softer foot on the gas takes less out of it.`
+				text: t.battery(say(-this.#charged))
 			});
 		if (this.#creeps > 40)
 			tips.push({
 				liters: Math.max(all.shares.heat * 0.5, 0.004),
-				text: `Going much slower than the others saves less than it seems, since heating and lights run longer: they took ${say(all.shares.heat + all.shares.aside)} l.`
+				text: t.creep(say(all.shares.heat + all.shares.aside))
 			});
 		if (all.shares.cold > 0.01)
 			tips.push({
 				liters: 0.0015,
-				text: `The cold engine took ${say(all.shares.cold)} l, however well one drives. Two errands on one trip share that.`
+				text: t.cold(say(all.shares.cold))
 			});
 		return tips.toSorted((a, b) => b.liters - a.liters).slice(0, 2);
 	}
@@ -346,9 +339,9 @@ export class Outing {
 				? sections
 				: sections.map((one) => ({ ...one, from: long - one.to, to: long - one.from })).reverse();
 		const next = flip.find(({ from, kind }, k) => from > to - 15 && kind !== flip[k - 1]?.kind);
-		const on = leg === 'there' ? 'on the way there' : 'on the way home';
-		if (!next) return `at the end of the way ${leg === 'there' ? 'there' : 'home'}`;
-		if (next.from - to < 160) return `before ${nameOf(next)} ${on}`;
-		return `on ${nameOf(flip.findLast(({ from }) => from <= to) ?? flip[0])} ${on}`;
+		const { atEnd, legs } = T.drive;
+		if (!next) return atEnd[leg];
+		if (next.from - to < 160) return `${placeOf(next).before} ${legs[leg]}`;
+		return `${placeOf(flip.findLast(({ from }) => from <= to) ?? flip[0]).on} ${legs[leg]}`;
 	}
 }

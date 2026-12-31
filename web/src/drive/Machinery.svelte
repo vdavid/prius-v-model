@@ -1,33 +1,35 @@
 <script lang="ts">
-	/** What turns inside the car while it drives, with who gives and who takes. All its words are here. */
+	/** What turns inside the car while it drives, with who gives and who takes. */
+	import { num, T } from '../texts';
+	import { thousands } from '../words';
 	import type { DriveScene, State } from './view/scene';
 
 	let { scene, now }: { scene?: DriveScene; now?: State } = $props();
+	const t = T.drive.machine;
 	const all = $derived(now?.machinery);
-	const turns = (rpm: number) => Math.abs(Math.round(rpm / 10) * 10).toLocaleString('en-US');
-	const kw = (one: number) => `${Math.abs(one).toFixed(Math.abs(one) < 9.95 ? 1 : 0)} kW`;
+	const turns = (rpm: number) => t.rpm(thousands(Math.abs(Math.round(rpm / 10) * 10)));
+	const kw = (one: number) => `${num(Math.abs(one), Math.abs(one) < 9.95 ? 1 : 0)} kW`;
 	const electric = (name: string, { rpm, kw: power }: { rpm: number; kw: number }) => ({
 		name,
 		turns: turns(rpm),
 		tone: Math.abs(power) < 0.25 ? 'quiet' : power > 0 ? 'out' : 'in',
-		does:
-			Math.abs(power) < 0.25 ? 'turns along' : `${power > 0 ? 'pushes with' : 'makes'} ${kw(power)}`
+		does: Math.abs(power) < 0.25 ? t.along : power > 0 ? t.pushes(kw(power)) : t.makes(kw(power))
 	});
 	const rows = $derived(
 		all
 			? [
 					{
-						name: 'Engine',
+						name: t.engine,
 						turns: turns(all.engine.rpm),
 						tone: all.engine.burns ? 'fuel' : 'quiet',
 						does: all.engine.burns
-							? `gives ${kw(Math.max(all.engine.kw, 0))}`
+							? t.gives(kw(Math.max(all.engine.kw, 0)))
 							: all.engine.rpm > 50
-								? 'turns without fuel'
-								: 'rests'
+								? t.noFuel
+								: t.rests
 					},
-					electric('Generator', all.generator),
-					electric('Motor', all.motor)
+					electric(t.generator, all.generator),
+					electric(t.motor, all.motor)
 				]
 			: []
 	);
@@ -37,13 +39,13 @@
 	}
 </script>
 
-<p>Slowed down {all?.slower ?? 200} times</p>
+<p>{t.slower(all?.slower ?? 200)}</p>
 <div class="picture" {@attach picture} aria-hidden="true"></div>
 <dl>
 	{#each rows as { name, turns, tone, does } (name)}
 		<div>
 			<dt class={tone}>{name}</dt>
-			<dd>{turns} rpm</dd>
+			<dd>{turns}</dd>
 			<dd>{does}</dd>
 		</div>
 	{/each}

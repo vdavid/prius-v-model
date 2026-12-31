@@ -2,6 +2,7 @@
  * Which airbags a hit opens, and what the page says about it. By the European owner's manual of this car, and docs/airbags.md says the rest: front
  * ones open like at 20 to 30 km/h into a wall, side ones like when a car of 1,500 kg comes from beside with that speed, into the cabin.
  */
+import { T } from '../texts';
 import type { Hit } from './hits';
 
 export type Bag =
@@ -33,24 +34,6 @@ export function opens({ what, change, from, side, along }: Hit): Bag[] {
 	return out;
 }
 
-const FACTS = {
-	front: [
-		'Each was full within some 30 milliseconds. A blink takes three times as long.',
-		'Vents at the back let the gas out right away. That makes it a cushion and no ball.',
-		'The passenger’s seems to open for an empty seat too: the manual has a key switch for it, and no scale in the seat.',
-		'The belts went first: they wind in their slack, and the airbags only help them.',
-		'The knee airbag keeps the driver from sliding under the belt.'
-	],
-	side: [
-		'From the side there’s only a hand’s width of room, so these are full in half the time.',
-		'The curtain above the windows reaches past the third row, and it has no vents: it stays full for longer.',
-		'The side airbag sits in the backrest, so it’s beside you wherever the seat stands. That’s why seat covers need a gap there.'
-	],
-	roll: [
-		'This car has no sensor for rolling over, going by its manual. The ground that hit its side opened them.'
-	]
-};
-
 export interface AirbagWords {
 	opened: boolean;
 	text: string;
@@ -63,7 +46,7 @@ export class Airbags {
 	readonly open = new Map<Bag, number>();
 	/** The hit that opened the first ones, or else the hardest. */
 	#hit?: Hit;
-	#kind?: keyof typeof FACTS;
+	#kind?: keyof typeof T.drive.airbags.facts;
 
 	feel(hit: Hit) {
 		const fresh = opens(hit).filter((bag) => !this.open.has(bag));
@@ -76,25 +59,28 @@ export class Airbags {
 	get words(): AirbagWords | undefined {
 		const hit = this.#hit;
 		if (!hit) return;
+		const t = T.drive.airbags;
 		const wall = Math.round(Math.abs(hit.change * Math.cos(hit.from)) * 3.6);
 		const pick = (list: string[]) => list[Math.floor(hit.time * 7) % list.length];
 		if (this.#kind) {
 			const both = this.open.has('driver') && this.open.size > FRONT.length;
 			const text = both
-				? 'Airbags opened in front and beside you.'
+				? t.both
 				: this.#kind === 'front'
-					? `The front airbags opened: that was like ${wall} km/h into a wall, and they need about ${NEEDS}.`
-					: `The airbags on the ${this.open.has('side') ? 'left' : 'right'} opened, in the seat and above the windows.`;
-			return { opened: true, text, fact: pick(FACTS[this.#kind]) };
+					? t.front(wall, NEEDS)
+					: this.open.has('side')
+						? t.left
+						: t.right;
+			return { opened: true, text, fact: pick(t.facts[this.#kind]) };
 		}
 		const why =
 			hit.side === 'rear'
-				? 'A hit from behind never opens them, since the seat catches you.'
+				? t.behind
 				: hit.what === 'roll'
-					? 'Rolling over by itself doesn’t open them in this car.'
+					? t.rolled
 					: hit.side === 'front'
-						? `The car lost ${Math.max(wall, 1)} km/h, and they need about ${NEEDS} into a wall. Up to there, the belts do better alone.`
-						: 'From the side they need as much as a car that comes with some 25 km/h.';
-		return { opened: false, text: 'The airbags stayed in.', fact: why };
+						? t.light(Math.max(wall, 1), NEEDS)
+						: t.beside(NEEDS);
+		return { opened: false, text: t.none, fact: why };
 	}
 }

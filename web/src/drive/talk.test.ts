@@ -5,6 +5,7 @@ import { Outing } from './outing';
 import { Pilot } from './pilot';
 import { random } from './random';
 import { Talk } from './talk';
+import { T } from '../texts';
 
 /** The script driver goes home, and somebody counts. */
 function home(seed: number) {
@@ -26,19 +27,22 @@ function home(seed: number) {
 	for (let t = 0; t < 1200 && outing.stage === 'driving'; t += 1 / 120) {
 		game.step(1 / 120, pilot.drive(game));
 		talk.step(1 / 120, game);
-		say(t);
+		if (outing.stage === 'driving') say(t);
 	}
-	return { said, seconds: outing.seconds };
+	return { said, seconds: outing.seconds, last: talk.line?.text };
 }
 
 test('the kids say something now and then, and not all the time', { timeout: 240000 }, () => {
 	const trips = (process.env.CI ? [5] : [1, 2, 3, 4, 5, 6]).map(home);
 	const lines = trips.reduce((sum, { said }) => sum + said.length, 0) / trips.length;
-	for (const { said, seconds } of trips)
+	for (const { said, seconds, last } of trips) {
+		// The word for getting home is on the last card, when nobody drives any more, so it doesn't count.
+		expect(T.drive.kids.home.map(([, text]) => text)).toContain(last);
 		console.log(
 			`${said.length} lines in ${Math.round(seconds)} s:`,
 			said.map(Math.round).join(', ')
 		);
+	}
 	console.log(`${lines.toFixed(1)} lines a trip`);
 	// It was 9.2 once, and David found that 30% too much.
 	expect(lines).toBeGreaterThan(5);

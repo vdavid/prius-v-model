@@ -7,6 +7,7 @@ pnpm install
 pnpm dev                    # http://127.0.0.1:23417, after making the data
 pnpm build && pnpm smoke    # the whole site in headless Chromium, both sizes: errors, requests to elsewhere, frame times, pictures in .shots/. `pnpm smoke course`: only the lessons
 pnpm check && pnpm test     # types, and the data that the build made
+pnpm words [prune]          # what of the parts, their reasons, and the course has no Hungarian yet
 pnpm progress               # counts against the private catalog, into progress.json. After `parts status` changed
 pnpm gallery                # fills the private gallery. After pictures were made: docs/workflow.md
 pnpm films [id]             # web copies of private/videos/. Git keeps each version, so not for every small change
@@ -26,6 +27,21 @@ pnpm icons                  # after adding a name in scripts/icons.mjs
 - **Nothing else comes from elsewhere at runtime.** The policy in `vite.config.ts` forbids it, and `pnpm smoke` fails on it.
 - Only what's in git gets here. Others' photos, drawings, and borrowed shapes stay in `private/`.
 
+## Two languages: `src/texts/`, `words/`
+
+English at `/`, Hungarian at `/hu/`, the same addresses below. The gallery is in English only.
+
+- **All that a page says is in `src/texts/en/<page>.ts` and `hu/<page>.ts`**, and pages use it as `T.lab.rain.dry`. A text with numbers in it is a function. The Hungarian ones have the English ones' type, so a missing text fails `pnpm check`, and `texts.test.ts` fails on one that's empty, still English, badly typeset, or typed right into a page. Lessons have their own (`src/course/<slug>/{en,hu}.ts`, `course/words.ts`).
+- **The address decides the language, and it stays until the next load** (`lang`), so texts are plain values, and a browser gets one language only. `main.ts` loads them before anything else runs. A link to the other language loads the page anew (`follow` in `route.svelte.ts`).
+- **Each link in a page goes through `to('/lab')`**, or a Hungarian reader lands on an English page. `route.path` has the language in it, and `plain(route.path)` doesn't. Numbers and dates: `num`, `short`, `day`, `list`, and `thousands`.
+- **The switch** (`ui/Language.svelte`) keeps path, query, and hash, and remembers the choice. The choice, or else the browser's language, only decides whether one line offers the other language. Nobody ever gets sent there.
+- **`prepare/pages.ts` runs after `vite build`** and writes one small HTML file per address and language, with its `lang`, title, and `hreflang`. Cloudflare serves those, and `/hu` moves to `/hu/`. A new page gets one by its name in `texts/*/site.ts`.
+- **Parts, reasons, and the course outline** are looked up by their English text in `words/{names,reasons,materials,course}.json`, so a changed English text has no Hungarian until somebody writes it, and shows in English until then. **After adding or renaming a part: `pnpm words`, then write what it lists** by `words/glossary.md`, one English word for one Hungarian word (`words/translating.md` for many at once). A part without a name fails `pnpm test` here, and only warns on GitHub. Things (`things-list.ts`) have theirs in `prepare/things-hu.ts`.
+- **The search finds a part by its Hungarian and English name and its number.**
+- **How a text sounds**: it says what happened, why, and what one can do, in whole, friendly sentences for somebody who's never been here. No riddles, no telegram style, no number without what it means. Labels stay short. Hungarian is written, and never translated: „te”, natural order, „így”, 3,6. Never glue a case ending to a value that changes (`${n}-ra` is wrong for half of the numbers): put it on the unit, as in `${n} km/h-ra`.
+- `pnpm smoke words` opens every page in both languages at both sizes and fails on cut, overflowing, or sticking-out words. Pictures: `.shots/{desktop,phone}-words-….jpg`.
+- Still in English on purpose: the captions inside the films but for the EGR's and the power split's, licenses, and what the car's own displays show in the drive.
+
 ## Deploys
 
 `.github/workflows/site.yml` runs on each push to main that changes what the site shows. About 1.5 minutes. A newer push stops the run before it, which can't leave half a deploy, since `wrangler deploy` switches over with one last request. **Nothing slow belongs in the build**: the repo is private, so its minutes count, and models change many times a day. Its `paths` have to name all that `prepare/` reads. By hand: `pnpm build && CLOUDFLARE_API_TOKEN=$(secret CLOUDFLARE_API_TOKEN) pnpm run deploy`.
@@ -35,7 +51,7 @@ pnpm icons                  # after adding a name in scripts/icons.mjs
 `pnpm build` and `pnpm dev` begin with it. It writes `public/car/` and `src/generated/`, neither in git, and takes seconds. What didn't change comes from `.cache/`.
 
 - **`shapes.ts`**: each assembly's .glb, with up to three versions of every shape, off by at most 0.1, 1, and 4 mm. Paint and glass stay as they are, since thinning frays their reflections. Names, pivots, and extras stay. `.pack` is that file gzipped, which the page unpacks itself: so its bytes can be counted, and Cloudflare needn't know the type.
-- **`facts.ts`**: parts, reasons (through `cmd/site`, the same reader as `parts why`), published weights, the course from `docs/course.md`, and progress. **Never type a fact or a number into a page.** The film texts and the lessons are the only words about the car that live here.
+- **`facts.ts`**: parts, reasons (through `cmd/site`, the same reader as `parts why`), published weights, the course from `docs/course.md`, and progress. **Never type a fact or a number into a page.** Films, lessons, and pages have their own words here, and all else about the car comes from there.
 - **`progress.json`** is a snapshot with its date, since the catalog isn't in git. The rest of that page is counted at build time.
 - A new system or assembly in `parts/` needs a layer: `src/car/layers.ts`. The build stops at a system without one.
 - A node that the parts list names and no file has: the build warns and goes on, since others may be in the middle of a change.
@@ -98,7 +114,7 @@ What people call a thing, between a part and a layer. The search, the card's pat
 - **Clock times are the player's own**: the game counts seconds of driving, and only `Way.svelte` makes clock times of them, every 5 s, and not while paused.
 - **`ledger.ts` says where petrol went** by giving two more engines the same drive: one that needn't heat, and one that's warm from the start. The difference is what heating and the cold took. The rest is shared by work. The battery's charge at the end counts: a missing kWh costs more than one too many gives.
 - **A winter trip has more than the free drive** (`REAL.winter`): cabin heat, a blower, stiff cold tires, and the kids' 55 kg. `outing.test.ts` drives it calm, average, hard, and crawling, and holds that against owners' winters. Run it after any change to motion, pedals, or the route.
-- **The kids** are invented, have no names, and are drawn like a picture book's (`view/kids.ts`). They sit on `middle-row`, which loads after the start. What they say is in `talk.ts`: seldom, never needed, and off with one switch. David found 9 lines a trip 30% too many, so `talk.test.ts` counts them: 6 to 7. `K` looks back at them, in a small picture of its own like the hedgehog's.
+- **The kids** are invented, have no names, and are drawn like a picture book's (`view/kids.ts`). They sit on `middle-row`, which loads after the start. When they say something is in `talk.ts`, and what in `src/texts/*/drive.ts`: seldom, never needed, and off with one switch. David found 9 lines a trip 30% too many, so `talk.test.ts` counts them: 6 to 7. `K` looks back at them, in a small picture of its own like the hedgehog's.
 - In the console: `drive.auto(true, 100, 0.45)` drives calmly, `drive.stage()` says where the trip is, and `drive.again(5)` leaves it for the endless road.
 - **The drivetrain is a machine** (`power.ts`): each step of 1/240 s takes the torques of engine, generator, and drive motor, the planetary gears' rule, and what all of it weighs, and out come speeds. Nothing sets a speed or moves energy by hand, so to change how it drives, change a limit, a loss, or a decision. `Driving` calls `turn` with N at the road and gets N back through two half shafts, `ledger.ts` lets two more machines `follow`, and `step` is for tests that know kW only. `books` adds up all energy, and `drivetrain.test.ts` fails when 0.05% is missing.
 - **`machines.ts` has what each part can do and loses**, with what's published (teeth, limits, ORNL's motor map, Toyota's engine chart), fitted, and guessed. **`real.ts` has what the car's computer decides** by: when the engine rests (`water`), and up to how many kW the battery drives alone (`battery.alone`).
@@ -122,7 +138,7 @@ What people call a thing, between a part and a layer. The search, the card's pat
 - **`driving.ts` is a body in space on four springs and four tires**, in fixed steps of 1/240 s (`space.ts` has its math). Nothing in it says "slide" or "tip over": both follow from the weight's height, the track, and the grip. So change numbers in `tune.ts` or `real.ts`, and never add a rule for one situation. Tests hold what has to stay true: no speed from nothing, stopping distances, and upright on flat snow.
 - **`surface.ts` says where tarmac, packed snow, and ice are**, and both the tires and the road's shader (`world.ts`) ask it. `land.ts` has the bank and the ditch, whose far side trips the car.
 - **`Game.onhit` tells each hit once**, at the first touch: with what, how fast, how much speed it costs, from which side, and how hard from 0 to 1 (`Hit` in `hits.ts`). The page gets it as `onhit` in `Told`. The airbags wait for it. A new kind of thing on the road needs its weight in `MASS` (`game.ts`).
-- **Airbags**: `airbags.ts` decides which open, by the owner's manual ([docs/airbags.md](../docs/airbags.md)), and has the words for the end. `view/airbags.ts` plays how: `blender/airbag-cloth.mjs` with `assemblies/airbags/open.bin`, 250 kB, which was worked out before. Folded ones cost nothing. **Time passes 14 times slower while they fill** (`airbags` in `tune.ts`), since they'd be full within two pictures, and the view goes to the front windows. With reduced motion, neither.
+- **Airbags**: `airbags.ts` decides which open, by the owner's manual ([docs/airbags.md](../docs/airbags.md)), and which words the end card has. `view/airbags.ts` plays how: `blender/airbag-cloth.mjs` with `assemblies/airbags/open.bin`, 250 kB, which was worked out before. Folded ones cost nothing. **Time passes 14 times slower while they fill** (`airbags` in `tune.ts`), since they'd be full within two pictures, and the view goes to the front windows. With reduced motion, neither.
 - **`drive.crash('front')` in the console** hits a truck: also `'left'`, `'right'`, `'rear'`, `'roll'`, and with a speed, `drive.crash('front', 20)`. By driving: into any tree or truck with more than some 30 km/h, or sideways into one. An elk is too light for them.
 - Made up for the drive: that the doors unlock and the hazard lights start (the manual doesn't say), and which place the airbag's lamp has.
 - `drive.follow('police', 20)` in the console puts one behind the car, for a look into the mirrors: also `'car'` and `'lorry'`. `drive.mirrored(0)` turns the mirrors off, to see what they cost.
@@ -152,7 +168,7 @@ Lessons are data, and `pages/Lesson.svelte` plays them. **What makes a good one 
 ### Add a lesson
 
 1. **Its content**: `src/course/<slug>/en.ts` and `hu.ts`, each `const lesson: Lesson = { goal, steps }; export default lesson;`. `egr/` is the one to copy: its pictures are in `where.ts`, `clogs.ts`, and `figures.ts`, and both languages only bring words. One language is enough, if that's all there is.
-2. **An entry in `src/course/lessons.ts`**: slug, minutes, its unit and number, and `plan`, its name in docs/course.md letter by letter. Address, title, `lang`, language switch, and the course page follow from it: `/course/<slug>` in English, `/hu/course/<slug>` in Hungarian.
+2. **An entry in `src/course/lessons.ts`**: slug, minutes, its unit and number, and `plan`, its name in docs/course.md letter by letter. Address, title, `lang`, and the course page follow from it: `/course/<slug>` in English, `/hu/course/<slug>` in Hungarian.
 3. **In docs/course.md, that lesson has to be marked `ready`**, or `pnpm test` fails. If its mark was `fix` or `missing`, look first whether the model can show it now, and correct the unit's gaps.
 4. `pnpm vitest run src/course`, `pnpm build && pnpm smoke course`, and look at `.shots/{laptop,phone}-course-<slug>.jpg`.
 
@@ -194,7 +210,7 @@ The picture stays while the words go by. Each stop that comes up sends the camer
 ## Add a section
 
 1. A page in `src/pages/`, with `<main class="page">` for text, or its own full-height layout.
-2. An entry in `src/sections.ts`: path, name, `load: () => import(…)`, and an icon if it belongs in the menu. Everything else follows from there: route, title, and a chunk of its own. Without an icon it's only reachable by links.
+2. Its name in `src/texts/{en,hu}/site.ts`, its texts beside it, and an entry in `src/sections.ts`: path, `load: () => import(…)`, and an icon if it belongs in the menu. Everything else follows from there: route, title, and a chunk of its own. Without an icon it's only reachable by links.
 3. Heavy code goes behind an `import()` in the page, as in `src/course/Model.svelte`. Free the WebGL context on leaving (`dispose`), or the browser runs out of them.
 4. Add it to `scripts/smoke.mjs`.
 
@@ -214,7 +230,7 @@ All pictures and films that we made, for him to go through. Its page is static l
 
 ## Rules
 
-- Sentence case, short, friendly texts, and the site never says "I". A guess is called one.
+- Sentence case, friendly texts in whole sentences, and the site never says "I". A guess is called one. All of them in both languages: "Two languages".
 - Dark only. Colors and font are the car app's (car-logger, `ui/src/app.css`). Violet (`--point`) means "this one" and nothing else.
 - Icons come from Tabler, never drawn by us. **What ships needs a line in `src/credits.ts` and in [CREDITS.md](../CREDITS.md).** The car's outside is CC BY, so its credit stays on the credits page.
 

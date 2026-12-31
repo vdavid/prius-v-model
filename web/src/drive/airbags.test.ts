@@ -1,4 +1,5 @@
 /** Which airbags open for which hit, by the owner's manual. */
+import { T } from '../texts';
 import { describe, expect, test } from 'vitest';
 import { Airbags, opens } from './airbags';
 import { Game } from './game';
@@ -83,12 +84,12 @@ describe('airbags', () => {
 		const bags = new Airbags();
 		expect(bags.words).toBeUndefined();
 		bags.feel(hit(10, 0));
-		expect(bags.words).toMatchObject({ opened: false, text: 'The airbags stayed in.' });
-		expect(bags.words?.fact).toContain('10 km/h');
+		expect(bags.words).toMatchObject({ opened: false, text: T.drive.airbags.none });
+		expect(bags.words?.fact).toMatch(/10\skm\/h/);
 		bags.feel(hit(50, 0, { time: 2 }));
 		bags.feel(hit(50, 0, { time: 3 }));
 		expect([...bags.open.values()]).toEqual([2, 2, 2]);
-		expect(bags.words?.text).toContain('50 km/h');
+		expect(bags.words?.text).toMatch(/50\skm\/h/);
 		bags.feel(hit(40, Math.PI / 2, { time: 4 }));
 		expect(bags.open.size).toBe(5);
 	});

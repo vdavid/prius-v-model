@@ -1,10 +1,12 @@
 <script lang="ts">
 	import manifest from '../generated/manifest.json';
-	import { WORDS } from '../drive/energy';
+	import { TONES } from '../drive/energy';
 	import PowerFlow from '../drive/PowerFlow.svelte';
 	import type { DriveScene, State } from '../drive/view/scene';
 	import type { Manifest } from '../facts';
 	import Machinery from '../drive/Machinery.svelte';
+	import { num, T } from '../texts';
+	import { thousands } from '../words';
 	import Icon from '../ui/Icon.svelte';
 	import Police from '../drive/Police.svelte';
 	import Tire from '../drive/Tire.svelte';
@@ -12,6 +14,8 @@
 	import Home from '../drive/Home.svelte';
 	import Way from '../drive/Way.svelte';
 	import { fade } from 'svelte/transition';
+
+	const t = T.drive;
 
 	/** The longest free drive, in meters, and the trip on the least petrol, in l/100 km. */
 	const BEST = 'drive-best';
@@ -71,35 +75,14 @@
 
 	const phase = $derived(now?.phase ?? 'ready');
 	const km = (meters: number) =>
-		meters < 9950 ? (meters / 1000).toFixed(1) : String(Math.round(meters / 1000));
+		meters < 9950 ? num(meters / 1000, 1) : String(Math.round(meters / 1000));
 	/** The engine's temperature, by its coolant. */
 	const water = $derived(now ? `${Math.round(now.water)} °C` : '–');
 	const per100 = (liters: number | undefined) =>
-		liters === undefined ? '–' : liters > 30 ? '30+' : liters.toFixed(1);
-	const words = $derived(WORDS[now?.state ?? 'standing']);
+		liters === undefined ? '–' : liters > 30 ? '30+' : num(liters, 1);
+	const tone = $derived(TONES[now?.state ?? 'standing']);
 	const battery = $derived(now?.battery ?? 0);
-	const kilowatts = $derived(Math.abs(battery).toFixed(Math.abs(battery) < 9.95 ? 1 : 0));
-	const ENDS: Record<NonNullable<State['end']>, string> = {
-		car: 'That was another car',
-		lorry: 'That was a truck',
-		tractor: 'That was a slow one ahead',
-		truck: 'That was a parked truck',
-		board: 'That was the roadworks',
-		digger: 'That was a digger',
-		elk: 'That was an elk',
-		police: 'That was the police, of all cars',
-		tree: 'That was a tree',
-		rock: 'That was a boulder, left by the ice age',
-		house: 'That was somebody’s house',
-		bales: 'That was hay, so at least it was soft',
-		rail: 'That was the railing, and it held',
-		wall: 'That was concrete, and it held',
-		river: 'That was the river, and it’s cold',
-		roll: 'That was the wrong way up',
-		stuck: 'That was a lot of snow',
-		flat: 'That was one tire too many'
-	};
-	const HELPS = { abs: 'ABS works', stability: 'Stability control works' };
+	const kilowatts = $derived(num(Math.abs(battery), Math.abs(battery) < 9.95 ? 1 : 0));
 	/** For that many seconds, the pedals and the wheel say what they do. */
 	const HINTS = 7;
 	const hints = $derived(
@@ -192,7 +175,7 @@
 	/** The trip, or the endless road. */
 	function begin(toSchool: boolean) {
 		before = best;
-		[went, counted, paused, help] = [false, false, false, false];
+		[went, counted, paused, help, said] = [false, false, false, false, ''];
 		scene?.begin(toSchool);
 	}
 	function home() {
@@ -235,29 +218,29 @@
 	bind:clientWidth={box.width}
 	bind:clientHeight={box.height}
 >
-	<h1 class="unseen">Drive</h1>
-	<canvas {@attach stage} aria-label="The car on a winding road at dusk"></canvas>
+	<h1 class="unseen">{t.title}</h1>
+	<canvas {@attach stage} aria-label={t.canvas}></canvas>
 
 	{#if failed}
 		<div class="card">
-			<h2>The drive didn’t load</h2>
-			<p>Your login may have run out, or the site was just updated.</p>
-			<button class="pill main" onclick={() => location.reload()}>Reload the page</button>
+			<h2>{t.failed}</h2>
+			<p>{t.failedWhy}</p>
+			<button class="pill main" onclick={() => location.reload()}>{t.reload}</button>
 		</div>
 	{:else if !ready}
 		<div class="card load">
-			<p>Getting the car, {Math.round((load.loaded / load.all) * 100)}%</p>
+			<p>{t.loading(Math.round((load.loaded / load.all) * 100))}</p>
 			<progress max={load.all} value={load.loaded}></progress>
 		</div>
 	{:else}
 		{#if now?.tire?.doing === 'changing'}
 			<p class="dark" role="status" transition:fade={{ duration: 500 }}>
-				<Icon name="tool" size={30} />A quarter of an hour in the cold later
+				<Icon name="tool" size={30} />{t.changing}
 			</p>
 		{/if}
 		{#if turns}
 			<p class="dark" transition:fade={{ duration: 350 }}>
-				<Icon name="mood-kid" size={30} />Hats, mittens, belts
+				<Icon name="mood-kid" size={30} />{t.turning}
 			</p>
 		{/if}
 		{#if trip}
@@ -268,42 +251,38 @@
 			<div class="top">
 				<p>
 					<b>{km(now?.distance ?? 0)}</b> km
-					<span>Odometer {Math.floor(now?.odometer ?? 0).toLocaleString('en')} km</span>
-					{#if best}<span>Best {km(best)} km</span>{/if}
+					<span>{t.odometer(thousands(Math.floor(now?.odometer ?? 0)))}</span>
+					{#if best}<span>{t.best(km(best))}</span>{/if}
 				</p>
 			</div>
 		{/if}
 		<div class="tools">
-			<button aria-label={loud ? 'Sound off' : 'Sound on'} title="Sound (M)" onclick={sound}>
+			<button aria-label={loud ? t.soundOff : t.soundOn} title={t.sound} onclick={sound}>
 				<Icon name={loud ? 'volume' : 'volume-off'} />
 			</button>
 			<button
-				aria-label={machine ? 'Hide what turns inside' : 'Show what turns inside'}
+				aria-label={machine ? t.machine.hide : t.machine.show}
 				title="Inside (G)"
 				aria-pressed={machine}
 				onclick={open}
 			>
 				<Icon name="engine" />
 			</button>
-			<button
-				aria-label={inside ? 'Look from behind' : 'Look from the driver’s seat'}
-				title="View (C)"
-				onclick={look}
-			>
+			<button aria-label={inside ? t.fromBehind : t.fromSeat} title={t.view} onclick={look}>
 				<Icon name={inside ? 'car' : 'steering-wheel'} />
 			</button>
 			{#if phase === 'driving' && !parked}
 				<button
-					aria-label={paused ? 'Go on' : 'Pause'}
-					title="Pause (P)"
+					aria-label={paused ? t.goOn : t.pause}
+					title={t.pauseTitle}
 					onclick={() => (paused = !paused)}
 				>
 					<Icon name={paused ? 'player-play' : 'player-pause'} />
 				</button>
 			{/if}
 			<button
-				aria-label="All controls"
-				title="All controls (?)"
+				aria-label={t.help}
+				title={t.helpTitle}
 				aria-expanded={help}
 				onclick={() => (help = !help)}
 			>
@@ -314,21 +293,21 @@
 		{#if phase === 'driving' && !paused && (now?.works || !now?.stability)}
 			<p class="helps">
 				<Icon name={now?.works ? 'car-crash' : 'shield-off'} size={18} />
-				{now?.works ? HELPS[now.works] : 'Stability control is off'}
+				{now?.works ? t.helps[now.works] : t.noStability}
 			</p>
 		{/if}
 
-		<section class="dash" aria-label="Speed, power, and consumption">
+		<section class="dash" aria-label={t.dash}>
 			<p class="speed">
-				{Math.round(now?.kmh ?? 0)}<small>km/h{now?.backward ? ', backward' : ''}</small>
+				{Math.round(now?.kmh ?? 0)}<small>km/h{now?.backward ? `, ${t.backward}` : ''}</small>
 			</p>
 			<div class="flow">
 				<p>
-					<b class={words.tone}>{words.title}</b>
+					<b class={tone}>{t.energy[now?.state ?? 'standing']}</b>
 					{#if battery}
 						<span class={battery > 0 ? 'out' : 'in'}>{kilowatts} kW</span>
 					{/if}
-					<span class="charge heat" title="Engine temperature">
+					<span class="charge heat" title={t.engineHeat}>
 						<Icon name="temperature" size={18} />{water}
 					</span>
 					<span class="charge">
@@ -345,35 +324,33 @@
 					/>
 				</div>
 			</div>
-			<dl
-				title="Estimates: worked out from a model of the engine, both motors, and the battery, and checked against what owners log"
-			>
+			<dl title={t.estimates}>
 				<div>
-					<dt>Average since start</dt>
+					<dt>{t.average}</dt>
 					<dd>{per100(now?.average)}<small>l/100 km</small></dd>
 				</div>
 				<div class="now">
-					<dt>Now</dt>
+					<dt>{t.now}</dt>
 					<dd>{per100(now?.now)}</dd>
 				</div>
 				<div class="now heat">
-					<dt>Engine</dt>
+					<dt>{t.engine}</dt>
 					<dd>{water}</dd>
 				</div>
 			</dl>
 		</section>
 
 		{#if machine}
-			<section class="display machine" aria-label="What turns inside the car">
+			<section class="display machine" aria-label={t.machine.label}>
 				<Machinery {scene} {now} />
 			</section>
 		{/if}
 		{#if large}
-			<section class="display" aria-label="The car’s own display">
+			<section class="display" aria-label={t.display}>
 				<canvas {@attach mirror} aria-hidden="true"></canvas>
 				<p>
-					<button onclick={() => scene?.page()}>Next page <kbd>I</kbd></button>
-					<button onclick={() => scene?.trip()}>Total or trip <kbd>O</kbd></button>
+					<button onclick={() => scene?.page()}>{t.nextPage} <kbd>I</kbd></button>
+					<button onclick={() => scene?.trip()}>{t.tripPage} <kbd>O</kbd></button>
 				</p>
 			</section>
 		{/if}
@@ -386,7 +363,9 @@
 			></div>
 		{/if}
 		{#if trip?.line && phase !== 'over' && !parked}
-			<p class="says" role="status" transition:fade={{ duration: 250 }}>“{trip.line.text}”</p>
+			<p class="says" role="status" transition:fade={{ duration: 250 }}>
+				{t.quote(trip.line.text)}
+			</p>
 		{/if}
 		{#if phase === 'driving' && !paused}
 			{#if now?.police}
@@ -396,19 +375,18 @@
 			{:else if trip?.astray}
 				<p class="pushed astray note" role="status" transition:fade={{ duration: 400 }}>
 					<span>
-						Not the way {trip.leg === 'there' ? 'to the preschool' : 'home'}, but nice here.
+						{t.astray[trip.leg]}
 					</span>
-					<button onclick={() => scene?.back()}>Take me back</button>
+					<button onclick={() => scene?.back()}>{t.takeBack}</button>
 				</p>
 			{:else if trip?.parks}
-				<p class="pushed parks note" role="status">{trip.parks}</p>
+				<p class="pushed parks note" role="status">{t.parks[trip.parks]}</p>
 			{:else if trip?.pushed}
 				<p class="pushed note" role="status">
 					{#if trip.pushed.motorway}
-						<b>Too slow for the motorway.</b> Others come up fast behind you. {trip.pushed.limit} is fine
-						here.
+						<b>{t.pushedMotorway}</b> {t.pushedMotorwayDo(trip.pushed.limit)}
 					{:else}
-						<b>Someone behind you wants to get home, too.</b> The limit is {trip.pushed.limit}.
+						<b>{t.pushed}</b> {t.pushedDo(trip.pushed.limit)}
 					{/if}
 				</p>
 			{/if}
@@ -416,76 +394,72 @@
 		{#if phase === 'ready' && !went && !help}
 			<div class="card">
 				{#if trip}
-					<h2>Time to pick up the kids</h2>
-					<p>Get the kids from the preschool, on as little fuel as you can.</p>
+					<h2>{t.trip}</h2>
+					<p>{t.tripText}</p>
 				{:else}
-					<h2>Out into the evening</h2>
-					<p>See how far you get, on as little fuel as you can.</p>
+					<h2>{t.free}</h2>
+					<p>{t.freeText}</p>
 				{/if}
 				<p class="keys">
-					<kbd>↑</kbd> gas, <kbd>↓</kbd> brake, <kbd>←</kbd> <kbd>→</kbd> steer
+					<kbd>↑</kbd>
+					{t.keyGas}, <kbd>↓</kbd>
+					{t.keyBrake}, <kbd>←</kbd> <kbd>→</kbd>
+					{t.keySteer}
 				</p>
-				<button class="pill main" onclick={again}>Drive</button>
+				<button class="pill main" onclick={again}>{t.drive}</button>
 				<button class="other" onclick={() => begin(!trip)}>
-					{trip ? 'Free drive' : 'Drive to the preschool'}
+					{trip ? t.toFree : t.toTrip}
 				</button>
 			</div>
 		{:else if trip?.stage === 'waits' && !help && !turns}
 			<div class="card met" role="status">
-				<h2>{trip.late ? 'Sorry we’re late!' : 'There they are'}</h2>
+				<h2>{trip.late ? t.late : t.there}</h2>
 				<p>
-					{#if trip.late}
-						The preschool had closed, but someone waited with them, and they got an extra banana.
-					{:else}
-						Both are in their seats, and both belts clicked.
-					{/if}
+					{trip.late ? t.lateText : t.thereText}
 					{#if trip.there}
-						You took {trip.there.liters.toFixed(2)} l to get here, or {trip.there.per100.toFixed(1)} l/100
-						km.
+						{t.thereFuel(num(trip.there.liters, 2), num(trip.there.per100, 1))}
 					{/if}
 				</p>
-				{#if said}<p class="first">“{said}”</p>{/if}
-				<button class="pill main" onclick={again}>Drive home <kbd>Enter</kbd></button>
+				{#if said}<p class="first">{t.quote(said)}</p>{/if}
+				<button class="pill main" onclick={again}>{t.driveHome} <kbd>Enter</kbd></button>
 			</div>
 		{:else if trip?.stage === 'home' && trip.all && !help}
-			<Home {trip} {least} again={() => begin(true)} free={() => begin(false)} />
+			<Home {trip} {least} {said} again={() => begin(true)} free={() => begin(false)} />
 		{:else if phase === 'over' && now}
 			<div class={['card', { aside: now.airbags?.opened }]} role="status">
-				<h2>{ENDS[now.end ?? 'car']}</h2>
+				<h2>{t.ends[now.end ?? 'car']}</h2>
 				<p>
-					Everyone’s fine{now.end === 'flat' && now.tire?.by === 'hedgehog'
-						? ', the hedgehog too'
-						: ''}.
-					{now.end === 'flat' ? 'There’s only one spare.' : ''}
+					{now.end === 'flat' && now.tire?.by === 'hedgehog' ? t.fineHedgehog : t.fine}
+					{now.end === 'flat' ? t.oneSpare : ''}
 					{#if trip}
-						The car is as new, and your petrol stays counted.
+						{t.mended}
 					{:else}
-						You drove {km(now.distance)} km{now.average === undefined
-							? ''
-							: ` on ${now.average.toFixed(1)} l/100 km, estimated`}.
-						{#if now.distance > before && before}That’s your longest so far.{/if}
+						{now.average === undefined
+							? t.drove(km(now.distance))
+							: t.droveOn(km(now.distance), num(now.average, 1))}
+						{now.distance > before && before ? t.record : ''}
 					{/if}
 				</p>
 				{#if now.airbags}
 					<p>
 						{now.airbags.text}
-						{#if now.airbags.opened}The doors are unlocked, and the hazard lights are on.{/if}
+						{now.airbags.opened ? t.airbags.unlocked : ''}
 					</p>
 					<p>{now.airbags.fact}</p>
 				{/if}
 				<button class="pill main" onclick={again}>
-					{trip ? `Go on from ${trip.resumes}` : 'Drive again'} <kbd>Enter</kbd>
+					{trip ? t.resume(trip.resumes) : t.again} <kbd>Enter</kbd>
 				</button>
 			</div>
 		{:else if paused && !help}
 			<div class="card">
-				<h2>Paused</h2>
-				<button class="pill main" onclick={() => (paused = false)}>Drive on <kbd>P</kbd></button>
+				<h2>{t.paused}</h2>
+				<button class="pill main" onclick={() => (paused = false)}>{t.driveOn} <kbd>P</kbd></button>
 			</div>
 		{/if}
 		{#if now?.lost && !trip?.astray && !parked && !paused && !help}
 			<button class="road" transition:fade={{ duration: 300 }} onclick={toRoad}>
-				<Icon name="arrow-back-up" size={18} />Back to the road <kbd>R</kbd>
+				<Icon name="arrow-back-up" size={18} />{t.toRoad} <kbd>R</kbd>
 			</button>
 		{/if}
 		{#if hints}
@@ -493,17 +467,17 @@
 				<Icon name="chevron-left" /><Icon name="steering-wheel" size={30} /><Icon
 					name="chevron-right"
 				/>
-				<span>Slide to steer</span>
+				<span>{t.steer}</span>
 			</p>
 		{/if}
 		<div class="pedals">
-			<button aria-label="Brake" {@attach pedal('brake')}>
+			<button aria-label={t.brake} {@attach pedal('brake')}>
 				<Icon name="arrow-big-down" size={34} />
-				{#if hints}<span transition:fade={{ duration: 400 }}>Brake</span>{/if}
+				{#if hints}<span transition:fade={{ duration: 400 }}>{t.brake}</span>{/if}
 			</button>
-			<button aria-label="Gas" {@attach pedal('gas')}>
+			<button aria-label={t.gas} {@attach pedal('gas')}>
 				<Icon name="arrow-big-up" size={34} />
-				{#if hints}<span transition:fade={{ duration: 400 }}>Hold to go</span>{/if}
+				{#if hints}<span transition:fade={{ duration: 400 }}>{t.hold}</span>{/if}
 			</button>
 		</div>
 		{#if help}

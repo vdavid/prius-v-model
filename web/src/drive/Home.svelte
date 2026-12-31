@@ -1,5 +1,6 @@
 <script lang="ts">
 	/** The trip's end: what it took, where that went, what would have saved something, and the points. */
+	import { num, T } from '../texts';
 	import type { Share } from './ledger';
 	import { REALLY, WAY } from './outing';
 	import type { TripState } from './view/scene';
@@ -8,22 +9,16 @@
 		trip: TripState;
 		/** The least so far, in l/100 km, before this one. */
 		least: number;
+		/** What one of the kids said on arriving. */
+		said: string;
 		again: () => void;
 		free: () => void;
 	}
-	let { trip, least, again, free }: Props = $props();
+	let { trip, least, said, again, free }: Props = $props();
+	const t = T.drive.home;
 	const all = $derived(trip.all!);
-	const liters = (one: number) => `${one.toFixed(2)} l`;
-	const minutes = (seconds: number) => `${Math.round(seconds / 60)} min`;
-	const NAMES: Record<Share, string> = {
-		air: 'Pushing air aside',
-		rolling: 'Rolling on cold tires',
-		brakes: 'Braking',
-		cold: 'The cold engine',
-		heat: 'Heating',
-		aside: 'Lights and fans',
-		climbs: 'Climbing'
-	};
+	const liters = (one: number) => `${num(one, 2)} l`;
+	const minutes = (seconds: number) => t.minutes(Math.round(seconds / 60));
 	const shares = $derived(
 		(Object.entries(all.shares) as [Share, number][])
 			.filter(([name, one]) => one > 0.004 || name === 'heat')
@@ -32,25 +27,26 @@
 	);
 	const most = $derived(shares[0]?.[1] || 1);
 	const ways = $derived([
-		{ name: 'There', one: trip.there },
-		{ name: 'Home, with the kids', one: trip.back }
+		{ name: t.there, one: trip.there },
+		{ name: t.back, one: trip.back }
 	]);
 	const focus = (button: HTMLButtonElement) => button.focus({ preventScroll: true });
 </script>
 
 <div class="home" role="status">
-	<h2>Everyone’s home</h2>
-	{#if trip.late}<p class="quiet">A bit late, and the preschool forgives you.</p>{/if}
+	<h2>{t.title}</h2>
+	{#if said}<p>{T.drive.quote(said)}</p>{/if}
+	{#if trip.late}<p class="quiet">{t.late}</p>{/if}
 	<div class="main">
-		<p><b>{all.per100.toFixed(1)}</b> l/100 km</p>
-		<p><b>{all.liters.toFixed(2)}</b> liters</p>
-		<p class="points"><b>{trip.score}</b> of 100 points</p>
+		<p><b>{num(all.per100, 1)}</b> l/100 km</p>
+		<p><b>{num(all.liters, 2)}</b> {t.liters}</p>
+		<p class="points"><b>{trip.score}</b> {t.points}</p>
 	</div>
 	<ul class="beside">
-		<li>A usual Prius Plus on such a winter trip <span>about {REALLY.usual}, estimated</span></li>
+		<li>{t.usual} <span>{t.usualValue(num(REALLY.usual, 1))}</span></li>
 		<li>
-			{least && all.per100 < least ? 'Your best before this one' : 'Your best'}
-			<span>{least ? least.toFixed(1) : 'this one'}</span>
+			{least && all.per100 < least ? t.bestBefore : t.best}
+			<span>{least ? num(least, 1) : t.thisOne}</span>
 		</li>
 	</ul>
 	<table>
@@ -61,36 +57,34 @@
 						<th>{name}</th>
 						<td>{minutes(one.seconds)}</td>
 						<td>{liters(one.liters)}</td>
-						<td>{one.per100.toFixed(1)}</td>
+						<td>{num(one.per100, 1)}</td>
 					</tr>
 				{/if}
 			{/each}
 		</tbody>
 	</table>
-	<h3>Where it went</h3>
+	<h3>{t.where}</h3>
 	<dl>
 		{#each shares as [name, one] (name)}
-			<dt>{NAMES[name]}</dt>
+			<dt>{t.shares[name]}</dt>
 			<dd><i style:width="{(one / most) * 100}%"></i></dd>
 			<dd>{liters(one)}</dd>
 		{/each}
 	</dl>
 	{#if trip.tips.length}
-		<h3>For next time</h3>
+		<h3>{t.next}</h3>
 		<ul class="tips">
 			{#each trip.tips as { text } (text)}<li>{text}</li>{/each}
 		</ul>
 	{/if}
 	<div class="ends">
-		<button class="pill go" onclick={again} {@attach focus}>Drive again</button>
-		<button class="pill" onclick={free}>Free drive</button>
+		<button class="pill go" onclick={again} {@attach focus}>{t.again}</button>
+		<button class="pill" onclick={free}>{t.free}</button>
 	</div>
 	<p class="quiet small">
-		{WAY} points are for getting there and back, and {trip.points} of {100 - WAY} for fuel: {REALLY.all}
-		l/100 km gives all, {REALLY.usual} half{trip.points < 1 || !trip.held
-			? ''
-			: ', and less for holding others up'}. All liters are estimates, and a battery that’s emptier
-		than at the start counts as petrol.
+		{t.how(WAY, trip.points, 100 - WAY, num(REALLY.all, 1), num(REALLY.usual, 1))}
+		{trip.points < 1 || !trip.held ? '' : t.held}
+		{t.estimates}
 	</p>
 </div>
 

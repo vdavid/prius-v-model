@@ -1,6 +1,6 @@
 /** What the car's own displays show, as far as numbers go. */
 import { expect, test } from 'vitest';
-import { ARROWS, Energy, WORDS, type EnergyState } from './energy';
+import { ARROWS, Energy, TONES, type EnergyState } from './energy';
 import { Hybrid, type Flow } from './power';
 import { REAL } from './real';
 import { AREAS, EcoScore, PARTS, reach } from './eco';
@@ -49,7 +49,7 @@ test('the arrows and the words follow what the drive does', () => {
 	expect(after(60, 0)).toBe('coasting');
 	expect(after(60, 0, 0, {}, 4.2)).toBe('coasting-charging');
 	expect(after(0, 0, 0, { warm: REAL.starts })).toMatch(/warming-up|standing-charging/);
-	for (const state of Object.keys(WORDS) as EnergyState[]) {
+	for (const state of Object.keys(TONES) as EnergyState[]) {
 		// Nothing flows out of a part that gets nothing, or into the battery and out of it at once.
 		const shown = ARROWS[state];
 		expect(shown.includes('battery-motor') && shown.includes('motor-battery')).toBe(false);

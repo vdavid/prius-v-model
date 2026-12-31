@@ -1,5 +1,6 @@
 <script lang="ts">
 	/** What happened to a tire, and what to do about it, in a line above the road. */
+	import { T } from '../texts';
 	import Icon from '../ui/Icon.svelte';
 	import type { Tire } from './punctures';
 	import { REAL } from './real';
@@ -8,8 +9,8 @@
 		$props();
 	/** For so many seconds, it tells what happened. */
 	const TELLS = 10;
-	const WHEELS = ['front left', 'front right', 'rear left', 'rear right'];
-	const wheel = $derived(WHEELS[tire.wheel]);
+	const t = T.drive.tire;
+	const wheel = $derived(T.drive.wheels[tire.wheel]);
 	const fast = $derived(kmh > REAL.spare.kmh + 2);
 </script>
 
@@ -17,34 +18,25 @@
 	<div class="tire note" role="status">
 		<p>
 			{#if tire.since > TELLS}
-				<b>Your {wheel} tire is flat.</b>
+				<b>{t.flat(wheel)}</b>
 			{:else if tire.by === 'hedgehog'}
-				<b>A hedgehog got your {wheel} tire.</b>
-				<span class="more">
-					It’s fine, only offended. It should be asleep in winter, and a real one couldn’t puncture
-					a tire.
-				</span>
-			{:else if tire.by === 'nails'}
-				<b>Nails from the roadworks got your {wheel} tire.</b>
+				<b>{t.hedgehog(wheel)}</b>
+				<span class="more">{t.hedgehogMore}</span>
 			{:else}
-				<b>A broken plank from the roadworks got your {wheel} tire.</b>
+				<b>{tire.by === 'nails' ? t.nails(wheel) : t.plank(wheel)}</b>
 			{/if}
-			<span class={{ short: tire.since < TELLS }}>Drive on slowly, or stop and change it.</span>
+			<span class={{ short: tire.since < TELLS }}>{t.todo}</span>
 		</p>
 		<button class="pill" disabled={!tire.ready} onclick={change}>
 			<Icon name="tool" size={18} />
-			{tire.ready ? 'Put the spare on' : 'Stop first'} <kbd>F</kbd>
+			{tire.ready ? t.put : t.stop} <kbd>F</kbd>
 		</button>
 	</div>
 {:else if tire.doing === 'spare' && (tire.since < TELLS || fast)}
 	<div class="tire note" role="status">
 		<p>
-			{#if fast}
-				<b>Too fast for the spare.</b> {REAL.spare.kmh} km/h is its limit.
-			{:else}
-				<b>That’s the spare.</b> It’s narrow, holds less, and is good for {REAL.spare.kmh} km/h at most.
-				There’s no second one.
-			{/if}
+			<b>{fast ? t.fast : t.spare}</b>
+			{fast ? t.fastMore(REAL.spare.kmh) : t.spareMore(REAL.spare.kmh)}
 		</p>
 	</div>
 {/if}

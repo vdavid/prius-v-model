@@ -185,8 +185,7 @@ async function course(page, name) {
 }
 
 /**
- * Every page in both languages at the two usual sizes, with the texts that one gets to by a tap: nothing is cut, and nothing is too wide. The
- * drive has its own checks. `pnpm smoke words`: only this.
+ * Every page in both languages at the two usual sizes, with the texts that one gets to by a tap: nothing is cut, and nothing is too wide. `pnpm smoke words`: only this.
  */
 async function words(page, name) {
 	const before = page.viewportSize();
@@ -302,7 +301,46 @@ async function words(page, name) {
 			});
 		}
 	}
+	await drives(page, check);
 	await page.setViewportSize(before);
+}
+/** The drive's cards and lists in both languages, up to the end of the trip. */
+async function drives(page, check) {
+	for (const lang of ['', '/hu']) {
+		await page.goto(`${site}${lang}/drive`);
+		await page.waitForSelector('.card .main', { timeout: 90000 });
+		await check(`${lang}/drive`);
+		await page.click('.card .main');
+		await check(`${lang}/drive-hints`);
+		await page.click('.tools button >> nth=-1');
+		await check(`${lang}/drive-help`);
+		await page.click('[role=dialog] header button');
+		await page.evaluate(() => window.drive.crash('front', 12));
+		await page.evaluate(() => {
+			for (let k = 0; k < 60; k++)
+				if (window.drive.run(0.25, { gas: 0, brake: 0, steer: 0 }).phase === 'over') break;
+		});
+		await page.waitForSelector('.card');
+		await check(`${lang}/drive-end`);
+		await page.evaluate(() => window.drive.begin(true));
+		await page.evaluate(() => window.drive.puncture(0));
+		await check(`${lang}/drive-tire`);
+		await page.evaluate(() => window.drive.begin(true));
+		const leg = () =>
+			page.evaluate(() => {
+				window.drive.auto(true, 100, 0.45);
+				for (let k = 0; k < 400 && window.drive.stage() === 'driving'; k++)
+					if (window.drive.run(3).phase === 'over') break;
+			});
+		await leg();
+		await page.waitForSelector('.met');
+		await check(`${lang}/drive-kids`);
+		await page.click('.met .main');
+		await page.waitForFunction(() => window.drive.stage() === 'driving');
+		await leg();
+		await page.waitForSelector('.home h2');
+		await check(`${lang}/drive-home`);
+	}
 }
 
 /** Every view of the lab: it has to move, count, and stay without errors. */
@@ -738,7 +776,7 @@ async function wheel(page, name) {
 	await drive(8, { gas: 0, brake: 0.6, steer: 0 });
 	if (phone) await page.click('text=Put the spare on');
 	else await page.keyboard.press('f');
-	await page.waitForSelector('text=That’s the spare');
+	await page.waitForSelector('text=on the spare wheel now');
 	const { lamp, end } = await drive(0.1, { gas: 0, brake: 0, steer: 0 });
 	if (lamp || end) problems.push(`With the spare on, the lamp is ${lamp}, and the end ${end}`);
 	await page.click('[aria-label="Look from behind"]');
@@ -775,7 +813,7 @@ async function wheel(page, name) {
 			problems.push(`${side} at ${kmh} km/h opened ${now.airbags}, and not ${opens}`);
 		if (opens) await shot(page, `${name}-drive-airbags-${side}`);
 		for (let k = 0; k < 40 && now.phase !== 'over'; k++) now = await drive(0.25, still);
-		await page.waitForSelector(opens ? 'text=doors are unlocked' : 'text=The airbags stayed in');
+		await page.waitForSelector(opens ? 'text=doors are unlocked' : 'text=The airbags didn’t open');
 		if (opens) await shot(page, `${name}-drive-airbags-${side}-over`);
 	}
 	console.log(
