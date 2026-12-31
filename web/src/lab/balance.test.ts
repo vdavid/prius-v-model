@@ -45,7 +45,7 @@ test('an empty car stands as it was weighed', () => {
 	expect(front / kg).toBeCloseTo((car.front[0] + car.front[1]) / 2);
 	expect(sinks.front).toBeCloseTo(0);
 	expect(sinks.rear).toBeCloseTo(0);
-	expect(over).toEqual([]);
+	expect(over).toEqual({});
 });
 test('weight over an axle is carried by it alone, and nothing is lost', () => {
 	const empty = stand(car, []);
@@ -54,7 +54,7 @@ test('weight over an axle is carried by it alone, and nothing is lost', () => {
 	expect(loaded.rear - empty.rear).toBeCloseTo(200);
 	expect(loaded.front + loaded.rear).toBeCloseTo(loaded.kg);
 	expect(loaded.sinks.rear).toBeGreaterThan(10);
-	expect(stand(car, [{ kg: 900, at: [0, 0.8, 0] }]).over.length).toBeGreaterThan(0);
+	expect(stand(car, [{ kg: 900, at: [0, 0.8, 0] }]).over.car).toBeGreaterThan(0);
 });
 test('the tailgate falls shut from low down, and rises by itself from high up', () => {
 	const settle = (angle: number) => {

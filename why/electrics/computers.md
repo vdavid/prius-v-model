@@ -53,6 +53,6 @@ One cage holds four boxes, so they go into the car as one, and air can pass betw
 - `junction-block-cover`: keeps coins and feet off, and lists what's what. (likely)
 - `lamp-cut-relay`, `rear-fog-relay`: let a small current switch a big one. (likely)
 - `battery-fuse-block`: guards the long cable right where it starts. (likely)
-- `fuse-box-link-block`, `fuse-box-link-block-small`, `fuse-box-main-link`: the biggest fuses, screwed in, since a blade couldn't carry that much. (likely)
+- `fuse-box-link-block`, `fuse-box-link-block-small`, `fuse-box-main-link`: These are the biggest fuses. They're screwed in, since a plug-in blade couldn't carry that much current. (likely)
 - `fuse-box-relay-block`: adds room for relays that not every version of the car needs. (guess)
 - `fuse-puller`: fuses sit too deep and too tight for fingers. (likely)

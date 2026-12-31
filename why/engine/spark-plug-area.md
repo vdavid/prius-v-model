@@ -13,7 +13,7 @@ The lid over the camshafts, and what lights the fire. Each cylinder has its own 
 - `engine-name-plate`: tells whoever opens the hood that this isn't an ordinary engine, and makes the cover look good. (likely)
 - `engine-cover-stud`: a ball that the cover snaps on, with rubber between, so that it comes off without a tool and can't buzz. (likely)
 - `head-cover`: keeps the oil in, brings it to the rockers through a pipe of its own, and has a well for each plug so that the plug stays dry. (known: toyota-club-zr)
-- `head-cover-bolt`, `head-cover-long-bolt`: press the cover on its gasket. Many small ones make an even line. (likely)
+- `head-cover-bolt`, `head-cover-long-bolt`: it presses the cover onto its gasket. Many small ones press more evenly than a few big ones. (likely)
 - `oil-filler-cap`: the way in for new oil. It must seal, or the engine sucks air that nobody measured. (likely)
 - `engine-cover-cushion`: one for each ball stud. The cover sits soft, so it dampens noise and adds none. Three pulls, and it's off. (likely)
 - `head-cover-bolt-washer`: this bolt goes through the oily room, so its hole has to be sealed under the head. (likely)

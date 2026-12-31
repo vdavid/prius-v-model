@@ -6,7 +6,7 @@ Every lamp, motor, and sensor needs a wire, and there are far too many to lay on
 
 ## `engine-room-wire`
 
-It ties fuse box, lamps, fans, and the wall to the cabin together. (likely)
+It ties together the fuse box, the lamps, the fans, and the wall behind the engine, where it goes on to the cabin. (likely)
 
 - **Rubber plugs where it goes through the wall**: they keep water, noise, and exhaust out, and the hole's edge off the wires. (likely; in the model)
 
@@ -54,13 +54,13 @@ The biggest one: it joins switches, instruments, and computers. (likely)
 - `seat-wire-middle`: tells if somebody sits there without a belt. (guess)
 - `roof-wire`: for lamps, microphone, and the camera at the windshield. (likely)
 - `cruise-switch-wire`: from the lever to the clock spring behind the steering wheel. (likely)
-- `shift-lamp-wire`: lights the lever's signs. (likely)
+- `shift-lamp-wire`: It feeds the lamp that lights the signs of the gear lever. (likely)
 - `antenna-cord`, `antenna-cord-roof`: shielded, so that the car's own noise stays out. (likely)
 - `ground-strap`: the way back for current, and it keeps static off the metal. (likely)
 - `grommet-left`, `grommet-right`: seal the holes in the wall. (likely)
 - `guard-cowl`, `guard-room-tower`, `guard-room-left`, `guard-room-front`, `guard-coils`, `guard-engine-end`, `guard-engine-middle`, `guard-engine-down`, `guard-engine-low`, `guard-computer`, `guard-computer-end`, `guard-gears`: hold the bundle in one line, and keep it from rubbing on edges and hot parts. (likely)
 - `guard-cowl-lid`, `guard-room-tower-lid`, `guard-room-left-lid`, `guard-room-front-lid`, `guard-coils-lid`, `guard-engine-end-lid`, `guard-engine-middle-lid`, `guard-engine-down-lid`, `guard-engine-low-lid`, `guard-computer-lid`, `guard-computer-end-lid`, `guard-gears-lid`: snap on once the wires are in, so nothing has to be threaded through. (likely)
-- `guard-cowl-left`, `guard-tower-right`, `guard-gears-front`: the same in one piece, where wires only have to be led. (likely)
+- `guard-cowl-left`, `guard-tower-right`, `guard-gears-front`: It does the same job as the channels with a lid, but in one piece, for places where the wires only have to be led. (likely)
 - `guard-kick-left`: keeps shoes off the plugs. (likely)
 - `guard-quarter-left`: keeps the bundle off a sharp edge behind the trim. (guess)
 - `holder-cowl`, `holder-dash-left`, `holder-dash-middle`, `holder-dash-right`, `holder-kick-left-upper`, `holder-kick-right-upper`, `holder-kick-left-lower`, `holder-kick-right-lower`, `holder-roof-rear`, `holder-tailgate`: hold plugs where two harnesses meet. A loose plug would rattle, and be hard to find. (likely)

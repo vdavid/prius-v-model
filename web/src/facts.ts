@@ -1,5 +1,6 @@
 /** The shapes of what `prepare/` writes for the site. */
 import type { LayerId } from './car/layers.ts';
+import type { Lang } from './course/types.ts';
 
 export interface Weight {
 	/** One number, or the lowest and highest that sources give. */
@@ -9,6 +10,8 @@ export interface Weight {
 export interface PartFacts {
 	id: string;
 	name: string;
+	/** Its English name, where `name` is in Hungarian: the search finds both. */
+	english?: string;
 	layer: LayerId;
 	nodes: string[];
 	quantity?: number;
@@ -57,6 +60,8 @@ export interface Progress {
 export type Mark = 'ready' | 'fix' | 'missing';
 export interface Lesson {
 	name: string;
+	/** Its name in docs/course.md, which stays in English. */
+	plan: string;
 	mark: Mark;
 	minutes: number;
 	goal: string;
@@ -88,10 +93,11 @@ export interface CarFile {
 }
 export interface Manifest {
 	files: CarFile[];
-	facts: string;
+	/** What the site says about the parts, per language. */
+	facts: Record<Lang, string>;
 	motion: string;
 	/** What people call things, and what's in them: src/car/things.ts. */
-	things: string;
+	things: Record<Lang, string>;
 	/** How the airbags open: assemblies/airbags/open.bin. */
 	airbags: { url: string; bytes: number };
 	joins: [string, string][];

@@ -40,7 +40,7 @@ It feels how far the rear sinks under load, and the headlights go down with it. 
 
 ## `knock-sensor`
 
-It listens for knocking, which would break pistons, and the engine then fires later. (likely)
+It listens for knocking, which would break the pistons. When it hears some, the engine fires the spark a bit later. (likely)
 
 - **Bolted flat and hard against the block**: it hears through metal. (likely; in the model)
 

@@ -5,11 +5,13 @@
 	import type { At, Cut, Look, Stage } from '../../lab/stage';
 	import type { Spot } from '../../lab/types';
 	import View from '../../lab/View.svelte';
+	import { list, num, short, T } from '../../texts';
 	import Switch from '../../ui/Switch.svelte';
+
+	const t = T.lab.rain;
 
 	interface Scene {
 		id: string;
-		name: string;
 		look: Look;
 		/** The cut that shows it best, and how far it can be moved. */
 		cut: Cut & { from: number; to: number };
@@ -17,64 +19,50 @@
 		full: number;
 		/** A drop's size in the picture, in meters. */
 		size: number;
-		say: string;
 	}
 	const SCENES: Scene[] = [
 		{
 			id: 'car',
-			name: 'Whole car',
 			look: { from: [4.4, 2.5, 5.6], at: [0, 0.72, 0] },
 			cut: { axis: 'x', side: 1, at: 0.45, from: -0.9, to: 0.95 },
 			most: 90000,
 			full: 8,
-			size: 0.009,
-			say: 'Water follows cubes of 8 mm. Real seals and joints are finer, so more gets in here than in a real car.'
+			size: 0.009
 		},
 		{
 			id: 'front-door-slot',
-			name: 'Inside the door',
 			look: { from: [1.05, 0.8, 1.95], at: [0.76, 0.66, 0.4] },
 			cut: { axis: 'z', side: 1, at: 0.42, from: -0.15, to: 0.95 },
 			most: 60000,
 			full: 2,
-			size: 0.004,
-			say: 'Rain that runs down a window goes past its seal into the door. That’s normal: the door’s inside is meant to get wet. A film behind the lining keeps the cabin dry, and slots in the lowest edge let the water out.'
+			size: 0.004
 		},
 		{
 			id: 'cowl',
-			name: 'Under the wipers',
 			look: { from: [1.1, 2.15, 3.1], at: [0, 0.95, 1.25] },
 			cut: { axis: 'x', side: 1, at: 0.05, from: -0.7, to: 0.72 },
 			most: 160000,
 			full: 1,
-			size: 0.005,
-			say: 'The windshield’s water lands in a tray below the wipers. In the real car it runs off at both ends. Ours has no drains yet, so the tray fills up.'
+			size: 0.005
 		},
 		{
 			id: 'tailgate',
-			name: 'Tailgate',
 			look: { from: [1.5, 1.7, -4.4], at: [0, 1.05, -2.1] },
 			cut: { axis: 'x', side: 1, at: 0.05, from: -0.7, to: 0.72 },
 			most: 90000,
 			full: 1,
-			size: 0.006,
-			say: 'Water that gets into the tailgate leaves by holes in its lowest edge.'
+			size: 0.006
 		}
 	];
 	const LIDS = [
-		{ id: 'fl', name: 'Driver’s door', joint: 'front-door-turn', node: 'front-door-left' },
-		{ id: 'fr', name: 'Passenger’s door', joint: 'front-door-turn', node: 'front-door-right' },
-		{ id: 'rl', name: 'Rear left', joint: 'rear-door-turn', node: 'rear-door-left' },
-		{ id: 'rr', name: 'Rear right', joint: 'rear-door-turn', node: 'rear-door-right' },
-		{ id: 'hood', name: 'Hood', joint: 'hood-turn', node: '' },
-		{ id: 'tailgate', name: 'Tailgate', joint: 'tailgate-turn', node: '' }
+		{ id: 'fl', joint: 'front-door-turn', node: 'front-door-left' },
+		{ id: 'fr', joint: 'front-door-turn', node: 'front-door-right' },
+		{ id: 'rl', joint: 'rear-door-turn', node: 'rear-door-left' },
+		{ id: 'rr', joint: 'rear-door-turn', node: 'rear-door-right' },
+		{ id: 'hood', joint: 'hood-turn', node: '' },
+		{ id: 'tailgate', joint: 'tailgate-turn', node: '' }
 	];
-	const WINDS = [
-		{ name: 'From ahead', way: [0, -1] },
-		{ name: 'From behind', way: [0, 1] },
-		{ name: 'From the left', way: [-1, 0] },
-		{ name: 'From the right', way: [1, 0] }
-	];
+	const WINDS = [{ way: [0, -1] }, { way: [0, 1] }, { way: [-1, 0] }, { way: [1, 0] }];
 
 	let scene = $state.raw(SCENES[0]);
 	let raining = $state(true);
@@ -100,17 +88,7 @@
 	const door = $derived(scene.id === 'front-door-slot');
 	const found = $derived(lab.rain[scene.id]);
 	const wet = $derived(now?.inside.reduce((sum, one) => sum + one, 0) ?? 0);
-	const words = $derived(
-		mm < 3
-			? 'drizzle'
-			: mm < 15
-				? 'rain'
-				: mm < 60
-					? 'heavy rain'
-					: mm < 150
-						? 'downpour'
-						: 'cloudburst'
-	);
+	const strength = $derived(t.strengths[[3, 15, 60, 150].filter((most) => mm >= most).length]);
 	const spots = $derived(
 		found && faults
 			? [
@@ -261,12 +239,12 @@
 </script>
 
 <View
-	title="Rain"
-	kind="Live, simplified"
-	without="Computed in your browser, by the rules of our own rain test. It leaves out wind on water that has landed, water that clings to an overhang, and gaps finer than a cube."
+	title={T.site.names['/lab/rain']}
+	kind="live"
+	without={t.without}
 	look={scene.look}
 	result={lab.packs[`rain-${scene.id}`]}
-	busy={missing || ready ? undefined : 'Finding the ways that water takes'}
+	busy={missing || ready ? undefined : t.busy}
 	onstage={begin}
 	onpick={pick}
 >
@@ -281,126 +259,123 @@
 	<div class="row">
 		{#each SCENES as one (one.id)}
 			<button class="pill" aria-pressed={scene === one} onclick={() => choose(one)}>
-				{one.name}
+				{t.scenes[one.id].name}
 			</button>
 		{/each}
 	</div>
-	<p class="quiet say">{scene.say}</p>
+	<p class="quiet say">{t.scenes[scene.id].say}</p>
 	{#if missing}
-		<p class="warn">This test has no result yet, so there’s no water here for now.</p>
+		<p class="warn">{t.missing}</p>
 	{/if}
 
 	<Switch on={raining} onchange={(on) => (raining = on)}>
-		{door || hosing ? 'Water' : 'Rain'}
+		{door || hosing ? t.water : t.rain}
 	</Switch>
 	{#if !hosing}
 		<label for="mm">
-			{door ? 'Water down the glass' : 'How much'}
-			<output>{door ? `${Math.round(mm / 4)} ml a second` : `${mm} mm an hour, ${words}`}</output>
+			{door ? t.glass : t.much}
+			<output>{door ? t.perSecond(Math.round(mm / 4)) : t.perHour(mm, strength)}</output>
 		</label>
 		<input id="mm" type="range" min="2" max="300" step="2" bind:value={mm} />
 	{/if}
 	{#if !door && !hosing}
-		<label for="wind">Wind <output>{blows} m/s</output></label>
+		<label for="wind">{t.wind} <output>{blows} m/s</output></label>
 		<input id="wind" type="range" min="0" max="15" step="1" bind:value={blows} />
 		{#if blows}
 			<div class="row">
-				{#each WINDS as one (one.name)}
+				{#each WINDS as one, k (k)}
 					<button class="pill" aria-pressed={way === one} onclick={() => (way = one)}>
-						{one.name}
+						{t.winds[k]}
 					</button>
 				{/each}
 			</div>
 		{/if}
 	{/if}
-	<Switch on={hosing} onchange={(on) => (hosing = on)}>Use a hose</Switch>
+	<Switch on={hosing} onchange={(on) => (hosing = on)}>{t.hose}</Switch>
 	{#if hosing}
 		<p class="quiet">
-			{hose ? 'Tap another place to move it.' : 'Tap the car where the water should go.'}
+			{hose ? t.hoseMove : t.hoseStart}
 		</p>
 	{/if}
 
 	{#if scene.id === 'car'}
-		<h2>Open</h2>
+		<h2>{t.open}</h2>
 		<div class="row">
-			{#each LIDS as { id, name } (id)}
+			{#each LIDS as { id } (id)}
 				<button class="pill" aria-pressed={open.includes(id)} onclick={() => flip(id)}>
-					{name}
+					{t.lids[id]}
 				</button>
 			{/each}
 		</div>
 		{#if open.length}<p class="quiet">
-				Rain that lands on the outer half of an open door isn’t followed.
+				{t.openNote}
 			</p>{/if}
 	{/if}
 
-	<h2>Look inside</h2>
-	<Switch on={cutting} onchange={(on) => (cutting = on)}>Cut it open</Switch>
+	<h2>{t.look}</h2>
+	<Switch on={cutting} onchange={(on) => (cutting = on)}>{t.cut}</Switch>
 	{#if cutting}
 		<input
 			type="range"
-			aria-label="Where the cut is"
+			aria-label={t.cutAt}
 			min={scene.cut.from}
 			max={scene.cut.to}
 			step="0.01"
 			bind:value={cutAt}
 		/>
 	{/if}
-	<Switch on={through} onchange={(on) => (through = on)}>See-through body</Switch>
+	<Switch on={through} onchange={(on) => (through = on)}>{T.lab.through}</Switch>
 	<label for="faster">
-		Time <output>
-			{faster}× as fast{faster > 1 && pace < faster * 0.8
-				? `, this computer manages ${pace.toFixed(1)}×`
-				: ''}
+		{t.time}
+		<output>
+			{t.faster(faster)}{faster > 1 && pace < faster * 0.8 ? t.slow(`${num(pace, 1)}×`) : ''}
 		</output>
 	</label>
 	<input id="faster" type="range" min="1" max="10" step="1" bind:value={faster} />
 
-	<h2>Where it is now</h2>
+	<h2>{t.now}</h2>
 	<dl data-water={now?.poured ?? 0}>
-		<dt>Landed or landing on it</dt>
+		<dt>{t.landed}</dt>
 		<dd>{liters(now?.poured ?? 0)}</dd>
-		<dt>Still there</dt>
+		<dt>{t.still}</dt>
 		<dd>{liters(now?.on ?? 0)}</dd>
-		<dt>Ran off</dt>
+		<dt>{t.gone}</dt>
 		<dd>{liters(now?.gone ?? 0)}</dd>
 		{#if lab.packs[`rain-${scene.id}`]}
-			<dt class={{ warn: wet > 0.5 }}>Got where it should be dry</dt>
+			<dt class={{ warn: wet > 0.5 }}>{t.wet}</dt>
 			<dd class={{ warn: wet > 0.5 }}>{liters(wet)}</dd>
 		{/if}
 	</dl>
 	{#if now?.crowded}<p class="quiet">
-			That’s as much water as this view can follow, so no more falls.
+			{t.crowded}
 		</p>{/if}
 	{#if scene.id === 'car' && wet > 0.5 && !open.length}
 		<p class="quiet">
-			A known fault of our model: with all closed, water still reaches the rear of the cabin, by
-			gaps at the roof’s edge.
+			{t.fault}
 		</p>
 	{/if}
-	<button class="pill dry" onclick={() => tell({ type: 'clear' })}>Dry it off</button>
+	<button class="pill dry" onclick={() => tell({ type: 'clear' })}>{t.dry}</button>
 
 	{#if found && (found.into.length || found.stands.length)}
-		<h2>What the full test found</h2>
+		<h2>{T.lab.fullTest}</h2>
 		<p class="quiet">
-			Recorded from the project’s own test of the closed car. These are faults of our model, or
-			drains that we haven’t drawn.
+			{t.found}
 		</p>
-		<Switch on={faults} onchange={(on) => (faults = on)}>Show them on the car</Switch>
+		<Switch on={faults} onchange={(on) => (faults = on)}>{t.show}</Switch>
 		<ul class="list">
 			{#each found.into as { where, between, wide, at }, k (k)}
 				<li>
 					<button onclick={() => ((faults = true), stage?.goTo(meters(at)))}>
-						Gets into {where}
-						<small>{wide} mm gap between {between.map(nameOf).join(' and ')}</small>
+						{t.into(t.wheres[where] ?? where)}
+						<small>{t.gap(short(wide), list(between.map(nameOf)))}</small>
 					</button>
 				</li>
 			{/each}
 			{#each found.stands.slice(0, 6) as { ml, deep, on, at }, k (k)}
 				<li>
 					<button onclick={() => ((faults = true), stage?.goTo(meters(at)))}>
-						{liters(ml)} stand here, {deep} mm deep
-						<small>On {on.map(nameOf).join(' and ')}</small>
+						{t.stands(liters(ml), deep)}
+						<small>{t.on(list(on.map(nameOf)))}</small>
 					</button>
 				</li>
 			{/each}

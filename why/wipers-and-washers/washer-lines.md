@@ -7,7 +7,7 @@ Thin hoses bring the fluid from the two pumps at the tank to three nozzles: two 
 
 ## `washer-hose-front-long`, `washer-hose-rear-pillar`
 
-They cross a hinge, the hood's and the tailgate's, close to its axis: there a hose bends a little, and never gets stretched. (likely)
+The hoses cross the hinges of the hood and the tailgate close to the hinge's axis. There, a hose only bends a little, and never gets stretched. (likely)
 
 - **A bow at the hinge**: slack for when the hood or tailgate opens. (likely: photos; in the model)
 
@@ -46,8 +46,8 @@ It shines light into the glass from inside. Dry glass throws it all back, and a 
 
 - `washer-hose-pump-front`, `washer-hose-pump-rear`: wider than the others, since they're pushed onto the pump's pipe. (guess)
 - `washer-hose-front-valve`, `washer-hose-front-across`, `washer-hose-nozzle-front`: lead to both nozzles. (likely)
-- `washer-hose-rear-bay`, `washer-hose-rear-sill`, `washer-hose-rear-short`, `washer-hose-rear-gate`, `washer-hose-rear-nozzle`: one way in pieces, so that bay, cabin, and tailgate can be put together apart. (likely)
-- `washer-joint-front`, `washer-joint-rear-1`, `washer-joint-rear-2`, `washer-joint-rear-3`, `washer-joint-rear-4`, `washer-joint-rear-5`: pipes with a barb on each end, which hold a hose without a clamp. (likely)
+- `washer-hose-rear-bay`, `washer-hose-rear-sill`, `washer-hose-rear-short`, `washer-hose-rear-gate`, `washer-hose-rear-nozzle`: It's one route made of several pieces, so that the engine bay, the cabin, and the tailgate can each be put together separately. (likely)
+- `washer-joint-front`, `washer-joint-rear-1`, `washer-joint-rear-2`, `washer-joint-rear-3`, `washer-joint-rear-4`, `washer-joint-rear-5`: A short pipe with a barb on each end, which holds the hose without a clamp. (likely)
 - `washer-elbow-front-right`, `washer-elbow-front-left`, `washer-elbow-rear`: a tight turn would fold the hose shut. (likely)
 - `washer-clip-1`, `washer-clip-2`, `washer-clip-3`, `washer-clip-hood-loop`, `washer-clip-cowl`, `washer-clip-rear`: keep the hoses from rattling, and off what's hot or moves. (likely)
 - `washer-rubber-cowl`: keeps water and noise out where the hose enters the cabin. (likely)

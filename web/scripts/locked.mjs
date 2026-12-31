@@ -94,6 +94,8 @@ export function checkLocked(file = 'index.json', site = SITE, quick = false) {
 			'/films//gallery/files/index.json',
 			'/films/index.json'
 		],
+		// The Hungarian pages have no gallery, so these are only the public page.
+		...['/hu/gallery', '/hu/gallery/', '/hu/gallery/files/index.json'],
 		...['/index.json', '/files/index.json', '/gallery.html', '/gallery/index.html']
 	];
 	const ways = {

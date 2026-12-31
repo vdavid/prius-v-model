@@ -2168,7 +2168,7 @@
         },
         {
           "id": "engine-under-cover-flap-clip",
-          "name": "Clip of the flap",
+          "name": "Clip of the louvered panel",
           "kind": "clips-and-clamps",
           "parent": "under-covers",
           "quantity": {"value": 3, "source": "catalog-drawings"},

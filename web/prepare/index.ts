@@ -11,8 +11,15 @@ import { JOURNEYS } from '../src/course/journey/groups.ts';
 import { LAYERS, layerOfFile, type LayerId } from '../src/car/layers.ts';
 import type { CarFile, Manifest } from '../src/facts.ts';
 import { childrensTrack, course, motionData, partFacts, progress } from './facts.ts';
+import {
+	hungarianCourse,
+	hungarianFacts,
+	hungarianNames,
+	hungarianThings,
+	missing
+} from './hungarian.ts';
 import { bake, type Baked } from './journeys.ts';
-import { lab } from './lab.ts';
+import { lab, namesOf } from './lab.ts';
 import { assemblies, joins, json, parts, root, web } from './repo.ts';
 import type { Made } from './shapes.ts';
 import { findThings } from './things.ts';
@@ -152,8 +159,11 @@ async function main() {
 	)!;
 	const manifest: Manifest = {
 		files: carFiles,
-		facts: pack('facts', facts),
-		things: pack('things', things.data),
+		facts: { en: pack('facts', facts), hu: pack('facts-hu', hungarianFacts(facts)) },
+		things: {
+			en: pack('things', things.data),
+			hu: pack('things-hu', hungarianThings(things.data))
+		},
 		motion: pack('motion', motionData(list)),
 		airbags: { url: put('airbags', bags), bytes: bags.length },
 		joins: joins(),
@@ -165,9 +175,21 @@ async function main() {
 		writeFileSync(join(generated, `${name}.json`), JSON.stringify(data));
 	write('journeys', Object.fromEntries(journeys));
 	write('manifest', manifest);
-	write('course', { groups: course(), children: childrensTrack() });
+	const plan = { groups: course(), children: childrensTrack() };
+	write('course.en', plan);
+	write('course.hu', hungarianCourse(plan.groups, plan.children));
 	write('progress', progress(list, facts));
-	write('lab', await lab(put, list));
+	write('lab', await lab(put));
+	const names = namesOf(list);
+	write('names.en', names);
+	write('names.hu', hungarianNames(names));
+	const lacking = [...missing].flatMap(([file, all]) =>
+		all.size ? [`${all.size} in ${file}`] : []
+	);
+	if (lacking.length)
+		console.warn(
+			`Careful: no Hungarian for ${lacking.join(', ')}, so /hu shows those in English. \`pnpm words\` lists them`
+		);
 
 	// Old results pile up otherwise.
 	const wanted = new Set([...files.map(({ key }) => key), ...journeyKeys]);

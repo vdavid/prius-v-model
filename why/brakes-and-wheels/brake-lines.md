@@ -13,13 +13,13 @@ Fluid can't be squeezed, so a push at one end is a push at the other, around any
 
 ## Tubes and hoses
 
-- `brake-tube-front-right`, `brake-tube-front-left`: pressure for one front wheel each. (likely)
+- `brake-tube-front-right`, `brake-tube-front-left`: Each front wheel gets its pressure through a tube of its own. (likely)
 - `brake-tube-pump`: brings the pump's high pressure to the booster. (likely)
 - `brake-tube-rear-1`, `brake-tube-rear-2`: pressure for the rear wheels, up to the joint. (likely)
-- `brake-line-way`: a joint, so that the bay's tubes and the floor's tubes can be fitted apart. (likely)
+- `brake-line-way`: It lets the tubes in the engine bay and the ones under the floor be fitted separately. (likely)
 - `brake-line-way-bolt`: holds it to the firewall. (likely)
 - `brake-tube-floor-right`, `brake-tube-floor-left`: the long way to the rear, side by side in clips. (likely)
-- `brake-tube-arm`: a stiff piece on the axle's arm, since the arm moves as one. (likely)
+- `brake-tube-arm`: This piece can be stiff, since the axle's arm moves as one. (likely)
 - `front-brake-hose-upper`: follows steering and bounce between strut and body. (likely)
 - `front-hose-ear`, `front-hose-ear-bolt`: hold the hose to the strut, so that it always bends in the same place. (likely)
 - `front-brake-union`: where steel tube and hose meet. (likely)
@@ -33,13 +33,13 @@ Fluid can't be squeezed, so a push at one end is a push at the other, around any
 
 ## The pump
 
-- `brake-pump`: lies on its side below the booster, since the booster needs the place by the pedal. Makes the pressure and stores it. The engine often stands still, so there's no vacuum to help the foot. (likely)
+- `brake-pump`: It makes the pressure for the brakes and stores it. The engine often stands still, and then there's no vacuum to help the foot. It lies on its side below the booster, since the booster needs the place by the pedal. (likely)
   - **Compared, usual for hybrids**: In an ordinary car, the engine sucks air out of a big round can behind the pedal, and that helps the foot. This engine is too often off for that. One hears the pump when the driver's door opens. (likely)
 - `brake-pump-bracket`, `brake-pump-strap`: hold it to the body. (likely)
-- `brake-pump-bush`, `brake-pump-collar`, `brake-pump-cushion`: rubber, since one would hear it buzz when a door opens. The collar keeps the rubber from being crushed. (likely)
+- `brake-pump-bush`, `brake-pump-collar`, `brake-pump-cushion`: It's rubber, since one would otherwise hear the pump buzz when a door opens. The collar inside keeps the rubber from being crushed. (likely)
 - `brake-pump-nut`, `brake-pump-bracket-nut`, `brake-pump-strap-nut`: hold pump and brackets. (likely)
 - `brake-pump-hose`: brings fluid from the tank, without pressure. So it's plain rubber. (likely)
-- `brake-pump-hose-clamp`: keeps it on. (likely)
+- `brake-pump-hose-clamp`: keeps the hose from slipping off. (likely)
 
 ## The wheels' speed
 

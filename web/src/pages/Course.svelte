@@ -1,37 +1,31 @@
 <script lang="ts">
-	import { ADDRESSES, LESSONS, pathOf, type LessonInfo } from '../course/lessons';
-	import { LANGS } from '../course/words';
+	import { LESSONS, pathOf, type LessonInfo } from '../course/lessons';
 	import type { Lang } from '../course/types';
-	import type { Course, Lesson, Mark } from '../facts';
-	import data from '../generated/course.json';
+	import type { Lesson, Mark } from '../facts';
+	import { lang as mine, T } from '../texts';
+	import { plan } from '../texts/data';
 	import Icon from '../ui/Icon.svelte';
 
-	const { groups, children } = data as { groups: Course; children: Lesson[] };
+	const t = T.course;
+	const { groups, children } = plan;
 	const units = groups.flatMap((group) => group.units);
 	const all = units.flatMap((unit) => unit.lessons);
 	/** What one can take comes first in every count and every bar. The rest says what the model could show. */
 	type State = 'open' | Mark;
 	const made = new Map(LESSONS.map((one) => [`${one.unit}/${one.plan}`, one]));
-	const stateOf = (unit: string, { name, mark }: Lesson): State =>
-		made.has(`${unit}/${name}`) ? 'open' : mark;
-	const STATES: Record<State, string> = {
-		open: 'you can take it today',
-		ready: 'planned, and the model can show it',
-		fix: 'planned, and the model needs a change first',
-		missing: 'planned, and the model lacks the main part'
-	};
+	const stateOf = (unit: string, { plan, mark }: Lesson): State =>
+		made.has(`${unit}/${plan}`) ? 'open' : mark;
+	const STATES: Record<State, string> = t.states;
 	const states = units.flatMap(({ id, lessons }) => lessons.map((one) => stateOf(id, one)));
 	const count = (which: State, list: State[]) => list.filter((one) => one === which).length;
 	const hours = Math.round(all.reduce((sum, { minutes }) => sum + minutes, 0) / 60);
-	const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
-	const many = (n: number) => WORDS[n] ?? String(n);
-	const hungarian = ADDRESSES.filter(({ lang }) => lang === 'hu');
+	const many = (n: number) => t.numbers[n] ?? String(n);
 	/** The picture on a lesson's card. */
 	const PICTURE: Record<string, string> = { stop: 'spokes' };
 	const CHILDREN = ['tire', 'brake', 'turned', 'latch', 'belt', 'engine'];
 	const placeOf = ({ unit, number }: LessonInfo) =>
-		unit === 'kids' ? 'With a child' : `Unit ${unit.slice(1)}, lesson ${number}`;
-	const first = (info: LessonInfo) => (info.in.en ? 'en' : 'hu') as Lang;
+		unit === 'kids' ? t.child : t.place(unit.slice(1), number);
+	const first = (info: LessonInfo) => (info.in[mine] ? mine : info.in.en ? 'en' : 'hu') as Lang;
 
 	/** A link may name a unit, such as /course#u4. */
 	const asked = location.hash.slice(1);
@@ -49,18 +43,16 @@
 <main class="page">
 	<div class="hero">
 		<div>
-			<h1>Learn this car, down to its notches</h1>
+			<h1>{t.title}</h1>
 			<p class="lead">
-				{many(LESSONS.length)} lessons work today. The other {all.length +
-					children.length -
-					LESSONS.length} are a plan, from what makes the car a Prius to why a part has the shape it has.
+				{t.lead(many(LESSONS.length), all.length + children.length - LESSONS.length)}
 			</p>
 		</div>
-		<img src="/course/car.webp" alt="The car, from the front left" width="2600" height="1560" />
+		<img src="/course/car.webp" alt={t.picture} width="2600" height="1560" />
 	</div>
 
 	<section class="today">
-		<h2>Take one now</h2>
+		<h2>{t.now}</h2>
 		<ul>
 			{#each LESSONS as info (info.slug)}
 				{@const lang = first(info)}
@@ -71,33 +63,18 @@
 						width="1280"
 						height="800"
 					/>
-					<small>{placeOf(info)} · {info.minutes} minutes</small>
+					<small>{placeOf(info)} · {t.minutes(info.minutes)}</small>
 					<h3><a href={pathOf(info.slug, lang)} {lang}>{info.in[lang]!.name}</a></h3>
 					<p {lang}>{info.in[lang]!.question}</p>
-					<span class="pill main"><Icon name="player-play" size={18} />Start</span>
-					{#if lang === 'en' && info.in.hu}
-						<a class="other" href={pathOf(info.slug, 'hu')} lang="hu">{LANGS.hu}</a>
-					{/if}
+					<span class="pill main"><Icon name="player-play" size={18} />{t.start}</span>
 				</li>
 			{/each}
 		</ul>
-		{#if hungarian.length}
-			<p class="quiet" lang="hu">
-				Magyarul is megvan: {#each hungarian as { path, told }, k (path)}{k ? ', ' : ''}<a
-						href={path}
-					>
-						{told.name}
-					</a>{/each}.
-			</p>
-		{/if}
 	</section>
 
 	<section>
-		<h2>The whole path</h2>
-		<p class="intro">
-			{units.length} units with {all.length} lessons, about {hours} hours. That’s a guess until somebody
-			has done a few. Do the first three parts in order. After that, jump to whatever your car asks about.
-		</p>
+		<h2>{t.path}</h2>
+		<p class="intro">{t.pathText(units.length, all.length, hours)}</p>
 		<div class="whole">
 			{@render bar(
 				[...states].sort((a, b) => Object.keys(STATES).indexOf(a) - Object.keys(STATES).indexOf(b))
@@ -126,12 +103,11 @@
 								<span class="q">{question}</span>
 								{@render bar(its)}
 								<small>
-									{lessons.length} lessons, {lessons.reduce((sum, { minutes }) => sum + minutes, 0)} minutes{count(
-										'open',
-										its
-									)
-										? `. ${many(count('open', its))} to take today`
-										: ''}
+									{t.unit(
+										lessons.length,
+										lessons.reduce((sum, { minutes }) => sum + minutes, 0),
+										count('open', its)
+									)}
 								</small>
 							</span>
 							<Icon name="chevron-down" />
@@ -139,22 +115,24 @@
 						<div class="in">
 							<ol>
 								{#each lessons as lesson, k (lesson.name)}
-									{@const open = made.get(`${id}/${lesson.name}`)}
+									{@const open = made.get(`${id}/${lesson.plan}`)}
 									<li>
 										{#if open}<a href={pathOf(open.slug, first(open))}>{lesson.name}</a>{:else}<b>
 												{lesson.name}
 											</b>{/if}
 										<p>{lesson.goal}</p>
-										<small><i class={its[k]}></i>{lesson.minutes} minutes, {STATES[its[k]]}</small>
+										<small>
+											<i class={its[k]}></i>{t.minutes(lesson.minutes)}, {STATES[its[k]]}
+										</small>
 									</li>
 								{/each}
 							</ol>
 							<dl>
-								<dt>In the 3D model</dt>
+								<dt>{t.model}</dt>
 								<dd>{model}</dd>
-								<dt>On your car, or in your data</dt>
+								<dt>{t.own}</dt>
 								<dd>{car}</dd>
-								<dt>What the model still lacks</dt>
+								<dt>{t.gaps}</dt>
 								<dd>{gaps}</dd>
 							</dl>
 						</div>
@@ -165,14 +143,11 @@
 	{/each}
 
 	<section>
-		<h2>With a child of about six</h2>
-		<p class="intro">
-			Six short ones, about ten minutes each, with a grown-up beside. Nothing to read: you ask, the
-			child guesses, touches, and then looks inside with the model.
-		</p>
+		<h2>{t.kids}</h2>
+		<p class="intro">{t.kidsText}</p>
 		<ul class="six">
 			{#each children as one, k (one.name)}
-				{@const open = made.get(`kids/${one.name}`)}
+				{@const open = made.get(`kids/${one.plan}`)}
 				<li>
 					<img
 						src={`/course/${CHILDREN[k]}.webp`}
@@ -192,32 +167,16 @@
 	</section>
 
 	<section>
-		<h2>How you know that you know it</h2>
+		<h2>{t.know}</h2>
 		<ul class="know">
-			<li>
-				<h3>The same day</h3>
-				<p>A new case, without the model. Each lesson ends with one.</p>
-			</li>
-			<li>
-				<h3>Weeks later</h3>
-				<p>
-					The same few questions once more, from memory. Producing an answer is harder than
-					recognizing it, and that’s what makes it stay. Flashcards such as Anki’s are good at
-					bringing them back.
-				</p>
-			</li>
-			<li>
-				<h3>At the end of a unit</h3>
-				<p>
-					Explain it aloud, or draw it on paper. Then compare with the model, part by part. What you
-					left out is what to look at again.
-				</p>
-			</li>
+			{#each t.checks as [name, text] (name)}
+				<li>
+					<h3>{name}</h3>
+					<p>{text}</p>
+				</li>
+			{/each}
 		</ul>
-		<p class="intro">
-			Every lesson has the same shape: remember, predict, turn it, name the rule, break it, check it
-			on your car, say how sure it is, and keep it. There are no points and no streaks.
-		</p>
+		<p class="intro">{t.shape}</p>
 	</section>
 </main>
 

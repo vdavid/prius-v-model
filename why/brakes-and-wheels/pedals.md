@@ -18,12 +18,12 @@ The parking brake is a pedal too, so there's no lever between the seats, where t
 - `brake-stroke-lever`: hands the pedal's movement to the sensor. (likely)
   - **Compared, usual for hybrids**: Ordinary cars have none. (likely)
 - `brake-stroke-sensor-nut`: holds it. It was set with the pedal at rest, so it shouldn't be loosened. (guess)
-- `stop-lamp-switch`: lights the rear when the pedal leaves it. (likely)
+- `stop-lamp-switch`: turns on the stop lamps when the pedal moves away from it. (likely)
 - `brake-pedal-top-bolt`: ties the bracket to the cowl as well, so that it can't tilt. (likely)
 
 ## The accelerator
 
-- `accelerator-pedal`: only a wish. No cable goes from it, and the computer decides what engine and motor do. (likely)
+- `accelerator-pedal`: It only passes on a wish. No cable goes from it, and the computer decides what the engine and the motor do. (likely)
   - **Compared, standard**: One would expect a cable to the engine. Hardly any car has had one since about 2005. (likely)
 - `accelerator-body`: two sensors read the pedal, so that one broken one can't make the car run off. (likely)
 - `accelerator-bolt`: holds it to the wall. (likely)

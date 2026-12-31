@@ -1,21 +1,21 @@
 /** The layers of the car, and which part is in which. The site and the build (`prepare/`) both read this. */
 
 export const LAYERS = [
-	{ id: 'body', name: 'Body and lamps', icon: 'car' },
-	{ id: 'doors', name: 'Doors', icon: 'door' },
-	{ id: 'glass', name: 'Glass and wipers', icon: 'wiper' },
-	{ id: 'interior', name: 'Interior', icon: 'steering-wheel' },
-	{ id: 'seats', name: 'Seats and belts', icon: 'armchair-2' },
-	{ id: 'engine', name: 'Engine', icon: 'engine' },
-	{ id: 'hybrid', name: 'Hybrid drive', icon: 'automatic-gearbox' },
-	{ id: 'battery', name: 'Hybrid battery', icon: 'battery-3' },
-	{ id: 'cooling', name: 'Cooling', icon: 'temperature' },
-	{ id: 'brakes', name: 'Brakes and wheels', icon: 'wheel' },
-	{ id: 'chassis', name: 'Steering and suspension', icon: 'car-suspension' },
-	{ id: 'exhaust', name: 'Exhaust', icon: 'wind' },
-	{ id: 'fuel', name: 'Fuel', icon: 'gas-station' },
-	{ id: 'electrics', name: 'Electrics', icon: 'bolt' },
-	{ id: 'climate', name: 'Climate', icon: 'snowflake' }
+	{ id: 'body', icon: 'car' },
+	{ id: 'doors', icon: 'door' },
+	{ id: 'glass', icon: 'wiper' },
+	{ id: 'interior', icon: 'steering-wheel' },
+	{ id: 'seats', icon: 'armchair-2' },
+	{ id: 'engine', icon: 'engine' },
+	{ id: 'hybrid', icon: 'automatic-gearbox' },
+	{ id: 'battery', icon: 'battery-3' },
+	{ id: 'cooling', icon: 'temperature' },
+	{ id: 'brakes', icon: 'wheel' },
+	{ id: 'chassis', icon: 'car-suspension' },
+	{ id: 'exhaust', icon: 'wind' },
+	{ id: 'fuel', icon: 'gas-station' },
+	{ id: 'electrics', icon: 'bolt' },
+	{ id: 'climate', icon: 'snowflake' }
 ] as const;
 
 export type LayerId = (typeof LAYERS)[number]['id'];

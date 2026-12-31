@@ -13,7 +13,7 @@ The tank's strange shape is what's left between floor, exhaust, axle, and seats.
 - `fuel-tank-band-left-strip`, `fuel-tank-band-right-strip`: rubber, so the band doesn't chafe the tank. (likely)
 - `fuel-tank-band-left-bolt`, `fuel-tank-band-right-bolt`: hold the bands. (likely)
 - `fuel-tank-shield`: turns the exhaust's heat away. The gap of air does most of it. (likely)
-- `fuel-tank-shield-clip`: a push nut: holds a light sheet, fast to fit. (likely)
+- `fuel-tank-shield-clip`: a nut that's only pushed on. It holds a light sheet, and is fast to fit. (likely)
 - `fuel-tank-ring`: presses the pump's lid down evenly all around. (likely)
 - `fuel-tank-gasket`: seals the opening against vapor. (likely)
 - `fuel-pump-plate`: the lid that all wires and pipes go through, so there's only one hole in the tank. (likely)

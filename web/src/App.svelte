@@ -2,12 +2,14 @@
 	import CarPage from './pages/Car.svelte';
 	import { known } from './gallery.svelte';
 	import { follow, route } from './route.svelte';
-	import { HOME, isIn, sectionAt, SECTIONS } from './sections';
+	import { HOME, isIn, isInBoth, sectionAt, SECTIONS } from './sections';
+	import { inLang, lang, plain, T, to } from './texts';
 	import Icon from './ui/Icon.svelte';
+	import Language from './ui/Language.svelte';
 
 	/** The car stays, once it was open, so coming back to it takes no time. */
 	let opened = $state(false);
-	const path = $derived(route.path.replace(/(.)\/$/, '$1'));
+	const path = $derived(plain(route.path));
 	const section = $derived(sectionAt(path));
 	const menu = $derived([
 		HOME,
@@ -15,25 +17,46 @@
 			icon && (!locked || known.yes) ? [{ path, name, icon }] : []
 		)
 	]);
+	const both = $derived((path === '/' || !!section) && isInBoth(path));
 	$effect(() => {
 		if (path === '/') opened = true;
-		const name = section?.name ?? (path === '/' ? route.about : '');
+		const name = section?.name ?? (path === '/' ? route.about : T.site.nothing);
 		document.title = name ? `${name} · Prius Plus` : 'Prius Plus';
-		document.documentElement.lang = section?.lang ?? 'en';
+		document.documentElement.lang = section?.locked ? 'en' : lang;
+		// The page's own file has them for the first address (prepare/pages.ts), and these follow where one goes from there.
+		for (const one of document.querySelectorAll('link[hreflang]')) one.remove();
+		if (!both) return;
+		for (const [code, which] of [
+			['en', 'en'],
+			['hu', 'hu'],
+			['x-default', 'en']
+		] as const)
+			document.head.append(
+				Object.assign(document.createElement('link'), {
+					rel: 'alternate',
+					hreflang: code,
+					href: location.origin + inLang(which, path)
+				})
+			);
 	});
 </script>
 
 <svelte:window onclick={follow} />
 
 <header class={{ over: path === '/' }}>
-	<a class="name" href="/">Prius Plus</a>
-	<nav aria-label="Sections">
-		{#each menu as { path: to, name, icon } (to)}
-			<a href={to} aria-current={isIn(to, path) ? 'page' : undefined}>
+	<a class="name" href={to('/')}>Prius Plus</a>
+	<nav aria-label={T.site.sections}>
+		{#each menu as { path: at, name, icon } (at)}
+			<a href={to(at)} aria-current={isIn(at, path) ? 'page' : undefined}>
 				<Icon name={icon} size={20} /><span>{name}</span>
 			</a>
 		{/each}
 	</nav>
+	{#if both}<Language
+			path={route.path}
+			offers={path !== '/drive'}
+			low={path !== '/' && !path.startsWith('/lab/')}
+		/>{/if}
 </header>
 
 {#if opened || path === '/'}
@@ -45,22 +68,16 @@
 			<Page />
 		{:catch}
 			<main class="page">
-				<h1>This page didn’t load</h1>
-				<p class="lead">
-					Your login may have run out, or the site was just updated. <a
-						href={section.path}
-						target="_self"
-					>
-						Reload it
-					</a>.
-				</p>
+				<h1>{T.site.broken}</h1>
+				<p class="lead">{T.site.brokenWhy}</p>
+				<p><a href={to(section.path)} target="_self">{T.site.reload}</a></p>
 			</main>
 		{/await}
 	{/key}
 {:else if path !== '/'}
 	<main class="page">
-		<h1>There’s nothing here</h1>
-		<p class="lead">This page doesn’t exist, or it moved. The car is <a href="/">over there</a>.</p>
+		<h1>{T.site.nothing}</h1>
+		<p class="lead">{T.site.nothingWhy} <a href={to('/')}>{T.site.toCar}</a></p>
 	</main>
 {/if}
 

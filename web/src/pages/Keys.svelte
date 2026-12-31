@@ -1,25 +1,10 @@
 <script lang="ts">
 	/** The keys of the car's page, in one small list. */
+	import { T } from '../texts';
 	import Icon from '../ui/Icon.svelte';
 
 	let { onclose }: { onclose: () => void } = $props();
-	const KEYS: [string, string][] = [
-		['/', 'Find a thing or a part'],
-		['O', 'Only what’s picked, or the whole car again'],
-		['⌫', 'Hide what’s picked'],
-		['Z', 'Undo the last hiding'],
-		['A', 'Show all hidden parts again'],
-		['L', 'Hide or show all layers'],
-		['B', 'Pick the next bigger thing'],
-		['G', 'Go to what’s picked'],
-		['C', 'Copy a link to what you see'],
-		['X', 'See-through body'],
-		['H', 'Back to the first view'],
-		['← ↑ ↓ →', 'Turn the car'],
-		['+ −', 'Closer, or farther away'],
-		['Esc', 'Close the card, then show the whole car'],
-		['?', 'This list']
-	];
+	const t = T.car;
 	let dialog = $state<HTMLDialogElement>();
 	$effect(() => dialog?.showModal());
 </script>
@@ -32,15 +17,12 @@
 >
 	<div>
 		<header>
-			<h2 id="keys">Keys and taps</h2>
-			<button aria-label="Close" onclick={() => dialog?.close()}><Icon name="x" /></button>
+			<h2 id="keys">{t.keysTitle}</h2>
+			<button aria-label={t.close} onclick={() => dialog?.close()}><Icon name="x" /></button>
 		</header>
-		<p>
-			Tap a part to pick it. Tap it again for the thing that it’s in, such as the mirror, then the
-			door.
-		</p>
+		<p>{t.keysHow}</p>
 		<dl>
-			{#each KEYS as [key, what] (key)}
+			{#each t.keys as [key, what] (key)}
 				<div>
 					<dt><kbd>{key}</kbd></dt>
 					<dd>{what}</dd>

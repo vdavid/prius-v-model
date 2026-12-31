@@ -8,8 +8,8 @@ A motor that only turns one way, and arms that go to and fro. Rods between them 
 
 - `wiper-link`: a tube that keeps both spindles at a fixed distance, and goes in as one piece. (likely)
 - `wiper-motor`: slow and strong, by a worm gear. It stops by itself where the arms are down. (likely)
-- `wiper-crank`: makes rods go to and fro out of turning. (likely)
-- `wiper-crank-rod`: brings that to the driver's wiper. (likely)
+- `wiper-crank`: It turns the motor's spinning into a to-and-fro movement for the rods. (likely)
+- `wiper-crank-rod`: It passes the to-and-fro movement on to the driver's wiper. (likely)
 - `wiper-tie-rod`: ties both wipers together, so that they can't collide. (likely)
 - `wiper-spindle-left`, `wiper-spindle-right`: turn the arms. A cone with fine teeth holds each arm at any angle. (likely)
 - `wiper-link-bolt`: holds the linkage, through rubber. (likely)

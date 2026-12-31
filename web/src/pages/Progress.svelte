@@ -1,8 +1,11 @@
 <script lang="ts">
-	import data from '../generated/progress.json';
+	import Rich from '../course/Rich.svelte';
 	import type { Progress } from '../facts';
-	import { PLACE, SHAPE, thousands } from '../words';
+	import data from '../generated/progress.json';
+	import { day, num, T } from '../texts';
+	import { thousands } from '../words';
 
+	const t = T.progress;
 	const {
 		snapshot,
 		systems,
@@ -16,36 +19,43 @@
 		reasons,
 		weights
 	} = data as Progress;
-	const percent = (value: number, of: number) => `${((100 * value) / of).toFixed(1)}%`;
+	const percent = (value: number, of: number) => `${num((100 * value) / of, 1)}%`;
 	const placed = Object.values(snapshot.placed).reduce((sum, one) => sum + one, 0);
-	const missing = snapshot.named - placed;
 	const row = [
-		{
-			name: 'Own shape, at a place we have a reason for',
-			value: snapshot.placed.reason,
-			color: 'var(--charge)'
-		},
-		{
-			name: 'Own shape, and nobody noted how we know its place',
-			value: snapshot.placed.unwritten,
-			color: '#6f98c4'
-		},
-		{ name: 'Own shape, put where there was room', value: snapshot.placed.room, color: '#55799f' },
-		{ name: 'Own shape, at a guessed place', value: snapshot.placed.guessed, color: '#3f5b79' },
-		{ name: 'Part of another part’s shape', value: snapshot.placed.shared, color: '#4b545d' },
-		{ name: 'Not in the model', value: missing, color: '#23292f' }
+		{ name: t.rows.reason, value: snapshot.placed.reason, color: 'var(--charge)' },
+		{ name: t.rows.unwritten, value: snapshot.placed.unwritten, color: '#6f98c4' },
+		{ name: t.rows.room, value: snapshot.placed.room, color: '#55799f' },
+		{ name: t.rows.guessed, value: snapshot.placed.guessed, color: '#3f5b79' },
+		{ name: t.rows.shared, value: snapshot.placed.shared, color: '#4b545d' },
+		{ name: t.rows.missing, value: snapshot.named - placed, color: '#23292f' }
 	];
 	const sorted = [...snapshot.systems].sort((a, b) => b.modeled / b.named - a.modeled / a.named);
+	const known = Object.values(reasons).reduce((sum, one) => sum + one, 0);
+	const of = (texts: typeof T.car.shapes, counts: Record<string, number>) =>
+		Object.entries(texts).flatMap(([id, one]) =>
+			counts[id] ? [{ id, ...one, n: counts[id] }] : []
+		);
 </script>
 
+{#snippet kinds(all: ReturnType<typeof of>)}
+	<dl>
+		{#each all as { id, short, long, n } (id)}<div>
+				<dt>{short}</dt>
+				<dd>{thousands(n)}</dd>
+				<p>{long}</p>
+			</div>{/each}
+	</dl>
+{/snippet}
+
 <main class="page">
-	<h1>
-		{thousands(snapshot.placed.reason)} of {thousands(snapshot.named)} parts are where they belong
-	</h1>
+	<h1>{t.title(thousands(snapshot.placed.reason), thousands(snapshot.named))}</h1>
 	<p class="lead">
-		That’s {percent(snapshot.placed.reason, snapshot.named)} of the parts that have a name on this car:
-		they have a shape of their own, and a reason for where they sit.
-		{thousands(placed)} are in the model somehow. Counted against the parts catalog on {snapshot.date}.
+		{t.lead(
+			percent(snapshot.placed.reason, snapshot.named),
+			thousands(placed),
+			thousands(snapshot.named),
+			day(snapshot.date)
+		)}
 	</p>
 
 	<div class="bar" aria-hidden="true">
@@ -59,16 +69,14 @@
 	</ul>
 
 	<section>
-		<h2>By system</h2>
-		<p class="note">
-			How many of a system’s named parts are in the model somehow, guesses included.
-		</p>
+		<h2>{t.systems}</h2>
+		<p class="note">{t.systemsNote}</p>
 		<ul class="systems">
 			{#each sorted as { id, named, modeled: has } (id)}
 				<li>
-					<span>{systems[id] ?? id}</span><span class="line" aria-hidden="true">
-						<i style:width={percent(has, named)}></i>
-					</span><b>{has} of {named}</b>
+					<span>{t.names[id] ?? systems[id] ?? id}</span><span class="line" aria-hidden="true">
+						<i style:width={`${(100 * has) / named}%`}></i>
+					</span><b>{t.of(thousands(has), thousands(named))}</b>
 				</li>
 			{/each}
 		</ul>
@@ -76,45 +84,32 @@
 
 	<div class="two">
 		<section>
-			<h2>How true the shapes are</h2>
-			<p class="note">
-				Of the {thousands(modeled)} parts in our own list of {thousands(list)} that have a shape.
-			</p>
-			<dl>
-				{#each Object.entries(SHAPE).filter(([id]) => shapes[id]) as [id, { short, long }] (id)}<div>
-						<dt>{short}</dt>
-						<dd>{thousands(shapes[id])}</dd>
-						<p>{long}</p>
-					</div>{/each}
-			</dl>
+			<h2>{t.shapes}</h2>
+			<p class="note">{t.shapesNote(thousands(modeled), thousands(list))}</p>
+			{@render kinds(of(T.car.shapes, shapes))}
 		</section>
 		<section>
-			<h2>How we know their places</h2>
-			<p class="note">The same parts, and where each one’s place comes from.</p>
-			<dl>
-				{#each Object.entries(PLACE).filter(([id]) => places[id]) as [id, { short, long }] (id)}<div>
-						<dt>{short}</dt>
-						<dd>{thousands(places[id])}</dd>
-						<p>{long}</p>
-					</div>{/each}
-			</dl>
+			<h2>{t.places}</h2>
+			<p class="note">{t.placesNote}</p>
+			{@render kinds(of(T.car.places, places))}
 		</section>
 	</div>
 
 	<section>
-		<h2>What else it knows</h2>
+		<h2>{t.more}</h2>
 		<ul class="more">
+			<li><Rich text={t.moving(thousands(moving), thousands(joints), thousands(couplings))} /></li>
 			<li>
-				<b>{thousands(moving)}</b> parts move, in {thousands(joints)} joints, and {couplings} rules say
-				what moves along.
+				<Rich
+					text={t.reasons(
+						thousands(known),
+						thousands(reasons.known ?? 0),
+						thousands(reasons.likely ?? 0),
+						thousands(reasons.guess ?? 0)
+					)}
+				/>
 			</li>
-			<li>
-				<b>{thousands(Object.values(reasons).reduce((sum, one) => sum + one, 0))}</b> parts have a
-				purpose written down. For {reasons.known ?? 0} a source says it. {thousands(
-					reasons.likely ?? 0
-				)} are likely, and {reasons.guess ?? 0} are guesses.
-			</li>
-			<li><b>{weights}</b> parts have a published weight.</li>
+			<li><Rich text={t.weights(thousands(weights))} /></li>
 		</ul>
 	</section>
 </main>

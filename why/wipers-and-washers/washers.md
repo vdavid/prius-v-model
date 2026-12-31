@@ -9,7 +9,7 @@ One tank with two pumps, for both windows. It sits low, where a heavy thing shou
 - `washer-tank`: fills the odd space that's left behind the bumper. (likely)
 - `washer-filler`: a long neck up to the bay's edge. (likely)
 - `washer-cap`: blue or marked with a window, so that nobody pours it into the brakes or the coolant. (likely)
-- `washer-pump-front`, `washer-pump-rear`: small pumps at the tank's bottom. One each, so there's no valve. (likely)
+- `washer-pump-front`, `washer-pump-rear`: Small pumps at the bottom of the tank. The front and the rear have one each, so no valve is needed. (likely)
 - `washer-tank-bolt`: holds the tank. (likely)
 - `washer-pump-rubber-front`, `washer-pump-rubber-rear`: seal the tank around each pump, and hold it without a screw. (likely)
 - `washer-filler-seal`: lets the filler be pushed in, and seals it. (likely)

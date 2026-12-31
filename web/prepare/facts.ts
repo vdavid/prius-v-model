@@ -2,6 +2,7 @@
 import { execFileSync } from 'node:child_process';
 import { layerOfPart, type LayerId } from '../src/car/layers.ts';
 import type { Course, Lesson, Mark, PartFacts, Progress, Snapshot, Weight } from '../src/facts.ts';
+import { tidied } from './hungarian.ts';
 import { json, read, root, type Motion, type RawPart } from './repo.ts';
 
 interface Compared {
@@ -50,6 +51,9 @@ function weights(list: RawPart[], sources: Record<string, { title: string }>): M
 	return out;
 }
 
+/** The reasons start in the middle of a sentence, after the part's name. On its card they stand alone. */
+const upper = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
 export function partFacts(list: RawPart[]): PartFacts[] {
 	const sources = json<Record<string, { title: string }>>('parts/sources.json');
 	const why = new Map(reasons().flatMap((one) => one.Parts.map((id) => [id, one] as const)));
@@ -74,16 +78,20 @@ export function partFacts(list: RawPart[]): PartFacts[] {
 				shape: part.accuracy,
 				place: part.place?.basis ?? 'unknown',
 				beside: part.place?.to && names.get(part.place.to),
-				purpose: reason && { text: reason.Purpose, sure: reason.Sure },
+				purpose: reason && { text: upper(tidied(reason.Purpose)), sure: reason.Sure },
 				features: (reason?.Features ?? []).map((one) => ({
-					name: one.Name,
-					text: one.Text,
+					name: tidied(one.Name),
+					text: tidied(one.Text),
 					sure: one.Sure,
 					model: one.Model
 				})),
 				compared:
 					reason?.Compared && reason.Compared.Kind !== 'standard'
-						? { kind: reason.Compared.Kind, text: reason.Compared.Text, sure: reason.Compared.Sure }
+						? {
+								kind: reason.Compared.Kind,
+								text: tidied(reason.Compared.Text),
+								sure: reason.Compared.Sure
+							}
 						: undefined
 			};
 		});
@@ -169,6 +177,7 @@ export function course(text = read('docs/course.md')): Course {
 				.units.at(-1)!
 				.lessons.push({
 					name: lesson[1],
+					plan: lesson[1],
 					mark: lesson[2] as Mark,
 					minutes: +lesson[3],
 					goal: lesson[4]
@@ -189,5 +198,11 @@ export function childrensTrack(text = read('docs/course.md')): Lesson[] {
 	const section = text.split('\n## ').find((one) => one.startsWith("The children's track"));
 	const found = [...(section ?? '').matchAll(/^\d+\. (.+?) \[(ready|fix|missing)\]: (.+)$/gm)];
 	if (!found.length) throw new Error("docs/course.md has no list in “The children's track”");
-	return found.map(([, name, mark, goal]) => ({ name, mark: mark as Mark, minutes: 10, goal }));
+	return found.map(([, name, mark, goal]) => ({
+		name,
+		plan: name,
+		mark: mark as Mark,
+		minutes: 10,
+		goal
+	}));
 }

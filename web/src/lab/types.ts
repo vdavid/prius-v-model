@@ -71,8 +71,6 @@ export interface Lab {
 	rain: Record<string, RainFound>;
 	loops: Record<string, LoopFound>;
 	balance?: BalanceFound;
-	/** Parts' names by node, for those that the lab talks about. */
-	names: Record<string, string>;
 }
 
 export interface RainPack extends Frame {

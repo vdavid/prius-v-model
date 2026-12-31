@@ -14,7 +14,7 @@ The stiff inside: a ring around the window, and a box below it, for lock, wiper 
 
 A gas spring that carries the lid's weight, and holds it up. Oil in it slows the last bit. (likely)
 
-- **Placed so that it pushes almost past the hinge while the lid is shut**: the lid's weight wins there, so it stays down, and a hand has to start it. Further up, the strut wins. The model's [balance](../../docs/balance.md) shows it, with an estimated weight. (likely; in the model)
+- **Placed so that it pushes almost straight at the hinge while the lid is shut**: the lid's weight wins there, so it stays down, and a hand has to start it. Further up, the strut wins. The model's [balance](../../docs/balance.md) shows it, with an estimated weight. (likely; in the model)
 
 ## The other parts
 

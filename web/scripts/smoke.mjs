@@ -1,6 +1,6 @@
 /**
  * Opens the built site in headless Chromium, loads the whole car, and uses it: `pnpm build && pnpm smoke`. Fails on any error in the console and on
- * any request to elsewhere. `pnpm smoke lab`, `drive`, or `course`: only that. Pictures go to .shots/. It also says how long a frame takes, on this machine.
+ * any request to elsewhere. `pnpm smoke lab`, `drive`, `course`, `words`, or `car`: only that. Pictures go to .shots/. It also says how long a frame takes, on this machine.
  */
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -179,6 +179,127 @@ async function course(page, name) {
 		problems.push(`The generator turns at ${said}, and the lesson says −4,044`);
 }
 
+/**
+ * Every page in both languages at the two usual sizes, with the texts that one gets to by a tap: nothing is cut, and nothing is too wide. The
+ * drive has its own checks. `pnpm smoke words`: only this.
+ */
+async function words(page, name) {
+	const before = page.viewportSize();
+	const phone = name === 'phone';
+	await page.setViewportSize(phone ? { width: 390, height: 844 } : { width: 1440, height: 900 });
+	const check = async (what) => {
+		await settle(page);
+		await shot(page, `${name}-words${what.replace(/[^a-z0-9]+/g, '-')}`);
+		for (const one of await page.evaluate(() => {
+			const cut = [];
+			const wide = document.documentElement.scrollWidth - innerWidth;
+			if (wide > 0) cut.push(`the page is ${wide} px too wide`);
+			for (const one of document.querySelectorAll('header *, main *, dialog *')) {
+				const own = [...one.childNodes].some(
+					(node) => node.nodeType === 3 && node.textContent.trim().length > 1
+				);
+				const box = one.getBoundingClientRect();
+				if (!own || !box.width || one.closest('[hidden], pre, .unseen, [aria-hidden=true]'))
+					continue;
+				const style = getComputedStyle(one);
+				if (style.clipPath !== 'none') continue;
+				const said = one.textContent.trim().slice(0, 50);
+				if (style.overflowX !== 'visible' && one.scrollWidth > one.clientWidth + 1)
+					cut.push(`“${said}” is cut`);
+				// Rows that one can push sideways may go on beyond the edge.
+				let scrolls = one.parentElement;
+				while (scrolls && !/auto|scroll/.test(getComputedStyle(scrolls).overflowX))
+					scrolls = scrolls.parentElement;
+				if (!scrolls && (box.right > innerWidth + 1 || box.left < -1))
+					cut.push(`“${said}” sticks out`);
+				const button = one.closest('button, a.pill');
+				if (button) {
+					const outer = button.getBoundingClientRect();
+					if (box.right > outer.right + 1 || box.bottom > outer.bottom + 2)
+						cut.push(`“${said}” is bigger than its button`);
+				}
+			}
+			return cut;
+		}))
+			problems.push(`${name}, ${what}: ${one}`);
+	};
+	for (const lang of ['', '/hu']) {
+		await page.goto(`${site}${lang}/?show=front-left-brake`);
+		await page.waitForFunction(() => window.car && !document.querySelector('.load'), null, {
+			timeout: 90000
+		});
+		await check(`${lang}/thing`);
+		await page.goto(`${site}${lang}/?pick=front-caliper`);
+		await page.waitForSelector('main > section h2');
+		await check(`${lang}/part`);
+		if ((await page.evaluate(() => document.documentElement.lang)) !== (lang ? 'hu' : 'en'))
+			problems.push(`${lang}/ says that it's in another language`);
+		// The switch keeps the place.
+		if (await page.locator('a.switch').count()) {
+			await page.locator('a.switch').focus();
+			const to = await page.locator('a.switch').getAttribute('href');
+			if (!to.endsWith('/?pick=front-caliper') || to.startsWith('/hu') === !!lang)
+				problems.push(`${lang}/: the switch goes to ${to}`);
+		} else problems.push(`${lang}/ has no switch`);
+		await page.locator('main > section .close').click();
+		if (phone) await page.click('aside .handle');
+		await check(`${lang}/layers`);
+		await page.locator('[role=tab]').nth(1).click();
+		await check(`${lang}/move`);
+		// Both languages find a part by its English name, its number, and in Hungarian by that as well.
+		for (const [asked, want] of [
+			['front caliper', 'front-caliper'],
+			...(lang ? [['első féknyereg', 'front-caliper']] : [])
+		]) {
+			await page.fill('#find', asked);
+			await settle(page);
+			if (!(await page.locator('.found .one').count()))
+				problems.push(`${lang}/ finds nothing for ${asked} (${want})`);
+		}
+		await check(`${lang}/find`);
+		if (!phone) {
+			await page.fill('#find', '');
+			await page.locator('.view button').last().click();
+			await check(`${lang}/keys`);
+		}
+		for (const path of [
+			'/course',
+			'/films',
+			'/progress',
+			'/credits',
+			'/nowhere',
+			'/lab',
+			'/lab/rain',
+			'/lab/fluids',
+			'/lab/open',
+			'/lab/balance'
+		]) {
+			await page.goto(site + lang + path);
+			await page.waitForSelector('main h1:not(.unseen)');
+			if (path.startsWith('/lab/')) {
+				await page.waitForFunction(
+					() => window.lab && !document.querySelector('[data-loading]'),
+					null,
+					{
+						timeout: 90000
+					}
+				);
+				if (path === '/lab/fluids') await page.locator('.list button').first().click();
+			}
+			if (path === '/course') await page.locator('#u2 summary').click();
+			await check(lang + path);
+			await page.screenshot({
+				path: join(out, `${name}-words${(lang + path).replaceAll('/', '-')}.jpg`),
+				type: 'jpeg',
+				quality: 80,
+				fullPage: true,
+				scale: 'css'
+			});
+		}
+	}
+	await page.setViewportSize(before);
+}
+
 /** Every view of the lab: it has to move, count, and stay without errors. */
 async function lab(page, name) {
 	await page.goto(`${site}/lab`);
@@ -209,7 +330,7 @@ async function lab(page, name) {
 	await shot(page, `${name}-lab-rain-open`);
 	// A hose falls where one taps.
 	await page.click('text=Use a hose');
-	await page.click('text=Dry it off');
+	await page.click('text=Dry the car');
 	const stage = await page.locator('canvas').boundingBox();
 	await page.mouse.click(stage.x + stage.width * 0.45, stage.y + stage.height * 0.5);
 	await settle(page, 2500);
@@ -661,7 +782,7 @@ for (const [name, viewport, more] of [
 	['phone', { width: 412, height: 892 }, { deviceScaleFactor: 2, isMobile: true, hasTouch: true }]
 ]) {
 	const page = await open(viewport, more);
-	const only = { lab, drive: wheel, course }[process.argv[2]];
+	const only = { lab, drive: wheel, course, words }[process.argv[2]];
 	if (only) {
 		await only(page, name);
 		await page.context().close();
@@ -690,11 +811,11 @@ for (const [name, viewport, more] of [
 		phone &&
 		(await page.locator('aside .handle').getAttribute('aria-expanded')) !== String(to) &&
 		(await page.click('aside .handle'), await settle(page));
-	await page.click('[aria-label="See-through body"]');
+	await page.click('[aria-label="See through the body"]');
 	await settle(page);
 	await shot(page, `${name}-through`);
 	console.log(`  see-through ${JSON.stringify(await page.evaluate(() => window.car.measure()))}`);
-	await page.click('[aria-label="See-through body"]');
+	await page.click('[aria-label="See through the body"]');
 	await page.locator('#apart').fill('1');
 	await settle(page);
 	await shot(page, `${name}-apart`);
@@ -709,20 +830,20 @@ for (const [name, viewport, more] of [
 	await settle(page, 500);
 	await shot(page, `${name}-open`);
 	await panel(true);
-	await page.click('text=Engine helps, 50 km/h');
+	await page.click('text=With the engine, at 50 km/h');
 	await settle(page, 700);
-	await page.click('text=Engine helps, 50 km/h');
+	await page.click('text=With the engine, at 50 km/h');
 	await page.click('role=tab[name="Layers"]');
 	await panel(false);
-	await page.click('[aria-label="Put it all back"]');
+	await page.click('[aria-label="Put everything back"]');
 	await settle(page);
 
 	await panel(true);
-	await page.click('role=button[name="Only Hybrid drive"]');
+	await page.click('role=button[name="Show only: Hybrid drive"]');
 	await panel(false);
 	await settle(page);
 	await shot(page, `${name}-hybrid`);
-	await page.click('[aria-label="Put it all back"]');
+	await page.click('[aria-label="Put everything back"]');
 	await settle(page);
 
 	await page.fill('#find', 'front caliper');
@@ -731,7 +852,7 @@ for (const [name, viewport, more] of [
 	await settle(page);
 	await shot(page, `${name}-part`);
 	await page.click('[aria-label="Close"]');
-	await page.click('[aria-label="Put it all back"]');
+	await page.click('[aria-label="Put everything back"]');
 	await settle(page);
 	// One thing alone, by its chip, and taken apart. Back shows the car again.
 	const now = () => page.evaluate(() => location.search);
@@ -755,7 +876,7 @@ for (const [name, viewport, more] of [
 	await says('forward', '?show=left-mirror&apart=1');
 	await page.click('text=Show the whole car');
 	if (await page.locator('.now p').count()) problems.push('Something is still alone or hidden');
-	await page.click('[aria-label="Put it all back"]');
+	await page.click('[aria-label="Put everything back"]');
 	// Its glass: the card has its place, hiding takes it off, and undo and keys put it back.
 	await page.goto(`${site}/?pick=door-mirror-glass@left-mirror`);
 	await page.waitForFunction(() => window.car && !document.querySelector('.load'), null, {
@@ -767,7 +888,7 @@ for (const [name, viewport, more] of [
 	await shot(page, `${name}-path`);
 	await page.click('main > section nav >> text=Left mirror');
 	await page.click('main > section .do >> text=Hide');
-	await page.waitForSelector('text=36 parts hidden');
+	await page.waitForSelector('text=hidden 36 parts');
 	await says('hidden', '?hide=left-mirror');
 	await shot(page, `${name}-hidden`);
 	await page.click('.now >> text=Undo');
@@ -792,7 +913,7 @@ for (const [name, viewport, more] of [
 		await says('steering wheel, back', '');
 	}
 	await panel(true);
-	await page.click('text=Hide all');
+	await page.click('.all button');
 	await page.click('role=switch[name="Engine"]');
 	await says('engine only', '?layers=engine');
 	await shot(page, `${name}-panel`);
@@ -800,10 +921,10 @@ for (const [name, viewport, more] of [
 	await settle(page);
 	await shot(page, `${name}-find`);
 	await page.fill('#find', '');
-	await page.click('text=Show all');
+	await page.click('.all button');
 	await panel(false);
 	await page.goto(`${site}/?show=nonsense`);
-	await page.waitForSelector('text=There’s no “nonsense” here');
+	await page.waitForSelector('text=a part called “nonsense”');
 	await page.goto(site);
 	await page.waitForFunction(() => window.car && !document.querySelector('.load'), null, {
 		timeout: 90000
@@ -841,6 +962,11 @@ for (const [name, viewport, more] of [
 		await settle(page);
 		if (await page.locator('dialog').count()) problems.push('The gallery’s full view stays open');
 	} else console.log('  no gallery on this machine');
+	if (process.argv[2] === 'car') {
+		await page.context().close();
+		continue;
+	}
+	await words(page, name);
 	await lab(page, name);
 	await course(page, name);
 

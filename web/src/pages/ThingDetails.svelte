@@ -2,6 +2,9 @@
 	/** What's in a thing, to go on to. */
 	import type { Found, Ref, Things } from '../car/things';
 	import type { PartFacts } from '../facts';
+	import { T } from '../texts';
+
+	const t = T.car;
 
 	interface Props {
 		found: Found;
@@ -19,9 +22,9 @@
 	);
 </script>
 
-<p>{count === 1 ? 'One part' : `${count} different parts`}, {found.pieces.size} pieces in all.</p>
+<p>{t.parts(count, found.pieces.size)}</p>
 {#if inside.things.length}
-	<h3>In it</h3>
+	<h3>{t.inside}</h3>
 	<ul>
 		{#each inside.things as { id, name } (id)}
 			<li><button onclick={() => onpick(id)}><b>{name}</b></button></li>
@@ -29,7 +32,7 @@
 	</ul>
 {/if}
 {#if names.length}
-	<h3>{inside.things.length ? 'And these parts' : 'Its parts'}</h3>
+	<h3>{inside.things.length ? t.more : t.its}</h3>
 	<ul>
 		{#each all ? names : names.slice(0, FEW) as { id, name } (id)}
 			<li>
@@ -38,7 +41,7 @@
 		{/each}
 	</ul>
 	{#if !all && names.length > FEW}
-		<button class="more" onclick={() => (all = true)}>Show {names.length - FEW} more</button>
+		<button class="more" onclick={() => (all = true)}>{t.showMore(names.length - FEW)}</button>
 	{/if}
 {/if}
 

@@ -3,11 +3,14 @@
 	import type { Snippet } from 'svelte';
 	import type { Stage, Look, Told } from './stage';
 	import type { Pack } from './types';
+	import { day, T, to } from '../texts';
+
+	const t = T.lab;
 
 	interface Props {
 		title: string;
 		/** What one sees: computed here and now, or played back from a test. */
-		kind: 'Live, simplified' | 'Recorded' | 'Recorded, with live parts';
+		kind: 'live' | 'recorded';
 		/** One sentence on what it leaves out. */
 		without: string;
 		look: Look;
@@ -57,28 +60,25 @@
 
 <main>
 	<div class="stage" bind:clientWidth={wide} bind:clientHeight={high}>
-		<canvas {@attach draw} aria-label={`The car: ${title}`}></canvas>
+		<canvas {@attach draw} aria-label={t.car(title)}></canvas>
 		{@render over?.()}
 		{#if failed}
 			<p class="load">
-				The car didn’t load. <button class="pill" onclick={() => location.reload()}>
-					Try again
-				</button>
+				{t.failed} <button class="pill" onclick={() => location.reload()}>{t.again}</button>
 			</p>
 		{:else if share < 1 || busy}
 			<p class="load" data-loading>
-				{share < 1 ? `Loading the car, ${Math.round(share * 100)}%` : busy}
+				{share < 1 ? t.loading(Math.round(share * 100)) : busy}
 			</p>
 		{/if}
 	</div>
 	<aside>
-		<p class="back"><a href="/lab">Lab</a></p>
+		<p class="back"><a href={to('/lab')}>{t.title}</a></p>
 		<h1>{title}</h1>
-		<p class="worth"><b class={{ live: kind !== 'Recorded' }}>{kind}</b> {without}</p>
+		<p class="worth"><b class={{ live: kind === 'live' }}>{t[kind]}</b> {without}</p>
 		{#if result?.old}
 			<p class="warn older" data-older>
-				Its walls come from a test on {result.day}, of an older version of our model. The model has
-				changed since.
+				{t.oldWalls(day(result.day))}
 			</p>
 		{/if}
 		{@render children()}

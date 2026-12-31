@@ -6,7 +6,7 @@ A thin sheet with a number that a stranger can read from far off, in rain, and a
 
 ## The parts
 
-- `license-plate`: tells who's who, also at night: its film throws light back to where it came from. (likely)
+- `license-plate`: It tells whose car this is. It can be read at night, too, because its film throws light back to where it came from. (likely)
   - **Raised letters and rim**: they stiffen a thin sheet, and only their tops get the black color. (likely; in the model)
   - **Small gray VIN, TO, and a date along its upper edge**: so a stolen plate doesn't fit another car. (known: tsfs-2015-63; in the model)
   - **Compared, standard**: the same on every car in Sweden. (known: tsfs-2015-63)

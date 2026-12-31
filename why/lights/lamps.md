@@ -32,7 +32,7 @@
   - **Studs that look to the front**: the nuts are inside of the locked car, so nobody can take the lamp from outside. (likely; in the model)
   - **Nuts at the inner side, and only pins at the front edge**: one can't reach there, so the edge snaps in. (likely; in the model)
 - `tail-lamp-bowl`: throws a bulb's light to the rear. Its fine steps spread it, so that one bulb looks as big as its window. (likely)
-- `tail-lamp-leds`: as quick as the switch, where a bulb's wire takes a fifth of a second to glow. At 100 km/h, whoever drives behind sees it 5 m earlier. (likely)
+- `tail-lamp-leds`: They light up at once, while the wire in a bulb takes a fifth of a second to glow. At 100 km/h, whoever drives behind sees the brake light 5 m earlier. (likely)
 - `tail-lamp-nut`: three, with wide washers, so that thin sheet and plastic aren't crushed. (likely)
 - `rear-fog-lamp`: only one, beside the traffic, so that nobody takes it for a stop lamp. (guess)
   - **Compared, standard**: It looks broken when only one side is lit. Many cars in Europe have just one. (likely)

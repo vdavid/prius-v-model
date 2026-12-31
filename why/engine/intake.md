@@ -7,7 +7,7 @@ The engine needs clean, cool, measured air, and shouldn't be heard while it brea
 ## The parts
 
 - `crankcase-hose`: brings fresh air into the engine's inside, where gas leaks past the pistons and would spoil the oil. (likely)
-- `air-box-case`, `air-box-lid`: hold the filter so that no air gets around it. The big room also calms the pulses. (likely)
+- `air-box-case`, `air-box-lid`: it holds the filter so that no air gets around it. The big room also calms the pulses. (likely)
 - `air-box-clip`: opens the box without a tool. (likely)
 - `air-filter`: stops dust, which grinds rings and bores. Its folds give it many times more surface. (likely)
 - `air-box-bolt`: holds the box to the car. (likely)
@@ -38,7 +38,7 @@ The engine needs clean, cool, measured air, and shouldn't be heard while it brea
   - **Compared, usual for hybrids**: Most petrol engines of its age had none. In diesels it's common. (likely)
 - `egr-pipe`: the way from the valve to the manifold. (likely)
   - **Compared, usual for hybrids**: Ordinary petrol engines have no pipe from the exhaust to the intake. (likely)
-- `egr-pipe-bolt`, `egr-valve-bolt`: hold that pipe at its two ends. (likely)
+- `egr-pipe-bolt`, `egr-valve-bolt`: bolts like this hold the pipe at both ends. (likely)
 - `egr-valve-gasket`: thin steel with a bead that's flattened once. (likely)
 - `egr-pipe-gasket`: the same at the valve's way out. (likely)
 - `egr-cooler-gasket`: it sees the hottest gas of the three. (likely)

@@ -7,11 +7,12 @@
 	"scripts": {
 		"prepare-data": "node --no-warnings prepare/index.ts",
 		"dev": "pnpm prepare-data && vite",
-		"build": "pnpm prepare-data && vite build",
+		"build": "pnpm prepare-data && vite build && node --no-warnings prepare/pages.ts",
 		"check": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
 		"test": "vitest run",
 		"smoke": "node scripts/smoke.mjs",
 		"format": "prettier --write src prepare worker scripts index.html vite.config.ts",
+		"words": "node --no-warnings prepare/words.ts",
 		"progress": "node prepare/progress.ts",
 		"lab": "node --no-warnings prepare/record.ts",
 		"contacts": "node scripts/contacts.mjs",

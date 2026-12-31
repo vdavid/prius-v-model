@@ -1,74 +1,75 @@
 <script lang="ts">
 	/** What we know about a part. */
 	import type { PartFacts } from '../facts';
-	import { kilos, PLACE, SHAPE, SURE, upper } from '../words';
+	import { T } from '../texts';
+	import { kilos, upper } from '../words';
 
 	let { part }: { part: PartFacts } = $props();
-	const shape = $derived(SHAPE[part.shape]);
-	const place = $derived(PLACE[part.place]);
+	const t = T.car;
+	const shape = $derived(t.shapes[part.shape]);
+	const place = $derived(t.places[part.place]);
 </script>
 
 {#if part.purpose}
 	<p class="why">
 		{part.purpose.text}
-		{#if part.purpose.sure !== 'known'}<em>({SURE[part.purpose.sure]})</em>{/if}
+		{#if part.purpose.sure !== 'known'}<em>({t.sure[part.purpose.sure]})</em>{/if}
 	</p>
 {:else}
-	<p class="why quiet">Nobody has written down what it’s for.</p>
+	<p class="why quiet">{t.noPurpose}</p>
 {/if}
 {#if part.compared}
 	<p class="compared">
-		<b>{upper(part.compared.kind)}.</b>
+		<b>{t.compared[part.compared.kind]}.</b>
 		{part.compared.text}
-		{#if part.compared.sure !== 'known'}<em>({SURE[part.compared.sure]})</em>{/if}
+		{#if part.compared.sure !== 'known'}<em>({t.sure[part.compared.sure]})</em>{/if}
 	</p>
 {/if}
-<h3>How sure is this?</h3>
+<h3>{t.howSure}</h3>
 <dl>
 	{#if shape}<div>
-			<dt>Shape</dt>
+			<dt>{t.shape}</dt>
 			<dd><b>{shape.short}.</b> {shape.long}</dd>
 		</div>{/if}
 	{#if place}
 		<div>
-			<dt>Place</dt>
+			<dt>{t.place}</dt>
 			<dd>
 				<b>{place.short}.</b>
-				{#if part.place === 'neighbor' && part.beside}It follows from this one: {part.beside
-						.charAt(0)
-						.toLowerCase() + part.beside.slice(1)}.{:else}{place.long}{/if}
+				{part.place === 'neighbor' && part.beside ? t.beside(part.beside) : place.long}
 			</dd>
 		</div>
 	{/if}
 	<div>
-		<dt>Weight</dt>
+		<dt>{t.weight}</dt>
 		<dd>
-			{#if part.weight}<b>{kilos(part.weight)}{(part.quantity ?? 1) > 1 ? ' each' : ''}</b>,
-				published{#if part.weight.from.length}<small>
-						by {part.weight.from.join('; ')}
-					</small>{/if}{:else}<span class="quiet"> Nobody we know of has published it. </span>{/if}
+			{#if part.weight}<b>
+					{kilos(part.weight)}{(part.quantity ?? 1) > 1 ? t.each : ''}
+				</b>{t.published(part.weight.from.join('; '))}{:else}<span class="quiet">
+					{t.noWeight}
+				</span>{/if}
 		</dd>
 	</div>
 	{#if part.material}<div>
-			<dt>Material</dt>
+			<dt>{t.material}</dt>
 			<dd>{upper(part.material)}</dd>
 		</div>{/if}
 	{#if part.number}<div>
-			<dt>Number</dt>
+			<dt>{t.number}</dt>
 			<dd>{part.number}</dd>
 		</div>{/if}
 </dl>
 {#if part.features.length}
-	<h3>Why it’s shaped like this</h3>
+	<h3>{t.why}</h3>
 	<ul>
 		{#each part.features as one (one.name)}
 			<li>
 				<b>{one.name}</b>: {one.text}
 				<em>
-					({SURE[one.sure]}{one.model === 'missing'
-						? ', not in our model yet'
+					({t.sure[one.sure]}{one.model === 'missing'
+						? `, ${t.missing}`
 						: one.model.startsWith('partly')
-							? ', partly in our model'
+							? `, ${t.partly}`
 							: ''})
 				</em>
 			</li>
@@ -77,14 +78,10 @@
 {/if}
 
 <style>
-	small,
 	em,
 	.quiet {
 		color: var(--quiet);
 		font-style: normal;
-	}
-	small {
-		font-size: 14px;
 	}
 	.compared {
 		margin-top: 14px;
@@ -100,7 +97,7 @@
 	}
 	dl div {
 		display: grid;
-		grid-template-columns: 74px 1fr;
+		grid-template-columns: 82px 1fr;
 	}
 	dt {
 		color: var(--quiet);

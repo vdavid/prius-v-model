@@ -16,7 +16,7 @@ The painted skin: it closes the side, and spreads a push from outside into the f
 - **Glue and sealer in that fold**: they stiffen it, and keep salt water from creeping in, where rust would start unseen. (known: patent-hem-flange; missing)
 - **Impact beam behind the skin**: a long bar from the hinge side to the lock side. It catches a car that hits the door, and leads the force into both pillars. In the front doors it's steel pressed while it's hot, which is very strong for its weight. (known: toyota-eu-prius-plus-chassis patent-impact-beam; in the model)
 - **Slight curve all over**: a curved sheet resists a push much better than a flat one, and doesn't hum. Its reflections look calm, too. (likely; in the model)
-- **Crease along the side**: it stiffens the skin's widest part. It's styling too, and Toyota only talks about that. (guess; in the model)
+- **Crease along the side**: It stiffens the skin where it's widest. It's styling too, and that's the only reason Toyota mentions. (guess; in the model)
 - **Bowl behind the handle**: room for fingers, also in gloves. (likely; in the model)
 - **Soft pads glued to its inside**: they stop the skin from ringing like a drum when the door shuts. (likely; missing)
 
@@ -39,7 +39,7 @@ The door's skeleton. The hinges, the lock, the lifter, the speaker, and the lini
 - **Upper hole toward the lock**: the way in for lock, rod, and the outer handle's nuts. (likely; in the model)
 - **Upper hole toward the hinges**: an American Prius v has a small speaker right here, in front of the inner handle. (likely: door-photos; in the model)
 - **Rolled or bent edge around the big holes**: a hole's edge is where a sheet tears and flutters, so it gets a small wall. It also doesn't cut hands. (likely; in the model)
-- **Round hole with a flat ring, low and in front**: the speaker's seat. It's outside of the sheet's glue line, so the speaker has to seal its own hole. (likely: door-photos; partly in the model)
+- **Round hole with a flat ring, low and in front**: The speaker sits here. This hole lies outside of the glue line of the sheet, so the speaker has to seal it by itself. (likely: door-photos; partly in the model)
 - **Smooth, even track around all big holes**: the sheet's glue needs a flat bed without a break. The beads end before it. (likely: door-photos; partly in the model)
 - **Oblong slot at the track's lowest point**: what runs down the sheet on the wet side goes back into the door here. (guess; missing)
 - **Small round and oblong holes with a dimple around them**: bolts of lifter and guides. The dimple brings the sheet to meet the part behind, and an oblong hole lets it be adjusted. (likely; missing)
@@ -151,7 +151,7 @@ The second ring, on the body. What gets past the first one runs down between the
 Two hinges, as far apart as the door allows. The farther, the less force each takes from an open door. (likely)
 
 - **Both on one straight line**: otherwise the door would jam or bend at each opening. (likely; in the model)
-- **Line leans a little**: a door that rises while it opens falls shut by itself. If this car's line leans isn't known. (guess; missing)
+- **Line leans a little**: A door that rises while it opens falls shut by itself. Whether the line leans in this car isn't known. (guess; missing)
 - **Two bolts in each half, in holes with play**: the door can be shifted until its gaps are even. (likely; in the model)
 - **At the door's front edge**: the wind of driving then presses an unlatched door shut. (likely; in the model)
 
@@ -199,7 +199,7 @@ A small hook that drops behind the fork's step. It's all that has to move to ope
 
 The one lever that both handles pull. It lifts the pawl. (likely)
 
-- **Free play before it bites**: locking only puts this lever out of touch with the handle, so a locked handle moves and does nothing. (guess; missing)
+- **Free play before it bites**: Locking only disconnects this lever from the handle. That's why the handle of a locked door moves and does nothing. (guess; missing)
 
 ## `front-door-striker`, `rear-door-striker`
 
@@ -234,7 +234,7 @@ A wire that brings the handle's push down to the lock. (likely)
 The way out. It has to be found in the dark. (likely)
 
 - **Bright**: one sees it first. (likely; in the model)
-- **In the front half of the door**: the hand then pushes the door open near the elbow's natural way. (guess; in the model)
+- **In the front half of the door**: From here, the hand pushes the door open in a natural movement around the elbow. (guess; in the model)
 
 ## `front-door-cable`, `front-door-lock-cable`, `rear-door-cable`, `rear-door-lock-cable`
 
@@ -249,7 +249,7 @@ It covers the machinery, and is a soft thing to hit. It also makes the door quie
 
 - **Bulge below the window**: an armrest at elbow height, and room in it for the switches. (likely; in the model)
 - **Pocket with a slanted wall**: things don't fall out when the door is thrown shut, and one can see into it. (likely; in the model)
-- **Hollow behind the armrest**: in a side crash it gives way below the ribs of who sits there. (guess; partly in the model)
+- **Hollow behind the armrest**: In a side crash it gives way here, below the ribs of the person who sits beside it. (guess; partly in the model)
 - **Concave field**: more elbow room. (known: toyota-eu-prius-plus-interior; in the model)
 - **Upper edge that hooks over the frame at the window**: it's hung there first, and then clipped below. (likely; missing)
 - **Felt or foam on its back**: it swallows road noise. (likely; missing)
@@ -260,7 +260,7 @@ The door is its box: a cone needs a closed room behind it, or front and back can
 
 - **Low and in front**: the only place that the window never passes. (likely; in the model)
 - **Foam ring around it**: no air leaks past, and nothing buzzes. (likely; missing)
-- **Its back faces the wet room**: so the basket has a roof or a treated cone. (guess; missing)
+- **Its back faces the wet room**: Water runs down there, so the speaker has a small roof over its basket, or a cone that's treated against water. (guess; missing)
 
 ## The small parts
 
@@ -268,14 +268,14 @@ The door is its box: a cone needs a closed room behind it, or front and back can
 - `front-door-hinge-body-bolt`, `rear-door-hinge-body-bolt`, `front-door-hinge-door-bolt`, `rear-door-hinge-door-bolt`: they hold the hinges, and leave room to set the door's gaps before they're tight. (likely)
 - `front-door-check-strap-bracket`, `rear-door-check-strap-bracket`: the strap's pivot on the pillar. It lets the strap swing along with the door. (likely)
 - `front-door-handle-lever`, `rear-door-handle-lever`: it turns the handle's outward pull into the push that the lock wants. (likely)
-- `front-door-inner-lock-knob`, `rear-door-inner-lock-knob`: locks the door by hand, and shows red when it's open. (likely)
+- `front-door-inner-lock-knob`, `rear-door-inner-lock-knob`: It locks the door by hand, and shows red when the door is unlocked. (likely)
 - `front-door-inner-handle-bowl`, `rear-door-inner-handle-bowl`: room for fingers behind the handle, and a frame that hides the hole. (likely)
 - `front-door-lining-clip`, `rear-door-lining-clip`: they hold the lining without a visible screw, and let go before the lining breaks. A soft washer on each keeps water and noise out. (likely)
-- `front-door-lining-screw`, `rear-door-lining-screw`: they're where one pulls the door shut, since clips alone would slip out there. (likely)
+- `front-door-lining-screw`, `rear-door-lining-screw`: It sits where you pull the door shut, since clips alone would slip out there. (likely)
 - `front-door-armrest-plate`, `rear-door-armrest-plate`: it carries the switches, and lifts out for repairs without taking the lining off. (likely)
 - `front-door-speaker-grille`, `rear-door-speaker-grille`: lets sound out, and keeps shoes off the cone. (likely)
 - `front-door-master-switch`: the driver's switches for all four windows, with a lock so that children can't open theirs. (likely)
-- `front-door-passenger-window-switch`, `rear-door-window-switch`: the window switch for whoever sits there. (likely)
+- `front-door-passenger-window-switch`, `rear-door-window-switch`: With it, the front passenger moves their own window. (likely)
 - `front-door-window-key`, `rear-door-window-key`: one pulls it up to close. A knee or a child that leans on it can then only open the window, and never shut it on somebody. (likely)
 - `front-door-courtesy-lamp`: lights the ground where one steps out, and warns those who come from behind. (likely)
 - `rear-door-sunshade`: a net against the sun, for the children behind. (likely)

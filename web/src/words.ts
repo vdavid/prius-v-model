@@ -1,67 +1,28 @@
-/** How the site says what the parts list says in one word. The meanings are docs/format.md's. */
+/** Small helpers for texts: weights, capitals, and the search. The texts themselves are in src/texts/. */
 import type { Weight } from './facts';
-
-export const SHAPE: Record<string, { short: string; long: string }> = {
-	exact: { short: 'Exact', long: 'Within half a millimeter all over.' },
-	sized: {
-		short: 'Sized',
-		long: 'Its main sizes are published or measured, and good to a millimeter.'
-	},
-	shaped: {
-		short: 'Shaped by photos',
-		long: 'Its outline follows photos, within about a centimeter.'
-	},
-	rough: {
-		short: 'Rough',
-		long: 'Drawn by eye. It’s the right kind of thing and about the right size, and may be off by centimeters.'
-	},
-	show: {
-		short: 'Only an example',
-		long: 'Nobody can check it. It’s there to explain how the thing works.'
-	}
-};
-export const PLACE: Record<string, { short: string; long: string; sure: boolean }> = {
-	published: { short: 'Published', long: 'A document says where it sits.', sure: true },
-	scan: { short: 'Scanned', long: 'Read off a 3D scan of a car.', sure: true },
-	photo: { short: 'From photos', long: 'Read off a photo.', sure: true },
-	drawing: { short: 'From a drawing', long: 'A drawing shows where it sits.', sure: true },
-	neighbor: {
-		short: 'From its neighbor',
-		long: 'Its place follows from the part it’s on.',
-		sure: true
-	},
-	room: {
-		short: 'Where there was room',
-		long: 'Near where it belongs, wherever it fit.',
-		sure: false
-	},
-	guess: { short: 'Guessed', long: 'Placed by eye.', sure: false },
-	unknown: { short: 'Not written down', long: 'Nobody noted how we know its place.', sure: false }
-};
-export const SURE: Record<string, string> = {
-	known: 'a source says so',
-	likely: 'likely',
-	guess: 'a guess',
-	unknown: 'nobody knows'
-};
+import { lang, num, T } from './texts';
+import { count } from './course/words';
 
 export const kilos = ({ kg }: Weight) => {
 	const say = (v: number) =>
-		v < 1 ? `${Math.round(v * 1000)} g` : `${+v.toFixed(v < 10 ? 2 : 1)} kg`;
-	const all = [...new Set(kg.map(say))];
-	return all.join(' to ');
+		v < 1 ? `${Math.round(v * 1000)} g` : `${num(v, v < 10 ? 2 : 1).replace(/[.,]?0+$/, '')} kg`;
+	const [low, high] = new Set(kg.map(say));
+	return T.car.kilos(low, high);
 };
-export const thousands = (value: number) =>
-	Math.round(value).toLocaleString('en-US').replace('-', '−');
+export const thousands = (value: number) => count(value, lang);
 /** Capital first, for a text that starts in the middle of a sentence. */
 export const upper = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 /** The best first. A word at the start counts more than one in the middle. */
-export function search<T extends { name: string; id: string }>(parts: T[], query: string): T[] {
+export function search<P extends { name: string; id: string; english?: string; number?: string }>(
+	parts: P[],
+	query: string
+): P[] {
 	const words = query.toLowerCase().split(/\s+/).filter(Boolean);
 	if (!words.length) return [];
 	return parts
 		.flatMap((part) => {
-			const text = `${part.name} ${part.id}`.toLowerCase();
+			const text =
+				`${part.name} ${part.id} ${part.english ?? ''} ${part.number ?? ''}`.toLowerCase();
 			if (!words.every((word) => text.includes(word))) return [];
 			const name = part.name.toLowerCase();
 			return [

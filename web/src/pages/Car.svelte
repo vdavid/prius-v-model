@@ -11,6 +11,7 @@
 	import { route } from '../route.svelte';
 	import Icon from '../ui/Icon.svelte';
 	import Switch from '../ui/Switch.svelte';
+	import { num, T, to } from '../texts';
 	import { search } from '../words';
 	import Card from './Card.svelte';
 	import Keys from './Keys.svelte';
@@ -18,6 +19,10 @@
 	import ThingDetails from './ThingDetails.svelte';
 
 	let { visible }: { visible: boolean } = $props();
+	const t = T.car;
+	/** This page's own address: `/`, or `/hu/`. */
+	const HERE = to('/');
+	const here = () => location.pathname === HERE || `${location.pathname}/` === HERE;
 
 	let scene = $state.raw<CarScene>();
 	let parts = $state.raw<PartFacts[]>([]);
@@ -65,7 +70,7 @@
 		if (!things) return [];
 		const { named, other } = things.search(query);
 		const rows = (all: Thing[]) =>
-			all.map(({ id, name, pieces }) => ({ ref: id, name, note: `${pieces.length} pieces` }));
+			all.map(({ id, name, pieces }) => ({ ref: id, name, note: t.pieces(pieces.length) }));
 		const start = query.trim().toLowerCase();
 		const some = search(parts, query)
 			.filter(({ id }) => things.has(id))
@@ -73,7 +78,7 @@
 			.map(({ id, name, layer }) => ({
 				ref: things.refOf(id),
 				name,
-				note: LAYERS.find((one) => one.id === layer)!.name,
+				note: t.layers[layer],
 				first: name.toLowerCase().startsWith(start)
 			}));
 		return [
@@ -84,12 +89,12 @@
 		];
 	});
 	const done = $derived(load.loaded >= load.all);
-	const mb = (bytes: number) => (bytes / 1e6).toFixed(1);
+	const mb = (bytes: number) => num(bytes / 1e6, 1);
 	const DRIVES = [
-		{ name: 'Electric, 50 km/h', kmh: 50, rpm: 0 },
-		{ name: 'Engine helps, 50 km/h', kmh: 50, rpm: 1300 },
-		{ name: 'Engine on, standing', kmh: 0, rpm: 1000 },
-		{ name: '110 km/h', kmh: 110, rpm: 2200 }
+		{ name: t.runs[0], kmh: 50, rpm: 0 },
+		{ name: t.runs[1], kmh: 50, rpm: 1300 },
+		{ name: t.runs[2], kmh: 0, rpm: 1000 },
+		{ name: t.runs[3], kmh: 110, rpm: 2200 }
 	];
 
 	const drives = (kmh: number, rpm: number) => moves.drive?.kmh === kmh && moves.drive.rpm === rpm;
@@ -172,10 +177,10 @@
 	/** Going to a thing and back is a step in the browser's history. All else only changes the address, a moment later. */
 	function save(search = address) {
 		clearTimeout(timer);
-		if (!live || !visible || location.pathname !== '/' || location.search === search) return;
+		if (!live || !visible || !here() || location.search === search) return;
 		const step = only?.ref !== shown;
 		shown = only?.ref;
-		history[step ? 'pushState' : 'replaceState'](null, '', `/${search}`);
+		history[step ? 'pushState' : 'replaceState'](null, '', HERE + search);
 	}
 	$effect(() => {
 		const search = address;
@@ -190,7 +195,7 @@
 	});
 	/** Shows what the address says: at the start, and after going back. */
 	function apply() {
-		if (!things || location.pathname !== '/') return;
+		if (!things || !here()) return;
 		clearTimeout(timer);
 		const asked = read(location.search);
 		const know = (ref?: Ref) => {
@@ -216,7 +221,7 @@
 	}
 	async function copy() {
 		save();
-		await navigator.clipboard.writeText(`${location.origin}/${address}`);
+		await navigator.clipboard.writeText(location.origin + HERE + address);
 	}
 
 	// ---------------------------------------------------------------- Picking, showing alone, hiding
@@ -382,34 +387,30 @@
 <svelte:window onkeydown={key} onpopstate={apply} />
 
 <main class={{ open }}>
-	<h1 class="unseen">The car</h1>
+	<h1 class="unseen">{t.title}</h1>
 	<div class="stage" bind:clientWidth={box.width} bind:clientHeight={box.height}>
 		{#key attempt}
-			<canvas
-				{@attach stage}
-				tabindex="0"
-				aria-label="The car in 3D. Arrow keys turn it, plus and minus zoom, slash searches, and the question mark lists all keys."
-			></canvas>
+			<canvas {@attach stage} tabindex="0" aria-label={t.canvas}></canvas>
 		{/key}
 	</div>
 
 	{#if failed}
 		<div class="failed" role="alert">
-			<p><b>The car didn’t load.</b> Your login may have run out, or the connection broke.</p>
-			<button class="pill main" onclick={() => ((failed = ''), attempt++)}>Try again</button>
-			<button class="pill" onclick={() => location.reload()}>Reload the page</button>
+			<p><b>{t.failed}</b> {t.failedWhy}</p>
+			<button class="pill main" onclick={() => ((failed = ''), attempt++)}>{t.again}</button>
+			<button class="pill" onclick={() => location.reload()}>{t.reload}</button>
 		</div>
 	{:else if !done}
 		<div
 			class="load"
 			role="progressbar"
-			aria-label="Loading the car"
+			aria-label={t.loading}
 			aria-valuemin="0"
 			aria-valuemax="100"
 			aria-valuenow={Math.round((100 * load.loaded) / load.all)}
 		>
 			<i style:width={`${(100 * load.loaded) / load.all}%`}></i>
-			<span>{mb(load.loaded)} of {mb(load.all)} MB</span>
+			<span>{t.loaded(mb(load.loaded), mb(load.all))}</span>
 		</div>
 	{/if}
 
@@ -420,7 +421,7 @@
 				quantity={picked.ref.includes('@') ? picked.pieces.size : part?.quantity}
 				path={look.path}
 				layer={part && {
-					name: LAYERS.find(({ id }) => id === part.layer)!.name,
+					name: t.layers[part.layer],
 					go: () => show(part.layer)
 				}}
 				alone={only?.ref === picked.ref}
@@ -446,50 +447,50 @@
 	<div class={{ now: true, up: !done }} role="status">
 		{#if unknown}
 			<p>
-				<span>There’s no “{unknown.slice(0, 40)}” here, so this is the whole car.</span>
-				<button aria-label="Close" onclick={() => (unknown = '')}>
+				<span>{t.unknown(unknown.slice(0, 40))}</span>
+				<button aria-label={t.close} onclick={() => (unknown = '')}>
 					<Icon name="x" size={18} />
 				</button>
 			</p>
 		{/if}
 		{#if only}
 			<p>
-				<span>Only: <b>{nameOf(only)}</b></span>
-				<button onclick={together}>Show the whole car</button>
+				<span>{t.only} <b>{nameOf(only)}</b></span>
+				<button onclick={together}>{t.whole}</button>
 			</p>
 		{/if}
 		{#if look.count}
 			<p>
-				<span>{look.count === 1 ? 'One part hidden' : `${look.count} parts hidden`}</span>
-				<button title="Undo (Z)" onclick={() => look.undo()}>Undo</button>
-				<button title="Show all parts again (A)" onclick={() => look.showAll()}>Show all</button>
+				<span>{t.hidden(look.count)}</span>
+				<button title={t.undoTitle} onclick={() => look.undo()}>{t.undo}</button>
+				<button title={t.showAllTitle} onclick={() => look.showAll()}>{t.showAll}</button>
 			</p>
 		{/if}
 	</div>
 
-	<div class="view" role="group" aria-label="View">
+	<div class="view" role="group" aria-label={t.view}>
 		<button
 			aria-pressed={turning}
-			title={turning ? 'Stop turning' : 'Turn the car'}
-			aria-label={turning ? 'Stop turning' : 'Turn the car'}
+			title={turning ? t.turnStop : t.turn}
+			aria-label={turning ? t.turnStop : t.turn}
 			onclick={() => (turning = !turning)}
 		>
 			<Icon name="rotate-360" />
 		</button>
 		<button
 			aria-pressed={through}
-			title="See-through body (x)"
-			aria-label="See-through body"
+			title={`${t.through} (X)`}
+			aria-label={t.through}
 			onclick={() => (through = !through)}
 		>
 			<Icon name="ghost-2" />
 		</button>
-		<button title="Put it all back" aria-label="Put it all back" onclick={everything}>
+		<button title={t.reset} aria-label={t.reset} onclick={everything}>
 			<Icon name="home" />
 		</button>
 		<button
-			title="Keys and taps (?)"
-			aria-label="Keys and taps"
+			title={`${t.keysTitle} (?)`}
+			aria-label={t.keysTitle}
 			aria-haspopup="dialog"
 			onclick={() => (help = true)}
 		>
@@ -498,17 +499,17 @@
 	</div>
 	{#if help}<Keys onclose={() => (help = false)} />{/if}
 
-	<aside aria-label="What to show" bind:this={panel}>
+	<aside aria-label={t.panel} bind:this={panel}>
 		<button
 			class="handle"
 			aria-expanded={open}
-			aria-label={open ? 'Close the panel' : 'Open the panel'}
+			aria-label={open ? t.panelClose : t.panelOpen}
 			onclick={() => (open = !open)}
 		>
 			<i></i>
 		</button>
 		<div class="apart">
-			<label for="apart">Take it apart</label>
+			<label for="apart">{t.apart}</label>
 			<input
 				id="apart"
 				type="range"
@@ -524,34 +525,34 @@
 			<input
 				id="find"
 				type="search"
-				placeholder="Find a door, a seat, a part…"
+				placeholder={t.search}
 				autocomplete="off"
-				aria-label="Find a thing or a part"
+				aria-label={t.searchLabel}
 				bind:value={query}
 				onfocus={() => (open = true)}
 				onkeydown={(event) => event.key === 'Enter' && found[0] && find(found[0].ref)}
 			/>
 		</div>
 		{#if query.trim()}
-			{@render list('Found', found)}
+			{@render list(t.found, found)}
 		{:else}
-			<div class="chips" role="group" aria-label="Show only one thing">
+			<div class="chips" role="group" aria-label={t.chips}>
 				{#each things?.known ?? [] as { id, name } (id)}
 					<button aria-pressed={only?.ref === id} onclick={() => chip(id)}>{name}</button>
 				{/each}
 				{#if things}
 					<button aria-expanded={listed} onclick={() => ((listed = !listed), (open = true))}>
-						All {things.all.length}
+						{t.all(things.all.length)}
 					</button>
 				{/if}
 			</div>
 			{#if listed && things}
 				{@render list(
-					'All things',
+					t.allThings,
 					things.all.map(({ id, name, pieces }) => ({
 						ref: id,
 						name,
-						note: `${pieces.length} pieces`
+						note: t.pieces(pieces.length)
 					}))
 				)}
 			{/if}
@@ -561,25 +562,25 @@
 					aria-selected={tab === 'layers'}
 					onclick={() => ((tab = 'layers'), (open = true))}
 				>
-					Layers
+					{t.tabLayers}
 				</button>
 				<button
 					role="tab"
 					aria-selected={tab === 'move'}
 					onclick={() => ((tab = 'move'), (open = true))}
 				>
-					Move
+					{t.tabMove}
 				</button>
 			</div>
 			{#if tab === 'layers'}
 				<div class="all">
-					<button title="Hide or show all layers (L)" onclick={layers}>
+					<button title={t.layersTitle} onclick={layers}>
 						<Icon name={hidden.size ? 'eye' : 'eye-off'} size={18} />
-						{hidden.size ? 'Show all' : 'Hide all'}
+						{hidden.size ? t.layersShow : t.layersHide}
 					</button>
 				</div>
 				<ul class="layers">
-					{#each LAYERS as { id, name, icon } (id)}
+					{#each LAYERS.map( (one) => ({ ...one, name: t.layers[one.id] }) ) as { id, name, icon } (id)}
 						<li class={{ off: hidden.has(id) }}>
 							<button
 								class="toggle"
@@ -588,16 +589,16 @@
 								onclick={() => toggle(id)}
 							>
 								<Icon name={icon} size={20} /><span>{name}</span>
-								{#if !load.ready.has(id)}<i class="wait" title="Still loading"></i>{/if}
+								{#if !load.ready.has(id)}<i class="wait" title={t.stillLoading}></i>{/if}
 								<Icon name={hidden.has(id) ? 'eye-off' : 'eye'} size={19} />
 							</button>
 							<button
 								class="only"
 								aria-pressed={single === id}
-								aria-label={single === id ? 'Show everything' : `Only ${name}`}
+								aria-label={single === id ? t.everything : t.onlyThis(name)}
 								onclick={() => show(id)}
 							>
-								{single === id ? 'All' : 'Only'}
+								{single === id ? t.allShort : t.onlyShort}
 							</button>
 						</li>
 					{/each}
@@ -605,26 +606,27 @@
 			{:else}
 				<div class="move">
 					<Switch on={moves.doors.fl} onchange={(on) => (moves.doors.fl = on)}>
-						Driver’s door
+						{t.doors.fl}
 					</Switch>
 					<Switch on={moves.doors.fr} onchange={(on) => (moves.doors.fr = on)}>
-						Passenger’s door
+						{t.doors.fr}
 					</Switch>
 					<Switch on={moves.doors.rl} onchange={(on) => (moves.doors.rl = on)}>
-						Rear left door
+						{t.doors.rl}
 					</Switch>
 					<Switch on={moves.doors.rr} onchange={(on) => (moves.doors.rr = on)}>
-						Rear right door
+						{t.doors.rr}
 					</Switch>
-					<Switch on={moves.hood} onchange={(on) => (moves.hood = on)}>Hood</Switch>
-					<Switch on={moves.tailgate} onchange={(on) => (moves.tailgate = on)}>Tailgate</Switch>
-					<Switch on={moves.wipers} onchange={(on) => (moves.wipers = on)}>Wipers</Switch>
-					<Switch on={winter} onchange={(on) => (winter = on)}>Winter wheels</Switch>
+					<Switch on={moves.hood} onchange={(on) => (moves.hood = on)}>{t.hood}</Switch>
+					<Switch on={moves.tailgate} onchange={(on) => (moves.tailgate = on)}>{t.tailgate}</Switch>
+					<Switch on={moves.wipers} onchange={(on) => (moves.wipers = on)}>{t.wipers}</Switch>
+					<Switch on={winter} onchange={(on) => (winter = on)}>{t.winter}</Switch>
 					<label class="steer" for="steer">
-						Steering wheel <output>
+						{t.steer}
+						<output>
 							{moves.steering
-								? `${Math.abs(moves.steering)}° ${moves.steering > 0 ? 'left' : 'right'}`
-								: 'straight'}
+								? t.steered(Math.abs(moves.steering), moves.steering > 0)
+								: t.straight}
 						</output>
 					</label>
 					<!-- Left on the slider is left on the car, and the joint counts that as more. -->
@@ -637,7 +639,7 @@
 						value={-moves.steering}
 						oninput={(event) => (moves.steering = -event.currentTarget.valueAsNumber || 0)}
 					/>
-					<h2>Let it run</h2>
+					<h2>{t.run}</h2>
 					<div class="drives">
 						{#each DRIVES as { name, kmh, rpm } (name)}
 							<button
@@ -648,14 +650,11 @@
 							</button>
 						{/each}
 					</div>
-					<p>
-						Wheels, gears, pistons, and valves turn by their real ratios, 60 times slower. Look at
-						“Only Hybrid drive”.
-					</p>
+					<p>{t.runNote}</p>
 				</div>
 			{/if}
 		{/if}
-		<p class="foot"><a href="/credits">Credits</a></p>
+		<p class="foot"><a href={to('/credits')}>{t.credits}</a></p>
 	</aside>
 </main>
 
@@ -664,11 +663,13 @@
 		{#each all as { ref, name, note } (ref)}
 			<li>
 				<button class="one" onclick={() => find(ref)}><b>{name}</b><small>{note}</small></button>
-				<button class="only" aria-label={`Only ${name}`} onclick={() => chip(ref)}>Only</button>
+				<button class="only" aria-label={t.onlyThis(name)} onclick={() => chip(ref)}>
+					{t.onlyShort}
+				</button>
 			</li>
 		{:else}
 			<li class="none">
-				{things ? 'Nothing is called that.' : 'The list is still loading.'}
+				{things ? t.nothing : t.waiting}
 			</li>
 		{/each}
 	</ul>
@@ -947,13 +948,15 @@
 		}
 	}
 	.only {
-		width: 48px;
+		flex: none;
+		min-width: 52px;
 		min-height: 40px;
 		padding: 0;
 		border-radius: 8px;
 		color: var(--quiet);
 		font-size: 14px;
 		text-align: right;
+		white-space: nowrap;
 	}
 	.only:hover,
 	.only[aria-pressed='true'] {

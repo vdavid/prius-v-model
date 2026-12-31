@@ -23,7 +23,7 @@ Panels that a crash or rust may ruin are screwed on, and those that carry load a
 - `front-side-pane-frame`: covers the edge and the glue of the small pane. (likely)
 - `roof-molding`: covers the welded ditch where roof and side meet. (likely)
 - `front-door-belt-molding`, `rear-door-belt-molding`: the outer lip that wipes the window as it goes down. (likely)
-- `front-emblem`, `rear-emblem`, `hybrid-badge`, `tailgate-badge`: names. The hybrid badge also tells rescuers that there's high voltage. (likely)
+- `front-emblem`, `rear-emblem`, `hybrid-badge`, `tailgate-badge`: It shows the make and the model. The hybrid badge also tells rescuers that there's high voltage in the car. (likely)
   - **Compared, usual for hybrids**: Ordinary cars have none. (likely)
 - `roof-spoiler`: makes the roof a bit longer, so the wake behind the car gets smaller. Toyota tuned its length and angle for that. (known: toyota-eu-prius-plus-interior)
 - `roof-antenna`: high up and free, where radio waves reach it best. It leans or folds, for low garages. (likely)

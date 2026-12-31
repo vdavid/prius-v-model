@@ -13,7 +13,7 @@ It covers steel, wires, and airbags. It's also what makes the cabin quiet: soft 
 - `visor-arm`: its hinge, with the lamp's wire in it. (likely)
 - `visor-holder`: holds the inner end, and lets go for the side window. (likely)
 - `visor-mirror-lid`: covers the mirror, so it can't dazzle, and switches its lamp. (likely)
-- `vanity-lamp`: lights a face, and not the road. (likely)
+- `vanity-lamp`: It lights your face, and not the road. (likely)
 - `map-lamp`, `map-lamp-lens`: light for one seat only. The lens is the key, so it's found in the dark. (likely)
 - `map-lamp-glasses-box`: glasses within reach. (likely)
 - `room-lamp`, `room-lamp-switch`: light for all, when a door opens. (likely)

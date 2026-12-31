@@ -25,7 +25,7 @@ It closes the hole in the tunnel's roof, where the cable comes into the cabin. (
 
 - **Compared, usual for hybrids**: Ordinary cars have no such hole. (likely)
 - **Rubber with a neck on both sides**: it seals out water, noise, and exhaust gas, and the edge of the steel can't cut the cable. (likely; in the model)
-- **Three nuts from below**: the cable goes on as one piece, from under the car. (likely; in the model)
+- **Three nuts from below**: The cable can be fitted in one piece, from under the car. (likely; in the model)
 
 ## `low-voltage-cable`
 
@@ -36,7 +36,7 @@ It brings 12 V from the inverter's side to the battery in the rear corner, and b
 
 ## The small parts
 
-- `high-voltage-cable-end`: two lugs in a white comb, so that plus and minus can't touch or be swapped. (likely)
+- `high-voltage-cable-end`: The two lugs sit in a white comb-shaped holder, so plus and minus can't touch or be swapped. (likely)
   - **Compared, usual for hybrids**: Ordinary cars have none. (likely)
 - `high-voltage-cable-plate-nut`: holds the plate. (likely)
 - `low-voltage-cable-branch`: feeds the jump terminal, so nobody has to climb into the trunk for a jump start. (likely)

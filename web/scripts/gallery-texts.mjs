@@ -4,6 +4,7 @@
  */
 import { layerOfFile, layerOfPart } from '../src/car/layers.ts';
 import { FILMS } from '../src/films.ts';
+import en from '../src/texts/en/pages.ts';
 import { parts } from '../prepare/repo.ts';
 
 export const AREAS = {
@@ -99,7 +100,12 @@ function ofParts(name) {
 		area: OF_LAYER[layerOfPart(system, assembly)]
 	};
 }
-export const tools = { FILMS, areaOf, say, ofParts };
+export const tools = {
+	FILMS: FILMS.map((one) => ({ ...one, ...en.films.all[one.of ?? one.id] })),
+	areaOf,
+	say,
+	ofParts
+};
 export const renderTexts = (name) => ({
 	kind: 'render',
 	area: areaOf(name),

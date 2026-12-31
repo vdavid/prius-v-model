@@ -2982,7 +2982,7 @@
         },
         {
           "id": "flywheel-pin",
-          "name": "Pin that sets how the flywheel stands",
+          "name": "Pin that sets which way the flywheel sits",
           "kind": "bearings-pins-and-shims",
           "parent": "crank-train",
           "quantity": {"value": 1, "source": "catalog-drawings"},
@@ -6457,7 +6457,7 @@
         },
         {
           "id": "front-pipe-shield",
-          "name": "Heat shield under the second can",
+          "name": "Heat shield under the second catalyst can",
           "kind": "brackets-and-pressed-sheets",
           "parent": "exhaust",
           "quantity": {"value": 1, "source": "catalog-drawings"},

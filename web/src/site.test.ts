@@ -11,16 +11,17 @@ import { Motion, type Joint } from './car/motion';
 import { WHEEL_RPM } from './car/rpm';
 import { speedOf } from './course/generator/gears';
 import type { Manifest, PartFacts, Progress } from './facts';
-import course from './generated/course.json';
+import course from './generated/course.en.json';
 import manifestJson from './generated/manifest.json';
 import progressJson from './generated/progress.json';
-import { PLACE, search, SHAPE, SURE } from './words';
+import { T } from './texts';
+import { search } from './words';
 
 const manifest = manifestJson as unknown as Manifest;
 const progress = progressJson as Progress;
 const open = <T>(url: string) =>
 	JSON.parse(gunzipSync(readFileSync(join(root, 'web/public', url))).toString()) as T;
-const parts = open<PartFacts[]>(manifest.facts);
+const parts = open<PartFacts[]>(manifest.facts.en);
 const motion = new Motion(open<{ joints: Joint[]; couplings: never[] }>(manifest.motion));
 
 test('every assembly is there, and small enough for Cloudflare', () => {
@@ -45,11 +46,12 @@ test('every layer has parts and files', () => {
 	}
 });
 test('the site has words for all that the parts list says', () => {
-	for (const { id, shape, place, purpose, features } of parts) {
-		expect(SHAPE[shape], `${id}: ${shape}`).toBeDefined();
-		expect(PLACE[place], `${id}: ${place}`).toBeDefined();
+	for (const { id, shape, place, purpose, features, compared } of parts) {
+		if (compared) expect(T.car.compared[compared.kind], `${id}: ${compared.kind}`).toBeDefined();
+		expect(T.car.shapes[shape], `${id}: ${shape}`).toBeDefined();
+		expect(T.car.places[place], `${id}: ${place}`).toBeDefined();
 		for (const { sure } of [...(purpose ? [purpose] : []), ...features])
-			expect(SURE[sure], `${id}: ${sure}`).toBeDefined();
+			expect(T.car.sure[sure], `${id}: ${sure}`).toBeDefined();
 	}
 });
 test('the numbers add up', () => {

@@ -11,7 +11,7 @@ Many flat cells in a row, with narrow channels for air between them, in a steel 
 - `hybrid-battery-cell`: stores the energy. Flat, so that no point inside is far from the cooling air. (likely)
   - **Compared, usual for hybrids**: A 12 V battery is made of lead. Other Priuses of its time, and the five-seat version, have nickel, and this one got lithium early on. (likely)
 - `battery-temperature-sensor`: tells the computer how warm the cells are, so that it runs the fan, or asks less of the battery. (likely)
-  - **Compared, usual for hybrids**: An ordinary battery is as warm as its place, and nobody asks. (likely)
+  - **Compared, usual for hybrids**: An ordinary battery is as warm as the place it sits in, and nothing measures it. (likely)
 - `service-plug`: cuts the row of cells in the middle. When it's out, no place in the car has the full voltage. (likely)
   - **Compared, usual for hybrids**: An ordinary car has no voltage that could kill, so nothing like it is needed. (likely)
 - `service-plug-lever`: has to be turned before the plug comes out. A switch opens first, so no arc is drawn. (likely)
@@ -27,7 +27,7 @@ Many flat cells in a row, with narrow channels for air between them, in a steel 
 
 Steel around the nose, against hands and against radio noise. (likely)
 
-- **Compared, usual for hybrids**: In an ordinary car, one may touch any wire but the ignition's. (likely)
+- **Compared, usual for hybrids**: In an ordinary car, only a few wires, such as those of the ignition, can give a dangerous shock. (likely)
 - **A long hood over the orange cable**: the cable stays behind steel until its own sleeve begins, and one can't reach the poles from the front. (likely: photos; in the model)
 - **A small arch beside it**: the plug to the car's own wiring comes out there. (likely: photos; in the model)
 - **A hole just as big as the service plug**: the cover can't come off while the plug is in, so nobody gets to the relays with the voltage on. (guess; in the model)

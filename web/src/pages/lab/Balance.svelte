@@ -4,21 +4,24 @@
 	import { lab } from '../../lab/data';
 	import type { Look, Stage } from '../../lab/stage';
 	import View from '../../lab/View.svelte';
+	import { short, T } from '../../texts';
 	import { thousands } from '../../words';
+
+	const t = T.lab.balance;
 
 	const SIDE: Look = { from: [6.6, 1.5, 0.9], at: [0, 0.7, 0] };
 	const REAR: Look = { from: [4.2, 1.9, -5.4], at: [0, 1.05, -1.6] };
 	const found = lab.balance;
 
 	/** Around each seat's hinge in frame/points.json: a sitting person's middle is a bit above and ahead of it. A guess. */
-	const SEATS: { id: string; name: string; at: Load['at'] }[] = [
-		{ id: 'driver', name: 'Driver', at: [0.37, 0.71, 0.08] },
-		{ id: 'front', name: 'Front', at: [-0.37, 0.71, 0.08] },
-		{ id: 'left', name: 'Middle left', at: [0.42, 0.79, -0.74] },
-		{ id: 'center', name: 'Middle', at: [0, 0.79, -0.74] },
-		{ id: 'right', name: 'Middle right', at: [-0.42, 0.79, -0.74] },
-		{ id: 'back-left', name: 'Back left', at: [0.26, 0.81, -1.44] },
-		{ id: 'back-right', name: 'Back right', at: [-0.26, 0.81, -1.44] }
+	const SEATS: { id: string; at: Load['at'] }[] = [
+		{ id: 'driver', at: [0.37, 0.71, 0.08] },
+		{ id: 'front', at: [-0.37, 0.71, 0.08] },
+		{ id: 'left', at: [0.42, 0.79, -0.74] },
+		{ id: 'center', at: [0, 0.79, -0.74] },
+		{ id: 'right', at: [-0.42, 0.79, -0.74] },
+		{ id: 'back-left', at: [0.26, 0.81, -1.44] },
+		{ id: 'back-right', at: [-0.26, 0.81, -1.44] }
 	];
 	const TRUNK: Load['at'] = [0, 0.85, -1.95];
 	const ROOF: Load['at'] = [0, 1.72, -0.35];
@@ -108,34 +111,32 @@
 </script>
 
 <View
-	title="Balance and weight"
-	kind="Live, simplified"
-	without="Computed from the car’s published weight, and from springs and struts as our balance test has them. It leaves out leaning sideways, the tires’ give, and where exactly a person’s weight sits."
+	title={T.site.names['/lab/balance']}
+	kind="live"
+	without={t.without}
 	look={SIDE}
 	onstage={begin}
 >
 	{#if !found || !now || !lid}
-		<p class="warn">
-			The balance test reads differently today, so there’s nothing to weigh here for now.
-		</p>
+		<p class="warn">{t.none}</p>
 	{:else}
-		<h2>Who’s in</h2>
+		<h2>{t.who}</h2>
 		<div class="row">
-			{#each SEATS as { id, name } (id)}
+			{#each SEATS as { id } (id)}
 				<button class="pill" aria-pressed={people.includes(id)} onclick={() => flip(id)}>
-					{name}
+					{t.seats[id]}
 				</button>
 			{/each}
 		</div>
-		<label for="each">Each person <output>{each} kg</output></label>
+		<label for="each">{t.each} <output>{each} kg</output></label>
 		<input id="each" type="range" min="15" max="130" step="5" bind:value={each} />
-		<label for="luggage">In the trunk <output>{luggage} kg</output></label>
+		<label for="luggage">{t.trunk} <output>{luggage} kg</output></label>
 		<input id="luggage" type="range" min="0" max="400" step="10" bind:value={luggage} />
-		<label for="roof">On the roof <output>{roof} kg</output></label>
+		<label for="roof">{t.roof} <output>{roof} kg</output></label>
 		<input id="roof" type="range" min="0" max="150" step="5" bind:value={roof} />
 
-		<h2>What carries it</h2>
-		{#each [['Rear axle', now.rear, now.sinks.rear], ['Front axle', now.front, now.sinks.front]] as [name, kg, sinks] (name)}
+		<h2>{t.carries}</h2>
+		{#each [[t.rear, now.rear, now.sinks.rear], [t.front, now.front, now.sinks.front]] as [name, kg, sinks] (name)}
 			<div class="axle">
 				<span>{name}</span><b>{thousands(Math.round(+kg))} kg</b>
 				<span class="bar">
@@ -143,30 +144,29 @@
 				</span>
 				<small>
 					{Math.abs(+sinks) < 0.5
-						? 'as when empty'
+						? t.same
 						: +sinks > 0
-							? `sinks ${Math.round(+sinks)} mm`
-							: `rises ${Math.round(-sinks)} mm`}
+							? t.sinks(Math.round(+sinks))
+							: t.rises(Math.round(-sinks))}
 				</small>
 			</div>
 		{/each}
 		<dl>
-			<dt>The whole car</dt>
+			<dt>{t.whole}</dt>
 			<dd>{thousands(Math.round(now.kg))} kg</dd>
-			<dt>On the front wheels</dt>
+			<dt>{t.share}</dt>
 			<dd>{Math.round((now.front / now.kg) * 100)}%</dd>
-			<dt>Weight’s middle, above the ground</dt>
+			<dt>{t.high}</dt>
 			<dd>{Math.round(now.middle[1] * 100)} cm</dd>
 		</dl>
-		<p class={now.over.length ? 'warn' : 'quiet'}>
-			{now.over.length
-				? `Too much: ${now.over.join(', and ')}.`
-				: `It may weigh up to ${thousands(found.most)} kg, and each axle may carry ${thousands(found.axle)} kg.`}
-		</p>
-		<p class="quiet">The bright dot is the middle of all weight.</p>
+		{#each ['car', 'front', 'rear'] as const as what (what)}
+			{#if now.over[what]}<p class="warn">{t.over[what](now.over[what])}</p>{/if}
+		{/each}
+		<p class="quiet">{t.may(thousands(found.most), thousands(found.axle))}</p>
+		<p class="quiet">{t.dot}</p>
 
-		<h2>The tailgate</h2>
-		<label for="gate">Open it <output>{Math.round(angle)}°</output></label>
+		<h2>{t.gate}</h2>
+		<label for="gate">{t.openIt} <output>{Math.round(angle)}°</output></label>
 		<input
 			id="gate"
 			type="range"
@@ -177,24 +177,19 @@
 			oninput={() => (loose = false)}
 		/>
 		<dl>
-			<dt>Its {found.gate.kg} kg pull it down with</dt>
+			<dt>{t.pulls(short(found.gate.kg))}</dt>
 			<dd>{Math.round(lid.needs)} Nm</dd>
-			<dt>The two struts push it up with</dt>
+			<dt>{t.pushes}</dt>
 			<dd>{Math.round(lid.gives)} Nm</dd>
 		</dl>
 		<p>
-			{lid.gives > lid.needs
-				? 'It rises by itself from here.'
-				: angle
-					? 'It falls shut from here.'
-					: 'It stays shut.'}
+			{lid.gives > lid.needs ? t.up : angle ? t.down : t.shut}
 		</p>
-		<button class="pill" disabled={!angle} onclick={() => (loose = true)}>Let go of it</button>
+		<button class="pill" disabled={!angle} onclick={() => (loose = true)}>{t.let}</button>
 
-		<h2>The hood</h2>
+		<h2>{t.hood}</h2>
 		<p class="quiet">
-			{found.hood.kg} kg, with no struts. A hand lifts it at its front edge with {found.hood.edge} N.
-			Open at 42°, its rod carries {found.hood.rod} kg, when it stands 60 cm in front of the hinge.
+			{t.hoodSay(short(found.hood.kg), short(found.hood.edge), short(found.hood.rod))}
 		</p>
 	{/if}
 </View>

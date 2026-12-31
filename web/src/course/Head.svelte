@@ -1,27 +1,21 @@
 <script lang="ts">
-	/** The top of a lesson: the way back, and the quiet switch between its languages. */
+	/** The top of a lesson: the way back. The switch to the other language is in the site's header. */
 	import { pathOf, type Address } from './lessons';
-	import type { Lang } from './types';
-	import { LANGS, WORDS } from './words';
+	import { inLang } from '../texts';
+	import { WORDS } from './words';
 
 	let { address }: { address: Address } = $props();
 	const lesson = $derived(address.lesson);
 	const lang = $derived(address.lang);
-	const others = $derived((Object.keys(lesson.in) as Lang[]).filter((one) => one !== lang));
 </script>
 
 <div>
 	<p>
-		<a href="/course">{WORDS[lang].course}</a><span>
+		<a href={inLang(lang, '/course')}>{WORDS[lang].course}</a><span>
 			{lesson.unit === 'kids' ? WORDS[lang].kids : WORDS[lang].unit(+lesson.unit.slice(1))}
 		</span>
 		{#if lesson.of}<span><a href={pathOf(lesson.of, lang)}>{WORDS[lang].home}</a></span>{/if}
 	</p>
-	{#each others as one (one)}
-		<a href={pathOf(lesson.slug, one)} hreflang={one} lang={one} title={WORDS[one].other}>
-			{LANGS[one]}
-		</a>
-	{/each}
 </div>
 
 <style>

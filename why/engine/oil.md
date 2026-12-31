@@ -17,5 +17,5 @@ Oil keeps metal from touching metal, carries heat away, and collects dirt. The f
 - `oil-dipstick`: shows how much oil is there. It ends in the pan, away from the crank's splashing. (likely)
 - `oil-dipstick-tube`: guides the stick around the exhaust, up to where a hand can reach. (likely)
 - `oil-dipstick-tube-bolt`: keeps the tube from shaking and cracking. (likely)
-- `oil-dipstick-ring`: the crankcase is sucked empty, so an open tube would let in air that nobody measured. (likely)
+- `oil-dipstick-ring`: the engine constantly sucks gas out of the crankcase, so an open tube would let in air that nobody measured. (likely)
 - `oil-dipstick-tube-ring`: the tube is only pushed in. This keeps the oil from creeping out along it. (likely)

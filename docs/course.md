@@ -44,34 +44,34 @@ First on paper, one page in `docs/lessons/<slug>.md`: who learns, what they know
 
 ### What makes it a Prius
 
-Everything else hangs on this. Once you see who drives whom, each part has a job you can place.
+Everything else builds on this. Once you see what drives what, you can tell what each part’s job is.
 
 1. **The whole car at once** (`u1`): Where does the energy sit, and which way does it flow right now?
-    - Find the big six [ready, 15 min]: Place tank, engine, transaxle, inverter, hybrid battery, and 12 V battery in a see-through car, from memory.
-    - Four states of a drive [ready, 15 min]: Tell electric, engine, both, and braking apart from three numbers: speed, engine rpm, and battery current.
+    - Find the big six [ready, 15 min]: Point out the fuel tank, the engine, the transaxle (this car’s gearbox), the inverter, the hybrid battery, and the 12 V battery in a see-through car, from memory.
+    - Four states of a drive [ready, 15 min]: Tell from three numbers whether the car runs on electricity, on the engine, on both, or is braking. The numbers are speed, engine rpm, and battery current.
     - Two batteries, two jobs [ready, 15 min]: Say why a car with 201.6 V on board won’t start with a flat 12 V battery.
     - One red light to the next [fix, 20 min]: Follow the energy through one logged stretch of your own, second by second.
     - *In the model*: Fade the body, pick out each of the six, then put labels back on a bare car.
-    - *On your car*: The Energy screen, parked, after a drive: does it name the same state you’d have said?
-    - *Gaps*: The drive shows who drives and who charges, and the car page only the speeds. Nothing plays a logged drive on the model yet. The 12 V battery’s place comes from a symbol on a rescue sheet, so it’s only good to 8 cm.
+    - *On your car*: After a drive, once you’ve parked, look at the car’s Energy screen: does it name the same state you’d have said?
+    - *Gaps*: The driving game shows what drives and what charges, and the car page shows only the speeds. Nothing plays a logged drive on the model yet. We took the 12 V battery’s place from a symbol on a rescue sheet, so it’s only good to 8 cm.
 2. **The power split** (`u2`): How can one set of gears replace a gearbox, a clutch, and a starter?
-    - Three shafts, one rule [ready, 15 min]: Point at the transaxle under your own hood, name what sits on sun, carrier, and ring, and say what happens to the third when you hold one still.
+    - Three shafts, one rule [ready, 15 min]: Point at the transaxle under your own hood. Say what turns with the sun gear, the carrier, and the ring gear, and what happens to the third when you hold one of them still.
     - The generator that runs backward [ready, 18 min]: Work out the generator’s speed for any road speed and engine speed.
     - Starting, creeping, reversing [ready, 15 min]: Show how the car starts its engine and backs up with no starter motor and no reverse gear.
     - Who gets the push [fix, 20 min]: Explain why 72% of the engine’s torque goes to the wheels and 28% to the generator, always.
-    - From ring to road [ready, 15 min]: Follow the turning through 3.703 to 1 down to both wheels, and see what the differential does in a bend.
+    - From ring to road [ready, 15 min]: Follow the turning through the 3.703 to 1 gearing down to both wheels, and see what the differential does in a bend.
     - *In the model*: Turn any shaft and watch the rest follow. Hold one still. Cut the case off.
-    - *On your car*: Your logged drives: speed above 0 with the engine at 0 rpm. This car hasn’t confirmed yet that it tells the generator’s own speed.
+    - *On your car*: Look in your logged drives for a stretch where the car moves and the engine is at 0 rpm. We haven’t confirmed yet that this car also tells the generator’s own speed.
     - *Gaps*: The model moves by speed only, so torque needs an extra display. The gear teeth were counted on a 2010 Prius with the same type of transaxle. The final drive’s 22 and 80 teeth are worked out from Toyota’s 3.703, and nobody has published a count.
 3. **Battery and inverter** (`u3`): What happens between 56 cells and a spinning motor?
     - Orange means stop [ready, 15 min]: Follow the orange cables from the battery to the inverter and the motors, say what the service plug cuts, and what you never touch.
     - 56 cells in a row [ready, 15 min]: Build 201.6 V out of cells, and say why the car reports eight blocks.
     - The battery breathes [ready, 15 min]: Trace its cooling air from the vent by the front seat, and say what dust does to it.
-    - Three jobs in one box [fix, 20 min]: Say what the inverter does: up to 650 V, into alternating current, and down to 12 V.
-    - When blocks drift apart [ready, 20 min]: Read your own eight block voltages, and tell low charge from high resistance.
+    - Three jobs in one box [fix, 20 min]: Say what the inverter does: it raises the voltage up to 650 V, turns it into alternating current, and also makes the 12 V.
+    - When blocks drift apart [ready, 20 min]: Read your own battery’s eight block voltages, and tell whether a block is only low on charge or has a high internal resistance.
     - *In the model*: Take off the case, color the blocks by voltage, lift the service plug, trace every orange cable.
-    - *On your car*: The vent under the right front seat, with a lamp. Block voltages, if your app reads them. The battery stays closed, always.
-    - *Gaps*: The inverter’s inside shows how such a box is built, by the catalog’s drawings, and it lacks the capacitors and the coil, so two of its three jobs have no part to point at. Sizes and place of the battery’s fan are guesses. Which block sits where is assumed, since nobody has published it.
+    - *On your car*: Look at the vent under the right front seat with a lamp. If your app reads the block voltages, look at those too. Never open the battery.
+    - *Gaps*: The inverter’s inside follows the catalog’s drawings and shows how such a box is built. It lacks the capacitors and the coil, so for two of its three jobs there’s no part to point at. The size and place of the battery’s fan are guesses. We also only assume which block sits where, since nobody has published it.
 
 ### What keeps you safe, and what you look after
 
@@ -81,35 +81,35 @@ This is the part you use with your own hands.
     - Pedal to pad [ready, 15 min]: Follow the push from pedal through rod and fluid to all four wheels.
     - One piston, two pads [ready, 15 min]: Show how a sliding caliper squeezes both sides, and what stuck pins do to the pads.
     - The motor brakes first [fix, 15 min]: Explain why your pads last so long, and why your rear discs rusted.
-    - How thin is too thin [ready, 15 min]: Read a pad and a disc against their limits, and spot the uneven wear that tells a story.
+    - How thin is too thin [ready, 15 min]: Compare a pad and a disc with their limits, and spot uneven wear, since it tells you a lot.
     - The drum inside the disc [ready, 15 min]: Set the parking brake and follow its cable to the shoes behind the rear disc.
     - When the computer steps in [fix, 20 min]: Say what changes when a wheel locks, and why the pedal pulses.
-    - *In the model*: Press the pedal and watch all four corners close. Wear the pads down. Take the caliper off in the real order.
+    - *In the model*: Press the pedal and watch all four brakes close. Wear the pads down. Take the caliper off in the same order as on the real car.
     - *On your car*: At the next wheel swap, look at both sides of each disc.
-    - *Gaps*: The model has the plain hydraulic way. The real car puts a computer and valves in between, which are a closed box here. Nothing shows yet how the braking is shared between motor and pads. Gaps and strokes at the pedal are guesses.
+    - *Gaps*: The model has the plain hydraulic way. The real car puts a computer and valves in between, and here those stay a closed box. Nothing shows yet how the motor and the pads share the braking. The gaps and the travel at the pedal are guesses.
 5. **Grip, steering, and springs** (`u5`): How do four hand-sized patches of rubber keep 1.5 tons on the road?
-    - Four patches [ready, 15 min]: Connect pressure, tread, and temperature to how the car holds on.
-    - Steering wheel to road wheel [ready, 15 min]: Follow a turn through column, pinion, rack, and tie rods, and find the 16.5 to 1.
+    - Four patches [ready, 15 min]: Say how the car’s grip depends on tire pressure, tread, and temperature.
+    - Steering wheel to road wheel [ready, 15 min]: Follow a turn of the steering wheel through the column, the small gear at its end, the rack, and the tie rods, and find where the 16.5 to 1 ratio comes from.
     - What a strut does [ready, 15 min]: Lift one wheel and name what moves, what bends, and what holds.
-    - A rear axle that twists [ready, 15 min]: Say why one beam can let the rear wheels move on their own.
-    - Alignment [fix, 20 min]: Read toe and camber on a printout, and match them to tire wear.
-    - *In the model*: Turn the wheel to full lock, lift one corner, let the other hang, look from below.
-    - *On your car*: Tread depth across each tire, your alignment printout, and tire pressures cold and warm.
+    - A rear axle that twists [ready, 15 min]: Say how the two rear wheels can move on their own when a single beam joins them.
+    - Alignment [fix, 20 min]: Read toe and camber, the two angles that the wheels stand at, on an alignment printout, and match them to the tire wear.
+    - *In the model*: Turn the steering wheel to full lock, lift one corner of the car, let the other hang, and look from below.
+    - *On your car*: Measure the tread depth in several places across each tire. Find your alignment printout, and check the tire pressures both cold and warm.
     - *Gaps*: Toe and camber are both drawn as 0. The rack’s housing and the steering column’s angle are guesses.
 6. **What you do yourself** (`u6`): What can you check, change, and leave alone?
-    - The hood walk [ready, 15 min]: Open the hood and name every cap and tank, what goes in, and what never does.
+    - The hood walk [ready, 15 min]: Open the hood, name every cap and tank, and say what goes into each and what never does.
     - Oil’s round trip [ready, 15 min]: Follow oil from pan to camshafts and back, and say what the filter catches.
     - Two air filters [ready, 10 min]: Get to both filters, and tell which one is for the engine and which for you.
     - Down to the spark plugs [ready, 20 min]: Take eight layers off in the right order, and know why each is there.
     - The 12 V battery [ready, 15 min]: Take it out safely: which cable first, and why.
     - Where you stop [fix, 15 min]: Sort the jobs into yours, a friend’s, and the shop’s, with the reason for each.
     - *In the model*: Do each job once here before you do it in the cold. The order is in the parts list already.
-    - *On your car*: All of it. This unit gives the why. Steps, torques, and warnings are in the guides for each job.
-    - *Gaps*: The oil’s ways inside the block are plausible, and nobody shows the real ones. The drain plug for the hybrid coolant is only good to about 2 cm. “Where you stop” needs its list of jobs with a reason for each, and no more parts.
+    - *On your car*: Here you do everything on your own car. This unit tells you why. The steps, torques, and warnings are in the guides for each job.
+    - *Gaps*: The oil’s ways inside the engine block are plausible, but nobody shows the real ones. The place of the hybrid coolant’s drain plug is only good to about 2 cm. “Where you stop” still needs its list of jobs with a reason for each, but no more parts.
 
 ### Where the fuel goes
 
-Your own game, with real numbers. It comes after the first two layers, since it needs both.
+This is your own game, with real numbers. It comes after the first two layers, since it needs both.
 
 7. **The engine** (`u7`): How does it get more out of each drop than an ordinary one?
     - Two turns, four strokes [ready, 15 min]: Show where air gets in and where burned gas leaves, then turn the crank and say what each cylinder is doing at any moment.
@@ -118,9 +118,9 @@ Your own game, with real numbers. It comes after the first two layers, since it 
     - Breathing its own exhaust [ready, 12 min]: Point at the EGR in your own car, say what it links and what for, and decide by a measurement whether to clean it.
     - Cleaning the EGR [ready, 12 min]: Decide whether it’s needed, and say what comes off, in which order, and where you’d stop.
     - On, off, on again [ready, 15 min]: Say when the engine starts by itself, who turns it, and why it can rest at 50 km/h.
-    - *In the model*: Turn the crank by hand, cut across cylinder 1, take off the chain’s cover.
-    - *On your car*: Engine rpm on a logged drive: note when it starts and stops, afterwards.
-    - *Gaps*: The valves’ timing is a guess in the model, so that lesson can show the idea, and must not show degrees. What the late valve does to the pressure needs a figure.
+    - *In the model*: Turn the crankshaft by hand, cut cylinder 1 open, and take off the timing chain’s cover.
+    - *On your car*: Look at the engine rpm on a logged drive: when did the engine start, and when did it stop? Only do this after the drive.
+    - *Gaps*: When the valves open and close is a guess in the model, so that lesson can show the idea, but no degrees. What the late valve does to the pressure still needs a figure.
 8. **Heat** (`u8`): Why does a cold engine drink so much, and who warms it?
     - Two loops that never meet [ready, 15 min]: Point at both coolant tanks under your hood, trace each loop, and say why the electric side wants to stay cooler.
     - The thermostat [ready, 15 min]: Say what a thermostat stuck open does to the temperature, the heater, and the fuel.
@@ -128,17 +128,17 @@ Your own game, with real numbers. It comes after the first two layers, since it 
     - Your warm feet [ready, 15 min]: Follow engine heat to the heater, and say why heating can keep the engine running.
     - Read a warm-up [ready, 20 min]: Take one winter drive of yours and judge the curve: healthy, or suspicious?
     - *In the model*: Pour coolant in and watch where it goes. Open and close the thermostat.
-    - *On your car*: Coolant temperature of your winter drives, and one long one that shows whether the thermostat holds it.
-    - *Gaps*: Coolant runs through the exhaust’s heat recovery, but how its flap moves isn’t known, so it stands still, and its inside is only plausible. The films show order and connection, and no real flow speed.
+    - *On your car*: Look at the coolant temperature on your winter drives, and on one long drive see whether the thermostat holds it steady.
+    - *Gaps*: Coolant runs through the exhaust’s heat recovery. We don’t know how the flap in it moves, so it stands still, and its inside is only plausible. The films show the order and what connects to what, but not the real flow speed.
 9. **Where each liter goes** (`u9`): Which habits and which faults cost you the most?
-    - Four ways to spend a liter [fix, 20 min]: Split a trip’s fuel into air, rolling, stopping, and warming up.
+    - Four ways to spend a liter [fix, 20 min]: Split a trip’s fuel into what went to air drag, rolling, stopping, and warming up.
     - The price of a cold start [fix, 15 min]: Put a number on the first 3 km, from your own trips.
     - What 110 costs over 90 [fix, 15 min]: Predict how air drag grows with speed, then check it on a steady stretch.
-    - Slowing down for free [ready, 15 min]: Compare long, soft braking with a late, hard one in your battery current.
+    - Slowing down for free [ready, 15 min]: Compare a long, soft braking with a late, hard one by the current that flows into your battery.
     - Is it you, or the car? [ready, 20 min]: Test the suspects behind rising winter consumption, one at a time.
-    - *In the model*: Little here is 3D. It’s your data next to parts you know by now.
-    - *On your car*: Your fuelings, year by year and winter against summer.
-    - *Gaps*: The drive already works out what each meter costs, from air, rolling, and a cold engine, and shows only the sum. A figure has to take it apart. Its numbers are held against what owners log, and nobody has compared them with this car’s pump.
+    - *In the model*: There’s little 3D here. You see your own data next to parts that you know by now.
+    - *On your car*: Look at your fuelings year by year, and compare winter with summer.
+    - *Gaps*: The driving game already works out what each meter costs because of air drag, rolling, and a cold engine, but it shows only the sum. A figure has to take it apart. We’ve compared its numbers with what other owners log, but nobody has compared them with the fuel this car really took at the pump.
 
 ### System by system
 
@@ -148,58 +148,58 @@ Now order matters less. Take them as they come up: a noise, a job, a question.
     - A breath of air [ready, 15 min]: Follow air from the front of the car to a valve, and say which of the black boxes under your hood is what.
     - Tank to cylinder [ready, 15 min]: Follow fuel from the filler to the spray.
     - Clean and quiet [ready, 15 min]: Say what the catalysts, the flexible joints, and the silencer each do.
-    - The sensor that decides [fix, 20 min]: Explain fuel trims, and what a lambda of 1.03 at an inspection means.
+    - The sensor that decides [fix, 20 min]: Explain fuel trims, the engine computer’s corrections to the amount of fuel, and say what a lambda of 1.03 at an inspection means. Lambda compares the air that the engine got with the air that its fuel needs.
     - *In the model*: Take the air box apart, lift the pump out of the tank, look at the exhaust from below.
-    - *On your car*: Fuel trims on a warm engine. The exhaust from outside, cold.
-    - *Gaps*: The ways inside the fuel pump, its filter, and the vapor canister are plausible, not known, and the tank’s height isn’t settled. Both oxygen sensors are there, in their photos’ shape. Fuel trims need a figure.
+    - *On your car*: Look at the fuel trims on a warm engine, and at the exhaust from outside, when it’s cold.
+    - *Gaps*: The ways inside the fuel pump, its filter, and the vapor canister are plausible, but we don’t know the real ones, and the tank’s height isn’t settled. Both oxygen sensors are there, shaped after their photos. Fuel trims still need a figure.
 11. **Climate** (`u11`): How does one box make cold, warm, and dry air?
-    - Cold from a loop [ready, 15 min]: Point at the four stations of the loop, two under the hood and two behind the dashboard, and say where it takes heat in and where it lets it go.
-    - A compressor on a cable [ready, 10 min]: Say why your A/C works at a red light with the engine off.
+    - Cold from a loop [ready, 15 min]: Point at the four stations of the cooling loop, two under the hood and two behind the dashboard, and say where it takes heat in and where it lets it go.
+    - A compressor on a cable [ready, 10 min]: Say why your air conditioning works at a red light with the engine off.
     - Flaps [fix, 15 min]: Send air to the feet, the face, or the windshield, and mix it to the right warmth.
-    - Fog, water, and smell [ready, 10 min]: Say why the A/C clears a foggy windshield, and why there’s a puddle under the car.
+    - Fog, water, and smell [ready, 10 min]: Say why the air conditioning clears a foggy windshield, and why there’s a puddle under the car afterward.
     - *In the model*: Turn the flaps, cut the box open, follow the ducts under the seats.
     - *On your car*: Feel each vent while you change the setting. Look at the cabin filter behind the glove box.
-    - *Gaps*: The box’s inside shows how such boxes work. Nobody has shown this one, so flaps and their places are only an example. The flaps turn, and nothing shows the air yet.
+    - *Gaps*: The box’s inside shows how such boxes work. Nobody has shown the inside of this one, so the flaps and their places are only an example. The flaps turn, but nothing shows the air yet.
 12. **Body, doors, and glass** (`u12`): What does a car’s skin do besides look good?
     - How a door stays shut [fix, 15 min]: Follow a door handle to the latch, and say what holds against a crash.
     - How a window goes up [ready, 15 min]: Turn one small motor into a straight lift.
     - The cage around you [fix, 20 min]: Say which parts should fold in a crash, and which must not.
-    - Two wipers, one motor [ready, 10 min]: See how bars turn a spin into two sweeps.
+    - Two wipers, one motor [ready, 10 min]: See how a few rods turn one spinning motor into two sweeping wipers.
     - The flat belly [ready, 10 min]: Say what the covers underneath do for noise, fuel, and salt.
     - Lamps [fix, 10 min]: Name each light, and say who needs to see it.
     - *In the model*: Take off the door lining, run the window, sweep the wipers, look at the car from below.
-    - *On your car*: Open the door and look at the latch and the strap. Listen to the window’s motor.
-    - *Gaps*: The way from the handle to the latch can’t be followed: the lock is two boxes with a fork, a pawl, and one lever. The body’s shell has its pillars, rails, and cross members in one piece, placed by eye, and the parts that fold in a crash are plain boxes. In the tail lamps, the bulbs sit beside the lamp.
+    - *On your car*: Open the door and look at the latch and at the strap that limits how far it opens. Listen to the window’s motor.
+    - *Gaps*: You can’t follow the way from the handle to the latch: the lock is two boxes with a fork, a pawl that holds it, and one lever. The body’s pillars, rails, and cross members are all one piece, placed by eye, and the parts that fold in a crash are plain boxes. In the tail lamps, the bulbs sit beside the lamp.
 13. **Seats and space** (`u13`): How do seven seats, a flat floor, and safe belts fit in one cabin?
     - Seven to two [ready, 10 min]: Fold every seat, and say what has to move first.
     - Will it fit? [ready, 10 min]: Predict whether a box fits, then let the model measure.
     - The belt that grabs [ready, 15 min]: Say why a belt runs free when you lean, and locks when you’re thrown.
-    - Airbags [ready, 15 min]: Say where they are, who gets which, and why a child seat and a front airbag don’t mix.
+    - Airbags [ready, 15 min]: Say where they are, which one protects whom, and why a child seat and a front airbag don’t mix.
     - *In the model*: Fold rows, slide seats, try boxes of any size, pull a belt.
     - *On your car*: Tug a belt slowly, then fast. Fold the third row once with a stopwatch.
-    - *Gaps*: The belt reels’ insides, the spool with its locking wheel and pawl, are drawn by eye. How the seven airbags open is an illustration: the times are those of ordinary cars.
+    - *Gaps*: We drew the insides of the belt reels, the spool with its locking wheel and pawl, by eye. How the seven airbags open is only an illustration: the times are those of ordinary cars.
 14. **Wires and computers** (`u14`): Who tells whom what, and how do you listen in?
     - The fuse box [ready, 10 min]: Find a fuse for something that stopped working, and say why it’s there.
     - Where a number comes from [ready, 15 min]: Take five readings in your app and point at the sensor behind each.
     - A car full of computers [ready, 20 min]: Name the main ones and what each decides.
-    - Your foot is a suggestion [fix, 20 min]: Follow the gas pedal’s signal to the motor, and see who may overrule it.
+    - Your foot is a suggestion [fix, 20 min]: Follow the gas pedal’s signal to the motor, and see what may overrule it.
     - *In the model*: Open the fuse box, find sensors on the parts you know.
-    - *On your car*: All readings that your app gets. It’s a network, with all the usual trouble.
-    - *Gaps*: Computers and sensors are nearly all there, many of them where there was room, ± 6 cm. Harnesses run between known ends on guessed ways, and no wire is drawn by itself. The gas pedal’s signal has nothing that shows it.
+    - *On your car*: Go through all the readings that your app gets. It’s a network too, with all the usual trouble.
+    - *Gaps*: Nearly all computers and sensors are there, but many sit where there was room, so they’re only good to about 6 cm. The wiring harnesses run between known ends on guessed ways, and no wire is drawn by itself. Nothing shows the gas pedal’s signal yet.
 
 ### Down to the notch
 
 The end of the path has no end. You pick a part and ask why it’s shaped like that.
 
 15. **Why is it shaped like this?** (`u15`): What would go wrong if this notch weren’t there?
-    - Read a casting [fix, 15 min]: Tell ribs, bosses, and machined faces apart, and give each a reason.
-    - Read a pressed sheet [fix, 15 min]: Explain beads, holes, and folded edges on a door’s inner frame.
+    - Read a casting [fix, 15 min]: Tell ribs, bosses (the thick spots around bolt holes), and smoothly machined faces apart, and give each a reason.
+    - Read a pressed sheet [fix, 15 min]: Explain what the pressed ridges, the holes, and the folded edges on a door’s inner frame are for.
     - What holds it together [ready, 10 min]: Pick the right fastener for a job, and say why clips are meant to break.
     - Where the water goes [ready, 15 min]: Follow rain from roof to road, past every seal and drain.
     - Any part, five whys [ready, 15 min]: Take one part you’ve never looked at, and explain it to someone.
     - *In the model*: Zoom in, hide the notch, and say what fails.
-    - *On your car*: Any part within reach, engine cold.
-    - *Gaps*: Nearly every part has a reason now, and most of those are likely, not known. A notch that we drew by eye can’t teach why Toyota made it, so only shapes taken from photos or sizes count, and those are still the smaller part.
+    - *On your car*: Any part within reach will do, but only when the engine is cold.
+    - *Gaps*: Nearly every part has a reason by now, but most of those are likely rather than known. A notch that we drew by eye can’t teach why Toyota made it, so only shapes taken from photos or measurements count, and those are still the smaller part.
 
 ## Where each unit begins
 

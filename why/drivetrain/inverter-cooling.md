@@ -11,7 +11,7 @@ The order is from cold to warm: radiator, inverter, tank, pump, transaxle, and b
 - `inverter-coolant-tank`: catches air, and has some coolant to spare. (likely)
   - **Compared, usual for hybrids**: One tank is usual. Two in one bay, with the same pink coolant, are easy to mix up. (likely)
 - `inverter-coolant-cap`: closes the tank. (likely)
-  - **Compared, usual for hybrids**: A second one to check. Ordinary cars have one. (likely)
+  - **Compared, usual for hybrids**: There's one more tank to check here. Ordinary cars have only one. (likely)
 - `inverter-tank-bolt`, `inverter-tank-foot-bolt`: hold the tank. (likely)
 - `inverter-hose-connector`: a hose clicks on without a tool, and without a clamp near the electronics. (guess)
 - `inverter-radiator`: the cooler circle's radiator. It gets fresh air, before the engine's. (likely)

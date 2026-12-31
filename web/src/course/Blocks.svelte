@@ -1,6 +1,5 @@
 <script lang="ts">
 	/** What a step is made of, one below the other. */
-	import { FILMS } from '../films';
 	import Answer from './Answer.svelte';
 	import Figure from './Figure.svelte';
 	import Journey from './journey/Journey.svelte';
@@ -58,7 +57,7 @@
 				muted
 				playsinline
 				preload="none"
-				aria-label={block.caption ?? FILMS.find(({ id }) => id === block.film)?.name}
+				aria-label={block.caption}
 			></video>
 			{#if block.caption}<figcaption><Rich text={block.caption} /></figcaption>{/if}
 		</figure>

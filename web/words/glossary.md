@@ -5,7 +5,7 @@ What each part of the car is called in the Hungarian site. The course's and Davi
 ## How a name is built
 
 - Sentence case, no article at the start: „Első féknyereg”, and „Az első féknyereg” only inside a sentence.
-- "X of the Y": „Y X-e”: *Bolt of the front caliper* is „Első féknyereg csavarja”. Avoid three possessives in a row: say it with a colon („Bal féltengely: a külső gumiharang nagy bilincse”) or a relative clause („Csavar, amelyik a … tartja”).
+- "X of the Y": „Y X-e”: _Bolt of the front caliper_ is „Első féknyereg csavarja”. Avoid three possessives in a row: say it with a colon („Bal féltengely: a külső gumiharang nagy bilincse”) or a relative clause („Csavar, amelyik a … tartja”).
 - "Bolt that holds X": „Csavar, amelyik az X-et tartja”, or shorter „X rögzítőcsavarja”. "Bolt between A and B": „Csavar az A és a B között”.
 - Left and right are the driver's: „bal”, „jobb”. „bal első”, „jobb hátsó” in this order.
 - One thing is singular, even if the car has four.

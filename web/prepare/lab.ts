@@ -147,19 +147,16 @@ export function balanceFound(text = read('docs/balance.md')): BalanceFound | und
 	}
 }
 
-export async function lab(
-	put: (name: string, data: Buffer) => string,
-	list: RawPart[]
-): Promise<Lab> {
+export async function lab(put: (name: string, data: Buffer) => string): Promise<Lab> {
 	return {
 		packs: await packs(put),
 		rain: rainFound(),
 		loops: loopsFound(),
-		balance: balanceFound(),
-		names: Object.fromEntries(
-			list.flatMap(({ name, nodes = [] }) =>
-				nodes.map((node) => [node.replace(/^look-/, ''), name])
-			)
-		)
+		balance: balanceFound()
 	};
 }
+/** What each node is called in the parts list. */
+export const namesOf = (list: RawPart[]): Record<string, string> =>
+	Object.fromEntries(
+		list.flatMap(({ name, nodes = [] }) => nodes.map((node) => [node.replace(/^look-/, ''), name]))
+	);

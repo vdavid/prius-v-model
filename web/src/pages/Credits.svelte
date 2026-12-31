@@ -1,50 +1,35 @@
 <script lang="ts">
+	import Rich from '../course/Rich.svelte';
 	import { CREDITS } from '../credits';
+	import { T } from '../texts';
+
+	const t = T.credits;
 </script>
 
 <main class="page">
-	<h1>Credits</h1>
-	<p class="lead">The model is David’s, made part by part. It stands on the work of others.</p>
+	<h1>{t.title}</h1>
+	<p class="lead">{t.lead}</p>
 
 	<section>
-		<h2>The car’s outer skin</h2>
-		<p>
-			The surface of doors, fenders, side panels, roof, windshield, and tailgate, and the shape of
-			handles, mirrors, and spoiler come from
-			<a
-				href="https://sketchfab.com/3d-models/2012-toyota-prius-v-5fe40140c80a44c2a14a2c7d2028cc22"
-				rel="noreferrer"
-				target="_blank"
-			>
-				“2012 Toyota Prius V”
-			</a>
-			by
-			<a href="https://sketchfab.com/niev" rel="noreferrer" target="_blank">Nieve5677</a> (also
-			credited as iori308408),
-			<a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer" target="_blank">
-				CC BY 4.0
-			</a>. Changed: turned into smooth skins, fitted to photos of the Prius Plus, given a new nose,
-			hood, lamps, and rear bumper, and cut into panels that open. Everything inside is ours.
-		</p>
+		<h2>{t.skin}</h2>
+		<p><Rich text={t.skinText} /></p>
 	</section>
 	<section>
-		<h2>Names and labels</h2>
-		<p>
-			Toyota, Prius, and Hybrid Synergy Drive, the emblem, the badges, and the labels’ texts belong
-			to Toyota Motor Corporation. They’re redrawn here so that the model says what the real car
-			says. Denso, JTEKT, Koito, Tokico, and other makers own their names on the parts’ labels. None
-			of them has anything to do with this site.
-		</p>
+		<h2>{t.names}</h2>
+		<p>{t.namesText}</p>
 	</section>
 	<section>
-		<h2>What the site is made with</h2>
+		<h2>{t.made}</h2>
 		<ul>
-			{#each CREDITS as { name, by, what, license, text, url } (name)}
+			{#each CREDITS as { name, by, license, text, url } (name)}
 				<li>
 					<details>
-						<summary><b>{name}</b> by {by}. {what} <small>{license}</small></summary>
+						<summary>
+							<Rich text={t.by(name, t.who[by] ?? by)} />. {t.what[name]}
+							<small>{license}</small>
+						</summary>
 						<p><a href={url} rel="noreferrer" target="_blank">{url.replace('https://', '')}</a></p>
-						<pre>{text}</pre>
+						<pre lang="en">{text}</pre>
 					</details>
 				</li>
 			{/each}

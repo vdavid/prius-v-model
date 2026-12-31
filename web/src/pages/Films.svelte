@@ -1,5 +1,10 @@
 <script lang="ts">
 	import { FILMS } from '../films';
+	import { lang, T } from '../texts';
+
+	const t = T.films;
+	/** One film may be there in both languages, and then only the one with the right captions shows. */
+	const films = FILMS.filter((one) => !one.instead || one.captions === lang);
 
 	/** Only one plays at a time. */
 	function played(event: Event) {
@@ -8,13 +13,11 @@
 </script>
 
 <main class="page">
-	<h1>Films</h1>
-	<p class="lead">
-		Made from the model itself. The fluid ones show what’s connected and in which order it fills,
-		and not how fast the real one flows.
-	</p>
+	<h1>{t.title}</h1>
+	<p class="lead">{t.lead}</p>
 	<ul>
-		{#each FILMS as { id, name, text, language } (id)}
+		{#each films as { id, of = id, captions } (id)}
+			{@const { name, text } = t.all[of]}
 			<li>
 				<!-- svelte-ignore a11y_media_has_caption: they have no sound, and the words are in the picture. -->
 				<video
@@ -32,7 +35,9 @@
 				></video>
 				<h2>{name}</h2>
 				<p>
-					{text}{#if language}<small> {language}.</small>{/if}
+					{text}{#if captions && captions !== lang}<small>
+							{captions === 'hu' ? t.hungarian : t.english}
+						</small>{/if}
 				</p>
 			</li>
 		{/each}

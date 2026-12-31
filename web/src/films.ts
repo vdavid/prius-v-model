@@ -1,92 +1,87 @@
 /** Our own films, made from the assemblies' files by blender/leaks.mjs and blender/planetary-film.mjs. `pnpm films` makes the web's copies. */
+import type { Lang } from './course/types.ts';
+
 export interface Film {
 	id: string;
 	/** Below private/videos/ in the main clone. */
 	from: string;
-	name: string;
-	text: string;
 	/** Second of the still. */
 	still: number;
-	language?: string;
+	/** Words in the picture, in this language. */
+	captions?: Lang;
+	/** Which film's name and words it has in src/texts/, if not its own. */
+	of?: string;
+	/** There's one with captions in each language, and people see only theirs. */
+	instead?: true;
 }
 export const FILMS: Film[] = [
 	{
 		id: 'power-split',
 		from: 'bolygomu/bolygomu.mp4',
-		name: 'The power split',
-		text: 'Two motors, one engine, and the set of gears between them, in four situations. 300 times slower than real.',
 		still: 20,
-		language: 'Captions in Hungarian'
+		captions: 'hu'
 	},
 	{
 		id: 'engine-coolant',
 		from: 'engine-coolant.mp4',
-		name: 'Engine coolant',
-		text: 'Pours coolant in, and follows it to everything it reaches. This is how we find leaks in the model.',
-		still: 13
+		still: 13,
+		captions: 'en'
 	},
 	{
 		id: 'hybrid-coolant',
 		from: 'hybrid-coolant.mp4',
-		name: 'Hybrid coolant',
-		text: 'The second loop, for the inverter and the motors. It never meets the first one.',
-		still: 13
+		still: 13,
+		captions: 'en'
 	},
 	{
 		id: 'engine-oil',
 		from: 'engine-oil.mp4',
-		name: 'Engine oil',
-		text: 'From the pan through pump and filter, and up to the camshafts.',
-		still: 17
+		still: 17,
+		captions: 'en'
 	},
 	{
 		id: 'brake-lines',
 		from: 'brake-lines.mp4',
-		name: 'Brake fluid',
-		text: 'From the booster under the hood to all four wheels.',
-		still: 13
+		still: 13,
+		captions: 'en'
 	},
 	{
 		id: 'cylinder-1',
 		from: 'cylinder-1.mp4',
-		name: 'One cylinder',
-		text: 'Two turns of the crank: in, squeeze, burn, out. When exactly the valves open is a guess.',
-		still: 9
+		still: 9,
+		captions: 'en'
 	},
 	{
 		id: 'intake-air',
 		from: 'intake-air.mp4',
-		name: 'Air on its way in',
-		text: 'From the inlet through the filter and the throttle to the valves.',
-		still: 13
+		still: 13,
+		captions: 'en'
 	},
 	{
 		id: 'egr',
 		from: 'egr.mp4',
-		name: 'Exhaust gas, back into the engine',
-		text: 'Where the EGR is in the car, what it links and does, when its valve is open, and what soot does to it. How much flows is simplified.',
-		still: 9.5
+		still: 9.5,
+		captions: 'en',
+		instead: true
 	},
 	{
 		id: 'egr-hu',
 		from: 'egr-hu.mp4',
-		name: 'Az EGR, magyarul',
-		text: 'The same film about the EGR.',
 		still: 9.5,
-		language: 'Captions in Hungarian'
+		of: 'egr',
+		captions: 'hu',
+		instead: true
 	},
 	{
 		id: 'exhaust',
 		from: 'exhaust.mp4',
-		name: 'Exhaust on its way out',
-		text: 'From the valves through the catalysts and both silencers to the tailpipe.',
-		still: 13
+		still: 13,
+		captions: 'en'
 	},
 	{
 		id: 'airbags',
 		from: 'airbags.mp4',
-		name: 'Seven airbags',
-		text: 'Belts first, then the bags, up to 570 times slower than real. An illustration: the times are those of ordinary cars, and the shapes partly guessed.',
-		still: 19
+		still: 19,
+		captions: 'en'
 	}
 ];

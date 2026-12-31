@@ -24,6 +24,7 @@ import { WHEEL_RPM } from './rpm';
 import type { Season } from './season';
 import { floor, studio } from './studio';
 import type { ThingsData } from './things';
+import { lang } from '../texts';
 
 export interface Told {
 	/** Bytes that have come, of all, and which layers are whole. */
@@ -240,8 +241,8 @@ export class CarScene {
 			return { name, scene: await parse(await response.arrayBuffer()) };
 		};
 		const [parts, things, motion, library] = await Promise.all([
-			loadJson<PartFacts[]>(this.#manifest.facts, signal),
-			loadJson<ThingsData>(this.#manifest.things, signal),
+			loadJson<PartFacts[]>(this.#manifest.facts[lang], signal),
+			loadJson<ThingsData>(this.#manifest.things[lang], signal),
 			loadJson<{ joints: Joint[]; couplings: never[] }>(this.#manifest.motion, signal),
 			get('hardware')
 		]);

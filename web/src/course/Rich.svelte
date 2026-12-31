@@ -1,5 +1,6 @@
 <script lang="ts">
 	/** A text with `**bold**` and `[links](/lab)`. */
+	import { to as here } from '../texts';
 	import { tidy } from './words';
 
 	let { text }: { text: string } = $props();
@@ -13,6 +14,8 @@
 	);
 </script>
 
-{#each bits as { bold, name, to, bit }, k (k)}{#if bold}<b>{bold}</b>{:else if to}<a href={to}>
+{#each bits as { bold, name, to, bit }, k (k)}{#if bold}<b>
+			{bold}
+		</b>{:else if to?.startsWith('https:')}<a href={to} rel="noreferrer" target="_blank">
 			{name}
-		</a>{:else}{bit}{/if}{/each}
+		</a>{:else if to}<a href={here(to)}>{name}</a>{:else}{bit}{/if}{/each}

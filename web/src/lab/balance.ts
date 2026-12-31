@@ -18,7 +18,8 @@ export interface Stand {
 	middle: [number, number, number];
 	/** How far the body sinks at each axle, in mm. */
 	sinks: { front: number; rear: number };
-	over: string[];
+	/** Whatever carries more than it may, and by how many kg. */
+	over: Partial<Record<'car' | 'front' | 'rear', number>>;
 }
 
 /** How far a wheel moves when its axle carries `kg` more. Two springs share it. */
@@ -38,14 +39,13 @@ export function stand(car: BalanceFound, loads: Load[]): Stand {
 	) as Stand['middle'];
 	const front = (kg * (middle[2] + AXLE)) / (2 * AXLE);
 	const rear = kg - front;
-	const over: string[] = [];
-	if (kg > car.most) over.push(`${Math.round(kg - car.most)} kg over what the car may weigh`);
+	const over: Stand['over'] = {};
+	if (kg > car.most) over.car = Math.round(kg - car.most);
 	for (const [name, on] of [
 		['front', front],
 		['rear', rear]
 	] as const)
-		if (on > car.axle)
-			over.push(`${Math.round(on - car.axle)} kg over what the ${name} axle may carry`);
+		if (on > car.axle) over[name] = Math.round(on - car.axle);
 	return {
 		kg,
 		front,

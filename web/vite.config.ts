@@ -33,7 +33,10 @@ function gallery(request: IncomingMessage, response: ServerResponse, next: () =>
 }
 
 export default defineConfig({
-	test: { include: ['src/**/*.test.ts', 'prepare/**/*.test.ts', 'worker/**/*.test.ts'] },
+	test: {
+		setupFiles: ['src/texts/setup.ts'],
+		include: ['src/**/*.test.ts', 'prepare/**/*.test.ts', 'worker/**/*.test.ts']
+	},
 	plugins: [
 		svelte(),
 		{

@@ -37,6 +37,6 @@ Fast switches that chop the battery's current into waves. A converter in the sam
 - `inverter-motor-computer`: it reads how the rotors stand, and says when each switch opens. It sits in the inverter, since long wires would catch noise. (likely)
   - **Compared, usual for hybrids**: Only a car that drives electrically needs one. (likely)
 - `inverter-current-sensor`: a ring around each wire feels its magnetic field. Torque follows current, so this is how the car knows what its motors do. (likely)
-  - **Compared, usual for hybrids**: The same. (likely)
+  - **Compared, usual for hybrids**: Only a car that drives electrically needs these, too. (likely)
 - `inverter-sensor-wire`: they carry the sensors' small voltages up to the board, away from the big ones. (likely)
 - `inverter-compressor-fuse`: the compressor runs on the battery's high voltage. If it shorts, this gives up, and the car still drives. (likely)

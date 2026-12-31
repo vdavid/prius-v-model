@@ -2,89 +2,70 @@
 	import { contacts, nameOf } from '../../lab/data';
 	import type { At, Look, Stage } from '../../lab/stage';
 	import View from '../../lab/View.svelte';
+	import { day, list, num, short, T } from '../../texts';
 	import Switch from '../../ui/Switch.svelte';
+
+	const t = T.lab.open;
 
 	const SIDE: Look = { from: [5.2, 2.1, 3.6], at: [0.3, 0.8, 0.1] };
 	const CABIN: Look = { from: [3.6, 2.1, 1.6], at: [0.2, 0.75, -0.3] };
 	/** What one can move, in the order of the list. `both`: the test moved both sides at once, and so does this. */
 	const MOVES: {
 		id: string;
-		name: string;
 		look: Look;
 		both?: true;
 		cabin?: true;
-		ends: [string, string];
 	}[] = [
-		{ id: 'front-door-turn', name: 'Front doors', look: SIDE, ends: ['shut', 'open'] },
-		{ id: 'rear-door-turn', name: 'Rear doors', look: SIDE, ends: ['shut', 'open'] },
-		{ id: 'front-door-window-turn', name: 'Front windows', look: SIDE, ends: ['up', 'down'] },
-		{ id: 'rear-door-window-turn', name: 'Rear windows', look: SIDE, ends: ['up', 'down'] },
+		{ id: 'front-door-turn', look: SIDE },
+		{ id: 'rear-door-turn', look: SIDE },
+		{ id: 'front-door-window-turn', look: SIDE },
+		{ id: 'rear-door-window-turn', look: SIDE },
 		{
 			id: 'hood-turn',
-			name: 'Hood',
-			look: { from: [3.4, 2.2, 5], at: [0, 0.9, 1.5] },
-			ends: ['shut', 'open']
+			look: { from: [3.4, 2.2, 5], at: [0, 0.9, 1.5] }
 		},
 		{
 			id: 'tailgate-turn',
-			name: 'Tailgate',
-			look: { from: [3.6, 2, -5.4], at: [0, 1.1, -1.7] },
-			ends: ['shut', 'open']
+			look: { from: [3.6, 2, -5.4], at: [0, 1.1, -1.7] }
 		},
 		{
 			id: 'steering-wheel-turn',
-			name: 'Steering',
-			look: { from: [2.6, 1.6, 5], at: [0, 0.5, 1] },
-			ends: ['full right', 'full left']
+			look: { from: [2.6, 1.6, 5], at: [0, 0.5, 1] }
 		},
 		{
 			id: 'front-lower-arm-swing',
-			name: 'Front wheels',
 			look: { from: [3.2, 0.9, 3.8], at: [0.3, 0.4, 1.35] },
-			both: true,
-			ends: ['hanging', 'pushed up']
+			both: true
 		},
 		{
 			id: 'rear-axle-arm-swing',
-			name: 'Rear wheels',
 			look: { from: [3.2, 0.9, -3.6], at: [0.3, 0.4, -1.3] },
-			both: true,
-			ends: ['hanging', 'pushed up']
+			both: true
 		},
 		{
 			id: 'front-seat-left-slide',
-			name: 'Driver’s seat, back and forth',
 			look: CABIN,
-			cabin: true,
-			ends: ['back', 'forward']
+			cabin: true
 		},
 		{
 			id: 'front-seat-left-recline',
-			name: 'Driver’s backrest',
 			look: CABIN,
-			cabin: true,
-			ends: ['flat', 'forward']
+			cabin: true
 		},
 		{
 			id: 'middle-seat-left-slide',
-			name: 'Middle row, back and forth',
 			look: CABIN,
-			cabin: true,
-			ends: ['back', 'forward']
+			cabin: true
 		},
 		{
 			id: 'middle-seat-left-fold',
-			name: 'Middle row, folded',
 			look: CABIN,
-			cabin: true,
-			ends: ['up', 'folded']
+			cabin: true
 		},
 		{
 			id: 'third-seat-left-fold',
-			name: 'Third row, folded',
 			look: { from: [3.4, 2.2, -3.4], at: [0.1, 0.75, -1.4] },
-			cabin: true,
-			ends: ['up', 'folded']
+			cabin: true
 		}
 	];
 
@@ -156,63 +137,66 @@
 </script>
 
 <View
-	title="Open and move"
-	kind="Recorded"
-	without="The car moves live. The contacts come from our own test, measured in a few poses of each way, and the nearest one shows. What already touches at rest isn’t listed."
+	title={T.site.names['/lab/open']}
+	kind="recorded"
+	without={t.without}
 	look={SIDE}
 	onstage={begin}
 >
 	{#snippet over()}
 		{#each marks as { x, y, mm, key }, k (k)}
 			<span class={['mark', { one: key === one }]} style:transform={`translate(${x}px, ${y}px)`}>
-				<i></i><b>{mm.toFixed(1)} mm</b>
+				<i></i><b>{num(mm, 1)} mm</b>
 			</span>
 		{/each}
 	{/snippet}
 
 	<div class="row">
 		{#each MOVES as to (to.id)}
-			<button class="pill" aria-pressed={move === to} onclick={() => choose(to)}>{to.name}</button>
+			<button class="pill" aria-pressed={move === to} onclick={() => choose(to)}>
+				{t.moves[to.id].name}
+			</button>
 		{/each}
 	</div>
-	<h2>{move.name}</h2>
+	<h2>{t.moves[move.id].name}</h2>
 	<input
 		type="range"
-		aria-label={move.name}
+		aria-label={t.moves[move.id].name}
 		min={limits.min}
 		max={limits.max}
 		step={(limits.max - limits.min) / 200}
 		bind:value={at}
 	/>
 	<p class="ends quiet">
-		<span>{move.ends[0]}</span><b>{Math.round(at)}{unit}</b><span>{move.ends[1]}</span>
+		<span>{t.moves[move.id].ends[0]}</span><b>{Math.round(at)}{unit}</b><span>
+			{t.moves[move.id].ends[1]}
+		</span>
 	</p>
-	<Switch on={through} onchange={(on) => (through = on)}>See-through body</Switch>
+	<Switch on={through} onchange={(on) => (through = on)}>{T.lab.through}</Switch>
 
 	{#if !run}
-		<p class="warn">Nobody has tested this one yet, so it moves without contacts.</p>
+		<p class="warn">{t.untested}</p>
 	{:else}
 		<h2 class={{ warn: now.length }}>
-			{now.length
-				? `${now.length} ${now.length === 1 ? 'pair runs' : 'pairs run'} into each other here`
-				: 'Nothing runs into anything here'}
+			{now.length ? t.pairs(now.length) : t.none}
 		</h2>
 		<ul class="list" data-contacts={run.found.length}>
 			{#each now as { parts, mm, spot, key } (key)}
 				<li>
 					<button onclick={() => ((one = key), stage?.goTo(spot, 0.8))}>
-						{mm.toFixed(1)} mm deep
-						<small>{parts.map(nameOf).join(' and ')}</small>
+						{t.deep(num(mm, 1))}
+						<small>{list(parts.map(nameOf))}</small>
 					</button>
 				</li>
 			{/each}
 		</ul>
 		<p class="quiet">
-			Measured on {run.day} at {Math.round(pose * 10) / 10}{unit}, one of {run.poses.length} poses.
-			{run.found.length
-				? `${run.found.length} pairs over the whole way.`
-				: 'Nothing over the whole way.'}
-			These are faults of the model: real parts would bend, or be a bit smaller.
+			{t.measured(
+				day(run.day),
+				short(Math.round(pose * 10) / 10) + unit,
+				run.poses.length,
+				run.found.length
+			)}
 		</p>
 	{/if}
 </View>

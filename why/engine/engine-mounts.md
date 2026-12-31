@@ -13,7 +13,7 @@ Engine and transaxle are one heavy block that shakes. Four pieces of rubber hold
 - `engine-mount-right`: it carries the engine's weight at the chain end. The rubber holds it up and lets it shake, and the body hardly hears of it. (likely)
 - `engine-mount-right-bracket`: a hollow triangle of cast iron: three bolts far apart below, three in a row on top. So the pull goes into the block and not into the thin cover. (likely)
 - `engine-mount-right-stud`: it guides the heavy engine onto its place while someone lowers it. (likely)
-- `engine-mount-right-nut`: one sees it from above, beside the dipstick. (likely)
+- `engine-mount-right-nut`: you can see it from above, beside the dipstick. (likely)
 - `engine-mount-right-arm-bolt`: it holds the arm on the bracket, together with the stud and a nut. (likely)
 - `engine-mount-right-foot-bolt`: three legs, so it doesn't rock. (likely)
 - `engine-mount-right-bracket-bolt`: long, since it goes through the bracket and the timing cover into the block. (likely)

@@ -56,13 +56,13 @@ A steel tongue that touches the disc when the lining is nearly gone. It screams,
 
 - **Compared, standard**: One would expect a lamp in the dashboard. Many European cars have a wire in the pad for that. A squealing tongue is the cheap way, and just as common. (likely)
 - **Bent toward the disc, a bit less than the lining is thick**: its length is the wear limit. (likely; in the model)
-- **It drags behind its foot, as the wheel turns forward**: so the pad with it belongs to one side of the car. (guess; missing)
+- **The turning disc drags it behind its foot when the car goes forward**: so the pad with it belongs to one side of the car. (guess; missing)
 
 ## `front-pad-clip-1`, `front-pad-clip-2`, `rear-pad-clip`
 
 Springy, smooth steel between the pad's ears and the rough, rusting casting. (likely)
 
-- **Bent around the slot**: the pads slide on something that doesn't rust, and that costs little to replace. (likely; in the model)
+- **Bent around the slot**: the pads slide on something that doesn't rust, and that's cheap to replace. (likely; in the model)
 - **Spring tongues**: they push the pads to one side, so they don't rattle, or back from the disc a little. (likely; partly in the model)
 
 ## `front-caliper`, `rear-caliper`
@@ -70,7 +70,7 @@ Springy, smooth steel between the pad's ears and the rough, rusting casting. (li
 A clamp around the disc with a piston on one side only. The piston pushes the inner pad, and the push back pulls the whole caliper, and with it the outer pad. So one piston works as two. (likely)
 
 - **It slides on two pins**: that's what makes one piston enough. It also needs less room beside the wheel, and no hot fluid on the wheel's side. (likely; in the model)
-- **Thick bridge over the disc**: squeezing tries to open the clamp like a hook. The pedal feels that as softness. (likely; in the model)
+- **Thick bridge over the disc**: squeezing tries to open the clamp like a hook, and the pedal would feel soft from that. (likely; in the model)
 - **Two fingers with a gap on the outer side**: they press on the pad's middle, and the tool that bores the cylinder goes in through the gap. (likely; in the model)
 - **Window in the bridge**: air, less weight, and one can see how thick the pads still are. (likely; in the model)
 - **Bleeder at the top**: air bubbles rise. If it sits anywhere else, air stays in, and air can be squeezed, so the pedal goes to the floor. (likely; in the model)
@@ -128,7 +128,7 @@ The wheel's bearing, sealed for life, in one piece with the flange that the whee
 
 ## `rear-hub`
 
-The same for a wheel that nothing drives. (likely)
+The same as in front, but for a wheel that nothing drives. (likely)
 
 - **Closed at the inner end**: no shaft goes through, so nothing has to be sealed there. The speed sensor sits in it. (guess; partly in the model)
 - **Five bites and five holes in the flange**: a socket reaches the bolts behind through them. Bites also save weight. (likely; in the model)
@@ -142,7 +142,7 @@ A thin sheet behind the disc. It keeps stones and water off the inner face. A we
 
 ## `front-brake-hose`, `rear-brake-hose`
 
-The only soft piece on the fluid's way, because the wheel moves and the body doesn't. (likely)
+Only the rubber hoses on the brake fluid's way can bend. They're needed because the wheel moves and the body doesn't. (likely)
 
 - **Layers of fabric in the rubber**: it bends easily, and hardly swells under pressure. (likely; missing)
 - **Longer than the straight way**: at full steering and full bounce it still hangs loose, and never rubs. (likely; in the model)
@@ -178,7 +178,7 @@ The only part that touches the road. It carries the car on air, and its rubber h
 
 ## `wheel-summer`, `wheel-winter`
 
-It holds the tire, and is one of the heaviest parts that the springs have to follow. So it's hollowed out wherever it can be. (likely)
+It holds the tire. It's also one of the heaviest parts that move with the wheel, and the springs have to follow all of that, so it's hollowed out wherever it can be. (likely)
 
 - **Spokes in V pairs, on the summer wheel**: each of the five nuts gets two spokes, so the force splits early. (likely; in the model)
 - **Spokes with hollow backs**: a U-shaped beam is nearly as stiff as a full one. (likely; partly in the model)
@@ -188,10 +188,10 @@ It holds the tire, and is one of the heaviest parts that the springs have to fol
 
 ## `wheel-cover`
 
-It makes a wheel for cooling into a wheel for low drag: flatter outside, with smaller holes. (known: toyota-eu-prius-plus-interior)
+The bare wheel is made to cool the brakes. This cover, flatter and with smaller holes, gives it less drag. (known: toyota-eu-prius-plus-interior)
 
 - **Compared, unusual**: One expects plastic covers on cheap steel wheels, and here one sits on an alloy wheel. Alloy wheels are usually there to be seen, and this cover is there for the air. (likely)
-- **Smaller openings than the wheel behind it**: turning spokes stir the air. (likely; in the model)
+- **Smaller openings than the wheel behind it**: turning spokes stir the air, and that slows the car down. (likely; in the model)
 
 ## `parking-brake-shoe-front`, `parking-brake-shoe-rear`
 
@@ -237,4 +237,4 @@ It carries the shoes, and takes their push into the axle. (likely)
 - `front-bleeder-cap`, `rear-bleeder-cap`: keep mud out of the bleeder, which would rust shut. (likely)
 - `parking-brake-strut`: hands the lever's push on to the other shoe. (likely)
 - `parking-brake-hold-spring`, `parking-brake-hold-pin`: they hold a shoe flat against the plate, and still let it slide. (likely)
-- `parking-brake-return-spring-1`, `parking-brake-return-spring-2`, `parking-brake-return-spring-3`: pull the shoes off the drum when the pedal lets go, or they'd drag and burn. (likely)
+- `parking-brake-return-spring-1`, `parking-brake-return-spring-2`, `parking-brake-return-spring-3`: pull the shoes off the drum when the parking brake is released, or they'd drag and burn. (likely)

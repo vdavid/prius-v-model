@@ -38,7 +38,7 @@ Two sockets and a plug on one lead. Tail and stop light are LEDs inside of the l
 - `headlamp-cap`: lets one reach in, and keeps water out. (likely)
 - `headlamp-level-seal`: closes the hole for the motor. (likely)
 - `headlamp-foot`, `headlamp-foot-screw`: carry the lamp's front end, so that hood, bumper, and lamp meet in even gaps. (likely)
-- `headlamp-mount-rear`, `headlamp-mount-middle`, `headlamp-mount-inner`, `headlamp-mount-outer`, `headlamp-mount-lower`: the lamp's legs. They break in a light crash on purpose, and since each is screwed on, or can be, one needn't buy a whole headlight. (likely)
+- `headlamp-mount-rear`, `headlamp-mount-middle`, `headlamp-mount-inner`, `headlamp-mount-outer`, `headlamp-mount-lower`: These legs hold the lamp. They break on purpose in a light crash. Each one is screwed on, or can be, so nobody has to buy a whole headlight because of them. (likely)
 - `tail-bulb-seal`, `tail-lamp-stud-seal`: keep rain out of the trunk, where the lamp's holes go through the body. (likely)
 - `tail-lamp-guide-upper`, `tail-lamp-guide-lower`: put the lamp in its place before a nut is on. (likely)
 - `plate-lamp-socket`: turns out of the lamp by hand. (likely)

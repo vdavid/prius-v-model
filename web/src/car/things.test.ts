@@ -21,7 +21,7 @@ const nodesOf = (ref: string) => things.nodesOf(things.find(ref)!.pieces);
 
 test('every line of the list finds something, and the site has what it finds', () => {
 	expect(problems).toEqual([]);
-	const file = readFileSync(join(root, 'web/public', manifest.things));
+	const file = readFileSync(join(root, 'web/public', manifest.things.en));
 	expect(JSON.parse(gunzipSync(file).toString())).toEqual(JSON.parse(JSON.stringify(data)));
 	expect(things.all.length).toBeGreaterThan(100);
 });

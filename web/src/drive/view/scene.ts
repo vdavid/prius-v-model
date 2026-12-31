@@ -50,6 +50,7 @@ import { Screens } from './screens';
 import { picture } from './shapes';
 import { HOURS, Sky, Snowfall, type HourName } from './sky';
 import { Sound } from './sound';
+import { lang } from '../../texts';
 import { Spare } from './spare';
 import { forget, glow, pool, shade, Things } from './things';
 import { Forest } from './trees';
@@ -375,7 +376,7 @@ export class DriveScene {
 			return step;
 		});
 		const [parts, motion, library] = await Promise.all([
-			loadJson<PartFacts[]>(this.#manifest.facts, signal),
+			loadJson<PartFacts[]>(this.#manifest.facts[lang], signal),
 			loadJson<{ joints: Joint[]; couplings: never[] }>(this.#manifest.motion, signal),
 			get('hardware')
 		]);

@@ -1,77 +1,42 @@
 <script lang="ts">
 	import { lab } from '../../lab/data';
+	import { day, T, to } from '../../texts';
+
+	const t = T.lab;
 
 	/** The day of the oldest result that no longer fits the model. */
 	const older = Object.values(lab.packs)
 		.flatMap(({ old, day }) => (old ? [day] : []))
 		.sort()[0];
 	const VIEWS = [
-		{
-			path: '/lab/rain',
-			name: 'Rain',
-			kind: 'Live, simplified',
-			text: 'Pour rain or a hose over the car, open a door in it, and follow the water into the door and out below.'
-		},
-		{
-			path: '/lab/fluids',
-			name: 'Fluids',
-			kind: 'Live, simplified',
-			text: 'Fill a loop, watch where the pump sends it, and pull off a hose.'
-		},
-		{
-			path: '/lab/open',
-			name: 'Open and move',
-			kind: 'Recorded',
-			text: 'Move doors, windows, seats, and wheels, and see what our model’s parts run into.'
-		},
-		{
-			path: '/lab/balance',
-			name: 'Balance and weight',
-			kind: 'Live, simplified',
-			text: 'Load people and luggage, and see what each axle and spring carries. Or let go of the tailgate.'
-		}
-	];
-	const MORE = [
-		{
-			path: '/course/generator',
-			name: 'The power split, slowed down',
-			text: 'A lesson to turn yourself.'
-		},
-		{
-			path: '/films',
-			name: 'A cylinder over two turns, and more',
-			text: 'Films of the same tests.'
-		}
-	];
+		{ id: 'rain', kind: 'live' },
+		{ id: 'fluids', kind: 'live' },
+		{ id: 'open', kind: 'recorded' },
+		{ id: 'balance', kind: 'live' }
+	] as const;
 </script>
 
 <main class="page">
-	<h1>Lab</h1>
-	<p class="lead">
-		Tests of the 3D model to play with. They look for faults in it, so what you see is our model’s
-		doing: where it leaks, the real car likely doesn’t.
-	</p>
+	<h1>{t.title}</h1>
+	<p class="lead">{t.lead}</p>
 	{#if older}
-		<p class="older" data-older>
-			Some results are from an older version of the model, the oldest from {older}. Rain and Fluids
-			say which.
-		</p>
+		<p class="older" data-older>{t.older(day(older))}</p>
 	{/if}
 	<ul class="views">
-		{#each VIEWS as { path, name, kind, text } (path)}
+		{#each VIEWS as { id, kind } (id)}
 			<li>
-				<a href={path}>
-					<h2>{name}</h2>
-					<p>{text}</p>
-					<small class={{ live: kind !== 'Recorded' }}>{kind}</small>
+				<a href={to(`/lab/${id}`)}>
+					<h2>{T.site.names[`/lab/${id}`]}</h2>
+					<p>{t.views[id]}</p>
+					<small class={{ live: kind === 'live' }}>{t[kind].replace(/\.$/, '')}</small>
 				</a>
 			</li>
 		{/each}
 	</ul>
-	<h2 class="more">Elsewhere on the site</h2>
+	<h2 class="more">{t.elsewhere}</h2>
 	<ul>
-		{#each MORE as { path, name, text } (path)}
-			<li><a href={path}>{name}</a> <span>{text}</span></li>
+		{#each t.more as { path, name, text } (path)}
+			<li><a href={to(path)}>{name}</a> <span>{text}</span></li>
 		{/each}
 	</ul>
 </main>

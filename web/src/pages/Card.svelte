@@ -2,7 +2,10 @@
 	/** The card of what's picked: where in the car it is, and what one can do with it. What's below that is the caller's. */
 	import type { Snippet } from 'svelte';
 	import type { Thing } from '../car/things';
+	import { T } from '../texts';
 	import Icon from '../ui/Icon.svelte';
+
+	const t = T.car;
 
 	interface Props {
 		name: string;
@@ -57,9 +60,9 @@
 <section aria-label={name}>
 	<header>
 		<div>
-			<nav aria-label="Where it is">
+			<nav aria-label={t.where}>
 				<ol>
-					<li><button onclick={() => onpath(undefined)}>Car</button></li>
+					<li><button onclick={() => onpath(undefined)}>{t.car}</button></li>
 					{#each path as thing (thing.id)}
 						<li><button onclick={() => onpath(thing)}>{thing.name}</button></li>
 					{/each}
@@ -72,34 +75,30 @@
 				{name}{#if quantity > 1}{' '}<span>× {quantity}</span>{/if}
 			</h2>
 		</div>
-		<button class="close" aria-label="Close" title="Close (Escape)" onclick={onclose}>
+		<button class="close" aria-label={t.close} title={t.closeTitle} onclick={onclose}>
 			<Icon name="x" />
 		</button>
 	</header>
 	<div class="do">
-		<button
-			aria-pressed={alone}
-			title={alone ? 'Show the whole car (O)' : 'Show only this (O)'}
-			onclick={onalone}
-		>
-			<Icon name={alone ? 'car' : 'eye'} size={20} />{alone ? 'Whole car' : 'Only this'}
+		<button aria-pressed={alone} title={alone ? t.wholeTitle : t.aloneTitle} onclick={onalone}>
+			<Icon name={alone ? 'car' : 'eye'} size={20} />{alone ? t.wholeShort : t.alone}
 		</button>
-		<button title="Hide this (Backspace)" onclick={onhide}>
-			<Icon name="eye-off" size={20} /><span>Hide <kbd aria-hidden="true">⌫</kbd></span>
+		<button title={t.hideTitle} onclick={onhide}>
+			<Icon name="eye-off" size={20} /><span>{t.hide} <kbd aria-hidden="true">⌫</kbd></span>
 		</button>
-		<button disabled={!here} title="Go there (G)" onclick={ongo}>
-			<Icon name="focus-2" size={20} />Go there
+		<button disabled={!here} title={t.goTitle} onclick={ongo}>
+			<Icon name="focus-2" size={20} />{t.go}
 		</button>
-		<button title="Copy a link to what you see (C)" onclick={copy}>
+		<button title={t.copyTitle} onclick={copy}>
 			<Icon name={copied === 'yes' ? 'check' : 'link'} size={20} />
 			<span aria-live="polite">
-				{copied === 'yes' ? 'Copied' : copied === 'no' ? 'Didn’t copy' : 'Copy link'}
+				{copied === 'yes' ? t.copied : copied === 'no' ? t.notCopied : t.copy}
 			</span>
 		</button>
 	</div>
 	{#if alone}
 		<label class="apart">
-			Take it apart
+			{t.apart}
 			<input
 				type="range"
 				min="0"

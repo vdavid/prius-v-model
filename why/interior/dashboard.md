@@ -16,25 +16,25 @@ A steel beam goes from pillar to pillar, hidden behind the plastic. It carries t
 ## What one sees
 
 - `dash-pad`: soft, dull, and dark: no reflections in the windshield, and no hard edge for a head. (likely)
-- `dash-pad-retainer`: holds it below the instruments' hood. (likely)
+- `dash-pad-retainer`: It holds the hood over the instruments from below. (likely)
 - `dash-meter-hood`: shades the instruments from the sun. (likely)
 - `dash-meter-shelf`: closes the gap below them. (likely)
 - `dash-meter`: far away and in the middle, so eyes need less time from road to numbers and back. (known: toyota-eu-prius-plus-interior)
   - **Compared, unusual**: In most cars it's right behind the wheel. Toyota tried the middle in several of its cars, and has gone back since. (likely)
 - `dash-sun-sensor`: tells the climate computer how strongly the sun shines, and from which side. (likely)
-- `dash-hole-cover`, `dash-driver-blank`: close a hole that better equipped cars use. (likely)
+- `dash-hole-cover`, `dash-driver-blank`: It closes a hole that better equipped cars use for switches. (likely)
 - `dash-end-cover`: closes the end, and hides screws. (likely)
 
 ## Air
 
 - `dash-vent-center`, `dash-side-vent`: air for faces and hands. (likely)
-- `dash-vent-blades`, `dash-side-vent-blades`: aim it. (likely)
+- `dash-vent-blades`, `dash-side-vent-blades`: They aim the air. (likely)
 - `dash-end-bezel`: frames the vent, and hides its joint. (likely)
 - `dash-demister`: a small slot that keeps the side window clear where one looks into the mirror. (likely)
 
 ## Keys and screens
 
-- `dash-switch-panel`: a panel of its own for all that drives the car. (known: toyota-eu-prius-plus-interior)
+- `dash-switch-panel`: Everything that you need for driving has a panel of its own. (known: toyota-eu-prius-plus-interior)
 - `hazard-switch`: big, red, and reachable from both seats. (likely)
 - `trip-switch`: changes what the trip meter counts. (likely)
 - `power-switch`: wakes the car up. There's no key to turn, since there's no starter. (likely)
@@ -50,16 +50,16 @@ A steel beam goes from pillar to pillar, hidden behind the plastic. It carries t
 - `dash-radio`: radio, phone, and the picture from behind. (likely)
 - `dash-radio-knob`: round, so that it's found without looking. (likely)
 - `dash-radio-bracket`: carries it on the frame. (likely)
-- `dash-climate-panel`: shiny black, apart from the driving keys. (known: toyota-eu-prius-plus-interior)
+- `dash-climate-panel`: It's shiny black, and separate from the keys that drive the car. (known: toyota-eu-prius-plus-interior)
 - `dash-climate-dial`: one knob for warmth, wind, and direction. (known: toyota-eu-prius-plus-interior)
   - **Compared, unusual**: Most cars have a knob or key for each: warmth, wind, and direction. (likely)
 - `dash-climate-dial-ring`: a frame for the finger to find. (guess)
-- `dash-low-center`: closes the front below it. (likely)
+- `dash-low-center`: It closes the front of the dashboard below the climate panel. (likely)
 - `seat-heater-switch`: warms people directly, which takes far less power than warming the air. (likely)
 - `dash-driver-switch`: turns the driver's helpers on and off. (likely)
 - `dash-socket`: 12 V for small things. (likely)
 - `dash-socket-lid`: keeps coins out of it. (likely)
-- `dash-usb-socket`: music and power from a phone. (likely)
+- `dash-usb-socket`: Music from a phone, and power for it. (likely)
 
 ## Boxes, covers, and airbags
 

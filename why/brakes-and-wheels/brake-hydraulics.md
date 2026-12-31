@@ -15,4 +15,4 @@ It takes the foot's push, and turns it into as much pressure as the computer thi
 - `brake-fluid-cap`: keeps the air's moisture out. The fluid soaks it up, and then boils earlier. (likely)
 - `brake-tank-bolt`, `brake-tank-bracket`: hold the tank higher than all else, so that the fluid runs down by itself. (likely)
 - `brake-fluid-hose-1`, `brake-fluid-hose-2`: two ways from the tank. When one leaks, the other still has fluid. (guess)
-- `brake-fluid-hose-clamp`: keeps them on. (likely)
+- `brake-fluid-hose-clamp`: keeps the hose from slipping off. (likely)

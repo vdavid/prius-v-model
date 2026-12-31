@@ -14,7 +14,7 @@ The engine's backbone. It holds the bores in line with the crank, and carries wa
 
 - **Aluminum with thin iron liners cast in**: light, and it carries heat well. But rings would eat it, so the bores are iron. (known: toyota-club-zr; in the model)
 - **Rough, spiny outside of the liners**: the aluminum grips it. So the liner can't move, and heat gets across. (known: toyota-club-zr; missing)
-- **Only a thin wall between two bores**: the engine gets short, and fits across the car. The price: it can't be bored out for a second life. (likely: toyota-club-zr; in the model)
+- **Only a thin wall between two bores**: the engine gets short, and fits across the car. The price: when the bores are worn, there isn't enough wall to bore them wider. (likely: toyota-club-zr; in the model)
 - **Water room open at the top**: the mold is a steel tool that has to be pulled out upward. That makes the casting quick and cheap. (likely: toyota-club-zr; in the model)
 - **Crank a bit beside the bores' middle**: when the fire pushes hardest, the rod stands nearly upright. So the piston leans less on the wall, and there's less friction and wear. (known: toyota-club-zr; in the model)
   - **Compared, standard**: One would expect the crank right below the bores. That was the rule for a century, and many new engines have this shift. (likely)
@@ -23,21 +23,21 @@ The engine's backbone. It holds the bores in line with the crank, and carries wa
 - **Walls that reach below the crank's middle**: they stiffen the block where the crank tries to bend it. (likely; in the model)
 - **Chamber with a cover on its side**: it's the oil separator. Gas that leaks past the pistons is sucked back into the intake, and drops of oil shall stay behind. (known: toyota-club-zr; missing)
 - **Holes beside the cylinders, from top to bottom**: oil falls back to the pan, and gas moves freely. (likely; in the model)
-- **Openings between the crank's rooms**: pistons push air back and forth below them, and through a hole that costs less power. (likely; missing)
+- **Openings between the crank's rooms**: the pistons push the air below them back and forth, and that takes less power when it can pass through an opening. (likely; missing)
 - **Long hole along one side**: the main oil way, bored straight through, with a branch to each bearing. (likely; in the model)
 - **Small jets that point up at the pistons**: oil cools their underside, so the engine can squeeze hard without knocking. A little ball shuts them when the pressure is low. (known: toyota-club-zr; in the model)
 - **Boss with a flat face on its side**: the knock sensor's seat. It listens to the metal. (likely; missing)
 
 ## `crankshaft`
 
-It turns the pistons' push into rotation. (likely)
+It turns the pushes of the pistons into rotation. (likely)
 
 - **Four crank pins, two up and two down**: a cylinder fires each half turn, and the outer pistons balance the inner ones. (likely; in the model)
 - **Eight weights opposite of the pins**: they balance pin and rod, so that the bearings aren't pulled around. (known: toyota-club-zr; in the model)
-- **Slim bearings**: a smaller circle means a shorter way to slide, so less friction. (likely: toyota-club-zr; in the model)
+- **Slim journals**: a smaller circle means a shorter way to slide, so less friction. (likely: toyota-club-zr; in the model)
 - **Rounded corners between pin and web**: cracks begin at sharp corners, and the crank is bent millions of times. (likely; partly in the model)
 - **Slanted holes from bearing to pin**: the oil's only way to the rods is through the crank itself. (likely; missing)
-- **Shallow holes in the weights**: a machine drilled them until the crank ran true. (likely; missing)
+- **Shallow holes in the weights**: a machine drilled them, a bit at a time, until the crank ran without wobbling. (likely; missing)
 - **Flange at one end, nose at the other**: the flywheel takes the power off on the stiff side, close to the last bearing. (likely; in the model)
 
 ## `main-bearing`, `rod-bearing`
@@ -51,7 +51,7 @@ Thin shells of soft metal on steel. In use, they touch nothing: the shaft swims 
 
 ## `main-bearing-cap`
 
-It holds the crank up against the fire. (likely)
+It holds the crank in place when the burning gas pushes it down. (likely)
 
 - **One for each bearing**: smaller and lighter than one big frame. The lower crankcase does the stiffening. (likely: toyota-club-zr; in the model)
 - **Marks for number and direction**: each was bored together with the block, so it fits only there. (likely; missing)
@@ -64,7 +64,7 @@ A moving floor. It takes the fire's push, and seals it with its rings. (likely)
 - **Slanted rim that follows the roof**: near the top, the gas between them is squeezed to the middle and swirls, so it burns fast. (likely: toyota-club-zr; missing)
 - **Skirt only at the front and the rear**: the rod pushes the piston only that way. Elsewhere, the skirt would be weight and friction. (likely: toyota-club-zr; in the model)
 - **Dark coat on the skirt**: a slippery resin, for the first seconds after a start, and against friction. (known: toyota-club-zr; missing)
-- **Hard-treated upper groove**: the top ring hammers it in the hottest place. (likely: toyota-club-zr; missing)
+- **Hard-treated upper groove**: it's the hottest place, and the top ring keeps hammering it. (likely: toyota-club-zr; missing)
 - **Slightly oval and barrel-shaped**: it's round only when it's hot. (likely; missing)
 - **Holes in the oil ring's groove**: what the ring wipes off runs back inside. When they clog, the engine drinks oil, which this family is known for. (likely; missing)
 - **Mark on the crown**: it points to the chain, since the piston isn't the same on both sides. (likely; missing)
@@ -84,7 +84,7 @@ Three springy rings between piston and bore. (likely)
 
 The hinge between piston and rod. (likely)
 
-- **Hollow**: the middle of a bar carries hardly any bending, and it's weight that has to be stopped twice per turn. (likely; in the model)
+- **Hollow**: the middle of a bar adds hardly any strength against bending, but its weight has to be stopped twice per turn. (likely; in the model)
 - **Free in both the piston and the rod**: it turns as it likes and wears evenly. (known: toyota-club-zr; partly in the model)
 
 ## `connecting-rod`
@@ -205,7 +205,7 @@ Rails that keep the chain from whipping. (likely)
 
 It pushes the bent rail against the chain, by a spring and by oil. (known: toyota-club-zr)
 
-- **Ratchet**: it can go out, and never back. So the chain is tight before there's oil, at each of the many starts. (known: toyota-club-zr; partly in the model)
+- **Ratchet**: it can move out, but never back. So the chain is already tight before there's oil pressure, at each of the many starts. (known: toyota-club-zr; partly in the model)
 - **Reached from outside**: it can be taken out before the big cover. (guess; in the model)
 
 ## `timing-cover`
@@ -232,7 +232,7 @@ The upper half of the oil pan, in thick cast aluminum. It's also half of the eng
 It holds the oil. (likely)
 
 - **Pressed steel, and small**: when a stone hits it, it bends and doesn't crack, and it's cheap to replace. (likely: toyota-club-zr; in the model)
-- **Lowest spot at one end**: the strainer and the drain sit there, so the last oil is found in a bend too. It's level only because the engine leans. (likely; in the model)
+- **Lowest spot at one end**: the strainer and the drain sit there, so the pump still finds the last of the oil in a bend. The pan sits level only because the engine itself leans. (likely; in the model)
 
 ## `oil-pump-housing`
 
@@ -255,7 +255,7 @@ It drives no belt here, since there's none. (likely)
 
 It evens out the four pushes, and carries the damper toward the transaxle. (likely)
 
-- **Compared, usual for hybrids**: An ordinary one is heavy, carries the clutch, and is what the engine lives on between two shots. Here the electric motors do much of that. (likely)
+- **Compared, usual for hybrids**: An ordinary one is heavy, carries the clutch, and its momentum keeps the engine turning between two shots. Here the electric motors do much of that. (likely)
 - **Light, with the weight at the rim**: the generator is on the same line and helps to even out the turning. (guess; in the model)
 - **No ring of teeth**: a usual engine has one for the starter's pinion. Here the generator starts it, through the gears. (likely; in the model)
   - **Compared, usual for hybrids**: In nearly every other car, a small starter motor bites into such a ring, with the well-known whine. (likely)
@@ -278,7 +278,7 @@ A toothed wheel that tells the computer how the crank stands. (likely)
 - `oil-pump-chain`: short, and only for the pump. (known: toyota-club-zr)
 - `oil-pump-chain-guide`: a springy arm that keeps the pump's short chain tight. (likely)
 - `oil-pump-gear`: sets how fast the pump turns for each turn of the crank. (likely)
-- `camshaft-cap`: the upper half of the camshafts' bearings. They're bored together with the lower halves, so they mustn't be swapped. (likely)
+- `camshaft-cap`: They're bored together with the lower halves, so they mustn't be swapped with each other. (likely)
 - `timing-cover-bolt`: some hold only the cover, and the longer ones a neighbor too. (likely)
 - `crank-front-seal`: a rubber lip on the turning crank. A small spring presses it on, and fine ridges carry oil back in. (likely)
 - `crank-rear-seal`: the same at the flywheel. When it leaks, the transaxle has to come off. (likely)
@@ -320,12 +320,12 @@ A toothed wheel that tells the computer how the crank stands. (likely)
 - `oil-pump-relief-valve`: a pump that's big enough for idling gives far too much at speed. Too much pressure pushes this piston back, and the rest of the oil runs back into the pan. (likely)
 - `oil-pump-relief-spring`: it sets the oil's highest pressure. Nothing else does. (likely)
 - `oil-pump-relief-plug`: the bore has to be open at one end to get piston and spring in. (likely)
-- `oil-pan-stud`: two pins to hang the pan on, while the wet gasket mustn't be smeared. (likely)
+- `oil-pan-stud`: there are two of them. The pan is hung on them first, so that it goes straight up and doesn't smear the wet liquid gasket. (likely)
 - `oil-pan-nut`: the pan hangs on two of them and ten bolts. (likely)
 - `oil-pan-bolt`: many small ones, close together: the rim is thin, and would bulge between them and leak. (likely)
 - `starter-hole-cover`: the block is shared with ordinary engines, whose starter goes in here. This engine is started by the generator, so a plate keeps dirt off the flywheel. (likely)
   - **Compared, usual for hybrids**: An ordinary car has a starter there, a small motor with a gear that bites into the flywheel for each start. One would expect one here too. The generator does it, without a noise. (likely)
-- `starter-hole-cover-bolt`: the starter's own two holes. (likely)
+- `starter-hole-cover-bolt`: it goes into the two holes that the starter would use. (likely)
 - `flywheel-housing-under-cover`: a window for the mechanic's hands and eyes. It keeps road water out, since the clutch-like damper behind it has to stay dry. (likely)
 - `flywheel-housing-side-cover`: it fills the slit between two castings that weren't made for each other all the way around. (guess)
 - `engine-hanger`: it's there for one day in the engine's life: when it goes into the car, and maybe out again. It hangs level by this one and one at the other end. (likely)

@@ -17,6 +17,7 @@ import {
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { Car, parse } from '../car/car';
 import { LAYERS, ORDER, type LayerId } from '../car/layers';
+import { lang } from '../texts';
 import { Motion, type Joint, type Joints } from '../car/motion';
 import { loadJson, loadPack } from '../car/pack';
 import { floor, studio } from '../car/studio';
@@ -184,7 +185,7 @@ export class Stage {
 			return { name, scene: await parse(await response.arrayBuffer()) };
 		};
 		const [parts, motion, library] = await Promise.all([
-			loadJson<PartFacts[]>(manifest.facts, signal),
+			loadJson<PartFacts[]>(manifest.facts[lang], signal),
 			loadJson<{ joints: Joint[]; couplings: never[] }>(manifest.motion, signal),
 			get('hardware')
 		]);
