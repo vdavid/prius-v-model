@@ -140,26 +140,41 @@ The project's own tests to play with. Each view says what it is (`View.svelte`):
 
 ## The course: `src/course/`
 
-Lessons are data, and `pages/Lesson.svelte` plays them. **What makes a good one is in [docs/course.md](../docs/course.md), "Rules for a lesson"**: read that first.
+Lessons are data, and `pages/Lesson.svelte` plays them. **What makes a good one is in [docs/course.md](../docs/course.md), "How to plan a lesson" and "Rules for a lesson"**: read those first, and write the lesson's one-page design into `docs/lessons/` before any code.
 
 ### Add a lesson
 
-1. **Its content**: `src/course/<slug>/en.ts` and `hu.ts`, each `const lesson: Lesson = { goal, steps }; export default lesson;`. `generator/` is the one to copy. One language is enough, if that's all there is.
+1. **Its content**: `src/course/<slug>/en.ts` and `hu.ts`, each `const lesson: Lesson = { goal, steps }; export default lesson;`. `egr/` is the one to copy: its pictures are in `where.ts`, `clogs.ts`, and `figures.ts`, and both languages only bring words. One language is enough, if that's all there is.
 2. **An entry in `src/course/lessons.ts`**: slug, minutes, its unit and number, and `plan`, its name in docs/course.md letter by letter. Address, title, `lang`, language switch, and the course page follow from it: `/course/<slug>` in English, `/hu/course/<slug>` in Hungarian.
 3. **In docs/course.md, that lesson has to be marked `ready`**, or `pnpm test` fails. If its mark was `fix` or `missing`, look first whether the model can show it now, and correct the unit's gaps.
 4. `pnpm vitest run src/course`, `pnpm build && pnpm smoke course`, and look at `.shots/{laptop,phone}-course-<slug>.jpg`.
 
-**Steps** (`types.ts`), in this order: `remember`, `predict`, `turn`, `rule`, `break`, `check`, `sure`, `keep`. Leave out what doesn't fit, but keep `predict` and `sure`: the guess comes before the reveal, but nothing is ever hidden behind it, since visitors took such a page for an empty one. `name` gives a step another heading ("Follow it" where nothing turns).
+**Steps** (`types.ts`), in this order: `where`, `remember`, `predict`, `turn`, `rule`, `break`, `check`, `clean`, `sure`, `keep`. Leave out what doesn't fit, but keep `predict` and `sure`: the guess comes before the reveal, but nothing is ever hidden behind it, since visitors took such a page for an empty one. `where` shows the thing in the car, so it may have pictures before the guess, and no other step may. Each step is a link at the top of the page, and `at` gives it an address of its own (`#mikor`). **Those get shared, so never change one.** `name` gives a step another heading ("Follow it" where nothing turns).
 
 **What a step can hold**, in any number and order:
 
 - `{ text, quiet? }`, `{ list }`, `{ equation }`. Texts take `**bold**` and `[links](/lab/fluids)`.
 - `{ ask?, answer }`: a question whose answer opens with a button. `{ guess }`: the prediction, one per lesson. `{ cards }`: at most three, for the end.
-- `{ figure }`: sliders, one number, one sentence, and a picture that follows them. `read(values)` is a pure function that gives number and sentence, so a test can check it. `draw` loads a Svelte component of your own that takes `Drawn` (`values`, `run`, `says`, `lang`): an SVG with `role="img"` and `aria-label={says}` is enough. Share it between the languages, with the words as an argument, as in `generator/gears.ts`. `moves: true` adds a pause button, and `run` starts as false with reduced motion.
-- `{ model }`: the car's own parts in 3D. `files` are names from `assemblies/`, and only those load, so name few. `shots` are prepared views: camera, `layers`, nodes to take off by a pattern (`off`), a part to light up (`mark`), a `cut`, joints. With several, each gets a button. `move` is a slider for joints from `parts/`. It turns by finger, mouse, and arrows, and loads when it comes near the screen. In a `cut`, walls show their inside too, since only a few parts are there. `egr/way.ts` draws something moving over the parts.
+- `{ figure }`: sliders, one number, one sentence, and a picture that follows them. `read(values)` is a pure function that gives number and sentence, so a test can check it. `draw` loads a Svelte component of your own that takes `Drawn` (`values`, `run`, `says`, `lang`): an SVG with `role="img"` and `aria-label={says}` is enough. Share it between the languages, with the words as an argument, as in `generator/gears.ts`. `shows: true` moves the first slider from end to end once, when one gets there, so that who only scrolls sees it too. `moves: true` adds a pause button, and `run` starts as false with reduced motion.
+- `{ journey }`: the whole car, and a way into it, stop by stop. See below. Start each lesson with one.
+- `{ choices }`: a decision, "if this, then that". `{ rows, head }`: a small table. `{ careful }`: what may hurt somebody.
+- `{ model }`: the car's own parts in 3D. `files` are names from `assemblies/`, and only those load, so name few. `shots` are prepared views: camera, `layers`, nodes to take off by a pattern (`off`), a part to light up (`mark`), a `cut`, joints. With several, each gets a button. `move` is a slider for joints from `parts/`. It turns by finger, mouse, and arrows, and loads when it comes near the screen. In a `cut`, walls show their inside too, since only a few parts are there. For a part in its place, take a journey instead.
 - `{ film, caption }`: one of `src/films.ts`, by id.
 
-**Languages**: `words.ts` has all that the pages say around a lesson, and `count` and `tidy` write numbers and keep units on one line, so type a plain space in "50 km/h". Hungarian: „így”, 3,6, 4044, 10 000, and – with spaces for asides. Tests catch the usual slips, and that both languages have the same steps. A lesson in another shape (the children's) has its own `page` in `lessons.ts`.
+**Languages**: `words.ts` has all that the pages say around a lesson, and `count` and `tidy` write numbers and keep units on one line, so type a plain space in "50 km/h". Hungarian: „így”, 3,6, 4044, 10 000, and – with spaces for asides. Tests catch the usual slips, and that both languages have the same steps. A lesson in another shape (the children's) has its own `page` in `lessons.ts`. `guide: true` is for how to do something: its steps have names of their own, and no guess.
+
+### A journey: `src/course/journey/`
+
+The picture stays while the words go by. Each stop that comes up sends the camera on, fades groups of parts, lights some up, and names them on the part itself. Scrolling back goes back, a finger across turns the car, and a small map says where one stands and looks. With reduced motion it jumps, and without WebGL all words are still there.
+
+- **Its parts are baked, not loaded one by one**: `journey/groups.ts` says which nodes of which assemblies make a group and how coarse it may be, and `prepare/journeys.ts` makes one file per map from that, 1.2 MB for the whole car. `src/generated/journeys.json` has each group's box, which is where to look for the place of a name. A group that finds nothing stops the build. **Another lesson about the engine takes the map `egr`**, one about the transaxle `transaxle`, and a new one adds its groups to `skin`.
+- **A stop** (`Stop` in `types.ts`): `look` (and `tall` for a phone, where the other doesn't fit), `show` per group, `rest` for all others, `tags`, and if needed `streams`, `move`, `turn` (the hood), `cut`, and `dirt`. `show` is `solid`, `ghost` (outline), `faint`, `off`, `this` (violet), `in` (blue, air), or `out` (orange, burned gas).
+- **Neighbors**: `kind: 'from'` and `'to'` on a tag print "comes from" and "goes to". `chain` in the journey and `at` in a stop show the whole way as names, with this one marked.
+- **Pictures and words apart**: `journey/join.ts` puts a language's words to the stops, and stops the page when names and places differ in number.
+- **At most three tags a stop**, of one to three words, and two to four short sentences. On a phone the picture has 46% of the height.
+- `poster` is the first stop as a still, there until the car has loaded: an entry at the end of `scripts/course-pictures.mjs`, then `pnpm course-pictures <name> <name>-tall`. Again after the first stop or the car's look changed.
+- `scene.ts` knows nothing of the page. `scripts/journey-film.mjs` drives it picture by picture for the opening of the EGR's film.
+- **What's see-through is drawn from inside out** (`order`), each group with its depth first, so that it's one veil and not all its layers. A new group inside of another needs a smaller number.
 
 ### The course page and its pictures
 

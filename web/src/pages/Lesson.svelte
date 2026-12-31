@@ -49,10 +49,14 @@
 </main>
 
 <style>
+	/* Less air above than on other pages: the first picture belongs on the first screen. */
+	main {
+		padding-top: calc(var(--head) + clamp(26px, 3vw, 40px));
+	}
 	ol {
 		--indent: clamp(44px, 7vw, 76px);
 		counter-reset: step;
-		margin-top: clamp(26px, 6vw, 60px);
+		margin-top: clamp(26px, 3vw, 36px);
 	}
 	nav {
 		display: flex;

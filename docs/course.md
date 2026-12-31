@@ -10,16 +10,32 @@ A plan for learning this car on the model: from what makes it a Prius down to wh
 - **Good starts that exist**: the gear set in the page's sample lesson, the films of the planetary gears (`blender/planetary-film.mjs`), and the fluid films (`blender/leaks.mjs --video`).
 - **Open**: Anki or not, and which unit is next.
 
+## How to plan a lesson
+
+First on paper, one page in `docs/lessons/<slug>.md`: who learns, what they know and believe wrongly, where they stand at the end, the few ideas that carry it, their order, and the one best way to show each. [The EGR's](lessons/egr.md) is the one to copy. It was built without that at first, and a learner got lost in the first ten seconds.
+
+1. **Write the end first**: what one can point at, say in a sentence, and decide about one's own car. "Understands X" is no end. If nothing gets decided or found, ask what the lesson is for.
+2. **The whole car first, then travel in.** Car, hood open as one sees it oneself, what hides the part, the part. Never a part in empty space. At a close look, something still says where front is: the car's outline, or the little map.
+3. **Place before purpose, and purpose before trouble.** "What's it for" has no "it" before one has seen it, and a fault means nothing before one knows what's lost.
+4. **Context before the part**: what does one need to have seen, so that this part has a job? The EGR needs an engine that breathes in on one side and out on the other. Show that, even if it takes two more stops.
+5. **A connection is seen, and not only read.** The part lights up, and its two neighbors are named on themselves: "comes from", "goes to". Then all of it once more, together.
+6. **One idea per figure, one slider, and one thing that changes.** If a figure needs a legend of five, it's three figures.
+7. **At most five ideas.** The rest goes behind a button, into another lesson, or out. Write down what you left out, and why.
+8. **Who only scrolls gets it too.** Nothing waits for an answer, figures show themselves once, and what people came for is never behind a button. The first screen says what the thing is, and shows it.
+9. **One color, one meaning** in the whole lesson, its films included.
+10. **Something they know, once per idea**: a tap, a pinched straw, more water on the same flame. And say where it stops being true, if it does.
+11. **Test it from the page alone**: write down the questions of a learner, answer them only with what the page shows, at 390 × 844 and 1440 × 900. What needs a second look gets fixed.
+
 ## Rules for a lesson
 
-- **One learner**: the owner, an engineer and no mechanic. Real numbers, and no points, streaks, badges, or mascots.
-- **The same eight steps, in 10 to 20 minutes**: two questions from memory, predict, turn it in the model, name the rule, break it, check it on the real car or in logged drives, say how sure each fact is, keep it.
+- **The learner** drives a Prius, is curious, and is no mechanic: the owner, and since the EGR's lesson also the club, on a phone, in Hungarian. Real numbers, and no points, streaks, badges, or mascots.
+- **The same steps, in 10 to 20 minutes**: where it is in the car, predict what it does, turn it in the model, name the rule, break it, check it on the real car or in logged drives, say how sure each fact is, keep it. Two questions from memory only where another lesson came before, and never as the first thing on the page.
 - **Say what's usual, each time.** The learner may know nothing about cars, so a lesson says what one would expect here, or how an ordinary car does it, before it shows how this one does. And it says plainly when something is standard: "this is in every car". `go run ./cmd/parts why <part>` has it for each part, `why -unusual` for all that's special, and each `why/<system>/README.md` for the whole.
-- **A prediction comes before each reveal**, and can't be skipped.
+- **A prediction comes before what a thing does.** It's an invitation, and all below is there without it. Where the thing is comes before the question.
 - **Never teach a guess.** Shapes graded `rough` or `show`, and sizes whose basis is a guess, may be seen with a label. No question and no card is about them.
 - **At most three Anki cards a lesson**, in a deck of their own. They ask to produce the answer, with a render as the picture.
 - **Known means**: a new case solved without the model on the same day, the cards weeks later, and the unit explained aloud or drawn, then compared with the model.
-- **The how-to of maintenance stays in car-logger's guides** (`ui/src/guides/`). A lesson gives the why, and links there.
+- **The how-to of maintenance stays in car-logger's guides** (`ui/src/guides/`). A lesson gives the why, and links there. The one exception is a guide that the club asked for, such as [cleaning the EGR](https://prius.veszelovszki.com/course/egr-cleaning): it's marked `guide` in `lessons.ts`, needs no guess, and says what we don't know, such as torques.
 - **Nobody opens the hybrid battery or touches orange cables**, in any lesson. Driving data is looked at after the drive.
 
 ## The units
@@ -39,7 +55,7 @@ Everything else hangs on this. Once you see who drives whom, each part has a job
     - *On your car*: The Energy screen, parked, after a drive: does it name the same state you’d have said?
     - *Gaps*: The drive shows who drives and who charges, and the car page only the speeds. Nothing plays a logged drive on the model yet. The 12 V battery’s place comes from a symbol on a rescue sheet, so it’s only good to 8 cm.
 2. **The power split** (`u2`): How can one set of gears replace a gearbox, a clutch, and a starter?
-    - Three shafts, one rule [ready, 15 min]: Name what sits on sun, carrier, and ring, and say what happens to the third when you hold one still.
+    - Three shafts, one rule [ready, 15 min]: Point at the transaxle under your own hood, name what sits on sun, carrier, and ring, and say what happens to the third when you hold one still.
     - The generator that runs backward [ready, 18 min]: Work out the generator’s speed for any road speed and engine speed.
     - Starting, creeping, reversing [ready, 15 min]: Show how the car starts its engine and backs up with no starter motor and no reverse gear.
     - Who gets the push [fix, 20 min]: Explain why 72% of the engine’s torque goes to the wheels and 28% to the generator, always.
@@ -48,10 +64,10 @@ Everything else hangs on this. Once you see who drives whom, each part has a job
     - *On your car*: Your logged drives: speed above 0 with the engine at 0 rpm. This car hasn’t confirmed yet that it tells the generator’s own speed.
     - *Gaps*: The model moves by speed only, so torque needs an extra display. The gear teeth were counted on a 2010 Prius with the same type of transaxle. The final drive’s 22 and 80 teeth are worked out from Toyota’s 3.703, and nobody has published a count.
 3. **Battery and inverter** (`u3`): What happens between 56 cells and a spinning motor?
+    - Orange means stop [ready, 15 min]: Follow the orange cables from the battery to the inverter and the motors, say what the service plug cuts, and what you never touch.
     - 56 cells in a row [ready, 15 min]: Build 201.6 V out of cells, and say why the car reports eight blocks.
     - The battery breathes [ready, 15 min]: Trace its cooling air from the vent by the front seat, and say what dust does to it.
     - Three jobs in one box [fix, 20 min]: Say what the inverter does: up to 650 V, into alternating current, and down to 12 V.
-    - Orange means stop [ready, 15 min]: Point out everything at high voltage, and what the service plug cuts.
     - When blocks drift apart [ready, 20 min]: Read your own eight block voltages, and tell low charge from high resistance.
     - *In the model*: Take off the case, color the blocks by voltage, lift the service plug, trace every orange cable.
     - *On your car*: The vent under the right front seat, with a lamp. Block voltages, if your app reads them. The battery stays closed, always.
@@ -62,9 +78,9 @@ Everything else hangs on this. Once you see who drives whom, each part has a job
 This is the part you use with your own hands.
 
 4. **Stopping** (`u4`): What happens between your foot and the road?
-    - The motor brakes first [fix, 15 min]: Explain why your pads last so long, and why your rear discs rusted.
     - Pedal to pad [ready, 15 min]: Follow the push from pedal through rod and fluid to all four wheels.
     - One piston, two pads [ready, 15 min]: Show how a sliding caliper squeezes both sides, and what stuck pins do to the pads.
+    - The motor brakes first [fix, 15 min]: Explain why your pads last so long, and why your rear discs rusted.
     - How thin is too thin [ready, 15 min]: Read a pad and a disc against their limits, and spot the uneven wear that tells a story.
     - The drum inside the disc [ready, 15 min]: Set the parking brake and follow its cable to the shoes behind the rear disc.
     - When the computer steps in [fix, 20 min]: Say what changes when a wheel locks, and why the pedal pulses.
@@ -97,16 +113,16 @@ This is the part you use with your own hands.
 Your own game, with real numbers. It comes after the first two layers, since it needs both.
 
 7. **The engine** (`u7`): How does it get more out of each drop than an ordinary one?
-    - Two turns, four strokes [ready, 15 min]: Turn the crank and say what each cylinder is doing at any moment.
+    - Two turns, four strokes [ready, 15 min]: Show where air gets in and where burned gas leaves, then turn the crank and say what each cylinder is doing at any moment.
     - The valve that closes late [fix, 20 min]: Explain why letting some air back out saves fuel, and what it costs in power.
     - Chain, cams, rockers [ready, 15 min]: Follow the crank’s turn up to a valve that lifts 8 mm.
-    - Breathing its own exhaust [ready, 15 min]: Say what cooled exhaust gas does in the cylinder, and what soot does to that path.
+    - Breathing its own exhaust [ready, 12 min]: Point at the EGR in your own car, say what it links and what for, and decide by a measurement whether to clean it.
     - On, off, on again [ready, 15 min]: Say when the engine starts by itself, who turns it, and why it can rest at 50 km/h.
     - *In the model*: Turn the crank by hand, cut across cylinder 1, take off the chain’s cover.
     - *On your car*: Engine rpm on a logged drive: note when it starts and stops, afterwards.
     - *Gaps*: The valves’ timing is a guess in the model, so that lesson can show the idea, and must not show degrees. What the late valve does to the pressure needs a figure.
 8. **Heat** (`u8`): Why does a cold engine drink so much, and who warms it?
-    - Two loops that never meet [ready, 15 min]: Trace both coolant loops, and say why the electric side wants to stay cooler.
+    - Two loops that never meet [ready, 15 min]: Point at both coolant tanks under your hood, trace each loop, and say why the electric side wants to stay cooler.
     - The thermostat [ready, 15 min]: Say what a thermostat stuck open does to the temperature, the heater, and the fuel.
     - Heat from the exhaust [fix, 15 min]: Show how the exhaust warms the coolant after a cold start.
     - Your warm feet [ready, 15 min]: Follow engine heat to the heater, and say why heating can keep the engine running.
@@ -129,7 +145,7 @@ Your own game, with real numbers. It comes after the first two layers, since it 
 Now order matters less. Take them as they come up: a noise, a job, a question.
 
 10. **Air, fuel, and exhaust** (`u10`): What goes in, what comes out, and who keeps the mix right?
-    - A breath of air [ready, 15 min]: Follow air from the front to a valve, and say what each box on the way is for.
+    - A breath of air [ready, 15 min]: Follow air from the front of the car to a valve, and say which of the black boxes under your hood is what.
     - Tank to cylinder [ready, 15 min]: Follow fuel from the filler to the spray.
     - Clean and quiet [ready, 15 min]: Say what the catalysts, the flexible joints, and the silencer each do.
     - The sensor that decides [fix, 20 min]: Explain fuel trims, and what a lambda of 1.03 at an inspection means.
@@ -137,7 +153,7 @@ Now order matters less. Take them as they come up: a noise, a job, a question.
     - *On your car*: Fuel trims on a warm engine. The exhaust from outside, cold.
     - *Gaps*: The ways inside the fuel pump, its filter, and the vapor canister are plausible, not known, and the tank’s height isn’t settled. Both oxygen sensors are there, in their photos’ shape. Fuel trims need a figure.
 11. **Climate** (`u11`): How does one box make cold, warm, and dry air?
-    - Cold from a loop [ready, 15 min]: Follow refrigerant around, and say where it takes heat in and where it lets it go.
+    - Cold from a loop [ready, 15 min]: Point at the four stations of the loop, two under the hood and two behind the dashboard, and say where it takes heat in and where it lets it go.
     - A compressor on a cable [ready, 10 min]: Say why your A/C works at a red light with the engine off.
     - Flaps [fix, 15 min]: Send air to the feet, the face, or the windshield, and mix it to the right warmth.
     - Fog, water, and smell [ready, 10 min]: Say why the A/C clears a foggy windshield, and why there’s a puddle under the car.
@@ -164,8 +180,8 @@ Now order matters less. Take them as they come up: a noise, a job, a question.
     - *Gaps*: The belt reels’ insides, the spool with its locking wheel and pawl, are drawn by eye. How the seven airbags open is an illustration: the times are those of ordinary cars.
 14. **Wires and computers** (`u14`): Who tells whom what, and how do you listen in?
     - The fuse box [ready, 10 min]: Find a fuse for something that stopped working, and say why it’s there.
-    - A car full of computers [ready, 20 min]: Name the main ones and what each decides.
     - Where a number comes from [ready, 15 min]: Take five readings in your app and point at the sensor behind each.
+    - A car full of computers [ready, 20 min]: Name the main ones and what each decides.
     - Your foot is a suggestion [fix, 20 min]: Follow the gas pedal’s signal to the motor, and see who may overrule it.
     - *In the model*: Open the fuse box, find sensors on the parts you know.
     - *On your car*: All readings that your app gets. It’s a network, with all the usual trouble.
@@ -184,6 +200,28 @@ The end of the path has no end. You pick a part and ask why it’s shaped like t
     - *In the model*: Zoom in, hide the notch, and say what fails.
     - *On your car*: Any part within reach, engine cold.
     - *Gaps*: Nearly every part has a reason now, and most of those are likely, not known. A notch that we drew by eye can’t teach why Toyota made it, so only shapes taken from photos or sizes count, and those are still the smaller part.
+
+## Where each unit begins
+
+Checked on 2026-12-31 against "How to plan a lesson". Each unit's first lesson begins with a journey from the whole car, and the unit's later ones may start where that one ended. `journey/groups.ts` has two maps so far, the engine's bay (`egr`) and the transaxle (`transaxle`), and both have the car around them.
+
+1. `u1`: the car from outside, then see-through, and the six light up one by one from front to back. It's the map for all other units, so build it before the rest of them.
+2. `u2`: has its journey, in the generator's lesson: car, engine and transaxle, two motors, the gears. When "Three shafts, one rule" gets built, it takes that over, and the generator's one starts at the gears.
+3. `u3`: "Orange means stop" is first now. The orange cables are the only thing in this unit that one can see in one's own car, they link its three parts, and it's the safety rule. The cells came first before, and nobody knew where they were.
+4. `u4`: from the pedal to the wheels first, then the caliper, and only then that the motor brakes too. That was first, and it explained why something doesn't get used that nobody had seen.
+5. `u5`: from the side, one wheel, down to the patch it stands on. Then up: tire, wheel, strut, body.
+6. `u6`: standing in front of the open hood. Second stop of the EGR's journey, with all caps named.
+7. `u7`: in at the front, out at the back, as in the EGR's stops 4 and 5. "Two turns, four strokes" needs it before the crank turns, and "The valve that closes late" needs its colors.
+8. `u8`: two tanks with the same pink liquid, one on each side of the engine. Which is which is the question that opens the unit.
+9. `u9`: no part, so no journey. It begins with one trip of one's own, and one liter as a bar. Its end is a decision on the next drive, so each goal should end in one.
+10. `u10`: the EGR's stop 5 once more, but followed all the way to the tailpipe.
+11. `u11`: from the vent that blows at you, backward: box, evaporator, pipe, and out to the front of the car.
+12. `u12`: from outside, one door, its lining fades. "The cage around you" is about the whole car, and may go first once the shell can show it.
+13. `u13`: the doors fade, and one looks in from the side. Nothing to change.
+14. `u14`: the fuse box is under the hood, so it begins like `u6`. "Where a number comes from" now comes before "A car full of computers": one reading on one's own phone, traced to one sensor, gives the word "computer" something to do.
+15. `u15`: starts at a part that one has met in another lesson, never at a new one.
+
+**The generator's lesson had the same fault as the EGR's**: two questions about sun, carrier, and ring before anybody had seen a car, and gears that floated. It begins with the journey now. Still to do there: the figure has two sliders and could show one shaft at a time first, and it could use the journey's light instead of its own.
 
 ## The children's track
 
@@ -205,7 +243,7 @@ For who writes them:
 
 ## Build next
 
-- The rest of unit 2 (`u2`), its cards, and what the club asks for. The player, the generator's lesson, and the children's brake lesson are on the site.
+- The rest of unit 2 (`u2`), its cards, and what the club asks for. Then `u1`'s first lesson, since every other journey starts where it does. The player, the generator's lesson, and the children's brake lesson are on the site.
 - You'd know that it's worth going on if, two weeks later, you can explain the power split to a friend without opening it.
 - Left for later: automatic picks from one's own driving data.
 - **Reuse** `blender/couplings.mjs` for all motion, and the assemblies' `joins.json`. Don't write a second set of rules.

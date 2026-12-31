@@ -41,7 +41,9 @@
 			cx={run ? 0 : 14 + ((k * 0.618) % 1) * 120}
 			cy={run ? 0 : 60 + (((k * 7) % 5) - 2) * 0.1 * (20 - thick)}
 			style:--late={`${(-k * 3.2) / Math.max(count, 1)}s`}
-			style:offset-path={`path("M6 ${60 + (((k * 7) % 5) - 2) * 0.22 * (21 - thick)} H140 Q180 58 180 82 V128")`}
+			style:offset-path={run
+				? `path("M6 ${60 + (((k * 7) % 5) - 2) * 0.22 * (21 - thick)} H140 Q180 58 180 82 V128")`
+				: null}
 		/>
 	{/each}
 	<text x="70" y="102">{words.way}</text>

@@ -55,8 +55,6 @@ const dice = (k: number) => {
 	const v = Math.sin(k * 127.1 + 311.7) * 43758.5453;
 	return v - Math.floor(v);
 };
-/** How long the camera flies, in milliseconds. */
-const FLIGHT = 1300;
 /** An upright picture is one that's narrower than this. */
 const TALL = 1.25;
 
@@ -73,6 +71,8 @@ interface Part {
 export class JourneyScene {
 	readonly camera = new PerspectiveCamera(30, 1, 0.05, 60);
 	readonly controls: OrbitControls;
+	/** How long the camera flies, in milliseconds. A film takes more time. */
+	flight = 1300;
 	/** After each picture, for the names and the little map. */
 	ondraw?: () => void;
 	readonly times: number[] = [];
@@ -451,7 +451,7 @@ export class JourneyScene {
 	};
 	/** Around the car the short way, never through it. */
 	#fly({ from, at, since }: { from: Spherical; at: Vector3; since: number }, look: Look) {
-		const part = Math.min((performance.now() - since) / FLIGHT, 1);
+		const part = Math.min((performance.now() - since) / this.flight, 1);
 		const t = part < 0.5 ? 4 * part ** 3 : 1 - (2 - 2 * part) ** 3 / 2;
 		const goal = new Vector3().fromArray(look.at);
 		const to = new Spherical().setFromVector3(new Vector3().fromArray(look.from).sub(goal));

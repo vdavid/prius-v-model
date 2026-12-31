@@ -33,6 +33,7 @@ const share = (name: string) => ({
 export const heat = ({ slider, says, note }: Words): Figure => ({
 	sliders: [share(slider)],
 	draw: () => import('./Heat.svelte'),
+	shows: true,
 	read: ({ gas }) => ({ says: says[stage(gas)] }),
 	note
 });
@@ -40,6 +41,7 @@ export const heat = ({ slider, says, note }: Words): Figure => ({
 export const straw = ({ slider, says, note }: Words): Figure => ({
 	sliders: [share(slider)],
 	draw: () => import('./Straw.svelte'),
+	shows: true,
 	read: ({ gas }) => ({ says: says[stage(gas)] }),
 	note
 });
@@ -58,5 +60,6 @@ export const soot = (words: {
 		says: words.says[clogOf(soot)]
 	}),
 	moves: true,
+	shows: true,
 	note: words.note
 });

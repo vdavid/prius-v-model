@@ -1,8 +1,8 @@
 /** What comes off for the three jobs, in the order of taking it apart: what one sees. The words are in `cleaning-hu.ts` and `cleaning-en.ts`. */
 import type { At, Look } from '../../lab/stage';
+import { join, type Said } from '../journey/join';
 import type { Journey, Show } from '../types';
 import { PLACES } from './places';
-import { join, type Said } from './where';
 
 /** The bay as it stands, without the hood. */
 const BAY: Record<string, Show> = { hood: 'off', glass: 'ghost' };

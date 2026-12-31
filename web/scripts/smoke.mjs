@@ -60,6 +60,33 @@ const SEATS = {
 };
 const settle = (page, ms = 350) => page.waitForTimeout(ms);
 
+/** Every stop of a lesson's journeys: it comes up while one scrolls, and its names stand inside the picture. */
+async function journeys(page, path) {
+	for (const journey of await page.locator('[data-journey]').all()) {
+		await journey.scrollIntoViewIfNeeded();
+		await journey.locator('.tags.here').waitFor({ state: 'attached', timeout: 60000 });
+		for (const [k, stop] of (await journey.locator('section').all()).entries()) {
+			await stop.evaluate((one) => {
+				const height = one.closest('[data-journey]').querySelector('.picture').offsetHeight;
+				const line = height > innerHeight * 0.7 ? innerHeight * 0.5 : height + 80;
+				scrollBy(0, one.getBoundingClientRect().top - line);
+			});
+			await settle(page, 120);
+			if ((await journey.getAttribute('data-journey')) !== String(k))
+				problems.push(`${path}: stop ${k + 1} doesn't come up`);
+			const lost = await journey.evaluate((one) => {
+				const room = one.querySelector('.picture').getBoundingClientRect();
+				return [...one.querySelectorAll('.tags span')]
+					.filter((name) => {
+						const { left, right, top, bottom } = name.getBoundingClientRect();
+						return left < room.left || right > room.right || top < room.top || bottom > room.bottom;
+					})
+					.map((name) => name.textContent.trim());
+			});
+			if (lost.length) problems.push(`${path}, stop ${k + 1}: ${lost.join(', ')} is cut off`);
+		}
+	}
+}
 /** Every lesson that the course page links to, in each of its languages: it opens, loads its pictures, and fits. */
 async function course(page, name) {
 	const lessons = 'main a[href*="/course/"]';
@@ -87,7 +114,7 @@ async function course(page, name) {
 		if (lang !== (path.startsWith('/hu/') ? 'hu' : 'en'))
 			problems.push(`${path} says it's in ${lang}`);
 		const guess = page.locator('[data-guess] button');
-		await page.waitForSelector('[data-guess], [data-next]');
+		await page.waitForSelector('main ol > li, [data-next]');
 		if (await guess.count()) {
 			// All of it is there from the start. A page that ends at a question looks empty.
 			if ((await page.locator('main ol > li').count()) < 5)
@@ -104,15 +131,23 @@ async function course(page, name) {
 			null,
 			{ timeout: 60000, polling: 200 }
 		);
+		await journeys(page, path);
 		await settle(page, 800);
 		const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 		if (wide > 0) problems.push(`${path} is ${wide} px too wide on a ${name}`);
-		await page.screenshot({
-			path: join(out, `${name}${path.replaceAll('/', '-')}.jpg`),
-			type: 'jpeg',
-			quality: 82,
-			fullPage: true
-		});
+		// A lesson is too long for one picture in a phone's sharpness.
+		const { long, across } = await page.evaluate(() => ({
+			long: document.documentElement.scrollHeight,
+			across: innerWidth
+		}));
+		for (let y = 0, k = 1; y < long; y += 4000, k++)
+			await page.screenshot({
+				path: join(out, `${name}${path.replaceAll('/', '-')}${k > 1 ? `-${k}` : ''}.jpg`),
+				type: 'jpeg',
+				quality: 82,
+				fullPage: true,
+				clip: { x: 0, y, width: across, height: Math.min(4000, long - y) }
+			});
 		console.log(`  ${path}`);
 	}
 	// The child's one goes thing by thing, and its brakes close while the button is held.

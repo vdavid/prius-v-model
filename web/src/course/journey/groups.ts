@@ -125,4 +125,54 @@ const skin: Group[] = [
 		order: 11
 	}
 ];
-export const JOURNEYS: Record<string, Group[]> = { egr: [...engine, ...bay, ...skin] };
+/** What's inside the transaxle, from the engine's side outward. */
+const gears: Group[] = [
+	{
+		id: 'gear-ring',
+		from: ['transaxle'],
+		of: /^ring-gear$/,
+		but: /bearing/,
+		error: 0.0004,
+		order: 2
+	},
+	{
+		id: 'gear-sun',
+		from: ['transaxle'],
+		of: /^generator-rotor$|^power-split-sun$/,
+		error: 0.0004,
+		order: 1
+	},
+	{
+		id: 'gear-carrier',
+		from: ['transaxle'],
+		of: /^power-split-(carrier|planet)/,
+		error: 0.0004,
+		order: 1
+	},
+	{
+		id: 'generator',
+		from: ['transaxle'],
+		of: /^generator-stator$/,
+		but: /bolt/,
+		error: 0.001,
+		order: 3
+	},
+	{
+		id: 'motor',
+		from: ['transaxle'],
+		of: /^motor-(stator|sun)$/,
+		but: /bolt/,
+		error: 0.001,
+		order: 3
+	}
+];
+const only = (from: Group[], ...ids: string[]) => from.filter(({ id }) => ids.includes(id));
+export const JOURNEYS: Record<string, Group[]> = {
+	egr: [...engine, ...bay, ...skin],
+	transaxle: [
+		...gears,
+		...only(engine, 'block', 'air-box', 'intake-manifold'),
+		...only(bay, 'engine-cover', 'inverter', 'transaxle', 'bay', 'cowl'),
+		...skin
+	]
+};

@@ -97,6 +97,6 @@ export function count(value: number, lang: Lang) {
 /** Keeps a number and its unit on one line, and the groups of a long number. */
 export const tidy = (text: string) =>
 	text.replace(
-		/(\d) (?=(?:km\/h|km|cm|mm|m|kg|g|l|V|kW|A|bar|rpm|°C|%|fok|perc|liter|\d{3}(?!\d))(?![\p{L}\d]))/gu,
+		/(\d) (?=(?:km\/h|km|cm|mm|m|kg|g|l|V|kW|A|bar|kPa|rpm|°C|%|fok|perc|liter|\d{3}(?!\d))(?![\p{L}\d]))/gu,
 		`$1${THIN}`
 	);

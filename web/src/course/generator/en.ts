@@ -6,9 +6,41 @@ const lesson: Lesson = {
 	goal: 'By the end, you can work out the generator’s speed for any road speed and engine speed.',
 	steps: [
 		{
+			id: 'where',
+			name: 'Where’s the generator?',
+			blocks: [
+				{
+					journey: where('The car with its transaxle and both electric motors.', [
+						{
+							name: 'Here’s the transaxle',
+							text: 'In front, beside the engine. The generator sits in it. Scroll, and we’ll look inside.',
+							tags: ['Transaxle']
+						},
+						{
+							name: 'Between the engine and the wheels',
+							text: 'Seen from the front: the engine on the left, the transaxle on the right. From outside it looks much like an ordinary gearbox. But there’s no clutch and no torque converter in this one, and no starter motor beside it.',
+							tags: ['Engine', 'Transaxle', 'Front left wheel']
+						},
+						{
+							name: 'Two electric motors with gears between them',
+							text: 'Without its case. The **generator** is on the engine’s side, and the bigger **drive motor** on the other. The copper is their coils. Between them is a planetary gear set, and it settles who turns how much.',
+							tags: ['Generator', 'Gear set', 'Drive motor', 'From the engine']
+						},
+						{
+							name: 'Three shafts, one set of gears',
+							text: 'In the middle the **sun**: it turns with the generator. Around it four planets on one **carrier**: the engine turns that. Outside the **ring**: it leads to the wheels. None of them can turn without the others noticing.',
+							tags: ['Generator: the sun', 'Engine: the carrier', 'Wheels: the ring']
+						}
+					])
+				}
+			]
+		},
+		{
 			id: 'remember',
 			blocks: [
-				{ text: 'Two questions, from memory. If you’re stuck, that’s fine: open the answer.' },
+				{
+					text: 'Two questions before you turn it. If you’re stuck, that’s fine: scroll back, or open the answer.'
+				},
 				{
 					ask: 'What sits on the sun, the carrier, and the ring?',
 					answer:
@@ -17,10 +49,6 @@ const lesson: Lesson = {
 				{
 					ask: 'If the ring stands still, what does the sun do when the engine turns?',
 					answer: 'It turns the same way as the engine, and 3.6 times as fast.'
-				},
-				{
-					text: 'An ordinary automatic has a gearbox here, with a clutch or a torque converter before it, and a starter motor beside it. This car has none of the three: this one set of gears and two electric motors do their work.',
-					quiet: true
 				}
 			]
 		},
@@ -60,23 +88,6 @@ const lesson: Lesson = {
 						cases: ['50, engine off', 'Standing, engine on', '50, engine on', '90, engine on'],
 						note: '200 times slower than real. Blue is the generator.'
 					})
-				},
-				{ text: 'And this is where they sit, between the two electric motors:' },
-				{
-					model: where('The transaxle, beside the engine, seen from the front right of the car.', [
-						[
-							'Closed',
-							'The transaxle, as it hangs beside the engine. An ordinary gearbox looks much the same from outside.'
-						],
-						[
-							'Without its case',
-							'The generator is on the engine’s side, the bigger drive motor on the other. The rings of copper are their coils.'
-						],
-						[
-							'Only what turns',
-							'Lit up: the ring, which leads to the wheels. The sun and the planets are inside of it.'
-						]
-					])
 				}
 			]
 		},

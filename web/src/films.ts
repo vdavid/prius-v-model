@@ -64,15 +64,15 @@ export const FILMS: Film[] = [
 		id: 'egr',
 		from: 'egr.mp4',
 		name: 'Exhaust gas, back into the engine',
-		text: 'What the EGR does in this engine, when its valve is open, and what soot does to it. How much flows is simplified.',
-		still: 14
+		text: 'Where the EGR is in the car, what it links and does, when its valve is open, and what soot does to it. How much flows is simplified.',
+		still: 9.5
 	},
 	{
 		id: 'egr-hu',
 		from: 'egr-hu.mp4',
 		name: 'Az EGR, magyarul',
 		text: 'The same film about the EGR.',
-		still: 14,
+		still: 9.5,
 		language: 'Captions in Hungarian'
 	},
 	{

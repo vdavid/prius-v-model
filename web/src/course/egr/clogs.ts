@@ -1,7 +1,7 @@
 /** Back to the three narrow places, cut open, with soot in them. The words are in `hu.ts` and `en.ts`. */
+import { join, type Said } from '../journey/join';
 import type { Journey } from '../types';
 import { DIRT, engine, PLACES, SIDE, STREAMS } from './places';
-import { join, type Said } from './where';
 
 const CUT = { at: 0.131, of: ['egr-cooler', 'egr-valve', 'egr-valve-plunger'] };
 const OPEN = { 'egr-cooler': 'solid', 'egr-valve': 'solid', 'egr-valve-plunger': 'solid' } as const;

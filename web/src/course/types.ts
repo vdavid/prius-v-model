@@ -99,6 +99,8 @@ export interface Figure {
 	read: (values: Values) => { value?: number; unit?: string; says: string };
 	/** The picture moves by itself, so it can be paused. */
 	moves?: true;
+	/** Its slider goes from one end to the other by itself, once, when one gets there. So who only scrolls sees it too. */
+	shows?: true;
 	note?: string;
 }
 

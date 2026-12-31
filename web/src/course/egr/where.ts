@@ -1,20 +1,7 @@
 /** From the whole car to the way of the gas, stop by stop: what one sees. What one reads is in `hu.ts` and `en.ts`. */
-import type { Journey, Stop, Tag } from '../types';
+import { join, type Said, type Seen } from '../journey/join';
+import type { Journey } from '../types';
 import { EGR, engine, PLACES, SIDE, STREAMS } from './places';
-
-/** A stop's words: its names stand in the order of its places. */
-export interface Said {
-	name: string;
-	text: string | string[];
-	tags?: string[];
-}
-type Seen = Omit<Stop, 'name' | 'text' | 'tags'> & { tags: Omit<Tag, 'name'>[] };
-export const join = (seen: Seen[], said: Said[]): Stop[] =>
-	seen.map(({ tags, ...stop }, k) => {
-		const { tags: names = [], ...words } = said[k];
-		if (names.length !== tags.length) throw new Error(`${words.name}: names and places differ`);
-		return { ...stop, ...words, tags: tags.map((tag, i) => ({ ...tag, name: names[i] })) };
-	});
 
 const IN = { throttle: 'in', 'intake-manifold': 'in' } as const;
 const OUT = { 'exhaust-manifold': 'out', 'exhaust-pipe': 'out' } as const;

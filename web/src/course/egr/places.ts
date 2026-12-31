@@ -83,14 +83,14 @@ export const PLACES = {
 	airBox: [0.03, 0.88, 1.8],
 	inverter: [0.33, 0.87, 1.6],
 	air: [-0.5, 0.66, 1.98],
-	manifold: [-0.09, 0.71, 1.77],
+	manifold: [0.02, 0.69, 1.74],
 	cylinders: [-0.05, 0.63, 1.55],
 	exhaust: [0.03, 0.47, 1.29],
 	catalyst: [0.017, 0.385, 1.16],
 	leaves: [0.05, 0.535, 1.3],
 	cooler: [0.13, 0.75, 1.36],
 	valve: [0.13, 0.8, 1.52],
-	pipe: [0.148, 0.66, 1.62],
+	pipe: [0.15, 0.652, 1.595],
 	inlet: [0.06, 0.73, 1.676],
 	small: [-0.05, 0.69, 1.655]
 } satisfies Record<string, At>;

@@ -14,9 +14,37 @@
 	const now = $derived(figure.read(values));
 	// svelte-ignore state_referenced_locally
 	const picture = figure.draw();
+	/** Moves the first slider once, slowly, until somebody else does. */
+	function show(home: HTMLElement) {
+		if (!figure.shows || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		const { id, min, max, step } = figure.sliders[0];
+		let [frame, since] = [0, 0];
+		const stop = () => {
+			cancelAnimationFrame(frame);
+			near.disconnect();
+		};
+		const go = (time: number) => {
+			since ||= time;
+			const by = Math.min(Math.max((time - since - 1200) / 5000, 0), 1);
+			values[id] = Math.round((min + (max - min) * by) / step) * step;
+			if (by < 1) frame = requestAnimationFrame(go);
+		};
+		const near = new IntersectionObserver(
+			([{ isIntersecting }]) => {
+				if (!isIntersecting) return;
+				near.disconnect();
+				frame = requestAnimationFrame(go);
+			},
+			{ threshold: 0.7 }
+		);
+		near.observe(home);
+		home.addEventListener('pointerdown', stop, { once: true });
+		home.addEventListener('keydown', stop, { once: true });
+		return stop;
+	}
 </script>
 
-<div class="try">
+<div class="try" {@attach show}>
 	<div class="picture">
 		{#await picture}<Waiting phase="loading" {lang} />{:then { default: Picture }}
 			<Picture {values} {run} says={now.says} {lang} />

@@ -58,3 +58,24 @@ Blue is fresh air. Orange is burned gas, and it stays orange when it cools, only
 - The new case at the end: a January morning, two km. Who answers "it was shut all the way" has 2, 3, and the valve's rule.
 - In the club: somebody writes "measure it first" to the next one who asks, or points at the right place in a photo of the bay.
 - Asked "is the EGR a filter?", they say "no, a link".
+
+## The guide for cleaning
+
+A page of its own, `/hu/course/egr-cleaning`, for the few who need it. The lesson's `#mikor` decides whether, and its `#hogyan` has the three jobs in three lines and links there. **Shared addresses**: `#hol`, `#mire-jo`, `#eltomodes`, `#mikor`, `#hogyan`, and in English `#where`, `#what-for`, `#clogging`, `#when`, `#how`.
+
+- **Who**: has done brakes at home, isn't a mechanic. **End**: can say which of the three jobs is needed, what comes off in which order, and where they'd stop.
+- **Order**: what can hurt you, when to leave it, what to buy, then the jobs from easy to hard. Each says time, difficulty, and what it brings before any step.
+- **What we don't know stands there as such**: torques, whether this car has a bleed valve, what the cooler is made of. The model's bolts are roughly placed, so names point at parts, and hardly ever at bolts.
+- Six accounts were compared, and three facts of the first lesson changed by that: clean is mostly 19 to 22 kPa and not 20 to 22, one reading says little, and that short cold trips clog it is unproven.
+
+## The test: answered from the page alone
+
+Done on 2026-12-31 with pictures of every stop, at 390 × 844 and 1440 × 900.
+
+- **Where is it in the car?** "Under the hood, hidden behind the silver cover and the air filter's box, at the end of the engine beside the inverter. On my right when I stand in front." From stops 1 to 3 and 12. The first screen of a phone has the car with EGR written on the right spot. On a computer, the name comes up after the first turn of the wheel.
+- **What's connected to what?** "Exhaust behind the engine, cooler, valve, pipe, intake manifold in front, four cylinders." From stop 6 at one glance, and then one by one. *Fixed on the way*: the pipes that a stop didn't name were gone, so the gas ran through empty air. They stay as outlines now.
+- **What is it for?** "The gas can't burn again, so it takes up heat and room. The burn is cooler, and the engine doesn't suck as hard." *Fixed*: with the slider at 0, who only scrolls saw a picture without the EGR. The sliders move by themselves once.
+- **What clogs, and how would I notice?** "Cooler, valve, and four small openings, with soot. For long I don't notice, since the valve opens farther. Then it jerks, or P0401 comes." *Fixed*: this was behind a button before.
+- **What do I do?** "Measure three times. 19 to 22 and no jerking: leave it." The four cases stand below the table.
+
+**Still weak**: stop 4 is busy, since the air's way winds through a box, a hose, and the manifold in one tangle. And blue and orange parts have a color that no real engine has, which nobody says.

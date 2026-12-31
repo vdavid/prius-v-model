@@ -152,7 +152,10 @@ const PICTURES = {
 	pedals: { files: ['pedals'], part: 'brake-pedal-pad', from: [0.15, 0.55, -1], far: 3.6 }
 };
 /** The first stops of the lessons' journeys, which stand there until the car has loaded: beside the words, and above them on a phone. */
-for (const [name, lesson] of [['egr', '/src/course/egr/en.ts']]) {
+for (const [name, lesson] of [
+	['egr', '/src/course/egr/en.ts'],
+	['generator', '/src/course/generator/en.ts']
+]) {
 	PICTURES[name] = { lesson, size: [980, 780] };
 	PICTURES[`${name}-tall`] = { lesson, size: [390, 422] };
 }

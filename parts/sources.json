@@ -407,5 +407,27 @@
   "toyota-nz-prius-v-safety": {
     "title": "Toyota New Zealand on the Prius v's safety, 2012: seven airbags, belts with pretensioners and force limiters",
     "url": "https://toyota.co.nz/about-toyota/toyota-news/2012/june/comprehensive-safety-package-for-prius-v"
+  },
+  "merv-prius-v-egr": {
+    "title": "Merv's Service Secrets: EGR valve and cooler off a 2013 Prius v, with the manifold and the cleaning in two more videos",
+    "url": "https://www.youtube.com/watch?v=DTcBJm3N5nA",
+    "note": "Also https://www.youtube.com/watch?v=4ALjAsMKhCA (manifold) and https://www.youtube.com/watch?v=QGcZYGA2cnM (cleaning, gaskets). The best for this car: the same body"
+  },
+  "nutzaboutbolts-egr": {
+    "title": "NutzAboutBolts: EGR valve, cooler, and manifold of a 2012 Prius",
+    "url": "https://www.youtube.com/watch?v=2_Hr2tAK7-c",
+    "note": "Also https://www.youtube.com/watch?v=579M-4wPSUI. Its torques have no source, and some are wrong"
+  },
+  "jimsgarage-egr": {"title": "JimsGarageToys: four cleaners compared on a 2010 Prius's EGR cooler", "url": "https://www.youtube.com/watch?v=WYfPsAfurlE"},
+  "atomic-egr-2026": {"title": "Atomic Auto, a hybrid workshop: when they clean the EGR, by about 121 repair orders", "url": "https://atomicauto.com/articles/prius-egr-cleaning"},
+  "toyota-tsb-0027-16": {
+    "title": "Toyota USA, bulletin T-SB-0027-16: P0401 and a sticking EGR valve",
+    "url": "https://static.nhtsa.gov/odi/tsbs/2016/MC-10134238-9999.pdf",
+    "note": "US cars built before about mid-2012, so not this one"
+  },
+  "toyota-ca-erg-2012": {
+    "title": "Toyota Canada, Prius v emergency response guide, 2012, in French: key 5 m away, high voltage up to 10 minutes",
+    "url": "http://s3.amazonaws.com/toyota.site.p01/toyota/manuals/ERG/12priusv_erg_f.pdf",
+    "note": "The North American five-seat car"
   }
 }

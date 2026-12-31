@@ -1,7 +1,8 @@
 /**
  * The film of the exhaust gas that goes back into the engine, into private/videos/egr.mp4 and egr-hu.mp4:
  *
- *   node blender/egr-film.mjs                 # about three minutes
+ *   node web/scripts/journey-film.mjs         # first: its opening, from the whole car to the EGR, out of the lesson's journey. Needs `pnpm prepare-data` in web/
+ *   node blender/egr-film.mjs                 # then the rest, and both joined: about three minutes
  *   node blender/egr-film.mjs --look 3 0.5    # one picture: scene 3, half way through, into .out/films/
  *
  * Where the gas goes and how much: gas-way.mjs, as in the site's lesson. Someone has to judge the motion by eye.
@@ -53,7 +54,7 @@ const plunger = car.getObjectByName('egr-valve-plunger'), rotor = car.getObjectB
 const dice = (k) => { const v = Math.sin(k * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
 const beside = ([x, y, z], k, wall) => { const turn = dice(k + 31) * Math.PI * 2, r = 0.0065 * (wall || Math.sqrt(dice(k + 57))); return [x + r * Math.cos(turn), y + r * Math.sin(turn), z + r * Math.sin(turn * 3) * 0.7]; };
 const MANY = 420, WAIT = 60, SOOT = 650, balls = (r, n, color) => { const one = new T.InstancedMesh(new T.SphereGeometry(r, 12, 9), new T.MeshBasicMaterial(color ? { color } : {}), n); one.frustumCulled = false; over.add(one); return one; };
-const soot = balls(0.0037, SOOT, '#15110e'), still = balls(0.003, WAIT), gas = balls(0.003, MANY), spot = new T.Matrix4(), tint = new T.Color(), hot = new T.Color('#ff8a4c'), cool = new T.Color('#8fc7ff');
+const soot = balls(0.0037, SOOT, '#15110e'), still = balls(0.003, WAIT), gas = balls(0.003, MANY), spot = new T.Matrix4(), tint = new T.Color(), hot = new T.Color('#ff8a4c'), cool = new T.Color('#ffc59b');
 for (let k = 0; k < SOOT; k++) { const way = WAYS[k % 4], s = 0.6 + dice(k + 77); soot.setMatrixAt(k, spot.makeTranslation(...beside(way.at(HOT + dice(k + 900) * (way.long - HOT - 0.06)), k, 1)).scale(new T.Vector3(s, s, s))); }
 const far = Array.from({ length: MANY }, (_, k) => dice(k));
 const flat = Object.assign(document.createElement('canvas'), { width: ${WIDE}, height: ${HIGH} }), pen = flat.getContext('2d');
@@ -68,7 +69,7 @@ function cylinder({ share, heat, pull, on }, words) {
 	g.addColorStop(0, burn); g.addColorStop(1, 'rgba(0,0,0,0)');
 	pen.globalAlpha = on * (0.2 + 0.75 * heat); round(X + 14, Y + 10, 292, 290, 20, g); pen.globalAlpha = on;
 	pen.strokeStyle = '#a1aab2'; pen.lineWidth = 10; pen.lineCap = 'round'; pen.beginPath(); pen.moveTo(X, Y + 420); pen.lineTo(X, Y + 50); pen.quadraticCurveTo(X, Y, X + 60, Y); pen.lineTo(X + 260, Y); pen.quadraticCurveTo(X + 320, Y, X + 320, Y + 50); pen.lineTo(X + 320, Y + 420); pen.stroke();
-	for (let k = 0; k < 100; k++) { pen.beginPath(); pen.arc(X + 32 + ((k * 0.618034 + 0.09 * Math.sin(k * 12.9)) % 1 + 1) % 1 * 256, Y + 36 + ((k * 0.754878 + 0.09 * Math.sin(k * 78.2)) % 1 + 1) % 1 * 240, 7.5, 0, 7); pen.fillStyle = k < share ? '#ff8a4c' : '#dfe7ee'; pen.fill(); }
+	for (let k = 0; k < 100; k++) { pen.beginPath(); pen.arc(X + 32 + ((k * 0.618034 + 0.09 * Math.sin(k * 12.9)) % 1 + 1) % 1 * 256, Y + 36 + ((k * 0.754878 + 0.09 * Math.sin(k * 78.2)) % 1 + 1) % 1 * 240, 7.5, 0, 7); pen.fillStyle = k < share ? '#ff8a4c' : '#5aa8ff'; pen.fill(); }
 	round(X + 10, Y + 310, 300, 96, 12, '#5d666f'); pen.fillStyle = '#2b3137'; pen.fillRect(X + 10, Y + 330, 300, 7); pen.fillRect(X + 10, Y + 350, 300, 7);
 	print(Math.round(share) + '%', X + 370, Y + 60, 76, '#ffffff', 700); print(words[0], X + 370, Y + 104, 28, '#dbe2e8');
 	[[words[1], heat, burn], [words[2], pull, '#f3f5f6']].forEach(([name, by, color], k) => { const y = Y + 200 + 120 * k; print(name, X + 370, y, 28, '#dbe2e8'); round(X + 370, y + 18, 300, 18, 9, '#2b3137'); round(X + 370, y + 18, Math.max(18, 300 * by), 18, 9, color); });
@@ -118,13 +119,12 @@ const WORDS = { en: ['exhaust gas in the cylinder', 'Heat of the burn', 'Effort 
 const HARD = { load: 90, temp: 90, soot: 0 };
 /** Seconds, a view, what the engine does at the start and the end, and what it says. */
 const STORY = [
-	{ view: 'all', s: 7, from: HARD, en: ['This engine breathes some of its own exhaust', 'That’s the EGR. Orange is hot, and blue has cooled down'], hu: ['Ez a motor visszaszívja a kipufogógáza egy részét', 'Ez az EGR. Ami narancssárga, az forró, ami kék, az már lehűlt'] },
-	{ view: 'cooler', s: 7, from: HARD, en: ['First it cools down', 'It goes through flat tubes with fins, and coolant flows around them'], hu: ['Először lehűl', 'Lapos, bordás csövekben megy át a hűtőn, körülöttük a motor hűtővize folyik'] },
-	{ view: 'valve', s: 5, from: { ...HARD, temp: 20 }, en: ['The valve is shut in a cold engine', 'And when it idles: exhaust gas would make the burn stumble'], hu: ['Hideg motornál zárva a szelep', 'Alapjáraton is, mert a kipufogógáztól akadozna az égés'] },
-	{ view: 'valve', s: 6, from: { ...HARD, temp: 58 }, to: { ...HARD, temp: 82 }, en: ['Warm and at work, it opens', 'A small step motor pushes the disc off its seat'], hu: ['Ha meleg a motor, és dolgozik, kinyit', 'Egy kis léptetőmotor tolja ki a tányért a helyéről'] },
-	{ view: 'manifold', s: 7, from: HARD, en: ['Each cylinder gets the same', 'In the intake manifold the way splits in two, and in two again'], hu: ['Minden henger ugyanannyit kap', 'A szívósorban kétfelé ágazik az út, aztán megint kétfelé'] },
-	{ view: 'beside', s: 9, panel: true, from: { ...HARD, load: 60, temp: 58 }, to: { ...HARD, load: 60 }, en: ['What it’s good for', 'A cooler burn, no knocking, and the engine breathes more easily'], hu: ['Mire jó ez?', 'Hűvösebb az égés, nem kopog a motor, és könnyebben is szív'] },
-	{ view: 'beside', s: 8, panel: true, from: { ...HARD, load: 60 }, to: { ...HARD, load: 60, soot: 100 }, en: ['Over the years, soot builds up', 'The valve opens farther, but less and less gets through'], hu: ['Az évek alatt lerakódik a korom', 'A szelep hiába nyit ki jobban, egyre kevesebb gáz jut át'] },
+	{ view: 'cooler', s: 6.5, from: HARD, en: ['First, the cooler cools the gas', 'Orange is exhaust gas, and paler where it has cooled. Coolant flows around these flat ways'], hu: ['Először a hűtő lehűti a gázt', 'Narancssárga a kipufogógáz, és ahol halványabb, ott már lehűlt. A járatok körül hűtővíz folyik'] },
+	{ view: 'valve', s: 4.5, from: { ...HARD, temp: 20 }, en: ['The valve is shut in a cold engine', 'And when it idles: exhaust gas would make the burn stumble'], hu: ['Hideg motornál zárva a szelep', 'Alapjáraton is, mert a kipufogógáztól akadozna az égés'] },
+	{ view: 'valve', s: 5.5, from: { ...HARD, temp: 58 }, to: { ...HARD, temp: 82 }, en: ['Warm and at work, it opens', 'A small step motor pushes the disc off its seat'], hu: ['Ha meleg a motor, és dolgozik, kinyit', 'Egy kis léptetőmotor tolja ki a tányért a helyéről'] },
+	{ view: 'manifold', s: 6, from: HARD, en: ['Each cylinder gets the same', 'In the intake manifold the way splits in two, and in two again'], hu: ['Minden henger ugyanannyit kap', 'A szívósorban kétfelé ágazik az út, aztán megint kétfelé'] },
+	{ view: 'beside', s: 8, panel: true, from: { ...HARD, load: 60, temp: 58 }, to: { ...HARD, load: 60 }, en: ['What it’s good for', 'A cooler burn, no knocking, and the engine breathes more easily'], hu: ['Mire jó ez?', 'Hűvösebb az égés, nem kopog a motor, és könnyebben is szív'] },
+	{ view: 'beside', s: 7, panel: true, from: { ...HARD, load: 60 }, to: { ...HARD, load: 60, soot: 100 }, en: ['Over the years, soot builds up', 'The valve opens farther, but less and less gets through'], hu: ['Az évek alatt lerakódik a korom', 'A szelep hiába nyit ki jobban, egyre kevesebb gáz jut át'] },
 	{ view: 'all', s: 6, from: { ...HARD, soot: 85 }, to: { ...HARD, soot: 85 }, en: ['Measure before you take it apart', 'The car tests the flow by itself, and a good OBD app shows the number'], hu: ['Előbb mérni, aztán szétszedni', 'Az autó magától teszteli, mennyi gáz jut át. Egy jobb OBD-alkalmazás ki is írja'] }
 ];
 const FOOT = { en: 'Simplified, and much slower than real. The valve’s inside and the ways in the manifold are partly guessed', hu: 'Egyszerűsített, és a valóságosnál sokkal lassabb. A szelep belseje és a szívósor járatai részben becslések' };
@@ -148,8 +148,9 @@ if (flag === '--look') {
 	});
 } else {
 	mkdirSync(videos, { recursive: true });
-	const names = ['egr', 'egr-hu'].map((name) => join(videos, `${name}.mp4`));
-	const makers = names.map((file) => spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-threads', '4', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', file], { stdio: ['pipe', 'inherit', 'inherit'] }));
+	mkdirSync(out, { recursive: true });
+	const names = ['egr', 'egr-hu'].map((name) => join(out, `${name}-rest.mp4`));
+	const makers = names.map((file) => spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-threads', '4', '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', file], { stdio: ['pipe', 'inherit', 'inherit'] }));
 	await withPage(page, files(), async (tab) => {
 		for (const scene of STORY) {
 			const many = Math.round(scene.s * FPS);
@@ -160,5 +161,11 @@ if (flag === '--look') {
 		}
 	});
 	for (const maker of makers) { maker.stdin.end(); await once(maker, 'exit'); }
-	console.log(`${STORY.reduce((sum, { s }) => sum + s, 0)} seconds: ${names.join(', ')}`);
+	// The opening melts into the rest within half a second.
+	for (const [k, name] of ['egr', 'egr-hu'].entries()) {
+		const opening = join(out, `${name}-opening.mp4`), film = join(videos, `${name}.mp4`);
+		const long = +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', opening], { encoding: 'utf8' });
+		execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', opening, '-i', names[k], '-filter_complex', `[0:v][1:v]xfade=transition=fade:duration=0.5:offset=${long - 0.5}`, '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', film]);
+		console.log(`${(long - 0.5 + STORY.reduce((sum, { s }) => sum + s, 0)).toFixed(1)} seconds: ${film}`);
+	}
 }

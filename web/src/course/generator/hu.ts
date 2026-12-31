@@ -6,9 +6,41 @@ const lesson: Lesson = {
 	goal: 'A végére bármilyen sebességnél és motorfordulatnál ki tudod számolni, mennyivel forog a generátor.',
 	steps: [
 		{
+			id: 'where',
+			name: 'Hol van a generátor?',
+			blocks: [
+				{
+					journey: where('Az autó, benne a hajtómű és a két villanymotor.', [
+						{
+							name: 'Itt van a hajtómű',
+							text: 'Elöl, a benzinmotor mellett. Ebben ül a generátor is. Görgess, és belenézünk.',
+							tags: ['Hajtómű']
+						},
+						{
+							name: 'A motor és a kerekek között',
+							text: 'Szemből nézve balra a benzinmotor, jobbra a hajtómű. Kívülről majdnem olyan, mint egy átlagos váltó. Csak hát ebben nincs se kuplung, se nyomatékváltó, és önindító sincs mellette.',
+							tags: ['Benzinmotor', 'Hajtómű', 'Bal első kerék']
+						},
+						{
+							name: 'Két villanymotor, köztük a fogaskerekek',
+							text: 'Ház nélkül. A motor felőli oldalon ül a **generátor**, a másikon a nagyobb **hajtómotor**. A réz a tekercsük. Kettejük között van egy bolygómű, és az osztja szét, ki mennyit forog.',
+							tags: ['Generátor', 'Bolygómű', 'Hajtómotor', 'A benzinmotortól']
+						},
+						{
+							name: 'Három tengely, egy bolygómű',
+							text: 'Középen a **napkerék**: ez forog a generátorral. Körülötte négy bolygókerék egy közös **tartón**: ezt a benzinmotor forgatja. Kívül a **gyűrűkerék**: ez megy az autó kerekeihez. Egyik se tud úgy forogni, hogy a többi ne érezné.',
+							tags: ['Generátor és napkerék', 'Benzinmotor: a tartó', 'Kerekek: a gyűrűkerék']
+						}
+					])
+				}
+			]
+		},
+		{
 			id: 'remember',
 			blocks: [
-				{ text: 'Két kérdés, fejből. Ha elakadsz, semmi baj: nézd meg a választ.' },
+				{
+					text: 'Két kérdés, mielőtt megforgatod. Ha elakadsz, semmi baj: görgess vissza, vagy nézd meg a választ.'
+				},
 				{
 					ask: 'Mi forog együtt a napkerékkel, a bolygókerekek tartójával és a gyűrűkerékkel?',
 					answer:
@@ -17,10 +49,6 @@ const lesson: Lesson = {
 				{
 					ask: 'Ha a gyűrűkerék áll, mit csinál a napkerék, amikor a benzinmotor forog?',
 					answer: 'Ugyanarra forog, mint a benzinmotor, csak 3,6-szer olyan gyorsan.'
-				},
-				{
-					text: 'Egy átlagos automata autóban itt sebességváltó van, előtte kuplung vagy nyomatékváltó, mellette önindító. Ebben egyik sincs: a munkájukat ez az egy bolygómű végzi, két villanymotorral.',
-					quiet: true
 				}
 			]
 		},
@@ -60,23 +88,6 @@ const lesson: Lesson = {
 						cases: ['50, a motor áll', 'Állunk, a motor jár', '50, a motor jár', '90, a motor jár'],
 						note: 'A valóságosnál 200-szor lassabb. A kék a generátor.'
 					})
-				},
-				{ text: 'És itt a helyük, a két villanymotor között:' },
-				{
-					model: where('A hajtómű a benzinmotor mellett, az autó jobb eleje felől nézve.', [
-						[
-							'Zárva',
-							'A hajtómű, ahogy a benzinmotor mellett ül. Kívülről egy átlagos váltó is majdnem ilyen.'
-						],
-						[
-							'Ház nélkül',
-							'A generátor a benzinmotor felőli oldalon van, a nagyobb hajtómotor a másikon. A rézgyűrűk a tekercseik.'
-						],
-						[
-							'Csak ami forog',
-							'Kiemelve a gyűrűkerék, ez vezet az autó kerekeihez. A napkerék és a bolygókerekek a belsejében vannak.'
-						]
-					])
 				}
 			]
 		},
