@@ -335,6 +335,13 @@ async function school(page, name) {
 	const { liters } = await drive(1300);
 	await page.waitForSelector('.way');
 	await shot(page, `${name}-trip-there`);
+	// Times are never cut, however long a clock writes them.
+	const cut = await page.evaluate(() =>
+		[...document.querySelectorAll('.way b, .way .whole')]
+			.filter((one) => one.scrollWidth > one.clientWidth + 1 && one.clientWidth)
+			.map((one) => one.textContent.trim())
+	);
+	for (const one of cut) problems.push(`The trip's bar cuts “${one}”`);
 	// Into the woods, and on from where that stretch began. The petrol stays counted.
 	await page.evaluate(() => {
 		window.drive.auto(false);

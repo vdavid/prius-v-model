@@ -1011,7 +1011,7 @@
 		bottom: 24px;
 	}
 	/* Below the distance and the buttons, where there's no room between them. */
-	@media (max-width: 1700px) {
+	@media (max-width: 1860px) {
 		.inside .dash {
 			top: calc(var(--head) + 52px);
 		}

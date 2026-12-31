@@ -35,9 +35,7 @@
 	const says = $derived.by(() => {
 		if (trip.stage === 'waits') return '';
 		if (there && (trip.seconds < FIRST || times.spare < CLOSE))
-			return times.spare < 0 && trip.seconds > trip.closes
-				? `closed at ${times.closes}, they’ll wait`
-				: `closes at ${times.closes}`;
+			return `${times.spare < 0 && trip.seconds > trip.closes ? 'closed' : 'closes'} at ${times.closes}`;
 		return trip.next ? `${trip.next.name} in ${far(trip.next.meters)}` : 'to the green mark';
 	});
 </script>
@@ -51,7 +49,7 @@
 				</span>{times.at}
 			{/if}
 		</b>
-		<span class="next">{says}</span>
+		<span class={['next', { whole: says.endsWith(times.closes) }]}>{says}</span>
 		<span class="score" title="Points so far: 50 for the way there and back, and up to 50 for fuel">
 			{trip.score}<small>/100</small>
 		</span>
@@ -74,7 +72,7 @@
 		position: absolute;
 		top: calc(var(--head) + 6px);
 		left: clamp(12px, 2.4vw, 28px);
-		width: min(330px, calc(100% - 215px));
+		width: min(400px, calc(100% - 215px));
 		pointer-events: none;
 		text-shadow: 0 1px 8px rgb(11 13 16 / 0.8);
 	}
@@ -94,6 +92,11 @@
 		overflow: hidden;
 		color: #c6ced5;
 		text-overflow: ellipsis;
+	}
+	/* A time never gets cut. */
+	b,
+	.whole {
+		flex: none;
 	}
 	.score {
 		margin-left: auto;
