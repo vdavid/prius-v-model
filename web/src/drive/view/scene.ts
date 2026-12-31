@@ -23,6 +23,7 @@ import { Motion, type Joint } from '../../car/motion';
 import { loadJson, loadPack } from '../../car/pack';
 import { Pace, type Quality } from '../../car/pace';
 import type { Manifest, PartFacts } from '../../facts';
+import { Clock } from '../clock';
 import { Energy, type EnergyState } from '../energy';
 import { Game, type End, type Lights, type Phase } from '../game';
 import type { AirbagWords } from '../airbags';
@@ -282,6 +283,7 @@ export class DriveScene {
 	#size = { width: 1, height: 1 };
 	#quality: Quality = 'auto';
 	readonly #pace = new Pace(LEVELS.length - 1);
+	readonly #clock = new Clock();
 	#paused = false;
 	#loud = false;
 	#inside = false;
@@ -837,11 +839,15 @@ export class DriveScene {
 
 	#tick = (now: number) => {
 		this.#frame = requestAnimationFrame(this.#tick);
-		const ms = Math.min(now - this.#last, 100);
+		const ms = now - this.#last;
 		this.#last = now;
 		if (this.#paused || !this.#size.width) return;
 		this.#keepUp(ms);
-		this.#play((ms / 1000) * this.#slows(ms / 1000));
+		const real = this.#clock.take(ms) / 1000;
+		const seconds = real * this.#slows(real);
+		const since = performance.now();
+		this.#play(seconds);
+		this.#clock.worked(performance.now() - since, seconds);
 		this.#show();
 		this.#draw();
 	};
@@ -1472,6 +1478,27 @@ export class DriveScene {
 			return { name, ...rect(corners) };
 		});
 		return [...others, ...mirrors];
+	}
+	/** What's there right now, for `scripts/soak.mjs`: none of it may grow with the time one drives. */
+	counts() {
+		const { memory, render, programs } = this.#renderer.info;
+		let [lights, objects] = [0, 0];
+		this.#scene.traverse((one) => {
+			objects++;
+			if ('isLight' in one) lights++;
+		});
+		return {
+			things: this.#game.things.length,
+			signs: this.#game.signs.length,
+			objects,
+			lights,
+			programs: programs?.length ?? 0,
+			textures: memory.textures,
+			geometries: memory.geometries,
+			calls: render.calls,
+			triangles: render.triangles,
+			level: this.#pace.level
+		};
 	}
 	/** How often a mirror gets a new picture: every so many frames, or never with 0. */
 	mirrored(every: number) {

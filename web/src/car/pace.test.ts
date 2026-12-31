@@ -40,3 +40,17 @@ test('it never goes below the last level', () => {
 	run(pace, 30, 50);
 	expect(pace.level).toBe(3);
 });
+
+test('three pictures a second are a slow device, and get the least within seconds', () => {
+	const pace = new Pace(6);
+	run(pace, 8, 333);
+	expect(pace.level).toBe(6);
+	run(pace, 1, 16.7);
+	const two = new Pace(6);
+	for (let k = 0; k < 20; k++) {
+		two.step(900);
+		two.step(900);
+		two.step(16.7);
+	}
+	expect(two.level).toBe(0);
+});

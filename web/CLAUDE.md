@@ -6,6 +6,7 @@ https://prius.veszelovszki.com, open to anyone with the link (search engines are
 pnpm install
 pnpm dev                    # http://127.0.0.1:23417, after making the data
 pnpm build && pnpm smoke    # the whole site in headless Chromium, both sizes: errors, requests to elsewhere, frame times, pictures in .shots/. `pnpm smoke course`: only the lessons
+pnpm soak                   # drives for long in a minute, both views and hours: fails when others, textures, or objects pile up. After changes to traffic or to what comes and goes
 pnpm check && pnpm test     # types, and the data that the build made
 pnpm words [prune]          # what of the parts, their reasons, and the course has no Hungarian yet
 pnpm progress               # counts against the private catalog, into progress.json. After `parts status` changed
@@ -135,6 +136,8 @@ What people call a thing, between a part and a layer. The search, the card's pat
 - **The driver's view** (`SEES`) is wide enough for both mirrors. Upright they don't fit, so it turns right, to the inner one. The kids are too low for the inner mirror, as in the real car, so they keep their own picture.
 - **Back to the road**: `game.lost` is true once the car has been beside the road for two seconds and doesn't get on, and then the page has a button, and `R`. `back()` is the one way back, from there and from other roads: it looks for a spot where nobody is, nor comes too fast to stop.
 - **Every way through has to stay fair**: `pilot.ts` drives by itself, and the tests fail when it hits something. On GitHub it drives one short road, since those machines are five times slower: run `pnpm test` here before a push. In the console, `drive.auto(true)` lets it drive, `drive.run(60)` skips a minute, and `drive.again(5)` starts road number 5.
+- **Whatever adds others to the road needs a limit that doesn't depend on where the car is.** Who comes up behind a slow car (`#hurry` in `game.ts`) was once only counted in the car's own lane, so in the other one a new car came each step: thousands on one spot, which glowed white, and three pictures a second until a reload. `pushed.test.ts` and `pnpm soak` watch it.
+- **Time** (`clock.ts`): one long gap is a pause, and the car doesn't jump. Late frames in a row are a slow device, and the drive goes on in real time down to two pictures a second, unless the moves themselves take too long to work out. `Pace` lowers the picture's quality by the same rule.
 - **`driving.ts` is a body in space on four springs and four tires**, in fixed steps of 1/240 s (`space.ts` has its math). Nothing in it says "slide" or "tip over": both follow from the weight's height, the track, and the grip. So change numbers in `tune.ts` or `real.ts`, and never add a rule for one situation. Tests hold what has to stay true: no speed from nothing, stopping distances, and upright on flat snow.
 - **`surface.ts` says where tarmac, packed snow, and ice are**, and both the tires and the road's shader (`world.ts`) ask it. `land.ts` has the bank and the ditch, whose far side trips the car.
 - **`Game.onhit` tells each hit once**, at the first touch: with what, how fast, how much speed it costs, from which side, and how hard from 0 to 1 (`Hit` in `hits.ts`). The page gets it as `onhit` in `Told`. The airbags wait for it. A new kind of thing on the road needs its weight in `MASS` (`game.ts`).

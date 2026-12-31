@@ -11,6 +11,7 @@
 		"check": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
 		"test": "vitest run",
 		"smoke": "node scripts/smoke.mjs",
+		"soak": "node scripts/soak.mjs",
 		"format": "prettier --write src prepare worker scripts index.html vite.config.ts",
 		"words": "node --no-warnings prepare/words.ts",
 		"progress": "node prepare/progress.ts",

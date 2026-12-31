@@ -844,7 +844,12 @@ export class Game {
 				wish > 0 && s < this.s - box.long && s > this.s - 70 && Math.abs(d - this.d) < 2
 		);
 		const { major } = this.route;
-		if (!behind.length && this.s > major.from + 120 && this.s < major.to - TURNS - 150) {
+		// One at a time, wherever the car is across the road: a new one for each step in the other lane once was a crowd of thousands.
+		const comes = this.things.some(
+			({ trails, wish, s, d }) =>
+				trails || (wish > 0 && s < this.s && s > this.s - 70 && Math.abs(d + this.road.lane(s)) < 2)
+		);
+		if (!behind.length && !comes && this.s > major.from + 120 && this.s < major.to - TURNS - 150) {
 			const wish = (this.limit(this.s) / 3.6) * 1.04;
 			const { kind } = this.route.section(this.s);
 			// The motorway has others already.

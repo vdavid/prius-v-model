@@ -5,6 +5,10 @@ export type Quality = 'auto' | 'high' | 'low';
 const WAIT = { first: 5_000, most: 60_000 };
 /** In ms: a step up that lasted less was too much. */
 const HELD = 15_000;
+/** In ms: a frame that took longer may be a pause, and so many of them in a row are a slow device. */
+const [LONG, ROW] = [80, 3];
+/** And as how many late frames each of those counts at most, or else each step down would take many seconds. */
+const COUNTS = 5;
 
 /**
  * How far down the picture's quality is: 0 is the best. A device that can't keep up goes down a step, and once
@@ -14,6 +18,7 @@ export class Pace {
 	level = 0;
 	#slow = 0;
 	#fine = 0;
+	#long = 0;
 	#wait = WAIT.first;
 	/** How long ago the last step up was. */
 	#since = Infinity;
@@ -27,12 +32,14 @@ export class Pace {
 
 	/** Takes a frame's time, and tells whether the level changed. */
 	step(ms: number) {
+		this.#long = ms > LONG ? this.#long + 1 : 0;
 		// One long pause isn't a slow device.
-		if (ms > 80) return false;
+		if (this.#long && this.#long < ROW) return false;
 		this.#since += ms;
 		if (ms > this.late) {
 			this.#fine = Math.max(0, this.#fine - 500);
-			if (++this.#slow < this.patience || this.level >= this.most) return false;
+			this.#slow += this.#long ? Math.min(ms / this.late, COUNTS) : 1;
+			if (this.#slow < this.patience || this.level >= this.most) return false;
 			this.level++;
 			this.#wait = this.#since < HELD ? Math.min(this.#wait * 2, WAIT.most) : WAIT.first;
 			this.#slow = this.#fine = 0;
@@ -45,7 +52,7 @@ export class Pace {
 		return true;
 	}
 	reset() {
-		this.level = this.#slow = this.#fine = 0;
+		this.level = this.#slow = this.#fine = this.#long = 0;
 		this.#wait = WAIT.first;
 		this.#since = Infinity;
 	}
