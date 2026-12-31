@@ -52,6 +52,7 @@ import { Guide } from './guide';
 import { Kids } from './kids';
 import { Look } from './look';
 import { Mirrors, OFTEN } from './mirrors';
+import { Reverse } from './reverse';
 import { Odometer } from './odometer';
 import { Screens } from './screens';
 import { picture } from './shapes';
@@ -141,6 +142,8 @@ export interface State {
 	/** Whether the player looks around the car, and whether it shows a wreck by itself. Then one isn't in the driver's seat. */
 	free: boolean;
 	tours: boolean;
+	/** The reversing camera shows something. */
+	reverses: boolean;
 }
 /** The trip to the preschool and back. Times are in seconds of driving. */
 export interface TripState {
@@ -267,6 +270,9 @@ export class DriveScene {
 	#screens?: Screens;
 	#spare?: Spare;
 	#mirrors?: Mirrors;
+	#reverse?: Reverse;
+	/** Where on the page its picture goes. */
+	#reverseOf?: HTMLElement;
 	#airbags?: AirbagsView;
 	/** 0 to 1: how fast time passes, since airbags open too fast to see. */
 	#speed = 1;
@@ -464,7 +470,8 @@ export class DriveScene {
 		this.#screens = new Screens(car);
 		this.#spare = new Spare(car);
 		this.#mirrors = new Mirrors(car, moves, EYES);
-		this.#mirrors.every = this.#level.mirrors;
+		this.#reverse = new Reverse(car);
+		this.#share();
 		this.#airbags = new AirbagsView(car, await bags);
 		signal.throwIfAborted();
 		this.#screens.mirror(this.#mirror);
@@ -506,7 +513,10 @@ export class DriveScene {
 		add('back', glow('#ffffff', 0.7, at('reversing-lamp', -0.12), 0.6));
 		const red = pool('#a01810', 3.4, 5, -4.2, 0.5);
 		this.#glows.stop.push(red);
-		this.#under.add(red);
+		// What the reversing lamp lights up.
+		const white = pool('#8f94a0', 5.2, 6.4, -5, 0.4);
+		this.#glows.back.push(white);
+		this.#under.add(red, white);
 	}
 
 	// ---------------------------------------------------------------- What the page asks for
@@ -564,8 +574,9 @@ export class DriveScene {
 	#reflect() {
 		if (!this.#mirrors) return;
 		this.#mirrors.on = this.#inside && this.#look.mode !== 'tour';
-		this.#forest.mirrored = this.#mirrors.on || this.#look.busy;
-		if (this.#world) this.#world.mirrored = this.#forest.mirrored;
+		const wide = this.#backs || this.#look.busy;
+		this.#forest.mirrored = wide ? 0.3 : this.#mirrors.on ? 0.88 : 0;
+		if (this.#world) this.#world.mirrored = wide || this.#mirrors.on;
 	}
 	/** The car's color display once more, on a canvas of the page, or none. */
 	mirror(canvas?: HTMLCanvasElement) {
@@ -792,6 +803,15 @@ export class DriveScene {
 	board(aboard: boolean) {
 		this.#kids.group.visible = aboard;
 	}
+	/** Where on the page to show what the reversing camera sees, or nowhere. The car's own screen always does. */
+	setReverse(element?: HTMLElement) {
+		this.#reverseOf = element;
+	}
+	/** Whether the reversing camera is on. */
+	get #backs() {
+		const { car, phase } = this.#game;
+		return car.backward && phase === 'driving' && !!this.#reverse?.every;
+	}
 	/** Where on the page to show the hedgehog that a wheel met, or nowhere. */
 	setFrame(element?: HTMLElement) {
 		this.#frameOf = element;
@@ -866,7 +886,8 @@ export class DriveScene {
 			kids: this.#kids.group.visible && (this.#glances > this.#time || !!this.#talk.line),
 			trip: this.#trip(),
 			free: this.#look.mode === 'free',
-			tours: this.#look.mode === 'tour'
+			tours: this.#look.mode === 'tour',
+			reverses: this.#backs || (this.#reverse?.shown ?? 0) > 0
 		});
 	}
 
@@ -1243,20 +1264,23 @@ export class DriveScene {
 	/** What the camera has to keep off. */
 	get #room(): Room {
 		const { pose } = this.#game.car;
-		const now = performance.now();
-		// Others drive on.
-		if (this.#around?.game !== this.#game || now > this.#around.until)
-			this.#around = { what: new Around(this.#game), game: this.#game, until: now + 400 };
-		const { what } = this.#around;
+		/** Only for who asks: in the usual view, nobody does. */
+		const what = () => {
+			const now = performance.now();
+			// Others drive on.
+			if (this.#around?.game !== this.#game || now > this.#around.until)
+				this.#around = { what: new Around(this.#game), game: this.#game, until: now + 400 };
+			return this.#around.what;
+		};
 		const origin: V = [pose.x, pose.y, pose.z];
 		const up = axes(pose.turn)[1];
 		return {
 			middle: plus(origin, up, 0.75),
 			turn: pose.turn,
 			origin,
-			ground: (u, v) => what.ground(u, v),
-			at: (place) => what.at(place),
-			between: (from, to, skip) => what.between(from, to, skip)
+			ground: (u, v) => what().ground(u, v),
+			at: (place) => what().at(place),
+			between: (from, to, skip) => what().between(from, to, skip)
 		};
 	}
 	get #wreck(): Wreck {
@@ -1373,6 +1397,17 @@ export class DriveScene {
 		renderer.setScissorTest(false);
 		renderer.setViewport(0, 0, this.#size.width, this.#size.height);
 	}
+	/** What the reversing camera sees, over the view from behind the car. */
+	#backing() {
+		const box = this.#reverseOf?.getBoundingClientRect();
+		const reverse = this.#reverse;
+		if (!box?.width || !reverse?.shown || this.#sits) return;
+		const renderer = this.#renderer;
+		const { width, height: tall } = box;
+		this.#inset(box, renderer.domElement.getBoundingClientRect(), () =>
+			reverse.over(renderer, width, tall, 14)
+		);
+	}
 	/** What turns inside. */
 	#insides() {
 		const box = this.#machineOf?.getBoundingClientRect();
@@ -1403,6 +1438,13 @@ export class DriveScene {
 		const camera = this.#camera;
 		camera.updateMatrixWorld();
 		this.#mirrors?.step(this.#renderer, camera, this.#behind);
+		const backs = this.#backs;
+		if (backs !== this.#backed) {
+			this.#backed = backs;
+			this.#reflect();
+		}
+		const quick = this.#still ? 1 : this.#passed;
+		this.#reverse?.step(this.#renderer, backs, this.#sits, quick, this.#backward);
 		this.#sky.mesh.position.copy(camera.position);
 		const tall = this.#size.height * this.#renderer.getPixelRatio();
 		this.#choose(camera, tall);
@@ -1421,17 +1463,28 @@ export class DriveScene {
 		this.#renderer.render(this.#scene, camera);
 		this.#closeUp();
 		this.#insides();
+		this.#backing();
 	}
+	#backed = false;
 	#drawn = 0;
 	/** What a mirror shows, without what flies around the car: it's too small there. */
-	#behind = (camera: PerspectiveCamera, tall: number) => {
-		const others = [this.#snow.mesh, this.#spray.mesh];
+	#behind = (camera: PerspectiveCamera, tall: number, more: Object3D[] = []) => {
+		const others = [this.#snow.mesh, this.#spray.mesh, ...more];
 		const shown = others.map(({ visible }) => visible);
 		for (const one of others) one.visible = false;
 		this.#choose(camera, tall);
 		this.#renderer.render(this.#scene, camera);
 		others.forEach((one, k) => (one.visible = shown[k]));
 	};
+	/** What the reversing camera shows: without the car's own lamps, whose glow would shine right into it. */
+	#backward = (camera: PerspectiveCamera, tall: number) =>
+		this.#behind(
+			camera,
+			tall,
+			Object.values(this.#glows)
+				.flat()
+				.filter((one) => one.type === 'Sprite')
+		);
 	/** A device that can't keep up gets fewer pixels, until it can again. */
 	#keepUp(ms: number) {
 		if (this.times.push(ms) > 240) this.times.shift();
@@ -1441,8 +1494,14 @@ export class DriveScene {
 		if (this.#quality === 'high') return LEVELS[0];
 		return this.#quality === 'low' ? LEVELS[LOW] : LEVELS[this.#pace.level];
 	}
+	/** How often the mirrors and the reversing camera get a new picture. */
+	#share() {
+		const { mirrors } = this.#level;
+		if (this.#mirrors) this.#mirrors.every = mirrors;
+		if (this.#reverse) this.#reverse.every = mirrors && Math.max(mirrors, 2);
+	}
 	#adjust() {
-		if (this.#mirrors) this.#mirrors.every = this.#level.mirrors;
+		this.#share();
 		this.#reflect();
 		this.#resize();
 	}
@@ -1678,6 +1737,11 @@ export class DriveScene {
 		if (this.#mirrors) this.#mirrors.every = every;
 		this.#reflect();
 	}
+	/** The same for the reversing camera. */
+	reversed(every: number) {
+		if (this.#reverse) this.#reverse.every = every;
+		this.#reflect();
+	}
 	/** How long a frame takes with the graphics chip's work in it, while driving. */
 	measure(frames = 24) {
 		const gl = this.#renderer.getContext();
@@ -1729,6 +1793,7 @@ export class DriveScene {
 		this.#screens?.dispose();
 		this.#spare?.dispose();
 		this.#mirrors?.dispose();
+		this.#reverse?.dispose();
 		this.#airbags?.dispose();
 		this.#kids.dispose();
 		this.#car?.dispose();

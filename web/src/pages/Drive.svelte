@@ -123,6 +123,11 @@
 		scene?.setFrame(element);
 		return () => scene?.setFrame();
 	}
+	/** Tells it where the reversing camera's picture goes. */
+	function behind(element: HTMLElement) {
+		scene?.setReverse(element);
+		return () => scene?.setReverse();
+	}
 	/** Lets the scene draw the car's display once more, on this canvas. */
 	function mirror(canvas: HTMLCanvasElement) {
 		scene?.mirror(canvas);
@@ -417,6 +422,9 @@
 			</section>
 		{/if}
 
+		{#if now?.reverses && !seated && !parked}
+			<div class="reverse" role="img" aria-label={t.reverse} {@attach behind}></div>
+		{/if}
 		{#if now?.offended || (now?.kids && trip?.stage !== 'home')}
 			<div
 				class={['glimpse', { kids: !now?.offended, waits: trip?.stage === 'waits' }]}
@@ -617,6 +625,19 @@
 		aspect-ratio: 1.5;
 		box-shadow: 0 0 0 3px var(--glass);
 		pointer-events: none;
+	}
+	/* Below the buttons. The scene draws the reversing camera's picture in it. */
+	.reverse {
+		position: absolute;
+		top: calc(var(--head) + 56px);
+		right: clamp(12px, 1.8vw, 28px);
+		width: clamp(186px, 23vw, 340px);
+		aspect-ratio: 142 / 67;
+		pointer-events: none;
+	}
+	/* The car's display is there. */
+	.large .reverse {
+		right: calc(min(430px, 40vw) + 2 * clamp(12px, 1.8vw, 28px));
 	}
 	.unseen {
 		position: absolute;
@@ -1514,6 +1535,18 @@
 		}
 		.inside .dash {
 			right: max(calc(50% - 32vh), 232px);
+		}
+	}
+	/* Beside the car's large display, or below it. */
+	@media (max-width: 760px) and (min-height: 521px) {
+		.large .reverse {
+			top: calc(var(--head) + 296px);
+			right: clamp(12px, 1.8vw, 28px);
+		}
+	}
+	@media (max-height: 520px) {
+		.large .reverse {
+			right: calc(236px + 2 * clamp(12px, 1.8vw, 28px));
 		}
 	}
 </style>

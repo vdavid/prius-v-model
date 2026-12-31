@@ -779,6 +779,45 @@ async function around(page, name) {
 	});
 	await drag(40);
 	await is('a drag at 54 km/h', 'usual');
+	// In reverse, its camera shows what's behind, and that covers nothing else, also with the car's display large.
+	for (const size of SEATS[name]) {
+		await page.setViewportSize(size);
+		await page.evaluate((input) => {
+			window.drive.again(5);
+			window.drive.put(300, -1.85);
+			window.drive.follow('car', 9);
+			window.drive.run(0.3, { ...input, brake: 1 });
+			window.drive.run(0.2, input);
+			window.drive.run(0.8, { ...input, brake: 0.5 });
+		}, still);
+		await page.waitForSelector('.reverse');
+		for (const large of [false, true]) {
+			if (large) await page.keyboard.press('z');
+			await settle(page, 400);
+			const on = await page.evaluate(() => {
+				const box = document.querySelector('.reverse').getBoundingClientRect();
+				return [
+					...document.querySelectorAll('.dash, .tools, .pedals button, .steer, .display, .top p')
+				]
+					.filter((one) => {
+						const { left, right, top, bottom, width } = one.getBoundingClientRect();
+						return (
+							width && left < box.right && right > box.left && top < box.bottom && bottom > box.top
+						);
+					})
+					.map((one) => one.className || one.ariaLabel);
+			});
+			for (const one of on)
+				problems.push(`${size.width} x ${size.height}: the reversing picture lies on ${one}`);
+			await shot(page, `${name}-reverse-${size.width}${large ? '-large' : ''}`);
+		}
+		await page.keyboard.press('z');
+		await page.evaluate((input) => window.drive.run(2, { ...input, gas: 0.3 }), still);
+		await settle(page);
+		if (await page.locator('.reverse').count())
+			problems.push('Forward, the reversing picture stays');
+	}
+	await page.setViewportSize({ width, height });
 	for (const side of ['front', 'roll']) {
 		await page.evaluate(
 			([one, input]) => {

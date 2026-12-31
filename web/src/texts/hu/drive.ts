@@ -16,6 +16,7 @@ const drive: Texts['drive'] = {
 	soundOff: 'Hang kikapcsolása',
 	sound: 'Hang (M)',
 	fromBehind: 'Nézet hátulról',
+	reverse: 'A tolatókamera képe',
 	usual: 'Vissza a szokásos nézethez',
 	usualTitle: 'Szokásos nézet (C vagy dupla kattintás)',
 	fromSeat: 'Nézet a vezetőülésből',

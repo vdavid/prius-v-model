@@ -24,6 +24,7 @@ export default {
 	fromBehind: 'Look from behind',
 	fromSeat: 'Look from the driver’s seat',
 	view: 'View (C)',
+	reverse: 'What the reversing camera sees',
 	usual: 'Back to the usual view',
 	usualTitle: 'Usual view (C, or a double click)',
 	pause: 'Pause',
