@@ -37,7 +37,7 @@ const FACTS = {
 	front: [
 		'Each was full within some 30 milliseconds. A blink takes three times as long.',
 		'Vents at the back let the gas out right away. That makes it a cushion and no ball.',
-		'The passenger’s opens for an empty seat too: this car has a key switch for it, and no scale in the seat.',
+		'The passenger’s seems to open for an empty seat too: the manual has a key switch for it, and no scale in the seat.',
 		'The belts went first: they wind in their slack, and the airbags only help them.',
 		'The knee airbag keeps the driver from sliding under the belt.'
 	],
