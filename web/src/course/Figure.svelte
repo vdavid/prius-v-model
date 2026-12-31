@@ -30,7 +30,7 @@
 		{#each figure.sliders as one (one.id)}
 			<label for={`${id}-${one.id}`}>
 				<span class={{ dot: one.color }} style:--dot={one.color}>{one.name}</span>
-				<output>{count(values[one.id], lang)} {one.unit}</output>
+				<output>{count(values[one.id], lang)}{one.unit === '%' ? '' : ' '}{one.unit}</output>
 			</label>
 			<input
 				id={`${id}-${one.id}`}

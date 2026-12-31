@@ -7,6 +7,7 @@ import { root } from '../../prepare/repo.ts';
 import { FILMS } from '../films';
 import manifest from '../generated/manifest.json';
 import { ADDRESSES, LESSONS } from './lessons';
+import { caseOf } from './egr/gas';
 import { speedOf } from './generator/gears';
 import { STOP } from './stop/words';
 import { STEPS, type Block, type Lang, type Lesson } from './types';
@@ -107,4 +108,9 @@ test('numbers look as they do in each language', () => {
 test('the generator’s rule gives the numbers of its lesson', () => {
 	expect(speedOf({ kmh: 50, rpm: 0 })).toBeCloseTo(-4044, -0.5);
 	expect(speedOf({ kmh: 0, rpm: 1000 })).toBe(3600);
+});
+test('the exhaust gas’s lesson says what its valve does', () => {
+	const at = (load: number, temp: number, soot = 0) => caseOf({ load, temp, soot });
+	expect([at(10, 5), at(0, 90), at(40, 90), at(90, 90)]).toEqual(['cold', 'idle', 'light', 'hard']);
+	expect([at(90, 90, 65), at(90, 90, 90)]).toEqual(['some', 'clogged']);
 });

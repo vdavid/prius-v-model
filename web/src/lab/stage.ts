@@ -2,6 +2,8 @@
 import {
 	Color,
 	DirectionalLight,
+	DoubleSide,
+	Mesh,
 	NeutralToneMapping,
 	PerspectiveCamera,
 	Plane,
@@ -294,6 +296,11 @@ export class Stage {
 		}
 		// Half a car throws no whole shadow.
 		this.#floor.set(!this.#floored ? 0 : cut ? 0.4 : 1);
+		// A few parts alone, cut open: their walls have an inside too. The whole car would take too long to draw that way.
+		if (cut && !this.#floored)
+			this.car?.group.traverse((one) => {
+				if (one instanceof Mesh) for (const m of [one.material].flat()) m.side = DoubleSide;
+			});
 		this.invalidate();
 	}
 	/** The same cut for shaders: what's below 0 is away. */

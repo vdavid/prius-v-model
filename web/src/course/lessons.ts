@@ -61,6 +61,25 @@ export const LESSONS: LessonInfo[] = [
 				question: 'Egy hat év körüli gyereknek, egy felnőttel: van az autónak lába?'
 			}
 		}
+	},
+	{
+		slug: 'egr',
+		plan: 'Breathing its own exhaust',
+		unit: 'u7',
+		number: 4,
+		minutes: 10,
+		in: {
+			en: {
+				name: 'The engine that breathes its own exhaust',
+				question: 'A Prius’ engine takes some of its exhaust back in. What’s that good for?',
+				load: () => import('./egr/en')
+			},
+			hu: {
+				name: 'A motor, amelyik visszaszívja a kipufogógázát',
+				question: 'Mire jó az EGR a Priusban, mitől tömődik el, és mit lehet tenni ellene?',
+				load: () => import('./egr/hu')
+			}
+		}
 	}
 ];
 

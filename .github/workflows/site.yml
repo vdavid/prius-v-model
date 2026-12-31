@@ -19,6 +19,7 @@ on:
       - 'frame/points.json'
       - 'blender/airbag-cloth.mjs'
       - 'blender/couplings.mjs'
+      - 'blender/gas-way.mjs'
       - 'blender/motions.mjs'
       - 'blender/right.mjs'
       - 'blender/weights.json'

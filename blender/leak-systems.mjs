@@ -459,7 +459,7 @@ export const SYSTEMS = {
 			'behind the disc': { at: bay(132, 738, 137), in: 'egr-valve' },
 			'pipe to the intake': { at: bay(145, 656, 244), in: 'egr-pipe' },
 			'manifold, where the ways part': { at: bay(-110, 661, 301), in: 'intake-manifold' },
-			...Object.fromEntries([1, 2, 3, 4].map((k) => [`pipe to cylinder ${k}`, { at: bay(-240.5 + 87.5 * (k - 1), 700, 330), in: 'intake-manifold' }]))
+			...Object.fromEntries([1, 2, 3, 4].map((k) => [`pipe to cylinder ${k}`, { at: bay(x + 87.5 * (k - 1), 690, 336), in: 'intake-manifold' }]))
 		},
 		links: [
 			['where the four pipes meet', 'cooler, hot end'], ['cooler, hot end', 'cooler, cold end'], ['cooler, cold end', 'in front of the valve\'s disc'], ['in front of the valve\'s disc', 'behind the disc'], ['behind the disc', 'pipe to the intake'], ['pipe to the intake', 'manifold, where the ways part'],
