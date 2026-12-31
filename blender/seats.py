@@ -142,14 +142,15 @@ class Pad:
     stand out. `puff`: how much the middle swells. `rear_relief(up, share)`: mm that the rear face stands out. `at(up, share)` gives (place, way out).
     """
 
-    def __init__(self, geo, place, front, rear, half, seams=((0, 0.56), (1, 0.56)), fade=None, crosses=(), bolster=None, puff=3.0, x=0.0, round_=34, power=5.5, step=9.0, deep=1.0, mat=SKIN, rear_relief=None, edge=0.955, wrinkle=0.35):
+    def __init__(self, geo, place, front, rear, half, seams=((0, 0.56), (1, 0.56)), fade=None, crosses=(), bolster=None, puff=3.0, x=0.0, round_=34, power=5.5, step=9.0, deep=1.0, mat=SKIN, rear_relief=None, edge=0.955, wrinkle=0.35, cover=None, gone=None):
+        """`cover`: only the sewn cover, this thick, open where `gone(up, x, out, face)` says so (`face` is 1 in front and -1 behind). `foam` then fills it."""
         self.place, self.x, self.round, self.power, self.puff, self.deep, self.edge, self.wrinkle = place, x, round_, power, puff, deep, edge, wrinkle
         self.lo, self.hi = front[0][0], front[-1][0]
         self.f, self.r, self.w, self.sew = curve(front), curve(rear), curve(half), curve(seams)
         self.fade = curve(fade) if fade else lambda up: 1.0
         self.bolster = curve(bolster) if bolster else lambda up: 0.0
         self.crosses, self.rear_relief = crosses, rear_relief
-        self.geo = geo
+        self.geo, self.within = geo, 0.0
         wide = max(b for _, b in half)
         middle = self.sew((self.lo + self.hi) / 2)
         near = [0, 1.5, 3.2, 5.5, 9, 14, 21]
@@ -169,19 +170,102 @@ class Pad:
         rows = set(np.arange(self.lo, self.hi, step).tolist()) | {self.hi} | {end + h * d for end, h in ((self.lo, 1), (self.hi, -1)) for d in (0.05, 0.8, 2.5, 5, 9, 14, 20)}
         rows |= {c[0] + h * d for c in crosses for d in near for h in (-1, 1)}
         rows = sorted(r for r in rows if self.lo + 0.04 <= r <= self.hi - 0.04)
-        rows = [r for k, r in enumerate(rows) if k == 0 or r - rows[k - 1] > 0.7]
-        loops = []
-        for row in rows:
+        rows = [r for k, r in enumerate(rows) if k == 0 or r - rows[k - 1] > (0.7 if min(r - self.lo, self.hi - r) > 3 else 0.3)]
+        self.quarter, self.rows = quarter, rows
+        n = len(quarter)
+        self.face = np.array([[1] * n + [-1] * (2 * n - 2) + [1] * (n - 2)] * len(rows))
+        self.grid = self.inside(0)
+        self.normals = grid_normals(self.grid)
+        if cover:
+            self.cover = cover
+            skip = np.zeros(self.face.shape, bool)
+            for i, row in enumerate(rows):
+                for k in range(self.face.shape[1]):
+                    skip[i, k] = gone(row, *self.where(self.grid[i, k])[1:], self.face[i, k])
+            shell(geo, mat, self.grid, cover, skip, self.normals, low=self.inside(cover))
+            # Both ends close to a slit of a few mm, which is sewn shut.
+            for i, turn in ((0, -1), (-1, 1)):
+                if not skip[i].any():
+                    ring = [Vector(p) for p in self.grid[i]]
+                    way = self.place(0, 1, 0) - self.place(0, 0, 0)
+                    n = sum(((ring[k] - ring[0]).cross(ring[k + 1] - ring[0]) for k in range(1, len(ring) - 1)), Vector())
+                    geo.add(ring, [tuple(range(len(ring)))[:: 1 if n.dot(way) * turn > 0 else -1]], mat)
+            return
+        piece = Geo()
+        loft(piece, mat, [[Vector(p) for p in ring] for ring in self.grid])
+        soft = Geo()
+        soft.add(piece.verts, piece.faces, mat, sharp=180)
+        geo.put(soft, Matrix.Identity(4))
+
+    def inside(self, deep):
+        """The same skin `deep` mm further in, as a (rows, columns) table. Skins of different depths never cross, also in valleys and at both ends."""
+        self.within, quarter, loops = deep, self.quarter, []
+        for row in self.rows:
             # Counted around: right half from the middle out, then the rear, then the left half back in.
             right = [self.spot(row, one, 1, 1) for one in quarter]
             back = [self.spot(row, one, -1, 1) for one in quarter[-2::-1]] + [self.spot(row, one, -1, -1) for one in quarter[1:]]
             left = [self.spot(row, one, 1, -1) for one in quarter[-2:0:-1]]
-            loops.append(right + back + left)
+            loops.append([tuple(p) for p in right + back + left])
+        self.within = 0.0
+        return np.array(loops)
+
+    def where(self, p):
+        """(up, x, out) of a place. The build's y runs to the car's right, so -y is its left."""
+        zero, up, out = (np.array(tuple(self.place(0, *one))) for one in ((0, 0), (1, 0), (0, 1)))
+        return (p - zero) @ (up - zero), -p[1] - self.x, (p - zero) @ (out - zero)
+
+    def foam(self, geo, floor, gap=1.2, least=11.0, mat='foam-seat', lo=None):
+        """
+        The molded foam below the cover: closed, with a hollow from behind for what carries it. `floor(up, x)` says how far out that hollow
+        goes there, as `out`, or None where the foam keeps its own rear. `lo`: it's cut off flat there.
+        """
+        grid = self.inside(self.cover + gap)
+        out = np.array(tuple(self.place(0, 0, 1) - self.place(0, 0, 0)))
+        zero = np.array(tuple(self.place(0, 0, 0)))
+        n = grid.shape[1]
+        for i in range(len(grid)):
+            ring = grid[i].copy()
+            for k in range(n):
+                p = ring[k]
+                up, off, here = self.where(p)
+                inset = self.cover + gap
+                goal = min(self.hi - inset, max(self.lo + inset if lo is None else lo, up))
+                if goal != up:
+                    p = ring[k] = grid[i, k] = p + np.array(tuple(self.place(0, 1, 0) - self.place(0, 0, 0))) * (goal - up)
+                    up, off, here = self.where(p)
+                level = floor(up, off)
+                if level is None:
+                    continue
+                if self.face[i, k] > 0:
+                    continue
+                # The front face right across from it, so that the foam never gets thinner than `least`.
+                beside = sorted((j for j in range(n) if self.face[i, j] > 0), key=lambda j: abs(ring[j, 1] - p[1]))[:4]
+                front = min((ring[j] - zero) @ out for j in beside)
+                room = front - here
+                goal = min(max(level, here), here + max(0, room - least, room * 0.85))
+                grid[i, k] = p + out * (goal - here)
+        loops = [[Vector(p) for p in ring] for ring in grid]
         piece = Geo()
         loft(piece, mat, loops)
-        soft = Geo()
-        soft.add(piece.verts, piece.faces, mat, sharp=180)
-        geo.put(soft, Matrix.Identity(4))
+        geo.put(piece, Matrix.Identity(4))
+        return self
+
+    def mat(self, geo, along, share, deep=0.3, thick=0.5, mat='fabric-gray', wire='wire-brown'):
+        """A heater mat between cover and foam: `along` is (from, to) of its rows. Its wire runs back and forth on it."""
+        rows = [i for i, r in enumerate(self.rows) if along[0] <= r <= along[1]]
+        n = self.grid.shape[1]
+        off = lambda k: (-self.grid[len(self.grid) // 2, k, 1] - self.x) / self.w(self.rows[len(self.rows) // 2])
+        cols = sorted((k for k in range(n) if self.face[0, k] > 0 and abs(off(k)) < share), key=off)
+        spots, out = self.inside(self.cover + deep)[np.ix_(rows, cols)], self.normals[np.ix_(rows, cols)]
+        shell(geo, mat, spots, thick, normals=out, around=False, low=self.inside(self.cover + deep + thick)[np.ix_(rows, cols)])
+        # The wire, as a flat line along every sixth column, turning at the ends.
+        line = []
+        lanes = np.linspace(2, len(cols) - 3, 9).astype(int)
+        for j, k in enumerate(lanes):
+            lane = [Vector(spots[i, k] - out[i, k] * thick) for i in range(1, len(rows) - 1, 3)]
+            line += lane[:: -1 if j % 2 else 1]
+        tube(geo, wire, line, 0.55, step=12, n=5)
+        return self
 
     def relief(self, up, share):
         """How far the face stands out there, in mm, against the plain block."""
@@ -227,11 +311,18 @@ class Pad:
         middle, thick = (self.f(up) + self.r(up)) / 2, (self.f(up) - self.r(up)) / 2
         wide = self.w(up) - (1 - k) * self.round * 0.7
         z = middle + out * thick * k
+        if self.within:
+            # Near the rim it goes down as far as on top, as long as there's enough below, or it would show in the groove that runs there.
+            z -= math.copysign(self.within * k * max(abs(out), min(0.8, abs(out) * thick * 0.5 / self.within)), out)
+            z -= 2.2 * math.exp(-((((abs(share) - self.edge) * self.w(up)) / 4) ** 2)) * max(0, out)
         if out > 0:
             z += self.relief(up, share) * out * min(1, near / 26)
         elif self.rear_relief:
             z -= self.rear_relief(up, share) * -out * min(1, near / 26)
-        return self.place(self.x + share * wide, up, z)
+        if self.within:
+            up += self.within * max(0, 1 - near / self.round) ** 2 * (1 if up - self.lo < self.hi - up else -1)
+        # Only the rim comes in, since a bolster's steep flank would come out of the skin above it.
+        return self.place(self.x + share * wide - self.within * min(1, 0.3 + k) * math.copysign(abs(share) ** 10, share), up, z)
 
     def at(self, up, share, above=0.0, face=1):
         """A place on the face, and the way out of it."""
@@ -278,6 +369,57 @@ class Pad:
             for u in (self.hi - 13, self.hi - 5):
                 self.stitch([(u, s) for s in np.linspace(-0.93, 0.93, 24)])
         return self
+
+
+def grid_normals(grid, around=True):
+    """The way out at each place of a (rows, columns) grid, by its neighbors. `around`: the columns close to a ring."""
+    along = np.gradient(grid, axis=0)
+    if around:
+        across = np.roll(grid, -1, 1) - np.roll(grid, 1, 1)
+    else:
+        across = np.gradient(grid, axis=1)
+    n = np.cross(along, across)
+    n /= np.linalg.norm(n, axis=2)[:, :, None] + 1e-12
+    if around:
+        middle = grid.mean(axis=1, keepdims=True)
+        if (n * (grid - middle)).sum() < 0:
+            n = -n
+    return n
+
+
+def shell(geo, mat, grid, thick, skip=None, normals=None, around=True, sharp=180, inner=None, low=None):
+    """
+    A skin with a thickness: through `grid`, a (rows, columns) table of places, and `thick` below it, against its normals. Quads whose corners
+    are all in `skip` are left out, so that it can have openings, and every edge is closed. `around`: the columns close to a ring. `low`: its other side, when that isn't simply `thick` below.
+    """
+    grid = np.asarray(grid, float)
+    normals = grid_normals(grid, around) if normals is None else normals
+    rows, cols = grid.shape[:2]
+    low = grid - normals * thick if low is None else low
+    skip = np.zeros((rows, cols), bool) if skip is None else skip
+    quads, edges = [], {}
+    for i in range(rows - 1):
+        for k in range(cols if around else cols - 1):
+            j = (k + 1) % cols
+            if skip[i, k] and skip[i, j] and skip[i + 1, k] and skip[i + 1, j]:
+                continue
+            quad = (i * cols + k, i * cols + j, (i + 1) * cols + j, (i + 1) * cols + k)
+            quads.append(quad)
+            for a, b in zip(quad, quad[1:] + quad[:1]):
+                if (b, a) in edges:
+                    del edges[(b, a)]
+                else:
+                    edges[(a, b)] = True
+    top, bottom, out = [Vector(p) for p in grid.reshape(-1, 3)], [Vector(p) for p in low.reshape(-1, 3)], normals.reshape(-1, 3)
+    good = 0.0
+    for a, b, c, d in quads[:: max(1, len(quads) // 400)]:
+        good += (top[b] - top[a]).cross(top[d] - top[a]).dot(Vector(out[a]))
+    turn = 1 if good > 0 else -1
+    geo.add(top, [q[::turn] for q in quads], mat, sharp=sharp)
+    geo.add(bottom, [q[::-turn] for q in quads], inner or mat, sharp=sharp)
+    n = len(top)
+    geo.add(top + bottom, [(b, a, n + a, n + b)[::turn] for a, b in edges], mat, sharp=40)
+    return geo
 
 
 def sew(geo, spots, aside=0.0, long=4.2, gap=2.0, thick=0.5, mat=THREAD):
@@ -597,6 +739,34 @@ def write_motion(folder):
 
 
 _bolt = {}
+
+
+def slide_lock(name, k, parent, x, hand, rail, top, z, wide):
+    """
+    One of the two locks of a seat that's slid by hand, `<name>-<k>`: a plate whose teeth stand in the lower rail's slots until the bar tips it out,
+    and its bearings on the upper rail. `rail`: how far that is from the seat's middle `x`. `top`: the upper rail's top. `wide`: half of the lower one.
+    The joint's axis is [1, 0, 0], and minus is open.
+    """
+    geo = Geo()
+    off, y = rail - wide - 4, top - 15
+    put = lambda a, b, c: C(x + hand * a, b, z + c)
+    teeth = [(-52, 0), (52, 0), (52, 9)]
+    for n in range(4):
+        c = 30 - 20 * n
+        teeth += [(c + 3, 9), (c + 3, 17), (c - 3, 17), (c - 3, 9)]
+    teeth += [(-52, 9)]
+    slab(geo, 'steel-bare', [Vector(p) for p in teeth], 2.5, frame(put(off - 6, y - 16, 0), C(0, 0, 1), C(hand, 0, 0)))
+    slab(geo, 'steel-bare', rect(-52, 52, 0, 20, 2, 2), 2.5, frame(put(off - 6, y - 18, 0), C(0, 0, 1), C(0, 1, 0)))
+    lathe(geo, 'steel-zinc-plated', [(3.5, -58), (3.5, 58)], details.facing(put(off - 4, y + 3, 0), C(0, 0, 1)), 12)
+    details.has(geo, 'teeth', 'pressing')
+    node(f'mount-{name}-{k}', parent, put(off - 4, y + 3, 0), aim=C(0, 0, hand))
+    moving(f'{name}-{k}', f'mount-{name}-{k}', (x + hand * (off - 4), y + 3, z), geo)
+    geo = Geo()
+    for s in (-55, 55):
+        slab(geo, STEEL, rect(-7, 9, -8, 16, 2, 2), 2, frame(put(off - 4, y + 3, s), C(-hand, 0, 0), C(0, 1, 0)))
+        loft(geo, STEEL, [[put(a, b, s + c) for a, b in ((rail - 27, y + 17), (rail - 10, y + 17), (rail - 10, y + 15.2), (rail - 27, y + 15.2))] for c in (0, 12)])
+    details.has(geo, 'pressing', 'flange', 'holes')
+    node(f'{name}-bearing-{k}', parent, put(off, y, 0), geo)
 
 
 def bolts(name, parent, spots, way=(0, 1, 0), size=(14, 7.5, 10, 25, 21)):

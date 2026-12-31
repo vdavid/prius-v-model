@@ -146,12 +146,7 @@ WIRES = {
         R('right-pillar', 9, [('right-sill', 0.36), (-700, 345, -100), (-705, 470, -90), (-712, 600, -80)], small()),
         R('right-key', 5, [('right-house', 0.02), (-600, 452, -900), (-430, 452, -960), (-300, 452, -1040), (-240, 432, -1170)], ()),
     ],
-    'seat-wire-middle': [R('middle-lead', 7, [(-430, 400, -480), (-300, 400, -520), (-200, 420, -600)], small(Y), True)],
-    'seat-wire-front': [
-        R('seat-lead', 9, [(420, 380, 260), (380, 385, 140), (380, 400, 0)], big(Y), True),
-        R('seat-switch-lead', 7, [('seat-lead', 0.4), (560, 410, 150), (630, 480, 180)], mid(), True),
-        R('seat-buckle', 6, [('seat-lead', 0.8), (180, 400, -40), (130, 430, -90)], small(Y)),
-    ],
+    'seat-wire-middle': [R('middle-lead', 7, [(-430, 400, -480), (-300, 400, -520), (-200, 420, -600)], small(Y), True)],  # The one below the driver's seat moves with it: assemblies/front-seats
     # ------------------------------------------------ roof
     'roof-wire': [
         R('roof-pillar', 9, [(648, 1118, 985), (632, 1130, 880), (610, 1195, 835), (590, 1318, 610), (545, 1405, 420)], mid()),

@@ -1479,6 +1479,30 @@
     "ratio": {"value": -1, "source": "reasoning", "basis": "standard", "why": "A parallelogram"}
   },
   {
+    "id": "front-seat-lift-pinion-by-height",
+    "type": "linear",
+    "why": "The pinion climbs along the sector on the rear tube, and so lifts the driver’s seat",
+    "input": "front-seat-left-height",
+    "output": "front-seat-lift-pinion-turn",
+    "ratio": {"value": -5, "source": "reasoning", "basis": "standard", "why": "60 teeth to 12"}
+  },
+  {
+    "id": "front-seat-slide-lock-1-by-bar",
+    "type": "linear",
+    "why": "The bar tips both locks out of the rails at once",
+    "input": "front-seat-slide-bar-turn",
+    "output": "front-seat-slide-lock-1-turn",
+    "ratio": {"value": 2.3333, "source": "reasoning", "basis": "estimated", "why": "The locks need 14 degrees, and the bar gives six"}
+  },
+  {
+    "id": "front-seat-slide-lock-2-by-bar",
+    "type": "linear",
+    "why": "The bar tips both locks out of the rails at once",
+    "input": "front-seat-slide-bar-turn",
+    "output": "front-seat-slide-lock-2-turn",
+    "ratio": {"value": 2.3333, "source": "reasoning", "basis": "estimated", "why": "The locks need 14 degrees, and the bar gives six"}
+  },
+  {
     "id": "brake-pedal-rod",
     "type": "table",
     "why": "The pedal pushes the booster’s rod by the pin 84 mm below its axis",
@@ -2639,6 +2663,14 @@
     "ratio": {"value": 1, "source": "reasoning", "basis": "standard", "why": "The joints only bend. They gear nothing"}
   },
   {
+    "id": "headlamp-level-rod-to-tilt",
+    "type": "linear",
+    "input": "headlamp-level-rod-slide",
+    "output": "headlamp-tilt",
+    "ratio": {"value": -0.5257, "unit": "deg/mm", "source": "reasoning", "basis": "estimated", "why": "The ball sits 109 mm below the two joints"},
+    "why": "The motor's rod pulls the carrier's lower end back, and the lens looks further down"
+  },
+  {
     "id": "fuel-lid-lever-to-pin",
     "type": "linear",
     "input": "fuel-lid-lever-turn",
@@ -2679,6 +2711,14 @@
     "why": "The wheel is the nut on the rod’s thread"
   },
   {
+    "id": "egr-valve-screw",
+    "type": "linear",
+    "why": "The rotor turns on the stem’s thread, and pushes the exhaust gas valve open",
+    "input": "egr-valve-rotor-turn",
+    "output": "egr-valve-plunger-lift",
+    "ratio": {"value": 0.0138889, "source": "reasoning", "basis": "estimated", "why": "5 mm for one turn, both estimated"}
+  },
+  {
     "id": "front-belt-left-round-by-pull",
     "type": "table",
     "why": "The hand leads the tongue around whoever sits there",
@@ -2694,7 +2734,7 @@
         [269.73, 169.87],
         [323.68, 174.64],
         [377.63, 169.87],
-        [431.57, 155.66],
+        [431.58, 155.66],
         [485.52, 132.35],
         [539.47, 100.31],
         [593.42, 59.23],
@@ -2721,7 +2761,7 @@
         [269.73, 16.24],
         [323.68, 21.59],
         [377.63, 26.93],
-        [431.57, 31.98],
+        [431.58, 31.98],
         [485.52, 36.43],
         [539.47, 39.97],
         [593.42, 42.32],
@@ -2819,7 +2859,7 @@
         [269.73, 323.3],
         [323.68, 468.6],
         [377.63, 615.4],
-        [431.57, 762.2],
+        [431.58, 762.2],
         [485.52, 910.4],
         [539.47, 1062.9],
         [593.42, 1223.1],
@@ -3398,21 +3438,5 @@
     "input": "third-belt-right-pull",
     "output": "third-belt-right-reel-spool-turn",
     "like": "third-belt-left-spool-by-pull"
-  },
-  {
-    "id": "egr-valve-screw",
-    "type": "linear",
-    "why": "The rotor turns on the stem’s thread, and pushes the exhaust gas valve open",
-    "input": "egr-valve-rotor-turn",
-    "output": "egr-valve-plunger-lift",
-    "ratio": {"value": 0.0138889, "source": "reasoning", "basis": "estimated", "why": "5 mm for one turn, both estimated"}
-  },
-  {
-    "id": "headlamp-level-rod-to-tilt",
-    "type": "linear",
-    "input": "headlamp-level-rod-slide",
-    "output": "headlamp-tilt",
-    "ratio": {"value": -0.5257, "unit": "deg/mm", "source": "reasoning", "basis": "estimated", "why": "The ball sits 109 mm below the two joints"},
-    "why": "The motor's rod pulls the carrier's lower end back, and the lens looks further down"
   }
 ]

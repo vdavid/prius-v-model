@@ -2,17 +2,17 @@
 	"date": "2026-12-31",
 	"named": 1761,
 	"placed": {
-		"reason": 635,
-		"unwritten": 441,
-		"guessed": 136,
-		"room": 254,
-		"shared": 128
+		"reason": 691,
+		"unwritten": 439,
+		"guessed": 134,
+		"room": 232,
+		"shared": 112
 	},
 	"systems": [
 		{
 			"id": "interior",
 			"named": 379,
-			"modeled": 331
+			"modeled": 344
 		},
 		{
 			"id": "doors",
@@ -67,7 +67,7 @@
 		{
 			"id": "lights",
 			"named": 48,
-			"modeled": 47
+			"modeled": 48
 		},
 		{
 			"id": "hybrid-battery",

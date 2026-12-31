@@ -1,6 +1,6 @@
 # Where the model is glossed over
 
-A list to pick from, and no plan. **Nothing on it gets fixed unless the owner picks it.** Agents: don't start an entry on your own, also when you work right beside it. When a picked one is done, delete its line, and correct the counts on top.
+A list to pick from, and no plan. **Nothing on it gets fixed unless the owner picks it.** Agents: don't start an entry on your own, also when you work right beside it. When a picked one is done, delete its line, and correct the counts on top (`node cmd/count-gaps.mjs`).
 
 **This page or [redo.md](redo.md)?** redo.md is written by a script and ranks parts by how much one sees of them and how plain they look. It can't tell whether a shape is right. This page is written by hand, from Toyota's drawings beside our parts: what's missing inside, what's one lump, what nothing holds, and what has another shape than the real one. So a hidden part can be high here and absent there. For "make it look better" take redo.md, for "make it true" this page.
 
@@ -8,10 +8,10 @@ State: 2026-12-31, after commit d8bbb89.
 
 ## In short
 
-- **The machine is mostly real, and the things around it are mostly not.** Engine, transaxle, brakes, suspension, belts, and the hybrid battery come apart into the pieces that the drawings show. The weak spots are the seats' frames, the backs of the lamps, everything behind the bumpers, the boot's trim, and small body parts.
+- **The machine is mostly real, and the things around it are mostly not.** Engine, transaxle, brakes, suspension, belts, and the hybrid battery come apart into the pieces that the drawings show. The weak spots are the rear seats' frames, the backs of the lamps, everything behind the bumpers, the boot's trim, and small body parts.
 - **The mirrors weren't the only case of a light in the wrong place.** The tail lamps' bulbs sit beside the lamp, about 8 cm from the fields that they should light, and the headlamp's leveling motor hangs free below it.
 - **Compared**: 1,288 of our 1,679 parts with a shape are named on 191 of the 205 drawings on disk, and were looked at beside them, small. Some 190 of them were then looked at bigger or measured. The other 14 drawings are tables, plugs, or name nothing that we have as a part.
-- **On this list**: 98 entries. 20 lack pieces, 10 are lumps where the real thing is an assembly, 18 are held by nothing or run through a neighbor, and 50 have a shape that has little to do with the drawing. 54 of them show without taking anything apart. 14 break something that works. By effort: 58 small, 34 medium, 6 large.
+- **On this list**: 85 entries. 16 lack pieces, 8 are lumps where the real thing is an assembly, 14 are held by nothing or run through a neighbor, and 47 have a shape that has little to do with the drawing. 46 of them show without taking anything apart. 11 break something that works. By effort: 50 small, 30 medium, 5 large.
 - **Counted by program for the whole car**: 167 of the catalog's 1,761 names for this car aren't in the model (9 need no shape). 128 more only share another part's shape. 262 have a shape that stands where there was room.
 - 29 parts or small groups touch nothing at all, not counting the mirrors. 18 pairs run through each other without an explanation, 9 of them at the fuse box.
 
@@ -24,7 +24,6 @@ By how visible it is, whether it's wrong or only plain, and whether something el
 3. **Fuse box: its eleven relays are plain blocks in one piece.** The hood's cable and a fender guard no longer run through it.
 4. **Wheel liners.** Two smooth arches, in view behind every wheel. The real ones are deep, ribbed shells with some 20 clips, and they close the way for water into the bay.
 5. **Behind the front bumper: what leads the air.** The tray behind the grille is a flat loop, the corner ducts are strips that touch nothing, and the walls beside the radiators are flat. Every bracket around them is a stand-in, too. The way of the air to the radiators is a story that the real shapes tell and ours don't.
-6. **Front seats: rails and a back frame, and nothing under the cushion.** The real seat pan with its lifting gear is missing, and the cushion is one solid block that weighs 2 kg too much. The seats are among the biggest things that one sees in the cabin.
 7. **Middle seats: two flat blades where closed side covers belong.** One looks right at them when a rear door opens, and 17 names share that one shape.
 8. **Carpet and the pads under it.** One bent sheet over two plain slabs. The real carpet is pressed into the footwells and over the tunnel, and seven different pads lie under it.
 9. **Boot side trim.** Folded planes instead of a molded wall with pockets, lids, and the belt's way out. It's what one sees with the tailgate open.
@@ -118,9 +117,7 @@ By how visible it is, whether it's wrong or only plain, and whether something el
 
 ## Seats and belts
 
-- **front-seat** · missing · two rails, and no seat pan, no lifting gear beyond its arms, and no slide lock. Six brackets and shields (71873A to 71876G) are missing, too. Seen: cabin, below the cushion. Breaks: raising the seat moves a cushion that has no frame. From: 717850F, 717852F. Effort: large
-- **front-seat-cushion** · lump · cover, foam, and heater are one solid. Seen: apart. Breaks: about 2 kg too heavy on each front seat. From: 717850F, by-number/71071-47400. Effort: medium
-- **front-seat-back-frame** · shape · a ladder of tube and wires. The real one is a pressed shell with a lumbar motor. Seen: apart. From: 717850F. Effort: medium
+- **front-seat-rails** · loose · the feet stand on the carpet's level, 65 mm in front of the body's front cross member and 170 behind the rear one, and the body has no brackets for them. Neither place has a source. Seen: apart. From: 717850F. Effort: medium
 - **middle-seat-hinge-cover** · shape · two flat blades per seat, for 17 names. The drawing has closed shields on both sides, with inner covers and caps. Seen: cabin. From: 717842D, cabin/lhd-13, seats/uk-15. Effort: medium
 - **middle-seat** · missing · bent strips as feet under an upholstered block: no frame, no pan, no locks. 20 names share this one shape. Seen: cabin, partly. From: 717842D, 717843D, 717844D. Effort: large
 - **middle-seat-back**, **third-seat-back** · lump · cover, foam, frame, and back board in one. 21 names in two shapes. Seen: cabin, the board from behind. From: 717842D, 717838G. Effort: large

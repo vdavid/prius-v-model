@@ -111,6 +111,12 @@ def inside(tree, p):
     return votes >= 2
 
 
+class Deep(float):
+    """A depth in mm, and where it is: [left, up, front] of the assembly's own file."""
+
+    at = ''
+
+
 def depth(a, b):
     """In mm. Only corners of triangles that cross count, so a small part wholly inside another isn't seen."""
     hits = a.tree.overlap(b.tree)
@@ -119,7 +125,8 @@ def depth(a, b):
         for p in {v: one.points[v] for i in ids for v in one.faces[i]}.values():
             far = other.tree.find_nearest(p)[3] * 1000
             if far > max(worst, least * 0.5) and inside(other.tree, p):
-                worst = far
+                worst = Deep(far)
+                worst.at = f'[{p.x * 1000:.0f}, {p.z * 1000:.0f}, {-p.y * 1000:.0f}]'
     return worst
 
 
@@ -183,7 +190,7 @@ def pairs(some, solids):
 base = pairs(None, still)
 print('At rest:')
 for (a, b), d in sorted(base.items(), key=lambda one: -one[1]):
-    print(f'  {d:5.1f} mm  {a} / {b}')
+    print(f'  {d:5.1f} mm  {a} / {b} at {d.at}')
 
 
 def below(thing):
@@ -253,5 +260,5 @@ for (title, joint, by), moved in zip(todo, poses([{joint: by} for _, joint, by i
     worse = tried(moved)
     print(f'{title} at {by:g}: ' + ('fine' if not worse else ''))
     for (a, b), d in sorted(worse.items(), key=lambda one: -one[1]):
-        print(f'  {d:5.1f} mm  {a} / {b}, at rest {base.get((a, b), 0):.1f}')
+        print(f'  {d:5.1f} mm  {a} / {b}, at rest {base.get((a, b), 0):.1f}, at {d.at}')
 sys.stdout.flush()

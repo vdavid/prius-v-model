@@ -32,6 +32,7 @@
 		"tape-black": { "density": 2.5, "wall": 0.3 },
 		"tape-cloth": { "density": 0.9, "wall": 0.5 },
 		"foam": { "density": 0.05, "wall": 8 },
+		"foam-seat": { "density": 0.055, "wall": 20, "why": "Molded seat foam is 45 to 65 kg a cubic meter in ordinary cars" },
 		"paper-filter": { "density": 0.12, "wall": 1 },
 		"rubber": { "density": 1.2, "wall": 3 },
 		"rubber-tire": { "density": 1.15, "wall": 9, "most": 14 },
@@ -76,6 +77,7 @@
 		{ "match": "generator-stator", "by": { "plastic-gray": { "density": 2.4 } }, "why": "A compound full of aluminum oxide, which has 3.95 g/cm³: about half of it" },
 		{ "match": "headlining", "density": 0.22, "most": 8, "why": "Not the soft foam it's drawn with: stiff foam between mats of glass fiber, with cloth on it. Such linings have about 1.1 kg a square meter" },
 		{ "match": [ "deck-board", "deck-side-board-*" ], "density": 0.35, "most": 20, "why": "Carpet on a stiff board, wood fiber or plastic with hollows. It carries 100 kg and more, which carpet alone can't. Its density is by such boards, ± 40%" },
+		{ "match": [ "front-seat-left-cushion", "front-seat-right-cushion", "front-seat-left-back", "front-seat-right-back", "middle-seat-left-cushion", "middle-seat-right-cushion", "middle-seat-center-cushion", "middle-seat-left-back", "middle-seat-right-back", "middle-seat-center-back" ], "by": { "leather-black": { "density": 0.28, "most": 6 } }, "why": "Only the sewn cover: synthetic leather of about 0.8 kg a square meter on 3 mm of soft foam" },
 		{ "match": "brake-tank-cap", "material": "plastic-black" }
 	],
 	"published": [

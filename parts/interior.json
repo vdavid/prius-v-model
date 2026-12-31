@@ -2080,6 +2080,19 @@
           "missing": ["Where the feet are bolted down: frame/points.json has no source for it"]
         },
         {
+          "id": "front-seat-peg",
+          "name": "Peg that finds a front seat’s place in the floor",
+          "kind": "clips-and-clamps",
+          "parent": "front-seat-rails",
+          "quantity": {"value": 4, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["71848A", "71849"],
+          "nodes": ["front-seat-left-peg-1", "front-seat-left-peg-2", "front-seat-right-peg-1", "front-seat-right-peg-2"],
+          "place": {"basis": "drawing", "why": "The drawing leads it into the rail’s front foot, beside the bolt"},
+          "accuracy": "rough",
+          "missing": ["Its length: the floor below has no hole for it"]
+        },
+        {
           "id": "front-seat-bolt",
           "name": "Bolt that holds a front seat to the floor",
           "kind": "fasteners",
@@ -2104,12 +2117,11 @@
         },
         {
           "id": "front-seat",
-          "name": "Front seat, on its slides",
-          "kind": "soft-trim",
+          "name": "Front seat, on its upper rails",
+          "kind": "body-structure",
           "parent": "front-seats",
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "catalog_groups": ["71610S", "71620S"],
           "facts": {
             "drive": {
               "value": "electric for the driver, by hand for the passenger",
@@ -2195,12 +2207,12 @@
         },
         {
           "id": "front-seat-cushion",
-          "name": "Front seat cushion, with its pan and side cover",
+          "name": "Sewn cover of a front seat cushion",
           "kind": "soft-trim",
           "parent": "front-seat",
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "catalog_groups": ["71071S", "71072S", "71511S", "71512S", "71811D", "71812D"],
+          "catalog_groups": ["71071S", "71072S"],
           "sizes": {
             "width": {"value": 520, "unit": "mm", "source": "toyota-de-prius-plus-rescue seat-photos", "basis": "estimated", "why": "The top view of the rescue sheet, ± 15"}
           },
@@ -2226,16 +2238,143 @@
               "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
               "limits": {"min": -48.05, "max": 0, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "It stays level while the arms turn: a parallelogram"}
             }
-          ]
+          ],
+          "removal": {
+            "after": ["front-seat-back", "front-seat-side-shield", "front-seat-inner-shield"],
+            "out": [0, 0.35, 0.05],
+            "how": "Unhook its hem from the frame all around, and lift it off together with the foam. Rings of wire hold it in the foam's grooves.",
+            "source": "catalog-drawings"
+          }
+        },
+        {
+          "id": "front-seat-cushion-foam",
+          "name": "Foam of a front seat cushion",
+          "kind": "soft-trim",
+          "parent": "front-seat-cushion",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["71511S", "71512S"],
+          "nodes": ["front-seat-left-cushion-foam", "front-seat-right-cushion-foam"],
+          "place": {"basis": "neighbor", "to": "front-seat-cushion"},
+          "accuracy": "rough",
+          "missing": ["Its hollow from below: it follows our frame, and no photo shows it"],
+          "removal": {"after": ["front-seat-cushion"], "out": [0, 0.22, 0.05], "how": "It lies loose on pan and springs once the cover is off.", "source": "reasoning"}
+        },
+        {
+          "id": "front-seat-cushion-heater",
+          "name": "Heater mat of a front seat cushion",
+          "kind": "soft-trim",
+          "parent": "front-seat-cushion",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "The drawing has one below each cover, for cars with seat heating"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["front-seat-left-cushion-heater", "front-seat-right-cushion-heater"],
+          "place": {"basis": "neighbor", "to": "front-seat-cushion"},
+          "accuracy": "rough",
+          "missing": ["How its wire runs, and where its plug is"]
+        },
+        {
+          "id": "front-seat-frame",
+          "name": "Steel frame of a front seat cushion, with its pan",
+          "kind": "body-structure",
+          "parent": "front-seat-cushion",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["71610S", "71620S"],
+          "nodes": ["front-seat-left-frame", "front-seat-right-frame"],
+          "place": {
+            "basis": "drawing",
+            "why": "Drawings 717850F and 717849D: two side plates, a pan across the front, and the tube at the rear. Between our cushion and rails, whose places are good to 45 mm"
+          },
+          "accuracy": "rough",
+          "missing": ["All sizes: by eye, off the drawing, and within what cushion and rails leave"],
+          "removal": {"after": ["front-seat-cushion-foam"], "out": [0, 0.1, 0.05], "source": "reasoning"}
+        },
+        {
+          "id": "front-seat-springs",
+          "name": "Springs below a front seat’s foam",
+          "kind": "springs",
+          "parent": "front-seat-frame",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One set in each cushion"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["front-seat-left-springs", "front-seat-right-springs"],
+          "place": {"basis": "neighbor", "to": "front-seat-frame"},
+          "accuracy": "rough",
+          "missing": ["Their bends: the drawing shows rows of square hooks, ours are four snakes and two cross wires"]
+        },
+        {
+          "id": "front-seat-side-shield",
+          "name": "Front seat’s outer side cover",
+          "kind": "covers-and-trims",
+          "parent": "front-seat-cushion",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["71811D", "71812D"],
+          "nodes": ["front-seat-left-side-shield", "front-seat-right-side-shield"],
+          "place": {"basis": "neighbor", "to": "front-seat-cushion"},
+          "accuracy": "rough",
+          "missing": ["The hollow for the switches and the lever is simpler than on the drawing"],
+          "removal": {"out": [0.12, 0, 0], "how": "One screw behind the lever, then pull the clips out from the front to the rear.", "source": "catalog-drawings"}
+        },
+        {
+          "id": "front-seat-hinge-cover",
+          "name": "Half ring beside a front seat’s hinge",
+          "kind": "covers-and-trims",
+          "parent": "front-seat-cushion",
+          "quantity": {"value": 4, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["71875A", "71876", "71875G", "71876G"],
+          "nodes": ["front-seat-left-hinge-cover-1", "front-seat-left-hinge-cover-2", "front-seat-right-hinge-cover-1", "front-seat-right-hinge-cover-2"],
+          "place": {"basis": "drawing", "why": "Drawings 717850F and 717852F lead it onto the hinge"},
+          "accuracy": "rough",
+          "missing": ["Its width, by eye"]
+        },
+        {
+          "id": "front-seat-edge-protector",
+          "name": "Guard on the rear end of a front seat’s frame",
+          "kind": "covers-and-trims",
+          "parent": "front-seat-frame",
+          "quantity": {"value": 4, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["71537C", "71537D", "71537E", "71537F"],
+          "nodes": ["front-seat-left-edge-protector-1", "front-seat-left-edge-protector-2", "front-seat-right-edge-protector-1", "front-seat-right-edge-protector-2"],
+          "place": {"basis": "drawing", "why": "Drawings 717850F and 717852F lead it to the frame’s rear corner"},
+          "accuracy": "rough",
+          "missing": ["Its shape is simpler: the real one has a clamp and a longer horn"]
+        },
+        {
+          "id": "front-seat-lower-shield",
+          "name": "Strip below the driver’s seat frame, with a hook for wires",
+          "kind": "covers-and-trims",
+          "parent": "front-seat-frame",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["71873A", "71874A"],
+          "nodes": ["front-seat-left-lower-shield-1", "front-seat-left-lower-shield-2"],
+          "place": {"basis": "drawing", "why": "Drawing 717852F leads it to the frame’s lower edge. The catalog has none for the passenger’s seat here"},
+          "accuracy": "rough",
+          "missing": ["Its shape is simpler than on the drawing"]
+        },
+        {
+          "id": "front-seat-bracket",
+          "name": "Holder below the driver’s seat pan",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "front-seat-frame",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["71122"],
+          "nodes": ["front-seat-left-bracket"],
+          "place": {"basis": "drawing", "why": "Drawing 717852F leads it to the pan’s front from below"},
+          "accuracy": "rough",
+          "missing": ["What it holds. Toyota doesn’t say"]
         },
         {
           "id": "front-seat-back",
-          "name": "Front seatback",
+          "name": "Sewn cover of a front backrest",
           "kind": "soft-trim",
           "parent": "front-seat-cushion",
           "quantity": {"value": 2, "source": "catalog-drawings", "why": "Drawn so in the catalog, and one position on each side"},
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "catalog_groups": ["71073S", "71074S", "71551S", "71552S", "71630S", "71640S"],
+          "catalog_groups": ["71073S", "71074S"],
           "sizes": {
             "width": {"value": 516, "unit": "mm", "source": "toyota-de-prius-plus-rescue seat-photos", "basis": "estimated", "why": "The top view of the rescue sheet, ± 15"}
           },
@@ -2282,6 +2421,62 @@
             }
           ],
           "removal": {"after": ["front-headrest"], "out": [0, 0.4, -0.1], "how": "Four bolts at the hinges, below the covers.", "source": "catalog-drawings"}
+        },
+        {
+          "id": "front-seat-back-foam",
+          "name": "Foam of a front backrest",
+          "kind": "soft-trim",
+          "parent": "front-seat-back",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["71551S", "71552S"],
+          "nodes": ["front-seat-left-back-foam", "front-seat-right-back-foam"],
+          "place": {"basis": "neighbor", "to": "front-seat-back"},
+          "accuracy": "rough",
+          "missing": ["Its hollow from behind follows our frame and airbag"],
+          "removal": {
+            "after": ["front-seat-back"],
+            "out": [0, 0.15, 0.25],
+            "how": "Unzip the cover below, pull it up over the foam, and take the foam off the frame.",
+            "source": "catalog-drawings reasoning"
+          }
+        },
+        {
+          "id": "front-seat-back-springs",
+          "name": "Mat and wires that a front back leans on",
+          "kind": "springs",
+          "parent": "front-seat-back-frame",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "One in each backrest, drawn in its frame"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["front-seat-left-back-springs", "front-seat-right-back-springs"],
+          "place": {"basis": "drawing", "why": "Drawings 717850F and 717849D: hung from the top sheet by wires, and to both sides"},
+          "accuracy": "rough",
+          "missing": ["Its outline, by eye"]
+        },
+        {
+          "id": "front-seat-back-clip",
+          "name": "Guard on the edge of a front back’s frame",
+          "kind": "clips-and-clamps",
+          "parent": "front-seat-back-frame",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
+          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
+          "catalog_groups": ["71587", "71587B"],
+          "nodes": ["front-seat-left-back-clip", "front-seat-right-back-clip"],
+          "place": {"basis": "drawing", "why": "Drawing 717850F leads it to the frame’s side below the middle"},
+          "accuracy": "rough",
+          "missing": ["Which side it’s on"]
+        },
+        {
+          "id": "front-seat-back-heater",
+          "name": "Heater mat of a front backrest",
+          "kind": "soft-trim",
+          "parent": "front-seat-back",
+          "quantity": {"value": 2, "source": "catalog-drawings", "why": "The drawing has one below each cover, for cars with seat heating"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["front-seat-left-back-heater", "front-seat-right-back-heater"],
+          "place": {"basis": "neighbor", "to": "front-seat-back"},
+          "accuracy": "rough",
+          "missing": ["How its wire runs, and where its plug is"]
         },
         {
           "id": "front-headrest",
@@ -2393,6 +2588,163 @@
           ]
         },
         {
+          "id": "front-seat-slide-lock",
+          "name": "Toothed plate that locks the passenger’s seat on its rails",
+          "kind": "mechanisms",
+          "parent": "front-seat",
+          "quantity": {"value": 2, "source": "reasoning", "why": "One on each rail: by how such a slide works. The drawing shows only their lever, the bar"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["front-seat-slide-lock-1", "front-seat-slide-lock-2"],
+          "place": {"basis": "room", "why": "Beside the rails, where the bar ends"},
+          "accuracy": "rough",
+          "missing": ["Its shape and its teeth: standard for seats, not seen here"],
+          "motion": [
+            {
+              "id": "front-seat-slide-lock-1-turn",
+              "joint": "turn",
+              "node": "front-seat-slide-lock-1",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -14, "max": 0, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "As far as its teeth need to leave the slots"}
+            },
+            {
+              "id": "front-seat-slide-lock-2-turn",
+              "joint": "turn",
+              "node": "front-seat-slide-lock-2",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -14, "max": 0, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "As far as its teeth need to leave the slots"}
+            }
+          ]
+        },
+        {
+          "id": "front-seat-slide-lock-bearing",
+          "name": "Bearings of the passenger’s slide locks",
+          "kind": "brackets-and-pressed-sheets",
+          "parent": "front-seat",
+          "quantity": {"value": 2, "source": "reasoning", "why": "One on each rail: by how such a slide works. The drawing shows only their lever, the bar"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["front-seat-slide-lock-bearing-1", "front-seat-slide-lock-bearing-2"],
+          "place": {"basis": "neighbor", "to": "front-seat-slide-lock"},
+          "accuracy": "rough",
+          "missing": ["Guessed with the lock"]
+        },
+        {
+          "id": "front-seat-slide-motor",
+          "name": "Motor that slides the driver’s seat, with both worm boxes",
+          "kind": "sealed-units",
+          "parent": "front-seat",
+          "quantity": {
+            "value": 1,
+            "source": "toyotaepc reasoning",
+            "why": "The switch has knobs for slide, height, and back, and each needs a motor. The catalog sells them only with the frame"
+          },
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["front-seat-slide-motor"],
+          "place": {"basis": "room", "why": "Between the rails"},
+          "accuracy": "rough",
+          "missing": ["Its place and size: such motors sit across between the rails"]
+        },
+        {
+          "id": "front-seat-slide-screw",
+          "name": "Screws that the driver’s seat slides along",
+          "kind": "mechanisms",
+          "parent": "front-seat-rails",
+          "quantity": {
+            "value": 1,
+            "source": "toyotaepc reasoning",
+            "why": "The switch has knobs for slide, height, and back, and each needs a motor. The catalog sells them only with the frame"
+          },
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["front-seat-slide-screw"],
+          "place": {"basis": "room", "why": "In the lower rails"},
+          "accuracy": "rough",
+          "missing": ["Its thread and thickness"]
+        },
+        {
+          "id": "front-seat-lift-motor",
+          "name": "Motor that lifts the driver’s seat",
+          "kind": "sealed-units",
+          "parent": "front-seat-frame",
+          "quantity": {
+            "value": 1,
+            "source": "toyotaepc reasoning",
+            "why": "The switch has knobs for slide, height, and back, and each needs a motor. The catalog sells them only with the frame"
+          },
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["front-seat-lift-motor"],
+          "place": {"basis": "room", "why": "Below the frame, beside the rear tube"},
+          "accuracy": "rough",
+          "missing": ["Its place and size"]
+        },
+        {
+          "id": "front-seat-lift-sector",
+          "name": "Toothed sector that turns the driver’s seat’s rear tube",
+          "kind": "mechanisms",
+          "parent": "front-seat-height-arms",
+          "quantity": {
+            "value": 1,
+            "source": "toyotaepc reasoning",
+            "why": "The switch has knobs for slide, height, and back, and each needs a motor. The catalog sells them only with the frame"
+          },
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["front-seat-lift-sector"],
+          "place": {"basis": "room", "why": "On the rear tube"},
+          "accuracy": "rough",
+          "missing": ["Its teeth: 60 on the full circle, by what fits"]
+        },
+        {
+          "id": "front-seat-lift-pinion",
+          "name": "Pinion of the driver’s seat lift",
+          "kind": "mechanisms",
+          "parent": "front-seat-lift-motor",
+          "quantity": {
+            "value": 1,
+            "source": "toyotaepc reasoning",
+            "why": "The switch has knobs for slide, height, and back, and each needs a motor. The catalog sells them only with the frame"
+          },
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["front-seat-lift-pinion"],
+          "place": {"basis": "neighbor", "to": "front-seat-lift-motor"},
+          "accuracy": "rough",
+          "missing": ["Its teeth: 12, by what fits"],
+          "motion": [
+            {
+              "id": "front-seat-lift-pinion-turn",
+              "joint": "turn",
+              "node": "front-seat-lift-pinion",
+              "axis": {"value": [1, 0, 0], "source": "catalog-drawings", "basis": "estimated", "why": "By how it is built"},
+              "limits": {"min": -240.25, "max": 0, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "60 teeth on the sector to 12 on the pinion"}
+            }
+          ]
+        },
+        {
+          "id": "front-seat-recline-motor",
+          "name": "Motor that leans the driver’s backrest",
+          "kind": "sealed-units",
+          "parent": "front-seat-back-frame",
+          "quantity": {
+            "value": 1,
+            "source": "toyotaepc reasoning",
+            "why": "The switch has knobs for slide, height, and back, and each needs a motor. The catalog sells them only with the frame"
+          },
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["front-seat-recline-motor"],
+          "place": {"basis": "room", "why": "Beside the rod between both hinges"},
+          "accuracy": "rough",
+          "missing": ["Its place and size"]
+        },
+        {
+          "id": "front-seat-lumbar-motor",
+          "name": "Motor that bows the driver’s backrest",
+          "kind": "sealed-units",
+          "parent": "front-seat-back-frame",
+          "quantity": {"value": 1, "source": "catalog-drawings", "why": "Drawn low on the mat, for the driver’s seat"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["front-seat-lumbar-motor"],
+          "place": {"basis": "drawing", "why": "Drawing 717852F has it low beside the mat"},
+          "accuracy": "rough",
+          "missing": ["Its size, and how its cable pulls: by eye"]
+        },
+        {
           "id": "front-seat-back-frame",
           "name": "Steel frame inside a front backrest",
           "kind": "body-structure",
@@ -2403,7 +2755,43 @@
           "nodes": ["front-seat-left-back-frame", "front-seat-right-back-frame"],
           "place": {"basis": "neighbor", "to": "front-seat-back"},
           "accuracy": "rough",
-          "missing": ["Drawn from the catalog’s drawing: two side plates, a bent tube, and wires. The motor and its brackets aren’t"]
+          "missing": ["Its outlines are by eye, off the drawing"],
+          "removal": {"after": ["front-seat-back-foam", "front-seat-hinge-bolt"], "out": [0, 0.2, -0.2], "source": "catalog-drawings"}
+        },
+        {
+          "id": "front-seat-recliner",
+          "name": "Hinge of a front backrest, with its gear and bracket",
+          "kind": "mechanisms",
+          "parent": "front-seat-cushion",
+          "quantity": {"value": 4, "source": "catalog-drawings", "why": "One on each side, on both seats: drawn at the lower ends of the back’s frame"},
+          "applies": {"value": "yes", "source": "reasoning", "why": "Part of an assembly that this car has. The catalog has no number of its own for it"},
+          "nodes": ["front-seat-left-recliner-1", "front-seat-left-recliner-2", "front-seat-right-recliner-1", "front-seat-right-recliner-2"],
+          "place": {"basis": "drawing", "why": "Drawing 717850F: at the lower ends of the back’s frame, bolted to the cushion’s"},
+          "accuracy": "rough",
+          "missing": ["Its inside: a sealed disc, drawn closed"]
+        },
+        {
+          "id": "front-seat-hinge-bolt",
+          "name": "Bolt between a front backrest’s hinge and the cushion’s frame",
+          "kind": "fasteners",
+          "parent": "front-seat-recliner",
+          "quantity": {"value": 8, "source": "catalog-drawings", "why": "The drawing says two on each side"},
+          "applies": {"value": "yes", "source": "catalog-drawings", "why": "Drawn on the figures for this car"},
+          "fastener": {"thread": "M10x1.25", "source": "catalog reasoning", "why": "90119-10601: the diameter follows from the number. Pitch, length, and head are guesses"},
+          "nodes": [
+            "front-seat-left-hinge-bolt-1-1",
+            "front-seat-left-hinge-bolt-1-2",
+            "front-seat-left-hinge-bolt-2-1",
+            "front-seat-left-hinge-bolt-2-2",
+            "front-seat-right-hinge-bolt-1-1",
+            "front-seat-right-hinge-bolt-1-2",
+            "front-seat-right-hinge-bolt-2-1",
+            "front-seat-right-hinge-bolt-2-2"
+          ],
+          "place": {"basis": "neighbor", "to": "front-seat-recliner"},
+          "accuracy": "rough",
+          "missing": ["Its length and head"],
+          "removal": {"out": [0.08, 0, 0], "source": "catalog-drawings"}
         },
         {
           "id": "front-seat-airbag",
@@ -2455,19 +2843,6 @@
           "place": {"basis": "neighbor", "to": "front-seat-cushion"},
           "accuracy": "rough",
           "missing": ["The driver’s seat has a longer strip of its own (71868A)"]
-        },
-        {
-          "id": "front-seat-hinge-cap",
-          "name": "Cap over a front seat’s hinge",
-          "kind": "covers-and-trims",
-          "parent": "front-seat-cushion",
-          "quantity": {"value": 2, "source": "catalog-drawings", "why": "Counted in the catalog’s drawing"},
-          "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
-          "catalog_groups": ["71848A", "71849"],
-          "nodes": ["front-seat-left-hinge-cap", "front-seat-right-hinge-cap"],
-          "place": {"basis": "neighbor", "to": "front-seat-cushion"},
-          "accuracy": "rough",
-          "missing": ["Its shape: no grade beside a photo yet", "Its sizes: none is written down"]
         },
         {
           "id": "front-seat-track-cover",

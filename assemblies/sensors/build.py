@@ -333,16 +333,6 @@ def mirror_switch():
     return D.has(g, 'molding', 'clips', 'letters', 'bosses')
 
 
-def seat_knob(at, long, wide, lean):
-    """A knob of the driver's seat switch: a soft bar on two pins."""
-    g = Geo()
-    here = facing(at, 'left', lean)
-    E.bay_stack(g, 'plastic-trim-gray', here, [(0, -long / 2, long / 2, -wide / 2, wide / 2, wide * 0.45), (4, -long / 2, long / 2, -wide / 2, wide / 2, wide * 0.45), (7, -long / 2 + 2, long / 2 - 2, -wide / 2 + 2, wide / 2 - 2, wide * 0.35)])
-    for k in range(-2, 3):
-        D.rib(g, 'plastic-trim-gray', shifted(here, k * 3), (0, -wide * 0.22), (0, wide * 0.22), 0.6, 1, 6.9, 0.2)
-    return D.has(g, 'molding', 'bosses', 'ribs')
-
-
 def tire_switch():
     """The button that tells the car its tires have the right pressure now."""
     g = Geo()
@@ -458,8 +448,6 @@ def build():
         twice('front-door-switch', root, (772, 868, -121), door_switch((772, 868, -121), (0.1, 0, 1)), out=[0, 0, 0.06])  # On the pillar's face, above what David's photo shows of it
         twice('rear-door-switch', root, (771, 543, -1044), door_switch((768, 543, -1044), (0.9, 0, 0.44)), out=[0.06, 0, 0.02])
         part('mirror-switch', on['front-door-left'], (678, 811, 585), mirror_switch(), out=[0, 0.05, 0])
-        part('seat-knob-slide', root, (672, 538, 192), seat_knob((669, 530, 192), 56, 13, 0), out=[0.04, 0, 0])
-        part('seat-knob-back', root, (672, 552, 140), seat_knob((669, 552, 143), 40, 12, 80), out=[0.04, 0, 0])
         part('tire-pressure-switch', root, (623, 805, 690), tire_switch(), out=[0, 0, -0.08])
         part('stop-switch-sleeve', root, (356, 820, 1030), stop_adjuster(), out=[0, 0.03, -0.06])
         part('meter-frame', root, METER.translation, meter_frame(), out=[0, 0, -0.06])

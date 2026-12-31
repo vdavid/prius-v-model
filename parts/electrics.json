@@ -678,10 +678,10 @@
           "applies": {"value": "yes", "source": "catalog", "why": "The catalog fits it to this version, for the time this car was built"},
           "part_number": {"value": "82192-47050", "source": "catalog"},
           "catalog_groups": ["82192"],
-          "place": {"basis": "guess"},
+          "place": {"basis": "neighbor", "to": "front-seat-cushion", "why": "It hangs below the springs and ends at the seat’s motors, switch, and buckle"},
           "accuracy": "rough",
-          "nodes": ["seat-wire-front"],
-          "missing": ["Its way: a guess, from the floor to the seat’s switch and buckle"]
+          "nodes": ["seat-wire-front", "seat-wire-front-lead", "seat-wire-front-plug"],
+          "missing": ["Its way between its ends is a guess"]
         },
         {
           "id": "roof-wire",

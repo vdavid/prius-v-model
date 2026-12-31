@@ -105,6 +105,11 @@
 			"color": [0.035, 0.035, 0.037], "metalness": 0, "roughness": 0.95,
 			"sure": { "color": "guessed", "surface": "guessed" }, "source": "no source yet"
 		},
+		"foam-seat": {
+			"for": "molded foam of seats: cream when new, yellow with age",
+			"color": [0.76, 0.66, 0.42], "metalness": 0, "roughness": 0.95,
+			"sure": { "color": "photos", "surface": "guessed" }, "source": "seats/gen2-lumbar02.jpg, a second Prius' front seat opened"
+		},
 		"paper-filter": {
 			"for": "the folded paper of filters",
 			"color": [0.72, 0.66, 0.5], "metalness": 0, "roughness": 0.9,
