@@ -16,7 +16,7 @@ Poured in through its filler, 1.9 l of its room keep air, since they have no way
 
 ## Hybrid coolant
 
-17 of 17 steps of its way are open. Its closed rooms hold 2.9 l, and 2.7 l with the tank filled to its mark. Published: 2.7 l (Toyota's American manual). Cubes of 2.5 mm, and 40 joints looked at with 0.5 mm.
+17 of 17 steps of its way are open. Its closed rooms hold 2.9 l, and 2.6 l with the tank filled to its mark. Published: 2.7 l (Toyota's American manual). Cubes of 2.5 mm, and 40 joints looked at with 0.5 mm.
 
 No leaks in the rooms that are closed.
 
@@ -38,13 +38,13 @@ Poured in through its filler, 2.1 l of its room keep air, since they have no way
 
 ## Transaxle fluid
 
-10 of 10 steps of its way are open. Its closed rooms hold 14.1 l. Published: 3.4 l (Toyota's American manual for the Prius v. It fills only the lower part of the room: the rest is air). Cubes of 2.5 mm, and 40 joints looked at with 0.5 mm.
+10 of 10 steps of its way are open. Its closed rooms hold 14.3 l. Published: 3.4 l (Toyota's American manual for the Prius v. It fills only the lower part of the room: the rest is air). Cubes of 2.5 mm, and 40 joints looked at with 0.5 mm.
 
 No leaks in the rooms that are closed.
 
-Poured in through its filler, 9.3 l of its room keep air, since they have no way up to it.
+Poured in through its filler, 9.6 l of its room keep air, since they have no way up to it.
 
-3.4 l stand 343 mm above the ground.
+3.4 l stand 344 mm above the ground.
 
 ## Fuel, from the filler to the injectors
 

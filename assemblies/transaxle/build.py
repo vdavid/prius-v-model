@@ -597,7 +597,7 @@ SIDE_BOLTS = [(272.5, 493), (334.5, 500), (395, 490), (270.5, 424), (307.5, 408)
 
 # Where the coolant runs in the castings, in the bay's millimeters: x, y, and z from and to. Nobody shows them open, so they're a guess that fits:
 # between the covers' bolts, as deep as the wall around the stators lets them, and with one way from the lower room up to the generator's.
-WATER = size([((136, 272, 246), (184, 356, 341)), ((129, 180, 182), (178, 197, 286)), ((146, 190, 250), (176, 274, 284)), ((298, 424, 290), (388, 484, 345)), ((346, 384, 290), (376, 430, 345))], 'guessed', 'see above')
+WATER = size([((136, 272, 246), (184, 356, 341)), ((129, 202, 182), (178, 219, 286)), ((146, 212, 250), (176, 274, 284)), ((298, 424, 290), (388, 484, 345)), ((346, 384, 290), (376, 430, 345))], 'guessed', 'see above')
 BULGE = size(10, 'guessed', 'how far the covers bulge over their rooms, for the water')
 
 
@@ -614,7 +614,7 @@ def pads():
     # Only as far to the front as the covers' faces.
     front, low, up_, side, upper = WATER
     walls = [(around(front)[0], [*around(front)[1][:2], 338]), (around(side)[0], [*around(side)[1][:2], 342]), (around(upper)[0], [*around(upper)[1][:2], 342]), (around(up_)[0], [*around(up_)[1][:2], up_[1][2] + 7])]
-    flanges = [((112, 266, 326), (212, 378, 338)), ((262, 398, 330), (406, 506, 342)), ((322, 362, 330), (406, 420, 342)), ((113, 182, 160), (199, 206, 304))]
+    flanges = [((112, 266, 326), (212, 378, 338)), ((262, 398, 330), (406, 506, 342)), ((322, 362, 330), (406, 420, 342)), ((113, LOWER['at'], 160), (199, LOWER['at'] + 24, 304))]
     eye = lambda x, y, z: Geo().put(solid(9, -24, -7.5, O, None, 20), Matrix(((0, 1, 0, y + BAY_UP - FACE[1]), (0, 0, 1, z + BAY_BACK - FACE[2]), (1, 0, 0, x - FACE[0]), (0, 0, 0, 1))))
     return [_own(*one) for one in (*walls, *flanges)] + [eye(*spot, 345) for spot in FRONT_BOLTS] + [eye(*spot, 349) for spot in SIDE_BOLTS]
 
@@ -672,6 +672,11 @@ def cover_lower():
     return g
 
 
+def rear_bolts():
+    """The rear cover's, as (up, front): seven that a photo shows, and the lower half of a circle."""
+    return [(up, front) for front, up in REAR_BOLTS] + [(x, y) for x, y in bolt_circle(12, 151, 0.13) if x < -20]
+
+
 def bolt_circle(many, r, start=0.0):
     return [(r * math.cos(2 * math.pi * k / many + start), r * math.sin(2 * math.pi * k / many + start)) for k in range(many)]
 
@@ -686,6 +691,12 @@ SEAM = [LONG_BOLTS[0], *LONG_BOLTS[1:], *SHORT_BOLTS[::-1]]
 # The cover between the bell and the generator: its outline and bolts off the same photo, its dome off Toyota's section.
 COVER_RIM = size([(-61, 163), (2, 169), (22, 168), (25, 150), (48, 137), (84, 118), (111, 92), (133, 67), (150, 44), (163, 21), (158, 5), (135, -29), (134, -64), (110, -97), (100, -111), (84, -114), (36, -137), (14, -146), (-26, -147), (-59, -135), (-113, -90), (-133, -30), (-148, -12), (-140, 14), (-135, 53), (-116, 107), (-95, 126), (-87, 149), (-79, 160)], 'measured', 'see above')
 COVER_BOLTS = size([(-78, 146), (-104, 102), (-124, 53), (-136, -12), (-108, -81), (-55, -125), (20, -135), (94, -100), (125, -57), (155, 20), (107, 82), (50, 126), (14, 160)], 'measured', 'see above')
+# The rear cover isn't round: it reaches over the room where the drive motor's cable ends, and its bolts sit in tabs. As (front, up), off the photo c-3 through
+# its fitted camera (2 px off), ± 4. The bolts on its lower half don't show, so they're on the circle: a guess.
+LOBE = size([(-60, 60), (-60, 126), (-67, 122), (-85, 119), (-94, 127), (-108, 139), (-118, 139), (-127, 131), (-137, 136), (-149, 131), (-157, 114), (-170, 105), (-181, 92), (-182, 60), (-185, 25), (-170, 16), (-146, 4), (-127, -16), (-100, -30), (-60, 0)], 'measured', 'the same way')
+LOBE_IN = [(-50, 60), (-50, 110), (-85, 104), (-125, 112), (-144, 111), (-158, 96), (-167, 80), (-170, 34), (-158, 29), (-140, 18), (-118, -2), (-98, -14), (-50, 0)]  # its room: inside of the bolts
+REAR_BOLTS = size([(100, 86), (32, 134), (-46, 134), (-93, 117), (-138, 124), (-170, 93), (134, 14)], 'measured', 'the same way')
+REAR_RIBS = [((75, 102), (40, 83)), ((40, 83), (-107, 46)), ((-107, 46), (-164, 38)), ((104, 65), (40, 83)), ((40, 83), (-48, 102)), ((50, 122), (40, 83)), ((40, 83), (29, 56)), ((105, 57), (35, 39)), ((-107, 46), (-92, -9)), ((-48, 100), (-31, 68))]
 # The right drive shaft's corner, as the engine's side sees it.
 CORNER = size([(-253, -8), (-257, -124), (-112, -124), (-140, 3)], 'measured', 'the same photo, 26 mm behind the engine\'s face')
 # The front mount's three lugs: how far to the left and up, and where their face is.
@@ -740,7 +751,9 @@ def case():
     tank = Geo()
     slab(tank, 'aluminum-cast', TANK, 96, Matrix.Translation((0, 0, 128)), (), 3)
     outside.append(tank)
-    outside += [solid(11, 322, COVER, (x, y), None, 20) for x, y in bolt_circle(12, 151, 0.13)]
+    outside += [solid(11, 322, COVER, (x, y), None, 20) for x, y in rear_bolts()]
+    # Up to the cable's flange, whose shoe sits flat on it, and all of it only behind the shoe.
+    outside.append(carve(Geo(), 'aluminum-cast', [prism(LOBE, 246, COVER)], [box(Geo(), 'aluminum-cast', -20, 140, -220, -L['motorCable']['rear'], 230, L['motorCable']['left'] + 46, 0)]))
     for k in range(9):
         a = math.radians(-100 + 25 * k)
         outside.append(Geo().put(box(Geo(), 'aluminum-cast', 128, 153, -2.5, 2.5, 60, 330, 1), Matrix.Rotation(a, 4, 'Z')))
@@ -789,6 +802,7 @@ def case():
     rooms.append(box(Geo(), 'aluminum-cast', c0['up'] - 47, c0['up'] + 45, -c0['rear'] + 11, -100, c0['left'] - 35, c0['left'] + 31, 4))
     # What the three plugs close, and the way into the pump's cover.
     rooms += [Geo().put(solid(8.8, 0, long, O, None, 24), toward(at_, way)) for at_, way, long in (((f.x - 2, f.y - 57, 22), (0, 0, 1), 50), ((f.x - 124, f.y + 6, 160), (1, 0, 0), 16), ((160, 34, 208), (1, 0, 0), 24))]
+    rooms.append(carve(Geo(), 'aluminum-cast', [prism(LOBE_IN, c0['left'] - 24, 350)], hub))
     rooms += water()
     # Holes for the bolts of the stators come with the ears' rooms.
     outside += ears(SEAT, 124, 134, EARS) + ears(245, 350, 141, 0.5)
@@ -796,9 +810,11 @@ def case():
     away = lambda z0, z1: box(Geo(), 'aluminum-cast', -420, 320, -420, 320, z0, z1, 0)
     front = cast(Geo(), 'aluminum-cast', outside, 60000, [*rooms, away(JOINT, 500)], 1.8, 3)
     rear = cast(Geo(), 'aluminum-cast', outside, 56000, [*rooms, away(-50, JOINT + 0.3), away(COVER, 500)], 1.8, 3)
-    cover_out = [*ears(COVER, 350, 141, 0.5), solid(146, COVER, 352, O, 143), solid(143, 350, 368, O, 110), solid(108, 366, 371.8, O, 100), solid(50, 360, 374)] + [solid(11, COVER, 354, (x, y), None, 20) for x, y in bolt_circle(12, 151, 0.13)]
-    cover_out += [Geo().put(box(Geo(), 'aluminum-cast', 30, 128, -3, 3, 362, 376, 1), Matrix.Rotation(2 * math.pi * k / 7, 4, 'Z')) for k in range(7)]
-    cover_in = [*ears(330, 345, 133, 0.5), solid(137, 330, 350, O, 135), solid(134, 348, 364.5, O, 104), solid(36.4, 360, 376.5), solid(21, 370, 380)]
+    cover_out = [*ears(COVER, 350, 141, 0.5), solid(146, COVER, 352, O, 143), solid(143, 350, 368, O, 110), solid(108, 366, 371.8, O, 100), solid(50, 360, 374)] + [solid(11, COVER, 354, (x, y), None, 20) for x, y in rear_bolts()] + [prism(LOBE, COVER, 353), prism(LOBE_IN, 350, 366, -2)]
+    for (f0, u0), (f1, u1) in REAR_RIBS:
+        a, b = Vector((u0, f0, 0)), Vector((u1, f1, 0))
+        cover_out.append(Geo().put(box(Geo(), 'aluminum-cast', -3, (b - a).length + 3, -3.4, 3.4, 352, 373, 1), Matrix.Translation(a) @ Matrix.Rotation(math.atan2(b.y - a.y, b.x - a.x), 4, 'Z')))
+    cover_in = [*ears(330, 345, 133, 0.5), solid(137, 330, 350, O, 135), solid(134, 348, 364.5, O, 104), prism(LOBE_IN, 330, 349), prism(LOBE_IN, 348, 361, 4), solid(36.4, 360, 376.5), solid(21, 370, 380)]
     cover = cast(Geo(), 'aluminum-cast', [*cover_out, solid(44, 362, 379)], 22000, [*cover_in, away(200, COVER + 0.3)], 2.0, 3)
     # Liquid gasket where the castings meet, some mm into both: along the seam, and around the tank on top.
     low_, high_ = JOINT - 3, JOINT + 3
@@ -808,7 +824,7 @@ def case():
     front = Geo().put(front, Matrix.Identity(4))
     carve(front, 'rubber', [prism(SEAM, low_, high_, 4), disc(116, low_, high_, f), tank_(5), sump_(5)], [prism(SEAM, low_ - 1, high_ + 1, 9), disc(112.8, low_ - 1, high_ + 1, f), tank_(0.4), sump_(0.4)])
     ear_ = lambda r, z0, z1: [solid(r, z0, z1, (133 * math.cos(2 * math.pi * k / 3 + 0.5), 133 * math.sin(2 * math.pi * k / 3 + 0.5)), None, 24) for k in range(3)]
-    carve(cover, 'rubber', [disc(143.5, COVER - 3, COVER + 3), *ear_(20, COVER - 3, COVER + 3)], [disc(137.3, COVER - 4, COVER + 4), *ear_(15.3, COVER - 4, COVER + 4)])
+    carve(cover, 'rubber', [disc(143.5, COVER - 3, COVER + 3), *ear_(20, COVER - 3, COVER + 3), prism(LOBE_IN, COVER - 2.9, COVER + 2.9, -6)], [disc(137.3, COVER - 4, COVER + 4), *ear_(15.3, COVER - 4, COVER + 4), prism(LOBE_IN, COVER - 4, COVER + 4, -0.4)])
     return tuple(Geo().put(one, T) for one in (front, rear, cover))
 
 
@@ -835,7 +851,7 @@ def generator_cover_bolts():
 
 def cover_bolts():
     geo = Geo()
-    for x, y in bolt_circle(12, 151, 0.13):
+    for x, y in rear_bolts():
         fastener(geo, at(x, y, 354), 10, 5.5, 8, 24, 15)
     return geo
 

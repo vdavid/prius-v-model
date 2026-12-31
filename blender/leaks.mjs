@@ -174,7 +174,7 @@ function leaksFrom(grid, things, boxes, seed, far, open, most = 150) {
 }
 
 /** Looks through a finer grid at the places where two parts meet and only a thin wall is between a room and the outside. */
-function slits(grid, things, boxes, rooms, cubes, most = 60, but = new Set()) {
+function slits(grid, things, boxes, rooms, cubes, most = 60, but = new Set(), ends = []) {
 	const { h, step: [, sy, sz] } = grid;
 	const deep = Math.ceil(12 / h);
 	const spots = [];
@@ -198,6 +198,8 @@ function slits(grid, things, boxes, rooms, cubes, most = 60, but = new Set()) {
 	const every = Math.max(1, spots.length / most);
 	const look = (at, fine) => {
 		const half = 15, small = zoom(things, boxes, at, half, fine);
+		// The ends that something else closes, such as a drive shaft in its seal, are closed here too.
+		for (const one of ends) if (one.at.every((v, k) => Math.abs(v - at[k]) < one.r + half)) small.plug(one.at, one.r, one.name);
 		// Only a big cube's middle is surely on the side that the big cube is on.
 		const marks = new Uint8Array(small.size), inside = [], outside = new Uint8Array(small.size);
 		const [from, to] = [grid.cell(at.map((v) => v - half + fine)), grid.cell(at.map((v) => v + half - fine))];
@@ -337,7 +339,7 @@ export async function run(id, { voxel, fill, tilt, mesh = true, cells = false } 
 	let looked = 0;
 	const known = new Set(leaks.map(({ between }) => between.toSorted().join()));
 	for (const [room, cubes] of cells ? [] : lists) {
-		const seam = slits(grid, things, boxes, rooms, cubes, 40, rows);
+		const seam = slits(grid, things, boxes, rooms, cubes, 40, rows, system.ends);
 		looked += seam.looked;
 		// One slit all around a joint is found at many places.
 		for (const one of seam.found) {
@@ -368,7 +370,8 @@ export async function run(id, { voxel, fill, tilt, mesh = true, cells = false } 
 	// How high it stands after each twentieth of its volume, for the films.
 	for (const one of report.rooms) { const high = grid.heights(lists.get(one.room), down()).sort(); one.rise = Array.from({ length: 21 }, (_, k) => Math.round(high[Math.min(high.length - 1, Math.floor((k / 20) * high.length))])); one.filled = one.liters * Math.min(1, gravity.find(({ room }) => room === one.room)?.share ?? 1); }
 	let flow;
-	if (system.flow) {
+	// A pump whose own room is open or blocked pumps nothing: its place is in the list of what's wrong already.
+	if (system.flow && [system.flow.from].flat().every((name) => places[name].state === 'room')) {
 		const [lo, hi] = system.full ? boxes.get(system.full.in) : [];
 		const over = system.full ? (i) => { const m = grid.middle(i); return m[1] > system.full.level && m.every((v, k) => v > lo[k] && v < hi[k]); } : () => false;
 		const { order, away } = flowing(grid, places, system.flow, over);
