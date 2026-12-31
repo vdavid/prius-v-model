@@ -16,6 +16,7 @@ The hoses cross the hinges of the hood and the tailgate close to the hinge's axi
 It lets fluid through only under the pump's pressure. So the hoses stay full, and the nozzles spray at once. (likely)
 
 - **It's in the hood, where the hose splits**: both nozzles start at the same time. (likely: catalog-drawings; in the model)
+- **Only the front has one in our list**: without one, the rear hose's water runs back to the tank's level in some ten seconds, by our own reckoning. Whether the real car has one in its rear nozzle or pump isn't known. (guess; missing)
 - **A flap inside**: it closes by itself. (likely; missing)
 
 ## `washer-nozzle-front`

@@ -44,6 +44,8 @@ export class LoopView {
 	/** How full it is, from 0 to 1, and for how long the hose has been off, in seconds. */
 	run = 0;
 	time = 0;
+	/** It stands at `run`, and somebody else moves that. */
+	still = false;
 
 	constructor(loop: Loop, pack: LoopPack, runs: Uint32Array) {
 		this.#loop = loop;
@@ -81,6 +83,7 @@ export class LoopView {
 			transparent: !!loop.gas,
 			uniforms: {
 				run: { value: 0 },
+				edge: { value: 0.02 },
 				clock: { value: 0 },
 				time: { value: -1 },
 				color: { value: rgb(loop.color) },
@@ -98,14 +101,14 @@ export class LoopView {
 					gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
 				}`,
 			fragmentShader: `
-				uniform float run, clock, time, alpha, moving;
+				uniform float run, edge, clock, time, alpha, moving;
 				uniform vec3 color, hole;
 				varying float s, a, g, o;
 				varying vec3 n;
 				void main() {
 					if (s > run || g < time) discard;
 					float full = step(1.0, run);
-					float front = smoothstep(run - 0.02, run, s) * (1.0 - full);
+					float front = smoothstep(run - edge, run, s) * (1.0 - full);
 					float stripe = moving * full * step(time, -0.5) * pow(0.5 + 0.5 * sin(6.2832 * (a / 0.16 - clock * 0.9)), 6.0);
 					vec3 m = normalize(n);
 					float light = 0.42 + 0.62 * abs(m.y * 0.55 + m.z * 0.75);
@@ -184,12 +187,13 @@ export class LoopView {
 		const { uniforms } = this.#body.material;
 		const { leak } = this;
 		const seconds = ms / 1000;
-		this.run = Math.min(1, this.run + seconds / FILLS);
+		if (!this.still) this.run = Math.min(1, this.run + seconds / FILLS);
 		if (leak) this.time += seconds;
 		uniforms.run.value = this.run === 1 ? 1.5 : this.run;
+		uniforms.edge.value = this.still ? 0.002 : 0.02;
 		uniforms.clock.value = clock / 1000;
 		uniforms.time.value = leak ? this.time : -1;
-		if (!leak) return true;
+		if (!leak) return !this.still;
 
 		const drops = this.#jet.geometry.getAttribute('position');
 		const array = drops.array as Float32Array;

@@ -155,6 +155,16 @@
     "url": "https://wildsau.ca/2012/06/2012-toyota-prius-v/",
     "note": "Two photos of the bay with fitted cameras (assemblies/spark-plug-area), so what shows in both has a place within 5 to 10 mm. Each part’s photos are listed in private/photos/<assembly>/sources.txt."
   },
+  "hella-washer-pumps": {
+    "title": "HELLA, brief information on washer pumps",
+    "url": "https://hella.com/partnerworld/us/Support-materials/Brief-Product-Information/1763-Brief-Info-Washer-pumps-HELLA-DE-27346",
+    "note": "Single pumps, one for each window, or one pump with two outlets that turns either way."
+  },
+  "team-mho-zvw40": {
+    "title": "Team MHO, service data of the Prius α ZVW40W, quoted from Toyota's Japanese manuals",
+    "url": "https://team-mho.com/data/toyota/m-7ovhus/zvw40w",
+    "note": "Washer tank 4.5 l. Seen in a search engine's excerpt of the page, and not checked in the manual itself."
+  },
   "body-photos": {
     "title": "Eleven photos of the car from outside: three of Toyota's press pictures of the 2015 facelift, three of owners' cars of 2016 and 2017 on Wikimedia Commons, a brochure's side view, and two of a US crash lab",
     "url": "https://www.toyotanews.eu/sk/modely-sk/prius-p/fotografie-prius/7-prius-2015",

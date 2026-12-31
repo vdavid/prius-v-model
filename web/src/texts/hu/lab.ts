@@ -133,7 +133,7 @@ const lab: Texts['lab'] = {
 			},
 			'washer-fluid': {
 				name: 'Ablakmosó',
-				say: 'Egyetlen tartály szolgálja ki a szélvédőt és a hátsó ablakot. Az alján mindkettőnek külön pumpája van. Itt azt látod, ahogy megtelik.'
+				say: 'Egyetlen tartály szolgálja ki a szélvédőt és a hátsó ablakot. Az alján mindkettőnek külön pumpája van. A hátsó ablak vize nagyjából 6 métert tesz meg, végig az autón.'
 			},
 			'intake-air': {
 				name: 'Szívott levegő',
@@ -182,7 +182,44 @@ const lab: Texts['lab'] = {
 					? 'Egy helyen ereszt a modellünk, ezt még meg kell javítanunk:'
 					: `${n} helyen ereszt a modellünk, ezeket még meg kell javítanunk:`,
 		slit: (mm) => `${mm} mm-es rés`,
-		at: (parts) => `Itt: ${parts}`
+		at: (parts) => `Itt: ${parts}`,
+		washers: {
+			without:
+				'A böngésződ kiszámolja, milyen gyorsan folyik a víz: a csöveink hosszából, szélességéből és magasságából, meg a pumpa nyomásából. Azt is, hogy az üvegen hová érkeznek a sugarak. Az, ahogy a cseppek szétszóródnak, megtapadnak és lefolynak, csak rajz, és messziről a csöveket is vastagabbnak rajzoljuk.',
+			wash: { front: 'Mosd le a szélvédőt', rear: 'Mosd le a hátsó ablakot' },
+			hint: 'Koppints egy gombra, vagy tartsd nyomva, és addig megy a pumpa.',
+			coming: 'Úton van a víz',
+			reached: (percent, part) => `${percent}%. Most itt jár: ${part}`,
+			spraying: {
+				front: 'Spricceli a szélvédőt',
+				rear: 'Spricceli a hátsó ablakot'
+			},
+			rate: (ml) => `Másodpercenként nagyjából ${ml} ml.`,
+			leaking: 'Kifolyik, mielőtt az üveghez érne',
+			nothing: (part) => `Nem jut tovább onnan, ahol ez volt: ${part}`,
+			empty: 'Kiürült a tartály',
+			ready: 'Lehet mosni',
+			start: 'A tartály tele van, a csövek még üresek.',
+			held: 'A motorháztető alatti szelep bent tartja a vizet a csövekben, így a következő sugár szinte azonnal jön.',
+			back: 'A hátsó csőben a modellünk szerint nincs szelep, ezért a víz visszafolyik a tartályba, amíg mindkettőben egy magasságban nem áll.',
+			used: 'Eddig elfogyott',
+			left: 'Ennyi maradt a tartályban',
+			refill: 'Töltsd fel a tartályt',
+			dry: 'Töröld szárazra az ablakokat',
+			first:
+				'Mosás előtt tedd vissza ezt az alkatrészt, mert nélküle a tartályból nem jut víz a pumpákhoz.',
+			take: { tank: 'A tartálynál', front: 'A szélvédő felé', rear: 'A hátsó ablak felé' },
+			side: { right: 'jobb', left: 'bal' },
+			why: 'Miért van két pumpa?',
+			whyText:
+				'Így mindkét gomb csak a saját ablakára visz vizet. Ez az egyik szokásos megoldás. Sok más autóban egyetlen pumpa van, ami mindkét irányba tud forogni, és szelepek döntik el, melyik csőbe megy a víz. Ebben biztosak vagyunk, mert egy nagy pumpagyártó mindkét fajtát árulja.',
+			sure: 'Mennyire biztos ez?',
+			sureText:
+				'A boltok szerint egy ilyen hátsó pumpa percenként nagyjából 2 litert szállít, úgyhogy mindkettőnél ezzel számolunk. A pumpa nyomását, a csövek és a fúvókák belső méretét, meg azt, hogy mennyire terül szét a sugár, mi tippeltük. A szelep rajta van a Toyota rajzain, és valószínű, hogy tényleg visszatartja a vizet. A fúvókák irányát is tippeltük: az utasoldali sugár nagyjából fele olyan helyre esik, ahová az ottani ablaktörlő nem ér el.',
+			tank: 'A Toyota japán kézikönyvéből 4,5 litert idéznek erre a tartályra, úgyhogy a miénk túl kicsi.',
+			blocked: (mm) =>
+				`A modellünkben a motorháztető hátsó széle az első sugarak útjában van, ${mm} mm-re a fúvókáktól. Ez a mi hibánk. Itt átengedjük rajta a vizet.`
+		}
 	},
 
 	open: {

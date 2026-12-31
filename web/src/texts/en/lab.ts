@@ -135,7 +135,7 @@ export default {
 			},
 			'washer-fluid': {
 				name: 'Washer fluid',
-				say: 'One tank serves both the windshield and the rear window. At its bottom there’s a separate pump for each. Here you see the tank being filled.'
+				say: 'One tank serves both the windshield and the rear window. At its bottom there’s a separate pump for each. The rear window’s water travels about 6 meters, through the whole car.'
 			},
 			'intake-air': {
 				name: 'Intake air',
@@ -189,7 +189,43 @@ export default {
 					? 'It leaks at one place in our model, and we still have to fix that:'
 					: `It leaks at ${n} places in our model, and we still have to fix them:`,
 		slit: (mm: string) => `A gap of ${mm} mm`,
-		at: (parts: string) => `Between ${parts}`
+		at: (parts: string) => `Between ${parts}`,
+		washers: {
+			without:
+				'Your browser computes how fast the water flows, from the length and width of our hoses, their heights, and the pump’s pressure. It also computes where the jets land on the glass. How the drops spread, stick, and run down is only drawn, and so is the hoses’ thickness when you look from afar.',
+			wash: { front: 'Wash the windshield', rear: 'Wash the rear window' },
+			hint: 'Tap a button, or hold it to keep the pump running.',
+			coming: 'The water is on its way',
+			reached: (percent: number, part: string) => `${percent}%. It’s in this part now: ${part}`,
+			spraying: {
+				front: 'It sprays onto the windshield',
+				rear: 'It sprays onto the rear window'
+			},
+			rate: (ml: number) => `About ${ml} ml a second.`,
+			leaking: 'It runs out before the glass',
+			nothing: (part: string) => `Nothing gets past the place where this was: ${part}`,
+			empty: 'The tank is empty',
+			ready: 'Ready to wash',
+			start: 'The tank is full, and the hoses are still empty.',
+			held: 'The valve under the hood keeps the water in the hoses, so the next jet comes almost at once.',
+			back: 'The rear hose has no valve in our model, so its water runs back to the tank until it stands equally high in both.',
+			used: 'Used so far',
+			left: 'Left in the tank',
+			refill: 'Fill the tank',
+			dry: 'Dry the windows',
+			first: 'Put that part back before you wash: the tank can’t feed the pumps without it.',
+			take: { tank: 'At the tank', front: 'To the windshield', rear: 'To the rear window' },
+			side: { right: 'right', left: 'left' },
+			why: 'Why two pumps?',
+			whyText:
+				'So that each button brings water only to its own window. That’s one of the two usual ways. Many other cars have a single pump that can turn both ways, and valves that pick the hose. We’re sure about this, because a big maker of pumps sells both kinds.',
+			sure: 'How sure are we?',
+			sureText:
+				'Shops say that pumps like the rear one move about 2 liters a minute, so we count with that for both. We guessed the pump’s pressure, how wide the hoses and the nozzles are inside, and how far a jet fans out. The valve is in Toyota’s drawings, and that it holds the water back is likely. The nozzles’ aim is our guess too: about half of the passenger’s jet lands beyond that wiper’s reach.',
+			tank: 'Toyota’s Japanese manual is quoted with 4.5 liters for this tank, so ours is too small.',
+			blocked: (mm: number) =>
+				`In our model, the hood’s rear edge is in the way of the front jets, ${mm} mm from the nozzles. That’s our mistake. Here the water goes through it.`
+		}
 	},
 
 	open: {

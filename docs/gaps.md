@@ -11,7 +11,7 @@ State: 2026-12-31, after the lamps, the fuse box, the wheel liners, the air's wa
 - **The machine is mostly real, and the things around it are mostly not.** Engine, transaxle, brakes, suspension, belts, and the hybrid battery come apart into the pieces that the drawings show. The weak spots are the rear seats' frames, what's behind the rear bumper, the boot's trim, and small body parts.
 - **The mirrors weren't the only case of a light in the wrong place.** Tail lamps, headlamps, and fog lamps had the same fault, and are done: each bulb stands behind its field, in a lamp with a back.
 - **Compared**: 1,288 of our 1,679 parts with a shape are named on 191 of the 205 drawings on disk, and were looked at beside them, small. Some 190 of them were then looked at bigger or measured. The other 14 drawings are tables, plugs, or name nothing that we have as a part.
-- **On this list**: 78 entries. 16 lack pieces, 7 are lumps where the real thing is an assembly, 14 are held by nothing or run through a neighbor, and 41 have a shape that has little to do with the drawing. 39 of them show without taking anything apart. 11 break something that works. By effort: 49 small, 26 medium, 3 large.
+- **On this list**: 80 entries. 16 lack pieces, 7 are lumps where the real thing is an assembly, 14 are held by nothing or run through a neighbor, and 43 have a shape that has little to do with the drawing. 40 of them show without taking anything apart. 12 break something that works. By effort: 50 small, 27 medium, 3 large.
 - **Counted by program for the whole car**: 167 of the catalog's 1,761 names for this car aren't in the model (9 need no shape). 128 more only share another part's shape. 262 have a shape that stands where there was room.
 - 22 parts or small groups touch nothing at all. In 10 places a part stands in a neighbor without an opening (`go run ./cmd/parts check`).
 
@@ -62,6 +62,8 @@ By how visible it is, whether it's wrong or only plain, and whether something el
 - **radar-bracket** · shape · an open fork. The real one is a long carrier with a foot below, and ours reaches no part of the body. Seen: apart. From: 84D216B, by-number/88210-48070. Effort: small
 - **knock-sensor** · loose · about 4 cm away from the block that it listens to, whose boss is missing. Seen: apart. From: 84D221. Effort: small
 - **coolant-tank-grommet**, **mount-wire**, **wire-joint-1**, **computer-plug-cover** · loose · they float 1 to 3 cm from everything. Seen: hood. From: 166330I, 828253D, 829175B. Effort: small
+- **washer-nozzle-front** · shape · both jets start under the hood and hit its rear edge after 6 and 7 mm, so nothing would get to the windshield. Some 5 mm lower or 10 mm farther back clears it. Its slit is 11 × 1.6 mm, far too wide for a jet at a washer pump's flow. And with the aim that it has, about half of the passenger's jet lands beyond that wiper's reach. Seen: hood. Breaks: the lab lets the water through the hood's edge, and says so. From: 852869F. Effort: small
+- **washer-tank** · shape · it holds 3.1 l up to its cap. Toyota's Japanese manual has 4.5 l for this car, as a Japanese parts site quotes it (team-mho-zvw40). Seen: apart. From: bay-electrics-and-fluids. Effort: medium
 
 ## Inside engine and transaxle
 

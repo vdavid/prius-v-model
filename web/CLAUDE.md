@@ -161,6 +161,7 @@ The project's own tests to play with. Each view says what it is (`View.svelte`):
 - `prepare/lab.ts` also reads what the tests found from `docs/{rain,leaks,balance}.md`: **another sentence there needs another pattern here**. Until then the view goes without, and the build warns.
 - **`water.ts`** (in `rain.worker.ts`): drops of a fixed size that fall, run to the nearest edge, fill hollows, and spill, by the rules of `blender/flow.mjs`. Doors and lids are walls of their own in the whole car's pack, once shut and once open.
 - **`loop.ts`**: a loop's rooms cube by cube: filling from the pump, and what a missing hose lets out, by heights alone. `loops.ts` lists them. Add one there, and its look and words in `Fluids.svelte`.
+- **The washers** (`washers.ts`, `spray.ts`, `washer-view.ts`, and `Washers.svelte` inside of `Fluids.svelte`): `prepare/washers.ts` reads hoses, bores, nozzles, glass, and blades off the model at each build, so they're never older than it, and nothing about them is typed in. `washers.ts` computes the flow, `spray.ts` the drops. **All guesses are in `GUESS` and `SPREAD`**, and the page names them. When the hood no longer stands in the front jets' way, the page's warning goes by itself.
 - **`contacts.json`** is recorded with Blender, which CI doesn't have, so it's in git with its day.
 - **`balance.ts`**: axles, springs, and the tailgate, from `docs/balance.md`.
 - **`stage.ts`** is the lab's own scene around `Car`. `inside` is drawn over the car, so it shows through. `pnpm smoke lab` goes through all views alone.

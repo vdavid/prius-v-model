@@ -14,6 +14,7 @@ import type {
 } from '../src/lab/types.ts';
 import { fileOf, recorded, tests } from './lab-tests.ts';
 import { json, read, type RawPart } from './repo.ts';
+import { washers } from './washers.ts';
 
 /** Each result, as browsers can unpack it. */
 async function packs(put: (name: string, data: Buffer) => string): Promise<Lab['packs']> {
@@ -147,12 +148,22 @@ export function balanceFound(text = read('docs/balance.md')): BalanceFound | und
 	}
 }
 
+/** The model may be in the middle of a change. Then the lab only shows the tank, and the build says so. */
+async function washing(put: (name: string, data: Buffer) => string) {
+	try {
+		return put('lab-washers', gzipSync(JSON.stringify(await washers()), { level: 9 }));
+	} catch (error) {
+		console.warn(`Careful: the lab goes without the washers' hoses: ${String(error)}`);
+	}
+}
+
 export async function lab(put: (name: string, data: Buffer) => string): Promise<Lab> {
 	return {
 		packs: await packs(put),
 		rain: rainFound(),
 		loops: loopsFound(),
-		balance: balanceFound()
+		balance: balanceFound(),
+		washers: await washing(put)
 	};
 }
 /** What each node is called in the parts list. */

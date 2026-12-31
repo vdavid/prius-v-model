@@ -304,6 +304,11 @@ async function words(page, name) {
 			}
 			if (path === '/course') await page.locator('#u2 summary').click();
 			await check(lang + path);
+			if (path === '/lab/fluids') {
+				await page.locator('aside .row .pill').nth(4).click();
+				await page.waitForSelector('[data-wash]');
+				await check(`${lang}${path}, washers`);
+			}
 			await page.screenshot({
 				path: join(out, `${name}-words${(lang + path).replaceAll('/', '-')}.jpg`),
 				type: 'jpeg',
@@ -417,6 +422,32 @@ async function lab(page, name) {
 		await settle(page, 1800);
 		if (k < 6) await shot(page, `${name}-lab-fluid-${k}-off`);
 	}
+
+	// Both washers get water onto their glass, and with a hose off, nothing gets there.
+	await page.click('text=Washer fluid');
+	await page.waitForSelector('[data-wash]');
+	await loaded();
+	const washing = (state) =>
+		page
+			.waitForSelector(`[data-washing=${state}]`, { state: 'attached', timeout: 15000 })
+			.catch(() => problems.push(`The washers in the lab never got to: ${state}`));
+	for (const side of ['front', 'rear']) {
+		const button = page.locator(`[data-wash=${side}]`);
+		await button.scrollIntoViewIfNeeded();
+		await button.focus();
+		await page.keyboard.down('Space');
+		await washing('spraying');
+		await settle(page, 900);
+		await shot(page, `${name}-lab-washer-${side}`);
+		if (side === 'rear') await speed('washers');
+		await page.keyboard.up('Space');
+		await washing('rest');
+	}
+	await page.locator('.list button', { hasText: 'right sill' }).click();
+	await page.locator('[data-wash=rear]').click();
+	await washing('leaking');
+	await shot(page, `${name}-lab-washer-off`);
+	await washing('rest');
 
 	await page.goto(`${site}/lab/open`);
 	await loaded();

@@ -417,6 +417,10 @@ export class Stage {
 		const sorted = this.times.toSorted((a, b) => a - b);
 		return sorted.length ? Math.round(1000 / sorted[sorted.length >> 1]) : 0;
 	}
+	/** The picture's height in the screen's own pixels. */
+	get tall() {
+		return this.#size.height * this.#renderer.getPixelRatio();
+	}
 	/** Milliseconds for one picture, with the graphics chip's work in it. */
 	measure() {
 		const gl = this.#renderer.getContext();
