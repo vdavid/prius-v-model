@@ -13,7 +13,7 @@ from scipy.sparse.csgraph import connected_components
 ROOT = Path(__file__).resolve().parents[3]
 FILE = ROOT / 'private/imports/sketchfab-prius-v/2012_toyota_prius_v.glb'
 
-# The source's millimeters to ours, along the car: nose, front axle, middle, rear axle, tail. Then across, and up.
+# The source's millimeters to ours, along the car: nose, front axle, rear axle, tail. Then across, and up.
 Z = np.array([[2292, 2310], [1450, 1390], [-1410, -1390], [-2298, -2310]], float)[::-1]
 X, Y = 1.022, 0.986
 
@@ -46,13 +46,17 @@ def meshes():
         yield from walk(k, np.eye(4))
 
 
+# One cubic through those four places. Straight pieces between them would fold the surface where they meet.
+ALONG = np.polyfit(Z[:, 0] / 1000, Z[:, 1], 3)
+
+
 def stretch(p, n=None):
     """The source's centimeters to our millimeters."""
     p = p * 10
-    slope = np.interp(p[:, 2], (Z[1:, 0] + Z[:-1, 0]) / 2, np.diff(Z[:, 1]) / np.diff(Z[:, 0]))
-    q = np.stack([p[:, 0] * X, p[:, 1] * Y, np.interp(p[:, 2], Z[:, 0], Z[:, 1])], 1)
+    q = np.stack([p[:, 0] * X, p[:, 1] * Y, np.polyval(ALONG, p[:, 2] / 1000)], 1)
     if n is None:
         return q
+    slope = np.polyval(np.polyder(ALONG), p[:, 2] / 1000) / 1000
     n = n / np.stack([np.full(len(n), X), np.full(len(n), Y), slope], 1)
     return q, n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
 

@@ -1,5 +1,5 @@
 # Everything from Toyota or the catalog stays here. Never force-add.
-/private/
+/private
 
 # Drawings, pages, databases, and photos are ignored wherever they land. Our own renders go in `renders/`.
 *.html
