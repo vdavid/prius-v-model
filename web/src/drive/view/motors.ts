@@ -11,7 +11,10 @@
  * - **No line is clean**: rotors run a hair out of round, and the current is never steady. So each has a width of some 10 Hz.
  * - **It follows the torque.** Without any, the switches rest.
  *
- * How loud all of it is, how loud each line is, and where the case rings, are guesses: no recording of this car was free to measure.
+ * From the driver's seat there's next to nothing of it, measured in this car, 2027-01, with a phone in the cabin: between 12 and 60 km/h on electricity, no order
+ * of the motor or the gears stands out of the road's noise. Pulling away and the last bit of braking had too little quiet to be sure. While braking in town,
+ * the 5 kHz line is there, at the same place at any speed, and so faint under the tires that nobody hears it. So 5 kHz holds for this car, and inside, all of this
+ * is turned down to where the road covers it. How loud it is outside, how loud each line is, and where the case rings, are still guesses.
  */
 import type { Heard } from './voice';
 
@@ -33,7 +36,7 @@ const PULLS = [
 ] as const;
 /** The switching's lines: which multiple of the carrier, how many turns of the field beside it, and how strong. Never quite alike on both sides. */
 const SWITCHES = [
-	[1, 0, 0.35],
+	[1, 0, 0.7],
 	[1, -1, 0.62],
 	[1, 1, 0.7],
 	[1, -2, 1],
@@ -137,10 +140,11 @@ export class Motors {
 		]) {
 			const force = much * smooth(0, 0.04, works) * works ** 0.7;
 			// Once the road is louder, nobody hears it. Its own level falls too, since the case passes on less.
-			const pulls = force * (0.0105 - 0.002 * inside) * (1 - 0.82 * smooth(2.2, 7, speed));
+			const pulls = force * (0.0105 - 0.0084 * inside) * (1 - 0.82 * smooth(2.2, 7, speed));
 			for (const [order, strong] of PULLS)
 				say(order * turns, pulls * strong * passes(order * turns), 2 + 0.012 * order * turns);
-			const switches = force * (0.002 - 0.001 * inside) * (1 - 0.8 * smooth(3, 9, speed));
+			const switches =
+				force * (0.002 * (1 - inside) * (1 - 0.8 * smooth(3, 9, speed)) + 0.0002 * inside);
 			for (const [times, beside, strong] of SWITCHES)
 				say(times * CARRIER + beside * PAIRS * turns, switches * strong, 5);
 		}

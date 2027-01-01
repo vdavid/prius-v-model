@@ -3,8 +3,16 @@
  * angle, and all else is noise and tones at speeds that follow from teeth, poles, and wheels. It knows no browser, so `voice.test.ts` listens to it by
  * numbers: frequencies, levels, clicks. `voice.worklet.ts` plays it.
  *
- * Which frequencies there are follows from the machine. How loud each is, is by ear of what people say about this car, so a guess: quiet, a drone when
- * it's pushed, and near silence in town. Motors and gears are in `motors.ts`.
+ * Which frequencies there are follows from the machine. **How loud each is from the driver's seat is measured in this car, 2027-01**: a phone in the cabin, on
+ * 34 km of town and motorway, in the stretches without speech, next to what the car's computers said. So these are comparisons at the same speed, and not
+ * true levels:
+ * - The road drowns nearly all: a deep hum around 50 Hz, a bump at 250 where air swings around inside the tires, and far less above 400. From 25 to
+ *   100 km/h it gets some 15 dB(A) louder, the deep end by half of that.
+ * - Of the engine, only its firing stands out, by 3 to 5 dB at 40 to 70 Hz. Above 80 Hz it adds about 1 dB, even at 2,700 turns. All the way up
+ *   with the pedal down wasn't on the drive, so that drone is a guess.
+ * - Of the motor there's nothing to hear (`motors.ts`).
+ *
+ * Outside, all levels are still by ear: quiet, a drone when it's pushed, and near silence in town. Motors and gears are in `motors.ts`.
  */
 import { Motors } from './motors';
 
@@ -60,6 +68,11 @@ const smooth = (a: number, b: number, x: number) => {
 const EXHAUST = 0.68;
 /** And how loud tires are on tarmac: less than on snow. */
 const HUSH = 0.14;
+/**
+ * In the cabin: what of the exhaust gets in at a usual load and with all of it, how loud the firing itself shakes the floor, the road's deep hum, and the ring of the air in
+ * the tires. By the measured balance, see above.
+ */
+const CABIN = { exhaust: [0.2, 0.62], fires: 0.11, hum: 1.7, ring: 5 };
 /** Lets one band through. */
 class Band {
 	#low = 0;
@@ -97,6 +110,9 @@ export class Voice {
 	readonly #ticks: Band;
 	readonly #shakes: Band;
 	readonly #road: Band;
+	readonly #hum: Band;
+	readonly #floor: Band;
+	readonly #ring: Band;
 	readonly #far: Band;
 	readonly #soft: Band;
 	readonly #wind: Band;
@@ -120,6 +136,9 @@ export class Voice {
 		this.#ticks = band();
 		this.#shakes = band();
 		this.#road = band();
+		this.#hum = band();
+		this.#floor = band();
+		this.#ring = band();
 		this.#far = band();
 		this.#soft = band();
 		this.#wind = band();
@@ -188,13 +207,17 @@ export class Voice {
 				// Starting and stopping, each stroke shakes the car a bit.
 				const slow = smooth(80, 260, rpm) * (1 - smooth(620, 980, rpm));
 				const shakes = this.#shakes.step(EACH[nth & 3] * (x < 0.4 ? 1 : -0.67), 47, 0.35) * slow;
-				const boom = this.#boom.step(push, 74, 0.5) * inside;
+				// In the cabin, one feels the firing itself more than one hears its harmonics, unless all is asked of it.
+				const boom = this.#boom.step(push, fire, 0.6) * inside;
+				const [usual, all] = CABIN.exhaust;
+				const gets = usual + (all - usual) * smooth(0.72, 0.95, load) * smooth(2500, 4000, rpm);
+				const felt = 1 - inside + inside * gets;
 				engine =
 					turning *
-						(exhaust * (EXHAUST - 0.14 * inside) * (1 - 0.2 * load) +
-							breath * (1 - 0.55 * inside) +
+						(exhaust * felt * EXHAUST * (1 - 0.2 * load) +
+							breath * (1 - 0.7 * inside) +
 							ticks +
-							boom * 0.05) +
+							boom * CABIN.fires) +
 					shakes * 0.12;
 			}
 
@@ -213,8 +236,21 @@ export class Voice {
 			const rolls = smooth(0, 14, speed) * 0.35 + 0.65 * fast ** 1.5;
 			const tires =
 				rolls *
-				(tarmac * (hush * HUSH + hum * 0.16) + now.snow * this.#soft.low * 0.62) *
+				(tarmac * (hush * HUSH * (1 + 0.15 * inside) + hum * 0.16) +
+					now.snow * this.#soft.low * 0.62) *
 				(0.72 - 0.14 * inside);
+			// What the body and the floor pass on of it: only in the cabin, on any ground.
+			let deep = 0;
+			if (inside * speed > 0.001) {
+				// A noise of its own, or it would cancel some of the hush.
+				const rumble = this.#noise();
+				this.#floor.step(this.#hum.step(rumble, 52, 1), 120, 1.2);
+				const ring = this.#ring.step(this.#floor.low, 240, 0.35);
+				deep =
+					smooth(0, 3, speed) *
+					inside *
+					(this.#floor.low * CABIN.hum * fast ** 0.55 + ring * CABIN.ring * fast ** 1.25);
+			}
 			// Snow that breaks and stones that jump: single grains, more of them the faster it goes.
 			const crumbs = Math.max(now.loose, now.snow * 0.45);
 			if (
@@ -232,7 +268,7 @@ export class Voice {
 			turns.wobble = (turns.wobble + 0.23 / rate) % 1;
 			const gust = 1 + 0.16 * sin(angle * turns.wobble) + 0.1 * this.#gusts.step(noise, 0.9, 1);
 			this.#wind.step(noise, 170 + 520 * fast, 1.2);
-			const wind = this.#wind.low * fast ** 2.6 * gust * (0.26 - 0.03 * inside);
+			const wind = this.#wind.low * fast ** 2.6 * gust * (0.26 - 0.11 * inside);
 
 			// ---- The brakes' last bit: the pads stick and let go, over and over, until the car stands.
 			const eases = goal.speed < now.speed - 1e-5 ? 1 : 0;
@@ -245,7 +281,8 @@ export class Voice {
 				0.07;
 
 			// ---- In the cabin, all of it goes through glass, steel, and felt.
-			const all = engine * (0.5 - 0.08 * inside) + electric + tires + grain * 0.4 + wind + groan;
+			const all =
+				engine * (0.5 - 0.08 * inside) + electric + tires + deep + grain * 0.4 + wind + groan;
 			this.#room.step(all, 900, 1.2);
 			const muffled = all * 0.35 + this.#room.low * 0.75;
 			out[k] = tanh((all + (muffled - all) * inside) * 1.25) * 0.8;

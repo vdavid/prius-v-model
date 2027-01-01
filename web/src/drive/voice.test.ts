@@ -105,16 +105,94 @@ describe('the car’s voice', { timeout: 60000 }, () => {
 		console.log('dB', levels);
 		expect(levels.pushed - levels.idle).toBeGreaterThan(6.5);
 		expect(levels.pushed - levels.town).toBeGreaterThan(12);
-		expect(levels['pushed inside']).toBeLessThan(levels.pushed);
 		const [out, into] = [pushed, { ...pushed, inside: 1 }].map((how) =>
 			late(
 				play(2, () => how),
 				1
 			)
 		);
+		// The firing's harmonics, by which one hears the engine. Below them, the cabin's own hum is louder than all outside.
+		for (const hertz of [300, 450]) expect(at(into, hertz)).toBeLessThan(at(out, hertz));
 		const bright = (all: Float32Array) =>
 			[1500, 1700, 2300].reduce((sum, hertz) => sum + at(all, hertz + 13), 0) / 3 - db(all);
 		expect(bright(into)).toBeLessThan(bright(out) - 3);
+	});
+	/**
+	 * From the driver's seat, against what a phone heard in this car on a drive, measured 2027-01: the difference between places in the spectrum, between
+	 * speeds, and between engine on and off at the same speed. No true levels: the phone may have evened them out.
+	 */
+	describe('in the cabin', () => {
+		const ring = 3.7037 / (50 / 3.6 / 7);
+		const seat = (kmh: number, rpm = 0, load = 0): Partial<Heard> => {
+			const wheels = (kmh / 3.6) * (ring / 3.7037);
+			const gear = (kmh / 3.6) * ring;
+			return {
+				speed: kmh / 3.6,
+				wheels,
+				motor: (gear * 58) / 22,
+				engine: rpm / 60,
+				generator: (3.6 * rpm) / 60 - 2.6 * gear,
+				load,
+				burns: rpm ? 1 : 0,
+				generates: rpm ? 0.6 : 0,
+				drives: 0.12,
+				inside: 1
+			};
+		};
+		/** dB in a third of an octave, as a sum over its lines. */
+		const third = (all: Float32Array, hertz: number) => {
+			const [from, to] = [hertz * 2 ** (-1 / 6), hertz * 2 ** (1 / 6)];
+			const step = Math.max((to - from) / 30, 0.5);
+			let sum = 0;
+			for (let at1 = from; at1 < to; at1 += step) sum += 10 ** (at(all, at1) / 10);
+			return 10 * Math.log10(sum * step * 2);
+		};
+		const sits = (how: Partial<Heard>) =>
+			late(
+				play(3, () => how),
+				1
+			);
+		const all = { slow: sits(seat(25)), town: sits(seat(50)), fast: sits(seat(100)) };
+		test('the road is a deep hum with a bump at 250 Hz, and little above 400', () => {
+			for (const [one, measured] of [
+				[all.town, [5, 0, -9, -17]],
+				[all.fast, [2, 0, -10, -13]]
+			] as const) {
+				const found = [50, 250, 500, 1000].map((hertz) => third(one, hertz));
+				console.log('50, 250, 500, 1000 Hz', found.map((x) => (x - found[1]).toFixed(1)).join(' '));
+				found.forEach((x, k) => expect(Math.abs(x - found[1] - measured[k])).toBeLessThan(5));
+			}
+		});
+		test('it grows with speed, and its deep end less', () => {
+			const grows = (hertz: number) => third(all.fast, hertz) - third(all.slow, hertz);
+			console.log('25 to 100 km/h at 50 and 250 Hz', grows(50).toFixed(1), grows(250).toFixed(1));
+			expect(Math.abs(grows(50) - 8)).toBeLessThan(3);
+			expect(Math.abs(grows(250) - 15)).toBeLessThan(4);
+		});
+		test('of the engine one hears its firing, and hardly more', () => {
+			for (const [kmh, rpm, load] of [
+				[35, 1300, 0.5],
+				[50, 1300, 0.55]
+			]) {
+				const [off, on] = [sits(seat(kmh)), sits(seat(kmh, rpm, load))];
+				const adds = (hertz: number) => third(on, hertz) - third(off, hertz);
+				const more = [80, 125, 160, 200, 250, 315, 400].map(adds);
+				console.log(
+					`${kmh} km/h`,
+					adds(rpm / 30).toFixed(1),
+					more.map((x) => x.toFixed(1)).join(' ')
+				);
+				expect(adds(rpm / 30)).toBeGreaterThan(2);
+				expect(adds(rpm / 30)).toBeLessThan(7);
+				expect(more.reduce((sum, x) => sum + x, 0) / more.length).toBeLessThan(2);
+				expect(Math.max(...more)).toBeLessThan(4);
+			}
+		});
+		test('the motor is drowned by the road, even while pulling away', () => {
+			const pulls = { ...seat(7), drives: 0.35 };
+			const [works, rolls] = [pulls, { ...pulls, drives: 0 }].map((how) => db(sits(how)));
+			expect(works - rolls).toBeLessThan(1);
+		});
 	});
 	test('tires on bare tarmac are a low hush, far from a radio’s static, and quieter than on snow', () => {
 		/** How loud a noise is around some frequency, for each Hz of it. */
