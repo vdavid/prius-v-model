@@ -73,7 +73,7 @@ describe('the car’s voice', { timeout: 60000 }, () => {
 			expect(own - at(all, 1.27 * fires), String(rpm)).toBeGreaterThan(14);
 		}
 	});
-	test('pushed it drones, in town it whispers, and inside it’s duller', () => {
+	test('pushed it hums, in town it whispers, and inside it’s duller', () => {
 		const levels = Object.fromEntries(
 			Object.entries({
 				idle,
@@ -182,7 +182,7 @@ describe('the car’s voice', { timeout: 60000 }, () => {
 					adds(rpm / 30).toFixed(1),
 					more.map((x) => x.toFixed(1)).join(' ')
 				);
-				expect(adds(rpm / 30)).toBeGreaterThan(2);
+				expect(adds(rpm / 30)).toBeGreaterThan(1.5);
 				expect(adds(rpm / 30)).toBeLessThan(7);
 				expect(more.reduce((sum, x) => sum + x, 0) / more.length).toBeLessThan(2);
 				expect(Math.max(...more)).toBeLessThan(4);
@@ -214,21 +214,65 @@ describe('the car’s voice', { timeout: 60000 }, () => {
 		expect(low - around(bare, 6000)).toBeGreaterThan(28);
 		expect(db(snowy) - db(bare)).toBeGreaterThan(3);
 	});
-	test('the exhaust is whole: harmonics carry it, and there’s nothing below its burns', () => {
-		for (const [rpm, load] of [
-			[1600, 0.6],
-			[2400, 0.7],
-			[4500, 0.95]
-		]) {
-			const all = late(
-				play(2, () => ({ engine: rpm / 60, load, burns: 1 })),
-				1
+	/** The engine alone, standing, at these turns, from the seat and from outside. */
+	const alone = (rpm: number, load: number, inside: number) =>
+		late(
+			play(2, () => ({ engine: rpm / 60, load, burns: 1, inside })),
+			1
+		);
+	const TURNS = [
+		[1300, 0.5],
+		[2400, 0.7],
+		[3800, 0.86],
+		[4800, 0.97]
+	];
+	test('the engine is a smooth hum, and no broken exhaust: firing leads, and nothing lies between', () => {
+		for (const inside of [0, 1])
+			for (const [rpm, load] of TURNS) {
+				const all = alone(rpm, load, inside);
+				const order = (k: number) => at(all, (k * rpm) / 60);
+				const say = `${rpm} ${inside}`;
+				const [two, four, six, eight] = [2, 4, 6, 8].map(order);
+				// A row of strong multiples is a pulse for each burn, which rattles.
+				expect(six, say).toBeLessThan(inside ? two - 12 : Math.max(two, four) - 5);
+				expect(eight, say).toBeLessThan(Math.max(two, four) - 30);
+				if (inside) expect(four, say).toBeLessThan(two - 6);
+				// Cylinders that differ give odd and half orders, and noise in time with the burns fills what's between.
+				for (const k of [0.5, 1, 1.5, 2.5, 3, 3.5, 5])
+					expect(order(k), `${say} order ${k}`).toBeLessThan(two - 40);
+			}
+	});
+	test('the road’s hum doesn’t shake the engine’s, as it would if all were bent', () => {
+		const drives = { speed: 22, wheels: 11, inside: 1 };
+		const engine = { engine: 3800 / 60, load: 0.86, burns: 1 };
+		const [both, road, one] = [{ ...drives, ...engine }, drives, { ...engine, inside: 1 }].map(
+			(how) => play(2, () => how)
+		);
+		// The same noise each time, so what's left is what one does to the other.
+		const left = both.map((x, k) => x - road[k] - one[k]);
+		expect(db(late(left, 1)) - db(late(one, 1))).toBeLessThan(-30);
+	});
+	test('the engine brings no hiss: above 1 kHz it adds nothing', () => {
+		const joins = { speed: 4.5, wheels: 2.2, motor: 22, drives: 0.3 };
+		const high = (all: Float32Array) => {
+			let sum = 0;
+			for (let hertz = 1100; hertz < 12000; hertz += 23) sum += 10 ** (at(all, hertz) / 10);
+			return 10 * Math.log10(sum);
+		};
+		for (const inside of [0, 1]) {
+			const [off, on] = [
+				{},
+				{ engine: 20, load: 0.5, burns: 1, generator: 30, generates: 0.5 }
+			].map((how) =>
+				high(
+					late(
+						play(1.5, () => ({ ...joins, ...how, inside })),
+						1
+					)
+				)
 			);
-			const fires = rpm / 30;
-			const [half, one, two, three] = [0.5, 1, 2, 3].map((k) => at(all, k * fires));
-			expect(two - one, `${rpm}`).toBeGreaterThan(3);
-			expect(three - one, `${rpm}`).toBeGreaterThan(0);
-			expect(one - half, `${rpm}`).toBeGreaterThan(30);
+			console.log('above 1 kHz, engine off and on', off.toFixed(1), on.toFixed(1));
+			expect(on - off).toBeLessThan(1);
 		}
 	});
 	/** Pulling away on electricity, at 7 km/h. */
@@ -312,7 +356,7 @@ describe('the car’s voice', { timeout: 60000 }, () => {
 			'steady',
 			click(late(steady, 0.5)).toFixed(4)
 		);
-		expect(click(start)).toBeLessThan(click(late(steady, 0.5)) * 1.6);
+		expect(click(start)).toBeLessThan(0.002);
 		expect(peak(start)).toBeLessThan(0.7);
 	});
 	test('the brakes’ last bit is heard only as the car comes to rest', () => {

@@ -13,8 +13,8 @@
  *
  * From the driver's seat there's next to nothing of it, measured in this car, 2027-01, with a phone in the cabin: between 12 and 60 km/h on electricity, no order
  * of the motor or the gears stands out of the road's noise. Pulling away and the last bit of braking had too little quiet to be sure. While braking in town,
- * the 5 kHz line is there, at the same place at any speed, and so faint under the tires that nobody hears it. So 5 kHz holds for this car, and inside, all of this
- * is turned down to where the road covers it. How loud it is outside, how loud each line is, and where the case rings, are still guesses.
+ * the 5 kHz line is there, at the same place at any speed, and so faint under the tires that nobody hears it. So 5 kHz holds for this car, and inside,
+ * the switching is left out, and the rest is turned down to where the road covers it. How loud it is outside, how loud each line is, and where the case rings, are still guesses.
  */
 import type { Heard } from './voice';
 
@@ -143,8 +143,9 @@ export class Motors {
 			const pulls = force * (0.0105 - 0.0084 * inside) * (1 - 0.82 * smooth(2.2, 7, speed));
 			for (const [order, strong] of PULLS)
 				say(order * turns, pulls * strong * passes(order * turns), 2 + 0.012 * order * turns);
+			// None of it in the cabin. The generator's starts at once with the engine, as a hiss, so it's far fainter.
 			const switches =
-				force * (0.002 * (1 - inside) * (1 - 0.8 * smooth(3, 9, speed)) + 0.0002 * inside);
+				force * (much < 1 ? 0.0005 : 0.002) * (1 - inside) * (1 - 0.95 * smooth(2, 6.5, speed));
 			for (const [times, beside, strong] of SWITCHES)
 				say(times * CARRIER + beside * PAIRS * turns, switches * strong, 5);
 		}
