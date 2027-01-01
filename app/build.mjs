@@ -45,17 +45,6 @@ const loader = [
 ].map((name) => `web/src/car/${name}.ts`);
 const rules = ['couplings', 'motions', 'right'].map((name) => `blender/${name}.mjs`);
 
-/**
- * The only thing that's different here. The site makes room for 130,000 corners in each of about a hundred materials before it knows how many come,
- * which takes 350 MB. A desktop has them, and a phone doesn't. Everything grows as it's needed anyway.
- */
-const smaller = {
-	'web/src/car/batches.ts': [
-		'vertices: 1 << 17, indices: 1 << 18, instances: 128',
-		'vertices: 1 << 10, indices: 1 << 11, instances: 16'
-	]
-};
-
 const types = `import type { LayerId } from './car/layers.ts';
 
 export interface PartFacts {
@@ -85,11 +74,7 @@ try {
 	rmSync(join(car, 'site'), { recursive: true, force: true });
 	const sums = {};
 	for (const file of [...loader, ...rules]) {
-		let code = readFileSync(join(temporary, file), 'utf8');
-		const [theirs, ours] = smaller[file] ?? [];
-		if (theirs && !code.includes(theirs))
-			throw new Error(`${file} has no “${theirs}” any more. Look at what it does now`);
-		if (theirs) code = code.replace(theirs, ours);
+		const code = readFileSync(join(temporary, file), 'utf8');
 		sums[file] = createHash('sha256').update(code).digest('hex');
 		const to = join(car, 'site', file);
 		mkdirSync(dirname(to), { recursive: true });
