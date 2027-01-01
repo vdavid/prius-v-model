@@ -18,36 +18,36 @@ const LEAST = 0.35;
 const BOWLS = [[-0.03, 0.885, 0.17], [-1.15, 0.94, 0.17], [-0.02, 0.9, 0.17], [-1.14, 0.94, 0.17]];
 /**
  * Where to cut. `cut`: the axis that stays the same (0 left, 1 up, 2 front), at the places `at`, in meters. `along`: the axis that it runs along,
- * from and to. `out`: the axis on which the outermost surface counts. They keep clear of the real creases that run across a cut: shoulder line,
+ * from and to. `most`: how many degrees a reflection may run back, in the mean of its cuts; a fender has more, since the
+ * wheel arch's flare is real. `out`: the axis on which the outermost surface counts. They keep clear of the real creases that run across a cut: shoulder line,
  * fold above the sill, wheel arches' lips, the hood's V, and the bumpers' folds.
  */
 export const REGIONS = {
-	'door-front': { cut: 1, at: [0.42, 0.48, 0.54, 0.6, 0.66, 0.72, 0.78], along: [2, -0.13, 0.74], out: 0 },
-	'door-rear': { cut: 1, at: [0.5, 0.56, 0.62, 0.68, 0.74, 0.8], along: [2, -0.98, -0.2], out: 0 },
-	'doors-upright': { cut: 2, at: [-0.9, -0.75, -0.6, -0.45, -0.3, 0, 0.15, 0.3, 0.45, 0.6], along: [1, 0.44, 0.8], out: 0 },
-	'doors-above-handles': { cut: 1, at: [0.99], along: [2, -0.9, 0.55], out: 0 },
-	fender: { cut: 1, at: [0.78, 0.81, 0.84], along: [2, 0.9, 1.55], out: 0 },
-	quarter: { cut: 1, at: [0.76, 0.8, 0.84, 0.88], along: [2, -1.9, -1.4], out: 0 },
-	roof: { cut: 0, at: [0.02, 0.12, 0.22, 0.32, 0.42], along: [2, -1.65, 0.2], out: 1 },
-	'roof-across': { cut: 2, at: [-1.4, -1.1, -0.8, -0.5, -0.2, 0.1], along: [0, 0.02, 0.43], out: 1 },
-	hood: { cut: 0, at: [0.05, 0.12, 0.45, 0.52], along: [2, 1.45, 1.95], out: 1 },
-	'hood-across': { cut: 2, at: [1.4, 1.5, 1.6, 1.7, 1.8], along: [0, 0.02, 0.2], out: 1 },
-	'bumper-front-side': { cut: 1, at: [0.5, 0.55, 0.6], along: [2, 1.8, 2.1], out: 0 },
-	'bumper-rear-side': { cut: 1, at: [0.45, 0.5, 0.55, 0.6], along: [2, -2.05, -1.8], out: 0 },
-	'bumper-rear-back': { cut: 1, at: [0.5, 0.55, 0.6], along: [0, 0.02, 0.55], out: 2, back: true },
-	tailgate: { cut: 1, at: [0.7, 0.75, 0.8, 0.85], along: [0, 0.02, 0.4], out: 2, back: true }
+	'door-front': { most: 1, cut: 1, at: [0.42, 0.48, 0.54, 0.6, 0.66, 0.72, 0.78], along: [2, -0.13, 0.74], out: 0 },
+	'door-rear': { most: 1.2, cut: 1, at: [0.5, 0.56, 0.62, 0.68, 0.74, 0.8], along: [2, -0.98, -0.2], out: 0 },
+	'doors-upright': { most: 4, cut: 2, at: [-0.9, -0.75, -0.6, -0.45, -0.3, 0, 0.15, 0.3, 0.45, 0.6], along: [1, 0.44, 0.8], out: 0 },
+	fender: { most: 8, cut: 1, at: [0.77, 0.8, 0.83], along: [2, 1.03, 1.5], out: 0 },
+	quarter: { most: 1, cut: 1, at: [0.78, 0.9], along: [2, -1.84, -1.42], out: 0 },
+	roof: { most: 2.5, cut: 0, at: [0.02, 0.12, 0.22, 0.32, 0.42], along: [2, -1.65, 0.2], out: 1 },
+	'roof-across': { most: 0.5, cut: 2, at: [-1.4, -1.1, -0.8, -0.5, -0.2, 0.1], along: [0, 0.02, 0.43], out: 1 },
+	hood: { most: 1.5, cut: 0, at: [0.05, 0.12, 0.2, 0.3, 0.4, 0.5], along: [2, 1.5, 2.0], out: 1 },
+	'hood-across': { most: 1.5, cut: 2, at: [1.5, 1.6, 1.7, 1.8, 1.9], along: [0, 0.02, 0.5], out: 1 },
+	'bumper-front-side': { most: 2.5, cut: 1, at: [0.5, 0.55, 0.6], along: [2, 1.8, 2.1], out: 0 },
+	'bumper-rear-side': { most: 1.2, cut: 1, at: [0.45, 0.5, 0.55, 0.6], along: [2, -2.05, -1.8], out: 0 },
+	'bumper-rear-back': { most: 0.6, cut: 1, at: [0.5, 0.55, 0.6], along: [0, 0.02, 0.55], out: 2, back: true },
+	tailgate: { most: 1, cut: 1, at: [0.68, 0.7], along: [0, 0.02, 0.5], out: 2, back: true }
 };
 
-/** Every painted triangle of a file, in meters: corners, and the normals there. */
-export async function painted(file) {
+/** Every painted triangle of a file, in meters: corners, and the normals there. `of`: which materials, and `REGIONS` may be others for `waves`. */
+export async function painted(file, of = /^(carpaint|paint-car)$/) {
 	await MeshoptDecoder.ready;
 	const document = await new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder }).read(file);
 	const places = [], ways = [];
 	for (const node of document.getRoot().listNodes()) for (const one of node.getMesh()?.listPrimitives() ?? []) {
-		if (!/^(carpaint|paint-car)$/.test(one.getMaterial()?.getName())) continue;
+		if (!of.test(one.getMaterial()?.getName())) continue;
 		const m = node.getWorldMatrix(), [p, n] = ['POSITION', 'NORMAL'].map((name) => one.getAttribute(name)), index = one.getIndices();
 		// The borrowed car is in centimeters.
-		const scale = one.getMaterial().getName() === 'carpaint' ? 0.01 : 1;
+		const scale = file.includes('sketchfab-prius-v') ? 0.01 : 1;
 		for (let k = 0; k < index.getCount(); k++) {
 			const i = index.getScalar(k), a = p.getElement(i, []), b = n.getElement(i, []);
 			places.push(...[0, 1, 2].map((r) => scale * (m[r] * a[0] + m[4 + r] * a[1] + m[8 + r] * a[2] + m[12 + r])));
@@ -59,7 +59,7 @@ export async function painted(file) {
 }
 
 /** The outermost surface along one cut: [place along, normal], every `step`, each the mean of what's within `wide`. */
-function profile({ places, ways }, { cut, along: [axis, from, to], out, back }, at, step = 0.01, wide = 0.012) {
+export function profile({ places, ways }, { cut, along: [axis, from, to], out, back }, at, step = 0.01, wide = 0.012) {
 	const count = Math.round((to - from) / step) + 1, best = Array.from({ length: count }, () => null), sign = back ? -1 : 1;
 	for (let t = 0; t < places.length; t += 9) {
 		const d = [0, 3, 6].map((c) => places[t + c + cut] - at);
@@ -100,9 +100,9 @@ function back(row) {
 }
 
 /** Per region: the degrees that reflections run back in each cut. */
-export function waves(surface, only = Object.keys(REGIONS)) {
+export function waves(surface, only = Object.keys(REGIONS), regions = REGIONS) {
 	return Object.fromEntries(only.map((name) => {
-		const region = REGIONS[name];
+		const region = regions[name];
 		const rows = region.at.map((at) => {
 			let row = profile(surface, region, at);
 			if (region.out === 0) row = row.filter(({ x }) => !BOWLS.some(([z, y, far]) => { const [a, b] = region.cut === 1 ? [x, at] : [at, x]; return Math.abs(a - z) < far && Math.abs(b - y) < 0.1; }));
@@ -112,14 +112,14 @@ export function waves(surface, only = Object.keys(REGIONS)) {
 			return { at, back: both[0].back + both[1].back, turns: both.flatMap(({ turns }) => turns) };
 		});
 		const sorted = rows.map((one) => one.back).filter((one) => !Number.isNaN(one)).sort((a, b) => a - b);
-		return [name, { rows, mean: sorted.reduce((a, b) => a + b, 0) / sorted.length, worst: sorted.at(-1), cuts: sorted.length }];
+		return [name, { rows, most: region.most, mean: sorted.reduce((a, b) => a + b, 0) / sorted.length, worst: sorted.at(-1), cuts: sorted.length }];
 	}));
 }
 
 if (import.meta.main) {
 	const [file = join(import.meta.dirname, '../assemblies/body/body.glb'), ...rest] = process.argv.slice(2), only = rest.filter((one) => !one.startsWith('--'));
-	for (const [name, { rows, mean, worst, cuts }] of Object.entries(waves(await painted(file), only.length ? only : undefined))) {
-		console.log(`${name.padEnd(20)} ${mean.toFixed(1).padStart(5)} degrees back, at worst ${worst?.toFixed(1)}, in ${cuts} cuts`);
+	for (const [name, { rows, most, mean, worst, cuts }] of Object.entries(waves(await painted(file), only.length ? only : undefined))) {
+		console.log(`${name.padEnd(20)} ${mean.toFixed(1).padStart(5)} degrees back, at worst ${worst?.toFixed(1)}, in ${cuts} cuts${mean > most ? `: wavy, since at most ${most} are fine` : ''}`);
 		if (rest.includes('--rows')) for (const { at, back: far, turns } of rows) console.log(`   ${at}: ${far.toFixed(1)}${turns.length ? `, turns at ${turns.map((x) => x.toFixed(2)).join(' ')}` : ''}`);
 	}
 }

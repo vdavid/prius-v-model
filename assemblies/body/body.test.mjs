@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { badJoints, open } from '../../blender/gltf.mjs';
 import { nodesOf, parts } from '../../blender/motions.mjs';
+import { painted, waves } from '../../blender/waves.mjs';
 
 const root = join(import.meta.dirname, '../..');
 const files = Object.fromEntries(await Promise.all(readdirSync(join(root, 'assemblies')).filter((name) => !['details', 'hardware'].includes(name)).map((name) => [name, join(root, `assemblies/${name}/${name}.glb`)]).filter(([, path]) => existsSync(path)).map(async ([name, path]) => [name, await open(path)])));
@@ -37,4 +38,16 @@ test('every node of the parts list is in a file, on both sides, and mirrored', (
 		const [left, right] = ['left', 'right'].map((hand) => body.nodes.get(`${name}-${hand}`).getWorldTranslation());
 		near((left[0] + right[0]) * 1000, 0, 0.1, name);
 	}
+});
+
+test('painted panels have no waves: along a cut, a reflection runs one way', async () => {
+	for (const [name, { mean, most, cuts }] of Object.entries(waves(await painted(join(import.meta.dirname, 'body.glb'))))) {
+		assert.ok(cuts > 0, `${name} isn't there`);
+		assert.ok(mean <= most, `${name} is wavy: reflections run back by ${mean.toFixed(1)} degrees, and ${most} are fine. See blender/waves.mjs`);
+	}
+});
+
+const source = join(root, 'private/imports/sketchfab-prius-v/2012_toyota_prius_v.glb');
+test('the car that the surface comes from passes the same test', { skip: !existsSync(source) }, async () => {
+	for (const [name, { mean, most }] of Object.entries(waves(await painted(source), ['door-front', 'door-rear', 'doors-upright', 'hood', 'roof', 'quarter']))) assert.ok(mean <= most, `${name}: ${mean.toFixed(1)}`);
 });
