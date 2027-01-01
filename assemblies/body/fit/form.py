@@ -200,7 +200,7 @@ def pins(car):
 
 PANES = tuple(k for k in NAMES if k.startswith('pane'))
 # How much of a piece's edge doesn't count, in mm: it rolls in there.
-RIM = {'tailgate': 14, 'rear-glass': 14, 'fender': 10, 'side': 10, 'front-door': 14, 'rear-door': 14, 'sill': 17, 'windshield': 14, **{k: 14 for k in PANES}}
+RIM = {'tailgate': 14, 'rear-glass': 14, 'fender': 10, 'side': 10, 'front-door': 14, 'rear-door': 14, 'sill': 17, 'windshield': 14, 'pane-front': 20, 'pane-rear': 20, 'pane-back': 50, 'pane-tip': 32}
 
 
 def corners(name, car, use, over=None, least=0.25):
@@ -230,10 +230,10 @@ def corners(name, car, use, over=None, least=0.25):
     return np.vstack(out)
 
 
-def through(name, d, u, v, step, stiff, mirror=(), more=None, folds=(), front=0, rounds=2, least=0.05, firm=None):
+def through(name, d, u, v, step, stiff, mirror=(), more=None, folds=(), front=0, rounds=2, least=0.05, firm=None, calm=None):
     """
     One spline through the source's corners and normals, as stiff as `stiff`. Where the metal folds sharper than that allows, a second round
-    lets it bend there, and only across the fold. `more(skin)` adds places that aren't the source's, and `folds` are lines where it may bend for free.
+    lets it bend there, and only across the fold, but never within 40 mm of the places `calm`. `more(skin)` adds places that aren't the source's, and `folds` are lines where it may bend for free.
     """
     from scipy.ndimage import gaussian_filter
 
@@ -257,6 +257,9 @@ def through(name, d, u, v, step, stiff, mirror=(), more=None, folds=(), front=0,
             np.add.at(many, (i, j), 1), np.add.at(sum_, (i, j), turned[k] / 0.25)
             size = (wide[0] / (mu[1] - mu[0]), wide[1] / (mv[1] - mv[0]))
             soft[k] = np.maximum(least, 1 / (1 + (gaussian_filter(sum_, size) / np.maximum(gaussian_filter(many, size), 1e-6)) ** 2))
+            if calm is not None:
+                near = cKDTree(calm).query(np.stack(np.meshgrid(mu, mv, indexing='ij'), -1).reshape(-1, 2))[0].reshape(many.shape)
+                soft[k] = np.maximum(soft[k], np.clip((50 - near) / 15, 0, 1))
     print(f'{name}: {np.sqrt((off**2).mean()):.2f} mm from the source, {np.percentile(off, 99):.1f} at most in 99 of 100, and its normals within {np.sqrt((turned[0]**2 + turned[1]**2).mean()):.2f} degrees')
     if WHERE:
         worst = np.hypot(*turned) + off * 3
@@ -278,14 +281,14 @@ def ring(car):
     # Through the openings for lamps and grille one sees the pressings behind. Above the roof's seam the roof rules.
     good = (u > 850) & (u < 4960) & ((u > 1250) | (v > 700))
     good &= sf.Skin.place(Flat(d[:, 2]), d[:, :2])[:, 0] > np.interp(-sf.Skin.place(Flat(d[:, 2]), d[:, :2])[:, 2], -sf.SEAM[:, 2], sf.SEAM[:, 0]) - 4
-    # Beside the spoiler the source's sheets lie over each other.
-    good &= (d[:, 5] > 0.45) | (u < 4450)
+    # Beside the spoiler the source's sheets lie over each other, and are creased.
+    good &= (u < 4560) | (v < 1420)
     # The bowls behind the handles are pressed in by build.py, so that windows and inner sheets have a plain skin to go by.
     for name in ('handle-front', 'handle-rear'):
         hu, hv, _ = sf.onto(car[name][0])
         good &= ((u - (hu.min() + hu.max()) / 2) / 165) ** 4 + ((v - (hv.min() + hv.max()) / 2) / 60) ** 4 > 1
     end = sf.ALONG[-1]
-    skin = through('ring', d[good], (0, end), (150, 1620), (8, 3), 0.1, mirror=(0, end - 1e-6), more=sf.ends, folds=sf.folds(), firm=sf.firm)
+    skin = through('ring', d[good], (0, end), (150, 1620), (8, 3), 0.1, mirror=(0, end - 1e-6), more=sf.ends, folds=sf.folds(), firm=sf.firm, calm=sf.windows())
     return skin.plus(sf.proud)
 
 
@@ -355,7 +358,8 @@ def roof(ring, glass):
         t = np.array([0, 0.2, 0.4, 0.6, 0.8])
         skin.add(t * x, np.full(5, z), y + (middle(z) - y) * (1 - t**2.4), 4)
     skin.add(side[:, 0], side[:, 2], side[:, 1], 2)
-    skin.add(edge[:, 0], edge[:, 2], edge[:, 1], 2)
+    # Its rolled edge stays clear of the glass.
+    skin.add(edge[:, 0], edge[:, 2], edge[:, 1] + 4, 2)
     return skin.solve(1.5)
 
 

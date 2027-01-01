@@ -285,7 +285,12 @@ FIRM = (12, 20)
 
 def folds():
     corner = np.stack(onto(LINES['bumper-corner'])[:2], 1)
-    return [(corner[corner[:, 1] < 720], 30, 0.02), (np.stack(onto(LINES['dlo-lower'][:38])[:2], 1), 14, 0.02)]
+    return [(corner[corner[:, 1] < 720], 30, 0.02)]
+
+
+def windows():
+    """Along the side windows' edges the paint runs on smoothly: what the source has there is frames and rubber."""
+    return np.vstack([np.linspace(a, b, 12) for k in ('dlo-lower', 'dlo-upper') for uv in [np.stack(onto(LINES[k])[:2], 1)] for a, b in zip(uv[:-1], uv[1:])])
 
 
 def ridge(uv, line, high, wide, round_=5.0, ends=0.0):
