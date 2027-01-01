@@ -1,6 +1,6 @@
 /**
  * Who drives and who charges, in calm steps. The overlay's words, its light, and the arrows on the car's own display all follow this one
- * decision, so they can't disagree. The states and their words are those of David's phone app (car-logger, `logic/energy.ts`, MIT).
+ * decision, so they can't disagree. The states and their words are those of David's phone app (car-logger, `logic/energy.ts`).
  */
 import type { Flow } from './power';
 import { REAL } from './real';

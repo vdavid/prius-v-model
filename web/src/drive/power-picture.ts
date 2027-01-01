@@ -1,5 +1,5 @@
 /**
- * The battery's power as light on a line, from David's phone app (car-logger, `ui/powerPicture.ts` and `logic/trace.ts`, MIT): into the battery to the
+ * The battery's power as light on a line, from David's phone app (car-logger, `ui/powerPicture.ts` and `logic/trace.ts`): into the battery to the
  * left, out of it to the right, with the last half minute sinking away below. There it shows what the car measures, here what the game works out.
  */
 export interface Moment {
