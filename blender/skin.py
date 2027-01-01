@@ -274,9 +274,12 @@ def panel(geo, skin, mat, outline, holes=(), gap=3.6, edge=1.6, flange=11, grid=
             return bump(p, n, uv)[1] if bump else n
 
         here = way(tight)
-        turn = np.min([(way(tight + d) * here).sum(1) for d in np.array([[1, 0], [-1, 0], [0, 1], [0, -1]]) * grid / 2], 0)
-        field = np.vstack([field, tight[turn < math.cos(math.radians(folds))]])
-        _, one = np.unique(np.round(field / (grid / 5)).astype(int), axis=0, return_index=True)
+        turn = lambda uv, n, far: np.min([(way(uv + d) * n).sum(1) for d in np.array([[1, 0], [-1, 0], [0, 1], [0, -1]]) * far], 0)
+        fold = turn(tight, here, grid / 2) < math.cos(math.radians(folds))
+        # And again three times as many along a crisp fold: wider triangles would draw it as a staircase.
+        crisp = tight[fold][turn(tight[fold], here[fold], grid / 5) < math.cos(math.radians(folds))]
+        field = np.vstack([field, tight[fold], *(crisp + np.array(d) * grid / 9 for d in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1), (1, -1), (-1, 1)))])
+        _, one = np.unique(np.round(field / (grid / 10)).astype(int), axis=0, return_index=True)
         field = field[np.sort(one)]
     if len(field):
         good = inside(inner[0], field)

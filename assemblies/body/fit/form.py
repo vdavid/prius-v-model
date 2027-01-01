@@ -200,7 +200,7 @@ def pins(car):
 
 PANES = tuple(k for k in NAMES if k.startswith('pane'))
 # How much of a piece's edge doesn't count, in mm: it rolls in there.
-RIM = {'tailgate': 14, 'rear-glass': 14, 'fender': 10, 'side': 10, 'front-door': 8, 'rear-door': 8, 'sill': 11, 'windshield': 14, **{k: 14 for k in PANES}}
+RIM = {'tailgate': 14, 'rear-glass': 14, 'fender': 10, 'side': 10, 'front-door': 14, 'rear-door': 14, 'sill': 17, 'windshield': 14, **{k: 14 for k in PANES}}
 
 
 def corners(name, car, use, over=None, least=0.25):
@@ -230,7 +230,7 @@ def corners(name, car, use, over=None, least=0.25):
     return np.vstack(out)
 
 
-def through(name, d, u, v, step, stiff, mirror=(), more=None, folds=(), front=0, rounds=2, least=0.05):
+def through(name, d, u, v, step, stiff, mirror=(), more=None, folds=(), front=0, rounds=2, least=0.05, firm=None):
     """
     One spline through the source's corners and normals, as stiff as `stiff`. Where the metal folds sharper than that allows, a second round
     lets it bend there, and only across the fold. `more(skin)` adds places that aren't the source's, and `folds` are lines where it may bend for free.
@@ -246,7 +246,7 @@ def through(name, d, u, v, step, stiff, mirror=(), more=None, folds=(), front=0,
             more(skin)
         for fold in folds:
             skin.crease(*fold)
-        skin.solve(stiff, soft=soft)
+        skin.solve(stiff, soft=soft, firm=firm)
         off = np.abs(skin(a, b) - h) * face
         turned = [np.degrees(np.abs(skin.pick(a, b, *k) @ skin.c.ravel() - one) * face**2) for k, one in (((1, 0), ha), ((0, 1), hb))]
         mu, mv = ((ax.knots[3:-4] + ax.knots[4:-3]) / 2 for ax in (skin.u, skin.v))
@@ -283,9 +283,10 @@ def ring(car):
     # The bowls behind the handles are pressed in by build.py, so that windows and inner sheets have a plain skin to go by.
     for name in ('handle-front', 'handle-rear'):
         hu, hv, _ = sf.onto(car[name][0])
-        good &= ((u - (hu.min() + hu.max()) / 2) / 165) ** 2 + ((v - (hv.min() + hv.max()) / 2) / 98) ** 2 > 1
+        good &= ((u - (hu.min() + hu.max()) / 2) / 165) ** 4 + ((v - (hv.min() + hv.max()) / 2) / 60) ** 4 > 1
     end = sf.ALONG[-1]
-    return through('ring', d[good], (0, end), (150, 1620), (10, 5), 0.1, mirror=(0, end - 1e-6), more=sf.ends, folds=sf.folds())
+    skin = through('ring', d[good], (0, end), (150, 1620), (8, 3), 0.1, mirror=(0, end - 1e-6), more=sf.ends, folds=sf.folds(), firm=sf.firm)
+    return skin.plus(sf.proud)
 
 
 class Flat:
@@ -335,9 +336,9 @@ def glass(car):
 
 def gate(car):
     d = corners('gate', car, ['tailgate', 'rear-glass'], (*PIECES['gate'], 'garnish'), 0.15)
-    # The walls around the plate are too steep for a height over a plane. Without them and the corners beside them, the skin goes down in one soft slope.
-    steep = d[d[:, 5] < 0.6]
-    d = d[cKDTree(steep[:, :2]).query(d[:, :2])[0] > 14]
+    # The walls around the plate turn within 5 mm, which is too tight for this skin. Without them and the corners beside them, it goes down in one soft slope.
+    wall = (d[:, 1] > 700) & (d[:, 1] < 930) & (d[:, 0] < 460) & ((np.abs(d[:, 4]) > 0.25) | (np.abs(d[:, 3]) > 0.17))
+    d = d[(cKDTree(d[wall][:, :2]).query(d[:, :2])[0] > 17) & (d[:, 5] > 0.4)]
     return through('gate', d, (0, 780), (600, 1500), (4, 4), 0.1, mirror=(0,), front=-1)
 
 

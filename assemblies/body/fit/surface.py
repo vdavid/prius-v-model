@@ -69,10 +69,11 @@ class Skin:
     def crease(self, points, wide=16, free=0.02):
         self.creases.append((np.asarray(points, float), wide, free))
 
-    def solve(self, stiff=0.1, plate=0.02, where=None, soft=(None, None)):
+    def solve(self, stiff=0.1, plate=0.02, where=None, soft=(None, None), firm=None):
         """
         `where(u, v)` is 1 where the skin matters: outside, it's only held loosely. `soft`: how stiff it is along u and along v in each of its cells,
         0 to 1. A fold that runs along u needs only v to be soft, and stays straight.
+        `firm(u, v)`: how many times stiffer it is than elsewhere.
         """
         u = (self.u.knots[3:-4] + self.u.knots[4:-3]) / 2
         v = (self.v.knots[3:-4] + self.v.knots[4:-3]) / 2
@@ -84,6 +85,8 @@ class Skin:
             w = np.minimum(w, free + (1 - free) * np.clip((far - wide * 0.4) / wide, 0, 1) ** 2)
         if where is not None:
             w = w * np.where(where(U, V), 1, 0.05)
+        if firm is not None:
+            w = w * firm(U, V)
         along, up = (diags(np.sqrt((w if one is None else w * one).ravel())) for one in soft)
         cell = np.sqrt((u[1] - u[0]) * (v[1] - v[0]))
         scale = 120.0
@@ -249,9 +252,12 @@ VEE = pixels([[440, 590], [560, 470], [690, 340], [830, 215]])
 VEE_LOW = pixels([[285, 766], [360, 680], [440, 590]])
 
 
-# Read off a cut-out of the photo from straight ahead: 1,700 pixels wide from (3350, 2300), drawn 760 wide.
-front = lambda points: pixels(points, (3350, 2300), 1700 / 760)
-HIP = front([[566, 252], [520, 284], [470, 314], [420, 342]])
+# The front bumper's hip, as places on the ring: a round fold from the slot's top to the black panel's corner, off the photo from straight ahead.
+HIP = np.array([[774, 656], [666, 620], [577, 585], [498, 552]], float)
+# And its chin: from the black panel's lower corner to the running light, off the same photo.
+CHIN = np.array([[661, 257], [735, 285], [807, 309], [862, 322]], float)
+# How far they stand out from a skin without them, in mm: by eye, from how the light breaks there on this car.
+HIP_HIGH, CHIN_HIGH = 7, 4
 # Lines that the ring follows at its ends, where the facelift changed the source: {line: how sure its depth is, in mm}. They lead the skin, and none may dent it.
 NOSE = {'hood-front': 4, 'lamp-upper': 8, 'lamp-lower': 8, 'lamp-back': 8, 'fender-bumper': 8, 'grille-upper': 8, 'grille-lower': 8, 'mask-edge': 5, 'bumper-bottom': 6, 'arch-front-a': 5, 'slot-outer': 8, 'slot-inner': 10, 'drl-outer': 8, 'drl-inner': 10}
 TAIL = {'arch-rear-a': 4, 'valance': 5, 'ledge': 5, 'bumper-corner': 4, 'quarter-bumper': 12, 'taillamp-bottom': 12}
@@ -263,16 +269,33 @@ def ends(skin):
         skin.add(*onto(LINES[name]), np.maximum(depth_error(name) * 0.6, sure))
 
 
+def proud(uv):
+    """The front bumper's folds, to add to a ring without them."""
+    return sum(ridge(uv, line, high, wide, 12.0, ends=0.3) for line, high, wide in ((HIP, HIP_HIGH, 130), (CHIN, CHIN_HIGH, 90)))
+
+
+def firm(u, v):
+    """Where only lines lead the ring, and no surface, it's far stiffer: each of them is off by some mm, and it has to run between them."""
+    soft = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))
+    return np.exp(np.log(FIRM[0]) * soft((1250 - u) / 200) + np.log(FIRM[1]) * soft((u - 4250) / 200) * soft((900 - v) / 100))
+
+
+FIRM = (12, 20)
+
+
 def folds():
     corner = np.stack(onto(LINES['bumper-corner'])[:2], 1)
     return [(corner[corner[:, 1] < 720], 30, 0.02), (np.stack(onto(LINES['dlo-lower'][:38])[:2], 1), 14, 0.02)]
 
 
-def ridge(uv, line, high, wide, round_=5.0):
-    """A low fold along `line`, `high` mm: steepest at its top, and gone without a bend `wide` mm away."""
+def ridge(uv, line, high, wide, round_=5.0, ends=0.0):
+    """A low fold along `line`, `high` mm: steepest at its top, and gone without a bend `wide` mm away. Toward its `ends` (a part of its length) it gets lower."""
     fine = np.concatenate([np.linspace(a, b, 60) for a, b in zip(line[:-1], line[1:])])
-    far = np.sqrt(cKDTree(fine).query(uv)[0] ** 2 + round_**2) - round_
-    return high * np.clip(1 - far / wide, 0, 1) ** 3
+    far, k = cKDTree(fine).query(uv)
+    far = np.sqrt(far**2 + round_**2) - round_
+    t = k / (len(fine) - 1)
+    t = np.clip(np.minimum(t, 1 - t) / ends, 0, 1) if ends else 1.0
+    return high * np.clip(1 - far / wide, 0, 1) ** 3 * (0.4 + 0.6 * t * t * (3 - 2 * t))
 
 
 def mask():
