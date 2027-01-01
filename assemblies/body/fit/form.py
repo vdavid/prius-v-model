@@ -203,8 +203,35 @@ PANES = tuple(k for k in NAMES if k.startswith('pane'))
 RIM = {'tailgate': 14, 'rear-glass': 14, 'fender': 10, 'side': 10, 'front-door': 14, 'rear-door': 14, 'sill': 17, 'windshield': 14, 'pane-front': 20, 'pane-rear': 20, 'pane-back': 50, 'pane-tip': 32}
 
 
+def between(p, n, f, step=9.0):
+    """
+    The corners of a mesh, and places about every `step` mm along its edges, on the round surface that the corners' normals speak of (PN
+    triangles). Where triangles are long and a fold runs askew to the grid, the corners alone leave dents between them.
+    """
+    e = np.unique(np.sort(np.vstack([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]), 1), axis=0)
+    a, b, na, nb = p[e[:, 0]], p[e[:, 1]], n[e[:, 0]], n[e[:, 1]]
+    d = b - a
+    long = np.linalg.norm(d, axis=1)
+    good = (long > step * 1.5) & ((na * nb).sum(1) > 0.5)
+    a, b, na, nb, d, long = (one[good] for one in (a, b, na, nb, d, long))
+    dot = lambda x, y: (x * y).sum(1, keepdims=True)
+    p1, p2 = (2 * a + b - dot(d, na) * na) / 3, (2 * b + a + dot(d, nb) * nb) / 3
+    mid = na + nb - 2 * dot(d, na + nb) / dot(d, d) * d
+    mid /= np.linalg.norm(mid, axis=1, keepdims=True)
+    places, ways = [p], [n]
+    many = np.round(long / step).astype(int)
+    for k in range(1, many.max() if len(many) else 0):
+        on = many > k
+        t = (k / many[on])[:, None]
+        s = 1 - t
+        places.append(a[on] * s**3 + 3 * p1[on] * s * s * t + 3 * p2[on] * s * t * t + b[on] * t**3)
+        way = na[on] * s * s + 2 * mid[on] * s * t + nb[on] * t * t
+        ways.append(way / np.linalg.norm(way, axis=1, keepdims=True))
+    return np.vstack(places), np.vstack(ways), np.repeat([1.0, 0.25], [len(p), sum(map(len, places)) - len(p)])
+
+
 def corners(name, car, use, over=None, least=0.25):
-    """The corners of the source's mesh on a skin: u, v, height, the slopes along both that their normals speak of, and how squarely they face out."""
+    """The source's mesh on a skin, at its corners and between them: u, v, height, the slopes along both that their normals speak of, how squarely they face out, and how much each counts."""
     from scipy.ndimage import distance_transform_edt as far
 
     form, out = Form(name, {k: car[k] for k in over or use}), []
@@ -212,7 +239,7 @@ def corners(name, car, use, over=None, least=0.25):
         mine = form.id == form.names.index(piece)
         # What the car's middle or the grid's end cuts off is no edge.
         deep = far(np.pad(mine, 1, mode='edge'))[1:-1, 1:-1] * STEP
-        p, n, _ = car[piece]
+        p, n, sure = between(*car[piece])
         u, v, h = sf.onto(p) if name == 'ring' else (p[:, 0], p[:, 1], -p[:, 2]) if name == 'gate' else (p[:, 0], p[:, 2], p[:, 1])
         i, j = ((u - form.u[0]) / STEP).round().astype(int), ((v - form.v[0]) / STEP).round().astype(int)
         good = (i >= 0) & (j >= 0) & (i < len(form.u)) & (j < len(form.v))
@@ -226,7 +253,7 @@ def corners(name, car, use, over=None, least=0.25):
         else:
             face, a, b = (-n[:, 2], n[:, 0], n[:, 1]) if name == 'gate' else (n[:, 1], n[:, 0], n[:, 2])
         good &= (face > least) & (deep[i, j] > RIM.get(piece, 8)) & (np.abs(form.h[i, j] - h) < 2)
-        out.append(np.stack([u, v, h, -a / np.maximum(face, 1e-3), -b / np.maximum(face, 1e-3), face], 1)[good])
+        out.append(np.stack([u, v, h, -a / np.maximum(face, 1e-3), -b / np.maximum(face, 1e-3), face, sure], 1)[good])
     return np.vstack(out)
 
 
@@ -237,11 +264,11 @@ def through(name, d, u, v, step, stiff, mirror=(), more=None, folds=(), front=0,
     """
     from scipy.ndimage import gaussian_filter
 
-    a, b, h, ha, hb, face = d.T
+    a, b, h, ha, hb, face, count = d.T
     soft = [None, None]
     for turn in range(rounds):
         skin = sf.Skin(u, v, step=step, mirror=mirror, front=front)
-        skin.add(a, b, h, 0.3 / face), skin.add(a, b, ha, 0.004 / face**2, du=1), skin.add(a, b, hb, 0.004 / face**2, dv=1)
+        skin.add(a, b, h, 0.3 / face / count), skin.add(a, b, ha, 0.004 / face**2 / count, du=1), skin.add(a, b, hb, 0.004 / face**2 / count, dv=1)
         if more:
             more(skin)
         for fold in folds:
@@ -286,7 +313,7 @@ def ring(car):
     # The bowls behind the handles are pressed in by build.py, so that windows and inner sheets have a plain skin to go by.
     for name in ('handle-front', 'handle-rear'):
         hu, hv, _ = sf.onto(car[name][0])
-        good &= ((u - (hu.min() + hu.max()) / 2) / 165) ** 4 + ((v - (hv.min() + hv.max()) / 2) / 60) ** 4 > 1
+        good &= ((u - (hu.min() + hu.max()) / 2) / 165) ** 4 + ((v - (hv.min() + hv.max()) / 2 + 12) / 68) ** 4 > 1
     end = sf.ALONG[-1]
     skin = through('ring', d[good], (0, end), (150, 1620), (8, 3), 0.1, mirror=(0, end - 1e-6), more=sf.ends, folds=sf.folds(), firm=sf.firm, calm=sf.windows())
     return skin.plus(sf.proud)
@@ -333,8 +360,15 @@ def hood(car):
 V_HIGH = 2.0
 
 
+TIP = 0.045
+
+
 def glass(car):
-    return through('glass', corners('glass', car, ['windshield']), (0, 800), (380, 1460), (16, 16), 0.3, mirror=(0,))
+    d = corners('glass', car, ['windshield'])
+    # Tipped by 2.6 degrees as it is: the hood's rear end, and the cowl and wipers with it, are 30 to 40 mm lower on our car than in the source.
+    d[:, 2] -= TIP * (d[:, 1] - 750)
+    d[:, 4] -= TIP
+    return through('glass', d, (0, 800), (380, 1460), (16, 16), 0.3, mirror=(0,))
 
 
 def gate(car):

@@ -15,7 +15,7 @@ import json
 from pathlib import Path
 
 import numpy as np
-from scipy.interpolate import BSpline
+from scipy.interpolate import BSpline, CubicSpline
 from scipy.ndimage import spline_filter
 from scipy.sparse import csr_matrix, diags, kron
 from scipy.sparse.linalg import splu
@@ -271,7 +271,7 @@ def ends(skin):
 
 def proud(uv):
     """The front bumper's folds, to add to a ring without them."""
-    return sum(ridge(uv, line, high, wide, 12.0, ends=0.3) for line, high, wide in ((HIP, HIP_HIGH, 130), (CHIN, CHIN_HIGH, 90)))
+    return sum(ridge(uv, line, high, wide, 14.0, ends=0.4) for line, high, wide in ((HIP, HIP_HIGH, 130), (CHIN, CHIN_HIGH, 90)))
 
 
 def firm(u, v):
@@ -294,13 +294,14 @@ def windows():
 
 
 def ridge(uv, line, high, wide, round_=5.0, ends=0.0):
-    """A low fold along `line`, `high` mm: steepest at its top, and gone without a bend `wide` mm away. Toward its `ends` (a part of its length) it gets lower."""
-    fine = np.concatenate([np.linspace(a, b, 60) for a, b in zip(line[:-1], line[1:])])
+    """A low fold along `line`, `high` mm: steepest at its top, and gone without a bend `wide` mm away. Within `ends` (a part of its length) it runs out."""
+    s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))])
+    fine = CubicSpline(s, line)(np.linspace(0, s[-1], 800))
     far, k = cKDTree(fine).query(uv)
     far = np.sqrt(far**2 + round_**2) - round_
     t = k / (len(fine) - 1)
     t = np.clip(np.minimum(t, 1 - t) / ends, 0, 1) if ends else 1.0
-    return high * np.clip(1 - far / wide, 0, 1) ** 3 * (0.4 + 0.6 * t * t * (3 - 2 * t))
+    return high * np.clip(1 - far / wide, 0, 1) ** 3 * t * t * (3 - 2 * t)
 
 
 def mask():
@@ -355,6 +356,23 @@ def laid(name, skin):
     return skin.place(uv)
 
 
+def crest(ring, x, z):
+    """The places on the ring at (x, z), for what faces up: where it's `x` far out."""
+    out = []
+    for a, b in zip(x, z):
+        v = np.arange(950, 1500, 0.5)
+        u = onto([[a, 1100, b]])[0][0]
+        p = ring.place(np.stack([np.full(len(v), u), v], 1))
+        out.append(p[np.flatnonzero(p[:, 0] >= a)[-1]])
+    return np.array(out)
+
+
+def even(line, n):
+    """The same line with `n` places at even steps."""
+    s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))])
+    return np.stack([np.interp(np.linspace(0, s[-1], n), s, line[:, k]) for k in range(3)], 1)
+
+
 def header(glass):
     """The windshield's upper edge on its skin, as one slow curve: near the middle it runs across the photos' view, and point by point it slid along itself."""
     line = laid('windshield-upper', glass)
@@ -381,7 +399,8 @@ def tie(moved, homes):
     return moved
 
 
-HOMES = {'hood-front': 'hood', 'hood-side': 'hood', 'hood-rear': 'hood', 'windshield-upper': 'glass', 'pillar-a': 'glass', 'tailgate-side': 'gate', 'tailgate-bottom': 'gate',
+# Where a line lies. The front pillar and the fender stand 20 to 30 mm above the glass and the hood's end, and the photos see their edges.
+HOMES = {'hood-front': 'hood', 'hood-rear': 'hood', 'windshield-upper': 'glass', 'tailgate-side': 'gate', 'tailgate-bottom': 'gate',
          'rear-glass-side': 'gate', 'rear-glass-low': 'gate', 'taillamp-inner': 'gate', 'tail-crease': 'gate', 'mask-foot': 'mask', 'lip': 'mask'}
 
 
@@ -405,11 +424,17 @@ def write(skins, laid_to, skins_to):
     moved = {k: laid(k, skins[homes.get(k, 'ring')]) if k in told['curves'] and k != 'strip-low' else v for k, v in LINES.items()}
     moved['windshield-upper'] = header(skins['glass'])
     moved = tie(moved, homes)
-    # The front pillar's edge is one slow curve. Moved point by point it had waves of 2 to 6 mm, which show against the sky.
-    edge = moved['pillar-a']
-    last = int(np.argmax(edge[:, 2] > 1230))
-    z = (edge[:last, 2] - 850) / 400
-    edge[:last, :2] = np.stack([np.polyval(np.polyfit(z, edge[:last, k], 3), z) for k in (0, 1)], 1)
+    # The fender's edge at the hood and the front pillar's at the windshield are two slow curves, seen from above. Moved point by point they had waves of 2 to
+    # 20 mm, since both run along a crest. So the crest says how high they are.
+    side, edge = moved['hood-side'], moved['pillar-a']
+    z = np.linspace(side[0, 2], 1400, 25)
+    curve = lambda line, low, high, z, deg: np.polyval(np.polyfit(*((line[(line[:, 2] > low) & (line[:, 2] < high)][:, k] - (1000 if k == 2 else 0)) for k in (2, 0)), deg), z - 1000)
+    first = crest(ring, curve(side, 1330, 1720, z, 2), z)
+    moved['hood-side'] = even(np.vstack([first, side[side[:, 2] > 1405]]), len(side))
+    z = np.linspace(edge[0, 2], side[0, 2], len(edge))
+    x = curve(edge[: int(np.argmax(edge[:, 2] > 1180))], 0, 1180, z, 3)
+    x += (moved['hood-side'][0, 0] - x[-1]) * np.clip((z - z[-1]) / 250 + 1, 0, 1) ** 2
+    moved['pillar-a'] = crest(ring, x, z)
     moved['seam'] = seam(ring)
     print('Moved onto their skins by at most:', ', '.join(f'{k} {np.linalg.norm(moved[k] - LINES[k], axis=1).max():.0f}' for k in LINES))
     # The check that counts: how far the panels' edges lie from what the photos show, at the car's distance.
