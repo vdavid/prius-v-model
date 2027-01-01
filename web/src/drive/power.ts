@@ -137,6 +137,8 @@ export class Hybrid {
 	#cold = false;
 	#empty = false;
 	#ran = 0;
+	/** Seconds since little was asked of it. */
+	#light = 0;
 	/** What the engine should give, in kW, and how fast it should turn, in rad/s. */
 	#goal = 0;
 	#turns = 0;
@@ -366,13 +368,16 @@ export class Hybrid {
 		const empty = (this.#empty =
 			this.charge < (this.#empty ? limits.aim : limits.within[0] + 0.02));
 		/** More than that isn't for the battery alone, and less when it's low. */
-		const { alone } = limits;
-		const alones =
-			alone[0] +
-			(alone[1] - alone[0]) * smooth(limits.aim - 0.08, limits.aim + 0.02, this.charge) +
-			(alone[2] - alone[1]) * smooth(limits.aim + 0.02, limits.aim + 0.15, this.charge);
+		const by = ([low, usual, full]: readonly number[]) =>
+			low +
+			(usual - low) * smooth(limits.aim - 0.08, limits.aim + 0.02, this.charge) +
+			(full - usual) * smooth(limits.aim + 0.02, limits.aim + 0.15, this.charge);
+		const alones = by(limits.alone);
 		const fast = kmh > REAL.engineTurnsKmh;
 		this.#ran += dt;
+		// Once it runs, it stays on for what the battery could have done alone, and for a moment after the foot is off.
+		const light = need < by(limits.lets) || (brakes && kmh > 3);
+		this.#light = light ? this.#light + dt : 0;
 		if (!this.#on && (cold || empty || need > alones || (fast && need > 1))) {
 			this.#on = true;
 			this.#ran = 0;
@@ -381,8 +386,8 @@ export class Hybrid {
 			!cold &&
 			!empty &&
 			this.#ran > REAL.runsLeast &&
-			(need < alones * (this.charge > limits.aim ? 0.9 : 0.6) || (brakes && kmh > 3)) &&
-			kmh < REAL.engineTurnsKmh - 5
+			this.#light > REAL.waits &&
+			kmh < REAL.engineTurnsKmh - 1
 		)
 			this.#on = false;
 
@@ -394,7 +399,11 @@ export class Hybrid {
 		const back = (REAL.engineTurnsKmh / 3.6 / TIRE) * FINAL * RING_SHARE;
 		const stands = Math.max(w.ring * RING_SHARE - back, 0);
 		const furthest = (GENERATOR.rpm / RPM) * 0.93 * (1 - RING_SHARE) + w.ring * RING_SHARE;
-		const idles = mix(REAL.idles.cold, REAL.idles.warm, smooth(65, 82, this.water));
+		const idles = mix(
+			mix(REAL.idles.first, REAL.idles.cold, smooth(24, 32, this.water)),
+			REAL.idles.warm,
+			smooth(62, 72, this.water)
+		);
 		let turns = this.#on ? Math.max(turnsFor(this.#goal), idles) / RPM : 0;
 		if (drags > 0.3) {
 			let slows = 200;

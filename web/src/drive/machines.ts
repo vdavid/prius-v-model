@@ -52,13 +52,24 @@ const MOST: [number, number][] = [
 	[5600, 110]
 ];
 export const engineMost = (rpm: number) => along(MOST, rpm);
-/** Turns by power, along the line that the car keeps to. Read off the same chart: 1,000 turns up to 9.5 kW, 3,650 at 43, and then more torque. */
+/**
+ * Turns by power, along the line that the car keeps to. Up to 28 kW as measured in this car, 2027-01: turns against the air that the engine took in,
+ * warm, on 34 km of motorway and back. That's 100 to 200 turns more from 10 to 24 kW than the same chart has, and the power comes from the air by
+ * `petrolFor`, so it's some 10% unsure. Above, it's read off the chart: 3,650 turns at 43 kW, and then more torque.
+ */
 const LINE: [number, number][] = [
 	[0, 1000],
-	[9.5, 1000],
-	[15, 1480],
-	[20, 1870],
-	[30, 2700],
+	[7, 1040],
+	[9.5, 1160],
+	[11, 1330],
+	[13, 1430],
+	[15, 1600],
+	[17, 1770],
+	[20, 2030],
+	[22, 2150],
+	[24, 2270],
+	[28, 2500],
+	[32, 2850],
 	[43, 3650],
 	[58, 4000],
 	[73, 5200]

@@ -115,7 +115,7 @@ describe('the hybrid drive', () => {
 		}
 	});
 	test('slow and gentle is electric, and burns nothing', () => {
-		const drive = run(40, 8);
+		const drive = run(40, 3);
 		expect(drive.flow.mode).toBe('electric');
 		expect(drive.flow.turns).toBe(false);
 		expect(drive.fuel).toBe(0);
@@ -161,15 +161,15 @@ describe('the engine’s temperature', () => {
 		return drive.water;
 	};
 	const { water } = REAL;
-	test('it warms up within minutes, first rests at 57 °C, and never gets too hot', () => {
+	test('it warms up within minutes, first rests at 40 °C, as the real one does, and never gets too hot', () => {
 		const drive = new Hybrid();
-		drive.water = 40;
+		drive.water = 20;
 		drive.cabin = REAL.winter.cabin;
-		for (let t = 0; t < 0.5; t += STEP) drive.step(STEP, 30, 4, 0);
+		for (let t = 0; t < 0.5; t += STEP) drive.step(STEP, 30, 0, 0);
 		expect(drive.flow.turns).toBe(true);
 		let first = 0;
-		for (let t = 0; t < 600 && !first; t += STEP) if (!drive.step(STEP, 30, 4, 0).turns) first = t;
-		console.log('from 40 °C to its first rest', first.toFixed(0), 's');
+		for (let t = 0; t < 600 && !first; t += STEP) if (!drive.step(STEP, 30, 0, 0).turns) first = t;
+		console.log('from 20 °C to its first rest', first.toFixed(0), 's');
 		expect(drive.water).toBeGreaterThan(water.rests - 0.2);
 		expect(first).toBeGreaterThan(45);
 		expect(first).toBeLessThan(300);
@@ -179,7 +179,7 @@ describe('the engine’s temperature', () => {
 	});
 	test('driving on electricity cools it, and the cabin’s heat more so', () => {
 		const [with0, without] = [new Hybrid(), new Hybrid()];
-		for (const one of [with0, without]) one.water = 75;
+		for (const one of [with0, without]) Object.assign(one, { water: 75, charge: 0.68 });
 		with0.cabin = REAL.winter.cabin;
 		const [a, b] = [with0, without].map((one) => run(one, 60, 40, 3));
 		expect(with0.fuel).toBe(0);

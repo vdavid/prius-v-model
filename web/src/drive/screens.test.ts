@@ -24,7 +24,7 @@ test('the indicator goes from CHG over ECO to PWR', () => {
 	const all = [-30, -10, -1, 0, 5, 20, 40, 60, 80, 100].map(reach);
 	expect(all).toEqual([...all].sort((a, b) => a - b));
 	expect([reach(-25), reach(0), reach(11), reach(100)]).toEqual([0, AREAS.charge, 0.5, 1]);
-	expect([barsOf(0.2), barsOf(REAL.battery.aim), barsOf(0.8)]).toEqual([1, 4, 8]);
+	expect([barsOf(0.2), barsOf(0.5), barsOf(REAL.battery.aim), barsOf(0.8)]).toEqual([1, 4, 6, 8]);
 });
 test('the arrows and the words follow what the drive does', () => {
 	const after = (
@@ -41,14 +41,14 @@ test('the arrows and the words follow what the drive does', () => {
 		return energy.state;
 	};
 	expect(after(0, 0)).toBe('standing');
-	expect(after(40, 7)).toBe('electric');
+	expect(after(40, 3)).toBe('electric');
 	expect(after(60, 88)).toBe('both');
-	expect(after(80, 12, 0, { charge: 0.51 })).toMatch(/^engine/);
+	expect(after(80, 12, 0, { charge: 0.58 })).toMatch(/^engine/);
 	expect(after(80, 12, 0, { charge: 0.45 })).toBe('engine-charging');
 	expect(after(60, 0, 15)).toBe('braking');
 	expect(after(60, 0)).toBe('coasting');
 	expect(after(60, 0, 0, {}, 4.2)).toBe('coasting-charging');
-	expect(after(0, 0, 0, { warm: REAL.starts })).toMatch(/warming-up|standing-charging/);
+	expect(after(0, 0, 0, { water: 20 })).toMatch(/warming-up|standing-charging/);
 	for (const state of Object.keys(TONES) as EnergyState[]) {
 		// Nothing flows out of a part that gets nothing, or into the battery and out of it at once.
 		const shown = ARROWS[state];

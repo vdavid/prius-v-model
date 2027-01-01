@@ -34,7 +34,10 @@ export const REAL = {
 	/** docs/oddities.md: 201.6 V × 5 Ah, and what a liter of petrol has. */
 	batteryKwh: 1,
 	petrolKwh: 8.9,
-	/** docs/oddities.md: the engine has to turn from some 65 to 75 km/h on. This car's own number is unknown. */
+	/**
+	 * docs/oddities.md: the engine has to turn from some 65 to 75 km/h on. This car's never stood still above 69 in over 35 minutes faster than that
+	 * (measured in this car, 2027-01).
+	 */
 	engineTurnsKmh: 70,
 	/**
 	 * The narrow spare wheel that the label in this car's door names, T145/70D17: how wide it is, half as high as it is, and how much lower than
@@ -73,28 +76,44 @@ export const REAL = {
 	idle: 4,
 	burn: 0.405,
 	/**
-	 * The battery. It's kept around `aim`, and always `within`. `takes`: kW at most. `alone`: with more kW than that the engine has to help, at a low,
-	 * a usual, and a full charge. Argonne found 4, 8, and 11 at the wheels, which is a bit less, in a 2010 Prius, with an `aim` of 0.6 for its nickel battery
-	 * (energy.gov, vss127, 2014, p. 9). That this lithium one is kept lower is fitted to a real one's drives. What it takes is a guess.
+	 * The battery, and when it drives alone. `takes` (kW at most) is a guess. `aim`, `alone`, and `lets` are fitted to four drives of this car, measured
+	 * 2027-01 at 2 to 3 °C outside, so with a cold battery, and with hills unknown.
+	 * - `aim`: on long warm stretches the charge stood near 0.6, and from lower it rose toward that.
+	 * - `alone`: with more kW than that the engine has to help, at a low, a usual, and a full charge. Once the wheels needed 3 to 6, it ran three
+	 *   times out of four, and above 6 nearly always, and the battery alone seldom gave more than 8. Argonne found 4, 8, and 11 in a 2010 Prius (energy.gov, vss127, 2014, p. 9), so in
+	 *   summer this car may do more by battery, too.
+	 * - `lets`: below that many kW a running engine may rest again, at the same three charges. The last one is a guess.
 	 */
-	battery: { aim: 0.5, within: [0.38, 0.8], takes: 25, alone: [4.5, 9.5, 12.5] },
-	/** Turns per minute of an engine that has little to do, not yet warm and warm (Argonne, p. 10), and the least seconds that it runs for, a guess. */
-	idles: { cold: 1300, warm: 1000 },
-	runsLeast: 5,
+	battery: {
+		aim: 0.58,
+		within: [0.38, 0.8],
+		takes: 25,
+		alone: [3, 6, 10],
+		lets: [1, 2, 8]
+	},
+	/**
+	 * Turns per minute of an engine that has little to do: first (up to some 28 °C in the water), not yet warm, and warm (from some 65 to 70). Measured in this car,
+	 * 2027-01, and the last two are Argonne's, too (p. 10).
+	 */
+	idles: { first: 1500, cold: 1300, warm: 1000 },
+	/** The least seconds that it runs for, and how long it keeps turning once it isn't needed: half of the time it took longer. Measured the same way. */
+	runsLeast: 3,
+	waits: 2,
 	/** kW that it gives at least once it helps, since less would be dear. It fits the turns and the torque of a real one in town. */
 	gentle: 8,
 	/** How much more a stone-cold engine takes. */
 	colder: 0.8,
 	/**
-	 * The engine's coolant, in °C and kW. It keeps running until `rests`, and starts again below `runs`: Argonne's tests of a 2010 Prius at −7 °C with
-	 * the heater on found that it never lets the coolant get below 53 (Kim and Rousseau, energy.gov, vss127, 2014, p. 10 and 11). `rests`,
+	 * The engine's coolant, in °C and kW. It keeps running until `rests`: this car's engine first rested at around 40 on both cold starts, as soon as it had little to
+	 * do (measured 2027-01, at 2 to 3 °C outside). It starts again below `runs`, a guess: at 40 to 50 it rested without starting for the cold. Argonne's
+	 * 2010 Prius at −7 °C with the heater on never let it get below 53 (Kim and Rousseau, energy.gov, vss127, 2014, p. 10 and 11).
 	 * `share` (of the petrol's heat that gets into the water), `stores` (kJ per degree, with the metal around it), and `loses` (kW per degree to the
 	 * air, at rest and per km/h) are rounded from a fit to winter drives of a real one. The blower starts at `blows`.
 	 * The thermostat `opens` at 82, as usual for this engine family, and lets it settle at `hot`, near the 84 to 90 of Argonne's warm tests. How much the `radiator` takes is a guess.
 	 */
 	water: {
-		rests: 57,
-		runs: 53,
+		rests: 40,
+		runs: 36,
 		hot: 86,
 		share: 0.42,
 		stores: 44,
@@ -111,7 +130,7 @@ export const REAL = {
 	winter: { cabin: 1.6, aside: 0.9, stiff: 1.25 },
 	/** Two small kids and their seats, in kg. */
 	kids: 55,
-	/** It starts half warm, at some 41 °C: this car has an engine block heater. */
+	/** It starts half warm, at some 41 °C: this car has an engine block heater. So the engine may rest from the start. */
 	starts: 0.5,
 	/** Degrees outside. A winter evening. */
 	outside: -3,

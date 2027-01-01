@@ -116,7 +116,7 @@ describe('the drivetrain', { timeout: 60000 }, () => {
 			expect(30 * generator + 78 * ring).toBeCloseTo(108 * engine, 3);
 			// Above some 70, the engine always turns.
 			if (kmh > 72) expect(ran).toBe(n);
-			else expect(ran / n).toBeLessThan(0.97);
+			else if (kmh < 65) expect(ran / n).toBeLessThan(0.97);
 			const liters =
 				car.hybrid.fuel -
 				fuel -

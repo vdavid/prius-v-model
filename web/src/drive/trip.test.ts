@@ -7,7 +7,7 @@ import { Driving, FLAT, type Input } from './driving';
 import { Game } from './game';
 import { Pilot } from './pilot';
 import { REAL } from './real';
-import { LEAF, Trip } from './trip';
+import { LEAF, per100, Trip } from './trip';
 
 const STEP = 1 / 60;
 const drive = (seconds: number, how: (car: Driving, t: number) => Partial<Input>, warm = 1) => {
@@ -27,6 +27,16 @@ const drive = (seconds: number, how: (car: Driving, t: number) => Partial<Input>
 	}
 	return { trip, car };
 };
+/**
+ * l/100 km with what the battery gained or lost counted as petrol. Logs over thousands of km have that in them, and a few minutes here don't: it starts at
+ * `aim`, and often ends fuller.
+ */
+const even = ({ trip, car }: { trip: Trip; car: Driving }) =>
+	per100(
+		trip.liters -
+			((car.hybrid.charge - REAL.battery.aim) * REAL.batteryKwh) / REAL.petrolKwh / 0.33,
+		trip.meters
+	);
 const hold =
 	(kmh: number, most = 1) =>
 	(car: Driving) => ({
@@ -44,7 +54,7 @@ const waves = (gas: number, brake: number, seconds = 400, warm = 1) => {
 			return stops ? { brake } : { gas };
 		},
 		warm
-	).trip;
+	);
 };
 
 // Minutes of driving take seconds here, and more on a slow machine.
@@ -61,14 +71,14 @@ describe('what it takes', { timeout: 60000 }, () => {
 		expect(all[4]).toBeLessThan(8.5);
 	});
 	test('calm driving in traffic takes less than a heavy foot', () => {
-		const [calm, hard] = [waves(0.25, 0.1).average!, waves(1, 0.8).average!];
+		const [calm, hard] = [waves(0.25, 0.1), waves(1, 0.8)].map(even);
 		console.log('stop and go, calm and hard', calm.toFixed(1), hard.toFixed(1));
 		expect(calm).toBeGreaterThan(3.5);
-		expect(calm).toBeLessThan(6);
+		expect(calm).toBeLessThan(5.5);
 		expect(hard).toBeGreaterThan(calm * 1.3);
 	});
 	test('braking early gets back what braking late turns into heat', () => {
-		const [early, late] = [waves(0.4, 0.1), waves(0.4, 0.9)];
+		const [early, late] = [waves(0.4, 0.1).trip, waves(0.4, 0.9).trip];
 		console.log('braking early and late', early.average!.toFixed(1), late.average!.toFixed(1));
 		expect(early.average!).toBeLessThan(late.average! * 0.88);
 		const back = (trip: Trip) => trip.minutes.reduce((sum, one) => sum + one.back, 0);
@@ -122,10 +132,13 @@ describe('what it takes', { timeout: 60000 }, () => {
 					if (Math.abs(t - 60) < STEP / 2 || Math.abs(t - 240) < STEP / 2)
 						said.push(`${Math.round(t)} s: ${game.trip.average?.toFixed(1)}`);
 				}
-				said.push(`${(game.distance / 1000).toFixed(1)} km: ${game.trip.average!.toFixed(1)}`);
+				said.push(
+					`${(game.distance / 1000).toFixed(1)} km: ${game.trip.average!.toFixed(1)}, even ${even(game).toFixed(1)}`
+				);
 				// Calm is what this model's owners get in winter. Faster, it brakes hard for bends, and pays for it.
-				expect(game.trip.average!).toBeGreaterThan(4.3);
-				expect(game.trip.average!).toBeLessThan(most === 60 ? 7.2 : 11);
+				const takes = even(game);
+				expect(takes).toBeGreaterThan(4.3);
+				expect(takes).toBeLessThan(most === 60 ? 7.2 : 11);
 			}
 			console.log(`script driver, up to ${most} km/h`, said.join(', '));
 		}
