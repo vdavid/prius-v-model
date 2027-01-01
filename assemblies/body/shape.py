@@ -267,7 +267,7 @@ def gutter(v):
 
 def rear_glass():
     top = L['rear-glass-side'][-1]
-    return sk.join(on('rear-glass-low', gate, True), on('rear-glass-side', gate), [[0, top[1] + 22]])
+    return sk.join(on('rear-glass-low', gate, True), on('rear-glass-side', gate) - [3, 0], [[0, top[1] + 22]])
 
 
 def roof_line():
@@ -277,7 +277,8 @@ def roof_line():
 
 
 def windshield():
-    upper = on('windshield-upper', glass, True) + [0, 1]
+    # The roof's folded edge reaches down behind it.
+    upper = on('windshield-upper', glass, True) + [0, 4]
     side = on('pillar-a', glass) - [4, 0]
     # Its lower edge is under the wipers' cover: a fit of twelve photos (docs/measurements/engine-bay.md) has the middle at 1290 and 600 out at 1209.
     low = lambda x: 1290 - 81 * (x / 600) ** 2

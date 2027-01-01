@@ -351,7 +351,7 @@ def roof(ring, glass):
     rear is what the sky's edge in four photos and the gap in front of the spoiler agree on, within 10 mm (spoiler.py).
     """
     skin = sf.Skin((0, 680), (-1900, 640), step=20, mirror=(0,))
-    side, edge = sf.seam(ring), sf.laid('windshield-upper', glass)
+    side, edge = sf.seam(ring), sf.header(glass)
     middle = np.polynomial.Polynomial.fit(*np.array(ROOF_MIDDLE, float).T, 4)
     for z in np.arange(-1900, 300, 60.0):
         x, y = (np.interp(-z, -side[:, 2], side[:, k]) for k in (0, 1))

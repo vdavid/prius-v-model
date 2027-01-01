@@ -355,6 +355,14 @@ def laid(name, skin):
     return skin.place(uv)
 
 
+def header(glass):
+    """The windshield's upper edge on its skin, as one slow curve: near the middle it runs across the photos' view, and point by point it slid along itself."""
+    line = laid('windshield-upper', glass)
+    side = line[line[:, 0] > 100]
+    x = np.linspace(line[0, 0], 0, len(line))
+    return glass.place(np.stack([x, np.polyval(np.polyfit(side[:, 0] ** 2, side[:, 2], 1), x * x)], 1))
+
+
 def tie(moved, homes):
     """Lines that meet still do: each end goes to the middle of all that share it, and takes its line along."""
     told = json.loads((HERE / 'curves.json').read_text())['curves']
@@ -395,6 +403,7 @@ def write(skins, laid_to, skins_to):
     homes = HOMES
     # The black strip's lower edge stands out from the skin, and shape.py says by how much.
     moved = {k: laid(k, skins[homes.get(k, 'ring')]) if k in told['curves'] and k != 'strip-low' else v for k, v in LINES.items()}
+    moved['windshield-upper'] = header(skins['glass'])
     moved = tie(moved, homes)
     # The front pillar's edge is one slow curve. Moved point by point it had waves of 2 to 6 mm, which show against the sky.
     edge = moved['pillar-a']

@@ -129,7 +129,7 @@ def doors():
         geo = Geo()
         ends = (BELT_F, BELT_M) if front else (BELT_M, BELT_R)
         a, b = sorted((ends[0], ends[1]), key=lambda p: p[0])
-        line = between(lower, a + [3, 0], b - [3, 0]) + [0, 5]
+        line = between(lower, a + [3, 0], b - [3 if front else 7, 0]) + [0, 5]
         strip(geo, GLOSS, ring, line, 15, 3.4, 8)
         side_pair(f'{name}-belt-molding', pivot, geo, parent=f'{name}')
         handle(name, pivot)
