@@ -40,8 +40,8 @@ const commit = run('git', ['rev-parse', option('ref', 'origin/main')], from);
 
 /** The loader, by its place there. The folders stay as they are, so its imports work unchanged. */
 const loader = [
-	...['apart', 'batches', 'car', 'layers', 'materials', 'motion', 'no-files', 'pace'],
-	...['pack', 'pieces', 'rpm', 'season']
+	...['apart', 'batches', 'car', 'layers', 'materials', 'motion', 'nap', 'no-files'],
+	...['pace', 'pack', 'pieces', 'rpm', 'season']
 ].map((name) => `web/src/car/${name}.ts`);
 const rules = ['couplings', 'motions', 'right'].map((name) => `blender/${name}.mjs`);
 
