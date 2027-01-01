@@ -43,7 +43,9 @@ const loader = [
 	...['apart', 'batches', 'car', 'layers', 'materials', 'motion', 'nap', 'no-files'],
 	...['pace', 'pack', 'pieces', 'rpm', 'season']
 ].map((name) => `web/src/car/${name}.ts`);
-const rules = ['couplings', 'motions', 'right'].map((name) => `blender/${name}.mjs`);
+const rules = ['couplings.mjs', 'motions.mjs', 'right.mjs', 'textures.mjs', 'textures.d.mts'].map(
+	(name) => `blender/${name}`
+);
 
 const types = `import type { LayerId } from './car/layers.ts';
 
