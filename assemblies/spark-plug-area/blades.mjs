@@ -28,7 +28,7 @@ const ORIGIN = [L.right[0], L.right[1] + LAYOUT.lift, L.right[2] - LAYOUT.axle -
  * the spindle's teeth. The glass decides that, since a blade has to stay on it all the way. `halves`: how much of the blade is toward the spindle, and beyond the hook.
  */
 export const ARMS = {
-	right: { u: 0, hinge: [-95, 11], hook: [-510, 135], slope: [-1, 0.2], turn: -3, halves: [200, 200] },
+	right: { u: 0, hinge: [-95, 11], hook: [-510, 135], slope: [-1, 0.2], turn: -3.6, halves: [200, 200] },
 	left: { u: span, hinge: [-115, 27], hook: [-552, 149], slope: [-1, 0.15], turn: 1, halves: [385, 315] }
 };
 

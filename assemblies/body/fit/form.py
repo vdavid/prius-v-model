@@ -197,7 +197,11 @@ def pins(car):
     x, y = (np.interp(-z, -sf.SEAM[:, 2], sf.SEAM[:, k]) for k in (0, 1))
     # Its own edge there, and further back, where the source's pressing runs on over the whole roof, the place as far out as the seam.
     near = side[[np.argmin(((side[:, 0] - a) ** 2 if b < -1150 else side[:, 0] ** 2 / 9) + (side[:, 2] - b) ** 2) for a, b in zip(x, z)]]
-    return [(sides[:: len(sides) // 800 + 1], (1, 0, 0), 3.0, 4.0), (top[::5], (0, 1, 0), (crown - top[:, 1])[::5], 3.0), (near, (0, 1, 0), y - near[:, 1], 2.0)]
+    hood = car['hood'][0]
+    hood = hood[(np.abs(hood[:, 0]) < 90) & (hood[:, 2] > 1480) & (hood[:, 2] < 2050)]
+    # The warp moves it 40 mm to the rear, too.
+    lid = np.interp(hood[:, 2] - 40, *np.array(HOOD_MIDDLE, float).T) - hood[:, 1]
+    return [(hood, (0, 1, 0), lid, 2.5), (sides[:: len(sides) // 800 + 1], (1, 0, 0), 3.0, 4.0), (top[::5], (0, 1, 0), (crown - top[:, 1])[::5], 3.0), (near, (0, 1, 0), y - near[:, 1], 2.0)]
 
 
 PANES = tuple(k for k in NAMES if k.startswith('pane'))
@@ -364,6 +368,8 @@ V_HIGH = 2.0
 
 
 TIP = 0.045
+# Its middle comes up by so much, in mm, to where four photos have its upper edge.
+MIDDLE = 11
 # How far the glass lies below the pillar's edge, in mm: in two photos one sees that much of the far pillar over the glass. At the roof's corner they're level.
 STEP_IN = 11
 
@@ -371,7 +377,7 @@ STEP_IN = 11
 def glass(car):
     d = corners('glass', car, ['windshield'])
     # Tipped by 2.6 degrees as it is: the hood's rear end, and the cowl and wipers with it, are 30 to 40 mm lower on our car than in the source.
-    d[:, 2] -= TIP * (d[:, 1] - 750)
+    d[:, 2] += MIDDLE - TIP * (d[:, 1] - 750)
     d[:, 4] -= TIP
     # Its foot in the middle is where photos of the engine bay have it (docs/measurements/engine-bay.md), and the cowl with it. So is the edge 600 out: 26 mm higher.
     far = (d[:, 1] - 750).clip(0) / 540
@@ -393,7 +399,7 @@ def glass(car):
 
 
 POWER = 2.5
-FOOT_DOWN = 15
+FOOT_DOWN = 8
 
 
 def gate(car):
@@ -425,6 +431,8 @@ def roof(ring, glass):
     return skin.solve(1.5)
 
 
+# What the hood's own fit (hood.py) and the gaps around it agree on, or the warp would lift it along with the windshield.
+HOOD_MIDDLE = [(1400, 1060), (1500, 1054), (1600, 1046), (1700, 1021), (1800, 990), (1900, 955), (2000, 915), (2100, 863)]
 ROOF_MIDDLE = [(-1906, 1525), (-1800, 1534), (-1700, 1541), (-1600, 1548), (-1500, 1554.5), (-1400, 1561), (-1300, 1567), (-1050, 1577), (-800, 1582), (-400, 1583), (0, 1554), (300, 1492)]
 
 

@@ -30,7 +30,7 @@ Fitted together: 182 points in 12 photos, 6.2 px off on average at 1,600 px. Amo
 - **Cowl plastic**: its long edges ± 5 to 10 mm.
 - **Tray**: outline ± 15, floor ± 25. Without ribs. Both ends are shallow, over the strut towers: photos show it, and the struts' nuts leave no other room.
 - **Head cover**: a shell with a higher end over the chain, since both sprockets stand 23 mm above the rim. The breather's pipe is where the notch in the engine cover is.
-- **How the arms sit on their teeth** follows from the glass: 3 degrees more for the right one than in the photo's fit, or its blade would lie below the glass's edge. The left blade's clip sits 35 mm off its middle for the same reason, and a photo of this car rather shows it on the other side.
+- **How the arms sit on their teeth** follows from the glass: 3.6 degrees more for the right one than in the photo's fit, or its blade would lie below the glass's edge. The left blade's clip sits 35 mm off its middle for the same reason, and a photo of this car rather shows it on the other side.
 - **By eye**: motor, blades, corner covers, seal, clips, and felt mat.
 - **Doesn't add up yet**: the coil as measured ends 14 mm lower than the plug's hexagon can be, if its tip is to stay above the piston. The plug follows the chamber, so the coil's boot covers its hexagon.
 - **Guessed**: how deep the plugs sit (± 4), and where the brace is. The drawing shows its bolts, but not on which side.
