@@ -440,7 +440,7 @@ def side_wall(geo, left):
         k = ease((z + 2060) / 60)
         edge = min(x + 30 + 4 * k, out - 12)
         # Its foot leans in, the edge over the arch is round, and the shelf falls a bit to the wall.
-        line = fillet([(x - 0.5, low), (x + 0.5, TOP + 10), (x + 9 + 3 * k, shelf - 40 - 20 * k), (min(x + 26 + 6 * k, edge), shelf), (max(edge + 4, out - 14), shelf + 7), (out, shelf + 30), (wall(1090, z, 60 if z > -1950 else 67), 1090)], [0, 30, 40 + 30 * k, 16 + 12 * k, 12, 24, 0], 7)
+        line = fillet([(x - 0.5, low), (x + 0.5, TOP + 10), (x + 9 + 3 * k, shelf - 40 - 20 * k), (min(x + 26 + 6 * k, edge), shelf), (max(edge + 4, out - 14), shelf + 7), (out, shelf + 30), (wall(1090, z, 62 if z > -1950 else 67), 1090)], [0, 30, 40 + 30 * k, 16 + 12 * k, 12, 24, 0], 7)
         run = np.concatenate([[0], np.cumsum([(b - a).length for a, b in zip(line, line[1:])])])
         at = np.linspace(0, run[-1], 46)
         xs, ys = np.interp(at, run, [p.x for p in line]), np.interp(at, run, [p.y for p in line])

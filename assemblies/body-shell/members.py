@@ -310,6 +310,8 @@ def feet(geo):
 
 # The lines along the tailgate opening's frame, which build.py's `openings` leaves here.
 FRAME = []
+# The gutter below the roof's end: its rear edge on the frame, its bottom, and the foot of its front wall. Left half, from the middle out.
+GUTTER = []
 
 
 def strut_channels(geo):
@@ -359,8 +361,10 @@ def strut_channels(geo):
     both = carve(Geo_(), PAINT, [one], cuts, sharp=35)
     for hand in (1, -1):
         geo.put(both, Matrix.Scale(hand, 4, (0, 1, 0)))
-    # Its inner corner, between the roof's gutter and the opening's frame.
-    sheet(geo, [[(446, 1418, -1757), (446, 1414, -1806), (446, 1444, -1850)], [(462, 1375, -1757), (452, 1372, -1806), (446, 1378, -1868)], [(477, 1334, -1748), (462, 1340, -1800), (452, 1338, -1846)]], T['inner'], side=1, r=0)
+    # Its inner corner, between the roof's gutter and the opening's frame. Its upper edge lies on the gutter wherever that runs: with numbers of its own it stood
+    # 5 to 20 mm below after the roof moved, and what ran to the gutter's end came back into the cabin over the headlining.
+    top = [(lambda q: (446.0, float(q[1]), float(q[2])))([np.interp(446, line[:, 0], line[:, k]) for k in range(3)]) for line in GUTTER[::-1]]
+    sheet(geo, [top, [(462, 1375, -1757), (452, 1372, -1806), (446, 1378, -1868)], [(477, 1334, -1748), (462, 1340, -1800), (452, 1338, -1846)]], T['inner'], side=1, r=0)
 
 
 def dash_beam(geo):

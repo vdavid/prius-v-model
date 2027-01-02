@@ -56,7 +56,13 @@ def band(geo, skin_, loop, rows, open_ends=False, flips=(1, -1), more=lambda uv:
     for inset, deep in rows:
         # Beside that deep side the rear door's front edge swings in, so it stands back a bit.
         back_ = 9 * np.clip(face(loop) / 30, 0, 1) * (deep < 60) * (inset < 20) if face else 0.0
-        p, n, *_ = skin_(moved(skin_, loop, inset + np.reshape(wide(loop) * (inset > 27) + back_, (-1, 1))))
+        at = moved(skin_, loop, inset + np.reshape(wide(loop) * (inset > 27) + back_, (-1, 1)))
+        if closes:
+            # Its two ends stay on the car's middle. They went out by the inset, which left the flange open for 80 mm there, and rain passed the tailgate's seal.
+            for end, beside_ in ((0, 1), (-1, -2)):
+                if loop[end, 0] < 0.5:
+                    at[end] = 0, at[beside_, 1]
+        p, n, *_ = skin_(at)
         down = np.reshape(more(loop) if deep < 60 else 0.0, (-1, 1))
         if face:
             # A deep, flat side: `face(uv)` mm more between the frame's outer edge and its step.
@@ -119,7 +125,8 @@ def openings(geo):
     ends = np.stack([across, roof(np.stack([across, np.full(len(top), -1758.0)], 1))[0][:, 1] - 13, np.full(len(top), -1758.0)], 1)
     # Deep enough for the spoiler's front edge, which dips under the roof as the tailgate opens.
     low = (top + ends) / 2 - [0, 64, 0]
-    wall(geo, PAINT, [top.tolist(), low.tolist(), (ends - [0, 62, 0]).tolist(), ends.tolist()])
+    members.GUTTER[:] = [top, low, ends - [0, 62, 0]]
+    wall(geo, PAINT, [*(row.tolist() for row in members.GUTTER), ends.tolist()])
 
 
 def wheel_houses(geo, ends=(1390, -1390), flips=(1, -1), steel=False, take=None):
