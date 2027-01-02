@@ -65,18 +65,17 @@ Stands nowhere.
 
 `tailgate`, cubes of 3 mm.
 
-**Stands in 4 places**, the biggest first. Water leaves such a place only over its rim, so the real one is either drained at its lowest place, or not as deep:
+**Stands in 3 places**, the biggest first. Water leaves such a place only over its rim, so the real one is either drained at its lowest place, or not as deep:
 
 - 286 ml, up to 39 mm deep. Lowest at (295, 756, -2119), on `tailgate-lining` and `tailgate-inner-frame`. Spills at (244, 795, -2119)
-- 162 ml, up to 282 mm deep. Lowest at (625, 1131, -2107), on `tailgate-inner-frame` and `rear-window-glue`. Spills at (-14, 1413, -1897)
-- 33 ml, up to 15 mm deep. Lowest at (-530, 1389, -1876), on `rear-window-glue` and `tailgate-inner-frame`. Spills at (-551, 1404, -1891)
-- 31 ml, up to 9 mm deep. Lowest at (319, 699, -2167), on `tailgate-seal` and `body-shell`. Spills at (283, 708, -2125)
+- 31 ml, up to 9 mm deep. Lowest at (322, 699, -2167), on `tailgate-seal` and `body-shell`. Spills at (283, 708, -2125)
+- 31 ml, up to 9 mm deep. Lowest at (-320, 699, -2167), on `tailgate-seal` and `body-shell`. Spills at (-269, 708, -2125)
 
 **Stays dry**: the luggage room.
 
-**Runs out below** at 12 places: (1, 600, -2274), 1443 × 114 mm; (1, 600, -2118), 1443 × 216 mm; (1, 600, -2173), 633 × 21 mm; (634, 600, -2163), 15 × 18 mm; (705, 600, -1768), 36 × 27 mm; (-704, 600, -1768), 33 × 27 mm
+**Runs out below** at 8 places: (1, 600, -2274), 1443 × 114 mm; (1, 600, -2092), 1443 × 165 mm; (0, 600, -2181), 978 × 48 mm; (705, 600, -1768), 36 × 27 mm; (-704, 600, -1768), 33 × 27 mm; (477, 600, -1752), 12 × 18 mm
 
-- Holes in the tailgate's lowest edge (as in the doors): 7 holes, 33 mm at (-470, 672, -2185), 96 mm at (-246, 678, -2194), 30 mm at (-129, 666, -2224), 135 mm at (1, 678, -2212), 48 mm at (120, 666, -2227), 99 mm at (247, 660, -2233), 33 mm at (469, 672, -2185). Else its edge is **open**
+- Holes in the tailgate's lowest edge (as in the doors): 8 holes, 33 mm at (-470, 672, -2185), 99 mm at (-248, 678, -2194), 27 mm at (-131, 666, -2224), 39 mm at (-50, 678, -2212), 81 mm at (28, 666, -2230), 33 mm at (127, 678, -2209), 99 mm at (247, 660, -2230), 33 mm at (469, 672, -2188). Else its edge is **open**
 
 ## Water that the evaporator takes out of the air
 
@@ -97,18 +96,16 @@ Stands nowhere.
 **Stands in 12 places**, the biggest first. Water leaves such a place only over its rim, so the real one is either drained at its lowest place, or not as deep:
 
 - 4.9 l, up to 16 mm deep. Lowest at (691, 264, 7), on `body-shell`. Spills at (691, 280, -73)
-- 513 ml, up to 88 mm deep. Lowest at (-557, 976, -2041), on `body-shell` and `deck-trim-right`. Spills at (-629, 1064, -2129)
-- 453 ml, up to 32 mm deep. Lowest at (-517, 1392, -1873), on `tailgate-inner-frame` and `rear-window-glue`. Spills at (-477, 1424, -1921)
-- 452 ml, up to 80 mm deep. Lowest at (555, 976, -2041), on `deck-trim-left` and `body-shell`. Spills at (643, 1056, -2129)
-- 58 ml, up to 24 mm deep. Lowest at (-437, 1392, -1865), on `tailgate-seal` and `body-shell`. Spills at (-21, 1416, -1865)
+- 402 ml, up to 48 mm deep. Lowest at (-437, 1392, -1865), on `tailgate-seal` and `body-shell`. Spills at (-237, 1440, -1865)
+- 89 ml, up to 16 mm deep. Lowest at (-693, 304, 479), on `cabin-carpet` and `body-shell`. Spills at (-693, 320, 399)
 - 34 ml, up to 16 mm deep. Lowest at (475, 464, 1199), on `body-shell`. Spills at (499, 480, 1231)
 - 34 ml, up to 16 mm deep. Lowest at (-477, 464, 1199), on `body-shell`. Spills at (-501, 480, 1231)
 - 28 ml, up to 16 mm deep. Lowest at (147, 552, 1519), on `transaxle-housing` and `generator-stator`. Spills at (155, 568, 1495)
+- 26 ml, up to 16 mm deep. Lowest at (155, 552, 1607), on `transaxle-housing` and `generator-stator`. Spills at (155, 568, 1639)
+- 24 ml, up to 40 mm deep. Lowest at (-549, 1360, -1897), on `tailgate-inner-frame` and `rear-window-glue`. Spills at (-565, 1400, -1913)
 
 **Stays dry**: the front of the cabin.
 
-**Gets into the rear of the cabin** in 1 way:
+**Stays dry**: the rear of the cabin.
 
-- through a gap of about 8 mm between `body-shell` and `headlining`, at (-413, 1424, -1777), (411, 1424, -1777)
-
-**Runs out below** at 67 places: (3, 176, -1), 1928 × 4680 mm; (-1, 176, 935), 832 × 808 mm; (71, 176, -2045), 1472 × 400 mm; (-489, 176, -825), 592 × 968 mm; (-181, 176, 1431), 168 × 184 mm; (123, 176, 1443), 248 × 192 mm
+**Runs out below** at 62 places: (3, 176, -1), 1928 × 4680 mm; (-1, 176, 935), 832 × 808 mm; (51, 176, -1737), 1512 × 1016 mm; (-693, 176, -817), 184 × 952 mm; (-181, 176, 1431), 168 × 184 mm; (123, 176, 1443), 248 × 192 mm
