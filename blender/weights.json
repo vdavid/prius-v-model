@@ -8,6 +8,7 @@
 		"iron-machined": { "density": 7.2, "wall": 5 },
 		"aluminum-cast": { "density": 2.7, "wall": 3.5, "most": 12 },
 		"aluminum-machined": { "density": 2.7, "wall": 1.5 },
+		"aluminum-fins": { "density": 2.7, "wall": 0.08 },
 		"chrome": { "density": 7.85, "wall": 1, "why": "Chrome on steel. Chromed plastic, such as reflectors, is in `parts`" },
 		"copper": { "density": 8.9, "wall": 0.5 },
 		"plastic-black": { "density": 1.1, "wall": 2.2, "most": 6, "why": "PP to PA with glass is 0.95 to 1.35" },
