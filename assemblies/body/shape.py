@@ -340,7 +340,7 @@ def rear_glass():
     top = L['rear-glass-side'][-1]
     edge = on('rear-glass-side', gate)
     # Below the spoiler it keeps clear of the spoiler's sides.
-    edge = edge - np.stack([np.interp(edge[:, 1], [1385, 1410], [3, 7]), np.zeros(len(edge))], 1)
+    edge = edge - np.stack([np.interp(edge[:, 1], [1380, 1405], [3, 30]), np.zeros(len(edge))], 1)
     return sk.join(on('rear-glass-low', gate, True), edge, [[0, top[1] + 22]])
 
 
