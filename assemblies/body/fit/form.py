@@ -386,6 +386,9 @@ def roof(ring, glass):
     """
     skin = sf.Skin((0, 680), (-1900, 640), step=20, mirror=(0,))
     side, edge = sf.seam(ring), sf.header(glass)
+    # Each bump of its edge would be one of the whole roof.
+    side[:, 1] = np.polynomial.Polynomial.fit(side[:, 2], side[:, 1], 4)(side[:, 2])
+    print('roof: its edge lies', np.round(side[::5, 1] - sf.seam(ring)[::5, 1]).astype(int).tolist(), 'mm above the side panels')
     middle = np.polynomial.Polynomial.fit(*np.array(ROOF_MIDDLE, float).T, 4)
     for z in np.arange(-1900, 300, 60.0):
         x, y = (np.interp(-z, -side[:, 2], side[:, k]) for k in (0, 1))

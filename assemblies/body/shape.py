@@ -282,7 +282,8 @@ def windshield():
     side = on('pillar-a', glass) - [4, 0]
     # Its lower edge is under the wipers' cover: a fit of twelve photos (docs/measurements/engine-bay.md) has the middle at 1290 and 600 out at 1209.
     low = lambda x: 1290 - 81 * (x / 600) ** 2
-    side = side[side[:, 1] < 1225]
-    side = side[side[:, 1] > low(side[:, 0]) + 3]
-    end = side[np.argmin(side[:, 1])]
-    return sk.join([[0, low(0)]], np.array([[x, low(x)] for x in np.linspace(80, end[0] - 12, 12)]), side[np.argsort(side[:, 1])], upper[::-1])
+    # All along the pillar, from its foot up. Until 2027 only its two ends counted, and the glass stood 40 mm off the pillar between them.
+    side = side[(side[:, 1] < low(side[:, 0]) - 3) & (side[:, 1] > upper[:, 1].max() + 5)]
+    side = side[np.argsort(-side[:, 1])]
+    end = side[0]
+    return sk.join([[0, low(0)]], np.array([[x, low(x)] for x in np.linspace(80, end[0] - 12, 12)]), side, upper[::-1])

@@ -189,9 +189,14 @@ def build():
     # The rubber around it, from under the glass to under roof and pillars. It hides the bead of glue that holds the glass, and keeps rain out.
     line = even(rounded(windshield(), 30, axis=0.0), 14)
     line[[0, -1], 0] = 0
+    # The pillars stand 20 to 50 mm above the glass, more so toward their feet, and there the rubber climbs up to their edge.
+    pillar, sheet = L['pillar-a'][np.argsort(L['pillar-a'][:, 2])], glass(line)[0]
+    x, y = (np.interp(line[:, 1], pillar[:, 2], pillar[:, k]) for k in (0, 1))
+    rise = np.maximum(0, y - sheet[:, 1] - 4) * np.clip((line[:, 0] - x + 40) / 25, 0, 1)
     rows = []
     for by, deep in ((13, 6.6), (4.2, 6.6), (3.4, 1.2), (-5, 2.2), (-9, 5), (-16, 9), (-16, 14), (13, 14)):
         half = glass(moved_open(line, by), -deep)[0]
+        half[:, 1] += rise * np.interp(-by, [3.4, 5, 9], [0, 0.85, 1])
         rows.append(np.vstack([half, half[::-1][1:-1] * [-1, 1, 1]]))
     n = len(rows[0])
     geo = Geo()

@@ -255,7 +255,7 @@ VEE_LOW = pixels([[285, 766], [360, 680], [440, 590]])
 # The front bumper's hip, as places on the ring: a round fold from the slot's top to the black panel's corner, off the photo from straight ahead.
 HIP = np.array([[774, 656], [666, 620], [577, 585], [498, 552]], float)
 # And its chin: from the black panel's lower corner to the running light, off the same photo.
-CHIN = np.array([[661, 257], [735, 285], [807, 309], [862, 322]], float)
+CHIN = np.array([[640, 250], [735, 284], [870, 332]], float)
 # How far they stand out from a skin without them, in mm: by eye, from how the light breaks there on this car.
 HIP_HIGH, CHIN_HIGH = 7, 4
 # Lines that the ring follows at its ends, where the facelift changed the source: {line: how sure its depth is, in mm}. They lead the skin, and none may dent it.
@@ -267,11 +267,14 @@ def ends(skin):
     """The front and rear bumpers' places for the ring."""
     for name, sure in (NOSE | TAIL).items():
         skin.add(*onto(LINES[name]), np.maximum(depth_error(name) * 0.6, sure))
+    # Beside the spoiler, where the source's sheets are no use.
+    z = np.arange(-1450, -1816, -40.0)
+    skin.add(*onto(np.stack([np.interp(-z, -SEAM[:, 2], SEAM[:, k]) for k in (0, 1)] + [z], 1)), 3)
 
 
 def proud(uv):
     """The front bumper's folds, to add to a ring without them."""
-    return sum(ridge(uv, line, high, wide, 14.0, ends=0.4) for line, high, wide in ((HIP, HIP_HIGH, 130), (CHIN, CHIN_HIGH, 90)))
+    return sum(ridge(uv, line, high, wide, 14.0, ends=0.4) for line, high, wide in ((HIP, HIP_HIGH, 130), (CHIN, CHIN_HIGH, 110)))
 
 
 def firm(u, v):
