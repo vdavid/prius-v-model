@@ -395,7 +395,7 @@ def tail():
     p = car(HINGE['tailgate'])
     geo = Geo()
     line = tailgate()
-    recess = lambda uv: 24 * smooth((335 - np.abs(uv[:, 0])) / 45) * smooth((uv[:, 1] - 768) / 50) * smooth((965 - uv[:, 1]) / 30)
+    recess = lambda uv: 24 * smooth((335 - np.abs(uv[:, 0])) / 45) * smooth((uv[:, 1] - 766) / 34) * smooth((965 - uv[:, 1]) / 30)
     low = on('tailgate-bottom', gate)
     low = low[np.argsort(low[:, 0])]
     slots = [[x * s, np.interp(x, *low.T)] for x in DRAINS['tailgate'] for s in (1,)]

@@ -346,7 +346,7 @@ def window_frame(d, geo):
     good = base[:, 1] > belt(base) + 6
     start = int(np.flatnonzero(good & ~np.roll(good, 1))[0])
     some = [(start + k) % len(base) for k in range(int(good.sum()))]
-    section = ((5, 9), (5.6, RIM), (31, RIM), (31, RIM + 1.2), (4.4, RIM + 1.2), (3.8, 9))
+    section = ((5, 9), (5.6, RIM), (31, RIM - 1.2), (31, RIM), (4.4, RIM + 1.2), (3.8, 9))
     lines = [ring(moved(ring, base, by), -deep)[0] for by, deep in section]
     loft(geo, PAINT, [[car(line[i]) for line in lines] for i in some])
 

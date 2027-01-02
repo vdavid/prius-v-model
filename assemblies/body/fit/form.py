@@ -190,12 +190,14 @@ def pins(car):
     sides = sides[(sides[:, 0] > 820) & (sides[:, 1] > 600) & (sides[:, 1] < 800)]
     top = car['roof-panel'][0]
     top = top[(np.abs(top[:, 0]) < 80) & (top[:, 2] < 300)]
+    crown = np.polynomial.Polynomial.fit(*np.array(ROOF_MIDDLE, float).T, 4)(top[:, 2])
     side = car['side'][0]
     side = side[(side[:, 0] > 0) & (side[:, 1] > 1300)]
     z = np.linspace(300, -1750, 30)
     x, y = (np.interp(-z, -sf.SEAM[:, 2], sf.SEAM[:, k]) for k in (0, 1))
-    near = side[[np.argmin((side[:, 0] - a) ** 2 + (side[:, 2] - b) ** 2) for a, b in zip(x, z)]]
-    return [(sides[:: len(sides) // 800 + 1], (1, 0, 0), 3.0, 4.0), (top[::5], (0, 1, 0), 0.0, 3.0), (near, (0, 1, 0), y - near[:, 1], 2.5)]
+    # Its own edge there, and further back, where the source's pressing runs on over the whole roof, the place as far out as the seam.
+    near = side[[np.argmin(((side[:, 0] - a) ** 2 if b < -1150 else side[:, 0] ** 2 / 9) + (side[:, 2] - b) ** 2) for a, b in zip(x, z)]]
+    return [(sides[:: len(sides) // 800 + 1], (1, 0, 0), 3.0, 4.0), (top[::5], (0, 1, 0), (crown - top[:, 1])[::5], 3.0), (near, (0, 1, 0), y - near[:, 1], 2.0)]
 
 
 PANES = tuple(k for k in NAMES if k.startswith('pane'))
@@ -316,7 +318,8 @@ def ring(car):
         good &= ((u - (hu.min() + hu.max()) / 2) / 165) ** 4 + ((v - (hv.min() + hv.max()) / 2 + 12) / 68) ** 4 > 1
     end = sf.ALONG[-1]
     skin = through('ring', d[good], (0, end), (150, 1620), (8, 3), 0.1, mirror=(0, end - 1e-6), more=sf.ends, folds=sf.folds(), firm=sf.firm, calm=sf.windows())
-    return skin.plus(sf.proud)
+    rail = [np.stack(sf.onto(line)[:2], 1) for line in (sf.LINES['dlo-upper'], np.vstack([sf.SEAM, pillar(car)]))]
+    return skin.finer().combed(*rail).plus(sf.proud)
 
 
 class Flat:
@@ -361,6 +364,8 @@ V_HIGH = 2.0
 
 
 TIP = 0.045
+# How far the glass lies below the pillar's edge, in mm: in two photos one sees that much of the far pillar over the glass. At the roof's corner they're level.
+STEP_IN = 11
 
 
 def glass(car):
@@ -368,7 +373,27 @@ def glass(car):
     # Tipped by 2.6 degrees as it is: the hood's rear end, and the cowl and wipers with it, are 30 to 40 mm lower on our car than in the source.
     d[:, 2] -= TIP * (d[:, 1] - 750)
     d[:, 4] -= TIP
+    # Its foot in the middle is where photos of the engine bay have it (docs/measurements/engine-bay.md), and the cowl with it. So is the edge 600 out: 26 mm higher.
+    far = (d[:, 1] - 750).clip(0) / 540
+    d[:, 2] -= FOOT_DOWN * far**2
+    d[:, 4] -= FOOT_DOWN * 2 * far / 540
+    # The source has its sides 25 mm below the pillars, and the tip makes that 45 at the foot. So they come up, and the middle stays.
+    edge = pillar(car)
+    z = np.arange(460, 1125, 25.0)
+    x, y = (np.polyval(np.polyfit((edge[:, 2] - 800) / 300, edge[:, k], 4), (z - 800) / 300) for k in (0, 1))
+    side = d[np.argmin((d[:, None, 0] - x + 20) ** 2 + (d[:, None, 1] - z) ** 2, 0)]
+    there = side[:, 2] + side[:, 3] * (x - side[:, 0]) + side[:, 4] * (z - side[:, 1])
+    lift = np.polynomial.Polynomial.fit(z, y - STEP_IN * np.clip((z - 440) / 260, 0, 1) - 12 * np.clip((z - 950) / 175, 0, 1) ** 2 - there, 3)
+    print('glass: its sides raised by', lift(np.arange(500, 1150, 100.0)).round().astype(int).tolist(), 'mm')
+    a, v = d[:, 0] / 660, d[:, 1].clip(440, 1200)
+    d[:, 2] += lift(v) * np.abs(a) ** POWER
+    d[:, 3] += lift(v) * POWER * np.abs(a) ** (POWER - 1) * np.sign(a) / 660
+    d[:, 4] += lift.deriv()(v) * (v == d[:, 1]) * np.abs(a) ** POWER
     return through('glass', d, (0, 800), (380, 1460), (16, 16), 0.3, mirror=(0,))
+
+
+POWER = 2.5
+FOOT_DOWN = 15
 
 
 def gate(car):
@@ -400,7 +425,7 @@ def roof(ring, glass):
     return skin.solve(1.5)
 
 
-ROOF_MIDDLE = [(-1906, 1525), (-1800, 1534), (-1700, 1541), (-1600, 1548), (-1500, 1554.5), (-1400, 1561), (-1300, 1567), (-1050, 1576), (-800, 1581), (-400, 1580), (0, 1545), (300, 1482)]
+ROOF_MIDDLE = [(-1906, 1525), (-1800, 1534), (-1700, 1541), (-1600, 1548), (-1500, 1554.5), (-1400, 1561), (-1300, 1567), (-1050, 1577), (-800, 1582), (-400, 1583), (0, 1554), (300, 1492)]
 
 
 def carried(car, skins):
@@ -416,17 +441,61 @@ def carried(car, skins):
     return out
 
 
+def lowered(car):
+    """
+    The source's rail over the doors stands 10 to 20 mm higher above the windows than five photos have it, since its glass roof is thicker than sheet. The warp is too
+    stiff for that, so the rail alone comes down: not at all at the windows' edge, and all the way at the seam.
+    """
+    z = np.arange(430, -1100, -30.0)
+    side = np.vstack([car[k][0] for k in ('side', 'fender')])
+    side = side[(side[:, 0] > 0) & (side[:, 1] > 1300)]
+    edge = side[[np.argmin(side[:, 0] ** 2 / 9 + (side[:, 2] - a) ** 2) for a in z]]
+    seam = np.interp(-edge[:, 2], -sf.SEAM[:, 2], sf.SEAM[:, 1])
+    # The edge is a little further out than the seam, and so a little lower.
+    by = np.polynomial.Polynomial.fit([*edge[:, 2], 470, 500, -1250, -1300, -1350], [*(edge[:, 1] - seam + 2).clip(0), 0, 0, 0, 0, 0], 6)
+    print('rail: lowered by', by(np.arange(400, -1300, -200.0)).round().astype(int).tolist(), 'mm at its edge')
+    top, end = sf.LINES['dlo-upper'], lambda a: np.interp(-a, -edge[:, 2], edge[:, 1])
+
+    def down(p):
+        low = np.interp(-p[:, 2], -top[::1 if top[0, 2] > top[-1, 2] else -1, 2], top[::1 if top[0, 2] > top[-1, 2] else -1, 1])
+        t = np.clip((p[:, 1] - low) / (end(p[:, 2]) - low), 0, 1.3)
+        on = (p[:, 2] < 470) & (p[:, 2] > -1350)
+        return np.where(on, by(p[:, 2].clip(-1350, 470)).clip(0) * t**1.5, 0)
+
+    def move(p, n, f):
+        d, e = down(p), 1.0
+        up, along = ((down(p + np.array(way) * e) - down(p - np.array(way) * e)) / 2 / e for way in ([0, 1, 0], [0, 0, 1]))
+        # A normal turns by the inverse of how the places do.
+        m = np.stack([n[:, 0], n[:, 1] / (1 - up), n[:, 2] + n[:, 1] / (1 - up) * along], 1)
+        return p - np.outer(d, [0, 1, 0]), m / np.linalg.norm(m, axis=1, keepdims=True), f
+
+    return car | {'side': move(*car['side'])}
+
+
+def pillar(car):
+    """The front pillar's edge at the windshield: the source's own, which lies on it in the photos from straight ahead and from the left, and 4 mm further out for two others."""
+    out, all_ = [], np.vstack([between(*car[k], step=5.0)[0] for k in ('side', 'fender')])
+    for z in np.arange(440, 1130, 15.0):
+        p = all_[(np.abs(all_[:, 2] - z) < 6) & (all_[:, 0] > 0) & (all_[:, 1] > 1000)]
+        # The pressing folds down there, so it's the highest of the innermost places.
+        x = p[:, 0] + 0.2 * (p[:, 2] - z)
+        k = np.flatnonzero(x < x.min() + 6)
+        k = k[np.argmax(p[k, 1] + 0.44 * (p[k, 2] - z))]
+        out.append([x[k] + 4, p[k, 1] + 0.44 * (p[k, 2] - z), z])
+    return np.array(out)
+
+
 def whole():
     """The source, brought to our car's size."""
     import source
 
     car = source.car()
     car['roof-panel'] = source.named(source.pieces('black'), (-54.4, 143.6, -104.5, 54.4, 162.9, 40.1))[1:]
-    # Its glass roof stands 17 mm above the painted one, whose published height is 1,575 mm, 1,588 with round tires.
-    car['roof-panel'][0][:, 1] -= 17
     car['mirror-face'] = next(one for one in source.pieces('mirror') if one[1][:, 0].min() > 0)[1:]
-    warp = Warp().fit(gaps(car), pins(car))
-    return {k: (*warp(p, n), f) for k, (p, n, f) in car.items()} | {f'{k} raw': one for k, one in car.items()}
+    edges = gaps(car)
+    del edges['glass', 'pillar-a']
+    warp = Warp().fit(edges, pins(car))
+    return lowered({k: (*warp(p, n), f) for k, (p, n, f) in car.items()}) | {f'{k} raw': one for k, one in car.items()}
 
 
 if __name__ == '__main__':
@@ -435,6 +504,6 @@ if __name__ == '__main__':
     skins['roof'] = roof(skins['ring'], skins['glass'])
     # The cabin's lining was fitted below the roof as it was before 2027, and hangs there still.
     low = {k: v for k, v in np.load(sf.HERE / 'skins.npz').items() if k.startswith('roof-low')}
-    sf.write(skins, sf.HERE / 'laid.json', sf.HERE / 'skins.npz')
+    sf.write(skins, sf.HERE / 'laid.json', sf.HERE / 'skins.npz', pillar(car))
     np.savez_compressed(sf.HERE / 'skins.npz', **np.load(sf.HERE / 'skins.npz'), **low)
     np.savez_compressed(sf.HERE / 'pieces.npz', **carried(car, skins))

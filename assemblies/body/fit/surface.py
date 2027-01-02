@@ -14,8 +14,9 @@ import json
 from pathlib import Path
 
 import numpy as np
-from scipy.interpolate import BSpline, CubicSpline
-from scipy.ndimage import spline_filter
+from scipy.interpolate import BSpline, CubicSpline, RegularGridInterpolator, UnivariateSpline
+from scipy.ndimage import gaussian_filter1d, spline_filter
+from scipy.signal import savgol_filter
 from scipy.sparse import csr_matrix, diags, kron
 from scipy.sparse.linalg import splu
 from scipy.spatial import cKDTree
@@ -100,6 +101,30 @@ class Skin:
             normal = normal + one.T @ one
         self.c = splu(normal.tocsc(), permc_spec='MMD_AT_PLUS_A', options={'SymmetricMode': True}, diag_pivot_thresh=0.01).solve(right).reshape(self.u.n, self.v.n)
         return self
+
+    def finer(self):
+        """The very same surface with its knots half as far apart along u, so that a crisp fold has room."""
+        new = Skin.__new__(Skin)
+        new.__dict__.update(self.__dict__)
+        new.u = Axis(self.u.low, self.u.high, (self.u.high - self.u.low) / self.u.cells / 2)
+        new.c = np.zeros((new.u.n, self.v.n))
+        new.c[::2], new.c[1::2] = (self.c[:-1] + self.c[1:]) / 2, (self.c[:-2] + 6 * self.c[1:-1] + self.c[2:]) / 8
+        return new
+
+    def combed(self, low, high, wide=45):
+        """
+        Smooth along a band between two lines, given as (u, v): what runs along it stays, such as a fold, and what ripples across its way goes. A fold askew to
+        the knots gets ribs otherwise.
+        """
+        u = np.arange(max(low[:, 0].min(), high[:, 0].min()), min(low[:, 0].max(), high[:, 0].max()), 4.0)
+        a, b = (gaussian_filter1d(np.interp(u, *line[np.argsort(line[:, 0])].T), 12, mode='nearest') for line in (low, high))
+        t = np.linspace(-0.3, 1.35, 80)
+        h = np.array([self(u, a + k * (b - a)) for k in t])
+        less = savgol_filter(h, 2 * int(wide / 4) + 1, 3, axis=1) - h
+        soft = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1))
+        less *= soft((t + 0.3) / 0.3)[:, None] * soft((1.35 - t) / 0.2)[:, None] * soft((u - u[0]) / 80) * soft((u[-1] - u) / 80)
+        at = RegularGridInterpolator((t, u), less, bounds_error=False, fill_value=0)
+        return self.plus(lambda uv: at(np.stack([(uv[:, 1] - np.interp(uv[:, 0], u, a)) / np.interp(uv[:, 0], u, b - a), uv[:, 0]], 1)))
 
     def plus(self, more):
         """Adds a shape of its own, given as `more(uv)` in mm."""
@@ -195,9 +220,19 @@ def soft(points, n=41):
 
 
 # The seam between roof and sides, as [left, up, front]: from the windshield's upper corner to the tailgate. The roof is highest in the middle,
-# 25 to 40 mm above it, as the photo from straight ahead shows. Behind -1300 it's where three photos from behind see it, two of them of this
+# 25 to 30 mm above it: the photo from straight ahead shows seam and sky's edge, and in five photos a seam any higher sticks out into the sky. Behind -1300 it's where three photos from behind see it, two of them of this
 # car: they agree within 2 to 5 pixels of 1,600. By eye it had been 50 mm too low there, with a dent in front of the spoiler.
-SEAM = np.array([[600, 1424, 470], [572, 1468, 300], [545, 1528, 0], [530, 1556, -400], [520, 1555, -800], [517, 1553, -1100], [518, 1552, -1300], [517, 1545, -1400], [512, 1536, -1500], [505, 1527, -1600], [500, 1517, -1700], [499, 1508, -1815]], float)
+SEAM = [[600, 1424, 470], [572, 1468, 300], [545, 1528, 0], [530, 1557, -400], [521, 1562, -800], [518, 1558, -1100], [518, 1552, -1300], [517, 1545, -1400], [512, 1536, -1500], [505, 1527, -1600], [500, 1517, -1700], [499, 1508, -1815]]
+
+
+def slow(points, n=80, off=20):
+    """One slow curve along z that passes within a mm or two of these places: straight pieces between them would fold the sheet."""
+    p = np.array(points, float)[::-1]
+    z = np.linspace(p[-1, 2], p[0, 2], n)
+    return np.stack([*(UnivariateSpline(p[:, 2], p[:, k], k=4, s=off)(z) for k in (0, 1)), z], 1)
+
+
+SEAM = slow(SEAM)
 
 
 def seam(ring):
@@ -260,12 +295,21 @@ def pixels(points, at=(3350, 2150), scale=0.78947):
 VEE = pixels([[440, 590], [560, 470], [690, 340], [830, 215]])
 
 
-# The front bumper's hip, as places on the ring: a round fold from the slot's top to the black panel's corner, off the photo from straight ahead.
-HIP = np.array([[774, 656], [666, 620], [577, 585], [498, 552]], float)
-# And its chin: from the black panel's lower corner to the running light, off the same photo.
-CHIN = np.array([[640, 250], [735, 284], [870, 332]], float)
-# How far they stand out from a skin without them, in mm: by eye, from how the light breaks there on this car.
-HIP_HIGH, CHIN_HIGH = 7, 4
+# The bumpers' folds, as places on the ring, and how hard each is: {name: (line, how far it stands out in mm, how wide, how round its top is, which part of
+# its length it runs out over at its start and at its end)}. Where they run is off photos, and how hard they are is by eye, from how the light breaks there.
+FOLDS = {
+    # From the slot's top to the black panel's corner. Photos press-f34, press-front, wm-2016, and this car's front: hard at the slot, rounder toward the panel.
+    'hip': ([[850, 684], [770, 656], [666, 620], [577, 587], [498, 552]], 11, 150, 7, 0.22, 0.3),
+    # Down along the slot and the running light, where the front turns into the side: press-front, press-f34, this car's front.
+    'slot': ([[770, 656], [811, 608], [841, 525], [851, 452], [859, 390], [862, 335], [864, 285]], 9, 130, 7, 0.35, 0.35),
+    # A valley that deepens toward the light's foot, below which the chin comes forward: press-front, wm-2016, this car's front.
+    'chin': ([[680, 259], [770, 282], [850, 302], [920, 317]], -3, 75, 10, 0.5, 0.4),
+    # The nose's brow over the grille's opening, and the lip below it, both running out toward the lamps: press-f34, press-front.
+    'brow': ([[400, 726], [270, 698], [197, 686], [126, 671], [60, 647], [0, 640]], 4, 80, 6, 0.45, 0.0),
+    'lip': ([[420, 694], [366, 669], [256, 648], [188, 634], [106, 617], [45, 609], [0, 608]], 4, 80, 6, 0.45, 0.0),
+    # The tail's corner, from the lamp down to the reflector: press-r34, and this car from both sides.
+    'tail': ([[4897, 850], [4906, 760], [4909, 663], [4909, 590], [4908, 500], [4911, 440]], 16, 160, 7, 0.0, 0.5),
+}
 # Lines that the ring follows at its ends, where the facelift changed the source: {line: how sure its depth is, in mm}. They lead the skin, and none may dent it.
 NOSE = {'hood-front': 4, 'lamp-upper': 8, 'lamp-lower': 8, 'lamp-back': 8, 'fender-bumper': 8, 'grille-upper': 8, 'grille-lower': 8, 'mask-edge': 5, 'bumper-bottom': 6, 'arch-front-a': 5, 'slot-outer': 8, 'slot-inner': 10, 'drl-outer': 8, 'drl-inner': 10}
 TAIL = {'arch-rear-a': 4, 'valance': 5, 'ledge': 5, 'bumper-corner': 4, 'quarter-bumper': 12, 'taillamp-bottom': 12}
@@ -275,14 +319,14 @@ def ends(skin):
     """The front and rear bumpers' places for the ring."""
     for name, sure in (NOSE | TAIL).items():
         skin.add(*onto(LINES[name]), np.maximum(depth_error(name) * 0.6, sure))
-    # Beside the spoiler, where the source's sheets are no use.
-    z = np.arange(-1400, -1816, -15.0)
+    # Along the roof's seam, where the source's sheet rolls in, or beside the spoiler is no use at all.
+    z = np.arange(430, -1816, -15.0)
     skin.add(*onto(np.stack([np.interp(-z, -SEAM[:, 2], SEAM[:, k]) for k in (0, 1)] + [z], 1)), 0.7)
 
 
 def proud(uv):
-    """The front bumper's folds, to add to a ring without them."""
-    return sum(ridge(uv, line, high, wide, 14.0, ends=0.4) for line, high, wide in ((HIP, HIP_HIGH, 130), (CHIN, CHIN_HIGH, 110)))
+    """The bumpers' folds, to add to a ring without them."""
+    return sum(ridge(uv, np.array(line, float), high, wide, round_, ends=(first, last), power=2.5) for line, high, wide, round_, first, last in FOLDS.values())
 
 
 def firm(u, v):
@@ -301,18 +345,20 @@ def folds():
 
 def windows():
     """Along the side windows' edges the paint runs on smoothly: what the source has there is frames and rubber."""
-    return np.vstack([np.linspace(a, b, 12) for k in ('dlo-lower', 'dlo-upper') for uv in [np.stack(onto(LINES[k])[:2], 1)] for a, b in zip(uv[:-1], uv[1:])])
+    # Over the upper edge the rail's fold is 45 mm away, and has to stay one.
+    return np.vstack([np.linspace(a, b, 12) for k, by in (('dlo-lower', 0), ('dlo-upper', -22)) for uv in [np.stack(onto(LINES[k])[:2], 1) + [0, by]] for a, b in zip(uv[:-1], uv[1:])])
 
 
-def ridge(uv, line, high, wide, round_=5.0, ends=0.0):
-    """A low fold along `line`, `high` mm: steepest at its top, and gone without a bend `wide` mm away. Within `ends` (a part of its length) it runs out."""
+def ridge(uv, line, high, wide, round_=5.0, ends=(0.0, 0.0), power=3):
+    """A low fold along `line`, `high` mm: steepest at its top, and gone without a bend `wide` mm away. Within `ends` (parts of its length) it runs out."""
     s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))])
     fine = CubicSpline(s, line)(np.linspace(0, s[-1], 800))
     far, k = cKDTree(fine).query(uv)
     far = np.sqrt(far**2 + round_**2) - round_
     t = k / (len(fine) - 1)
-    t = np.clip(np.minimum(t, 1 - t) / ends, 0, 1) if ends else 1.0
-    return high * np.clip(1 - far / wide, 0, 1) ** 3 * t * t * (3 - 2 * t)
+    soft = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1))
+    t = (soft(t / ends[0]) if ends[0] else 1.0) * (soft((1 - t) / ends[1]) if ends[1] else 1.0)
+    return high * np.clip(1 - far / wide, 0, 1) ** power * t
 
 
 def mask():
@@ -415,8 +461,8 @@ HOMES = {'hood-front': 'hood', 'hood-rear': 'hood', 'windshield-upper': 'glass',
          'rear-glass-side': 'gate', 'rear-glass-low': 'gate', 'taillamp-inner': 'gate', 'tail-crease': 'gate', 'mask-foot': 'mask', 'lip': 'mask'}
 
 
-def write(skins, laid_to, skins_to):
-    """Moves the lines onto the skins, says how far their edges are from the photos, and stores both."""
+def write(skins, laid_to, skins_to, pillar):
+    """`pillar`: the front pillar's edge at the windshield, as places. Moves the lines onto the skins, says how far their edges are from the photos, and stores both."""
     ring = skins['ring']
     told = json.loads((HERE / 'curves.json').read_text())
     for name, line in LINES.items():
@@ -443,7 +489,7 @@ def write(skins, laid_to, skins_to):
     first = crest(ring, curve(side, 1330, 1720, z, 2), z)
     moved['hood-side'] = even(np.vstack([first, side[side[:, 2] > 1405]]), len(side))
     z = np.linspace(edge[0, 2], side[0, 2], len(edge))
-    x = curve(edge[: int(np.argmax(edge[:, 2] > 1180))], 0, 1180, z, 3)
+    x = np.polyval(np.polyfit((pillar[:, 2] - 800) / 300, pillar[:, 0], 4), (z - 800) / 300)
     x += (moved['hood-side'][0, 0] - x[-1]) * np.clip((z - z[-1]) / 250 + 1, 0, 1) ** 2
     moved['pillar-a'] = crest(ring, x, z)
     moved['seam'] = seam(ring)
