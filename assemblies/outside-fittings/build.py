@@ -207,10 +207,10 @@ def front_bumper():
     xs = np.linspace(-556, 556, 34)
     # A closed box of bent sheet with two hollow beads, 100 high.
     hat = [(498, -34), (498, 0), (474, 2), (466, -8), (444, -8), (436, 2), (412, 0), (412, -34)]
-    g = bent(STEEL, [[(x, y, BEAM_Z(x) + d) for y, d in hat] for x in xs], BEAM, True)
+    g = bent('paint-black', [[(x, y, BEAM_Z(x) + d) for y, d in hat] for x in xs], BEAM, True)
     for x in (-430, -250, 0, 250, 430):
         for s in (-1, 1):
-            D.spot_welds(g, [V((x + s * 20, 455, BEAM_Z(x) - 7.6))], V((0, 0, 1)), 2.4, STEEL)
+            D.spot_welds(g, [V((x + s * 20, 455, BEAM_Z(x) - 7.6))], V((0, 0, 1)), 2.4, 'paint-black')
     put('front-bumper-beam', D.has(g, 'pressing', 'beads', 'spots', 'holes'), (0, 489, 2130), out=(0, 0, 0.35))
     front_air.crash_box(sys.modules[__name__], BEAM_Z)
     # Foam: smooth in front, with pockets behind that let it fold.

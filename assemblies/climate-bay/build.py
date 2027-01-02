@@ -244,9 +244,9 @@ def condenser():
         verts = [V((x - w + 2 * w * i / folds, high if i % 2 else low, c)) for i in range(folds + 1) for c in (z - d + 1.4, z + d - 1.4)]
         g.add(verts, [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(folds)], FINS, sharp=10)
     for s in (h, -h):
-        box(g, ALU, -w - 4, w + 4, y + s - 1, y + s + 1, z - d, z + d, 0.4)
+        box(g, FINS, -w - 4, w + 4, y + s - 1, y + s + 1, z - d, z + d, 0.4)
         for e in (-1, 1):
-            box(g, ALU, -w - 4, w + 4, *sorted((y + s, y + s - math.copysign(5, s))), *sorted((z + e * d, z + e * (d - 1.2))), 0.3)
+            box(g, FINS, -w - 4, w + 4, *sorted((y + s, y + s - math.copysign(5, s))), *sorted((z + e * d, z + e * (d - 1.2))), 0.3)
     # Headers: round tubes, hollow, the tubes' ends open into them.
     slots = lambda side: [box(Geo(), ALU, *sorted((side * (w - 6), side * (w + 10))), y - h + step * (k + 0.5) - 0.7, y - h + step * (k + 0.5) + 0.7, z - d + 1.5, z + d - 1.5, 0.05) for k in range(n)]
     for side in (1, -1):

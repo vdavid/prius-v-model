@@ -87,11 +87,11 @@ def core(g, middle, wide, high, deep, pitch=10, over=0.0):
     return g
 
 
-def header(g, plate, middle, high, deep, pitch):
+def header(g, plate, middle, high, deep, pitch, mat=ALU):
     """The plate that the tubes are brazed into: a bit tighter than they are, so that nothing leaks beside them."""
     x0, x1 = min(p.x for p in plate.verts) - 1, max(p.x for p in plate.verts) + 1
     slot = lambda at: block(x0, x1, at - TUBE / 2 + 0.05, at + TUBE / 2 - 0.05, middle[2] - deep / 2 + 0.05, middle[2] + deep / 2 - 0.05)
-    return carve(g, ALU, [plate], [slot(at) for at in tubes(middle, high, pitch)])
+    return carve(g, mat, [plate], [slot(at) for at in tubes(middle, high, pitch)])
 
 
 def radiator():
@@ -142,7 +142,7 @@ def small_radiator():
     core(g, SMALL_AT, SMALL['wide'] - 8, SMALL['high'] - 8, SMALL['deep'] - 4, 9.4, over=16)
     necks = {1: [neck((w + 30, y + 14, z - 6), (0.94, 0.1, -0.32), 20, 15, 36, inward=7)], -1: [neck((-w - 30, y + 6, z - 6), (-0.94, 0, -0.32), 20, 15, 36, inward=7)]}
     for side in (1, -1):
-        header(g, box(Geo(), ALU, *sorted((side * (w - 4), side * (w + 9))), y - h - 3, y + h + 3, z - 14, z + 14, 1), SMALL_AT, SMALL['high'] - 8, SMALL['deep'] - 4, 9.4)
+        header(g, box(Geo(), FINS, *sorted((side * (w - 4), side * (w + 9))), y - h - 3, y + h + 3, z - 14, z + 14, 1), SMALL_AT, SMALL['high'] - 8, SMALL['deep'] - 4, 9.4, FINS)
         rows = lambda a, by, up: [(y - h - 8 + up, *sorted((side * a, side * (w + 32 - by))), -z - 12 + by, -z + 12 - by, 5 - by), (y - h, *sorted((side * a, side * (w + 36 - by))), -z - 14 + by, -z + 14 - by, 7 - by), (y + h, *sorted((side * a, side * (w + 36 - by))), -z - 14 + by, -z + 14 - by, 7 - by), (y + h + 8 - up, *sorted((side * a, side * (w + 32 - by))), -z - 12 + by, -z + 12 - by, 5 - by)]
         vessel(g, BLACK, [stack(Geo(), BLACK, UP, rows(w + 7, 0, 0), 4)], [stack(Geo(), BLACK, UP, rows(w + 4, 2.5, 6), 4)], necks[side])
         drum(g, BLACK, (side * (w + 21), y + h + 6, z), (0, 1, 0), 7, 18)
