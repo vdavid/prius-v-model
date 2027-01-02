@@ -301,9 +301,9 @@ FOLDS = {
     # From the slot's top to the black panel's corner. Photos press-f34, press-front, wm-2016, and this car's front: hard at the slot, rounder toward the panel.
     'hip': ([[850, 684], [770, 656], [666, 620], [577, 587], [498, 552]], 11, 150, 7, 0.22, 0.3),
     # Down along the slot and the running light, where the front turns into the side: press-front, press-f34, this car's front.
-    'slot': ([[770, 656], [811, 608], [841, 525], [851, 452], [859, 390], [862, 335], [865, 260]], 9, 130, 7, 0.35, 0.65),
+    'slot': ([[770, 656], [811, 608], [841, 525], [851, 452], [859, 390], [862, 335]], 9, 130, 7, 0.35, 0.75),
     # A valley that deepens toward the light's foot, below which the chin comes forward: press-front, wm-2016, this car's front.
-    'chin': ([[680, 259], [770, 282], [850, 302], [920, 317]], -3, 75, 10, 0.5, 0.4),
+    'chin': ([[680, 259], [730, 271], [790, 287], [835, 298]], -2, 75, 12, 0.5, 0.5),
     # The nose's brow over the grille's opening, and the lip below it, both running out toward the lamps: press-f34, press-front.
     'brow': ([[400, 726], [270, 698], [197, 686], [126, 671], [60, 647], [0, 640]], 4, 80, 6, 0.45, 0.0),
     'lip': ([[420, 694], [366, 669], [256, 648], [188, 634], [106, 617], [45, 609], [0, 608]], 4, 80, 6, 0.45, 0.0),
