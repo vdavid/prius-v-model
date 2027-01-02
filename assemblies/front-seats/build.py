@@ -724,7 +724,7 @@ def controls():
 
 def belts():
     z, low, high = -178, 410, 1175
-    inner = lambda y, more_=0: wall(y, z, 130 + more_)
+    inner = lambda y, more_=0: wall(y, z, 132 + more_)
     at = (inner(low), low, z)
     reel('front-belt-left-reel', 'front-seats', at, (0, 1, 0), (0, 0, 1))
     over = (inner(high, 8), high, z)
@@ -745,7 +745,7 @@ def belts():
     more.has(geo, 'molding', 'clips', 'ribs')
     node('front-belt-left-end-cover', 'front-seat-left-cushion', C(X + 280, HY - 78, HZ + 74), geo)
     geo = Geo()
-    strip(geo, BELT, [(at[0] - 21, low, z), (at[0] - 20, low + 46, z), (inner(650), 650, z), (inner(900), 900, z), (inner(high, 5), high - 3, z), over])
+    strip(geo, BELT, [(at[0] - 21, low, z), (at[0] - 20, low + 46, z), (inner(650), 650, z), (inner(900, 6), 900, z), (inner(high, 5), high - 3, z), over])
     node('front-belt-left', 'front-seats', C(inner(900), 900, z), geo)
     foot, top = Vector((X - 258, HY - 85, HZ + 25)), Vector((X - 265, HY + 92, HZ + 62))
     # The buckle goes along when the seat slides, and up and forward on its four arms.

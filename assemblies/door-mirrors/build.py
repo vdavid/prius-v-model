@@ -18,12 +18,14 @@ from mathutils import Matrix, Vector
 
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [HERE, os.path.join(HERE, '../../blender')]
+sys.path[:0] = [HERE, os.path.join(HERE, '../body'), os.path.join(HERE, '../../blender')]
+import bpy  # noqa: E402
 import details as D  # noqa: E402
 import mirror_head as H  # noqa: E402
 from bay import axes, toward  # noqa: E402
 from gears import *  # noqa: E402, F403
-from kit import Geo, begin, box, circle, fillet, finish, lathe, loft, mesh_of, node, rect, revolve, size, slab, spline, standard, tube  # noqa: E402
+from kit import Geo, begin, box, circle, fillet, finish, lathe, loft, mesh_of, node, rect, revolve, size, slab, spline, standard, to_blender, tube  # noqa: E402
+import shape  # noqa: E402
 from skin import car  # noqa: E402
 
 V = Vector
@@ -109,6 +111,9 @@ def pair(name, at, geo=None, on=None, look=False, shape=None, way=None, **extras
             node(f'look-{name}-{hand}', f'{name}-{hand}', car(at), mesh=data)
         else:
             node(f'{name}-{hand}', above, car(at), mesh=data, **extras)
+        if not on:
+            # The whole mirror goes along with the door's skin, and all that hangs on this node with it.
+            bpy.data.objects[f'{name}-{hand}'].location += to_blender(car(ON_SKIN)) - to_blender(car((0, 0, 0)))
 
 
 def screw(at, way, long=10, r=2.0, head=4.2, torx=False):
@@ -564,6 +569,17 @@ _flat = [FLAT.inverted() @ V(p) for p in BASE]
 FOOT_LINE = [(p.x, p.y) for p in _flat]
 BOSSES = [(-14, -24), (24, 14), (-10, 14)]  # threads for the bolts, by the base's axes
 PINS = [(5, 20), (-16, -5)]
+
+
+def on_skin():
+    """How far the whole mirror moves so that its foot stands on the door: its places are off photos, and the skin below it has been fitted again since."""
+    p, n, *_ = shape.ring(shape.ring.onto(_b))
+    way = n.mean(0) / np.linalg.norm(n.mean(0))
+    return way * (1.6 - float(((_b - p) * n).sum(1).mean()))
+
+
+ON_SKIN = on_skin()
+print('mirror: moved', np.round(ON_SKIN, 1).tolist(), 'mm onto the door')
 
 
 def ring_at(points, n=48, soft=1.4):

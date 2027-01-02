@@ -69,6 +69,11 @@ def rides(skin, spot, was):
     return Matrix.Translation(place) @ way.rotation_difference(normal).to_matrix().to_4x4() @ Matrix.Translation(-old)
 
 
+def beside(z, y, was):
+    """How far the side has moved out at a place since its skin stood at `was` (x) there: for parts on the body's walls whose numbers are their own. Left side."""
+    return float(ring(at(z, y)[None])[0][0][0] - was)
+
+
 def ceiling(x, z):
     """How high the headlining's roof is: the outer skin, and toward the tail up to 31 mm below it, since there the lining goes down and the roof doesn't."""
     drop = np.interp(-z, [1100, 1300, 1500, 1800], [0, 5, 13, 31]) * (1 - min(1, abs(x) / 515) ** 6)
@@ -307,12 +312,21 @@ def roof_line():
     return sk.join(front, ditch[:-1], roof_end()[::-1])
 
 
+# The windshield's lower edge, under the wipers' cover, by how far from the middle: a fit of twelve photos (docs/measurements/engine-bay.md) has the middle at 1290 and 600 out at 1209.
+windshield_low = lambda x: 1290 - 81 * (x / 600) ** 2
+
+
+def windshield_foot(x):
+    """A place on the glass at its lower edge, for the cowl that reaches under it: (up, front)."""
+    z = windshield_low(abs(x))
+    return float(glass(np.array([[abs(x), z]], float))[0][0][1]), float(z)
+
+
 def windshield():
     # The roof's folded edge reaches down behind it.
     upper = on('windshield-upper', glass, True) + [0, 4]
     side = on('pillar-a', glass) - [4, 0]
-    # Its lower edge is under the wipers' cover: a fit of twelve photos (docs/measurements/engine-bay.md) has the middle at 1290 and 600 out at 1209.
-    low = lambda x: 1290 - 81 * (x / 600) ** 2
+    low = windshield_low
     # All along the pillar, from its foot up. Until 2027 only its two ends counted, and the glass stood 40 mm off the pillar between them.
     side = side[(side[:, 1] < low(side[:, 0]) - 3) & (side[:, 1] > upper[:, 1].max() + 5)]
     side = side[np.argsort(-side[:, 1])]

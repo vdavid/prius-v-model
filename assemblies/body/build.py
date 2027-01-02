@@ -39,9 +39,11 @@ MEANT = [('look-front-door', 'look-front-door-handle'), ('look-rear-door', 'look
 
 # ---------------------------------------------------------------- Pivots, in [left, up, front]
 
+# The doors' hinges go along with the skin: so far behind it at 640 up, where the door is widest.
+behind = lambda z, by: round(float(ring(at(z, 640)[None])[0][0][0]) - by, 1)
 HINGE = {
-    'front-door': size([832, 640, 893], 'guessed', 'front door hinges: behind the shut line, so that its edge clears the fender'),
-    'rear-door': size([819, 640, -178], 'guessed', 'rear door hinges: 22 mm inside the skin, so that their plates stay behind it'),
+    'front-door': size([behind(893, 24), 640, 893], 'guessed', 'front door hinges: 24 mm inside the skin and behind the shut line, so that its edge clears the fender'),
+    'rear-door': size([behind(-178, 13.5), 640, -187], 'guessed', 'rear door hinges: 13.5 mm inside the skin, so that their plates stay behind it'),
     'hood': size([0, 1008, 1276], 'guessed', 'hood hinges'),
     'tailgate': size([0, 1481, -1826], 'measured', 'tailgate hinges: under the roof’s end, 60 mm in front of the gap. From there the spoiler’s front edge lifts over the roof as the tailgate opens, and clears it by 2 mm; and here the struts fit at their published lengths'),
     'fuel-lid': size([831, 881, -1541], 'measured', 'fuel lid: its front edge'),
@@ -122,14 +124,14 @@ def doors():
         pressed = sk.press(ring, bowl)
         # Folded back around the inner frame, with three slots at the bottom, where the rain that ran down the window gets out.
         # Below the mirror's foot (assemblies/door-mirrors), for its bolts, pins, and wires. The real door has a hole for each.
-        holes = [ring.onto(np.mean(MIRROR_FOOT, 0) + (np.array(MIRROR_FOOT) - np.mean(MIRROR_FOOT, 0)) * 0.74)] if front else []
+        holes = [ring.onto(np.mean(MIRROR_FOOT, 0) + (np.array(MIRROR_FOOT) - np.mean(MIRROR_FOOT, 0)) * 0.77)] if front else []
         panel(geo, ring, PAINT, door(front), holes=holes, gap=GAP, bump=pressed, grid=13, corner=16, flange=8.4, hem={'wide': 14, 'long': 26, 'slots': [level(on('door-sill') if front else on('door-rear'), z) for z in DRAINS[name]]})
         panel(geo, ring, GLOSS, frame(front), holes=[pane('front' if front else 'rear')], gap=GAP, lift=-1.0, edge=1.2, flange=8)
         side_pair(name, pivot, geo, look=True)
         geo = Geo()
         ends = (BELT_F, BELT_M) if front else (BELT_M, BELT_R)
         a, b = sorted((ends[0], ends[1]), key=lambda p: p[0])
-        line = between(lower, a + [3, 0], b - [3 if front else 7, 0]) + [0, 5]
+        line = between(lower, a + [3, 0], b - [3 if front else 9, 0]) + [0, 5]
         strip(geo, GLOSS, ring, line, 15, 3.4, 8)
         side_pair(f'{name}-belt-molding', pivot, geo, parent=f'{name}')
         handle(name, pivot)

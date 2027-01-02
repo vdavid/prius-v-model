@@ -16,6 +16,7 @@ Both mirrors, from the inside out: cast foot, post, folding motor, housing, and 
 - **`uv run assemblies/door-mirrors/fit/check.py`** says how far each line is off in each photo. **`node assemblies/door-mirrors/compare.mjs`** draws ours beside each photo, from its camera.
 - **Mean and worst, in mm, through each photo's fitted camera**: outline 0.6 to 1.5 (3.1). Lamp's upper edge 2.1 to 4.1 (10, in the red one, which is seen steeply from above). Lamp's lower edge 1.4 to 3.1 (10.8, at one point of its tip). Cover's lower rim 1.8 (8.4). **So single spots are off by more than 3 mm**, and three photos put the same line up to 5 mm apart.
 - **The skin has no dents** because fit.py lets its bending change only slowly, and keeps the loose photos' cameras near their start. Without that, cameras and a crumpled head fit the outlines as well.
+- **The whole mirror slides onto the door's skin** (`on_skin`), 4 mm inward with the body of 2027.
 - **Where it stands**: through the car's own camera the left one's outline is 3 mm off, the right one's 12. The two from behind don't count: their cameras are too far off at the mirror (their fit slid them by 60 and 155 mm along the view).
 - **It starts from the American car's mirror** in Nieve5677's model (CC BY 4.0, [CREDITS.md](../../CREDITS.md)), and moves away from it as the photos say.
 - **Things that the fit wasn't told**: the glass's proportion came out as 1.35, and the loose glass lying in a straight photo has 1.44.

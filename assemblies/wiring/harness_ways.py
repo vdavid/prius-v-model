@@ -150,12 +150,12 @@ WIRES = {
     # ------------------------------------------------ roof
     'roof-wire': [
         R('roof-pillar', 9, [(648, 1118, 985), (632, 1130, 880), (610, 1195, 835), (590, 1318, 610), (545, 1405, 420)], mid()),
-        R('roof-main', 9, [('roof-pillar', 1.0), (440, 1480, 200), (250, 1520, 80), (70, 1500, 110)]),
-        R('roof-map', 8, [('roof-main', 1.0), (20, 1498, 170)], big()),
+        R('roof-main', 9, [('roof-pillar', 1.0), (440, 1480, 200), (250, 1500, 80), (70, 1484, 110)]),
+        R('roof-map', 8, [('roof-main', 1.0), (20, 1478, 170)], big()),
         R('roof-vanity-left', 5, [('roof-main', 0.35), (336, 1475, 270)], small()),
         R('roof-vanity-right', 5, [('roof-main', 1.0), (-200, 1500, 200), (-336, 1475, 270)], small()),
         R('roof-lamp', 6, [('roof-main', 0.7), (200, 1545, -200), (90, 1565, -500)], small()),
-        R('roof-camera', 6, [('roof-map', 0.5), (40, 1470, 480)], small()),
+        R('roof-camera', 6, [('roof-map', 0.5), (40, 1440, 440)], small()),
     ],
     # ------------------------------------------------ doors
     'front-door-wire-left': [
@@ -174,7 +174,7 @@ WIRES = {
         R('rdl-window', 7, [('rdl-trunk', 0.5), (740, 545, -350)], small(G)),
     ],
     'tailgate-wire': [
-        R('gate-hinge', 12, [(-450, 1482, -1812), (-520, 1425, -1862), (-572, 1300, -1930), (-582, 1130, -2018)], mid()),
+        R('gate-hinge', 12, [(-462, 1436, -1856), (-500, 1414, -1870), (-540, 1350, -1900), (-572, 1300, -1930), (-582, 1130, -2018)], mid()),
         R('gate-down', 12, [('gate-hinge', 1.0), (-545, 960, -2100), (-200, 850, -2142)]),
         R('gate-lock', 8, [('gate-down', 1.0), (-90, 800, -2140)], mid(G)),
         R('gate-camera', 6, [('gate-down', 1.0), (0, 900, -2140), (98, 1000, -2130)], ()),
@@ -195,11 +195,11 @@ for wire, short in (('front-door-wire', 'fd'), ('rear-door-wire', 'rd')):
 
 # Up the windshield's pillars, between steel and cover, where the 6 mm grid of `room.py` finds no way and leads the wires through the cabin. So these
 # pieces are drawn by hand: how many of the run's first places stay, the places by hand, and from which of its own ones on the rest stays.
-_PILLAR = [(652, 1111, 985), (656, 1156, 892), (652, 1185, 852), (652, 1202, 800), (645, 1222, 738), (625, 1255, 670), (615, 1271, 620), (607, 1292, 580), (600, 1315, 540), (596, 1329, 500), (593, 1350, 470), (587, 1377, 438), (573, 1399, 408)]
+_PILLAR = [(653, 1130, 985), (655, 1178, 892), (651, 1207, 852), (650, 1221, 800), (643, 1239, 738), (627, 1273, 670), (619, 1286, 620), (612, 1305, 580), (606, 1326, 540), (603, 1338, 500), (602, 1358, 470), (594, 1384, 438), (577, 1404, 408)]
 BY_HAND = {
     'roof-pillar': (3, _PILLAR, None),
-    'roof-main': (None, [(573, 1399, 408), (552, 1412, 376), (524, 1418, 356)], 3),
-    'cord-roof': (1, [(-x, y, z) for x, y, z in _PILLAR] + [(-566, 1410, 370)], -1),
+    'roof-main': (None, [(577, 1404, 408), (558, 1417, 376), (533, 1424, 356)], 3),
+    'cord-roof': (1, [(-x, y, z) for x, y, z in _PILLAR] + [(-574, 1416, 370)], -1),
 }
 
 

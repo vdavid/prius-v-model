@@ -11,9 +11,11 @@ import sys
 sys.dont_write_bytecode = True
 FOLDER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(FOLDER, '../../blender'))
+sys.path.append(os.path.join(FOLDER, '../body'))
 from kit import *  # noqa: E402, F403
 from kit import inside, shrink  # noqa: E402
 from seats import C, bar, bolts, moving  # noqa: E402
+import shape  # noqa: E402
 from cabin import *  # noqa: E402, F403
 from cabin import more  # noqa: E402
 import airbags  # noqa: E402
@@ -123,7 +125,7 @@ def pad():
     fore = lambda x: FACE.find(x, 1218 - 60 * (abs(x) / 700) ** 2, 2)
     seam = lambda x: v(x, 1056 if abs(x) < 640 else 1052, (0.12, 0.6))
     xs = np.linspace(-722, 722, 60)
-    rear = [(x, seam(x)) for x in np.linspace(688, 212, 20)] + [(s * x, FACE.find(s * x, z, 2)) for s, x, z in ((1, 212, 800), (1, 246, 835), (1, 246, 985), (1, 190, 1090), (-1, 190, 1090), (-1, 246, 985), (-1, 246, 835), (-1, 214, 800))] + [(x, seam(x)) for x in np.linspace(-216, -688, 20)]
+    rear = [(x, seam(x)) for x in np.linspace(674, 212, 20)] + [(s * x, FACE.find(s * x, z, 2)) for s, x, z in ((1, 212, 800), (1, 246, 835), (1, 246, 985), (1, 190, 1090), (-1, 190, 1090), (-1, 246, 985), (-1, 246, 835), (-1, 214, 800))] + [(x, seam(x)) for x in np.linspace(-216, -674, 20)]
     outline = [(x, max(2, fore(x))) for x in xs * 0.905] + rear
     slots = []
     for a, b in ((-272, -98), (-90, 82), (90, 264)):
@@ -139,8 +141,12 @@ def pad():
     node('dash-pad', ROOT, C(0, 1070, 950), more.has(geo), out=[0, 0.3, 0.05])
     # Two strips of foam close the gap to the glass, and one at each end the gap to the pillar.
     geo = Geo()
-    for up, fore_, thick in ((1063, 1224, 5), (1056, 1214, 3.2)):
-        tube(geo, 'foam', [C(x, up - 4 * abs(x) / 700, fore_ - 60 * (abs(x) / 700) ** 2) for x in np.linspace(-660, 660, 24)], thick, 30, 8)
+    for fore_, thick, low in ((1224, 7.5, 0), (1214, 3.2, 17)):
+        line = []
+        for x in np.linspace(-640, 640, 24):
+            z = fore_ - 60 * (abs(x) / 700) ** 2
+            line.append(C(x, float(shape.glass(np.array([[abs(x), z]]))[0][0][1]) - 7 - thick * 1.12 - low, z))
+        tube(geo, 'foam', line, thick, 30, 8)
     node('dash-cushion-front', ROOT, C(0, 1066, 1225), geo, out=[0, 0.36, 0.08])
     for s, side in ((1, 'left'), (-1, 'right')):
         geo = Geo()
@@ -690,17 +696,17 @@ def driver_side():
 
 def ends():
     for s, side in ((1, 'left'), (-1, 'right')):
-        line = [(1044, 750), (1022, 776), (940, 826), (820, 866), (740, 846), (640, 830), (614, 800), (660, 752), (740, 716), (846, 688), (946, 700), (1012, 724)]
+        line = [(1034, 748), (1010, 752), (940, 784), (820, 866), (740, 846), (640, 830), (614, 800), (660, 752), (740, 716), (846, 688), (946, 700), (1012, 724)]
         geo = Geo()
         outline = fillet([(z, y) for y, z in line], 10)
-        place = frame(C(s * 692, 0, 0), C(0, 0, 1), C(0, 1, 0)) if s < 0 else frame(C(s * 692, 0, 0), C(0, 0, 1), C(0, 1, 0))
+        place = frame(C(s * 690.4, 0, 0), C(0, 0, 1), C(0, 1, 0)) if s < 0 else frame(C(s * 690.4, 0, 0), C(0, 0, 1), C(0, 1, 0))
         place = place @ Matrix.Translation((0, 0, -1.3))
         slab(geo, GRAIN, outline, 2.6, place, bevel=1)
-        flip = frame(C(s * 691, 0, 0), C(0, 0, 1), C(0, 1, 0))
-        inward = more.facing(C(s * 691, 900, 850), C(-s, 0, 0))
+        flip = frame(C(s * 690, 0, 0), C(0, 0, 1), C(0, 1, 0))
+        inward = more.facing(C(s * 690, 900, 850), C(-s, 0, 0))
         for y, z in ((1010, 738), (900, 780), (700, 780), (930, 800)):
-            more.clip(geo, BLACK, more.facing(C(s * 691, y, z), C(-s, 0, 0)))
-        more.raised(geo, BLACK, more.facing(C(s * 691, 900, 860), C(-s, 0, 0)), '>PP<', 8)
+            more.clip(geo, BLACK, more.facing(C(s * 690, y, z), C(-s, 0, 0)))
+        more.raised(geo, BLACK, more.facing(C(s * 690, 900, 860), C(-s, 0, 0)), '>PP<', 8)
         node(f'dash-end-cover-{side}', ROOT, C(s * 692, 900, 850), more.has(geo, 'molding'), out=[s * 0.2, 0, 0])
     # The covers above the feet: felt on a molded frame, with vents for the feet.
     for name, x0, x1, drop in (('driver', 178, 642, 0.0), ('passenger', -655, -176, 0.52)):  # the fan's motor hangs above the passenger's, so that slopes down to the front

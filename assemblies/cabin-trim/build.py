@@ -63,10 +63,10 @@ def lining_edge(z):
     """The headlining's side edge: along the door openings, then above the quarter window."""
     if z > -150:
         p = top_f(min(z, 520))
-        return p[0] - 5, p[1] - 3
+        return p[0] - 6.2, p[1] - 3.8
     if z > -1000:
         p = top_r(max(min(z, -230), -960))
-        return p[0] - 5, p[1] - 3
+        return p[0] - 6.2, p[1] - 3.8
     a = top_r(-960)
     k = min(1, (-1000 - z) / 130)
     return a[0] - 5 + k * 34 - max(0, (-1500 - z)) * 0.06, a[1] - 3 - k * 12 - max(0, (-1500 - z)) * 0.07
@@ -111,7 +111,7 @@ def lining_row(z):
         row = pillar_row(z, 29)
         a, b, c, d = row[:4]
         top = lambda x: (x, line[2][1] - 11 + (under_glass(x, max(z, glass_top(x))) - line[2][1] + 11) * ease((z - glass_top(x) + 130) / 130))
-        new = np.array([line[0], line[1], line[2], top(490), np.array(top(a[0] - 26)) - [0, 5], b[:2] + [0, -5], (c[:2] + d[:2]) / 2, (ex, ey)])
+        new = np.array([line[0], line[1], line[2], top(490), np.array(top(a[0] - 26)) - [0, 5], b[:2] + [0, -5], (c[:2] + d[:2]) / 2, (ex, ey + 1)])
         line = line + (new - line) * front
     for k in range(3):
         x = line[k][0]
@@ -413,7 +413,10 @@ def pillars():
         # Between the doors: the upper half with the belt's slot, and the lower one over the belt's reel.
         # Its upper end goes up behind the headlining's edge, which hides it.
         st = [(b_front(y) + [by, 0, 0], b_rear(y) + [by, 0, 0]) for y, by in ((1436, 1), (1412, -5), (1385, -9), (1300, -9), (1210, -9), (1120, -9), (1030, -9))]
-        st[0] = tuple(p + [0, 9, 0] for p in st[0])
+        st[0] = tuple(p + [-4, 24, 0] for p in st[0])
+        # The opening's corner is round, and the cover goes straight up past it.
+        foot, way = st[3][0], st[3][0] - st[4][0]
+        st = [(np.array([a[0], a[1], min(a[2], foot[2] + way[2] / way[1] * (a[1] - foot[1]) + 3)]), b) for a, b in st]
         face = strip_(st, [2, 7, 10, 15, 18, 19, 18], s)
         L = face.long
         slot = dense([(216, L * 0.56), (310, L * 0.56), (310, L * 0.76), (216, L * 0.76)], 16)
@@ -583,7 +586,7 @@ def curtain_airbags():
         geo = Geo()
         for k in range(1, len(line) - 1):
             p = line[k]
-            slab(geo, 'steel-galvanized', fillet([(-13, -9), (13, -9), (13, 24), (-13, 24)], 4), 1.6, more.facing(p + C(s * 11, 0, 0), C(s, 0, 0), C(0, 0, 1)), [circle(0, 16, 3.6, 12)])
+            slab(geo, 'steel-galvanized', fillet([(-13, -6), (13, -6), (13, 24), (-13, 24)], 4), 1.6, more.facing(p + C(s * 13.5, 0, 0), C(s, 0, 0), C(0, 0, 1)), [circle(0, 16, 3.6, 12)])
         a, b = C(s * (lining_edge(-1230)[0] + 6), lining_edge(-1230)[1] + 32, -1230), C(s * (lining_edge(-1480)[0] - 10), lining_edge(-1480)[1] + 34, -1480)
         gas = airbags.tube_generator(15, (b - a).length, more.facing(b, a - b), 2.5, fill=0.3)
         more.plug(gas, b, (b - a).normalized(), C(0, 1, 0), 14, 10, 14, 'plastic-yellow', 2)
@@ -591,7 +594,7 @@ def curtain_airbags():
         tube(gas, 'steel-galvanized', [a, a + (a - b).normalized() * 30], 6)
         for t in (0.25, 0.75):
             tube_ = a.lerp(b, t)
-            slab(geo, 'steel-galvanized', fillet([(-9, -17), (9, -17), (9, 32), (-9, 32)], 4), 1.6, more.facing(tube_ + C(s * 16.5, 0, 0), C(s, 0, 0), b - a), [circle(0, 24, 3.6, 12)])
+            slab(geo, 'steel-galvanized', fillet([(-9, -17), (9, -17), (9, 32), (-9, 32)], 4), 1.6, more.facing(tube_ + C(s * 18.5, 0, 0), C(s, 0, 0), b - a), [circle(0, 24, 3.6, 12)])
         more.label(gas, more.facing(a.lerp(b, 0.5) + C(-s * 15.2, 0, 0), C(-s, 0, 0)), 'unread-tag', 36)
         node(f'curtain-airbag-{side}', ROOT, C(s * 540, 1470, -300), more.has(geo, 'molding', 'pressing'), out=[-s * 0.1, -0.2, 0])
         node(f'curtain-airbag-bag-{side}', f'curtain-airbag-{side}', C(s * 540, 1470, -300), bag)

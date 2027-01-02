@@ -22,9 +22,11 @@ from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
+sys.path.insert(0, os.path.join(HERE, '../body'))
 import field
 import kit
 import numpy as np
+import shape
 from details import has, label
 from kit import Geo, begin, box, carve, cast, circle, fastener, fillet, finish, flex, lathe, loft, node, rect, revolve, size, slab, tube
 
@@ -182,8 +184,9 @@ def bump(x, a, b, soft):
 
 
 def glass(x):
-    t = x / 600
-    return 988 + 27 * t**2, -80 - 85 * t**2 + 4 * t**4
+    """The cowl's rear edge: right below the rubber under the windshield's lower edge, wherever the body's skins have that."""
+    up, front = shape.windshield_foot(x)
+    return up - 20.5 - LAYOUT['lift'], front + 3 + LAYOUT['axle'] + LAYOUT['back']
 
 
 def ridge(x):
@@ -268,7 +271,7 @@ def hood_seal():
 def side_cover(s):
     """The small corner piece between the cowl and the fender."""
     xs = [s * 621, s * 634, s * 648][::s]  # its inner edge leaves the wiper arm's root free
-    rows = lambda x: [(x, 1017 + (abs(x) - 612) * 0.2, -160), (x, 1001 + (abs(x) - 612) * 0.2, -115), (x, 986, -65)]
+    rows = lambda x: [(x, glass(x)[0], glass(x)[1]), (x, 1001 + (abs(x) - 612) * 0.2, -115), (x, 986, -65)]
     return skin(Geo(), 'plastic-black-grained', xs, rows, thick=2.2)
 
 
@@ -457,8 +460,8 @@ def spindle(u, side):
 
 ARMS = {
     # In the link's u and v from the spindle: the hinge, and where the hook holds the blade. `w`: at the hinge, in between, and the clip on the blade's back.
-    side: {'u': u, 'hinge': one['hinge'], 'hook': one['hook'], 'w': (38, middle, one['rest'][0] + 17), 'slope': one['slope'], 'halves': one['halves'], 'rest': one['rest'], 'bow': bow}
-    for (side, one), u, middle, bow in zip(BLADES.items(), (0, D), (34, 41), (12, 26))
+    side: {'u': u, 'hinge': one['hinge'], 'hook': one['hook'], 'w': (42.5, middle, one['rest'][0] + 17), 'slope': one['slope'], 'halves': one['halves'], 'rest': one['rest'], 'bow': bow}
+    for (side, one), u, middle, bow in zip(BLADES.items(), (0, D), (38.5, 45.5), (12, 26))
 }
 
 
@@ -493,7 +496,7 @@ def arm_head(one):
     w = one['w'][0]
     foot = 6 if u == 0 else 8.4  # over the cowl's plastic
     revolve(geo, 'paint-black', [(7.4, foot), (15, foot), (16.5, foot + 1.6), (16.5, 17), (9, 17), (7.4, 15)], at(u, 0, 0), 20)
-    along([(u - 10, hv * 0.1, 14), (u - 32, hv * 0.34, 26), (u + hu * 0.62, hv * 0.62, w - 7), (u + hu, hv, w - 7)], [27, 24, 25, 25], [8, 9, 12, 14], geo)
+    along([(u - 10, hv * 0.1, 15), (u - 32, hv * 0.34, 30), (u + hu * 0.62, hv * 0.62, w - 7), (u + hu, hv, w - 7)], [27, 24, 25, 25], [8, 9, 12, 14], geo)
     return geo
 
 

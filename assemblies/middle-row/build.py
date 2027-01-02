@@ -501,7 +501,7 @@ def belts():
     more.has(geo, 'clips', 'ribs')
     node('middle-belt-left-hanger', 'middle-row', C(*spot), geo)
     foot, top = Vector((M['x'][0] - 223, HY - 70, HZ + 20)), Vector((M['x'][0] - 223, HY + 60, HZ + 64))
-    worn('middle-belt-left', 'middle-row', over, (inner(900, 14), 900, z + 18), (top, top - foot), (inner(low, 18), low, -1010), bow=96, chest=26, twist=(55, 88), hump=(0, 40, 170), rides=[('ride-slide', 'middle-seat-left-slide', (0, 0, 1), [(v, v) for v in M['slide']])])
+    worn('middle-belt-left', 'middle-row', over, (inner(900, 20), 900, z + 18), (top, top - foot), (inner(low, 18), low, -1010), bow=96, chest=26, twist=(55, 88), hump=(0, 40, 170), rides=[('ride-slide', 'middle-seat-left-slide', (0, 0, 1), [(v, v) for v in M['slide']])])
     pulled = [f'middle-belt-left-{one}' for one in ('shoulder', 'low', 'end')] + ['mount-middle-belt-left-ride-slide', 'mount-middle-belt-left-chest']
     for one in ('middle-belt-left-guide', 'middle-belt-left-reel', 'middle-belt-left', 'middle-belt-left-hanger', *pulled):
         mirrored(f'mirror-{one}', bpy.data.objects[one], ('left', 'right'), 'middle-row')

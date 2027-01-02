@@ -4083,7 +4083,7 @@
               "joint": "turn",
               "node": "front-belt-left-reel-spool",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": -60.9, "max": 1390.2, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 582 mm"}
+              "limits": {"min": -55.1, "max": 1382.6, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 579 mm"}
             },
             {
               "id": "front-belt-left-reel-pawl-turn",
@@ -4104,7 +4104,7 @@
               "joint": "turn",
               "node": "front-belt-right-reel-spool",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": -60.9, "max": 1390.2, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 582 mm"}
+              "limits": {"min": -55.1, "max": 1382.6, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 579 mm"}
             },
             {
               "id": "front-belt-right-reel-pawl-turn",
@@ -4170,7 +4170,7 @@
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
               "limits": {
                 "min": 0,
-                "max": 647.36,
+                "max": 634.62,
                 "unit": "mm",
                 "source": "reasoning",
                 "basis": "estimated",
@@ -4189,7 +4189,7 @@
               "joint": "turn",
               "node": "front-belt-left-tongue",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": 0, "max": 43.17, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
+              "limits": {"min": 0, "max": 42.99, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
             },
             {
               "id": "front-belt-left-chest-turn",
@@ -4282,7 +4282,7 @@
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
               "limits": {
                 "min": 0,
-                "max": 647.36,
+                "max": 634.62,
                 "unit": "mm",
                 "source": "reasoning",
                 "basis": "estimated",
@@ -4301,7 +4301,7 @@
               "joint": "turn",
               "node": "front-belt-right-tongue",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": 0, "max": 43.17, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
+              "limits": {"min": 0, "max": 42.99, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
             },
             {
               "id": "front-belt-right-chest-turn",
@@ -4420,7 +4420,7 @@
               "joint": "turn",
               "node": "middle-belt-left-reel-spool",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": 0, "max": 1223.6, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 513 mm"}
+              "limits": {"min": 0, "max": 1227.3, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 514 mm"}
             },
             {
               "id": "middle-belt-left-reel-pawl-turn",
@@ -4441,7 +4441,7 @@
               "joint": "turn",
               "node": "middle-belt-right-reel-spool",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": 0, "max": 1223.6, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 513 mm"}
+              "limits": {"min": 0, "max": 1227.3, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 514 mm"}
             },
             {
               "id": "middle-belt-right-reel-pawl-turn",
@@ -4504,7 +4504,7 @@
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
               "limits": {
                 "min": 0,
-                "max": 546.94,
+                "max": 542.07,
                 "unit": "mm",
                 "source": "reasoning",
                 "basis": "estimated",
@@ -4523,7 +4523,7 @@
               "joint": "turn",
               "node": "middle-belt-left-tongue",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": 0, "max": 32.97, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
+              "limits": {"min": 0, "max": 33.12, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
             },
             {
               "id": "middle-belt-left-chest-turn",
@@ -4588,7 +4588,7 @@
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
               "limits": {
                 "min": 0,
-                "max": 546.94,
+                "max": 542.07,
                 "unit": "mm",
                 "source": "reasoning",
                 "basis": "estimated",
@@ -4607,7 +4607,7 @@
               "joint": "turn",
               "node": "middle-belt-right-tongue",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": 0, "max": 32.97, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
+              "limits": {"min": 0, "max": 33.12, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
             },
             {
               "id": "middle-belt-right-chest-turn",

@@ -418,6 +418,8 @@ def build():
     begin((0, 0, 0))
     root = 'sensors'
     glass = shape.under_glass()
+    # What's on the body's walls goes along with the side's skin.
+    walls = [shape.beside(*one) for one in ((-147, 545, 841.1), (-121, 868, 838.9), (-1044, 543, 840.1))]
     node(root)
     on = hang('sensors', root, ['tailgate', 'front-door'], hands=('left',))
     with bay.in_car():
@@ -429,7 +431,7 @@ def build():
         part('front-camera-heater', root, (0, 1387, 667), camera_heater(), under=glass, out=[0, -0.04, -0.02])
         part('front-camera-lid', root, (-21, 1346, 640), camera_lid(), under=glass, out=[0, -0.06, -0.03])
         twice('crash-sensor-front', root, (482, 559, 1994), crash_front(), out=[0.03, 0, 0.08])
-        twice('crash-sensor-pillar', root, (745, 545, -147), crash_side((736, 545, -147), 'left'), out=[-0.08, 0, 0])
+        twice('crash-sensor-pillar', root, (745 + walls[0], 545, -147), crash_side((736 + walls[0], 545, -147), 'left'), out=[-0.08, 0, 0])
         twice('crash-sensor-rear', root, (685, 718, -999), crash_side((676, 718, -999), 'left'), out=[-0.08, 0, 0])
         part('air-fuel-sensor', root, (60, 540, 1280), probe((60, 527, 1297), (0, 0.42, -0.9), [(70, 588, 1232), (110, 610, 1236), (150, 612, 1262)], (1, 0, 0.6)), out=[0, 0.06, -0.12])
         part('oxygen-sensor', root, (-60, 300, 768), probe((-56, 283, 770), (-0.35, 0.94, 0), [(-96, 352, 770), (-130, 352, 762), (-160, 332, 730), (-172, 318, 690)], (-0.3, -0.35, -1)), out=[-0.05, 0.12, 0])
@@ -449,8 +451,8 @@ def build():
         part('light-sensor', root, (-97, 1060, 1131), light_sensor(), out=[0, 0.05, 0])
         part('microphone', root, (62, 1447, 330), microphone(56), out=[0, -0.05, 0])
         part('microphone-amplifier', root, (-58, 1447, 330), microphone(-62), out=[0, -0.05, 0])
-        twice('front-door-switch', root, (772, 868, -121), door_switch((772, 868, -121), (0.1, 0, 1)), out=[0, 0, 0.06])  # On the pillar's face, above what David's photo shows of it
-        twice('rear-door-switch', root, (771, 543, -1044), door_switch((768, 543, -1044), (0.9, 0, 0.44)), out=[0.06, 0, 0.02])
+        twice('front-door-switch', root, (772 + walls[1], 868, -121), door_switch((772 + walls[1], 868, -121), (0.1, 0, 1)), out=[0, 0, 0.06])  # On the pillar's face, above what David's photo shows of it
+        twice('rear-door-switch', root, (771 + walls[2], 543, -1044), door_switch((768 + walls[2], 543, -1044), (0.9, 0, 0.44)), out=[0.06, 0, 0.02])
         part('mirror-switch', on['front-door-left'], (678, 811, 585), mirror_switch(), out=[0, 0.05, 0])
         part('tire-pressure-switch', root, (623, 805, 690), tire_switch(), out=[0, 0, -0.08])
         part('stop-switch-sleeve', root, (356, 820, 1030), stop_adjuster(), out=[0, 0.03, -0.06])

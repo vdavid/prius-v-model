@@ -543,7 +543,7 @@ def doors_things(on_):
         hang_('weatherstrip-holder', D.has(block(BLACK, c, (40, 26, 5), 1.4, 'left'), 'molding', 'clips'), c, (0.03, 0, 0))
         if front:
             q, m, *_ = ring(np.array([[u_at(885, 940), 948]]))
-            c = q[0] - m[0] * 22
+            c = q[0] - m[0] * 19.5
             hang_('corner-foam', block(FOAM, c, (24, 40, 14), 3, 'left'), c, (0.03, 0, 0))
             g, p, n = on_skin('plastic-black-gloss', np.array(low)[2:12] + [0, 34], flat(30, 0.1, 0.45))
             hang_('edge-film', D.has(g, 'print'), p[5], (0.03, 0, 0))

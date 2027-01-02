@@ -2122,6 +2122,14 @@
 	{
 		"pair": [
 			"body-shell",
+			"pillar-front-leg"
+		],
+		"most": 1.2,
+		"why": "The cover lies on the pillar’s sheets, and its inside isn’t notched for their edges. Both are ± 10 mm"
+	},
+	{
+		"pair": [
+			"body-shell",
 			"roof-molding"
 		],
 		"most": 1.7,

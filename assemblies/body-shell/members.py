@@ -217,7 +217,7 @@ def roof_rails(geo):
     pillar = pillar[np.argsort(pillar[:, 0])]
     inner, strong = [], []
     rear = lambda z: float(np.clip((-960 - z) / 120, 0, 1))
-    for z, low in zip(zs, flange_line(upper, zs, 30, 72)):
+    for z, low in zip(zs, np.array([flange_line(upper, [z], 30, np.interp(z, [740, 820, 850], [72, 58, 48]))[0] for z in zs])):
         u = float(U(z))
         if u < pillar[-1, 0]:
             top_uv = np.array([[u, np.interp(u, *pillar.T)]])
@@ -236,7 +236,7 @@ def roof_rails(geo):
         near = 0.6 + 0.36 * rear(z)
         inner.append([low, a * near + (low * 0.65 + top * 0.35) * (1 - near), b * near + (low * 0.25 + top * 0.75) * (1 - near), top])
         if z > -1000:
-            strong.append([flange_line(upper, [z], 27, 64)[0], skin_(0.12, 30), skin_(0.4, 15), skin_(0.8, 13), top + [2, 3, 0]])
+            strong.append([flange_line(upper, [z], 27, np.interp(z, [740, 820, 850], [64, 54, 44]))[0], skin_(0.12, 30), skin_(0.4, 15), skin_(0.8, 13), top + [2, 3, 0]])
     sheet(geo, inner, T['inner'] + 0.2, [(k + 0.5, 1.5, 11) for k in range(4, 17, 2)], side=1)
     sheet(geo, strong, 1.2, [(k + 0.5, 2.5, 9) for k in range(5, 16, 3)], side=1)
 
@@ -431,7 +431,9 @@ def roof_bows(geo):
     for x in np.linspace(-line[-1, 0] + 12, line[-1, 0] - 12, 21):
         z = float(np.interp(abs(x), *line.T))
         y = lambda s: float(roof(np.array([[abs(x), min(z - 2, z + s)]]))[0][0][1])
-        rows.append([(x, y(0) - 12, z - 4), (x, y(-22) - 13, z - 24), (x, y(-34) - 25, z - 34), (x, y(-84) - 25, z - 84), (x, y(-96) - 6, z - 96), (x, y(-112) - 5, z - 112)])
+        # The roof gets narrower toward the rear, and the frame stays between its moldings.
+        row = [(x, y(0) - 12, z - 4), (x, y(-22) - 13, z - 24), (x, y(-34) - 25, z - 34), (x, y(-84) - 25, z - 84), (x, y(-96) - 6, z - 96), (x, y(-112) - 5, z - 112)]
+        rows.append([(max(-half(c), min(half(c), a)), b, c) for a, b, c in row])
     sheet(geo, rows, T['bow'] + 0.1, [(k + 0.5, 2.5, 14) for k in (3, 7, 12, 16)], flips=(1,), side=-1)
 
 
@@ -492,7 +494,9 @@ def cowl(geo):
     xs = (0, 70, 140, 210, 285, 303, 370, 433, 451, 520, 590, 640, 690)
     both = []
     for x in (*(-x for x in xs[:0:-1]), *xs):
-        z, y = (float(np.interp(abs(x), [0, 300, 560, 620, 690], v)) for v in ([1273, 1261, 1202, 1184, 1158], [1034, 1036, 1032, 1042, 1059]))
+        z, y = (float(np.interp(abs(x), [0, 300, 560, 620, 690], v)) for v in ([1273, 1261, 1202, 1184, 1158], [22, 18, 22, 30, 30]))
+        # As far below the glass as the glue and the rubber are thick.
+        y = windshield_foot(min(abs(x), 655))[0] - y
         low = float(np.interp(abs(x), [0, 440, 560, 690], [880, 880, 905, 915]))
         # Behind the brake pedal the wall below stands further in front.
         pedal = 300 < x < 436

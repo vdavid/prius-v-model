@@ -63,11 +63,11 @@ PIVOT_Z = {'front': size(510, 'guessed', 'front lifter’s pivot: as far from th
 RAIL_LOW = {'front': size(140, 'guessed', 'front rail under the belt when closed: low enough that its arms pass below the switches on the armrest'), 'rear': size(158, 'measured', 'rear rail under the belt when closed: from where it hangs in the photo, and how far the glass came down')}
 TRAVEL = {'front': size(385, 'measured', 'front window: all of it goes into the door'), 'rear': size(340, 'measured', 'rear window: its top edge stays 100 mm above the belt')}
 LATCH_Y = {'front': size(770, 'guessed', 'front lock: a rod’s length below the handle'), 'rear': size(909, 'measured', 'rear lock: its slot in the photo')}
-HINGE_Y = {'front': size((790, 440), 'guessed', 'front hinges: by the drawing, ± 40'), 'rear': size((820, 500), 'measured', 'rear hinges: by the drawing, ± 40. The lower one 35 higher than there, by David’s photo of the pillar')}
+HINGE_Y = {'front': size((762, 440), 'guessed', 'front hinges: by the drawing, ± 40. The upper one as high as the door is thick enough for it'), 'rear': size((790, 500), 'measured', 'rear hinges: by the drawing, ± 40, and the upper one where the door is thick enough for it. The lower one 35 higher than there, by David’s photo of the pillar')}
 CHECK_Y = size({'front': 670, 'rear': 680}, 'guessed', 'check straps, by the drawing, ± 40')
 SPEAKER = {'front': size((735, 520, 88, 112), 'guessed', 'front speaker: an oval, by the drawing and the lining’s grille'), 'rear': size((-288, 531, 76, 76), 'measured', 'rear speaker: its hole')}
 OPEN = {'front': 58, 'rear': 68}
-BEAM = size({'front': ((840, 560), (-62, 468)), 'rear': ((-222, 560), (-985, 500))}, 'guessed', 'impact beams: from below the upper hinge to the lock’s side. Toyota only says that they are there, and of hot-pressed steel in front')
+BEAM = size({'front': ((840, 490), (-62, 398)), 'rear': ((-222, 560), (-985, 500))}, 'guessed', 'impact beams: from below the upper hinge to the lock’s side. Toyota only says that they are there, and of hot-pressed steel in front')
 # Around the lifter's motor, whose room is pressed out toward the cabin.
 MOTOR = {'rear': [(-446, 540), (-446, 752), (-272, 752), (-280, 650), (-340, 616), (-362, 546)], 'front': [(538, 520), (538, 726), (640, 742), (716, 716), (730, 640), (668, 622), (624, 520)]}
 MOTOR_ROOM = {'front': 27, 'rear': 38}
@@ -266,7 +266,7 @@ def slim(d):
     """In front, frame and lining are only that deep around the lifter: above it lie its arms alone, and beside the dashboard's end nothing, so that its vents stay free."""
     if not d.front:
         return [Upright(850, 0.8, 44)]
-    return [Upright(850, 0.8, 52), Step(poly([(1000, 808), (1000, 1100), (-250, 1100), (-250, 778)]), max(DEEP, 126) - d.deep, 26, 20), Step(poly([(1000, 812), (1000, 1100), (612, 1100), (612, 812)]), min(0, DEEP - 132), 30, 20),
+    return [Upright(850, 0.8, 52), Step(poly([(1000, 808), (1000, 1100), (-250, 1100), (-250, 778)]), min(0, max(DEEP, 126) - d.deep), 26, 20), Step(poly([(1000, 812), (1000, 1100), (612, 1100), (612, 812)]), max(min(0, DEEP - 132), 80 - d.deep), 30, 20),
             # At its foot the skin curves in, and a sheet that deep would fold over itself.
             Step(poly([(1000, 440), (620, 440), (540, 520), (420, 590), (-250, 590), (-250, 150), (1000, 150)]), DEEP - d.deep, 62, 20)]
 
@@ -506,12 +506,14 @@ def channels(d):
     half = len(p) // 2
     if away[half] @ (d.drum(np.array([line.mean(0)]))[0][0] - p[half]) > 0:
         away = -away
-    rows = lambda shape, some: [[car(p[i] + away[i] * s + n[i] * h) for s, h in shape] for i in some]
+    # Beside the front door's lock the run and its guide have no outer leg to speak of: that's where the lock's steel face begins.
+    slim_ = np.array([d.front and i < half and LATCH_Y['front'] - 75 < line[i][1] < LATCH_Y['front'] + 115 for i in range(len(p))])
+    rows = lambda shape, some: [[car(p[i] + away[i] * s + n[i] * (min(h, 0.4) if slim_[i] else h)) for s, h in shape] for i in some]
     run = [(-7, 4), (9, 4), (9, -9), (-7, -9), (-7, -6.2), (3, -6.2), (3, 1.6), (-7, 1.6)]
     guide = [(9.4, 6), (11, 6), (11, -11), (1, -11), (1, -9.6), (9.4, -9.6)]
     # Its outer lip reaches the frame, which follows the skin: the glass is up to 12 mm deeper in places, since it has to slide on one curve.
     lip = np.where(line[:, 1] > belt(line), np.clip(((ring(line)[0] - p) * n).sum(1) - 5, 4, 15), 4)
-    outer = [[car(p[i] + away[i] * s + n[i] * (lip[i] if h == 4 else h)) for s, h in run] for i in range(len(p))]
+    outer = [[car(p[i] + away[i] * s + n[i] * ((0.3 if slim_[i] else lip[i]) if h == 4 else min(h, -0.4) if slim_[i] else h)) for s, h in run] for i in range(len(p))]
     pair(f'{d.name}-glass-run', car(p.mean(0)), loft(Geo(), 'rubber', outer), d.on)
     low = np.flatnonzero(line[:, 1] < belt(line) - 45)
     for name, some in (('rear', low[low < half]), ('front', low[low >= half])):
@@ -535,15 +537,25 @@ def seals(d):
         soft = np.clip((loop[:, 1] - 330) / 90, 0, 1) * np.clip((belt(loop) - 40 - loop[:, 1]) / 120, 0, 1)
         edge = d.front_u(loop[:, 1])
         if not d.front and not on_body:
-            # The rear window's front corner comes down close behind the seal.
-            front = 84 + 28 * np.clip((loop[:, 1] - 882) / 22, 0, 1)
+            # Between the hinges and the rubber of the window's front edge, all the way up.
+            front = 71
         loop[:, 0] = np.maximum(loop[:, 0], edge + by + (front - by) * soft * (soft > 0))
         above = loop[:, 1] > belt(loop) - 30
         loop[above] = even(rounded(frame, 40), 13, True)[above]
         loop = even(loop, 13, True)
         edge = d.front_u(loop[:, 1])
-        # At the rear door it lies a bit deeper where it crosses the window's rubber.
-        cross = 1.6 * np.exp(-(((loop[:, 1] - 890) / 28) ** 2)) * (loop[:, 0] < edge + 160) if not d.front and not on_body else 0
+        cross = 0
+        if not d.front and not on_body:
+            # Deeper behind the check strap's box, and behind the lock's pawl.
+            cross = 3.4 * np.exp(-(((loop[:, 1] - CHECK_Y['rear']) / 42) ** 2)) * (loop[:, 0] < edge + 160) + 1.8 * np.exp(-(((loop[:, 1] - 876) / 36) ** 2)) * (loop[:, 0] > edge + 500)
+        if on_body and d.front:
+            # Along the roof's rail the flange lies nearly flat, and from a seat one would look over the seal at bare steel. There it sits lower and further out.
+            high = np.clip((loop[:, 1] - belt(loop) - 30) / 60, 0, 1)
+            cross = -4 * high
+            loop[:, 1] -= 3.6 * high
+        if d.front and not on_body:
+            # Clear of the rear door's front corner, which it passes as this door begins to open.
+            loop[:, 0] -= 5 * np.exp(-(((loop[:, 1] - 952) / 45) ** 2)) * (loop[:, 0] > edge + 500)
         q, *_ = ring(loop, -(deep + cross + (pillar_face(loop) if on_body and d.front else 0)))
         pts = [car(one) for one in q]
         return tube(Geo(), 'rubber', [*pts, pts[0]], radius, step=13, n=10)
@@ -570,10 +582,10 @@ def hinges(d):
             lathe(geo, PAINT, [(7.5, y0), (8, y0 + 0.5), (8, y0 + 12.5), (7.5, y0 + 13)], stand, 24)
             bar(geo, PAINT, m, (-14, 2), (y0, y0 + 13), (-46, -3), 0.8)
         lathe(geo, STEEL, [(5, -40), (5, 38), (7, 38), (7, 41), (5, 42)], stand, 20)
-        bar(geo, PAINT, m, (-66, 2), (-36, 36), (-48, -44), 1.2)
+        bar(geo, PAINT, m, (-66 if d.front else -58, 2), (-36, 36), (-48, -44), 1.2)
         pair(f'{d.name}-hinge-{name}-body-half', car([x, y, z]), geo)
         # Two bolts for each half.
-        for kind, on_, spots, way in (('door', d.on, ((11, 20, -6), (11, -20, -16)), (-1, 0, 0)), ('body', None, ((-52, 20, -44), (-30, -20, -44)), (0, 0, 1))):
+        for kind, on_, spots, way in (('door', d.on, ((11, 20, -6), (11, -20, -16)), (-1, 0, 0)), ('body', None, ((-52 if d.front else -48, 20, -44), (-30 if d.front else -45, -20, -44)), (0, 0, 1))):
             for k, spot in enumerate(spots, 1):
                 at_ = m @ Vector(spot)
                 geo = Geo()
@@ -583,7 +595,7 @@ def hinges(d):
                 pair(f'{d.name}-hinge-{kind}-bolt', at_, geo, on_, look=True, tail=f'-{name}-{k}')
 
 
-STRAP = size({'body': (-36, 8), 'box': {'front': (-14, -42), 'rear': (-10, -31)}, 'long': 86}, 'guessed', 'check strap: its pivot on the body and its box in the door, from the hinge, as (left, front), and its length')
+STRAP = size({'body': (-36, 8), 'box': {'front': (-14, -42), 'rear': (-17, -31)}, 'long': 86}, 'guessed', 'check strap: its pivot on the body and its box in the door, from the hinge, as (left, front), and its length')
 
 
 def strap(d):
@@ -736,16 +748,20 @@ def lock_case(d, m, o, high):
 
 def lock(d):
     y = LATCH_Y[d.which]
-    z = d.rear_z(y) + 40
-    s0 = S(z, y, 24)
+    # The front one right behind the window's rear guide.
+    z = d.rear_z(y) + (35.5 if d.front else 40)
+    # The front one stands outside of the window, so it's as deep as that leaves room for: 24 mm behind the skin where the glass is 46 or more.
+    place = ring(U(z, y)[None])[0][0]
+    behind = place[0] - d.drum(U(z, y)[None])[0][0][0]
+    s0 = S(z, y, 24 - 1.12 * max(0, 46 - behind) if d.front else 21)
     m = upright(s0)
     # The body's striker: a loop of 8 mm wire on a plate.
     geo = Geo()
     if d.front:
         # It stands on the pillar's face, which looks forward, and its loop lies in the lock's slot.
-        far = 36
+        far = 31.5
         tube(geo, ZINC, [m @ Vector(p) for p in ((far, 0, 0), (3, 0, 0), (-4, 0, -1), (-8.5, 0, -6), (-8.5, 0, -15), (-4, 0, -20), (3, 0, -21), (far, 0, -21))], 4, step=3, n=10)
-        bar(geo, ZINC, m, (far - 3, far + 1), (-17, 12), (-42, 9), 1)
+        bar(geo, ZINC, m, (far - 3, far + 1), (-17, 12), (-42, 5), 1)
         for v, w in ((4, -34), (-10, 1)):
             lathe(geo, ZINC, [(7, 0), (6, 2.5), (3, 3)], shift(m, far - 3, v, w) @ Matrix.Rotation(-math.pi / 2, 4, 'Y'), 16)
     else:
@@ -759,7 +775,7 @@ def lock(d):
     geo, fork, pawl = latch(face)
     high = 86 if d.front else 8
     # The window goes down between the front lock's case and the lining.
-    o = 19 if d.front else 6
+    o = 26 if d.front else 6
     tray, lid = lock_case(d, m, o, high)
     geo.put(tray, Matrix.Identity(4))
     bar(geo, GRAIN, m, (-23, -13), (-34, 36), (-15, 8), 3)
@@ -798,7 +814,7 @@ def lock(d):
     more.has(geo, 'pressing', 'holes', 'bolt')
     pair(f'{d.name}-lock-link', tip.translation, geo, f'{d.name}-lock-release-lever', look=True)
     d.release = m @ Vector((-92, -66, o - 22))
-    d.cable_end = [m @ Vector((-124, high - 19, o - 32)), m @ Vector((-124, high - 10, o - 32))]
+    d.cable_end = [m @ Vector((-124, high - 19, min(o, 20) - 32)), m @ Vector((-124, high - 10, min(o, 20) - 32))]
     turned_ = lambda t: round(min(FORK['open'], math.degrees(math.atan2((d.hinge[2] - z) * math.sin(math.radians(t)), FORK['arm']))), 2)
     points = [[t, turned_(t)] for t in (0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.3, 1.6, 2.0)]
     MOTION[d.which]['fork'] = [*points, [OPEN[d.which], points[-1][1]]]
@@ -816,12 +832,12 @@ def handles(d):
     geo = Geo()
     # Flat where the window passes behind it, and thicker beside the window, where the lever and the lock's cylinder are.
     bar(geo, GRAIN, f, (-118, 122), (-13, 13), (3, 10), 2)
-    bar(geo, GRAIN, f, (113, 127), (-22, 22), (-18, 8), 2)
+    bar(geo, GRAIN, f, (113, 127), (-22, 22), (-8 if d.front else -18, 8), 2)
     bar(geo, GRAIN, f, (-122, -88), (-17, 17), (2, 10), 2)
-    lathe(geo, STEEL, [(6, -24), (6, 6), (5, 7)], shift(f, 120, 9), 20)
+    lathe(geo, STEEL, [(6, -18 if d.front else -24), (6, 6), (5, 7)], shift(f, 120, 9), 20)
     pair(f'{d.name}-handle-frame', f.translation, geo, d.on)
     # A lever in the frame turns the handle's pull into a push down on the rod.
-    g = shift(f, 120, -26, -12)
+    g = shift(f, 120, -26, -5 if d.front else -12)
     geo = Geo()
     bar(geo, GRAIN, g, (-3, 3), (-14, 0), (-3, 3), 1)
     bar(geo, GRAIN, g, (-3, 3), (-3, 3), (-12, 3), 1)
@@ -852,12 +868,17 @@ def handles(d):
     pair(f'{d.name}-inner-lock-knob', f @ Vector((-46, 24, -2)), geo, d.on, look=True)
     for k, name in enumerate(('cable', 'lock-cable')):
         start, end = f @ Vector((-40 + 6 * k, -12 + 30 * k, 12)), d.cable_end[k]
-        a, b = car(S(z - 95, y + 28 - 20 * k, 79)), car(S(z - 215, y + 12 - 20 * k, 77))
-        path = [start, f @ Vector((26, -4 + 18 * k, 27)), a, b, end + Vector((-55, 0, 0)), end]
+        if d.front:
+            # Right outside of the frame, where the lifter's rail passes it, and out to the lock behind that rail's end.
+            path = [start] + [car(S(z_, y_ - 16 * k, under_skin(d, z_, y_) - 5)) for z_, y_ in ((z - 30, y + 4), (z - 110, y + 4), (z - 215, y), (z - 310, y - 4))] + [end + Vector((-34, 0, 0)), end]
+            a, b = path[2:4]
+        else:
+            a, b = car(S(z - 95, y + 28 - 20 * k, 85)), car(S(z - 215, y + 12 - 20 * k, 83))
+            path = [start, f @ Vector((26, -4 + 18 * k, 27)), a, b, end + Vector((-55, 0, 0)), end]
         geo = tube(Geo(), 'rubber', path, 2.6, step=9, n=8)
         line = spline(path, 9)
         i = min(range(len(line)), key=lambda j: (line[j] - (a + b) / 2).length)
-        tube(geo, 'foam', line[max(0, i - 4) : i + 5], 6, step=9, n=10)
+        tube(geo, 'foam', line[max(0, i - 4) : i + 5], 3.6 if d.front else 6, step=9, n=10)
         pair(f'{d.name}-{name}', start, geo, d.on)
 
 

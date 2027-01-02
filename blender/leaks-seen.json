@@ -27,7 +27,7 @@
 			"assemblies/cooling/cooling.glb": "cade54edfbfeb070",
 			"assemblies/engine-core/engine-core.glb": "2b2d704c490fd64f",
 			"assemblies/oil/oil.glb": "c5c239ef9101d94f",
-			"assemblies/spark-plug-area/spark-plug-area.glb": "cde4318568c569fc"
+			"assemblies/spark-plug-area/spark-plug-area.glb": "de66fc200f1ad60a"
 		},
 		"wrong": []
 	},
@@ -85,7 +85,7 @@
 			"assemblies/engine-core/engine-core.glb": "2b2d704c490fd64f",
 			"assemblies/engine-outside/engine-outside.glb": "7662aa16f112b87b",
 			"assemblies/intake/intake.glb": "75a597b6aad2beee",
-			"assemblies/spark-plug-area/spark-plug-area.glb": "cde4318568c569fc"
+			"assemblies/spark-plug-area/spark-plug-area.glb": "de66fc200f1ad60a"
 		},
 		"wrong": []
 	},
@@ -128,7 +128,7 @@
 		"settings": "7bde6914c0b1a0ea",
 		"models": {
 			"assemblies/climate-cabin/climate-cabin.glb": "4e7506e552b72936",
-			"assemblies/climate-ducts/climate-ducts.glb": "de9c149f87d62f31"
+			"assemblies/climate-ducts/climate-ducts.glb": "27e33164f8ec5ece"
 		},
 		"wrong": []
 	},
@@ -136,7 +136,7 @@
 		"settings": "9157c590db248f47",
 		"models": {
 			"assemblies/engine-core/engine-core.glb": "2b2d704c490fd64f",
-			"assemblies/spark-plug-area/spark-plug-area.glb": "cde4318568c569fc"
+			"assemblies/spark-plug-area/spark-plug-area.glb": "de66fc200f1ad60a"
 		},
 		"wrong": []
 	}

@@ -5,12 +5,18 @@ Outer panels, bumpers, grille, moldings, handles, spoiler, emblems, and blank pl
 - **Its frame** is the car's: meters, y up, front toward `+z`, the car's left `+x`, from the ground midway between the axles. The scripts work in `[left, up, front]` in mm, as `frame/points.json` does.
 - **Both sides are in the file.** `body` holds the left and the middle, and `right` is a node that mirrors: the same meshes hang below it, as `front-door-right`. Joints mean the same on both sides. Only the side panel has its own mesh on each side: the fuel lid is on the left.
 - **`shape.py` is for every assembly that touches the outside**: `ring`, `hood`, `roof`, `glass`, `gate`, `mask` are smooth skins, `L` the lines of gaps and edges, and functions such as `door(front)` and `windshield()` give outlines. Weatherstrips, linings, and bumper supports should start from it.
+- **What touches the outside takes its place from `shape.py`**, so that it follows when the body is fitted again. Each of these has a number for where the skin stood when the part was drawn:
+    - `rides(skin, spot, was)`: a matrix for a group that hangs on a skin, tilt included. `under_glass()` is the one for the inner mirror's foot, camera, latch, heater, lid, and cover, and the rain sensor has its own.
+    - `beside(z, y, was)`: how far the side has moved out there, for sensors and switches on the pillars.
+    - `ceiling(x, z)`: the height that headlining and the middle belt's reel hang from. `windshield_foot(x)`: the glass's lower edge, for cowl, gutter wall, and the dashboard's foam.
+    - Door hinges stand so far behind the skin (`behind` in `build.py`), the mirrors slide onto it (`on_skin` in `door-mirrors/build.py`), and the front lock stands as deep as the window leaves room.
+    - **Still numbers of their own**: the wires up the windshield's pillars (`_PILLAR` in `wiring/harness_ways.py`), the dashboard's ends, and what's read off photos onto the glass (`CAMERA`, `CLEAR`, `DOTS` in `glass/build.py`).
 - **What moves**: doors, their handles and windows, hood and its rod, tailgate, fuel lid. The mirrors on the front doors are in [door-mirrors](../door-mirrors/CLAUDE.md). `blender/sweep.py -- body` opens each in 12 steps and finds what it cuts through. `node blender/cross.mjs --only body,doors --pose '{"front-door-turn": 25}'` does it with the insides.
 - **What sits on a door or lid hangs on it** (`hang` in `blender/hangs.py`, and a line in `joins.json`). The trunk's lamp and the plate lamps' sockets hung on the body, and the opening tailgate ran into them.
 - **The gas struts lean in by 46 mm** toward their upper ball, and have a joint for it, `tailgate-strut-lean`. A photo says 27 ± 30. They clear shell, side panel, and lamps all the way.
 - **The hood's inner sheet starts in the outer one's hem** (`hood_inside`), so its edge is 4 mm thick, as in photos. It has a shallow field for each washer nozzle, and a ledge on the cowl's rubber that keeps rain off the engine.
 - **The hood opens to 66 degrees**, on a rod of 591 mm: measured in photos of this car's bay.
-- **A door's edge clears its neighbor only when the hinge is 12 to 20 mm inside the skin.** Deeper in, the edge moves to the front before it moves in.
+- **A door's edge clears its neighbor only when the hinge is 12 to 20 mm inside the skin.** Deeper in, the edge moves to the front before it moves in. The rear door's is 13.5 inside and 42 mm behind the gap: 10 mm further to the front, and its lower corner went 1 to 3 mm into the front door. `sweep.py` names such a pair, but its length says nothing about how deep the cut is: look at a slice (`slice.mjs y=375 --pose …`).
 - **The doors' and the tailgate's skins fold back around the inner frame**, with slots at the bottom for the rain (`hem` of `panel`).
 
 ## Working on it without filling your context
@@ -106,7 +112,7 @@ No panel is drawn by eye. Run these after changing what they read, in this order
 - **`fit/spoiler.py` finds its edges in space**: 13 photos at once, four of the car with their known cameras, David's two of 2025 with the tailgate ajar, and seven of three loose ones with this car's number (76085-47911), whose cameras it finds along the way. `spoiler-seen.json` has what was read off. It takes two runs of a minute. **A flat part looks the same tipped either way**, so it tries five heights for each camera.
 - **`fit/spoiler_check.py` says how far the drawn one is from the car's four photos**: 5 mm in half of 180 places, under 17 in nine of ten. Across and up it's ± 5, along the car ± 15: the crash lab's side photo has it 15 to 30 mm further forward than the others.
 - **What was wrong until 2026-12-31**: it was 334 mm long in the middle and is 180. The roof ended 110 mm too early, and lay 20 to 30 mm too low there, with a dent beside the seam. A guess of the roof's end had been taken for measured, since all photos see that gap edge on. **The loose part's photos settled it.**
-- **The roof is three curves** (`roof` in `fit/form.py`): its seam, the windshield's edge, and its middle (`ROOF_MIDDLE`). The cabin's lining still hangs below the old skin, `S['roof-low']`.
+- **The roof is three curves** (`roof` in `fit/form.py`): its seam, the windshield's edge, and its middle (`ROOF_MIDDLE`). The cabin's lining hangs below it by `ceiling`, which goes down to 31 mm under the skin toward the tail.
 - **Guessed**: how thick it is, its boxes inside, and at which height on the tailgate it's held. **Missing**: its ribs, and the two feet that reach forward under the roof's corners.
 - The antenna's foot and this car's extra fin have their outlines off David's photo, and their places are good to 13 mm.
 

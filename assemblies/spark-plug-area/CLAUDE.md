@@ -27,9 +27,10 @@ Fitted together: 182 points in 12 photos, 6.2 px off on average at 1,600 px. Amo
 - **What nobody told the fit, and came out right**: the tray's front and rear end bolts mirror each other within 2 mm across the car (its two side bolts miss by 17), crank and rod are in line when the wipers are parked, and both bolt places of the linkage lie over brackets of the tray.
 - **Engine top**: ± 3 mm within itself. In the car it hangs on the scan's oil cap, so ± 15 along the car, and its lean is 13.7 ± 2 degrees: [engine.md](../../docs/measurements/engine.md), "The lean".
 - **Linkage**: bars ± 4 to 6 mm. The sweeps, 82 and 76 degrees, follow from them.
-- **Cowl plastic**: its long edges ± 5 to 10 mm.
+- **Cowl plastic**: its long edges ± 5 to 10 mm. The rear one lies right under the windshield's rubber (`glass` in `build.py`, from `shape.windshield_foot`), or one looks into the dashboard past it.
 - **Tray**: outline ± 15, floor ± 25. Without ribs. Both ends are shallow, over the strut towers: photos show it, and the struts' nuts leave no other room.
 - **Head cover**: a shell with a higher end over the chain, since both sprockets stand 23 mm above the rim. The breather's pipe is where the notch in the engine cover is.
+- **The arms bow 4 mm higher than in the photos' fit** to clear the rubber at the glass's lower edge all the way (`w` in `build.py`): check with `cross.mjs --pose '{"wiper-crank-turn": 90}'` and 180.
 - **How the arms sit on their teeth** follows from the glass: 3.6 degrees more for the right one than in the photo's fit, or its blade would lie below the glass's edge. The left blade's clip sits 35 mm off its middle for the same reason, and a photo of this car rather shows it on the other side.
 - **By eye**: motor, blades, corner covers, seal, clips, and felt mat.
 - **Doesn't add up yet**: the coil as measured ends 14 mm lower than the plug's hexagon can be, if its tip is to stay above the piston. The plug follows the chamber, so the coil's boot covers its hexagon.
