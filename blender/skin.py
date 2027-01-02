@@ -229,7 +229,7 @@ def moved(skin, loop, by, lift=0.0, round_=0):
     return loop + np.linalg.solve(g, r[..., None])[..., 0]
 
 
-def panel(geo, skin, mat, outline, holes=(), gap=3.6, edge=1.6, flange=11, grid=17, thick=0, lift=0.0, corner=3, step=9, mirror=False, back=None, bump=None, folds=2.5, hem=None):
+def panel(geo, skin, mat, outline, holes=(), gap=3.6, edge=1.6, flange=11, grid=17, thick=0, lift=0.0, corner=3, step=9, mirror=False, back=None, bump=None, folds=4.0, hem=None):
     """
     A pressed panel: the skin within `outline`, half a `gap` smaller, with its edge rolled in by the radius `edge` and folded in by
     `flange` mm, as the hem of a door. `thick` draws its back too, that far behind. `holes` have the same edge. `mirror`: also the other
@@ -266,7 +266,7 @@ def panel(geo, skin, mat, outline, holes=(), gap=3.6, edge=1.6, flange=11, grid=
 
     field = lattice(grid)
     if len(field) and folds:
-        # Three times as many where the skin turns by more than `folds` degrees within a triangle: at folds and bowls.
+        # Three times as many where the skin turns by more than `folds` degrees within a triangle: at folds and bowls. At 2.5 the body's file was a seventh bigger, and looked the same.
         tight = lattice(grid / 3)
 
         def way(uv):
