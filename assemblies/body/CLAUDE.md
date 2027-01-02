@@ -35,7 +35,17 @@ Outer panels, bumpers, grille, moldings, handles, spoiler, emblems, and blank pl
 - **No line pulls at the surface.** Until 2027 the source was slid and lifted onto 45 lines off photos, each off by 3 to 10 mm, and that folded it into waves of 10 to 40 cm. Now `Warp` moves the whole car by one cubic in space plus a few slow terms along it, and edges came out as good as before: 3.6 mm off in half of 1,100 places, 15 in nine of ten.
 - **A skin is one spline through the source's corners and normals** (`through`). The normals count most. Where the metal turns faster than the spline likes, it gets soft there, and only across the fold.
 - **`node blender/waves.mjs` measures it**: how many degrees a reflection runs back along a cut. `--rows` says where. `body.test.mjs` runs it. It misses what's narrow, such as a wrinkle beside the spoiler, so **also look at the zebra** (`stills.mjs body 'zebra, side'`), and at black paint beside a photo (`compare.mjs this-car-rear@1000,200,2600,1500`).
-- **Real folds**: shoulder line, fold above the sill, wheel arches' lips, the hood's V (`V_HIGH`), the walls around the plate, and the front bumper's hip and chin (`HIP`, `CHIN`). The last three stand as high as they look in photos: by eye.
+- **Real folds**: shoulder line, fold above the sill, rails, and wheel arches' lips come from the source. The hood's V (`V_HIGH`) and the bumpers' folds are low ridges put on a skin without them (`FOLDS` in `surface.py`, each with the photos that show it): the hip from the slot to the black panel, the fold down along the slot and running light, the valley under that light, the nose's brow and lip at the grille, and the tail's corner from lamp to reflector. Where they run is off photos, ± 10 mm. How hard they are is by eye.
+- **A ridge flattens what's beside it**, so it may only be as high as the skin there is round: above about a quarter of `wide`² times the curvature, its sides go hollow. **Two ridges that end in one place make a knot**: let one run out before the other.
+
+**Roof, rails, and windshield** stood at three wrong heights until 2027-01-02, and every check was green:
+
+- **The source has a glass roof.** Lowering only its panel by 17 mm left its rails 20 to 30 mm above a flat roof. Now the warp brings its middle to `ROOF_MIDDLE` and its rails to `SEAM`, and `lowered` takes the last 10 mm off the rails alone. The roof stands 15 to 24 mm over its seams.
+- **Six photos settled it by the sky's edge**, which no fitted line says anything about: a seam that's too high sticks out into the sky. Draw the seam and the roof's middle over photos when you touch them.
+- **The pillar's edge was read off bowed**, up to 24 mm too far out. The source's own edge lies on it in four photos (`pillar`).
+- **The glass is 9 to 10 mm below the pillars** (`STEP_IN`), 18 at the foot and 4 at the roof: in press-f34 and this car's front one sees that much of the far pillar over the glass. Its foot is 19 mm higher at 600 mm out than in the middle, and the engine bay's photos say 26 ± 10.
+- **Pins of the warp pull at everything**: with new ones at the roof the hood rose by 20 mm. `HOOD_MIDDLE` holds it. Compare old and new skins after each change.
+- **A fold askew to the knots gets ribs**, about 1 degree each, which black paint shows. `combed` smooths along the rails.
 
 What made dents, in case they come back:
 
@@ -46,7 +56,7 @@ What made dents, in case they come back:
 
 ## How the shape was found: `fit/`
 
-No panel is drawn by eye. Run these after changing what they read, in this order. Then **`assemblies/body/all.sh`** rebuilds and tests what's cut from the skins. After a change at the rear or the roof also cabin-trim, sensors, small-lamps, load-floor, and the wipers (`glass.mjs`, `blades.mjs`), whose places are numbers of their own:
+No panel is drawn by eye. Run these after changing what they read, in this order. Then **`assemblies/body/all.sh`** rebuilds and tests what's cut from the skins. After a change at the rear or the roof also cabin-trim, sensors, small-lamps, load-floor, and the wipers (`rear-wiper/glass.mjs`, `spark-plug-area/blades.mjs`, then both builds), whose places are numbers of their own:
 
 1. `uv run assemblies/body/fit/cameras.py`: where nine photos were taken from, by 44 points read off them (`points.json`). A point on the car's right counts as the left one's mirror picture, so two photos of different sides help each other. They miss by 1.3 to 2.1 px of 1,600, the crash lab's and the brochure's by 4 to 5.
 2. `uv run assemblies/body/fit/curves.py`: 45 lines in space (`curves.json` has what was read off, `lines.json` the result; `sure` and `guess` hold a line where photos are vague). It also reads this car's own photos, once `more.py` has placed them. **A line needs no point that's the same in two photos**, so gaps and glass edges can be read off anywhere along them.
@@ -83,7 +93,7 @@ No panel is drawn by eye. Run these after changing what they read, in this order
 - Length, width, and height are tested against the published ones, within 25 and 12 mm.
 - **Depth**: ± 10 to 15 mm on doors, fenders, and glass. ± 25 at the tail.
 - **The hood's rear edge**: ± 14 mm along the car, ± 4 at its corner. Its middle is a guess. The crisp fold in front of the wipers is a soft bend in ours.
-- **The windshield is the source's, tipped by 2.6 degrees** (`TIP`), since cowl and wipers are lower on our car. The pillars stand 20 to 50 mm above it, and the rubber climbs up to them: how high they really stand is open.
+- **The windshield is the source's, tipped by 2.6 degrees** (`TIP`), since cowl and wipers are lower on our car, with its sides raised toward the pillars. ± 10 mm.
 - **Read off photos of this car, ± 10 mm**: the slot and running light, the headlamp's fields.
 - **The spoiler** ([body_spoiler.py](body_spoiler.py)): its own section below.
 - **By eye**: grille bars, the letters' font. **Hinges are guesses** (doors ± 30 mm, hood ± 60), but for the tailgate's, which its struts settle.
@@ -96,7 +106,7 @@ No panel is drawn by eye. Run these after changing what they read, in this order
 - **`fit/spoiler.py` finds its edges in space**: 13 photos at once, four of the car with their known cameras, David's two of 2025 with the tailgate ajar, and seven of three loose ones with this car's number (76085-47911), whose cameras it finds along the way. `spoiler-seen.json` has what was read off. It takes two runs of a minute. **A flat part looks the same tipped either way**, so it tries five heights for each camera.
 - **`fit/spoiler_check.py` says how far the drawn one is from the car's four photos**: 5 mm in half of 180 places, under 17 in nine of ten. Across and up it's ± 5, along the car ± 15: the crash lab's side photo has it 15 to 30 mm further forward than the others.
 - **What was wrong until 2026-12-31**: it was 334 mm long in the middle and is 180. The roof ended 110 mm too early, and lay 20 to 30 mm too low there, with a dent beside the seam. A guess of the roof's end had been taken for measured, since all photos see that gap edge on. **The loose part's photos settled it.**
-- **The roof is three curves** (`roof` in `fit/form.py`): its seam, the windshield's edge, and its middle. The cabin's lining still hangs below the old skin, `S['roof-low']`.
+- **The roof is three curves** (`roof` in `fit/form.py`): its seam, the windshield's edge, and its middle (`ROOF_MIDDLE`). The cabin's lining still hangs below the old skin, `S['roof-low']`.
 - **Guessed**: how thick it is, its boxes inside, and at which height on the tailgate it's held. **Missing**: its ribs, and the two feet that reach forward under the roof's corners.
 - The antenna's foot and this car's extra fin have their outlines off David's photo, and their places are good to 13 mm.
 
