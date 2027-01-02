@@ -56,7 +56,7 @@ b_rear = lambda y: edge(REAR, 1, y, lambda p: -240 < p[2] and 350 < p[1])
 c_rear = lambda y: edge(REAR, 1, y, lambda p: p[2] < -900)
 sill_f = lambda z: edge(FRONT, 2, z, lambda p: p[1] < 372)
 sill_r = lambda z: edge(REAR, 2, z, lambda p: p[1] < 372)
-roof_y = lambda z, x=0: float(shape.S['roof-low'](np.array([[abs(x), z]], float))[0][0][1])
+roof_y = lambda z, x=0: shape.ceiling(x, z)
 
 
 def lining_edge(z):
@@ -92,7 +92,7 @@ def across(a, b, bulge):
 
 def pillar_row(z, bulge=26):
     """The windshield pillar's cover across, from the glass down to the door opening."""
-    return across(glass_edge(z) + [-14, -10, 0], top_f(z) + [-4, 0, 0], bulge)
+    return across(glass_edge(z) + [-20, -10, 0], top_f(z) + [-4, 0, 0], bulge)
 
 
 def lining_row(z):
@@ -626,9 +626,13 @@ def toward_line(loop, middle, points):
     return np.array(out)
 
 
+# The camera's cover and the mirror's foot were drawn 73 mm further to the front, and go along with the camera's window in the glass.
+BACK = 691 - shape.CAMERA_SPOT[1]
+
+
 def camera_cover():
     """The cover of the camera behind the windshield. Its left edge and its nose follow the black field on the glass, off two photos of this car."""
-    y = lambda z, x=0: float(shape.glass(np.array([[abs(x), z]], float))[0][0][1]) - 12.5
+    y = lambda z, x=0: float(shape.glass(np.array([[abs(x), z - BACK]], float))[0][0][1]) - 12.5
     geo = Geo()
     # Hollow and open to the glass: the camera (assemblies/sensors) and its bracket are inside.
     rows, inner = [], []
@@ -637,13 +641,13 @@ def camera_cover():
         u, d = w - 3, max(h - 3, 2)
         # The mirror's foot goes in above its rear end. The real one has a notch there.
         low = 30 * ease((672 - z) / 26)
-        inner.append([C(mid + x, yy, min(738, max(625, z))) for x, yy in ((-u, y(z, mid - u) - low), (u, y(z, mid + u) - low), (u * 0.95, y(z) - d * 0.7), (u * 0.7, y(z) - d), (-u * 0.7, y(z) - d), (-u * 0.95, y(z) - d * 0.7))])
-        rows.append([C(mid + x, yy, z) for x, yy in ((-w, y(z, mid - w) - low), (w, y(z, mid + w) - low), (w * 0.95, y(z) - h * 0.7), (w * 0.7, y(z) - h), (-w * 0.7, y(z) - h), (-w * 0.95, y(z) - h * 0.7))])
+        inner.append([C(mid + x, yy, min(738, max(625, z)) - BACK) for x, yy in ((-u, y(z, mid - u) - low), (u, y(z, mid + u) - low), (u * 0.95, y(z) - d * 0.7), (u * 0.7, y(z) - d), (-u * 0.7, y(z) - d), (-u * 0.95, y(z) - d * 0.7))])
+        rows.append([C(mid + x, yy, z - BACK) for x, yy in ((-w, y(z, mid - w) - low), (w, y(z, mid + w) - low), (w * 0.95, y(z) - h * 0.7), (w * 0.7, y(z) - h), (-w * 0.7, y(z) - h), (-w * 0.95, y(z) - h * 0.7))])
     loft(geo, GRAIN, rows)
     geo.put(more.within(loft(Geo(), BLACK, inner)), Matrix())
-    lathe(geo, GLOSS, [(9, -2), (9, 1), (7, 2.5), (0.1, 2.5)], more.facing(C(0, y(724) - 36, 727), C(0, 0.1, 1)), 24)
-    more.raised(geo, BLACK, more.facing(C(-20, y(650) - 70, 650), C(0, -1, -0.1)), '>PC<', 6)
-    node('windshield-camera', ROOT, C(0, y(660), 660), more.has(geo, 'molding'), out=[0, -0.05, -0.2])
+    lathe(geo, GLOSS, [(9, -2), (9, 1), (7, 2.5), (0.1, 2.5)], more.facing(C(0, y(724) - 36, 727 - BACK), C(0, 0.1, 1)), 24)
+    more.raised(geo, BLACK, more.facing(C(-20, y(650) - 70, 650 - BACK), C(0, -1, -0.1)), '>PC<', 6)
+    node('windshield-camera', ROOT, C(0, y(660), 660 - BACK), more.has(geo, 'molding'), out=[0, -0.05, -0.2])
 
 
 def mirror():
@@ -652,7 +656,7 @@ def mirror():
     Behind the glass the housing is a bowl with round edges, and in front a rounded frame that widens to a chin with the key and two lamps.
     """
     camera_cover()
-    middle = size((-10, 1345, 508), 'measured', 'the mirror’s middle, ± 13, 16, and 45: two fitted photos say 1342 up and 460 to the front, and the older reading 1350 and 486')
+    middle = size((-10, 1343, 462), 'measured', 'the mirror’s middle, ± 13, 16, and 45: two fitted photos say 1342 up and 460 to the front, and the older reading 1350 and 486')
     face = more.facing(C(*middle), C(0.16, -0.04, -1), C(-1, 0, 0))
     out, glass = half_round(MIRROR, 90), half_round(MIRROR_GLASS, 90)
     socket = np.array([0, 7.0])
@@ -686,9 +690,9 @@ def mirror():
     node('look-inner-mirror', 'inner-mirror', ball, more.has(geo, 'molding'))
 
     # The foot, flat on the glass.
-    spot_ = shape.glass(np.array([[5.0, 641.0]]))
+    spot_ = shape.glass(np.array([[5.0, 641.0 - BACK]]))
     n = C(*(spot_[1][0] * [0, 1, 1])).normalized()
-    top = C(-10, spot_[0][0][1] - 11, 641)
+    top = C(-10, spot_[0][0][1] - 11, 641 - BACK)
     here = more.facing(top, -n, C(-1, 0, 0))
     # The collar hangs at its rear end.
     rear = 1 if (here.to_3x3() @ Vector((0, 1, 0))).dot(C(0, 0, -1)) > 0 else -1

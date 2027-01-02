@@ -508,7 +508,7 @@ def belts():
 
     # The middle belt comes out of the roof. Its lower tongue goes into the black buckle first, and stays there; the upper one works as usual.
     z = -1180
-    under = lambda x: float(shape.S['roof-low'](np.array([[abs(x), z]]))[0][0][1]) - 52
+    under = lambda x: shape.ceiling(x, z) - 52
     reel('middle-belt-roof-reel', 'middle-row', (-430, under(430) - 2, z), (1, 0, 0), (0, 0, 1), tight=False)
     over = (-196, under(196) - 14, z)
     geo = Geo()

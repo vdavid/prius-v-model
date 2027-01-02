@@ -55,6 +55,37 @@ def level(line, z):
     return np.array([u, np.interp(u, line[:, 0], line[:, 1])])
 
 
+def rides(skin, spot, was):
+    """
+    For what was drawn on an older skin, and hangs on this one: the matrix that takes it along, in the car's [left, up, front]. `spot`: where on the skin now, as
+    (u, v). `was`: the place and the normal of the skin where it was drawn. So a group keeps its numbers, and follows when the body is fitted again.
+    """
+    from mathutils import Matrix, Vector
+
+    (u, v), side = spot, -1 if skin is not ring and spot[0] < 0 else 1
+    place, normal, *_ = skin(np.array([[abs(u) if skin is not ring else u, v]], float))
+    place, normal = Vector(place[0] * [side, 1, 1]), Vector(normal[0] * [side, 1, 1])
+    old, way = Vector(was[0]), Vector(was[1])
+    return Matrix.Translation(place) @ way.rotation_difference(normal).to_matrix().to_4x4() @ Matrix.Translation(-old)
+
+
+def ceiling(x, z):
+    """How high the headlining's roof is: the outer skin, and toward the tail up to 31 mm below it, since there the lining goes down and the roof doesn't."""
+    drop = np.interp(-z, [1100, 1300, 1500, 1800], [0, 5, 13, 31]) * (1 - min(1, abs(x) / 515) ** 6)
+    return float(roof(np.array([[abs(x), z]], float))[0][0][1] - drop)
+
+
+def under_glass():
+    """
+    What hangs in the middle of the windshield goes along with the clear window in its print, in front of the camera: mirror, camera, and cover. They were drawn for a
+    glass that stood 15 mm higher there and ended 119 mm further to the front.
+    """
+    return rides(glass, CAMERA_SPOT, ((-10, 1383.5, 691), (-0.0206, 0.8717, 0.4896)))
+
+
+CAMERA_SPOT = (-10, 618)
+
+
 def pixels(photo, skin, points, start, corner=(0, 0), scale=1.0, side=1):
     """Where things in a photo lie on a skin: the photo's pixels, through its fitted camera."""
     one = CAMERAS[photo]

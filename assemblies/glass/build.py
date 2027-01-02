@@ -29,13 +29,13 @@ MEANT = [('rear-window', 'rear-wiper-grommet'), ('rear-window', 'rear-window-glu
 
 with open(os.path.join(FOLDER, 'rear-print.json')) as file:
     PRINT = json.load(file)
-CAMERA = size({'field': [[-121, 548], [-121, 660], [-115, 682], [-101, 688], [-76, 696], [-60, 716], [-24, 728], [33, 726], [40, 712], [31, 660], [31, 548]], 'window': [[-28, 668], [-4, 668], [16, 714], [-46, 714]]}, 'measured', 'the windshield’s black field around the camera, and the clear window in it: ± 15, where the rays of two photos of this car meet. How far up it goes isn’t seen')
+CAMERA = size({'field': [[-119, 478], [-119, 605], [-113, 628], [-98, 630], [-72, 633], [-56, 655], [-19, 665], [40, 663], [47, 646], [39, 578], [38, 478]], 'window': [[-25, 588], [3, 586], [22, 646], [-41, 650]]}, 'measured', 'the windshield’s black field around the camera, and the clear window in it: ± 15, where the rays of two photos of this car meet. How far up it goes isn’t seen')
 
 
 # The windshield's clear part, left half, from the camera's field at the top around both corners to the middle below.
-CLEAR = size([[50, 612], [90, 592], [142, 573], [189, 558], [224, 548], [305, 529], [374, 515], [428, 506], [470, 504], [510, 506], [550, 513], [574, 525], [588, 543], [598, 573], [611, 640], [626, 723], [640, 813], [649, 907], [656, 1012], [657, 1070], [656, 1106], [649, 1137], [634, 1154], [605, 1160], [560, 1168], [400, 1204], [200, 1229], [0, 1238]], 'measured', 'the inner edge of the windshield’s black print: body/press-front.jpg through its fitted camera, ± 6 at the sides and corners, ± 25 below, where hood and wipers are in the way. A photo from inside agrees within 5')
+CLEAR = size([[50, 501], [92, 499], [144, 500], [191, 501], [226, 503], [306, 506], [375, 506], [428, 506], [470, 510], [509, 516], [549, 528], [572, 542], [586, 562], [596, 595], [608, 672], [622, 763], [635, 859], [644, 951], [652, 1043], [654, 1090], [652, 1116], [646, 1135], [631, 1155], [601, 1172], [555, 1185], [396, 1220], [200, 1245], [0, 1255]], 'measured', 'the inner edge of the windshield’s black print: body/press-front.jpg through its fitted camera, ± 6 at the sides and corners, ± 25 below, where hood and wipers are in the way. A photo from inside agrees within 5')
 # Beside the camera's field, below the band: fine dots against glare, seen from inside in two cars, this one among them.
-DOTS = size([[46, 606], [90, 586], [142, 567], [189, 552], [222, 545], [216, 558], [204, 570], [186, 578], [150, 596], [95, 618], [46, 634]], 'measured', 'the field of dots beside the inner mirror: one fitted photo, ± 15')
+DOTS = size([[46, 497], [90, 496], [142, 496], [189, 497], [222, 499], [216, 516], [204, 526], [186, 534], [150, 543], [95, 551], [46, 555]], 'measured', 'the field of dots beside the inner mirror: one fitted photo, ± 15')
 # The small window before the door: its black print leaves a triangle with round corners.
 TIP_CLEAR = size([[1957, 1161], [1965, 1151], [1963, 1129], [1961, 1103], [1957, 1077], [1948, 1054], [1930, 1040], [1900, 1036], [1850, 1032], [1800, 1027], [1787, 1030], [1786, 1040], [1795, 1057], [1812, 1078], [1849, 1104], [1907, 1138], [1942, 1159]], 'measured', 'the clear part of the small front window: body/wm-2016 through its fitted camera, ± 6')
 
@@ -173,8 +173,8 @@ def build():
     # Its black print, on the inside: a band all around, and a field around the camera with a clear window for it, off two photos of this car.
     side_ = np.array(CLEAR, float)
     field = np.array(CAMERA['field'], float)
-    field[0, 1], field[-1, 1] = 580, 622
-    clear = np.vstack([side_, side_[::-1][1:-5] * [-1, 1], [[-142, 573]], field])
+    field[0, 1], field[-1, 1] = 510, 514
+    clear = np.vstack([side_, side_[::-1][1:-5] * [-1, 1], [[-142, 500]], field])
     line = even(rounded(windshield(), 30, axis=0.0), 14)
     line[[0, -1], 0] = 0
     panel(geo, Both(glass), 'plastic-black', np.vstack([line, line[::-1][1:-1] * [-1, 1]]), holes=[clear, CAMERA['window']], gap=8, edge=0.3, flange=0.2, lift=-6.2, grid=30, corner=6)

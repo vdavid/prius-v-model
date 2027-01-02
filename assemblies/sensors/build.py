@@ -15,9 +15,11 @@ from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
+sys.path.insert(0, os.path.join(HERE, '../body'))
 import bay  # noqa: E402
 import details as D  # noqa: E402
 import electrics as E  # noqa: E402
+import shape  # noqa: E402
 from bay import part, toward  # noqa: E402
 from electrics import facing, shifted  # noqa: E402
 from hangs import hang  # noqa: E402
@@ -415,16 +417,17 @@ MEANT = [('front-camera', 'front-camera'), ('meter-', 'meter-'), ('radar$', 'rad
 def build():
     begin((0, 0, 0))
     root = 'sensors'
+    glass = shape.under_glass()
     node(root)
     on = hang('sensors', root, ['tailgate', 'front-door'], hands=('left',))
     with bay.in_car():
         part('radar', root, (0, 702, 2140), radar(), out=[0, 0, 0.12])
         part('radar-bracket', root, (0, 690, 2110), radar_bracket(), out=[0, 0, 0.06])
         part('rear-camera', on['tailgate'], (98, 978, -2157), rear_camera(), out=[0, -0.02, -0.1])
-        part('front-camera', root, (0, 1378, 662), front_camera(), out=[0, -0.1, -0.05])
-        part('front-camera-latch', root, (0, 1370, 656), camera_latch(), out=[0, -0.14, -0.07])
-        part('front-camera-heater', root, (0, 1387, 667), camera_heater(), out=[0, -0.04, -0.02])
-        part('front-camera-lid', root, (-21, 1346, 640), camera_lid(), out=[0, -0.06, -0.03])
+        part('front-camera', root, (0, 1378, 662), front_camera(), under=glass, out=[0, -0.1, -0.05])
+        part('front-camera-latch', root, (0, 1370, 656), camera_latch(), under=glass, out=[0, -0.14, -0.07])
+        part('front-camera-heater', root, (0, 1387, 667), camera_heater(), under=glass, out=[0, -0.04, -0.02])
+        part('front-camera-lid', root, (-21, 1346, 640), camera_lid(), under=glass, out=[0, -0.06, -0.03])
         twice('crash-sensor-front', root, (482, 559, 1994), crash_front(), out=[0.03, 0, 0.08])
         twice('crash-sensor-pillar', root, (745, 545, -147), crash_side((736, 545, -147), 'left'), out=[-0.08, 0, 0])
         twice('crash-sensor-rear', root, (685, 718, -999), crash_side((676, 718, -999), 'left'), out=[-0.08, 0, 0])

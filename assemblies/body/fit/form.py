@@ -510,8 +510,5 @@ if __name__ == '__main__':
     car = whole()
     skins = {'ring': ring(car), 'hood': hood(car), 'glass': glass(car), 'gate': gate(car), 'mask': sf.mask()}
     skins['roof'] = roof(skins['ring'], skins['glass'])
-    # The cabin's lining was fitted below the roof as it was before 2027, and hangs there still.
-    low = {k: v for k, v in np.load(sf.HERE / 'skins.npz').items() if k.startswith('roof-low')}
     sf.write(skins, sf.HERE / 'laid.json', sf.HERE / 'skins.npz', pillar(car))
-    np.savez_compressed(sf.HERE / 'skins.npz', **np.load(sf.HERE / 'skins.npz'), **low)
     np.savez_compressed(sf.HERE / 'pieces.npz', **carried(car, skins))

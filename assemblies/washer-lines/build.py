@@ -15,8 +15,10 @@ from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
+sys.path.insert(0, os.path.join(HERE, '../body'))
 import bay  # noqa: E402
 import details as D  # noqa: E402
+import shape  # noqa: E402
 from bay import hose, part, pillow, rod, toward  # noqa: E402
 from kit import Geo, begin, carve, fillet, finish, flex, lathe, loft, node, rect, revolve, size, slab, spline  # noqa: E402
 
@@ -222,6 +224,8 @@ SENSOR = size(((-95, 1393.6, 640), (0.145, -0.901, -0.408)), 'guessed', "the rai
 def rain_sensor():
     g, tape, cover = Geo(), Geo(), Geo()
     at, way = SENSOR
+    on_glass = shape.rides(shape.glass, (at[0], at[2] - 65), ((-95, 1399.6, 640), (-0.1468, 0.905, 0.3994)))
+    at, way = on_glass @ V(at), on_glass.to_3x3() @ V(way)
     here = toward(V(at), way, (1, 0, 0))
     slab(tape, 'glass-clear', rect(-15, 15, -11, 11, 5, 4), 1, here, (), 0.2)
     D.body(g, 'plastic-black', here @ Matrix.Translation((0, 0, 1.2)), rect(-17, 17, -14, 14, 6, 4), 0, 11, 2, 0.6, 2)

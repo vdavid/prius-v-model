@@ -4420,7 +4420,7 @@
               "joint": "turn",
               "node": "middle-belt-left-reel-spool",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": 0, "max": 1160, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 486 mm"}
+              "limits": {"min": 0, "max": 1223.6, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 513 mm"}
             },
             {
               "id": "middle-belt-left-reel-pawl-turn",
@@ -4441,7 +4441,7 @@
               "joint": "turn",
               "node": "middle-belt-right-reel-spool",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": 0, "max": 1160, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 486 mm"}
+              "limits": {"min": 0, "max": 1223.6, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 513 mm"}
             },
             {
               "id": "middle-belt-right-reel-pawl-turn",
@@ -4504,7 +4504,7 @@
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
               "limits": {
                 "min": 0,
-                "max": 533.05,
+                "max": 546.94,
                 "unit": "mm",
                 "source": "reasoning",
                 "basis": "estimated",
@@ -4523,7 +4523,7 @@
               "joint": "turn",
               "node": "middle-belt-left-tongue",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": 0, "max": 32.87, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
+              "limits": {"min": 0, "max": 32.97, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
             },
             {
               "id": "middle-belt-left-chest-turn",
@@ -4588,7 +4588,7 @@
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
               "limits": {
                 "min": 0,
-                "max": 533.05,
+                "max": 546.94,
                 "unit": "mm",
                 "source": "reasoning",
                 "basis": "estimated",
@@ -4607,7 +4607,7 @@
               "joint": "turn",
               "node": "middle-belt-right-tongue",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": 0, "max": 32.87, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
+              "limits": {"min": 0, "max": 32.97, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The tongue turns to point into its buckle"}
             },
             {
               "id": "middle-belt-right-chest-turn",
@@ -4696,7 +4696,7 @@
               "joint": "turn",
               "node": "middle-belt-roof-reel-spool",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": 0, "max": 4179.8, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 1751 mm"}
+              "limits": {"min": 0, "max": 4149.6, "unit": "deg", "source": "reasoning", "basis": "estimated", "why": "The reel gives out 1738 mm"}
             },
             {
               "id": "middle-belt-roof-reel-pawl-turn",
@@ -4747,7 +4747,7 @@
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
               "limits": {
                 "min": 0,
-                "max": 912.33,
+                "max": 905.83,
                 "unit": "mm",
                 "source": "reasoning",
                 "basis": "estimated",
@@ -4794,7 +4794,7 @@
               "joint": "slide",
               "node": "middle-belt-center-hook",
               "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "By how it is built"},
-              "limits": {"min": 0, "max": 965.24, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The lower tongue goes into its own buckle first"}
+              "limits": {"min": 0, "max": 959.09, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "The lower tongue goes into its own buckle first"}
             },
             {
               "id": "middle-belt-center-ride-slide-slide",
@@ -5925,7 +5925,13 @@
           "nodes": ["inner-mirror-foot"],
           "place": {"basis": "photo", "why": "Two fitted photos have it 5 mm beside the car’s middle, ± 15, and right below the glass"},
           "accuracy": "rough",
-          "look": {"grade": "plain", "by": "builder", "photo": "by-number/87810-0WW30/a-2.jpg", "triangles": 2252, "why": "Casting, tab with its plug, collar, and tube are there. The casting’s hollows and ribs are simpler"},
+          "look": {
+            "grade": "plain",
+            "by": "builder",
+            "photo": "by-number/87810-0WW30/a-2.jpg",
+            "triangles": 2252,
+            "why": "Casting, tab with its plug, collar, and tube are there. The casting’s hollows and ribs are simpler"
+          },
           "missing": ["Its sizes: read off one photo of the loose part, scaled by the mirror’s width"]
         },
         {
@@ -5939,7 +5945,13 @@
           "catalog_groups": ["87810"],
           "sizes": {
             "width": {"value": 276, "unit": "mm", "source": "cabin-photos", "basis": "fitted", "why": "Two photos agree within 3 mm. ± 8 for their scale"},
-            "height": {"value": 88, "unit": "mm", "source": "cabin-photos", "basis": "fitted", "why": "With the chin, and 80 without. Off a photo that looks straight at it, scaled by the width"},
+            "height": {
+              "value": 88,
+              "unit": "mm",
+              "source": "cabin-photos",
+              "basis": "fitted",
+              "why": "With the chin, and 80 without. Off a photo that looks straight at it, scaled by the width"
+            },
             "glass": {"value": 260, "unit": "mm", "source": "cabin-photos", "basis": "fitted", "why": "Its glass is that wide and 62 mm high, by the same photo"},
             "depth": {"value": 33, "unit": "mm", "source": "reasoning", "basis": "estimated", "why": "Between 25 and 40, by the catalog’s drawing. No photo shows it from the side"}
           },
@@ -5976,7 +5988,9 @@
           "place": {"basis": "unknown"},
           "accuracy": "rough",
           "part_number": {"value": "86466-47040", "source": "catalog"},
-          "missing": ["Its shape: the black field on the glass and a photo of this car give how wide it is, ± 25. The real one has a notch for the mirror’s foot and a second small cover, 86466-47050"],
+          "missing": [
+            "Its shape: the black field on the glass and a photo of this car give how wide it is, ± 25. The real one has a notch for the mirror’s foot and a second small cover, 86466-47050"
+          ],
           "catalog_groups": ["86466D"]
         },
         {
