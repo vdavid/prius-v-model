@@ -150,12 +150,12 @@ def crash_box(b, beam):
         dent = 3.6 * max(0, math.sin(s * math.pi * 7)) if 0.08 < s < 0.94 else 0
         rows.append([V((x, y, z)) for x, y in rect(x0 + dent, x1 - dent, y0 + dent * 0.5, y1 - dent * 0.5, 9, 3)])
     inner = [[V((491 + (p.x - 491) * 0.955, 455 + (p.y - 455) * 0.955, p.z)) for p in row] for row in rows]
-    loft(geo, STEEL, [*rows, *inner[::-1], rows[0]], (False, False))
-    slab(geo, STEEL, rect(434, 548, 404, 506, 8, 3), 3, Matrix.Translation((0, 0, 2003)), (), 0.5)
+    loft(geo, 'paint-black', [*rows, *inner[::-1], rows[0]], (False, False))
+    slab(geo, 'paint-black', rect(434, 548, 404, 506, 8, 3), 3, Matrix.Translation((0, 0, 2003)), (), 0.5)
     for x, y in ((441, 413), (541, 413), (441, 497), (541, 497)):
         D.bolt(geo, V((x, y, 2006)), V((0, 0, 1)), 8)
     for z in (a + 14, a + 40):
-        D.spot_welds(geo, [V((x0 - 0.2, 455, z))], V((-1, 0, 0)), 1.6, STEEL)
+        D.spot_welds(geo, [V((x0 - 0.2, 455, z))], V((-1, 0, 0)), 1.6, 'paint-black')
     b.put('front-beam-foot', D.has(geo, 'pressing', 'beads', 'holes', 'bolt'), (491, 455, 2005), out=(0, 0, 0.2))
 
 

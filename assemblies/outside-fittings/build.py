@@ -234,7 +234,7 @@ def front_bumper():
     line = lambda x: np.array([np.interp(x, *top[np.argsort(top[:, 0])].T[[0, k]]) for k in (0, 1, 2)])
     many('front-bumper-rivet', rivet, both([(line(x) + [0, -9, -13], (0, 1, 0.25)) for x in (120, 300, 480)]))
     low = lambda x, y: mask(np.array([[x, y]], float))[0][0]
-    many('front-bumper-side-clip', snap, both([(low(x, 556) - [0, 0, 16], (0, 0, 1)) for x in (110, 235)]))
+    many('front-bumper-side-clip', lambda at, way: snap(at, way, BLACK), both([(low(x, 556) - [0, 0, 18], (0, 0, 1)) for x in (110, 235)]))
     foot = L['mask-foot'][np.argsort(L['mask-foot'][:, 0])]
     edge = lambda x: np.array([np.interp(x, foot[:, 0], foot[:, k]) for k in (0, 1, 2)])
     # The tray: beads run along the car, so that it pushes a leg up, and doesn't bend.

@@ -265,10 +265,34 @@ def valance_form(uv):
     return lip + high * (groove + slot) - out * soft(down / np.maximum(top - low, 10))
 
 
+def spread(line, n):
+    """The same line with `n` places at even steps."""
+    s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))])
+    return np.stack([np.interp(np.linspace(0, s[-1], n), s, one) for one in line.T], 1)
+
+
+def _shelf_edge(n=56, m=40):
+    """
+    Where the rear bumper's face turns in to the tailgate, on the skin: (u, v) from the tail lamp's foot down beside the tailgate, round the corner, and along the
+    shelf to the car's middle. In press-r34 and this car's own photos that's one crease that runs out at the lamp. And the tailgate's edge beside each of its places.
+    """
+    side_, shelf_ = np.array([ring.onto([p])[0] for p in L['tailgate-side']]), on('ledge')
+    side_, shelf_ = side_[side_[:, 1] > 683], shelf_[shelf_[:, 1] < 629]
+    a, b = side_[-1], shelf_[0]
+    # Both ends' ways meet in the corner. A parabola rounds it.
+    way_a, way_b = a - side_[-5], shelf_[3] - b
+    t = np.linalg.solve(np.stack([way_a, -way_b], 1), b - a)[0]
+    corner, s = a + t * way_a, np.linspace(0, 1, 15)[1:-1, None]
+    bend = (1 - s) ** 2 * a + 2 * s * (1 - s) * corner + s**2 * b
+    upper, lower = sk.join(side_, bend[:7]), sk.join(bend[6:], shelf_)
+    return np.vstack([spread(upper, n), spread(lower, m)[1:]]), np.vstack([spread(L['tailgate-side'], n), spread(L['tailgate-bottom'], m)[1:]])
+
+
+SHELF_EDGE, SHELF_FOOT = _shelf_edge()
+
+
 def rear_bumper():
-    foot = on('taillamp-bottom')[-1]
-    inner = np.array([ring.onto([p])[0] for p in L['tailgate-side']])
-    return sk.join(on('quarter-bumper'), on('arch-rear-a'), on('valance')[1:], on('ledge', back=True), inner[::-1][1:], [foot], on('taillamp-bottom', back=True))
+    return sk.join(on('quarter-bumper'), on('arch-rear-a'), on('valance')[1:], SHELF_EDGE[::-1], on('taillamp-bottom', back=True))
 
 
 def hood_line():

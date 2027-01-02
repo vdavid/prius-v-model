@@ -266,6 +266,13 @@ def prop():
     node('look-hood-prop-rod', 'hood-prop-rod', at_, mesh=mesh_of('hood-prop-rod', geo, at_, aimed['hood-prop-rod']))
 
 
+def smooth_line(line, wide=7):
+    """A line's places, each the mean of its neighbors, for a way that doesn't jump."""
+    more = np.vstack([np.repeat(line[:1], wide, 0), line, np.repeat(line[-1:], wide, 0)])
+    w = np.hanning(2 * wide + 3)[1:-1]
+    return np.stack([np.convolve(c, w / w.sum(), 'valid') for c in more.T], 1)
+
+
 def shelf(geo, rows):
     """A painted surface over rows of places [left, up, front], each from the car's left to its middle or back, and the same on the right."""
     rows = [row if abs(row[0, 0]) > abs(row[-1, 0]) else row[::-1] for row in rows]
@@ -290,16 +297,21 @@ def bumpers():
     a, b = on('reflector-outer')[[0, -1]]
     pocket = sk.dent(ring, (a + b) / 2 + [29, 0], (44, abs(a[1] - b[1]) / 2 + 18), 9, soft=0.27)
     panel(geo, ring, PAINT, rear_bumper(), gap=GAP, mirror=END, grid=11, flange=30, bump=pocket)
-    # Its shelf, in under the tailgate.
+    # Its shelf, in under the tailgate, and the wall that it runs up into beside the tailgate, to where it ends at the lamp.
     # It rolls over the edge without a gap: one molded piece.
-    line = even(on('ledge'), 12)
-    face, edge, foot = ring(line - [0, 4], 0.25)[0], ring(line)[0], L['tailgate-bottom']
-    xs = np.linspace(0, 1, 40)
-    along_ = lambda line: np.stack([np.interp(xs, np.linspace(0, 1, len(line)), line[:, k]) for k in range(3)], 1)
-    rows = [along_(face), along_(edge) + [0, -0.5, 1], along_(edge) + [0, 2, 3.5], along_(edge) + [0, 4.5, 9], along_(foot) + [0, -14, 6], along_(foot) + [0, -10, 60]]
-    # Below the tailgate's edge by the usual gap, also at its corner, where rain has to get out.
+    line, foot = SHELF_EDGE, SHELF_FOOT
+    edge = ring(line)[0]
+    way = np.gradient(smooth_line(edge), axis=0)[:, :2]
+    way = np.stack([way[:, 1], -way[:, 0]], 1) / np.linalg.norm(way, axis=1)[:, None]  # toward the tailgate, across and up
+    off = lambda places, by, back: places + np.hstack([way * np.asarray(by, float).reshape(-1, 1), np.full((len(places), 1), float(back))])
+    # Below the tailgate's edge by 16, where rain has to get out. Beside it by the usual gap.
+    gap = np.interp(way[:, 1], [0.5, 0.95], [GAP + 1, 14])
+    room = np.linalg.norm((foot - edge)[:, :2], axis=1).clip(1) / 20
+    lean = np.minimum(room, 1)
+    rows = [ring(line - way * 4, 0.25)[0], off(edge, -0.5, 1), off(edge, 2 * lean, 3.5), off(edge, 4.5 * lean, 9), off(foot, -gap, 6), off(foot, -np.minimum(gap, 10), 40)]
     for row in rows[1:4]:
-        row[:, 1] = np.minimum(row[:, 1], along_(foot)[:, 1] - 16)
+        flat = way[:, 1] > 0.95
+        row[flat, 1] = np.minimum(row[flat, 1], foot[flat, 1] - 16)
     shelf(geo, rows)
     node('rear-bumper', 'body', car([0, 500, -2250]), geo)
     geo = Geo()
@@ -320,34 +332,35 @@ def bumpers():
 
 
 def grille_hole():
-    line = sk.moved(ring, sk.even(sk.rounded(grille(), 6, axis=0.0), 8, True), 9)
-    line = line[line[:, 0] > 9]
+    line = sk.moved(ring, sk.even(sk.rounded(grille(), 6, axis=0.0), 8, True), 4)
+    line = line[line[:, 0] > 4]
     k = int(np.argmax(np.linalg.norm(np.roll(line, -1, 0) - line, axis=1)))
     return np.roll(line, -k - 1, 0)
 
 
+# Off press-front.jpg, whose plate and headlamps give its scale, ± 5 mm: how far from the middle the grille's thin uprights stand, and where the lower one's blanks begin.
+UPRIGHTS = (0, 123, 246, 362)
+BLANK = 369
+
+
 def grille_insert():
-    """Three bars in a dark frame, 35 mm in."""
+    """One bar along the middle of a dark frame, with thin uprights. It's open: behind it one sees the bay, which is dark."""
     geo = Geo()
-    up, low = on('grille-upper'), on('grille-lower')
-    # A frame around the opening. Behind it is the radiator, so air has to get through.
-    panel(geo, ring, GLOSS, grille(), holes=[grille_hole()], gap=-6, mirror=True, lift=-46, flange=1)
-    ends = lambda t: np.array([[u, (1 - t) * np.interp(u, up[::-1, 0] if up[0, 0] > up[-1, 0] else up[:, 0], up[::-1, 1] if up[0, 0] > up[-1, 0] else up[:, 1]) + t * np.interp(u, LOW[:, 0], LOW[:, 1])] for u in np.linspace(0, up[0][0] - 8, 40)])
-    LOW = low[np.argsort(low[:, 0])]
-    LOW = LOW[LOW[:, 1] <= up[0][1]]
-    for t in (0.5,):
-        for flip in (1, -1):
-            line = ends(t)
-            p, n, a, b = ring(line)
-            rows = []
-            for i in range(len(p)):
-                rows.append([car((p[i] + n[i] * h + b[i] / np.linalg.norm(b[i]) * s) * [flip, 1, 1]) for h, s in ((-10, 0), (-13, 4), (-44, 6), (-44, -6), (-13, -4))])
-            loft(geo, GLOSS, rows)
-    for x in (125, 262):
-        for flip in (1, -1):
-            line = np.array([[x, 560], [x, 720]])
-            p, n, a, b = ring(sk.even(line, 20))
-            loft(geo, GLOSS, [[car((q + m * h + np.array([1, 0, 0]) * s) * [flip, 1, 1]) for h, s in ((-24, -1.5), (-24, 1.5), (-44, 1.5), (-44, -1.5))] for q, m in zip(p, n)][1:-1])
+    up, low = (line[np.argsort(line[:, 0])] for line in (on('grille-upper'), on('grille-lower')[:-1]))
+    # The frame lines the opening, from just inside the paint's edge to 46 mm behind it. Air has to get through to the radiator.
+    panel(geo, ring, GLOSS, grille(), holes=[grille_hole()], gap=4, mirror=True, lift=-9, flange=35)
+    tip = up[-1][0]
+    # Beyond the upper edge's end the opening's side runs down to the lower one.
+    top = lambda u: np.interp(u, *up.T)
+    foot = lambda u: np.interp(u, *low[low[:, 1] < up[-1][1] - 2].T)
+    line = np.array([[u, (top(u) + foot(u)) / 2] for u in np.linspace(0, tip + 4, 44)])
+    p, n, a, b = ring(line)
+    for flip in (1, -1):
+        loft(geo, GLOSS, [[car((q + m * h + up_ / np.linalg.norm(up_) * s_) * [flip, 1, 1]) for h, s_ in ((-12, 0), (-14, 2.5), (-44, 4), (-44, -4), (-14, -2.5))] for q, m, up_ in zip(p, n, b)])
+    for x in UPRIGHTS:
+        for flip in (1, -1) if x else (1,):
+            line = np.linspace([x, foot(x) + 3], [x, top(x) - 3], 6)
+            loft(geo, GLOSS, [[car((q + m * h + np.array([1, 0, 0]) * s_) * [flip, 1, 1]) for h, s_ in ((-20, -0.9), (-20, 0.9), (-43, 1.4), (-43, -1.4))] for q, m in zip(*ring(line)[:2])])
     node('grille', 'body', car([0, 680, 2210]), geo)
 
 
@@ -375,6 +388,13 @@ def lower_panel():
             line = np.array([[x, y + (4 if y > 350 else 0) * (x / 470) ** 2] for x in np.linspace(0, 484 if y > 320 else 470, 30)])
             p, n, a, b = mask(line)
             loft(geo, BLACK, [[car((q + [0, s, -d]) * [flip, 1, 1]) for d, s in ((6, 0), (9, 5), (58, 7), (58, -7), (9, -5))] for q in p])
+    # Toward the fog lamps it's closed between the bars: ribbed blanks.
+    panel(geo, mask, BLACK, np.array([[BLANK, 405], [470, 403], [498, 376], [488, 302], [444, 275], [BLANK, 268]], float), lift=-30, gap=0, flange=12, grid=40, step=30)
+    for y in np.arange(284, 402, 6.5):
+        for flip in (1, -1):
+            line = np.linspace([BLANK + 3, y], [np.interp(y, [275, 302, 376, 403], [440, 480, 490, 466]), y], 5)
+            p, n, a, b = mask(line)
+            loft(geo, BLACK, [[car((q + [0, t, -d]) * [flip, 1, 1]) for d, t in ((27, -0.6), (27, 0.6), (31, 1.5), (31, -1.5))] for q in p])
     node('front-lower-grille', 'body', car([0, 340, 2280]), geo)
 
 

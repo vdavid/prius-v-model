@@ -22,7 +22,7 @@ from bay import clamps, neck, part, rod, toward, vessel  # noqa: E402
 from kit import Geo, begin, box, cast, circle, fillet, finish, lathe, node, rect, revolve, size, slab  # noqa: E402
 
 V = Vector
-ALU, CAST, RUB, BLACK, STEEL = 'aluminum-machined', 'aluminum-cast', 'rubber', 'plastic-black', 'steel-galvanized'
+ALU, CAST, RUB, BLACK, STEEL, FINS = 'aluminum-machined', 'aluminum-cast', 'rubber', 'plastic-black', 'steel-galvanized', 'aluminum-fins'
 P = lambda *points: [V(p) for p in points]
 
 # ---------------------------------------------------------------- Sizes
@@ -237,12 +237,12 @@ def condenser():
     for k in range(n):
         at = y - h + step * (k + 0.5)
         # A tube is a flat hollow bar.
-        slab(g, ALU, rect(-d + 1, d - 1, -0.95, 0.95, 0.9, 2), 2 * w + 6, toward((x - w - 3, at, z), (1, 0, 0), (0, 0, 1)), [rect(-d + 2, d - 2, -0.55, 0.55)], 0.05)
+        slab(g, FINS, rect(-d + 1, d - 1, -0.95, 0.95, 0.9, 2), 2 * w + 6, toward((x - w - 3, at, z), (1, 0, 0), (0, 0, 1)), [rect(-d + 2, d - 2, -0.55, 0.55)], 0.05)
     folds = 210
     for k in range(n - 1):
         low, high = y - h + step * (k + 0.5) + 0.95, y - h + step * (k + 1.5) - 0.95
         verts = [V((x - w + 2 * w * i / folds, high if i % 2 else low, c)) for i in range(folds + 1) for c in (z - d + 1.4, z + d - 1.4)]
-        g.add(verts, [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(folds)], 'steel-galvanized', sharp=10)
+        g.add(verts, [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(folds)], FINS, sharp=10)
     for s in (h, -h):
         box(g, ALU, -w - 4, w + 4, y + s - 1, y + s + 1, z - d, z + d, 0.4)
         for e in (-1, 1):

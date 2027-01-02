@@ -55,6 +55,11 @@
 			"light": { "roughness": 0.36 },
 			"sure": { "color": "published", "surface": "guessed" }, "source": "pb: aluminum"
 		},
+		"aluminum-fins": {
+			"for": "a radiator's or condenser's core seen from the front: tubes and folded fins. Light gets in between them and hardly comes back",
+			"color": [0.06, 0.062, 0.064], "metalness": 0.5, "roughness": 0.7, "twoSided": true,
+			"sure": { "color": "photos", "surface": "guessed" }, "source": "behind the grilles of press-front.jpg and of this car one sees only black. Ours are flat folds without louvers, so they shone"
+		},
 		"chrome": {
 			"for": "chrome plating: badges, door handles, damper rods",
 			"color": [0.654, 0.685, 0.701], "metalness": 1, "roughness": 0.04,

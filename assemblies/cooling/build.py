@@ -29,7 +29,7 @@ INV, PORT = _inverter.INV, _inverter.PORT
 with open(os.path.join(HERE, '../transaxle/layout.json'), encoding='utf8') as _file:
     TRANSAXLE = json.load(_file)['coolant']
 
-BLACK, RUB, ALU = 'plastic-black', 'rubber', 'aluminum-machined'
+BLACK, RUB, ALU, FINS = 'plastic-black', 'rubber', 'aluminum-machined', 'aluminum-fins'
 UP = toward((0, 0, 0), (0, 1, 0), (1, 0, 0))  # its x is the car's left, its y the car's rear, its z up
 
 
@@ -77,13 +77,13 @@ def core(g, middle, wide, high, deep, pitch=10, over=0.0):
     for at in rows:
         ring = lambda side, high, deep: [Vector((x + side, at + v, z + u)) for u, v in ((-deep, -high * 0.5), (-deep + 0.45, -high), (deep - 0.45, -high), (deep, -high * 0.5), (deep, high * 0.5), (deep - 0.45, high), (-deep + 0.45, high), (-deep, high * 0.5))]
         out, bore = [ring(s * half, a, deep / 2) for s in (-1, 1)], [ring(s * half, b, deep / 2 - SHEET) for s in (1, -1)]
-        loft(g, ALU, [*out, *bore, out[0]], (False, False))
+        loft(g, FINS, [*out, *bore, out[0]], (False, False))
     folds = int(wide / 5)
     for low, top in zip(rows, rows[1:]):
         low, top = low + a, top - a
         points = [(x - wide / 2 + wide * i / folds, top if i % 2 else low) for i in range(folds + 1)]
         verts = [Vector((a, b, c)) for a, b in points for c in (z - deep / 2 + 0.8, z + deep / 2 - 0.8)]
-        g.add(verts, [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(folds)], 'steel-galvanized', sharp=10)
+        g.add(verts, [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(folds)], FINS, sharp=10)
     return g
 
 
@@ -147,7 +147,7 @@ def small_radiator():
         vessel(g, BLACK, [stack(Geo(), BLACK, UP, rows(w + 7, 0, 0), 4)], [stack(Geo(), BLACK, UP, rows(w + 4, 2.5, 6), 4)], necks[side])
         drum(g, BLACK, (side * (w + 21), y + h + 6, z), (0, 1, 0), 7, 18)
     for s in (h - 1, -h - 1.5):
-        box(g, ALU, -w, w, y + s, y + s + 2.5, z - 12, z + 12, 0.5)
+        box(g, FINS, -w, w, y + s, y + s + 2.5, z - 12, z + 12, 0.5)
     # The foot on the left tank, with two bolt holes.
     slab(g, BLACK, rect(-34, 0, -26, 14, 4), 4, toward((w + 66, y - 26, z + 2), (0, 0, 1), (1, 0, 0)), [circle(-10, -14, 4), circle(-10, 4, 4)], bevel=0.6)
     return g
