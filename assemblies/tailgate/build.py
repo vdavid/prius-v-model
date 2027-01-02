@@ -223,15 +223,21 @@ def struts():
         node(f'tailgate-strut-bracket-{hand}', 'tailgate-on-body', c, geo)
 
 
+# How far up and forward its motor is moved against the lock's own frame.
+MOTOR = (0, -38, 26)
+
+
 def lock():
     spot = np.array(LATCH, float)
     r = spot - H
     face = frame_(car(spot), car([0, r[2], -r[1]]), car([1, 0, 0]))
     geo, fork, pawl = doors.latch(face)
     bar(geo, GRAIN, face, (-34, -10), (-62, 44), (-26, 20), 3)
-    lathe(geo, GRAIN, [(24, -30), (26, -28), (26, 12), (22, 16)], shift(face, -40, -46), 28)
-    doors.more.plug(geo, face @ Vector((-44, 26, -10)), face.to_3x3() @ Vector((-1, 0, 0)), face.to_3x3() @ Vector((0, 0, 1)), 24, 13, 26, ways=4)
-    doors.more.label(geo, shift(face, -40, -46, 16.3), 'unread-code', 26)
+    # Its motor hangs below the recess for the plate, where the skin leaves room. Until 2027 it stuck out through the skin by 38 mm, and every check let it through.
+    motor = Matrix.Translation(car(MOTOR)) @ face
+    lathe(geo, GRAIN, [(24, -30), (26, -28), (26, 12), (22, 16)], shift(motor, -40, -46), 28)
+    doors.more.plug(geo, motor @ Vector((-44, 26, -10)), motor.to_3x3() @ Vector((-1, 0, 0)), motor.to_3x3() @ Vector((0, 0, 1)), 24, 13, 26, ways=4)
+    doors.more.label(geo, shift(motor, -40, -46, 16.3), 'unread-code', 26)
     doors.more.has(geo, 'molding', 'bolt')
     node('tailgate-lock', 'tailgate-insides', car(spot), geo)
     for name, piece, at_ in (('fork', fork, face @ Vector((0, doors.FORK['arm'], 0))), ('pawl', pawl, face @ Vector((*doors.PAWL, 0)))):

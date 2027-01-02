@@ -481,6 +481,13 @@ def write(skins, laid_to, skins_to, pillar):
     moved = {k: laid(k, skins[homes.get(k, 'ring')]) if k in told['curves'] and k != 'strip-low' else v for k, v in LINES.items()}
     moved['windshield-upper'] = header(skins['glass'])
     moved = tie(moved, homes)
+    # Round the tail lamp's lower corner the line runs across every photo's view at once, and its places landed in a heap. So it's one slow curve there, from the
+    # tailgate's side up to where the lamp's edge is sure again. Its sharpest place, 633 out, is where the heap's inner ones lie.
+    lamp = moved['taillamp-inner']
+    k = int(np.argmax(lamp[:, 1] > 945))
+    way = np.array([moved['tailgate-side'][0, :2], [642, 850], [635.5, 861], [633, 882], [634, 912], *lamp[k : k + 2, :2]])
+    s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(way, axis=0), axis=1))])
+    lamp[: k + 1] = skins['gate'].place(CubicSpline(s, way)(np.linspace(0, s[-2], k + 1)))
     # The fender's edge at the hood and the front pillar's at the windshield are two slow curves, seen from above. Moved point by point they had waves of 2 to
     # 20 mm, since both run along a crest. So the crest says how high they are.
     side, edge = moved['hood-side'], moved['pillar-a']
