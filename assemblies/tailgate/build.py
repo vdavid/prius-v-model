@@ -224,7 +224,7 @@ def struts():
 
 
 # How far up and forward its motor is moved against the lock's own frame.
-MOTOR = (0, -38, 26)
+MOTOR = (0, -20, 34)
 
 
 def lock():

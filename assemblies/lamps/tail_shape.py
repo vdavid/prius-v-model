@@ -12,7 +12,7 @@ from shape import *  # noqa: F403
 
 FRONT, BOTTOM, INNER = (ring(on(k) if k != 'taillamp-inner' else ring.onto(L[k]))[0] for k in ('taillamp-front', 'taillamp-bottom', 'taillamp-inner'))
 OUTLINE = np.vstack([on('taillamp-front'), on('taillamp-bottom'), ring.onto(L['taillamp-inner'])])
-LOW, HIGH = 836.0, 1226.0
+LOW, HIGH = 841.0, 1226.0
 # The bulbs, from behind: (left, up) of their middles, in the middle of the fields that they light.
 TURN, LAST = (674.0, 994.0), (686.0, 895.0)
 SLOPE = 0.25

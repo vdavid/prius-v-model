@@ -74,6 +74,11 @@ def beside(z, y, was):
     return float(ring(at(z, y)[None])[0][0][0] - was)
 
 
+def behind(x, y, was):
+    """How far the tailgate's skin has moved to the rear at a place since it stood at `was` (z) there: for the lamps and sockets over the plate."""
+    return float(gate(np.array([[x, y]], float))[0][0][2] - was)
+
+
 def ceiling(x, z):
     """How high the headlining's roof is: the outer skin, and toward the tail up to 31 mm below it, since there the lining goes down and the roof doesn't."""
     drop = np.interp(-z, [1100, 1300, 1500, 1800], [0, 5, 13, 31]) * (1 - min(1, abs(x) / 515) ** 6)
@@ -333,7 +338,10 @@ def gutter(v):
 
 def rear_glass():
     top = L['rear-glass-side'][-1]
-    return sk.join(on('rear-glass-low', gate, True), on('rear-glass-side', gate) - [3, 0], [[0, top[1] + 22]])
+    edge = on('rear-glass-side', gate)
+    # Below the spoiler it keeps clear of the spoiler's sides.
+    edge = edge - np.stack([np.interp(edge[:, 1], [1385, 1410], [3, 7]), np.zeros(len(edge))], 1)
+    return sk.join(on('rear-glass-low', gate, True), edge, [[0, top[1] + 22]])
 
 
 def roof_line():

@@ -32,8 +32,9 @@ small = lambda mat=W: (13, 10, 17, mat)
 flip = lambda places: [(-x, y, z) if not isinstance(x, str) else (x, y) for x, y, *rest in places for z in rest[:1]]
 
 
-def R(name, thick, via, end=(), loom=False, clear=0.0):
-    return Run(name, thick, list(via), end, loom, clear)
+def R(name, thick, via, end=(), loom=False, clear=0.0, through=()):
+    """`through`: sheets that it passes by a hole that isn't drawn."""
+    return Run(name, thick, list(via), end, loom, clear, (*Run.skip, *through))
 
 
 WIRES = {
@@ -179,7 +180,7 @@ WIRES = {
         R('gate-lock', 8, [('gate-down', 1.0), (-90, 800, -2140)], mid(G)),
         R('gate-camera', 6, [('gate-down', 1.0), (0, 900, -2140), (98, 1000, -2130)], ()),
         R('gate-plate', 6, [('gate-down', 1.0), (-165, 940, -2150)], small()),
-        R('gate-stop', 6, [('gate-hinge', 0.15), (-300, 1455, -1945), (-190, 1456, -1955), (-133, 1458, -1990)], small()),
+        R('gate-stop', 6, [('gate-hinge', 0.03), (-440, 1430, -1874), (-430, 1441, -1896), (-300, 1455, -1945), (-190, 1456, -1955), (-133, 1458, -1990)], small(), through=('tailgate-inner-frame',)),
     ],
     # ------------------------------------------------ small ones, and the antenna's
     'cruise-switch-wire': [R('cruise-lead', 5, [(300, 912, 470), (330, 900, 455), (380, 902, 460)], small())],

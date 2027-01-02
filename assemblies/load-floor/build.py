@@ -565,7 +565,7 @@ def small():
         more.clip(geo, 'plastic-white', more.facing(C(x, TOP - 6, TAIL - 30), C(0, -1, 0)))
     more.has(geo, 'pressing', 'molding', 'ribs', 'flange', 'bosses')
     node('tailgate-sill-plate', 'load-floor', C(0, TOP, TAIL - 30), geo)
-    for name, at, way in (('cargo-hook-left-rear', (524, TOP + 2, TAIL + 48), 'up'), ('cargo-hook-left-front', (ARCH + 1, 822, -1430), 'side')):
+    for name, at, way in (('cargo-hook-left-rear', (503, TOP + 2, TAIL + 48), 'up'), ('cargo-hook-left-front', (ARCH + 1, 822, -1430), 'side')):
         geo = Geo()
         # An oval bowl with its rim stays, the ring folds down into it.
         m = more.facing(C(*at), C(0, 1, 0) if way == 'up' else C(-1, 0, 0), C(1, 0, 0) if way == 'up' else C(0, 0, 1))

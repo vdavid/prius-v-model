@@ -222,7 +222,7 @@ def front_bumper():
     put('front-bumper-absorber', D.has(g, 'molding'), (0, 476, 2180), out=(0, 0, 0.5))
     put('front-beam-foam', block(FOAM, (380, 511, 2150), (52, 40, 26)), (380, 511, 2150), out=(0, 0.1, 0.2))
     # Under the bumper's edge along the fender.
-    edge = on('fender-bumper')
+    edge = on('fender-bumper')[2:]
     g, p, n = on_skin(BLACK, edge, [(-26, -20.5), (-26, -17.5), (0.5, -16.5), (0.5, -19.5), (-8, -21.5), (-10, -30), (-14, -30), (-15, -21.5)])
     for k in (2, len(p) // 2, len(p) - 3):
         D.clip(g, BLACK, bay.toward(p[k] - n[k] * 15, n[k]), 0, 0, 8, 10)
@@ -234,7 +234,7 @@ def front_bumper():
     line = lambda x: np.array([np.interp(x, *top[np.argsort(top[:, 0])].T[[0, k]]) for k in (0, 1, 2)])
     many('front-bumper-rivet', rivet, both([(line(x) + [0, -9, -13], (0, 1, 0.25)) for x in (120, 300, 480)]))
     low = lambda x, y: mask(np.array([[x, y]], float))[0][0]
-    many('front-bumper-side-clip', lambda at, way: snap(at, way, BLACK), both([(low(x, 556) - [0, 0, 18], (0, 0, 1)) for x in (110, 235)]))
+    many('front-bumper-side-clip', lambda at, way: snap(at, way, BLACK), both([(low(x, 551) - [0, 0, 22], (0, 0, 1)) for x in (110, 235)]))
     foot = L['mask-foot'][np.argsort(L['mask-foot'][:, 0])]
     edge = lambda x: np.array([np.interp(x, foot[:, 0], foot[:, k]) for k in (0, 1, 2)])
     # The tray: beads run along the car, so that it pushes a leg up, and doesn't bend.
@@ -313,13 +313,14 @@ def aprons(tailgate):
     high = 17 * np.clip((650 - np.abs(whole[:, 0])) / 60, 0.2, 1)
     g = ribbon(BLACK, [[p + f * a + np.array([0, b * h / 17, 0]) for a, b in ((-20, 1), (-20, -1.6), (-9, -2), (-3.4, -17), (-1, -17), (-5, 0.6))] for p, f, h in zip(whole, front, high)])
     put('front-lip', D.has(g, 'molding', 'ribs', 'clips'), (0, 200, 2310), out=(0, -0.1, 0.05))
-    c = (770, 236, -1008)
+    # It ends 9 mm inside the side's skin.
+    c, wide = (758, 236, -1008), 822 + beside(-1001, 271, 831.6)
     g = Geo()
-    loft(g, BLACK, [[V((x, y, -1006 + d + 0.0009 * (x - 700) ** 2)) for y, d in ((272, 0), (272, -3), (198, -9), (196, -6))] for x in np.linspace(690, 822, 12)])
-    loft(g, BLACK, [[V((x, 272 + h, z)) for h, z in ((0, -1007), (-3, -1007), (-3, -980), (0, -980))] for x in np.linspace(690, 822, 6)])
-    D.boss(g, BLACK, facing((735, 268, -992), 'down'), 0, 0, 6, 4)
+    loft(g, BLACK, [[V((x, y, -1006 + d + 0.0009 * (x - 700) ** 2)) for y, d in ((269, 0), (269, -3), (198, -9), (196, -6))] for x in np.linspace(690, wide, 12)])
+    loft(g, BLACK, [[V((x, 269 + h, z)) for h, z in ((0, -1007), (-3, -1007), (-3, -980), (0, -980))] for x in np.linspace(690, wide, 6)])
+    D.boss(g, BLACK, facing((735, 265, -992), 'down'), 0, 0, 6, 4)
     put('rear-wheel-deflector', D.has(g, 'molding', 'ribs', 'clips'), c, out=(0, -0.1, 0.02))
-    put('rear-wheel-deflector-clip', rivet((790, 268.6, -992), (0, -1, 0)), (790, 268, -992), out=(0, -0.05, 0))
+    put('rear-wheel-deflector-clip', rivet((780, 265.6, -992), (0, -1, 0)), (780, 268, -992), out=(0, -0.05, 0))
     under_spoiler(tailgate)
 
 
@@ -390,7 +391,7 @@ def fenders(shell):
     a = side_[4]
     put('front-fender-cowl-seal', block(FOAM, a + [2, -30, 0], (16, 60, 22), 3, 'up'), a + [2, -30, 0], out=(0, 0.06, 0))
     b = side_[-6]
-    put('front-fender-top-guard', D.has(block(BLACK, b + [25, -74, -70], (18, 50, 30), 3, 'up'), 'molding', 'ribs', 'clips'), b + [25, -74, -70], out=(0, 0.08, 0))
+    put('front-fender-top-guard', D.has(block(BLACK, b + [25, -74, -74], (18, 50, 30), 3, 'up'), 'molding', 'ribs', 'clips'), b + [25, -74, -74], out=(0, 0.08, 0))
     q, m, *_ = ring(np.array([[u_at(935, 800), 905]]))
     c = q[0] - m[0] * 14
     put('front-fender-plug', rivet(c, tuple(m[0]), 11), c, out=(0.05, 0, 0))
@@ -568,7 +569,7 @@ def tailgate_things(tailgate):
     put('rear-window-side-molding', D.has(g, 'molding', 'lip', 'clips'), p[len(p) // 2], tailgate, out=(0.05, 0, -0.05))
     line = on('rear-glass-low', gate)
     line = line[np.argsort(line[:, 0])]
-    p, n, *_ = gate(sk.even(line, 14) + [0, 2.6])
+    p, n, *_ = gate(sk.even(line, 14) + [0, 1.8])
     whole = np.vstack([(p * [-1, 1, 1])[::-1], p[1:]]), np.vstack([(n * [-1, 1, 1])[::-1], n[1:]])
     g = ribbon(RUBBER, [[a + np.array([0, h, 0]) + b * o for h, o in ((-2.4, -4), (-2.4, 0.4), (2.4, 0.4), (2.4, -4))] for a, b in zip(*whole)])
     put('rear-window-low-molding', D.has(g, 'molding', 'lip', 'clips'), whole[0][len(p) - 1], tailgate, out=(0, -0.05, -0.05))
@@ -578,10 +579,10 @@ def tailgate_things(tailgate):
     c = q[0] - m[0] * 88
     put('tailgate-hole-cover', D.has(D.body(Geo(), GRAIN, facing(c, 'front'), rect(-26, 26, -20, 20, 5, 4), 0, 4, 1.4, wall=1.4), 'molding', 'ribs', 'clips'), c, tailgate, out=(0, 0, 0.05))
     # Under the hinge's foot, on the slope of the gutter below the roof's end.
-    c = (340, 1431.4, -1827)
+    c = (340, 1429, -1827)
     put('tailgate-hinge-pad', D.body(Geo(), RUBBER, facing(c, 'up') @ Matrix.Rotation(math.radians(46), 4, 'X'), rect(-52, 52, -15, 15, 3, 4), -1.2, 1.2, 0.8), c, out=(0, 0.04, 0))
     q, m, *_ = gate(np.array([[400, 672]], float))
-    c = q[0] - m[0] * 13 + [0, 0, 0]
+    c = q[0] - m[0] * 15
     put('tailgate-guard', block(RUBBER, c, (26, 10, 8), 1.6, 'up'), c, tailgate, out=(0, -0.05, 0))
 
 

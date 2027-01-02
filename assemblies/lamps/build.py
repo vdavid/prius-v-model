@@ -172,17 +172,18 @@ def rest(hinge):
     high_stop()
     # A wedge of clear plastic below the garnish's edge, and its small black housing above that, with the bulb lying in it: there are only 15 mm before the painted skin.
     geo = Geo()
+    back = behind(145, 939, -2190.6)
     for x in (-162, 162):
-        wide = lambda w, p: [car([x + w, *q]) for q in p]
-        wedge = [(937, -2201), (937, -2184.5), (928, -2186), (924.5, -2195), (930, -2201)]
-        slim = [(937, -2199), (937, -2186), (930, -2187), (927.5, -2194), (931, -2199)]
+        wide = lambda w, p: [car([x + w, q[0], q[1] + back]) for q in p]
+        wedge = [(937, -2201), (937, -2184.5), (930, -2186), (927, -2195), (931, -2201)]
+        slim = [(937, -2199), (937, -2186), (931.5, -2187), (929, -2194), (932, -2199)]
         loft(geo, 'lamp-clear', [wide(-27, slim), wide(-24, wedge), wide(24, wedge), wide(27, slim)])
         shell = [(937, -2201), (950, -2198.5), (950, -2185.5), (937, -2184)]
         inner = [(937, -2199.5), (948.6, -2197), (948.6, -2187), (937, -2185.5)]
         loft(geo, BLACK, [wide(w, [*shell, *inner[::-1]]) for w in (-25, 25)])
         for w in (-25, 24):
             loft(geo, BLACK, [wide(w, shell), wide(w + 1.2, shell)])
-    node('license-plate-lamps', 'lamps-on-tailgate', car([0, 936, -2193]), D.has(geo, 'molding', 'glass'))
+    node('license-plate-lamps', 'lamps-on-tailgate', car([0, 936, -2193 + back]), D.has(geo, 'molding', 'glass'))
 
 
 def build():

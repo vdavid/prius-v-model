@@ -15,12 +15,14 @@ from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../blender'))
+sys.path.insert(0, os.path.join(HERE, '../body'))
 import bay  # noqa: E402
 import details as D  # noqa: E402
 import electrics as E  # noqa: E402
 from bay import part, toward  # noqa: E402
 from electrics import facing, shifted  # noqa: E402
 from hangs import hang  # noqa: E402
+import shape  # noqa: E402
 from kit import Geo, begin, box, circle, finish, lathe, node, rect, size, slab  # noqa: E402
 
 V = Vector
@@ -107,9 +109,13 @@ def foot_screw():
 # ---------------------------------------------------------------- At the rear
 
 
+# Over the plate everything goes along with the tailgate's skin.
+PLATE = -2191 + shape.behind(145, 939, -2190.6)
+
+
 def plate_socket():
     g = Geo()
-    here = toward((150, 944, -2191), (1, 0, 0))
+    here = toward((150, 944, PLATE), (1, 0, 0))
     lathe(g, GRAY, [(0.05, 4), (5, 4), (5.4, -4), (7, -4), (7, -6), (5, -7), (5, -12), (0.05, -12)][::-1], here, 20)
     rot = here.to_3x3()
     D.wires(g, [here @ V((0, 0, -11)), here @ V((3, 0, -17))], 2, 1.6)
@@ -162,8 +168,8 @@ def build():
         twice('courtesy-lamp-bulb', root, (728, 412, 210), wedge((728, 412, 200), (0, 0, 1), (9.5, 17, 8), socket=False), out=[-0.06, 0, 0])
         twice('headlamp-foot', root, (476, 646, 2034), lamp_foot(), out=[0, -0.06, 0])
         twice('headlamp-foot-screw', root, (476, 667, 2034), foot_screw(), out=[0, 0.05, 0])
-        twice('plate-lamp-socket', gate, (146, 944, -2191), plate_socket(), out=[-0.05, 0.02, 0])
-        twice('plate-lamp-bulb', gate, (162, 944, -2191), wedge((154, 944, -2191), (1, 0, 0), (8, 14, 7), socket=False), out=[-0.03, 0.02, 0])
+        twice('plate-lamp-socket', gate, (146, 944, PLATE), plate_socket(), out=[-0.05, 0.02, 0])
+        twice('plate-lamp-bulb', gate, (162, 944, PLATE), wedge((154, 944, PLATE), (1, 0, 0), (8, 14, 7), socket=False), out=[-0.03, 0.02, 0])
         part('shift-lever-bush', root, (65, 895, 663), lever_bush((65, 895, 663), 7), out=[0, 0.04, 0])
         part('shift-lever-insert', root, (131, 883, 681), lever_bush((131, 883, 681), 6.4), out=[0, 0.04, 0])
         part('shift-lamp-bulb', root, (62, 814, 656), lever_bulb(), out=[0, 0.03, 0])

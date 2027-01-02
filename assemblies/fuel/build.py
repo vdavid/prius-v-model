@@ -20,6 +20,9 @@ sys.path.insert(0, os.path.join(HERE, '../../blender'))
 import bay  # noqa: E402
 import field  # noqa: E402
 import tank  # noqa: E402
+
+sys.path.insert(0, os.path.join(HERE, '../body'))
+import shape  # noqa: E402
 from bay import bolts, clamps, drum, hose, inside_out, neck, part, pillow, plug, rod, screwed, stack, toward, vessel  # noqa: E402
 from kit import Geo, begin, box, carve, circle, fastener, fillet, finish, lathe, loft, node, rect, revolve, shrink, size, slab, spline, tube  # noqa: E402
 
@@ -43,7 +46,9 @@ HOSE = size([(337, 280, -945), (342, 288, -1000), (350, 330, -1062), (353, 372, 
 PIPE = size([(353, 375, -1122), (357, 393, -1185), (362, 394, -1262), (390, 393, -1420), (430, 402, -1590), (480, 470, -1684), (550, 600, -1696), (640, 745, -1664), (728, 842, -1624), (770, 874, -1609)], 'guessed', 'over the rear beam and past the wheel house. Both ends and one place between are known')
 BREATHER = size([(318, 393, -1120), (322, 400, -1185), (327, 402, -1262), (355, 402, -1420), (394, 414, -1590), (444, 492, -1694), (516, 622, -1708), (612, 772, -1682), (712, 874, -1645), (764, 902, -1622)], 'guessed')
 THIN = size([(287, 419, -1100), (291, 417, -1185), (298, 409, -1262), (326, 409, -1420), (366, 420, -1590), (424, 508, -1702), (500, 640, -1716), (596, 790, -1694), (700, 902, -1656), (768, 926, -1590)], 'guessed')
-NECK = V((770, 874, -1609))
+# Its end, its rubber cup, and the lid's pin go along with the quarter panel.
+NECK = V((770 + shape.beside(-1606, 930, 805.2), 874, -1609))
+PIPE[-1] = tuple(NECK)
 OUT = V((0.965, 0.262, 0)).normalized()
 # The three pipe ends on the pump's lid: from the pump's middle to the left and to the front, their way, and their radius outside and inside.
 _y = TOP + 13 + 16
@@ -57,7 +62,7 @@ CLIPS = size([850, 676, 202, -181, -300], 'measured', 'the middle three: ± 15')
 SHIELD = size([(24, -397), (20, -485), (-35, -574), (-60, -712), (-50, -828), (0, -862), (12, -978), (-214, -978), (-212, -861), (-208, -684), (-240, -636), (-252, -588), (-236, -493), (-238, -384)], 'measured', 'the heat shield, in two photos: ± 12')
 PUSH = size([(-29, -496), (-231, -562), (-179, -855), (-36, -890)], 'measured', 'its four clips, near and far view together: ± 12')
 LEVER = size((640, 560, 900), 'guessed', 'the lever that opens the lid: ± 100')
-PIN = V((788, 894, -1690))
+PIN = V((788 + shape.beside(-1690, 894, 807.7), 894, -1690))
 
 
 def flat(points, r=0):
@@ -489,7 +494,7 @@ def draw():
     part('fuel-lid-lever', root, LEVER, lever(), moves=True, out=[-0.02, 0, -0.08])
     part('fuel-lid-retainer', root, PIN, retainer(), out=[-0.03, 0, -0.05])
     part('fuel-lid-pin', root, PIN, drum(Geo(), DARK, PIN - V((0, 0, 24)), (0, 0, 1), 4, 36, 2), moves=True, out=[-0.03, 0, 0.05])
-    cable = [V(LEVER) + V((0, 4, 14)), (672, 470, 890), (716, 362, 760), (726, 346, 600), (727, 346, -200), (727, 348, -760), (722, 480, -920), (700, 700, -1040), (690, 765, -1230), (690, 850, -1450), (720, 965, -1650), (758, 945, -1762), (776, 899, -1746), PIN - V((0, 0, 24))]
+    cable = [V(LEVER) + V((0, 4, 14)), (672, 470, 890), (716, 362, 760), (726, 346, 600), (724, 346, -200), (724, 348, -760), (722, 480, -920), (700, 700, -1040), (690, 765, -1230), (694, 850, -1450), (727, 940, -1590), (733, 965, -1650), (758 + shape.beside(-1762, 945, 789.3), 945, -1762), (776 + PIN.x - 788, 899, -1746), PIN - V((0, 0, 24))]
     part('fuel-lid-cable', root, (727, 346, 0), tube(Geo(), DARK, cable, 3, 10, 10), out=[-0.1, 0, 0])
 
 
