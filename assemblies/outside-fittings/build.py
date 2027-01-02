@@ -250,7 +250,7 @@ def front_bumper():
     many('front-bumper-tray-screw', screw, both([((250, 203, 2120), (0, -1, 0))]))
     many('front-bumper-grommet', nut, both([(edge(x) + [0, 9, -30], (0, -1, 0)) for x in (180, 420)]))
     q, m, *_ = ring(on('bumper-bottom')[[12]])
-    put('front-bumper-foot-clip', snap(q[0] + [-10, 10, 0], (0, -1, 0)), q[0] + [-10, 10, 0], out=(0, -0.05, 0))
+    put('front-bumper-foot-clip', snap(q[0] - m[0] * 13 + [0, 10, 0], (0, -1, 0)), q[0] - m[0] * 13 + [0, 10, 0], out=(0, -0.05, 0))
     front_air.tray(sys.modules[__name__])
     front_air.corner_ducts(sys.modules[__name__])
     front.seal(sys.modules[__name__])

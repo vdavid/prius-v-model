@@ -376,7 +376,7 @@ def lower_panel():
     geo = Geo()
     # Its lower corner is cut back: a tip there stuck out below the paint.
     edge, foot = on('mask-edge', mask, True), on('mask-foot', mask)
-    outline = sk.join(edge[edge[:, 1] > 241], foot[foot[:, 0] < 636], opening[::-1], top[::-1])
+    outline = sk.join(cut(edge, 1, 240), cut(foot, 0, 638, after=True), opening[::-1], top[::-1])
     # The bowl around each fog lamp, and the cover of the towing eye's hole.
     cover = lambda uv: 1.2 * np.exp(-((((np.abs((uv - [398, 487]) / [58, 38]) ** 6).sum(1) ** (1 / 6) - 1) / 0.05) ** 2))
     panel(geo, mask, GLOSS, outline, holes=[fog], gap=5, mirror=True, flange=9, grid=11, step=7, corner=8, bump=sk.press(mask, cover))

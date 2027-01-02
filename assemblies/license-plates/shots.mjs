@@ -1,4 +1,4 @@
-const car = { with: ['body', 'glass', 'lamps'], hide: ['front-plate', 'rear-plate'] };
+const car = { with: ['body', 'glass', 'lamps'], hide: [] };
 const front = ['plate-holder-front'], rear = ['plate-holder-rear'];
 export const SHOTS = [
 	{ name: 'front', from: [0.2, 0.72, 3.1], at: [0, 0.476, 2.3], fov: 27, hide: rear, ground: false },

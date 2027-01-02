@@ -293,7 +293,7 @@
           "nodes": ["grille"],
           "place": {"basis": "photo", "why": "assemblies/body/CLAUDE.md"},
           "accuracy": "rough",
-          "missing": ["Its bars and depth, by eye"]
+          "missing": ["Its bars’ depth, by eye"]
         },
         {
           "id": "rear-bumper-cover",

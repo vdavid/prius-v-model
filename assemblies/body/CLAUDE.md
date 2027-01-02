@@ -8,6 +8,7 @@ Outer panels, bumpers, grille, moldings, handles, spoiler, emblems, and blank pl
 - **What touches the outside takes its place from `shape.py`**, so that it follows when the body is fitted again. Each of these has a number for where the skin stood when the part was drawn:
     - `rides(skin, spot, was)`: a matrix for a group that hangs on a skin, tilt included. `under_glass()` is the one for the inner mirror's foot, camera, latch, heater, lid, and cover, and the rain sensor has its own.
     - `beside(z, y, was)`: how far the side has moved out there, for sensors and switches on the pillars.
+    - `behind(x, y, was)`: how far the tailgate's skin has moved to the rear, for lamps and sockets over the plate.
     - `ceiling(x, z)`: the height that headlining and the middle belt's reel hang from. `windshield_foot(x)`: the glass's lower edge, for cowl, gutter wall, and the dashboard's foam.
     - Door hinges stand so far behind the skin (`behind` in `build.py`), the mirrors slide onto it (`on_skin` in `door-mirrors/build.py`), and the front lock stands as deep as the window leaves room.
     - **Still numbers of their own**: the wires up the windshield's pillars (`_PILLAR` in `wiring/harness_ways.py`), the dashboard's ends, and what's read off photos onto the glass (`CAMERA`, `CLEAR`, `DOTS` in `glass/build.py`).
@@ -27,6 +28,8 @@ Outer panels, bumpers, grille, moldings, handles, spoiler, emblems, and blank pl
 - **What runs into what, as text**: `node blender/cross.mjs --only <what you changed> --with <its neighbors> | cut -c1-120`. It ends with a count. Write `--all` into a file in the scratchpad and `grep` your part there.
 - **Doors, windows, hood, and tailgate on their way**: `node blender/open.mjs tailgate-turn`, one line per pair, with the angle. One joint takes a minute, all six take eight: run one or two per command.
 - **What shows that shouldn't?** `node blender/seen.mjs --closed` lists parts of the inside that show on the closed car, with place and brightness. `--pictures` paints them pink. It found brackets through the hood, hinges through the doors, and trim through the side panel, which `cross.mjs` had let through.
+- **What sticks out through a skin?** A thin sheet is never cut deeper than its thickness, so `cross.mjs` may let a motor through that stands out by 38 mm, as the tailgate's lock did for weeks. `seen.mjs --closed` and a close look at each panel in the studio's light find it.
+- **Compare with main**: `cross.mjs --only` with all assemblies but `details` and `hardware` takes three to five minutes and ends in some 60 pairs that are older than your change. Run it in the main clone, too, and look only at what's new.
 - **Rain**: one test, `node blender/rain.mjs tailgate | cut -c1-200`. Never print slices of its cubes: four of them were 200 lines.
 - **Pictures at 1,000 px, one piece at a time**: `node blender/stills.mjs body <shot>`, or `node assemblies/body/fit/compare.mjs this-car-rear@2100,480,1500,900`. Look at the whole contact sheet once, at the end.
 - **Read functions, not files**: `grep -n "^def "`, then 30 lines, with `cut -c1-240`, since lines here are long. `small-lamps`, `outside-fittings`, and `load-floor` are long, too.
@@ -43,6 +46,10 @@ Outer panels, bumpers, grille, moldings, handles, spoiler, emblems, and blank pl
 - **`node blender/waves.mjs` measures it**: how many degrees a reflection runs back along a cut. `--rows` says where. `body.test.mjs` runs it. It misses what's narrow, such as a wrinkle beside the spoiler, so **also look at the zebra** (`stills.mjs body 'zebra, side'`), and at black paint beside a photo (`compare.mjs this-car-rear@1000,200,2600,1500`).
 - **Real folds**: shoulder line, fold above the sill, rails, and wheel arches' lips come from the source. The hood's V (`V_HIGH`) and the bumpers' folds are low ridges put on a skin without them (`FOLDS` in `surface.py`, each with the photos that show it): the hip from the slot to the black panel, the fold down along the slot and running light, the valley under that light, the nose's brow and lip at the grille, and the tail's corner from lamp to reflector. Where they run is off photos, ± 10 mm. How hard they are is by eye.
 - **A ridge flattens what's beside it**, so it may only be as high as the skin there is round: above about a quarter of `wide`² times the curvature, its sides go hollow. **Two ridges that end in one place make a knot**: let one run out before the other.
+
+**The rear bumper's shelf runs on as a wall beside the tailgate** and ends at the lamp (`SHELF_EDGE` and `SHELF_FOOT` in `shape.py`), as one crease. It ended in a point there, since its front edge stopped at the tailgate's lower corner.
+
+**Look at a line's order, too**: the lamp's inner edge ran across every photo's view at its lower corner, and its places landed in a heap. It pushed the seal 12 mm into the lamp and bent the tailgate's corner, and every test was green (`write` in `surface.py` lays a curve there now).
 
 **Roof, rails, and windshield** stood at three wrong heights until 2027-01-02, and every check was green:
 
@@ -102,7 +109,8 @@ No panel is drawn by eye. Run these after changing what they read, in this order
 - **The windshield is the source's, tipped by 2.6 degrees** (`TIP`), since cowl and wipers are lower on our car, with its sides raised toward the pillars. ± 10 mm.
 - **Read off photos of this car, ± 10 mm**: the slot and running light, the headlamp's fields.
 - **The spoiler** ([body_spoiler.py](body_spoiler.py)): its own section below.
-- **By eye**: grille bars, the letters' font. **Hinges are guesses** (doors ± 30 mm, hood ± 60), but for the tailgate's, which its struts settle.
+- **The grilles are open, and what's behind them is dark**: no mesh in press-front.jpg or this car's own photos. The upper one has one bar and seven thin uprights, the lower one three bars and ribbed blanks toward the fog lamps (`UPRIGHTS`, `BLANK`, ± 5 mm off that photo). Nothing here darkens what's deep inside, so the radiators' cores have a material that swallows light (`aluminum-fins`), and beam and clips behind the grilles are black. **Look at a nose with everything behind it**: `stills.mjs body` joins only a few files, so there one sees the sky through the grille.
+- **By eye**: the grille bars' depth, the letters' font. **Hinges are guesses** (doors ± 30 mm, hood ± 60), but for the tailgate's, which its struts settle.
 - **This car's own**: no rod on the roof's antenna, a small fin that isn't Toyota's, PRIUS+ on the left and HYBRID on the right of the tailgate. Seen in `private/photos/this-car/outside/`.
 - **The tailgate opens to 90 degrees.** Its hinge lies under the roof's end, 60 mm in front of the gap. From there the spoiler's front edge lifts over the roof and clears it by 2 mm. In the last 20 degrees its boxes, pin, and strip come up against the roof's end by 2 to 3 mm (`overlaps.json`), and how far it opens is ± 10 degrees.
 

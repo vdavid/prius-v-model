@@ -8,9 +8,7 @@
   "glass-on-rear-door-right": "rear-door-right"
  },
  "lamps": {
-  "lamps-on-tailgate": "tailgate",
-  "lamps-on-mirror-left": "mirror-left",
-  "lamps-on-mirror-right": "mirror-right"
+  "lamps-on-tailgate": "tailgate"
  },
  "body-shell": {}
 }
