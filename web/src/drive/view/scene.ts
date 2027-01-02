@@ -58,6 +58,7 @@ import { Kids } from './kids';
 import { Look } from './look';
 import { Mirrors, OFTEN } from './mirrors';
 import { Reverse } from './reverse';
+import { Cabin } from './cabin';
 import { Odometer } from './odometer';
 import { Screens } from './screens';
 import { picture } from './shapes';
@@ -216,9 +217,9 @@ const REAR = -REAL.wheelbase / 2;
 const EYES = new Vector3(0.375, 1.27, -0.1);
 /**
  * How the driver looks, in degrees: at least and at most so far from top to bottom, and `side` so far to each side, where the two mirrors end. If that
- * doesn't fit, as on a phone held upright, the eyes turn right, to the inner one.
+ * doesn't fit, as on a phone held upright, the eyes are up to `back` meters further back, and a part of each mirror is in the picture.
  */
-const SEES = { least: 62, most: 96, side: 44.6 };
+const SEES = { least: 62, most: 98, side: 44.6, back: 0.16 };
 const SIDES = ['left', 'right'] as const;
 const both = (name: string) => SIDES.map((side) => `${name}-${side}`);
 const dark = new Color(1, 1, 1);
@@ -302,6 +303,7 @@ export class DriveScene {
 	#unlocks = Infinity;
 	#mirror?: HTMLCanvasElement;
 	readonly #odometer = new Odometer();
+	readonly #cabin = new Cabin();
 	#energy = new Energy();
 	#counted = { meters: 0, liters: 0 };
 	/** The eco score, as in most of David's photos. */
@@ -482,6 +484,7 @@ export class DriveScene {
 		}
 		this.#root.add(car.group);
 		this.#car = car;
+		this.#cabin.shade(car.group);
 		this.#wire(car);
 		// The displays' letters are drawn with it.
 		await Promise.all(
@@ -518,6 +521,7 @@ export class DriveScene {
 				}
 			signal.throwIfAborted();
 			await car.add([{ name, scene }], hold);
+			this.#cabin.shade(car.group);
 		}
 		await car.release(hold);
 		await this.#wipers(car, hold);
@@ -821,6 +825,7 @@ export class DriveScene {
 		this.#day.intensity = hour.light * dusk;
 		this.#sunlight.intensity = hour.last * dusk;
 		this.#sunlight.position.copy(hour.sun).setY(0.16);
+		this.#cabin.light(hour.cabin);
 	}
 	#press(what: Press) {
 		if (what === 'left' || what === 'right')
@@ -1288,17 +1293,17 @@ export class DriveScene {
 		this.#look.tall = this.#size.height;
 		if (this.#sits && this.#car) {
 			this.#car.group.updateWorldMatrix(true, false);
-			camera.position.copy(EYES).applyMatrix4(this.#car.group.matrixWorld);
+			const deg = Math.PI / 180;
+			const { aspect } = camera;
+			const wide = Math.tan(SEES.side * deg);
+			const fits = (Math.tan((SEES.most / 2) * deg) * aspect) / wide;
+			const eyes = EYES.z - SEES.back * clamp((1 - fits) / 0.4, 0, 1);
+			camera.position.copy(EYES).setZ(eyes).applyMatrix4(this.#car.group.matrixWorld);
 			camera.position.y += shakeY * 0.6;
 			camera.up.set(0, 1, 0).transformDirection(this.#car.group.matrixWorld);
-			const { aspect } = camera;
-			const deg = Math.PI / 180;
-			const wide = Math.tan(SEES.side * deg);
 			camera.fov = clamp((2 * Math.atan(wide / aspect)) / deg, SEES.least, SEES.most);
-			const side = Math.atan(Math.tan((camera.fov / 2) * deg) * aspect);
-			const right = Math.max(SEES.side * deg - side, 0);
-			// Always the same way in the car. Eyes that went with the wheels made the whole view swing with each touch of the steering.
-			const look = to.set(EYES.x - Math.tan(right) * 12, EYES.y - 0.6, EYES.z + 12);
+			// Straight ahead, always the same way in the car: upright, that has the left mirror in the picture, and half of the inner one. Eyes that went with the wheels made the whole view swing with each touch of the steering.
+			const look = to.set(EYES.x, EYES.y - 0.6, eyes + 12);
 			camera.lookAt(look.applyMatrix4(this.#car.group.matrixWorld));
 			camera.rotateZ(this.#tilt - this.#slope - this.#leans);
 			camera.near = 0.08;
@@ -1331,6 +1336,10 @@ export class DriveScene {
 		}
 		// Eyes get used to the dark in there.
 		this.#renderer.toneMappingExposure = mix(1.15, 1.7, this.#sits ? 1 : this.#look.near);
+		if (this.#car) {
+			this.#car.group.updateWorldMatrix(true, false);
+			this.#cabin.follow(this.#car.group);
+		}
 		camera.updateProjectionMatrix();
 	}
 	/** The run is over because the car hit something or tipped over, and all rests. */

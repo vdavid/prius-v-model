@@ -30,6 +30,8 @@ export interface Hour {
 	below: string;
 	light: number;
 	last: number;
+	/** And what gets into the cabin by the windows, of the sky's light and of the sun's: `cabin.ts`. */
+	cabin: { sky: number; sun: number };
 }
 const evening: Hour = {
 	haze: '#3b4a5f',
@@ -42,7 +44,8 @@ const evening: Hour = {
 	above: '#a3b2c8',
 	below: '#4a515c',
 	light: 2.3,
-	last: 0.3
+	last: 0.3,
+	cabin: { sky: 0.7, sun: 0.5 }
 };
 /** The route is one short afternoon in late December: a low sun on the way there, and dusk on the way back, some 12° further to the west. */
 export const HOURS = {
@@ -57,7 +60,8 @@ export const HOURS = {
 		above: '#d2d9e2',
 		below: '#7f838a',
 		light: 3.1,
-		last: 2.8
+		last: 2.8,
+		cabin: { sky: 0.3, sun: 0.06 }
 	},
 	back: { ...evening, sun: new Vector3(-0.78, 0, -0.63).normalize() }
 } satisfies Record<string, Hour>;

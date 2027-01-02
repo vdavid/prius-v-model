@@ -699,7 +699,7 @@ async function washes(page, name) {
 
 /**
  * From the driver's seat, nothing of the page lies on the wheel, the car's displays, or the mirrors. Upright, a phone's pedals have to lie on the wheel,
- * and only the inner mirror fits, so there it's only about that one. `still`: the car looks straight ahead, so the mirrors have to be in the picture.
+ * and half of each mirror is cut off, so there it's only about what shows of them. `still`: the car looks straight ahead, so the mirrors have to be in the picture.
  */
 async function covered(page, what = '', still = false) {
 	const { width, height } = page.viewportSize();
@@ -723,10 +723,12 @@ async function covered(page, what = '', still = false) {
 				return ['the trip’s bar lies on the buttons'];
 			return window.drive
 				.spots()
-				.filter(({ name }) => !upright || name === 'look-inner-mirror')
+				.filter(({ name }) => !upright || ['look-inner-mirror', 'mirror-glass-left'].includes(name))
 				.flatMap((spot) => {
 					if (!(spot.right > spot.left)) return [`${spot.name} is gone`];
-					const out = spot.left < 0 || spot.right > main.width || spot.top < 0;
+					// Upright, a third of each has to show.
+					const most = upright ? (spot.right - spot.left) * 0.67 : 0;
+					const out = spot.left < -most || spot.right > main.width + most || spot.top < 0;
 					if (straight && spot.name.includes('mirror') && out)
 						return [`${spot.name} isn’t all in the picture`];
 					return over
