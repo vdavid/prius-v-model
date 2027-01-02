@@ -305,7 +305,7 @@ def rear_bumper_():
 def aprons(tailgate):
     """The lip in front, the deflectors at the rear wheels, and what's under the spoiler."""
     foot = L['mask-foot'][np.argsort(L['mask-foot'][:, 0])]
-    pts = np.array([[np.interp(x, foot[:, 0], foot[:, k]) for k in (0, 1, 2)] for x in np.linspace(0, 640, 34)])
+    pts = np.array([[np.interp(x, foot[:, 0], foot[:, k]) for k in (0, 1, 2)] for x in np.linspace(0, 628, 34)])
     whole = np.vstack([(pts * [-1, 1, 1])[::-1], pts[1:]])
     way = np.gradient(whole, axis=0)
     front = np.stack([-way[:, 2], np.zeros(len(way)), way[:, 0]], 1)

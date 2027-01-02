@@ -241,7 +241,10 @@ def _strip_foot():
     u = np.linspace(uv[0, 0], END, 60)
     wide = np.hanning(15) / np.hanning(15).sum()
     slow = lambda a: np.convolve(np.concatenate([2 * a[0] - a[7:0:-1], a, a[-2:-9:-1]]), wide, 'valid')
-    return u, slow(np.interp(u, uv[:, 0], uv[:, 1])), slow(np.interp(u, uv[:, 0], out))
+    out = slow(np.interp(u, uv[:, 0], out))
+    # At the wheel no photo says how far out it stands. It bent outward by 25 mm there, past the bumper's own edge.
+    out[:6] = out[6]
+    return u, slow(np.interp(u, uv[:, 0], uv[:, 1])), out
 
 
 STRIP_FOOT = _strip_foot()
@@ -249,7 +252,10 @@ STRIP_FOOT = _strip_foot()
 
 def valance():
     """The black strip under the rear bumper, both edges off photos of this car: 20 mm high at the wheel, 105 in the middle."""
-    return sk.join(on('valance'), np.stack(STRIP_FOOT[:2], 1)[::-1])
+    foot = np.stack(STRIP_FOOT[:2], 1)
+    # Its end at the wheel goes on where the bumper's edge ends, and leans back as that does.
+    foot[0, 0] += 6
+    return sk.join(on('valance')[:1] + [3, 0], on('valance')[1:], foot[::-1])
 
 
 def valance_form(uv):
