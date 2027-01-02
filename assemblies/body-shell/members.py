@@ -348,7 +348,7 @@ def strut_channels(geo):
                 step = [a, np.array([606.0, y, z])]
             rows.append([edge, *step, np.array([x0, y, near_]), np.array([x1, y, near_]), np.array([xc, y, zc]), np.array([x2, y, front]), np.array([x2 - 1, y, front + 14])])
         else:
-            rows.append([edge, a, a + (b - a) * 0.15 + [0, 0, 0.6 * (b - a)[2]], a + (b - a) * 0.4 + [0, 0, 0.5 * (b - a)[2] + 9], a + (b - a) * 0.6 + [0, 0, 0.4 * (b - a)[2] + 8], a + (b - a) * 0.8 + [0, 0, 0.2 * (b - a)[2] + 5], b, out(3.2) + [0, 0, 14]])
+            rows.append([edge, a, a + (b - a) * 0.15 + [0, 0, 0.6 * (b - a)[2]], a + (b - a) * 0.4 + [0, 0, 0.5 * (b - a)[2] + 6], a + (b - a) * 0.6 + [0, 0, 0.4 * (b - a)[2] + 5], a + (b - a) * 0.8 + [0, 0, 0.2 * (b - a)[2] + 3], b, out(3.2) + [0, 0, 14]])
     from kit import carve, circle, frame, slab
     from mathutils import Matrix, Vector
     one = Geo_()

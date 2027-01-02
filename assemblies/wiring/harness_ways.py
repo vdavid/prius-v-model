@@ -189,7 +189,7 @@ WIRES = {
         R('cord-dash', 6, [(-110, 920, 800), (-200, 930, 1060), (-420, 915, 1080), (-600, 960, 1040), (-655, 1060, 1040)], small(G)),
         R('cord-dash-usb', 5, [('cord-dash', 0.2), (-215, 860, 840)], small(B)),
     ],
-    'antenna-cord-roof': [R('cord-roof', 6, [(-658, 1110, 1030), (-650, 1200, 870), (-605, 1330, 610), (-560, 1412, 430), (-500, 1490, 100), (-470, 1520, -580), (-460, 1500, -1220), (-470, 1470, -1720), (-452, 1405, -1790), (-370, 1350, -1930)], small(G))],
+    'antenna-cord-roof': [R('cord-roof', 6, [(-658, 1110, 1030), (-650, 1200, 870), (-605, 1330, 610), (-560, 1412, 430), (-500, 1490, 100), (-470, 1520, -580), (-460, 1500, -1220), (-470, 1470, -1720), (-452, 1405, -1790), (-368, 1330, -1924)], small(G))],
 }
 for wire, short in (('front-door-wire', 'fd'), ('rear-door-wire', 'rd')):
     WIRES[f'{wire}-right'] = [Run(run.name.replace(f'{short}l', f'{short}r'), run.thick, [(run.via[0][0].replace(f'{short}l', f'{short}r'), run.via[0][1])] + flip(run.via[1:]) if isinstance(run.via[0][0], str) else flip(run.via), run.end) for run in WIRES[f'{wire}-left']]

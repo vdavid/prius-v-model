@@ -182,7 +182,8 @@ def fixed(lid):
     panel(geo, roof, PAINT, roof_line(), gap=6, mirror=True, grid=24, flange=8)
     node('roof', 'body', car([0, 1550, -600]), geo)
     geo = Geo()
-    strip(geo, GLOSS, ring, ring.onto(DITCH_LINE) + [0, 1], 9, 1.0, 9)
+    # It ends where the spoiler's front corner comes down beside the roof, once the tailgate is all the way up.
+    strip(geo, GLOSS, ring, ring.onto(cut(DITCH_LINE, 2, -1801)) + [0, 1], 9, 1.0, 9)
     side_pair('roof-molding', car([590, 1540, -600]), geo)
     # The windows' black edge, on the body: around the small front pane and the rear one.
     geo = Geo()
