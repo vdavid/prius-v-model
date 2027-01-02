@@ -20,12 +20,12 @@ Whose things are in this repo, besides our own.
 
 ["2012 Toyota Prius V"](https://sketchfab.com/3d-models/2012-toyota-prius-v-5fe40140c80a44c2a14a2c7d2028cc22) by [Nieve5677](https://sketchfab.com/niev) (also credited as iori308408), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Record: `sketchfab-prius-v`.
 
-It's the surface of doors, fenders, side panels, roof, windshield, and tailgate, and the shape of handles, mirrors, and spoiler. So these files have it in them: `assemblies/body/fit/{skins,pieces}.npz`, and the .glb files and pictures of `body`, `glass`, `lamps`, `body-shell`, `doors`, and `tailgate`.
+It's the surface of doors, fenders, side panels, hood, windshield, side windows, rear window, and tailgate, and the shape of handles, mirrors, and spoiler. So these files have it in them: `assemblies/body/fit/{skins,pieces}.npz`, and the .glb files and pictures of `body`, `glass`, `lamps`, `body-shell`, `doors`, and `tailgate`.
 
 Changes:
 
-- Turned into smooth skins, and slid, stretched, and lifted onto lines read off photos of the Prius Plus
-- Nose, hood, lamps, and rear bumper drawn anew, as the facelift of 2015 has them
+- Stretched and bent as a whole to the size of the Prius Plus, by lines read off photos of it, and turned into smooth skins
+- Front and rear bumper, roof, and lamps drawn anew, as the facelift of 2015 has them, and the hood drawn longer at its front and flatter at its rear
 - Cut into panels along our own gaps, so that doors, hood, tailgate, and fuel lid open
 - Everything inside is ours: glass that slides, frames, locks, hinges, and struts
 

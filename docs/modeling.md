@@ -137,6 +137,7 @@ Black paint shows a dent of 1 mm. We tried two ways on the hood, and judged them
 What makes it work:
 
 - **Give each line its error in depth** (`depth_error`). A line that all photos see from the same side is sharp across and off by 2 cm in depth. Taken at its word, it dents the skin.
+- **With a mesh to go by, no line may pull at the skin**: lines that each miss by 3 to 10 mm fold it. [The body's page](../assemblies/body/CLAUDE.md) says how it's done now, and `blender/waves.mjs` finds waves.
 - **Too stiff misses the lines, too soft ripples.** Look at the zebra from two corners, and take the stiffest one whose edges still lie on the photos.
 - **Then move the lines onto the skin along the cameras' view** (`laid`), or gaps shift by as much as the skin is off.
 - **A fold** is a line where bending costs nothing (`crease`).

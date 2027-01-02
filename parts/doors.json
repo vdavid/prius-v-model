@@ -50,7 +50,7 @@
               "id": "front-door-window-turn",
               "nodes": ["front-door-window-left", "front-door-window-right"],
               "joint": "turn",
-              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "It slides in its own curve, a drum of about 1.6 m"},
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "It slides in its own curve, a drum of about 3.9 m"},
               "limits": {"min": 0, "max": 5.48, "unit": "deg", "source": "door-photos", "basis": "estimated", "why": "Until its upper edge is at the belt"}
             }
           ],
@@ -1277,7 +1277,7 @@
               "id": "rear-door-window-turn",
               "nodes": ["rear-door-window-left", "rear-door-window-right"],
               "joint": "turn",
-              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "It slides in its own curve, a drum of about 2.7 m"},
+              "axis": {"value": [1, 0, 0], "source": "reasoning", "basis": "estimated", "why": "It slides in its own curve, a drum of about 2.8 m"},
               "limits": {
                 "min": 0,
                 "max": 7.02,

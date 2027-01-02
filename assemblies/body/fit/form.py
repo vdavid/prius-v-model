@@ -309,7 +309,7 @@ def ring(car):
     good = (u > 850) & (u < 4960) & ((u > 1250) | (v > 700))
     good &= sf.Skin.place(Flat(d[:, 2]), d[:, :2])[:, 0] > np.interp(-sf.Skin.place(Flat(d[:, 2]), d[:, :2])[:, 2], -sf.SEAM[:, 2], sf.SEAM[:, 0]) - 4
     # Beside the spoiler the source's sheets lie over each other, and are creased.
-    good &= (u < 4560) | (v < 1420)
+    good &= ((u < 4560) | (v < 1420)) & ((u < 4200) | (v < 1470))
     # The bowls behind the handles are pressed in by build.py, so that windows and inner sheets have a plain skin to go by.
     for name in ('handle-front', 'handle-rear'):
         hu, hv, _ = sf.onto(car[name][0])

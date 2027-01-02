@@ -3,11 +3,10 @@
 # dependencies = ["numpy", "scipy"]
 # ///
 """
-Lays smooth skins through the car's lines. form.py calls it, with more places per skin. For the hood, nose, and lower panel it's all there is.
+The splines and lines that form.py makes the car's skins of.
 
-A skin is a height over a simple base, as a cubic B-spline with a knot every 14 mm. Of all those that pass near the lines, it
-takes the one whose curvature changes the least, as a bent spline of a boat builder does. That makes reflections flow. Where
-the car has a crease, the skin may bend there for free.
+A `Skin` is a height over a simple base, as a cubic B-spline. Of all those that pass near its places, it takes the one whose curvature changes the
+least, as a bent spline of a boat builder does. That makes reflections flow. Where the car has a crease, the skin may bend there for free.
 
 `ring` is the height over a wall that goes around half the car, `hood`, `glass`, `roof`, and `gate` are heights over a plane.
 """
@@ -207,9 +206,20 @@ def seam(ring):
     x = np.interp(-z, -SEAM[:, 2], SEAM[:, 0])
     x = np.convolve(np.pad(x, 4, mode='reflect', reflect_type='odd'), np.hanning(11)[1:-1] / np.hanning(11)[1:-1].sum(), 'valid')
     u = np.arange(ALONG[np.argmin(np.abs(PATH[:, 1] - 700) + 1e6 * (PATH[:, 0] < 700))], ALONG[-1] - 500, 6.0)
-    uv = np.stack(np.meshgrid(u, np.arange(1330, 1600, 2.0), indexing='ij'), -1).reshape(-1, 2)
+    uv = np.stack(np.meshgrid(u, np.arange(1330, 1600, 0.5), indexing='ij'), -1).reshape(-1, 2)
     places = ring.place(uv)
-    return places[[np.argmin((places[:, 0] - a) ** 2 + (places[:, 2] - b) ** 2) for a, b in zip(x, z)]]
+    line = []
+    for a, b in zip(x, z):
+        far = (places[:, 0] - a) ** 2 + (places[:, 2] - b) ** 2
+        # Above the seam nothing holds the ring, and it may come by the same place once more, higher up. So it's the one that goes on from the last.
+        if line:
+            goal, give = (2 * line[-1][1] - line[-2][1], 9) if len(line) > 1 else (line[-1][1], 30)
+            far = np.where(np.abs(places[:, 1] - goal) < give, far, 1e9)
+        line.append(places[np.argmin(far)])
+    line = np.array(line)
+    bump = np.abs(np.diff(line[:, 1], 2)).max()
+    assert bump < 12, f'the roof seam jumps by {bump:.0f} mm'
+    return line
 
 
 def depth_error(name, pixel=2.5):
@@ -248,8 +258,6 @@ def pixels(points, at=(3350, 2150), scale=0.78947):
 
 
 VEE = pixels([[440, 590], [560, 470], [690, 340], [830, 215]])
-# The V goes on below the hood's gap, to the emblem.
-VEE_LOW = pixels([[285, 766], [360, 680], [440, 590]])
 
 
 # The front bumper's hip, as places on the ring: a round fold from the slot's top to the black panel's corner, off the photo from straight ahead.
@@ -268,8 +276,8 @@ def ends(skin):
     for name, sure in (NOSE | TAIL).items():
         skin.add(*onto(LINES[name]), np.maximum(depth_error(name) * 0.6, sure))
     # Beside the spoiler, where the source's sheets are no use.
-    z = np.arange(-1450, -1816, -40.0)
-    skin.add(*onto(np.stack([np.interp(-z, -SEAM[:, 2], SEAM[:, k]) for k in (0, 1)] + [z], 1)), 3)
+    z = np.arange(-1400, -1816, -15.0)
+    skin.add(*onto(np.stack([np.interp(-z, -SEAM[:, 2], SEAM[:, k]) for k in (0, 1)] + [z], 1)), 0.7)
 
 
 def proud(uv):
