@@ -25,6 +25,8 @@ name, *only = sys.argv[sys.argv.index('--') + 1 :]
 def build(other, first):
     spec = importlib.util.spec_from_file_location(other.replace('-', '_'), os.path.join(ROOT, 'assemblies', other, 'build.py'))
     module = importlib.util.module_from_spec(spec)
+    # Some hand themselves to their own helpers by name, as lamps does.
+    sys.modules[spec.name] = module
     spec.loader.exec_module(module)
     if not first:
         # Its own `begin` would empty Blender.
@@ -45,7 +47,7 @@ for other, onto in (json.load(open(joins, encoding='utf8')) if os.path.exists(jo
 bpy.context.view_layer.update()
 
 joints = []
-for file in sorted(os.listdir(os.path.join(ROOT, 'parts'))):
+for file in sorted(one for one in os.listdir(os.path.join(ROOT, 'parts')) if one.endswith('.json')):
     data = json.load(open(os.path.join(ROOT, 'parts', file), encoding='utf8'))
     if isinstance(data, dict):
         joints += [motion for a in data.get('assemblies', []) for part in a.get('parts', []) for motion in part.get('motion', [])]

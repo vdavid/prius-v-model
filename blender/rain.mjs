@@ -131,6 +131,8 @@ export function lines({ id, name, h, standing, out, ways, after, holes: found })
 if (import.meta.filename === process.argv[1]) {
 	const { values, positionals } = parseArgs({ allowPositionals: true, options: { tilt: { type: 'string' }, voxel: { type: 'string' } } });
 	const names = positionals.length ? positionals : Object.keys(RAIN), all = [];
+	const unknown = names.filter((name) => !RAIN[name]);
+	if (unknown.length) { console.error(`No rain named ${unknown.join(', ')}. There are: ${Object.keys(RAIN).join(', ')}`); process.exit(1); }
 	for (const id of names) {
 		const began = performance.now(), one = await rain(id, { tilt: values.tilt?.split(',').map(Number), voxel: values.voxel && Number(values.voxel) });
 		for (const pool of one.standing) delete pool.cubes;
