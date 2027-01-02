@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.join(HERE, '../../blender'))
 sys.path.insert(0, os.path.join(HERE, '../body'))
 import bay  # noqa: E402
 import details as D  # noqa: E402
+import numpy as np  # noqa: E402
 import shape  # noqa: E402
 from bay import hose, part, pillow, rod, toward  # noqa: E402
 from kit import Geo, begin, carve, fillet, finish, flex, lathe, loft, node, rect, revolve, size, slab, spline  # noqa: E402
@@ -62,7 +63,7 @@ INSIDE = {}  # the middle of each way through a joint or nozzle, from the hose's
 for _a, _b in (('front-2', 'front-3'), ('rear-5', 'rear-6')):
     _p, _q = LINE[_a][-1], LINE[_b][0]
     _way = (_q - _p).normalized()
-    LINE[_a] = [*[p for p in LINE[_a][:-3] if (p - _p).length > 34], _p - _way * 12, _p - _way * 6, _p]
+    LINE[_a] = [*[p for p in LINE[_a][:-3] if (p - _p).length > 40], _p - _way * 12, _p - _way * 6, _p]
     LINE[_b] = [_q, _q + _way * 6, _q + _way * 12, *[p for p in LINE[_b][3:] if (p - _q).length > 34]]
 
 
@@ -129,7 +130,8 @@ def nozzle(name):
     end, way = LINE[name][-1], ways(name)[1]
     up, out = math.sin(math.radians(AIM)), -math.cos(math.radians(AIM))
     out, side = V((0, up, out)), V((1, 0, 0))
-    seat = V(((end + way * 21).x, 1030.4, 1460))  # on the sheet's lower side
+    # On the lower side of the hood's inner sheet, which goes along with the skin.
+    seat = V(((end + way * 21).x, 1030.4 + float(shape.hood(np.array([[366.0, 1460.0]]))[0][0][1]) - 1047.1, 1460))
     here = bay.axes(side, out.cross(side), out, seat + V((math.copysign(8, -seat.x), -5.6, 1)))  # both photos of a head show it nearer to the car's middle than its plate
     flat = bay.axes(side, V((0, 0.13, -0.99)).normalized(), side.cross(V((0, 0.13, -0.99))).normalized(), seat)
     high = 1 if flat.to_3x3().col[2].y > 0 else -1
