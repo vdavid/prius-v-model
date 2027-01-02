@@ -218,7 +218,7 @@ const EYES = new Vector3(0.375, 1.27, -0.1);
  * How the driver looks, in degrees: at least and at most so far from top to bottom, and `side` so far to each side, where the two mirrors end. If that
  * doesn't fit, as on a phone held upright, the eyes turn right, to the inner one.
  */
-const SEES = { least: 62, most: 96, side: 42.3 };
+const SEES = { least: 62, most: 96, side: 44.6 };
 const SIDES = ['left', 'right'] as const;
 const both = (name: string) => SIDES.map((side) => `${name}-${side}`);
 const dark = new Color(1, 1, 1);
